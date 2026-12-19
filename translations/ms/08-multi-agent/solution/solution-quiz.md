@@ -1,12 +1,12 @@
-# Jawapan Pemeriksaan Pengetahuan
+# Jawapan Semakan Pengetahuan
 
 ## Soalan 1
 
-**Jawapan: A2.** Pelbagai agen berguna apabila tugasan mempunyai peranan pakar yang tertentu, alat atau kebenaran yang berasingan, dan penyerahan kerja yang jelas yang memerlukan penyelarasan. Bot sokongan yang mudah biasanya boleh kekal sebagai satu agen sahaja. Volum tinggi permintaan yang sama kebanyakannya adalah kebimbangan skala dan tidak secara sendirinya memerlukan reka bentuk berbilang agen.
+**Jawapan: A2.** Pelbagai ejen berguna apabila sesuatu tugas mempunyai peranan pakar yang berbeza, alat atau kebenaran yang berasingan, serta penyerahan tugas yang jelas dan perlu diselaraskan. Bot sokongan ringkas biasanya boleh kekal sebagai satu ejen. Jumlah permintaan serupa yang tinggi terutamanya merupakan isu penskalaan dan tidak dengan sendirinya memerlukan reka bentuk berbilang ejen.
 
 ## Soalan 2
 
-**Jawapan: A1.** Satu agen biasanya lebih mudah untuk diuji, diperhatikan, dan dioperasikan apabila satu set arahan dan alat boleh mengendalikan tugasan tersebut. Akses kepada beberapa alat tidak semestinya memerlukan beberapa agen. Peranan berasingan dengan kebenaran dan keperluan audit yang berbeza mungkin membenarkan reka bentuk berbilang agen.
+**Jawapan: A1.** Satu ejen biasanya lebih mudah diuji, dipantau dan dikendalikan apabila satu set arahan dan alat dapat melaksanakan tugas tersebut. Akses kepada beberapa alat tidak secara automatik memerlukan beberapa ejen. Peranan berasingan dengan kebenaran dan keperluan audit yang berbeza mungkin mewajarkan reka bentuk berbilang ejen.
 
 ---
 

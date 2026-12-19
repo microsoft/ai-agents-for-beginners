@@ -1,76 +1,76 @@
-[![Så här utformar du bra AI-agenter](../../../translated_images/sv/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![Så utformar du bra AI-agenter](../../../translated_images/sv/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Klicka på bilden ovan för att se videon till den här lektionen)_
+> _(Klicka på bilden ovan för att se en video av den här lektionen)_
 
 # Designmönstret verktygsanvändning
 
-Verktyg är intressanta eftersom de gör det möjligt för AI-agenter att få ett bredare utbud av förmågor. I stället för att agenten har en begränsad uppsättning åtgärder som den kan utföra, kan agenten utföra många olika åtgärder när ett verktyg läggs till. I det här kapitlet ska vi titta på designmönstret verktygsanvändning, som beskriver hur AI-agenter kan använda specifika verktyg för att nå sina mål.
+Verktyg är intressanta eftersom de ger AI-agenter ett bredare utbud av möjligheter. I stället för att agenten har en begränsad uppsättning åtgärder som den kan utföra, kan den utföra många olika åtgärder när ett verktyg läggs till. I det här kapitlet tittar vi på designmönstret verktygsanvändning, som beskriver hur AI-agenter kan använda specifika verktyg för att uppnå sina mål.
 
 ## Introduktion
 
-I den här lektionen ska vi försöka besvara följande frågor:
+I den här lektionen ska vi besvara följande frågor:
 
 - Vad är designmönstret verktygsanvändning?
-- Vilka användningsfall kan det tillämpas på?
+- Vilka användningsområden kan det tillämpas på?
 - Vilka element/byggstenar behövs för att implementera designmönstret?
-- Vilka särskilda överväganden bör göras när designmönstret verktygsanvändning används för att bygga tillförlitliga AI-agenter?
+- Vilka särskilda överväganden gäller för att använda designmönstret verktygsanvändning när man bygger tillförlitliga AI-agenter?
 
 ## Lärandemål
 
-När du har slutfört den här lektionen kommer du att kunna:
+När du har slutfört den här lektionen kan du:
 
 - Definiera designmönstret verktygsanvändning och dess syfte.
-- Identifiera användningsfall där designmönstret verktygsanvändning är tillämpligt.
-- Förstå de viktigaste elementen som krävs för att implementera designmönstret.
-- Känna igen överväganden för att säkerställa tillförlitlighet hos AI-agenter som använder det här designmönstret.
+- Identifiera användningsområden där designmönstret verktygsanvändning är tillämpligt.
+- Förstå de viktigaste elementen som behövs för att implementera designmönstret.
+- Känna igen vad som behöver beaktas för att säkerställa tillförlitligheten hos AI-agenter som använder det här designmönstret.
 
 ## Vad är designmönstret verktygsanvändning?
 
-**Designmönstret verktygsanvändning** fokuserar på att ge LLM:er möjligheten att interagera med externa verktyg för att uppnå specifika mål. Verktyg är kod som en agent kan köra för att utföra åtgärder. Ett verktyg kan vara en enkel funktion, till exempel en kalkylator, eller ett API-anrop till en tredjepartstjänst, till exempel för att hämta aktiekurser eller väderprognoser. Inom AI-agenter utformas verktyg för att köras av agenter som svar på **funktionsanrop som genererats av modellen**.
+Mönstret **verktygsanvändning** fokuserar på att ge LLM:er möjlighet att interagera med externa verktyg för att uppnå specifika mål. Verktyg är kod som en agent kan köra för att utföra åtgärder. Ett verktyg kan vara en enkel funktion, till exempel en miniräknare, eller ett API-anrop till en tredjepartstjänst, till exempel för att hämta aktiekurser eller väderprognoser. I samband med AI-agenter är verktyg utformade för att köras av agenter som svar på **funktionsanrop som genererats av modellen**.
 
-## Vilka användningsfall kan det tillämpas på?
+## Vilka användningsområden kan det tillämpas på?
 
-AI-agenter kan använda verktyg för att utföra komplexa uppgifter, hämta information eller fatta beslut. Designmönstret verktygsanvändning används ofta i situationer som kräver dynamisk interaktion med externa system, till exempel databaser, webbtjänster eller kodtolkar. Den här förmågan är användbar i många olika användningsfall, bland annat:
+AI-agenter kan använda verktyg för att slutföra komplexa uppgifter, hämta information eller fatta beslut. Designmönstret verktygsanvändning används ofta i scenarier som kräver dynamisk interaktion med externa system, till exempel databaser, webbtjänster eller kodtolkar. Den här förmågan är användbar för flera olika ändamål, bland annat:
 
-- **Dynamisk informationshämtning:** Agenter kan fråga externa API:er eller databaser för att hämta aktuella data (t.ex. fråga en SQLite-databas för dataanalys, hämta aktiekurser eller väderinformation).
-- **Kodkörning och tolkning:** Agenter kan köra kod eller skript för att lösa matematiska problem, generera rapporter eller utföra simuleringar.
-- **Automatisering av arbetsflöden:** Automatisera repetitiva arbetsflöden eller arbetsflöden i flera steg genom att integrera verktyg som aktivitetsschemaläggare, e-posttjänster eller datapipelines.
-- **Kundsupport:** Agenter kan interagera med CRM-system, ärendehanteringsplattformar eller kunskapsbaser för att lösa användarfrågor.
-- **Innehållsgenerering och redigering:** Agenter kan använda verktyg som grammatikkontroller, textsammanfattare eller utvärderare av innehållssäkerhet för att hjälpa till med uppgifter kring innehållsskapande.
+- **Dynamisk informationshämtning:** Agenter kan fråga externa API:er eller databaser för att hämta uppdaterade data (t.ex. fråga en SQLite-databas för dataanalys, hämta aktiekurser eller väderinformation).
+- **Körning och tolkning av kod:** Agenter kan köra kod eller skript för att lösa matematiska problem, skapa rapporter eller utföra simuleringar.
+- **Arbetsflödesautomatisering:** Automatisera repetitiva arbetsflöden eller arbetsflöden med flera steg genom att integrera verktyg som uppgiftsschemaläggare, e-posttjänster eller datapipelines.
+- **Kundsupport:** Agenter kan interagera med CRM-system, ärendehanteringsplattformar eller kunskapsbaser för att lösa användarnas frågor.
+- **Skapande och redigering av innehåll:** Agenter kan använda verktyg som grammatikkontroller, textsammanfattare eller verktyg för utvärdering av innehållssäkerhet för att hjälpa till med innehållsskapande.
 
-## Vilka element/byggstenar behövs för att implementera designmönstret verktygsanvändning?
+## Vilka är elementen/byggstenarna som behövs för att implementera designmönstret verktygsanvändning?
 
-Med hjälp av dessa byggstenar kan AI-agenten utföra många olika uppgifter. Låt oss titta på de viktigaste elementen som krävs för att implementera designmönstret verktygsanvändning:
+Med hjälp av dessa byggstenar kan AI-agenten utföra många olika uppgifter. Låt oss titta på de viktigaste elementen som behövs för att implementera designmönstret verktygsanvändning:
 
-- **Funktions-/verktygsscheman**: Detaljerade definitioner av tillgängliga verktyg, inklusive funktionsnamn, syfte, obligatoriska parametrar och förväntade utdata. Med dessa scheman kan LLM:en förstå vilka verktyg som finns tillgängliga och hur giltiga förfrågningar ska utformas.
+- **Funktions-/verktygsscheman**: Detaljerade definitioner av tillgängliga verktyg, inklusive funktionsnamn, syfte, obligatoriska parametrar och förväntade utdata. Med hjälp av dessa scheman kan LLM:en förstå vilka verktyg som finns tillgängliga och hur giltiga begäranden ska utformas.
 
-- **Logik för funktionskörning**: Styr hur och när verktyg anropas utifrån användarens avsikt och konversationskontexten. Detta kan omfatta planeringsmoduler, routningsmekanismer eller villkorliga flöden som avgör verktygsanvändningen dynamiskt.
+- **Logik för funktionskörning**: Styr hur och när verktyg anropas utifrån användarens avsikt och konversationskontexten. Det kan innefatta planeringsmoduler, routningsmekanismer eller villkorsstyrda flöden som avgör hur verktyg används dynamiskt.
 
-- **Meddelandesystem**: Komponenter som hanterar konversationsflödet mellan användarinmatningar, LLM-svar, verktygsanrop och verktygsutdata.
+- **Meddelandehanteringssystem**: Komponenter som hanterar konversationsflödet mellan användarinmatningar, LLM-svar, verktygsanrop och verktygsutdata.
 
-- **Ramverk för verktygsintegrering**: Infrastruktur som kopplar agenten till olika verktyg, oavsett om det rör sig om enkla funktioner eller komplexa externa tjänster.
+- **Ramverk för verktygsintegrering**: Infrastruktur som kopplar agenten till olika verktyg, oavsett om de är enkla funktioner eller komplexa externa tjänster.
 
-- **Felhantering och validering**: Mekanismer för att hantera fel vid verktygskörning, validera parametrar och hantera oväntade svar.
+- **Felhantering och validering**: Mekanismer för att hantera fel vid körning av verktyg, validera parametrar och hantera oväntade svar.
 
-- **Tillståndshantering**: Håller reda på konversationskontext, tidigare verktygsinteraktioner och beständiga data för att säkerställa konsekvens mellan interaktioner med flera turer.
+- **Tillståndshantering**: Håller reda på konversationskontext, tidigare verktygsinteraktioner och beständiga data för att säkerställa konsekvens genom flera turer i en interaktion.
 
-Nu ska vi titta närmare på funktions-/verktygsanrop.
+Låt oss sedan titta närmare på/funktions- och verktygsanrop.
  
-### Funktions-/verktygsanrop
+### Funktions-/och verktygsanrop
 
-Funktionsanrop är det främsta sättet att göra det möjligt för stora språkmodeller (LLM:er) att interagera med verktyg. Du kommer ofta att se ”funktion” och ”verktyg” användas omväxlande eftersom ”funktioner” (block med återanvändbar kod) är de ”verktyg” som agenter använder för att utföra uppgifter. För att en funktions kod ska kunna anropas måste en LLM jämföra användarens begäran med funktionsbeskrivningen. För att göra detta skickas ett schema med beskrivningar av alla tillgängliga funktioner till LLM:en. LLM:en väljer sedan den funktion som passar bäst för uppgiften och returnerar dess namn och argument. Den valda funktionen anropas och dess svar skickas tillbaka till LLM:en, som använder informationen för att besvara användarens begäran.
+Funktionsanrop är det främsta sättet att ge stora språkmodeller (LLM:er) möjlighet att interagera med verktyg. Du kommer ofta att se ”funktion” och ”verktyg” användas omväxlande, eftersom ”funktioner” (block med återanvändbar kod) är de ”verktyg” som agenter använder för att utföra uppgifter. För att funktionens kod ska kunna anropas måste en LLM jämföra användarens begäran med funktionsbeskrivningen. För att göra detta skickas ett schema med beskrivningar av alla tillgängliga funktioner till LLM:en. LLM:en väljer sedan den funktion som passar bäst för uppgiften och returnerar dess namn och argument. Den valda funktionen anropas, dess svar skickas tillbaka till LLM:en, som använder informationen för att svara på användarens begäran.
 
 För att implementera funktionsanrop för agenter behöver utvecklare:
 
 1. En LLM-modell som stöder funktionsanrop
-2. Ett schema som innehåller funktionsbeskrivningar
+2. Ett schema med funktionsbeskrivningar
 3. Koden för varje beskriven funktion
 
-Låt oss använda exemplet att hämta aktuell tid i en stad för att illustrera:
+Vi använder exemplet att hämta aktuell tid i en stad för att illustrera:
 
 1. **Initiera en LLM som stöder funktionsanrop:**
 
-    Alla modeller stöder inte funktionsanrop, så det är viktigt att kontrollera att den LLM du använder gör det.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> stöder funktionsanrop. Vi kan börja med att initiera OpenAI-klienten mot Azure OpenAI **Responses API** (den stabila slutpunkten `/openai/v1/` — inget `api_version` behövs). 
+    Alla modeller stöder inte funktionsanrop, så det är viktigt att kontrollera att den LLM du använder gör det.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> stöder funktionsanrop. Vi kan börja med att initiera OpenAI-klienten mot Azure OpenAI **Responses API** (den stabila `/openai/v1/` slutpunkten – ingen `api_version` krävs). 
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -83,8 +83,8 @@ Låt oss använda exemplet att hämta aktuell tid i en stad för att illustrera:
 
 1. **Skapa ett funktionsschema**:
 
-    Därefter definierar vi ett JSON-schema som innehåller funktionsnamnet, en beskrivning av vad funktionen gör samt namn och beskrivningar för funktionsparametrarna.
-    Sedan skickar vi schemat till klienten som skapades tidigare, tillsammans med användarens begäran om att ta reda på tiden i San Francisco. Det är viktigt att notera att det som returneras är ett **verktygsanrop**, **inte** det slutliga svaret på frågan. Som nämnts tidigare returnerar LLM:en namnet på den funktion den valde för uppgiften och argumenten som ska skickas till den.
+    Nästa steg är att definiera ett JSON-schema med funktionsnamnet, en beskrivning av vad funktionen gör samt funktionsparametrarnas namn och beskrivningar.
+    Sedan skickar vi schemat till klienten som skapades tidigare, tillsammans med användarens begäran om att få veta tiden i San Francisco. Det är viktigt att notera att ett **verktygsanrop** är det som returneras, **inte** det slutliga svaret på frågan. Som nämnts tidigare returnerar LLM:en namnet på den funktion den valde för uppgiften och argumenten som ska skickas till den.
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -135,10 +135,10 @@ Låt oss använda exemplet att hämta aktuell tid i en stad för att illustrera:
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Funktionskoden som krävs för att utföra uppgiften:**
+1. **Funktionskoden som behövs för att utföra uppgiften:**
 
     Nu när LLM:en har valt vilken funktion som ska köras måste koden som utför uppgiften implementeras och köras.
-    Vi kan implementera koden för att hämta aktuell tid i Python. Vi måste också skriva kod för att extrahera namnet och argumenten från response_message och få fram det slutliga resultatet.
+    Vi kan implementera koden för att hämta aktuell tid i Python. Vi behöver också skriva kod för att extrahera namnet och argumenten från response_message för att få fram det slutliga resultatet.
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ Låt oss använda exemplet att hämta aktuell tid i en stad för att illustrera:
       The current time in San Francisco is 09:24 AM.
      ```
 
-Funktionsanrop är centrala i de flesta, om inte alla, designmönster för verktygsanvändning hos agenter, men det kan ibland vara en utmaning att implementera dem från grunden.
-Som vi lärde oss i [Lektion 2](../../../02-explore-agentic-frameworks) ger agentramverk oss färdiga byggstenar för att implementera verktygsanvändning.
+Funktionsanrop är kärnan i de flesta, om inte alla, designmönster för agenters verktygsanvändning. Det kan dock ibland vara en utmaning att implementera dem från grunden.
+Som vi lärde oss i [lektion 2](../../../02-explore-agentic-frameworks) ger agentramverk oss färdiga byggstenar för att implementera verktygsanvändning.
  
 ## Exempel på verktygsanvändning med agentramverk
 
-Här följer några exempel på hur du kan implementera designmönstret verktygsanvändning med olika agentramverk:
+Här är några exempel på hur du kan implementera designmönstret verktygsanvändning med olika agentramverk:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> är ett ramverk med öppen källkod för att bygga AI-agenter. Det förenklar funktionsanrop genom att låta dig definiera verktyg som Python-funktioner med dekoratorn `@tool`. Ramverket hanterar kommunikationen fram och tillbaka mellan modellen och din kod. Det ger också tillgång till färdiga verktyg som File Search och Code Interpreter via `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> är ett AI-ramverk med öppen källkod för att bygga AI-agenter. Det förenklar användningen av funktionsanrop genom att du kan definiera verktyg som Python-funktioner med `@tool` dekoratorn. Ramverket hanterar kommunikationen fram och tillbaka mellan modellen och din kod. Det ger också tillgång till färdiga verktyg som File Search och Code Interpreter via `FoundryChatClient`.
 
-Följande diagram illustrerar processen för funktionsanrop med Microsoft Agent Framework:
+Följande diagram illustrerar funktionsanropsprocessen med Microsoft Agent Framework:
 
 ![funktionsanrop](../../../translated_images/sv/functioncalling-diagram.a84006fc287f6014.webp)
 
-I Microsoft Agent Framework definieras verktyg som funktioner med dekoratorer. Vi kan omvandla funktionen `get_current_time` som vi såg tidigare till ett verktyg genom att använda dekoratorn `@tool`. Ramverket serialiserar automatiskt funktionen och dess parametrar och skapar schemat som ska skickas till LLM:en.
+I Microsoft Agent Framework definieras verktyg som funktioner med dekoratorer. Vi kan omvandla `get_current_time` funktionen som vi såg tidigare till ett verktyg genom att använda `@tool` dekoratorn. Ramverket serialiserar automatiskt funktionen och dess parametrar och skapar schemat som ska skickas till LLM:en.
 
 ```python
 import os
@@ -240,9 +240,9 @@ response = await agent.run("What time is it?")
 
 #### Verktyg från en MCP-server
 
-Verktyg behöver inte vara funktioner i din egen kod. En server som använder Model Context Protocol (MCP, som tas upp i [Lektion 11](../11-agentic-protocols/README.md)) publicerar sina verktyg tillsammans med deras scheman, och ramverket kan läsa in dem på samma sätt som det serialiserar en funktion med dekorator. `MCPStreamableHTTPTool` ansluter till en sådan server via HTTP, läser verktygsschemana och erbjuder dem till modellen tillsammans med eventuella lokala verktyg.
+Verktyg behöver inte vara funktioner i din egen kod. En server som använder Model Context Protocol (MCP, som behandlas i [lektion 11](../11-agentic-protocols/README.md)) publicerar sina verktyg tillsammans med deras scheman, och ramverket kan läsa in dem på samma sätt som det serialiserar en funktion med dekorator. `MCPStreamableHTTPTool` ansluter till en sådan server via HTTP, läser verktygsschemana och erbjuder dem till modellen tillsammans med eventuella lokala verktyg.
 
-Exemplet nedan använder webb­sökservern som tillhandahålls av <a href="https://keenable.ai" target="_blank">Keenable</a>. Den är kostnadsfri att använda utan konto eller API-nyckel (förfrågningar begränsas per IP-adress), så de enda autentiseringsuppgifter du behöver är för din modell. Precis som med alla fjärrverktyg skickas modellens sökfrågor till den servern.
+Exemplet nedan använder webbsökningsservern som tillhandahålls av <a href="https://keenable.ai" target="_blank">Keenable</a>. Den är gratis att använda utan konto eller API-nyckel (begäranden hastighetsbegränsas per IP-adress), så de enda autentiseringsuppgifter du behöver är de för din modell. Precis som med alla fjärrverktyg skickas modellens sökfrågor till den servern.
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,17 +263,17 @@ async with web_search:
     print(response.text)
 ```
 
-Servern publicerar två verktyg, `search_web_pages` och `fetch_page_content`. När en fråga kräver aktuell information anropar modellen `search_web_pages`, hämtar titlar, URL:er och textutdrag och skriver sitt svar utifrån dem, i samma flöde som i exemplet med `get_current_time` ovan.
+Servern publicerar två verktyg, `search_web_pages` och `fetch_page_content`. När en fråga kräver aktuell information anropar modellen `search_web_pages`, får tillbaka titlar, URL:er och textutdrag och formulerar sitt svar utifrån dem – samma loop som i `get_current_time` exemplet ovan.
   
 ### Microsoft Foundry Agent Service
 
-[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) är en hanterad tjänst, inte ett andra agentramverk. Var ett verktyg körs spelar roll: Foundry kör värdbaserade verktyg som Code Interpreter, medan din applikation måste köra ett anpassat funktionsanrop och returnera resultatet. En konversation kan lagra historiken mellan turer; det klassiska API:et för trådar och körningar behövs inte.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) är en hanterad tjänst, inte ett andra agentramverk. Det spelar roll var ett verktyg körs: Foundry kör värdbaserade verktyg som Code Interpreter, medan ditt program måste köra ett anrop till en anpassad funktion och returnera resultatet. En konversation kan lagra historiken mellan turerna; det klassiska/run-API:t behövs inte.
 
-Föreställ dig en försäljningsanalytiker på Contoso. En lokal funktion kan hämta auktoriserade försäljningssiffror. Ett värdbaserat verktyg kan sedan analysera dessa siffror utan att köra modellgenererad kod på analytikerns arbetsstation.
+Tänk dig en försäljningsanalytiker på Contoso. En lokal funktion kan hämta behörighetsstyrda försäljningssiffror. Ett värdbaserat verktyg kan sedan analysera dessa siffror utan att köra modellgenererad kod på analytikerns arbetsstation.
 
-![Agenttjänst i praktiken](../../../translated_images/sv/agent-service-in-action.34fb465c9a84659e.webp)
+![Agenttjänsten i praktiken](../../../translated_images/sv/agent-service-in-action.34fb465c9a84659e.webp)
 
-Följande exempel avgränsar analyssteget genom att använda syntetiska siffror. Det anropar projektets Responses API direkt, utan att skapa en beständig agent. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) kräver en modell och region som stöds och kan medföra en separat kostnad för containern. Det krävs **inte** för lektionsanteckningsboken.
+Följande exempel isolerar analyssteget med syntetiska siffror. Det anropar projektets Responses API direkt utan att skapa en beständig agent. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) kräver en modell och region som stöds och kan medföra en separat kostnad för containern. Det **är inte** nödvändigt för lektionsanteckningsboken.
 
 ```python
 import os
@@ -294,15 +294,15 @@ with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credentia
         print(response.output_text)
 ```
 
-## Vilka särskilda överväganden bör göras när designmönstret verktygsanvändning används för att bygga tillförlitliga AI-agenter?
+## Vilka särskilda överväganden gäller för att använda designmönstret verktygsanvändning när man bygger tillförlitliga AI-agenter?
 
-En vanlig farhåga när LLM:er genererar SQL dynamiskt gäller säkerhet, särskilt risken för SQL-injektion eller skadliga åtgärder, såsom att ta bort eller manipulera databasen. Även om dessa farhågor är befogade kan de effektivt minskas genom att konfigurera databasåtkomstbehörigheter på rätt sätt. För de flesta databaser innebär detta att konfigurera databasen som skrivskyddad. För databastjänster som PostgreSQL eller Azure SQL bör appen tilldelas en skrivskyddad (SELECT)-roll.
+En vanlig farhåga med SQL som genereras dynamiskt av LLM:er gäller säkerheten, särskilt risken för SQL-injektion eller skadliga åtgärder, till exempel att ta bort eller manipulera databasen. Även om dessa farhågor är befogade kan de begränsas effektivt genom att konfigurera behörigheterna för databasåtkomst på rätt sätt. För de flesta databaser innebär det att databasen konfigureras som skrivskyddad. För databastjänster som PostgreSQL eller Azure SQL bör appen tilldelas en skrivskyddad (SELECT) roll.
 
-Att köra appen i en säker miljö förbättrar skyddet ytterligare. I företagsscenarier extraheras och omvandlas data vanligtvis från operativa system till en skrivskyddad databas eller ett datalager med ett användarvänligt schema. På så sätt säkerställs att data är skyddade och optimerade för prestanda och tillgänglighet, samtidigt som appen får begränsad, skrivskyddad åtkomst.
+Att köra appen i en säker miljö ger ytterligare skydd. I företagsscenarier extraheras data vanligtvis från operativa system och omvandlas till en skrivskyddad databas eller ett datalager med ett användarvänligt schema. Det här tillvägagångssättet säkerställer att data är skyddade och optimerade för prestanda och tillgänglighet, samtidigt som appen endast har begränsad skrivskyddad åtkomst.
 
 ## Exempelkod
 
-Slutför [konfigurationen av Foundry-anteckningsboken](../00-course-setup/README.md#verify-your-setup). Python-anteckningsboken använder lokala verktygsfunktioner; den behöver ingen fjärrverktygsserver eller API-nyckel för modellen.
+Slutför [konfigurationen av Foundry-anteckningsboken](../00-course-setup/README.md#verify-your-setup). Python-anteckningsboken använder lokala verktygsfunktioner och behöver ingen fjärrverktygsserver eller API-nyckel för modellen.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
@@ -317,17 +317,17 @@ Gå med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) fö
 - <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Workshop om Contoso Creative Writer med flera agenter</a>
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Översikt över Microsoft Agent Framework</a>
 
-## Röktestning av den här agenten (valfritt)
+## Röktesta den här agenten (Valfritt)
 
-När du har lärt dig att distribuera agenter i [Lektion 16](../16-deploying-scalable-agents/README.md) kan du röktesta den här lektionens `TravelToolAgent` (anropar den fortfarande sina verktyg och svarar?) med [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Se [`tests/README.md`](../tests/README.md) för information om hur du kör det.
+När du har lärt dig att distribuera agenter i [lektion 16](../16-deploying-scalable-agents/README.md), kan du röktesta den här lektionens `TravelToolAgent` (anropar den fortfarande sina verktyg och svarar den fortfarande?) med [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Se [`tests/README.md`](../tests/README.md) för information om hur du kör den.
 
 ## Föregående lektion
 
-[Förstå agentbaserade designmönster](../03-agentic-design-patterns/README.md)
+[Förstå agentiska designmönster](../03-agentic-design-patterns/README.md)
 
 ## Nästa lektion
 
-[Agentbaserad RAG](../05-agentic-rag/README.md)
+[Agentisk RAG](../05-agentic-rag/README.md)
 
 ---
 

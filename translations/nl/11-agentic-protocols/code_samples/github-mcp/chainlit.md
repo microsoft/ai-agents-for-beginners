@@ -1,19 +1,21 @@
 # Welkom bij Chainlit! 🚀🤖
 
-Hallo daar, Developer! 👋 We zijn blij dat je erbij bent. Chainlit is een krachtig hulpmiddel dat is ontworpen om je te helpen bij het prototypen, debuggen en delen van applicaties die zijn gebouwd op basis van LLMs.
+Hallo, ontwikkelaar! 👋 We zijn blij dat je erbij bent. Chainlit is een krachtige tool waarmee je applicaties gebouwd op LLM's kunt prototypen, debuggen en delen.
 
-## Nuttige links 🔗
+## Handige links 🔗
 
-- **Documentatie:** Begin met onze uitgebreide [Chainlit Documentatie](https://docs.chainlit.io) 📚
-- **Discord Community:** Word lid van onze vriendelijke [Chainlit Discord](https://discord.gg/k73SQ3FyUh) om vragen te stellen, je projecten te delen en in contact te komen met andere developers! 💬
+- **Documentatie:** Ga aan de slag met onze uitgebreide [Chainlit-documentatie](https://docs.chainlit.io) 📚
+- **Discord-community:** Word lid van onze gezellige [Chainlit Discord](https://discord.gg/k73SQ3FyUh) om vragen te stellen, je projecten te delen en contact te leggen met andere ontwikkelaars! 💬
 
-We kunnen niet wachten om te zien wat je met Chainlit creëert! Veel plezier met coderen! 💻😊
+We kunnen niet wachten om te zien wat je met Chainlit maakt! Veel programmeerplezier! 💻😊
 
 ## Welkomstscherm
 
-Om het welkomstscherm aan te passen, bewerk je het `chainlit.md` bestand in de hoofdmap van je project. Als je geen welkomstscherm wilt, laat dit bestand dan gewoon leeg.
+Bewerk het bestand `chainlit.md` in de hoofdmap van je project om het welkomstscherm aan te passen. Als je geen welkomstscherm wilt, laat je dit bestand gewoon leeg.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, willen we u erop wijzen dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,28 +1,28 @@
 # Közreműködés
 
-Ez a projekt szívesen fogad közreműködéseket és javaslatokat. A legtöbb közreműködéshez el kell fogadnod egy Közreműködői Licenc Megállapodást (CLA), amely kijelenti, hogy jogod van, és valóban megadod nekünk a közreműködésed használatához szükséges jogokat. Részletekért látogasd meg a <https://cla.opensource.microsoft.com> webhelyet.
+A projekt örömmel fogadja a közreműködéseket és javaslatokat. A legtöbb közreműködéshez el kell fogadnod egy Közreműködői licencszerződést (CLA) amelyben kijelented, hogy jogosult vagy a közreműködésed felhasználási jogait nekünk biztosítani, és ezt ténylegesen meg is teszed. Részletekért látogass el ide: <https://cla.opensource.microsoft.com>.
 
-Amikor pull requestet küldesz be, egy CLA bot automatikusan megállapítja, hogy szükséges-e CLA-t megadnod, és a pull requestet ennek megfelelően címkézi. Kövesd a bot által adott utasításokat. Ezt csak egyszer kell megtenned a Microsoft CLA-t használó adattárak között.
+Pull request beküldésekor egy CLA-bot automatikusan megállapítja, hogy szükséges-e CLA-t benyújtanod, és ennek megfelelően jelzi a pull requestet. Kövesd a bot utasításait. Ezt csak egyszer kell megtenned azokon az adattárakon keresztül, amelyek a Microsoft CLA-t használják.
 
-## Magatartási Kódex
+## Magatartási kódex
 
-Ez a projekt elfogadta a [Microsoft Nyílt Forráskódú Magatartási Kódexét](https://opensource.microsoft.com/codeofconduct/). További információkért tekintsd meg a [Magatartási Kódex GYIK-et](https://opensource.microsoft.com/codeofconduct/faq/), vagy keresd az [opencode@microsoft.com](mailto:opencode@microsoft.com) címet további kérdésekkel vagy észrevételekkel.
+A projekt elfogadta a következő dokumentumot: [A Microsoft nyílt forráskódú magatartási kódexe](https://opensource.microsoft.com/codeofconduct/). További információért lásd a következőt: [Gyakori kérdések a magatartási kódexről](https://opensource.microsoft.com/codeofconduct/faq/) vagy írj a következő címre: [opencode@microsoft.com](mailto:opencode@microsoft.com) ha további kérdésed vagy megjegyzésed van.
 
-## Pull request útmutató
+## A pull requestekre vonatkozó irányelvek
 
-- Minden pull request legyen fókuszált egy logikai változtatásra.
-- Teszteld az érintett jegyzetfüzeteket és kódmintákat beküldés előtt.
-- Frissítsd a vonatkozó tananyag dokumentációt, amikor példát adsz hozzá vagy változtatsz meg.
-- Csak az angol forrástartalmat szerkeszd. A fordításokat az automatikus fordítási munkafolyamat kezeli.
-- Ne kötelezz el hitelesítő adatokat, `.env` fájlokat, ideiglenes fájlokat vagy generált fejlesztési artefaktumokat.
+- Minden pull request egyetlen logikai módosításra összpontosítson.
+- Beküldés előtt teszteld az érintett jegyzetfüzeteket és kódmintákat.
+- Példa hozzáadásakor vagy módosításakor frissítsd a vonatkozó leckedokumentációt.
+- Csak az angol nyelvű forrástartalmat szerkeszd. A fordításokat az automatizált fordítási munkafolyamat kezeli.
+- Ne véglegesíts hitelesítő adatokat, `.env` fájlokat, ideiglenes fájlokat vagy generált fejlesztési melléktermékeket.
 
-## Szerkesztési hatókör és harmadik féltől származó termékek
+## Szerkesztési terjedelem és külső termékek
 
-Ez a tananyag a Microsoft technológiáira és a szállító-semleges nyílt szabványokra összpontosít. A közreműködéseknek világos oktatási célt kell szolgálniuk, és nem lehet elsődleges céljuk harmadik féltől származó kereskedelmi termék, hosztolt szolgáltatás, modellrouter, SDK, MCP szerver vagy más szállítóspecifikus ajánlat bemutatása vagy népszerűsítése.
+Ez a tananyag a Microsoft technológiáira és a gyártófüggetlen, nyílt szabványokra összpontosít. A közreműködéseknek egyértelmű oktatási célt kell szolgálniuk, és nem irányulhatnak elsősorban külső, kereskedelmi termék, hosztolt szolgáltatás, modellútválasztó, SDK, MCP-szerver vagy más gyártóspecifikus ajánlat bevezetésére vagy népszerűsítésére.
 
-Nyílt forráskódú szoftverek és harmadik féltől származó függőségek csak akkor hivatkozhatók, ha szükségesek egy nyílt szabvány vagy interoperabilitási forgatókönyv magyarázatához, semlegesen vannak bemutatva, és nem egy szállító terméke vagy hosztolt végpontja köré épülnek. Ha a javasolt közreműködés tartalmaz szállító-specifikus terméket vagy szolgáltatást, nyiss egy issue-t, és szerezd be a karbantartó jóváhagyását a pull request beküldése előtt.
+Nyílt forráskódú szoftverekre és külső függőségekre akkor lehet hivatkozni, ha ezek szükségesek egy nyílt szabvány vagy együttműködési helyzet ismertetéséhez, semlegesen vannak bemutatva, és a tartalom nem egy gyártó termékére vagy hosztolt végpontjára összpontosít. Ha a javasolt közreműködésed gyártóspecifikus terméket vagy szolgáltatást tartalmaz, pull request beküldése előtt nyiss egy issue-t, és kérd a karbantartók jóváhagyását.
 
-A közreműködőknek fel kell tárniuk minden vonatkozó munkaviszonyt, tulajdonosi státuszt, szponzorációt vagy egyéb kapcsolatot egy termékkel vagy szolgáltatással kapcsolatban, amely a közreműködésükben szerepel. Ne tartalmazz megalapozatlan árazási, teljesítménybeli, biztonsági, adatvédelmi vagy összehasonlító állításokat. A futtatható példák alapértelmezés szerint ne továbbítsanak tanulói adatokat és ne hajtsanak végre nyilvános műveleteket külső harmadik féltől származó szolgáltatáson keresztül.
+A közreműködőknek fel kell tüntetniük a közreműködésükben említett termékhez vagy szolgáltatáshoz fűződő releváns munkaviszonyukat, tulajdonosi érdekeltségüket, szponzorációjukat vagy egyéb kapcsolatukat. Ne tegyél alá nem támasztott állításokat az árakról, a teljesítményről, a biztonságról, az adatvédelemről vagy az összehasonlító előnyökről. A futtatható példák alapértelmezés szerint nem továbbíthatják a tanulók adatait, és nem hajthatnak végre nyilvános műveleteket külső, harmadik féltől származó szolgáltatáson keresztül.
 
 ---
 

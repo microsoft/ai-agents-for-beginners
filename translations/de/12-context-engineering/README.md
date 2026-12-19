@@ -1,184 +1,183 @@
-# Kontext-Engineering für KI-Agenten
+# Kontextentwicklung für KI-Agenten
 
-[![Kontext-Engineering](../../../translated_images/de/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
+[![Kontextentwicklung](../../../translated_images/de/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
 
-> _(Klicken Sie auf das obige Bild, um das Video zu dieser Lektion anzusehen)_
+> _(Klicken Sie auf das Bild oben, um das Video zu dieser Lektion anzusehen)_
 
-Das Verständnis der Komplexität der Anwendung, für die Sie einen KI-Agenten erstellen, ist wichtig, um einen zuverlässigen Agenten zu entwickeln. Wir müssen KI-Agenten bauen, die Informationen effektiv verwalten, um komplexe Anforderungen zu erfüllen, die über die Prompt-Entwicklung hinausgehen.
+Es ist wichtig, die Komplexität der Anwendung zu verstehen, für die Sie einen KI-Agenten entwickeln, um einen zuverlässigen Agenten zu erstellen. Wir müssen KI-Agenten entwickeln, die Informationen effektiv verwalten, um komplexe Anforderungen zu erfüllen, die über Prompt Engineering hinausgehen.
 
-In dieser Lektion werden wir uns ansehen, was Kontext-Engineering ist und welche Rolle es beim Bau von KI-Agenten spielt.
+In dieser Lektion sehen wir uns an, was Kontextentwicklung ist und welche Rolle sie beim Entwickeln von KI-Agenten spielt.
 
 ## Einführung
 
-Diese Lektion behandelt:
+In dieser Lektion behandeln wir:
 
-• **Was Kontext-Engineering ist** und warum es sich von Prompt-Engineering unterscheidet.
+• **Was Kontextentwicklung ist** und warum sie sich von Prompt Engineering unterscheidet.
 
-• **Strategien für effektives Kontext-Engineering**, einschließlich wie man Informationen schreibt, auswählt, komprimiert und isoliert.
+• **Strategien für eine effektive Kontextentwicklung**, einschließlich des Verfassens, Auswählens, Komprimierens und Isolierens von Informationen.
 
-• **Häufige Kontextfehler**, die Ihren KI-Agenten entgleisen lassen können, und wie man sie behebt.
+• **Häufige Kontextfehler** die Ihren KI-Agenten aus der Bahn werfen können, und wie Sie sie beheben.
 
 ## Lernziele
 
-Nach Abschluss dieser Lektion werden Sie verstehen, wie man:
+Nach Abschluss dieser Lektion wissen Sie, wie Sie:
 
-• **Kontext-Engineering definiert** und es vom Prompt-Engineering unterscheidet.
+• **Kontextentwicklung definieren** und sie von Prompt Engineering unterscheiden.
 
-• **Die wichtigsten Komponenten von Kontext** in Anwendungen mit großen Sprachmodellen (LLM) identifiziert.
+• **die zentralen Kontextkomponenten** in Anwendungen mit großen Sprachmodellen (LLM) identifizieren.
 
-• **Strategien zum Schreiben, Auswählen, Komprimieren und Isolieren von Kontext anwendet**, um die Leistung des Agenten zu verbessern.
+• **Strategien zum Verfassen, Auswählen, Komprimieren und Isolieren von Kontext anwenden** um die Leistung des Agenten zu verbessern.
 
-• **Häufige Kontextfehler erkennt**, wie Vergiftung, Ablenkung, Verwirrung und Konflikte, und Gegenmaßnahmen umsetzt.
+• **häufige Kontextfehler erkennen** wie Vergiftung, Ablenkung, Verwirrung und Konflikte und Maßnahmen zu ihrer Vermeidung umsetzen.
 
-## Was ist Kontext-Engineering?
+## Was ist Kontextentwicklung?
 
-Für KI-Agenten ist der Kontext das, was die Planung des Agenten steuert, bestimmte Aktionen auszuführen. Kontext-Engineering ist die Praxis, sicherzustellen, dass der KI-Agent die richtigen Informationen hat, um den nächsten Schritt der Aufgabe abzuschließen. Das Kontextfenster ist in seiner Größe begrenzt, daher müssen wir als Entwickler Systeme und Prozesse bauen, um Informationen im Kontextfenster hinzuzufügen, zu entfernen und zu verdichten.
+Bei KI-Agenten bestimmt der Kontext, welche Aktionen ein KI-Agent plant. Kontextentwicklung ist die Praxis, sicherzustellen, dass der KI-Agent über die richtigen Informationen verfügt, um den nächsten Aufgabenschritt auszuführen. Das Kontextfenster ist in seiner Größe begrenzt. Daher müssen wir als Entwickler von Agenten Systeme und Prozesse entwickeln, mit denen sich Informationen im Kontextfenster hinzufügen, entfernen und verdichten lassen.
 
-### Prompt-Engineering vs. Kontext-Engineering
+### Prompt Engineering vs. Kontextentwicklung
 
-Prompt-Engineering konzentriert sich auf eine einzelne statische Anweisung, um die KI-Agenten mit einem Regelwerk effektiv zu leiten. Kontext-Engineering hingegen beschreibt, wie ein dynamischer Informationsbestand, einschließlich der ursprünglichen Eingabeaufforderung, verwaltet wird, um sicherzustellen, dass der KI-Agent im Zeitverlauf alles Nötige hat. Die Hauptidee des Kontext-Engineerings ist, diesen Prozess wiederholbar und zuverlässig zu machen.
+Prompt Engineering konzentriert sich auf eine einzelne, statische Anweisungssammlung, die KI-Agenten mithilfe von Regeln effektiv leitet. Kontextentwicklung befasst sich mit der Verwaltung dynamischer Informationen, einschließlich des ursprünglichen Prompts, damit der KI-Agent im Laufe der Zeit über alles Nötige verfügt. Bei der Kontextentwicklung geht es vor allem darum, diesen Prozess wiederholbar und zuverlässig zu gestalten.
 
-### Arten von Kontext
+### Kontextarten
 
-[![Arten von Kontext](../../../translated_images/de/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
+[![Kontextarten](../../../translated_images/de/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
 
-Es ist wichtig zu bedenken, dass Kontext nicht nur eine Sache ist. Die Informationen, die ein KI-Agent benötigt, können aus verschiedenen Quellen stammen, und es liegt an uns, sicherzustellen, dass der Agent Zugriff auf diese Quellen hat:
+Wichtig ist, dass Kontext nicht nur aus einer einzigen Sache besteht. Die benötigten Informationen können aus ganz unterschiedlichen Quellen stammen. Wir müssen dafür sorgen, dass der Agent auf diese Quellen zugreifen kann:
 
-Die Arten von Kontext, die ein KI-Agent möglicherweise verwalten muss, umfassen:
+Zu den Kontextarten, die ein KI-Agent möglicherweise verwalten muss, gehören:
 
-• **Anweisungen:** Diese sind wie die „Regeln“ des Agenten – Prompts, Systemnachrichten, Few-Shot-Beispiele (die der KI zeigen, wie etwas gemacht wird) und Beschreibungen von Werkzeugen, die sie verwenden kann. Hier verschneiden sich die Schwerpunkte von Prompt-Engineering und Kontext-Engineering.
+• **Anweisungen:** Sie entsprechen den „Regeln“ des Agenten: Prompts, Systemnachrichten, Few-Shot-Beispiele, (die der KI zeigen, wie etwas zu tun ist), sowie Beschreibungen der Tools, die sie verwenden kann. Hier überschneiden sich die Schwerpunkte von Prompt Engineering und Kontextentwicklung.
 
-• **Wissen:** Dies umfasst Fakten, Informationen aus Datenbanken oder langfristige Erinnerungen, die der Agent gesammelt hat. Dazu gehört auch die Integration eines Retrieval Augmented Generation (RAG)-Systems, falls ein Agent Zugriff auf verschiedene Wissensspeicher und Datenbanken benötigt.
+• **Wissen:** Dazu gehören Fakten, aus Datenbanken abgerufene Informationen oder langfristige Erinnerungen, die der Agent angesammelt hat. Dazu zählt auch die Integration eines Retrieval-Augmented-Generation- (RAG-) Systems, falls ein Agent auf verschiedene Wissensspeicher und Datenbanken zugreifen muss.
 
-• **Werkzeuge:** Dies sind Definitionen von externen Funktionen, APIs und MCP-Servern, die der Agent aufrufen kann, sowie das Feedback (Ergebnisse), das er durch deren Nutzung erhält.
+• **Tools:** Dazu gehören Definitionen externer Funktionen, APIs und MCP-Server, die der Agent aufrufen kann, sowie die Rückmeldungen (und Ergebnisse,) die er durch ihre Verwendung erhält.
 
-• **Gesprächshistorie:** Der laufende Dialog mit einem Nutzer. Mit der Zeit werden diese Gespräche länger und komplexer, was bedeutet, dass sie im Kontextfenster Platz einnehmen.
+• **Unterhaltungsverlauf:** Der laufende Dialog mit einem Benutzer. Mit der Zeit werden diese Unterhaltungen länger und komplexer und beanspruchen dadurch Platz im Kontextfenster.
 
-• **Benutzervorlieben:** Informationen über die Vorlieben oder Abneigungen eines Nutzers, die über die Zeit gesammelt wurden. Diese können gespeichert und bei wichtigen Entscheidungen, die dem Nutzer helfen, abgerufen werden.
+• **Benutzereinstellungen:** Im Laufe der Zeit gewonnene Informationen darüber, was einem Benutzer gefällt oder nicht gefällt. Diese können gespeichert und bei wichtigen Entscheidungen berücksichtigt werden, um dem Benutzer zu helfen.
 
-## Strategien für effektives Kontext-Engineering
+## Strategien für eine effektive Kontextentwicklung
 
-### Planungsstrategien
+### Strategien zur Planung
 
-[![Beste Praktiken beim Kontext-Engineering](../../../translated_images/de/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
+[![Bewährte Vorgehensweisen für die Kontextentwicklung](../../../translated_images/de/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
 
-Gutes Kontext-Engineering beginnt mit guter Planung. Hier ist ein Ansatz, der Ihnen hilft, über die Anwendung des Konzepts Kontext-Engineering nachzudenken:
+Eine gute Kontextentwicklung beginnt mit einer guten Planung. Dieser Ansatz hilft Ihnen dabei, darüber nachzudenken, wie Sie das Konzept der Kontextentwicklung anwenden können:
 
-1. **Klare Ergebnisse definieren** – Die Ergebnisse der Aufgaben, die KI-Agenten zugewiesen werden, sollten klar definiert sein. Beantworten Sie die Frage – „Wie wird die Welt aussehen, wenn der KI-Agent seine Aufgabe erledigt hat?“ Anders gesagt, welche Veränderung, Information oder Antwort soll der Benutzer nach der Interaktion mit dem KI-Agenten erhalten.
-2. **Den Kontext kartieren** – Sobald Sie die Ergebnisse des KI-Agenten definiert haben, müssen Sie die Frage beantworten: „Welche Informationen benötigt der KI-Agent, um diese Aufgabe abzuschließen?“ So können Sie den Kontext kartieren, wo diese Informationen gefunden werden können.
-3. **Kontext-Pipelines erstellen** – Nachdem Sie wissen, wo die Informationen sind, müssen Sie beantworten: „Wie wird der Agent diese Informationen erhalten?“ Dies kann auf verschiedene Weise geschehen, z. B. mit RAG, Einsatz von MCP-Servern und anderen Werkzeugen.
+1. **Klare Ergebnisse festlegen** – Die Ergebnisse der Aufgaben, die KI-Agenten übernehmen, sollten klar definiert sein. Beantworten Sie die Frage: „Wie sieht die Welt aus, wenn der KI-Agent seine Aufgabe erledigt hat?“ Anders gesagt: Welche Änderung, Information oder Antwort sollte dem Benutzer nach der Interaktion mit dem KI-Agenten vorliegen?
+2. **Den Kontext abbilden** – Nachdem Sie die Ergebnisse für den KI-Agenten festgelegt haben, müssen Sie die Frage beantworten: „Welche Informationen benötigt der KI-Agent, um diese Aufgabe zu erledigen?“ So können Sie nachverfolgen, wo sich diese Informationen befinden könnten.
+3. **Kontext-Pipelines erstellen** – Da Sie nun wissen, wo sich die Informationen befinden, müssen Sie die Frage beantworten: „Wie erhält der Agent diese Informationen?“ Dafür gibt es verschiedene Möglichkeiten, darunter RAG, die Verwendung von MCP-Servern und andere Tools.
 
 ### Praktische Strategien
 
-Planung ist wichtig, aber sobald Informationen in das Kontextfenster unseres Agenten fließen, brauchen wir praktische Strategien, um sie zu verwalten:
+Die Planung ist wichtig. Sobald die Informationen jedoch in das Kontextfenster unseres Agenten einfließen, brauchen wir praktische Strategien, um sie zu verwalten:
 
-#### Verwaltung des Kontexts
+#### Kontext verwalten
 
-Während einige Informationen automatisch zum Kontextfenster hinzugefügt werden, geht es beim Kontext-Engineering darum, eine aktivere Rolle bei dieser Information einzunehmen. Dies kann durch einige Strategien erfolgen:
+Einige Informationen werden automatisch zum Kontextfenster hinzugefügt. Bei der Kontextentwicklung geht es jedoch darum, diese Informationen aktiver zu verwalten. Dazu eignen sich einige Strategien:
 
- 1. **Agenten-Kladden**
- Dies erlaubt einem KI-Agenten, während einer einzelnen Sitzung Notizen zu relevanten Informationen über aktuelle Aufgaben und Nutzerinteraktionen zu machen. Dies sollte außerhalb des Kontextfensters in einer Datei oder einem Laufzeitobjekt existieren, das der Agent später in dieser Sitzung bei Bedarf abrufen kann.
+ 1. **Agenten-Notizblock**
+ Damit kann ein KI-Agent während einer einzelnen Sitzung Notizen zu relevanten Informationen über die aktuelle Aufgabe und die Interaktionen mit dem Benutzer machen. Diese Notizen sollten außerhalb des Kontextfensters in einer Datei oder einem Laufzeitobjekt abgelegt werden, aus dem der Agent sie bei Bedarf später in der Sitzung abrufen kann.
 
  2. **Erinnerungen**
- Kladden sind gut, um Informationen außerhalb des Kontextfensters einer einzelnen Sitzung zu verwalten. Erinnerungen ermöglichen es Agenten, relevante Informationen über mehrere Sitzungen hinweg zu speichern und abzurufen. Dies könnte Zusammenfassungen, Benutzervorlieben und Feedback für zukünftige Verbesserungen umfassen.
+ Notizblöcke eignen sich gut, um Informationen außerhalb des Kontextfensters einer einzelnen Sitzung zu verwalten. Erinnerungen ermöglichen es Agenten, relevante Informationen über mehrere Sitzungen hinweg zu speichern und abzurufen. Dazu können Zusammenfassungen, Benutzereinstellungen und Feedback für zukünftige Verbesserungen gehören.
 
  3. **Kontext komprimieren**
-  Sobald das Kontextfenster wächst und sich seinem Limit nähert, können Techniken wie Zusammenfassungen und Kürzungen eingesetzt werden. Dazu gehört, entweder nur die relevantesten Informationen zu behalten oder ältere Nachrichten zu entfernen.
+  Wenn das Kontextfenster anwächst und sich seiner Grenze nähert, können Techniken wie Zusammenfassen und Kürzen eingesetzt werden. Dabei werden entweder nur die relevantesten Informationen beibehalten oder ältere Nachrichten entfernt.
   
  4. **Multi-Agenten-Systeme**
-  Die Entwicklung von Multi-Agenten-Systemen ist eine Form von Kontext-Engineering, da jeder Agent sein eigenes Kontextfenster hat. Wie dieser Kontext geteilt und an verschiedene Agenten weitergegeben wird, ist eine weitere Planungskomponente beim Bau dieser Systeme.
+  Die Entwicklung eines Multi-Agenten-Systems ist eine Form der Kontextentwicklung, da jeder Agent über ein eigenes Kontextfenster verfügt. Wie dieser Kontext geteilt und an andere Agenten weitergegeben wird, sollte bei der Entwicklung solcher Systeme ebenfalls geplant werden.
   
  5. **Sandbox-Umgebungen**
-  Wenn ein Agent Code ausführen oder große Mengen an Informationen in einem Dokument verarbeiten muss, kann dies viele Tokens beanspruchen, um die Ergebnisse zu verarbeiten. Anstatt alles im Kontextfenster zu speichern, kann der Agent eine Sandbox-Umgebung verwenden, die diesen Code ausführt und nur die Ergebnisse sowie andere relevante Informationen liest.
+  Wenn ein Agent Code ausführen oder große Informationsmengen in einem Dokument verarbeiten muss, kann die Verarbeitung der Ergebnisse viele Tokens beanspruchen. Statt all dies im Kontextfenster zu speichern, kann der Agent eine Sandbox-Umgebung verwenden, die den Code ausführt und nur die Ergebnisse sowie andere relevante Informationen ausliest.
   
- 6. **Laufzeitstatus-Objekte**
-   Dies geschieht durch das Erstellen von Informationscontainern, um Situationen zu verwalten, in denen der Agent auf bestimmte Informationen zugreifen muss. Für eine komplexe Aufgabe würde dies es einem Agenten ermöglichen, Ergebnisse jeder Teilaufgabe Schritt für Schritt zu speichern, wobei der Kontext nur mit dieser spezifischen Teilaufgabe verbunden bleibt.
+ 6. **Laufzeitstatusobjekte**
+   Dazu werden Informationscontainer erstellt, um Situationen zu verwalten, in denen der Agent auf bestimmte Informationen zugreifen muss. Bei einer komplexen Aufgabe könnte ein Agent so die Ergebnisse jedes Teilschritts nach und nach speichern. Dadurch bleibt der Kontext auf diese bestimmte Teilaufgabe beschränkt.
 
 #### Kontext überprüfen
 
-Nachdem Sie eine dieser Strategien angewandt haben, lohnt es sich zu überprüfen, was der nächste Modellaufruf tatsächlich erhalten hat. Eine nützliche Debugging-Frage lautet:
+Nachdem Sie eine dieser Strategien angewendet haben, lohnt es sich zu überprüfen, was der nächste Modellaufruf tatsächlich erhalten hat. Eine hilfreiche Frage zur Fehlersuche lautet:
 
-> Hat der Agent zu viel Kontext geladen, den falschen Kontext oder Kontext, den er brauchte, aber verpasst hat?
+> Hat der Agent zu viel oder den falschen Kontext geladen oder benötigten Kontext übersehen?
 
-Sie müssen keine rohen Prompts, Werkzeugausgaben oder Speicherdaten protokollieren, um diese Frage zu beantworten. In der Produktion bevorzugen Sie kleine Kontextinspektionsprotokolle, die Zählungen, IDs, Hashes und Richtlinienlabels erfassen:
+Sie müssen keine rohen Prompts, Tool-Ausgaben oder Speicherinhalte protokollieren, um diese Frage zu beantworten. Bevorzugen Sie in Produktionsumgebungen kleine Kontextprüfungsdatensätze, die Mengen, IDs, Hashes und Richtlinienkennzeichnungen erfassen:
 
-- **Auswahl:** Verfolgen Sie, wie viele Kandidaten-Chunks, Werkzeuge oder Erinnerungen berücksichtigt wurden, wie viele ausgewählt wurden und welche Regel oder Punktzahl die anderen herausfilterte.
-- **Kompression:** Protokollieren Sie die Quellbereichs- oder Trace-ID, die Zusammenfassungs-ID, eine geschätzte Tokenanzahl vor und nach der Kompression und ob der rohe Inhalt vom nächsten Aufruf ausgeschlossen wurde.
-- **Isolation:** Notieren Sie, welche Teilaufgabe in einem separaten Agenten, einer Sitzung oder Sandbox ausgeführt wurde, welche abgegrenzte Zusammenfassung zurückgegeben wurde und ob große Werkzeugaustritte außerhalb des Kontextes des Hauptagenten blieben.
-- **Speicher und RAG:** Speichern Sie IDs von Abrufdokumenten, Speicher-IDs, Scores, ausgewählte IDs und Redaktionsstatus statt des vollständigen abgerufenen Textes.
-- **Sicherheit und Datenschutz:** Bevorzugen Sie Hashes, IDs, Token-Buckets und Richtlinienlabels gegenüber sensiblen Prompt-Texten, Werkzeugargumenten, Werkzeugergebnissen oder Benutzer-Speicherinhalten.
+- **Auswahl:** Erfassen Sie, wie viele mögliche Textabschnitte, Tools oder Erinnerungen berücksichtigt und wie viele ausgewählt wurden sowie welche Regel oder Bewertung dazu führte, dass die übrigen herausgefiltert wurden.
+- **Komprimierung:** Erfassen Sie den Quellbereich oder die Trace-ID, die Zusammenfassungs-ID, die geschätzte Token-Anzahl vor und nach der Komprimierung und ob der Rohinhalt vom nächsten Aufruf ausgeschlossen wurde.
+- **Isolierung:** Notieren Sie, welche Teilaufgabe in einem separaten Agenten, einer separaten Sitzung oder einer Sandbox ausgeführt wurde, welche begrenzte Zusammenfassung zurückgegeben wurde und ob umfangreiche Tool-Ausgaben außerhalb des Kontexts des übergeordneten Agenten blieben.
+- **Speicher und RAG:** Speichern Sie IDs von abgerufenen Dokumenten und Erinnerungen, Bewertungen, ausgewählte IDs und den Schwärzungsstatus anstelle des vollständigen abgerufenen Textes.
+- **Sicherheit und Datenschutz:** Bevorzugen Sie Hashes, IDs, Token-Kategorien und Richtlinienkennzeichnungen gegenüber sensiblen Prompt-Texten, Tool-Argumenten, Tool-Ergebnissen oder Inhalten aus dem Benutzerspeicher.
 
-Das Ziel ist nicht, mehr Kontext zu behalten. Es ist, genügend Beweise zu hinterlassen, damit ein Entwickler erkennen kann, welche Kontextstrategie ausgeführt wurde und ob sie den nächsten Modellaufruf wie beabsichtigt verändert hat.
+Ziel ist nicht, mehr Kontext zu speichern. Es geht darum, genügend Hinweise zu hinterlassen, damit ein Entwickler erkennen kann, welche Kontextstrategie ausgeführt wurde und ob sie den nächsten Modellaufruf wie beabsichtigt verändert hat.
 
-### Beispiel für Kontext-Engineering
+### Beispiel für Kontextentwicklung
 
-Angenommen, wir möchten, dass ein KI-Agent **„mir eine Reise nach Paris bucht“**.
+Angenommen, wir möchten, dass ein KI-Agent **"eine Reise nach Paris für mich bucht."**
 
-• Ein einfacher Agent, der nur Prompt-Engineering nutzt, könnte einfach antworten: **„Okay, wann möchtest du nach Paris reisen?“** Er verarbeitet nur die direkte Frage des Nutzers zum Zeitpunkt der Anfrage.
+• Ein einfacher Agent, der nur Prompt Engineering verwendet, könnte etwa antworten: **"Okay, wann möchten Sie nach Paris reisen?**". Er hat lediglich Ihre direkte Frage verarbeitet, und zwar zu dem Zeitpunkt, als der Benutzer sie gestellt hat.
 
-• Ein Agent, der die in der Lektion beschriebenen Strategien des Kontext-Engineerings nutzt, würde viel mehr tun. Bevor er überhaupt antwortet, könnte sein System:
+• Ein Agent, der die behandelten Strategien zur Kontextentwicklung verwendet, würde viel mehr tun. Noch bevor er antwortet, könnte sein System:
 
-  ◦ **Ihren Kalender prüfen** auf verfügbare Daten (Echtzeit-Daten abfragen).
+  ◦ **Ihren Kalender prüfen** um verfügbare Termine zu finden (und Echtzeitdaten abrufen).
 
- ◦ **Frühere Reisepräferenzen abrufen** (aus Langzeiterinnerung), z. B. Ihre bevorzugte Fluggesellschaft, Budget oder ob Sie Direktflüge bevorzugen.
+ ◦ **Sich an frühere Reisevorlieben erinnern** (aus dem Langzeitspeicher) zum Beispiel an Ihre bevorzugte Fluggesellschaft, Ihr Budget oder daran, ob Sie Direktflüge bevorzugen.
 
- ◦ **Verfügbare Werkzeuge identifizieren** für Flug- und Hotelbuchung.
+ ◦ **Verfügbare Tools ermitteln** für Flug- und Hotelbuchungen.
 
-- Dann könnte eine beispielhafte Antwort lauten: „Hey [Ihr Name]! Ich sehe, Sie sind in der ersten Oktoberwoche frei. Soll ich nach Direktflügen nach Paris auf [bevorzugter Fluggesellschaft] innerhalb Ihres üblichen Budgets von [Budget] suchen?“ Diese reichere, kontextbewusste Antwort demonstriert die Kraft des Kontext-Engineerings.
+- Eine beispielhafte Antwort könnte dann lauten: „Hallo [Your Name]! ich sehe, dass Sie in der ersten Oktoberwoche frei haben. Soll ich nach Direktflügen nach Paris suchen mit [Preferred Airline] innerhalb Ihres üblichen Budgets von [Budget]?“ Diese umfassendere, kontextbezogene Antwort zeigt die Leistungsfähigkeit der Kontextentwicklung.
 
 ## Häufige Kontextfehler
 
 ### Kontextvergiftung
 
-**Was es ist:** Wenn eine Halluzination (falsche Information, die das LLM generiert) oder ein Fehler in den Kontext gelangt und wiederholt referenziert wird, was dazu führt, dass der Agent unmögliche Ziele verfolgt oder unsinnige Strategien entwickelt.
+**Was ist das?:** Wenn eine Halluzination (also eine vom LLM erzeugte Falschinformation,) oder ein Fehler in den Kontext gelangt und wiederholt herangezogen wird, kann der Agent unmögliche Ziele verfolgen oder unsinnige Strategien entwickeln.
 
-**Was zu tun ist:** Implementieren Sie **Kontextvalidierung** und **Quarantäne**. Überprüfen Sie Informationen, bevor sie in den Langzeitspeicher aufgenommen werden. Wenn eine potenzielle Vergiftung erkannt wird, starten Sie neue Kontextstränge, um die Verbreitung der schlechten Informationen zu verhindern.
+**Was ist zu tun?:** Implementieren Sie **eine Kontextvalidierung** und **Quarantäne**. Validieren Sie Informationen, bevor sie zum Langzeitspeicher hinzugefügt werden. Wird eine mögliche Vergiftung erkannt, beginnen Sie neue Kontext-Threads, um eine Ausbreitung der fehlerhaften Informationen zu verhindern.
 
-**Beispiel Reisebuchung:** Ihr Agent halluziniert einen **Direktflug von einem kleinen lokalen Flughafen zu einer weit entfernten internationalen Stadt**, die tatsächlich keine internationalen Flüge anbietet. Diese nicht existierende Flugangabe wird im Kontext gespeichert. Später, wenn Sie den Agenten mit der Buchung beauftragen, versucht er wiederholt, Tickets für diese unmögliche Route zu finden, was zu fortlaufenden Fehlern führt.
+**Beispiel: Reisebuchung:** Ihr Agent halluziniert einen **Direktflug von einem kleinen Regionalflughafen zu einer weit entfernten internationalen Stadt,** die in Wirklichkeit gar keine internationalen Flüge anbietet. Diese nicht existente Flugverbindung wird im Kontext gespeichert. Wenn Sie den Agenten später bitten, die Reise zu buchen, sucht er immer wieder nach Tickets für diese unmögliche Strecke, was zu wiederholten Fehlern führt.
 
-**Lösung:** Implementieren Sie einen Schritt, der **Flugexistenz und Routen mit einer Echtzeit-API überprüft**, _bevor_ die Flugdaten dem Arbeitskontext des Agenten hinzugefügt werden. Wenn die Validierung fehlschlägt, wird die fehlerhafte Information „in Quarantäne“ gestellt und nicht weiter verwendet.
+**Lösung:** Fügen Sie einen Schritt hinzu, der **die Existenz des Flugs und die Flugstrecken mithilfe einer Echtzeit-API überprüft,** _bevor_ die Flugdetails zum Arbeitskontext des Agenten hinzugefügt werden. Schlägt die Validierung fehl, werden die fehlerhaften Informationen „unter Quarantäne gestellt“ und nicht weiter verwendet.
 
-### Kontext-Ablenkung
+### Kontextablenkung
 
-**Was es ist:** Wenn der Kontext so groß wird, dass sich das Modell zu sehr auf die akkumulierte Historie konzentriert, statt auf das, was es während des Trainings gelernt hat, was zu wiederholten oder unhilfreichen Aktionen führt. Modelle können Fehler machen, noch bevor das Kontextfenster voll ist.
+**Was ist das?:** Wenn der Kontext so umfangreich wird, dass sich das Modell zu sehr auf den angesammelten Verlauf konzentriert, anstatt das während des Trainings Gelernte zu nutzen. Dies führt zu wiederholten oder wenig hilfreichen Aktionen. Modelle können bereits Fehler machen, bevor das Kontextfenster voll ist.
 
-**Was zu tun ist:** Verwenden Sie **Kontextzusammenfassung**. Komprimieren Sie periodisch die angesammelten Informationen zu kürzeren Zusammenfassungen, die wichtige Details behalten und redundante Historie entfernen. Dies hilft, den Fokus „zurückzusetzen“.
+**Was ist zu tun?:** Verwenden Sie **Kontextzusammenfassungen**. Komprimieren Sie angesammelte Informationen regelmäßig zu kürzeren Zusammenfassungen. Behalten Sie wichtige Details bei und entfernen Sie überflüssigen Verlauf. So lässt sich der Fokus „zurücksetzen“.
 
-**Beispiel Reisebuchung:** Sie haben lange über verschiedene Traumreiseziele gesprochen, inklusive einer detaillierten Schilderung Ihrer Rucksackreise vor zwei Jahren. Wenn Sie schließlich bitten, **„einen günstigen Flug für nächsten Monat zu finden,“** verzettelt sich der Agent in alten, irrelevanten Details und fragt immer wieder nach Ihrer Ausrüstung oder vergangenen Reiserouten, anstatt Ihre aktuelle Anfrage zu berücksichtigen.
+**Beispiel: Reisebuchung:** Sie haben lange über verschiedene Traumreiseziele gesprochen, einschließlich einer ausführlichen Schilderung Ihrer Rucksackreise vor zwei Jahren. Als Sie den Agenten schließlich bitten, **"einen günstigen Flug für** **nächsten Monat zu finden,****,"** verliert er sich in den alten, irrelevanten Details und fragt immer wieder nach Ihrer Rucksackausrüstung oder früheren Reiserouten, statt Ihre aktuelle Anfrage zu berücksichtigen.
 
-**Lösung:** Nach einer bestimmten Anzahl von Interaktionen oder wenn der Kontext zu groß wird, sollte der Agent **die neuesten und relevantesten Teile des Gesprächs zusammenfassen** – mit Fokus auf Ihre aktuellen Reisedaten und das Ziel – und diese kondensierte Zusammenfassung für den nächsten LLM-Aufruf verwenden, während die weniger relevanten historischen Chats verworfen werden.
+**Lösung:** Nach einer bestimmten Anzahl von Gesprächsrunden oder wenn der Kontext zu umfangreich wird, sollte der Agent **die jüngsten und relevantesten Teile des Gesprächs zusammenfassen,** mit Schwerpunkt auf Ihren aktuellen Reisedaten und Ihrem Reiseziel. Diese komprimierte Zusammenfassung verwendet er dann für den nächsten LLM-Aufruf und verwirft dabei weniger relevante Teile des früheren Gesprächs.
 
-### Kontext-Verwirrung
+### Kontextverwirrung
 
-**Was es ist:** Wenn unnötiger Kontext, oft in Form von zu vielen verfügbaren Werkzeugen, das Modell dazu bringt, schlechte Antworten zu generieren oder irrelevante Werkzeuge aufzurufen. Kleinere Modelle sind besonders anfällig dafür.
+**Was ist das?:** Wenn unnötiger Kontext, häufig in Form einer zu großen Auswahl verfügbarer Tools, dazu führt, dass das Modell schlechte Antworten generiert oder irrelevante Tools aufruft. Kleinere Modelle sind dafür besonders anfällig.
 
-**Was zu tun ist:** Implementieren Sie **Werkzeug-Auswahlmanagement** mit RAG-Techniken. Speichern Sie Werkzeugbeschreibungen in einer Vektor-Datenbank und wählen Sie _nur_ die relevantesten Werkzeuge für jede spezifische Aufgabe aus. Forschungen zeigen, dass die Beschränkung der Werkzeugauswahl auf weniger als 30 optimal ist.
+**Was ist zu tun?:** Implementieren Sie **eine Verwaltung der verfügbaren Tools** mithilfe von RAG-Techniken. Speichern Sie Tool-Beschreibungen in einer Vektordatenbank und wählen Sie _nur_ die jeweils relevantesten Tools für eine bestimmte Aufgabe aus. Untersuchungen zeigen, dass die Auswahl auf weniger als 30 Tools begrenzt werden sollte.
 
-**Beispiel Reisebuchung:** Ihr Agent hat Zugriff auf dutzende Werkzeuge: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations` usw. Sie fragen: **„Wie bewegt man sich am besten in Paris?“** Aufgrund der Vielzahl der Werkzeuge ist der Agent verwirrt und versucht, `book_flight` _innerhalb_ von Paris aufzurufen oder `rent_car`, obwohl Sie öffentlichen Nahverkehr bevorzugen, weil sich die Werkzeugbeschreibungen überschneiden können oder er einfach nicht das beste Werkzeug erkennen kann.
+**Beispiel: Reisebuchung:** Ihr Agent hat Zugriff auf Dutzende Tools: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`. Sie fragen: **"Wie komme ich am besten in Paris herum?"** Aufgrund der schieren Anzahl an Tools ist der Agent verwirrt und versucht, `book_flight` _innerhalb von_ Paris aufzurufen, obwohl Sie öffentliche Verkehrsmittel bevorzugen, oder `rent_car` obwohl Sie öffentliche Verkehrsmittel bevorzugen, weil sich die Tool-Beschreibungen überschneiden können oder der Agent schlicht nicht erkennt, welches Tool am besten geeignet ist.
 
-**Lösung:** Verwenden Sie **RAG über Werkzeugbeschreibungen**. Wenn Sie nach Fortbewegungsmöglichkeiten in Paris fragen, ruft das System dynamisch _nur_ die relevantesten Werkzeuge wie `rent_car` oder `public_transport_info` basierend auf Ihrer Anfrage ab und präsentiert eine fokussierte „Ausstattung“ an Werkzeugen für das LLM.
+**Lösung:** Verwenden Sie **RAG für Tool-Beschreibungen**. Wenn Sie fragen, wie Sie in Paris herumkommen, ruft das System dynamisch _nur_ die relevantesten Tools ab, etwa `rent_car` oder `public_transport_info` basierend auf Ihrer Anfrage und stellt dem LLM eine gezielte Auswahl an Tools zur Verfügung.
 
-### Kontext-Konflikt
+### Konflikte im Kontext
 
-**Was es ist:** Wenn widersprüchliche Informationen im Kontext vorhanden sind, die zu inkonsistentem Denken oder schlechten Endantworten führen. Dies passiert oft, wenn Informationen in mehreren Schritten eingehen und frühe, falsche Annahmen im Kontext bleiben.
+**Was ist das?:** Wenn widersprüchliche Informationen im Kontext vorhanden sind, führt dies zu uneinheitlichem Schlussfolgern oder schlechten Antworten. Dies geschieht oft, wenn Informationen schrittweise eintreffen und frühe, falsche Annahmen im Kontext verbleiben.
 
-**Was zu tun ist:** Verwenden Sie **Kontextbeschneidung** und **Auslagerung**. Beschneidung bedeutet, veraltete oder widersprüchliche Informationen zu entfernen, wenn neue Details eintreffen. Auslagerung gibt dem Modell einen separaten „Kladden“-Arbeitsbereich, um Informationen zu verarbeiten, ohne den Hauptkontext zu überladen.
+**Was ist zu tun?:** Verwenden Sie **Kontextbereinigung** und **Auslagerung**. Bei der Bereinigung werden veraltete oder widersprüchliche Informationen entfernt, sobald neue Details eintreffen. Durch die Auslagerung erhält das Modell einen separaten „Notizblock“, in dem es Informationen verarbeiten kann, ohne den Hauptkontext zu überladen.
 
+**Beispiel für eine Reisebuchung:** Sie sagen Ihrem Agenten zunächst, **"Ich möchte Economy Class fliegen."** Später im Gespräch ändern Sie Ihre Meinung und sagen, **"Eigentlich möchte ich auf dieser Reise Business Class fliegen."** Wenn beide Anweisungen im Kontext verbleiben, erhält der Agent möglicherweise widersprüchliche Suchergebnisse oder ist sich nicht sicher, welche Präferenz Vorrang haben soll.
 
-**Beispiel für Reisebuchung:** Anfangs sagen Sie Ihrem Agenten: **„Ich möchte in der Economy-Klasse fliegen.“** Später im Gespräch ändern Sie Ihre Meinung und sagen: **„Tatsächlich, für diese Reise nehmen wir Business-Class.“** Wenn beide Anweisungen im Kontext bleiben, kann der Agent widersprüchliche Suchergebnisse erhalten oder verwirrt sein, welche Präferenz er priorisieren soll.
+**Lösung:** Implementieren Sie **Kontextbereinigung**. Wenn eine neue Anweisung einer älteren widerspricht, wird die ältere Anweisung aus dem Kontext entfernt oder ausdrücklich überschrieben. Alternativ kann der Agent ein **Notizfeld** verwenden, um widersprüchliche Präferenzen abzugleichen, bevor er eine Entscheidung trifft, sodass nur die endgültige, konsistente Anweisung sein Handeln bestimmt.
 
-**Lösung:** Implementieren Sie **Kontextbereinigung**. Wenn eine neue Anweisung der alten widerspricht, wird die ältere Anweisung aus dem Kontext entfernt oder explizit überschrieben. Alternativ kann der Agent ein **Notizfeld** verwenden, um widersprüchliche Präferenzen vor der Entscheidung abzugleichen, wodurch nur die finale, konsistente Anweisung sein Handeln bestimmt.
+## Noch Fragen zum Kontext-Engineering?
 
-## Haben Sie weitere Fragen zur Kontextgestaltung?
-
-Treten Sie dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende zu treffen, an Sprechstunden teilzunehmen und Ihre Fragen zu KI-Agenten beantworten zu lassen.
+Treten Sie dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende kennenzulernen, an Sprechstunden teilzunehmen und Antworten auf Ihre Fragen zu KI-Agenten zu erhalten.
 ## Vorherige Lektion
 
-[Agentic Protocols](../11-agentic-protocols/README.md)
+[Agentische Protokolle](../11-agentic-protocols/README.md)
 
 ## Nächste Lektion
 
-[Memory for AI Agents](../13-agent-memory/README.md)
+[Speicher für KI-Agenten](../13-agent-memory/README.md)
 
 ---
 

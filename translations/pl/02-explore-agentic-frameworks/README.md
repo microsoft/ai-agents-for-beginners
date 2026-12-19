@@ -4,69 +4,69 @@
 
 # Poznaj platformy agentów AI
 
-Platformy agentów AI to oprogramowanie zaprojektowane z myślą o uproszczeniu tworzenia, wdrażania i zarządzania agentami AI. Udostępniają programistom gotowe komponenty, abstrakcje i narzędzia, które usprawniają tworzenie złożonych systemów AI.
+Platformy agentów AI to oprogramowanie zaprojektowane w celu uproszczenia tworzenia, wdrażania i zarządzania agentami AI. Udostępniają deweloperom gotowe komponenty, abstrakcje i narzędzia, które usprawniają tworzenie złożonych systemów AI.
 
-Platformy te pomagają programistom skupić się na unikatowych aspektach ich aplikacji, udostępniając ustandaryzowane rozwiązania typowych wyzwań związanych z tworzeniem agentów AI. Zwiększają skalowalność, dostępność i wydajność tworzenia systemów AI.
+Dzięki tym platformom deweloperzy mogą skupić się na unikatowych aspektach swoich aplikacji, korzystając ze standardowych rozwiązań typowych wyzwań związanych z tworzeniem agentów AI. Zwiększają one skalowalność, dostępność i wydajność tworzenia systemów AI.
 
 ## Wprowadzenie 
 
 W tej lekcji omówimy:
 
-- Czym są platformy agentów AI i co umożliwiają programistom?
-- Jak zespoły mogą z ich pomocą szybko tworzyć prototypy, wprowadzać zmiany i rozwijać możliwości swoich agentów?
-- Czym różnią się platformy i narzędzia stworzone przez Microsoft (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> oraz <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
-- Czy mogę bezpośrednio zintegrować istniejące narzędzia z ekosystemu Azure, czy potrzebuję osobnych rozwiązań?
+- Czym są platformy agentów AI i co umożliwiają deweloperom?
+- Jak zespoły mogą z ich pomocą szybko tworzyć prototypy, iterować i rozwijać możliwości swoich agentów?
+- Czym różnią się platformy i narzędzia stworzone przez Microsoft: (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> oraz <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- Czy mogę bezpośrednio zintegrować istniejące narzędzia z ekosystemu Azure, czy potrzebuję samodzielnych rozwiązań?
 - Czym jest Microsoft Foundry Agent Service i jak może mi pomóc?
-- Które typy agentów Microsoft odpowiadają Twoim potrzebom i jak środowisko Microsoft Copilot (wersja zapoznawcza) zmienia środowisko uruchomieniowe?
+- Które typy agentów Microsoft odpowiadają Twoim potrzebom i jak harness Microsoft Copilot (w wersji zapoznawczej) zmienia środowisko uruchomieniowe?
 
 ## Cele nauki
 
-Ta lekcja pomoże Ci zrozumieć:
+Celem tej lekcji jest pomóc Ci zrozumieć:
 
 - Rolę platform agentów AI w tworzeniu rozwiązań AI.
-- Jak wykorzystać platformy agentów AI do tworzenia inteligentnych agentów.
-- Kluczowe możliwości udostępniane przez platformy agentów AI.
+- Jak wykorzystywać platformy agentów AI do tworzenia inteligentnych agentów.
+- Kluczowe możliwości zapewniane przez platformy agentów AI.
 - Różnice między Microsoft Agent Framework a Microsoft Foundry Agent Service.
-- Jak wybierać typy agentów Microsoft w zależności od tego, kto odpowiada za orkiestrację i środowisko uruchomieniowe, oraz jak odróżnić typ agenta od środowiska Microsoft Copilot (wersja zapoznawcza).
+- Jak wybierać typy agentów Microsoft na podstawie tego, kto odpowiada za orkiestrację i środowisko uruchomieniowe, a także jak odróżnić typ agenta od harness Microsoft Copilot (w wersji zapoznawczej).
 
-## Czym są platformy agentów AI i co umożliwiają programistom?
+## Czym są platformy agentów AI i co umożliwiają deweloperom?
 
-Tradycyjne platformy AI mogą pomóc w zintegrowaniu AI z aplikacjami i ulepszeniu ich na następujące sposoby:
+Tradycyjne platformy AI mogą pomóc Ci zintegrować AI z aplikacjami i ulepszyć je w następujący sposób:
 
 - **Personalizacja**: AI może analizować zachowania i preferencje użytkowników, aby dostarczać spersonalizowane rekomendacje, treści i doświadczenia.
-Przykład: Serwisy streamingowe, takie jak Netflix, wykorzystują AI do sugerowania filmów i seriali na podstawie historii oglądania, co zwiększa zaangażowanie i zadowolenie użytkowników.
-- **Automatyzacja i wydajność**: AI może automatyzować powtarzalne zadania, usprawniać przepływy pracy i zwiększać wydajność operacyjną.
-Przykład: Aplikacje obsługi klienta wykorzystują chatboty oparte na AI do obsługi typowych zapytań, skracając czas oczekiwania na odpowiedź i odciążając pracowników, którzy mogą zająć się bardziej złożonymi sprawami.
-- **Lepsze doświadczenia użytkowników**: AI może poprawić ogólne doświadczenia użytkowników dzięki inteligentnym funkcjom, takim jak rozpoznawanie mowy, przetwarzanie języka naturalnego i tekst predykcyjny.
-Przykład: Wirtualni asystenci, tacy jak Siri i Google Assistant, wykorzystują AI do rozumienia poleceń głosowych i odpowiadania na nie, ułatwiając użytkownikom obsługę urządzeń.
+Przykład: serwisy streamingowe, takie jak Netflix, wykorzystują AI do proponowania filmów i seriali na podstawie historii oglądania, zwiększając zaangażowanie i zadowolenie użytkowników.
+- **Automatyzacja i wydajność**: AI może automatyzować powtarzalne zadania, usprawniać przepływy pracy i poprawiać wydajność operacyjną.
+Przykład: aplikacje obsługi klienta wykorzystują chatboty oparte na AI do obsługi typowych zapytań, skracając czas odpowiedzi i odciążając pracowników, którzy mogą zająć się bardziej złożonymi sprawami.
+- **Lepsze doświadczenia użytkowników**: AI może poprawić ogólne doświadczenia użytkowników, oferując inteligentne funkcje, takie jak rozpoznawanie głosu, przetwarzanie języka naturalnego i tekst predykcyjny.
+Przykład: wirtualni asystenci, tacy jak Siri i Google Assistant, wykorzystują AI do rozumienia poleceń głosowych i odpowiadania na nie, ułatwiając użytkownikom obsługę urządzeń.
 
 ### Brzmi świetnie, prawda? Po co nam więc platforma agentów AI?
 
-Platformy agentów AI oferują więcej niż same platformy AI. Zostały zaprojektowane, aby umożliwiać tworzenie inteligentnych agentów, które mogą wchodzić w interakcje z użytkownikami, innymi agentami i otoczeniem, by osiągać konkretne cele. Agenci ci mogą działać autonomicznie, podejmować decyzje i dostosowywać się do zmieniających się warunków. Przyjrzyjmy się kilku kluczowym możliwościom udostępnianym przez platformy agentów AI:
+Platformy agentów AI oferują więcej niż tylko platformy AI. Zostały zaprojektowane z myślą o tworzeniu inteligentnych agentów, którzy mogą wchodzić w interakcje z użytkownikami, innymi agentami i otoczeniem, aby osiągać konkretne cele. Agenci ci mogą działać autonomicznie, podejmować decyzje i dostosowywać się do zmieniających się warunków. Przyjrzyjmy się kilku kluczowym możliwościom zapewnianym przez platformy agentów AI:
 
 - **Współpraca i koordynacja agentów**: Umożliwiają tworzenie wielu agentów AI, które mogą współpracować, komunikować się i koordynować działania, aby rozwiązywać złożone zadania.
-- **Automatyzacja i zarządzanie zadaniami**: Udostępniają mechanizmy automatyzacji wieloetapowych przepływów pracy, delegowania zadań i dynamicznego zarządzania zadaniami między agentami.
-- **Rozumienie kontekstu i adaptacja**: Wyposażają agentów w możliwość rozumienia kontekstu, dostosowywania się do zmieniającego się otoczenia i podejmowania decyzji na podstawie informacji w czasie rzeczywistym.
+- **Automatyzacja zadań i zarządzanie nimi**: Zapewniają mechanizmy automatyzacji wieloetapowych przepływów pracy, delegowania zadań i dynamicznego zarządzania zadaniami między agentami.
+- **Rozumienie kontekstu i adaptacja**: Wyposażają agentów w zdolność rozumienia kontekstu, dostosowywania się do zmieniającego się otoczenia i podejmowania decyzji na podstawie informacji w czasie rzeczywistym.
 
-Podsumowując, agenci pozwalają osiągać więcej, przenoszą automatyzację na wyższy poziom i umożliwiają tworzenie inteligentniejszych systemów, które potrafią dostosowywać się do otoczenia i uczyć się na jego podstawie.
+Podsumowując, agenci pozwalają robić więcej i przenieść automatyzację na wyższy poziom, a także tworzyć inteligentniejsze systemy, które potrafią dostosowywać się do otoczenia i uczyć się na jego podstawie.
 
-## Jak szybko tworzyć prototypy, wprowadzać zmiany i rozwijać możliwości agentów?
+## Jak szybko tworzyć prototypy, iterować i rozwijać możliwości agentów?
 
-To szybko zmieniający się obszar, ale większość platform agentów AI ma pewne wspólne elementy, które pomagają szybko tworzyć prototypy i wprowadzać zmiany, takie jak komponenty modułowe, narzędzia współpracy i uczenie się w czasie rzeczywistym. Przyjrzyjmy się im:
+To szybko zmieniający się obszar, ale większość platform agentów AI ma pewne wspólne cechy, które pomagają szybko tworzyć prototypy i iterować: komponenty modułowe, narzędzia do współpracy i uczenie się w czasie rzeczywistym. Przyjrzyjmy się im:
 
-- **Korzystaj z komponentów modułowych**: Zestawy SDK AI oferują gotowe komponenty, takie jak łączniki AI i pamięci, wywoływanie funkcji za pomocą języka naturalnego lub wtyczek kodu, szablony promptów i wiele innych.
-- **Korzystaj z narzędzi współpracy**: Projektuj agentów o określonych rolach i zadaniach, aby umożliwić im testowanie i doskonalenie współpracujących przepływów pracy.
-- **Ucz się w czasie rzeczywistym**: Wdrażaj pętle informacji zwrotnej, dzięki którym agenci uczą się na podstawie interakcji i dynamicznie dostosowują swoje zachowanie.
+- **Korzystaj z komponentów modułowych**: Zestawy SDK AI oferują gotowe komponenty, takie jak łączniki AI i pamięci, wywoływanie funkcji za pomocą języka naturalnego lub wtyczek kodu, szablony promptów i nie tylko.
+- **Wykorzystuj narzędzia do współpracy**: Projektuj agentów z określonymi rolami i zadaniami, aby umożliwić testowanie i doskonalenie współpracujących przepływów pracy.
+- **Ucz się w czasie rzeczywistym**: Wdrażaj pętle informacji zwrotnych, dzięki którym agenci uczą się na podstawie interakcji i dynamicznie dostosowują swoje zachowanie.
 
 ### Korzystaj z komponentów modułowych
 
-Zestawy SDK, takie jak Microsoft Agent Framework, oferują gotowe komponenty, takie jak łączniki AI, definicje narzędzi i funkcje zarządzania agentami.
+Zestawy SDK, takie jak Microsoft Agent Framework, oferują gotowe komponenty, na przykład łączniki AI, definicje narzędzi i mechanizmy zarządzania agentami.
 
-**Jak zespoły mogą z nich korzystać**: Zespoły mogą szybko połączyć te komponenty, aby utworzyć działający prototyp bez zaczynania od zera, co pozwala na szybkie eksperymentowanie i wprowadzanie zmian.
+**Jak mogą z nich korzystać zespoły**: Zespoły mogą szybko połączyć te komponenty, aby utworzyć działający prototyp bez zaczynania od zera, co pozwala na szybkie eksperymentowanie i iterowanie.
 
 **Jak to działa w praktyce**: Możesz użyć gotowego parsera do wyodrębniania informacji z danych wejściowych użytkownika, modułu pamięci do przechowywania i pobierania danych oraz generatora promptów do interakcji z użytkownikami — bez konieczności tworzenia tych komponentów od zera.
 
-**Przykładowy kod**. Przyjrzyjmy się przykładowi wykorzystania Microsoft Agent Framework z `FoundryChatClient` aby model odpowiadał na dane wejściowe użytkownika, wywołując narzędzia:
+**Przykładowy kod**. Przyjrzyjmy się przykładowi wykorzystania Microsoft Agent Framework wraz z `FoundryChatClient` aby model odpowiadał na dane wejściowe użytkownika, wywołując narzędzia:
 
 ``` python
 # Microsoft Agent Framework Python Example
@@ -107,15 +107,15 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-W tym przykładzie widać, jak wykorzystać gotowy parser do wyodrębniania kluczowych informacji z danych wejściowych użytkownika, takich jak miejsce wylotu, miejsce docelowe i data w prośbie o rezerwację lotu. Takie modułowe podejście pozwala skupić się na logice wysokiego poziomu.
+Ten przykład pokazuje, jak wykorzystać gotowy parser do wyodrębniania kluczowych informacji z danych wejściowych użytkownika, takich jak miejsce wylotu, miejsce docelowe i data w zapytaniu o rezerwację lotu. Takie modułowe podejście pozwala skupić się na logice wysokiego poziomu.
 
-### Korzystaj z narzędzi współpracy
+### Wykorzystuj narzędzia do współpracy
 
-Platformy, takie jak Microsoft Agent Framework, ułatwiają tworzenie wielu agentów, które mogą współpracować.
+Platformy takie jak Microsoft Agent Framework ułatwiają tworzenie wielu agentów, którzy mogą współpracować.
 
-**Jak zespoły mogą z nich korzystać**: Zespoły mogą projektować agentów o określonych rolach i zadaniach, aby testować i doskonalić współpracujące przepływy pracy oraz zwiększać ogólną wydajność systemu.
+**Jak mogą z nich korzystać zespoły**: Zespoły mogą projektować agentów z określonymi rolami i zadaniami, aby testować i doskonalić współpracujące przepływy pracy oraz poprawiać ogólną wydajność systemu.
 
-**Jak to działa w praktyce**: Możesz utworzyć zespół agentów, w którym każdy z nich pełni wyspecjalizowaną funkcję, na przykład pobiera dane, analizuje je lub podejmuje decyzje. Agenci mogą komunikować się i wymieniać informacjami, aby osiągnąć wspólny cel, taki jak udzielenie odpowiedzi na zapytanie użytkownika lub wykonanie zadania.
+**Jak to działa w praktyce**: Możesz utworzyć zespół agentów, z których każdy pełni wyspecjalizowaną funkcję, taką jak pobieranie danych, analiza lub podejmowanie decyzji. Agenci mogą komunikować się i udostępniać sobie informacje, aby osiągnąć wspólny cel, na przykład odpowiedzieć na zapytanie użytkownika lub wykonać zadanie.
 
 **Przykładowy kod (Microsoft Agent Framework)**:
 
@@ -152,30 +152,30 @@ analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result
 print(analysis_result)
 ```
 
-W poprzednim przykładzie widać, jak utworzyć zadanie, w którym wiele agentów współpracuje przy analizie danych. Każdy agent wykonuje określoną funkcję, a zadanie jest realizowane dzięki koordynacji agentów, która pozwala osiągnąć pożądany rezultat. Tworząc wyspecjalizowanych agentów o określonych rolach, możesz zwiększyć wydajność i skuteczność wykonywania zadań.
+Poprzedni kod pokazuje, jak utworzyć zadanie obejmujące współpracę wielu agentów przy analizie danych. Każdy agent wykonuje określoną funkcję, a zadanie jest realizowane przez koordynowanie agentów w celu osiągnięcia pożądanego wyniku. Tworząc wyspecjalizowanych agentów o przypisanych rolach, możesz zwiększyć wydajność i skuteczność wykonywania zadań.
 
 ### Ucz się w czasie rzeczywistym
 
-Zaawansowane platformy oferują funkcje rozumienia kontekstu i adaptacji w czasie rzeczywistym.
+Zaawansowane platformy zapewniają możliwości rozumienia kontekstu i dostosowywania się do niego w czasie rzeczywistym.
 
-**Jak zespoły mogą z nich korzystać**: Zespoły mogą wdrażać pętle informacji zwrotnej, dzięki którym agenci uczą się na podstawie interakcji i dynamicznie dostosowują swoje zachowanie, co pozwala stale doskonalić i rozwijać ich możliwości.
+**Jak mogą z nich korzystać zespoły**: Zespoły mogą wdrażać pętle informacji zwrotnych, dzięki którym agenci uczą się na podstawie interakcji i dynamicznie dostosowują swoje zachowanie, co pozwala stale doskonalić ich możliwości.
 
-**Jak to działa w praktyce**: Agenci mogą analizować opinie użytkowników, dane o otoczeniu i wyniki zadań, aby aktualizować bazę wiedzy, dostosowywać algorytmy podejmowania decyzji i z czasem poprawiać swoje działanie. Ten iteracyjny proces uczenia umożliwia agentom dostosowywanie się do zmieniających się warunków i preferencji użytkowników, zwiększając ogólną skuteczność systemu.
+**Jak to działa w praktyce**: Agenci mogą analizować opinie użytkowników, dane o otoczeniu i wyniki zadań, aby aktualizować bazę wiedzy, dostosowywać algorytmy podejmowania decyzji i z czasem poprawiać skuteczność. Ten iteracyjny proces uczenia umożliwia agentom dostosowywanie się do zmieniających się warunków i preferencji użytkowników, zwiększając ogólną efektywność systemu.
 
 ## Czym różnią się Microsoft Agent Framework i Microsoft Foundry Agent Service?
 
-Istnieje wiele sposobów porównania tych rozwiązań, ale przyjrzyjmy się kilku kluczowym różnicom dotyczącym ich projektu, możliwości i docelowych zastosowań:
+Można porównywać te podejścia na wiele sposobów, ale przyjrzyjmy się kilku kluczowym różnicom dotyczącym ich projektu, możliwości i docelowych zastosowań:
 
 ## Microsoft Agent Framework (MAF)
 
-Microsoft Agent Framework udostępnia zestawy SDK do tworzenia agentów i przepływów pracy z udziałem wielu agentów. `FoundryChatClient` łączy aplikację z wdrożeniem modelu w projekcie Foundry; nie tworzy ani nie publikuje agenta zarządzanego przez Foundry. Kod i narzędzia działają w procesie wywołującym, a tożsamość Azure zapewnia dostęp bez klucza.
+Microsoft Agent Framework udostępnia zestawy SDK do tworzenia agentów i przepływów pracy z udziałem wielu agentów. `FoundryChatClient` łączy aplikację z wdrożeniem modelu w projekcie Foundry; nie tworzy ani nie publikuje agenta zarządzanego przez Foundry. Kod i narzędzia działają w procesie wywołującym, a tożsamość platformy Azure zapewnia dostęp bez klucza.
 
-**Zastosowania**: Tworzenie gotowych do wdrożenia agentów AI, które korzystają z narzędzi, obsługują wieloetapowe przepływy pracy i integrują się z rozwiązaniami dla przedsiębiorstw.
+**Zastosowania**: Tworzenie gotowych do wdrożenia agentów AI korzystających z narzędzi, wieloetapowych przepływów pracy i integracji korporacyjnych.
 
 Oto kilka ważnych podstawowych pojęć związanych z Microsoft Agent Framework:
 
-- **Agenci**. `FoundryChatClient` jest klientem modelu. Wywołanie `provider.as_agent()` tworzy agenta Agent Framework w aplikacji i konfiguruje go za pomocą nazwy, instrukcji i narzędzi. Agent może:
-  - **Przetwarzać wiadomości użytkowników** i generować odpowiedzi przy użyciu wdrożenia modelu w projekcie Foundry.
+- **Agenci**. `FoundryChatClient` to klient modelu. Wywołanie `provider.as_agent()` tworzy w aplikacji agenta Agent Framework skonfigurowanego przy użyciu nazwy, instrukcji i narzędzi. Agent może:
+  - **Przetwarzać wiadomości użytkowników** i generować odpowiedzi za pomocą wdrożenia modelu w projekcie Foundry.
   - **Wywoływać narzędzia** automatycznie na podstawie kontekstu rozmowy.
   - **Kontynuować rozmowę** gdy aplikacja ponownie używa tego samego wątku.
 
@@ -204,7 +204,7 @@ Oto kilka ważnych podstawowych pojęć związanych z Microsoft Agent Framework:
     print(follow_up.text)
     ```
 
-- **Narzędzia**. Platforma umożliwia definiowanie narzędzi jako funkcji języka Python, które agent może wywoływać automatycznie. Narzędzia są rejestrowane podczas tworzenia agenta:
+- **Narzędzia**. Platforma umożliwia definiowanie narzędzi jako funkcji w języku Python, które agent może wywoływać automatycznie. Narzędzia są rejestrowane podczas tworzenia agenta:
 
     ```python
     def get_weather(location: str) -> str:
@@ -218,7 +218,7 @@ Oto kilka ważnych podstawowych pojęć związanych z Microsoft Agent Framework:
     )
     ```
 
-- **Koordynacja wielu agentów**. Możesz utworzyć wielu agentów o różnych specjalizacjach i koordynować ich pracę:
+- **Koordynacja wielu agentów**. Możesz tworzyć wielu agentów o różnych specjalizacjach i koordynować ich pracę:
 
     ```python
     planner = provider.as_agent(
@@ -236,19 +236,19 @@ Oto kilka ważnych podstawowych pojęć związanych z Microsoft Agent Framework:
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Integracja z Azure Identity**. Platforma używa `AzureCliCredential` (lub `DefaultAzureCredential`) do bezpiecznego uwierzytelniania bez klucza, eliminując konieczność bezpośredniego zarządzania kluczami API.
+- **Integracja z tożsamością platformy Azure**. Platforma używa `AzureCliCredential` (lub `DefaultAzureCredential`) do bezpiecznego uwierzytelniania bez kluczy, eliminując konieczność bezpośredniego zarządzania kluczami API.
 
 ## Microsoft Foundry Agent Service
 
-Microsoft Foundry Agent Service (wcześniej Azure AI Agent Service) to zarządzana platforma do tworzenia, wdrażania i skalowania agentów. Obsługuje agentów promptów, agentów promptów obsługujących głos i hostowanych agentów, a także modele i narzędzia dostępne w Microsoft Foundry.
+Microsoft Foundry Agent Service (wcześniej Azure AI Agent Service) to zarządzana platforma do tworzenia, wdrażania i skalowania agentów. Obsługuje agentów promptowych, agentów promptowych obsługujących głos oraz agentów hostowanych, a także modele i narzędzia dostępne w Microsoft Foundry.
 
 Foundry zapewnia tożsamość, skalowanie i obserwowalność. Wybrany typ agenta określa, czy Foundry zarządza orkiestracją, czy uruchamia własny kod agenta.
 
-Główny notebook Python uruchamia agenta w jądrze i wysyła żądania do interfejsu Responses API projektu. Aby zamiast tego uruchomić agenta w Foundry, utwórz zarządzanego agenta promptów lub wdroż kod platformy jako hostowanego agenta.
+Główny notes języka Python uruchamia agenta w jądrze i wysyła żądania do interfejsu Responses API projektu. Aby uruchomić agenta w Foundry, utwórz zarządzanego agenta promptowego lub wdróż kod platformy jako agenta hostowanego.
 
-### Utwórz zarządzanego agenta promptów
+### Utwórz zarządzanego agenta promptowego
 
-W przeciwieństwie do `provider.as_agent()`, `project.agents.create_version()` zapisuje w projekcie wersjonowaną definicję. Ten przykład korzysta z konfiguracji opisanej w [Konfiguracja kursu](../00-course-setup/README.md). Zadaje asystentowi menu dwa pytania w ramach tej samej rozmowy, a następnie usuwa utworzoną rozmowę i wersję.
+W przeciwieństwie do `provider.as_agent()`, `project.agents.create_version()` zapisuje w projekcie wersjonowaną definicję. Ten przykład wykorzystuje konfigurację z [Konfiguracja kursu](../00-course-setup/README.md). Zadaje asystentowi menu dwa pytania w ramach tej samej rozmowy, a następnie usuwa utworzoną rozmowę i jej wersję.
 
 ```python
 import os
@@ -286,141 +286,141 @@ with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credentia
         project.agents.delete(agent_name=agent.name)
 ```
 
-### Utwórz agenta promptów z użyciem środowiska Microsoft Copilot (wersja zapoznawcza)
+### Utwórz agenta promptowego z harness Microsoft Copilot (w wersji zapoznawczej)
 
-Środowisko to jest opcjonalnym środowiskiem uruchomieniowym dla **nowego agenta promptów**, a nie osobnym typem agenta. Uruchom przykład tworzenia i wywoływania [środowiska](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) z katalogu głównego repozytorium po ukończeniu [Konfiguracji kursu](../00-course-setup/README.md). Korzysta z punktu końcowego projektu i wdrożenia modelu w `.env`, tworzy agenta promptów o unikatowej nazwie, wywołuje go za pomocą klienta Responses przypisanego do agenta, a następnie usuwa rozmowę i agenta.
+Harness to opcjonalne środowisko uruchomieniowe dla **nowego agenta promptowego**, a nie kolejny typ agenta. Uruchom przykład [tworzenia i wywoływania harness](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) z katalogu głównego repozytorium po wykonaniu instrukcji z sekcji [Konfiguracja kursu](../00-course-setup/README.md). Korzysta z punktu końcowego projektu i wdrożenia modelu w `.env`, tworzy unikatowo nazwany agent promptowy, wywołuje go za pomocą klienta Responses przypisanego do agenta, a następnie usuwa rozmowę i agenta.
 
-W przykładzie środowisko tworzy fikcyjny plan podróży w odizolowanym obszarze roboczym, a następnie go odczytuje. Wbudowane narzędzia obszaru roboczego są domyślnie włączone, ale dostępność modeli i narzędzi zależy od regionu projektu i zasad usługi. Projekt wymaga roli **Użytkownik Foundry**, a model musi obsługiwać rozumowanie i wywoływanie narzędzi w regionie obsługującym to środowisko. Funkcje w wersji zapoznawczej mogą się zmieniać, a Microsoft nie zaleca używania wersji zapoznawczej środowiska Foundry w środowisku produkcyjnym. Środowisko wymaga jawnego wskazania rozmowy i punktu końcowego przypisanego do agenta; nie zastępuj go punktem końcowym Responses na poziomie projektu ani `previous_response_id`.
+Przykład poleca harness utworzenie i odczytanie fikcyjnego planu podróży w odizolowanym obszarze roboczym. Wbudowane narzędzia obszaru roboczego są domyślnie włączone, ale dostępność modeli i narzędzi zależy od regionu projektu i zasad usługi. Projekt wymaga roli **Foundry User**, a model musi obsługiwać rozumowanie i wywoływanie narzędzi w regionie obsługującym harness. Funkcje w wersji zapoznawczej mogą się zmieniać, a Microsoft nie zaleca używania harness Foundry w wersji zapoznawczej w środowisku produkcyjnym. Harness wymaga jawnego określenia rozmowy i punktu końcowego przypisanego do agenta; nie zastępuj go punktem końcowym Responses na poziomie projektu ani `previous_response_id`.
 
-### Wdróż hostowanego agenta
+### Wdróż agenta hostowanego
 
-Hostowany agent uruchamia kod platformy w Foundry. W przeciwieństwie do powyższego przykładu agenta promptów, ta ścieżka wymaga spakowania i wdrożenia kodu aplikacji oraz roli **Menedżer projektu Foundry** zgodnego projektu,/modelu oraz wymagań wstępnych dotyczących hostowanego agenta, takich jak Application Insights. Postępuj zgodnie z instrukcjami [przewodnika szybkiego wdrażania hostowanego agenta](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) i przykładu [Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) , aby przeprowadzić cały proces tworzenia, wdrażania, wywoływania i czyszczenia.
+Agent hostowany uruchamia kod platformy w Foundry. W odróżnieniu od powyższego przykładu z agentem promptowym, ta metoda pakuje i wdraża kod aplikacji oraz wymaga roli **Foundry Project Manager** zgodnego modelu projektu/oraz wymagań wstępnych dla agentów hostowanych, takich jak Application Insights. Postępuj zgodnie z instrukcjami [przewodnika szybkiego startu dla agentów hostowanych](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) i skorzystaj z [przykładu Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) aby poznać aktualny kompleksowy przepływ pracy obejmujący tworzenie, wdrażanie, wywoływanie i czyszczenie zasobów.
 
-Istniejący [host Responses LangGraph z lekcji 14](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) pokazuje, jak kod platformy może lokalnie obsługiwać protokół Responses; sam w sobie nie stanowi wdrożenia w Foundry. Zobacz [lekcję 16](../16-deploying-scalable-agents/README.md) poświęconą wzorcom wdrażania produkcyjnego.
+Istniejący [host Responses LangGraph z lekcji 14](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) pokazuje, jak kod platformy może lokalnie obsługiwać protokół Responses; sam w sobie nie jest wdrożeniem w Foundry. Zobacz [lekcję 16](../16-deploying-scalable-agents/README.md) aby poznać wzorce wdrażania produkcyjnego.
 
 ### Podstawowe pojęcia
 
-- **Wersja agenta**: model, instrukcje i narzędzia przechowywane w Foundry. Odwołanie do agenta za pomocą nazwy pozwala usłudze korzystać z tej definicji przy każdej turze.
-- **Rozmowa**: historia przechowywana po stronie usługi i współdzielona przez oba wywołania. Ponowne użycie jej identyfikatora pozwala asystentowi menu zrozumieć, do czego odnosi się słowo „to”.
+- **Wersja agenta**: model, instrukcje i narzędzia przechowywane w Foundry. Odwołanie do agenta według nazwy pozwala usłudze korzystać z tej definicji przy każdej turze.
+- **Rozmowa**: historia po stronie usługi, wspólna dla obu wywołań. Ponowne użycie jej identyfikatora pozwala asystentowi menu zrozumieć, do czego odnosi się słowo „to”.
 - **Odpowiedź**: wynik jednej tury, który może zawierać tekst i wywołania narzędzi. Odczytaj `output_text` aby uzyskać odpowiedź tekstową.
 
-Zobacz [przewodnik szybkiego startu agenta promptów Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) zawierający informacje o cyklu życia usługi i przykłady w innych językach.
+Zobacz [przewodnik szybkiego startu z agentem promptowym Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) aby poznać cykl życia usługi i przykłady w innych językach.
 
-**Zastosowania**: Microsoft Foundry Agent Service jest przeznaczony do aplikacji dla przedsiębiorstw, które wymagają bezpiecznego, skalowalnego i elastycznego wdrażania agentów AI.
+**Zastosowania**: Microsoft Foundry Agent Service został zaprojektowany z myślą o aplikacjach korporacyjnych wymagających bezpiecznego, skalowalnego i elastycznego wdrażania agentów AI.
 
-## Czym różnią się te rozwiązania?
+## Czym różnią się te podejścia?
  
-Rzeczywiście, te rozwiązania częściowo się pokrywają, ale różnią się pod względem projektu, możliwości i docelowych zastosowań:
+Rzeczywiście, te podejścia częściowo się pokrywają, ale różnią się pod względem projektu, możliwości i docelowych zastosowań:
  
-- **Microsoft Agent Framework (MAF)**: To gotowy do zastosowań produkcyjnych zestaw SDK do tworzenia agentów AI. Udostępnia uproszczone API do tworzenia agentów korzystających z narzędzi, zarządzania rozmowami i integracji z Azure Identity.
+- **Microsoft Agent Framework (MAF)**: To gotowy do użycia w środowisku produkcyjnym zestaw SDK do tworzenia agentów AI. Udostępnia uproszczony interfejs API do tworzenia agentów obsługujących wywoływanie narzędzi, zarządzanie rozmowami i integrację z tożsamością platformy Azure.
 - **Microsoft Foundry Agent Service**: To platforma i usługa wdrażania agentów w Microsoft Foundry. Oferuje wbudowaną łączność z usługami takimi jak Azure OpenAI, Azure AI Search, Bing Search i wykonywanie kodu.
  
 Nadal nie wiesz, które rozwiązanie wybrać?
 
 ### Zastosowania
  
-Sprawdźmy, czy możemy pomóc, omawiając kilka typowych zastosowań:
+Zobaczmy, czy pomożemy Ci, omawiając kilka typowych zastosowań:
  
 > P: Tworzę produkcyjne aplikacje agentów AI i chcę szybko rozpocząć pracę
 >
 
->O: Microsoft Agent Framework będzie świetnym wyborem. Udostępnia proste, idiomatyczne API dla języka Python za pośrednictwem `FoundryChatClient` którego można zdefiniować agentów z narzędziami i instrukcjami w zaledwie kilku wierszach kodu.
+>O: Microsoft Agent Framework to świetny wybór. Udostępnia prosty, zgodny z idiomami języka Python interfejs API za pośrednictwem `FoundryChatClient` który pozwala definiować agentów wraz z narzędziami i instrukcjami za pomocą zaledwie kilku wierszy kodu.
 
->P: Potrzebuję wdrażania klasy korporacyjnej z integracjami Azure, takimi jak Search i wykonywanie kodu
+>P: Potrzebuję wdrażania klasy korporacyjnej z integracjami platformy Azure, takimi jak Search i wykonywanie kodu
 >
-> A: Usługa Microsoft Foundry Agent Service będzie najlepszym wyborem. To usługa platformy, która zapewnia wbudowane funkcje obsługi wielu modeli, Azure AI Search, Bing Search i Azure Functions. Ułatwia tworzenie agentów w portalu Foundry i wdrażanie ich na dużą skalę.
+> A: Microsoft Foundry Agent Service będzie najlepszym wyborem. To usługa platformy, która zapewnia wbudowane możliwości korzystania z wielu modeli, Azure AI Search, Bing Search i Azure Functions. Ułatwia tworzenie agentów w Foundry Portal i wdrażanie ich na dużą skalę.
  
-> Q: Nadal nie rozumiem, po prostu podaj mi jedną opcję
+> P: Nadal nie rozumiem, po prostu wskaż jedną opcję
 >
-> A: Zacznij od Microsoft Agent Framework, aby tworzyć agentów, a następnie użyj Microsoft Foundry Agent Service, gdy trzeba będzie wdrożyć ich i skalować w środowisku produkcyjnym. Dzięki temu możesz szybko iterować nad logiką agentów, mając jednocześnie jasną ścieżkę do wdrożenia w przedsiębiorstwie.
+> A: Zacznij od Microsoft Agent Framework, aby tworzyć agentów, a następnie użyj Microsoft Foundry Agent Service, gdy będziesz potrzebować wdrożyć ich w środowisku produkcyjnym i skalować. Dzięki temu możesz szybko rozwijać logikę agentów, mając jednocześnie jasną ścieżkę do wdrożenia w przedsiębiorstwie.
  
 Podsumujmy najważniejsze różnice w tabeli:
 
-| Platforma | Przeznaczenie | Kluczowe koncepcje | Przypadki użycia |
+| Framework | Zastosowanie | Podstawowe pojęcia | Przypadki użycia |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | Usprawniony pakiet SDK agentów z wywoływaniem narzędzi | Agenci, narzędzia, Azure Identity | Tworzenie agentów AI, używanie narzędzi, wieloetapowe przepływy pracy |
-| Microsoft Foundry Agent Service | Elastyczne modele, zabezpieczenia dla przedsiębiorstw, generowanie kodu, wywoływanie narzędzi | Modularność, współpraca, orkiestracja procesów | Bezpieczne, skalowalne i elastyczne wdrażanie agentów AI |
+| Microsoft Agent Framework | Usprawniony zestaw SDK agentów z obsługą wywoływania narzędzi | Agenci, narzędzia, Azure Identity | Tworzenie agentów AI, używanie narzędzi, wieloetapowe przepływy pracy |
+| Microsoft Foundry Agent Service | Elastyczne modele, zabezpieczenia dla przedsiębiorstw, generowanie kodu, wywoływanie narzędzi | Modułowość, współpraca, orkiestracja procesów | Bezpieczne, skalowalne i elastyczne wdrażanie agentów AI |
 
 ## Typy agentów Microsoft w skrócie
 
-Microsoft klasyfikuje agentów według platformy, więc to samo słowo może opisywać różne możliwości. Zacznij od jednego pytania: **kto odpowiada za orkiestrację i środowisko uruchomieniowe — Microsoft czy Ty?** Orkiestracja oznacza decydowanie o tym, co stanie się dalej: wywołanie modelu, użycie narzędzia lub przekazanie pracy dalej. Środowisko uruchomieniowe to miejsce, które wykonuje te kroki.
+Microsoft klasyfikuje agentów według platformy, dlatego to samo słowo może oznaczać różne rozwiązania. Zacznij od jednego pytania: **kto odpowiada za orkiestrację i środowisko wykonawcze — Microsoft czy Ty?** Orkiestracja oznacza decydowanie o tym, co wydarzy się dalej: wywołanie modelu, użycie narzędzia czy delegowanie zadania. Środowisko wykonawcze to środowisko, które realizuje te kroki.
 
-Nie łącz tego pytania z typami agentów opartymi na ich zachowaniu, omówionymi w Lekcji 01. Asystent podróżniczy działający na podstawie celu może korzystać z kilku różnych platform Microsoft. Tutaj wybierasz sposób tworzenia i uruchamiania agenta, a nie zmieniasz jego celu. Najpierw zdecyduj, w jakim stopniu chcesz odpowiadać za wykonywanie zadań przez agenta, a następnie porównaj dostępne opcje platform.
+Nie łącz tego pytania z typami agentów opartymi na zachowaniu, omówionymi w Lekcji 01. Asystent podróżny działający w oparciu o cel może korzystać z kilku różnych platform Microsoft. Tutaj wybierasz sposób tworzenia i uruchamiania agenta, a nie zmieniasz jego celu. Najpierw zdecyduj, w jakim stopniu chcesz odpowiadać za działanie agenta, a następnie porównaj dostępne opcje platform.
 
 ### Microsoft 365 Copilot
 
-Jeśli Twoi użytkownicy pracują w Microsoft 365 Copilot, wybierz między rozszerzeniem własnego mechanizmu Copilot a połączeniem agenta z własnym mechanizmem. Oba podejścia pozwalają udostępnić agenta w miejscu pracy użytkowników; istotna różnica polega na tym, kto kontroluje jego modele i orkiestrację.
+Jeśli Twoi użytkownicy pracują w Microsoft 365 Copilot, wybierz między rozszerzeniem własnego mechanizmu Copilot a połączeniem agenta z własnym mechanizmem. Oba podejścia pozwalają udostępnić agenta w miejscu pracy użytkowników; zasadnicza różnica polega na tym, kto kontroluje jego modele i orkiestrację.
 
-| Typ | Co to jest | Kto go uruchamia | Twórz za pomocą |
+| Typ | Opis | Kto uruchamia | Narzędzia do tworzenia |
 | --- | --- | --- | --- |
-| Agent deklaratywny | Dodaje Twoje instrukcje, wiedzę i działania do orkiestratora i modeli Copilot. Dziedziczy wymagania Microsoft 365 dotyczące zabezpieczeń, zgodności i odpowiedzialnej sztucznej inteligencji. | Microsoft uruchamia mechanizm w Microsoft 365. Nie wymaga dodatkowego hostingu agenta. | Agent Builder lub Copilot Studio; Work IQ Dev Tools to aktualnie zalecane rozwiązanie w obsługiwanych scenariuszach profesjonalnego programowania. |
-| Agent z własnym silnikiem | Pozwala wybrać modele, orkiestrację, wiedzę i umiejętności na potrzeby złożonych, autonomicznych scenariuszy lub scenariuszy współpracy agentów. | Wybrany silnik działa poza wbudowaną orkiestracją Copilot. Rozwiązania niestandardowe wymagają hostingu poza Microsoft 365; Copilot Studio oferuje zarządzaną opcję. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+| Agent deklaratywny | Dodaje Twoje instrukcje, wiedzę i akcje do orkiestratora i modeli Copilot. Dziedziczy wymagania Microsoft 365 dotyczące zabezpieczeń, zgodności i odpowiedzialnej sztucznej inteligencji. | Microsoft uruchamia mechanizm w Microsoft 365. Nie wymaga dodatkowego hostingu agenta. | Agent Builder lub Copilot Studio; Work IQ Dev Tools to obecnie zalecana opcja w obsługiwanych scenariuszach programistycznych. |
+| Agent z niestandardowym mechanizmem | Pozwala wybrać modele, orkiestrację, wiedzę i umiejętności w złożonych, autonomicznych scenariuszach lub scenariuszach współpracy agentów. | Wybrany przez Ciebie mechanizm działa poza wbudowaną orkiestracją Copilot. Rozwiązania niestandardowe wymagają hostingu poza Microsoft 365; Copilot Studio udostępnia opcję zarządzaną. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
 
-Nie wybieraj wyłącznie na podstawie aplikacji, w której pojawia się agent. Środowisko w Teams lub Outlook nie oznacza automatycznie, że jest to agent deklaratywny. Jeśli za tym środowiskiem potrzebujesz własnych modeli i orkiestracji, rozważ agenta z własnym silnikiem. W przypadku takiego agenta odpowiadasz również za zapewnienie, że Twoje rozwiązanie spełnia wymagania dotyczące zabezpieczeń, zgodności i odpowiedzialnej sztucznej inteligencji.
+Nie wybieraj rozwiązania wyłącznie na podstawie aplikacji, w której pojawia się agent. Korzystanie z Teams lub Outlook nie oznacza automatycznie, że jest to agent deklaratywny. Jeśli za tym środowiskiem potrzebujesz własnych modeli i orkiestracji, rozważ agenta z niestandardowym mechanizmem. W przypadku takiego agenta odpowiadasz również za zapewnienie, że Twoje rozwiązanie spełnia wymagania dotyczące zabezpieczeń, zgodności i odpowiedzialnej sztucznej inteligencji.
 
 ### Microsoft Foundry Agent Service
 
-Na platformie Azure Foundry Agent Service oferuje podobny wybór między konfiguracją a kodem. Wybierz agenta promptowego, gdy wystarczą instrukcje, model i narzędzia. Wybierz agenta hostowanego, gdy aplikacja musi dostarczyć strukturę i orkiestrację.
+W Azure Foundry Agent Service oferuje podobny wybór między konfiguracją a kodem. Wybierz agenta promptowego, jeśli potrzebujesz instrukcji, modelu i narzędzi. Wybierz agenta hostowanego, jeśli aplikacja musi zapewniać framework i orkiestrację.
 
-| Typ | Co to jest | Kto go uruchamia | Wybierz go, gdy |
+| Typ | Opis | Kto uruchamia | Wybierz, gdy |
 | --- | --- | --- | --- |
-| Agent promptowy | Wersjonowana konfiguracja modelu, instrukcji i narzędzi, wywoływana za pośrednictwem interfejsu Responses API. | Foundry obsługuje orkiestrację i środowisko uruchomieniowe. | Chcesz najszybszego rozwiązania bez wdrażania kodu orkiestracji. |
-| Agent promptowy z mechanizmem Microsoft Copilot (wersja zapoznawcza) | Ten sam typ agenta promptowego, z opcjonalnym zarządzanym środowiskiem uruchomieniowym mechanizmu. | Foundry obsługuje mechanizm i jego izolowane środowisko robocze. | Potrzebujesz obsługiwanej, wieloetapowej pracy z plikami, narzędziami lub umiejętnościami i akceptujesz ograniczenia wersji zapoznawczej. |
-| Agent promptowy oparty na głosie | Głosowy agent działający w czasie rzeczywistym, połączony za pośrednictwem Voice Live. | Foundry zarządza orkiestracją głosową. | Potrzebujesz interakcji głosowych bez hostowania orkiestracji głosowej. |
-| Agent hostowany | Twój kod i struktura, takie jak Microsoft Agent Framework lub LangGraph, działające w kontenerze. | Odpowiadasz za logikę agenta; Foundry zapewnia punkt końcowy, tożsamość, skalowanie i obserwowalność. | Potrzebujesz własnej struktury, stanu, oprogramowania pośredniczącego lub orkiestracji wielu agentów. To ścieżka wdrażania kodu Agent Framework używanego w kursie. |
+| Agent promptowy | Wersjonowana konfiguracja modelu, instrukcji i narzędzi, wywoływana za pośrednictwem Responses API. | Foundry obsługuje orkiestrację i środowisko wykonawcze. | Potrzebujesz najszybszej ścieżki bez wdrażania kodu orkiestracji. |
+| Agent promptowy z Microsoft Copilot harness (wersja zapoznawcza) | Ten sam typ agenta promptowego z opcjonalnym zarządzanym środowiskiem wykonawczym harness. | Foundry obsługuje harness i jego odizolowane środowisko robocze. | Potrzebujesz obsługi wieloetapowej pracy z plikami, narzędziami lub umiejętnościami i akceptujesz ograniczenia wersji zapoznawczej. |
+| Głosowy agent promptowy | Agent głosowy działający w czasie rzeczywistym, połączony za pośrednictwem Voice Live. | Foundry zarządza orkiestracją głosu. | Potrzebujesz interakcji głosowych bez hostowania orkiestracji głosu. |
+| Agent hostowany | Twój kod i framework, na przykład Microsoft Agent Framework lub LangGraph, działające w kontenerze. | Odpowiadasz za logikę agenta; Foundry udostępnia punkt końcowy, tożsamość, skalowanie i obserwowalność. | Potrzebujesz własnego frameworka, stanu, oprogramowania pośredniczącego lub orkiestracji wielu agentów. To ścieżka wdrażania kodu Agent Framework używanego w kursie. |
 
-Wywołanie Foundry nie wymaga zapisanego agenta. Wywołaj bezpośrednio interfejs Responses API, jeśli aplikacja dostarcza model, instrukcje i narzędzia przy każdym żądaniu. Nie myl tej opcji z zapisanym agentem promptowym: definicja agenta znajduje się w aplikacji, a nie w wersjonowanym zasobie agenta Foundry.
+Wywoływanie Foundry nie wymaga zapisanego agenta. Wywołaj bezpośrednio Responses API, jeśli aplikacja dostarcza model, instrukcje i narzędzia przy każdym żądaniu. Nie utożsamiaj tej opcji z zapisanym agentem promptowym: definicja agenta znajduje się w aplikacji, a nie w wersjonowanym zasobie agenta Foundry.
 
 > [!NOTE]
-> Deklaratywne przepływy pracy Foundry (wersja zapoznawcza) zostały wycofane 1 grudnia 2026 r. Zamiast nich używaj orkiestracji opartej na kodzie z Microsoft Agent Framework. Wycofanie nie wpływa na orkiestrację opartą na kodzie w agentach hostowanych. Zobacz [wskazówki dotyczące migracji przepływów pracy](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+> Deklaratywne przepływy pracy Foundry (wersja zapoznawcza) wycofane 1 grudnia 2026 r. Zamiast tego używaj orkiestracji opartej na kodzie z Microsoft Agent Framework. To wycofanie nie dotyczy orkiestracji opartej na kodzie w agentach hostowanych. Zobacz [wskazówki dotyczące migracji przepływów pracy](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
 
-### Mechanizm Microsoft Copilot — środowisko uruchomieniowe, a nie nowy typ agenta
+### Microsoft Copilot harness — środowisko wykonawcze, a nie nowy typ agenta
 
-Mechanizm to silnik otaczający model, który uruchamia pętlę agenta. **Mechanizm Microsoft Copilot (wersja zapoznawcza)** decyduje w czasie wykonywania o następnym kroku, wywołuje narzędzia, stosuje umiejętności, pracuje z plikami w piaskownicy i deleguje zadania podagentom. Microsoft obsługuje tę pętlę i piaskownicę; Ty dostarczasz wiedzę, umiejętności i narzędzia.
+Harness to mechanizm wokół modelu, który obsługuje pętlę agenta. Funkcja **Microsoft Copilot harness (wersja zapoznawcza)** decyduje podczas działania o kolejnym kroku, wywołuje narzędzia, stosuje umiejętności, pracuje z plikami w piaskownicy i deleguje zadania podagentom. Microsoft obsługuje tę pętlę i piaskownicę; Ty dostarczasz wiedzę, umiejętności i narzędzia.
 
-**W Foundry (publiczna wersja zapoznawcza)**, ogłoszonej 28 października 2026 r., mechanizm jest opcjonalnym środowiskiem uruchomieniowym dla agentów promptowych. Zasób pozostaje agentem promptowym i nadal wywołujesz go za pośrednictwem interfejsu Responses API. Wybranie tego środowiska uruchomieniowego nie zmienia agenta w agenta hostowanego.
+**W Foundry (publicznej wersji zapoznawczej)**, ogłoszonej 28 października 2026 r. harness jest opcjonalnym środowiskiem wykonawczym dla agentów promptowych. Zasób nadal pozostaje agentem promptowym, a Ty nadal wywołujesz go za pośrednictwem Responses API. Wybranie tego środowiska wykonawczego nie zmienia agenta w agenta hostowanego.
 
-Dodaje wbudowane narzędzia systemu plików, powłoki, pobierania treści z sieci i podagentów, a także obsługiwane narzędzia MCP oraz wielokrotnego użytku umiejętności spakowane jako foldery z `SKILL.md`. Każda konwersacja otrzymuje osobne, odizolowane środowisko robocze. Powiąż tę koncepcję z [inżynierią kontekstu w Lekcji 12](../12-context-engineering/README.md): umiejętności zapewniają agentowi wielokrotnego użytku procedury i kontekst pomocniczy niezbędny do pracy.
+Dodaje wbudowane narzędzia systemu plików, powłoki, pobierania zawartości z sieci i podagentów, a także obsługiwane narzędzia MCP i wielokrotnego użytku umiejętności spakowane jako foldery z `SKILL.md`. Każda konwersacja otrzymuje oddzielne środowisko robocze w piaskownicy. Połącz tę koncepcję z [inżynierią kontekstu w Lekcji 12](../12-context-engineering/README.md): umiejętności zapewniają agentowi wielokrotnego użytku procedury i kontekst pomocniczy do jego pracy.
 
-**W Copilot Studio (wersja zapoznawcza)** mechanizm stanowi alternatywę dla mechanizmu standardowego. Opisz agenta językiem naturalnym zamiast tworzyć jawne tematy konwersacji. Umiejętności zastępują narzędzia promptów, elementy hook zastępują tematy, a interpreter kodu jest wbudowany. Pamięć (wersja zapoznawcza) dodaje kontekst z poprzednich interakcji; zapoznaj się z [Lekcją 13](../13-agent-memory/README.md), aby poznać podstawowe koncepcje dotyczące pamięci. Tworzenie, testowanie, ocenianie i używanie tych agentów może wiązać się z opłatami za Copilot Credits w modelu rozliczeń zależnym od użycia.
+**W Copilot Studio (wersja zapoznawcza)**, harness jest alternatywą dla standardowego harness. Opisz agenta językiem naturalnym, zamiast tworzyć jawne tematy konwersacji. Umiejętności zastępują narzędzia promptu, haki zastępują tematy, a interpreter kodu jest wbudowany. Pamięć (w wersji zapoznawczej) dodaje kontekst z poprzednich interakcji; zapoznaj się z [Lekcją 13](../13-agent-memory/README.md) aby poznać podstawowe pojęcia związane z pamięcią. Tworzenie, testowanie, ocenianie i używanie tych agentów może wiązać się z naliczaniem Copilot Credits w ramach rozliczeń opartych na użyciu.
 
-Przed wyborem sprawdź ograniczenia wersji zapoznawczej. W Foundry wybierz mechanizm tylko podczas tworzenia agenta; nie możesz przełączyć istniejącego agenta, a używanie własnego modelu nie jest obsługiwane. W Copilot Studio również wybierasz go podczas tworzenia, ale aktualna dokumentacja obsługuje utworzenie agenta korzystającego z mechanizmu na podstawie agenta korzystającego ze standardowego mechanizmu; powrót nie jest obsługiwany. Nie zakładaj, że obie platformy oferują identyczne opcje migracji. Microsoft nie zaleca używania wersji zapoznawczej mechanizmu Foundry w obciążeniach produkcyjnych.
+Przed wyborem sprawdź ograniczenia wersji zapoznawczej. W Foundry wybierz harness dopiero podczas tworzenia agenta; nie można przełączyć istniejącego agenta, a korzystanie z własnego modelu nie jest obsługiwane. W Copilot Studio również dokonujesz wyboru podczas tworzenia, ale obecna dokumentacja obsługuje tworzenie agenta wykorzystującego harness na podstawie agenta ze standardowym harness; migracja w drugą stronę nie jest obsługiwana. Nie zakładaj, że obie platformy oferują takie same opcje migracji. Microsoft nie zaleca używania wersji zapoznawczej harness w Foundry w obciążeniach produkcyjnych.
 
 ### Które rozwiązanie wybrać?
 
-> Q: Mój agent działa w Teams lub Outlook, a ja chcę, żeby Microsoft obsługiwał wszystko.
+> P: Mój agent działa w Teams lub Outlook, a ja chcę, żeby Microsoft obsługiwał wszystko.
 >
 > A: Wybierz agenta deklaratywnego korzystającego z mechanizmu Microsoft 365 Copilot.
 
-> Q: Chcę jak najszybciej uzyskać zarządzanego agenta na platformie Azure.
+> P: Chcę jak najszybciej uzyskać zarządzanego agenta w Azure.
 >
 > A: Zacznij od agenta promptowego Foundry.
 
-> Q: Mój agent promptowy potrzebuje wieloetapowej pracy z plikami, narzędziami i umiejętnościami, a wersja zapoznawcza mi odpowiada.
+> P: Mój agent promptowy potrzebuje wieloetapowej pracy z plikami, narzędziami i umiejętnościami, a wersja zapoznawcza mi odpowiada.
 >
-> A: Rozważ agenta promptowego z mechanizmem Microsoft Copilot (wersja zapoznawcza).
+> A: Rozważ agenta promptowego z Microsoft Copilot harness (w wersji zapoznawczej).
 
-> Q: Potrzebuję własnej struktury, stanu, oprogramowania pośredniczącego lub orkiestracji wielu agentów.
+> P: Potrzebuję własnego frameworka, stanu, oprogramowania pośredniczącego lub orkiestracji wielu agentów.
 >
 > A: Wybierz agenta hostowanego Foundry.
 
-> Q: Potrzebuję własnych modeli i orkiestracji, ale użytkownicy korzystają z agenta w Microsoft 365 Copilot.
+> P: Potrzebuję własnych modeli i orkiestracji, ale użytkownicy korzystają z agenta w Microsoft 365 Copilot.
 >
-> A: Wybierz agenta z własnym silnikiem.
+> A: Wybierz agenta z niestandardowym mechanizmem.
 
-Zasada praktyczna: **Chcesz, żeby Microsoft obsługiwał „mózg”? Wybierz agenta deklaratywnego lub promptowego. Chcesz odpowiadać za „mózg”? Wybierz agenta z własnym silnikiem lub hostowanego.** „Mózg” oznacza tutaj orkiestrację, a nie tylko wybór modelu.
+Ogólna zasada: **Chcesz, żeby Microsoft obsługiwał „mózg”? Agent deklaratywny lub promptowy. Chcesz odpowiadać za „mózg”? Agent z niestandardowym mechanizmem lub hostowany.** „Mózg” oznacza tutaj orkiestrację, a nie tylko wybór modelu.
 
 ### Sprawdź swoją wiedzę
 
-**1. Czy mechanizm Microsoft Copilot to nowy typ agenta?**
+**1. Czy Microsoft Copilot harness to nowy typ agenta?**
 
 <details>
 <summary>Odpowiedź</summary>
 
-Nie. To wybór środowiska uruchomieniowego; agent promptowy Foundry pozostaje agentem promptowym.
+Nie. To wybór środowiska wykonawczego; agent promptowy Foundry nadal pozostaje agentem promptowym.
 </details>
 
-**2. Który typ agenta Foundry wdraża kod Microsoft Agent Framework?**
+**2. Który typ agenta Foundry służy do wdrażania kodu Microsoft Agent Framework?**
 
 <details>
 <summary>Odpowiedź</summary>
@@ -428,7 +428,7 @@ Nie. To wybór środowiska uruchomieniowego; agent promptowy Foundry pozostaje a
 Agent hostowany.
 </details>
 
-**3. Który typ agenta Microsoft 365 używa własnego orkiestratora Copilot?**
+**3. Który typ agenta Microsoft 365 korzysta z własnego orkiestratora Copilot?**
 
 <details>
 <summary>Odpowiedź</summary>
@@ -436,38 +436,38 @@ Agent hostowany.
 Agent deklaratywny.
 </details>
 
-## Czy mogę bezpośrednio integrować istniejące narzędzia z ekosystemu Azure, czy potrzebuję samodzielnych rozwiązań?
+## Czy mogę bezpośrednio zintegrować istniejące narzędzia z ekosystemu Azure, czy potrzebuję samodzielnych rozwiązań?
 
-Odpowiedź brzmi: tak, możesz bezpośrednio integrować istniejące narzędzia z ekosystemu Azure, zwłaszcza z Microsoft Foundry Agent Service, ponieważ została ona zaprojektowana tak, aby bezproblemowo współpracować z innymi usługami Azure. Możesz na przykład zintegrować Bing, Azure AI Search i Azure Functions. Dostępna jest również głęboka integracja z Microsoft Foundry.
+Tak, istniejące narzędzia z ekosystemu Azure można zintegrować bezpośrednio, zwłaszcza z Microsoft Foundry Agent Service, który zaprojektowano z myślą o bezproblemowej współpracy z innymi usługami Azure. Można na przykład zintegrować Bing, Azure AI Search i Azure Functions. Dostępna jest również ścisła integracja z Microsoft Foundry.
 
-Microsoft Agent Framework integruje się również z usługami Azure za pośrednictwem `FoundryChatClient` i Azure Identity, umożliwiając bezpośrednie wywoływanie usług Azure z poziomu narzędzi agenta.
+Microsoft Agent Framework integruje się również z usługami Azure za pośrednictwem `FoundryChatClient` oraz Azure identity, umożliwiając bezpośrednie wywoływanie usług Azure z narzędzi agenta.
 
 ## Przykładowy kod
 
-W przypadku notesu Foundry wykonaj [konfigurację kursu i sprawdzenia logowania](../00-course-setup/README.md#verify-your-setup). Osobny notes Azure OpenAI bezpośrednio wywołuje model; pomyślne uruchomienie go nie sprawdza dostępu do projektu Foundry.
+W przypadku notesu Foundry wykonaj [instrukcje konfiguracji kursu i testów logowania](../00-course-setup/README.md#verify-your-setup). Oddzielny notes Azure OpenAI bezpośrednio wywołuje model; pomyślne uruchomienie go nie sprawdza dostępu do projektu Foundry.
 
 - Ćwiczenie w portalu: [Utwórz agenta w Microsoft Foundry](./azure-ai-foundry-agent-creation.md)
 - Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
-- Python: [Utwórz i wywołaj agenta promptowego Foundry z mechanizmem Copilot (wersja zapoznawcza)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
-- Python: [Wdróż hostowanego agenta Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
+- Python: [Utwórz i wywołaj agenta promptowego Foundry z Copilot harness (w wersji zapoznawczej)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python: [Wdróż agenta Agent Framework jako agenta hostowanego](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
 - Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-## Masz więcej pytań dotyczących struktur agentów AI?
+## Masz więcej pytań o frameworki agentów AI?
 
-Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), aby poznać innych uczestników kursu, wziąć udział w dyżurach konsultacyjnych i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+Dołącz do [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) aby spotkać się z innymi uczestnikami, wziąć udział w dyżurach konsultacyjnych i uzyskać odpowiedzi na pytania dotyczące agentów AI.
 
 ## Materiały źródłowe
 
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Omówienie Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Porównanie agentów deklaratywnych i agentów z własnym silnikiem w Microsoft 365 Copilot</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Porównanie agentów deklaratywnych i agentów z niestandardowym mechanizmem w Microsoft 365 Copilot</a>
 - <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Omówienie Microsoft Foundry Agent Service</a>
 - <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Agenci promptowi w Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Wdrażanie agenta hostowanego</a>
-- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Przykład agenta hostowanego Microsoft Agent Framework</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Używanie mechanizmu Microsoft Copilot z agentami promptowymi (wersja zapoznawcza)</a>
-- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Ogłoszenie mechanizmu Microsoft Copilot w Foundry (28 października 2026 r.)</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Mechanizm Microsoft Copilot w Copilot Studio (wersja zapoznawcza)</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Przykład hostowanego agenta Microsoft Agent Framework</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Używanie Microsoft Copilot harness z agentami promptowymi (wersja zapoznawcza)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Ogłoszenie Microsoft Copilot harness w Foundry (28 października 2026 r.)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot harness w Copilot Studio (wersja zapoznawcza)</a>
 
 ## Poprzednia lekcja
 
@@ -475,7 +475,7 @@ Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtX
 
 ## Następna lekcja
 
-[Zrozumienie wzorców projektowania agentowego](../03-agentic-design-patterns/README.md)
+[Poznawanie wzorców projektowania agentowego](../03-agentic-design-patterns/README.md)
 
 ---
 

@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: Zoek in officiële Microsoft-documentatie naar concepten, tutorials en
-  codevoorbeelden over Azure, .NET, Agent Framework, Aspire, VS Code, GitHub en meer.
-  Maakt standaard gebruik van Microsoft Learn MCP, met Context7 en Aspire MCP voor
-  inhoud die buiten learn.microsoft.com valt.
 ---
 # Microsoft Docs
 
-Onderzoekvaardigheid voor het Microsoft-technologie-ecosysteem. Beslaat learn.microsoft.com en documentatie die daarbuiten bestaat (VS Code, GitHub, Aspire, Agent Framework repos).
+Onderzoeksvaardigheid voor het Microsoft-technologie-ecosysteem. Omvat learn.microsoft.com en documentatie die daarbuiten staat (VS Code-, GitHub-, Aspire- en Agent Framework-repo's).
 
 ---
 
 ## Standaard: Microsoft Learn MCP
 
-Gebruik deze hulpmiddelen voor **alles op learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows en meer. Dit is het primaire hulpmiddel voor de overgrote meerderheid van Microsoft documentatievragen.
+Gebruik deze tools voor **alles op learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows en meer. Dit is de belangrijkste tool voor het overgrote deel van de vragen over Microsoft-documentatie.
 
-| Hulpmiddel | Doel |
+| Tool | Doel |
 |------|---------|
-| `microsoft_docs_search` | Zoek op learn.microsoft.com — concepten, handleidingen, tutorials, configuratie |
-| `microsoft_code_sample_search` | Vind werkende codefragmenten uit Learn-documentatie. Gebruik `language` (`python`, `csharp`, etc.) voor de beste resultaten |
-| `microsoft_docs_fetch` | Krijg volledige pagina-inhoud van een specifieke URL (wanneer zoekfragmenten niet genoeg zijn) |
+| `microsoft_docs_search` | Zoek op learn.microsoft.com — concepten, handleidingen, zelfstudies, configuratie |
+| `microsoft_code_sample_search` | Vind werkende codefragmenten uit Learn-documentatie. Geef door `language` (`python`, `csharp`, enz.) voor de beste resultaten |
+| `microsoft_docs_fetch` | Haal de volledige inhoud van een specifieke URL op (wanneer zoekfragmenten niet volstaan) |
 
-Gebruik `microsoft_docs_fetch` na zoeken wanneer je complete tutorials, alle configuratieopties, of wanneer zoekfragmenten worden afgekapt nodig hebt.
+Gebruik `microsoft_docs_fetch` na het zoeken wanneer je volledige zelfstudies of alle configuratieopties nodig hebt, of wanneer zoekfragmenten zijn afgekapt.
 
 ---
 
-## Uitzonderingen: Wanneer andere hulpmiddelen te gebruiken
+## Uitzonderingen: wanneer je andere tools gebruikt
 
-De volgende categorieën bevinden zich **buiten** learn.microsoft.com. Gebruik daarvoor het opgegeven hulpmiddel.
+De volgende categorieën staan **buiten** learn.microsoft.com. Gebruik in plaats daarvan de opgegeven tool.
 
-### Aspire — Gebruik Aspire MCP Server (voorkeur) of Context7
+### Aspire — gebruik Aspire MCP Server (aanbevolen) of Context7
 
-Aspire-docs staan op **aspire.dev**, niet op Learn. Het beste hulpmiddel hangt af van je Aspire CLI-versie:
+De Aspire-documentatie staat op **aspire.dev**, en niet op Learn. De beste tool hangt af van je Aspire CLI-versie:
 
-**CLI 13.2+** (aanbevolen) — De Aspire MCP-server bevat ingebouwde documentatie-zoekhulpmiddelen:
+**CLI 13.2+** (aanbevolen) — De Aspire MCP-server heeft ingebouwde tools om documentatie te doorzoeken:
 
-| MCP Hulpmiddel | Beschrijving |
+| MCP-tool | Beschrijving |
 |----------|-------------|
-| `list_docs` | Lijst met alle beschikbare documentatie van aspire.dev |
-| `search_docs` | Gewogen lexicale zoekopdracht over aspire.dev content |
-| `get_doc` | Haalt een specifiek document op per slug |
+| `list_docs` | Geeft een overzicht van alle beschikbare documentatie op aspire.dev |
+| `search_docs` | Gewogen lexicaal zoeken in de inhoud van aspire.dev |
+| `get_doc` | Haalt een specifiek document op aan de hand van de slug |
 
-Deze worden meegeleverd in Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Om bij te werken: `aspire update --self --channel daily`.
+Deze zijn beschikbaar vanaf Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Bijwerken: `aspire update --self --channel daily`.
 
-**CLI 13.1** — De MCP-server biedt integratielookup (`list_integrations`, `get_integration_docs`) maar **geen** documentatiezoekfunctie. Schakel terug naar Context7:
+**CLI 13.1** — De MCP-server biedt integratie-opzoekfunctionaliteit (`list_integrations`, `get_integration_docs`) maar **geen** zoekfunctie voor documentatie. Gebruik in plaats daarvan Context7:
 
 | Bibliotheek-ID | Gebruik voor |
 |---|---|
-| `/microsoft/aspire.dev` | Primair — handleidingen, integraties, CLI-referentie, deployment |
-| `/microsoft/aspire` | Runtime-bron — API-internals, implementatiedetails |
+| `/microsoft/aspire.dev` | Primair — handleidingen, integraties, CLI-referentie, implementatie |
+| `/microsoft/aspire` | Runtimebron — API-internals, implementatiedetails |
 | `/communitytoolkit/aspire` | Community-integraties — Go, Java, Node.js, Ollama |
 
-### VS Code — Gebruik Context7
+### VS Code — gebruik Context7
 
-VS Code-docs staan op **code.visualstudio.com**, niet op Learn.
-
-| Bibliotheek-ID | Gebruik voor |
-|---|---|
-| `/websites/code_visualstudio` | Gebruikersdocumentatie — instellingen, functies, debuggen, remote develop |
-| `/websites/code_visualstudio_api` | Extension API — webviews, TreeViews, opdrachten, bijdragepunten |
-
-### GitHub — Gebruik Context7
-
-GitHub-documentatie staat op **docs.github.com** en **cli.github.com**.
+De VS Code-documentatie staat op **code.visualstudio.com**, en niet op Learn.
 
 | Bibliotheek-ID | Gebruik voor |
 |---|---|
-| `/websites/github_en` | Actions, API, repos, beveiliging, beheer, Copilot |
+| `/websites/code_visualstudio` | Gebruikersdocumentatie — instellingen, functies, foutopsporing, externe ontwikkeling |
+| `/websites/code_visualstudio_api` | Extensie-API — webviews, TreeViews, opdrachten, uitbreidingspunten |
+
+### GitHub — gebruik Context7
+
+De GitHub-documentatie staat op **docs.github.com** en **cli.github.com**.
+
+| Bibliotheek-ID | Gebruik voor |
+|---|---|
+| `/websites/github_en` | Actions, API, repo's, beveiliging, beheer, Copilot |
 | `/websites/cli_github` | GitHub CLI (`gh`) opdrachten en vlaggen |
 
-### Agent Framework — Gebruik Learn MCP + Context7
+### Agent Framework — gebruik Learn MCP + Context7
 
-Tutorials van Agent Framework staan op learn.microsoft.com (gebruik `microsoft_docs_search`), maar de **GitHub repo** heeft API-niveau detail dat vaak voorloopt op gepubliceerde documentatie — vooral DevUI REST API referentie, CLI-opties en .NET-integratie.
+Zelfstudies over Agent Framework staan op learn.microsoft.com (gebruik `microsoft_docs_search`), maar de **GitHub-repo** bevat API-details die vaak actueler zijn dan de gepubliceerde documentatie — met name de DevUI REST API-referentie, CLI-opties en .NET-integratie.
 
 | Bibliotheek-ID | Gebruik voor |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Tutorials — DevUI-handleidingen, tracing, workflow orkestratie |
-| `/microsoft/agent-framework` | API-detail — DevUI REST eindpunten, CLI-vlaggen, authenticatie, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Zelfstudies — DevUI-handleidingen, tracing, workfloworkestratie |
+| `/microsoft/agent-framework` | API-details — DevUI REST-eindpunten, CLI-vlaggen, verificatie, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI tip:** Vraag eerst de Learn-websitebron naar how-to handleidingen, dan de repo bron voor API-niveau specificaties (eindpunt schema’s, proxy config, auth tokens).
-
----
-
-## Context7 Configuratie
-
-Voor elke Context7-query, bepaal eerst de bibliotheek-ID (eenmalig per sessie):
-
-1. Roep `mcp_context7_resolve-library-id` aan met de technologische naam
-2. Roep `mcp_context7_query-docs` aan met de teruggegeven bibliotheek-ID en een specifieke zoekopdracht
+**DevUI-tip:** Doorzoek de bron van de Learn-website voor handleidingen en daarna de bron van de repo voor API-details (eindpuntschema's, proxyconfiguratie, verificatietokens).
 
 ---
 
-## Effectieve Zoekopdrachten Schrijven
+## Context7 instellen
 
-Wees specifiek — vermeld versie, intentie en taal:
+Los voor elke Context7-query eerst de bibliotheek-ID op (eenmalig per sessie):
+
+1. Roep `mcp_context7_resolve-library-id` aan met de technologienaam
+2. Roep `mcp_context7_query-docs` aan met de geretourneerde bibliotheek-ID en een specifieke query
+
+---
+
+## Effectieve queries schrijven
+
+Wees specifiek — vermeld de versie, intentie en programmeertaal:
 
 ```
 # ❌ Too broad
@@ -109,10 +105,10 @@ Wees specifiek — vermeld versie, intentie en taal:
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-Voeg context toe:
-- **Versie** wanneer relevant (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+Vermeld de context:
+- **Versie** indien relevant (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
 - **Taakintentie** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Taal** voor meertalige documentatie (`Python`, `TypeScript`, `C#`)
+- **Programmeertaal** voor documentatie met meerdere programmeertalen (`Python`, `TypeScript`, `C#`)
 
 ---
 

@@ -1,23 +1,23 @@
-# 🤝 Företagsklassade system för arbetsflöden med flera agenter (.NET)
+# Arbetsflödessystem för flera agenter i företag (.NET)
 
 ## 📋 Lärandemål
 
-Den här anteckningsboken visar hur du bygger avancerade system med flera agenter i företagsklass med hjälp av Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du får lära dig att orkestrera flera specialiserade agenter som samarbetar via strukturerade arbetsflöden och använda .NET:s företagsfunktioner för produktionsklara lösningar.
+Den här notebooken visar hur du bygger avancerade arbetsflödessystem för flera agenter på företagsnivå med Microsoft Agent Framework i .NET och Microsoft Foundry (Responses API). Du får lära dig att samordna flera specialiserade agenter som samarbetar genom strukturerade arbetsflöden och dra nytta av .NET:s företagsfunktioner för produktionsklara lösningar.
 
-**Funktioner för flera agenter i företagsklass som du bygger:**
-- 👥 **Agentsamarbete**: Typsäker samordning av agenter med validering vid kompilering
-- 🔄 **Arbetsflödesorkestrering**: Deklarativ arbetsflödesdefinition med .NET:s asynkrona mönster
-- 🎭 **Rollspecialisering**: Starkt typade agentpersonligheter och kompetensområden
+**Funktioner för flera agenter på företagsnivå som du får bygga:**
+- 👥 **Samarbete mellan agenter**: Typsäker samordning av agenter med validering vid kompilering
+- 🔄 **Orkestrering av arbetsflöden**: Deklarativ definition av arbetsflöden med .NET:s asynkrona mönster
+- 🎭 **Specialisering av roller**: Starkt typade agentpersonligheter och expertisområden
 - 🏢 **Företagsintegration**: Produktionsklara mönster med övervakning och felhantering
 
 ## ⚙️ Förutsättningar och konfiguration
 
-Agenterna i det här exemplet körs i processen. De anropar projektets Responses API för modellinferens; de är inte registrerade agentversioner i Foundry. De låsta SDK-paketen markerar vissa typer för Responses och verktyg som experimentella; exemplen väljer uttryckligen att tillåta dessa diagnostikmeddelanden.
+Agenterna i det här exemplet körs i processen. De anropar projektets Responses API för modellinferens; de är inte registrerade agentversioner i Foundry. De låsta SDK-paketen markerar vissa Responses- och verktygstyper som experimentella; exemplen väljer uttryckligen att aktivera dessa diagnostikmeddelanden.
 
 **Utvecklingsmiljö:**
 - .NET 10 SDK eller senare
-- Visual Studio med stöd för .NET 10 eller VS Code med C#-tillägget
-- Microsoft Foundry-projekt med en modellinstallation som stöder Responses; logga in med `az login`
+- Visual Studio med stöd för .NET 10 eller VS Code med C# tillägget
+- Microsoft Foundry-projekt med en modelldistribution som stöder Responses; logga in med `az login`
 
 **Nödvändiga NuGet-paket:**
 ```xml
@@ -37,7 +37,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Kodexempel
 
-Den fullständiga fungerande koden för den här lektionen finns i den tillhörande C#-filen: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Den fullständiga fungerande koden för den här lektionen finns i den tillhörande C# fil: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Så här kör du exemplet:
 
@@ -57,26 +57,26 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Vad det här exemplet visar
 
-Det här arbetsflödessystemet med flera agenter skapar en tjänst för hotell- och reserekommendationer med två specialiserade agenter:
+Det här arbetsflödessystemet med flera agenter skapar en tjänst som rekommenderar hotell och resmål med två specialiserade agenter:
 
 1. **FrontDesk-agenten**: En reseagent som rekommenderar aktiviteter och platser
-2. **Concierge-agenten**: Granskar rekommendationer för att säkerställa autentiska upplevelser som inte är turistfällor
+2. **Concierge-agenten**: Granskar rekommendationer för att säkerställa att upplevelserna känns genuina och inte turistiga
 
 Agenterna samarbetar i ett arbetsflöde där:
 - FrontDesk-agenten tar emot den ursprungliga reseförfrågan
 - Concierge-agenten granskar och förfinar rekommendationen
 - Arbetsflödet strömmar svar i realtid
 
-## Nyckelbegrepp
+## Viktiga begrepp
 
-### Agentsamordning
-Exemplet visar typsäker agentsamordning med Microsoft Agent Framework och validering vid kompilering.
+### Samordning av agenter
+Exemplet visar typsäker samordning av agenter med Microsoft Agent Framework och validering vid kompilering.
 
-### Arbetsflödesorkestrering
-Använder deklarativ arbetsflödesdefinition med .NET:s asynkrona mönster för att koppla samman flera agenter i en pipeline.
+### Orkestrering av arbetsflöden
+Använder deklarativ definition av arbetsflöden med .NET:s asynkrona mönster för att koppla samman flera agenter i en pipeline.
 
 ### Strömmande svar
-Implementerar strömning av agentsvar i realtid med asynkrona uppräkningar och händelsestyrd arkitektur.
+Implementerar strömning av agentsvar i realtid med asynkrona uppräkningsbara samlingar och händelsestyrd arkitektur.
 
 ### Företagsintegration
 Visar produktionsklara mönster, bland annat:

@@ -1,20 +1,20 @@
 # Vytvoření agenta v Microsoft Foundry
 
-V tomto cvičení vytvoříte agenta s promptem v projektu Microsoft Foundry a otestujete ho pomocí fiktivních informací o letech. Foundry ukládá verzi modelu, pokyny a nástroje a při jeho vyvolání spouští cyklus agenta s promptem. Toto cvičení se nepřipojuje ke skutečné letecké společnosti ani nerezervuje lety.
+V tomto cvičení vytvoříte agenta s promptem v projektu Microsoft Foundry a otestujete ho pomocí fiktivních informací o letech. Foundry ukládá verzi modelu, pokyny a nástroje a při jeho vyvolání spouští smyčku agenta s promptem. Toto cvičení se nepřipojuje ke skutečné letecké společnosti ani nerezervuje lety.
 
-## Požadavky
+## Předpoklady
 
-- Předplatné Azure a projekt Microsoft Foundry s nasazeným modelem chatu.
-- Role **Foundry User** v projektu. Přihlaste se a ověřte přístup podle pokynů v části [Nastavení kurzu](../00-course-setup/README.md).
+- Předplatné Azure a projekt Microsoft Foundry s nasazeným chatovacím modelem.
+- Role **Foundry User** na projektu. Postupujte podle [pokynů k nastavení kurzu](../00-course-setup/README.md) pro přihlášení a ověření přístupu.
 - Nasazení modelu dostupné v oblasti vašeho projektu. Volání modelu mohou být zpoplatněna.
 
 ## Vytvoření agenta s promptem
 
 1. Otevřete [Microsoft Foundry](https://ai.azure.com) a vyberte svůj projekt.
-2. Na domovské stránce projektu v části **Vytvořit agenta** vyberte **Vytvořit agenta**.
+2. Na domovské stránce projektu v části **Vytvoření agenta**, vyberte **Vytvořit agenta**.
 3. Zadejte jedinečný název agenta, například `flight-assistant-demo`.
-4. Zvolte nasazený model.
-5. Přidejte například tyto pokyny:
+4. Vyberte nasazený model.
+5. Přidejte pokyny, například:
 
    ```text
    You are a helpful flight-information assistant for a fictional travel exercise.
@@ -24,39 +24,39 @@ V tomto cvičení vytvoříte agenta s promptem v projektu Microsoft Foundry a o
    Fictional flight: Northstar 204, London to Paris, 10:30 departure.
    ```
 
-6. Výběrem možnosti **Vytvořit** otevřete testovací prostředí agenta. Pokud se zobrazí výzva, zkontrolujte definici agenta a uložte ji.
+6. Vyberte **Vytvořit** a otevřete tak testovací prostředí agenta. Pokud se zobrazí výzva, zkontrolujte a uložte definici agenta.
 
-## Testování konverzace s více tahy
+## Testování vícekolové konverzace
 
 1. Zeptejte se: `What time does Northstar 204 depart?`
 2. Položte doplňující otázku: `Which cities does it connect?`
-3. Ověřte, že agent odpovídá na základě fiktivních pokynů a rozumí doplňující otázce v rámci stejné konverzace.
+3. Potvrďte, že agent odpovídá na základě fiktivních pokynů a chápe doplňující otázku v rámci stejné konverzace.
 
-Agent nemá k dispozici data o letech v reálném čase. Jeho odpovědi ukazují, jak se chová agent s promptem založený na pokynech; nejde o informace o cestování.
+Agent nemá data o letech v reálném čase. Jeho odpovědi ukazují, jak se chová agent s promptem založený na pokynech; nejde o informace o cestování.
 
-## Vyzkoušení náhledu prostředí Microsoft Copilot harness
+## Vyzkoušejte náhled prostředí Microsoft Copilot harness
 
-Microsoft Copilot harness je volitelné běhové prostředí pro **nového agenta s promptem**, nikoli samostatný typ agenta. Pokud ho chcete vyzkoušet na portálu, vytvořte dalšího agenta s promptem a při vytváření vyberte **Použít Microsoft Copilot harness**. V aktuálním náhledu nelze existujícího agenta přepnout na toto běhové prostředí.
+Prostředí Microsoft Copilot harness je volitelné běhové prostředí pro **nového agenta s promptem**, nikoli samostatný typ agenta. Chcete-li ho vyzkoušet na portálu, vytvořte dalšího agenta s promptem a při vytváření vyberte **Použít prostředí Microsoft Copilot harness** . V aktuálním náhledu nelze existujícího agenta přepnout na toto běhové prostředí.
 
-Projekt musí být v podporované oblasti a musí obsahovat model podporující uvažování a volání nástrojů. Náhled ve výchozím nastavení povoluje izolované nástroje pracovního prostoru s výhradou zásad služby a organizace. Testujte s fiktivními daty, seznamte se s omezeními náhledu v [příručce k Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) a nepoužívejte tento náhled pro produkční úlohy.
+Projekt musí být v podporované oblasti a musí mít model podporující uvažování a volání nástrojů. Náhled ve výchozím nastavení povoluje izolované nástroje pracovního prostoru, s výhradou zásad služby a organizace. Testujte s fiktivními daty, prostudujte omezení náhledu v [průvodci prostředím Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)a nepoužívejte tento náhled pro produkční úlohy.
 
-Informace o použití sady SDK najdete ve spustitelné [ukázce harnessu agenta s promptem](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Vytvoří agenta s jedinečným názvem, vyvolá ho prostřednictvím koncového bodu Responses vymezeného na agenta a odstraní konverzaci i agenta.
+Postup s SDK najdete ve spustitelné ukázce [prostředí agenta s promptem](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Vytvoří agenta s jedinečným názvem, vyvolá ho prostřednictvím koncového bodu Responses vymezeného pro daného agenta a odstraní konverzaci i agenta.
 
-## Kdy zvolit hostovaného agenta, pokud potřebujete vlastní kód
+## Výběr hostovaného agenta, když potřebujete vlastní kód
 
-Hostovaný agent využívá jiný způsob nasazení: dodáte kód aplikace a framework a Foundry spustí výslednou službu. Nasazení vyžaduje další oprávnění projektu a nastavení služby; samotná definice agenta s promptem ani místní `ResponsesHostServer` kód nenasadí.
+Hostovaný agent představuje jiný způsob nasazení: dodáte kód aplikace a framework a Foundry spustí výslednou službu. Nasazení vyžaduje další oprávnění projektu a nastavení služby; samotná definice agenta s promptem ani místní `ResponsesHostServer` SDK samo o sobě nenasadí kód.
 
-Postupujte podle aktuálního [rychlého startu pro hostované agenty](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) a jeho [ukázky Responses pro Microsoft Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Jsou v něm popsána oprávnění projektu, požadavky na model a trasování, nasazení, vyvolání i vyčištění. Rozdíl mezi místními agenty frameworku a nasazenými agenty najdete v [lekci 16](../16-deploying-scalable-agents/README.md).
+Postupujte podle aktuálního [stručného průvodce hostovaným agentem](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) a jeho [ukázky Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Dokumentuje oprávnění projektu, předpoklady pro model a trasování, nasazení, vyvolání a vyčištění. Rozdíl mezi agenty lokálního frameworku a nasazenými agenty najdete v [lekci 16](../16-deploying-scalable-agents/README.md).
 
 ## Vyčištění
 
-Pokud už vytvořeného ukázkového agenta nepotřebujete, odstraňte pouze jeho. Sdílený projekt a nasazení modelu ponechte, pokud je využívají jiné lekce nebo účastníci. Ukázka harnessu pro sadu SDK automaticky odstraní vytvořenou verzi a konverzaci.
+Pokud už demo agenta nepotřebujete, odstraňte pouze jeho. Sdílený projekt a nasazení modelu ponechte, pokud je používají jiné lekce nebo účastníci. Ukázka SDK harness automaticky odstraní vytvořenou verzi a konverzaci.
 
-## Další četba
+## Další informace
 
 - [Vytvoření agenta s promptem](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
-- [Agenti s prompty v Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
-- [Použití Microsoft Copilot harness s agenty s prompty (náhled)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Agenti s promptem v Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Použití prostředí Microsoft Copilot harness s agenty s promptem (náhled)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
 - [Nasazení hostovaného agenta](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
 - [Řízení přístupu na základě rolí ve Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 

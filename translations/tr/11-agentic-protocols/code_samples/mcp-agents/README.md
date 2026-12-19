@@ -1,48 +1,48 @@
-# MCP ile Ajanlar Arası İletişim Sistemleri Oluşturma
+# MCP ile Aracıdan Aracıya İletişim Sistemleri Oluşturma
 
-> Bu örnek; Streamable HTTP, ilerleme güncellemeleri, insan girdisi alma ve bellek içi olay deposunu göstermek için MCP Python SDK 2.3.0'ı kullanır. İşlem yeniden başlatıldığında istemci oturumlarını kalıcı olarak saklamaz. Sunucu tarafından başlatılan örnekleme kullanılmaz; sunucunun model tarafından oluşturulan içeriğe ihtiyacı olduğunda doğrudan bir model sağlayıcısına bağlanın.
+> Bu örnekte Streamable HTTP, ilerleme güncellemeleri, insan girdisi isteme ve bellek içi bir olay deposu gösterilmek için MCP Python SDK 2.3.0 kullanılır. İstemci oturumları işlem yeniden başlatıldığında kalıcı olmaz. Sunucu tarafından başlatılan örnekleme kullanılmaz; sunucunun model tarafından oluşturulan içeriğe ihtiyacı olduğunda doğrudan bir model sağlayıcısına bağlanın.
 
-MCP, ana makinelerin araçlara ve verilere bağlanması için standart bir yol sunar. Bu örnek, Streamable HTTP, ilerleme bildirimleri ve girdi alma için güncel SDK kalıplarına odaklanır. Agent Framework'ün güncel entegrasyon yönergeleri için [MCP SDK 2.x geçiş kılavuzuna](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x) bakın.
+MCP, ana bilgisayarların araçlara ve verilere bağlanması için standart bir yol sunar. Bu örnek, Streamable HTTP, ilerleme bildirimleri ve insan girdisi isteme için güncel SDK kalıplarına odaklanır. Agent Framework ile entegrasyon hakkında güncel yönergeler için [MCP SDK 2.x geçiş kılavuzuna](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-Bağımsız istemci, protokol düzeyindeki ilerleme ve girdi alma geri çağrılarını doğrudan göstermek için `ClientSession` kullanır. Bu, düşük seviyeli bir oturumu Agent Framework MCP aracına enjekte etmekten farklıdır; framework tarafından yönetilen MCP araçlarında, geçiş kılavuzunda açıklanan üst düzey `mcp.Client` yaşam döngüsünü kullanın.
+Bağımsız istemci, `ClientSession` protokol düzeyindeki ilerleme ve insan girdisi isteme geri çağrılarını doğrudan göstermek için kullanır. Bu, düşük düzeyli bir oturumu Agent Framework MCP aracına enjekte etmekten ayrıdır; çerçeve tarafından yönetilen MCP araçları için geçiş kılavuzunda açıklanan üst düzey `mcp.Client` yaşam döngüsünü kullanın.
 
-## Ajan/Araç Yanılgısı
+## Aracı ve/Araç Yanılgısı
 
-Daha fazla geliştirici, ajan benzeri davranışlara sahip araçları (uzun süre çalışabilen, yürütme sırasında ek girdi gerektirebilen vb.) keşfettikçe, MCP'nin uygun olmadığına dair yaygın bir yanılgı ortaya çıkıyor; bunun başlıca nedeni, araçlara ilişkin ilk örneklerin basit istek-yanıt kalıplarına odaklanmış olmasıdır.
+Daha fazla geliştirici aracı davranışları olan araçları keşfettikçe (uzun süre çalışabilir, yürütme sırasında ek girdi gerektirebilir vb.), MCP'nin uygun olmadığına dair yaygın bir yanılgı, esas olarak araç ilkel öğesine ilişkin ilk örneklerin basit istek-yanıt kalıplarına odaklanmasından kaynaklanır.
 
-Ana makine ve sunucu ilgili protokol özelliklerini uyguladığında MCP araçları uzun süre çalışan ajan davranışlarını destekleyebilir:
+Ana bilgisayar ve sunucu ilgili protokol özelliklerini uyguladığında MCP araçları uzun süre çalışan aracı davranışlarını destekleyebilir:
 
 - **Akış ve Kısmi Sonuçlar**: Yürütme sırasında gerçek zamanlı ilerleme güncellemeleri
-- **Olayların yeniden oynatılması**: Sunucu, desteklenen yeniden bağlanma akışları için bir olay deposu sağlayabilir; bu örnekteki depo bellek içidir ve kalıcı değildir.
-- **Kalıcılık**: Kalıcı kaynaklar, kalıcı depolama ile desteklendiğinde görev durumunu sunucu yeniden başlatmaları arasında saklayabilir.
-- **Çok turlu etkileşim**: Girdi alma, sunucunun insandan girdi istemesini sağlar. Model tarafından oluşturulan içerik için sunucu tarafından yeni örnekleme entegrasyonları başlatmak yerine doğrudan bir sağlayıcıyı çağırın.
+- **Olayların yeniden oynatılması**: Sunucu, desteklenen yeniden bağlanma akışları için bir olay deposu sağlayabilir; bu örneğin deposu bellek içindedir ve kalıcı değildir.
+- **Kalıcılık**: Kalıcı kaynaklar, kalıcı depolamayla desteklendiğinde görev durumunu sunucu yeniden başlatmaları boyunca saklayabilir.
+- **Çok turlu etkileşim**: İnsan girdisi isteme, sunucunun insandan girdi istemesini sağlar. Model tarafından oluşturulan içerik için sunucu tarafından başlatılan yeni örnekleme entegrasyonları başlatmak yerine doğrudan bir sağlayıcıyı çağırın.
 
-Bu özellikler, tümü MCP protokolü üzerinde dağıtılan karmaşık ajan ve çok ajanlı uygulamaları mümkün kılmak için bir arada kullanılabilir.
+Bu özellikler, tümü MCP protokolünde dağıtılan karmaşık aracı ve çok aracılı uygulamalar oluşturmak için bir araya getirilebilir.
 
-Referans olması açısından, MCP sunucusunda kullanılabilen bir "aracı" araç olarak adlandıracağız. Bu, MCP sunucusuyla oturum kuran ve ajanı çağırabilen bir MCP istemcisi uygulayan bir ana makine uygulamasının varlığını gerektirir.
+Referans olması için aracıyı, MCP sunucusunda kullanılabilen bir "araç" olarak adlandıracağız. Bu, MCP sunucusuyla oturum kuran ve aracıyı çağırabilen bir MCP istemcisi uygulayan bir ana bilgisayar uygulamasının varlığını gerektirir.
 
-## Bir MCP Aracını "Ajan Benzeri" Yapan Nedir?
+## Bir MCP Aracını "Aracı" Kılan Nedir?
 
-Uygulamaya geçmeden önce, uzun süre çalışan ajanları desteklemek için hangi altyapı özelliklerinin gerektiğini belirleyelim.
+Uygulamaya geçmeden önce, uzun süre çalışan aracıları desteklemek için gereken altyapı özelliklerini belirleyelim.
 
-> Bir ajanı, uzun süreler boyunca özerk biçimde çalışabilen ve gerçek zamanlı geri bildirimlere göre birden fazla etkileşim veya ayarlama gerektirebilecek karmaşık görevleri yerine getirebilen bir varlık olarak tanımlayacağız.
+> Aracıyı, uzun süreler boyunca özerk biçimde çalışabilen ve birden fazla etkileşim ya da gerçek zamanlı geri bildirime dayalı ayarlamalar gerektirebilecek karmaşık görevleri yerine getirebilen bir varlık olarak tanımlayacağız.
 
 ### 1. Akış ve Kısmi Sonuçlar
 
-Geleneksel istek-yanıt kalıpları uzun süre çalışan görevlerde işe yaramaz. Ajanların şunları sunması gerekir:
+Geleneksel istek-yanıt kalıpları uzun süre çalışan görevler için uygun değildir. Aracıların şunları sağlaması gerekir:
 
 - Gerçek zamanlı ilerleme güncellemeleri
 - Ara sonuçlar
 
-**MCP Desteği**: Kaynak güncelleme bildirimleri kısmi sonuçların akışını sağlar; ancak bunun için JSON-RPC'nin 1:1 istek/yanıt modeliyle çakışmaları önleyecek dikkatli bir tasarım gerekir.
+**MCP Desteği**: Kaynak güncelleme bildirimleri kısmi sonuçların akışını sağlar; ancak bu, JSON-RPC'nin 1:1 istek-yanıt/modeliyle çakışmaları önlemek için dikkatli tasarım gerektirir.
 
 | Özellik                    | Kullanım Alanı                                                                                                                                                                       | MCP Desteği                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Gerçek Zamanlı İlerleme Güncellemeleri | Kullanıcı bir kod tabanı geçişi görevi ister. Ajan ilerlemeyi akış halinde iletir: "10% - Bağımlılıklar analiz ediliyor... 25% - TypeScript dosyaları dönüştürülüyor... 50% - İçeri aktarmalar güncelleniyor..."          | ✅ İlerleme bildirimleri                                                                  |
-| Kısmi Sonuçlar            | "Bir kitap oluştur" görevi kısmi sonuçları akış halinde iletir; ör. 1) Hikâye akışı taslağı, 2) Bölüm listesi, 3) Tamamlanan her bölüm. Ana makine her aşamada inceleme yapabilir, iptal edebilir veya yönlendirebilir. | ✅ Bildirimler kısmi sonuçları içerecek şekilde "genişletilebilir"; PR 383 ve 776'daki önerilere bakın |
+| Gerçek Zamanlı İlerleme Güncellemeleri | Kullanıcı bir kod tabanı geçişi görevi ister. Aracı ilerlemeyi akış olarak iletir: "%10 - Bağımlılıklar analiz ediliyor... %25 - TypeScript dosyaları dönüştürülüyor... %50 - İçeri aktarmalar güncelleniyor..."          | ✅ İlerleme bildirimleri                                                                  |
+| Kısmi Sonuçlar            | "Bir kitap oluştur" görevi kısmi sonuçları akış olarak iletir; ör. 1) Hikâye örgüsünün taslağı, 2) Bölüm listesi, 3) Tamamlanan her bölüm. Ana bilgisayar, herhangi bir aşamada inceleyebilir, iptal edebilir veya yönlendirebilir. | ✅ Bildirimler, kısmi sonuçları içerecek şekilde "genişletilebilir"; PR 383 ve 776'daki önerilere bakın |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Şekil 1:</strong> Bu diyagram, MCP ajanının uzun süre çalışan bir görev sırasında gerçek zamanlı ilerleme güncellemelerini ve kısmi sonuçları ana makine uygulamasına akış halinde ileterek kullanıcının yürütmeyi gerçek zamanlı izlemesini nasıl sağladığını gösterir.
+<strong>Şekil 1:</strong> Bu diyagram, uzun süre çalışan bir görev sırasında MCP aracısının gerçek zamanlı ilerleme güncellemelerini ve kısmi sonuçları ana bilgisayar uygulamasına nasıl aktardığını göstererek kullanıcının yürütmeyi gerçek zamanlı olarak izlemesini sağlar.
 </div>
 
 ```mermaid
@@ -63,21 +63,21 @@ sequenceDiagram
     Host-->>User: Complete
 ```
 
-### 2. Yeniden Başlatılabilirlik
+### 2. Devam Ettirilebilirlik
 
-Ajanlar ağ kesintilerini sorunsuz biçimde karşılamalıdır:
+Aracılar ağ kesintilerini sorunsuz biçimde yönetebilmelidir:
 
-- İstemci bağlantısı kesildikten sonra yeniden bağlanma
-- Kaldıkları yerden devam etme (mesajların yeniden teslimi)
+- Yeniden bağlanma (istemcinin) bağlantısı kesildikten sonra
+- Kaldıkları yerden devam etme (iletilerin yeniden teslimi)
 
-**MCP Desteği**: Streamable HTTP, sunucunun bir olay deposu sağlaması halinde saklanan olayları yeniden oynatabilir. Bu depodaki `SimpleEventStore` bellek içidir; dolayısıyla sunucu durduğunda içeriği kaybolur. Buradaki SDK 2.x istemci örnekleri etkin bağlantıları kapsar; istemci oturum kimliklerini kalıcı olarak saklamaz veya yeniden başlatmanın ardından istemci sürecini devam ettirmez.
+**MCP Desteği**: Sunucu bir olay deposu sağladığında Streamable HTTP, depolanan olayları yeniden oynatabilir. Bu depodaki `SimpleEventStore` veriler bellek içindedir; dolayısıyla sunucu durduğunda kaybolur. Buradaki SDK 2.x istemci örnekleri etkin bağlantıları kapsar; istemci oturum kimliklerini kalıcı olarak saklamaz veya yeniden başlatma sonrasında istemci işlemini devam ettirmez.
 
 | Özellik      | Kullanım Alanı                                                                                                                                                   | MCP Desteği                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Olayların yeniden oynatılması | İstemci, sunucu hâlâ çalışırken yeniden bağlanır ve saklanan bir olay kimliğinden sonraki olayları ister. | ✅ Olay deposu yapılandırıldığında Streamable HTTP olayları yeniden oynatabilir; bu örnekte bellek içi depolama kullanılır. |
+| Olayların yeniden oynatılması | İstemci, sunucu hâlâ çalışırken yeniden bağlanır ve depolanan bir olay kimliğinden sonraki olayları ister. | ✅ Olay deposu yapılandırıldığında Streamable HTTP olayları yeniden oynatabilir; bu örnek bellek içi depolama kullanır. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Şekil 2:</strong> Bu diyagram, sunucu tarafındaki olayları yeniden oynatma kalıbını gösterir. Örneğin bellek içi deposu sunucu yeniden başlatıldığında korunmaz ve istemcisi oturum durumunu kalıcı olarak saklamaz.
+<strong>Şekil 2:</strong> Bu diyagram sunucu tarafındaki olayları yeniden oynatma kalıbını gösterir. Örneğin bellek içi deposu sunucu yeniden başlatıldığında korunmaz ve istemcisi oturum durumunu kalıcı olarak saklamaz.
 </div>
 
 ```mermaid
@@ -101,24 +101,24 @@ sequenceDiagram
 
 ### 3. Kalıcılık
 
-Uzun süre çalışan ajanların kalıcı duruma ihtiyacı vardır:
+Uzun süre çalışan aracıların kalıcı duruma ihtiyacı vardır:
 
-- Sonuçlar sunucu yeniden başlatmalarından etkilenmez
-- Durum harici bir kanaldan alınabilir
-- Oturumlar arasında ilerleme takibi yapılabilir
+- Sonuçlar sunucu yeniden başlatmalarından sonra da korunur
+- Durum, ayrı bir kanaldan alınabilir
+- Oturumlar arasında ilerleme takibi
 
-**MCP Desteği**: MCP artık araç çağrıları için bir Kaynak bağlantısı dönüş türünü destekliyor. Günümüzde olası bir kalıp, bir kaynak oluşturan ve hemen bir kaynak bağlantısı döndüren bir araç tasarlamaktır. Araç, arka planda görevi işlemeye devam edip kaynağı güncelleyebilir. İstemci de sunucunun sağladığı kaynak güncellemelerine bağlı olarak kısmi veya tam sonuçları almak için kaynağın durumunu sorgulamayı ya da güncelleme bildirimlerine abone olmayı seçebilir.
+**MCP Desteği**: MCP artık araç çağrıları için Kaynak bağlantısı dönüş türünü destekliyor. Günümüzde olası bir kalıp, kaynak oluşturan ve hemen bir kaynak bağlantısı döndüren araç tasarlamaktır. Araç arka planda görevi ele almaya devam edebilir ve kaynağı güncelleyebilir. Buna karşılık istemci, sunucunun sağladığı kaynak güncellemelerine (göre bu kaynağın durumunu yoklamayı) veya güncelleme bildirimleri için kaynağa abone olmayı seçebilir.
 
-Buradaki bir sınırlama, kaynakları sorgulamanın veya güncellemelere abone olmanın kaynak tüketebilmesi ve bunun büyük ölçekte sonuçlar doğurabilmesidir. Sunucunun güncellemeleri istemci/ana makine uygulamasına bildirmek için çağırabileceği web kancaları veya tetikleyiciler ekleme olasılığını araştıran açık bir topluluk önerisi (#992 dâhil) bulunmaktadır.
+Buradaki bir sınırlama, kaynakları yoklamanın veya güncellemelere abone olmanın kaynak tüketebilmesi ve bunun ölçek büyüdükçe sonuçlarının olmasıdır. Toplulukta, sunucunun istemciyi bilgilendirmek için çağırabileceği web kancalarını veya tetikleyicileri (de içeren #992) bir öneri açık durumdadır; bu öneri, güncellemeleri bildirme olasılığını araştırıyor/ana bilgisayar uygulamasına.
 
 | Özellik    | Kullanım Alanı                                                                                                                                        | MCP Desteği                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Kalıcılık | Veri geçişi görevi sırasında sunucu çöker. Sonuçlar ve ilerleme yeniden başlatma sonrasında korunur; istemci durumu denetleyebilir ve kalıcı kaynaktan devam edebilir. | ✅ Kalıcı depolama ve durum bildirimleriyle kaynak bağlantıları |
+| Kalıcılık | Veri geçişi görevi sırasında sunucu çöker. Sonuçlar ve ilerleme yeniden başlatma sonrasında korunur; istemci durumu kontrol edip kalıcı kaynaktan devam edebilir. | ✅ Kalıcı depolama ve durum bildirimleriyle kaynak bağlantıları |
 
-Günümüzde yaygın bir kalıp, bir kaynak oluşturan ve hemen bir kaynak bağlantısı döndüren bir araç tasarlamaktır. Araç, görevi arka planda işleyebilir, ilerleme güncellemeleri sağlayan veya kısmi sonuçları içeren kaynak bildirimleri gönderebilir ve gerektiğinde kaynaktaki içeriği güncelleyebilir.
+Günümüzde yaygın bir kalıp, kaynak oluşturan ve hemen bir kaynak bağlantısı döndüren araç tasarlamaktır. Araç görevi arka planda ele alabilir, ilerleme güncellemeleri işlevi gören veya kısmi sonuçlar içeren kaynak bildirimleri gönderebilir ve gerektiğinde kaynaktaki içeriği güncelleyebilir.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Şekil 3:</strong> Bu diyagram, MCP ajanlarının uzun süre çalışan görevlerin sunucu yeniden başlatmalarından etkilenmemesini sağlamak için kalıcı kaynakları ve durum bildirimlerini nasıl kullandığını gösterir; böylece istemciler arızalardan sonra bile ilerlemeyi denetleyebilir ve sonuçları alabilir.
+<strong>Şekil 3:</strong> Bu diyagram, MCP aracılarının uzun süre çalışan görevlerin sunucu yeniden başlatmalarından sonra da sürmesini sağlamak için kalıcı kaynakları ve durum bildirimlerini nasıl kullandığını gösterir; böylece istemciler arızalardan sonra bile ilerlemeyi kontrol edebilir ve sonuçları alabilir.
 </div>
 
 ```mermaid
@@ -145,20 +145,20 @@ sequenceDiagram
 
 ### 4. Çok Turlu Etkileşimler
 
-Ajanların yürütme sırasında genellikle ek girdiye ihtiyacı olur:
+Aracıların yürütme sırasında sıklıkla ek girdiye ihtiyacı olur:
 
-- İnsandan açıklama veya onay
+- İnsandan açıklama veya onay alma
 - Karmaşık kararlar için yapay zekâ desteği
-- Dinamik parametre ayarlaması
+- Parametreleri dinamik olarak ayarlama
 
-**MCP Desteği**: Girdi alma, insandan girdi alınmasını sağlar. Agent Framework geçiş kılavuzu, sunucu tarafından başlatılan yeni örnekleme entegrasyonlarını kullanımdan kaldırır; yapay zekâ tarafından oluşturulan içeriğe ihtiyaç duyulduğunda sunucudan doğrudan model sağlayıcısını çağırın.
+**MCP Desteği**: İnsan girdisi isteme, insandan girdi alınmasını sağlar. Agent Framework geçiş kılavuzu, sunucu tarafından başlatılan yeni örnekleme entegrasyonlarının kullanımını önermez; yapay zekâ tarafından oluşturulan içerik gerektiğinde sunucudan doğrudan model sağlayıcısını çağırın.
 
 | Özellik                 | Kullanım Alanı                                                                                                                                     | MCP Desteği                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Çok Turlu Etkileşimler | Seyahat rezervasyonu ajanı, rezervasyon işlemini tamamlamadan önce kullanıcıdan fiyat onayı ister. | ✅ İnsan girdisi için girdi alma |
+| Çok Turlu Etkileşimler | Seyahat rezervasyonu aracısı, rezervasyon işlemini tamamlamadan önce kullanıcıdan fiyatı onaylamasını ister. | ✅ İnsan girdisi için insan girdisi isteme |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Şekil 4:</strong> Bu diyagram, bir MCP sunucusunun yürütme sırasında insandan nasıl girdi isteyebileceğini gösterir; model çağrıları uygulamanın/sağlayıcının sorumluluğunda kalır.
+<strong>Şekil 4:</strong> Bu diyagram, MCP sunucusunun yürütme sırasında insandan nasıl girdi isteyebileceğini gösterir; model çağrıları uygulamanın/sağlayıcısının sorumluluğunda kalır.
 </div>
 
 ```mermaid
@@ -179,26 +179,26 @@ sequenceDiagram
     Server->>Host: ✅ Flight booked
 ```
 
-## MCP Üzerinde Uzun Süre Çalışan Ajanları Uygulama - Koda Genel Bakış
+## MCP'de Uzun Süre Çalışan Aracıları Uygulama - Koda Genel Bakış
 
-Bu örnek, Streamable HTTP ile MCP Python SDK 2.3.0'ı kullanır. İlerleme bildirimlerini ve girdi almayı gösterir; sunucuda ayrıca olayların yeniden oynatılmasını göstermek için bellek içi bir olay deposu bulunur. Etkileşimli istemci oturum kimliklerini kalıcı olarak saklamaz veya bir işlemin yeniden başlatılmasının ardından devam etmez.
+Bu örnekte Streamable HTTP ile MCP Python SDK 2.3.0 kullanılır. İlerleme bildirimleri ve insan girdisi isteme gösterilir; ayrıca sunucuda olayların yeniden oynatılmasını göstermek için bellek içi bir olay deposu bulunur. Etkileşimli istemci oturum kimliklerini kalıcı olarak saklamaz veya bir işlem yeniden başlatıldıktan sonra devam etmez.
 
-Özellikle, iki temel ajan aracı içeren bir sunucu uyguluyoruz:
+Özellikle, iki temel aracı aracına sahip bir sunucu uyguluyoruz:
 
-- **Seyahat Ajanı** - Girdi alma yoluyla fiyat onayı içeren bir seyahat rezervasyonu hizmetini simüle eder
-- **Araştırma Ajanı** - Bir araştırma iş akışını simüle eder ve kaynakları veya bir modeli sorgulamadığını bildirir
+- **Seyahat Aracısı** - İnsan girdisi isteme yoluyla fiyat onayı alınan bir seyahat rezervasyonu hizmetini simüle eder
+- **Araştırma Aracısı** - Bir araştırma iş akışını simüle eder ve kaynakları veya bir modeli sorgulamadığını bildirir
 
-Her iki araç da ilerleme güncellemelerini gösterir. Seyahat aracı ayrıca girdi alma yoluyla insandan onay ister. Araştırma aracı, sunucu tarafından başlatılan örneklemeyi özellikle kullanmaz; üretim sunucuları doğrudan model sağlayıcılarını çağırmalıdır.
+Her iki araç da ilerleme güncellemelerini gösterir. Seyahat aracı ayrıca insan girdisi isteme yoluyla insandan onay ister. Araştırma aracı, sunucu tarafından başlatılan örneklemeden özellikle kaçınır; üretim sunucuları doğrudan model sağlayıcılarını çağırmalıdır.
 
 ### Temel Uygulama Kavramları
 
-Aşağıdaki bölümlerde her özelliğe yönelik sunucu tarafı ajan uygulaması ve istemci tarafı ana makine işleme mantığı gösterilmektedir:
+Aşağıdaki bölümlerde her özellik için sunucu tarafındaki aracı uygulaması ve istemci tarafındaki ana bilgisayar işlemleri gösterilir:
 
 #### Akış ve İlerleme Güncellemeleri - Gerçek Zamanlı Görev Durumu
 
-Akış, ajanların uzun süre çalışan görevler sırasında gerçek zamanlı ilerleme güncellemeleri sağlamasına olanak tanıyarak kullanıcıları görev durumu ve ara sonuçlar hakkında bilgilendirir.
+Akış, aracıların uzun süre çalışan görevler sırasında gerçek zamanlı ilerleme güncellemeleri sağlamasını mümkün kılar; böylece kullanıcılar görev durumundan ve ara sonuçlardan haberdar olur.
 
-**Sunucu Uygulaması (ajan ilerleme bildirimleri gönderir):**
+**Sunucu Uygulaması (aracı ilerleme bildirimleri gönderir):**
 
 ```python
 # From server/server.py - Travel agent sending progress updates
@@ -207,7 +207,7 @@ for i, step in enumerate(steps):
     await anyio.sleep(2)  # Simulate work
 ```
 
-**İstemci Uygulaması (ana makine ilerleme güncellemelerini alır):**
+**İstemci Uygulaması (ana bilgisayar ilerleme güncellemelerini alır):**
 
 ```python
 async def progress_callback(progress, total, message):
@@ -219,11 +219,11 @@ result = await session.call_tool(
 )
 ```
 
-#### Girdi Alma - Kullanıcı Girdisi İsteme
+#### İnsan Girdisi İsteme - Kullanıcıdan Girdi İsteme
 
-Girdi alma, ajanların yürütme sırasında kullanıcıdan girdi istemesini sağlar. Uzun süre çalışan görevlerde onaylar, açıklamalar veya izinler için bu özellik gereklidir.
+İnsan girdisi isteme, aracıların yürütme sırasında kullanıcıdan girdi istemesini sağlar. Bu, uzun süre çalışan görevler sırasında onaylar, açıklamalar veya izinler almak için gereklidir.
 
-**Sunucu Uygulaması (ajan onay ister):**
+**Sunucu Uygulaması (aracı onay ister):**
 
 ```python
 # From server/server.py - Travel agent requesting price confirmation
@@ -240,7 +240,7 @@ elif elicit_result.action == "decline":
     booking_cancelled = True
 ```
 
-**İstemci Uygulaması (ana makine girdi alma geri çağrısını sağlar):**
+**İstemci Uygulaması (ana bilgisayar insan girdisi isteme geri çağrısı sağlar):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -267,11 +267,11 @@ async with ClientSession(
 
 #### Model çağrıları
 
-Bu örnekteki araştırma aracı bir protokol demosudur, bir yapay zekâ araştırmacısı değildir: ilerlemeyi simüle eder ve kaynakları veya bir modeli sorgulamadığını açıkça bildirir. Bir sunucu model tarafından oluşturulan içeriğe ihtiyaç duyduğunda yapılandırılmış sağlayıcısını doğrudan çağırmalıdır. Güncel Agent Framework geçiş kılavuzu, sunucu tarafından başlatılan yeni MCP örnekleme entegrasyonlarını kullanımdan kaldırır.
+Bu örnekteki araştırma aracı, yapay zekâ araştırmacısı değil, bir protokol demosudur: ilerlemeyi simüle eder ve kaynakları veya bir modeli sorgulamadığını açıkça bildirir. Sunucunun model tarafından oluşturulan içeriğe ihtiyacı olduğunda yapılandırılmış sağlayıcısını doğrudan çağırın. Güncel Agent Framework geçiş kılavuzu, sunucu tarafından başlatılan yeni MCP örnekleme entegrasyonlarının kullanımını önermez.
 
 #### Olay deposuyla olayları yeniden oynatma
 
-Sunucu, taşımanın saklanan olayları yeniden oynatabilmesi için `EventStore` öğesini `MCPServer.streamable_http_app` öğesine iletir. `SimpleEventStore` bellek içidir ve yalnızca sunucu işlemi sürdüğü müddetçe saklanır. Bu örnekteki SDK 2.x istemcileri oturum kimliklerini kalıcı olarak saklamaz veya istemci işlemi yeniden başlatıldıktan sonra devam etmez.
+Sunucu bir `EventStore` öğesini `MCPServer.streamable_http_app` öğesine aktarır; böylece aktarım katmanı depolanmış olayları yeniden oynatabilir. `SimpleEventStore` bellek içindedir ve yalnızca sunucu işlemi boyunca varlığını sürdürür. Bu örnekteki SDK 2.x istemcileri oturum kimliklerini kalıcı olarak saklamaz veya istemci işlemi yeniden başlatıldığında devam etmez.
 
 **Olay Deposu Uygulaması (sunucu oturum durumunu tutar):**
 
@@ -324,12 +324,12 @@ event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-Ana makine uygulaması, gerekli taşıma durumunu koruduğunda yeniden bağlanıp olayların yeniden oynatılmasını isteyebilir. Bu örnek, istemci tarafında durum kalıcılığını bilerek uygulamaz; üretim uygulamaları eski bir belirteç dosyası kalıbını kopyalamak yerine güncel SDK yaşam döngüsünü ve kalıcı bir görev deposunu kullanmalıdır.
+Ana bilgisayar uygulaması, gerekli aktarım durumunu saklıyorsa yeniden bağlanıp olayların yeniden oynatılmasını isteyebilir. Bu örnek istemci tarafında durum kalıcılığını bilerek uygulamaz; üretim uygulamaları eski bir belirteç dosyası kalıbını kopyalamak yerine güncel SDK yaşam döngüsünü ve kalıcı bir görev deposunu kullanmalıdır.
 
-### Kod Organizasyonu
+### Kodun Düzeni
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Şekil 5:</strong> MCP tabanlı ajan sistemi mimarisi
+<strong>Şekil 5:</strong> MCP tabanlı aracı sistemi mimarisi
 </div>
 
 ```mermaid
@@ -351,29 +351,29 @@ graph LR
 **Temel Dosyalar:**
 
 - **`server/server.py`** - Seyahat onayı, simüle edilmiş araştırma, ilerleme güncellemeleri ve isteğe bağlı olay depolama özelliklerine sahip MCP sunucusu
-- **`client/client.py`** - Güncel Streamable HTTP, ilerleme ve girdi alma API'lerini kullanan etkileşimli MCP SDK 2.x istemcisi
+- **`client/client.py`** - Güncel Streamable HTTP, ilerleme ve insan girdisi isteme API'lerini kullanan etkileşimli MCP SDK 2.x istemcisi
 - **`client/long_running_client.py`** - Etkileşimsiz ilerleme bildirimi demosu
 - **`server/event_store.py`** - Bellek içi ve SQLite olay deposu uygulamaları
 
-## MCP Üzerinde Çok Ajanlı İletişime Genişletme
+## MCP'de Çok Aracılı İletişimi Genişletme
 
-Yukarıdaki uygulama, ana makine uygulamasının zekâsı ve kapsamı geliştirilerek çok ajanlı sistemlere genişletilebilir:
+Yukarıdaki uygulama, ana bilgisayar uygulamasının zekâsını ve kapsamını geliştirerek çok aracılı sistemlere genişletilebilir:
 
-- **Akıllı Görev Ayrıştırma**: Ana makine karmaşık kullanıcı isteklerini analiz eder ve bunları farklı uzman ajanlara yönelik alt görevlere böler
-- **Çok Sunuculu Koordinasyon**: Ana makine, her biri farklı ajan yetenekleri sunan birden çok MCP sunucusuyla bağlantıları sürdürür
-- **Görev Durumu Yönetimi**: Ana makine, bağımlılıkları ve sıralamayı yöneterek birden çok eşzamanlı ajan görevindeki ilerlemeyi izler
-- **Dayanıklılık ve Yeniden Denemeler**: Ana makine arızaları yönetir, yeniden deneme mantığını uygular ve ajanlar kullanılamaz olduğunda görevleri başka yöne yönlendirir
-- **Sonuçların Sentezlenmesi**: Ana makine birden çok ajanın çıktılarını tutarlı nihai sonuçlar halinde birleştirir
+- **Akıllı Görev Ayrıştırma**: Ana bilgisayar, karmaşık kullanıcı isteklerini analiz eder ve farklı uzmanlaşmış aracılara yönelik alt görevlere ayırır
+- **Çok Sunuculu Koordinasyon**: Ana bilgisayar, her biri farklı aracı yetenekleri sunan birden fazla MCP sunucusuna bağlantıları yönetir
+- **Görev Durumu Yönetimi**: Ana bilgisayar, bağımlılıkları ve sıralamayı yöneterek birden fazla eşzamanlı aracı görevinin ilerlemesini izler
+- **Dayanıklılık ve Yeniden Denemeler**: Ana bilgisayar arızaları yönetir, yeniden deneme mantığı uygular ve aracılar kullanılamaz olduğunda görevleri yeniden yönlendirir
+- **Sonuçları Birleştirme**: Ana bilgisayar, birden fazla aracının çıktılarını tutarlı nihai sonuçlar hâline getirir
 
-Ana makine basit bir istemciden akıllı bir düzenleyiciye dönüşür; aynı MCP protokol temelini korurken dağıtık ajan yeteneklerini koordine eder.
+Ana bilgisayar, basit bir istemciden akıllı bir düzenleyiciye dönüşür; aynı MCP protokolü temelini korurken dağıtık aracı yeteneklerini koordine eder.
 
 ## Sonuç
 
-MCP araçları, ana makinenin model sağlayıcısına ilişkin sorumluluklarını üstlenmeden ilerlemeyi gösterebilir ve kullanıcı girdisi isteyebilir. İstemci/sunucu durumunu açıkça tanımlayın ve bir görevin işlem yeniden başlatmalarından etkilenmemesi gerektiğinde kalıcı depolama kullanın.
+MCP araçları, ana bilgisayarın model sağlayıcısı sorumluluklarını üstlenmeden ilerleme bilgisi sunabilir ve kullanıcı girdisi isteyebilir. İstemci/ve sunucu durumunu açıkça belirtin; görevlerin işlem yeniden başlatmalarından sonra da sürmesi gerekiyorsa kalıcı depolama kullanın.
 
 ## Başlarken
 
-Kendi agent2agent sisteminizi oluşturmaya hazır mısınız? Şu adımları izleyin:
+Kendi aracıdan aracıya sisteminizi oluşturmaya hazır mısınız? Şu adımları izleyin:
 
 ### 1. Demoyu Çalıştırın
 
@@ -385,9 +385,9 @@ python -m server.server --port 8006
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**Etkileşimli modda kullanılabilen komutlar:**
+**Etkileşimli modda kullanılabilir komutlar:**
 
-- `travel_agent` - Girdi alma yoluyla fiyat onayı alarak seyahat rezervasyonu yapın
+- `travel_agent` - İnsan girdisi isteme yoluyla fiyat onayı alarak seyahat rezervasyonu yapın
 - `research_agent` - Bir araştırma iş akışını simüle edin (hiçbir kaynak veya model sorgulanmaz)
 - `list` - Kullanılabilir tüm araçları gösterin
 - `help` - Ayrıntılı komut yardımını gösterin
@@ -399,17 +399,17 @@ Kısa ilerleme demosunu başka bir terminalde şu komutla çalıştırın:
 python -m client.long_running_client --url http://127.0.0.1:8006/mcp
 ```
 
-Sunucu durduğunda bellek içi olay deposu kaybolur. Bu örnek, bir işlem yeniden başlatıldıktan sonra istemciyi devam ettirmez.
+Sunucu durduğunda bellek içi olay deposu kaybolur. Örnek, işlem yeniden başlatıldıktan sonra istemciyi devam ettirmez.
 
 ### 2. Keşfedin ve Genişletin
 
-- **Örnekleri keşfedin**: Bu [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents) örneğine göz atın
+- **Örnekleri keşfedin**: Şuna göz atın: [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
 - **Topluluğa katılın**: GitHub'daki MCP tartışmalarına katılın
-- **Deneyin**: Basit bir araçla başlayıp ilerleme bildirimleri, girdi alma ve çok ajanlı koordinasyon ekleyin
+- **Deneyin**: Basit bir araçla başlayıp ilerleme bildirimleri, insan girdisi isteme ve çok aracılı koordinasyon ekleyin
 
-Bu, MCP'nin araç tabanlı basitliği korurken akıllı aracı davranışlarını nasıl mümkün kıldığını gösterir.
+Bu, MCP'nin araç tabanlı sadeliği korurken akıllı ajan davranışlarını nasıl mümkün kıldığını gösterir.
 
-Genel olarak MCP protokolü belirtimi hızla gelişiyor; okuyucunun en güncel güncellemeler için resmî dokümantasyon web sitesini incelemesi önerilir - https://modelcontextprotocol.io/introduction
+Genel olarak, MCP protokol spesifikasyonu hızla gelişmektedir; okuyucunun en güncel güncellemeler için resmi dokümantasyon web sitesini incelemesi önerilir - https://modelcontextprotocol.io/introduction
 
 ---
 

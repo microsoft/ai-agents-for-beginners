@@ -2,40 +2,40 @@
 
 ## 📋 Malengo ya Kujifunza
 
-Daftari hili linaonyesha mifumo ya ujumuishaji wa zana ya kiwango cha biashara kwa kutumia Microsoft Agent Framework katika .NET pamoja na Microsoft Foundry (Responses API). Utajifunza kujenga mawakala wa kisasa wenye zana nyingi maalum, kwa kutumia uchapaji thabiti wa C# na vipengele vya biashara vya .NET.
+Daftari hili linaonyesha mifumo ya ujumuishaji wa zana ya kiwango cha biashara kwa kutumia Microsoft Agent Framework katika .NET pamoja na Microsoft Foundry (Responses API). Utajifunza kuunda mawakala wa hali ya juu wenye zana nyingi maalum, kwa kutumia C#yenye uandishi wenye aina thabiti na vipengele vya kiwango cha biashara vya .NET.
 
 ### Uwezo wa Kina wa Zana Utakaoujifunza
 
-- 🔧 **Muundo wa Zana Nyingi**: Kujenga mawakala wenye uwezo mbalimbali maalum
-- 🎯 **Utekelezaji wa Zana Ulio Salama kwa Aina**: Kutumia uthibitishaji wa C# wakati wa kutunga
-- 📊 **Miundo ya Zana za Biashara**: Usanifu wa zana ulio tayari kwa uzalishaji na ushughulikiaji wa hitilafu
-- 🔗 **Uunganishaji wa Zana**: Kuchanganya zana kwa ajili ya mtiririko changamano wa kazi za biashara
+- 🔧 **Usanifu wa Zana Nyingi**: Kuunda mawakala wenye uwezo maalum mbalimbali
+- 🎯 **Utekelezaji wa Zana wenye Aina Thabiti**: Kutumia C#uthibitishaji wa wakati wa uundaji
+- 📊 **Mifumo ya Zana za Biashara**: Muundo wa zana ulio tayari kwa uzalishaji na ushughulikiaji wa hitilafu
+- 🔗 **Muunganiko wa Zana**: Kuunganisha zana kwa ajili ya mtiririko changamano wa kazi za biashara
 
-## 🎯 Manufaa ya Usanifu wa Zana wa .NET
+## 🎯 Manufaa ya Usanifu wa Zana za .NET
 
 ### Vipengele vya Zana za Biashara
 
-- **Uthibitishaji Wakati wa Kutunga**: Uchapaji thabiti huhakikisha usahihi wa vigezo vya zana
+- **Uthibitishaji wa Wakati wa Uundaji**: Uandishi wenye aina thabiti huhakikisha usahihi wa vigezo vya zana
 - **Uingizaji wa Vitegemezi**: Ujumuishaji wa kontena la IoC kwa usimamizi wa zana
-- **Miundo ya Async/Await**: Utekelezaji wa zana usiozuia shughuli nyingine pamoja na usimamizi sahihi wa rasilimali
-- **Uwekaji Rekodi kwa Muundo**: Ujumuishaji wa uwekaji rekodi uliojengewa ndani kwa ufuatiliaji wa utekelezaji wa zana
+- **Mifumo ya/Async/Await**: Utekelezaji wa zana usiozuia shughuli nyingine pamoja na usimamizi ufaao wa rasilimali
+- **Uwekaji wa Kumbukumbu Ulio na Muundo**: Ujumuishaji wa kumbukumbu uliojengewa ndani kwa ufuatiliaji wa utekelezaji wa zana
 
-### Miundo Iliyo Tayari kwa Uzalishaji
+### Mifumo Iliyo Tayari kwa Uzalishaji
 
-- **Ushughulikiaji wa Vighairi**: Usimamizi wa kina wa hitilafu kwa kutumia vighairi vyenye aina maalum
-- **Usimamizi wa Rasilimali**: Miundo sahihi ya uondoaji na usimamizi wa kumbukumbu
-- **Ufuatiliaji wa Utendaji**: Vipimo na vihesabu vya utendaji vilivyojengewa ndani
-- **Usimamizi wa Usanidi**: Usanidi ulio salama kwa aina pamoja na uthibitishaji
+- **Ushughulikiaji wa Vighairi**: Usimamizi wa kina wa hitilafu kwa vighairi vyenye aina maalum
+- **Usimamizi wa Rasilimali**: Mifumo sahihi ya uachiliaji na usimamizi wa kumbukumbu
+- **Ufuatiliaji wa Utendaji**: Vipimo na vihesabio vya utendaji vilivyojengewa ndani
+- **Usimamizi wa Usanidi**: Usanidi wenye aina thabiti na uthibitishaji
 
 ## 🔧 Usanifu wa Kiufundi
 
 ### Vipengele Vikuu vya Zana za .NET
 
-- **Microsoft.Extensions.AI**: Tabaka lililounganishwa la ufupishaji wa zana
+- **Microsoft.Extensions.AI**: Tabaka la pamoja la ufupishaji wa zana
 - **Microsoft.Agents.AI**: Uratibu wa zana wa kiwango cha biashara
-- **Microsoft Foundry (Responses API)**: Mteja wa API wa utendaji wa juu wenye mkusanyiko wa miunganisho
+- **Microsoft Foundry (Responses API)**: Mteja wa API wa utendaji wa juu wenye muunganiko wa miunganisho
 
-### Msururu wa Utekelezaji wa Zana
+### Mtiririko wa Utekelezaji wa Zana
 
 ```mermaid
 graph LR
@@ -50,42 +50,42 @@ graph LR
     G --> H[Response]
 ```
 
-## 🛠️ Aina na Miundo ya Zana
+## 🛠️ Aina na Mifumo ya Zana
 
 ### 1. **Zana za Uchakataji wa Data**
 
-- **Uthibitishaji wa Ingizo**: Uchapaji thabiti unaotumia vidokezo vya data
-- **Shughuli za Ubadilishaji**: Ugeuzaji na uumbizaji wa data ulio salama kwa aina
+- **Uthibitishaji wa Ingizo**: Uandishi wenye aina thabiti kwa kutumia maelezo ya data
+- **Uendeshaji wa Ubadilishaji**: Ubadilishaji na uumbizaji wa data wenye aina thabiti
 - **Mantiki ya Biashara**: Zana za ukokotoaji na uchanganuzi mahususi kwa kikoa
-- **Uumbizaji wa Matokeo**: Uzalishaji wa majibu yaliyopangwa
+- **Uumbizaji wa Matokeo**: Uzalishaji wa majibu yenye muundo
 
 ### 2. **Zana za Ujumuishaji** 
 
-- **Viunganishi vya API**: Ujumuishaji wa huduma za RESTful kwa kutumia HttpClient
+- **Viunganishi vya API**: Ujumuishaji wa huduma za REST kwa kutumia HttpClient
 - **Zana za Hifadhidata**: Ujumuishaji wa Entity Framework kwa ufikiaji wa data
-- **Shughuli za Faili**: Shughuli salama za mfumo wa faili zenye uthibitishaji
-- **Huduma za Nje**: Miundo ya ujumuishaji wa huduma za wahusika wengine
+- **Uendeshaji wa Faili**: Uendeshaji salama wa mfumo wa faili pamoja na uthibitishaji
+- **Huduma za Nje**: Mifumo ya ujumuishaji wa huduma za wahusika wengine
 
 ### 3. **Zana za Matumizi ya Jumla**
 
-- **Uchakataji wa Maandishi**: Vifaa vya kubadilisha na kuumbiza mifuatano ya herufi
-- **Shughuli za Tarehe/Saa**: Ukokotoaji wa tarehe/saa unaozingatia utamaduni wa eneo
-- **Zana za Hisabati**: Ukokotoaji wa usahihi wa juu na shughuli za takwimu
+- **Uchakataji wa Maandishi**: Vifaa vya kubadilisha na kupanga mifuatano ya herufi
+- **Uendeshaji wa/Tarehe na Saa**: ukokotoaji wa tarehe unaozingatia utamaduni/na saa
+- **Zana za Hisabati**: Ukokotoaji sahihi na uendeshaji wa takwimu
 - **Zana za Uthibitishaji**: Uthibitishaji wa kanuni za biashara na uhakiki wa data
 
-Uko tayari kujenga mawakala wa kiwango cha biashara wenye uwezo wa zana wenye nguvu na salama kwa aina katika .NET? Hebu tubuni suluhu za kitaalamu! 🏢⚡
+Uko tayari kuunda mawakala wa kiwango cha biashara wenye uwezo mkubwa wa zana zenye aina thabiti katika .NET? Tusanifu suluhisho za kitaalamu! 🏢⚡
 
 ## 🚀 Kuanza
 
-Mawakala katika sampuli hii huendeshwa ndani ya mchakato. Huitisha Responses API ya mradi kwa ajili ya ufasiri wa modeli; hawajasajiliwa kama matoleo ya mawakala katika Foundry. Baadhi ya aina za Responses na zana zimewekwa alama ya majaribio katika vifurushi vya SDK vilivyobandikwa; mifano imechagua wazi kujumuisha uchunguzi huo.
+Mawakala katika mfano huu huendeshwa ndani ya mchakato. Huita Responses API ya mradi kwa ajili ya uelekezaji wa modeli; hawajasajiliwa kama matoleo ya mawakala katika Foundry. Vifurushi vya SDK vilivyobainishwa huweka baadhi ya aina za Responses na zana katika hali ya majaribio; mifano hii hujumuisha idhini ya uchunguzi huo waziwazi.
 
 ### Mahitaji ya Awali
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) au toleo la juu zaidi
-- [Usajili wa Azure](https://azure.microsoft.com/free/) wenye mradi wa Microsoft Foundry na uwekaji wa modeli inayotumia Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — ingia ukitumia `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) au toleo jipya zaidi
+- Usajili wa [Azure](https://azure.microsoft.com/free/) wenye mradi wa Microsoft Foundry na uwekaji wa modeli inayoweza kutumia Responses
+- Azure CLI [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — ingia kwa kutumia `az login`
 
-### Vigezo vya Mazingira Vinavyohitajika
+### Vigeu vya Mazingira Vinavyohitajika
 
 ```bash
 # zsh/bash
@@ -103,7 +103,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Msimbo wa Sampuli
+### Msimbo wa Mfano
 
 Ili kuendesha mfano wa msimbo,
 

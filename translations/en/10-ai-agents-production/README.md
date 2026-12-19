@@ -154,7 +154,7 @@ Here are some strategies to manage the costs of deploying AI agents to productio
 
 **Caching Responses:** Identifying common requests and tasks and providing the responses before they go through your agentic system is a good way to reduce the volume of similar requests. You can even implement a flow to identify how similar a request is to your cached requests using more basic AI models. This strategy can significantly reduce costs for frequently asked questions or common workflows.
 
-## Let's see how this works in practice
+## Lets see how this works in practice
 
 To run the [Foundry evaluation notebook](./code_samples/10-python-agent-framework.ipynb), complete the [course setup](../00-course-setup/README.md#verify-your-setup). Its evaluator uses the same model deployment and does not require an external telemetry service.
 

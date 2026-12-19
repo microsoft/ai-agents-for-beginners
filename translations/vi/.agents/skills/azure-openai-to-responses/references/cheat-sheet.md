@@ -1,6 +1,6 @@
-# Bảng tóm tắt API Responses (Python + Azure OpenAI)
+# Tờ ghi nhớ về Responses API (Python + Azure OpenAI)
 
-> Tất cả các đoạn mã dưới đây giả định `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` và `client` đã được khởi tạo (xem phần thiết lập client).
+> Tất cả đoạn mã dưới đây giả định rằng `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` và `client` đã được khởi tạo (xem phần thiết lập client).
 
 ## Yêu cầu cơ bản
 ```python
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Thiết lập client — EntraID (được khuyên dùng)
+## Thiết lập client — EntraID (được khuyến nghị)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Thiết lập client — API key
+## Thiết lập client — khóa API
 ```python
 import os
 from openai import OpenAI
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Thiết lập client bất đồng bộ — EntraID với tenant rõ ràng (đa tenant)
+## Thiết lập client bất đồng bộ — EntraID với tenant được chỉ định rõ ràng (đa tenant)
 
-Khi tài nguyên Azure OpenAI nằm trong **tenant khác** với tenant mặc định, hãy truyền `tenant_id` rõ ràng vào credential. Điều này phổ biến trong các trường hợp dev/test, nơi tenant chính của nhà phát triển khác với tenant chứa tài nguyên.
+Khi tài nguyên Azure OpenAI nằm trong một **tenant khác** với tenant mặc định, hãy truyền `tenant_id` rõ ràng vào thông tin xác thực. Trường hợp này thường gặp trong các kịch bản phát triển/và kiểm thử, khi tenant chính của nhà phát triển khác với tenant của tài nguyên.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential cho môi trường sản xuất (Azure Container Apps, App Service, v.v.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # định danh được quản lý do người dùng chỉ định
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential cho phát triển cục bộ — tenant_id rõ ràng là rất quan trọng
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Chuỗi: thử định danh được quản lý trước, nếu không thì dùng azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -96,7 +96,7 @@ client = AsyncOpenAI(
 
 ## Di chuyển client bất đồng bộ — trước/sau
 
-Trước (không được khuyến khích):
+Trước (không còn được dùng):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -134,7 +134,7 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Di chuyển đồng bộ đầy đủ — trước/sau
+## Di chuyển toàn bộ sang chế độ đồng bộ — trước/sau
 
 Trước (cũ — Azure OpenAI Chat Completions):
 ```python
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Streaming (đồng bộ)
+## Truyền phát (đồng bộ)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # xuống dòng ở cuối
+        print()  # newline at end
 ```
 
-## Streaming (bất đồng bộ)
+## Truyền phát (bất đồng bộ)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,22 +206,22 @@ async for event in stream:
         print()
 ```
 
-## Streaming app web — cấu trúc backend sang frontend
+## Truyền phát ứng dụng web — cấu trúc từ backend đến frontend
 
-Khi di chuyển một app web phát trực tiếp SSE/JSONL tới frontend, **định dạng tuần tự hóa backend** thay đổi. Thiết kế đầu ra backend mới sao cho giữ nguyên các mẫu truy cập frontend hiện có để frontend không cần thay đổi.
+Khi di chuyển một ứng dụng web truyền SSE/JSONL đến frontend, định dạng **tuần tự hóa của backend** sẽ thay đổi. Hãy thiết kế đầu ra mới của backend để giữ nguyên cách truy cập hiện có của frontend, nhờ đó frontend không cần thay đổi.
 
-**Trước** — Backend Chat Completions thường tuần tự hóa dict `choices[0]` của mỗi đoạn:
+**Trước** — backend Chat Completions thường tuần tự hóa từng đoạn thành `choices[0]` dict:
 ```python
-# Cũ: từ điển lựa chọn đầy đủ được tuần tự hóa theo từng khối
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Frontend đọc: `response.delta.content` (đường sâu trong đối tượng choice).
+Frontend đọc: `response.delta.content` (đường dẫn lồng sâu trong đối tượng choice).
 
-**Sau** — Backend Responses API phát ra cấu trúc tối giản giữ nguyên đường truy cập frontend:
+**Sau** — backend Responses API phát ra cấu trúc tối giản, giữ nguyên đường dẫn truy cập của frontend:
 ```python
-# Mới: chỉ phát ra những gì frontend cần
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
@@ -230,26 +230,26 @@ async for event in await chat_coroutine:
 ```
 Frontend vẫn đọc `response.delta.content` — **không cần thay đổi frontend**.
 
-> **Điều quan trọng**: Cấu trúc streaming của Responses API (`event.type` + `event.delta`) hoàn toàn khác với Chat Completions (`chunk.choices[0].delta.content`). Nhưng hợp đồng backend đến frontend là do bạn định nghĩa. Hãy tạo đầu ra backend phù hợp với mong đợi hiện tại của frontend.
+> **Điểm mấu chốt**: Cấu trúc truyền phát của Responses API (`event.type` + `event.delta`) về cơ bản khác với Chat Completions (`chunk.choices[0].delta.content`). Tuy nhiên, hợp đồng từ backend đến frontend là do bạn định nghĩa. Hãy định dạng đầu ra backend sao cho khớp với những gì frontend đang mong đợi.
 
-## Chuỗi sự kiện streaming
+## Trình tự sự kiện truyền phát
 
-Khi `stream: true`, API phát các sự kiện theo thứ tự này:
-1. `response.created` – đối tượng response được khởi tạo
-2. `response.in_progress` – bắt đầu tạo kết quả
-3. `response.output_item.added` – mục output được tạo
+Khi `stream: true`API phát ra các sự kiện theo thứ tự sau:
+1. `response.created` – khởi tạo đối tượng response
+2. `response.in_progress` – bắt đầu tạo nội dung
+3. `response.output_item.added` – tạo mục đầu ra
 4. `response.content_part.added` – bắt đầu phần nội dung
-5. `response.output_text.delta` – các đoạn text (nhiều đoạn, mỗi đoạn có `delta: string`)
-6. `response.output_text.done` – kết thúc tạo text
-7. `response.content_part.done` – phần nội dung kết thúc
-8. `response.output_item.done` – mục output kết thúc
-9. `response.completed` – hoàn thành toàn bộ response
+5. `response.output_text.delta` – các đoạn văn bản (– có nhiều đoạn, mỗi đoạn có `delta: string`)
+6. `response.output_text.done` – hoàn tất tạo văn bản
+7. `response.content_part.done` – hoàn tất phần nội dung
+8. `response.output_item.done` – hoàn tất mục đầu ra
+9. `response.completed` – hoàn tất toàn bộ response
 
-Đối với streaming văn bản cơ bản, chỉ cần xử lý `response.output_text.delta` (các đoạn text) và `response.completed` (kết thúc).
+Đối với truyền phát văn bản cơ bản, chỉ cần xử lý `response.output_text.delta` (cho các đoạn văn bản) và `response.completed` (khi hoàn tất).
 
-## Xử lý lỗi streaming trong các app web
+## Xử lý lỗi truyền phát trong ứng dụng web
 
-Khi streaming trong app web, bọc vòng lặp async trong khối `try/except` và trả về lỗi dạng JSON để frontend có thể hiện thông báo đẹp mắt (ví dụ lỗi giới hạn tốc độ, lỗi tạm thời):
+Khi truyền phát trong ứng dụng web, hãy bọc vòng lặp lặp bất đồng bộ trong `try/except` và trả về lỗi dưới dạng JSON để frontend có thể hiển thị chúng một cách phù hợp (ví dụ: giới hạn tốc độ, lỗi tạm thời):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Tại sao quan trọng**: Azure OpenAI trả về `429 Too Many Requests` khi giới hạn tốc độ. Nếu không có `try/except`, streaming sẽ kết thúc im lặng. Với nó, frontend nhận được `{"error": "Too Many Requests"}` và có thể hiển thị yêu cầu thử lại.
+> **Vì sao điều này quan trọng**: Azure OpenAI trả về `429 Too Many Requests` khi bị giới hạn tốc độ. Nếu không có `try/except`, response truyền phát sẽ âm thầm dừng lại. Khi có nó, frontend nhận được `{"error": "Too Many Requests"}` và có thể hiển thị lời nhắc thử lại.
 
-## Các loại sự kiện streaming (Python SDK)
+## Các loại sự kiện truyền phát (SDK Python)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
 ## Định dạng hội thoại
 ```python
-# API Phản hồi hỗ trợ định dạng hội thoại thông qua mảng đầu vào
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -295,7 +295,7 @@ print(response.output_text)
 
 ## Xử lý lỗi bộ lọc nội dung
 
-Cấu trúc lỗi thay đổi từ Chat Completions sang Responses API.
+Cấu trúc phần thân lỗi đã thay đổi từ Chat Completions sang Responses API.
 
 Trước (Chat Completions):
 ```python
@@ -313,12 +313,12 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Khác biệt chính:
-- Bao bọc `innererror` **không còn nữa** — chi tiết lọc nội dung giờ nằm ở cấp trên cùng của `error.body`.
-- `content_filter_result` (số ít) → `content_filters` (mảng số nhiều) chứa `content_filter_results` (số nhiều) bên trong từng phần tử.
-- Mỗi phần tử trong `content_filters` bao gồm `blocked`, `source_type`, và `content_filter_results` với chi tiết theo từng loại (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+Các điểm khác biệt chính:
+- `innererror` lớp bao bọc **đã bị loại bỏ** — thông tin chi tiết về bộ lọc nội dung hiện nằm ở cấp cao nhất của `error.body`.
+- `content_filter_result` (dạng số ít) → `content_filters` (mảng dạng số nhiều) chứa `content_filter_results` (dạng số nhiều) bên trong mỗi mục.
+- Mỗi mục trong `content_filters` bao gồm `blocked`, `source_type`, và `content_filter_results` cùng thông tin chi tiết theo từng danh mục (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Cấu trúc đầy đủ của lỗi bộ lọc nội dung Responses API:
+Cấu trúc đầy đủ phần thân lỗi bộ lọc nội dung của Responses API:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ Cấu trúc đầy đủ của lỗi bộ lọc nội dung Responses API:
 }
 ```
 
-## Di chuyển raw HTTP (requests/httpx)
+## Di chuyển HTTP thô (requests/httpx)
 
-Nếu app gọi trực tiếp REST Azure OpenAI thay vì dùng SDK:
+Nếu ứng dụng gọi trực tiếp REST API của Azure OpenAI thay vì dùng SDK:
 
 Trước (Chat Completions):
 ```python
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Lưu ý**: `output_text` là thuộc tính tiện lợi trong đối tượng `Response` của Python SDK. Phản hồi JSON REST thô không có trường `output_text` cấp cao — văn bản nằm ở `output[0].content[0].text`.
+> **Lưu ý**: `output_text` là thuộc tính tiện ích trong đối tượng `Response` của SDK Python. Phản hồi JSON REST thô không có trường cấp cao nhất `output_text` — văn bản nằm tại `output[0].content[0].text`.
 
-## Hội thoại nhiều vòng
+## Hội thoại nhiều lượt
 ```python
-# Xây dựng một cuộc trò chuyện với Responses API
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Thêm phản hồi của trợ lý vào cuộc trò chuyện
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Tiếp tục cuộc trò chuyện
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Hội thoại nhiều vòng theo kiểu gán loại nội dung (explicit `input_text`/`output_text`):
+Nhiều lượt có kiểu nội dung (rõ ràng `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Nhiều vòng qua `previous_response_id` (cách khác)
+### Nhiều lượt thông qua `previous_response_id` (phương án thay thế)
 
-Thay vì tự quản lý mảng hội thoại, bạn có thể xâu chuỗi các phản hồi
-phía server bằng `previous_response_id`. API lưu trữ từng phản hồi và
-tự động thêm các vòng trước vào.
+Thay vì tự quản lý mảng hội thoại, bạn có thể nối tiếp các response
+phía máy chủ bằng cách dùng `previous_response_id`. API lưu từng response và
+tự động thêm các lượt trước đó vào đầu.
 
 ```python
-# Lượt đầu tiên
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Các lượt tiếp theo — chỉ cần gửi tin nhắn người dùng mới + ID phản hồi trước đó
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Khi nào dùng cách nào:**
+**Nên dùng cách nào:**
 
-| Phương pháp | Ưu điểm | Nhược điểm |
+| Phương thức | Ưu điểm | Nhược điểm |
 |---|---|---|
-| Mảng `input` (thủ công) | Kiểm soát đầy đủ lịch sử; có thể cắt/ngắn/gom tóm tắt; không cần lưu server (`store=False`) | Mã phức tạp hơn; bạn tự quản lý mảng |
-| `previous_response_id` | Mã đơn giản hơn; tự động nối chuỗi | Cần `store=True` (mặc định); hội thoại lưu server; không thể sửa lịch sử giữa các vòng |
+| `input` mảng (thủ công) | Toàn quyền kiểm soát lịch sử; có thể cắt bớt/hoặc tóm tắt; không cần lưu trữ phía máy chủ (`store=False`) | Nhiều mã hơn; bạn tự quản lý mảng |
+| `previous_response_id` | Mã đơn giản hơn; tự động nối tiếp | Yêu cầu `store=True` (mặc định); hội thoại được lưu phía máy chủ; không thể chỉnh sửa lịch sử giữa các lượt |
 
-> **Lưu ý di chuyển:** Hầu hết app Chat Completions hiện tại quản lý mảng tin nhắn riêng, nên chuyển sang mảng `input` là di chuyển trực tiếp 1:1. Dùng `previous_response_id` cho code mới hoặc khi không cần thao tác lịch sử hội thoại.
+> **Lưu ý khi di chuyển:** Hầu hết ứng dụng Chat Completions đã tự quản lý mảng message, vì vậy chuyển đổi sang mảng `input` là cách di chuyển 1:1 trực tiếp hơn. Hãy dùng `previous_response_id` cho mã mới hoặc khi bạn không cần thao tác với lịch sử hội thoại.
 
-## Các mô hình reasoning dòng O (o1, o3-mini, o3, o4-mini)
+## Các mô hình suy luận dòng O (o1, o3-mini, o3, o4-mini)
 
-Mô hình dòng O có các giới hạn tham số đặc biệt khi di chuyển sang Responses API.
+Các mô hình dòng O có những ràng buộc tham số riêng khi di chuyển sang Responses API.
 
-### Ánh xạ tham số cho dòng o
+### Ánh xạ tham số cho dòng O
 
-| Chat Completions (dòng o) | Responses API | Ghi chú |
+| Chat Completions (dòng O) | Responses API | Ghi chú |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Đặt cao (4096+) — token reasoning tính vào giới hạn |
-| `reasoning_effort` | `reasoning.effort` | Giữ nguyên nếu có (low/medium/high) |
-| `temperature` | Loại bỏ hoặc đặt `1` | Dòng o chỉ chấp nhận `1` |
-| `top_p` | Loại bỏ | Không hỗ trợ trên dòng o |
-| `seed` | Loại bỏ | Không hỗ trợ trong Responses API |
+| `max_completion_tokens` | `max_output_tokens` | Đặt ở mức cao (4096+) — token suy luận được tính vào giới hạn |
+| `reasoning_effort` | `reasoning.effort` | Giữ nguyên nếu có (thấp/trung bình/cao) |
+| `temperature` | Xóa hoặc đặt thành `1` | Dòng O chỉ chấp nhận `1` |
+| `top_p` | Xóa | Không được hỗ trợ trên dòng O |
+| `seed` | Xóa | Không được hỗ trợ trong Responses API |
 
 ### Dòng O trước/sau
 
-Trước (Chat Completions với dòng o):
+Trước (Chat Completions với dòng O):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Lưu ý**: Mô hình dòng o có thể đệm đầu ra trong quá trình reasoning trước khi phát các delta text. Streaming vẫn hoạt động nhưng sự kiện `response.output_text.delta` đầu tiên có thể đến sau độ trễ dài hơn so với mô hình GPT.
+> **Lưu ý**: Các mô hình dòng O có thể đệm đầu ra trong lúc suy luận trước khi phát ra các delta văn bản. Truyền phát vẫn hoạt động, nhưng sự kiện `response.output_text.delta` đầu tiên có thể đến trễ hơn so với các mô hình GPT.
 
-## Truy cập token reasoning
+## Truy cập token suy luận
 ```python
-# Các mô hình lý luận sử dụng lý luận nội bộ — bạn có thể thấy được có bao nhiêu token lý luận đã được sử dụng
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,7 +499,7 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Quan trọng**: Sử dụng `max_output_tokens=1000` (không phải 50–200) để tính đến quá trình reasoning nội bộ của mô hình. Mô hình sử dụng token reasoning nội bộ trước khi sinh đầu ra cuối cùng.
+> **Quan trọng**: Hãy dùng `max_output_tokens=1000` (chứ không phải 50–200) để tính đến quá trình suy luận nội bộ của các mô hình suy luận. Mô hình sử dụng token suy luận nội bộ trước khi tạo đầu ra cuối cùng.
 
 ## Đầu ra có cấu trúc — JSON Schema
 ```python
@@ -529,18 +529,18 @@ print(data["answer"])
 
 ## Sử dụng công cụ
 
-- Định nghĩa hàm trong `tools` theo **định dạng Responses API phẳng** — `name`, `description`, và `parameters` ở cấp cao (không lồng dưới `function`).
-- Khi mô hình yêu cầu gọi công cụ, thực thi trong app của bạn và bao gồm kết quả công cụ trong yêu cầu tiếp theo dưới dạng mục `function_call_output` trong `input`.
-- Giữ schema tối giản; kiểm tra đầu vào trước khi thực thi.
-- Khi dùng `strict: true`, tất cả các thuộc tính phải liệt kê trong `required` và `additionalProperties: false` là bắt buộc.
+- Định nghĩa hàm trong `tools` theo **định dạng Responses API phẳng** — `name`, `description`, và `parameters` ở cấp cao nhất (không lồng bên dưới `function`).
+- Khi mô hình yêu cầu gọi một công cụ, hãy thực thi công cụ đó trong ứng dụng của bạn rồi đưa kết quả công cụ vào yêu cầu tiếp theo dưới dạng một `function_call_output` mục bên trong `input`.
+- Giữ schema ở mức tối giản; xác thực đầu vào trước khi thực thi.
+- Khi dùng `strict: true`, tất cả thuộc tính phải được liệt kê trong `required` và `additionalProperties: false` là bắt buộc.
 
-> **⚠️ `pydantic_function_tool()` không tương thích**: Hàm trợ giúp `openai.pydantic_function_tool()` vẫn tạo định dạng lồng cũ của Chat Completions (`{"type": "function", "function": {"name": ...}}`). Không dùng với `responses.create()`. Định nghĩa schema công cụ thủ công hoặc viết wrapper để làm phẳng đầu ra.
+> **⚠️ `pydantic_function_tool()` không tương thích**: Trình trợ giúp `openai.pydantic_function_tool()` vẫn tạo định dạng lồng cũ của Chat Completions (`{"type": "function", "function": {"name": ...}}`). Không dùng nó với `responses.create()`. Hãy tự định nghĩa schema công cụ hoặc viết một lớp bọc để làm phẳng đầu ra.
 
 ### Định dạng định nghĩa công cụ
 
-Responses API sử dụng định dạng công cụ **phẳng** — `name`, `description`, `parameters` là các khóa cấp cao (không lồng dưới `function`).
+Responses API sử dụng định dạng công cụ **phẳng** — `name`, `description`, `parameters` là các khóa cấp cao nhất (không lồng bên dưới `function`).
 
-**Trước (Chat Completions — lồng nhau):**
+**Trước (Chat Completions — lồng):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-Với `strict: true` (bắt buộc schema):
+Với `strict: true` (thực thi schema):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Tất cả các thuộc tính PHẢI được liệt kê
-            "additionalProperties": False,   # Bắt buộc đối với chế độ nghiêm ngặt
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Vòng gọi công cụ (thực thi và trả kết quả)
+### Quy trình gọi công cụ khứ hồi (thực thi và trả về kết quả)
 
-Khi mô hình yêu cầu gọi công cụ, sử dụng các mục `response.output` + `function_call_output` — **không** sử dụng mẫu `role: assistant` + `role: tool` của Chat Completions.
+Khi mô hình yêu cầu gọi công cụ, hãy dùng `response.output` mục + `function_call_output` — **không dùng** mẫu của Chat Completions `role: assistant` + `role: tool` .
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Thêm các mục function_call của mô hình vào cuộc trò chuyện
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Thực thi từng công cụ và thêm kết quả
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Lấy phản hồi cuối cùng với kết quả công cụ
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Ví dụ gọi công cụ theo vài lần thử
+### Ví dụ few-shot về lời gọi công cụ
 
-Khi cung cấp ví dụ gọi công cụ trong `input`, sử dụng các mục `function_call` và `function_call_output`. ID phải bắt đầu bằng `fc_`.
+Khi cung cấp ví dụ few-shot về lời gọi công cụ trong `input`, hãy dùng `function_call` và `function_call_output` mục. ID phải bắt đầu bằng `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Ví dụ tìm kiếm web tích hợp sẵn
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -674,7 +674,7 @@ print(resp.output_text)
 
 ## Đầu vào hình ảnh
 
-Các mục nội dung hình ảnh đổi type từ `image_url` sang `input_image`, và URL chuyển từ đối tượng lồng sang chuỗi phẳng.
+Loại mục nội dung hình ảnh đổi từ `image_url` sang `input_image`, còn URL chuyển từ đối tượng lồng thành chuỗi phẳng.
 
 ### Đầu vào hình ảnh — trước (Chat Completions)
 ```python
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Thay đổi chính**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (đối tượng lồng) → `"image_url": "..."` (chuỗi phẳng — hoặc URL HTTPS hoặc URI dữ liệu base64 `data:image/...;base64,...`), (3) `"type": "text"` → `"type": "input_text"`.
+> **Các thay đổi chính**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (đối tượng lồng) → `"image_url": "..."` (chuỗi phẳng — URL HTTPS hoặc `data:image/...;base64,...` URI dữ liệu), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Di chuyển Microsoft Agent Framework (MAF)
+## Microsoft Agent Framework (MAF) di chuyển
 
-**Kiểm tra phiên bản MAF của bạn trước** — di chuyển phụ thuộc vào việc bạn dùng MAF 1.0.0+ hay beta/rc trước 1.0.0.
+**Trước tiên, hãy kiểm tra phiên bản MAF** — cách di chuyển tùy thuộc vào việc bạn đang dùng MAF 1.0.0+ hay bản beta trước 1.0.0/rc.
 
 Để kiểm tra: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-Trong MAF 1.0.0+, `OpenAIChatClient` **đã dùng Responses API** — không cần di chuyển.
+Trong MAF 1.0.0+, `OpenAIChatClient` **đã sử dụng Responses API** — không cần di chuyển.
 
-Nếu codebase dùng `OpenAIChatCompletionClient` cũ (dùng `chat.completions.create`), thay bằng `OpenAIChatClient`:
+Nếu mã nguồn sử dụng `OpenAIChatCompletionClient` (cũ, vốn dùng `chat.completions.create`), hãy thay thế bằng `OpenAIChatClient`:
 
 Trước:
 ```python
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF trước 1.0.0 (phiên bản beta/rc)
+### MAF trước 1.0.0 (bản beta/các bản phát hành rc)
 
-Trong MAF trước 1.0.0, `OpenAIChatClient` dùng Chat Completions. Nâng cấp lên `agent-framework-openai>=1.0.0` để `OpenAIChatClient` mặc định dùng Responses API.
+Trong MAF trước 1.0.0, `OpenAIChatClient` đã dùng Chat Completions. Hãy nâng cấp lên `agent-framework-openai>=1.0.0` mà `OpenAIChatClient` mặc định sử dụng Responses API.
 
-> **Lưu ý**: Các API `Agent`, `MCPStreamableHTTPTool` và các API MAF khác không đổi — chỉ import và khởi tạo lớp client thay đổi.
+> **Lưu ý**: Các `Agent`, `MCPStreamableHTTPTool`và API MAF khác vẫn không đổi — chỉ có phần nhập và khởi tạo lớp client thay đổi.
 
-## Di chuyển LangChain (`langchain-openai`)
+## LangChain (`langchain-openai`) di chuyển
 
-Thêm `use_responses_api=True` vào `ChatOpenAI()`. Cập nhật truy cập nội dung tin nhắn từ `.content` sang `.text`.
+Thêm `use_responses_api=True` vào `ChatOpenAI()`. Đồng thời cập nhật cách truy cập nội dung message từ `.content` sang `.text`.
 
 Trước:
 ```python
@@ -819,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... gọi tác nhân ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... gọi agent ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Thay đổi chính**: (1) `use_responses_api=True` trong hàm tạo, (2) `.content` → `.text` trên các tin nhắn phản hồi.
+> **Các thay đổi chính**: (1) `use_responses_api=True` trong hàm khởi tạo, (2) `.content` → `.text` trên các message response.
 
 ---
 

@@ -1,17 +1,17 @@
-# 🎯 Planlægnings- og designmønstre med Microsoft Foundry (Responses API) (.NET)
+# 🎯 Planlægning og designmønstre med Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Læringsmål
 
-Denne notesbog demonstrerer planlægnings- og designmønstre i virksomhedsklasse til opbygning af intelligente agenter ved hjælp af Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du lærer at oprette agenter, der kan opdele komplekse problemer, planlægge løsninger med flere trin og udføre avancerede arbejdsgange med .NET's virksomhedsfunktioner.
+Denne notesbog demonstrerer planlægnings- og designmønstre i virksomhedsklassen til opbygning af intelligente agenter ved hjælp af Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du lærer at oprette agenter, der kan opdele komplekse problemer, planlægge løsninger i flere trin og udføre avancerede arbejdsgange med .NETs virksomhedsfunktioner.
 
-## ⚙️ Forudsætninger og konfiguration
+## ⚙️ Forudsætninger og opsætning
 
-Agenterne i dette eksempel kører i processen. De kalder projektets Responses API for modelinferens; de er ikke registrerede agentversioner i Foundry. De fastlåste SDK-pakker markerer nogle Responses- og værktøjstyper som eksperimentelle; eksemplerne tilvælger eksplicit disse diagnosticeringer.
+Agenterne i dette eksempel kører i processen. De kalder projektets Responses API for modelinferens; de er ikke registrerede agentversioner i Foundry. De fastlåste SDK-pakker markerer nogle Responses- og værktøjstyper som eksperimentelle; eksemplerne tilvælger eksplicit disse diagnostikmeddelelser.
 
 **Udviklingsmiljø:**
 - .NET 10 SDK eller nyere
-- Visual Studio med understøttelse af .NET 10 eller VS Code med C#-udvidelsen
-- Et Azure-abonnement med et Microsoft Foundry-projekt og en modelinstallation, der understøtter Responses
+- Visual Studio med understøttelse af .NET 10 eller VS Code med C# -udvidelsen
+- Et Azure-abonnement med et Microsoft Foundry-projekt og en modelimplementering, der understøtter Responses
 - Azure CLI — log ind med `az login`
 
 **Påkrævede afhængigheder:**
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Kørsel af koden
 
-Denne lektion indeholder en implementering af .NET Single File App. Sådan kører du den:
+Denne lektion indeholder en .NET Single File App-implementering. Sådan køres den:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -54,14 +54,14 @@ Den komplette implementering findes i `07-dotnet-agent-framework.cs`, som demons
 - Indlæsning af miljøkonfiguration med DotNetEnv
 - Konfiguration af Microsoft Foundry-klienten og oprettelse af en AI-agent ved hjælp af `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Definition af strukturerede datamodeller (Plan og TravelPlan) med JSON-serialisering
-- Oprettelse af en AI-agent med struktureret output ved hjælp af JSON Schema
+- Oprettelse af en AI-agent med struktureret output ved hjælp af JSON-schema
 - Udførelse af planlægningsanmodninger med typesikre svar
 
 ## Nøglebegreber
 
 ### Struktureret planlægning med typesikre modeller
 
-Agenten bruger C#-klasser til at definere strukturen af planlægningsoutput:
+Agenten bruger C# -klasser til at definere strukturen af planlægningsoutput:
 
 ```csharp
 public class Plan
@@ -83,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema til strukturerede output
+### JSON-schema til strukturerede output
 
-Agenten er konfigureret til at returnere svar, der matcher TravelPlan-skemaet:
+Agenten er konfigureret til at returnere svar, der matcher TravelPlan-schemaet:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -107,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Instruktioner til planlægningsagenten
 
-Planlæggeren modtager sine instruktioner til routing via `ChatOptions.Instructions` og bruger dem til at tildele underopgaver til agenterne nedenfor.
+Planlæggeren modtager sine routinginstruktioner via `ChatOptions.Instructions` og bruger dem til at tildele delopgaver til de agenter, der er angivet nedenfor.
 
-- FlightBooking: Til booking af flyrejser og levering af flyoplysninger
-- HotelBooking: Til booking af hoteller og levering af hoteloplysninger
-- CarRental: Til booking af biler og levering af oplysninger om biludlejning
-- ActivitiesBooking: Til booking af aktiviteter og levering af aktivitetsoplysninger
+- FlightBooking: Til booking af flyrejser og levering af flyinformation
+- HotelBooking: Til booking af hoteller og levering af hotelinformation
+- CarRental: Til booking af biler og levering af oplysninger om billeje
+- ActivitiesBooking: Til booking af aktiviteter og levering af aktivitetsinformation
 - DestinationInfo: Til levering af oplysninger om destinationer
 - DefaultAgent: Til håndtering af generelle anmodninger
 
 ## Forventet output
 
-Når du kører agenten med en anmodning om rejseplanlægning, analyserer den anmodningen og genererer en struktureret plan med passende opgavetildelinger til specialiserede agenter, formateret som JSON i overensstemmelse med TravelPlan-skemaet.
+Når du kører agenten med en rejseplanlægningsanmodning, analyserer den anmodningen og genererer en struktureret plan med passende opgavetildelinger til specialiserede agenter, formateret som JSON i overensstemmelse med TravelPlan-schemaet.
 
 ---
 

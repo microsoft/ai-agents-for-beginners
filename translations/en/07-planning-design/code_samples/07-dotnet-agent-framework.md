@@ -10,7 +10,7 @@ The agents in this sample run in process. They call the project Responses API fo
 
 **Development Environment:**
 - .NET 10 SDK or higher
-- Visual Studio with .NET 10 support or VS Code with the C# extension
+- Visual Studio with .NET 10 support or VS Code with C# extension
 - An Azure subscription with a Microsoft Foundry project and a Responses-capable model deployment
 - The Azure CLI — sign in with `az login`
 

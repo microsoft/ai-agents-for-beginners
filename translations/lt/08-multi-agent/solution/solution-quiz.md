@@ -1,12 +1,12 @@
 # Žinių patikrinimo atsakymai
 
-## Klausimas 1
+## 1 klausimas
 
-**Atsakymas: A2.** Keli agentai naudingi, kai užduotyje yra aiškios specialisto rolės, atskiros priemonės ar leidimai ir aiškūs perdavimai, kuriuos reikia koordinuoti. Paprastas pagalbos botas dažniausiai gali būti vienas agentas. Didelis vienodų užklausų kiekis daugiausia yra mastelio klausimas ir savaime nereikalauja kelių agentų dizaino.
+**Atsakymas: A2.** Keli agentai naudingi, kai užduotį sudaro aiškiai atskirti specialistų vaidmenys, naudojami skirtingi įrankiai ar suteikiamos skirtingos teisės, o užduotis reikia koordinuoti perduodant jas vieniems kitiems. Paprastas pagalbos pokalbių robotas paprastai gali veikti kaip vienas agentas. Didelis vienodų užklausų skaičius pirmiausia yra mastelio didinimo klausimas ir savaime nereikalauja kelių agentų architektūros.
 
-## Klausimas 2
+## 2 klausimas
 
-**Atsakymas: A1.** Vienas agentas paprastai yra lengviau testuojamas, stebimas ir valdomas, kai vienas instrukcijų ir priemonių rinkinys gali atlikti užduotį. Prieiga prie kelių priemonių automatiškai nereiškia kelių agentų poreikio. Atkiri vaidmenys su skirtingais leidimais ir audito reikalavimais gali pateisinti kelių agentų dizainą.
+**Atsakymas: A1.** Paprastą agentą paprastai lengviau testuoti, stebėti ir valdyti, kai užduotį gali atlikti vienas instrukcijų ir įrankių rinkinys. Galimybė naudotis keliais įrankiais savaime nereiškia, kad reikia kelių agentų. Atskiri vaidmenys, kuriems taikomos skirtingos teisės ir audito reikalavimai, gali pagrįsti kelių agentų architektūrą.
 
 ---
 

@@ -6,9 +6,9 @@ Ta fikcyjna polisa stanowi materiał szkoleniowy do przykładowego kursu. Nie op
 
 Kwalifikujące się nagłe wydatki medyczne są objęte ochroną do kwoty 50 000 £ na podróżnego. Zachowaj szczegółowe rachunki i skontaktuj się z zespołem pomocy, gdy tylko będzie to bezpieczne.
 
-## Anulowanie podróży
+## Odwołanie podróży
 
-Anulowanie jest objęte ochroną do kwoty 2 000 £ na podróżnego, jeśli wymienione w polisie nieoczekiwane zdarzenie uniemożliwi podróż. Zmiana planów lub anulowanie spowodowane znanym zdarzeniem nie są objęte ochroną.
+Koszty odwołania podróży są objęte ochroną do kwoty 2 000 £ na podróżnego, jeśli wymienione nieprzewidziane zdarzenie uniemożliwia podróż. Zmiana planów ani odwołanie podróży spowodowane znanym zdarzeniem nie są objęte ochroną.
 
 ## Wyłączenia
 
@@ -16,7 +16,7 @@ Polisa nie obejmuje rutynowej opieki medycznej, bagażu pozostawionego bez nadzo
 
 ## Przykładowe dokumenty do zgłoszenia roszczenia
 
-Do zgłoszenia roszczenia dołącz dowód objętego ochroną zdarzenia, rachunki i dokumenty podróży. Ten przykład nie zawiera prawdziwego numeru polisy ani danych osobowych.
+Do zgłoszenia roszczenia dołącz dowód zdarzenia objętego ochroną, rachunki i dokumenty podróży. Ten przykład nie zawiera prawdziwego numeru polisy ani danych osobowych.
 
 ---
 

@@ -1,99 +1,99 @@
 ---
 name: microsoft-docs
-description: ค้นหาข้อมูลในเอกสารอย่างเป็นทางการของ Microsoft เพื่อค้นหาคอนเซปต์ บทเรียน
-  และตัวอย่างโค้ดในหัวข้อต่างๆ เช่น Azure, .NET, Agent Framework, Aspire, VS Code,
-  GitHub และอื่นๆ ใช้ Microsoft Learn MCP เป็นค่าเริ่มต้น พร้อมทั้ง Context7 และ Aspire
-  MCP สำหรับเนื้อหาที่อยู่นอก learn.microsoft.com
+description: ค้นหาแนวคิด บทช่วยสอน และตัวอย่างโค้ดจากเอกสารอย่างเป็นทางการของ Microsoft
+  ครอบคลุม Azure, .NET, Agent Framework, Aspire, VS Code, GitHub และอื่น ๆ ใช้ Microsoft
+  Learn MCP เป็นค่าเริ่มต้น พร้อม Context7 และ Aspire MCP สำหรับเนื้อหาที่อยู่นอก
+  learn.microsoft.com
 ---
-# เอกสาร Microsoft
+# Microsoft Docs
 
-ทักษะการค้นคว้าสำหรับระบบนิเวศเทคโนโลยีของ Microsoft ครอบคลุม learn.microsoft.com และเอกสารที่อยู่นอกเหนือจากนั้น (VS Code, GitHub, Aspire, Agent Framework repos)
+ทักษะการค้นคว้าสำหรับระบบนิเวศเทคโนโลยีของ Microsoft ครอบคลุม learn.microsoft.com และเอกสารที่อยู่นอกเว็บไซต์ดังกล่าว (รีโพสิตอรี VS Code, GitHub, Aspire และ Agent Framework).
 
 ---
 
-## ค่าปริยาย: Microsoft Learn MCP
+## ค่าเริ่มต้น: Microsoft Learn MCP
 
-ใช้เครื่องมือเหล่านี้สำหรับ **ทุกอย่างบน learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows และอื่นๆ นี่คือเครื่องมือหลักสำหรับคำค้นสอบถามเอกสาร Microsoft ส่วนใหญ่
+ใช้เครื่องมือเหล่านี้สำหรับ **ทุกอย่างบน learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows และอื่น ๆ นี่คือเครื่องมือหลักสำหรับคำถามเกี่ยวกับเอกสารของ Microsoft ส่วนใหญ่
 
 | เครื่องมือ | วัตถุประสงค์ |
 |------|---------|
-| `microsoft_docs_search` | ค้นหา learn.microsoft.com — แนวคิด, คู่มือ, คำแนะนำ, การตั้งค่า |
-| `microsoft_code_sample_search` | ค้นหาโค้ดตัวอย่างที่ใช้งานได้จากเอกสาร Learn ส่ง `language` (`python`, `csharp`, ฯลฯ) เพื่อผลลัพธ์ที่ดีที่สุด |
-| `microsoft_docs_fetch` | รับเนื้อหาหน้าฉบับเต็มจาก URL เฉพาะ (เมื่อย่อหน้าในการค้นหาไม่เพียงพอ) |
+| `microsoft_docs_search` | ค้นหา learn.microsoft.com — แนวคิด คู่มือ บทแนะนำ และการกำหนดค่า |
+| `microsoft_code_sample_search` | ค้นหาข้อมูลโค้ดที่ใช้งานได้จากเอกสาร Learn ส่ง `language` (`python`, `csharp`, เป็นต้น) เพื่อให้ได้ผลลัพธ์ที่ดีที่สุด |
+| `microsoft_docs_fetch` | รับเนื้อหาทั้งหมดของหน้าจาก URL ที่ระบุ (เมื่อข้อความที่ตัดตอนมาจากการค้นหาไม่เพียงพอ) |
 
-ใช้ `microsoft_docs_fetch` หลังการค้นหาเมื่อคุณต้องการบทเรียนครบถ้วน ตัวเลือกการตั้งค่าทั้งหมด หรือเมื่อย่อหน้าการค้นหาถูกตัดทอน
+ใช้ `microsoft_docs_fetch` หลังการค้นหาเมื่อต้องการบทแนะนำฉบับเต็ม ตัวเลือกการกำหนดค่าทั้งหมด หรือเมื่อข้อความที่ตัดตอนมาจากการค้นหาถูกตัด
 
 ---
 
-## ข้อยกเว้น: เมื่อใช้เครื่องมืออื่น
+## ข้อยกเว้น: เมื่อใดควรใช้เครื่องมืออื่น
 
-หมวดหมู่ต่อไปนี้อยู่นอกเหนือ **learn.microsoft.com** โปรดใช้เครื่องมือที่ระบุแทน
+หมวดหมู่ต่อไปนี้อยู่ **นอก** learn.microsoft.com ให้ใช้เครื่องมือที่ระบุแทน
 
-### Aspire — ใช้ Aspire MCP Server (แนะนำ) หรือ Context7
+### Aspire — ใช้ Aspire MCP Server (ที่แนะนำ) หรือ Context7
 
-เอกสาร Aspire อยู่บน **aspire.dev** ไม่ใช่ Learn เครื่องมือที่ดีที่สุดขึ้นกับเวอร์ชัน Aspire CLI ของคุณ:
+เอกสาร Aspire อยู่บน **aspire.dev**, ไม่ใช่ Learn เครื่องมือที่ดีที่สุดขึ้นอยู่กับเวอร์ชัน Aspire CLI ของคุณ:
 
 **CLI 13.2+** (แนะนำ) — เซิร์ฟเวอร์ Aspire MCP มีเครื่องมือค้นหาเอกสารในตัว:
 
 | เครื่องมือ MCP | คำอธิบาย |
 |----------|-------------|
 | `list_docs` | แสดงรายการเอกสารทั้งหมดที่มีจาก aspire.dev |
-| `search_docs` | ค้นหาคำแบบถ่วงน้ำหนักในเนื้อหา aspire.dev |
-| `get_doc` | ดึงเอกสารเฉพาะตาม slug |
+| `search_docs` | ค้นหาเนื้อหาบน aspire.dev ด้วยการจับคู่คำศัพท์แบบถ่วงน้ำหนัก |
+| `get_doc` | ดึงเอกสารที่ระบุด้วย slug |
 
-เครื่องมือเหล่านี้มาพร้อมกับ Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)) ในการอัปเดต: `aspire update --self --channel daily`
+เครื่องมือเหล่านี้มาพร้อมกับ Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). วิธีอัปเดต: `aspire update --self --channel daily`.
 
-**CLI 13.1** — เซิร์ฟเวอร์ MCP ให้บริการการค้นหาอินทิเกรชัน (`list_integrations`, `get_integration_docs`) แต่ **ไม่มี** การค้นหาเอกสาร ให้กลับไปใช้ Context7 แทน:
+**CLI 13.1** — เซิร์ฟเวอร์ MCP มีการค้นหาการผสานรวม (`list_integrations`, `get_integration_docs`) แต่ **ไม่มี** การค้นหาเอกสาร ให้ใช้ Context7 แทน:
 
-| ID ไลบรารี | ใช้สำหรับ |
+| รหัสไลบรารี | ใช้สำหรับ |
 |---|---|
-| `/microsoft/aspire.dev` | หลัก — คู่มือ, การรวมระบบ, อ้างอิง CLI, การปรับใช้ |
-| `/microsoft/aspire` | แหล่งรันไทม์ — API ภายใน, รายละเอียดการใช้งาน |
-| `/communitytoolkit/aspire` | การรวมระบบจากชุมชน — Go, Java, Node.js, Ollama |
+| `/microsoft/aspire.dev` | หลัก — คู่มือ การผสานรวม ข้อมูลอ้างอิง CLI และการปรับใช้ |
+| `/microsoft/aspire` | ซอร์สรันไทม์ — รายละเอียดภายใน API และรายละเอียดการนำไปใช้งาน |
+| `/communitytoolkit/aspire` | การผสานรวมจากชุมชน — Go, Java, Node.js, Ollama |
 
 ### VS Code — ใช้ Context7
 
-เอกสาร VS Code อยู่บน **code.visualstudio.com** ไม่ใช่ Learn
+เอกสาร VS Code อยู่บน **code.visualstudio.com**, ไม่ใช่ Learn
 
-| ID ไลบรารี | ใช้สำหรับ |
+| รหัสไลบรารี | ใช้สำหรับ |
 |---|---|
-| `/websites/code_visualstudio` | เอกสารผู้ใช้ — การตั้งค่า, ฟีเจอร์, ดีบัก, การพัฒนาระยะไกล |
-| `/websites/code_visualstudio_api` | Extension API — เว็บวิว, TreeViews, คำสั่ง, จุดเชื่อมต่อ |
+| `/websites/code_visualstudio` | เอกสารสำหรับผู้ใช้ — การตั้งค่า ฟีเจอร์ การดีบัก และการพัฒนาระยะไกล |
+| `/websites/code_visualstudio_api` | Extension API — webview, TreeView, คำสั่ง และจุดสำหรับการมีส่วนร่วม |
 
 ### GitHub — ใช้ Context7
 
-เอกสาร GitHub อยู่บน **docs.github.com** และ **cli.github.com**
+เอกสาร GitHub อยู่บน **docs.github.com** และ **cli.github.com**.
 
-| ID ไลบรารี | ใช้สำหรับ |
+| รหัสไลบรารี | ใช้สำหรับ |
 |---|---|
-| `/websites/github_en` | Actions, API, repo, ความปลอดภัย, แอดมิน, Copilot |
-| `/websites/cli_github` | คำสั่งและแฟล็ก GitHub CLI (`gh`) |
+| `/websites/github_en` | Actions, API, รีโพสิตอรี, ความปลอดภัย, การดูแลระบบ และ Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) คำสั่งและแฟล็ก |
 
 ### Agent Framework — ใช้ Learn MCP + Context7
 
-บทเรียน Agent Framework อยู่ใน learn.microsoft.com (ใช้ `microsoft_docs_search`) แต่ **GitHub repo** มีรายละเอียด API ที่มักจะล้ำหน้ากว่าเอกสารที่เผยแพร่ — โดยเฉพาะ DevUI REST API อ้างอิง, ตัวเลือก CLI, และ การรวม .NET
+บทแนะนำ Agent Framework อยู่บน learn.microsoft.com (ใช้ `microsoft_docs_search`)แต่ **รีโพสิตอรี GitHub** มีรายละเอียดระดับ API ซึ่งมักจะใหม่กว่าเอกสารที่เผยแพร่แล้ว โดยเฉพาะข้อมูลอ้างอิง REST API ของ DevUI, ตัวเลือก CLI และการผสานรวม .NET
 
-| ID ไลบรารี | ใช้สำหรับ |
+| รหัสไลบรารี | ใช้สำหรับ |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | บทเรียน — คู่มือ DevUI, การติดตาม, การประสานงานเวิร์กโฟลว์ |
-| `/microsoft/agent-framework` | รายละเอียด API — DevUI REST endpoints, แฟล็ก CLI, การยืนยันตัวตน, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | บทแนะนำ — คู่มือ DevUI, การติดตาม และการประสานงานเวิร์กโฟลว์ |
+| `/microsoft/agent-framework` | รายละเอียด API — ปลายทาง REST ของ DevUI, แฟล็ก CLI, การยืนยันตัวตน และ .NET `AddDevUI`/`MapDevUI` |
 
-**เคล็ดลับ DevUI:** คิวรีแหล่ง Learn สำหรับคู่มือวิธีใช้ แล้วคิวรีแหล่ง repo สำหรับรายละเอียดระดับ API (สคีมา endpoint, การตั้งพร็อกซี, โทเค็นการยืนยัน)
+**เคล็ดลับ DevUI:** ค้นหาแหล่งที่มาของเว็บไซต์ Learn สำหรับคู่มือวิธีทำ จากนั้นค้นหาแหล่งที่มาของรีโพสิตอรีสำหรับข้อมูลเฉพาะระดับ API (สคีมาปลายทาง การกำหนดค่าพร็อกซี โทเค็นการยืนยันตัวตน).
 
 ---
 
 ## การตั้งค่า Context7
 
-สำหรับคำถาม Context7 ใดๆ ให้แก้ไข ID ไลบรารีก่อน (ครั้งเดียวต่อเซสชัน):
+สำหรับการค้นหา Context7 ทุกครั้ง ให้แก้ไขรหัสไลบรารีก่อน (ทำครั้งเดียวต่อเซสชัน):
 
 1. เรียก `mcp_context7_resolve-library-id` พร้อมชื่อเทคโนโลยี
-2. เรียก `mcp_context7_query-docs` ด้วย ID ไลบรารีที่ได้และคำถามเจาะจง
+2. เรียก `mcp_context7_query-docs` พร้อมรหัสไลบรารีที่ได้และคำค้นที่เจาะจง
 
 ---
 
-## การเขียนคำถามให้ได้ผล
+## การเขียนคำค้นที่มีประสิทธิภาพ
 
-ระบุให้ชัดเจน — รวมเวอร์ชัน, ความตั้งใจ, และภาษา:
+ระบุให้เจาะจง — ใส่เวอร์ชัน จุดประสงค์ และภาษา:
 
 ```
 # ❌ Too broad
@@ -109,9 +109,9 @@ description: ค้นหาข้อมูลในเอกสารอย่�
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-รวมบริบท:
+ใส่บริบท:
 - **เวอร์ชัน** เมื่อเกี่ยวข้อง (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **ความตั้งใจงาน** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **จุดประสงค์ของงาน** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
 - **ภาษา** สำหรับเอกสารหลายภาษา (`Python`, `TypeScript`, `C#`)
 
 ---

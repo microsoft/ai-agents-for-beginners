@@ -1,100 +1,95 @@
 ---
 name: microsoft-docs
-description: Hivatalos Microsoft dokumentáció lekérdezése fogalmak, útmutatók és kódpéldák
-  megtalálásához az Azure, .NET, Agent Framework, Aspire, VS Code, GitHub és még sok
-  más területén. Alapértelmezés szerint a Microsoft Learn MCP-t használja, a Context7
-  és Aspire MCP pedig azokhoz a tartalmakhoz, amelyek a learn.microsoft.com oldalon
-  kívül érhetők el.
 ---
 # Microsoft Docs
 
-Kutatási készség a Microsoft technológiai ökoszisztémához. Magában foglalja a learn.microsoft.com-ot és az azon kívül élő dokumentációt (VS Code, GitHub, Aspire, Agent Framework repók).
+Kutatási készség a Microsoft technológiai ökoszisztémájához. A learn.microsoft.com webhelyet és az azon kívüli dokumentációkat fedi le (VS Code-, GitHub-, Aspire- és Agent Framework-repozitóriumok).
 
 ---
 
 ## Alapértelmezett: Microsoft Learn MCP
 
-Használd ezeket az eszközöket **mindenhez a learn.microsoft.com-on** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows és még több. Ez az elsődleges eszköz a Microsoft dokumentációs lekérdezések túlnyomó többségéhez.
+Ezeket az eszközöket használd a **learn.microsoft.com teljes tartalmához** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows és mások. Ez az elsődleges eszköz a Microsoft dokumentációjával kapcsolatos lekérdezések túlnyomó többségéhez.
 
-| Eszköz | Cél |
+| Eszköz | Rendeltetés |
 |------|---------|
-| `microsoft_docs_search` | Keresés a learn.microsoft.com-on — fogalmak, útmutatók, oktatóanyagok, konfiguráció |
-| `microsoft_code_sample_search` | Működő kódrészletek keresése a Learn docsból. A legjobb eredményért add át a `language` (`python`, `csharp`, stb.) |
-| `microsoft_docs_fetch` | Teljes oldal tartalmának lekérése egy adott URL-ről (amikor a keresési kivonatok nem elegendőek) |
+| `microsoft_docs_search` | A learn.microsoft.com keresése — fogalmak, útmutatók, oktatóanyagok, konfiguráció |
+| `microsoft_code_sample_search` | Működő kódrészletek keresése a Learn dokumentumaiban. Add meg a következőt: `language` (`python`, `csharp`, stb.) a legjobb eredményekért |
+| `microsoft_docs_fetch` | Teljes oldal tartalmának lekérése egy adott URL-ről (ha a keresési kivonatok nem elegendők) |
 
-Használd az `microsoft_docs_fetch`-t a keresés után, amikor teljes oktatóanyagokra, minden konfigurációs lehetőségre van szükség, vagy ha a keresési kivonatok rövidítve jelennek meg.
+Használd a következőt: `microsoft_docs_fetch` a keresés után, ha teljes oktatóanyagokra, az összes konfigurációs lehetőségre van szükséged, vagy ha a keresési kivonatok csonkák.
 
 ---
 
-## Kivételek: Mikor Használj Más Eszközöket
+## Kivételek: mikor használj más eszközöket
 
-A következő kategóriák a **learn.microsoft.com-on kívül** élnek. Használd helyette a megjelölt eszközt.
+A következő kategóriák dokumentációja **a learn.microsoft.com webhelyen kívül található** . Helyette a megadott eszközt használd.
 
-### Aspire — Használd az Aspire MCP Servert (ajánlott) vagy a Context7-et
+### Aspire — használd az Aspire MCP Servert (előnyben részesített) vagy a Context7-et
 
-Az Aspire dokumentációk az **aspire.dev** oldalon találhatók, nem a Learn-en. A legjobb eszköz a te Aspire CLI verziódtól függ:
+Az Aspire dokumentációja az **aspire.dev**, webhelyen található, nem a Learnen. A legjobb eszköz az Aspire CLI-verziódtól függ:
 
-**CLI 13.2+** (ajánlott) — Az Aspire MCP szerver beépített dokumentációs kereső eszközöket tartalmaz:
+**CLI 13.2+** (ajánlott) — Az Aspire MCP-kiszolgáló beépített dokumentációkereső eszközöket tartalmaz:
 
-| MCP Eszköz | Leírás |
+| MCP-eszköz | Leírás |
 |----------|-------------|
-| `list_docs` | Felsorolja az aspire.dev összes elérhető dokumentációját |
-| `search_docs` | Súlyozott lexikális keresés az aspire.dev tartalomban |
-| `get_doc` | Egy adott dokumentum lekérése slug alapján |
+| `list_docs` | Felsorolja az aspire.dev webhelyen elérhető összes dokumentációt |
+| `search_docs` | Súlyozott lexikai keresés az aspire.dev tartalmaiban |
+| `get_doc` | Egy adott dokumentum lekérése a slugja alapján |
 
-Ezek az Aspire CLI 13.2-ben érkeznek ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Frissítéshez: `aspire update --self --channel daily`.
+Ezek az Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028))részeként érhetők el. Frissítésükhöz: `aspire update --self --channel daily`.
 
-**CLI 13.1** — Az MCP szerver integrációs lekérdezést biztosít (`list_integrations`, `get_integration_docs`), de **nem** tartalomkeresőt. Ebben az esetben használd a Context7-et:
+**CLI 13.1** — Az MCP-kiszolgáló integrációkeresést biztosít, (`list_integrations`, `get_integration_docs`) de **nem** dokumentációkeresést. Helyette használd a Context7-et:
 
-| Könyvtár ID | Használat |
+| Könyvtárazonosító | Mire használd |
 |---|---|
-| `/microsoft/aspire.dev` | Elsődleges — útmutatók, integrációk, CLI referencia, telepítés |
-| `/microsoft/aspire` | Futásidejű forrás — API belső részletek, implementációs részletek |
+| `/microsoft/aspire.dev` | Elsődleges — útmutatók, integrációk, CLI-referencia, üzembe helyezés |
+| `/microsoft/aspire` | Futásidejű forráskód — API-belső részletek, implementációs részletek |
 | `/communitytoolkit/aspire` | Közösségi integrációk — Go, Java, Node.js, Ollama |
 
-### VS Code — Használd a Context7-et
+### VS Code — használd a Context7-et
 
-A VS Code dokumentációk a **code.visualstudio.com** oldalon találhatók, nem a Learn-en.
+A VS Code dokumentációja a **code.visualstudio.com**, webhelyen található, nem a Learnen.
 
-| Könyvtár ID | Használat |
+| Könyvtárazonosító | Mire használd |
 |---|---|
 | `/websites/code_visualstudio` | Felhasználói dokumentáció — beállítások, funkciók, hibakeresés, távoli fejlesztés |
-| `/websites/code_visualstudio_api` | Bővítmény API — webnézetek, TreeViews, parancsok, hozzájárulási pontok |
+| `/websites/code_visualstudio_api` | Bővítmény-API — webnézetek, TreeView-k, parancsok, közreműködési pontok |
 
-### GitHub — Használd a Context7-et
+### GitHub — használd a Context7-et
 
-A GitHub dokumentációk a **docs.github.com** és **cli.github.com** oldalakon találhatók.
+A GitHub dokumentációja a **docs.github.com** és a **cli.github.com**.
 
-| Könyvtár ID | Használat |
+| webhelyen található | Könyvtárazonosító |
 |---|---|
-| `/websites/github_en` | Műveletek, API, repo-k, biztonság, adminisztráció, Copilot |
-| `/websites/cli_github` | GitHub CLI (`gh`) parancsok és kapcsolók |
+| `/websites/github_en` | Mire használd |
+| `/websites/cli_github` | Actions, API, repók, biztonság, adminisztráció, Copilot (`gh`) GitHub CLI |
 
-### Agent Framework — Használd a Learn MCP + Context7-et
+### Agent Framework — használd a Learn MCP-t és a Context7-et
 
-Az Agent Framework oktatóanyagok a learn.microsoft.com-on vannak (használd `microsoft_docs_search`-t), de a **GitHub repó** API szintű részleteket tartalmaz, amelyek gyakran megelőzik a közzétett dokumentumokat — különösen a DevUI REST API referencia, CLI opciók, és .NET integráció.
+Az Agent Framework oktatóanyagai a learn.microsoft.com webhelyen találhatók; (használd `microsoft_docs_search`), de a **GitHub-repozitórium** API-szintű részleteket tartalmaz, amelyek gyakran naprakészebbek a közzétett dokumentációnál — különösen a DevUI REST API-referenciája, a CLI-beállítások és a .NET-integráció tekintetében.
 
-| Könyvtár ID | Használat |
+| Könyvtárazonosító | Mire használd |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Oktatóanyagok — DevUI útmutatók, nyomkövetés, munkafolyamat-irányítás |
-| `/microsoft/agent-framework` | API részletek — DevUI REST végpontok, CLI kapcsolók, hitelesítés, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Oktatóanyagok — DevUI-útmutatók, nyomkövetés, munkafolyamatok összehangolása |
+| `/microsoft/agent-framework` | API-részletek — DevUI REST-végpontok, CLI-jelzők, hitelesítés, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI tipp:** Lekérdezd először a Learn webhely forrását a használati útmutatókért, majd a repó forrását az API szintű specifikumokért (végpont sémák, proxy konfiguráció, hitelesítő tokenek).
+**DevUI-tipp:** A hogyan útmutatókhoz kérdezd le a Learn webhelyének forrását, az API-szintű részletekhez pedig a repó forrását (végpont-sémák, proxykonfiguráció, hitelesítési tokenek).
 
 ---
 
-## Context7 Beállítás
+## Context7 beállítása
 
-Bármilyen Context7 lekérdezéshez először oldd fel a könyvtár ID-t (egyszer minden munkamenetben):
+Minden Context7-lekérdezés előtt először oldd fel a könyvtárazonosítót (munkamenetenként egyszer):
 
-1. Hívd meg `mcp_context7_resolve-library-id`-t a technológia nevével
-2. Hívd meg `mcp_context7_query-docs`-t a visszakapott könyvtár ID-vel és egy konkrét lekérdezéssel
+1. Hívd meg a `mcp_context7_resolve-library-id` a technológia nevével
+2. Hívd meg a `mcp_context7_query-docs` a kapott könyvtárazonosítóval és egy konkrét lekérdezéssel
 
 ---
 
-## Hatékony Lekérdezések Írása
+## Hatékony lekérdezések írása
 
-Légy konkrét — add meg a verziót, a célt és a nyelvet:
+Légy konkrét — add meg a verziót, a célt és a programozási nyelvet:
 
 ```
 # ❌ Too broad
@@ -110,10 +105,10 @@ Légy konkrét — add meg a verziót, a célt és a nyelvet:
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-Add meg a kontextust:
+Adj meg kontextust:
 - **Verzió** ha releváns (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Feladat célja** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Nyelv** a poliglott dokumentációkhoz (`Python`, `TypeScript`, `C#`)
+- **A feladat célja** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Nyelv** többnyelvű dokumentáció esetén (`Python`, `TypeScript`, `C#`)
 
 ---
 

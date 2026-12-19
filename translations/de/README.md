@@ -1,25 +1,25 @@
-# KI-Agenten für Anfänger – Ein Kurs
+# KI-Agenten für Einsteiger – Ein Kurs
 
-![KI-Agenten für Anfänger](../../translated_images/de/repo-thumbnailv3.917487e234b90100.webp)
+![KI-Agenten für Einsteiger](../../translated_images/de/repo-thumbnailv3.917487e234b90100.webp)
 
-## Ein Kurs, der alles vermittelt, was Sie wissen müssen, um mit dem Entwickeln von KI-Agenten zu beginnen
+## Ein Kurs, der Ihnen alles vermittelt, was Sie wissen müssen, um mit dem Erstellen von KI-Agenten zu beginnen
 
 [![GitHub-Lizenz](https://img.shields.io/github/license/microsoft/ai-agents-for-beginners.svg)](https://github.com/microsoft/ai-agents-for-beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
 [![GitHub-Mitwirkende](https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
 [![GitHub-Issues](https://img.shields.io/github/issues/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/issues/?WT.mc_id=academic-105485-koreyst)
 [![GitHub-Pull-Requests](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
-[![PRs willkommen](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
+[![Pull Requests willkommen](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
 ### 🌐 Mehrsprachige Unterstützung
 
-#### Übersetzungen, gepflegt mit [Co-op Translator](https://github.com/Azure/co-op-translator)
+#### Übersetzungen gepflegt mit [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabisch](../ar/README.md) | [Bengalisch](../bn/README.md) | [Bulgarisch](../bg/README.md) | [Birmanisch (Myanmar)](../my/README.md) | [Chinesisch (vereinfacht)](../zh-CN/README.md) | [Chinesisch (traditionell, Hongkong)](../zh-HK/README.md) | [Chinesisch (traditionell, Macau)](../zh-MO/README.md) | [Chinesisch (traditionell, Taiwan)](../zh-TW/README.md) | [Kroatisch](../hr/README.md) | [Tschechisch](../cs/README.md) | [Dänisch](../da/README.md) | [Niederländisch](../nl/README.md) | [Estnisch](../et/README.md) | [Finnisch](../fi/README.md) | [Französisch](../fr/README.md) | [Deutsch](./README.md) | [Griechisch](../el/README.md) | [Hebräisch](../he/README.md) | [Hindi](../hi/README.md) | [Ungarisch](../hu/README.md) | [Indonesisch](../id/README.md) | [Italienisch](../it/README.md) | [Japanisch](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreanisch](../ko/README.md) | [Litauisch](../lt/README.md) | [Malaiisch](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalesisch](../ne/README.md) | [Nigerianisches Pidgin](../pcm/README.md) | [Norwegisch](../no/README.md) | [Persisch (Farsi)](../fa/README.md) | [Polnisch](../pl/README.md) | [Portugiesisch (Brasilien)](../pt-BR/README.md) | [Portugiesisch (Portugal)](../pt-PT/README.md) | [Panjabi (Gurmukhi)](../pa/README.md) | [Rumänisch](../ro/README.md) | [Russisch](../ru/README.md) | [Serbisch (Kyrillisch)](../sr/README.md) | [Slowakisch](../sk/README.md) | [Slowenisch](../sl/README.md) | [Spanisch](../es/README.md) | [Suaheli](../sw/README.md) | [Schwedisch](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thailändisch](../th/README.md) | [Türkisch](../tr/README.md) | [Ukrainisch](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamesisch](../vi/README.md)
+[Arabisch](../ar/README.md) | [Bengalisch](../bn/README.md) | [Bulgarisch](../bg/README.md) | [Birmanisch (Myanmar)](../my/README.md) | [Chinesisch (Vereinfacht)](../zh-CN/README.md) | [Chinesisch (Traditionell, Hongkong)](../zh-HK/README.md) | [Chinesisch (Traditionell, Macau)](../zh-MO/README.md) | [Chinesisch (Traditionell, Taiwan)](../zh-TW/README.md) | [Kroatisch](../hr/README.md) | [Tschechisch](../cs/README.md) | [Dänisch](../da/README.md) | [Niederländisch](../nl/README.md) | [Estnisch](../et/README.md) | [Finnisch](../fi/README.md) | [Französisch](../fr/README.md) | [Deutsch](./README.md) | [Griechisch](../el/README.md) | [Hebräisch](../he/README.md) | [Hindi](../hi/README.md) | [Ungarisch](../hu/README.md) | [Indonesisch](../id/README.md) | [Italienisch](../it/README.md) | [Japanisch](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreanisch](../ko/README.md) | [Litauisch](../lt/README.md) | [Malaiisch](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalesisch](../ne/README.md) | [Nigerianisches Pidgin](../pcm/README.md) | [Norwegisch](../no/README.md) | [Persisch (Farsi)](../fa/README.md) | [Polnisch](../pl/README.md) | [Portugiesisch (Brasilien)](../pt-BR/README.md) | [Portugiesisch (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumänisch](../ro/README.md) | [Russisch](../ru/README.md) | [Serbisch (Kyrillisch)](../sr/README.md) | [Slowakisch](../sk/README.md) | [Slowenisch](../sl/README.md) | [Spanisch](../es/README.md) | [Swahili](../sw/README.md) | [Schwedisch](../sv/README.md) | [Tagalog (Filipino)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thailändisch](../th/README.md) | [Türkisch](../tr/README.md) | [Ukrainisch](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamesisch](../vi/README.md)
 
-> **Möchten Sie lieber lokal klonen?**
+> **Lieber lokal klonen??**
 >
-> Dieses Repository enthält Übersetzungen in über 50 Sprachen, wodurch sich die Downloadgröße erheblich erhöht. Um ohne Übersetzungen zu klonen, verwenden Sie Sparse Checkout:
+> Dieses Repository enthält Übersetzungen in mehr als 50 Sprachen, wodurch der Download erheblich größer wird. Um das Repository ohne Übersetzungen zu klonen, verwenden Sie Sparse Checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -35,99 +35,99 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Damit erhalten Sie alles, was Sie benötigen, um den Kurs mit einem deutlich schnelleren Download abzuschließen.
+> Damit erhalten Sie alles, was Sie für den Kurs benötigen – bei deutlich schnellerem Download.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Weitere Sprachoptionen finden Sie unter [Von Co-op Translator unterstützte Sprachen](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md).**
+**Weitere Sprachoptionen finden Sie unter [den unterstützten Sprachen von Co-op Translator](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md).**
 
 [![GitHub-Beobachter](https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst)
 [![GitHub-Forks](https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst)
 [![GitHub-Sterne](https://img.shields.io/github/stars/microsoft/ai-agents-for-beginners.svg?style=social&label=Star)](https://GitHub.com/microsoft/ai-agents-for-beginners/stargazers/?WT.mc_id=academic-105485-koreyst)
 
-[![Microsoft Foundry Discord](https://dcbadge.limes.pink/api/server/ATgtXmAS5D)](https://discord.com/invite/ATgtXmAS5D)
+[![Microsoft Foundry-Discord](https://dcbadge.limes.pink/api/server/ATgtXmAS5D)](https://discord.com/invite/ATgtXmAS5D)
 
 
 ## 🌱 Erste Schritte
 
-Dieser Kurs umfasst Lektionen zu den Grundlagen der Entwicklung von KI-Agenten. Jede Lektion behandelt ein eigenes Thema – beginnen Sie also einfach dort, wo Sie möchten!
+Dieser Kurs umfasst Lektionen zu den Grundlagen der Entwicklung von KI-Agenten. Jede Lektion behandelt ein eigenes Thema. Beginnen Sie also, wo immer Sie möchten!
 
-Dieser Kurs ist mehrsprachig verfügbar. Die [verfügbaren Sprachen finden Sie hier](#-multi-language-support). 
+Dieser Kurs unterstützt mehrere Sprachen. Eine Übersicht finden Sie hier: [verfügbare Sprachen](#-multi-language-support). 
 
-Einen empfohlenen Lernpfad und Fragen zur Wiederholung jeder Lektion finden Sie im [Lernleitfaden](./STUDY_GUIDE.md).
+Wenn Sie einen empfohlenen Lernpfad und Wiederholungsfragen zu den einzelnen Lektionen möchten, sehen Sie sich den [Lernleitfaden](./STUDY_GUIDE.md).
 
-Wenn Sie zum ersten Mal mit generativen KI-Modellen arbeiten, sehen Sie sich unseren Kurs [Generative KI für Anfänger](https://aka.ms/genai-beginners) an, der 21 Lektionen zur Entwicklung mit GenAI umfasst.
+Wenn Sie zum ersten Mal mit generativen KI-Modellen arbeiten, werfen Sie einen Blick auf unseren Kurs [Generative KI für Einsteiger](https://aka.ms/genai-beginners) , der 21 Lektionen zur Entwicklung mit generativer KI umfasst.
 
-Vergessen Sie nicht, diesem Repository einen [Stern (🌟) zu geben](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) und es zu [forken](https://github.com/microsoft/ai-agents-for-beginners/fork), um den Code auszuführen.
+Vergessen Sie nicht, diesem Repository einen [Stern zu geben (🌟) und](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) sowie [einen Fork dieses Repositorys zu erstellen](https://github.com/microsoft/ai-agents-for-beginners/fork) , um den Code auszuführen.
 
-### Lernen Sie andere Kursteilnehmer kennen und erhalten Sie Antworten auf Ihre Fragen
+### Lernen Sie andere Teilnehmende kennen und erhalten Sie Antworten auf Ihre Fragen
 
-Wenn Sie nicht weiterkommen oder Fragen zur Entwicklung von KI-Agenten haben, treten Sie unserem speziellen Discord-Kanal auf [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) bei.
+Wenn Sie nicht weiterkommen oder Fragen zur Entwicklung von KI-Agenten haben, besuchen Sie unseren eigens dafür eingerichteten Discord-Kanal auf dem [Microsoft Foundry-Discord](https://aka.ms/ai-agents/discord).
 
 ### Was Sie benötigen 
 
-Jede Lektion in diesem Kurs enthält Codebeispiele, die Sie im Ordner code_samples finden. Sie können dieses Repository [forken](https://github.com/microsoft/ai-agents-for-beginners/fork), um eine eigene Kopie zu erstellen.  
+Jede Lektion dieses Kurses enthält Codebeispiele, die Sie im Ordner code_samples finden. Sie können [einen Fork dieses Repositorys erstellen](https://github.com/microsoft/ai-agents-for-beginners/fork) , um Ihre eigene Kopie anzulegen.  
 
-Die Python-Notebooks führen Microsoft Agent Framework-Agenten in Ihrem Jupyter-Kernel aus und rufen die Responses API in einem Microsoft Foundry-Projekt auf. Durch das Ausführen eines Notebooks wird kein Agent bereitgestellt. In späteren Lektionen erfahren Sie mehr über verwaltete Prompt-Agenten und die Bereitstellung Ihres eigenen Codes als gehosteter Agent.
+Die Python-Notebooks führen Microsoft Agent Framework-Agenten in Ihrem Jupyter-Kernel aus und rufen die Responses API in einem Microsoft Foundry-Projekt auf. Beim Ausführen eines Notebooks wird kein Agent bereitgestellt. In späteren Lektionen geht es um verwaltete Prompt-Agenten und darum, Ihren eigenen Code als gehosteten Agenten bereitzustellen.
 
-- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — für die Cloud-Beispiele ist ein Azure-Abonnement erforderlich. Sie können ein persönliches Microsoft-Konto verwenden; ein Geschäfts- oder Schulkonto und ein neuer Mandant sind nicht erforderlich. Informationen zur Anmeldung und zum Projektzugriff finden Sie unter [Kurseinrichtung](./00-course-setup/README.md).
+- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) – für die Cloud-Beispiele ist ein Azure-Abonnement erforderlich. Sie können ein persönliches Microsoft-Konto verwenden; ein Geschäfts- oder Schulkonto sowie ein neuer Mandant sind nicht erforderlich. Weitere Informationen finden Sie unter [Kurseinrichtung](./00-course-setup/README.md) für die Anmeldung und den Projektzugriff.
 
 In diesem Kurs werden die folgenden KI-Agent-Frameworks und -Dienste von Microsoft verwendet:
 
 - [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/agent-framework/overview/)
 - [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 
-Einige Codebeispiele unterstützen auch alternative OpenAI-kompatible Anbieter wie [MiniMax](https://platform.minimaxi.com/), der Modelle mit großem Kontextfenster (bis zu 204K Tokens) anbietet. Konfigurationsdetails finden Sie unter [Kurseinrichtung](./00-course-setup/README.md).
+Einige Codebeispiele unterstützen auch alternative OpenAI-kompatible Anbieter wie [MiniMax](https://platform.minimaxi.com/), das Modelle mit großem Kontextfenster anbietet (mit bis zu 204K Tokens). Einzelheiten zur Konfiguration finden Sie unter [Kurseinrichtung](./00-course-setup/README.md) .
 
 Weitere Informationen zum Ausführen des Codes für diesen Kurs finden Sie unter [Kurseinrichtung](./00-course-setup/README.md).
 
 ## 🙏 Möchten Sie helfen?
 
-Haben Sie Vorschläge oder Rechtschreib- oder Codefehler entdeckt? [Erstellen Sie ein Issue](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) oder [stellen Sie einen Pull Request](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst).
+Haben Sie Vorschläge entdeckt oder Rechtschreib- beziehungsweise Codefehler gefunden? [Erstellen Sie ein Issue](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) oder [einen Pull Request](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
 
 
-## 📂 Jede Lektion umfasst
+## 📂 Jede Lektion enthält
 
-- Eine schriftliche Lektion in der README-Datei, mit Video, sofern verfügbar
-- Python- und/oder .NET-Codebeispiele; die meisten cloudbasierten Python-Beispiele verwenden Microsoft Agent Framework mit Microsoft Foundry
-- Links zu zusätzlichen Ressourcen, um Ihr Lernen fortzusetzen
+- eine schriftliche Lektion in der README sowie, sofern verfügbar, ein Video
+- Python-/und/oder .NET-Codebeispiele; die meisten Python-Cloud-Beispiele verwenden Microsoft Agent Framework mit Microsoft Foundry
+- Links zu weiteren Ressourcen, mit denen Sie Ihr Wissen vertiefen können
 
 
 ## 🗃️ Lektionen
 
-| **Lektion**                                   | **Text & Code**                                    | **Video**                                                  | **Zusätzliches Lernen**                                                                     |
+| **Lektion**                                   | **Text und Code**                                    | **Video**                                                  | **Zusätzliche Lernmaterialien**                                                                     |
 |----------------------------------------------|----------------------------------------------------|------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| Einführung in KI-Agenten und Anwendungsfälle von Agenten       | [Link](./01-intro-to-ai-agents/README.md)          | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Erkundung agentischer KI-Frameworks              | [Link](./02-explore-agentic-frameworks/README.md)  | [Video](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Agentische Designmuster verstehen     | [Link](./03-agentic-design-patterns/README.md)     | [Video](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Designmuster für den Werkzeugeinsatz                      | [Link](./04-tool-use/README.md)                    | [Video](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Agentisches RAG                                  | [Link](./05-agentic-rag/README.md)                 | [Video](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Einführung in KI-Agenten und ihre Anwendungsfälle       | [Link](./01-intro-to-ai-agents/README.md)          | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| KI-Agent-Frameworks erkunden              | [Link](./02-explore-agentic-frameworks/README.md)  | [Video](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| KI-Agent-Entwurfsmuster verstehen     | [Link](./03-agentic-design-patterns/README.md)     | [Video](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Entwurfsmuster für den Werkzeugeinsatz                      | [Link](./04-tool-use/README.md)                    | [Video](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Agentic RAG                                  | [Link](./05-agentic-rag/README.md)                 | [Video](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Vertrauenswürdige KI-Agenten entwickeln               | [Link](./06-building-trustworthy-agents/README.md) | [Video](https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK ) | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Designmuster für die Planung                      | [Link](./07-planning-design/README.md)             | [Video](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Designmuster für mehrere Agenten                   | [Link](./08-multi-agent/README.md)                 | [Video](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Designmuster für Metakognition                 | [Link](./09-metacognition/README.md)               | [Video](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Entwurfsmuster für Planung                      | [Link](./07-planning-design/README.md)             | [Video](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Entwurfsmuster für mehrere Agenten                   | [Link](./08-multi-agent/README.md)                 | [Video](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Entwurfsmuster für Metakognition                 | [Link](./09-metacognition/README.md)               | [Video](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | KI-Agenten in der Produktion                      | [Link](./10-ai-agents-production/README.md)        | [Video](https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Agentische Protokolle verwenden (MCP, A2A und NLWeb) | [Link](./11-agentic-protocols/README.md)           | [Video](https://youtu.be/X-Dh9R3Opn8)                                 | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Agentenprotokolle verwenden (MCP, A2A und NLWeb) | [Link](./11-agentic-protocols/README.md)           | [Video](https://youtu.be/X-Dh9R3Opn8)                                 | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Kontext-Engineering für KI-Agenten            | [Link](./12-context-engineering/README.md)         | [Video](https://youtu.be/F5zqRV7gEag)                                 | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Agentisches Gedächtnis verwalten                      | [Link](./13-agent-memory/README.md)     |      [Video](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
+| Agentengedächtnis verwalten                      | [Link](./13-agent-memory/README.md)     |      [Video](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
 | Microsoft Agent Framework erkunden                         | [Link](./14-microsoft-agent-framework/README.md)                            |                                                            |                                                                                        |
-| Agenten zur Computersteuerung (CUA) entwickeln           | [Link](./15-browser-use/README.md)     |                                                            | [Link](https://docs.browser-use.com/examples/templates/playwright-integration)         |
+| Agenten zur Computersteuerung entwickeln (CUA)           | [Link](./15-browser-use/README.md)     |                                                            | [Link](https://docs.browser-use.com/examples/templates/playwright-integration)         |
 | Skalierbare Agenten bereitstellen                    | [Link](./16-deploying-scalable-agents/README.md) |                                                    | [Link](https://learn.microsoft.com/azure/foundry/agents/overview)                      |
 | Lokale KI-Agenten erstellen                     | [Link](./17-creating-local-ai-agents/README.md)  |                                                    | [Link](https://learn.microsoft.com/azure/foundry-local/get-started)                   |
 | KI-Agenten absichern                           | [Link](./18-securing-ai-agents/README.md)  |                                                            | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 
 ## 🎒 Weitere Kurse
 
-Unser Team erstellt weitere Kurse! Sehen Sie sich diese an:
+Unser Team erstellt weitere Kurse! Schauen Sie sich diese an:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
-[![LangChain4j für Anfänger](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
-[![LangChain.js für Anfänger](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
-[![LangChain für Anfänger](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain4j für Einsteiger](https://img.shields.io/badge/LangChain4j%20for%20Beginners-22C55E?style=for-the-badge&&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchain4j-for-beginners)
+[![LangChain.js für Einsteiger](https://img.shields.io/badge/LangChain.js%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://aka.ms/langchainjs-for-beginners?WT.mc_id=m365-94501-dwahlin)
+[![LangChain für Einsteiger](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / Agents
+### Azure / Edge / MCP / Agenten
 [![AZD für Anfänger](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Edge-KI für Anfänger](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP für Anfänger](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
@@ -144,7 +144,7 @@ Unser Team erstellt weitere Kurse! Sehen Sie sich diese an:
 ---
  
 ### Grundlagen
-[![ML für Anfänger](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
+[![Maschinelles Lernen für Anfänger](https://img.shields.io/badge/ML%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=22C55E)](https://aka.ms/ml-beginners?WT.mc_id=academic-105485-koreyst)
 [![Data Science für Anfänger](https://img.shields.io/badge/Data%20Science%20for%20Beginners-84CC16?style=for-the-badge&labelColor=E5E7EB&color=84CC16)](https://aka.ms/datascience-beginners?WT.mc_id=academic-105485-koreyst)
 [![KI für Anfänger](https://img.shields.io/badge/AI%20for%20Beginners-A3E635?style=for-the-badge&labelColor=E5E7EB&color=A3E635)](https://aka.ms/ai-beginners?WT.mc_id=academic-105485-koreyst)
 [![Cybersicherheit für Anfänger](https://img.shields.io/badge/Cybersecurity%20for%20Beginners-F97316?style=for-the-badge&labelColor=E5E7EB&color=F97316)](https://github.com/microsoft/Security-101?WT.mc_id=academic-96948-sayoung)
@@ -155,47 +155,47 @@ Unser Team erstellt weitere Kurse! Sehen Sie sich diese an:
 ---
  
 ### Copilot-Reihe
-[![Copilot für KI-Pair-Programming](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot für KI-gestütztes Programmieren](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot für C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
 [![Copilot-Abenteuer](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
 ## 🌟 Dank an die Community
 
-Vielen Dank an [Shivam Goyal](https://www.linkedin.com/in/shivam2003/) für die Bereitstellung wichtiger Codebeispiele zur Veranschaulichung von Agentic RAG. 
+Dank an [Shivam Goyal](https://www.linkedin.com/in/shivam2003/) für seinen Beitrag wichtiger Codebeispiele, die Agentic RAG veranschaulichen. 
 
 ## Mitwirken
 
-Dieses Projekt freut sich über Beiträge und Vorschläge.  Für die meisten Beiträge müssen Sie einer
-Contributor License Agreement (CLA) zustimmen, in dem Sie erklären, dass Sie das Recht haben, uns die Rechte an Ihrem Beitrag einzuräumen,
-und dies auch tatsächlich tun. Weitere Informationen finden Sie unter <https://cla.opensource.microsoft.com>.
+Dieses Projekt begrüßt Beiträge und Vorschläge. Für die meisten Beiträge müssen Sie einer
+Contributor License Agreement (CLA) zustimmen, in der Sie erklären, dass Sie das Recht haben und uns tatsächlich
+die Rechte zur Nutzung Ihres Beitrags einräumen. Weitere Informationen finden Sie unter <https://cla.opensource.microsoft.com>.
 
-Wenn Sie einen Pull Request einreichen, stellt ein CLA-Bot automatisch fest, ob Sie ein
-CLA einreichen müssen, und versieht den PR entsprechend (z. B. mit einer Statusprüfung oder einem Kommentar). Folgen Sie einfach den Anweisungen
-des Bots. Dies müssen Sie nur einmal für alle Repos tun, die unser CLA verwenden.
+Wenn Sie einen Pull Request einreichen, stellt ein CLA-Bot automatisch fest, ob Sie
+ein CLA bereitstellen müssen, und versieht den PR entsprechend (z. B. mit einer Statusprüfung oder einem Kommentar). Befolgen Sie einfach die Anweisungen
+des Bots. Dies müssen Sie nur einmal für alle Repositories tun, die unser CLA verwenden.
 
-Für dieses Projekt gilt der [Microsoft Open Source-Verhaltenskodex](https://opensource.microsoft.com/codeofconduct/).
+Dieses Projekt hat den [Microsoft Open Source-Verhaltenskodex](https://opensource.microsoft.com/codeofconduct/).
 Weitere Informationen finden Sie in den [FAQ zum Verhaltenskodex](https://opensource.microsoft.com/codeofconduct/faq/) oder
-wenden Sie sich mit weiteren Fragen oder Kommentaren an [opencode@microsoft.com](mailto:opencode@microsoft.com).
+wenden Sie sich an [opencode@microsoft.com](mailto:opencode@microsoft.com) wenn Sie weitere Fragen oder Anmerkungen haben.
 
 ## Marken
 
-Dieses Projekt kann Marken oder Logos von Projekten, Produkten oder Diensten enthalten. Die autorisierte Verwendung von Microsoft-
-Marken oder -Logos unterliegt den
-[Microsoft-Richtlinien zu Marken und Branding](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general) und muss diesen entsprechen.
-Die Verwendung von Microsoft-Marken oder -Logos in modifizierten Versionen dieses Projekts darf keine Verwirrung stiften oder eine Unterstützung durch Microsoft suggerieren.
-Jede Verwendung von Marken oder Logos Dritter unterliegt den Richtlinien der jeweiligen Drittanbieter.
+Dieses Projekt kann Marken oder Logos von Projekten, Produkten oder Dienstleistungen enthalten. Die autorisierte Verwendung von Marken oder Logos von Microsoft
+unterliegt den
+[Microsoft-Richtlinien zu Marken und Branding](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
+Die Verwendung von Microsoft-Marken oder -Logos in modifizierten Versionen dieses Projekts darf keine Verwechslung verursachen und keine Unterstützung durch Microsoft suggerieren.
+Die Verwendung von Marken oder Logos Dritter unterliegt den Richtlinien der jeweiligen Dritten.
 
 ## Hilfe erhalten
 
 
-Wenn Sie nicht weiterkommen oder Fragen zur Entwicklung von KI-Apps haben, treten Sie bei:
+Wenn Sie nicht weiterkommen oder Fragen zum Erstellen von KI-Apps haben, besuchen Sie:
 
 [![Microsoft Foundry Discord](https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&logo=discord&color=5865f2&logoColor=fff)](https://aka.ms/foundry/discord)
 
-Wenn Sie Feedback zum Produkt haben oder bei der Entwicklung auf Fehler stoßen, besuchen Sie:
+Wenn Sie Feedback zum Produkt haben oder beim Erstellen auf Fehler stoßen, besuchen Sie:
 
-[![Microsoft Foundry-Entwicklerforum](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 

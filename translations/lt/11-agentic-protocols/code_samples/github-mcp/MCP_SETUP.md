@@ -1,75 +1,77 @@
-# MCP Server Integracijos Gidas
+# MCP serverio integravimo vadovas
 
-## Reikalavimai
-- Įdiegta Node.js (14 ar naujesnė versija)
+## Būtinosios sąlygos
+- Įdiegtas Node.js (14 arba naujesnė versija)
 - npm paketų tvarkyklė
-- Python aplinka su reikalingomis priklausomybėmis
+- Python aplinka su reikiamomis priklausomybėmis
 
-## Nustatymo Žingsniai
+## Sąrankos veiksmai
 
-1. **Įdiekite MCP Server Paketą**  
+1. **Įdiekite MCP serverio paketą**
    ```bash
    npm install -g @modelcontextprotocol/server-github
    ```
 
-2. **Paleiskite MCP Serverį**  
+2. **Paleiskite MCP serverį**
    ```bash
    npx @modelcontextprotocol/server-github
-   ```  
-   Serveris turėtų paleisti ir parodyti prisijungimo URL.
+   ```
+   Serveris turėtų pasileisti ir parodyti prisijungimo URL.
 
-3. **Patikrinkite Prisijungimą**  
-   - Ieškokite kištuko piktogramos (🔌) savo Chainlit sąsajoje  
-   - Šalia kištuko piktogramos turėtų pasirodyti skaičius (1), nurodantis sėkmingą prisijungimą  
-   - Konsolėje turėtų būti rodoma: „GitHub plugin setup completed successfully“ (kartu su papildomomis būsenos eilutėmis)
+3. **Patikrinkite ryšį**
+   - Ieškokite kištuko piktogramos (🔌) savo Chainlit sąsajoje
+   - Skaičius (1) turėtų būti rodomas šalia kištuko piktogramos ir nurodyti, kad prisijungta sėkmingai
+   - Konsolėje turėtų būti rodoma: „GitHub įskiepio sąranka sėkmingai užbaigta“ (kartu su papildomomis būsenos eilutėmis)
 
-## Trikčių Šalinimas
+## Trikčių šalinimas
 
-### Dažnos Problemų Priežastys
+### Dažniausios problemos
 
-1. **Porto Konfliktas**  
+1. **Prievadų konfliktas**
    ```bash
    Error: listen EADDRINUSE: address already in use
-   ```  
-   Sprendimas: Pakeiskite portą naudodami:  
+   ```
+   Sprendimas: pakeiskite prievadą naudodami:
    ```bash
    npx @modelcontextprotocol/server-github --port 3001
    ```
 
-2. **Autentifikacijos Problemų**  
-   - Įsitikinkite, kad GitHub prisijungimo duomenys yra tinkamai sukonfigūruoti  
-   - Patikrinkite, ar .env faile yra reikalingi tokenai  
+2. **Autentifikavimo problemos**
+   - Įsitikinkite, kad GitHub prisijungimo duomenys tinkamai sukonfigūruoti
+   - Patikrinkite, ar .env faile yra reikiami prieigos raktai
    - Patikrinkite GitHub API prieigą
 
-3. **Nepavyko Prisijungti**  
-   - Patikrinkite, ar serveris veikia numatytame porte  
-   - Patikrinkite ugniasienės nustatymus  
-   - Įsitikinkite, kad Python aplinka turi reikalingus paketus
+3. **Nepavyko prisijungti**
+   - Patvirtinkite, kad serveris veikia numatytame prievade
+   - Patikrinkite užkardos nustatymus
+   - Patikrinkite, ar Python aplinkoje yra reikiami paketai
 
-## Prisijungimo Patikrinimas
+## Ryšio patikrinimas
 
-Jūsų MCP serveris tinkamai prijungtas, kai:  
-1. Konsolėje rodoma „GitHub plugin setup completed successfully“  
-2. Prisijungimo žurnaluose rodoma „✓ MCP Connection Status: Active“  
-3. GitHub komandos veikia pokalbių sąsajoje
+MCP serveris prijungtas tinkamai, kai:
+1. Konsolėje rodoma „GitHub įskiepio sąranka sėkmingai užbaigta“
+2. Ryšio žurnaluose rodoma „✓ MCP ryšio būsena: aktyvus“
+3. GitHub komandos veikia pokalbio sąsajoje
 
-## Aplinkos Kintamieji
+## Aplinkos kintamieji
 
-Reikalingi jūsų .env faile:  
+Reikalingi jūsų .env faile:
 ```
 GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
 ```
 
-## Prisijungimo Testavimas
+## Ryšio testavimas
 
-Išsiųskite šį testinį pranešimą pokalbyje:  
+Išsiųskite šią bandomąją žinutę pokalbyje:
 ```
 Show me the repositories for username: [GitHub Username]
-```  
-Sėkmingas atsakymas parodys saugyklos informaciją.
+```
+Sėkmingo atsakymo pavyzdyje bus pateikta saugyklos informacija.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant AI vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudoti profesionalų žmogaus vertimą. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus interpretavimus, atsiradusius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

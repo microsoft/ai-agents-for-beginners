@@ -1,28 +1,28 @@
-# Panustamine
+# Kaastöö tegemine
 
-See projekt võtab vastu panuseid ja ettepanekuid. Enamik panustest nõuab, et nõustuksite panustaja litsentsilepinguga (CLA), milles te deklareerite, et teil on õigus ja te annate meile tegelikult õigused teie panuse kasutamiseks. Täpsemate üksikasjade saamiseks külastage <https://cla.opensource.microsoft.com>.
+See projekt ootab kaastöid ja ettepanekuid. Enamiku kaastööde puhul peate nõustuma kaastöölitsentsi lepinguga (CLA) millega kinnitate, et teil on õigus anda meile õigused oma kaastöö kasutamiseks ja te seda ka tegelikult teete. Lisateavet leiate aadressilt <https://cla.opensource.microsoft.com>.
 
-Kui esitate tõmbetaotluse, määrab CLA robot automaatselt, kas peate esitama CLA ja märgistab tõmbetaotluse vastavalt. Järgige roboti antud juhiseid. Seda tuleb teha ainult üks kord Microsofti CLA kasutamisega hoidlate puhul.
+Kui esitate tõmbetaotluse, kontrollib CLA-bot automaatselt, kas peate esitama CLA, ning märgistab tõmbetaotluse vastavalt. Järgige roboti juhiseid. Seda tuleb teha ainult üks kord nende hoidlate jaoks, kus kasutatakse Microsofti CLA-d.
 
 ## Käitumisjuhend
 
-See projekt on omaks võtnud [Microsoft avatarkvara käitumisjuhendi](https://opensource.microsoft.com/codeofconduct/). Lisateabe saamiseks vaadake [käitumisjuhendi KKK-d](https://opensource.microsoft.com/codeofconduct/faq/) või võtke ühendust aadressil [opencode@microsoft.com](mailto:opencode@microsoft.com) täiendavate küsimuste või kommentaaride jaoks.
+See projekt on kasutusele võtnud [Microsofti avatud lähtekoodi käitumisjuhendi](https://opensource.microsoft.com/codeofconduct/). Lisateavet leiate [käitumisjuhendi KKK-st](https://opensource.microsoft.com/codeofconduct/faq/) või võtke ühendust aadressil [opencode@microsoft.com](mailto:opencode@microsoft.com) kui teil on lisaküsimusi või kommentaare.
 
-## Tõmbetaotluse suunised
+## Tõmbetaotluste juhised
 
-- Hoidke iga tõmbetaotlus keskendunud ühele loogilisele muutusele.
-- Testige mõjutatud märkmikke ja koodinäiteid enne esitamist.
-- Uuendage vastavat õppetüki dokumentatsiooni näite lisamisel või muutmisel.
-- Muutke ainult ingliskeelset lähtekoodi. Tõlked hoolitseb automaatne tõlketsükkel.
-- Ärge salvestage mandaate, `.env` faile, ajutisi faile ega genereeritud arendusartefakte.
+- Keskendage iga tõmbetaotlus ühele loogilisele muudatusele.
+- Enne esitamist testige mõjutatud märkmikke ja koodinäiteid.
+- Näite lisamisel või muutmisel uuendage asjakohase õppetunni dokumentatsiooni.
+- Muutke ainult ingliskeelset lähtesisu. Tõlkeid hallatakse automaatse tõlketöövoo abil.
+- Ärge lisage versioonihaldusse mandaate, `.env` faile, ajutisi faile ega genereeritud arenduse artefakte.
 
-## Toimetusala ja kolmandate osapoolte tooted
+## Toimetuslik ulatus ja kolmandate osapoolte tooted
 
-See õppekava keskendub Microsofti tehnoloogiatele ja tarnijast sõltumatutele avatavadele standarditele. Panused peaksid teenima selget hariduslikku eesmärki ega tohi peamiselt olla mõeldud kolmanda osapoole ärilise toote, majutatud teenuse, mudeliruuderi, SDK, MCP-serveri või muu tarnijapõhise pakkumise tutvustamiseks või edendamiseks.
+See õppekava keskendub Microsofti tehnoloogiatele ja tarnijaneutraalsetele avatud standarditele. Kaastööl peab olema selge hariduslik eesmärk ning selle peamine eesmärk ei tohi olla kolmanda osapoole kommertstoote, majutatud teenuse, mudelisuunaja, SDK, MCP-serveri või muu konkreetse tarnija pakkumise tutvustamine või reklaamimine.
 
-Avatud lähtekoodiga tarkvara ja kolmandate osapoolte sõltuvusi võib nimetada siis, kui need on vajalikud avatava standardi või ühilduvuse stsenaariumi selgitamiseks, neid esitatakse neutraalselt ega keskenduta tarnija tootele või majutatud lõpp-punktile. Kui teie kavandatud panus sisaldab tarnijapõhist toodet või teenust, avage küsimus ja hankige hooldaja kinnitus enne tõmbetaotluse esitamist.
+Avatud lähtekoodiga tarkvarale ja kolmandate osapoolte sõltuvustele võib viidata, kui need on vajalikud avatud standardi või koostalitlusvõime stsenaariumi selgitamiseks, neid tutvustatakse neutraalselt ning käsitluse keskmes ei ole tarnija toode ega majutatud lõpp-punkt. Kui teie kavandatav kaastöö hõlmab konkreetse tarnija toodet või teenust, avage probleem ja hankige enne tõmbetaotluse esitamist hooldajate heakskiit.
 
-Panustajad peavad avalikustama kõik asjakohased töösuhted, omandiõiguse, sponsorluse või muu sideme toote või teenusega, mida nad oma panuses nimetavad. Ärge lisage toetamata hinnanguid, jõudlust, turvalisust, privaatsust ega võrdlevat teavet. Käivitatavad näited ei tohi vaikimisi edastada õppija andmeid ega teha avalikke toiminguid välise kolmanda osapoole teenuse kaudu.
+Kaastöölised peavad avalikustama kõik asjakohased tööalased, omandi-, sponsorlus- või muud seosed nende kaastöös viidatud toote või teenusega. Ärge esitage põhjendamata väiteid hinna, jõudluse, turvalisuse, privaatsuse ega võrdluste kohta. Käivitatavad näited ei tohi vaikimisi edastada õppijate andmeid ega teha välise kolmanda osapoole teenuse kaudu avalikke toiminguid.
 
 ---
 

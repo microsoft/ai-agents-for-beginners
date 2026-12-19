@@ -1,61 +1,61 @@
 # MCPサーバー統合ガイド
 
 ## 前提条件
-- Node.js（バージョン14以上）がインストールされていること
+- Node.jsがインストールされていること (バージョン14以上)
 - npmパッケージマネージャー
 - 必要な依存関係を備えたPython環境
 
 ## セットアップ手順
 
-1. **MCPサーバーパッケージのインストール**  
+1. **MCPサーバーパッケージをインストール**
    ```bash
    npm install -g @modelcontextprotocol/server-github
    ```
 
-2. **MCPサーバーの起動**  
+2. **MCPサーバーを起動**
    ```bash
    npx @modelcontextprotocol/server-github
-   ```  
-   サーバーが起動し、接続URLが表示されるはずです。
+   ```
+   サーバーが起動し、接続URLが表示されます。
 
-3. **接続の確認**  
-   - Chainlitインターフェースでプラグアイコン（🔌）を探します  
-   - プラグアイコンの横に数字（1）が表示されていれば、接続が成功しています  
-   - コンソールに「GitHub plugin setup completed successfully」（および追加のステータス行）が表示されるはずです
+3. <strong>接続を確認</strong>
+   - プラグアイコンを探します (🔌) Chainlitインターフェース内で
+   - 数字 (1) がプラグアイコンの横に表示され、接続が成功したことを示します
+   - コンソールに次のように表示されます: "GitHub plugin setup completed successfully" (追加のステータス行とともに)
 
 ## トラブルシューティング
 
 ### よくある問題
 
-1. **ポートの競合**  
+1. <strong>ポートの競合</strong>
    ```bash
    Error: listen EADDRINUSE: address already in use
-   ```  
-   解決策: ポートを以下のコマンドで変更してください:  
+   ```
+   解決策: 次の方法でポートを変更します:
    ```bash
    npx @modelcontextprotocol/server-github --port 3001
    ```
 
-2. **認証の問題**  
-   - GitHubの認証情報が正しく設定されていることを確認してください  
-   - .envファイルに必要なトークンが含まれていることを確認してください  
-   - GitHub APIへのアクセスを確認してください  
+2. <strong>認証の問題</strong>
+   - GitHubの認証情報が正しく設定されていることを確認します
+   - .envファイルに必要なトークンが含まれていることを確認します
+   - GitHub APIへのアクセスを確認します
 
-3. **接続失敗**  
-   - サーバーが期待されるポートで稼働していることを確認してください  
-   - ファイアウォールの設定を確認してください  
-   - Python環境に必要なパッケージがインストールされていることを確認してください  
+3. <strong>接続に失敗する</strong>
+   - サーバーが想定されるポートで実行されていることを確認します
+   - ファイアウォールの設定を確認します
+   - Python環境に必要なパッケージがあることを確認します
 
-## 接続確認
+## 接続の確認
 
-MCPサーバーが正しく接続されている場合:  
-1. コンソールに「GitHub plugin setup completed successfully」と表示される  
-2. 接続ログに「✓ MCP Connection Status: Active」と表示される  
-3. GitHubコマンドがチャットインターフェースで動作する  
+次の状態であれば、MCPサーバーは正しく接続されています:
+1. コンソールに "GitHub plugin setup completed successfully" と表示される
+2. 接続ログに "✓ MCP Connection Status: Active" と表示される
+3. チャットインターフェースでGitHubコマンドが機能する
 
 ## 環境変数
 
-.envファイルに必要な内容:  
+.envファイルに次の変数が必要です:
 ```
 GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
@@ -63,13 +63,15 @@ MCP_SERVER_PORT=3000  # Optional, default is 3000
 
 ## 接続テスト
 
-チャットで以下のテストメッセージを送信してください:  
+チャットで次のテストメッセージを送信します:
 ```
 Show me the repositories for username: [GitHub Username]
-```  
-成功すると、リポジトリ情報が表示されます。  
+```
+成功すると、リポジトリ情報が表示されます。
 
 ---
 
-**免責事項**:  
-この文書は、AI翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を追求しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知ください。元の言語で記載された文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。この翻訳の使用に起因する誤解や誤解釈について、当方は責任を負いません。
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

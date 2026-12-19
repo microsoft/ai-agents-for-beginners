@@ -1,20 +1,20 @@
-# „Contoso“ kelionių draudimo polisas
+# „Contoso“ kelionės draudimo polisas
 
-Šis išgalvotas polisas yra mokomoji kurso pavyzdžio medžiaga. Jame neaprašomas tikras draudimo produktas.
+Šis išgalvotas polisas yra mokymo kurso pavyzdžio duomenys. Jis neapibūdina tikro draudimo produkto.
 
-## Skubios medicininės išlaidos
+## Skubiosios medicinos pagalbos išlaidos
 
-Tinkamos kompensuoti skubios medicininės išlaidos padengiamos iki 50 000 £ vienam keliautojui. Išsaugokite detalias kvitų kopijas ir susisiekite su pagalbos komanda, kai tik tai padaryti bus saugu.
+Tinkamos kompensuoti skubiosios medicinos pagalbos išlaidos padengiamos iki 50 000 £ vienam keliautojui. Išsaugokite detalias išlaidų kvitų kopijas ir, kai tik bus saugu, susisiekite su pagalbos komanda.
 
 ## Kelionės atšaukimas
 
-Kelionės atšaukimo išlaidos padengiamos iki 2 000 £ vienam keliautojui, jei keliauti neleidžia draudimo sąraše nurodytas netikėtas įvykis. Planų pakeitimas arba atšaukimas dėl žinomo įvykio nėra draudžiamas.
+Atšaukimo išlaidos padengiamos iki 2 000 £ vienam keliautojui, kai dėl sąraše nurodyto netikėto įvykio neįmanoma keliauti. Draudimas nepadengia išlaidų, jei planai pasikeitė arba kelionė atšaukta dėl iš anksto žinoto įvykio.
 
 ## Išimtys
 
 Polisas nepadengia įprastos medicininės priežiūros, be priežiūros palikto bagažo ar išlaidų, viršijančių čia nurodytas ribas.
 
-## Žalos atlyginimo prašymo dokumentų pavyzdys
+## Žalos atlyginimo prašymo dokumentų pavyzdžiai
 
 Kartu su prašymu pateikite draudžiamojo įvykio įrodymus, kvitus ir kelionės dokumentus. Šiame pavyzdyje nėra tikro poliso numerio ar asmeninės informacijos.
 

@@ -1,16 +1,16 @@
-# 🎯 Vzory plánování a návrhu s Microsoft Foundry (Responses API) (.NET)
+# 🎯 Plánování a návrhové vzory s Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Cíle výuky
 
-Tento notebook představuje podnikové vzory plánování a návrhu pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s Microsoft Foundry (Responses API). Naučíte se vytvářet agenty, kteří dokážou rozkládat složité problémy, plánovat vícekroková řešení a provádět sofistikované pracovní postupy s podnikovými funkcemi .NET.
+Tento notebook ukazuje podnikové vzory plánování a návrhu pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s Microsoft Foundry (Responses API). Naučíte se vytvářet agenty, kteří dokážou rozložit složité problémy na dílčí úkoly, naplánovat vícekroková řešení a provádět sofistikované pracovní postupy s podnikovými funkcemi .NET.
 
-## ⚙️ Požadavky a nastavení
+## ⚙️ Předpoklady a nastavení
 
-Agenti v tomto příkladu běží v procesu. Při inferenci modelu volají projektové Responses API; nejde o verze agentů registrované ve Foundry. Připnuté balíčky SDK označují některé typy Responses a nástrojů jako experimentální; příklady tyto diagnostické informace výslovně povolují.
+Agenti v této ukázce běží v rámci procesu. Pro odvozování modelu volají projektové rozhraní Responses API; v Foundry nejde o registrované verze agentů. Některé typy Responses a nástrojů jsou v připnutých balíčcích SDK označeny jako experimentální; ukázky tyto diagnostické zprávy výslovně potlačují.
 
 **Vývojové prostředí:**
 - .NET 10 SDK nebo novější
-- Visual Studio s podporou .NET 10 nebo VS Code s rozšířením C#
+- Visual Studio s podporou .NET 10 nebo VS Code s# rozšířením
 - Předplatné Azure s projektem Microsoft Foundry a nasazeným modelem podporujícím Responses
 - Azure CLI — přihlaste se pomocí `az login`
 
@@ -23,7 +23,7 @@ Agenti v tomto příkladu běží v procesu. Při inferenci modelu volají proje
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Konfigurace prostředí (soubor .env):**
+**Konfigurace prostředí (souboru .env):**
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementace kódu
 
-Kompletní implementace je k dispozici v `07-dotnet-agent-framework.cs` a ukazuje:
+Úplná implementace je k dispozici v `07-dotnet-agent-framework.cs`, která demonstruje:
 
 - Načítání konfigurace prostředí pomocí DotNetEnv
-- Konfiguraci klienta Microsoft Foundry a vytvoření agenta AI pomocí `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Konfigurace klienta Microsoft Foundry a vytvoření agenta AI pomocí `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Definování strukturovaných datových modelů (Plan a TravelPlan) se serializací JSON
 - Vytvoření agenta AI se strukturovaným výstupem pomocí schématu JSON
 - Provádění požadavků na plánování s typově bezpečnými odpověďmi
 
 ## Klíčové koncepty
 
-### Strukturované plánování s typově bezpečnými modely
+### Strukturované plánování pomocí typově bezpečných modelů
 
-Agent používá třídy C# k definování struktury výstupů plánování:
+Agent používá třídy C# # k definování struktury výstupů plánování:
 
 ```csharp
 public class Plan
@@ -105,20 +105,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Pokyny pro plánovacího agenta
+### Pokyny pro agenta plánování
 
-Plánovač dostává pokyny k předávání úkolů prostřednictvím `ChatOptions.Instructions` a používá je k přiřazování dílčích úkolů níže uvedeným agentům.
+Agent plánovače dostává pokyny k směrování prostřednictvím `ChatOptions.Instructions` a používá je k přiřazování dílčích úkolů níže uvedeným agentům.
 
-- FlightBooking: Pro rezervaci letů a poskytování informací o letech
-- HotelBooking: Pro rezervaci hotelů a poskytování informací o hotelích
-- CarRental: Pro rezervaci aut a poskytování informací o pronájmu aut
-- ActivitiesBooking: Pro rezervaci aktivit a poskytování informací o aktivitách
-- DestinationInfo: Pro poskytování informací o destinacích
-- DefaultAgent: Pro vyřizování obecných požadavků
+- FlightBooking: Rezervace letů a poskytování informací o letech
+- HotelBooking: Rezervace hotelů a poskytování informací o hotelech
+- CarRental: Rezervace vozů a poskytování informací o pronájmu vozů
+- ActivitiesBooking: Rezervace aktivit a poskytování informací o aktivitách
+- DestinationInfo: Poskytování informací o destinacích
+- DefaultAgent: Zpracování obecných požadavků
 
 ## Očekávaný výstup
 
-Když agenta spustíte s požadavkem na plánování cest, zanalyzuje požadavek a vytvoří strukturovaný plán s vhodným přiřazením úkolů specializovaným agentům ve formátu JSON odpovídajícím schématu TravelPlan.
+Když agenta spustíte s požadavkem na plánování cesty, analyzuje požadavek a vytvoří strukturovaný plán s vhodným přiřazením úkolů specializovaným agentům, naformátovaný jako JSON odpovídající schématu TravelPlan.
 
 ---
 

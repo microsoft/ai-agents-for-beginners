@@ -1,175 +1,175 @@
-# Memória az AI ügynökök számára
-[![Agent Memory](../../../translated_images/hu/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# Memória AI-ügynökök számára 
+[![Ügynökmemória](../../../translated_images/hu/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Az AI ügynökök létrehozásának egyedi előnyeiről beszélve főként két dolgot említünk: az eszközök hívásának képességét feladatok elvégzésére, illetve a folyamatos fejlődés képességét. A memória az alapja annak, hogy egy önfejlesztő ügynök jobban tudjon élményeket teremteni a felhasználók számára.
+Az AI-ügynökök létrehozásának egyedi előnyeiről beszélve általában két dolgot emelnek ki: az eszközök feladatvégzésre való használatának képességét, valamint a folyamatos fejlődés képességét. A memória alapvető fontosságú olyan önfejlesztő ügynökök létrehozásához, amelyek jobb felhasználói élményt nyújthatnak.
 
-Ebben a leckében megnézzük, mit jelent a memória az AI ügynökök esetében, hogyan tudjuk kezelni és alkalmazni azt alkalmazásaink javára.
+Ebben a leckében megvizsgáljuk, mi a memória szerepe az AI-ügynökök esetében, hogyan kezelhetjük, és hogyan használhatjuk alkalmazásaink előnyére.
 
 ## Bevezetés
 
-Ez a lecke a következőket fogja lefedni:
+A lecke témái:
 
-• **Az AI ügynök memória megértése**: Mi a memória és miért elengedhetetlen az ügynökök számára.
+• **Az AI-ügynökök memóriájának megértése**: Mi a memória, és miért nélkülözhetetlen az ügynökök számára.
 
-• **Memória megvalósítása és tárolása**: Gyakorlati módszerek az AI ügynökök memóriaképességeinek bővítésére, kiemelve a rövid- és hosszú távú memóriát.
+• **A memória megvalósítása és tárolása**: Gyakorlati módszerek memóriafunkciók hozzáadására AI-ügynökeidhez, különös tekintettel a rövid és hosszú távú memóriára.
 
-• **Az AI ügynökök önfejlesztése**: Hogyan teszi lehetővé a memória az ügynökök számára, hogy tanuljanak a múltbeli interakciókból és idővel fejlődjenek.
+• **Önfejlesztő AI-ügynökök létrehozása**: Hogyan teszi lehetővé a memória, hogy az ügynökök tanuljanak a korábbi interakciókból, és idővel fejlődjenek.
 
 ## Elérhető megvalósítások
 
-Ez a lecke két átfogó jegyzetfüzet-gyakorlatot tartalmaz:
+Ez a lecke két átfogó jegyzetfüzet-oktatóanyagot tartalmaz:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Mem0 és Azure AI Search használatával valósítja meg a memóriát a Microsoft Agent Framework-kel
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Mem0 és Azure AI Search használatával valósítja meg a memóriát a Microsoft Agent Framework keretrendszerben
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Strukturált memóriát valósít meg Cognee segítségével, automatikusan épít tudásgráfot beágyazás-alapú támogatással, megjeleníti a gráfot és intelligens lekérdezést tesz lehetővé
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Strukturált memóriát valósít meg Cognee segítségével: automatikusan beágyazásokkal alátámasztott tudásgráfot épít, megjeleníti a gráfot, és intelligens információ-visszakeresést végez
 
 ## Tanulási célok
 
 A lecke elvégzése után tudni fogod, hogyan:
 
-• **Megkülönböztesd az AI ügynök memória különböző típusait**, beleértve a munkamemóriát, rövid- és hosszú távú memóriát, valamint speciális formákat, mint a persona és epizodikus memória.
+• **Különböztesd meg az AI-ügynökmemória különböző típusait**, beleértve a munkamemóriát, a rövid és hosszú távú memóriát, valamint az olyan speciális formákat, mint a persona- és epizodikus memória.
 
-• **Megvalósítsd és kezeld a rövid- és hosszú távú memóriát** AI ügynökök számára a Microsoft Agent Framework-kel, olyan eszközöket használva, mint Mem0, Cognee, Whiteboard memória, és integrációval az Azure AI Search-szal.
+• **Valósíts meg és kezelj rövid és hosszú távú memóriát AI-ügynökök számára** a Microsoft Agent Framework használatával, olyan eszközökre támaszkodva, mint a Mem0, a Cognee és a Whiteboard memória, valamint az Azure AI Search integrálásával.
 
-• **Megértsd az önfejlesztő AI ügynökök mögött álló elveket**, és hogyan járulnak hozzá a fejlett memóriakezelő rendszerek a folyamatos tanuláshoz és alkalmazkodáshoz.
+• **Értsd meg az önfejlesztő AI-ügynökök alapelveit** és azt, hogy a robusztus memóriakezelő rendszerek miként járulnak hozzá a folyamatos tanuláshoz és alkalmazkodáshoz.
 
-## Az AI ügynök memória megértése
+## Az AI-ügynökök memóriájának megértése
 
-Lényegében az **AI ügynökök memóriája azok a mechanizmusok, amelyek lehetővé teszik az információk megtartását és előhívását**. Ezek lehetnek specifikus részletek egy beszélgetésről, felhasználói preferenciák, múltbeli cselekvések vagy akár tanult minták.
+Alapvetően **az AI-ügynökök memóriája azokra a mechanizmusokra utal, amelyek lehetővé teszik számukra az információk megőrzését és felidézését**. Ez az információ lehet egy beszélgetés konkrét részlete, felhasználói preferencia, korábbi művelet vagy akár megtanult minta.
 
-Memória nélkül az AI alkalmazások gyakran állapot nélküli (stateless) jellegűek, vagyis minden interakció újrakezdődik. Ez ismétlődő és frusztráló felhasználói élményt eredményez, ahol az ügynök "elfelejti" az előző kontextust vagy preferenciákat.
+Memória nélkül az AI-alkalmazások gyakran állapotmentesek, vagyis minden interakció elölről indul. Ez ismétlődő és frusztráló felhasználói élményhez vezet, amelyben az ügynök „elfelejti” a korábbi kontextust vagy preferenciákat.
 
 ### Miért fontos a memória?
 
-Egy ügynök intelligenciája mélyen kapcsolódik ahhoz a képességéhez, hogy előhívjon és használjon múltbeli információkat. A memória lehetővé teszi az ügynökök számára, hogy:
+az ügynök intelligenciája szorosan összefügg azzal, hogy képes-e felidézni és felhasználni a korábbi információkat. A memória lehetővé teszi, hogy az ügynökök:
 
-• **Reflektívak legyenek**: Tanuljanak múltbeli cselekvésekből és eredményekből.
+• **Önreflektívek legyenek**: Tanuljanak a korábbi műveletekből és azok eredményeiből.
 
-• **Interaktívak legyenek**: Fenntartsák a kontextust egy folyamatos beszélgetés során.
+• **Interaktívak legyenek**: Fenntartsák a kontextust egy folyamatban lévő beszélgetés során.
 
-• **Proaktívak és reaktívak legyenek**: Megjósolják az igényeket vagy megfelelően reagálnak a történelmi adatok alapján.
+• **Proaktívak és reaktívak legyenek**: Előre lássák az igényeket, vagy a korábbi adatok alapján megfelelően reagáljanak.
 
-• **Autonómok legyenek**: Önállóbban működjenek a tárolt tudásra alapozva.
+• **Önállóak legyenek**: A tárolt tudás felhasználásával önállóbban működjenek.
 
-A memória megvalósításának célja, hogy az ügynökök megbízhatóbbak és képzettebbek legyenek.
+A memória megvalósításának célja, hogy az ügynökök **megbízhatóbbak és rátermettebbek legyenek**.
 
-### Memória típusai
+### A memória típusai
 
 #### Munkamemória
 
-Gondolj erre úgy, mint egy jegyzettömbre, amit az ügynök használ egyetlen, folyamatban lévő feladat vagy gondolatmenet során. Azonnali információkat tartalmaz, amelyek a következő lépés kiszámításához szükségesek.
+Gondolj rá úgy, mint egy piszkozatlapra, amelyet az ügynök egyetlen folyamatban lévő feladat vagy gondolatmenet során használ. A következő lépés kiszámításához szükséges közvetlen információkat tartalmazza.
 
-Az AI ügynökök esetében a munkamemória gyakran rögzíti a legrelevánsabb információkat egy beszélgetésből, még akkor is, ha a teljes chat előzmény hosszú vagy lerövidített. Kiemeli a fő elemeket, mint például követelmények, javaslatok, döntések és cselekvések.
+Az AI-ügynökök munkamemóriája gyakran a beszélgetés legfontosabb információit rögzíti, akkor is, ha a teljes csevegési előzmény hosszú vagy csonkolt. A követelményekhez, javaslatokhoz, döntésekhez és műveletekhez hasonló lényeges elemek kiemelésére összpontosít.
 
-**Munkamemória példa**
+**Példa a munkamemóriára**
 
-Egy utazási foglaló ügynöknél a munkamemória rögzítheti a felhasználó aktuális kérését, például "Szeretnék egy utat lefoglalni Párizsba". Ez a konkrét kérés az ügynök azonnali kontextusában van, hogy vezérelje az aktuális interakciót.
+Egy utazásfoglaló ügynök munkamemóriája rögzítheti a felhasználó aktuális kérését, például: „Szeretnék egy párizsi utazást lefoglalni.” Ez a konkrét igény az ügynök közvetlen kontextusában marad, és irányítja az aktuális interakciót.
 
 #### Rövid távú memória
 
-Ez a memória egyetlen beszélgetés vagy munkamenet időtartamára tárol információkat. Ez a jelenlegi chat kontextusát jelenti, lehetővé téve, hogy az ügynök visszautaljon a beszélgetés korábbi fordulóira.
+Ez a memóriatípus egyetlen beszélgetés vagy munkamenet idejére őrzi meg az információkat. Ez az aktuális csevegés kontextusa, amely lehetővé teszi az ügynök számára, hogy visszautaljon a párbeszéd korábbi fordulóira.
 
-A [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK mintákban ez megfelel az `AgentSession`-nek, amelyet a `agent.create_session()` hoz létre. A munkamenet a keretrendszer beépített rövid távú memóriája: megtartja a beszélgetés kontextusát, amíg ugyanaz a munkamenet újra használatban van, de ez a kontextus nem marad meg a munkamenet végeztével vagy az alkalmazás újraindulásakor. A tények és preferenciák hosszútávú tárolásához, amelyeknek túl kell élniük a munkameneteket, általában adatbázist, vektorindexet vagy más tartós tárolót használj.
+A [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK-példáiban ez a következőnek felel meg: `AgentSession`, amelyet a `agent.create_session()`hoz létre. A munkamenet a keretrendszer beépített rövid távú memóriája: megőrzi a beszélgetés kontextusát, amíg ugyanazt a munkamenetet újra felhasználják, de ez a kontextus nem marad meg a munkamenet befejezésekor vagy az alkalmazás újraindításakor. A munkamenetek között is megőrzendő tényekhez és preferenciákhoz használj hosszú távú memóriát, jellemzően adatbázis, vektorindex vagy más állandó tároló segítségével.
 
-**Rövid távú memória példa**
+**Példa a rövid távú memóriára**
 
-Ha egy felhasználó megkérdezi, "Mennyibe kerül egy repülőjegy Párizsba?" majd utána azt, "Mi a helyzet a szállással ott?", a rövid távú memória biztosítja, hogy az ügynök tudja, miszerint az "ott" Párizsra vonatkozik ugyanabban a beszélgetésben.
+Ha egy felhasználó megkérdezi: „Mennyibe kerülne egy repülőjegy Párizsba?”, majd hozzáteszi: „És mennyibe kerülne ott a szállás?”, a rövid távú memória biztosítja, hogy az ügynök tudja: az „ott” Párizsra utal az adott beszélgetésben.
 
 #### Hosszú távú memória
 
-Ez az információ több beszélgetés vagy munkamenet során megmarad. Lehetővé teszi az ügynökök számára, hogy megjegyezzék a felhasználói preferenciákat, korábbi interakciókat vagy általános tudást hosszabb időn keresztül. Ez fontos a személyre szabáshoz.
+Ez az információ több beszélgetésen vagy munkameneten keresztül is megmarad. Lehetővé teszi, hogy az ügynökök hosszabb időn át emlékezzenek a felhasználói preferenciákra, korábbi interakciókra vagy általános tudásra. Ez fontos a személyre szabáshoz.
 
-**Hosszú távú memória példa**
+**Példa a hosszú távú memóriára**
 
-A hosszú távú memória eltárolhatja, hogy "Ben szeret síelni és a szabadban lenni, szereti a kávét hegyi kilátással, és el akarja kerülni a nehéz sípályákat egy korábbi sérülése miatt". Ez az információ a korábbi interakciókból származik, és hatással van a jövőbeni utazási tervek személyre szabott ajánlásaira.
+A hosszú távú memória eltárolhatja, hogy „Ben szeret síelni és szabadtéri tevékenységeket végezni, kedveli a hegyekre néző helyen elfogyasztott kávét, és egy korábbi sérülés miatt el szeretné kerülni a nehéz sípályákat”. Ez a korábbi interakciókból megtanult információ befolyásolja a jövőbeli utazástervezési javaslatokat, így azok személyre szabottabbak lesznek.
 
-#### Persona memória
+#### Persona-memória
 
-Ez a speciális memória segít az ügynöknek egy következetes "személyiség" vagy "persona" kialakításában. Lehetővé teszi, hogy az ügynök megjegyezzen magáról vagy a szándékolt szerepéről részleteket, így az interakciók gördülékenyebbek és fókuszáltabbak legyenek.
+Ez a speciális memóriatípus segít az ügynöknek következetes „személyiséget” vagy „personát” kialakítani. Lehetővé teszi, hogy az ügynök megjegyezze az önmagára vagy a neki szánt szerepre vonatkozó részleteket, így gördülékenyebbé és célirányosabbá válnak az interakciók.
 
-**Persona memória példa**
-Ha az utazási ügynök "szakértő síelési tervezőként" van kialakítva, a persona memória erősítheti ezt a szerepet, befolyásolva a válaszait, hogy azok szakértői hangvételűek és tudásalapúak legyenek.
+**Példa a persona-memóriára**
+Ha az utazási ügynököt „szakértő síutazás-tervezőnek” szánják, a persona-memória megerősítheti ezt a szerepet, és szakértői hangnemhez, valamint tudáshoz igazíthatja a válaszait.
 
-#### Munkafolyamat/Epizodikus memória
+#### Munkafolyamat//epizodikus memória
 
-Ez a memória tárolja azt a lépéssorozatot, amelyet az ügynök egy összetett feladat során tesz, beleértve a sikereket és kudarcokat is. Olyan, mint ha "epizódokat" vagy korábbi tapasztalatokat őrizne meg, hogy tanuljon belőlük.
+Ez a memória rögzíti az ügynök által egy összetett feladat során végrehajtott lépések sorozatát, beleértve a sikereket és a kudarcokat. Olyan, mintha konkrét „epizódokra”, vagyis korábbi tapasztalatokra emlékeznénk, hogy tanulhassunk belőlük.
 
-**Epizodikus memória példa**
+**Példa az epizodikus memóriára**
 
-Ha az ügynök megpróbált lefoglalni egy adott járatot, de az sikertelen volt a rendelkezésre állás hiánya miatt, az epizodikus memória ezt a kudarcot rögzítheti, lehetővé téve, hogy az ügynök alternatív járatokat próbáljon ki vagy tájékoztassa a felhasználót tudatosabban egy későbbi próbálkozás során.
+Ha az ügynök megpróbált lefoglalni egy adott járatot, de az elérhetetlenség miatt nem járt sikerrel, az epizodikus memória rögzítheti ezt a kudarcot. Így az ügynök a következő próbálkozáskor alternatív járatokat kereshet, vagy tájékozottabban tájékoztathatja a felhasználót a problémáról.
 
-#### Entitás memória
+#### Entitásmemória
 
-Ez magában foglalja a beszélgetésekből származó specifikus entitások (emberek, helyek vagy tárgyak) és események kinyerését és megjegyzését. Lehetővé teszi az ügynök számára, hogy strukturáltan értelmezze a tárgyalt főbb elemeket.
+Ez a beszélgetésekből konkrét entitások (– például személyek, helyek vagy dolgok –) és események kinyerését és megjegyzését jelenti. Segítségével az ügynök strukturáltan értelmezheti a megbeszélt fontos elemeket.
 
-**Entitás memória példa**
+**Példa az entitásmemóriára**
 
-Egy korábbi utazásról szóló beszélgetésből az ügynök kinyerheti például a "Párizs", "Eiffel-torony", és "vacsora a Le Chat Noir étteremben" entitásokat. Egy későbbi interakciónál az ügynök emlékezhet a "Le Chat Noir"-ra, és felajánlhatja egy új foglalás létrehozását ott.
+Egy korábbi utazásról szóló beszélgetésből az ügynök kinyerheti a „Párizs”, az „Eiffel-torony” és a „vacsora a Le Chat Noir étteremben” elemeket mint entitásokat. Egy későbbi interakcióban felidézheti a „Le Chat Noir” nevét, és felajánlhatja, hogy új foglalást készít oda.
 
-#### Strukturált RAG (Retrieval Augmented Generation)
+#### Strukturált RAG (Visszakereséssel bővített generálás)
 
-Bár a RAG egy tágabb technika, a "Strukturált RAG" kiemelkedően erős memória technológiaként jelenik meg. Különféle forrásokból (beszélgetések, emailek, képek) sűrű, strukturált információt nyer ki, és használ erre a válaszok pontosságának, előhívásának és gyorsaságának növelésére. Ellentétben a klasszikus RAG-gal, amely kizárólag a szemantikai hasonlóságra támaszkodik, a Strukturált RAG az információ belső struktúráját használja.
+Bár a RAG egy tágabb technika, a „strukturált RAG” hatékony memóriatechnológiaként emelkedik ki. Különféle forrásokból sűrű, strukturált információt nyer ki, például (beszélgetésekből, e-mailekből és képekből,) majd az információt a válaszok pontosságának, teljességének és sebességének javítására használja. A kizárólag szemantikai hasonlóságra támaszkodó klasszikus RAG-gel ellentétben a strukturált RAG az információ belső szerkezetével dolgozik.
 
-**Strukturált RAG példa**
+**Példa a strukturált RAG-re**
 
-Ahelyett, hogy csak kulcsszavakat illesztene össze, a Strukturált RAG képes értelmezni egy emailből a repülőjárat részleteit (célállomás, dátum, idő, légitársaság) és strukturált módon tárolni azokat. Ez lehetővé teszi az olyan pontos lekérdezéseket, mint "Milyen járatot foglaltam Párizsba kedden?"
+A kulcsszavak egyszerű egyeztetése helyett a strukturált RAG kinyerheti a repülőút adatait: (az úti célt, a dátumot, az időpontot és a légitársaságot) egy e-mailből, majd strukturált módon tárolhatja őket. Így olyan pontos kérdések tehetők fel, mint például: „Melyik járatot foglaltam kedden Párizsba?”
 
-## Memória megvalósítása és tárolása
+## A memória megvalósítása és tárolása
 
-Az AI ügynökök memóriájának megvalósítása egy rendszeres memóriakezelési folyamatot jelent, amely magában foglalja az információk generálását, tárolását, előhívását, integrációját, frissítését, sőt a felejtést (vagy törlést) is. Különösen fontos az előhívás.
+Az AI-ügynökök memóriájának megvalósítása szisztematikus folyamatot igényel, amely magában foglalja a **memóriakezelést,**, vagyis az információ létrehozását, tárolását, visszakeresését, integrálását, frissítését, sőt akár az „elfelejtését” (vagy törlését is) . A visszakeresés különösen fontos eleme ennek a folyamatnak.
 
-### Specializált memória eszközök
+### Speciális memóriakezelő eszközök
 
 #### Mem0
 
-Egy módja az ügynöki memória tárolásának és kezelésének a specializált eszközök, mint például a Mem0 használata. A Mem0 állandó memória rétegként működik, lehetővé téve az ügynökök számára, hogy előhívják a releváns interakciókat, tárolják a felhasználói preferenciákat és tényleges kontextust, valamint tanuljanak a sikerekből és kudarcokból az idő múlásával. Az elképzelés az, hogy az állapot nélküli ügynökök állapottartókká váljanak.
+Az ügynökmemória tárolásának és kezelésének egyik módja a speciális eszközök, például a Mem0 használata. A Mem0 állandó memóriarétegként működik: lehetővé teszi az ügynökök számára a releváns interakciók felidézését, a felhasználói preferenciák és tényszerű kontextus tárolását, valamint a sikerekből és kudarcokból való tanulást. A cél az, hogy az állapotmentes ügynökök állapottartóvá váljanak.
 
-Ez egy **kétfázisú memóriacsővezetéken** keresztül működik: kivonatolás és frissítés. Először az ügynök szálához hozzáadott üzeneteket elküldik a Mem0 szolgáltatásnak, amely egy Nagy Nyelvi Modell használatával összefoglalja a beszélgetés történetét és kinyeri az új memóriákat. Ezt követően egy LLM-vezérelt frissítési fázis dönt arról, hogy ezeket a memóriákat hozzáadja, módosítja vagy törli-e, és ezeket kevert adattárban tárolják, amely magában foglalhat vektor-, gráf- és kulcs-érték adatbázisokat. Ez a rendszer támogatja a különféle memória típusokat és képes gráf memóriát is alkalmazni az entitások közötti kapcsolatok kezelésére.
+A működése egy **kétfázisú memóriacsővezetéken alapul: kinyerésen és frissítésen**. Először az ügynök szálához hozzáadott üzenetek a Mem0 szolgáltatáshoz kerülnek, amely egy nagy nyelvi modellt ((LLM-et)) használ a beszélgetési előzmények összefoglalására és az új emlékek kinyerésére. Ezt követően egy LLM által vezérelt frissítési fázis eldönti, hogy ezeket az emlékeket hozzáadja, módosítsa vagy törölje, majd egy hibrid adattárolóban rögzíti őket, amely vektoros, gráf- és kulcs-érték adatbázisokat is tartalmazhat. A rendszer különböző memóriatípusokat is támogat, és gráfmemóriát is használhat az entitások közötti kapcsolatok kezelésére.
 
 #### Cognee
 
-Egy másik erőteljes megközelítés a **Cognee**, egy nyílt forráskódú szemantikus memória AI ügynökök számára, amely átalakítja a strukturált és strukturálatlan adatokat lekérdezhető tudásgráfokká, amelyeket beágyazások támasztanak alá. A Cognee egy **kettős tároló architektúrát** biztosít, amely ötvözi a vektor-alapú hasonlóságkeresést a gráf kapcsolatokkal, lehetővé téve az ügynökök számára, hogy ne csak azt értsék meg, mi hasonló, hanem hogy a fogalmak hogyan kapcsolódnak egymáshoz.
+Egy másik hatékony megközelítés a **Cognee**, használata, amely nyílt forráskódú szemantikus memóriát biztosít az AI-ügynökök számára, és a strukturált, illetve strukturálatlan adatokat beágyazásokkal alátámasztott, lekérdezhető tudásgráfokká alakítja. A Cognee **kettős tárolóarchitektúrát** kínál, amely a vektoros hasonlóságkeresést gráfkapcsolatokkal ötvözi. Így az ügynökök nemcsak azt érthetik meg, hogy mely információk hasonlók, hanem azt is, hogyan kapcsolódnak egymáshoz a fogalmak.
 
-Kiemelkedik a **hiper hibrid előhívásban**, amely ötvözi a vektor-hasonlóságot, a gráf struktúrát és az LLM-alapú érvelést - a nyers darabok keresésétől a gráf tudatos kérdésmegoldásig. A rendszer **élő memóriát** tart fenn, amely fejlődik és növekszik, miközben egy összefüggő gráfként lekérdezhető, támogatva a rövid távú munkamenet kontextust és a hosszú távú tartós memóriát is.
+Kiemelkedő képessége a **hibrid információ-visszakeresés,** amely ötvözi a vektoros hasonlóságot, a gráfszerkezetet és az LLM-es következtetést – a nyers szövegrészletek keresésétől a gráftudatos kérdés-válaszolásig. A rendszer **folyamatosan alakuló memóriát** tart fenn, amely fejlődik és bővül, miközben egyetlen összekapcsolt gráfként lekérdezhető marad; rövid távú munkamenet-kontextust és hosszú távú, állandó memóriát egyaránt támogat.
 
-A Cognee jegyzetfüzet-gyakorlat ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) bemutatja ennek az egységes memória rétegnek az építését, gyakorlati példákkal változatos adatforrások bevitelére, a tudásgráf megjelenítésére és különféle keresési stratégiák szerinti lekérdezésre, az ügynökök egyedi igényeinek megfelelően.
+A Cognee jegyzetfüzet-oktatóanyaga, ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) bemutatja ennek az egységes memóriarétegnek a felépítését, gyakorlati példákkal a különféle adatforrások betöltésére, a tudásgráf megjelenítésére, valamint az egyes ügynökök igényeihez igazított különböző keresési stratégiák használatára.
 
-### Memória tárolása RAG segítségével
+### Memória tárolása RAG-gel
 
-A Mem0hoz hasonló specializált memória eszközökön túl használhatsz robusztus keresési szolgáltatásokat, például az **Azure AI Search-t** memória tárolására és előhívására, különösen strukturált RAG kiegészítéshez.
+Az olyan speciális memóriakezelő eszközök, mint a Mem0 mellett olyan robusztus keresési szolgáltatások is használhatók, mint az **Azure AI Search, a memóriák tárolásának és visszakeresésének háttérrendszereként,**, különösen strukturált RAG esetén.
 
-Ez lehetővé teszi, hogy az ügynök válaszait saját adataiddal támaszd alá, pontosabb és relevánsabb válaszokat biztosítva. Az Azure AI Search tárolhat felhasználóspecifikus utazási memóriákat, termékkatalógusokat vagy bármilyen egyéb területspecifikus tudást.
+Így saját adataiddal alapozhatod meg az ügynök válaszait, biztosítva, hogy azok relevánsabbak és pontosabbak legyenek. Az Azure AI Search felhasználóhoz kötött utazási emlékek, termékkatalógusok vagy más, adott szakterületre vonatkozó tudás tárolására is használható.
 
-Az Azure AI Search támogatja a **Strukturált RAG** képességeit, amely kiváló a sűrű, strukturált információk kinyerésére és előhívására nagy adatállományokból, például beszélgetési előzményekből, emailekből vagy akár képekből. Ez "emberfeletti pontosságot és előhívást" biztosít a hagyományos szövegtöredékekkel és beágyazásokkal szemben.
+Az Azure AI Search olyan funkciókat is támogat, mint a **strukturált RAG,**, amely nagy adathalmazokból – például beszélgetési előzményekből, e-mailekből vagy akár képekből – nyeri ki és keresi vissza a sűrű, strukturált információkat. A hagyományos szövegdarabolási és beágyazási megközelítésekhez képest ez „emberfeletti pontosságot és visszakeresési képességet” nyújt.
 
-## Az AI ügynökök önfejlesztése
+## Önfejlesztő AI-ügynökök létrehozása
 
-Egy gyakori minta az önfejlesztő ügynököknél egy **„tudásügynök”** bevezetése. Ez a különálló ügynök figyeli a fő beszélgetést a felhasználó és a elsődleges ügynök között. Feladata:
+Az önfejlesztő ügynökök egyik gyakori megközelítése egy **"tudásügynök"**. bevezetése. Ez a különálló ügynök figyeli a felhasználó és az elsődleges ügynök közötti fő beszélgetést. Feladatai a következők:
 
-1. **Értékes információk azonosítása**: Meghatározza, hogy a beszélgetés mely részei érdemesek általános tudásként vagy specifikus felhasználói preferenciaként megőrizni.
+1. **Értékes információk azonosítása**: Annak megállapítása, hogy a beszélgetés bármely része érdemes-e általános tudásként vagy konkrét felhasználói preferenciaként való elmentésre.
 
-2. **Kinyerés és összefoglalás**: Kivonja a beszélgetés lényeges tanulságát vagy preferenciáját.
+2. **Kinyerés és összefoglalás**: A beszélgetésből származó lényeges tanulság vagy preferencia tömör megfogalmazása.
 
-3. **Tudásbázisban tárolás**: Ezt a kinyert információt gyakran egy vektor adatbázisban tartósítja, hogy később előhívható legyen.
+3. **Tárolás tudásbázisban**: A kinyert információ megőrzése – gyakran vektoradatbázisban –, hogy később visszakereshető legyen.
 
-4. **Jövőbeli lekérdezések kiegészítése**: Amikor a felhasználó új lekérdezést indít, a tudásügynök visszakeresi a tárolt releváns információkat és hozzáfűzi azokat a felhasználói prompthoz, ezzel kulcsfontosságú kontextust adva az elsődleges ügynöknek (hasonlóan a RAG-hoz).
+4. **Jövőbeli lekérdezések kiegészítése**: Amikor a felhasználó új lekérdezést indít, a tudásügynök visszakeresi a releváns, tárolt információkat, majd hozzáfűzi azokat a felhasználó promptjához, így fontos kontextust biztosít az elsődleges ügynöknek (a RAG-hez hasonlóan).
 
-### Optimalizációk a memóriához
+### Memóriaoptimalizálás
 
-• **Késleltetés kezelése**: A felhasználói interakciók lassulásának elkerülése érdekében kezdetben egy olcsóbb, gyorsabb modell használható, hogy gyorsan ellenőrizze, érdemes-e az információt eltárolni vagy előhívni, és csak szükség esetén hívja meg a bonyolultabb kivonatolási/előhívási folyamatot.
+• **Késleltetés kezelése**: A felhasználói interakciók lelassulásának elkerülése érdekében először egy olcsóbb és gyorsabb modell használható annak gyors ellenőrzésére, hogy érdemes-e eltárolni vagy visszakeresni az információt; az összetettebb kinyerési folyamatot csak akkor kell elindítani,/amikor a visszakeresés szükségessé válik.
 
-• **Tudásbázis karbantartása**: A növekvő tudásbázis esetén a ritkábban használt információk "hideg tárolásba" helyezhetők a költségek kezelése érdekében.
+• **A tudásbázis karbantartása**: A növekvő tudásbázisban a ritkábban használt információk „hideg tárhelyre” helyezhetők a költségek kezelése érdekében.
 
-## Több kérdésed van az ügynöki memóriáról?
+## További kérdéseid vannak az ügynökmemóriáról?
 
-Csatlakozz a [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)-hoz, hogy találkozz más tanulókkal, részt vegyél nyitott órákon és válaszokat kapj AI ügynökökkel kapcsolatos kérdéseidre.
+Csatlakozz a [Microsoft Foundry Discordhoz](https://discord.com/invite/ATgtXmAS5D) hogy találkozz más tanulókkal, részt vegyél fogadóórákon, és választ kapj az AI-ügynökökkel kapcsolatos kérdéseidre.
 ## Előző lecke
 
-[Context Engineering for AI Agents](../12-context-engineering/README.md)
+[Kontextustervezés AI-ügynökök számára](../12-context-engineering/README.md)
 
 ## Következő lecke
 
-[Exploring Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[A Microsoft Agent Framework felfedezése](../14-microsoft-agent-framework/README.md)
 
 ---
 

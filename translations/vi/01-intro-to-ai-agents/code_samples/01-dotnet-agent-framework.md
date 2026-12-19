@@ -1,33 +1,33 @@
-# 🌍 Tác nhân du lịch AI với Microsoft Agent Framework (.NET)
+# 🌍 Trợ lý du lịch AI với Microsoft Agent Framework (.NET)
 
-## 📋 Tổng quan tình huống
+## 📋 Tổng quan kịch bản
 
-Ví dụ này minh họa cách xây dựng một tác nhân lập kế hoạch du lịch thông minh bằng Microsoft Agent Framework cho .NET. Tác nhân có thể tự động tạo lịch trình chuyến đi trong ngày được cá nhân hóa cho các điểm đến ngẫu nhiên trên khắp thế giới.
+Ví dụ này minh họa cách xây dựng một tác tử lập kế hoạch du lịch thông minh bằng Microsoft Agent Framework cho .NET. Tác tử có thể tự động tạo lịch trình chuyến đi trong ngày được cá nhân hóa cho các điểm đến ngẫu nhiên trên khắp thế giới.
 
 ### Các khả năng chính:
 
-- 🎲 **Chọn điểm đến ngẫu nhiên**: Sử dụng công cụ tùy chỉnh để chọn các địa điểm nghỉ dưỡng
+- 🎲 **Chọn điểm đến ngẫu nhiên**: Sử dụng công cụ tùy chỉnh để chọn địa điểm nghỉ dưỡng
 - 🗺️ **Lập kế hoạch chuyến đi thông minh**: Tạo lịch trình chi tiết theo từng ngày
-- 🔄 **Truyền trực tuyến theo thời gian thực**: Hỗ trợ cả phản hồi tức thì và phản hồi truyền trực tuyến
-- 🛠️ **Tích hợp công cụ tùy chỉnh**: Minh họa cách mở rộng khả năng của tác nhân
+- 🔄 **Phát trực tuyến theo thời gian thực**: Hỗ trợ cả phản hồi tức thì và phản hồi phát trực tuyến
+- 🛠️ **Tích hợp công cụ tùy chỉnh**: Minh họa cách mở rộng khả năng của tác tử
 
 ## 🔧 Kiến trúc kỹ thuật
 
-### Công nghệ cốt lõi
+### Các công nghệ cốt lõi
 
-- **Microsoft Agent Framework**: Bản triển khai .NET mới nhất dành cho phát triển tác nhân AI
-- **Microsoft Foundry (Responses API)**: Sử dụng Responses API của Microsoft Foundry để suy luận mô hình
-- **Azure Identity**: Đăng nhập an toàn qua `AzureCliCredential` (`az login`)
-- **Cấu hình an toàn**: Quản lý điểm cuối dựa trên môi trường
+- **Microsoft Agent Framework**: Bản triển khai .NET mới nhất dành cho phát triển tác tử AI
+- **Microsoft Foundry (Responses API)**: Sử dụng Microsoft Foundry Responses API để suy luận mô hình
+- **Azure Identity**: Đăng nhập an toàn thông qua `AzureCliCredential` (`az login`)
+- **Cấu hình bảo mật**: Quản lý endpoint dựa trên môi trường
 
 ### Các thành phần chính
 
-1. **AIAgent**: Bộ điều phối tác nhân chính xử lý luồng hội thoại
-2. **Công cụ tùy chỉnh**: Hàm `GetRandomDestination()` mà tác nhân có thể sử dụng
+1. **AIAgent**: Bộ điều phối tác tử chính xử lý luồng hội thoại
+2. **Công cụ tùy chỉnh**: `GetRandomDestination()` hàm có sẵn cho tác tử
 3. **Responses Client**: Giao diện hội thoại dựa trên Microsoft Foundry Responses
-4. **Hỗ trợ truyền trực tuyến**: Khả năng tạo phản hồi theo thời gian thực
+4. **Hỗ trợ phát trực tuyến**: Khả năng tạo phản hồi theo thời gian thực
 
-### Mẫu tích hợp
+### Mô hình tích hợp
 
 ```mermaid
 graph LR
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 Bắt đầu
 
-Các tác nhân trong mẫu này chạy trong tiến trình. Chúng gọi Responses API của dự án để suy luận mô hình; chúng không phải là các phiên bản tác nhân được đăng ký trong Foundry. Các gói SDK được ghim phiên bản đánh dấu một số kiểu Responses và công cụ là thử nghiệm; các ví dụ chủ động chấp nhận những chẩn đoán đó.
+Các tác tử trong mẫu này chạy trong tiến trình. Chúng gọi Responses API của dự án để suy luận mô hình; chúng không phải là các phiên bản tác tử được đăng ký trong Foundry. Các gói SDK được ghim phiên bản đánh dấu một số kiểu Responses và công cụ là tính năng thử nghiệm; các ví dụ chủ động bật rõ ràng những cảnh báo chẩn đoán đó.
 
 ### Điều kiện tiên quyết
 
-- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) trở lên
-- Một [gói đăng ký Azure](https://azure.microsoft.com/free/) có dự án Microsoft Foundry và một bản triển khai mô hình hỗ trợ Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — đăng nhập bằng `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) hoặc phiên bản mới hơn
+- Một [gói đăng ký Azure](https://azure.microsoft.com/free/) có dự án Microsoft Foundry và triển khai mô hình hỗ trợ Responses
+- Giao diện [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — đăng nhập bằng `az login`
 
 ### Các biến môi trường bắt buộc
 
@@ -86,17 +86,17 @@ Xem [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samp
 
 ## 🎓 Những điểm chính cần ghi nhớ
 
-1. **Kiến trúc tác nhân**: Microsoft Agent Framework cung cấp phương pháp rõ ràng, an toàn về kiểu để xây dựng tác nhân AI trong .NET
-2. **Tích hợp công cụ**: Các hàm được trang trí bằng thuộc tính `[Description]` sẽ trở thành công cụ mà tác nhân có thể sử dụng
-3. **Quản lý cấu hình**: Các biến môi trường và cách xử lý thông tin xác thực an toàn tuân theo các phương pháp tốt nhất của .NET
-4. **Microsoft Foundry Responses API**: Tác nhân sử dụng Microsoft Foundry Responses API thông qua SDK Azure.AI.Projects
+1. **Kiến trúc tác tử**: Microsoft Agent Framework cung cấp cách tiếp cận rõ ràng, an toàn kiểu dữ liệu để xây dựng tác tử AI trong .NET
+2. **Tích hợp công cụ**: Các hàm được trang trí bằng thuộc tính `[Description]` sẽ trở thành công cụ có sẵn cho tác tử
+3. **Quản lý cấu hình**: Các biến môi trường và việc xử lý thông tin xác thực an toàn tuân theo các phương pháp tốt nhất của .NET
+4. **Microsoft Foundry Responses API**: Tác tử sử dụng Microsoft Foundry Responses API thông qua Azure.AI.Projects SDK
 
 ## 🔗 Tài nguyên bổ sung
 
 - [Tài liệu Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [SDK Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [Microsoft Foundry SDKs](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Ứng dụng một tệp .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

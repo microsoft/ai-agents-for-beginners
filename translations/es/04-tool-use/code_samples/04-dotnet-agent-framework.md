@@ -2,88 +2,88 @@
 
 ## 📋 Objetivos de aprendizaje
 
-Este cuaderno demuestra patrones de integración de herramientas de nivel empresarial mediante Microsoft Agent Framework en .NET con Microsoft Foundry (API Responses). Aprenderás a crear agentes sofisticados con múltiples herramientas especializadas, aprovechando el tipado fuerte de C# y las funcionalidades empresariales de .NET.
+Este cuaderno muestra patrones de integración de herramientas de nivel empresarial con Microsoft Agent Framework en .NET y Microsoft Foundry (Responses API). Aprenderás a crear agentes sofisticados con múltiples herramientas especializadas, aprovechando C#con su sólido sistema de tipos y las características empresariales de .NET.
 
 ### Capacidades avanzadas de herramientas que dominarás
 
-- 🔧 **Arquitectura multi-herramienta**: Construcción de agentes con múltiples capacidades especializadas
-- 🎯 **Ejecución de herramientas con seguridad de tipo**: Aprovechando la validación en tiempo de compilación de C#
-- 📊 **Patrones empresariales de herramientas**: Diseño de herramientas listas para producción y manejo de errores
-- 🔗 **Composición de herramientas**: Combinando herramientas para flujos de trabajo empresariales complejos
+- 🔧 **Arquitectura con múltiples herramientas**: Creación de agentes con múltiples capacidades especializadas
+- 🎯 **Ejecución de herramientas con seguridad de tipos**: Aprovechamiento de C#para la validación en tiempo de compilación
+- 📊 **Patrones de herramientas empresariales**: Diseño de herramientas y gestión de errores listos para producción
+- 🔗 **Composición de herramientas**: Combinación de herramientas para flujos de trabajo empresariales complejos
 
-## 🎯 Beneficios de la arquitectura de herramientas en .NET
+## 🎯 Ventajas de la arquitectura de herramientas de .NET
 
-### Características empresariales de herramientas
+### Funciones empresariales para herramientas
 
-- **Validación en tiempo de compilación**: La tipificación fuerte asegura la corrección de los parámetros de las herramientas
-- **Inyección de dependencias**: Integración de contenedores IoC para la gestión de herramientas
-- **Patrones Async/Await**: Ejecución no bloqueante de herramientas con una correcta gestión de recursos
-- **Registro estructurado**: Integración incorporada de logging para monitoreo de la ejecución de herramientas
+- **Validación en tiempo de compilación**: El tipado fuerte garantiza la corrección de los parámetros de las herramientas
+- **Inyección de dependencias**: Integración con el contenedor de IoC para administrar herramientas
+- **Patrones async/await**: Ejecución no bloqueante de herramientas con una gestión adecuada de los recursos
+- **Registro estructurado**: Integración de registro integrada para supervisar la ejecución de herramientas
 
 ### Patrones listos para producción
 
-- **Manejo de excepciones**: Gestión exhaustiva de errores con excepciones tipadas
-- **Gestión de recursos**: Patrones adecuados de disposición y manejo de memoria
-- **Monitoreo de rendimiento**: Métricas y contadores de rendimiento integrados
-- **Gestión de configuración**: Configuración segura con validación
+- **Gestión de excepciones**: Gestión integral de errores con excepciones tipadas
+- **Gestión de recursos**: Patrones adecuados de liberación de recursos y gestión de memoria
+- **Supervisión del rendimiento**: Métricas y contadores de rendimiento integrados
+- **Gestión de la configuración**: Configuración con seguridad de tipos y validación
 
 ## 🔧 Arquitectura técnica
 
-### Componentes principales de herramientas en .NET
+### Componentes principales de herramientas de .NET
 
 - **Microsoft.Extensions.AI**: Capa unificada de abstracción de herramientas
 - **Microsoft.Agents.AI**: Orquestación de herramientas de nivel empresarial
 - **Microsoft Foundry (Responses API)**: Cliente de API de alto rendimiento con agrupación de conexiones
 
-### Pipeline de ejecución de herramientas
+### Canalización de ejecución de herramientas
 
 ```mermaid
 graph LR
-    A[Solicitud del Usuario] --> B[Análisis del Agente]
-    B --> C[Selección de Herramienta]
-    C --> D[Validación de Tipo]
-    B --> E[Vinculación de Parámetros]
-    E --> F[Ejecución de la Herramienta]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[Procesamiento de Resultados]
+    F --> G[Result Processing]
     D --> G
-    G --> H[Respuesta]
+    G --> H[Response]
 ```
 
 ## 🛠️ Categorías y patrones de herramientas
 
 ### 1. **Herramientas de procesamiento de datos**
 
-- **Validación de entrada**: Tipificación fuerte con anotaciones de datos
-- **Operaciones de transformación**: Conversión y formateo de datos con seguridad de tipo
-- **Lógica de negocio**: Herramientas de cálculo y análisis específicos del dominio
-- **Formateo de salida**: Generación estructurada de respuestas
+- **Validación de entradas**: Tipado fuerte con anotaciones de datos
+- **Operaciones de transformación**: Conversión y formato de datos con seguridad de tipos
+- **Lógica empresarial**: Herramientas de cálculo y análisis específicas del dominio
+- **Formato de salida**: Generación de respuestas estructuradas
 
-### 2. **Herramientas de integración**
+### 2. **Herramientas de integración** 
 
-- **Conectores API**: Integración de servicios RESTful con HttpClient
-- **Herramientas de bases de datos**: Integración con Entity Framework para acceso a datos
-- **Operaciones de archivos**: Operaciones seguras en el sistema de archivos con validación
+- **Conectores de API**: Integración con servicios REST mediante HttpClient
+- **Herramientas de bases de datos**: Integración con Entity Framework para el acceso a datos
+- **Operaciones con archivos**: Operaciones seguras del sistema de archivos con validación
 - **Servicios externos**: Patrones de integración con servicios de terceros
 
-### 3. **Herramientas utilitarias**
+### 3. **Herramientas de utilidades**
 
-- **Procesamiento de texto**: Utilidades para manipulación y formateo de cadenas
-- **Operaciones de fecha/hora**: Cálculos de fecha/hora con consciencia cultural
+- **Procesamiento de texto**: Utilidades de manipulación y formato de cadenas
+- **Operaciones de fecha/hora**: cálculos de fecha/hora con reconocimiento de la cultura
 - **Herramientas matemáticas**: Cálculos de precisión y operaciones estadísticas
-- **Herramientas de validación**: Validación de reglas de negocio y verificación de datos
+- **Herramientas de validación**: Validación de reglas empresariales y verificación de datos
 
-¿Listo para construir agentes a nivel empresarial con potentes capacidades de herramientas con seguridad de tipo en .NET? ¡Vamos a diseñar soluciones de nivel profesional! 🏢⚡
+¿Todo listo para crear agentes de nivel empresarial con potentes herramientas con seguridad de tipos en .NET? Diseñemos soluciones profesionales! 🏢⚡
 
-## 🚀 Comenzando
+## 🚀 Primeros pasos
 
-Los agentes de esta ejecución de ejemplo se ejecutan en proceso. Llaman a la API Responses del proyecto para la inferencia del modelo; no son versiones de agente registradas en Foundry. Los paquetes del SDK fijados marcan algunos tipos de Responses y de herramientas como experimentales; los ejemplos habilitan explícitamente esos diagnósticos.
+Los agentes de este ejemplo se ejecutan en proceso. Llaman a la Responses API del proyecto para realizar inferencias del modelo; no son versiones de agentes registradas en Foundry. Los paquetes del SDK fijados a versiones específicas marcan algunos tipos de Responses y herramientas como experimentales; los ejemplos aceptan explícitamente esos diagnósticos.
 
 ### Requisitos previos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) o superior
 - Una [suscripción de Azure](https://azure.microsoft.com/free/) con un proyecto de Microsoft Foundry y una implementación de modelo compatible con Responses
-- La [CLI de Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — inicia sesión con `az login`
+- La [CLI de Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) : inicia sesión con `az login`
 
 ### Variables de entorno requeridas
 
@@ -113,15 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-O usando la CLI de dotnet:
+O bien, usando la CLI de dotnet:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Consulta [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) para el código completo.
-
-
+Consulta [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) para ver el código completo.
 
 ---
 

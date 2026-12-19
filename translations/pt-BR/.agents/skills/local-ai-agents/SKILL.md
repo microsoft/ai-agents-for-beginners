@@ -2,39 +2,39 @@
 name: local-ai-agents
 license: MIT
 ---
-# Criando Agentes de IA Locais com Foundry Local e Qwen
+# Criando agentes de IA locais com Foundry Local e Qwen
 
-> Habilidade complementar para [Lição 17 – Criando Agentes de IA Locais](../../../17-creating-local-ai-agents/README.md).
-> Use-a para ajudar um aprendiz a construir um agente que raciocina, chama ferramentas e busca
-> documentação inteiramente em sua própria máquina — sem inferência na nuvem. Fundamente toda
+> Skill complementar para [Lição 17 – Criando agentes de IA locais](../../../17-creating-local-ai-agents/README.md).
+> Use-a para ajudar um aluno a criar um agente que raciocina, chama ferramentas e pesquisa
+> a documentação inteiramente na própria máquina — sem inferência na nuvem. Fundamente cada
 > recomendação no conteúdo da lição e no notebook executável.
 
 ## Gatilhos
 
-Ative essa habilidade quando um aprendiz quiser:
-- Executar um agente **totalmente no dispositivo** por razões de privacidade, custo ou uso off-line.
-- Servir um modelo localmente com **Foundry Local** e conectar via o endpoint compatível com OpenAI.
-- Usar um modelo de **chamada de função Qwen** para conduzir chamadas de ferramenta locais confiáveis.
+Ative esta skill quando um aluno quiser:
+- Executar um agente **totalmente no dispositivo** por motivos de privacidade, custo ou para uso offline.
+- Executar um modelo localmente com **Foundry Local** e conectá-lo pelo endpoint compatível com OpenAI.
+- Usar um modelo de **chamada de funções Qwen** para realizar chamadas de ferramentas locais confiáveis.
 - Adicionar **RAG local** (Chroma) ou um **servidor MCP local**.
-- Projetar uma estratégia de roteamento **híbrida** local/nuvem.
+- Criar uma estratégia de roteamento **híbrida** local/e na nuvem.
 
 ## Modelo mental central
 
-Um SLM troca amplitude por privacidade, custo e operação off-line. A estratégia vencedora:
-**deixe o SLM orquestrar e deixe as ferramentas fazerem o trabalho pesado.** O
-modelo não precisa *conhecer* a base de código — ele precisa saber quando chamar
-`read_file` e `search_docs`. Isso joga a favor da força do SLM (decisões limitadas
-como seleção de ferramentas) e contra sua fraqueza (conhecimento amplo, raciocínio de múltiplos saltos).
+Um SLM troca amplitude por privacidade, baixo custo e operação offline. A melhor
+estratégia: **deixe o SLM orquestrar e deixe as ferramentas fazerem o trabalho pesado.** O
+modelo não precisa *conhecer* a base de código — precisa saber quando chamar
+`read_file` e `search_docs`. Isso favorece os pontos fortes de um SLM (decisões delimitadas
+como a seleção de ferramentas) e evita seus pontos fracos (conhecimento amplo, raciocínio longo com várias etapas
+e encadeamentos).
 
+## Por que esses componentes específicos
 
-## Por que essas peças específicas
+- **Foundry Local** expõe um endpoint HTTP **compatível com OpenAI**, para que o código do agente na nuvem possa ser reaproveitado alterando apenas `base_url` (e usando uma chave de API local fictícia). Ele também seleciona automaticamente a melhor compilação (de CPU/GPU/NPU) para a máquina.
+- **Qwen** Os modelos são treinados para chamadas de funções e emitem chamadas de ferramentas bem formatadas de maneira consistente — é isso que transforma um modelo local de *chat* em um agente local de *IA*.
+- **Chroma** é executado no processo e armazena vetores no disco, mantendo todo o pipeline de RAG (incorporar → armazenar → recuperar → raciocinar) local.
+- **MCP** é um protocolo de transporte, não um serviço de nuvem: um servidor MCP pode ser executado localmente por `stdio`.
 
-- **Foundry Local** expõe um **endpoint HTTP compatível com OpenAI**, então o código do agente na nuvem é transferido mudando apenas `base_url` (e usando uma chave de API local fictícia). Também seleciona automaticamente a melhor build (CPU/GPU/NPU) para a máquina.
-- Modelos **Qwen** são treinados para chamada de funções e emitem chamadas de ferramentas bem formadas consistentemente — isso é o que transforma um modelo local de *chat* em um *agente* local.
-- **Chroma** roda em processo e armazena vetores no disco, assim toda a pipeline RAG (incorporar → armazenar → recuperar → raciocinar) permanece local.
-- **MCP** é um transporte, não um serviço na nuvem: um servidor MCP pode rodar localmente sobre `stdio`.
-
-## Configuração essencial
+## Elementos essenciais da configuração
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +55,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-~8 GB RAM é um mínimo realista; uma GPU/NPU ajuda mas não é obrigatória.
+~8 GB de RAM são um mínimo realista; uma GPU/ou NPU ajuda, mas não é necessária.
 
-## Padrões chave para reproduzir
+## Padrões importantes a reproduzir
 
-Aponte o aprendiz para o notebook
+Oriente o aluno a consultar o notebook
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Ferramentas isoladas**: cada ferramenta de arquivo resolve caminhos e rejeita qualquer coisa fora de uma única raiz de projeto — mesmo localmente, uma ferramenta roda com permissões do usuário.
-- **Loop de chamada de ferramentas**: registre ferramentas com o esquema de ferramentas OpenAI, execute as ferramentas solicitadas localmente, envie os resultados de volta, repita até uma resposta final.
-- **RAG local**: insira documentos em uma coleção Chroma; `search_docs` retorna os melhores fragmentos entre os k principais.
-- **MCP local**: conecta a um servidor local sobre `stdio`; delimite para um diretório de projeto e valide suas saídas.
+- **Ferramentas em sandbox**: toda ferramenta de arquivo resolve os caminhos e rejeita qualquer caminho fora de uma única raiz do projeto — mesmo localmente, uma ferramenta é executada com as permissões do usuário.
+- **Loop de chamada de ferramentas**: registre ferramentas com o esquema de ferramentas da OpenAI, execute localmente as ferramentas solicitadas, envie os resultados de volta e repita até obter uma resposta final.
+- **RAG local**: insira documentos em uma coleção do Chroma; `search_docs` retorna os trechos mais relevantes.
+- **MCP local**: conecte-se a um servidor local por `stdio`; limite o escopo a um diretório do projeto e valide as saídas.
 
-## Roteamento híbrido (local como um dos modelos)
+## Roteamento híbrido (com um modelo local entre as opções)
 
-| Situação | Onde roda |
+| Situação | Onde é executado |
 |-----------|---------------|
-| Dados sensíveis / off-line | SLM Local |
-| Tarefa simples, limitada | SLM Local (barato, rápido) |
-| Raciocínio complexo de múltiplos saltos sobre dados não sensíveis | Modelo na nuvem |
-| Queda da nuvem | SLM Local (degradação suave) |
+| Dados sensíveis / offline | SLM local |
+| Tarefa simples e delimitada | SLM local (barato e rápido) |
+| Raciocínio difícil com várias etapas sobre dados não sensíveis | Modelo na nuvem |
+| Indisponibilidade da nuvem | SLM local (degradação gradual) |
 
-Isso espelha a ideia de roteamento de modelo da Lição 16, com a estação de trabalho sendo uma das rotas. Prefira designs que voltem para o local para que o agente degrade em
-qualidade em vez de falhar totalmente.
+Isso reflete a ideia de roteamento de modelos da Lição 16, com a estação de trabalho como uma
+das rotas. Prefira projetos que recorram ao ambiente local, para que o agente tenha uma queda de
+qualidade em vez de falhar completamente.
 
+## Proteções para o assistente
 
-## Salvaguardas para o assistente
-
-- Mantenha toda operação de arquivo/ferramenta limitada a um diretório de projeto isolado.
-- Não envie código ou dados para a nuvem quando o objetivo declarado do aprendiz for privacidade/off-line — mantenha toda a pipeline local.
-- Defina expectativas realistas para a qualidade do SLM; apoie-se em ferramentas e RAG em vez do conhecimento memorizado do modelo.
-- Observe que a Lição 17 **não** tem endpoint de Respostas Foundry, então a ação de teste na nuvem não se aplica — valide executando o notebook localmente.
+- Mantenha cada operação de/ferramenta de arquivo restrita a um diretório de projeto em sandbox.
+- Não envie código ou dados para a nuvem quando o objetivo declarado pelo aluno for privacidade/ou uso offline — mantenha todo o pipeline local.
+- Defina expectativas realistas para a qualidade dos SLMs; use ferramentas e RAG em vez de depender do conhecimento memorizado pelo modelo.
+- Observe que a Lição 17 não tem um endpoint **Foundry Responses** , portanto a ação de teste rápido na nuvem não se aplica — valide executando o notebook localmente.
 
 ---
 

@@ -1,6 +1,6 @@
-# Vastuste API kiirjuhend (Python + Azure OpenAI)
+# Responses API spikker (Python + Azure OpenAI)
 
-> Kõik alljärgnevad näited eeldavad, et `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` ja `client` on juba initsialiseeritud (vaata kliendi seadistust).
+> Kõik allolevad koodinäited eeldavad, et `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` ja `client` on juba lähtestatud (vt kliendi seadistamist).
 
 ## Põhipäring
 ```python
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Kliendi seadistamine — API võti
+## Kliendi seadistamine — API-võti
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Asünkroonne kliendi seadistamine — EntraID
+## Asünkroonse kliendi seadistamine — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Asünkroonne kliendi seadistamine — EntraID väljendusrikka rentniku (multi-tenant) korral
+## Asünkroonse kliendi seadistamine — selgesõnalise tenant'iga EntraID (mitme tenant'iga)
 
-Kui Azure OpenAI ressurss on **teises rentnikus** kui vaikimisi, siis anna `tenant_id` mandaatidele selgesõnaliselt üle. See on tavaline arenduse/testimise olukordades, kus arendaja kodurentnik erineb ressursi rentnikust.
+Kui Azure OpenAI ressurss asub **teises tenant'is** kui vaikimisi tenant, edastage `tenant_id` mandaadile selgesõnaliselt. See on arenduses tavaline/testjuhtumites, kus arendaja kodurentnik erineb ressursi rentnikust.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential tootmiseks (Azure Container Apps, App Service jne)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # kasutaja määratud hallatud identiteet
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential kohaliku arenduse jaoks — selge tenant_id on väga oluline
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Ahel: proovi esmalt hallatud identiteeti, vajadusel kasuta azd CLI-d
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Asünkroonse kliendi migratsioon — enne/pärast
+## Asünkroonse kliendi migreerimine — enne/pärast
 
-Enne (välistatud):
+Enne (aegunud):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Täis sünkroonse migratsioon — enne/pärast
+## Täielik sünkroonse kliendi migreerimine — enne/pärast
 
-Enne (pärand — Azure OpenAI Chat Completions):
+Enne (pärandvariant — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Pärast (Vastuste API — Azure OpenAI v1 lõpp-punkt):
+Pärast (Responses API — Azure OpenAI v1 lõpp-punkt):
 ```python
 from openai import OpenAI
 import os
@@ -188,7 +188,7 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # reavahetus lõpus
+        print()  # newline at end
 ```
 
 ## Voogedastus (asünkroonne)
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Veebiäpi voogedastus — tagapõhjast esipaneelile kuju
+## Veebirakenduse voogedastus — taustaprogrammist kasutajaliidesesse edastatav vorming
 
-Kui migreerid veebirakendust, mis voogedastab SSE/JSONL esipaneelile, muutub **tagapõhja serialiseerimisvorming**. Kujunda uus tagapõhja väljund nii, et esipaneeli olemasolevad pääsupunktid säiliksid, nii et esipaneel ei vajaks muudatusi.
+SSE-voogedastusega veebirakenduse migreerimisel/JSONL-i kasutavasse kasutajaliidesesse muutub **taustaprogrammi serialiseerimisvorming** Kujunda uus taustaprogrammi väljund nii, et kasutajaliidese olemasolevad juurdepääsumustrid säiliksid ega vajaks muudatusi.
 
-**Enne** — Chat Completions tagapõhi serialiseeris tavaliselt iga tükki `choices[0]` sõnastiku:
+**Enne** — Chat Completionsi taustaprogramm serialiseeris tavaliselt iga tüki `choices[0]` dict-vormingus:
 ```python
-# Vananenud: iga osa kohta serialiseeritud täielik valiku sõnastik
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Esipaneel loeb: `response.delta.content` (sügav rada valiku objektis).
+Kasutajaliides luges: `response.delta.content` (valikuobjekti sügavalt pesastatud teed).
 
-**Pärast** — Vastuste API tagapõhi väljastab minimaalse kujunduse, mis säilitab sama pääsupunkti esipaneelile:
+**Pärast** — Responses API taustaprogramm väljastab minimaalse kuju, mis säilitab sama juurdepääsutee kasutajaliideses:
 ```python
-# Uus: väljastada ainult see, mida frontend vajab
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Esipaneel loeb endiselt `response.delta.content` — **esipaneeli muudatusi pole vaja**.
+Kasutajaliides loeb endiselt `response.delta.content` — **kasutajaliidest pole vaja muuta**.
 
-> **Oluline tähelepanek**: Vastuste API voogedastuse kuju (`event.type` + `event.delta`) on põhimõtteliselt erinev Chat Completions'ist (`chunk.choices[0].delta.content`). Aga sinu tagapõhja-esipaneeli leping on sinu loodav. Kujunda tagapõhja väljund sellele vastavaks, mida esipaneel juba ootab.
+> **Põhijäreldus**: Responses API voogedastusvorming (`event.type` + `event.delta`) erineb põhimõtteliselt Chat Completionsi omast (`chunk.choices[0].delta.content`). Kuid taustaprogrammi ja kasutajaliidese vaheline leping on sinu määrata. Kujunda taustaprogrammi väljund vastama sellele, mida kasutajaliides juba ootab.
 
-## Voogedastusürituste järjestus
+## Voogedastuse sündmuste jada
 
-Kui `stream: true`, API väljastab sündmused selles järjekorras:
-1. `response.created` – vastuse objekt loodud
-2. `response.in_progress` – genereerimine algas
-3. `response.output_item.added` – väljundi ese loodud
-4. `response.content_part.added` – sisuosa algas
-5. `response.output_text.delta` – tekstitükid (mitu, igaühel omadus `delta: string`)
-6. `response.output_text.done` – teksti genereerimine lõpetatud
-7. `response.content_part.done` – sisuosa lõpetatud
-8. `response.output_item.done` – väljundi ese lõpetatud
-9. `response.completed` – kogu vastus täiesti valmis
+Kui `stream: true`, väljastab API sündmused järgmises järjekorras:
+1. `response.created` – vastuseobjekti lähtestamine
+2. `response.in_progress` – genereerimise alustamine
+3. `response.output_item.added` – väljundüksuse loomine
+4. `response.content_part.added` – sisuosa alustamine
+5. `response.output_text.delta` – tekstijupid (mitu tükki, igaühel on `delta: string`)
+6. `response.output_text.done` – teksti genereerimise lõpetamine
+7. `response.content_part.done` – sisuosa lõpetamine
+8. `response.output_item.done` – väljundüksuse lõpetamine
+9. `response.completed` – kogu vastuse lõpetamine
 
-Põhiteksti voogedastuseks käsitle ainult `response.output_text.delta` (tekstitükkide jaoks) ja `response.completed` (lõpuleviimiseks).
+Lihtsa tekstivoo korral käsitle ainult `response.output_text.delta` (tekstijuppide jaoks) ja `response.completed` (lõpetamise jaoks).
 
-## Veebirakenduse voogedastuse vigade käsitlemine
+## Voogedastuse tõrgete käsitlemine veebirakendustes
 
-Veebirakenduse voogedastamisel pane asünkroonne iteratsioon `try/except` plokki ja edasta vead JSON-ina, et esipaneel saaks need kenasti kuvada (nt päringupiirangud, ajutised tõrked):
+Veebirakenduses voogedastamisel ümbritse asünkroonne iteratsioon käsuga `try/except` ja väljasta vead JSON-ina, et kasutajaliides saaks neid viisakalt kuvada (nt kiirusepiirangud, ajutised tõrked):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Miks see oluline on**: Azure OpenAI tagastab päringupiirangu ajal koodi `429 Too Many Requests`. Ilma `try/except` plokita voogedastus katkeb vaikselt. Selle plokiga saab esipaneel `{"error": "Too Many Requests"}` ja võib kuvada kordusnupu.
+> **Miks see oluline on**: Azure OpenAI tagastab `429 Too Many Requests` kiirusepiirangu korral. Ilma `try/except`-ta katkeb voogedastusvastus vaikselt. Selle olemasolul saab kasutajaliides `{"error": "Too Many Requests"}` ja saab kuvada korduskatse viiba.
 
-## Voogedastussündmuste tüübid (Python SDK)
+## Voogedastuse sündmuste tüübid (Pythoni SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
-## Vestluse formaat
+## Vestluse vorming
 ```python
-# Vastuste API toetab vestlusvormingut sisendmassivi kaudu
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,9 +293,9 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## Sisu filtri vigade käsitlemine
+## Sisufiltri tõrgete käsitlemine
 
-Vigade keha struktuur muutus Chat Completions’ist Vastuste API-le üle minnes.
+Veateksti struktuur muutus Chat Completionsilt Responses API-le üleminekul.
 
 Enne (Chat Completions):
 ```python
@@ -305,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Pärast (Vastuste API):
+Pärast (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 Peamised erinevused:
-- `innererror` konteiner on **kadunud** — sisu filtri detailid on nüüd `error.body` ülemisel tasemel.
-- `content_filter_result` (ainsus) → `content_filters` (mitmus, massiiv) sisaldab sees `content_filter_results` (mitmus) iga kirje kohta.
-- Iga kirje `content_filters` sisaldab `blocked`, `source_type` ja `content_filter_results` koos kategooriapõhiste detailidega (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` ümbris on **eemaldatud** — sisufiltri üksikasjad asuvad nüüd `error.body`.
+- `content_filter_result` (ainsuses) → `content_filters` (mitmuses massiivi kujul) mis sisaldab `content_filter_results` (mitmust) iga kirje sees.
+- Iga kirje `content_filters` sisaldab `blocked`, `source_type`ja `content_filter_results` kategooriapõhiseid üksikasju (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Täielik Vastuste API sisu filtri vigade keha kuju:
+Responses API täielik sisufiltri veateksti kuju:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ Täielik Vastuste API sisu filtri vigade keha kuju:
 }
 ```
 
-## Tavaline HTTP migratsioon (requests/httpx)
+## Toore HTTP-päringu migreerimine (requests/httpx)
 
-Kui rakendus kutsub Azure OpenAI REST otse ilma SDK-d kasutamata:
+Kui rakendus kutsub Azure OpenAI REST-teenust otse, mitte SDK kaudu:
 
 Enne (Chat Completions):
 ```python
@@ -357,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-Pärast (Vastuste API):
+Pärast (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Märkus**: `output_text` on mugavuse omadus Python SDK `Response` objektil. Toores REST JSON vastus ei oma ülemise taseme `output_text`-välja — tekst on `output[0].content[0].text`.
+> **Märkus**: `output_text` on Pythoni SDK `Response` objekti mugavusomadus. Toores REST-i JSON-vastus ei sisalda tipptasemel välja `output_text` — tekst asub väljal `output[0].content[0].text`.
 
-## Mitmekordne vestlus
+## Mitme vooruga vestlus
 ```python
-# Koosta vestlus Responses API-ga
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Lisa assistendi vastus vestlusele
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Jätka vestlust
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Sisu-tüüpiline mitmekordne pööramine (selgelt määratletud `input_text`/`output_text`):
+Mitme vooruga vestlus, kus sisu on tüübistatud (selgesõnaline `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Mitmekordne pööramine `previous_response_id` abil (alternatiiv)
+### Mitme vooruga vestlus, kasutades `previous_response_id` (alternatiiv)
 
-Selle asemel, et hallata vestluse massiivi ise, saad reas serveripoolset vastuste
-kettumist `previous_response_id`-ga. API salvestab iga vastuse ja
-lisab automaatselt eelmised pöörded ettepoole.
+Vestlusmassiivi ise haldamise asemel saad vastuseid aheldada
+serveri poolel, kasutades `previous_response_id`. API salvestab iga vastuse ja
+lisab eelmised voorud automaatselt ette.
 
 ```python
-# Esimene käik
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Järgmised käigud — lihtsalt edasta uus kasutaja sõnum + eelmise vastuse ID
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Millal kasutada kumba:**
+**Millist varianti kasutada:**
 
-| Lähenemine | Plussid | Miinused |
+| Lähenemine | Eelised | Puudused |
 |---|---|---|
-| `input` massiiv (manuaalne) | Täielik kontroll ajaloo üle; saab kärpida/summariseerida; ei vaja serveripoolset salvestust (`store=False`) | Rohkem koodi; ise haldad massiivi |
-| `previous_response_id` | Lihtsam kood; automaatne kettumine | Vajab `store=True` (vaikimisi); vestlus salvestatakse serveris; ei saa muuta ajaloo pöördeid |
+| `input` massiiv (käsitsi) | Täielik kontroll ajaloo üle; seda saab kärpida/või kokku võtta; serveripoolset salvestust pole vaja (`store=False`) | Rohkem koodi; haldad massiivi ise |
+| `previous_response_id` | Lihtsam kood; automaatne aheldamine | Nõuab `store=True` (vaikimisi); vestlus salvestatakse serveris; voorudevahelist ajalugu muuta ei saa |
 
-> **Migratsioonimärkus:** Enamik Chat Completions rakendusi haldavad juba oma sõnumimassiivi, seega `input` massiivile üleminek on otsekohene 1:1 migratsioon. Kasuta `previous_response_id` uues koodis või kui vestluse ajaloo manipuleerimine pole vajalik.
+> **Märkus migreerimise kohta:** Enamik Chat Completionsi rakendusi haldab juba ise sõnumimassiivi, seega on teisendamine `input` massiiviks otsesem üks-ühele migreerimine. Kasuta `previous_response_id` uue koodi korral või siis, kui vestlusajaloo muutmine pole vajalik.
 
-## O-seeria loogika mudelid (o1, o3-mini, o3, o4-mini)
+## O-seeria arutlusmudelid (o1, o3-mini, o3, o4-mini)
 
-O-seeria mudelitel on unikaalsed parameetri piirangud vastuste API-le migratsioonil.
+O-seeria mudelitel on Responses API-le üleminekul parameetritele ainulaadsed piirangud.
 
-### Parameetrite seostamine o-seeriale
+### O-seeria parameetrite vastendus
 
-| Chat Completions (o-seeria) | Vastuste API | Märkused |
+| Chat Completions (O-seeria) | Responses API | Märkused |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Määra kõrgeks (4096+) — järeldamise tokenid loevad limiiti vastu |
-| `reasoning_effort` | `reasoning.effort` | Hoia olemasolevana (low/medium/high) |
-| `temperature` | Eemalda või määra `1` | O-seeria aktsepteerib ainult `1` |
-| `top_p` | Eemalda | O-seerial pole toetatud |
-| `seed` | Eemalda | Pole toetatud Responses API-s |
+| `max_completion_tokens` | `max_output_tokens` | Määra väärtuseks suur (4096+) — arutlustokenid lähevad piirangu arvestusse |
+| `reasoning_effort` | `reasoning.effort` | Jäta olemasolul muutmata (madal/keskmine/kõrge) |
+| `temperature` | Eemalda või määra väärtuseks `1` | O-seeria aktsepteerib ainult `1` |
+| `top_p` | Eemalda | O-seerias ei toetata |
+| `seed` | Eemalda | Responses API-s ei toetata |
 
 ### O-seeria enne/pärast
 
-Enne (Chat Completions koos o-seeriaga):
+Enne (Chat Completions O-seeria mudeliga):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Märkus**: O-seeria mudelid võivad järeldamisel väljundit vahemälustada enne teksti deltakomponentide edastamist. Striimimine toimib endiselt, kuid esimene `response.output_text.delta` sündmus võib saabuda kauem hiljem kui GPT mudelite puhul.
+> **Märkus**: O-seeria mudelid võivad arutlemise ajal väljundi puhverdada, enne kui tekstidelta-sündmused väljastatakse. Voogedastus töötab endiselt, kuid esimene `response.output_text.delta` sündmus võib saabuda GPT-mudelitega võrreldes suurema viivitusega.
 
-## Järeldamistokenite kasutamine
+## Arutlustokenitele juurdepääs
 ```python
-# Mõtlemismudelid kasutavad sisemist arutlust — näete, kui palju arutluse tokeneid kasutati
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Oluline**: Kasuta `max_output_tokens=1000` (mitte 50–200) arvestamaks järeldusmudelite sisemist järeldamisprotsessi. Mudel kasutab järeldamistokeneid sisemiselt enne lõpliku väljundi genereerimist.
+> **Oluline**: Kasuta `max_output_tokens=1000` (mitte 50–200) et arvestada arutlusmudelite sisemise arutlusprotsessiga. Mudel kasutab enne lõpliku väljundi loomist sisemiselt arutlustokeneid.
 
-## Struktureeritud väljund — JSON skeem
+## Struktureeritud väljund — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -529,28 +529,28 @@ print(data["answer"])
 
 ## Tööriistade kasutamine
 
-- Määra funktsioonid `tools` sees **flat Responses API formaadis** — `name`, `description` ja `parameters` on tipptasandi võtmed (mitte pesastatud `function` jaotisesse).
-- Kui mudel palub tööriista kasutada, käivita see enda rakenduses ja lisa tööriista tulemus järgmisesse päringusse `function_call_output` üksusena `input` sees.
-- Hoia skeemid minimaalsed; valideeri sisendid enne täitmist.
-- Kui kasutad `strict: true`, peavad kõik omadused olema `required` all ja `additionalProperties: false` on kohustuslik.
+- Määra funktsioonid `tools` koos **lameda Responses API vorminguga** — `name`, `description`, ja `parameters` tipptasemel (mitte pesastatuna alla `function`).
+- Kui mudel palub tööriista kutsuda, käivita see rakenduses ja lisa tööriista tulemus järgmisesse päringusse kui `function_call_output` üksus jaotises `input`.
+- Hoia skeemid minimaalsena; valideeri sisendid enne käivitamist.
+- Kui kasutad `strict: true`, tuleb kõik omadused loetleda jaotises `required` ja `additionalProperties: false` on kohustuslik.
 
-> **⚠️ `pydantic_function_tool()` on ebakompatible**: `openai.pydantic_function_tool()` abistaja genereerib endiselt vana Chat Completions pesastatud formaadi (`{"type": "function", "function": {"name": ...}}`). Ära kasuta seda koos `responses.create()` meetodiga. Määra tööriista skeemid käsitsi või kirjuta wrapper väljundi lamestamiseks.
+> **⚠️ `pydantic_function_tool()` ei ühildu**: Pythoni `openai.pydantic_function_tool()` abifunktsioon loob endiselt vana Chat Completionsi pesastatud vormingu (`{"type": "function", "function": {"name": ...}}`). Ära kasuta seda koos `responses.create()`-ga. Määra tööriistaskeemid käsitsi või kirjuta väljundi tasandamiseks ümbris.
 
-### Tööriista definitsiooni formaat
+### Tööriista määratluse vorming
 
-Responses API kasutab **flat** tööriistade formaati — `name`, `description`, `parameters` on tippkirjed (mitte `function` sees).
+Responses API kasutab **lamedat** tööriistavormingut — `name`, `description`, `parameters` on tipptasemel võtmed (mitte pesastatuna alla `function`).
 
 **Enne (Chat Completions — pesastatud):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Pärast (Responses API — flat):**
+**Pärast (Responses API — lame):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
 
-Täispikk näide:
+Täielik näide:
 ```python
 tools = [
     {
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-Koos `strict: true` (skeemi nõudmine):
+Kasutades `strict: true` (skeemi jõustamist):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Kõik omadused PEAVAD olema loetletud
-            "additionalProperties": False,   # Nõutud rangeks režiimiks
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Tööriistakutse ringkäik (täida ja tagasta tulemused)
+### Tööriistakutse edasi-tagasi tsükkel (käivita ja tagasta tulemused)
 
-Kui mudel palub tööriista kutsuda, kasuta `response.output` üksusi + `function_call_output` — **mitte** Chat Completions `role: assistant` + `role: tool` mustrit.
+Kui mudel taotleb tööriistakutset, kasuta `response.output` üksusi koos `function_call_output` — **mitte** Chat Completionsi `role: assistant` + `role: tool` mustriga.
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Lisa mudeli function_call üksused vestlusse
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Käivita iga tööriist ja lisa tulemused
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Hangi lõplik vastus tööriista tulemustega
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Mõne näidiska tööriistakutsete näited
+### Few-shot-tööriistakutse näited
 
-Kui pakud tööriistakutsete mõne näidise `input` sees, kasuta `function_call` ja `function_call_output` üksusi. ID-d peavad algama `fc_`.
+Kui esitad tööriistakutsete few-shot-näiteid `input`, kasuta `function_call` ja `function_call_output` üksusi. ID-d peavad algama väärtusega `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Sisseehitatud veebiotsingu näide
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -674,7 +674,7 @@ print(resp.output_text)
 
 ## Pildi sisend
 
-Pildisisu üksuste tüüp muutub `image_url`-lt `input_image`-ks ja URL muutub pesastatud objektist flat stringiks.
+Pildi sisuüksuste tüüp muutub väärtuselt `image_url` väärtusele `input_image`, ja URL muutub pesastatud objektist lihttekstiliseks stringiks.
 
 ### Pildi sisend — enne (Chat Completions)
 ```python
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Olulised muudatused**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (pesastatud objekt) → `"image_url": "..."` (flat string — kas HTTPS URL või `data:image/...;base64,...` andme URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **Peamised muudatused**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (pesastatud objekt) → `"image_url": "..."` (lihttekstiline string — kas HTTPS-i URL või `data:image/...;base64,...` andme-URI), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Microsoft Agent Framework (MAF) migratsioon
+## Microsoft Agent Framework (MAF) migraator
 
-**Kontrolli esmalt oma MAF versiooni** — migratsioon sõltub, kas kasutad MAF 1.0.0+ või eel-1.0.0 beta/rc versiooni.
+**Kontrolli esmalt oma MAF-i versiooni** — migreerimine sõltub sellest, kas kasutad MAF-i versiooni 1.0.0 või uuemat või 1.0.0-eelset beetaversiooni/rc-versiooni.
 
 Kontrollimiseks: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
+### MAF 1.0.0 või uuem (agent-framework-openai >= 1.0.0)
 
-MAF 1.0.0+ versioonis kasutab `OpenAIChatClient` **juba Responses API-t** — migratsioon pole vajalik.
+MAF-i versioonis 1.0.0 või uuemas `OpenAIChatClient` **kasutab juba Responses API-t** — migreerimine pole vajalik.
 
-Kui koodibaas kasutab vana `OpenAIChatCompletionClient` (mis kasutab `chat.completions.create`), asenda see `OpenAIChatClient`:
+Kui koodibaasis kasutatakse pärandvarianti `OpenAIChatCompletionClient` (mis kasutab `chat.completions.create`), asenda see versiooniga `OpenAIChatClient`:
 
 Enne:
 ```python
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF pre-1.0.0 (beta/rc versioonid)
+### MAF enne versiooni 1.0.0 (beeta-/rc-väljalasked)
 
-Vanemas kui 1.0.0 MAF-is kasutas `OpenAIChatClient` Chat Completionsit. Uuenda `agent-framework-openai>=1.0.0` peale, kus `OpenAIChatClient` kasutab vaikimisi Responses API-t.
+MAF-i versioonides enne 1.0.0 `OpenAIChatClient` kasutati Chat Completionsi. Uuenda versioonile `agent-framework-openai>=1.0.0` kus `OpenAIChatClient` kasutab vaikimisi Responses API-t.
 
-> **Märkus**: `Agent`, `MCPStreamableHTTPTool` ja teised MAF API-d jäävad muutumatuks — ainult kliendiklassi import ja instantsi loomine muutuvad.
+> **Märkus**: ja `Agent`, `MCPStreamableHTTPTool`ning muud MAF-i API-d jäävad muutmata — muutuvad ainult kliendiklassi importimine ja eksemplari loomine.
 
-## LangChain (`langchain-openai`) migratsioon
+## LangChain (`langchain-openai`) migraator
 
-Lisa `use_responses_api=True` `ChatOpenAI()` konstruktorisse. Uuenda ka sõnumite sisu ligipääs `.content` pealt `.text` peale.
+Lisa `use_responses_api=True` -le `ChatOpenAI()`. Muuda ka sõnumi sisu lugemine kujult `.content` kujule `.text`.
 
 Enne:
 ```python
@@ -819,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... agendi käivitamine ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... agendi väljakutse ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Olulised muudatused**: (1) `use_responses_api=True` konstruktoris, (2) `.content` → `.text` vastussõnumitel.
+> **Peamised muudatused**: (1) `use_responses_api=True` konstruktori argumendina, (2) `.content` → `.text` vastuse sõnumites.
 
 ---
 

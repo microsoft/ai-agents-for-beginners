@@ -1,44 +1,44 @@
 [![Megbízható AI-ügynökök](../../../translated_images/hu/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Kattints a fenti képre a lecke videójának megtekintéséhez)_
+> _(A videó megtekintéséhez kattints a fenti képre)_
 
-# Megbízható AI-ügynökök létrehozása
+# Megbízható AI-ügynökök építése
 
 ## Bevezetés
 
-Ez a lecke a következőket tárgyalja:
+Ebben a leckében a következőkről lesz szó:
 
-- Hogyan hozhatunk létre és helyezhetünk üzembe biztonságos és hatékony AI-ügynököket
-- Fontos biztonsági szempontok AI-ügynökök fejlesztésekor.
-- Hogyan őrizhetjük meg az adatok és a felhasználók magánéletét AI-ügynökök fejlesztésekor.
+- Biztonságos és hatékony AI-ügynökök építése és üzembe helyezése
+- Fontos biztonsági szempontok az AI-ügynökök fejlesztésekor.
+- Az adatok és a felhasználók magánéletének védelme AI-ügynökök fejlesztésekor.
 
 ## Tanulási célok
 
-A lecke elvégzése után tudni fogod, hogyan:
+A lecke elvégzése után tudni fogod, hogyan kell:
 
-- Azonosítsd és csökkentsd az AI-ügynökök létrehozásakor felmerülő kockázatokat.
-- Alkalmazz biztonsági intézkedéseket az adatok és a hozzáférések megfelelő kezelésének biztosítására.
-- Hozz létre olyan AI-ügynököket, amelyek megőrzik az adatok bizalmas jellegét, és minőségi felhasználói élményt nyújtanak.
+- Az AI-ügynökök létrehozásakor felmerülő kockázatokat azonosítani és mérsékelni.
+- Biztonsági intézkedéseket bevezetni az adatok és a hozzáférések megfelelő kezelésének biztosítására.
+- Olyan AI-ügynököket létrehozni, amelyek védik az adatok bizalmas jellegét, és minőségi felhasználói élményt nyújtanak.
 
 ## Biztonság
 
-Először nézzük meg, hogyan hozhatunk létre biztonságos, ügynökalapú alkalmazásokat. A biztonság azt jelenti, hogy az AI-ügynök a terveknek megfelelően működik. Az ügynökalapú alkalmazások fejlesztőiként rendelkezésünkre állnak olyan módszerek és eszközök, amelyekkel maximalizálhatjuk a biztonságot:
+Először nézzük meg, hogyan építhetünk biztonságos, ügynökalapú alkalmazásokat. A biztonság azt jelenti, hogy az AI-ügynök a tervezett módon működik. Az ügynökalapú alkalmazások fejlesztőiként módszerekkel és eszközökkel növelhetjük a biztonságot:
 
 ### Rendszerüzenet-keretrendszer létrehozása
 
-Ha építettél már AI-alkalmazást nagy nyelvi modellekkel (LLM-ekkel), akkor tudod, mennyire fontos egy robusztus rendszerprompt vagy rendszerüzenet megtervezése. Ezek a promptok határozzák meg azokat a meta-szabályokat, utasításokat és irányelveket, amelyek alapján az LLM kapcsolatba lép a felhasználóval és az adatokkal.
+Ha valaha is készítettél már nagy nyelvi modelleket használó AI-alkalmazást ((LLM-ek)), tudod, milyen fontos egy robusztus rendszerprompt vagy rendszerüzenet megtervezése. Ezek a promptok határozzák meg azokat a metaszabályokat, utasításokat és irányelveket, amelyek alapján az LLM a felhasználóval és az adatokkal kommunikál.
 
-Az AI-ügynökök esetében a rendszerprompt még fontosabb, mivel az AI-ügynököknek rendkívül konkrét utasításokra van szükségük az általunk megtervezett feladatok elvégzéséhez.
+Az AI-ügynökök esetében a rendszerprompt még fontosabb, mivel az általunk megtervezett feladatok elvégzéséhez nagyon konkrét utasításokra van szükségük.
 
-Skálázható rendszerpromptok létrehozásához rendszerüzenet-keretrendszert használhatunk, amellyel egy vagy több ügynököt építhetünk az alkalmazásunkban:
+Skálázható rendszerpromptok létrehozásához egy vagy több ügynököt is kiszolgáló rendszerüzenet-keretrendszert használhatunk az alkalmazásunkban:
 
 ![Rendszerüzenet-keretrendszer létrehozása](../../../translated_images/hu/system-message-framework.3a97368c92d11d68.webp)
 
-#### 1. lépés: Metarendszerüzenet létrehozása 
+#### 1. lépés: Metaszintű rendszerüzenet létrehozása 
 
-A metapromptot egy LLM használja majd az általunk létrehozott ügynökök rendszerpromptjainak generálására. Sablonként tervezzük meg, hogy szükség esetén hatékonyan hozhassunk létre több ügynököt.
+A metapromptot arra használjuk, hogy egy LLM létrehozza az általunk készített ügynökök rendszerpromptjait. Sablonként tervezzük meg, hogy szükség esetén hatékonyan hozhassunk létre több ügynököt.
 
-Íme egy példa arra a metarendszerüzenetre, amelyet az LLM-nek adnánk:
+Íme egy példa az LLM-nek megadott metaszintű rendszerüzenetre:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### 2. lépés: Alapprompt létrehozása
+#### 2. lépés: Alapvető prompt létrehozása
 
-A következő lépés egy alapprompt létrehozása, amely leírja az AI-ügynököt. Térj ki az ügynök szerepére, az általa elvégzendő feladatokra és minden egyéb felelősségi körére.
+A következő lépés egy alapvető prompt létrehozása az AI-ügynök leírására. Térj ki az ügynök szerepére, az általa elvégzendő feladatokra és minden egyéb felelősségére.
 
 Íme egy példa:
 
@@ -59,9 +59,9 @@ You are a travel agent for Contoso Travel that is great at booking flights for c
 
 #### 3. lépés: Alapvető rendszerüzenet megadása az LLM-nek
 
-Most optimalizálhatjuk ezt a rendszerüzenetet úgy, hogy megadjuk metarendszerüzenetként a metarendszerüzenetet, rendszerüzenetként pedig az alapvető rendszerüzenetünket.
+Most úgy optimalizálhatjuk ezt a rendszerüzenetet, hogy a metaszintű rendszerüzenetet adjuk meg rendszerüzenetként, az alapvető rendszerüzenetünkkel együtt.
 
-Így olyan rendszerüzenetet kapunk, amely jobban alkalmas AI-ügynökeink irányítására:
+Ez olyan rendszerüzenetet eredményez, amely jobban irányítja AI-ügynökeinket:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -115,51 +115,51 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 #### 4. lépés: Ismétlés és továbbfejlesztés
 
-Ennek a rendszerüzenet-keretrendszernek az az előnye, hogy könnyebben skálázhatóvá teszi a több ügynökhöz tartozó rendszerüzenetek létrehozását, és idővel a rendszerüzenetek továbbfejlesztését is lehetővé teszi. Ritka, hogy egy rendszerüzenet elsőre megfeleljen az összes felhasználási esetnek. Ha kisebb módosításokat és fejlesztéseket végzünk az alapvető rendszerüzeneten, majd futtatjuk a rendszeren keresztül, összehasonlíthatjuk és értékelhetjük az eredményeket.
+Ennek a rendszerüzenet-keretrendszernek az az előnye, hogy több ügynök rendszerüzeneteit is könnyebben, nagyobb léptékben hozhatjuk létre, és idővel továbbfejleszthetjük őket. Ritka, hogy egy rendszerüzenet már első alkalommal megfeleljen az összes felhasználási esetnek. Ha kisebb módosításokat és fejlesztéseket végzünk az alapvető rendszerüzeneten, majd újra lefuttatjuk a rendszeren, összehasonlíthatjuk és kiértékelhetjük az eredményeket.
 
 ## A fenyegetések megértése
 
-A megbízható AI-ügynökök létrehozásához fontos megérteni és mérsékelni az AI-ügynököt fenyegető kockázatokat. Tekintsünk át néhányat az AI-ügynököket fenyegető különféle veszélyek közül, és nézzük meg, hogyan tervezhetünk és készülhetünk fel jobban ezekre.
+Megbízható AI-ügynökök építéséhez fontos megérteni és mérsékelni az őket érő kockázatokat és fenyegetéseket. Nézzünk meg néhány különböző, AI-ügynököket fenyegető veszélyt, és azt, hogyan tervezhetsz és készülhetsz fel rájuk.
 
 ![A fenyegetések megértése](../../../translated_images/hu/understanding-threats.89edeada8a97fc0f.webp)
 
 ### Feladatok és utasítások
 
-**Leírás:** A támadók promptokkal vagy a bemenetek manipulálásával megpróbálják megváltoztatni az AI-ügynök utasításait vagy céljait.
+**Leírás:** A támadók promptolással vagy a bemenetek manipulálásával próbálják megváltoztatni az AI-ügynök utasításait vagy céljait.
 
-**Enyhítés**: Végezzen érvényesítési ellenőrzéseket és használjon bemeneti szűrőket a potenciálisan veszélyes promptok észlelésére, mielőtt az AI-ügynök feldolgozná őket. Mivel ezek a támadások általában gyakori interakciót igényelnek az ügynökkel, a beszélgetésben engedélyezett fordulók számának korlátozása szintén segíthet megelőzni őket.
+**Kockázatcsökkentés**: Végezzen ellenőrzéseket és alkalmazzon bemeneti szűrőket, hogy az AI-ügynök feldolgozása előtt felismerje a potenciálisan veszélyes promptokat. Mivel ezek a támadások jellemzően gyakori interakciót igényelnek az ügynökkel, a beszélgetés fordulóinak korlátozása szintén segíthet megelőzni őket.
 
-### Hozzáférés kritikus rendszerekhez
+### Kritikus rendszerekhez való hozzáférés
 
-**Leírás**: Ha egy AI-ügynök érzékeny adatokat tároló rendszerekhez és szolgáltatásokhoz fér hozzá, a támadók veszélyeztethetik az ügynök és e szolgáltatások közötti kommunikációt. Ezek lehetnek közvetlen támadások, de az ügynökön keresztül az ezekre a rendszerekre vonatkozó információk megszerzésére irányuló közvetett kísérletek is.
+**Leírás**: Ha egy AI-ügynök hozzáfér olyan rendszerekhez és szolgáltatásokhoz, amelyek bizalmas adatokat tárolnak, a támadók kompromittálhatják az ügynök és e szolgáltatások közötti kommunikációt. Ez történhet közvetlen támadással vagy azzal, hogy az ügynökön keresztül közvetetten próbálnak információkat szerezni ezekről a rendszerekről.
 
-**Enyhítés**: Az ilyen típusú támadások megelőzése érdekében az AI-ügynökök csak a feladataik ellátásához szükséges rendszerekhez férjenek hozzá. Az ügynök és a rendszer közötti kommunikációnak szintén biztonságosnak kell lennie. Az információk védelmének egy másik módja a hitelesítés és a hozzáférés-vezérlés bevezetése.
+**Kockázatcsökkentés**: Az ilyen támadások megelőzése érdekében az AI-ügynökök csak a feladataikhoz szükséges rendszerekhez férjenek hozzá. Az ügynök és a rendszer közötti kommunikációt is biztonságossá kell tenni. Az adatok védelmének egy másik módja a hitelesítés és a hozzáférés-vezérlés bevezetése.
 
 ### Erőforrások és szolgáltatások túlterhelése
 
-**Leírás:** Az AI-ügynökök különböző eszközökhöz és szolgáltatásokhoz férhetnek hozzá a feladatok elvégzéséhez. A támadók ezt a képességet kihasználva támadhatják ezeket a szolgáltatásokat: nagy mennyiségű kérést küldhetnek az AI-ügynökön keresztül, ami rendszerhibákat vagy magas költségeket eredményezhet.
+**Leírás:** Az AI-ügynökök különböző eszközöket és szolgáltatásokat használhatnak a feladatok elvégzéséhez. A támadók ezt kihasználva nagy mennyiségű kérést küldhetnek ezeken az ügynökökön keresztül, aminek rendszerhibák vagy magas költségek lehetnek a következményei.
 
-**Enyhítés:** Vezessen be szabályzatokat, amelyek korlátozzák az AI-ügynök által egy szolgáltatásnak küldhető kérések számát. A beszélgetési fordulók és az AI-ügynöknek küldhető kérések számának korlátozása szintén segíthet megelőzni az ilyen típusú támadásokat.
+**Kockázatcsökkentés:** Vezessen be szabályzatokat, amelyek korlátozzák az AI-ügynök által egy szolgáltatásnak küldhető kérések számát. A beszélgetési fordulók és az AI-ügynöknek küldött kérések számának korlátozása szintén segíthet megelőzni az ilyen támadásokat.
 
-### Tudásbázis mérgezése
+### A tudásbázis mérgezése
 
-**Leírás:** Ez a támadástípus nem közvetlenül az AI-ügynököt, hanem az általa használt tudásbázist és egyéb szolgáltatásokat célozza. Ennek része lehet az AI-ügynök által egy feladat elvégzéséhez használt adatok vagy információk megrongálása, ami elfogult vagy nem kívánt válaszokhoz vezethet.
+**Leírás:** Ez a támadástípus nem közvetlenül az AI-ügynököt, hanem a tudásbázist és az ügynök által használt egyéb szolgáltatásokat veszi célba. Ez az AI-ügynök feladatvégzéshez használt adatainak vagy információinak megrongálását is jelentheti, ami elfogult vagy nem kívánt válaszokhoz vezethet.
 
-**Enyhítés:** Rendszeresen ellenőrizze az AI-ügynök által a munkafolyamatai során használt adatokat. Gondoskodjon arról, hogy az adatokhoz való hozzáférés biztonságos legyen, és azokat csak megbízható személyek módosíthassák az ilyen típusú támadások elkerülése érdekében.
+**Kockázatcsökkentés:** Rendszeresen ellenőrizze azokat az adatokat, amelyeket az AI-ügynök a munkafolyamatai során használ. Gondoskodjon az adatokhoz való biztonságos hozzáférésről, és arról, hogy azokat csak megbízható személyek módosíthassák az ilyen támadások elkerülése érdekében.
 
-### Továbbgyűrűző hibák
+### Láncreakciós hibák
 
-**Leírás:** Az AI-ügynökök különféle eszközökhöz és szolgáltatásokhoz férnek hozzá a feladatok elvégzéséhez. A támadók által okozott hibák a többi, az AI-ügynökhöz kapcsolódó rendszer meghibásodásához vezethetnek, így a támadás szélesebb körben terjedhet el, és nehezebbé válik a hibaelhárítás.
+**Leírás:** Az AI-ügynökök különböző eszközöket és szolgáltatásokat használnak a feladatok elvégzéséhez. A támadók által előidézett hibák az AI-ügynökhöz kapcsolódó más rendszerek meghibásodásához vezethetnek, így a támadás továbbterjedhet, és nehezebbé válhat a hibaelhárítás.
 
-**Enyhítés**: A jelenség elkerülésének egyik módja, ha az AI-ügynököt korlátozott környezetben működtetjük, például Docker-konténerben végeztetjük vele a feladatokat, hogy megelőzzük a közvetlen rendszer elleni támadásokat. A nagyobb rendszerhibák megelőzésének egy másik módja tartalékmechanizmusok és újrapróbálkozási logika létrehozása arra az esetre, ha bizonyos rendszerek hibával válaszolnak.
+**Kockázatcsökkentés**: Ennek egyik módja, ha az AI-ügynököt korlátozott környezetben működtetjük, például Docker-konténerben végeztetjük vele a feladatokat, így megelőzhetők a közvetlen rendszer elleni támadások. A nagyobb rendszerhibák elkerülésének másik módja tartalékmechanizmusok és újrapróbálkozási logika alkalmazása, ha valamelyik rendszer hibával válaszol.
 
 ## Emberi felügyelet
 
-A megbízható AI-ügynökrendszerek létrehozásának egy másik hatékony módja az emberi felügyelet alkalmazása. Ez olyan folyamatot hoz létre, amelyben a felhasználók futás közben visszajelzést adhatnak az ügynököknek. A felhasználók lényegében egy többügynökös rendszer ügynökeiként működnek azáltal, hogy jóváhagyják vagy leállítják a folyamatot.
+A megbízható AI-ügynökrendszerek létrehozásának egy másik hatékony módja az ember bevonása a folyamatba. Ez lehetővé teszi, hogy a felhasználók a futás során visszajelzést adjanak az ügynököknek. A felhasználók lényegében egy többügynökös rendszer ügynökeiként működnek, és jóváhagyhatják vagy leállíthatják a futó folyamatot.
 
 ![Emberi felügyelet](../../../translated_images/hu/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Íme egy kódrészlet, amely bemutatja, hogyan valósítható meg ez az elképzelés a Microsoft Agent Framework használatával:
+Íme egy kódrészlet a Microsoft Agent Framework használatával, amely bemutatja, hogyan valósítható meg ez a megközelítés:
 
 ```python
 import os
@@ -188,18 +188,18 @@ else:
     print("Response rejected. Revising...")
 ```
 
-## Következtetés
+## Összegzés
 
-A megbízható AI-ügynökök létrehozásához gondos tervezésre, robusztus biztonsági intézkedésekre és folyamatos továbbfejlesztésre van szükség. A strukturált metapromptolási rendszerek bevezetésével, a lehetséges fenyegetések megértésével és az enyhítő stratégiák alkalmazásával a fejlesztők biztonságos és hatékony AI-ügynököket hozhatnak létre. Emellett az emberi felügyelet beépítése biztosítja, hogy az AI-ügynökök továbbra is megfeleljenek a felhasználók igényeinek, miközben a kockázatok is minimálisra csökkennek. Az AI folyamatos fejlődésével a biztonság, az adatvédelem és az etikai szempontok proaktív kezelése kulcsfontosságú lesz az AI-alapú rendszerek iránti bizalom és megbízhatóság erősítésében.
+A megbízható AI-ügynökök építéséhez gondos tervezésre, robusztus biztonsági intézkedésekre és folyamatos továbbfejlesztésre van szükség. Strukturált metapromptolási rendszerek bevezetésével, a lehetséges fenyegetések megértésével és kockázatcsökkentő stratégiák alkalmazásával a fejlesztők biztonságos és hatékony AI-ügynököket hozhatnak létre. Az emberi felügyelet beépítése emellett biztosítja, hogy az AI-ügynökök továbbra is megfeleljenek a felhasználói igényeknek, miközben a kockázatok minimálisra csökkennek. Az AI folyamatos fejlődésével a biztonság, az adatvédelem és az etikai szempontok proaktív kezelése kulcsfontosságú lesz az AI-alapú rendszerekbe vetett bizalom és megbízhatóság előmozdításában.
 
 ## Kódminták
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): A metaprompt- és rendszerüzenet-keretrendszer lépésről lépésre történő bemutatása.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Művelet előtti jóváhagyási kapuk, kockázati kategorizálás és naplózás a megbízható ügynökökért.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): A metaprompt-rendszerüzenet-keretrendszer lépésenkénti bemutatása.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Jóváhagyási kapuk műveletek előtt, kockázati szintek meghatározása és naplózás a megbízható ügynökökért.
 
-### További kérdéseid vannak a megbízható AI-ügynökök létrehozásáról?
+### További kérdéseid vannak a megbízható AI-ügynökök építéséről?
 
-Csatlakozz a [Microsoft Foundry Discordhoz](https://discord.com/invite/ATgtXmAS5D), hogy találkozz más tanulókkal, részt vegyél fogadóórákon, és választ kapj az AI-ügynökökkel kapcsolatos kérdéseidre.
+Csatlakozz a [Microsoft Foundry Discord-közösséghez](https://discord.com/invite/ATgtXmAS5D) hogy más tanulókkal találkozz, részt vegyél fogadóórákon, és választ kapj az AI-ügynökökkel kapcsolatos kérdéseidre.
 
 ## További források
 

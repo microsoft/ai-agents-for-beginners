@@ -3,93 +3,93 @@ name: microsoft-docs
 ---
 # Microsoft Docs
 
-Microsoft テクノロジー エコシステムのリサーチスキル。learn.microsoft.com とその外側にあるドキュメント（VS Code、GitHub、Aspire、Agent Framework リポジトリ）をカバーします。
+Microsoft のテクノロジーエコシステム向けのリサーチスキル。learn.microsoft.com と、その外部にあるドキュメントを対象とします (VS Code、GitHub、Aspire、Agent Framework のリポジトリ).
 
 ---
 
-## デフォルト: Microsoft Learn MCP
+## 既定: Microsoft Learn MCP
 
-learn.microsoft.com 上の<strong>すべてのコンテンツ</strong>（Azure、.NET、M365、Power Platform、Agent Framework、Semantic Kernel、Windows など）にはこれらのツールを使用してください。これは大多数の Microsoft ドキュメントの問い合わせに対する主要なツールです。
+以下のツールを使用して **learn.microsoft.com 上のすべてを** — Azure、.NET、M365、Power Platform、Agent Framework、Semantic Kernel、Windows など。Microsoft のドキュメントに関する大半の質問では、これが主要なツールです。
 
-| ツール | 目的 |
+| ツール | 用途 |
 |------|---------|
-| `microsoft_docs_search` | learn.microsoft.com の検索 — 概念、ガイド、チュートリアル、構成 |
-| `microsoft_code_sample_search` | Learn ドキュメントから動作するコードスニペットを探す。最良の結果には `language`（`python`、`csharp` など）を渡してください |
-| `microsoft_docs_fetch` | 検索抜粋では不十分な場合、特定の URL からページ全体のコンテンツを取得 |
+| `microsoft_docs_search` | learn.microsoft.com を検索 — 概念、ガイド、チュートリアル、構成 |
+| `microsoft_code_sample_search` | Learn のドキュメントから動作するコードスニペットを検索します。次を指定してください `language` (`python`, `csharp`など。) 最良の結果を得るには |
+| `microsoft_docs_fetch` | 指定した URL のページ全体の内容を取得 (検索結果の抜粋だけでは不十分な場合に使用) |
 
-完全なチュートリアルや全ての構成オプションが必要な場合、または検索抜粋が切り詰められている場合には検索後に `microsoft_docs_fetch` を使用してください。
+使用 `microsoft_docs_fetch` 検索後、チュートリアル全体やすべての構成オプションが必要な場合、または検索結果の抜粋が途中で切れている場合に使用します。
 
 ---
 
-## 例外: 他のツールを使用する場合
+## 例外: 他のツールを使う場合
 
-以下のカテゴリは **learn.microsoft.com の外側** にあります。代わりに指定されたツールを使用してください。
+次のカテゴリのドキュメントは **外部にあり、** learn.microsoft.com にはありません。代わりに、指定されたツールを使用してください。
 
-### Aspire — Aspire MCP Server（推奨）または Context7 を使用
+### Aspire — Aspire MCP Server を使用 (推奨) または Context7
 
-Aspire のドキュメントは **aspire.dev** にあり、Learn にはありません。最適なツールは Aspire CLI のバージョンによって異なります：
+Aspire のドキュメントは **aspire.dev**, にあり、Learn にはありません。最適なツールは Aspire CLI のバージョンによって異なります:
 
-**CLI 13.2以降**（推奨）— Aspire MCP サーバーには組み込みのドキュメント検索ツールがあります：
+**CLI 13.2+** (推奨) — Aspire MCP サーバーには、ドキュメント検索ツールが組み込まれています:
 
 | MCP ツール | 説明 |
 |----------|-------------|
-| `list_docs` | aspire.dev から利用可能な全ドキュメントのリストを表示 |
-| `search_docs` | aspire.dev のコンテンツに対する重み付けされたレキシカル検索 |
-| `get_doc` | スラッグによる特定のドキュメントの取得 |
+| `list_docs` | aspire.dev で利用可能なすべてのドキュメントを一覧表示 |
+| `search_docs` | aspire.dev のコンテンツを対象にした、重み付け付きの語彙検索 |
+| `get_doc` | スラッグで指定したドキュメントを取得 |
 
-これらは Aspire CLI 13.2 で提供されています（[PR #14028](https://github.com/microsoft/aspire/pull/14028)）。アップデートには `aspire update --self --channel daily` を使用してください。
+これらは Aspire CLI 13.2 に含まれています ([PR #14028](https://github.com/microsoft/aspire/pull/14028))。更新するには: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP サーバーは統合の検索（`list_integrations`、`get_integration_docs`）は提供しますが、ドキュメント検索は<strong>提供しません</strong>。Fallback は Context7 を使用してください：
+**CLI 13.1** — MCP サーバーは統合検索機能を提供します (`list_integrations`, `get_integration_docs`) が、 <strong>ドキュメント検索は</strong> 提供しません。代わりに Context7 を使用してください:
 
 | ライブラリ ID | 用途 |
 |---|---|
-| `/microsoft/aspire.dev` | 主要 — ガイド、統合、CLI リファレンス、デプロイメント |
-| `/microsoft/aspire` | ランタイムソース — API 内部、実装詳細 |
+| `/microsoft/aspire.dev` | 主な用途 — ガイド、統合、CLI リファレンス、デプロイ |
+| `/microsoft/aspire` | ランタイムのソース — API の内部仕様、実装の詳細 |
 | `/communitytoolkit/aspire` | コミュニティ統合 — Go、Java、Node.js、Ollama |
 
 ### VS Code — Context7 を使用
 
-VS Code のドキュメントは **code.visualstudio.com** にあり、Learn ではありません。
+VS Code のドキュメントは **code.visualstudio.com**, にあり、Learn にはありません。
 
 | ライブラリ ID | 用途 |
 |---|---|
 | `/websites/code_visualstudio` | ユーザードキュメント — 設定、機能、デバッグ、リモート開発 |
-| `/websites/code_visualstudio_api` | Extension API — webviews、TreeViews、コマンド、貢献ポイント |
+| `/websites/code_visualstudio_api` | 拡張機能 API — Webview、TreeView、コマンド、拡張ポイント |
 
 ### GitHub — Context7 を使用
 
-GitHub のドキュメントは **docs.github.com** と **cli.github.com** にあります。
+GitHub のドキュメントは **docs.github.com** と **cli.github.com**.
 
 | ライブラリ ID | 用途 |
 |---|---|
 | `/websites/github_en` | Actions、API、リポジトリ、セキュリティ、管理、Copilot |
 | `/websites/cli_github` | GitHub CLI (`gh`) のコマンドとフラグ |
 
-### Agent Framework — Learn MCP + Context7 を使用
+### Agent Framework — Learn MCP と Context7 を使用
 
-Agent Framework のチュートリアルは learn.microsoft.com 上にあります（`microsoft_docs_search` を使用）が、**GitHub リポジトリ** には公開ドキュメントより先行するAPIレベルの詳細があります — 特に DevUI REST API リファレンス、CLI オプション、および .NET 統合。
+Agent Framework のチュートリアルは learn.microsoft.com にあります (を使用 `microsoft_docs_search`)が、 **GitHub リポジトリ** には API レベルの詳細があり、多くの場合、公開済みドキュメントよりも先行しています。特に DevUI REST API リファレンス、CLI オプション、.NET 統合が該当します。
 
 | ライブラリ ID | 用途 |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | チュートリアル — DevUI ガイド、トレーシング、ワークフローオーケストレーション |
-| `/microsoft/agent-framework` | API 詳細 — DevUI REST エンドポイント、CLI フラグ、認証、.NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | チュートリアル — DevUI ガイド、トレース、ワークフローのオーケストレーション |
+| `/microsoft/agent-framework` | API の詳細 — DevUI REST エンドポイント、CLI フラグ、認証、.NET `AddDevUI`/`MapDevUI` |
 
-**DevUI のヒント：** ハウツーガイドは Learn サイトのソースに問い合わせた後、API レベルの詳細（エンドポイントスキーマ、プロキシ構成、認証トークン）はリポジトリのソースを参照してください。
-
----
-
-## Context7 セットアップ
-
-すべての Context7 クエリについて、セッションごとに1回ライブラリ ID を解決してください：
-
-1. `mcp_context7_resolve-library-id` に技術名を渡す
-2. 返されたライブラリ ID と特定のクエリで `mcp_context7_query-docs` を呼び出す
+**DevUI のヒント:** ハウツーガイドには Learn の Web サイトのソースを、API レベルの詳細にはリポジトリのソースを照会してください (エンドポイントのスキーマ、プロキシ構成、認証トークン).
 
 ---
 
-## 効果的なクエリの書き方
+## Context7 のセットアップ
 
-明確に記述してください — バージョン、意図、および言語を含める：
+Context7 へのクエリでは、まずライブラリ ID を解決します (セッションごとに一度):
+
+1. を呼び出し `mcp_context7_resolve-library-id` テクノロジー名を指定します
+2. を呼び出し `mcp_context7_query-docs` 返されたライブラリ ID と具体的なクエリを指定します
+
+---
+
+## 効果的なクエリの作成
+
+具体的に記述します — バージョン、目的、言語を含めてください:
 
 ```
 # ❌ Too broad
@@ -105,10 +105,10 @@ Agent Framework のチュートリアルは learn.microsoft.com 上にありま�
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-コンテキストを含める：
-- 関連する場合は <strong>バージョン</strong>（`.NET 8`、`Aspire 13`、`VS Code 1.96`）
-- <strong>タスクの意図</strong>（`quickstart`、`tutorial`、`overview`、`limits`、`API reference`）
-- 多言語ドキュメントの場合は <strong>言語</strong>（`Python`、`TypeScript`、`C#`）
+コンテキストを含める:
+- <strong>バージョン</strong> 該当する場合 (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- <strong>タスクの目的</strong> (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- <strong>言語</strong> 複数の言語を扱うドキュメントの場合」 (`Python`, `TypeScript`, `C#`)
 
 ---
 

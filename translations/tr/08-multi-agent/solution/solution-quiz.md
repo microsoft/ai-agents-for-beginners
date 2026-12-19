@@ -1,12 +1,12 @@
 # Bilgi Kontrolü Yanıtları
 
-## Soru 1
+## 1. Soru
 
-**Cevap: A2.** Bir görevin belirgin uzman rolleri, ayrı araçları veya izinleri ve koordinasyon gerektiren net devretmeler varsa birden çok ajan faydalıdır. Basit bir destek botu genellikle tek bir ajan olarak kalabilir. Yüksek hacimli özdeş talepler öncelikle ölçeklendirme meselesidir ve tek başına çok ajanlı bir tasarım gerektirmez.
+**Yanıt: A2.** Bir görevde belirgin uzmanlık rolleri, ayrı araçlar veya izinler ve koordinasyon gerektiren net devirler olduğunda birden fazla ajan kullanmak faydalıdır. Basit bir destek botu genellikle tek bir ajan olarak kalabilir. Aynı türden çok sayıda talep, öncelikle bir ölçeklendirme sorunudur ve tek başına çok ajanlı bir tasarım gerektirmez.
 
-## Soru 2
+## 2. Soru
 
-**Cevap: A1.** Tek bir ajan genellikle bir dizi talimat ve araç görevle ilgilenebildiğinde test edilmesi, izlenmesi ve çalıştırılması daha kolaydır. Birden fazla araca erişim otomatik olarak birden fazla ajan gerektirmez. Farklı izinler ve denetim gereksinimleri olan ayrı roller çok ajanlı bir tasarımı haklı çıkarabilir.
+**Yanıt: A1.** Görevi tek bir talimat ve araç kümesiyle yerine getirmek mümkünse tek bir ajanın test edilmesi, gözlemlenmesi ve işletilmesi genellikle daha kolaydır. Birden fazla araca erişim, otomatik olarak birden fazla ajan gerektirmez. Farklı izinlere ve denetim gereksinimlerine sahip ayrı roller, çok ajanlı bir tasarımı haklı çıkarabilir.
 
 ---
 

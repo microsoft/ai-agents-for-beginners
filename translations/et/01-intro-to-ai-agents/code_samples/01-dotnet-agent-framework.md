@@ -1,31 +1,31 @@
-# 🌍 Microsoft Agent Frameworki (.NET) kasutav tehisintellektiga reisiagent
+# 🌍 Tehisintellekti reisiplaneerija Microsoft Agent Frameworkiga (.NET)
 
 ## 📋 Stsenaariumi ülevaade
 
-See näide näitab, kuidas luua Microsoft Agent Frameworki .NET-i versiooni abil nutikas reisiplaneerimise agent. Agent saab automaatselt koostada isikupärastatud ühepäevareise juhuslikesse sihtkohtadesse üle maailma.
+See näide näitab, kuidas luua Microsoft Agent Frameworki for .NET abil intelligentne reisiplaneerimise agent. Agent saab automaatselt koostada isikupärastatud ühepäevareiside marsruute juhuslikesse sihtkohtadesse üle maailma.
 
 ### Peamised võimalused:
 
-- 🎲 **Juhusliku sihtkoha valimine**: kasutab puhkusekohtade valimiseks kohandatud tööriista
-- 🗺️ **Nutikas reisiplaneerimine**: koostab üksikasjalikud päevapõhised reisikavad
-- 🔄 **Reaalajas voogedastus**: toetab nii viivitamatuid kui ka voogedastatavaid vastuseid
-- 🛠️ **Kohandatud tööriistade integreerimine**: näitab, kuidas agendi võimalusi laiendada
+- 🎲 **Juhusliku sihtkoha valimine**: Kasutab kohandatud tööriista puhkuse sihtkohtade valimiseks
+- 🗺️ **Intelligentne reisi planeerimine**: Koostab üksikasjalikke päevapõhiseid marsruute
+- 🔄 **Reaalajas voogedastus**: Toetab nii koheseid kui ka voogedastatavaid vastuseid
+- 🛠️ **Kohandatud tööriistade integreerimine**: Näitab, kuidas agendi võimalusi laiendada
 
 ## 🔧 Tehniline arhitektuur
 
 ### Põhitehnoloogiad
 
-- **Microsoft Agent Framework**: uusim .NET-i teostus tehisintellektiagentide arendamiseks
-- **Microsoft Foundry (Responses API)**: kasutab mudeli järelduste tegemiseks Microsoft Foundry Responses API-t
-- **Azure Identity**: turvaline sisselogimine `AzureCliCredential` kaudu (`az login`)
-- **Turvaline konfiguratsioon**: keskkonnapõhine lõpp-punktide haldus
+- **Microsoft Agent Framework**: Uusim .NET-i teostus tehisintellekti agentide arendamiseks
+- **Microsoft Foundry (Responses API)**: Kasutab mudeli järelduste tegemiseks Microsoft Foundry Responses API-t
+- **Azure Identity**: Turvaline sisselogimine teenuse `AzureCliCredential` (`az login`)
+- **Turvaline konfiguratsioon**: Keskkonnapõhine lõpp-punktide haldus
 
 ### Põhikomponendid
 
-1. **AIAgent**: peamine agentide orkestreerija, mis haldab vestluse kulgu
-2. **Kohandatud tööriistad**: agendile kättesaadav funktsioon `GetRandomDestination()`
-3. **Responses Client**: Microsoft Foundry Responsesil põhinev vestlusliides
-4. **Voogedastuse tugi**: reaalajas vastuste genereerimise võimalused
+1. **AIAgent**: Peamine agentide orkestreerija, mis haldab vestluse kulgu
+2. **Kohandatud tööriistad**: `GetRandomDestination()` funktsioon, mis on agendile saadaval
+3. **Responses-klient**: Microsoft Foundry Responsesil põhinev vestlusliides
+4. **Voogedastuse tugi**: Võimaldab vastuseid reaalajas genereerida
 
 ### Integreerimismuster
 
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 Alustamine
 
-Selle näite agendid töötavad protsessi sees. Mudeli järelduste tegemiseks kasutavad nad projekti Responses API-t; need pole Foundrys registreeritud agendiversioonid. Kinnitatud SDK paketid märgivad mõned Responses'i ja tööriistade tüübid eksperimentaalseteks; näidetes lubatakse need diagnostikateated selgesõnaliselt.
+Selle näite agendid töötavad protsessi sees. Mudeli järelduste tegemiseks kasutavad nad projekti Responses API-t; need ei ole Foundrys registreeritud agendiversioonid. Kinnitatud SDK paketid märgivad osa Responsesi ja tööriistade tüüpe eksperimentaalseteks; näidetes lubatakse need diagnostikateated selgesõnaliselt.
 
 ### Eeltingimused
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) või uuem
-- [Azure'i tellimus](https://azure.microsoft.com/free/), millel on Microsoft Foundry projekt ja Responses API-t toetav mudelijuurutus
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logige sisse käsuga `az login`
+- Kehtiv [Azure'i tellimus](https://azure.microsoft.com/free/) millel on Microsoft Foundry projekt ja Responses API-t toetav mudelijuurutus
+- Kasutage [Azure CLI-d](https://learn.microsoft.com/cli/azure/install-azure-cli) — logige sisse käsuga `az login`
 
 ### Nõutavad keskkonnamuutujad
 
@@ -76,27 +76,27 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Või kasutades dotnet CLI-t:
+Või dotnet CLI-d kasutades:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Täieliku koodi leiate failist [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs).
+Vaadake [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) täielikku koodi.
 
 ## 🎓 Peamised järeldused
 
-1. **Agendi arhitektuur**: Microsoft Agent Framework pakub puhast ja tüübikindlat lähenemist tehisintellektiagentide loomisele .NET-is
-2. **Tööriistade integreerimine**: atribuutidega `[Description]` kaunistatud funktsioonid muutuvad agendile kättesaadavateks tööriistadeks
-3. **Konfiguratsiooni haldamine**: keskkonnamuutujate kasutamine ja mandaatide turvaline käsitlemine järgivad .NET-i parimaid tavasid
-4. **Microsoft Foundry Responses API**: agent kasutab Microsoft Foundry Responses API-t Azure.AI.Projects SDK kaudu
+1. **Agendi arhitektuur**: Microsoft Agent Framework pakub .NET-is tehisintellekti agentide loomiseks selget ja tüübikindlat lähenemist
+2. **Tööriistade integreerimine**: Dekoraatoriga `[Description]` atribuudid tähistatud funktsioonid muutuvad agendi jaoks kättesaadavateks tööriistadeks
+3. **Konfiguratsiooni haldamine**: Keskkonnamuutujate ja turvaliste mandaatide haldamisel järgitakse .NET-i parimaid tavasid
+4. **Microsoft Foundry Responses API**: Agent kasutab Microsoft Foundry Responses API-t Azure.AI.Projects SDK kaudu
 
-## 🔗 Lisateabeallikad
+## 🔗 Lisateave
 
 - [Microsoft Agent Frameworki dokumentatsioon](https://learn.microsoft.com/agent-framework)
 - [Microsoft Foundry SDK-d](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET-i ühe failiga rakendused](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET-i ühefailirakendused](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

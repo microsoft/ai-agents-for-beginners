@@ -2,13 +2,13 @@
 
 ## 📋 نظرة عامة على السيناريو
 
-يوضح هذا المثال كيفية إنشاء وكيل ذكي لتخطيط السفر باستخدام Microsoft Agent Framework لـ .NET. يمكن للوكيل إنشاء برامج رحلات يومية مخصصة تلقائيًا لوجهات عشوائية حول العالم.
+يوضح هذا المثال كيفية إنشاء وكيل ذكي لتخطيط الرحلات باستخدام Microsoft Agent Framework لـ .NET. يستطيع الوكيل إنشاء برامج رحلات يومية مخصصة تلقائيًا لوجهات عشوائية حول العالم.
 
 ### الإمكانات الرئيسية:
 
 - 🎲 **اختيار وجهة عشوائية**: يستخدم أداة مخصصة لاختيار وجهات العطلات
 - 🗺️ **تخطيط ذكي للرحلات**: ينشئ برامج رحلات مفصلة يومًا بيوم
-- 🔄 **بث في الوقت الفعلي**: يدعم الاستجابات الفورية واستجابات البث
+- 🔄 **البث في الوقت الفعلي**: يدعم الاستجابات الفورية والمتدفقة
 - 🛠️ **تكامل الأدوات المخصصة**: يوضح كيفية توسيع إمكانات الوكيل
 
 ## 🔧 البنية التقنية
@@ -16,15 +16,15 @@
 ### التقنيات الأساسية
 
 - **Microsoft Agent Framework**: أحدث تطبيق لـ .NET لتطوير وكلاء الذكاء الاصطناعي
-- **Microsoft Foundry (Responses API)**: يستخدم واجهة Responses API الخاصة بـ Microsoft Foundry للاستدلال بالنموذج
+- **Microsoft Foundry (Responses API)**: يستخدم Responses API في Microsoft Foundry للاستدلال بالنموذج
 - **Azure Identity**: تسجيل دخول آمن عبر `AzureCliCredential` (`az login`)
-- **تكوين آمن**: إدارة نقاط النهاية بالاعتماد على البيئة
+- **إعداد آمن**: إدارة نقاط النهاية استنادًا إلى البيئة
 
 ### المكونات الرئيسية
 
-1. **AIAgent**: المنسق الرئيسي للوكيل الذي يتولى إدارة تدفق المحادثة
-2. **الأدوات المخصصة**: دالة `GetRandomDestination()` المتاحة للوكيل
-3. **Responses Client**: واجهة محادثة تستند إلى Microsoft Foundry Responses
+1. **AIAgent**: المنسّق الرئيسي للوكيل، ويتولى إدارة تدفق المحادثة
+2. **الأدوات المخصصة**: `GetRandomDestination()` دالة متاحة للوكيل
+3. **عميل Responses**: واجهة محادثة مستندة إلى Microsoft Foundry Responses
 4. **دعم البث**: إمكانات إنشاء الاستجابات في الوقت الفعلي
 
 ### نمط التكامل
@@ -38,15 +38,15 @@ graph LR
     D --> E
 ```
 
-## 🚀 بدء الاستخدام
+## 🚀 البدء
 
-تعمل الوكلاء في هذه العينة داخل العملية. وهي تستدعي واجهة Responses API الخاصة بالمشروع للاستدلال بالنموذج؛ وليست إصدارات وكلاء مسجلة في Foundry. تشير حزم SDK المثبتة إلى أن بعض أنواع Responses والأدوات تجريبية؛ وتسمح الأمثلة باستخدام هذه التشخيصات صراحةً.
+تعمل الوكلاء في هذا النموذج داخل العملية. وهي تستدعي Responses API الخاصة بالمشروع للاستدلال بالنموذج؛ وليست إصدارات وكلاء مسجّلة في Foundry. وتشير حزم SDK المثبّتة إلى أن بعض أنواع Responses والأدوات تجريبية؛ لذا تفعّل الأمثلة هذه التشخيصات صراحةً.
 
 ### المتطلبات الأساسية
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) أو إصدار أحدث
-- [اشتراك Azure](https://azure.microsoft.com/free/) مع مشروع Microsoft Foundry وعمليات نشر لنموذج يدعم Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — سجّل الدخول باستخدام `az login`
+- لديك [اشتراك Azure](https://azure.microsoft.com/free/) مع مشروع في Microsoft Foundry ونشر نموذج يدعم Responses
+- استخدم [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — سجّل الدخول باستخدام `az login`
 
 ### متغيرات البيئة المطلوبة
 
@@ -82,21 +82,21 @@ chmod +x ./01-dotnet-agent-framework.cs
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-راجع [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) للاطلاع على التعليمات البرمجية كاملةً.
+اطّلع على [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) للاطلاع على التعليمات البرمجية كاملةً.
 
-## 🎓 أبرز النقاط
+## 🎓 أهم النقاط
 
 1. **بنية الوكيل**: يوفر Microsoft Agent Framework نهجًا واضحًا وآمنًا من حيث الأنواع لإنشاء وكلاء الذكاء الاصطناعي في .NET
-2. **تكامل الأدوات**: تصبح الدوال المزينة بسمات `[Description]` أدوات متاحة للوكيل
-3. **إدارة التكوين**: تتبع متغيرات البيئة والتعامل الآمن مع بيانات الاعتماد أفضل ممارسات .NET
-4. **Microsoft Foundry Responses API**: يستخدم الوكيل واجهة Microsoft Foundry Responses API عبر Azure.AI.Projects SDK
+2. **تكامل الأدوات**: تصبح الدوال المزينة بالسمات `[Description]` أدوات متاحة للوكيل
+3. **إدارة الإعدادات**: تتبع متغيرات البيئة والتعامل الآمن مع بيانات الاعتماد أفضل ممارسات .NET
+4. **Microsoft Foundry Responses API**: يستخدم الوكيل Microsoft Foundry Responses API عبر Azure.AI.Projects SDK
 
 ## 🔗 موارد إضافية
 
 - [وثائق Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [حزم SDK الخاصة بـ Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [حزم SDK لـ Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [تطبيقات .NET أحادية الملف](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [تطبيقات .NET ذات الملف الواحد](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

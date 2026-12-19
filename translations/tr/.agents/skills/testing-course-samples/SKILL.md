@@ -1,80 +1,101 @@
 ---
 name: testing-course-samples
 ---
-# Ders Örneklerini Test Etme
+# Kurs Örneklerini Test Etme
 
-Ders defterlerinin ve kod örneklerinin canlı bir
-Microsoft Foundry / Azure OpenAI kurulumu üzerinde çalıştığını doğrulayın. Depo,
-her Python defterini başsız olarak çalıştıran ve PASS/FAIL matrisi yazdıran
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) adlı bir çalıştırıcı sağlar.
+Ders not defterlerinin ve kod örneklerinin canlı bir
+Microsoft Foundry / Azure OpenAI kurulumuna karşı çalıştığını doğrulayın. Depoda şu konumda bir çalıştırıcı bulunur:
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) ve bu
+her Python not defterini arayüzsüz biçimde çalıştırır ve bir PASS/FAIL matrisi yazdırır.
 
-## Ne Zaman Kullanılır
-- "Tüm defterleri / örnekleri Azure aboneliğime karşı doğrulamak için."
-- "Paketleri yükselttikten veya modelleri değiştirdikten sonra kursu hızlıca test etmek için."
-- "Hangi dersler canlı olarak hala geçiyor / başarısız oluyor?"
+## Ne zaman kullanılır
+- "Tüm not defterlerini / örneklerini Azure aboneliğimde doğrula."
+- "Paketleri yükselttikten veya modelleri değiştirdikten sonra kursu hızlıca test et."
+- "Hangi dersler canlı ortamda hâlâ başarılı oluyor, / hangileri başarısız?"
 
-AI Smoke Test GitHub Action (yayınlanmış
-barındırılan ajanları doğrulayan — bkz. [`tests/README.md`](../../../tests/README.md)) için **kullanmayın**. Bu beceri
-defterleri yerel olarak çalıştırır.
+Bunu **kullanmayın** AI Smoke Test GitHub Action için; bu eylem (dağıtılmış *barındırılan*
+aracıları doğrular — bkz. [`tests/README.md`](../../../tests/README.md)). Bu beceri
+not defterlerini yerel olarak çalıştırır.
 
-## Ön Koşullar (önce kontrol edin)
-1. **Python 3.12+** ve kurs bağımlılıkları: `python -m pip install -r requirements.txt`
-   artı yürütücü: `python -m pip install nbconvert ipykernel`.
-2. Depo kökünde **`.env`** dosyası ([`.env.example`](../../../../../.env.example) dosyasından kopyalayın) en az şunları içermeli:
+## Önkoşullar (önce kontrol edin)
+Python'ı başlatmadan veya bağımlılıkları yüklemeden önce çalıştırıcıyı ve
+çalıştırmayı planladığınız her not defterinin içeriğini inceleyin. Seçimi önizlemek için `-List` şunu kullanın
+Python'ı başlatmadan. İncelenmemiş PR dallarını veya değiştirilmiş klonları
+kimlik bilgileri içeren bir ortamda çalıştırmayın.
+
+1. **Python 3.12+** kurs bağımlılıklarıyla: `python -m pip install -r requirements.txt`
+   ve çalıştırıcıyla: `python -m pip install nbconvert ipykernel`.
+2. **`.env` depo kök dizininde** (şuradan kopyalayın [`.env.example`](../../../../../.env.example)) en az şunlarla:
    - `AZURE_AI_PROJECT_ENDPOINT` — Foundry proje uç noktası
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — kullanım dışı olmayan bir dağıtım (ör. `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — kullanımdan kaldırılmamış bir dağıtım (ör. `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) ve `AZURE_OPENAI_DEPLOYMENT`
-     Azure OpenAI'yi doğrudan çağıran dersler için (Ders 06, 02-azure-openai, 14 handoff/human-loop).
-3. **`az login`** tamamlanmış — örnekler `AzureCliCredential` ile kimlik doğrular (Entra ID, anahtarsız).
-4. Model dağıtımının var olduğunu doğrulayın:
+     doğrudan Azure OpenAI'yi çağıran dersler için (Ders 06, 02-azure-openai, 14 handoff/human-loop).
+3. **`az login`** tamamlandı — örnekler şu yöntemle kimlik doğrular: `AzureCliCredential` (Entra ID, anahtarsız).
+4. Model dağıtımının mevcut olduğunu doğrulayın:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## Doğrulamayı Çalıştırma
+## Doğrulamayı çalıştırma
 ```powershell
-# Tüm Python defterleri (.NET, .venv, site-packages, çeviriler, beceri varlıkları atlanır)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# Her hücre için daha uzun zaman aşımı olan tek bir ders
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Sadece çalıştırılacakları listele (çalıştırma yok)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Açık yorumlayıcı (örneğin `python` PATH'de değilse, Windows Store takma adı gibi)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-Betik, çalıştırılan kopyaları, her-defter günlüklerini ve `results.json` dosyasını
-`$env:TEMP\aiab-nbval` içine yazar ve başarısızlık sayısıyla çıkar.
+şu öğe `-TrustSelectedNotebooks` ve bir seçim olmadan çalıştırma güvenli biçimde başarısız olur
+(`-Filter`, `-Only`ya da `-All`). `-All` seçim filtreleriyle birleştirilemez.
+Filtreler kolaylık sağlayan seçicilerdir, güvenlik sınırları değildir; geniş joker karakterler
+yeni eklenen not defterlerini içerebilir. Yalnızca dosya adlarını değil, seçilen içeriği inceleyin.
 
-Geçici hatalar (paylaşılan abonelik HTTP 429 hız sınırları, zaman zaman bir
-`AzureCliCredential` belirteç sorunu veya zaman aşımı) otomatik olarak tekrar denenir
-(`-Retries`, varsayılan 2, `-RetryDelaySeconds` geri çekilme ile, varsayılan 20). Eğer bir
-model dağıtımı sürekli 429 alıyorsa, aboneliğin GlobalStandard
-TPM kotasını kontrol edin (`az cognitiveservices usage list -l <region>`) — tek bir
-dağıtım kapasitesini artırmak, *abonelik* kotası dolduğunda yardımcı olmaz.
+Güven onayı **bir yalıtım ortamı değildir**, imza denetimi veya
+bir not defterinin güvenli olduğuna dair garanti. Not defteri kodu kullanıcı ayrıcalıklarınızla çalışır ve şunlara erişebilir:
+okunabilir dosyalar (dahil olmak üzere `.env`)devralınan ortam değişkenleri, ağ
+kaynakları ve kullanılabilir Azure kimlik bilgileri. İzlenen bir not defteri ya da temiz bir Git ağacı
+güveni kanıtlamaz. Kötü amaçlı olarak değiştirilmiş bir çalıştırıcı kendi güvenlik denetimini kaldırabilir.
+gerçekten güvenilmeyen kodu incelemeniz veya çalıştırmanız gerekiyorsa kimlik bilgileri ya da
+hassas bağlamalar olmadan, güvenilir bir çalıştırıcı ve ayrıca zorunlu kılınan yalıtım kullanın.
 
-## Sonuçları Yorumlama
-- `PASS` — defter hücre hatası olmadan uçtan uca çalıştı.
-- `FAIL` — ilk `*Error` / `*Exception` satırı gösterilir; tam yığın izleme için
-  çıktı dizinindeki eşleşen `log_*.txt` dosyasını açın.
-- Tek bir defter hatası `-Timeout` ile sınırlıdır (her hücre için), bu yüzden takılan
-  insan-döngüsü hücresi takılmak yerine `StdinNotImplementedError` olarak görünür.
+Betik, çalıştırılmış kopyaları, not defteri başına günlükleri ve `results.json` şuraya yazar
+`$env:TEMP\aiab-nbval` ve hata sayısıyla çıkar.
 
-## Ek Kaynak Gerektiren Dersler (onlar olmadan başarısız olması beklenir)
-| Ders | Ek Gereksinim |
+Geçici hatalar (paylaşılan abonelikte HTTP 429 hız sınırı, ara sıra görülen bir
+`AzureCliCredential` belirteç sorunu veya zaman aşımı) otomatik olarak yeniden denenir
+(`-Retries`varsayılan 2 kez; şu süreyle `-RetryDelaySeconds` üstel bekleme, varsayılan 20). Eğer bir
+model dağıtımı sık sık 429 hatası veriyorsa aboneliğin GlobalStandard
+TPM kotasını (`az cognitiveservices usage list -l <region>`) — tek bir
+dağıtımın kapasitesini artırmak, aboneliğin *kota* süresi dolmuşsa yardımcı olmaz.
+
+## Sonuçları yorumlama
+- `PASS` — not defteri baştan sona hücre hatası olmadan çalıştı.
+- `FAIL` — ilk `*Error` / `*Exception` satır gösterilir; tam yığın izlemesi için çıktı dizinindeki eşleşen
+  `log_*.txt` dosyasını açın.
+- Tek bir not defterinin hatası, hücre başına `-Timeout` (sınırıyla)sınırlanır; böylece takılan bir
+  human-in-the-loop hücresi takılmak yerine `StdinNotImplementedError` olarak görünür.
+
+## Ek kaynak gerektiren dersler (bu kaynaklar olmadan başarısız olması beklenenler)
+| Ders | Ek gereksinim |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, anahtar) — bir bellek içi geri dönüş yolu bulunur |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`anahtarıyla) — bellek içi yedek yol bulunur |
 | 11 MCP / GitHub | GitHub MCP sunucusu + PAT |
-| 13 memory (cognee) | Model sağlayıcı ile yapılandırılmış `cognee` |
-| 15 browser-use | Playwright tarayıcıları kurulmuş (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry Yerel çalışma zamanı + indirilen bir Qwen modeli (cihazda, bulut yok) |
-| `*-dotnet-*` defterleri | .NET Interactive çekirdeği (varsayılan olarak hariç tutulur; `-IncludeDotnet` kullanın) |
+| 13 memory (cognee) | `cognee` bir model sağlayıcısıyla yapılandırılmış |
+| 15 browser-use | Playwright tarayıcıları yüklenmiş (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Local çalışma zamanı + indirilmiş bir Qwen modeli (cihaz üzerinde, bulut yok) |
+| `*-dotnet-*` not defterleri | .NET Interactive kernel (varsayılan olarak hariç tutulur; şunu kullanın: `-IncludeDotnet`) |
 
-## Geri Bildirim
-Dersi baz alarak gruplandırılmış bir PASS/FAIL tablosu olarak özetleyin. Gerçek
-gerilemeleri (düzeltilecek kod/yapılandırma hataları) ortam eksikliklerinden
-(eksik Search/Foundry Local/PAT) ayırın ve her gerçek hata için başarısız olan `log_*.txt` dosyasına atıfta bulunun.
+## Raporlama
+PASS/derse göre gruplanmış bir FAIL tablosu olarak özetleyin. Gerçek regresyonları ayrı tutun
+(kod/düzeltilmesi gereken yapılandırma hatalarından) ortam eksikliklerinden (Search eksikliği/Foundry Local/PAT),
+ve başarısız olan `log_*.txt` her gerçek hata için.
 
 ---
 

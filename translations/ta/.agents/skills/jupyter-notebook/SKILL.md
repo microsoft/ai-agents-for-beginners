@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: பயனர் பரிசோதனைகள், ஆராய்ச்சிகள் அல்லது பயிற்சிகளுக்காக Jupyter நோட்புக்க்களை
-  (`.ipynb`) உருவாக்க, முதற்கட்ட அமைப்பை உருவாக்க அல்லது தொகுத்து திருத்த கேட்டால்
-  இதைப் பயன்படுத்தவும்; இணைக்கப்பட்ட வார்ப்புருக்களை முன்னுரிமை வையவும் மற்றும் சுத்தமான
-  தொடக்க நோட்புக் உருவாக்க உதவும் உதவி ஸ்கிரிப்ட் `new_notebook.py`-ஐ இயக்கவும்.
 ---
 # Jupyter Notebook திறன்
 
-Create clean, reproducible Jupyter notebooks for two primary modes:
+இரண்டு முதன்மை வகைகளுக்காகச் சீரான, மீண்டும் உருவாக்கக்கூடிய Jupyter நோட்புக்குகளை உருவாக்குங்கள்:
 
-- பரிசோதனைகள் மற்றும் ஆராய்ச்சிசார் பகுப்பாய்வு
-- பயிற்சி மற்றும் கற்பித்தலுக்கு மையமாகிய நடைமுறை விளக்கங்கள்
+- சோதனைகள் மற்றும் ஆராய்ச்சிப் பகுப்பாய்வு
+- பயிற்சிகள் மற்றும் கற்பித்தலை மையமாகக் கொண்ட வழிகாட்டல்கள்
 
-Prefer the bundled templates and the helper script for consistent structure and fewer JSON mistakes.
+ஒரே மாதிரியான கட்டமைப்பையும் குறைவான JSON பிழைகளையும் பெற, தொகுப்பில் உள்ள வார்ப்புருக்களையும் உதவிக் குறுநிரலையும் பயன்படுத்துங்கள்.
 
-## When to use
-- Create a new `.ipynb` notebook from scratch.
-- Convert rough notes or scripts into a structured notebook.
-- Refactor an existing notebook to be more reproducible and skimmable.
-- Build experiments or tutorials that will be read or re-run by other people.
+## எப்போது பயன்படுத்துவது
+- புதிய `.ipynb` நோட்புக்கைத் தொடக்கம் முதல் உருவாக்குங்கள்.
+- தோராயமான குறிப்புகள் அல்லது குறுநிரல்களை ஒரு கட்டமைக்கப்பட்ட நோட்புக்காக மாற்றுங்கள்.
+- ஏற்கெனவே உள்ள நோட்புக்கை மேலும் மீண்டும் உருவாக்கக்கூடியதாகவும் விரைவாகப் படிக்கக்கூடியதாகவும் மறுசீரமைக்கவும்.
+- மற்றவர்கள் படிக்கவோ மீண்டும் இயக்கவோ இருக்கும் சோதனைகள் அல்லது பயிற்சிகளை உருவாக்குங்கள்.
 
-## Decision tree
-- If the request is exploratory, analytical, or hypothesis-driven, choose `experiment`.
-- If the request is instructional, step-by-step, or audience-specific, choose `tutorial`.
-- If editing an existing notebook, treat it as a refactor: preserve intent and improve structure.
+## முடிவெடுக்கும் வழிமுறை
+- கோரிக்கை ஆராய்ச்சிக்குரியதாகவோ, பகுப்பாய்வு சார்ந்ததாகவோ, கருதுகோள் சார்ந்ததாகவோ இருந்தால், இதைத் தேர்ந்தெடுக்கவும் `experiment`.
+- கோரிக்கை கற்பித்தல் சார்ந்ததாகவோ, படிப்படியானதாகவோ, குறிப்பிட்ட வாசகர்களுக்கானதாகவோ இருந்தால், இதைத் தேர்ந்தெடுக்கவும் `tutorial`.
+- ஏற்கெனவே உள்ள நோட்புக்கைத் திருத்தும்போது, அதை மறுசீரமைப்பாகக் கருதுங்கள்: நோக்கத்தைப் பாதுகாத்து, கட்டமைப்பை மேம்படுத்துங்கள்.
 
-## Skill path (set once)
+## திறன் பாதை (ஒருமுறை அமைக்கவும்)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+பயனர் வரம்புக்குட்பட்ட திறன்கள் நிறுவப்படும் இடம் `$CODEX_HOME/skills` (இயல்புநிலை: `~/.codex/skills`).
 
-## Workflow
-1. Lock the intent.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+## பணிமுறை
+1. நோக்கத்தைத் தெளிவுபடுத்துங்கள்.
+நோட்புக் வகையைக் கண்டறியுங்கள்: `experiment` அல்லது `tutorial`.
+குறிக்கோள், வாசகர்கள், மேலும் “முடிந்தது” என்பதன் பொருள் என்ன என்பதைப் பதிவுசெய்யுங்கள்.
 
-2. Scaffold from the template.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. வார்ப்புருவிலிருந்து அடிப்படை அமைப்பை உருவாக்குங்கள்.
+நோட்புக் JSON-ஐக் கையால் எழுதுவதைத் தவிர்க்க உதவிக் குறுநிரலைப் பயன்படுத்துங்கள்.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Fill the notebook with small, runnable steps.
-Keep each code cell focused on one step.
-Add short markdown cells that explain the purpose and expected result.
-Avoid large, noisy outputs when a short summary works.
+3. சிறியதாகவும் இயக்கக்கூடியதாகவும் உள்ள படிகளால் நோட்புக்கை நிரப்புங்கள்.
+ஒவ்வொரு குறியீட்டுக் கலத்தையும் ஒரு படியில் மட்டும் கவனம் செலுத்துமாறு அமைக்கவும்.
+நோக்கத்தையும் எதிர்பார்க்கப்படும் முடிவையும் விளக்கும் சுருக்கமான Markdown கலங்களைச் சேர்க்கவும்.
+சுருக்கம் போதுமானதாக இருக்கும்போது பெரிய, தேவையற்ற வெளியீடுகளைத் தவிர்க்கவும்.
 
-4. Apply the right pattern.
-For experiments, follow `references/experiment-patterns.md`.
-For tutorials, follow `references/tutorial-patterns.md`.
+4. சரியான முறையைப் பின்பற்றுங்கள்.
+சோதனைகளுக்கு, இதைப் பின்பற்றுங்கள் `references/experiment-patterns.md`.
+பயிற்சிகளுக்கு, இதைப் பின்பற்றுங்கள் `references/tutorial-patterns.md`.
 
-5. Edit safely when working with existing notebooks.
-Preserve the notebook structure; avoid reordering cells unless it improves the top-to-bottom story.
-Prefer targeted edits over full rewrites.
-If you must edit raw JSON, review `references/notebook-structure.md` first.
+5. ஏற்கெனவே உள்ள நோட்புக்குகளுடன் பணிபுரியும்போது பாதுகாப்பாகத் திருத்துங்கள்.
+நோட்புக் கட்டமைப்பைப் பாதுகாக்கவும்; தொடக்கத்திலிருந்து முடிவு வரையிலான விளக்கத்தை மேம்படுத்தினால் மட்டுமே கலங்களின் வரிசையை மாற்றவும்.
+முழுமையாக மீண்டும் எழுதுவதைவிட இலக்கிட்ட திருத்தங்களை விரும்புங்கள்.
+மூல JSON-ஐத் திருத்த வேண்டியிருந்தால், முதலில் இதைப் பரிசீலிக்கவும் `references/notebook-structure.md` முதலில்.
 
-6. Validate the result.
-Run the notebook top-to-bottom when the environment allows.
-If execution is not possible, say so explicitly and call out how to validate locally.
-Use the final pass checklist in `references/quality-checklist.md`.
+6. முடிவைச் சரிபார்க்கவும்.
+சூழல் அனுமதிக்கும்போது நோட்புக்கைத் தொடக்கம் முதல் முடிவு வரை இயக்குங்கள்.
+இயக்க முடியாவிட்டால், அதைத் தெளிவாகக் குறிப்பிட்டு, உள்ளூரில் எவ்வாறு சரிபார்ப்பது என்பதையும் தெரிவிக்கவும்.
+இறுதிக் கட்ட சரிபார்ப்புப் பட்டியலைப் பயன்படுத்துங்கள் `references/quality-checklist.md`.
 
-## Templates and helper script
-- Templates live in `assets/experiment-template.ipynb` and `assets/tutorial-template.ipynb`.
-- The helper script loads a template, updates the title cell, and writes a notebook.
+## வார்ப்புருக்களும் உதவிக் குறுநிரலும்
+- வார்ப்புருக்கள் இங்கு உள்ளன `assets/experiment-template.ipynb` மற்றும் `assets/tutorial-template.ipynb`.
+- உதவிக் குறுநிரல் ஒரு வார்ப்புருவை ஏற்றி, தலைப்புக் கலத்தைப் புதுப்பித்து, நோட்புக்கை எழுதுகிறது.
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+குறுநிரல் பாதை:
+- `$JUPYTER_NOTEBOOK_CLI` (நிறுவப்பட்ட இயல்புநிலை: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Temp and output conventions
-- Use `tmp/jupyter-notebook/` for intermediate files; delete when done.
-- Write final artifacts under `output/jupyter-notebook/` when working in this repo.
-- Use stable, descriptive filenames (for example, `ablation-temperature.ipynb`).
+## தற்காலிக மற்றும் வெளியீட்டு கோப்பு மரபுகள்
+- பயன்படுத்துங்கள் `tmp/jupyter-notebook/` இடைநிலைக் கோப்புகளுக்கு; முடித்ததும் நீக்கவும்.
+- இறுதிக் கோப்புகளை இங்கு எழுதுங்கள் `output/jupyter-notebook/` இந்தக் களஞ்சியத்தில் பணிபுரியும்போது.
+- நிலையான, விளக்கமான கோப்புப் பெயர்களைப் பயன்படுத்துங்கள் (எடுத்துக்காட்டாக, `ablation-temperature.ipynb`).
 
-## Dependencies (install only when needed)
-Prefer `uv` for dependency management.
+## சார்புகள் (தேவைப்படும்போது மட்டுமே நிறுவவும்)
+இதற்கு முன்னுரிமை கொடுங்கள் `uv` சார்புகளை நிர்வகிக்க.
 
-Optional Python packages for local notebook execution:
+உள்ளூரில் நோட்புக்கை இயக்குவதற்கான விருப்பத்தேர்வான Python தொகுப்புகள்:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+தொகுப்பில் உள்ள அடிப்படை அமைப்புக் குறுநிரல் Python தரநிலை நூலகத்தை மட்டுமே பயன்படுத்துகிறது; கூடுதல் சார்புகள் தேவையில்லை.
 
-## Environment
-No required environment variables.
+## சூழல்
+கட்டாயமான சூழல் மாறிகள் எதுவும் இல்லை.
 
-## Reference map
-- `references/experiment-patterns.md`: பரிசோதனை கட்டமைப்பு மற்றும் அனுபவவியல்.
-- `references/tutorial-patterns.md`: பயிற்சி கட்டமைப்பு மற்றும் கற்பித்தல் ஓட்டம்.
-- `references/notebook-structure.md`: நோட்புக் JSON வடிவம் மற்றும் பாதுகாப்பான திருத்த விதிகள்.
-- `references/quality-checklist.md`: இறுதி சரிபார்ப்பு பட்டியல்.
+## குறிப்புப் பட்டியல்
+- `references/experiment-patterns.md`: சோதனைக் கட்டமைப்பும் நடைமுறை வழிகாட்டுதல்களும்.
+- `references/tutorial-patterns.md`: பயிற்சிக் கட்டமைப்பும் கற்பித்தல் ஓட்டமும்.
+- `references/notebook-structure.md`: நோட்புக் JSON வடிவமும் பாதுகாப்பான திருத்த விதிகளும்.
+- `references/quality-checklist.md`: இறுதிச் சரிபார்ப்புப் பட்டியல்.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-மறுப்புரை:
-இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை Co‑op Translator (https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டது. நாங்கள் துல்லியத்திற்காக முன்னெச்சரிக்கை காட்டினாலும்கூட, தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது துல்லியக்குறைவுகள் இருக்கலாம் என்பதைக் கவனத்தில் கொள்ளவும். அதன் மூல மொழியில் உள்ள அசல் ஆவணத்தை அதிகாரப்பூர்வ ஆதாரமாக கருதவேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்முறை மனித மொழிபெயர்ப்பை பயன்படுத்த பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்தவொரு தவறான புரிதலிற்கும் அல்லது தவறாக விளக்கப்படுவதற்குமான பொறுப்பும் நாங்கள் ஏற்கமாட்டோம்.
+**மறுப்பு**:
+இந்த ஆவணம் AI மொழிபெயர்ப்பு சேவை [Co-op Translator](https://github.com/Azure/co-op-translator) பயன்படுத்தி மொழிபெயர்க்கப்பட்டுள்ளது. நாங்கள் துல்லியத்திற்காக முயற்சி செய்துள்ளோம், ஆனால் தானாக செய்யப்படும் மொழிபெயர்ப்புகளில் பிழைகள் அல்லது தவறுகள் இருக்கலாம் என்பதை கவனத்தில் கொள்ளவும். அசல் ஆவணம் அதன் தாய்மொழியில் அதிகாரப்பூர்வ ஆதாரமாக கருதப்பட வேண்டும். முக்கியமான தகவல்களுக்கு, தொழில்நுட்பமான மனித மொழிபெயர்ப்பு பரிந்துரைக்கப்படுகிறது. இந்த மொழிபெயர்ப்பைப் பயன்படுத்துவதால் ஏற்படும் எந்த தவறான புரிதல்கள் அல்லது தவறான விளக்கத்திற்கும் நாங்கள் பொறுப்பில்வில்லை.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

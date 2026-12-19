@@ -1,8 +1,8 @@
-# Válaszok API Gyorsreferencia (Python + Azure OpenAI)
+# Responses API gyorstalpaló (Python + Azure OpenAI)
 
-> Az alábbi összes kódrészlet azt feltételezi, hogy `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` és a `client` már inicializálva van (lásd client beállítás).
+> Az alábbi kódrészletek mind abból indulnak ki, hogy `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` és `client` már inicializálva van (lásd az ügyfél beállítását).
 
-## Alap kérelem
+## Alapkérés
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Client beállítás — EntraID (ajánlott)
+## Ügyfél beállítása — EntraID (ajánlott)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Client beállítás — API kulcs
+## Ügyfél beállítása — API-kulcs
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Aszinkron client beállítás — EntraID
+## Aszinkron ügyfél beállítása — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Aszinkron client beállítás — EntraID explicit tenant (több bérlős)
+## Aszinkron ügyfél beállítása — explicit bérlővel (több-bérlős)
 
-Ha az Azure OpenAI erőforrás egy **másik bérlőhöz** tartozik, mint az alapértelmezett, adjuk át a `tenant_id`-t explicit módon a hitelesítő adatoknak. Ez gyakori fejlesztési/tesztelési környezetekben, ahol a fejlesztő otthoni bérlője eltér az erőforrás bérlőjétől.
+Ha az Azure OpenAI-erőforrás **eltérő bérlőben** van, mint az alapértelmezett, add át `tenant_id` explicit módon a hitelesítő adatnak. Ez gyakori fejlesztési/és tesztelési esetekben, amikor a fejlesztő saját kezdő bérlője eltér az erőforrás bérlőjétől.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential éles környezethez (Azure Container Apps, App Service, stb.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # felhasználó által hozzárendelt kezelt identitás
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential helyi fejlesztéshez — a tenant_id megadása kritikus
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Lánc: először a kezelt identitást próbálja, majd az azd CLI-re esik vissza
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,7 +94,7 @@ client = AsyncOpenAI(
 )
 ```
 
-## Async client migráció — előtte/utána
+## Aszinkron ügyfél migrálása — előtte/utána
 
 Előtte (elavult):
 ```python
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Teljes szinkron migráció — előtte/utána
+## Teljes szinkron migrálás — előtte/utána
 
-Előtte (régi — Azure OpenAI Chat befejezések):
+Előtte (régi — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Utána (Válaszok API — Azure OpenAI v1 végpont):
+Utána (Responses API — Azure OpenAI v1 végpont):
 ```python
 from openai import OpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Streaming (szinkron)
+## Adatfolyam (szinkron)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # új sor a végén
+        print()  # newline at end
 ```
 
-## Streaming (aszinkron)
+## Adatfolyam (aszinkron)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Webalkalmazás streaming — backend-to-frontend forma
+## Webalkalmazás adatfolyam-kezelése — backendtől a frontendig
 
-Amikor olyan webalkalmazást migrálunk, amely SSE/JSONL streamel a frontend felé, a **háttér szerializációs formátuma** változik. Tervezd meg az új backend kimenetet úgy, hogy megőrizze a frontend meglévő elérési mintáit, így a frontend nem igényel módosítást.
+Ha olyan webalkalmazást migrálsz, amely SSE/JSONL-adatfolyamot küld a frontendnek, a **backend szerializálási formátuma** megváltozik. Az új backend kimenetét úgy tervezd meg, hogy megőrizze a frontend meglévő hozzáférési mintáit, így a frontendhez nem kell hozzányúlni.
 
-**Előtte** — A Chat Completions backend tipikusan minden darab `choices[0]` dict-jét szerializálta:
+**Előtte** — a Chat Completions backendje jellemzően az egyes részek `choices[0]` dict-jét szerializálta:
 ```python
-# Régi: sorosított teljes választási szótár darabonként
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-A frontend olvassa: `response.delta.content` (mély útvonala a válasz objektumnak).
+Frontend olvasása: `response.delta.content` (mély elérési út a choice objektumon belül).
 
-**Utána** — A Válaszok API backend minimális formát bocsát ki, amely megőrzi ugyanazt a frontend hozzáférési útvonalat:
+**Utána** — a Responses API backendje minimális alakot ad ki, amely megőrzi ugyanazt a frontend-elérési utat:
 ```python
-# Új: csak azt bocsátja ki, amire a frontendnek szüksége van
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-A frontend továbbra is `response.delta.content`-t olvas — **nincs szükség frontend változtatásra**.
+A frontend továbbra is ezt olvassa: `response.delta.content` — **nincs szükség frontendmódosításra**.
 
-> **Kulcsgondolat**: A Válaszok API streaming formája (`event.type` + `event.delta`) alapvetően eltér a Chat Completionsétől (`chunk.choices[0].delta.content`). De a backend-to-frontend szerződés a saját döntésed. Alakítsd a backend kimenetet úgy, hogy megfeleljen annak, amit a frontend már elvár.
+> **Lényeg**: A Responses API adatfolyamának alakja (`event.type` + `event.delta`) alapvetően különbözik a Chat Completionsétől (`chunk.choices[0].delta.content`). A backend és a frontend közötti szerződést azonban te határozod meg. A backend kimenetét igazítsd ahhoz, amit a frontend már elvár.
 
-## Streaming eseménysorozat
+## Adatfolyam-események sorrendje
 
-Amikor `stream: true`, az API az eseményeket ebben a sorrendben bocsátja ki:
-1. `response.created` – válasz objektum inicializálva
+Amikor `stream: true`, az API az alábbi sorrendben bocsát ki eseményeket:
+1. `response.created` – válaszobjektum inicializálva
 2. `response.in_progress` – generálás elindult
-3. `response.output_item.added` – kimeneti elem létrehozva
-4. `response.content_part.added` – tartalmi rész elkezdődött
-5. `response.output_text.delta` – szöveg darabok (több, mindegyik `delta: string`)
-6. `response.output_text.done` – szöveg generálás befejezve
-7. `response.content_part.done` – tartalmi rész befejezve
-8. `response.output_item.done` – kimeneti elem befejezve
-9. `response.completed` – teljes válasz kész
+3. `response.output_item.added` – kimeneti elem létrejött
+4. `response.content_part.added` – tartalomrész elkezdődött
+5. `response.output_text.delta` – szövegrészletek (több is lehet, mindegyik rendelkezik ezzel: `delta: string`)
+6. `response.output_text.done` – szöveggenerálás befejeződött
+7. `response.content_part.done` – tartalomrész befejeződött
+8. `response.output_item.done` – kimeneti elem befejeződött
+9. `response.completed` – teljes válasz elkészült
 
-Egyszerű szöveg streameléshez csak a `response.output_text.delta` (szöveg darabok) és a `response.completed` (befejezés) eseményeket kezeld.
+Alapvető szövegstreameléshez csak ezt kell kezelni: `response.output_text.delta` (a szövegrészletekhez) és ezt `response.completed` (a befejezéshez).
 
-## Streaming hiba kezelés webalkalmazásokban
+## Adatfolyam-hibák kezelése webalkalmazásokban
 
-Amikor webalkalmazásban streamelsz, csomagold aszinkron iterációt `try/except` blokkba, és a hibákat JSON-ként add vissza, hogy a frontend szépen meg tudja jeleníteni (pl. korlátozások, átmeneti hibák):
+Ha egy webalkalmazásban adatfolyamot dolgozol fel, csomagold az aszinkron iterációt ebbe: `try/except` és a hibákat JSON-ként add vissza, hogy a frontend megfelelően megjeleníthesse őket (például sebességkorlátozások, átmeneti hibák):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Miért fontos ez:** Az Azure OpenAI `429 Too Many Requests` üzenetet ad a korlátozás alatt. `try/except` nélkül a streaming válasz csendben megszakad. Ezzel a blokkal a frontend kap egy `{"error": "Too Many Requests"}`-et és megjeleníthet egy újrapróbálkozási promptot.
+> **Miért fontos ez**: Az Azure OpenAI ezt adja vissza: `429 Too Many Requests` sebességkorlátozás esetén. A(z) `try/except`nélkül az adatfolyam-válasz észrevétlenül megszakad. Ezzel a frontend megkapja a(z) `{"error": "Too Many Requests"}` elemet, és újrapróbálkozási lehetőséget jeleníthet meg.
 
-## Streaming eseménytípusok (Python SDK)
+## Adatfolyam-eseménytípusok (Python SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
-## Beszélgetés formátum
+## Beszélgetés formátuma
 ```python
-# A Responses API támogatja a párbeszéd formátumot bemeneti tömb használatával
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,9 +293,9 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## Tartalomszűrő hiba kezelése
+## Tartalomszűrő-hibák kezelése
 
-A hiba test struktúrája változott a Chat Completionsről a Válaszok API-ra.
+A hibatörzs szerkezete megváltozott a Chat Completionsről a Responses API-ra való áttéréskor.
 
 Előtte (Chat Completions):
 ```python
@@ -305,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Utána (Válaszok API):
+Utána (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 Fő különbségek:
-- Az `innererror` csomagoló **eltűnt** — a tartalomszűrő részletek most közvetlenül az `error.body` tetején vannak.
-- Az egyesített `content_filter_result` helyett többes számban `content_filters` tömb található, amely minden elemén belül vannak a `content_filter_results` elemek.
-- Minden bejegyzés a `content_filters`-ben tartalmazza a `blocked`, `source_type`, és `content_filter_results` kategóriánkénti részleteit (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` A wrapper **megszűnt** — a tartalomszűrő részletei most a(z) `error.body`.
+- `content_filter_result` (egyes) → `content_filters` (tömbben vannak) értékeket tartalmazó `content_filter_results` (többes) minden egyes elemében.
+- A(z) `content_filters` minden bejegyzése tartalmazza a(z) `blocked`, `source_type`és `content_filter_results` kategóriánkénti részleteket tartalmaz (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Teljes Válaszok API tartalomszűrő hiba test forma:
+A Responses API tartalomszűrő-hibájának teljes törzsalakja:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ Teljes Válaszok API tartalomszűrő hiba test forma:
 }
 ```
 
-## Nyers HTTP migráció (requests/httpx)
+## Nyers HTTP-migrálás (requests/httpx)
 
-Ha az alkalmazás közvetlenül az Azure OpenAI REST API-t hívja SDK helyett:
+Ha az alkalmazás az SDK helyett közvetlenül hívja az Azure OpenAI REST API-t:
 
 Előtte (Chat Completions):
 ```python
@@ -357,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-Utána (Válaszok API):
+Utána (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Megjegyzés**: Az `output_text` a Python SDK `Response` objektum kényelmi tulajdonsága. A nyers REST JSON válasz nem rendelkezik felső szintű `output_text` mezővel — a szöveg az `output[0].content[0].text` alatt van.
+> **Megjegyzés**: `output_text` a Python SDK `Response` objektumának kényelmi tulajdonsága. A nyers REST JSON-válasz legfelső szintjén nincs `output_text` mező — a szöveg itt található: `output[0].content[0].text`.
 
 ## Többfordulós beszélgetés
 ```python
-# Építs beszélgetést a Válaszok API-val
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Add hozzá a segítő válaszát a beszélgetéshez
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Folytasd a beszélgetést
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Többfordulós a `previous_response_id` segítségével (alternatív)
+### Többfordulós a(z) `previous_response_id` (alternatíva)
 
-Ahelyett, hogy te magad kezelgetnéd a beszélgetés tömböt, láncolhatod a válaszokat
-szerveroldalon a `previous_response_id` használatával. Az API tárol minden választ és
-automatikusan előre fűzi az előző fordulókat.
+Ahelyett, hogy magad kezelnéd a beszélgetéstömböt, a válaszokat láncolhatod
+szerveroldalon, a(z) `previous_response_id`használatával. Az API minden választ tárol, és
+automatikusan hozzáfűzi a korábbi fordulókat.
 
 ```python
-# Első kör
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# További körök — csak add át az új felhasználói üzenetet + az előző válasz azonosítóját
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Mikor melyiket használd:**
+**Melyiket mikor használjuk:**
 
 | Megközelítés | Előnyök | Hátrányok |
 |---|---|---|
-| `input` tömb (kézi) | Teljes kontroll a történet felett; lejegyezhető/összefoglalható; nem kell szerveroldali tárolás (`store=False`) | Több kód; te kezeled a tömböt |
-| `previous_response_id` | Egyszerűbb kód; automatikus láncolás | Szükséges `store=True` (alapértelmezett); beszélgetés szerveroldalon tárolva; nem lehet módosítani a többi forduló között |
+| `input` tömb (kézi) | Teljes irányítás az előzmények felett; csonkolható/összefoglalható; nincs szükség szerveroldali tárolásra (`store=False`) | Több kód; neked kell kezelned a tömböt |
+| `previous_response_id` | Egyszerűbb kód; automatikus láncolás | Szükséges `store=True` (alapértelmezett); a beszélgetés szerveroldalon tárolódik; a fordulók között nem módosítható az előzmény |
 
-> **Migrációs megjegyzés:** A legtöbb Chat Completions alkalmazás már kezeli saját üzenettömbjét, így az `input` tömbre váltás közvetlen, 1:1 migrációt jelent. A `previous_response_id`-t akkor használd, ha új kódot írsz, vagy nincs szükséged a beszélgetés történet manipulálására.
+> **Migrációs megjegyzés:** A legtöbb Chat Completions-alkalmazás már saját üzenettömböt kezel, ezért a(z) `input` tömbre való átalakítás közvetlenebb, 1:1 arányú migráció. Új kódhoz vagy akkor használd a(z) `previous_response_id` megoldást, ha nincs szükséged a beszélgetési előzmények módosítására.
 
-## O-sorozatú érvelő modellek (o1, o3-mini, o3, o4-mini)
+## O-sorozatú következtető modellek (o1, o3-mini, o3, o4-mini)
 
-Az O-sorozat modellek egyedi paraméterkorlátokkal rendelkeznek a Válaszok API-ra való migrációnál.
+Az O-sorozatú modellek paramétereihez egyedi korlátozások tartoznak a Responses API-ra való migráláskor.
 
-### Paraméter leképezés o-sorozat esetén
+### Paraméterek megfeleltetése az O-sorozatnál
 
-| Chat Completions (o-sorozat) | Válaszok API | Megjegyzések |
+| Chat Completions (O-sorozat) | Responses API | Megjegyzések |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Magasan állítsd be (4096+) — az érvelési tokenek beleszámítanak a limitbe |
-| `reasoning_effort` | `reasoning.effort` | Ha van, hagyd változatlanul (alacsony/közepes/magas) |
-| `temperature` | Távolítsd el vagy állítsd `1`-re | Az o-sorozat csak `1`-et fogad el |
-| `top_p` | Távolítsd el | Nincs támogatva o-sorozaton |
-| `seed` | Távolítsd el | Nem támogatja a Válaszok API |
+| `max_completion_tokens` | `max_output_tokens` | Állítsd magasra (4096+) — a következtetési tokenek beleszámítanak a korlátba |
+| `reasoning_effort` | `reasoning.effort` | Ha szerepel, hagyd változatlanul (alacsony/közepes/magas) |
+| `temperature` | Távolítsd el, vagy állítsd erre: `1` | Az O-sorozat csak ezt fogadja el: `1` |
+| `top_p` | Távolítsd el | Az O-sorozat nem támogatja |
+| `seed` | Távolítsd el | A Responses API nem támogatja |
 
 ### O-sorozat előtte/utána
 
-Előtte (Chat Completions o-sorozattal):
+Előtte (Chat Completions O-sorozatú modellekkel):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -471,7 +471,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Utána (Válaszok API):
+Utána (Responses API):
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Megjegyzés**: Az o-sorozat modellek érvelés közben tárolhatnak kimenetet, mielőtt szöveg deltákat bocsátanak ki. Streaming továbbra is működik, de az első `response.output_text.delta` esemény később érkezhet, mint GPT modelleknél.
+> **Megjegyzés**: Az O-sorozatú modellek a következtetés közben pufferelhetik a kimenetet, mielőtt szövegdelta-részleteket bocsátanának ki. Az adatfolyam működik, de az első `response.output_text.delta` esemény a GPT-modellekhez képest hosszabb késéssel érkezhet.
 
-## Érvelési tokenek elérése
+## Következtetési tokenek elérése
 ```python
-# Az érvelő modellek belső érvelést használnak — láthatod, hány érvelő token volt használatban
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Fontos**: Használd a `max_output_tokens=1000`-et (nem 50–200), hogy lefedje az érvelő modellek belső érvelési folyamatait. A modell érvelési tokeneket használ belül, mielőtt a végleges kimenetet előállítja.
+> **Fontos**: Használj `max_output_tokens=1000` (ne 50–200-at) a következtető modellek belső következtetési folyamatának figyelembevételéhez. A modell a végső kimenet létrehozása előtt belsőleg következtetési tokeneket használ.
 
-## Strukturált kimenet — JSON séma
+## Strukturált kimenet — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -527,25 +527,25 @@ data = json.loads(resp.output_text)
 print(data["answer"])
 ```
 
-## Eszköz használat
+## Eszközhasználat
 
-- Definiálj függvényeket a `tools`-ban a **lapos Válaszok API formátumban** — `name`, `description` és `parameters` a felső szinten (nem a `function` alatt).
-- Amikor a modell eszköz hívást kér, hajtsd végre az alkalmazásodban, és az eszköz eredményét tedd bele a következő kérésbe `function_call_output` elemként az `input`-ban.
-- Tartsd a sémákat minimálisan; validáld a bemeneteket végrehajtás előtt.
-- Ha `strict: true`-t használsz, az összes tulajdonságot fel kell sorolni a `required`-ben, és az `additionalProperties: false` kötelező.
+- Függvények definiálása itt: `tools` a(z) **lapos Responses API-formátummal** — `name`, `description`és `parameters` legfelső szinten (nem a(z) alá beágyazva `function`).
+- Amikor a modell eszköz meghívását kéri, hajtsd végre az alkalmazásodban, és a következő kérésben add meg az eszköz eredményét `function_call_output` elemként a(z) `input`.
+- A sémák legyenek minimálisak; a bemeneteket végrehajtás előtt ellenőrizd.
+- A(z) `strict: true`használatakor minden tulajdonságot fel kell sorolni a(z) `required` és `additionalProperties: false` kötelező.
 
-> **⚠️ `pydantic_function_tool()` inkompatibilis**: Az `openai.pydantic_function_tool()` helper még mindig a régi Chat Completions beágyazott formátumot generálja (`{"type": "function", "function": {"name": ...}}`). Ne használd a `responses.create()`-al. Definiáld az eszköz sémákat kézzel, vagy írj egy wrapper-t a kimenet laposításához.
+> **⚠️ `pydantic_function_tool()` nem kompatibilis**: A(z) `openai.pydantic_function_tool()` helper továbbra is a régi, beágyazott Chat Completions-formátumot állítja elő (`{"type": "function", "function": {"name": ...}}`). Ne használd a(z) `responses.create()`-val. Definiáld kézzel az eszközsémákat, vagy írj wrappert a kimenet kilapításához.
 
-### Eszköz definíciós formátum
+### Eszközdefiníció formátuma
 
-A Válaszok API **lapos** eszköz formátumot használ — `name`, `description`, `parameters` felső szintű kulcsok (nem a `function` alatt).
+A Responses API **lapos** eszközformátumot használ — `name`, `description`, `parameters` legfelső szintű kulcsok (nem a(z) alá beágyazva `function`).
 
 **Előtte (Chat Completions — beágyazott):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Utána (Válaszok API — lapos):**
+**Utána (Responses API — lapos):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-`strict: true`-vel (séma érvényesítés):
+A(z) `strict: true` (sémakényszerítés mellett):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Minden tulajdonságot FEL KELL tüntetni
-            "additionalProperties": False,   # Szigorú módhoz kötelező
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Eszköz hívás oda-vissza (végrehajtás és eredmény visszaadása)
+### Eszközhívás oda-vissza (végrehajtás és eredmény visszaadása)
 
-Amikor a modell eszköz hívást kér, használd a `response.output` elemeket + `function_call_output`-ot — **nem** a Chat Completions `role: assistant` + `role: tool` mintát.
+Amikor a modell eszközhívást kér, használd a(z) `response.output` elemeket és a(z) `function_call_output` — **helyett** a Chat Completions `role: assistant` + `role: tool` mintát.
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Add hozzá a modell function_call elemeit a beszélgetéshez
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Hajtsa végre az egyes eszközöket és adja hozzá az eredményeket
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Szerezze be a végső választ az eszközök eredményeivel
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Néhány példa eszköz hívásra
+### Few-shot eszközhívási példák
 
-Amikor példákat adsz eszköz hívásokra az `input`-ban, használd a `function_call` és `function_call_output` elemeket. Azonosítók `fc_`-vel kell kezdődjenek.
+Amikor few-shot eszközhívási példákat adsz meg a(z) `input`használatával, alkalmazd a(z) `function_call` és a(z) `function_call_output` elemeket. Az azonosítóknak ezzel kell kezdődniük: `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Beépített webes keresési példa
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -672,11 +672,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Kép bemenet
+## Képbemenet
 
-A képtartalom típus `image_url`-ról `input_image`-re változik, és az URL átalakul a beágyazott objektumból lapos stringgé.
+A képtartalmi elemek típusa erről változik: `image_url` erre: `input_image`, az URL pedig beágyazott objektum helyett egyszerű karakterlánc lesz.
 
-### Kép bemenet — előtte (Chat Completions)
+### Képbemenet — előtte (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### Kép bemenet — utána (Válaszok API, URL)
+### Képbemenet — utána (Responses API, URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### Kép bemenet — utána (Válaszok API, base64)
+### Képbemenet — utána (Responses API, base64)
 ```python
 import base64
 
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Fő változások**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (bejgyazott objektum) → `"image_url": "..."` (lapos string — vagy HTTPS URL vagy `data:image/...;base64,...` adat URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **Főbb változások**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (beágyazott objektum) → `"image_url": "..."` (egyszerű karakterlánc — HTTPS URL vagy `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
 
 ## Microsoft Agent Framework (MAF) migráció
 
-**Ellenőrizd először MAF verziódat** — a migráció attól függ, hogy MAF 1.0.0+ vagy pre-1.0.0 béta/rc verzióval dolgozol-e.
+**Először ellenőrizd a MAF verzióját** — a migráció attól függ, hogy MAF 1.0.0+ vagy 1.0.0 előtti béta verziót használsz-e/rc.
 
 Ellenőrzés: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-MAF 1.0.0+ esetén az `OpenAIChatClient` **már a Válaszok API-t használja** — nem szükséges migráció.
+A MAF 1.0.0+-ban a(z) `OpenAIChatClient` **már a Responses API-t használja** — nincs szükség migrációra.
 
-Ha a kód korábban a régi `OpenAIChatCompletionClient`-et használja (`chat.completions.create`), cseréld ki `OpenAIChatClient`-re:
+Ha a kódbázis a régi `OpenAIChatCompletionClient` (megoldást használja, amely a(z) `chat.completions.create`)-t használja, cseréld le erre: `OpenAIChatClient`:
 
 Előtte:
 ```python
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF pre-1.0.0 (beta/rc kiadások)
+### MAF 1.0.0 előtti (béta/rc-kiadások)
 
-Pre-1.0.0 MAF esetén az `OpenAIChatClient` még a Chat Completions-t használta. Frissíts agent-framework-openai>=1.0.0-ra, ahol alapból a Válaszok API-t használja.
+Az 1.0.0 előtti MAF-ban a(z) `OpenAIChatClient` a Chat Completions-t használta. Frissíts erre: `agent-framework-openai>=1.0.0` , amely `OpenAIChatClient` alapértelmezés szerint a Responses API-t használja.
 
-> **Megjegyzés**: Az `Agent`, `MCPStreamableHTTPTool` és más MAF API-k változatlanok maradnak — csak a kliosztály import és példányosítás változik.
+> **Megjegyzés**: A(z) `Agent`, `MCPStreamableHTTPTool`és a MAF többi API-ja változatlan marad — csak az ügyfélosztály importja és példányosítása változik.
 
 ## LangChain (`langchain-openai`) migráció
 
-Add hozzá a `use_responses_api=True` paramétert a `ChatOpenAI()`-hoz. Frissítsd az üzenetek tartalom elérését `.content`-ról `.text`-re.
+Add hozzá a(z) `use_responses_api=True` -t a(z) `ChatOpenAI()`-hoz. Frissítsd az üzenettartalom elérését is erről: `.content` erre: `.text`.
 
 Előtte:
 ```python
@@ -819,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... ügynök hívás ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... ügynök hívás ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Fő változások**: (1) `use_responses_api=True` a konstruktorban, (2) `.content` helyett `.text` az válasz üzeneteknél.
+> **Főbb változások**: (1) `use_responses_api=True` a konstruktorban, (2) `.content` → `.text` a válaszüzeneteken.
 
 ---
 

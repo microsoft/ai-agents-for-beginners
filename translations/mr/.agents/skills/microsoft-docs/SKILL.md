@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: अधिकृत Microsoft दस्तऐवजांची चौकशी करा जेणेकरून Azure, .NET, Agent Framework,
-  Aspire, VS Code, GitHub, आणि बरेच काही यांसारख्या विषयांवरील संकल्पना, प्रशिक्षण
-  आणि कोड उदाहरणे मिळतील. Microsoft Learn MCP हे डीफॉल्ट म्हणून वापरले जाते, आणि learn.microsoft.com
-  बाहेर असलेल्या सामग्रीसाठी Context7 आणि Aspire MCP वापरले जातात.
 ---
 # Microsoft Docs
 
-मायक्रोसॉफ्ट तंत्रज्ञान परिसंस्थेसाठी संशोधन कौशल्य. learn.microsoft.com आणि त्याबाहेरचे दस्तऐवजीकरण (VS कोड, GitHub, Aspire, Agent Framework रेपॉजिटरीज) यावर आधारित आहे.
+Microsoft तंत्रज्ञान परिसंस्थेसाठी संशोधन कौशल्य. learn.microsoft.com आणि त्याबाहेरील दस्तऐवजांचा समावेश (VS Code, GitHub, Aspire, Agent Framework रेपो).
 
 ---
 
 ## डीफॉल्ट: Microsoft Learn MCP
 
-learn.microsoft.com वर **सर्व काही** साठी खालील साधने वापरा — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows इत्यादी. ही मायक्रोसॉफ्ट दस्तऐवजीकरण क्वेरीजसाठी मुख्य साधन आहे.
+ही साधने वापरा **learn.microsoft.com वरील सर्व गोष्टींसाठी** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows आणि बरेच काही. Microsoft दस्तऐवजांशी संबंधित बहुतांश प्रश्नांसाठी हे प्राथमिक साधन आहे.
 
-| टूल | उद्दिष्ट |
+| साधन | उद्देश |
 |------|---------|
-| `microsoft_docs_search` | learn.microsoft.com सर्च करा — संकल्पना, मार्गदर्शक, ट्युटोरियल्स, कॉन्फिगरेशन |
-| `microsoft_code_sample_search` | Learn दस्तऐवजांमधून काम करणारा कोड स्निपेट सापडा. सर्वोत्तम निकालांसाठी `language` (`python`, `csharp`, इ.) वापरा |
-| `microsoft_docs_fetch` | विशिष्ट URL कडून पूर्ण पृष्ठ सामग्री मिळवा (जेव्हा सर्च एक्सर्सट्स पुरेसे नसतात) |
+| `microsoft_docs_search` | learn.microsoft.com वर शोधा — संकल्पना, मार्गदर्शक, ट्यूटोरियल्स, कॉन्फिगरेशन |
+| `microsoft_code_sample_search` | Learn दस्तऐवजांमधील कार्यरत कोड स्निपेट्स शोधा. पाठवा `language` (`python`, `csharp`, इत्यादी.) उत्तम परिणामांसाठी |
+| `microsoft_docs_fetch` | विशिष्ट URL वरील संपूर्ण पृष्ठाची सामग्री मिळवा (शोधातील उतारे पुरेसे नसतील तेव्हा) |
 
-सर्चनंतर संपूर्ण ट्युटोरियल्स, सर्व कॉन्फिग पर्याय किंवा जेव्हा सर्च एक्सर्सट्स वाक्यांश मर्यादित असतात तेव्हा `microsoft_docs_fetch` वापरा.
+वापरा `microsoft_docs_fetch` शोधानंतर संपूर्ण ट्यूटोरियल्स, कॉन्फिगरेशनचे सर्व पर्याय हवे असतील किंवा शोधातील उतारे अपूर्ण असतील तेव्हा.
 
 ---
 
-## अपवाद: कधी इतर साधने वापरावीत
+## अपवाद: इतर साधने कधी वापरावीत
 
-खालील वर्ग learn.microsoft.com च्या **बाहेर** असतात. यासाठी निर्दिष्ट टूल वापरा.
+खालील श्रेणी **च्या बाहेर** learn.microsoft.com वर उपलब्ध आहेत. त्याऐवजी निर्दिष्ट साधन वापरा.
 
-### Aspire — Aspire MCP Server (प्राधान्यक्रम) किंवा Context7 वापरा
+### Aspire — Aspire MCP Server वापरा (प्राधान्याने) किंवा Context7
 
-Aspire दस्तऐवज **aspire.dev** वर आहेत, Learn वर नाहीत. उत्तम टूल तुमच्या Aspire CLI आवृत्तीवर अवलंबून आहे:
+Aspire दस्तऐवज उपलब्ध आहेत **aspire.dev वर**, Learn वर नाहीत. तुमच्या Aspire CLI आवृत्तीनुसार सर्वोत्तम साधन ठरते:
 
-**CLI 13.2+** (शिफारस केलेले) — Aspire MCP सर्वरमध्ये अंगभूत दस्तऐवज सर्च साधने आहेत:
+**CLI 13.2+** (शिफारस केलेले) — Aspire MCP server मध्ये अंगभूत दस्तऐवज शोध साधने आहेत:
 
-| MCP टूल | वर्णन |
+| MCP साधन | वर्णन |
 |----------|-------------|
-| `list_docs` | aspire.dev मधील सर्व उपलब्ध दस्तऐवजांची यादी देते |
-| `search_docs` | aspire.dev सामग्रीमध्ये वजन दिलेला लॅक्सिकल सर्च |
-| `get_doc` | स्लगद्वारे विशिष्ट दस्तऐवज मिळवा |
+| `list_docs` | aspire.dev वरील सर्व उपलब्ध दस्तऐवजांची यादी देते |
+| `search_docs` | aspire.dev वरील मजकुरात भारित शब्दाधारित शोध करते |
+| `get_doc` | स्लगनुसार विशिष्ट दस्तऐवज मिळवते |
 
-हे Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)) मध्ये समाविष्ट आहे. अपडेट करण्यासाठी: `aspire update --self --channel daily` वापरा.
+ही साधने Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028))मध्ये समाविष्ट आहेत. अद्ययावत करण्यासाठी: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP सर्वर इंटिग्रेशन लुकअप (`list_integrations`, `get_integration_docs`) प्रदान करतो पण दस्तऐवज सर्च **नाही** करतो. Context7 वापरा:
+**CLI 13.1** — MCP server एकत्रीकरण शोध उपलब्ध करून देतो (`list_integrations`, `get_integration_docs`) पण **नाही** दस्तऐवज शोध. Context7 वापरा:
 
-| लायब्ररी आयडी | वापरासाठी |
+| लायब्ररी ID | वापर |
 |---|---|
-| `/microsoft/aspire.dev` | मुख्य — मार्गदर्शक, इंटिग्रेशन्स, CLI संदर्भ, डिप्लॉयमेंट |
-| `/microsoft/aspire` | रनटाइम स्रोत — API अंतर्गत तपशील, अमलबजावणी तपशील |
-| `/communitytoolkit/aspire` | कम्युनिटी इंटिग्रेशन्स — Go, Java, Node.js, Ollama |
+| `/microsoft/aspire.dev` | प्राथमिक — मार्गदर्शक, एकत्रीकरणे, CLI संदर्भ, तैनाती |
+| `/microsoft/aspire` | रनटाइम स्रोत — API अंतर्गत तपशील, अंमलबजावणीचे तपशील |
+| `/communitytoolkit/aspire` | समुदाय एकत्रीकरणे — Go, Java, Node.js, Ollama |
 
 ### VS Code — Context7 वापरा
 
-VS Code दस्तऐवज **code.visualstudio.com** वर आहेत, Learn वर नाहीत.
+VS Code दस्तऐवज उपलब्ध आहेत **code.visualstudio.com वर**, Learn वर नाहीत.
 
-| लायब्ररी आयडी | वापरासाठी |
+| लायब्ररी ID | वापर |
 |---|---|
-| `/websites/code_visualstudio` | वापरकर्ता दस्तऐवज — सेटिंग्ज, फिचर्स, डीबगिंग, रिमोट डेव्ह |
-| `/websites/code_visualstudio_api` | एक्सटेंशन API — वेबव्ह्यूज, ट्रीव्ह्यूज, आज्ञा, योगदान पॉइंट्स |
+| `/websites/code_visualstudio` | वापरकर्ता दस्तऐवज — सेटिंग्ज, वैशिष्ट्ये, डीबगिंग, रिमोट डेव्हलपमेंट |
+| `/websites/code_visualstudio_api` | Extension API — webviews, TreeViews, आदेश, योगदान बिंदू |
 
 ### GitHub — Context7 वापरा
 
-GitHub दस्तऐवज **docs.github.com** आणि **cli.github.com** वर आहेत.
+GitHub दस्तऐवज उपलब्ध आहेत **docs.github.com वर** आणि **cli.github.com वर**.
 
-| लायब्ररी आयडी | वापरासाठी |
+| लायब्ररी ID | वापर |
 |---|---|
-| `/websites/github_en` | अॅक्शन्स, API, रेपो, सुरक्षा, अॅडमिन, कॉपायलट |
-| `/websites/cli_github` | GitHub CLI (`gh`) आज्ञा आणि फ्लॅग्स |
+| `/websites/github_en` | Actions, API, रेपो, सुरक्षा, प्रशासन, Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) आदेश आणि फ्लॅग्ज |
 
 ### Agent Framework — Learn MCP + Context7 वापरा
 
-Agent Framework ट्युटोरियल्स learn.microsoft.com वर आहेत (`microsoft_docs_search` वापरा), पण **GitHub रेपो** मध्ये API-स्तरीय तपशील आहे जो अनेकदा प्रकाशित दस्तऐवजांपेक्षा पुढे आहे — विशेषतः DevUI REST API संदर्भ, CLI पर्याय, आणि .NET इंटिग्रेशन.
+Agent Framework ची ट्यूटोरियल्स learn.microsoft.com वर आहेत (वापरा `microsoft_docs_search`), परंतु **GitHub रेपोमध्ये** API-स्तरीय तपशील आहेत, जे प्रकाशित दस्तऐवजांपेक्षा अनेकदा अधिक अद्ययावत असतात — विशेषतः DevUI REST API संदर्भ, CLI पर्याय आणि .NET एकत्रीकरण यांसाठी.
 
-| लायब्ररी आयडी | वापरासाठी |
+| लायब्ररी ID | वापर |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | ट्युटोरियल्स — DevUI मार्गदर्शक, ट्रेसिंग, वर्कफ्लो ऑर्केस्ट्रेशन |
-| `/microsoft/agent-framework` | API तपशील — DevUI REST एंडपॉइंट्स, CLI फ्लॅग्स, प्रमाणीकरण, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | ट्यूटोरियल्स — DevUI मार्गदर्शक, ट्रेसिंग, वर्कफ्लो ऑर्केस्ट्रेशन |
+| `/microsoft/agent-framework` | API तपशील — DevUI REST एंडपॉइंट्स, CLI फ्लॅग्ज, प्रमाणीकरण, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI टीप:** Learn वेबसाइट स्त्रोतावर हाऊ-टू मार्गदर्शक शोधा, नंतर रेपो स्त्रोतावर API-स्तरीय तपशील मिळवा (एंडपॉइंट स्कीमास, प्रॉक्सी कॉन्फिग, प्रमाणीकरण टोकन).
+**DevUI टीप:** कसे करावे यासाठीच्या मार्गदर्शकांसाठी Learn वेबसाइटचा स्रोत विचारा, आणि API-स्तरीय तपशीलांसाठी रेपोचा स्रोत विचारा (एंडपॉइंट स्कीमा, प्रॉक्सी कॉन्फिगरेशन, प्रमाणीकरण टोकन्स).
 
 ---
 
 ## Context7 सेटअप
 
-कोणत्याही Context7 क्वेरीसाठी, प्रथम लायब्ररी आयडी ठरवा (प्रत्येक सत्रासाठी एकदाच):
+कोणत्याही Context7 क्वेरीसाठी, आधी लायब्ररी ID शोधा (प्रति सत्र एकदाच):
 
-1. तंत्रज्ञान नावासह `mcp_context7_resolve-library-id` कॉल करा
-2. परत आलेल्या लायब्ररी आयडीसह आणि विशिष्ट क्वेरीसह `mcp_context7_query-docs` कॉल करा
+1. कॉल करा `mcp_context7_resolve-library-id` तंत्रज्ञानाच्या नावासह
+2. कॉल करा `mcp_context7_query-docs` मिळालेला लायब्ररी ID आणि विशिष्ट क्वेरी देऊन
 
 ---
 
-## प्रभावी क्वेरीज लिहिणे
+## प्रभावी क्वेरी लिहिणे
 
-विशिष्ट रहा — आवृत्ती, हेतू, आणि भाषा यांचा समावेश करा:
+विशिष्ट तपशील द्या — आवृत्ती, हेतू आणि भाषा समाविष्ट करा:
 
 ```
 # ❌ Too broad
@@ -109,10 +105,10 @@ Agent Framework ट्युटोरियल्स learn.microsoft.com वर 
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-संदर्भ जोडा:
-- संबंधित वेळेस **आवृत्ती** (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **कार्य हेतू** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- बहुभाषिक दस्तऐवजासाठी **भाषा** (`Python`, `TypeScript`, `C#`)
+संदर्भ समाविष्ट करा:
+- **आवृत्ती** लागू असल्यास (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **कार्याचा हेतू** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **भाषा** बहुभाषिक दस्तऐवजांसाठी (`Python`, `TypeScript`, `C#`)
 
 ---
 

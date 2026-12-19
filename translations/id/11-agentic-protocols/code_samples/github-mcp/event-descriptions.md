@@ -1,8 +1,8 @@
-## Nama Acara: Bangun aplikasi code-first Anda dengan Microsoft Foundry Agent Service (penawaran EMEA/AS)
+## Nama Acara: Bangun aplikasi code-first dengan Microsoft Foundry Agent Service (EMEA/Penawaran AS)
 
 ## Deskripsi
 
-Microsoft Foundry Agent Service adalah perpaduan mulus antara layanan dan SDK yang menyederhanakan pengembangan solusi tangguh berbasis AI. Dalam sesi ini, Anda akan mempelajari cara membangun agen AI code-first Anda sendiri dengan Azure yang dapat menjawab pertanyaan, melakukan analisis data, dan mengintegrasikan sumber data eksternal. Anda juga akan mempelajari arsitektur yang lebih kompleks, termasuk beberapa agen yang bekerja bersama.
+Microsoft Foundry Agent Service memadukan layanan dan SDK secara mulus untuk menyederhanakan pengembangan solusi tangguh berbasis AI. Dalam sesi ini, Anda akan mempelajari cara membangun agen AI code-first Anda sendiri dengan Azure, yang dapat menjawab pertanyaan, melakukan analisis data, dan mengintegrasikan sumber data eksternal. Anda juga akan menjelajahi arsitektur yang lebih kompleks, termasuk beberapa agen yang bekerja bersama.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
@@ -13,7 +13,7 @@ Microsoft Foundry Agent Service adalah perpaduan mulus antara layanan dan SDK ya
 
 ## Deskripsi
 
-Temukan kekuatan sistem AI multi-agen melalui demonstrasi langsung dan pembelajaran praktik dengan pola yang mencakup group-chat, reflection, selector, dan swarm. Manfaatkan Semantic Kernel Process Framework untuk mengotomatiskan dan menskalakan proses bisnis penting, mulai dari dukungan pelanggan hingga manajemen proyek menggunakan Python
+Temukan kekuatan sistem AI multi-agen melalui demonstrasi langsung dan pembelajaran praktik dengan pola seperti group-chat, reflection, selector, dan swarm. Manfaatkan Semantic Kernel Process Framework untuk mengotomatiskan dan menskalakan proses bisnis penting, mulai dari dukungan pelanggan hingga manajemen proyek menggunakan Python
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
@@ -24,7 +24,7 @@ Temukan kekuatan sistem AI multi-agen melalui demonstrasi langsung dan pembelaja
 
 ## Deskripsi
 
-Mulai membangun agen dan tim multi-agen menggunakan AutoGen v0.4. Kami akan membahas ikhtisar arsitektur AutoGen v0.4 yang baru dan memandu Anda membangun tim multi-agen dengan antarmuka pengguna berbasis web.
+Mulai membangun agen dan tim multi-agen menggunakan AutoGen v0.4. Kami akan membahas ikhtisar arsitektur baru AutoGen v0.4 dan memandu Anda membangun tim multi-agen dengan antarmuka pengguna berbasis web.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
@@ -35,11 +35,11 @@ Mulai membangun agen dan tim multi-agen menggunakan AutoGen v0.4. Kami akan memb
 
 ## Deskripsi
 
-Berkat GitHub Models, yang Anda perlukan untuk membangun Agen AI pertama hanyalah akun GitHub! GitHub Models mencakup model-model andal seperti OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1, dan banyak lagi, siap dicoba di playground atau dalam kode Anda.
+Berkat GitHub Models, yang Anda butuhkan untuk membangun Agen AI pertama Anda hanyalah akun GitHub! GitHub Models menyediakan model-model canggih seperti OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1, dan banyak lagi, yang siap dicoba di playground atau dalam kode Anda.
 Dalam sesi ini, kami akan mendemonstrasikan cara terhubung ke GitHub Models dari Python, lalu membangun agen menggunakan paket Python populer seperti PydanticAI, AutoGen, dan Semantic Kernel.
-Anda dapat mengikuti langsung di GitHub Codespaces, atau mencoba sendiri contoh-contohnya kapan saja setelah sesi ini.
+Anda dapat mengikuti sesi secara langsung di GitHub Codespaces, atau mencoba contohnya kapan saja setelah sesi.
 
-> **Catatan rekaman arsip:** GitHub Models dihentikan pada Juli 2026. Acara ini menjelaskan integrasi historis; gunakan model **Microsoft Foundry** untuk proyek saat ini.
+> **Catatan rekaman arsip:** GitHub Models dihentikan pada Juli 2026. Acara ini membahas integrasi yang sudah tidak berlaku; gunakan model **Microsoft Foundry** untuk proyek saat ini.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
@@ -50,7 +50,7 @@ Anda dapat mengikuti langsung di GitHub Codespaces, atau mencoba sendiri contoh-
 
 ## Deskripsi
 
-Katalog model Azure AI menawarkan beragam model dengan keterampilan dan kemampuan yang berbeda-beda. Anda dapat memulai dengan model siap pakai, lalu sebagai developer menggunakan alur kerja yang lebih canggih, Anda dapat memanfaatkan model khusus untuk menyelesaikan pekerjaan dalam framework pilihan Anda. Dalam presentasi ini, kami membahas apa saja yang ditawarkan katalog model dan cara membangun agen yang memanfaatkan beragam model—tanpa menghabiskan banyak biaya.
+Katalog model Azure AI menawarkan beragam model dengan keterampilan dan kemampuan yang berbeda. Anda dapat mulai dengan model siap pakai, lalu memanfaatkan model khusus seiring penggunaan alur kerja yang lebih canggih sebagai pengembang, agar dapat menyelesaikan pekerjaan dengan kerangka kerja pilihan Anda. Dalam presentasi ini, kita akan membahas penawaran katalog model dan cara membangun agen yang memanfaatkan pasukan model—tanpa menguras kantong.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
@@ -61,15 +61,15 @@ Katalog model Azure AI menawarkan beragam model dengan keterampilan dan kemampua
 
 ## Deskripsi
 
-Meningkatnya aplikasi AI multi-agen mengubah cara kita membangun sistem cerdas—tetapi bagaimana merancang arsitekturnya agar dapat diskalakan dan berkinerja baik di dunia nyata? Dalam sesi ini, kita akan membahas secara mendalam aplikasi multi-agen kelas produksi yang dibangun dengan LangGraph untuk orkestrasi agen, FastAPI sebagai lapisan API, dan Azure Cosmos DB sebagai tulang punggung untuk manajemen status, penyimpanan vektor, dan data transaksional.
+Meningkatnya aplikasi AI multi-agen mengubah cara kita membangun sistem cerdas—tetapi bagaimana merancang arsitekturnya agar dapat diskalakan dan berkinerja baik di dunia nyata? Dalam sesi ini, kita akan mengulas secara mendalam aplikasi multi-agen siap produksi yang dibangun dengan LangGraph untuk orkestrasi agen, FastAPI sebagai lapisan API, dan Azure Cosmos DB sebagai fondasi untuk pengelolaan status, penyimpanan vektor, dan data transaksional.
 
-Melalui penelusuran kode secara mendetail, Anda akan melihat cara merancang dan menerapkan alur kerja berbasis agen yang mengintegrasikan retrieval-augmented generation (RAG), persistensi memori, dan transisi status dinamis dengan mulus. Kita akan membahas:
+Melalui penelusuran kode yang terperinci, Anda akan melihat cara merancang dan menerapkan alur kerja berbasis agen yang mengintegrasikan generasi yang diperkaya dengan pengambilan informasi (RAG), persistensi memori, dan transisi status dinamis. Kita akan membahas:
 
 Kolaborasi agen dengan LangGraph untuk penalaran terstruktur
 Penyimpanan riwayat obrolan secara real-time menggunakan Azure Cosmos DB—basis data yang sama yang mendukung riwayat obrolan di ChatGPT, aplikasi agen AI dengan pertumbuhan tercepat dalam sejarah
-Pencarian vektor untuk pengambilan pengetahuan dengan dukungan embedding bawaan Cosmos DB
+Pencarian vektor untuk pengambilan pengetahuan dengan dukungan embeddings bawaan Cosmos DB
 Kemampuan asinkron FastAPI untuk menjaga interaksi tetap responsif dan dapat diskalakan
-Di akhir sesi ini, Anda akan memiliki panduan yang jelas untuk membangun dan menerapkan aplikasi multi-agen cloud-native yang dapat diskalakan, dengan memanfaatkan kekuatan AI modern dan infrastruktur cloud. Baik Anda seorang insinyur AI, arsitek cloud, maupun developer Python, sesi ini akan membekali Anda dengan wawasan praktis dan pola teruji untuk membangun generasi berikutnya dari aplikasi bertenaga AI
+Di akhir sesi ini, Anda akan memiliki panduan yang jelas untuk membangun dan menerapkan aplikasi multi-agen cloud-native yang dapat diskalakan dan memanfaatkan kekuatan AI modern serta infrastruktur cloud. Baik Anda seorang insinyur AI, arsitek cloud, maupun pengembang Python, sesi ini akan membekali Anda dengan wawasan praktis dan pola teruji untuk membangun generasi berikutnya aplikasi berbasis AI
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
@@ -80,7 +80,7 @@ Di akhir sesi ini, Anda akan memiliki panduan yang jelas untuk membangun dan men
 
 ## Deskripsi
 
-Pelajari cara membangun agen AI pertama Anda menggunakan JavaScript SDK untuk Microsoft Foundry Agent Service, platform yang dikelola sepenuhnya dan memudahkan pengembangan. Anda akan melihat cara menyiapkannya, menghubungkan alat seperti Azure AI Search, dan menerapkan agen tanya jawab sederhana. Melalui demo langsung, Anda akan melihat bagaimana pemanggilan alat otomatis dan status terkelola menyederhanakan prosesnya. Sesi ini cocok untuk pemula dan memberikan langkah-langkah serta tips praktis agar Anda dapat memulai perjalanan membangun agen AI dengan percaya diri.
+Pelajari cara membangun agen AI pertama Anda menggunakan JavaScript SDK untuk Microsoft Foundry Agent Service, sebuah platform terkelola penuh yang memudahkan pengembangan. Anda akan melihat cara menyiapkannya, menghubungkan alat seperti Azure AI Search, dan menerapkan agen sederhana untuk menjawab pertanyaan. Melalui demo langsung, Anda akan mengetahui bagaimana pemanggilan alat otomatis dan status terkelola menyederhanakan prosesnya. Sesi ini cocok bagi pemula dan memberikan langkah-langkah praktis serta kiat untuk memulai perjalanan Anda membangun agen AI dengan percaya diri.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
@@ -91,7 +91,7 @@ Pelajari cara membangun agen AI pertama Anda menggunakan JavaScript SDK untuk Mi
 
 ## Deskripsi
 
-jQuery pernah mempermudah pengembangan web dengan mengabstraksikan berbagai kerumitan, sehingga developer dapat berfokus pada pembangunan alih-alih bergulat dengan keunikan browser. Kini, pengembangan AI menghadapi tantangan serupa. Pola-pola baru terus bermunculan dan mengikutinya bisa terasa berat, terutama karena alat AI—khususnya yang bersifat agentic—menjadi semakin canggih dan kompleks. Bagaimana jika Anda dapat memanfaatkan kemampuan AI mutakhir untuk mengotomatiskan tugas menggunakan abstraksi JavaScript yang sederhana dan familier? Kenalkan GenAIScript—cara untuk mengintegrasikan AI dengan mudah ke dalam alur kerja Anda, dengan memperlakukan prompt seperti cuplikan kode yang dapat digunakan kembali. Dalam sesi ini, kita akan menjelajahi bagaimana GenAIScript membuat agen otomasi AI terasa intuitif seperti menulis JavaScript, membantu Anda menyederhanakan pekerjaan berulang tanpa perlu keahlian AI yang mendalam.
+jQuery pernah mempermudah pengembangan web dengan mengabstraksi kerumitan, sehingga pengembang dapat berfokus pada pembuatan aplikasi alih-alih menghadapi keanehan peramban. Kini, pengembangan AI menghadapi tantangan serupa. Pola baru terus bermunculan dan mengikutinya bisa terasa berat, terutama karena alat AI—khususnya yang berbasis agen—semakin canggih dan kompleks. Bagaimana jika Anda dapat memanfaatkan kemampuan AI mutakhir untuk mengotomatiskan tugas menggunakan abstraksi JavaScript sederhana yang sudah dikenal? Kenali GenAIScript—cara mengintegrasikan AI ke dalam alur kerja dengan mudah, dengan memperlakukan prompt seperti cuplikan kode yang dapat digunakan kembali. Dalam sesi ini, kita akan menjelajahi bagaimana GenAIScript membuat agen otomasi AI terasa intuitif seperti menulis JavaScript, membantu Anda menyederhanakan pekerjaan berulang tanpa perlu keahlian AI yang mendalam.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
@@ -102,7 +102,7 @@ jQuery pernah mempermudah pengembangan web dengan mengabstraksikan berbagai keru
 
 ## Deskripsi
 
-LlamaIndex dikenal karena memudahkan pembangunan Retrieval-Augmented Generation (RAG), tetapi framework kami juga memudahkan pembangunan agen dan sistem multi-agen! Dalam sesi ini, kami akan memperkenalkan Workflows, komponen dasar kami untuk membangun sistem agentic, dan membangun agen yang menggunakan RAG serta alat-alat lainnya.
+LlamaIndex dikenal karena memudahkan pembuatan Generasi yang Diperkaya dengan Pengambilan Informasi (RAG), tetapi kerangka kerja kami juga memudahkan pembuatan agen dan sistem multi-agen! Dalam sesi ini, kami akan memperkenalkan Workflows, blok pembangun dasar untuk membuat sistem agentic, lalu membangun agen yang menggunakan RAG dan alat lainnya.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
@@ -113,7 +113,7 @@ LlamaIndex dikenal karena memudahkan pembangunan Retrieval-Augmented Generation 
 
 ## Deskripsi
 
-Dalam sesi ini, kami akan menunjukkan cara menyematkan kemampuan Agen AI canggih ke dalam aplikasi Java Anda menggunakan Microsoft Foundry, termasuk menetapkan sasaran proyek, bereksperimen dengan model, serta menerapkan solusi siap produksi dengan aman dalam skala besar. Sepanjang sesi, Anda akan mempelajari bagaimana GitHub Copilot (di IntelliJ, VS Code, dan Eclipse) dapat menyederhanakan pengodean dan pembuatan prompt, sementara praktik terbaik dalam pemilihan model, fine-tuning, dan alur kerja agentic memastikan pengembangan yang bertanggung jawab dan efisien. Baik Anda baru mengenal Agen AI maupun mencari teknik tingkat lanjut untuk membangun agen, sesi ini akan membekali Anda untuk menghadirkan pengalaman tingkat lanjut dengan perangkat yang sudah Anda kenal.
+Dalam sesi ini, kami akan menunjukkan cara menyematkan kemampuan Agen AI tingkat lanjut ke dalam aplikasi Java Anda menggunakan Microsoft Foundry, termasuk menetapkan sasaran proyek, bereksperimen dengan model, dan menerapkan solusi siap produksi secara aman dalam skala besar. Sambil mempelajarinya, Anda akan mengetahui bagaimana GitHub Copilot (di IntelliJ, VS Code, dan Eclipse) dapat menyederhanakan penulisan kode dan pembuatan prompt, sementara praktik terbaik dalam pemilihan model, fine-tuning, dan alur kerja agentic memastikan pengembangan yang bertanggung jawab dan efisien. Baik Anda baru mengenal Agen AI maupun mencari teknik lanjutan untuk membangun agen, sesi ini akan membekali Anda untuk menghadirkan pengalaman tingkat berikutnya dengan perangkat yang sudah Anda kenal.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
@@ -124,7 +124,7 @@ Dalam sesi ini, kami akan menunjukkan cara menyematkan kemampuan Agen AI canggih
 
 ## Deskripsi
 
-Maksimalkan potensi Agen AI dalam aplikasi Java Anda dengan menggabungkan LangChain4j dan sesi dinamis Azure Container Apps (ACA) yang terhubung ke layanan Azure AI. Sesi ini menampilkan contoh praktis membangun agen yang mampu berinteraksi dengan lingkungan jarak jauh, termasuk mengelola file. Pelajari cara mendefinisikan alat kustom, mengintegrasikannya ke dalam alur kerja agen, dan memanfaatkan infrastruktur Azure yang dapat diskalakan untuk menerapkan solusi cerdas dan dinamis.
+Maksimalkan potensi Agen AI dalam aplikasi Java Anda dengan menggabungkan LangChain4j dan Azure Container Apps (ACA) dengan sesi dinamis yang terhubung ke layanan Azure AI. Sesi ini menampilkan contoh praktis membangun agen yang mampu berinteraksi dengan lingkungan jarak jauh, termasuk mengelola file. Pelajari cara menentukan alat kustom, mengintegrasikannya ke dalam alur kerja agen, dan memanfaatkan infrastruktur Azure yang dapat diskalakan untuk menerapkan solusi cerdas dan dinamis.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
@@ -135,27 +135,27 @@ Maksimalkan potensi Agen AI dalam aplikasi Java Anda dengan menggabungkan LangCh
 
 ## Deskripsi
 
-Bergabunglah dengan kami untuk menjelajahi potensi risiko agen AI dan menghadapi tantangan menyematkan praktik AI tepercaya ke dalam platform AI percakapan! Sesi ini membahas secara mendalam contoh agen AI yang tidak bertanggung jawab—menampilkan contoh kegagalan model yang mencengangkan, jailbreak adversarial, dan risiko lain yang mengikis kepercayaan dan kepatuhan.
+Bergabunglah bersama kami untuk menjelajahi potensi risiko agen AI dan menghadapi tantangan menerapkan praktik AI tepercaya ke dalam platform AI percakapan! Sesi ini mengulas secara mendalam contoh agen AI yang tidak bertanggung jawab—menampilkan kegagalan model yang mencengangkan, jailbreak adversarial, dan risiko lain yang mengikis kepercayaan dan kepatuhan.
 
-Kita akan menjelajahi alat mutakhir Microsoft untuk AI tepercaya, termasuk filter konten, strategi red teaming, dan evaluasi—dengan demo langsung agen AI yang berperilaku bertanggung jawab maupun tidak bertanggung jawab dengan cara yang sulit dipercaya.
+Kita akan menjelajahi perangkat mutakhir Microsoft untuk AI tepercaya, termasuk filter konten, strategi red teaming, dan evaluasi—dengan demo langsung agen AI yang berperilaku bertanggung jawab maupun tidak bertanggung jawab dengan cara yang sulit dipercaya.
 
 🔥 Hal yang akan Anda dapatkan:
-✅ Cara mengenali dan memitigasi risiko AI sebelum risiko tersebut dapat dieksploitasi
-✅ Cara menerapkan Azure AI Content Safety untuk mendeteksi dan memitigasi perilaku berisiko
+✅ Cara mengenali dan mengurangi risiko AI sebelum risiko tersebut dieksploitasi
+✅ Cara menerapkan Azure AI Content Safety untuk mendeteksi dan mengurangi perilaku berisiko
 ✅ Rahasia untuk menjadikan agen AI tepercaya
 
-Bersiaplah untuk sesi penuh antusiasme, drama AI berisiko tinggi, dan strategi penting yang perlu diketahui agar AI Anda berada di sisi sejarah yang benar. Jangan hanya membangun AI—bangun AI yang bermakna!
+Bersiaplah untuk sesi penuh sensasi, drama AI berisiko tinggi, dan strategi penting yang perlu diketahui agar AI Anda tetap berada di sisi sejarah yang benar. Jangan hanya membangun AI—bangun AI yang bermakna!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Nama Acara: Bangun aplikasi code-first Anda dengan Microsoft Foundry Agent Service (.NET)
+## Nama Acara: Bangun aplikasi code-first dengan Microsoft Foundry Agent Service (.NET)
 
 ## Deskripsi
 
-Microsoft Foundry Agent Service adalah perpaduan mulus antara layanan dan SDK yang menyederhanakan pengembangan solusi tangguh berbasis AI. Dalam sesi ini, Anda akan mempelajari cara membangun agen AI code-first Anda sendiri dengan Azure dan C# yang dapat menjawab pertanyaan, melakukan analisis data, dan mengintegrasikan sumber data eksternal. Anda juga akan mempelajari arsitektur yang lebih kompleks, termasuk beberapa agen yang bekerja bersama.
+Microsoft Foundry Agent Service memadukan layanan dan SDK secara mulus untuk menyederhanakan pengembangan solusi tangguh berbasis AI. Dalam sesi ini, Anda akan mempelajari cara membangun agen AI code-first Anda sendiri dengan Azure dan C# yang dapat menjawab pertanyaan, melakukan analisis data, dan mengintegrasikan sumber data eksternal. Anda juga akan menjelajahi arsitektur yang lebih kompleks, termasuk beberapa agen yang bekerja bersama.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
@@ -166,7 +166,7 @@ Microsoft Foundry Agent Service adalah perpaduan mulus antara layanan dan SDK ya
 
 ## Deskripsi
 
-Dalam sesi ini, kami akan berbagi beberapa perkembangan paling menarik seputar Agen di platform .NET. Temukan status .NET saat ini, termasuk fitur dan penyempurnaan barunya. Jelajahi kemampuan Agen AI yang andal. Kami juga akan melakukan live coding dengan Agen dan Aspire.
+Dalam sesi ini, kami akan membagikan beberapa perkembangan paling menarik terkait Agen di platform .NET. Temukan status .NET saat ini, termasuk fitur dan peningkatan barunya. Jelajahi kemampuan Agen AI yang canggih. Kami juga akan melakukan coding langsung dengan Agen dan Aspire.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
@@ -177,7 +177,7 @@ Dalam sesi ini, kami akan berbagi beberapa perkembangan paling menarik seputar A
 
 ## Deskripsi
 
-Kami akan memandu Anda melalui aplikasi multi-agen dalam C# yang dibangun di atas framework Semantic Kernel. Anda akan memahami konsep di balik aplikasi agentic, detail implementasi dan seluk-beluknya, serta mempelajari cara mengintegrasikan Azure Cosmos DB sebagai basis data untuk berbagai kasus penggunaan.
+Kami akan memandu Anda menelusuri aplikasi multi-agen dalam C# yang dibangun di atas kerangka kerja Semantic Kernel. Anda akan memahami konsep di balik aplikasi agentic, memahami detail dan nuansa implementasinya, serta mempelajari cara mengintegrasikan Azure Cosmos DB sebagai basis data untuk berbagai kasus penggunaan.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>

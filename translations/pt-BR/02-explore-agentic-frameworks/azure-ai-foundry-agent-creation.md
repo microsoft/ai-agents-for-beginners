@@ -1,20 +1,20 @@
 # Criar um agente no Microsoft Foundry
 
-Neste exercício, você cria um agente de prompt em um projeto do Microsoft Foundry e o testa com informações fictícias sobre voos. O Foundry armazena uma versão do modelo, instruções e ferramentas e, em seguida, executa o loop do agente de prompt quando você o invoca. Este exercício não se conecta a uma companhia aérea real nem reserva voos.
+Neste exercício, você criará um agente de prompt em um projeto do Microsoft Foundry e o testará com informações fictícias sobre voos. O Foundry armazena uma versão do modelo, as instruções e as ferramentas e, em seguida, executa o ciclo do agente de prompt quando você o invoca. Este exercício não se conecta a uma companhia aérea real nem reserva voos.
 
 ## Pré-requisitos
 
 - Uma assinatura do Azure e um projeto do Microsoft Foundry com um modelo de chat implantado.
-- A função **Usuário do Foundry** no projeto. Siga [Configuração do curso](../00-course-setup/README.md) para entrar e verificar o acesso.
+- A **Foundry User** função no projeto. Siga [Configuração do curso](../00-course-setup/README.md) para entrar e verificar o acesso.
 - Uma implantação de modelo disponível na região do seu projeto. As chamadas ao modelo podem gerar cobranças.
 
 ## Criar um agente de prompt
 
-1. Abra o [Microsoft Foundry](https://ai.azure.com) e selecione seu projeto.
+1. Abra [Microsoft Foundry](https://ai.azure.com) e selecione seu projeto.
 2. Na página inicial do projeto, em **Criar um agente**, selecione **Criar um agente**.
 3. Insira um nome exclusivo para o agente, como `flight-assistant-demo`.
 4. Escolha um modelo implantado.
-5. Adicione instruções, como:
+5. Adicione instruções como:
 
    ```text
    You are a helpful flight-information assistant for a fictional travel exercise.
@@ -30,27 +30,27 @@ Neste exercício, você cria um agente de prompt em um projeto do Microsoft Foun
 
 1. Pergunte: `What time does Northstar 204 depart?`
 2. Faça uma pergunta complementar: `Which cities does it connect?`
-3. Confirme que o agente responde com base nas instruções fictícias e entende a pergunta complementar na mesma conversa.
+3. Confirme se o agente responde com base nas instruções fictícias e entende a pergunta complementar na mesma conversa.
 
-O agente não tem dados de voos em tempo real. As respostas demonstram como se comporta um agente de prompt baseado em instruções; elas não são informações de viagem.
+O agente não tem dados de voos em tempo real. As respostas demonstram como se comporta um agente de prompt baseado em instruções; não são informações de viagem.
 
 ## Experimentar a versão prévia do harness do Microsoft Copilot
 
-O harness do Microsoft Copilot é um runtime opcional para um **novo agente de prompt**, não um tipo de agente separado. Para experimentá-lo no portal, crie outro agente de prompt e selecione **Usar o harness do Microsoft Copilot** durante a criação. Na versão prévia atual, não é possível mudar um agente existente para esse runtime.
+O harness do Microsoft Copilot é um ambiente de execução opcional para um **novo agente de prompt**, e não um tipo de agente separado. Para experimentá-lo no portal, crie outro agente de prompt e selecione **Usar o harness do Microsoft Copilot** durante a criação. Na versão prévia atual, não é possível mudar um agente existente para esse ambiente de execução.
 
-O projeto deve estar em uma região com suporte e ter um modelo compatível com raciocínio e chamadas de ferramentas. Por padrão, a versão prévia habilita ferramentas de workspace isolado, sujeitas às políticas do serviço e da organização. Teste com dados fictícios, confira as limitações da versão prévia no [guia do harness do Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) e não use essa versão prévia para cargas de trabalho de produção.
+O projeto deve estar em uma região com suporte e ter um modelo compatível com raciocínio e chamada de ferramentas. Por padrão, a versão prévia habilita ferramentas de espaço de trabalho isoladas, sujeitas às políticas do serviço e da organização. Teste com dados fictícios, confira as limitações da versão prévia no [guia do harness do Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)e não use essa versão prévia em cargas de trabalho de produção.
 
-Para usar o SDK, consulte o [exemplo executável do harness de agente de prompt](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Ele cria um agente com nome exclusivo, invoca-o por meio de um endpoint Responses com escopo de agente e remove a conversa e o agente.
+Para seguir o caminho do SDK, consulte o exemplo executável de [harness de agente de prompt](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Ele cria um agente com nome exclusivo, invoca-o por meio de um endpoint Responses com escopo do agente e remove a conversa e o agente.
 
-## Escolher um agente hospedado quando precisar do seu próprio código
+## Escolher um agente hospedado quando você precisa do seu próprio código
 
-Um agente hospedado é um caminho de implantação diferente: você fornece o código e a estrutura da aplicação, e o Foundry executa o serviço resultante. A implantação exige permissões adicionais no projeto e a configuração do serviço; uma definição de agente de prompt ou apenas um `ResponsesHostServer` local não implanta código.
+Um agente hospedado é um caminho de implantação diferente: você fornece o código do aplicativo e a estrutura de trabalho, e o Foundry executa o serviço resultante. A implantação requer permissões adicionais do projeto e configuração do serviço; uma definição de agente de prompt ou um `ResponsesHostServer` local, por si só, não implanta código.
 
-Siga o [início rápido atual de agente hospedado](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) e o [exemplo de Responses do Microsoft Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Ele documenta as permissões do projeto, os pré-requisitos de modelo e rastreamento, a implantação, a invocação e a limpeza. Para entender a diferença entre agentes locais do framework e agentes implantados, consulte a [Lição 16](../16-deploying-scalable-agents/README.md).
+Siga o [início rápido de agente hospedado](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) e seu [exemplo de Responses do Microsoft Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Ele documenta as permissões do projeto, os pré-requisitos de modelo e rastreamento, a implantação, a invocação e a limpeza. Para saber a diferença entre agentes locais do framework e agentes implantados, consulte [Lição 16](../16-deploying-scalable-agents/README.md).
 
 ## Limpar
 
-Exclua apenas o agente de demonstração que você criou, se não precisar mais dele. Mantenha o projeto compartilhado e a implantação do modelo se forem usados por outras lições ou alunos. O exemplo do harness do SDK remove automaticamente a versão e a conversa que criou.
+Exclua somente o agente de demonstração que você criou, caso não precise mais dele. Mantenha o projeto compartilhado e a implantação do modelo se forem usados por outras lições ou alunos. O exemplo do harness do SDK remove automaticamente a versão e a conversa que criou.
 
 ## Leitura adicional
 

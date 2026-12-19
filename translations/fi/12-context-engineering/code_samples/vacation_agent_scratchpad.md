@@ -1,20 +1,22 @@
-# Agentin Muistikirja
+# Agentin muistio
 
-## Käyttäjän Mieltymykset
+## Käyttäjän mieltymykset
 
 - [2025-09-16 16:30:39] Budjetti: $3000 per henkilö viikoksi
 
-- [2025-09-16 16:30:39] Nauttii vesilajeista, paikallisten markkinoiden tutkimisesta ja autenttisen ruoan maistelusta
+- [2025-09-16 16:30:39] Nauttii vesiurheilusta, paikallisten markkinoiden tutkimisesta ja aidon paikallisen ruoan maistelusta
 
-- [2025-09-16 16:30:39] Rakastaa rantakohteita, joissa on erinomaista ruokaa ja kulttuuria
+- [2025-09-16 16:30:39] Rakastaa rantakohteita, joissa on hyvää ruokaa ja kulttuuria
 
-## Valmiit Tehtävät
+## Suoritetut tehtävät
 
-- [2025-09-16 16:30:52] Luotu Kreikan saarten matkasuunnitelma rantalomalle
+- [2025-09-16 16:30:52] Laadittiin matkasuunnitelma Kreikan saarille rantalomaa varten
 
-- [2025-09-16 16:30:46] Luotu Balin matkasuunnitelma rantalomalle
+- [2025-09-16 16:30:46] Laadittiin matkasuunnitelma Balille rantalomaa varten
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

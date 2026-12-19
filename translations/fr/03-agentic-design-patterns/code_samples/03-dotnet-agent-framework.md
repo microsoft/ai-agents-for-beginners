@@ -1,133 +1,133 @@
-# 🎨 Modèles de conception agentique avec Microsoft Foundry (Responses API) (.NET)
+# 🎨 Modèles de conception agentique avec Microsoft Foundry (API Responses) (.NET)
 
-## 📋 Objectifs d'apprentissage
+## 📋 Objectifs d’apprentissage
 
-Cet exemple présente des modèles de conception de niveau entreprise pour créer des agents intelligents à l’aide de Microsoft Agent Framework en .NET, avec l’intégration de Microsoft Foundry (Responses API). Vous découvrirez des pratiques professionnelles et des approches architecturales qui rendent les agents prêts pour la production, faciles à maintenir et évolutifs.
+Cet exemple présente des modèles de conception de niveau entreprise pour créer des agents intelligents à l’aide de Microsoft Agent Framework en .NET avec Microsoft Foundry (API Responses) . Vous découvrirez des modèles professionnels et des approches architecturales qui rendent les agents prêts pour la production, faciles à maintenir et évolutifs.
 
-### Modèles de conception d'entreprise
+### Modèles de conception d’entreprise
 
-- 🏭 **Modèle Factory** : Création standardisée d'agents avec injection de dépendances
-- 🔧 **Modèle Builder** : Configuration et préparation fluide des agents
-- 🧵 **Modèles threadsafe** : Gestion concurrente des conversations
-- 📋 **Modèle Repository** : Gestion organisée des outils et capacités
+- 🏭 **Modèle de fabrique**: Création standardisée d’agents avec injection de dépendances
+- 🔧 **Modèle Builder**: Configuration et mise en place fluides des agents
+- 🧵 **Modèles sûrs pour les threads**: Gestion simultanée des conversations
+- 📋 **Modèle Repository**: Gestion organisée des outils et des fonctionnalités
 
-## 🎯 Avantages architecturaux spécifiques à .NET
+## 🎯 Avantages architecturaux propres à .NET
 
-### Fonctionnalités d'entreprise
+### Fonctionnalités d’entreprise
 
-- **Typage fort** : Validation à la compilation et support IntelliSense
-- **Injection de dépendances** : Intégration native du conteneur DI
-- **Gestion de configuration** : IConfiguration et modèles Options
-- **Async/Await** : Support natif de la programmation asynchrone
+- **Typage fort**: Validation à la compilation et prise en charge d’IntelliSense
+- **Injection de dépendances**: Intégration du conteneur DI intégré
+- **Gestion de la configuration**: Modèles IConfiguration et Options
+- **Asynchrone/Attendre**: Prise en charge native de la programmation asynchrone
 
 ### Modèles prêts pour la production
 
-- **Intégration de journalisation** : ILogger et journalisation structurée
-- **Contrôles de santé** : Surveillance et diagnostics intégrés
-- **Validation de configuration** : Typage fort avec annotations de données
-- **Gestion des erreurs** : Gestion structurée des exceptions
+- **Intégration de la journalisation**: Prise en charge d’ILogger et de la journalisation structurée
+- **Contrôles d’intégrité**: Surveillance et diagnostics intégrés
+- **Validation de la configuration**: Typage fort avec des annotations de données
+- **Gestion des erreurs**: Gestion structurée des exceptions
 
 ## 🔧 Architecture technique
 
 ### Composants .NET principaux
 
-- **Microsoft.Extensions.AI** : abstractions unifiées de services d’IA
-- **Microsoft.Agents.AI** : infrastructure d’orchestration d’agents pour les entreprises
-- **Microsoft Foundry (Responses API)** : modèles de clients API haute performance
-- **Configuration System** : intégration avec appsettings.json et l’environnement
+- **Microsoft.Extensions.AI**: Abstractions unifiées des services d’IA
+- **Microsoft.Agents.AI**: Infrastructure d’orchestration d’agents pour les entreprises
+- **Microsoft Foundry (API Responses)**: Modèles de client API hautes performances
+- **Système de configuration**: appsettings.json et intégration de l’environnement
 
-### Implémentation des modèles de conception
+### Mise en œuvre des modèles de conception
 
 ```mermaid
 graph LR
-    A[IServiceCollection] --> B[Constructeur d'agent]
+    A[IServiceCollection] --> B[Agent Builder]
     B --> C[Configuration]
-    C --> D[Registre d'outils]
-    D --> E[Agent IA]
+    C --> D[Tool Registry]
+    D --> E[AI Agent]
 ```
 
-## 🏗️ Modèles d'entreprise démontrés
+## 🏗️ Modèles d’entreprise présentés
 
 ### 1. **Modèles de création**
 
-- **Factory d’agents** : Création centralisée d’agents avec configuration cohérente
-- **Modèle Builder** : API fluide pour la configuration complexe d’agents
-- **Modèle Singleton** : Gestion partagée des ressources et configurations
-- **Injection de dépendances** : Couplage faible et facilité de test
+- **Fabrique d’agents**: Création centralisée d’agents avec une configuration cohérente
+- **Modèle Builder**: API fluide pour une configuration complexe des agents
+- **Modèle Singleton**: Ressources partagées et gestion de la configuration
+- **Injection de dépendances**: Faible couplage et testabilité
 
 ### 2. **Modèles comportementaux**
 
-- **Modèle Strategy** : Stratégies interchangeables d’exécution des outils
-- **Modèle Command** : Opérations d’agents encapsulées avec annulation/répétition
-- **Modèle Observer** : Gestion du cycle de vie agent basée sur les événements
-- **Méthode Template** : Flux d’exécution standardisés pour agents
+- **Modèle Strategy**: Stratégies interchangeables d’exécution des outils
+- **Modèle Command**: Opérations d’agent encapsulées avec annulation/rétablissement
+- **Modèle Observer**: Gestion du cycle de vie des agents pilotée par les événements
+- **Modèle Template Method**: Flux d’exécution standardisés des agents
 
 ### 3. **Modèles structurels**
 
-- **Modèle d’adaptateur** : couche d’intégration Microsoft Foundry (Responses API)
-- **Modèle de décorateur** : amélioration des capacités de l’agent
-- **Modèle de façade** : interfaces simplifiées d’interaction avec l’agent
-- **Modèle de proxy** : chargement différé et mise en cache pour de meilleures performances
+- **Modèle Adapter**: Microsoft Foundry (API Responses) couche d’intégration
+- **Modèle Decorator**: Amélioration des capacités de l’agent
+- **Modèle Facade**: Interfaces simplifiées d’interaction avec les agents
+- **Modèle Proxy**: Chargement différé et mise en cache pour de meilleures performances
 
 ## 📚 Principes de conception .NET
 
 ### Principes SOLID
 
-- **Responsabilité unique** : Chaque composant a un but clair
-- **Ouvert/Fermé** : Extensible sans modification
-- **Substitution de Liskov** : Implémentations d’outils basées sur interfaces
-- **Ségrégation d’interface** : Interfaces ciblées et cohésives
-- **Inversion de dépendance** : Dépendre des abstractions, pas des concrétions
+- **Responsabilité unique**: Chaque composant a un objectif clairement défini
+- **Ouvert/Fermé**: Extensible sans modification
+- **Substitution de Liskov**: Implémentations d’outils fondées sur des interfaces
+- **Ségrégation des interfaces**: Interfaces ciblées et cohérentes
+- **Inversion des dépendances**: Dépendre des abstractions, et non des implémentations concrètes
 
 ### Architecture propre
 
-- **Couche Domaine** : abstractions fondamentales des agents et des outils
-- **Couche Application** : orchestration des agents et flux de travail
-- **Couche Infrastructure** : intégration de Microsoft Foundry (Responses API) et services externes
-- **Couche Présentation** : interaction avec l’utilisateur et formatage des réponses
+- **Couche domaine**: Abstractions fondamentales des agents et des outils
+- **Couche application**: Orchestration des agents et flux de travail
+- **Couche infrastructure**: Microsoft Foundry (API Responses) intégration et services externes
+- **Couche présentation**: Interaction avec l’utilisateur et mise en forme des réponses
 
-## 🔒 Considérations d’entreprise
+## 🔒 Considérations pour les entreprises
 
 ### Sécurité
 
-- **Gestion des identifiants** : Gestion sécurisée des clés API avec IConfiguration
-- **Validation des entrées** : Typage fort et validation par annotation de données
-- **Assainissement des sorties** : Traitement sécurisé et filtrage des réponses
-- **Journalisation d’audit** : Suivi complet des opérations
+- **Gestion des informations d’identification**: Gestion sécurisée des clés API avec IConfiguration
+- **Validation des entrées**: Typage fort et validation des annotations de données
+- **Assainissement des sorties**: Traitement et filtrage sécurisés des réponses
+- **Journalisation d’audit**: Suivi complet des opérations
 
-### Performance
+### Performances
 
-- **Modèles asynchrones** : Opérations d’I/O non bloquantes
-- **Pooling de connexion** : Gestion efficace du client HTTP
-- **Mise en cache** : Mise en cache des réponses pour performance améliorée
-- **Gestion des ressources** : Schémas corrects de nettoyage et disposition
+- **Modèles asynchrones**: Opérations d’E/S/non bloquantes
+- **Regroupement des connexions**: Gestion efficace du client HTTP
+- **Mise en cache**: Mise en cache des réponses pour améliorer les performances
+- **Gestion des ressources**: Modèles appropriés de libération et de nettoyage
 
-### Scalabilité
+### Évolutivité
 
-- **Sécurité des threads** : Support de l’exécution concurrente d’agents
-- **Pooling de ressources** : Utilisation efficace des ressources
-- **Gestion de charge** : Limitation de débit et gestion de pression inversée
-- **Surveillance** : Métriques de performance et contrôles de santé
+- **Sécurité des threads**: Prise en charge de l’exécution simultanée des agents
+- **Regroupement des ressources**: Utilisation efficace des ressources
+- **Gestion de la charge**: Limitation du débit et gestion de la contre-pression
+- **Surveillance**: Métriques de performance et contrôles d’intégrité
 
 ## 🚀 Déploiement en production
 
-- **Gestion de configuration** : Paramètres spécifiques à l’environnement
-- **Stratégie de journalisation** : Journalisation structurée avec IDs de corrélation
-- **Gestion des erreurs** : Gestion globale des exceptions avec récupération appropriée
-- **Surveillance** : Application Insights et compteurs de performance
-- **Tests** : Tests unitaires, d’intégration et de charge
+- **Gestion de la configuration**: Paramètres propres à chaque environnement
+- **Stratégie de journalisation**: Journalisation structurée avec des identifiants de corrélation
+- **Gestion des erreurs**: Gestion globale des exceptions avec récupération appropriée
+- **Surveillance**: Informations sur les applications et compteurs de performance
+- **Tests**: Modèles de tests unitaires, de tests d’intégration et de tests de charge
 
-Prêt à construire des agents intelligents de niveau entreprise avec .NET ? Architecturons quelque chose de robuste ! 🏢✨
+Prêt à créer des agents intelligents de niveau entreprise avec .NET ? Concevons une architecture robuste! 🏢✨
 
-## 🚀 Commencer
+## 🚀 Prise en main
 
-Les agents de cet exemple s’exécutent dans le processus. Ils appellent l’API Responses du projet pour l’inférence du modèle ; ils ne sont pas des versions d’agent enregistrées dans Foundry. Les packages SDK épinglés marquent certains types Responses et d’outils comme expérimentaux ; les exemples activent explicitement ces diagnostics.
+Les agents de cet exemple s’exécutent en processus. Ils appellent l’API Responses du projet pour l’inférence du modèle ; il ne s’agit pas de versions d’agents enregistrées dans Foundry. Les packages SDK épinglés marquent certains types Responses et outils comme expérimentaux ; les exemples activent explicitement les diagnostics correspondants.
 
 ### Prérequis
 
 - [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) ou version ultérieure
 - Un [abonnement Azure](https://azure.microsoft.com/free/) avec un projet Microsoft Foundry et un déploiement de modèle compatible avec Responses
-- L’[Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — connectez-vous avec `az login`
+- L’ [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — connectez-vous avec `az login`
 
 ### Variables d’environnement requises
 
@@ -149,7 +149,7 @@ az login
 
 ### Exemple de code
 
-Pour exécuter l'exemple de code,
+Pour exécuter l’exemple de code,
 
 ```bash
 # zsh/bash
@@ -157,15 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Ou en utilisant la CLI dotnet :
+Ou avec l’interface CLI dotnet :
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Voir [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) pour le code complet.
-
-
+Consultez [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) pour obtenir le code complet.
 
 ---
 

@@ -1,12 +1,12 @@
-# Tudásellenőrző Válaszok
+# Ellenőrző kérdések válaszai
 
 ## 1. kérdés
 
-**Válasz: A2.** Több ügynök hasznos, ha a feladatnak elkülönült szakértői szerepei vannak, külön eszközök vagy jogosultságok szükségesek, és egyértelmű átadások vannak, amelyeket koordinálni kell. Egy egyszerű támogatói bot általában egyetlen ügynök maradhat. Azonos kérések nagy mennyisége elsősorban skálázási kérdés, és önmagában nem igényli a több ügynökös kialakítást.
+**Válasz: A2.** Több ügynök akkor hasznos, ha egy feladat jól elkülönülő szakterületi szerepeket, külön eszközöket vagy jogosultságokat, valamint összehangolást igénylő, egyértelmű átadásokat tartalmaz. Egy egyszerű ügyfélszolgálati bot általában maradhat egyetlen ügynök. A sok azonos kérés elsősorban skálázási probléma, és önmagában nem teszi szükségessé a többügynökös kialakítást.
 
 ## 2. kérdés
 
-**Válasz: A1.** Egyetlen ügynök általában könnyebben tesztelhető, figyelhető és működtethető, ha egyetlen utasításkészlet és eszközök kezelik a feladatot. Több eszközhöz való hozzáférés nem követeli meg automatikusan több ügynököt. Elkülönült szerepek, különböző jogosultságok és auditálási követelmények indokolhatják a több ügynökös kialakítást.
+**Válasz: A1.** Általában könnyebb tesztelni, megfigyelni és üzemeltetni egyetlen ügynököt, ha a feladatot egyetlen utasítás- és eszközkészlet is képes kezelni. A több eszközhöz való hozzáférés nem teszi automatikusan szükségessé több ügynök használatát. Az eltérő jogosultságokkal és naplózási követelményekkel járó, különálló szerepek indokolhatják a többügynökös kialakítást.
 
 ---
 

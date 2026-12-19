@@ -2,45 +2,47 @@
 
 # Turvalisus
 
-Microsoft võtab oma tarkvaratoodete ja teenuste turvalisust tõsiselt, sealhulgas kõiki lähtekoodide hoidlaid, mida hallatakse meie GitHubi organisatsioonide kaudu, nagu [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet) ja [Xamarin](https://github.com/xamarin).
+Microsoft suhtub oma tarkvaratoodete ja -teenuste turvalisusse tõsiselt. See hõlmab ka kõiki meie GitHubi organisatsioonide kaudu hallatavaid lähtekoodihoidlaid, sealhulgas [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet) ja [Xamarin](https://github.com/xamarin).
 
-Kui usute, et olete leidnud turvahaavatavuse mõnes Microsofti hallatavas hoidlas, mis vastab [Microsofti turvahaavatavuse definitsioonile](https://aka.ms/security.md/definition), palun teatage sellest meile allpool kirjeldatud viisil.
+Kui arvate, et olete leidnud Microsoftile kuuluvas hoidlas turvanõrkuse, mis vastab [Microsofti turvanõrkuse määratlusele](https://aka.ms/security.md/definition), teatage sellest meile allpool kirjeldatud viisil.
 
-## Turvaprobleemide raporteerimine
+## Turbeprobleemidest teatamine
 
-**Palun ärge raporteerige turvahaavatavusi avalike GitHubi probleemide kaudu.**
+**Ärge teatage turvanõrkustest avalike GitHubi probleemide kaudu.**
 
-Selle asemel raporteerige need Microsofti Turvareaktsiooni Keskusele (MSRC) aadressil [https://msrc.microsoft.com/create-report](https://aka.ms/security.md/msrc/create-report).
+Selle asemel teatage neist Microsofti turbeintsidentidele reageerimise keskusele (MSRC) aadressil [https://msrc.microsoft.com/create-report](https://aka.ms/security.md/msrc/create-report).
 
-Kui eelistate raporteerida ilma sisse logimata, saatke e-kiri aadressile [secure@microsoft.com](mailto:secure@microsoft.com). Kui võimalik, krüpteerige oma sõnum meie PGP-võtmega; palun laadige see alla [Microsofti Turvareaktsiooni Keskuse PGP-võtme lehelt](https://aka.ms/security.md/msrc/pgp).
+Kui soovite teatada ilma sisse logimata, saatke e-kiri aadressile [secure@microsoft.com](mailto:secure@microsoft.com). Võimaluse korral krüptige sõnum meie PGP-võtmega; laadige see alla lehelt [Microsofti turbeintsidentidele reageerimise keskuse PGP-võti](https://aka.ms/security.md/msrc/pgp).
 
-Te peaksite saama vastuse 24 tunni jooksul. Kui mingil põhjusel te vastust ei saa, võtke e-posti teel uuesti ühendust, et veenduda, et teie algne sõnum jõudis meieni. Lisainformatsiooni leiate aadressilt [microsoft.com/msrc](https://www.microsoft.com/msrc).
+Peaksite saama vastuse 24 tunni jooksul. Kui te mingil põhjusel vastust ei saa, võtke e-posti teel uuesti ühendust, et veenduda, kas teie algne sõnum jõudis meieni. Lisateavet leiate aadressilt [microsoft.com/msrc](https://www.microsoft.com/msrc). 
 
-Palun lisage allpool loetletud vajalik teave (nii palju kui võimalik), et aidata meil paremini mõista võimaliku probleemi olemust ja ulatust:
+Lisage allpool loetletud soovitud teave (nii palju, kui saate esitada,) et aidata meil võimaliku probleemi olemust ja ulatust paremini mõista:
 
-* Probleemi tüüp (nt puhvri ületäitumine, SQL-süstimine, ristveebi skriptimine jne)
-* Lähtekoodi failide täielikud teed, mis on seotud probleemi avaldumisega
-* Mõjutatud lähtekoodi asukoht (silt/haru/commit või otsene URL)
-* Erikonfiguratsioonid, mis on vajalikud probleemi taasesitamiseks
-* Samm-sammult juhised probleemi taasesitamiseks
-* Tõestusmaterjal või ekspluateerimiskood (kui võimalik)
-* Probleemi mõju, sealhulgas kuidas ründaja võiks seda ära kasutada
+* Probleemi tüüp (nt puhvri ületäitumine, SQL-süst, saitidevaheline skriptimine jne)
+* Probleemiga seotud lähtefaili(de) täielikud teed
+* Mõjutatud lähtekoodi asukoht (silt/haru/sissekanne või otselink)
+* Probleemi taastekitamiseks vajalik erikonfiguratsioon
+* Probleemi taastekitamise juhised sammhaaval
+* Kontseptsiooni tõestav näide või ärakasutuskood (võimaluse korral)
+* Probleemi mõju, sealhulgas viisid, kuidas ründaja võiks probleemi ära kasutada
 
-See teave aitab meil teie raporti kiiremini läbi vaadata.
+See teave aitab meil teie teate kiiremini läbi vaadata.
 
-Kui raporteerite veaotsinguprogrammi raames, võivad põhjalikumad raportid kaasa tuua suurema tasu. Külastage meie [Microsofti Veaotsinguprogrammi](https://aka.ms/security.md/msrc/bounty) lehte, et saada rohkem teavet meie aktiivsete programmide kohta.
+Kui teatate veast veapreemia saamiseks, võib põhjalikum teade aidata teil saada suurema preemia. Lisateavet aktiivsete programmide kohta leiate meie [Microsofti veapreemia programmist](https://aka.ms/security.md/msrc/bounty) lehelt.
 
 ## Eelistatud keeled
 
 Eelistame, et kogu suhtlus toimuks inglise keeles.
 
-## Poliitika
+## Eeskiri
 
-Microsoft järgib [Koordineeritud Haavatavuse Avalikustamise](https://aka.ms/security.md/cvd) põhimõtet.
+Microsoft järgib põhimõtet [koordineeritud turvanõrkustest teatamine](https://aka.ms/security.md/cvd).
 
 <!-- END MICROSOFT SECURITY.MD BLOCK -->
 
 ---
 
-**Vastutusest loobumine**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta arusaamatuste või valesti tõlgenduste eest, mis võivad tekkida selle tõlke kasutamise tulemusena.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

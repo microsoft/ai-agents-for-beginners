@@ -1,38 +1,38 @@
-# 🛠️ Advanced na Paggamit ng Tool sa Microsoft Foundry (Responses API) (.NET)
+# 🛠️ Masusing Paggamit ng Tool sa Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Mga Layunin sa Pagkatuto
 
-Ipinapakita ng notebook na ito ang mga pattern ng integrasyon ng tool na pang-enterprise gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API). Matututuhan mong bumuo ng mga sopistikadong agent na may maraming espesyalisadong tool, gamit ang malakas na pagta-type ng C# at mga feature ng .NET para sa enterprise.
+Ipinapakita ng notebook na ito ang mga pattern ng integrasyon ng tool na pang-enterprise gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API). Matututuhan mong bumuo ng mga sopistikadong ahente na may maraming espesyalisadong tool, gamit ang C#na may matibay na type system at mga feature ng .NET para sa enterprise.
 
-### Mga Advanced na Kakayahan ng Tool na Matututuhan Mo
+### Mga Masusing Kakayahan ng Tool na Matututuhan Mo
 
-- 🔧 **Arkitekturang Multi-Tool**: Pagbuo ng mga agent na may maraming espesyalisadong kakayahan
-- 🎯 **Type-Safe na Pagpapatakbo ng Tool**: Paggamit sa compile-time validation ng C#
-- 📊 **Mga Pattern ng Tool para sa Enterprise**: Disenyo ng tool na handa para sa produksyon at pangangasiwa ng error
-- 🔗 **Komposisyon ng Tool**: Pagsasama-sama ng mga tool para sa masalimuot na mga daloy ng trabaho sa negosyo
+- 🔧 **Arkitektura ng Maramihang Tool**: Pagbuo ng mga ahenteng may maraming espesyalisadong kakayahan
+- 🎯 **Type-Safe na Pagpapatakbo ng Tool**: Paggamit sa C#na may beripikasyon sa oras ng pag-compile
+- 📊 **Mga Pattern ng Tool para sa Enterprise**: Disenyo ng tool at pangangasiwa ng error na handa para sa produksyon
+- 🔗 **Komposisyon ng Tool**: Pagsasama-sama ng mga tool para sa masalimuot na workflow ng negosyo
 
 ## 🎯 Mga Benepisyo ng Arkitektura ng Tool sa .NET
 
 ### Mga Feature ng Tool para sa Enterprise
 
-- **Pagpapatunay sa Compile Time**: Tinitiyak ng malakas na pagta-type ang kawastuhan ng mga parameter ng tool
-- **Dependency Injection**: Integrasyon ng IoC container para sa pamamahala ng tool
-- **Mga Pattern ng Async/Await**: Hindi humaharang na pagpapatakbo ng tool na may wastong pamamahala ng mga resource
+- **Beripikasyon sa Oras ng Pag-compile**: Tinitiyak ng matibay na typing na tama ang mga parameter ng tool
+- **Dependency Injection**: Integrasyon sa IoC container para sa pamamahala ng tool
+- **Async/Mga Pattern ng Await**: Hindi humaharang na pagpapatakbo ng tool na may wastong pamamahala ng resource
 - **Structured Logging**: Built-in na integrasyon ng logging para sa pagsubaybay sa pagpapatakbo ng tool
 
 ### Mga Pattern na Handa para sa Produksyon
 
 - **Pangangasiwa ng Exception**: Komprehensibong pamamahala ng error gamit ang mga naka-type na exception
-- **Pamamahala ng Resource**: Wastong mga pattern ng disposal at pamamahala ng memory
-- **Pagsubaybay sa Performance**: Built-in na mga metric at performance counter
-- **Pamamahala ng Configuration**: Type-safe na configuration na may validation
+- **Pamamahala ng Resource**: Wastong mga pattern ng pagtatapon at pamamahala ng memory
+- **Pagsubaybay sa Performance**: Mga built-in na sukatan at counter ng performance
+- **Pamamahala ng Configuration**: Type-safe na configuration na may beripikasyon
 
 ## 🔧 Teknikal na Arkitektura
 
-### Mga Pangunahing Bahagi ng Tool sa .NET
+### Mga Pangunahing .NET Tool Component
 
-- **Microsoft.Extensions.AI**: Pinag-isang layer ng abstraksiyon ng tool
-- **Microsoft.Agents.AI**: Orkestrasiyon ng tool na pang-enterprise
+- **Microsoft.Extensions.AI**: Pinag-isang abstraction layer para sa tool
+- **Microsoft.Agents.AI**: Orkestrasyon ng tool na pang-enterprise
 - **Microsoft Foundry (Responses API)**: API client na may mataas na performance at connection pooling
 
 ### Pipeline ng Pagpapatakbo ng Tool
@@ -54,35 +54,35 @@ graph LR
 
 ### 1. **Mga Tool sa Pagproseso ng Data**
 
-- **Pagpapatunay ng Input**: Malakas na pagta-type gamit ang mga data annotation
+- **Pagpapatunay ng Input**: Matibay na typing gamit ang mga data annotation
 - **Mga Operasyon sa Pagbabago**: Type-safe na conversion at pag-format ng data
 - **Lohika ng Negosyo**: Mga tool sa pagkalkula at pagsusuri na partikular sa domain
 - **Pag-format ng Output**: Pagbuo ng nakaayos na tugon
 
 ### 2. **Mga Tool sa Integrasyon** 
 
-- **Mga API Connector**: Integrasyon ng serbisyong RESTful gamit ang HttpClient
-- **Mga Tool sa Database**: Integrasyon ng Entity Framework para sa pag-access ng data
-- **Mga Operasyon sa File**: Mga ligtas na operasyon sa file system na may validation
-- **Mga Panlabas na Serbisyo**: Mga pattern ng integrasyon ng serbisyo mula sa third party
+- **Mga Connector ng API**: Integrasyon sa serbisyong RESTful gamit ang HttpClient
+- **Mga Tool sa Database**: Integrasyon sa Entity Framework para sa pag-access ng data
+- **Mga Operasyon sa File**: Mga ligtas na operasyon sa file system na may beripikasyon
+- **Mga Panlabas na Serbisyo**: Mga pattern ng integrasyon sa mga third-party na serbisyo
 
 ### 3. **Mga Utility Tool**
 
-- **Pagproseso ng Teksto**: Mga utility sa pagmamanipula at pag-format ng string
-- **Mga Operasyon sa Petsa/Oras**: Mga pagkalkula ng petsa/oras na isinasaalang-alang ang kultura
-- **Mga Kasangkapang Matematika**: Mga kalkulasyong may katumpakan at mga operasyong pang-estadistika
-- **Mga Tool sa Validation**: Pagpapatunay ng mga tuntunin sa negosyo at beripikasyon ng data
+- **Pagproseso ng Teksto**: Mga utility para sa pagmamanipula at pag-format ng string
+- **Mga Operasyon sa Petsa/Oras**: Mga pagkalkula ng petsa na umaayon sa kultura/at oras
+- **Mga Kasangkapang Pangmatematika**: Mga kalkulasyong tumpak at mga operasyong estadistikal
+- **Mga Tool sa Pagpapatunay**: Pagpapatunay ng mga tuntunin sa negosyo at beripikasyon ng data
 
-Handa ka na bang bumuo ng mga agent na pang-enterprise na may makapangyarihan at type-safe na mga kakayahan ng tool sa .NET? Magdisenyo tayo ng ilang propesyonal na solusyon! 🏢⚡
+Handa ka na bang bumuo ng mga ahenteng pang-enterprise na may makapangyarihan at type-safe na kakayahan sa paggamit ng tool sa .NET? Magdisenyo tayo ng mga solusyong pangpropesyonal! 🏢⚡
 
 ## 🚀 Pagsisimula
 
-Tumatakbo ang mga agent sa sample na ito sa loob ng proseso. Tinatawag nila ang Responses API ng proyekto para sa inference ng modelo; hindi sila mga bersyon ng agent na nakarehistro sa Foundry. Minamarkahan ng mga naka-pin na SDK package na experimental ang ilang uri ng Responses at tool; tahasang pinapahintulutan ng mga halimbawa ang mga diagnostic na iyon.
+Tumatakbo sa loob ng proseso ang mga ahente sa halimbawang ito. Tinatawag nila ang Responses API ng proyekto para sa inference ng modelo; hindi sila mga bersiyon ng ahenteng nakarehistro sa Foundry. Minamarkahan ng mga naka-pin na SDK package bilang eksperimental ang ilang uri ng Responses at tool; tahasang pinapahintulutan ng mga halimbawa ang mga diagnostic na iyon.
 
 ### Mga Kinakailangan
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) o mas bago
-- Isang [Azure subscription](https://azure.microsoft.com/free/) na may proyekto sa Microsoft Foundry at deployment ng modelong may kakayahang gumamit ng Responses
+- Isang [Azure subscription](https://azure.microsoft.com/free/) na may proyekto sa Microsoft Foundry at deployment ng modelong sumusuporta sa Responses
 - Ang [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — mag-sign in gamit ang `az login`
 
 ### Mga Kinakailangang Environment Variable
@@ -103,7 +103,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Sample na Code
+### Halimbawang Code
 
 Para patakbuhin ang halimbawa ng code,
 

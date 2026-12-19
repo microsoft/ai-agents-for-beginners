@@ -1,44 +1,44 @@
 [![Dôveryhodní agenti AI](../../../translated_images/sk/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Kliknutím na obrázok vyššie si pozriete video z tejto lekcie)_
+> _(Kliknutím na obrázok vyššie zobrazíte video tejto lekcie)_
 
-# Vytváranie dôveryhodných agentov AI
+# Budovanie dôveryhodných agentov AI
 
 ## Úvod
 
-V tejto lekcii sa budeme venovať:
+V tejto lekcii sa dozviete:
 
 - Ako vytvárať a nasadzovať bezpečných a efektívnych agentov AI
-- Dôležitým bezpečnostným aspektom pri vývoji agentov AI.
-- Ako pri vývoji agentov AI zachovať súkromie údajov a používateľov.
+- Dôležité bezpečnostné aspekty pri vývoji agentov AI.
+- Ako pri vývoji agentov AI chrániť údaje a súkromie používateľov.
 
 ## Ciele vzdelávania
 
 Po absolvovaní tejto lekcie budete vedieť:
 
 - Identifikovať a zmierňovať riziká pri vytváraní agentov AI.
-- Zavádzať bezpečnostné opatrenia na zabezpečenie správnej správy údajov a prístupu.
-- Vytvárať agentov AI, ktorí zachovávajú súkromie údajov a poskytujú kvalitnú používateľskú skúsenosť.
+- Zavádzať bezpečnostné opatrenia, ktoré zabezpečia správnu správu údajov a prístupov.
+- Vytvárať agentov AI, ktorí chránia súkromie údajov a poskytujú kvalitný používateľský zážitok.
 
 ## Bezpečnosť
 
-Najprv sa pozrime na vytváranie bezpečných agentických aplikácií. Bezpečnosť znamená, že agent AI funguje podľa návrhu. Ako tvorcovia agentických aplikácií máme k dispozícii metódy a nástroje na maximalizáciu bezpečnosti:
+Najprv sa pozrime na vytváranie bezpečných agentových aplikácií. Bezpečnosť znamená, že agent AI funguje podľa návrhu. Ako tvorcovia agentových aplikácií máme k dispozícii metódy a nástroje na maximalizáciu bezpečnosti:
 
 ### Vytvorenie rámca systémových správ
 
-Ak ste už niekedy vytvárali aplikáciu AI pomocou veľkých jazykových modelov (LLM), viete, aké dôležité je navrhnúť robustnú systémovú výzvu alebo systémovú správu. Tieto výzvy stanovujú meta-pravidlá, pokyny a usmernenia, podľa ktorých bude LLM komunikovať s používateľom a údajmi.
+Ak ste už niekedy vytvárali aplikáciu AI pomocou veľkých jazykových modelov (LLM), viete, aké dôležité je navrhnúť robustný systémový prompt alebo systémovú správu. Tieto prompty stanovujú metapravidlá, pokyny a usmernenia, podľa ktorých bude LLM komunikovať s používateľom a pracovať s údajmi.
 
-V prípade agentov AI je systémová výzva ešte dôležitejšia, pretože agenti AI budú potrebovať veľmi konkrétne pokyny na plnenie úloh, ktoré sme pre nich navrhli.
+Pri agentoch AI je systémový prompt ešte dôležitejší, pretože agenti AI budú potrebovať veľmi konkrétne pokyny na vykonávanie úloh, ktoré sme pre nich navrhli.
 
-Ak chceme vytvárať škálovateľné systémové výzvy, môžeme pri vytváraní jedného alebo viacerých agentov v našej aplikácii použiť rámec systémových správ:
+Ak chceme vytvárať škálovateľné systémové prompty, môžeme na tvorbu jedného alebo viacerých agentov v našej aplikácii použiť rámec systémových správ:
 
 ![Vytvorenie rámca systémových správ](../../../translated_images/sk/system-message-framework.3a97368c92d11d68.webp)
 
-#### Krok 1: Vytvorenie meta-systémovej správy 
+#### Krok 1: Vytvorenie metasystémovej správy 
 
-Meta-výzvu použije LLM na generovanie systémových výziev pre agentov, ktorých vytvoríme. Navrhneme ju ako šablónu, aby sme v prípade potreby mohli efektívne vytvoriť viacerých agentov.
+Metaprompt použije LLM na vytvorenie systémových promptov pre agentov, ktorých vytvoríme. Navrhneme ho ako šablónu, aby sme v prípade potreby mohli efektívne vytvárať viacerých agentov.
 
-Tu je príklad meta-systémovej správy, ktorú by sme zadali LLM:
+Tu je príklad metasystémovej správy, ktorú by sme zadali LLM:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Krok 2: Vytvorenie základnej výzvy
+#### Krok 2: Vytvorenie základného promptu
 
-Ďalším krokom je vytvorenie základnej výzvy, ktorá opíše agenta AI. Mali by ste uviesť rolu agenta, úlohy, ktoré bude plniť, a všetky jeho ďalšie zodpovednosti.
+Ďalším krokom je vytvorenie základného promptu, ktorý opíše agenta AI. Mali by ste uviesť jeho rolu, úlohy, ktoré bude vykonávať, a všetky ďalšie povinnosti.
 
 Tu je príklad:
 
@@ -57,11 +57,11 @@ Tu je príklad:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Krok 3: Poskytnutie základnej systémovej správy LLM
+#### Krok 3: Zadanie základnej systémovej správy LLM
 
-Teraz môžeme túto systémovú správu optimalizovať tak, že ako systémovú správu poskytneme meta-systémovú správu spolu s našou základnou systémovou správou.
+Teraz môžeme túto systémovú správu optimalizovať tak, že ako systémovú správu zadáme metasystémovú správu a k nej pridáme našu základnú systémovú správu.
 
-Výsledkom bude systémová správa, ktorá bude lepšie navrhnutá na usmerňovanie našich agentov AI:
+Výsledkom bude systémová správa, ktorá lepšie usmerňuje našich agentov AI:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -115,51 +115,51 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 #### Krok 4: Opakovanie a vylepšovanie
 
-Výhodou tohto rámca systémových správ je, že uľahčuje škálovanie tvorby systémových správ pre viacerých agentov a zároveň umožňuje ich postupné vylepšovanie. Systémová správa, ktorá funguje na prvýkrát pre celý váš prípad použitia, sa vyskytuje len zriedka. Možnosť vykonávať drobné úpravy a vylepšenia zmenou základnej systémovej správy a jej opätovným spustením cez systém vám umožní porovnávať a vyhodnocovať výsledky.
+Výhodou tohto rámca systémových správ je, že uľahčuje škálovateľnú tvorbu systémových správ pre viacerých agentov a zároveň umožňuje postupne ich vylepšovať. Je zriedkavé, aby systémová správa fungovala pre celý váš prípad použitia hneď na prvýkrát. Možnosť vykonávať malé úpravy a vylepšenia základnej systémovej správy a znova ju spracovať v systéme vám umožní porovnávať a vyhodnocovať výsledky.
 
 ## Pochopenie hrozieb
 
-Na vytváranie dôveryhodných agentov AI je dôležité rozumieť rizikám a hrozbám, ktorým čelí váš agent AI, a zmierňovať ich. Pozrime sa len na niektoré z rôznych hrozieb pre agentov AI a na to, ako sa na ne môžete lepšie pripraviť.
+Ak chceme vytvárať dôveryhodných agentov AI, je dôležité porozumieť rizikám a hrozbám, ktorým čelí váš agent AI, a zmierňovať ich. Pozrime sa len na niektoré z rôznych hrozieb pre agentov AI a na to, ako sa na ne lepšie pripraviť.
 
 ![Pochopenie hrozieb](../../../translated_images/sk/understanding-threats.89edeada8a97fc0f.webp)
 
-### Úlohy a pokyny
+### Úloha a pokyny
 
-**Opis:** Útočníci sa pokúšajú zmeniť pokyny alebo ciele agenta AI pomocou výziev alebo manipuláciou so vstupmi.
+**Opis:** Útočníci sa pokúšajú zmeniť pokyny alebo ciele agenta AI prostredníctvom promptov alebo manipuláciou so vstupmi.
 
-**Zmiernenie rizika**: Vykonávajte validačné kontroly a používajte vstupné filtre na odhaľovanie potenciálne nebezpečných výziev skôr, než ich agent AI spracuje. Keďže tieto útoky zvyčajne vyžadujú častú interakciu s agentom, ďalším spôsobom, ako im predísť, je obmedziť počet ťahov v konverzácii.
+**Zmiernenie rizika**: Pred spracovaním vykonajte kontroly a filtrujte vstupy, aby ste zachytili potenciálne nebezpečné prompty. Keďže tieto útoky zvyčajne vyžadujú častú interakciu s agentom, ďalším spôsobom, ako im predchádzať, je obmedziť počet ťahov v konverzácii.
 
 ### Prístup ku kritickým systémom
 
-**Opis**: Ak má agent AI prístup k systémom a službám, v ktorých sa ukladajú citlivé údaje, útočníci môžu narušiť komunikáciu medzi agentom a týmito službami. Môže ísť o priame útoky alebo nepriame pokusy získať prostredníctvom agenta informácie o týchto systémoch.
+**Opis**: Ak má agent AI prístup k systémom a službám, ktoré ukladajú citlivé údaje, útočníci môžu narušiť komunikáciu medzi agentom a týmito službami. Môže ísť o priame útoky alebo nepriame pokusy získať prostredníctvom agenta informácie o týchto systémoch.
 
-**Zmiernenie rizika**: Agenti AI by mali mať prístup k systémom iba v nevyhnutných prípadoch, aby sa predišlo týmto typom útokov. Zabezpečená by mala byť aj komunikácia medzi agentom a systémom. Ďalším spôsobom ochrany týchto informácií je zavedenie overovania totožnosti a riadenia prístupu.
+**Zmiernenie rizika**: Agenti AI by mali mať prístup k systémom iba v nevyhnutnom rozsahu, aby sa takýmto útokom predišlo. Komunikácia medzi agentom a systémom by mala byť tiež zabezpečená. Ďalším spôsobom ochrany týchto informácií je zavedenie overovania a riadenia prístupu.
 
 ### Preťaženie zdrojov a služieb
 
-**Opis:** Agenti AI môžu na plnenie úloh pristupovať k rôznym nástrojom a službám. Útočníci môžu túto schopnosť zneužiť na útoky na tieto služby tým, že prostredníctvom agenta AI odošlú veľké množstvo požiadaviek, čo môže viesť k zlyhaniu systému alebo vysokým nákladom.
+**Opis:** Agenti AI môžu na vykonávanie úloh pristupovať k rôznym nástrojom a službám. Útočníci môžu túto schopnosť zneužiť a posielať prostredníctvom agenta AI veľké množstvo požiadaviek na tieto služby, čo môže viesť k zlyhaniu systémov alebo vysokým nákladom.
 
-**Zmiernenie rizika:** Zaveďte zásady na obmedzenie počtu požiadaviek, ktoré môže agent AI odoslať službe. Obmedzenie počtu ťahov v konverzácii a požiadaviek odoslaných vášmu agentovi AI je ďalším spôsobom, ako predchádzať týmto typom útokov.
+**Zmiernenie rizika:** Zaveďte zásady obmedzujúce počet požiadaviek, ktoré môže agent AI odoslať službe. Ďalším spôsobom, ako predchádzať takýmto útokom, je obmedziť počet ťahov konverzácie a požiadaviek odosielaných agentovi AI.
 
 ### Otrávenie znalostnej bázy
 
-**Opis:** Tento typ útoku nie je zameraný priamo na agenta AI, ale na znalostnú bázu a ďalšie služby, ktoré bude agent AI používať. Môže ísť o poškodenie údajov alebo informácií, ktoré agent AI použije na splnenie úlohy, čo vedie k zaujatým alebo neúmyselným odpovediam používateľovi.
+**Opis:** Tento typ útoku nie je zameraný priamo na agenta AI, ale na znalostnú bázu a ďalšie služby, ktoré agent AI využíva. Môže ísť o poškodenie údajov alebo informácií, ktoré agent AI používa na vykonanie úlohy, čo vedie k zaujatým alebo nechceným odpovediam používateľovi.
 
-**Zmiernenie rizika:** Pravidelne overujte údaje, ktoré bude agent AI používať vo svojich pracovných postupoch. Zabezpečte, aby bol prístup k týmto údajom chránený a aby ich mohli meniť iba dôveryhodné osoby, čím predídete tomuto typu útoku.
+**Zmiernenie rizika:** Pravidelne overujte údaje, ktoré agent AI používa vo svojich pracovných postupoch. Zabezpečte, aby bol prístup k týmto údajom chránený a aby ich mohli meniť iba dôveryhodné osoby. Tak predídete tomuto typu útoku.
 
-### Reťazenie chýb
+### Kaskádové chyby
 
-**Opis:** Agenti AI pristupujú k rôznym nástrojom a službám na plnenie úloh. Chyby spôsobené útočníkmi môžu viesť k zlyhaniu ďalších systémov, ku ktorým je agent AI pripojený, čím sa útok môže rozšíriť a bude ťažšie ho riešiť.
+**Opis:** Agenti AI používajú na vykonávanie úloh rôzne nástroje a služby. Chyby spôsobené útočníkmi môžu viesť k zlyhaniu ďalších systémov, ku ktorým je agent AI pripojený, čím sa útok môže rozšíriť a jeho riešenie môže byť náročnejšie.
 
-**Zmiernenie rizika**: Jedným zo spôsobov, ako tomu predísť, je prevádzkovať agenta AI v obmedzenom prostredí, napríklad vykonávať úlohy v kontajneri Docker, aby sa zabránilo priamym útokom na systém. Ďalším spôsobom, ako predchádzať rozsiahlejším zlyhaniam systému, je vytvoriť záložné mechanizmy a logiku opakovania, keď niektoré systémy vrátia chybu.
+**Zmiernenie rizika**: Jedným zo spôsobov, ako tomu predísť, je prevádzkovať agenta AI v obmedzenom prostredí, napríklad vykonávať úlohy v kontajneri Docker, a zabrániť tak priamym útokom na systém. Rozsiahlejším zlyhaniam systému možno predchádzať aj vytvorením záložných mechanizmov a logiky opakovania pokusov pre prípady, keď niektoré systémy vrátia chybu.
 
-## Človek v slučke
+## Človek v procese
 
-Ďalším účinným spôsobom, ako vytvárať dôveryhodné systémy agentov AI, je zapojenie človeka do procesu. Vzniká tak postup, v ktorom môžu používatelia počas vykonávania poskytovať agentom spätnú väzbu. Používatelia v podstate vystupujú ako agenti v systéme s viacerými agentmi, keď schvaľujú alebo ukončujú prebiehajúci proces.
+Ďalším účinným spôsobom, ako vytvárať dôveryhodné systémy agentov AI, je zapojiť do procesu človeka. Vznikne tak postup, v ktorom môžu používatelia počas behu poskytovať agentom spätnú väzbu. Používatelia v podstate zastávajú úlohu agentov v systéme s viacerými agentmi a môžu schváliť alebo ukončiť prebiehajúci proces.
 
-![Človek v slučke](../../../translated_images/sk/human-in-the-loop.5f0068a678f62f4f.webp)
+![Človek v procese](../../../translated_images/sk/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Tu je ukážka kódu, ktorá pomocou Microsoft Agent Framework ukazuje, ako sa tento koncept implementuje:
+Tu je ukážka kódu, ktorá pomocou Microsoft Agent Framework znázorňuje implementáciu tohto konceptu:
 
 ```python
 import os
@@ -190,27 +190,27 @@ else:
 
 ## Záver
 
-Vytváranie dôveryhodných agentov AI si vyžaduje starostlivý návrh, robustné bezpečnostné opatrenia a neustále vylepšovanie. Zavedením štruktúrovaných systémov meta-výziev, pochopením potenciálnych hrozieb a uplatňovaním stratégií na zmiernenie rizík môžu vývojári vytvárať bezpečných a efektívnych agentov AI. Prístup, ktorý zapája človeka do procesu, navyše zabezpečuje, že agenti AI zostávajú v súlade s potrebami používateľov a zároveň minimalizuje riziká. S ďalším vývojom AI bude pre budovanie dôvery a spoľahlivosti systémov využívajúcich AI kľúčový proaktívny prístup k bezpečnosti, súkromiu a etickým aspektom.
+Budovanie dôveryhodných agentov AI si vyžaduje dôkladný návrh, robustné bezpečnostné opatrenia a neustále vylepšovanie. Zavedením štruktúrovaných systémov metapromptov, pochopením potenciálnych hrozieb a uplatňovaním stratégií na ich zmierňovanie môžu vývojári vytvárať bezpečných a efektívnych agentov AI. Zapojenie človeka do procesu navyše pomáha zabezpečiť, aby agenti AI zodpovedali potrebám používateľov a zároveň minimalizovali riziká. S ďalším vývojom AI bude na budovanie dôvery a spoľahlivosti systémov využívajúcich AI kľúčový proaktívny prístup k bezpečnosti, súkromiu a etickým otázkam.
 
 ## Ukážky kódu
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Podrobná ukážka rámca systémových správ s meta-výzvou.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Brány schvaľovania pred akciou, klasifikácia rizík a auditné protokolovanie pre dôveryhodných agentov.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Podrobná ukážka rámca systémových správ s metapromptom.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Schvaľovanie pred vykonaním akcií, kategorizácia podľa úrovne rizika a zaznamenávanie auditov pre dôveryhodných agentov.
 
-### Máte ďalšie otázky o vytváraní dôveryhodných agentov AI?
+### Máte ďalšie otázky o budovaní dôveryhodných agentov AI?
 
-Pridajte sa na [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), kde sa môžete stretnúť s ďalšími študentmi, zúčastniť sa konzultačných hodín a získať odpovede na otázky o agentoch AI.
+Pridajte sa na [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) a stretnite sa s ďalšími študentmi, zúčastnite sa konzultačných hodín a získajte odpovede na svoje otázky o agentoch AI.
 
 ## Ďalšie zdroje
 
 - <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Zodpovedná AI pre Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Hodnotenie a pozorovateľnosť v Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Bezpečnostné systémové správy</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Vyhodnocovanie a pozorovateľnosť v Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Systémové správy pre bezpečnosť</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Šablóna hodnotenia rizík</a>
 
 ## Predchádzajúca lekcia
 
-[Agentický RAG](../05-agentic-rag/README.md)
+[Agentic RAG](../05-agentic-rag/README.md)
 
 ## Nasledujúca lekcia
 

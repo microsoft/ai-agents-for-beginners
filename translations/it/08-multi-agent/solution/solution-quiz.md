@@ -1,12 +1,12 @@
-# Risposte al Controllo della Conoscenza
+# Risposte alla verifica delle conoscenze
 
 ## Domanda 1
 
-**Risposta: A2.** Più agenti sono utili quando un compito ha ruoli specialistici distinti, strumenti o permessi separati e passaggi chiari che necessitano di coordinamento. Un semplice bot di supporto di solito può rimanere un singolo agente. Un alto volume di richieste identiche è principalmente una questione di scalabilità e non richiede di per sé un design multi-agente.
+**Risposta: A2.** Più agenti sono utili quando un'attività prevede ruoli specialistici distinti, strumenti o autorizzazioni separati e passaggi di consegne chiari che richiedono coordinamento. Un semplice bot di supporto può di solito restare un singolo agente. Un volume elevato di richieste identiche è principalmente un problema di scalabilità e, da solo, non richiede una progettazione multi-agente.
 
 ## Domanda 2
 
-**Risposta: A1.** Un singolo agente è solitamente più facile da testare, osservare e gestire quando un insieme di istruzioni e strumenti può gestire il compito. L'accesso a diversi strumenti non richiede automaticamente più agenti. Ruoli separati con permessi diversi e requisiti di audit possono giustificare un design multi-agente.
+**Risposta: A1.** Di solito, un singolo agente è più facile da testare, monitorare e gestire quando un unico insieme di istruzioni e strumenti può svolgere l'attività. L'accesso a diversi strumenti non richiede automaticamente diversi agenti. Ruoli separati con autorizzazioni e requisiti di audit differenti possono giustificare una progettazione multi-agente.
 
 ---
 

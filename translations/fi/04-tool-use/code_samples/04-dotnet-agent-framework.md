@@ -1,39 +1,39 @@
-# 🛠️ Edistynyt työkalujen käyttö Microsoft Foundrylla (Responses API) (.NET)
+# 🛠️ Edistynyt työkalujen käyttö Microsoft Foundryssa (Responses API) (.NET)
 
 ## 📋 Oppimistavoitteet
 
-Tässä muistikirjassa esitellään yritystason työkalujen integrointimalleja, joissa käytetään Microsoft Agent Frameworkia .NETissä Microsoft Foundryn (Responses API) kanssa. Opit rakentamaan kehittyneitä agentteja, joilla on useita erikoistuneita työkaluja, hyödyntäen C#:n vahvaa tyypitystä ja .NETin yritystason ominaisuuksia.
+Tässä muistikirjassa esitellään yritystason työkalujen integrointimalleja Microsoft Agent Frameworkin avulla .NETissä ja Microsoft Foundryssa (Responses API). Opit rakentamaan kehittyneitä agentteja, joissa on useita erikoistuneita työkaluja, hyödyntäen C##-kielen vahvaa tyypitystä ja .NETin yritystason ominaisuuksia.
 
-### Hallitset seuraavat edistyneet työkalutoiminnot
+### Edistyneet työkalutoiminnot, jotka opit hallitsemaan
 
 - 🔧 **Monityökaluarkkitehtuuri**: Useita erikoistuneita toimintoja sisältävien agenttien rakentaminen
-- 🎯 **Tyyppiturvallinen työkalujen suoritus**: C#:n käännösaikaisen validoinnin hyödyntäminen
-- 📊 **Yrityskäyttöön soveltuvat työkalumallit**: Tuotantovalmiiden työkalujen suunnittelu ja virheenkäsittely
+- 🎯 **Tyyppiturvallinen työkalujen suoritus**: C#:n käännösaikainen validointi
+- 📊 **Yrityskäyttöön soveltuvat työkalumallit**: Tuotantovalmiit työkalut ja virheenkäsittely
 - 🔗 **Työkalujen yhdistäminen**: Työkalujen yhdistäminen monimutkaisia liiketoimintatyönkulkuja varten
 
-## 🎯 .NETin työkalujen arkkitehtuurin edut
+## 🎯 .NET-työkaluarkkitehtuurin edut
 
-### Yrityskäyttöön tarkoitetut työkalujen ominaisuudet
+### Yrityskäyttöön tarkoitetut työkalutoiminnot
 
 - **Käännösaikainen validointi**: Vahva tyypitys varmistaa työkalujen parametrien oikeellisuuden
 - **Riippuvuuksien injektointi**: IoC-säilön integrointi työkalujen hallintaan
-- **Async/Await-mallit**: Estämätön työkalujen suoritus ja asianmukainen resurssien hallinta
-- **Rakenteinen lokikirjaus**: Sisäänrakennettu lokikirjauksen integrointi työkalujen suorituksen valvontaan
+- **Async/Await-mallit**: Työkalujen suoritus ilman estävää odotusta ja asianmukainen resurssien hallinta
+- **Rakenteinen lokitus**: Sisäänrakennettu lokituksen integrointi työkalujen suorituksen valvontaan
 
 ### Tuotantovalmiit mallit
 
 - **Poikkeusten käsittely**: Kattava virheiden hallinta tyypitetyillä poikkeuksilla
 - **Resurssien hallinta**: Asianmukaiset vapautusmallit ja muistinhallinta
-- **Suorituskyvyn valvonta**: Sisäänrakennetut metriikat ja suorituskykylaskurit
-- **Määritysten hallinta**: Tyyppiturvallinen määritys ja validointi
+- **Suorituskyvyn valvonta**: Sisäänrakennetut mittarit ja suorituskykylaskurit
+- **Määritysten hallinta**: Tyyppiturvalliset määritykset ja validointi
 
 ## 🔧 Tekninen arkkitehtuuri
 
-### .NETin keskeiset työkalukomponentit
+### .NET-työkalujen keskeiset osat
 
 - **Microsoft.Extensions.AI**: Yhtenäinen työkalujen abstraktiokerros
 - **Microsoft.Agents.AI**: Yritystason työkalujen orkestrointi
-- **Microsoft Foundry (Responses API)**: Suorituskykyinen API-asiakas yhteyspoolauksella
+- **Microsoft Foundry (Responses API)**: Suorituskykyinen API-asiakas yhteyksien yhdistämisellä
 
 ### Työkalujen suoritusputki
 
@@ -50,40 +50,40 @@ graph LR
     G --> H[Response]
 ```
 
-## 🛠️ Työkaluluokat ja -mallit
+## 🛠️ Työkaluluokat ja mallit
 
 ### 1. **Tietojenkäsittelytyökalut**
 
-- **Syötteen validointi**: Vahva tyypitys tietomerkintöjen avulla
-- **Muunnot**: Tyyppiturvallinen tietojen muuntaminen ja muotoilu
-- **Liiketoimintalogiikka**: Toimialakohtaiset laskenta- ja analysointityökalut
-- **Tulosteen muotoilu**: Rakenteisten vastausten luominen
+- **Syötteen validointi**: Vahva tyypitys ja data-annotaatiot
+- **Muunnostoiminnot**: Tyyppiturvallinen tietojen muuntaminen ja muotoilu
+- **Liiketoimintalogiikka**: Toimialakohtaiset laskenta- ja analyysityökalut
+- **Tulosteen muotoilu**: Rakenteisen vastauksen muodostaminen
 
 ### 2. **Integrointityökalut** 
 
-- **API-liittimet**: RESTful-palveluiden integrointi HttpClientin avulla
+- **API-yhdistimet**: REST-palveluiden integrointi HttpClientillä
 - **Tietokantatyökalut**: Entity Framework -integrointi tietojen käyttöä varten
 - **Tiedostotoiminnot**: Suojatut tiedostojärjestelmätoiminnot validoinnilla
 - **Ulkoiset palvelut**: Kolmannen osapuolen palveluiden integrointimallit
 
-### 3. **Apuohjelmat**
+### 3. **Aputyökalut**
 
-- **Tekstinkäsittely**: Merkkijonojen käsittely- ja muotoiluapuohjelmat
-- **Päivämäärä- ja aikatoiminnot**: Kulttuuriasetukset huomioivat päivämäärä- ja aikalaskelmat
-- **Matemaattiset työkalut**: Tarkkuuslaskelmat ja tilastolliset toiminnot
-- **Validointityökalut**: Liiketoimintasääntöjen validointi ja tietojen tarkistaminen
+- **Tekstin käsittely**: Merkkijonojen käsittely- ja muotoiluapuohjelmat
+- **Päivämäärä/aikaoperaatiot**: Kulttuuriasetukset huomioivat päivämäärä/aikalaskennat
+- **Matemaattiset työkalut**: Tarkkuuslaskenta ja tilastolliset toiminnot
+- **Validointityökalut**: Liiketoimintasääntöjen validointi ja tietojen tarkistus
 
-Oletko valmis rakentamaan .NETissä yritystason agentteja, joilla on tehokkaat ja tyyppiturvalliset työkalutoiminnot? Suunnitellaan ammattitason ratkaisuja! 🏢⚡
+Valmiina rakentamaan .NETissä yritystason agentteja tehokkailla ja tyyppiturvallisilla työkaluilla? Suunnitellaan ammattitason ratkaisuja! 🏢⚡
 
 ## 🚀 Aloittaminen
 
-Tämän esimerkin agentit suoritetaan prosessin sisällä. Ne kutsuvat projektin Responses APIa mallin päättelyä varten; ne eivät ole Foundryyn rekisteröityjä agenttiversioita. Kiinnitetyt SDK-paketit merkitsevät jotkin Responses- ja työkalutyypit kokeellisiksi; esimerkeissä nämä diagnostiikat otetaan erikseen käyttöön.
+Tämän esimerkin agentit suoritetaan prosessin sisällä. Ne kutsuvat projektin Responses APIa mallipäättelyä varten; niitä ei ole rekisteröity Foundryyn agenttiversioina. Kiinnitetyt SDK-paketit merkitsevät jotkin Responses- ja työkalutyypit kokeellisiksi; esimerkit ottavat nämä diagnostiikat nimenomaisesti käyttöön.
 
 ### Edellytykset
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) tai uudempi
-- [Azure-tilaus](https://azure.microsoft.com/free/), jossa on Microsoft Foundry -projekti ja Responses-yhteensopiva mallin käyttöönotto
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — kirjaudu sisään komennolla `az login`
+- Azure- [tilaus](https://azure.microsoft.com/free/) sekä Microsoft Foundry -projekti ja Responses APIa tukeva mallin käyttöönotto
+- Azure- [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — kirjaudu sisään komennolla `az login`
 
 ### Vaaditut ympäristömuuttujat
 
@@ -105,7 +105,7 @@ az login
 
 ### Esimerkkikoodi
 
-Esimerkkikoodin suorittaminen:
+Suorita koodiesimerkki
 
 ```bash
 # zsh/bash
@@ -113,13 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Tai dotnet CLI:tä käyttäen:
+Tai dotnet CLI:n avulla:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Katso koko koodi: [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
+Katso [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) koko koodi.
 
 ---
 

@@ -4,30 +4,30 @@ license: MIT
 ---
 # Migrera Python-appar från Azure OpenAI Chat Completions till Responses API
 
-> **AUKTORITATIV VÄGLEDNING — FÖLJ PRECIS**
+> **AUKTORITATIV VÄGLEDNING — FÖLJ EXAKT**
 >
-> Denna funktion migrerar Python-kodbaser som använder Azure OpenAI Chat Completions
-> till det enhetliga Responses API. Följ dessa instruktioner noggrant.
-> Improvise inte parametrar eller hitta på API-strukturer.
+> Den här färdigheten migrerar Python-kodbaser som använder Azure OpenAI Chat Completions
+> till det enhetliga Responses API. Följ instruktionerna noggrant.
+> Improvisera inte med parametermappningar och hitta inte på API-former.
 
 ---
 
 ## Utlösare
 
-Aktivera denna funktion när användaren vill:
+Aktivera den här färdigheten när användaren vill:
 - Migrera en Python-app från Azure OpenAI Chat Completions till Responses API
-- Uppgradera Python OpenAI SDK-användning till den senaste API-strukturen för Azure OpenAI
+- Uppgradera användningen av OpenAI SDK i Python till den senaste API-formen för Azure OpenAI
 - Förbereda Python-kod för GPT-5 eller nyare modeller som kräver Responses på Azure
-- Byta från `AzureOpenAI`/`AsyncAzureOpenAI` till standard `OpenAI`/`AsyncOpenAI` klient med v1-endpoint
-- Fixa föråldringsvarningar relaterade till `AzureOpenAI`-konstruktörer eller `api_version`
+- Byta från `AzureOpenAI`/`AsyncAzureOpenAI` till standard- `OpenAI`/`AsyncOpenAI` klienten med v1-slutpunkten
+- Åtgärda varningar om utfasning relaterade till `AzureOpenAI` konstruktorer eller `api_version`
 
 ---
 
-## ⚠️ Modellkompatibilitet — KOLLA FÖRST
+## ⚠️ Modellkompatibilitet — KONTROLLERA FÖRST
 
-> **Innan migrering, verifiera att din Azure OpenAI-distribution stöder Responses API.**
+> **Kontrollera att din Azure OpenAI-distribution stöder Responses API innan migreringen.**
 
-### 1. Snabbtest av distributionen (snabbast)
+### 1. Testa distributionen snabbt (snabbast)
 
 ```python
 import os
@@ -50,157 +50,157 @@ except Exception as e:
     print(f"❌ Deployment does NOT support Responses API: {e}")
 ```
 
-> **Notera**: `max_output_tokens` har ett **minimum på 16** på Azure OpenAI. Värden under 16 ger ett 400-fel. Använd 50+ för snabbtester.
+> **Obs**: `max_output_tokens` har ett **minimum på 16** i Azure OpenAI. Värden under 16 ger ett 400-fel. Använd minst 50 för snabba tester.
 
-Om detta returnerar 404, stödjer inte modellens distribution Responses än — kolla referensen nedan eller distribuera om med en stödjande modell.
+Om detta returnerar 404 stöder distributionens modell ännu inte Responses — se referensen nedan eller distribuera om med en modell som stöds.
 
-### 2. Kolla tillgängliga modeller i din region (rekommenderas)
+### 2. Kontrollera tillgängliga modeller i din region (rekommenderas)
 
-Kör det inbyggda verktyget för modellkompatibilitet för att se vad som är tillgängligt med Responses API-stöd i just din region:
+Kör det inbyggda verktyget för modellkompatibilitet för att se vad som är tillgängligt med stöd för Responses API i just din region:
 
 ```bash
 python migrate.py models --subscription YOUR_SUB_ID --location YOUR_REGION
 ```
 
-Detta gör en live-fråga mot Azure ARM och visar en kompatibilitetsmatris — vilka modeller som stöder Responses, strukturerad output, verktyg etc. Använd `--filter gpt-5.1,gpt-5.2` för att begränsa resultat eller `--json` för skript.
+Detta frågar Azure ARM i realtid och visar en kompatibilitetsmatris — vilka modeller som stöder Responses, strukturerade utdata, verktyg osv. Använd `--filter gpt-5.1,gpt-5.2` för att begränsa resultaten eller `--json` för skriptning.
 
-### 3. Full modellstödsreferens
+### 3. Fullständig referens för modellstöd
 
-- **Live-fråga**: `python migrate.py models` (se ovan — regionsspecifik, alltid uppdaterad)
-- **Bläddra tillgänglighet**: [Modellsammanfattningstabell och regiontillgänglighet](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
-- **Snabbstart & vägledning**: **https://aka.ms/openai/start**
+- **Realtidsfråga**: `python migrate.py models` (se ovan — regionspecifik och alltid uppdaterad)
+- **Visa tillgänglighet**: [Sammanfattande modelltabell och regional tillgänglighet](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
+- **Snabbstart och vägledning**: **https://aka.ms/openai/start**
 
 ### ⚠️ Begränsningar för äldre modeller
 
-> **VARNING**: Äldre modeller (de som föregår `gpt-4.1`) kan sakna fullständigt stöd för alla Responses API-funktioner.
+> **VARNING**: Äldre modeller (de som kom före `gpt-4.1`) kanske inte har fullt stöd för alla funktioner i Responses API.
 >
-> Kända begränsningar för äldre modeller:
-> - **`reasoning`-parametern**: Stöds inte på många modeller utan resonemang. Migrera endast `reasoning` om det redan fanns med i originalkoden.
-> - **`seed`-parametern**: Stöds inte alls i Responses API — ta bort från alla anrop.
-> - **Strukturerad output via `text.format`**: Äldre modeller kan ha svårt att pålitligt genomdriva `strict: true` JSON-scheman.
-> - **Verktygsorkestrering**: GPT-5+ orkestrerar verktygssamtal som del av internt resonemang. Äldre modeller i Responses fungerar fortfarande men saknar denna djupa integration.
-> - **Temperaturbegränsningar**: Vid migrering till `gpt-5` måste temperatur utelämnas eller sättas till `1`. Äldre modeller har inte denna begränsning.
+> Kända begränsningar hos äldre modeller:
+> - **`reasoning` parametern**: Stöds inte i många modeller utan resonemang. Migrera endast `reasoning` om den redan fanns i den ursprungliga koden.
+> - **`seed` parametern**: Stöds inte alls i Responses API — ta bort den från alla förfrågningar.
+> - **Strukturerade utdata via `text.format`**: Äldre modeller kanske inte tillämpar `strict: true` JSON-scheman tillförlitligt.
+> - **Verktygsorkestrering**: GPT-5+ orkestrerar verktygsanrop som en del av det interna resonemanget. Äldre modeller fungerar fortfarande med Responses, men saknar den här djupa integrationen.
+> - **Temperaturbegränsningar**: Vid migrering till `gpt-5`måste temperature utelämnas eller anges som `1`. Äldre modeller har ingen sådan begränsning.
 
 ### O-seriens resonemangsmodeller (o1, o3-mini, o3, o4-mini)
 
-O-seriens modeller har unika parameterbegränsningar. När appar migreras som riktar sig mot o-serien:
+O-seriens modeller har unika parameterbegränsningar. Vid migrering av appar som använder O-seriens modeller:
 
-- **`temperature`**: Måste vara `1` (eller utelämnas). O-seriens modeller accepterar inga andra värden.
-- **`max_completion_tokens` → `max_output_tokens`**: Appar som använder Azure-specifika `max_completion_tokens` måste växla till `max_output_tokens`. Sätt höga värden (4096+) då tokens för resonemang räknas mot gränsen.
-- **`reasoning_effort`**: Om appen använder `reasoning_effort` (low/medium/high), behåll det — Responses API stödjer denna parameter för o-seriens modeller.
-- **Streamingbeteende**: O-seriens modeller kan buffra output tills resonemanget är klart innan de skickar textdelta-events. Streaming fungerar ändå, men första `response.output_text.delta` kan komma med längre fördröjning än med GPT-modeller.
-- **`top_p`**: Stöds inte på o-serien — ta bort om det finns.
-- **Verktygsanvändning**: O-seriens modeller stödjer verktyg via Responses API likt GPT-modeller, men kvaliteten på orkestreringen varierar beroende på modell.
+- **`temperature`**: Måste vara `1` (eller utelämnas). O-seriens modeller godtar inga andra värden.
+- **`max_completion_tokens` → `max_output_tokens`**: Appar som använder den Azure-specifika `max_completion_tokens` måste byta till `max_output_tokens`. Ange höga värden (4096+) eftersom resonanstoken räknas in i gränsen.
+- **`reasoning_effort`**: Om appen använder `reasoning_effort` (low/medium/high), behåll det — Responses API stöder den här parametern för O-seriens modeller.
+- **Strömningsbeteende**: O-seriens modeller kan buffra utdata tills resonemanget är klart innan textdelta-händelser skickas ut. Strömning fungerar fortfarande, men den första `response.output_text.delta` kan komma med längre fördröjning än med GPT-modeller.
+- **`top_p`**: Stöds inte på O-serien — ta bort om den finns.
+- **Verktygsanvändning**: O-seriens modeller stöder verktyg via Responses API på samma sätt som GPT-modeller, men kvaliteten på orkestreringen av verktygsanrop varierar mellan modellerna.
 
-**Åtgärd — proaktiv modellrådgivning**: Under skanningsfas, kolla vilken modell appen riktar sig mot (distributionsnamn, miljövariabler, konfiguration). Om modellen föregår `gpt-4.1` (inte gpt-4.1+), informera användaren proaktivt:
-- Migreringen fungerar för grundläggande text, chatt, streaming och verktyg på deras nuvarande modell.
-- Nyare modeller (`gpt-5.1`, `gpt-5.2`) erbjuder bättre verktygsorkestrering, striktare strukturerad output, resonemang och tillgång över regioner.
-- De bör överväga att uppgradera sin distribution när de är redo — det blockerar inte migreringen.
+**Åtgärd — proaktiv modellrekommendation**: Kontrollera under skanningsfasen vilken modell appen använder (distributionsnamn, miljövariabler, konfiguration). Om modellen är äldre än `gpt-4.1` (inte gpt-4.1+), informera användaren proaktivt:
+- Migreringen fungerar för grundläggande text, chatt, strömning och verktyg med den nuvarande modellen.
+- Nyare modeller (`gpt-5.1`, `gpt-5.2`) erbjuder bättre verktygsorkestrering, tillämpning av strukturerade utdata, resonemang och tillgänglighet i flera regioner.
+- De bör överväga att uppgradera distributionen när de är redo — det hindrar inte migreringen.
 
-Blockera inte eller vägra migrera baserat på modellversion. Rådgivningen är informativ.
+Hindra eller vägra inte migreringen på grund av modellversionen. Rekommendationen är endast informativ.
 
 ### GitHub Models stöder INTE Responses API
 
 > **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) stöder inte Responses API.**
 
-Om kodbasen har en GitHub Models-kodväg (sök efter `base_url` som pekar mot `models.github.ai` eller `models.inference.ai.azure.com`), **ta bort den helt** vid migrering. Responses API kräver Azure OpenAI, OpenAI eller en kompatibel lokal endpoint (t.ex. Ollama med Responses-stöd).
+Om kodbasen har en kodväg för GitHub Models (leta efter `base_url` som pekar på `models.github.ai` eller `models.inference.ai.azure.com`), **ta bort den helt** under migreringen. Responses API kräver Azure OpenAI, OpenAI eller en kompatibel lokal slutpunkt (t.ex. Ollama med stöd för Responses).
 
-Åtgärd vid scanning:
-- Markera alla GitHub Models-kodvägar för borttagning.
+Åtgärd under skanningen:
+- Markera alla kodvägar för GitHub Models så att de tas bort.
 
 ---
 
-## Ramverksmigrering
+## Migrering av ramverk
 
-Många appar använder högre nivåers ramverk ovanpå OpenAI. Vid migrering ändras ramverkets egna API — inte bara underliggande OpenAI-anrop.
+Många appar använder ramverk på högre nivå ovanpå OpenAI. Vid migrering av sådana appar ändras ramverkets eget API — inte bara de underliggande OpenAI-anropen.
 
 ### Microsoft Agent Framework (MAF)
 
-**Kolla din MAF-version först** — migreringen beror på om du har MAF 1.0.0+ eller en pre-1.0.0 beta/rc.
+**Kontrollera först din MAF-version** — migreringen beror på om du använder MAF 1.0.0+ eller en betaversion före 1.0.0/rc.
 
 #### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-`OpenAIChatClient` **använder redan Responses API** — ingen migrering behövs. Om kodbasen använder den äldre `OpenAIChatCompletionClient` (som använder `chat.completions.create`), ersätt med `OpenAIChatClient`.
+`OpenAIChatClient` **använder redan Responses API** — ingen migrering behövs. Om kodbasen använder det äldre `OpenAIChatCompletionClient` (som använder `chat.completions.create`), ersätt det med `OpenAIChatClient`.
 
 | Före | Efter |
 |--------|-------|
 | `from agent_framework.openai import OpenAIChatCompletionClient` | `from agent_framework.openai import OpenAIChatClient` |
 | `OpenAIChatCompletionClient(...)` | `OpenAIChatClient(...)` |
 
-För att kolla din version: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+Så här kontrollerar du versionen: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-#### MAF pre-1.0.0 (beta/rc-utgåvor)
+#### MAF före 1.0.0 (betaversioner/rc-versioner)
 
-I pre-1.0.0 MAF använde `OpenAIChatClient` Chat Completions. Uppgradera till `agent-framework-openai>=1.0.0` där `OpenAIChatClient` använder Responses API som standard.
+I MAF före 1.0.0 användes `OpenAIChatClient` Chat Completions. Uppgradera till `agent-framework-openai>=1.0.0` där `OpenAIChatClient` använder Responses API som standard.
 
-Inga andra ändringar krävs — `Agent` och verktygs-API:er förblir desamma.
+Inga andra ändringar behövs — `Agent` och verktygs-API:erna förblir desamma.
 
 ### LangChain (`langchain-openai`)
 
-Lägg till `use_responses_api=True` till `ChatOpenAI()`. Uppdatera även svarstillgång från `.content` till `.text`.
+Lägg till `use_responses_api=True` i `ChatOpenAI()`. Uppdatera även åtkomsten till svaret från `.content` till `.text`.
 
 | Före | Efter |
 |--------|-------|
 | `ChatOpenAI(model=..., base_url=..., api_key=...)` | `ChatOpenAI(model=..., base_url=..., api_key=..., use_responses_api=True)` |
 | `result['messages'][-1].content` | `result['messages'][-1].text` |
 
-För fullständiga före- och efter-exempel, se [cheat-sheet.md](./references/cheat-sheet.md).
+För fullständiga kodexempel före/och efter, se [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## Frontend-migreringsvägledning
+## Vägledning för migrering av frontend
 
-> **Responses API är en serversidesak.** Migrera din Python-backend; frontendens HTTP-kontrakt bör förbli oförändrat om inte backenden är ett tunt genomskick — i så fall överväg att använda Responses-förfrågestruktur för att eliminera ett översättningslager. Om frontenden anropar OpenAI direkt med en klient-side-nyckel, flytta dessa anrop till backend först.
+> **Responses API är en fråga för serversidan.** Migrera Python-backenden; frontendens HTTP-kontrakt bör förbli oförändrat om inte backenden endast vidarebefordrar anrop — överväg i så fall att använda Responses-formatet för förfrågningar och ta bort ett översättningslager. Om frontend anropar OpenAI direkt med en nyckel på klientsidan bör anropen först flyttas till en backend.
 
-### `@microsoft/ai-chat-protocol` är föråldrat
+### `@microsoft/ai-chat-protocol` föråldrad
 
-`@microsoft/ai-chat-protocol` npm-paketet är föråldrat och ska ersättas med [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Om du stöter på det i en frontend:
+Paketet `@microsoft/ai-chat-protocol` npm är föråldrat och bör ersättas med [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Om du stöter på det i en frontend:
 
-1. Ersätt CDN-script-taggen:
+1. Ersätt CDN-skripttaggen:
    ```html
    <!-- Before -->
    <script src="https://cdn.jsdelivr.net/npm/@microsoft/ai-chat-protocol@.../dist/iife/index.js"></script>
    <!-- After -->
    <script src="https://cdn.jsdelivr.net/npm/ndjson-readablestream@1.0.7/dist/ndjson-readablestream.umd.js"></script>
    ```
-2. Ta bort `AIChatProtocolClient`-instansieringen (`new ChatProtocol.AIChatProtocolClient("/chat")`).
-3. Ersätt `client.getStreamedCompletion(messages)` med direkt `fetch()`-anrop till backend streaming endpoint.
+2. Ta bort `AIChatProtocolClient` instansieringen (`new ChatProtocol.AIChatProtocolClient("/chat")`).
+3. Ersätt `client.getStreamedCompletion(messages)` med ett direkt `fetch()` anrop till backendens strömningsslutpunkt.
 4. Ersätt `for await (const response of result)` med `for await (const chunk of readNDJSONStream(response.body))`.
-5. Uppdatera egenskapsåtkomst från `response.delta.content` / `response.error` till `chunk.delta.content` / `chunk.error`.
+5. Uppdatera egenskapsåtkomsten från `response.delta.content` / `response.error` till `chunk.delta.content` / `chunk.error`.
 
 ---
 
 ## Mål
 
-- Lista alla Python-anropsställen som använder Chat Completions eller äldre Completions mot Azure OpenAI.
-- Föreslå en migreringsplan och sekvensering för Python-kodbaskoden.
-- Använd säkra, minimala ändringar för att byta till Responses API.
-- Uppdatera anropare att konsumera Responses output-schema; inga bakåtkompatibla omslag.
-- Kör tester/lintar; fixa triviala fel som migreringen medför.
-- Förbered små, granskningsbara ändringsset och ge en slutgiltig sammanfattning med diffar (committra inte).
+- Inventera alla Python-anropsställen som använder Chat Completions eller äldre Completions mot Azure OpenAI.
+- Föreslå en migreringsplan och en lämplig ordningsföljd för Python-kodbasen.
+- Gör säkra, minimala ändringar för att byta till Responses API.
+- Uppdatera anropare så att de använder Responses utdataschema; inga omslag för bakåtkompatibilitet.
+- Kör tester/och lint-kontroller; åtgärda triviala problem som migreringen orsakar.
+- Förbered små, granskningsbara ändringsuppsättningar och ge en slutlig sammanfattning med diffar (genomför inte).
 
 ---
 
-## Ramverk
+## Skyddsräcken
 
-- Ändra endast filer inom git-arbetsytan. Skriv aldrig utanför.
-- Behåll inte bakåtkompatibilitets-shims; migrera koden till ny API-struktur.
-- Lämna inga gravstenar/övergångskommentarer eller säkerhetskopior.
-- Behåll streamingsemantik om det användes tidigare; annars använd icke-streaming.
-- Be om godkännande innan körning av kommandon eller nätverksanrop om i godkännandeläge.
-- Kör inte `git add`/`git commit`/`git push`; producera endast redigeringar i arbetsytan.
+- Ändra endast filer i Git-arbetsytan. Skriv aldrig utanför den.
+- Behåll inga kompatibilitetslösningar för äldre versioner; migrera koden till den nya API-formen.
+- Lämna inte kvar inaktuella/övergångskommentarer eller säkerhetskopior.
+- Bevara strömningssemantiken om den användes tidigare; använd annars icke-strömning.
+- Be om godkännande innan kommandon eller nätverksanrop körs om godkännandeläge är aktiverat.
+- Kör inte `git add`/`git commit`/`git push`; gör endast ändringar i arbetskatalogen.
 
 ---
 
-## Steg 0: Azure OpenAI-klientmigrering (Förutsättning)
+## Steg 0: Migrering av Azure OpenAI-klienten (Förutsättning)
 
-Om kodbasen använder `AzureOpenAI` eller `AsyncAzureOpenAI`-konstruktörer, migrera först till standard `OpenAI` / `AsyncOpenAI`-konstruktörer. Azure-specifika konstruktörer är föråldrade i `openai>=1.108.1`.
+Om kodbasen använder `AzureOpenAI` eller `AsyncAzureOpenAI` konstruktorer, migrera först till standard- `OpenAI` / `AsyncOpenAI` konstruktorerna. De Azure-specifika konstruktorerna är föråldrade i `openai>=1.108.1`.
 
-### Varför v1 API-vägen?
+### Varför v1-API-sökvägen?
 
-Den nya `/openai/v1`-endpointen använder standardklienten `OpenAI()` istället för `AzureOpenAI()`, kräver ingen `api_version`-parameter och fungerar identiskt för OpenAI och Azure OpenAI. Samma klientkod är framtidssäker – ingen versionshantering behövs.
+Den nya `/openai/v1` slutpunkten använder standard- `OpenAI()` klienten i stället för `AzureOpenAI()`, kräver ingen parameter för `api_version` och fungerar likadant med OpenAI och Azure OpenAI. Samma klientkod är framtidssäker — ingen versionshantering behövs.
 
-### Viktiga förändringar
+### Viktiga ändringar
 
 | Före | Efter |
 |--------|-------|
@@ -210,25 +210,25 @@ Den nya `/openai/v1`-endpointen använder standardklienten `OpenAI()` istället 
 | `azure_ad_token_provider` | `api_key` |
 | `api_version=...` | Ta bort helt |
 
-### Rensningschecklista
+### Checklista för rensning
 
-- Ta bort `api_version`-argumentet från klientkonstruktion.
-- Ta bort `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` miljövariabler från `.env`, appinställningar och Bicep/infra-filer.
-- Byt namn på `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` i `.env`, appinställningar, Bicep/infra och test-fixtures (standard Azure Identity SDK-konvention).
-- Säkerställ `openai>=1.108.1` i `requirements.txt` eller `pyproject.toml`.
+- Ta bort `api_version` argumentet från klientkonstruktionen.
+- Ta bort `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` miljövariablerna från `.env`, appinställningar och Bicep/infrastrukturfiler.
+- Byt namn på `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` i `.env`, appinställningar, Bicep/infrastruktur och testfixturer (standardkonventionen för Azure Identity SDK).
+- Säkerställ att `openai>=1.108.1` i `requirements.txt` eller `pyproject.toml`.
 
 ### Migrering av miljövariabler
 
-| Gammal miljövariabel | Åtgärd | Noteringar |
-|-------------|--------|-----------|
-| `AZURE_OPENAI_VERSION` | **Ta bort** | Ingen `api_version` behövs med v1 endpoint |
+| Gammal miljövariabel | Åtgärd | Kommentarer |
+|-------------|--------|-------|
+| `AZURE_OPENAI_VERSION` | **Ta bort** | Ingen `api_version` behövs med v1-slutpunkten |
 | `AZURE_OPENAI_API_VERSION` | **Ta bort** | Samma som ovan |
-| `AZURE_OPENAI_CLIENT_ID` | **Byt namn** → `AZURE_CLIENT_ID` | Standard Azure Identity SDK-konvention för `ManagedIdentityCredential(client_id=...)` |
-| `AZURE_OPENAI_ENDPOINT` | **Behåll** | Fortfarande behövs för `base_url`-konstruktion |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Behåll** | Används som `model`-param i `responses.create` |
+| `AZURE_OPENAI_CLIENT_ID` | **Byt namn** → `AZURE_CLIENT_ID` | Standardkonventionen för Azure Identity SDK för `ManagedIdentityCredential(client_id=...)` |
+| `AZURE_OPENAI_ENDPOINT` | **Behåll** | Krävs fortfarande för konstruktion av `base_url` konstruktion |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Behåll** | Används som `model` parameter i `responses.create` |
 | `AZURE_OPENAI_API_KEY` | **Behåll** | Används som `api_key` för nyckelbaserad autentisering |
 
-För klientuppsättningskodsexempel (synkron, asynkron, EntraID, API-nyckel, multi-tenant), se [cheat-sheet.md](./references/cheat-sheet.md).
+För kodexempel på klientkonfiguration (synkront, asynkront, EntraID, API-nyckel, flera klientorganisationer), se [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
@@ -240,99 +240,98 @@ Kör skriptet [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-r
 python skills/azure-openai-to-responses/scripts/detect_legacy.py .
 ```
 
-Eller gör dessa sökningar manuellt — varje träff är ett migreringsmål:
+Eller kör sökningarna manuellt — varje träff är ett migreringsmål:
 
 ```bash
-# Äldre API-anrop (måste skrivas om)
+# Legacy API calls (must rewrite)
 rg "chat\.completions\.create"
 rg "ChatCompletion\.create"
 rg "Completion\.create"
 
-# Föråldrade Azure-klientkonstruktörer (måste bytas ut)
+# Deprecated Azure client constructors (must replace)
 rg "AzureOpenAI\("
 rg "AsyncAzureOpenAI\("
 
-# Svarsmönster för åtkomst (måste uppdateras)
+# Response shape access patterns (must update)
 rg "choices\[0\]\.message\.content"
 rg "choices\[0\]\.delta\.content"
 rg "choices\[0\]\.message\.function_call"
 rg "choices\[0\]\.message\.tool_calls"
 
-# Verktygsdefinitioner i gammalt nästlat format (måste plattas ut)
+# Tool definitions in old nested format (must flatten)
 rg '"function":\s*{\s*"name"'
 rg "pydantic_function_tool"
 
-# Verktygsresultat i gammalt format (måste konverteras till function_call_output)
+# Tool results in old format (must convert to function_call_output)
 rg '"role":\s*"tool"'
 rg '"tool_call_id"'
 
-# Föråldrade parametrar (måste tas bort eller byta namn på)
+# Deprecated parameters (must remove or rename)
 rg "response_format"
-rg "max_tokens\b"        # byt namn till max_output_tokens
+rg "max_tokens\b"        # rename to max_output_tokens
 rg "['\"]seed['\"]"      # remove entirely
 
-# Föråldrade miljövariabler (rensa upp)
+# Deprecated env vars (clean up)
 rg "AZURE_OPENAI_API_VERSION|AZURE_OPENAI_VERSION"
-rg "AZURE_OPENAI_CLIENT_ID"  # bör vara AZURE_CLIENT_ID
+rg "AZURE_OPENAI_CLIENT_ID"  # should be AZURE_CLIENT_ID
 
-# GitHub Models-endpunkter (måste tas bort — Responses API stöds ej)
+# GitHub Models endpoints (must remove — Responses API not supported)
 rg "models\.github\.ai|models\.inference\.ai\.azure"
 
-# Ramverksnivå äldre mönster (måste uppdateras)
-rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: ersätt med OpenAIChatClient
-rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: kräver use_responses_api=True
+# Framework-level legacy patterns (must update)
+rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: replace with OpenAIChatClient
+rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: needs use_responses_api=True
 
-# Testinfrastruktur (måste uppdateras)
+# Test infrastructure (must update)
 rg "ChatCompletionChunk|AsyncCompletions\.create" tests/
 rg "_azure_ad_token_provider" tests/
 rg "prompt_filter_results|content_filter_results" tests/
 rg "choices\[0\]" tests/
 
-# Åtkomst för felkropp vid innehållsfilter (måste uppdateras — struktur ändrad)
+# Content filter error body access (must update — structure changed)
 rg 'innererror.*content_filter_result|error\.body\["innererror"\]'
-rg "content_filter_result\[" # gammalt singularform — nu content_filter_results (plural) inuti content_filters-arrayen
+rg "content_filter_result\[" # old singular form — now content_filter_results (plural) inside content_filters array
 
-# Råa HTTP-anrop till Chat Completions-endpunkt (måste uppdatera URL)
+# Raw HTTP calls to Chat Completions endpoint (must update URL)
 rg "/openai/deployments/.*/chat/completions"
 rg "api-version="
 ```
 
-### Heuristik (identifiera och skriv om)
+### Heuristik (hitta och skriv om)
 
 - **Chat Completions-klient**: `client.chat.completions.create` → `client.responses.create(...)`.
-
-- **Azure-klientkonstruktörer**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
-- **Verktyg**: konvertera funktionsanropsverktygsdefinitioner från nästlad form (`{"type": "function", "function": {"name": ...}}`) till flat Responses-format (`{"type": "function", "name": ...}`); använd `tool_choice`; returnera verktygsresultat som `{"type": "function_call_output", "call_id": ..., "output": ...}`-objekt (inte `{"role": "tool", ...}`).
-- **Verktygsrundresor**: när modellen returnerar funktionsanrop, lägg till `response.output`-objekt till konversationen (inte en manuell `{"role": "assistant", "tool_calls": [...]}`-ordbok), och lägg sedan till `function_call_output`-objekt för varje resultat.
-- **Få-shot-verktygsexempel**: om konversationen innehåller hårdkodade verktygsanropsexempel, konvertera dem till `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}`-objekt. ID måste börja med `fc_`.
-- **`pydantic_function_tool()`**: denna hjälpfunktion genererar fortfarande det gamla nästlade formatet och är **inte kompatibel** med `responses.create()`. Ersätt med manuella verktygsdefinitioner eller ett plattande omslag.
-- **Fleromgångar**: behåll konversationshistoriken i appen; skicka tidigare omgångar via `input`-objekt.
+- **Azure-klientkonstruktorer**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
+- **Verktyg**: konvertera funktionsanropsdefinitioner för verktyg från det nästlade formatet (`{"type": "function", "function": {"name": ...}}`) till det platta Responses-formatet (`{"type": "function", "name": ...}`); använd `tool_choice`; returnera verktygsresultat som `{"type": "function_call_output", "call_id": ..., "output": ...}` objekt (inte `{"role": "tool", ...}`).
+- **Verktygsrundor**: när modellen returnerar funktionsanrop lägger du till `response.output` objekt i konversationen (inte en manuell `{"role": "assistant", "tool_calls": [...]}` dict), och lägg sedan till `function_call_output` objekt för varje resultat.
+- **Few-shot-exempel för verktyg**: om konversationen innehåller hårdkodade exempel på verktygsanrop konverterar du dem till `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` objekt. ID:n måste börja med `fc_`.
+- **`pydantic_function_tool()`**: den här hjälpfunktionen genererar fortfarande det gamla nästlade formatet och är **inte kompatibel** med `responses.create()`. Ersätt den med manuella verktygsdefinitioner eller en wrapper som plattar till formatet.
+- **Flera turer**: behåll konversationshistoriken i appen; skicka tidigare turer via `input` objekt.
 - **Formatering**: ersätt Chats översta `response_format` med `text.format` i Responses. Kanonisk form: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
-- **Innehållsobjekt**: ersätt Chat `content[].type: "text"` med Responses `content[].type: "input_text"` för användar-/systemomgångar.
-- **Bildinnehållsobjekt**: ersätt Chat `content[].type: "image_url"` med Responses `content[].type: "input_image"`. Fältet `image_url` ändras från ett nästlat objekt `{"url": "..."}` till en platt sträng. Se fusklappen för exempel före/efter.
-- **Resonemangsinsats**: **migrera endast `reasoning` om det redan finns i originalkoden**.
-- **Felhantering vid innehållsfilter**: felkroppsstrukturen har ändrats. Chat Completions använde `error.body["innererror"]["content_filter_result"]` (singular); Responses API använder `error.body["content_filters"][0]["content_filter_results"]` (plural, i en array). Kod som använder `innererror` kastar `KeyError`. Skriv om för att använda den nya vägen.
-- **Råa HTTP-anrop**: om appen anropar Azure OpenAI REST API direkt (via `requests`, `httpx`, etc.) med `/openai/deployments/{name}/chat/completions?api-version=...`, skriv om till `/openai/v1/responses`. Förfrågningskroppen ändras: `messages` → `input`, lägg till `max_output_tokens` och `store: false`, ta bort `api-version` från query-param. Svarskroppen ändras: `choices[0].message.content` → `output[0].content[0].text` (notera: `output_text` är en SDK-bekvämlighetsfunktion som inte finns i rå REST JSON).
+- **Innehållsobjekt**: ersätt Chat `content[].type: "text"` med Responses `content[].type: "input_text"` för användar-/systemmeddelanden.
+- **Bildinnehållsobjekt**: ersätt Chat `content[].type: "image_url"` med Responses `content[].type: "input_image"`. Fältet `image_url` ändras från ett nästlat objekt `{"url": "..."}` till en platt sträng. Se fusklappen för före-/och efterexempel.
+- **Resonemangsansträngning**: **migrera endast `reasoning` om det redan finns i den ursprungliga koden**.
+- **Felhantering för innehållsfilter**: felkroppens struktur har ändrats. Chat Completions använde `error.body["innererror"]["content_filter_result"]` (singular); Responses API använder `error.body["content_filters"][0]["content_filter_results"]` (plural, inuti en array). Kod som hämtar `innererror` kommer att orsaka `KeyError`. Skriv om så att den använder den nya sökvägen.
+- **Direkta HTTP-anrop**: om appen anropar Azure OpenAI REST API direkt (via `requests`, `httpx`osv.) med `/openai/deployments/{name}/chat/completions?api-version=...`skriver du om till `/openai/v1/responses`Begärandekroppen ändras: `messages` → `input`lägg till `max_output_tokens` och `store: false`ta bort `api-version` frågeparameter. Svarskroppen ändras: `choices[0].message.content` → `output[0].content[0].text` (obs: `output_text` är en praktisk SDK-egenskap som inte finns i rå JSON från REST).
 
 ---
 
-## Steg 2: Genomför migrering
+## Steg 2: Tillämpa migreringen
 
 ### Migreringsanteckningar (Chat Completions → Responses)
 
-- **Varför migrera**: Responses är det enhetliga API:et för text, verktyg och streaming; Chat Completions är legacy. Med GPT-5 krävs Responses för bästa prestanda.
-- **HTTP**: Azure-endpoint ändras från `/openai/deployments/{name}/chat/completions` till `/openai/v1/responses`.
-- **Fält**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` oförändrat.
+- **Varför migrera**: Responses är det enhetliga API:et för text, verktyg och strömning; Chat Completions är äldre. Med GPT-5 krävs Responses för bästa prestanda.
+- **HTTP**: Azure-slutpunkten ändras från `/openai/deployments/{name}/chat/completions` till `/openai/v1/responses`.
+- **Fält**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` förblir oförändrat.
 - **Formatering**: `response_format` → `text.format` med ett korrekt objekt.
-- **Innehållsobjekt**: ersätt Chat `content[].type: "text"` med Responses `content[].type: "input_text"` för system-/användaromgångar.
-- **Bildinnehållsobjekt**: ersätt Chat `content[].type: "image_url"` med Responses `content[].type: "input_image"`. Platta ut `image_url`-fältet från `{"image_url": {"url": "..."}}` till `{"image_url": "..."}` (en enkel sträng – antingen en HTTPS-URL eller en `data:image/...;base64,...` data-URI).
+- **Innehållsobjekt**: Ersätt Chat `content[].type: "text"` med Responses `content[].type: "input_text"` för system-/och användarmeddelanden.
+- **Bildinnehållsobjekt**: Ersätt Chat `content[].type: "image_url"` med Responses `content[].type: "input_image"`. Platta till fältet `image_url` från `{"image_url": {"url": "..."}}` till `{"image_url": "..."}` (en vanlig sträng — antingen en HTTPS-URL eller en `data:image/...;base64,...` data-URI).
 
-### Referens för parametrarmappning
+### Referens för parametermappning
 
 | Chat Completions | Responses API |
 |-----------------|---------------|
 | `prompt` | `input` |
-| `messages` | `input` (array av objekt) |
+| `messages` | `input` (array med objekt) |
 | `max_tokens` | `max_output_tokens` |
 | `response_format` | `text.format` (objekt) |
 | `temperature` | `temperature` (oförändrat) |
@@ -340,68 +339,68 @@ rg "api-version="
 | `frequency_penalty` | `frequency_penalty` (oförändrat) |
 | `presence_penalty` | `presence_penalty` (oförändrat) |
 | `tools` / funktionsanrop | `tools` (oförändrat) |
-| `seed` | **Ta bort** (stödjs inte) |
-| `store` | `store` (sätt till `false`) |
+| `seed` | **Ta bort** (stöds inte) |
+| `store` | `store` (ställ in på `false`) |
 | `content[].type: "text"` | `content[].type: "input_text"` |
 | `content[].type: "image_url"` | `content[].type: "input_image"` |
 | `"image_url": {"url": "..."}` | `"image_url": "..."` (platt sträng) |
 
-För fullständiga exempel före/efter, se [cheat-sheet.md](./references/cheat-sheet.md).
+För fullständiga kodexempel före/och efter migreringen, se [cheat-sheet.md](./references/cheat-sheet.md).
 
-För migrering av testinfrastruktur (mocks, snapshots, assertions), se [test-migration.md](./references/test-migration.md).
+För migrering av testinfrastrukturen (mocks, ögonblicksbilder, kontroller), se [test-migration.md](./references/test-migration.md).
 
 För felsökning av fel och fallgropar, se [troubleshooting.md](./references/troubleshooting.md).
 
 ---
 
-## Datahantering & Tillstånd
+## Datalagring och tillstånd
 
-- Sätt `store: false` på alla Responses-förfrågningar.
-- Lita inte på tidigare meddelande-ID:n eller serverlagrad kontext; håll tillståndet klienthanterat och minimera metadata.
+- Ange `store: false` på alla Responses-begäranden.
+- Förlita dig inte på tidigare meddelande-ID:n eller kontext som lagras på servern; hantera tillståndet på klientsidan och minimera metadata.
 
 ---
 
 ## Acceptanskriterier
 
-### Kodnivågrindar (alla måste passera)
+### Kontroller på kodnivå (alla måste godkännas)
 
-- [ ] Noll träffar för `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` i migrerade filer.
-- [ ] Noll träffar för `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — alla konstruktörer använder `OpenAI`/`AsyncOpenAI` med v1-endpoint.
-- [ ] Noll träffar för `rg "models\.github\.ai|models\.inference\.ai\.azure"` — GitHub Models-kodvägar borttagna.
-- [ ] Noll träffar för `rg "OpenAIChatCompletionClient"` — MAF 1.0.0+ använder `OpenAIChatClient` (som använder Responses API). I pre-1.0.0, uppgradera till `agent-framework-openai>=1.0.0`.
-- [ ] Alla `ChatOpenAI(...)`-anrop inkluderar `use_responses_api=True`.
-- [ ] Noll träffar för `rg "choices\[0\]"` — all åtkomst till svar använder `resp.output_text` eller Responses output-schema.
-- [ ] Inget `response_format` på toppnivå; all strukturerad output använder `text={"format": {...}}`.
-- [ ] `openai>=1.108.1` och `azure-identity` i `requirements.txt` eller `pyproject.toml`; beroenden ominstallerade.
-- [ ] `store=False` satt på varje `responses.create`-anrop.
-- [ ] Ingen `api_version` vid klientkonstruktion; `AZURE_OPENAI_API_VERSION` borttagen från miljöfiler och infrastruktur.
+- [ ] Inga träffar för `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` i migrerade filer.
+- [ ] Inga träffar för `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — alla konstruktorer använder `OpenAI`/`AsyncOpenAI` med v1-slutpunkten.
+- [ ] Inga träffar för `rg "models\.github\.ai|models\.inference\.ai\.azure"` — kodvägar för GitHub Models har tagits bort.
+- [ ] Inga träffar för `rg "OpenAIChatCompletionClient"` — MAF 1.0.0+ använder `OpenAIChatClient` (som använder Responses API). För versioner före 1.0.0 ska du uppgradera till `agent-framework-openai>=1.0.0`.
+- [ ] Alla `ChatOpenAI(...)` anrop inkluderar `use_responses_api=True`.
+- [ ] Inga träffar för `rg "choices\[0\]"` — all åtkomst till svar använder `resp.output_text` eller Responses-utdataschemat.
+- [ ] Ingen `response_format` på toppnivå; all strukturerad utdata använder `text={"format": {...}}`.
+- [ ] `openai>=1.108.1` och `azure-identity` i `requirements.txt` eller `pyproject.toml`; beroenden har installerats om.
+- [ ] `store=False` anges vid varje `responses.create` anrop.
+- [ ] Ingen `api_version` vid konstruktion av klienten; `AZURE_OPENAI_API_VERSION` har tagits bort från miljöfiler och infrastruktur.
 
-### Testinfrastrukturgrindar (alla måste passera)
+### Kontroller för testinfrastruktur (alla måste godkännas)
 
-- [ ] Noll träffar för `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
-- [ ] Noll träffar för `rg "_azure_ad_token_provider" tests/` — assertions uppdaterade för att kontrollera `isinstance(client, AsyncOpenAI)` eller `base_url`.
-- [ ] Noll träffar för `rg "prompt_filter_results|content_filter_results" tests/` — Azure-specifika filtermocks borttagna.
+- [ ] Inga träffar för `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
+- [ ] Inga träffar för `rg "_azure_ad_token_provider" tests/` — kontrollerna har uppdaterats för att verifiera `isinstance(client, AsyncOpenAI)` eller `base_url`.
+- [ ] Inga träffar för `rg "prompt_filter_results|content_filter_results" tests/` — Azure-specifika filtermocks har tagits bort.
 - [ ] Mock-fixtures använder `kwargs.get("input")` inte `kwargs.get("messages")`.
-- [ ] Snapshot- / golden-filer uppdaterade till Responses streaming-form (ingen `choices[0]`, `function_call`, `logprobs` etc.).
-- [ ] `pytest` går igenom utan fel efter alla testuppdateringar.
+- [ ] Ögonblicksbilder / golden-filer har uppdaterats till Responses-formatet för strömning (inga `choices[0]`, `function_call`, `logprobs`osv.).
+- [ ] `pytest` godkänns utan fel efter alla testuppdateringar.
 
-### Beteendegrindar (verifiera manuellt eller via testrigg)
+### Beteendekontroller (verifiera manuellt eller med en testharness)
 
-- [ ] **Grundläggande completion**: icke-streamande `responses.create` returnerar icke-tomt `output_text`.
-- [ ] **Streamparitet**: om den ursprungliga koden använde streaming, så strömmar den migrerade koden och avger `response.output_text.delta`-händelser med icke-tomma deltas.
-- [ ] **Strukturerad output**: om `text.format` används med `json_schema` lyckas `json.loads(resp.output_text)` och matchar schemat.
-- [ ] **Verktygsanropsloop**: om verktyg används, utfärdar modellen verktygsanrop, appen exekverar dem, och uppföljningsförfrågan returnerar slutlig `output_text` (ingen oändlig loop).
-- [ ] **Async-paritet**: om `AsyncAzureOpenAI` användes fungerar motsvarande `AsyncOpenAI` med `await`.
-- [ ] **Felränta**: inga nya 400/401/404-fel jämfört med pre-migreringsbaslinjen.
+- [ ] **Grundläggande komplettering**: icke-strömmande `responses.create` returnerar icke-tomt `output_text`.
+- [ ] **Likvärdig strömning**: om den ursprungliga koden använde strömning ska den migrerade koden strömma och generera `response.output_text.delta` händelser med icke-tomma delta.
+- [ ] **Strukturerad utdata**: om `text.format` används med `json_schema`, `json.loads(resp.output_text)` lyckas och följer schemat.
+- [ ] **Loop för verktygsanrop**: om verktyg används gör modellen verktygsanrop, appen kör dem och den uppföljande begäran returnerar ett slutligt `output_text` (ingen oändlig loop).
+- [ ] **Asynkron likvärdighet**: om `AsyncAzureOpenAI` användes `AsyncOpenAI` fungerar motsvarande med `await`.
+- [ ] **Felfrekvens**: inga nya 400- eller/401/404-fel jämfört med utgångsläget före migreringen.
 
-### Leveranser
+### Leverabler
 
-- Sammanfattning inkluderar redigerade filer, före/efter-räkningar av legacy-anropsställen, och nästa steg.
-- Ändringar är endast arbetskatalogsredigeringar (inga commits).
+- Sammanfattningen innehåller redigerade filer, antal anropsställen med äldre kod före/och efter migreringen samt nästa steg.
+- Ändringarna är endast redigeringar i arbetskopian (inga incheckningar).
 
 ---
 
-## SDK Versionskrav
+## Krav på SDK-version
 
 | Paket | Minsta version |
 |---------|----------------|
@@ -412,14 +411,14 @@ För felsökning av fel och fallgropar, se [troubleshooting.md](./references/tro
 
 ## Referenser
 
-- [Fusklapp — alla kodsnuttar](./references/cheat-sheet.md)
-- [Testmigrering — mocks, snapshots, assertions](./references/test-migration.md)
+- [Fusklapp — alla kodexempel](./references/cheat-sheet.md)
+- [Testmigrering — mocks, ögonblicksbilder, kontroller](./references/test-migration.md)
 - [Felsökning — fel, risktabell, fallgropar](./references/troubleshooting.md)
-- [detect_legacy.py — automatiskt skannerverktyg](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
-- [Azure OpenAI Starter Kit](https://aka.ms/openai/start)
-- [Azure OpenAI Responses API docs](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
-- [Azure OpenAI API version lifecycle](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
-- [OpenAI Responses API reference](https://platform.openai.com/docs/api-reference/responses)
+- [detect_legacy.py — automatisk skanner](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
+- [Azure OpenAI-startpaket](https://aka.ms/openai/start)
+- [Dokumentation för Azure OpenAI Responses API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
+- [Livscykel för Azure OpenAI API-versioner](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
+- [Referens för OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses)
 
 ---
 

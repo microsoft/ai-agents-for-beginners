@@ -2,93 +2,93 @@
 name: deploying-scalable-agents
 license: MIT
 ---
-# Keičiamo masto agentų diegimas naudojant Microsoft Foundry
+# Keičiamo mastelio agentų diegimas naudojant Microsoft Foundry
 
-> Papildomas įgūdis, skirtas [16 pamokai – keičiamo masto agentų diegimas](../../../16-deploying-scalable-agents/README.md).
-> Naudokite jį, kad padėtumėte besimokančiajam perkelti agentą iš prototipo į keičiamo masto ir stebimą
-> gamybinę aplinką. Kiekvieną rekomendaciją pagrįskite pamokos turiniu ir
+> Papildomas įgūdis, skirtas [16 pamokai – Keičiamo mastelio agentų diegimas](../../../16-deploying-scalable-agents/README.md).
+> Naudokite jį padėdami besimokančiajam perkelti agentą nuo prototipo prie keičiamo mastelio ir stebimo
+> produkcinio diegimo. Kiekvieną rekomendaciją pagrįskite pamokos turiniu ir
 > vykdomu bloknotu; neišgalvokite Foundry API.
 
-## Aktyvinimo sąlygos
+## Suaktyvinimo sąlygos
 
-Aktyvinkite šį įgūdį, kai besimokantysis nori:
-- Diegti agentą į Microsoft Foundry kaip **priglobtą agentą** ir užtikrinti jo versijavimą bei stebimumą.
-- Pasirinkti iš **kliento priglobto, priglobto agento ir agento darbo eigos** diegimo šablonų.
-- Pridėti **modelių maršrutizavimą**, **atsakymų spartinimą podėlyje** arba **ribotą lygiagretumą**, kad būtų galima valdyti delsą ir išlaidas.
-- Pridėti **vertinimo vartus**, kad nebūtų galima išleisti prastos agento versijos.
-- Pridėti **žmogaus patvirtinimo cikle** žingsnį didelės rizikos veiksmams.
-- Įrankinti agentą **OpenTelemetry** sekimo funkcija, kad būtų užtikrintas gamybinės aplinkos stebimumas.
-- Atlikti įdiegto agento **dūmų testą** kaip greitą patikrą po diegimo.
+Suaktyvinkite šį įgūdį, kai besimokantysis nori:
+- Diegti agentą į Microsoft Foundry kaip **talpinamą agentą** ir užtikrinti, kad jis būtų versijuojamas bei/stebimas.
+- Pasirinkti iš **kliento aplinkoje talpinamo agento, talpinamo agento ir agentų darbo eigos** diegimo modelių.
+- Pridėti **modelių parinkimą**, **atsakymų spartinančiąją atmintinę**, arba **ribotą lygiagretumą** delsai ir sąnaudoms valdyti.
+- Pridėti **vertinimo patikrą** kad nebūtų galima išleisti prastos agento versijos.
+- Pridėti **žmogaus patvirtinimo cikle** etapą didelės rizikos veiksmams.
+- Instrumentuoti agentą naudojant **OpenTelemetry** sekimą, kad gamybinėje aplinkoje būtų galima stebėti veikimą.
+- **Atlikti** diegto agento dūminį testą kaip greitą patikrą po diegimo.
 
-## Pagrindinis mąstymo modelis
+## Pagrindinis veikimo modelis
 
-Gamybinis agentas daugiausia yra operacinis karkasas *aplink* modelį (~80 %),
-o ne pats modelis. Kiekvieną rekomendaciją susiekite su vienu iš šių aspektų:
+Gamybinį agentą daugiausia sudaro operacinis karkasas, *supantis* modelį, (~80%),
+o ne pats modelis. Susiekite kiekvieną rekomendaciją su vienu iš šių aspektų:
 
-| Aspektas | Prototipas → gamybinė aplinka |
+| Aspektas | Nuo prototipo iki gamybinės aplinkos |
 |---------|------------------------|
-| Priegloba | bloknotas → versijuota priglobta paslauga |
-| Tapatybė | jūsų `az login` → valdoma tapatybė + apribotos apimties RBAC |
-| Būsena | atmintyje → išorinė gijų / atminties saugykla |
-| Triktis | sekimo informacija → pakartotiniai bandymai, atsarginės parinktys, įspėjimai |
-| Išlaidos | „keli centai“ → sekamos, maršrutizuojamos, spartinamos podėlyje, biudžetuojamos |
-| Kokybė | vertinimas akimis → automatizuoti vertinimo vartai |
-| Patikimumas | jūs patvirtinate → strategija + žmogus patvirtinimo cikle |
+| Talpinimas | bloknotas → versijuojama talpinama paslauga |
+| Tapatybė | jūsų `az login` → valdoma tapatybė + ribotos apimties RBAC |
+| Būsena | atmintyje → išorinė gijų/atmintinė |
+| Gedimai | pėdsako informacija → pakartotiniai bandymai, atsarginės parinktys, įspėjimai |
+| Sąnaudos | „keli centai“ → sekamos, valdomos parinkimu, spartinančiąja atmintine ir biudžetu |
+| Kokybė | įvertinimas akimis → automatizuota vertinimo patikra |
+| Pasitikėjimas | jūs patvirtinate → politika + žmogaus patvirtinimas cikle |
 
-## Diegimo šablonai (pasirinkite vieną arba derinkite)
+## Diegimo modeliai (pasirinkite vieną arba derinkite)
 
-1. **Kliento priglobtas** — samprotavimo ciklas vykdomas jūsų procese. Maksimali kontrolė; jūs atsakote už mastelio keitimą ir būseną.
-2. **Priglobtas agentas (Foundry Agent Service)** — Foundry priglobia ciklą, saugo gijas, taiko RBAC / turinio saugos taisykles ir rodo agentą portale. Mažiau kontrolės, gerokai mažiau operacinės priežiūros.
-3. **Agento darbo eiga** — keli agentai / įrankiai sujungiami į grafą su šakojimusi, patvirtinimo mazgais ir patikimais kontroliniais taškais.
+1. **Kliento aplinkoje talpinamas agentas** — samprotavimo ciklas vykdomas jūsų procese. Daugiausia kontrolės; mastelio keitimu rūpinatės jūs,/taip pat ir būsena.
+2. **Talpinamas agentas (Foundry Agent Service)** — Foundry talpina ciklą, saugo gijas, taiko RBAC ir/turinio saugą, o agentą rodo portale. Mažiau kontrolės, bet gerokai mažiau operacinės priežiūros.
+3. **Agentų darbo eiga** — keli agentai ir/įrankiai sudaryti į šakotą grafą su šakojimosi, patvirtinimo mazgais ir patikimais kontroliniais taškais.
 
-## Gyvavimo ciklas (ciklas, kuriuo agentas išleidžiamas)
+## Gyvavimo ciklas (ciklas, kurio metu agentas išleidžiamas)
 
 `create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
-**Vertinimas neprisijungus yra vartai, o ne paskutinės minutės mintis** — versija neišleidžiama,
-jei nepasiekia nustatyto slenksčio. Stebėjimas prisijungus perduoda realias klaidas
-atgal į testų rinkinį neprisijungus.
+**Vertinimas neprisijungus yra patikra, o ne paskutinės minutės darbas** — versija neišleidžiama,
+jei nepasiekia nustatyto slenksčio. Stebėjimo realiuoju laiku duomenys apie faktinius gedimus grąžinami
+į neprisijungus vykdomų testų rinkinį.
 
-## Mastelio keitimo ir išlaidų valdymo priemonės (prioriteto tvarka)
+## Mastelio keitimo ir sąnaudų valdymo priemonės (pagal prioritetą)
 
-1. **Parinkite tinkamo dydžio modelį** — naudokite mažiausią modelį, kuris įveikia vertinimo vartus.
-2. **Maršrutizuokite pagal sudėtingumą** — paprastoms užklausoms naudokite mažą / greitą modelį, o tikram samprotavimui – didelį modelį (savo klasifikatorių arba Foundry Model Router).
-3. **Naudokite podėlį** — apdorokite beveik identiškas užklausas nekviesdami modelio.
-4. **Būsenos neturinti konstrukcija + ribotas lygiagretumas** — perkelkite būseną į išorinę saugyklą; pakartotinai bandykite su didėjančiomis delsomis.
+1. **Parinkite tinkamą modelio dydį** — naudokite mažiausią modelį, kuris įveikia vertinimo patikrą.
+2. **Parinkite modelį pagal sudėtingumą** — mažą,/greitą modelį paprastoms užklausoms, o didelį modelį tikram samprotavimui (savarankiškai sukurtas klasifikatorius arba Foundry Model Router).
+3. **Spartinančioji atmintinė** — pateikite beveik pasikartojančių užklausų atsakymus nekviesdami modelio.
+4. **Būsenos neturintis dizainas ir ribotas lygiagretumas** — perkelkite būseną į išorę; kartokite bandymus su didėjančiomis pauzėmis.
 
-## Pagrindiniai šablonai, kuriuos verta atkartoti
+## Svarbiausi atkartotini šablonai
 
-Nukreipkite besimokantįjį į šiuos šablonus bloknote
+Nurodykite besimokančiajam šiuos šablonus bloknote
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Užklausų apdorojimo programa**: podėlis → maršrutizavimas pagal sudėtingumą → sekimo intervalas → vykdymas → podėlis.
-- **Vertinimo vartai**: įvertinkite testų rinkinį neprisijungus; grąžinkite `pass_rate >= threshold` ir diekite tik tada, jei reikšmė yra true.
-- **Žmogaus patvirtinimas**: `@tool(approval_mode="always_require")` tokiems veiksmams kaip dideli pinigų grąžinimai.
+- **Užklausų apdorojimo tvarkytuvė**: spartinančioji atmintinė → parinkimas pagal sudėtingumą → sekimo atkarpa → vykdymas → spartinančioji atmintinė.
+- **Vertinimo patikra**: įvertinkite neprisijungus vykdomų testų rinkinį; grąžinkite `pass_rate >= threshold` ir diekite tik tuo atveju, jei reikšmė yra true.
+- **Žmogaus patvirtinimas**: `@tool(approval_mode="always_require")` tokiems veiksmams kaip didelės pinigų grąžinimo sumos.
 - **Sekimas**: apgaubkite kiekvieną užklausą `tracer.start_as_current_span(...)` ir nustatykite tokius atributus kaip `routed.model`, `customer.id`.
 
-## Įdiegto agento dūmų testavimas
+## Diegto agento dūminis testavimas
 
-Įdiegę patikrinkite, ar galinis punktas iš tiesų atsako (žalia diegimo būsena dar nereiškia, kad
-atsakoma). Naudokite veiksmą [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-per [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-su katalogu iš [`tests/`](../../../tests/README.md). Vykdyklė siunčia kiekvieną
-raginimą POST metodu į `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
-ir tikrina atsakymo tekstą. Naudokite **Foundry Agent Consumer** agentui arba
-projektui, jei turite kelis agentus. Paprašykite žetono, skirto Foundry auditorijai.
+Įdiegę patikrinkite, ar galinis punktas iš tikrųjų atsako (sėkmingai užbaigtas diegimas vis tiek gali būti
+neveiklus). Naudokite [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+veiksmą per [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+su katalogu, esančiu [`tests/`](../../../tests/README.md). Vykdyklė siunčia POST kiekvieną
+užklausą į `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+ir patikrina atsakymo tekstą. Naudokite **Foundry Agent Consumer** agentui arba
+projektui, jei naudojate kelis agentus. Paprašykite prieigos rakto, skirto Foundry auditorijai.
 
-Taikykite patikras sluoksniais: **dūmų testas** (pasiekiamas / atsako, po kiekvieno diegimo) → **vertinimas
-neprisijungus** (pakankamai geras išleidimui, prieš paaukštinimą) → **vertinimas prisijungus** (kaip
+Taikykite patikras sluoksniais: **dūminis testas** (pasiekiamas/atsako, kiekvienas diegimas) → **neprisijungus vykdomas
+vertinimas** (pakankamai geras išleisti prieš perkėlimą į kitą etapą) → **vertinimas realiuoju laiku** (kaip
 jis veikia realiomis sąlygomis, nuolat).
 
-## Įmonės lygmens kontrolės priemonės
+## Įmonės kontrolės priemonės
 
-- **RBAC**: kiekvienam priglobtam agentui suteikite valdomą tapatybę su mažiausiomis būtinomis teisėmis.
-- **MCP gamybinėje aplinkoje**: kiekvieną MCP serverį laikykite nepatikima riba — užfiksuokite versiją, apribokite tapatybės teises, tikrinkite išvestis, ribokite užklausų dažnį, niekada neatskleiskite slaptų duomenų.
+- **RBAC**: kiekvienam talpinamam agentui suteikite valdomą tapatybę su mažiausiomis būtinomis teisėmis.
+- **MCP gamybinėje aplinkoje**: kiekvieną MCP serverį laikykite nepatikima riba — užfiksuokite versiją, apribokite tapatybės teises, tikrinkite išvestis, ribokite užklausų dažnį ir niekada neatskleiskite paslapčių.
 
 ## Asistento apsaugos priemonės
 
 - Pirmenybę teikite kanoniniam `FoundryChatClient(...)` + `provider.as_agent(...)` šablonui, naudojamam visame kurse.
-- Nežadėkite nepatikrintų tiesioginių Azure rezultatų; rekomenduokite dūmų testavimo darbo eigą, kad būtų patvirtintas diegimas.
-- Vertinimo ir išlaidų rekomendacijas pateikite kartu: vertinimas nustato minimalų kokybės lygį, o maršrutizavimas / spartinimas podėlyje padeda išlaikyti išlaidas artimas tam lygiui.
+- Nežadėkite nepatikrintų veikimo rezultatų tiesioginėje Azure aplinkoje; rekomenduokite dūminio testavimo darbo eigą diegimui patvirtinti.
+- Vertinimo ir sąnaudų rekomendacijas susiekite: vertinimas nustato žemiausią priimtiną kokybės lygį, o parinkimas/ir spartinančioji atmintinė padeda išlaikyti sąnaudas arti to lygio.
 
 ---
 

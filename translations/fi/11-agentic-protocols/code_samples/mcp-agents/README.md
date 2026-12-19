@@ -1,48 +1,48 @@
-# Agenttien välisten viestintäjärjestelmien rakentaminen MCP:n avulla
+# Agenttien välisen viestinnän rakentaminen MCP:n avulla
 
-> Tässä esimerkissä käytetään MCP Python SDK:n versiota 2.3.0 Streamable HTTP:n, edistymispäivitysten, ihmisen antaman syötteen pyytämisen ja muistissa olevan tapahtumavaraston esittelyyn. Asiakasistuntoja ei säilytetä prosessin uudelleenkäynnistysten yli. Palvelimen käynnistämää näytteenottoa ei käytetä; yhdistä mallipalveluntarjoaja suoraan, kun palvelin tarvitsee mallin tuottamaa sisältöä.
+> Tässä esimerkissä käytetään MCP Python SDK 2.3.0:aa Streamable HTTP:n, edistymispäivitysten, ihmisen antaman lisätiedon pyytämisen ja muistissa olevan tapahtumavaraston havainnollistamiseen. Asiakasistuntoja ei säilytetä prosessin uudelleenkäynnistysten yli. Palvelimen käynnistämää näytteenottoa ei käytetä; yhdistä suoraan mallipalveluntarjoajaan, kun palvelin tarvitsee mallin luomaa sisältöä.
 
-MCP tarjoaa vakiotavan, jolla isännät voivat muodostaa yhteyden työkaluihin ja tietoihin. Tässä esimerkissä keskitytään SDK:n nykyisiin käytäntöihin Streamable HTTP:n, edistymisilmoitusten ja ihmisen antaman syötteen pyytämisen osalta. Katso nykyiset Agent Framework -integrointiohjeet [MCP SDK 2.x -siirtymisoppaasta](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
+MCP tarjoaa vakiotavan, jolla isännät voivat yhdistää työkaluihin ja dataan. Tässä esimerkissä keskitytään SDK:n nykyisiin käytäntöihin Streamable HTTP:n, edistymisilmoitusten ja lisätietojen pyytämisen osalta. Katso Agent Frameworkin nykyiset integrointiohjeet [MCP SDK 2.x:n siirtymisoppaasta](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-Itsenäinen asiakas käyttää `ClientSession`-ominaisuutta protokollatason edistymisen ja ihmisen antaman syötteen pyytämisen takaisinkutsujen suorassa esittelyssä. Tämä on erillään matalan tason istunnon välittämisestä Agent Frameworkin MCP-työkalulle; kehysympäristön hallinnoimille MCP-työkaluille käytä siirtymisoppaassa kuvattua korkean tason `mcp.Client`-elinkaarta.
+Erillinen asiakas käyttää `ClientSession` -toimintoa protokollatason edistymis- ja lisätietopyyntöjen takaisinkutsujen suoraan havainnollistamiseen. Tämä on eri asia kuin matalan tason istunnon välittäminen Agent Frameworkin MCP-työkalulle. Kehyksen hallinnoimissa MCP-työkaluissa käytä korkean tason `mcp.Client` elinkaarta, joka kuvataan siirtymisoppaassa.
 
-## Väärinkäsitys agenteista ja työkaluista
+## Agentti/-työkalua koskeva väärinkäsitys
 
-Kun yhä useammat kehittäjät tutustuvat agenttimaisia toimintoja sisältäviin työkaluihin (ne toimivat pitkiä aikoja, saattavat tarvita lisäsyötettä suorituksen aikana jne.), yleinen väärinkäsitys on, ettei MCP sovellu tähän lähinnä siksi, että työkalujen primitiivin varhaiset esimerkit keskittyivät yksinkertaisiin pyyntö-vastaus-malleihin.
+Kun yhä useammat kehittäjät tutkivat agenttimaista toimintaa sisältäviä työkaluja (jotka toimivat pitkään, saattavat tarvita lisätietoja kesken suorituksen jne.), yleinen väärinkäsitys on, ettei MCP sovellu tähän, koska sen työkalualkeisosan varhaiset esimerkit keskittyivät yksinkertaisiin pyyntö–vastaus-malleihin.
 
-MCP-työkalut voivat tukea pitkäkestoista agenttimaista toimintaa, kun isäntä ja palvelin toteuttavat asiaankuuluvat protokollaominaisuudet:
+MCP-työkalut voivat tukea pitkäkestoista agenttimaista toimintaa, kun isäntä ja palvelin toteuttavat tarvittavat protokollaominaisuudet:
 
-- **Suoratoisto ja osittaiset tulokset**: Reaaliaikaiset edistymispäivitykset suorituksen aikana
-- **Tapahtumien toisto**: Palvelin voi tarjota tapahtumavaraston tuetuille yhteyden uudelleenmuodostustilanteille; tämän esimerkin varasto on muistissa, eikä se ole pysyvä.
+- **Suoratoisto ja osittaiset tulokset**: Suorituksen aikaiset reaaliaikaiset edistymispäivitykset
+- **Tapahtumien toisto**: Palvelin voi tarjota tapahtumavaraston tuetuille yhteydenpalautusmenettelyille; tämän esimerkin varasto on muistissa, eikä se ole pysyvä.
 - **Pysyvyys**: Pysyvät resurssit voivat säilyttää tehtävän tilan palvelimen uudelleenkäynnistysten yli, kun niiden taustalla on pysyvä tallennustila.
-- **Monivaiheisuus**: Ihmisen antaman syötteen pyytämisen avulla palvelin voi pyytää ihmiseltä syötettä. Mallin tuottamaa sisältöä varten kutsu palveluntarjoajaa suoraan sen sijaan, että aloittaisit uusia palvelimen käynnistämiä näytteenottointegraatioita.
+- **Useita vuorovaikutuskierroksia**: Lisätietojen pyytäminen antaa palvelimelle mahdollisuuden pyytää käyttäjältä tietoja. Mallin luomaa sisältöä varten kutsu palveluntarjoajaa suoraan sen sijaan, että ottaisit käyttöön uusia palvelimen käynnistämiä näytteenottointegraatioita.
 
-Näitä ominaisuuksia voidaan yhdistellä monimutkaisten agenttimaisten ja moniagenttisovellusten toteuttamiseksi, ja ne kaikki voidaan ottaa käyttöön MCP-protokollassa.
+Näitä ominaisuuksia voidaan yhdistellä monimutkaisten agenttimaisten ja monen agentin sovellusten toteuttamiseksi, ja ne kaikki voidaan ottaa käyttöön MCP-protokollan päällä.
 
-Käytämme tässä oppaassa agentista nimitystä ”työkalu”, joka on käytettävissä MCP-palvelimella. Tämä edellyttää isäntäsovellusta, joka toteuttaa MCP-asiakkaan, muodostaa istunnon MCP-palvelimen kanssa ja voi kutsua agenttia.
+Tässä tekstissä agentilla tarkoitetaan työkalua, joka on käytettävissä MCP-palvelimella. Tämä edellyttää isäntäsovellusta, joka toteuttaa MCP-asiakkaan, muodostaa istunnon MCP-palvelimen kanssa ja voi kutsua agenttia.
 
 ## Mikä tekee MCP-työkalusta ”agenttimaisen”?
 
-Ennen toteutuksen käsittelyä selvitetään, mitä infrastruktuurin ominaisuuksia tarvitaan pitkäkestoisten agenttien tukemiseen.
+Ennen toteutukseen siirtymistä määrittelemme, millaisia infrastruktuurin ominaisuuksia pitkäkestoisten agenttien tukemiseen tarvitaan.
 
-> Määrittelemme agentin toimijaksi, joka voi toimia itsenäisesti pitkän aikaa ja käsitellä monimutkaisia tehtäviä, jotka saattavat edellyttää useita vuorovaikutuksia tai muutoksia reaaliaikaisen palautteen perusteella.
+> Määrittelemme agentin itsenäisesti pitkiä aikoja toimivaksi kokonaisuudeksi, joka pystyy käsittelemään monimutkaisia tehtäviä, jotka saattavat vaatia useita vuorovaikutuksia tai mukautuksia reaaliaikaisen palautteen perusteella.
 
 ### 1. Suoratoisto ja osittaiset tulokset
 
-Perinteiset pyyntö-vastaus-mallit eivät sovellu pitkäkestoisiin tehtäviin. Agenttien on voitava tarjota:
+Perinteiset pyyntö–vastaus-mallit eivät sovellu pitkäkestoisiin tehtäviin. Agenttien on pystyttävä tarjoamaan:
 
 - Reaaliaikaiset edistymispäivitykset
 - Välitulokset
 
-**MCP-tuki**: Resurssien päivitysilmoitukset mahdollistavat osittaisten tulosten suoratoiston, mutta tämä edellyttää huolellista suunnittelua, jotta vältetään ristiriidat JSON-RPC:n 1:1-pyyntö/vastaus-mallin kanssa.
+**MCP-tuki**: Resurssien päivitysilmoitukset mahdollistavat osittaisten tulosten suoratoiston, mutta tämä on suunniteltava huolellisesti, jotta vältetään ristiriidat JSON-RPC:n 1:1-pyyntö/–vastausmallin kanssa.
 
-| Ominaisuus                 | Käyttötapaus                                                                                                                                                                       | MCP-tuki                                                                                 |
+| Ominaisuus                    | Käyttötapaus                                                                                                                                                                       | MCP-tuki                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Reaaliaikaiset edistymispäivitykset | Käyttäjä pyytää koodikannan siirtotehtävää. Agentti välittää edistymisen: ”10 % – Riippuvuuksien analysointi... 25 % – TypeScript-tiedostojen muuntaminen... 50 % – Tuontien päivittäminen...” | ✅ Edistymisilmoitukset                                                                  |
-| Osittaiset tulokset            | ”Luo kirja” -tehtävä välittää osittaisia tuloksia, esim. 1) juonen rungon, 2) lukuluettelon, 3) kunkin luvun sen valmistuttua. Isäntä voi tarkastella, peruuttaa tai ohjata työtä missä tahansa vaiheessa. | ✅ Ilmoituksia voidaan ”laajentaa” sisältämään osittaisia tuloksia; katso PR-ehdotukset 383 ja 776 |
+| Reaaliaikaiset edistymispäivitykset | Käyttäjä pyytää koodikannan siirtämistä. Agentti suoratoistaa edistymistä: ”10 % – Analysoidaan riippuvuuksia... 25 % – Muunnetaan TypeScript-tiedostoja... 50 % – Päivitetään tuonteja...”          | ✅ Edistymisilmoitukset                                                                  |
+| Osittaiset tulokset            | ”Kirjan luominen” -tehtävä suoratoistaa osittaisia tuloksia, esimerkiksi 1) juonikaaren luonnos, 2) lukujen luettelo, 3) kukin luku valmistuessaan. Isäntä voi tarkastella, peruuttaa tai ohjata tehtävää missä tahansa vaiheessa. | ✅ Ilmoituksia voidaan ”laajentaa” niin, että ne sisältävät osittaisia tuloksia; katso PR-ehdotukset 383 ja 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Kuva 1:</strong> Kaavio havainnollistaa, kuinka MCP-agentti välittää reaaliaikaisia edistymispäivityksiä ja osittaisia tuloksia isäntäsovellukselle pitkäkestoisen tehtävän aikana, jolloin käyttäjä voi seurata suoritusta reaaliajassa.
+<strong>Kuva 1:</strong> Tämä kaavio havainnollistaa, kuinka MCP-agentti suoratoistaa reaaliaikaisia edistymispäivityksiä ja osittaisia tuloksia isäntäsovellukselle pitkäkestoisen tehtävän aikana, jolloin käyttäjä voi seurata suoritusta reaaliajassa.
 </div>
 
 ```mermaid
@@ -63,21 +63,21 @@ sequenceDiagram
     Host-->>User: Complete
 ```
 
-### 2. Jatkaminen
+### 2. Jatkaminen keskeytyksen jälkeen
 
-Agenttien on kyettävä käsittelemään verkkokatkokset hallitusti:
+Agenttien on selvittävä verkkoyhteyden keskeytyksistä hallitusti:
 
-- Yhteyden muodostaminen uudelleen asiakkaan yhteyden katkeamisen jälkeen
-- Jatkaminen siitä, mihin työ jäi (viestin uudelleenlähetys)
+- Muodosta yhteys uudelleen (asiakkaan) yhteyden katkeamisen jälkeen
+- Jatka siitä, mihin jäätiin (viestien uudelleenlähetys)
 
-**MCP-tuki**: Streamable HTTP voi toistaa tallennettuja tapahtumia, kun palvelin tarjoaa tapahtumavaraston. Tämän arkiston `SimpleEventStore` on muistissa, joten sen sisältö katoaa palvelimen pysähtyessä. Tässä esitellyt SDK 2.x -asiakasesimerkit kattavat aktiiviset yhteydet; ne eivät säilytä asiakkaan istuntotunnuksia tai jatka asiakkaan prosessia uudelleenkäynnistyksen jälkeen.
+**MCP-tuki**: Streamable HTTP voi toistaa tallennettuja tapahtumia, jos palvelin tarjoaa tapahtumavaraston. Tämän repositorion `SimpleEventStore` on muistissa, joten sen sisältö katoaa palvelimen pysähtyessä. Tässä esitellyt SDK 2.x -asiakasesimerkit kattavat aktiiviset yhteydet; ne eivät säilytä asiakkaan istuntotunnisteita eivätkä jatka asiakasprosessia uudelleenkäynnistyksen jälkeen.
 
-| Ominaisuus      | Käyttötapaus                                                                                                                                                   | MCP-tuki                                                                 |
+| Ominaisuus      | Käyttötapaus                                                                                                                                                   | MCP-tuki                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Tapahtumien toisto | Asiakas muodostaa yhteyden uudelleen palvelimen ollessa yhä käynnissä ja pyytää tapahtumia tallennetun tapahtumatunnuksen jälkeiseltä ajalta. | ✅ Streamable HTTP voi toistaa tapahtumia, kun tapahtumavarasto on määritetty; tässä esimerkissä käytetään muistissa olevaa tallennustilaa. |
+| Tapahtumien toisto | Asiakas muodostaa yhteyden uudelleen palvelimen ollessa edelleen käynnissä ja pyytää tapahtumia tallennetun tapahtumatunnisteen jälkeiseltä ajalta. | ✅ Streamable HTTP voi toistaa tapahtumia, kun tapahtumavarasto on määritetty; tässä esimerkissä käytetään muistissa olevaa tallennustilaa. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Kuva 2:</strong> Kaavio näyttää palvelinpuolen tapahtumien toistomallin. Esimerkin muistissa oleva varasto ei säily palvelimen uudelleenkäynnistyksen yli, eikä asiakas säilytä istuntotilaa.
+<strong>Kuva 2:</strong> Tämä kaavio esittää palvelimen puolella tapahtuvan tapahtumien toiston. Esimerkin muistissa oleva varasto ei säily palvelimen uudelleenkäynnistyksen yli, eikä asiakas säilytä istunnon tilaa.
 </div>
 
 ```mermaid
@@ -104,21 +104,21 @@ sequenceDiagram
 Pitkäkestoiset agentit tarvitsevat pysyvän tilan:
 
 - Tulokset säilyvät palvelimen uudelleenkäynnistysten yli
-- Tila voidaan noutaa sivukanavan kautta
-- Edistymisen seuranta istuntojen välillä
+- Tilaa voidaan tarkastella sivukanavan kautta
+- Edistymisen seuranta istuntojen yli
 
-**MCP-tuki**: MCP tukee nyt työkalukutsujen palautustyyppinä resurssilinkkiä. Nykyisin yksi mahdollinen malli on suunnitella työkalu, joka luo resurssin ja palauttaa heti resurssilinkin. Työkalu voi jatkaa tehtävän suorittamista taustalla ja päivittää resurssia. Asiakas voi puolestaan valita, että se kyselee resurssin tilaa osittaisten tai täydellisten tulosten saamiseksi (palvelimen tarjoamien resurssipäivitysten mukaan), tai tilata resurssin päivitysilmoitukset.
+**MCP-tuki**: MCP tukee nyt työkalukutsujen palautustyyppinä resurssilinkkiä. Yksi mahdollinen toimintamalli on suunnitella työkalu, joka luo resurssin ja palauttaa heti resurssilinkin. Työkalu voi jatkaa tehtävän käsittelyä taustalla ja päivittää resurssia. Asiakas voi puolestaan halutessaan kysellä resurssin tilaa saadakseen osittaisia tai täydellisiä tuloksia (palvelimen tarjoamien resurssipäivitysten perusteella) tai tilata resurssin päivitysilmoitukset.
 
-Yksi rajoitus on, että resurssien kyselemiseen tai päivitysten tilaamiseen voi kulua resursseja, mikä voi vaikuttaa toimintaan suuressa mittakaavassa. Yhteisössä on avoin ehdotus (mukaan lukien #992), jossa selvitetään mahdollisuutta lisätä webhookeja tai käynnistimiä, joiden avulla palvelin voi ilmoittaa päivityksistä asiakas-/isäntäsovellukselle.
+Yksi rajoitus on, että resurssien kyselemiseen tai päivitysten tilaamiseen voi kulua resursseja, millä on vaikutuksia mittakaavan kasvaessa. Yhteisössä on avoin ehdotus (johon sisältyy #992) mahdollisuuden selvittäminen siihen, että palvelin voisi ilmoittaa päivityksistä asiakkaalle kutsumillaan webhookeilla tai käynnistimillä/isäntäsovellukselle.
 
 | Ominaisuus    | Käyttötapaus                                                                                                                                        | MCP-tuki                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Pysyvyys | Palvelin kaatuu tiedonsiirtotehtävän aikana. Tulokset ja edistyminen säilyvät uudelleenkäynnistyksen yli, ja asiakas voi tarkistaa tilan ja jatkaa pysyvästä resurssista. | ✅ Resurssilinkit, pysyvä tallennustila ja tilailmoitukset |
+| Pysyvyys | Palvelin kaatuu datan siirtotehtävän aikana. Tulokset ja edistyminen säilyvät uudelleenkäynnistyksen yli, ja asiakas voi tarkistaa tilan ja jatkaa pysyvän resurssin avulla. | ✅ Resurssilinkit, pysyvä tallennustila ja tilailmoitukset |
 
-Nykyisin yleinen malli on suunnitella työkalu, joka luo resurssin ja palauttaa heti resurssilinkin. Työkalu voi käsitellä tehtävää taustalla, lähettää resurssi-ilmoituksia edistymispäivityksinä tai osittaisina tuloksina ja päivittää resurssin sisältöä tarpeen mukaan.
+Yleinen toimintamalli on suunnitella työkalu, joka luo resurssin ja palauttaa heti resurssilinkin. Työkalu voi käsitellä tehtävää taustalla, lähettää edistymispäivityksinä toimivia resurssi-ilmoituksia tai osittaisia tuloksia sekä päivittää resurssin sisältöä tarpeen mukaan.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Kuva 3:</strong> Kaavio havainnollistaa, kuinka MCP-agentit käyttävät pysyviä resursseja ja tilailmoituksia varmistaakseen, että pitkäkestoiset tehtävät säilyvät palvelimen uudelleenkäynnistysten yli. Näin asiakkaat voivat tarkistaa edistymisen ja noutaa tuloksia myös virhetilanteiden jälkeen.
+<strong>Kuva 3:</strong> Tämä kaavio havainnollistaa, kuinka MCP-agentit käyttävät pysyviä resursseja ja tilailmoituksia varmistaakseen, että pitkäkestoiset tehtävät säilyvät palvelimen uudelleenkäynnistysten yli. Näin asiakkaat voivat tarkistaa edistymisen ja hakea tuloksia myös virhetilanteiden jälkeen.
 </div>
 
 ```mermaid
@@ -143,22 +143,22 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 4. Monivaiheiset vuorovaikutukset
+### 4. Usean vuorovaikutuskierroksen käsittely
 
-Agentit tarvitsevat usein lisäsyötettä kesken suorituksen:
+Agentit tarvitsevat usein lisätietoja kesken suorituksen:
 
-- Ihmisen antama täsmennys tai hyväksyntä
-- Tekoälyn apu monimutkaisissa päätöksissä
+- Käyttäjän tarkennus tai hyväksyntä
+- Tekoälyavusteinen tuki monimutkaisiin päätöksiin
 - Parametrien dynaaminen säätäminen
 
-**MCP-tuki**: Ihmisen antaman syötteen pyytäminen mahdollistaa ihmiseltä saatavan syötteen. Agent Frameworkin siirtymisopas ei suosittele uusien palvelimen käynnistämien näytteenottointegraatioiden käyttöönottoa; kutsu mallipalveluntarjoajaa suoraan palvelimelta, kun tarvitaan tekoälyn tuottamaa sisältöä.
+**MCP-tuki**: Lisätietojen pyytäminen mahdollistaa käyttäjän antaman syötteen. Agent Frameworkin siirtymisopas ei enää suosittele uusien palvelimen käynnistämien näytteenottointegraatioiden käyttöönottoa; kutsu mallipalveluntarjoajaa suoraan palvelimelta, kun tarvitaan tekoälyn luomaa sisältöä.
 
 | Ominaisuus                 | Käyttötapaus                                                                                                                                     | MCP-tuki                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Monivaiheiset vuorovaikutukset | Matkavarausagentti pyytää käyttäjältä hinnan vahvistusta ennen varauksen viimeistelyä. | ✅ Ihmisen antaman syötteen pyytäminen |
+| Usean vuorovaikutuskierroksen käsittely | Matkanvarausagentti pyytää käyttäjältä hinnan vahvistusta ennen varaustapahtuman viimeistelyä. | ✅ Lisätietojen pyytäminen käyttäjältä |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Kuva 4:</strong> Kaavio esittää, kuinka MCP-palvelin voi pyytää ihmiseltä syötettä kesken suorituksen; mallikutsut ovat edelleen sovelluksen/palveluntarjoajan vastuulla.
+<strong>Kuva 4:</strong> Tämä kaavio kuvaa, kuinka MCP-palvelin voi pyytää käyttäjältä tietoja kesken suorituksen; mallikutsujen tekeminen on sovelluksen/palveluntarjoajan vastuulla.
 </div>
 
 ```mermaid
@@ -179,24 +179,24 @@ sequenceDiagram
     Server->>Host: ✅ Flight booked
 ```
 
-## Pitkäkestoisten agenttien toteuttaminen MCP:ssä – koodin yleiskatsaus
+## Pitkäkestoisten agenttien toteuttaminen MCP:llä – koodin yleiskatsaus
 
-Tässä esimerkissä käytetään MCP Python SDK:n versiota 2.3.0 ja Streamable HTTP:tä. Esimerkissä havainnollistetaan edistymisilmoituksia ja ihmisen antaman syötteen pyytämistä; palvelimessa on myös muistissa oleva tapahtumavarasto tapahtumien toiston esittelyä varten. Vuorovaikutteinen asiakas ei säilytä istuntotunnuksia eikä jatka toimintaa prosessin uudelleenkäynnistyksen jälkeen.
+Tässä esimerkissä käytetään MCP Python SDK 2.3.0:aa ja Streamable HTTP:tä. Se havainnollistaa edistymisilmoituksia ja lisätietojen pyytämistä; palvelimessa on myös muistissa oleva tapahtumavarasto tapahtumien toiston esittelyä varten. Vuorovaikutteinen asiakas ei säilytä istuntotunnisteita eikä jatka toimintaa prosessin uudelleenkäynnistyksen jälkeen.
 
 Toteutamme erityisesti palvelimen, jossa on kaksi ensisijaista agenttityökalua:
 
-- **Matka-agentti** - Simuloi matkanvarauspalvelua, joka pyytää hinnan vahvistamista
-- **Tutkimusagentti** - Simuloi tutkimustyönkulkua ja ilmoittaa, ettei se hae tietoja lähteistä tai kysy mallilta
+- **Matka-agentti** - Simuloi matkanvarauspalvelua, joka pyytää hinnan vahvistusta lisätietojen pyytämisen avulla
+- **Tutkimusagentti** - Simuloi tutkimuksen työnkulkua ja ilmoittaa, ettei se hae tietoja lähteistä tai mallilta
 
-Molemmat työkalut havainnollistavat edistymispäivityksiä. Matkatyökalu pyytää lisäksi ihmisen vahvistusta syötteen pyytämistoiminnolla. Tutkimustyökalu välttää tarkoituksella palvelimen käynnistämää näytteenottoa; tuotantopalvelinten tulisi kutsua mallipalveluntarjoajaansa suoraan.
+Molemmat työkalut havainnollistavat edistymispäivityksiä. Matkatyökalu pyytää lisäksi käyttäjän vahvistusta lisätietojen pyytämisen avulla. Tutkimustyökalu ei tarkoituksella käytä palvelimen käynnistämää näytteenottoa; tuotantopalvelinten tulee kutsua suoraan mallipalveluntarjoajaansa.
 
-### Keskeiset toteutusperiaatteet
+### Toteutuksen keskeiset käsitteet
 
-Seuraavissa osioissa esitellään palvelinpuolen agenttitoteutus ja asiakaspuolen isännän käsittely kunkin ominaisuuden osalta:
+Seuraavissa osioissa esitellään agentin toteutus palvelimen puolella sekä isännän käsittely asiakkaan puolella kunkin ominaisuuden osalta:
 
-#### Suoratoisto ja edistymispäivitykset – tehtävän tilan seuranta reaaliajassa
+#### Suoratoisto ja edistymispäivitykset – tehtävän tilan reaaliaikainen seuranta
 
-Suoratoiston avulla agentit voivat lähettää reaaliaikaisia edistymispäivityksiä pitkäkestoisten tehtävien aikana, jolloin käyttäjät pysyvät ajan tasalla tehtävän tilasta ja välituloksista.
+Suoratoiston avulla agentit voivat tarjota reaaliaikaisia edistymispäivityksiä pitkäkestoisten tehtävien aikana, jolloin käyttäjät pysyvät ajan tasalla tehtävän tilasta ja välituloksista.
 
 **Palvelimen toteutus (agentti lähettää edistymisilmoituksia):**
 
@@ -219,9 +219,9 @@ result = await session.call_tool(
 )
 ```
 
-#### Ihmisen antaman syötteen pyytäminen – käyttäjän syötteen pyytäminen
+#### Lisätietojen pyytäminen – käyttäjän syötteen pyytäminen
 
-Syötteen pyytämisen avulla agentit voivat pyytää käyttäjän syötettä kesken suorituksen. Tämä on olennaista vahvistusten, täsmennysten tai hyväksyntöjen saamiseksi pitkäkestoisten tehtävien aikana.
+Lisätietojen pyytäminen antaa agenteille mahdollisuuden pyytää käyttäjältä tietoja kesken suorituksen. Tämä on tärkeää vahvistusten, tarkennusten ja hyväksyntöjen saamiseksi pitkäkestoisten tehtävien aikana.
 
 **Palvelimen toteutus (agentti pyytää vahvistusta):**
 
@@ -240,7 +240,7 @@ elif elicit_result.action == "decline":
     booking_cancelled = True
 ```
 
-**Asiakkaan toteutus (isäntä tarjoaa syötteen pyytämisen takaisinkutsun):**
+**Asiakkaan toteutus (isäntä tarjoaa lisätietopyynnön takaisinkutsun):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -267,13 +267,13 @@ async with ClientSession(
 
 #### Mallikutsut
 
-Tämän esimerkin tutkimustyökalu on protokollademo, ei tekoälytutkija: se simuloi edistymistä ja ilmoittaa selvästi, ettei se hakenut tietoja lähteistä tai kysynyt mallilta. Kun palvelin tarvitsee mallin tuottamaa sisältöä, kutsu sen määritettyä palveluntarjoajaa suoraan. Nykyinen Agent Frameworkin siirtymisopas ei suosittele uusien palvelimen käynnistämien MCP-näytteenottointegraatioiden käyttöönottoa.
+Tämän esimerkin tutkimustyökalu on protokollademo, ei tekoälyä käyttävä tutkija: se simuloi edistymistä ja ilmoittaa selvästi, ettei se hakenut tietoja lähteistä tai mallilta. Kun palvelin tarvitsee mallin luomaa sisältöä, kutsu sen määritettyä palveluntarjoajaa suoraan. Nykyinen Agent Frameworkin siirtymisopas ei enää suosittele uusien palvelimen käynnistämien MCP-näytteenottointegraatioiden käyttöönottoa.
 
 #### Tapahtumien toisto tapahtumavaraston avulla
 
-Palvelin välittää `EventStore`-olion `MCPServer.streamable_http_app`-oliolle, jotta siirtotapa voi toistaa tallennetut tapahtumat. `SimpleEventStore` on muistissa, ja se säilyy vain palvelinprosessin elinkaaren ajan. Tämän esimerkin SDK 2.x -asiakkaat eivät säilytä istuntotunnuksia eivätkä jatka toimintaa asiakasprosessin uudelleenkäynnistyksen jälkeen.
+Palvelin välittää `EventStore` kuljetukselle `MCPServer.streamable_http_app` jotta `SimpleEventStore` se voi toistaa tallennetut tapahtumat.
 
-**Tapahtumavaraston toteutus (palvelin ylläpitää istuntotilaa):**
+**Tapahtumavaraston toteutus (palvelin säilyttää istunnon tilan):**
 
 ```python
 # From server/event_store.py - Simple in-memory event store
@@ -324,7 +324,7 @@ event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-Isäntäsovellus voi muodostaa yhteyden uudelleen ja pyytää tapahtumien toistoa, kun sillä on tarvittava siirtotilan tieto tallessa. Tässä esimerkissä ei tarkoituksella toteuteta asiakaspuolen tilan pysyvää tallennusta; tuotantosovellusten tulisi käyttää nykyistä SDK:n elinkaarta ja pysyvää tehtävävarastoa vanhan token-tiedostomallin kopioimisen sijaan.
+Isäntäsovellus voi muodostaa yhteyden uudelleen ja pyytää tapahtumien toistoa, jos sillä on hallussaan tarvittava kuljetustila. Tässä esimerkissä ei tarkoituksella toteuteta asiakkaan tilan pysyvää tallennusta; tuotantosovelluksissa tulee käyttää SDK:n nykyistä elinkaarta ja pysyvää tehtävävarastoa sen sijaan, että kopioitaisiin vanha tunnistetiedostomalli.
 
 ### Koodin rakenne
 
@@ -351,29 +351,29 @@ graph LR
 **Keskeiset tiedostot:**
 
 - **`server/server.py`** - MCP-palvelin, jossa on matkan vahvistus, simuloitu tutkimus, edistymispäivitykset ja valinnainen tapahtumien tallennus
-- **`client/client.py`** - Vuorovaikutteinen MCP SDK 2.x -asiakas, jossa käytetään nykyisiä Streamable HTTP-, edistymis- ja syötteenpyyntörajapintoja
-- **`client/long_running_client.py`** - Ei-vuorovaikutteinen edistymisilmoitusten demo
+- **`client/client.py`** - Vuorovaikutteinen MCP SDK 2.x -asiakas, joka käyttää nykyisiä Streamable HTTP-, edistymis- ja lisätietopyyntörajapintoja
+- **`client/long_running_client.py`** - Vuorovaikutukseton edistymisilmoitusten demo
 - **`server/event_store.py`** - Muistissa olevat ja SQLite-pohjaiset tapahtumavarastototeutukset
 
-## MCP-pohjaisen moniagenttiviestinnän laajentaminen
+## MCP:n laajentaminen usean agentin viestintään
 
-Yllä olevaa toteutusta voidaan laajentaa moniagenttijärjestelmiksi lisäämällä isäntäsovelluksen älykkyyttä ja laajentamalla sen toiminta-alaa:
+Yllä olevaa toteutusta voidaan laajentaa usean agentin järjestelmiin kehittämällä isäntäsovelluksen älykkyyttä ja laajuutta:
 
-- **Älykäs tehtävien jakaminen osatehtäviksi**: Isäntä analysoi monimutkaiset käyttäjäpyynnöt ja jakaa ne osatehtäviksi eri erikoistuneille agenteille
+- **Älykäs tehtävien jakaminen osatehtäviin**: Isäntä analysoi monimutkaiset käyttäjäpyynnöt ja jakaa ne osatehtäviin eri erikoistuneille agenteille
 - **Usean palvelimen koordinointi**: Isäntä ylläpitää yhteyksiä useisiin MCP-palvelimiin, joista kukin tarjoaa erilaisia agenttitoimintoja
-- **Tehtävien tilan hallinta**: Isäntä seuraa useiden samanaikaisten agenttitehtävien edistymistä ja käsittelee niiden riippuvuuksia ja järjestystä
-- **Vikasietoisuus ja uudelleenyritykset**: Isäntä hallitsee virhetilanteita, toteuttaa uudelleenyrityslogiikan ja reitittää tehtävät uudelleen, kun agentit eivät ole käytettävissä
-- **Tulosten yhdistäminen**: Isäntä yhdistää useiden agenttien tulokset yhtenäisiksi lopputuloksiksi
+- **Tehtävän tilan hallinta**: Isäntä seuraa useiden samanaikaisten agenttitehtävien edistymistä sekä hallitsee riippuvuuksia ja suoritusjärjestystä
+- **Vikasietoisuus ja uudelleenyritykset**: Isäntä hallitsee virhetilanteita, toteuttaa uudelleenyrityslogiikan ja ohjaa tehtävät uudelleen, kun agentit eivät ole käytettävissä
+- **Tulosten synteesi**: Isäntä yhdistää useiden agenttien tuotokset yhtenäisiksi lopputuloksiksi
 
-Isännästä kehittyy yksinkertaisen asiakkaan sijaan älykäs orkestroija, joka koordinoi hajautettuja agenttitoimintoja ja säilyttää samalla saman MCP-protokollaperustan.
+Isäntä kehittyy yksinkertaisesta asiakkaasta älykkääksi orkestroijaksi, joka koordinoi hajautettuja agenttitoimintoja ja säilyttää samalla MCP-protokollan perustan.
 
 ## Yhteenveto
 
-MCP-työkalut voivat tarjota edistymistietoja ja pyytää käyttäjältä syötettä ottamatta vastuulleen isännän mallipalveluntarjoajaan liittyviä tehtäviä. Pidä asiakkaan ja palvelimen tila selkeästi määriteltynä ja käytä pysyvää tallennustilaa, kun tehtävän on säilyttävä prosessin uudelleenkäynnistysten yli.
+MCP-työkalut voivat ilmoittaa edistymisestä ja pyytää käyttäjältä tietoja ottamatta vastuulleen isännän mallipalveluntarjoajaa koskevia tehtäviä. Pidä asiakkaan ja/palvelimen tila selkeästi määriteltynä ja käytä pysyvää tallennustilaa, kun tehtävän on säilyttävä prosessin uudelleenkäynnistysten yli.
 
 ## Aloittaminen
 
-Oletko valmis rakentamaan oman agenttien välisen järjestelmäsi? Toimi näin:
+Haluatko rakentaa oman agenttienvälisen järjestelmän? Seuraa näitä ohjeita:
 
 ### 1. Suorita demo
 
@@ -387,10 +387,10 @@ python -m client.client --url http://127.0.0.1:8006/mcp
 
 **Vuorovaikutteisen tilan käytettävissä olevat komennot:**
 
-- `travel_agent` - Varaa matka ja vahvista hinta syötteen pyytämisen avulla
-- `research_agent` - Simuloi tutkimustyönkulkua (lähteistä ei haeta tietoja eikä mallilta kysytä)
+- `travel_agent` - Varaa matka ja vahvista hinta lisätietojen pyytämisen avulla
+- `research_agent` - Simuloi tutkimuksen työnkulkua (lähteitä tai mallia ei kysellä)
 - `list` - Näytä kaikki käytettävissä olevat työkalut
-- `help` - Näytä komentojen yksityiskohtainen ohje
+- `help` - Näytä komentojen yksityiskohtaiset ohjeet
 - `quit` - Poistu asiakkaasta
 
 Suorita lyhyt edistymisdemo toisessa pääteikkunassa komennolla:
@@ -405,11 +405,11 @@ Muistissa oleva tapahtumavarasto katoaa, kun palvelin pysähtyy. Esimerkki ei ja
 
 - **Tutustu esimerkkeihin**: Katso tämä [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
 - **Liity yhteisöön**: Osallistu MCP-keskusteluihin GitHubissa
-- **Kokeile**: Aloita yksinkertaisella työkalulla ja lisää edistymisilmoituksia, syötteen pyytämistä ja moniagenttikoordinointia
+- **Kokeile**: Aloita yksinkertaisesta työkalusta ja lisää edistymisilmoituksia, lisätietojen pyytämistä ja usean agentin koordinointia
 
-Tämä havainnollistaa, miten MCP mahdollistaa älykkäät agenttitoiminnot säilyttäen samalla työkalupohjaisen yksinkertaisuuden.
+Tämä havainnollistaa, kuinka MCP mahdollistaa älykkään agenttitoiminnan säilyttäen samalla työkalupohjaisen yksinkertaisuuden.
 
-Kaiken kaikkiaan MCP-protokollamääritys kehittyy nopeasti; lukijaa kehotetaan tutustumaan viralliseen dokumentaatiosivustoon uusimpien päivitysten saamiseksi - https://modelcontextprotocol.io/introduction
+Kaiken kaikkiaan MCP-protokollan määritys kehittyy nopeasti; lukijaa kehotetaan tutustumaan viralliseen dokumentaatiosivustoon saadakseen uusimmat päivitykset - https://modelcontextprotocol.io/introduction
 
 ---
 

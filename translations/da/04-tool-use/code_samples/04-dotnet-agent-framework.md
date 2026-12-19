@@ -2,30 +2,30 @@
 
 ## 📋 Læringsmål
 
-Denne notesbog demonstrerer integrationsmønstre for værktøjer på virksomhedsniveau ved hjælp af Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du lærer at bygge avancerede agenter med flere specialiserede værktøjer ved at udnytte C#'s stærke typning og .NET's funktioner til virksomheder.
+Denne notesbog demonstrerer integrationsmønstre for værktøjer på virksomhedsniveau med Microsoft Agent Framework i .NET og Microsoft Foundry (Responses API). Du lærer at bygge avancerede agenter med flere specialiserede værktøjer ved hjælp af C#'s stærke typning og .NET's funktioner til virksomheder.
 
-### Avancerede værktøjsfunktioner, du mestrer
+### Avancerede værktøjsfunktioner, du vil lære
 
-- 🔧 **Arkitektur med flere værktøjer**: Opbygning af agenter med flere specialiserede funktioner
+- 🔧 **Arkitektur med flere værktøjer**: Bygning af agenter med flere specialiserede funktioner
 - 🎯 **Typesikker værktøjsudførelse**: Udnyttelse af C#'s validering ved kompilering
-- 📊 **Værktøjsmønstre til virksomheder**: Produktionsklare værktøjsdesigns og fejlhåndtering
-- 🔗 **Værktøjssammensætning**: Kombination af værktøjer til komplekse forretningsarbejdsgange
+- 📊 **Mønstre for virksomhedsværktøjer**: Produktionsklart værktøjsdesign og fejlhåndtering
+- 🔗 **Sammensætning af værktøjer**: Kombination af værktøjer til komplekse forretningsarbejdsgange
 
 ## 🎯 Fordele ved .NET-værktøjsarkitektur
 
-### Værktøjsfunktioner til virksomheder
+### Virksomhedsfunktioner for værktøjer
 
 - **Validering ved kompilering**: Stærk typning sikrer, at værktøjsparametrene er korrekte
-- **Afhængighedsinjektion**: Integration med IoC-container til værktøjshåndtering
-- **Async/Await-mønstre**: Ikke-blokerende værktøjsudførelse med korrekt ressourcestyring
-- **Struktureret logning**: Indbygget logningsintegration til overvågning af værktøjsudførelse
+- **Afhængighedsinjektion**: Integration med IoC-container til administration af værktøjer
+- **Async/Await-mønstre**: Ikke-blokerende værktøjsudførelse med korrekt ressourcehåndtering
+- **Struktureret logføring**: Indbygget logføringsintegration til overvågning af værktøjsudførelse
 
 ### Produktionsklare mønstre
 
 - **Undtagelseshåndtering**: Omfattende fejlhåndtering med typede undtagelser
-- **Ressourcestyring**: Korrekte frigivelsesmønstre og hukommelsesstyring
-- **Performanceovervågning**: Indbyggede målepunkter og performanceoptællere
-- **Konfigurationsstyring**: Typesikker konfiguration med validering
+- **Ressourcehåndtering**: Korrekte mønstre for frigivelse og hukommelseshåndtering
+- **Ydeevneovervågning**: Indbyggede målepunkter og ydeevnetællere
+- **Konfigurationshåndtering**: Typesikker konfiguration med validering
 
 ## 🔧 Teknisk arkitektur
 
@@ -33,9 +33,9 @@ Denne notesbog demonstrerer integrationsmønstre for værktøjer på virksomheds
 
 - **Microsoft.Extensions.AI**: Samlet abstraktionslag for værktøjer
 - **Microsoft.Agents.AI**: Orkestrering af værktøjer på virksomhedsniveau
-- **Microsoft Foundry (Responses API)**: Højtydende API-klient med forbindelsespooling
+- **Microsoft Foundry (Responses API)**: Højtydende API-klient med forbindelsespulje
 
-### Pipeline til værktøjsudførelse
+### Pipeline for værktøjsudførelse
 
 ```mermaid
 graph LR
@@ -54,36 +54,36 @@ graph LR
 
 ### 1. **Databehandlingsværktøjer**
 
-- **Inputvalidering**: Stærk typning med dataannoteringer
-- **Transformationshandlinger**: Typesikker datakonvertering og -formatering
-- **Forretningslogik**: Domænespecifikke beregnings- og analyseværktøjer
-- **Outputformatering**: Generering af strukturerede svar
+- **Validering af input**: Stærk typning med dataannoteringer
+- **Transformeringsoperationer**: Typesikker datakonvertering og -formatering
+- **Forretningslogik**: Domænespecifikke værktøjer til beregning og analyse
+- **Formatering af output**: Generering af strukturerede svar
 
 ### 2. **Integrationsværktøjer** 
 
-- **API-forbindelser**: Integration med RESTful-tjenester via HttpClient
+- **API-forbindelser**: Integration med REST-tjenester via HttpClient
 - **Databaseværktøjer**: Entity Framework-integration til dataadgang
 - **Filhandlinger**: Sikre filsystemhandlinger med validering
-- **Eksterne tjenester**: Mønstre til integration med tredjepartstjenester
+- **Eksterne tjenester**: Integrationsmønstre for tredjepartstjenester
 
 ### 3. **Hjælpeværktøjer**
 
-- **Tekstbehandling**: Hjælpefunktioner til strengmanipulation og -formatering
-- **Dato- og klokkeslætsoperationer**: Kulturbevidste dato- og klokkeslætsberegninger
+- **Tekstbehandling**: Værktøjer til strengmanipulation og -formatering
+- **Dato/Tidsoperationer**: Kulturbevidste dato/og tidsberegninger
 - **Matematiske værktøjer**: Præcisionsberegninger og statistiske operationer
-- **Valideringsværktøjer**: Validering af forretningsregler og dataverificering
+- **Valideringsværktøjer**: Validering af forretningsregler og dataverifikation
 
-Klar til at bygge agenter på virksomhedsniveau med stærke, typesikre værktøjsfunktioner i .NET? Lad os designe nogle professionelle løsninger! 🏢⚡
+Klar til at bygge agenter på virksomhedsniveau med effektive, typesikre værktøjsfunktioner i .NET? Lad os udforme professionelle løsninger! 🏢⚡
 
 ## 🚀 Kom godt i gang
 
-Agenterne i dette eksempel kører i processen. De kalder projektets Responses API for modelinferens; de er ikke registrerede agentversioner i Foundry. De fastlåste SDK-pakker markerer nogle Responses- og værktøjstyper som eksperimentelle; eksemplerne tilvælger eksplicit disse diagnostiske meddelelser.
+Agenterne i dette eksempel kører i processen. De kalder projektets Responses API til modelinferens; de er ikke registrerede agentversioner i Foundry. De fastlåste SDK-pakker markerer nogle Responses- og værktøjstyper som eksperimentelle; eksemplerne tilvælger udtrykkeligt disse diagnosticeringer.
 
 ### Forudsætninger
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller nyere
-- Et [Azure-abonnement](https://azure.microsoft.com/free/) med et Microsoft Foundry-projekt og en modeludrulning, der understøtter Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — log ind med `az login`
+- Et [Azure-abonnement](https://azure.microsoft.com/free/) med et Microsoft Foundry-projekt og en modelinstallation, der understøtter Responses
+- Brug [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — log ind med `az login`
 
 ### Påkrævede miljøvariabler
 
@@ -105,7 +105,7 @@ az login
 
 ### Eksempelkode
 
-Sådan kører du kodeeksemplet:
+Kør kodeeksemplet ved at
 
 ```bash
 # zsh/bash
@@ -113,7 +113,7 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Eller ved hjælp af dotnet CLI:
+Eller brug dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs

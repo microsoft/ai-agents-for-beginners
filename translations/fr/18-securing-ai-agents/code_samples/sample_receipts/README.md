@@ -1,24 +1,24 @@
-# Exemples de Reçus
+# Fichiers d’exemple de reçus
 
-Quatre fichiers de reçus pré-générés pour inspection sans exécuter le notebook.
+Quatre fichiers de reçus pré-générés à examiner sans exécuter le notebook.
 
-| Fichier | Ce que c'est |
+| Fichier | Description |
 |---|---|
-| `01_valid_receipt.json` | Un reçu valide signé pour un appel d'outil `lookup_flights`. La vérification retourne True. |
-| `02_tampered_receipt.json` | Le même reçu avec un champ modifié après signature. La vérification retourne False. |
-| `03_chain_three_receipts.json` | Une chaîne de trois reçus valides (search, hold, book) avec `previous_receipt_hash` reliant chacun à celui d'avant. |
-| `04_resigned_receipt.json` | Le même reçu altéré puis re-signé par un attaquant, avec la clé publique de l'attaquant intégrée. Vérifie avec la clé qu'il contient. Échoue avec la clé de l'émetteur. |
+| `01_valid_receipt.json` | Un reçu signé valide pour un `lookup_flights` appel d’outil. La vérification renvoie True. |
+| `02_tampered_receipt.json` | Le même reçu, avec un champ modifié après la signature. La vérification renvoie False. |
+| `03_chain_three_receipts.json` | Une chaîne de trois reçus valides (search, hold, book) avec `previous_receipt_hash` chacun étant lié au précédent. |
+| `04_resigned_receipt.json` | Le même reçu falsifié, puis resigné par un attaquant avec sa propre clé publique intégrée. La vérification réussit avec la clé qu’il contient. Elle échoue avec la clé de l’émetteur. |
 
-Les exemples signent directement les octets JCS canoniques de la charge utile avec Ed25519.
-SHA-256 reste utilisé pour les condensats de contenu et les liens de la chaîne de reçus, pas comme un
-préhachage supplémentaire avant la signature.
+Les fixtures signent directement les octets canoniques JCS du payload avec Ed25519.
+SHA-256 reste utilisé pour les condensats de contenu et les liens de la chaîne de reçus, mais pas comme un
+pré-hachage supplémentaire avant la signature.
 
 ## Vérification des exemples
 
-Dans `18-signed-receipts.ipynb`, exécutez d'abord Setup et les Sections 1 à 3.
-La Section 3 définit `verify_chain` ; les Sections 1 et 2 seules ne suffisent pas.
-Ensuite, exécutez le bloc suivant dans une nouvelle cellule, avec le répertoire de travail du notebook
-réglé sur `18-securing-ai-agents/code_samples`. Les chemins des exemples ci-dessous sont relatifs
+Dans `18-signed-receipts.ipynb`, exécutez d’abord Setup et les sections 1 à 3.
+La section 3 définit `verify_chain`; les sections 1 et 2 seules ne suffisent pas.
+Exécutez ensuite le bloc suivant dans une nouvelle cellule, en définissant le répertoire de travail du notebook
+sur `18-securing-ai-agents/code_samples`. Les chemins des fixtures ci-dessous sont relatifs
 à ce répertoire.
 
 ```python
@@ -51,7 +51,7 @@ print(f"Forged, checked against issuer key:  "
       f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-### Vérification de l'exemple sans Jupyter
+### Vérifier l’exemple sans Jupyter
 
 Depuis la racine du dépôt, installez les dépendances de la leçon et exécutez :
 
@@ -60,48 +60,48 @@ python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Ces tests exécutent les exemples Python du notebook et le bloc README exact
-ci-dessus. Ils vérifient aussi que la falsification et les clés non épinglées sont rejetées par les
-vérificateurs. Les tests sautent la cellule de configuration `%pip` du notebook car les dépendances
-sont installées séparément. Ils ne modifient ni le notebook ni les exemples.
+Ces tests exécutent les exemples Python du notebook et le bloc exact du README
+ci-dessus. Ils vérifient également que les vérificateurs rejettent les falsifications et les clés non épinglées. Les tests ignorent la cellule
+du notebook, car les dépendances `%pip` sont installées séparément. Ils ne modifient ni le notebook ni les fixtures.
+sont installées séparément. Ils ne modifient ni le notebook ni les fixtures.
 
 ## Comment ces fichiers ont été générés
 
-Les exemples utilisent le même chemin de code que le notebook, avec une clé de signature fixe
-et des horodatages fixes pour la reproductibilité des octets. Pour régénérer :
+Les fixtures utilisent le même chemin d’exécution que le notebook, avec une clé de signature fixe
+et des horodatages fixes pour garantir la reproductibilité octet par octet. Pour les régénérer :
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Le script est dans `generate_fixtures.py` dans ce répertoire.)
+(Le script se trouve à `generate_fixtures.py` dans ce répertoire.)
 
-`../test_signed_receipts.py` vérifie tout cela automatiquement : il exécute le
-code du carnet, vérifie ces quatre fixtures avec le carnet
+`../test_signed_receipts.py` vérifie automatiquement tout cela : il exécute le
+code du notebook, vérifie ces quatre fixtures avec le notebook
 `verify_receipt` et `verify_chain`, et confirme que la régénération des
-fixtures donne des octets identiques. Extrait de `code_samples` :
+fixtures produit des octets identiques. Depuis `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Ce que les étudiants apprennent en inspectant le JSON brut
+## Ce que les étudiants apprennent en examinant le JSON brut
 
-La lecture du format brut du reçu construit une intuition que les cellules du carnet
-ne fournissent pas toujours. Les étudiants qui survolent le JSON remarquent souvent :
+La lecture du format brut des reçus permet de développer une intuition que les cellules du notebook
+ne donnent pas toujours. Les étudiants qui parcourent rapidement le JSON remarquent souvent :
 
 1. La signature est une chaîne opaque en base64url, mais tous les autres champs sont du JSON
-   lisible en clair. La signature n’encrypte pas le contenu ; elle l’atteste.
-2. Le `public_key` est incorporé dans le reçu, ce qui rend le fichier
-   autonome mais ce n’est pas ce que vérifie un auditeur. Comparez
-   `02_tampered_receipt.json` avec `04_resigned_receipt.json` : les deux ont été
-   modifiés après la signature, mais le second a été re-signé avec la
-   clé de l’attaquant, donc il vérifie avec la clé qu’il contient. La clé
-   incorporée indique que le fichier est cohérent en interne. Seule une clé
-   obtenue ailleurs vous dit qui l’a émise.
+   lisible. La signature ne chiffre pas le contenu ; elle en atteste.
+2. La clé `public_key` est intégrée au reçu, ce qui rend le fichier
+   autonome, mais ce n’est pas ce que l’auditeur utilise pour vérifier. Comparez
+   `02_tampered_receipt.json` avec `04_resigned_receipt.json`: les deux ont été
+   modifiés après la signature, mais le second a été resigné avec la clé de l’attaquant
+   lui-même ; il est donc vérifié avec la clé qu’il contient. La clé intégrée
+   indique que le fichier est cohérent en interne. Seule une clé obtenue
+   ailleurs vous indique qui l’a émis.
 3. Modifier un seul caractère de n’importe quel champ en dehors de `signature`, puis
-   re-comparer ce fichier avec `02_tampered_receipt.json`, concrétise le
-   mécanisme au niveau des octets.
+   comparer à nouveau ce fichier avec `02_tampered_receipt.json`rend le
+   mécanisme au niveau des octets concret.
 
 ---
 

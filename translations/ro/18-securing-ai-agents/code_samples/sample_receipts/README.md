@@ -1,24 +1,24 @@
-# Fișe de chitanțe de probă
+# Fișiere exemplu de chitanțe
 
-Patru fișiere de chitanțe pre-generate pentru inspectare fără a rula caietul.
+Patru fișiere de chitanțe pre-generate pentru examinare fără a rula notebookul.
 
-| Fișier | Ce este |
+| Fișier | Ce conține |
 |---|---|
-| `01_valid_receipt.json` | O chitanță validă semnată pentru un apel de instrument `lookup_flights`. Verificarea returnează True. |
-| `02_tampered_receipt.json` | Aceeași chitanță cu un câmp modificat după semnare. Verificarea returnează False. |
-| `03_chain_three_receipts.json` | Un lanț de trei chitanțe valide (search, hold, book) cu `previous_receipt_hash` care leagă fiecare de precedentă. |
-| `04_resigned_receipt.json` | Aceeași chitanță manipulată și apoi re-semnată de un atacator, cu cheia publică a atacatorului inclusă. Verifică în raport cu cheia din ea. Eșuează față de cheia emițătorului. |
+| `01_valid_receipt.json` | O chitanță validă, semnată, pentru un `lookup_flights` apel de instrument. Verificarea returnează True. |
+| `02_tampered_receipt.json` | Aceeași chitanță, cu un câmp modificat după semnare. Verificarea returnează False. |
+| `03_chain_three_receipts.json` | Un lanț de trei chitanțe valide (search, hold, book) cu `previous_receipt_hash` care leagă fiecare chitanță de cea anterioară. |
+| `04_resigned_receipt.json` | Aceeași chitanță, modificată și apoi semnată din nou de un atacator, cu propria cheie publică a atacatorului încorporată. Verificarea reușește folosind cheia inclusă în chitanță. Eșuează folosind cheia emitentului. |
 
-Fișele semnează direct octeții canonici JCS ai încărcăturii folosind Ed25519.
-SHA-256 rămâne în uz pentru digesturi de conținut și linkuri în lanțul chitanțelor, nu ca un
+Fișierele de test semnează direct octeții JCS canonici ai payloadului cu Ed25519.
+SHA-256 rămâne utilizat pentru digesturile conținutului și legăturile lanțului de chitanțe, nu ca
 pre-hash suplimentar înainte de semnare.
 
 ## Verificarea exemplelor
 
-În `18-signed-receipts.ipynb`, rulează mai întâi Setup și Secțiunile 1 până la 3.
-Secțiunea 3 definește `verify_chain`; doar Secțiunile 1 și 2 nu sunt suficiente.
-Apoi rulează blocul următor într-o celulă nouă, cu directorul de lucru al caietului
-setat la `18-securing-ai-agents/code_samples`. Căile fișierelor din fixture de mai jos sunt relative
+În `18-signed-receipts.ipynb`, rulează mai întâi configurarea și secțiunile 1–3.
+Secțiunea 3 definește `verify_chain`; doar secțiunile 1 și 2 nu sunt suficiente.
+Apoi rulează următorul bloc într-o celulă nouă, cu directorul de lucru al notebookului
+setat la `18-securing-ai-agents/code_samples`. Căile fișierelor de test de mai jos sunt relative
 la acel director.
 
 ```python
@@ -53,55 +53,55 @@ print(f"Forged, checked against issuer key:  "
 
 ### Verificarea exemplului fără Jupyter
 
-Din rădăcina depozitului, instalează dependențele lecției și rulează:
+Din rădăcina repository-ului, instalează dependențele lecției și rulează:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Aceste teste execută exemplele Python din caiet și exact blocul README
-de mai sus. De asemenea, verifică ca manipularea și cheile nefixate să fie respinse de
-verificatori. Testele sar peste celula de setup `%pip` a caietului deoarece dependențele
-sunt instalate separat. Nu modifică caietul sau fixture-urile.
+Aceste teste execută exemplele Python din notebook și blocul exact din README
+de mai sus. De asemenea, verifică dacă verificatoarele resping modificările neautorizate și cheile nefixate. Testele ignoră celula
+de `%pip` configurare a notebookului, deoarece dependențele
+sunt instalate separat. Testele nu modifică notebookul sau fișierele de test.
 
-## Cum au fost generate acestea
+## Cum au fost generate
 
-Fixture-urile folosesc aceeași cale de cod ca și caietul, cu o cheie fixă de semnare
-și timestamp-uri fixe pentru reproducibilitate la nivel de octeți. Pentru a regenera:
+Fișierele de test folosesc aceeași cale de cod ca notebookul, cu o singură cheie fixă de semnare
+și marcaje temporale fixe pentru reproductibilitate la nivel de octet. Pentru regenerare:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Scriptul este la `generate_fixtures.py` în acest director.)
+(Scriptul se află la `generate_fixtures.py` în acest director.)
 
-`../test_signed_receipts.py` verifică toată aceasta automat: rulează
-codul caietului, verifică aceste patru fixture-uri cu
-`verify_receipt` și `verify_chain` ale caietului, și confirmă că regenerarea
-fixture-urilor produce exact aceiași octeți. Din `code_samples`:
+`../test_signed_receipts.py` verifică automat toate acestea: rulează codul
+notebookului, verifică aceste patru fișiere de test cu
+`verify_receipt` și `verify_chain`, și confirmă că regenerarea
+fișierelor de test produce octeți identici. Din `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Ce învață studenții din inspectarea JSON-ului brut
+## Ce învață studenții examinând JSON-ul brut
 
-Citirea formatului brut al chitanței dezvoltă intuiția pe care celulele din caiet
-nu o oferă întotdeauna. Studenții care răsfoiesc JSON-ul observă adesea:
+Citirea formatului brut al chitanței oferă o intuiție pe care celulele din notebook
+nu o oferă întotdeauna. Studenții care parcurg JSON-ul în grabă observă adesea:
 
-1. Semnătura este un șir opac base64url, dar fiecare alt câmp este JSON simplu
-   lizibil. Semnătura nu criptează conținutul; îl atestă.
-2. `public_key` este încorporat în chitanță, ceea ce face fișierul
-   auto-conținut, dar nu este ceea ce un auditor verifică. Compară
+1. Semnătura este un șir base64url opac, dar toate celelalte câmpuri sunt JSON
+   lizibil. Semnătura nu criptează conținutul; ea îl atestă.
+2. Cheia `public_key` este încorporată în chitanță, ceea ce face fișierul
+   autonom, dar nu este cheia cu care verifică un auditor. Compară
    `02_tampered_receipt.json` cu `04_resigned_receipt.json`: ambele au fost
-   modificate după semnare, dar al doilea a fost re-semnat cu cheia
-   atacatorului, deci verifică în raport cu cheia pe care o conține. Cheia
-   încorporată arată că fișierul este intern consistent. Numai o cheie obținută
+   modificate după semnare, dar a doua a fost semnată din nou cu cheia proprie
+   a atacatorului, așadar verificarea reușește folosind cheia pe care o conține. Cheia încorporată
+   îți spune că fișierul este consecvent intern. Numai o cheie obținută
    din altă parte îți spune cine l-a emis.
-3. Modificarea unui singur caracter din orice câmp în afara `signature`, apoi
-   re-compararea acestui fișier cu `02_tampered_receipt.json`, face mecanismul
-   la nivel de octeți concret.
+3. Modificarea unui singur caracter din orice câmp din afara `signature`, apoi
+   compararea din nou a acestui fișier cu `02_tampered_receipt.json`, face
+   mecanismul la nivel de octet concret.
 
 ---
 

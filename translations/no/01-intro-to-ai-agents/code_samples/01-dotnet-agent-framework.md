@@ -2,14 +2,14 @@
 
 ## 📋 Scenariooversikt
 
-Dette eksemplet viser hvordan du bygger en intelligent reiseplanleggingsagent ved hjelp av Microsoft Agent Framework for .NET. Agenten kan automatisk generere personlige reiseruter for dagsturer til tilfeldige reisemål rundt om i verden.
+Dette eksemplet viser hvordan du bygger en intelligent reiseplanleggingsagent ved hjelp av Microsoft Agent Framework for .NET. Agenten kan automatisk lage personlige dagsreiseplaner for tilfeldige reisemål rundt om i verden.
 
 ### Viktige funksjoner:
 
-- 🎲 **Valg av tilfeldig reisemål**: Bruker et tilpasset verktøy til å velge feriesteder
-- 🗺️ **Intelligent reiseplanlegging**: Lager detaljerte reiseruter dag for dag
-- 🔄 **Strømming i sanntid**: Støtter både umiddelbare svar og strømmende svar
-- 🛠️ **Integrasjon av tilpassede verktøy**: Viser hvordan du kan utvide agentens funksjoner
+- 🎲 **Tilfeldig valg av reisemål**: Bruker et egendefinert verktøy til å velge feriesteder
+- 🗺️ **Intelligent reiseplanlegging**: Lager detaljerte reiseplaner dag for dag
+- 🔄 **Strømming i sanntid**: Støtter både umiddelbare svar og strømming av svar
+- 🛠️ **Integrering av egendefinerte verktøy**: Viser hvordan du utvider agentens funksjoner
 
 ## 🔧 Teknisk arkitektur
 
@@ -18,14 +18,14 @@ Dette eksemplet viser hvordan du bygger en intelligent reiseplanleggingsagent ve
 - **Microsoft Agent Framework**: Den nyeste .NET-implementasjonen for utvikling av AI-agenter
 - **Microsoft Foundry (Responses API)**: Bruker Microsoft Foundry Responses API til modellinferens
 - **Azure Identity**: Sikker pålogging via `AzureCliCredential` (`az login`)
-- **Sikker konfigurasjon**: Miljøbasert håndtering av endepunkter
+- **Sikker konfigurasjon**: Endepunktadministrasjon basert på miljøvariabler
 
-### Viktige komponenter
+### Hovedkomponenter
 
-1. **AIAgent**: Hovedorkestratoren for agenten som håndterer samtaleflyten
-2. **Tilpassede verktøy**: `GetRandomDestination()`-funksjon som er tilgjengelig for agenten
+1. **AIAgent**: Hovedagenten som styrer samtaleflyten
+2. **Egendefinerte verktøy**: `GetRandomDestination()` funksjon som er tilgjengelig for agenten
 3. **Responses-klient**: Samtalegrensesnitt basert på Microsoft Foundry Responses
-4. **Støtte for strømming**: Mulighet for å generere svar i sanntid
+4. **Strømmestøtte**: Funksjoner for generering av svar i sanntid
 
 ### Integrasjonsmønster
 
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 Kom i gang
 
-Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De fastlåste SDK-pakkene merker noen Responses- og verktøytyper som eksperimentelle; eksemplene aktiverer eksplisitt disse diagnostikkmeldingene.
+Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De låste SDK-pakkene merker enkelte Responses- og verktøytyper som eksperimentelle; eksemplene velger eksplisitt å aktivere disse diagnostikkmeldingene.
 
 ### Forutsetninger
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller nyere
 - Et [Azure-abonnement](https://azure.microsoft.com/free/) med et Microsoft Foundry-prosjekt og en modelldistribusjon som støtter Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logg på med `az login`
+- Verktøyet [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logg på med `az login`
 
 ### Nødvendige miljøvariabler
 
@@ -68,7 +68,7 @@ az login
 
 ### Eksempelkode
 
-Slik kjører du kodeeksemplet:
+Slik kjører du kodeeksemplet,
 
 ```bash
 # zsh/bash
@@ -76,20 +76,20 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Eller ved hjelp av dotnet CLI:
+Eller med dotnet CLI:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Se [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) for den fullstendige koden.
+Se [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) for hele koden.
 
-## 🎓 Viktige læringspunkter
+## 🎓 Viktige punkter
 
-1. **Agentarkitektur**: Microsoft Agent Framework gir en ryddig, typesikker tilnærming til å bygge AI-agenter i .NET
-2. **Verktøyintegrasjon**: Funksjoner dekorert med `[Description]`-attributter blir tilgjengelige verktøy for agenten
-3. **Konfigurasjonsadministrasjon**: Miljøvariabler og sikker håndtering av legitimasjon følger anbefalte fremgangsmåter for .NET
-4. **Microsoft Foundry Responses API**: Agenten bruker Microsoft Foundry Responses API gjennom Azure.AI.Projects SDK
+1. **Agentarkitektur**: Microsoft Agent Framework tilbyr en ryddig, typesikker tilnærming til bygging av AI-agenter i .NET
+2. **Verktøyintegrering**: Funksjoner som er dekorert med `[Description]` attributter blir tilgjengelige verktøy for agenten
+3. **Konfigurasjonsadministrasjon**: Miljøvariabler og sikker håndtering av legitimasjon følger anbefalt praksis for .NET
+4. **Microsoft Foundry Responses API**: Agenten bruker Microsoft Foundry Responses API via Azure.AI.Projects SDK
 
 ## 🔗 Flere ressurser
 

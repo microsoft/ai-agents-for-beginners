@@ -1,26 +1,32 @@
-# TODO: Šio saugyklos prižiūrėtojas dar neredagavo šio failo
+# TODO: šios saugyklos prižiūrėtojas dar neredagavo šio failo
 
-**SAUGYKLOS SAVININKAS**: Ar norite, kad šiam produktui/projektui būtų teikiama Klientų aptarnavimo ir palaikymo (CSS) paslauga?
+**SAUGYKLOS SAVININKAS**: Ar norite klientų aptarnavimo ir pagalbos (CSS) pagalbos dėl šio produkto/projekto?
 
-- **Be CSS palaikymo:** Užpildykite šį šabloną su informacija apie tai, kaip pateikti problemas ir gauti pagalbą.
-- **Su CSS palaikymu:** Užpildykite formą adresu [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS padės jums nustatyti kitus veiksmus.
-- **Nežinote?** Užpildykite formą taip, tarsi atsakymas būtų „Taip“. CSS padės jums apsispręsti.
+- **CSS pagalbos nėra:** Užpildykite šį šabloną ir nurodykite, kaip pranešti apie problemas ir gauti pagalbos.
+- **Taip, CSS pagalba:** Užpildykite užklausos formą adresu [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS bendradarbiaus su jumis, kad/padėtų jums nustatyti tolesnius veiksmus.
+- **Nežinote??** Užpildykite užklausos formą taip, tarsi atsakymas būtų „Taip“. CSS padės jums apsispręsti.
 
-*Tuomet pašalinkite šį pirmąjį skyrių iš šio SUPPORT.MD failo prieš publikuodami savo saugyklą.*
+*Tada prieš paskelbdami savo saugyklą pašalinkite šią pirmąją antraštę iš šio SUPPORT.MD failo.*
 
-## Palaikymas
+## Pagalba
 
-## Kaip pateikti problemas ir gauti pagalbą  
+## Kaip pranešti apie problemas ir gauti pagalbos  
 
-Šis projektas naudoja „GitHub Issues“ klaidoms ir funkcijų užklausoms sekti. Prieš pateikdami naują problemą, ieškokite esamų problemų, kad išvengtumėte dublikatų. Naujas problemas pateikite kaip naują klaidą arba funkcijos užklausą.
+Šiame projekte klaidoms ir funkcijų pasiūlymams sekti naudojamos „GitHub Issues“. Prieš pateikdami naujas problemas, ieškokite esamų
+problemų, kad išvengtumėte dublikatų. Norėdami pateikti naują problemą, užregistruokite klaidą arba
+funkcijos pasiūlymą kaip naują Issue.
 
-Dėl pagalbos ir klausimų, susijusių su šio projekto naudojimu, prašome **SAUGYKLOS PRIŽIŪRĖTOJAS: ĮRAŠYKITE INSTRUKCIJAS ČIA, KAIP SUSISIEKTI SU SAUGYKLOS SAVININKAIS AR BENDRUOMENE DĖL PAGALBOS. TAI GALI BŪTI „STACK OVERFLOW“ ŽYMA AR KANALAS. KUR PADĖSITE ŽMONĖMS?**.
+Jei reikia pagalbos ar turite klausimų apie šio projekto naudojimą, prašome **SAUGYKLOS PRIŽIŪRĖTOJUI: ĮTERPKITE INSTRUKCIJAS ČIA
+KAIP KREIPTIS PAGALBOS Į SAUGYKLOS SAVININKUS AR BENDRUOMENĘ. TAI GALI BŪTI „STACK OVERFLOW“ ŽYMA ARBA KITA
+KUR PADĖSITE ŽMONĖMS?**.
 
-## Microsoft palaikymo politika  
+## „Microsoft“ pagalbos politika  
 
-Šio **PROJEKTO ar PRODUKTO** palaikymas apsiriboja aukščiau išvardytais ištekliais.
+Pagalba dėl šio **PROJEKTO ARBA PRODUKTO** apsiriboja pirmiau nurodytais ištekliais.
 
 ---
 
-**Atsakomybės apribojimas**:  
-Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipiame dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba turėtų būti laikomas autoritetingu šaltiniu. Kritinei informacijai rekomenduojama naudotis profesionalių vertėjų paslaugomis. Mes neprisiimame atsakomybės už nesusipratimus ar klaidingus aiškinimus, kylančius dėl šio vertimo naudojimo.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

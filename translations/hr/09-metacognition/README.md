@@ -1,40 +1,40 @@
-[![Dizajn više agenata](../../../translated_images/hr/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Dizajn višestrukih agenata](../../../translated_images/hr/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
 > _(Kliknite gornju sliku da biste pogledali videozapis ove lekcije)_
 # Metakognicija u agentima umjetne inteligencije
 
 ## Uvod
 
-[Pythonova bilježnica](./code_samples/09-python-agent-framework.ipynb) pokreće se u projektu Foundry pomoću prijave putem CLI-ja. Slijedite [upute za postavljanje tečaja](../00-course-setup/README.md#verify-your-setup); API ključ prikazan u zasebnom primjeru u nastavku nije potreban za bilježnicu.
+Bilježnica za [Python](./code_samples/09-python-agent-framework.ipynb) pokreće se u projektu Foundry koristeći vašu CLI prijavu. Slijedite upute za [postavljanje tečaja](../00-course-setup/README.md#verify-your-setup); API ključ prikazan u zasebnom primjeru u nastavku nije potreban za bilježnicu.
 
-Dobro došli na lekciju o metakogniciji u agentima umjetne inteligencije! Ovo je poglavlje namijenjeno početnicima koje zanima kako agenti umjetne inteligencije mogu razmišljati o vlastitim procesima razmišljanja. Do kraja ove lekcije razumjet ćete ključne pojmove i imat ćete praktične primjere za primjenu metakognicije u dizajnu agenata umjetne inteligencije.
+Dobro došli na lekciju o metakogniciji u agentima umjetne inteligencije! Ovo je poglavlje namijenjeno početnicima koje zanima kako agenti umjetne inteligencije mogu promišljati o vlastitim misaonim procesima. Do kraja ove lekcije razumjet ćete ključne pojmove i raspolagat ćete praktičnim primjerima koje možete primijeniti pri dizajniranju agenata umjetne inteligencije.
 
 ## Ciljevi učenja
 
-Nakon završetka ove lekcije moći ćete:
+Nakon što završite ovu lekciju, moći ćete:
 
-1. Razumjeti implikacije petlji zaključivanja u definicijama agenata.
-2. Upotrebljavati tehnike planiranja i evaluacije kako biste pomogli agentima koji se samostalno ispravljaju.
-3. Izraditi vlastite agente koji mogu manipulirati kodom radi izvršavanja zadataka.
+1. Razumjeti posljedice petlji zaključivanja u definicijama agenata.
+2. Koristiti tehnike planiranja i procjene kako biste pomogli agentima da se sami ispravljaju.
+3. Izraditi vlastite agente sposobne manipulirati kodom radi izvršavanja zadataka.
 
 ## Uvod u metakogniciju
 
-Metakognicija se odnosi na kognitivne procese višeg reda koji uključuju razmišljanje o vlastitom razmišljanju. Za agente umjetne inteligencije to znači da mogu procjenjivati i prilagođavati svoje postupke na temelju samosvijesti i prethodnih iskustava. Metakognicija, odnosno „razmišljanje o razmišljanju”, važan je pojam u razvoju agentnih sustava umjetne inteligencije. Podrazumijeva da sustavi umjetne inteligencije budu svjesni vlastitih unutarnjih procesa te da mogu nadzirati, regulirati i prilagođavati svoje ponašanje u skladu s tim. Slično kao što i mi postupamo kad procijenimo atmosferu u prostoriji ili promotrimo neki problem. Ta samosvijest može pomoći sustavima umjetne inteligencije da donose bolje odluke, prepoznaju pogreške i s vremenom poboljšaju svoju izvedbu – što nas ponovno povezuje s Turingovim testom i raspravom o tome hoće li umjetna inteligencija preuzeti kontrolu.
+Metakognicija se odnosi na kognitivne procese višeg reda koji uključuju razmišljanje o vlastitom razmišljanju. Za agente umjetne inteligencije to znači sposobnost procjene i prilagodbe vlastitih postupaka na temelju samosvijesti i prošlih iskustava. Metakognicija ili „razmišljanje o razmišljanju” važan je pojam u razvoju agentnih sustava umjetne inteligencije. Ona podrazumijeva da su sustavi umjetne inteligencije svjesni vlastitih unutarnjih procesa i da mogu pratiti, regulirati i prilagođavati svoje ponašanje u skladu s tim. Slično kao što mi postupamo kada procjenjujemo situaciju ili razmatramo problem. Ta samosvijest može pomoći sustavima umjetne inteligencije da donose bolje odluke, prepoznaju pogreške i s vremenom poboljšaju svoju izvedbu — što nas ponovno povezuje s Turingovim testom i raspravom o tome hoće li umjetna inteligencija preuzeti kontrolu.
 
-U kontekstu agentnih sustava umjetne inteligencije metakognicija može pomoći u rješavanju nekoliko izazova, kao što su:
+U kontekstu agentnih sustava umjetne inteligencije, metakognicija može pomoći u rješavanju nekoliko izazova, kao što su:
 - Transparentnost: osiguravanje da sustavi umjetne inteligencije mogu objasniti svoje zaključivanje i odluke.
-- Zaključivanje: unaprjeđivanje sposobnosti sustava umjetne inteligencije da sintetiziraju informacije i donose utemeljene odluke.
+- Zaključivanje: poboljšavanje sposobnosti sustava umjetne inteligencije da sintetiziraju informacije i donose dobre odluke.
 - Prilagodba: omogućavanje sustavima umjetne inteligencije da se prilagode novim okruženjima i promjenjivim uvjetima.
-- Percepcija: poboljšavanje točnosti sustava umjetne inteligencije u prepoznavanju i tumačenju podataka iz okruženja.
+- Percepcija: poboljšavanje točnosti sustava umjetne inteligencije pri prepoznavanju i tumačenju podataka iz okruženja.
 
 ### Što je metakognicija?
 
-Metakognicija, odnosno „razmišljanje o razmišljanju”, kognitivni je proces višeg reda koji uključuje samosvijest i samoregulaciju vlastitih kognitivnih procesa. U području umjetne inteligencije metakognicija omogućuje agentima da procjenjuju i prilagođavaju svoje strategije i postupke, što dovodi do boljih sposobnosti rješavanja problema i donošenja odluka. Razumijevanjem metakognicije možete dizajnirati agente umjetne inteligencije koji nisu samo inteligentniji, nego su i prilagodljiviji i učinkovitiji. U pravoj metakogniciji vidjeli biste kako umjetna inteligencija izričito razmišlja o vlastitom zaključivanju.
+Metakognicija ili „razmišljanje o razmišljanju” kognitivni je proces višeg reda koji uključuje samosvijest i samoregulaciju vlastitih kognitivnih procesa. U području umjetne inteligencije metakognicija agentima omogućuje da procjenjuju i prilagođavaju svoje strategije i postupke, čime poboljšavaju sposobnosti rješavanja problema i donošenja odluka. Razumijevanjem metakognicije možete dizajnirati agente umjetne inteligencije koji nisu samo inteligentniji nego i prilagodljiviji i učinkovitiji. Kod prave metakognicije vidjeli biste kako umjetna inteligencija izričito promišlja o vlastitom zaključivanju.
 
-Primjer: „Dao sam prednost jeftinijim letovima jer… možda propuštam izravne letove, pa ću ponovno provjeriti.”.
-Praćenje toga kako ili zašto je odabrala određenu rutu.
-- Uočavanje da je griješila jer se previše oslanjala na korisnikove prošle preferencije pa mijenja svoju strategiju donošenja odluka, a ne samo konačnu preporuku.
-- Prepoznavanje obrazaca poput: „Kad god korisnik spomene da je nešto ‘previše napučeno’, ne bih trebao samo ukloniti određene atrakcije, već i razmisliti o tome je li moj način odabira ‘najboljih atrakcija’ pogrešan ako ih uvijek rangiram prema popularnosti.”
+Primjer: „Dao sam prednost jeftinijim letovima jer… Možda propuštam izravne letove, pa ću ponovno provjeriti.”
+Praćenje načina ili razloga zbog kojeg je odabrala određenu rutu.
+- Primjećivanje da je došlo do pogrešaka zbog pretjeranog oslanjanja na korisničke preferencije iz prošlog puta, pa mijenja strategiju donošenja odluka, a ne samo konačnu preporuku.
+- Uočavanje obrazaca poput: „Kad god korisnik spomene da je nešto ‘prenapučeno’, ne bih trebao samo ukloniti određene atrakcije nego i preispitati svoju metodu odabira ‘najboljih atrakcija’ ako ih uvijek rangiram prema popularnosti.”
 
 ### Važnost metakognicije u agentima umjetne inteligencije
 
@@ -42,42 +42,42 @@ Metakognicija ima ključnu ulogu u dizajnu agenata umjetne inteligencije iz neko
 
 ![Važnost metakognicije](../../../translated_images/hr/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Samorefleksija: agenti mogu procjenjivati vlastitu izvedbu i prepoznavati područja koja treba poboljšati.
-- Prilagodljivost: agenti mogu mijenjati svoje strategije na temelju prošlih iskustava i promjenjivih okruženja.
+- Samorefleksija: agenti mogu procijeniti vlastitu izvedbu i prepoznati područja koja treba poboljšati.
+- Prilagodljivost: agenti mogu mijenjati svoje strategije na temelju prošlih iskustava i promjena u okruženju.
 - Ispravljanje pogrešaka: agenti mogu samostalno otkrivati i ispravljati pogreške, što dovodi do točnijih rezultata.
-- Upravljanje resursima: agenti mogu optimizirati upotrebu resursa, kao što su vrijeme i računalna snaga, planiranjem i procjenom svojih postupaka.
+- Upravljanje resursima: agenti mogu optimizirati korištenje resursa, kao što su vrijeme i računalna snaga, planiranjem i procjenom svojih postupaka.
 
 ## Komponente agenta umjetne inteligencije
 
-Prije nego što se posvetimo metakognitivnim procesima, važno je razumjeti osnovne komponente agenta umjetne inteligencije. Agent umjetne inteligencije obično se sastoji od:
+Prije nego što se posvetimo metakognitivnim procesima, važno je razumjeti osnovne komponente agenta umjetne inteligencije. Agent umjetne inteligencije obično se sastoji od sljedećeg:
 
-- Osobnosti: osobnost i značajke agenta koje određuju kako komunicira s korisnicima.
+- Persona: osobnost i karakteristike agenta koje određuju način na koji komunicira s korisnicima.
 - Alati: mogućnosti i funkcije koje agent može izvršavati.
 - Vještine: znanje i stručnost koje agent posjeduje.
 
-Te komponente zajedno čine „jedinicu stručnosti” koja može obavljati određene zadatke.
+Te komponente zajedno čine „jedinicu stručnosti” koja može izvršavati određene zadatke.
 
 **Primjer**:
-Zamislite putničku agenciju, odnosno uslugu agenta koja ne samo da planira vaš odmor nego prilagođava i svoju rutu na temelju podataka u stvarnom vremenu i iskustava s putovanjima prijašnjih klijenata.
+Razmotrite putničkog agenta — uslugu koja ne samo da planira vaš odmor nego i prilagođava svoj pristup na temelju podataka u stvarnom vremenu i iskustava s prijašnjih putovanja korisnika.
 
 ### Primjer: metakognicija u usluzi putničkog agenta
 
-Zamislite da dizajnirate uslugu putničkog agenta koju pokreće umjetna inteligencija. Taj agent, „Putnički agent”, pomaže korisnicima pri planiranju odmora. Da bi uključio metakogniciju, Putnički agent mora procjenjivati i prilagođavati svoje postupke na temelju samosvijesti i prošlih iskustava. Evo kako bi metakognicija mogla imati ulogu:
+Zamislite da dizajnirate uslugu putničkog agenta koja se temelji na umjetnoj inteligenciji. Taj agent, „Putnički agent”, pomaže korisnicima u planiranju odmora. Kako bi uključio metakogniciju, Putnički agent treba procjenjivati i prilagođavati svoje postupke na temelju samosvijesti i prošlih iskustava. Evo kako metakognicija može imati ulogu:
 
 #### Trenutačni zadatak
 
-Trenutačni zadatak jest pomoći korisniku isplanirati putovanje u Pariz.
+Trenutačni je zadatak pomoći korisniku da isplanira putovanje u Pariz.
 
 #### Koraci za izvršavanje zadatka
 
-1. **Prikupite korisnikove preferencije**: pitajte korisnika o datumima putovanja, budžetu, interesima (npr. muzeji, kuhinja, kupovina) i svim posebnim zahtjevima.
-2. **Dohvatite informacije**: potražite mogućnosti letova, smještaj, atrakcije i restorane koji odgovaraju korisnikovim preferencijama.
-3. **Izradite preporuke**: ponudite personalizirani plan puta s pojedinostima o letovima, hotelskim rezervacijama i predloženim aktivnostima.
-4. **Prilagodite na temelju povratnih informacija**: zatražite od korisnika povratne informacije o preporukama i unesite potrebne izmjene.
+1. **Prikupiti korisničke preferencije**: Pitati korisnika o datumima putovanja, proračunu i interesima (npr. muzeji, gastronomija, kupovina), kao i o svim posebnim zahtjevima.
+2. **Dohvatiti informacije**: Potražiti letove, smještaj, atrakcije i restorane koji odgovaraju korisnikovim preferencijama.
+3. **Izraditi preporuke**: Ponuditi personalizirani plan putovanja s pojedinostima o letovima, rezervacijama hotela i predloženim aktivnostima.
+4. **Prilagoditi na temelju povratnih informacija**: Zatražiti povratne informacije od korisnika o preporukama i napraviti potrebne prilagodbe.
 
 #### Potrebni resursi
 
-- Pristup bazama podataka za rezervacije letova i hotela.
+- Pristup bazama podataka za rezervaciju letova i hotela.
 - Informacije o pariškim atrakcijama i restoranima.
 - Podaci o povratnim informacijama korisnika iz prethodnih interakcija.
 
@@ -85,11 +85,11 @@ Trenutačni zadatak jest pomoći korisniku isplanirati putovanje u Pariz.
 
 Putnički agent koristi metakogniciju za procjenu svoje izvedbe i učenje iz prošlih iskustava. Na primjer:
 
-1. **Analiza povratnih informacija korisnika**: Putnički agent pregledava povratne informacije korisnika kako bi utvrdio koje su preporuke bile dobro prihvaćene, a koje nisu. U skladu s tim prilagođava buduće prijedloge.
-2. **Prilagodljivost**: ako je korisnik ranije spomenuo da ne voli mjesta s mnogo ljudi, Putnički agent ubuduće će izbjegavati preporučivanje popularnih turističkih mjesta u vrijeme najveće gužve.
-3. **Ispravljanje pogrešaka**: ako je Putnički agent pogriješio prilikom neke prijašnje rezervacije, primjerice predložio hotel koji je bio popunjen, naučit će temeljitije provjeravati raspoloživost prije davanja preporuka.
+1. **Analiza povratnih informacija korisnika**: Putnički agent pregledava povratne informacije korisnika kako bi utvrdio koje su preporuke dobro prihvaćene, a koje nisu. U skladu s tim prilagođava buduće prijedloge.
+2. **Prilagodljivost**: Ako je korisnik ranije spomenuo da ne voli mjesta s mnogo ljudi, Putnički agent ubuduće će izbjegavati preporučivati popularne turističke lokacije u vrijeme najveće posjećenosti.
+3. **Ispravljanje pogrešaka**: Ako je Putnički agent pogriješio pri nekoj ranijoj rezervaciji, primjerice predložio hotel koji je bio popunjen, naučit će temeljitije provjeravati dostupnost prije davanja preporuka.
 
-#### Praktični primjer za razvojne programere
+#### Praktičan primjer za razvojne programere
 
 Evo pojednostavljenog primjera kako bi mogao izgledati kod Putničkog agenta koji uključuje metakogniciju:
 
@@ -136,68 +136,68 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 #### Zašto je metakognicija važna
 
-- **Samorefleksija**: agenti mogu analizirati svoju izvedbu i prepoznavati područja koja treba poboljšati.
-- **Prilagodljivost**: agenti mogu mijenjati strategije na temelju povratnih informacija i promjenjivih uvjeta.
-- **Ispravljanje pogrešaka**: agenti mogu samostalno otkrivati i ispravljati pogreške.
-- **Upravljanje resursima**: agenti mogu optimizirati upotrebu resursa, kao što su vrijeme i računalna snaga.
+- **Samorefleksija**: Agenti mogu analizirati svoju izvedbu i prepoznati područja koja treba poboljšati.
+- **Prilagodljivost**: Agenti mogu mijenjati strategije na temelju povratnih informacija i promjenjivih uvjeta.
+- **Ispravljanje pogrešaka**: Agenti mogu samostalno otkrivati i ispravljati pogreške.
+- **Upravljanje resursima**: Agenti mogu optimizirati korištenje resursa, kao što su vrijeme i računalna snaga.
 
-Uključivanjem metakognicije Putnički agent može pružiti personaliziranije i točnije preporuke za putovanja te poboljšati cjelokupno korisničko iskustvo.
+Uključivanjem metakognicije Putnički agent može ponuditi personaliziranije i točnije preporuke za putovanja te poboljšati cjelokupno korisničko iskustvo.
 
 ---
 
 ## 2. Planiranje u agentima
 
-Planiranje je ključna sastavnica ponašanja agenata umjetne inteligencije. Ono podrazumijeva određivanje koraka potrebnih za postizanje cilja uzimajući u obzir trenutačno stanje, resurse i moguće prepreke.
+Planiranje je ključna sastavnica ponašanja agenata umjetne inteligencije. Ono obuhvaća određivanje koraka potrebnih za postizanje cilja uzimajući u obzir trenutačno stanje, resurse i moguće prepreke.
 
 ### Elementi planiranja
 
-- **Trenutačni zadatak**: jasno definirajte zadatak.
-- **Koraci za izvršavanje zadatka**: razložite zadatak na korake kojima se može upravljati.
-- **Potrebni resursi**: odredite potrebne resurse.
-- **Iskustvo**: iskoristite prošla iskustva kao temelj za planiranje.
+- **Trenutačni zadatak**: Jasno definirajte zadatak.
+- **Koraci za izvršavanje zadatka**: Podijelite zadatak na korake kojima se može upravljati.
+- **Potrebni resursi**: Odredite potrebne resurse.
+- **Iskustvo**: Iskoristite prošla iskustva kao temelj za planiranje.
 
 **Primjer**:
-Ovo su koraci koje Putnički agent treba poduzeti kako bi korisniku učinkovito pomogao isplanirati putovanje:
+Evo koraka koje Putnički agent treba poduzeti kako bi korisniku učinkovito pomogao isplanirati putovanje:
 
 ### Koraci za Putničkog agenta
 
-1. **Prikupite korisnikove preferencije**
-   - Pitajte korisnika o datumima putovanja, budžetu, interesima i svim posebnim zahtjevima.
-   - Primjeri: „Kada planirate putovati?” „Koliki vam je budžet?” „U kojim aktivnostima uživate na odmoru?”
+1. **Prikupiti korisničke preferencije**
+   - Zatražiti od korisnika pojedinosti o datumima putovanja, proračunu, interesima i svim posebnim zahtjevima.
+   - Primjeri: „Kada planirate putovati?” „Koliki vam je proračun?” „U kojim aktivnostima uživate na odmoru?”
 
-2. **Dohvatite informacije**
-   - Potražite relevantne mogućnosti putovanja na temelju korisnikovih preferencija.
-   - **Letovi**: potražite dostupne letove unutar korisnikova budžeta i na željene datume putovanja.
-   - **Smještaj**: pronađite hotele ili smještaje za najam koji odgovaraju korisnikovim preferencijama u pogledu lokacije, cijene i sadržaja.
-   - **Atrakcije i restorani**: pronađite popularne atrakcije, aktivnosti i restorane koji odgovaraju korisnikovim interesima.
+2. **Dohvatiti informacije**
+   - Potražiti relevantne mogućnosti putovanja na temelju korisnikovih preferencija.
+   - **Letovi**: Potražiti dostupne letove koji odgovaraju korisnikovu proračunu i željenim datumima putovanja.
+   - **Smještaj**: Pronaći hotele ili nekretnine za najam koje odgovaraju korisnikovim preferencijama u pogledu lokacije, cijene i sadržaja.
+   - **Atrakcije i restorani**: Pronaći popularne atrakcije, aktivnosti i mogućnosti objedovanja koje odgovaraju interesima korisnika.
 
-3. **Izradite preporuke**
-   - Objedinite dohvaćene informacije u personalizirani plan puta.
-   - Navedite pojedinosti kao što su mogućnosti letova, hotelske rezervacije i predložene aktivnosti te preporuke prilagodite korisnikovim preferencijama.
+3. **Izraditi preporuke**
+   - Prikupiti dohvaćene informacije u personalizirani plan putovanja.
+   - Navesti pojedinosti poput mogućnosti letova, rezervacija hotela i predloženih aktivnosti te prilagoditi preporuke korisnikovim preferencijama.
 
-4. **Predstavite plan puta korisniku**
-   - Podijelite predloženi plan puta s korisnikom kako bi ga pregledao.
-   - Primjer: „Evo prijedloga plana puta za vaše putovanje u Pariz. Uključuje pojedinosti o letovima, hotelske rezervacije te popis preporučenih aktivnosti i restorana. Javite mi što mislite!”
+4. **Predstaviti plan putovanja korisniku**
+   - Podijeliti predloženi plan putovanja s korisnikom kako bi ga pregledao.
+   - Primjer: „Evo predloženog plana putovanja u Pariz. Uključuje pojedinosti o letovima, rezervacije hotela te popis preporučenih aktivnosti i restorana. Recite mi što mislite!"
 
-5. **Prikupite povratne informacije**
-   - Zatražite od korisnika povratne informacije o predloženom planu puta.
-   - Primjeri: „Sviđaju li vam se ponuđene mogućnosti letova?” „Odgovara li vam hotel?” „Želite li dodati ili ukloniti neku aktivnost?”
+5. **Prikupiti povratne informacije**
+   - Zatražiti od korisnika povratne informacije o predloženom planu putovanja.
+   - Primjeri: „Odgovaraju li vam mogućnosti letova?” „Odgovara li vam hotel?” „Želite li dodati ili ukloniti neke aktivnosti?”
 
-6. **Prilagodite na temelju povratnih informacija**
-   - Izmijenite plan puta na temelju korisnikovih povratnih informacija.
-   - Po potrebi promijenite preporuke za letove, smještaj i aktivnosti kako bi bolje odgovarale korisnikovim preferencijama.
+6. **Prilagoditi na temelju povratnih informacija**
+   - Izmijeniti plan putovanja na temelju korisnikovih povratnih informacija.
+   - Napraviti potrebne izmjene preporuka za letove, smještaj i aktivnosti kako bi bolje odgovarale korisnikovim preferencijama.
 
-7. **Konačna potvrda**
-   - Predstavite ažurirani plan puta korisniku na konačnu potvrdu.
-   - Primjer: „Unio sam izmjene na temelju vaših povratnih informacija. Evo ažuriranog plana puta. Odgovara li vam sve?”
+7. **Završna potvrda**
+   - Predstaviti ažurirani plan putovanja korisniku radi završne potvrde.
+   - Primjer: „Napravio sam prilagodbe na temelju vaših povratnih informacija. Evo ažuriranog plana putovanja. Odgovara li vam sve?”
 
-8. **Rezervirajte i potvrdite rezervacije**
-   - Nakon što korisnik odobri plan puta, nastavite s rezervacijom letova, smještaja i svih unaprijed isplaniranih aktivnosti.
-   - Pošaljite korisniku pojedinosti o potvrdi.
+8. **Rezervirati i potvrditi**
+   - Nakon što korisnik odobri plan putovanja, nastaviti s rezervacijom letova, smještaja i svih unaprijed planiranih aktivnosti.
+   - Poslati korisniku pojedinosti o potvrdi.
 
-9. **Pružajte stalnu podršku**
-   - Budite dostupni kako biste korisniku pomogli sa svim izmjenama ili dodatnim zahtjevima prije putovanja i tijekom njega.
-   - Primjer: „Ako vam tijekom putovanja zatreba dodatna pomoć, slobodno mi se javite u bilo kojem trenutku!”
+9. **Pružati kontinuiranu podršku**
+   - Ostati na raspolaganju kako biste korisniku pomogli sa svim izmjenama ili dodatnim zahtjevima prije putovanja i tijekom njega.
+   - Primjer: „Ako vam tijekom putovanja zatreba dodatna pomoć, slobodno mi se obratite u bilo kojem trenutku!"
 
 ### Primjer interakcije
 
@@ -242,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Korektivni RAG sustav
 
-Najprije ćemo razjasniti razliku između RAG alata i unaprijed učitanog konteksta.
+Najprije ćemo razumjeti razliku između RAG alata i unaprijed učitanog konteksta
 
-![RAG u odnosu na učitavanje konteksta](../../../translated_images/hr/rag-vs-context.9eae588520c00921.webp)
+![RAG nasuprot učitavanju konteksta](../../../translated_images/hr/rag-vs-context.9eae588520c00921.webp)
 
-### Generiranje potpomognuto dohvaćanjem (RAG)
+### Generiranje potpomognuto dohvatom (RAG)
 
-RAG objedinjuje sustav za dohvaćanje i generativni model. Kada se postavi upit, sustav za dohvaćanje dohvaća relevantne dokumente ili podatke iz vanjskog izvora, a ti se dohvaćeni podaci upotrebljavaju za proširivanje ulaznih podataka generativnog modela. To modelu pomaže da generira točnije odgovore koji su relevantniji za kontekst.
+RAG kombinira sustav za dohvat s generativnim modelom. Kada se postavi upit, sustav za dohvat dohvaća relevantne dokumente ili podatke iz vanjskog izvora, a te se informacije koriste za proširenje ulaznih podataka generativnog modela. To modelu pomaže da generira točnije odgovore koji su relevantniji za kontekst.
 
-U RAG sustavu agent dohvaća relevantne informacije iz baze znanja i upotrebljava ih za generiranje prikladnih odgovora ili postupaka.
+U RAG sustavu agent dohvaća relevantne informacije iz baze znanja i koristi ih za generiranje prikladnih odgovora ili postupaka.
 
-### Pristup korektivnog RAG-a
+### Korektivni RAG pristup
 
-Pristup korektivnog RAG-a usredotočen je na upotrebu RAG tehnika za ispravljanje pogrešaka i poboljšanje točnosti agenata umjetne inteligencije. To obuhvaća:
+Korektivni RAG pristup usredotočen je na primjenu RAG tehnika za ispravljanje pogrešaka i poboljšavanje točnosti agenata umjetne inteligencije. To uključuje:
 
-1. **Tehnika upita**: upotrebu posebnih upita koji usmjeravaju agenta pri dohvaćanju relevantnih informacija.
-2. **Alat**: primjenu algoritama i mehanizama koji agentu omogućuju procjenu relevantnosti dohvaćenih informacija i generiranje točnih odgovora.
-3. **Evaluacija**: kontinuiranu procjenu izvedbe agenta i uvođenje izmjena radi poboljšanja njegove točnosti i učinkovitosti.
+1. **Tehnika zadavanja upita**: Korištenje posebnih upita koji usmjeravaju agenta pri dohvaćanju relevantnih informacija.
+2. **Alat**: Primjena algoritama i mehanizama koji agentu omogućuju procjenu relevantnosti dohvaćenih informacija i generiranje točnih odgovora.
+3. **Procjena**: Kontinuirana procjena izvedbe agenta i uvođenje prilagodbi radi poboljšanja njegove točnosti i učinkovitosti.
 
 #### Primjer: korektivni RAG u agentu za pretraživanje
 
-Razmotrimo agenta za pretraživanje koji dohvaća informacije s weba kako bi odgovorio na korisničke upite. Pristup korektivnog RAG-a mogao bi obuhvaćati:
+Razmotrite agenta za pretraživanje koji dohvaća informacije s weba kako bi odgovarao na korisničke upite. Korektivni RAG pristup mogao bi uključivati sljedeće:
 
-1. **Tehnika upita**: oblikovanje upita za pretraživanje na temelju korisnikova unosa.
-2. **Alat**: upotrebu algoritama za obradu prirodnog jezika i strojnog učenja za rangiranje i filtriranje rezultata pretraživanja.
-3. **Evaluacija**: analizu povratnih informacija korisnika radi prepoznavanja i ispravljanja netočnosti u dohvaćenim informacijama.
+1. **Tehnika zadavanja upita**: Oblikovanje upita za pretraživanje na temelju korisnikova unosa.
+2. **Alat**: Korištenje algoritama za obradu prirodnog jezika i strojnog učenja za rangiranje i filtriranje rezultata pretraživanja.
+3. **Procjena**: Analiza povratnih informacija korisnika radi prepoznavanja i ispravljanja netočnosti u dohvaćenim informacijama.
 
 ### Korektivni RAG u Putničkom agentu
 
-Korektivni RAG (generiranje potpomognuto dohvaćanjem) poboljšava sposobnost umjetne inteligencije da dohvaća i generira informacije te pritom ispravlja netočnosti. Pogledajmo kako Putnički agent može upotrebljavati pristup korektivnog RAG-a za pružanje točnijih i relevantnijih preporuka za putovanja.
+Korektivni RAG (Generiranje potpomognuto dohvatom) poboljšava sposobnost umjetne inteligencije da dohvaća i generira informacije te pritom ispravlja netočnosti. Pogledajmo kako Putnički agent može koristiti korektivni RAG pristup za davanje točnijih i relevantnijih preporuka za putovanja.
 
-To obuhvaća:
+To uključuje:
 
-- **Tehnika upita:** upotrebu posebnih upita koji usmjeravaju agenta pri dohvaćanju relevantnih informacija.
-- **Alat:** primjenu algoritama i mehanizama koji agentu omogućuju procjenu relevantnosti dohvaćenih informacija i generiranje točnih odgovora.
-- **Evaluacija:** kontinuiranu procjenu izvedbe agenta i uvođenje izmjena radi poboljšanja njegove točnosti i učinkovitosti.
+- **Tehnika zadavanja upita:** Korištenje posebnih upita koji usmjeravaju agenta pri dohvaćanju relevantnih informacija.
+- **Alat:** Primjena algoritama i mehanizama koji agentu omogućuju procjenu relevantnosti dohvaćenih informacija i generiranje točnih odgovora.
+- **Procjena:** Kontinuirana procjena izvedbe agenta i uvođenje prilagodbi radi poboljšanja njegove točnosti i učinkovitosti.
 
-#### Koraci za primjenu korektivnog RAG-a u Putničkom agentu
+#### Koraci za uvođenje korektivnog RAG-a u Putničkog agenta
 
 1. **Početna interakcija s korisnikom**
-   - Putnički agent prikuplja početne korisnikove preferencije, kao što su odredište, datumi putovanja, budžet i interesi.
+   - Putnički agent prikuplja početne preferencije korisnika, kao što su odredište, datumi putovanja, proračun i interesi.
    - Primjer:
 
      ```python
@@ -293,7 +293,7 @@ To obuhvaća:
      }
      ```
 
-2. **Dohvaćanje informacija**
+2. **Dohvat informacija**
    - Putnički agent dohvaća informacije o letovima, smještaju, atrakcijama i restoranima na temelju korisnikovih preferencija.
    - Primjer:
 
@@ -304,7 +304,7 @@ To obuhvaća:
      ```
 
 3. **Izrada početnih preporuka**
-   - Putnički agent upotrebljava dohvaćene informacije za izradu personaliziranog plana puta.
+   - Putnički agent koristi dohvaćene informacije za izradu personaliziranog plana putovanja.
    - Primjer:
 
      ```python
@@ -323,8 +323,8 @@ To obuhvaća:
      }
      ```
 
-5. **Postupak korektivnog RAG-a**
-   - **Tehnika upita**: Putnički agent oblikuje nove upite za pretraživanje na temelju povratnih informacija korisnika.
+5. **Korektivni RAG proces**
+   - **Tehnika zadavanja upita**: Putnički agent oblikuje nove upite za pretraživanje na temelju povratnih informacija korisnika.
      - Primjer:
 
        ```python
@@ -332,7 +332,7 @@ To obuhvaća:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Alat**: Putnički agent upotrebljava algoritme za rangiranje i filtriranje novih rezultata pretraživanja, pri čemu naglašava relevantnost na temelju povratnih informacija korisnika.
+   - **Alat**: Putnički agent koristi algoritme za rangiranje i filtriranje novih rezultata pretraživanja, pri čemu naglašava njihovu relevantnost na temelju povratnih informacija korisnika.
      - Primjer:
 
        ```python
@@ -341,7 +341,7 @@ To obuhvaća:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Evaluacija**: Putnički agent kontinuirano procjenjuje relevantnost i točnost svojih preporuka analizirajući povratne informacije korisnika i uvodeći potrebne izmjene.
+   - **Procjena**: Putnički agent kontinuirano procjenjuje relevantnost i točnost svojih preporuka analizirajući povratne informacije korisnika i uvodeći potrebne prilagodbe.
      - Primjer:
 
        ```python
@@ -355,9 +355,9 @@ To obuhvaća:
        preferences = adjust_preferences(preferences, feedback)
        ```
 
-#### Praktični primjer
+#### Praktičan primjer
 
-Evo pojednostavljenog primjera koda u Pythonu koji uključuje pristup korektivnog RAG-a u Putničkom agentu:
+Evo pojednostavljenog primjera koda na Pythonu koji uključuje korektivni RAG pristup u Putničkom agentu:
 
 ```python
 class Travel_Agent:
@@ -401,11 +401,11 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Unaprijed učitavanje konteksta
+### Unaprijedno učitavanje konteksta
 
-Unaprijed učitavanje konteksta uključuje učitavanje relevantnog konteksta ili pozadinskih informacija u model prije obrade upita. To znači da model od samog početka ima pristup tim informacijama, što mu može pomoći da generira informiranije odgovore bez potrebe za dohvaćanjem dodatnih podataka tijekom procesa.
+Unaprijedno učitavanje konteksta podrazumijeva učitavanje relevantnog konteksta ili pozadinskih informacija u model prije obrade upita. To znači da model od samog početka ima pristup tim informacijama, što mu može pomoći da generira informiranije odgovore bez potrebe za dohvaćanjem dodatnih podataka tijekom postupka.
 
-Evo pojednostavljenog primjera kako bi unaprijed učitavanje konteksta moglo izgledati u aplikaciji putničkog agenta u Pythonu:
+Evo pojednostavljenog primjera kako bi moglo izgledati unaprijedno učitavanje konteksta za aplikaciju putničke agencije napisanu u Pythonu:
 
 ```python
 class TravelAgent:
@@ -434,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Objašnjenje
 
-1. **Inicijalizacija (metoda `__init__`)**: Klasa `TravelAgent` unaprijed učitava rječnik koji sadrži informacije o popularnim odredištima kao što su Pariz, Tokio, New York i Sydney. Taj rječnik sadrži pojedinosti kao što su država, valuta, jezik i glavne atrakcije za svako odredište.
+1. **Inicijalizacija (`__init__` metoda)**: Klasa `TravelAgent` unaprijed učitava rječnik s informacijama o popularnim odredištima kao što su Pariz, Tokio, New York i Sydney. Taj rječnik sadrži pojedinosti poput države, valute, jezika i glavnih atrakcija za svako odredište.
 
-2. **Dohvaćanje informacija (metoda `get_destination_info`)**: Kada korisnik pošalje upit o određenom odredištu, metoda `get_destination_info` dohvaća relevantne informacije iz unaprijed učitanog kontekstnog rječnika.
+2. **Dohvaćanje informacija (`get_destination_info` metoda)**: Kada korisnik postavi upit o određenom odredištu, `get_destination_info` metoda dohvaća relevantne informacije iz unaprijed učitanog kontekstnog rječnika.
 
-Unaprijed učitavanje konteksta omogućuje aplikaciji putničkog agenta da brzo odgovori na korisničke upite bez potrebe za dohvaćanjem tih informacija iz vanjskog izvora u stvarnom vremenu. To aplikaciju čini učinkovitijom i responzivnijom.
+Unaprijednim učitavanjem konteksta aplikacija putničke agencije može brzo odgovoriti na korisničke upite, a da te informacije ne mora dohvaćati iz vanjskog izvora u stvarnom vremenu. Tako aplikacija postaje učinkovitija i responzivnija.
 
-### Pokretanje plana s ciljem prije iteriranja
+### Postavljanje temelja plana s ciljem prije iteriranja
 
-Pokretanje plana s ciljem podrazumijeva započinjanje s jasnim ciljem ili željenim ishodom. Unaprijed definirajući taj cilj, model ga može koristiti kao vodeće načelo tijekom iterativnog procesa. To pomaže osigurati da se svakom iteracijom približi ostvarenju željenog ishoda, čime proces postaje učinkovitiji i usmjereniji.
+Postavljanje temelja plana s ciljem podrazumijeva započinjanje s jasnim zadatkom ili željenim ishodom. Unaprijed definirani cilj modelu može poslužiti kao smjernica tijekom cijelog iterativnog postupka. Time se osigurava da ga svaka iteracija približava željenom ishodu, pa postupak postaje učinkovitiji i usmjereniji.
 
-Evo primjera kako biste mogli pokrenuti plan putovanja s ciljem prije iteriranja za putničkog agenta u Pythonu:
+Evo primjera kako biste mogli postaviti temelje plana putovanja s ciljem prije iteriranja za putničku agenciju u Pythonu:
 
 ### Scenarij
 
-Putnički agent želi isplanirati prilagođeni odmor za klijenta. Cilj je izraditi plan putovanja kojim se maksimalno povećava zadovoljstvo klijenta na temelju njegovih preferencija i budžeta.
+Putnička agencija želi isplanirati prilagođeni odmor za klijenta. Cilj je izraditi plan putovanja kojim će se maksimalno povećati zadovoljstvo klijenta, uzimajući u obzir njegove želje i proračun.
 
 ### Koraci
 
-1. Definirajte klijentove preferencije i budžet.
-2. Pokrenite početni plan na temelju tih preferencija.
-3. Iterirajte kako biste doradili plan i optimizirali ga za klijentovo zadovoljstvo.
+1. Definirajte želje i proračun klijenta.
+2. Postavite temelje početnog plana na temelju tih želja.
+3. Ponavljajte postupak kako biste doradili plan i povećali zadovoljstvo klijenta.
 
 #### Python kod
 
@@ -512,53 +512,53 @@ print("Refined Plan:", refined_plan)
 
 #### Objašnjenje koda
 
-1. **Inicijalizacija (metoda `__init__`)**: Klasa `TravelAgent` inicijalizira se popisom mogućih odredišta, od kojih svako ima atribute kao što su naziv, cijena i vrsta aktivnosti.
+1. **Inicijalizacija (`__init__` metoda)**: Klasa `TravelAgent` inicijalizira se popisom mogućih odredišta, od kojih svako ima atribute kao što su naziv, cijena i vrsta aktivnosti.
 
-2. **Pokretanje plana (metoda `bootstrap_plan`)**: Ova metoda stvara početni plan putovanja na temelju klijentovih preferencija i budžeta. Iterira kroz popis odredišta i dodaje ih u plan ako odgovaraju klijentovim preferencijama i uklapaju se u budžet.
+2. **Postavljanje temelja plana (`bootstrap_plan` metoda)**: Ova metoda izrađuje početni plan putovanja na temelju želja i proračuna klijenta. Prolazi kroz popis odredišta i dodaje ih u plan ako odgovaraju željama klijenta i uklapaju se u njegov proračun.
 
-3. **Usklađivanje preferencija (metoda `match_preferences`)**: Ova metoda provjerava odgovara li odredište klijentovim preferencijama.
+3. **Usklađivanje sa željama (`match_preferences` metoda)**: Ova metoda provjerava odgovara li odredište željama klijenta.
 
-4. **Iteriranje plana (metoda `iterate_plan`)**: Ova metoda dorađuje početni plan tako što pokušava zamijeniti svako odredište u planu boljim izborom, uzimajući u obzir klijentove preferencije i ograničenja budžeta.
+4. **Iteriranje plana (`iterate_plan` metoda)**: Ova metoda dorađuje početni plan pokušavajući zamijeniti svako odredište u planu boljim izborom, uzimajući u obzir želje i proračunska ograničenja klijenta.
 
-5. **Izračun cijene (metoda `calculate_cost`)**: Ova metoda izračunava ukupnu cijenu trenutačnog plana, uključujući moguće novo odredište.
+5. **Izračun troška (`calculate_cost` metoda)**: Ova metoda izračunava ukupni trošak trenutačnog plana, uključujući moguće novo odredište.
 
-#### Primjer uporabe
+#### Primjer upotrebe
 
-- **Početni plan**: Putnički agent izrađuje početni plan na temelju klijentovih preferencija za razgledavanje znamenitosti i budžeta od 2000 USD.
-- **Dorađeni plan**: Putnički agent iterira plan kako bi ga optimizirao u skladu s klijentovim preferencijama i budžetom.
+- **Početni plan**: Putnička agencija izrađuje početni plan na temelju želje klijenta za razgledavanjem znamenitosti i proračuna od $2000.
+- **Dorađeni plan**: Putnička agencija iterativno dorađuje plan kako bi ga uskladila sa željama i proračunom klijenta.
 
-Pokretanjem plana s jasnim ciljem (npr. maksimalnim povećanjem klijentova zadovoljstva) i iteriranjem radi njegove dorade, putnički agent može izraditi prilagođeni i optimizirani plan putovanja za klijenta. Ovim se pristupom osigurava da je plan putovanja od početka usklađen s klijentovim preferencijama i budžetom te se poboljšava svakom iteracijom.
+Postavljanjem temelja plana s jasnim ciljem (npr. maksimalnim povećanjem zadovoljstva klijenta) i iterativnim dorađivanjem plana, putnička agencija može izraditi prilagođeni i optimizirani plan putovanja za klijenta. Tako se od početka osigurava usklađenost plana sa željama i proračunom klijenta, a svaka ga iteracija dodatno poboljšava.
 
 ### Iskorištavanje LLM-a za ponovno rangiranje i bodovanje
 
-Veliki jezični modeli (LLM-ovi) mogu se koristiti za ponovno rangiranje i bodovanje procjenom relevantnosti i kvalitete dohvaćenih dokumenata ili generiranih odgovora. Evo kako to funkcionira:
+Veliki jezični modeli (LLM-ovi) mogu se upotrebljavati za ponovno rangiranje i bodovanje procjenom relevantnosti i kvalitete dohvaćenih dokumenata ili generiranih odgovora. Evo kako to funkcionira:
 
-**Dohvaćanje:** Početni korak dohvaćanja pronalazi skup kandidatskih dokumenata ili odgovora na temelju upita.
+**Dohvaćanje:** Početni korak dohvaćanja pronalazi skup dokumenata ili odgovora kandidata na temelju upita.
 
-**Ponovno rangiranje:** LLM procjenjuje te kandidate i ponovno ih rangira na temelju njihove relevantnosti i kvalitete. Ovim se korakom osigurava da se najrelevantnije i najkvalitetnije informacije prikažu prve.
+**Ponovno rangiranje:** LLM procjenjuje te kandidate i ponovno ih rangira prema relevantnosti i kvaliteti. Tim se korakom osigurava da se najrelevantnije i najkvalitetnije informacije prikažu prve.
 
-**Bodovanje:** LLM dodjeljuje bodove svakom kandidatu koji odražavaju njegovu relevantnost i kvalitetu. To pomaže odabrati najbolji odgovor ili dokument za korisnika.
+**Bodovanje:** LLM dodjeljuje bodove svakom kandidatu, odražavajući njegovu relevantnost i kvalitetu. To pomaže pri odabiru najboljeg odgovora ili dokumenta za korisnika.
 
-Iskorištavanjem LLM-ova za ponovno rangiranje i bodovanje, sustav može pružiti točnije i kontekstualno relevantnije informacije te poboljšati cjelokupno korisničko iskustvo.
+Upotrebom LLM-ova za ponovno rangiranje i bodovanje sustav može pružiti točnije i kontekstualno relevantnije informacije te poboljšati cjelokupno korisničko iskustvo.
 
-Evo primjera kako bi putnički agent mogao upotrijebiti veliki jezični model (LLM) za ponovno rangiranje i bodovanje odredišta na temelju korisničkih preferencija u Pythonu:
+Evo primjera kako bi putnička agencija mogla upotrijebiti veliki jezični model (LLM) za ponovno rangiranje i bodovanje odredišta za putovanja na temelju korisničkih želja u Pythonu:
 
-#### Scenarij – putovanje na temelju preferencija
+#### Scenarij – Putovanje prema željama
 
-Putnički agent želi preporučiti klijentu najbolja odredišta na temelju njegovih preferencija. LLM će pomoći ponovno rangirati i bodovati odredišta kako bi se osiguralo da se prikažu najrelevantnije mogućnosti.
+Putnička agencija želi klijentu preporučiti najbolja odredišta za putovanje na temelju njegovih želja. LLM će pomoći u ponovnom rangiranju i bodovanju odredišta kako bi se prikazale najrelevantnije mogućnosti.
 
 #### Koraci:
 
-1. Prikupite korisničke preferencije.
+1. Prikupite želje korisnika.
 2. Dohvatite popis mogućih odredišta za putovanje.
-3. Upotrijebite LLM za ponovno rangiranje i bodovanje odredišta na temelju korisničkih preferencija.
+3. Upotrijebite LLM za ponovno rangiranje i bodovanje odredišta na temelju želja korisnika.
 
-Evo kako možete ažurirati prethodni primjer da biste koristili Azure OpenAI Services:
+Evo kako možete ažurirati prethodni primjer i upotrijebiti Azure OpenAI Services:
 
 #### Preduvjeti
 
-1. Morate imati pretplatu na Azure.
-2. Izradite resurs Azure OpenAI i pribavite svoj API ključ.
+1. Potrebna vam je pretplata na Azure.
+2. Stvorite resurs Azure OpenAI i pribavite API ključ.
 
 #### Primjer Python koda
 
@@ -621,75 +621,75 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Objašnjenje koda – alat za odabir
+#### Objašnjenje koda – Preference Booker
 
 1. **Inicijalizacija**: Klasa `TravelAgent` inicijalizira se popisom mogućih odredišta za putovanje, od kojih svako ima atribute kao što su naziv i opis.
 
-2. **Dohvaćanje preporuka (metoda `get_recommendations`)**: Ova metoda generira prompt za uslugu Azure OpenAI na temelju korisnikovih preferencija i šalje HTTP POST zahtjev API-ju Azure OpenAI kako bi dobila ponovno rangirana odredišta s dodijeljenim bodovima.
+2. **Dobivanje preporuka (`get_recommendations` metoda)**: Ova metoda generira upit za uslugu Azure OpenAI na temelju korisničkih želja i šalje HTTP POST zahtjev API-ju Azure OpenAI kako bi dobila ponovno rangirana odredišta s dodijeljenim bodovima.
 
-3. **Generiranje prompta (metoda `generate_prompt`)**: Ova metoda sastavlja prompt za Azure OpenAI, uključujući korisnikove preferencije i popis odredišta. Prompt usmjerava model da ponovno rangira i boduje odredišta na temelju navedenih preferencija.
+3. **Generiranje upita (`generate_prompt` metoda)**: Ova metoda sastavlja upit za Azure OpenAI, uključujući korisničke želje i popis odredišta. Upit usmjerava model da ponovno rangira i boduje odredišta na temelju navedenih želja.
 
-4. **Poziv API-ja**: Biblioteka `requests` koristi se za slanje HTTP POST zahtjeva krajnjoj točki API-ja Azure OpenAI. Odgovor sadrži ponovno rangirana odredišta s dodijeljenim bodovima.
+4. **Poziv API-ja**: Biblioteka `requests` upotrebljava se za slanje HTTP POST zahtjeva krajnjoj točki API-ja Azure OpenAI. Odgovor sadrži ponovno rangirana odredišta s dodijeljenim bodovima.
 
-5. **Primjer uporabe**: Putnički agent prikuplja korisničke preferencije (npr. zanimanje za razgledavanje znamenitosti i raznoliku kulturu) te koristi uslugu Azure OpenAI za dobivanje ponovno rangiranih preporuka odredišta s dodijeljenim bodovima.
+5. **Primjer upotrebe**: Putnička agencija prikuplja želje korisnika (npr. zanimanje za razgledavanje znamenitosti i raznolike kulture) te upotrebljava uslugu Azure OpenAI za dobivanje ponovno rangiranih preporuka odredišta za putovanja s dodijeljenim bodovima.
 
-Obavezno zamijenite `your_azure_openai_api_key` stvarnim API ključem za Azure OpenAI, a `https://your-endpoint.com/...` stvarnim URL-om krajnje točke vaše implementacije usluge Azure OpenAI.
+Svakako zamijenite `your_azure_openai_api_key` svojim stvarnim API ključem za Azure OpenAI i `https://your-endpoint.com/...` stvarnim URL-om krajnje točke implementacije Azure OpenAI.
 
-Iskorištavanjem LLM-a za ponovno rangiranje i bodovanje, putnički agent može klijentima pružiti personaliziranije i relevantnije preporuke za putovanja te poboljšati njihovo cjelokupno iskustvo.
+Upotrebom LLM-a za ponovno rangiranje i bodovanje putnička agencija može klijentima ponuditi personaliziranije i relevantnije preporuke za putovanja te poboljšati njihovo cjelokupno iskustvo.
 
-### RAG: tehnika promptanja u odnosu na alat
+### RAG: tehnika oblikovanja upita ili alat
 
-Generiranje potpomognuto dohvaćanjem (RAG) može biti i tehnika promptanja i alat u razvoju agenata umjetne inteligencije. Razumijevanje razlike između tih dviju mogućnosti može vam pomoći da učinkovitije iskoristite RAG u svojim projektima.
+Generiranje prošireno dohvaćanjem (RAG) može biti i tehnika oblikovanja upita i alat u razvoju agenata umjetne inteligencije. Razumijevanje razlike između tih dviju uloga može vam pomoći da učinkovitije primijenite RAG u svojim projektima.
 
-#### RAG kao tehnika promptanja
+#### RAG kao tehnika oblikovanja upita
 
 **Što je to?**
 
-- Kao tehnika promptanja, RAG uključuje oblikovanje konkretnih upita ili promptova kojima se usmjerava dohvaćanje relevantnih informacija iz velikog korpusa ili baze podataka. Te se informacije zatim koriste za generiranje odgovora ili radnji.
+- Kao tehnika oblikovanja upita, RAG podrazumijeva sastavljanje određenih upita ili promptova kojima se usmjerava dohvaćanje relevantnih informacija iz velikog korpusa ili baze podataka. Te se informacije zatim upotrebljavaju za generiranje odgovora ili izvođenje radnji.
 
 **Kako funkcionira:**
 
-1. **Oblikujte promptove**: Izradite dobro strukturirane promptove ili upite na temelju zadatka ili korisnikova unosa.
-2. **Dohvatite informacije**: Upotrijebite promptove za pretraživanje relevantnih podataka u postojećoj bazi znanja ili skupu podataka.
-3. **Generirajte odgovor**: Kombinirajte dohvaćene informacije s generativnim modelima umjetne inteligencije kako biste izradili sveobuhvatan i koherentan odgovor.
+1. **Sastavljanje promptova**: Izradite dobro strukturirane promptove ili upite na temelju zadatka ili korisnikova unosa.
+2. **Dohvaćanje informacija**: Upotrijebite promptove za pretraživanje relevantnih podataka u postojećoj bazi znanja ili skupu podataka.
+3. **Generiranje odgovora**: Kombinirajte dohvaćene informacije s generativnim modelima umjetne inteligencije kako biste sastavili cjelovit i smislen odgovor.
 
-**Primjer u putničkom agentu**:
+**Primjer za putničku agenciju**:
 
-- Korisnički unos: "Želim posjetiti muzeje u Parizu."
-- Prompt: "Pronađi najbolje muzeje u Parizu."
-- Dohvaćene informacije: Pojedinosti o muzeju Louvre, Musée d'Orsay itd.
-- Generirani odgovor: "Evo nekih od najboljih muzeja u Parizu: muzej Louvre, Musée d'Orsay i Centre Pompidou."
+- Korisnički unos: „Želim posjetiti muzeje u Parizu.”
+- Prompt: „Pronađi najbolje muzeje u Parizu.”
+- Dohvaćene informacije: pojedinosti o muzeju Louvre, Musée d'Orsay itd.
+- Generirani odgovor: „Evo nekih od najboljih muzeja u Parizu: muzej Louvre, Musée d'Orsay i Centre Pompidou.”
 
 #### RAG kao alat
 
 **Što je to?**
 
-- Kao alat, RAG je integrirani sustav koji automatizira proces dohvaćanja i generiranja, što razvojnim inženjerima olakšava implementaciju složenih funkcionalnosti umjetne inteligencije bez ručnog sastavljanja promptova za svaki upit.
+- Kao alat, RAG je integrirani sustav koji automatizira dohvaćanje i generiranje, što programerima olakšava implementaciju složenih funkcionalnosti umjetne inteligencije bez ručnog sastavljanja promptova za svaki upit.
 
 **Kako funkcionira:**
 
-1. **Integracija**: Ugradite RAG u arhitekturu agenta umjetne inteligencije kako bi automatski obrađivao zadatke dohvaćanja i generiranja.
-2. **Automatizacija**: Alat upravlja cijelim procesom, od primanja korisničkog unosa do generiranja konačnog odgovora, bez potrebe za izričitim promptovima za svaki korak.
-3. **Učinkovitost**: Poboljšava rad agenta pojednostavljujući proces dohvaćanja i generiranja te omogućujući brže i točnije odgovore.
+1. **Integracija**: Ugradite RAG u arhitekturu agenta umjetne inteligencije kako bi automatski obavljao zadatke dohvaćanja i generiranja.
+2. **Automatizacija**: Alat upravlja cijelim postupkom, od primanja korisničkog unosa do generiranja konačnog odgovora, bez potrebe za izričitim promptovima za svaki korak.
+3. **Učinkovitost**: Poboljšava rad agenta pojednostavnjivanjem postupka dohvaćanja i generiranja, što omogućuje brže i točnije odgovore.
 
-**Primjer u putničkom agentu**:
+**Primjer za putničku agenciju**:
 
-- Korisnički unos: "Želim posjetiti muzeje u Parizu."
-- Alat RAG: Automatski dohvaća informacije o muzejima i generira odgovor.
-- Generirani odgovor: "Evo nekih od najboljih muzeja u Parizu: muzej Louvre, Musée d'Orsay i Centre Pompidou."
+- Korisnički unos: „Želim posjetiti muzeje u Parizu.”
+- Alat RAG: automatski dohvaća informacije o muzejima i generira odgovor.
+- Generirani odgovor: „Evo nekih od najboljih muzeja u Parizu: muzej Louvre, Musée d'Orsay i Centre Pompidou.”
 
 ### Usporedba
 
-| Aspekt                 | Tehnika promptanja                                        | Alat                                                  |
+| Aspekt                 | Tehnika oblikovanja upita                                        | Alat                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Ručno u odnosu na automatsko**| Ručno oblikovanje promptova za svaki upit.               | Automatizirani proces dohvaćanja i generiranja.       |
-| **Kontrola**            | Omogućuje veću kontrolu nad procesom dohvaćanja.             | Pojednostavljuje i automatizira dohvaćanje i generiranje.|
-| **Fleksibilnost**        | Omogućuje prilagođene promptove prema konkretnim potrebama.      | Učinkovitije za implementacije velikih razmjera.       |
-| **Složenost**         | Zahtijeva sastavljanje i prilagođavanje promptova.                  | Lakše se integrira u arhitekturu agenta umjetne inteligencije. |
+| **Ručno u odnosu na automatsko**| Ručno sastavljanje promptova za svaki upit.               | Automatizirani postupak dohvaćanja i generiranja.       |
+| **Kontrola**            | Omogućuje veću kontrolu nad postupkom dohvaćanja.             | Pojednostavnjuje i automatizira dohvaćanje i generiranje.|
+| **Fleksibilnost**        | Omogućuje prilagođavanje promptova posebnim potrebama.      | Učinkovitije za implementacije velikih razmjera.       |
+| **Složenost**         | Potrebno je sastavljati i prilagođavati promptove.                  | Lakše se integrira u arhitekturu agenta umjetne inteligencije. |
 
 ### Praktični primjeri
 
-**Primjer tehnike promptanja:**
+**Primjer tehnike oblikovanja upita:**
 
 ```python
 def search_museums_in_paris():
@@ -720,30 +720,30 @@ print("Top Museums in Paris:", museums)
 
 ### Procjena relevantnosti
 
-Procjena relevantnosti ključan je aspekt rada agenta umjetne inteligencije. Njome se osigurava da su informacije koje agent dohvaća i generira primjerene, točne i korisne korisniku. Pogledajmo kako procijeniti relevantnost u agentima umjetne inteligencije, uključujući praktične primjere i tehnike.
+Procjena relevantnosti ključan je aspekt rada agenta umjetne inteligencije. Njome se osigurava da informacije koje agent dohvaća i generira budu prikladne, točne i korisne korisniku. Pogledajmo kako procijeniti relevantnost u agentima umjetne inteligencije, uključujući praktične primjere i tehnike.
 
-#### Ključni pojmovi za procjenu relevantnosti
+#### Ključni pojmovi pri procjeni relevantnosti
 
 1. **Svijest o kontekstu**:
    - Agent mora razumjeti kontekst korisnikova upita kako bi dohvaćao i generirao relevantne informacije.
-   - Primjer: Ako korisnik zatraži "najbolje restorane u Parizu", agent bi trebao uzeti u obzir njegove preferencije, kao što su vrsta kuhinje i budžet.
+   - Primjer: Ako korisnik zatraži „najbolje restorane u Parizu”, agent bi trebao uzeti u obzir njegove želje, primjerice vrstu kuhinje i proračun.
 
 2. **Točnost**:
    - Informacije koje agent pruža trebale bi biti činjenično točne i ažurne.
-   - Primjer: Preporučivanje restorana koji su trenutačno otvoreni i imaju dobre recenzije umjesto zastarjelih ili zatvorenih opcija.
+   - Primjer: Preporučivanje trenutačno otvorenih restorana s dobrim recenzijama umjesto zastarjelih ili zatvorenih lokala.
 
-3. **Korisnička namjera**:
-   - Agent bi trebao zaključiti korisnikovu namjeru iza upita kako bi pružio najrelevantnije informacije.
-   - Primjer: Ako korisnik zatraži "povoljne hotele", agent bi trebao dati prednost cjenovno pristupačnim opcijama.
+3. **Namjera korisnika**:
+   - Agent bi trebao zaključiti koja se namjera korisnika krije iza upita kako bi pružio najrelevantnije informacije.
+   - Primjer: Ako korisnik zatraži „povoljne hotele”, agent bi trebao dati prednost cjenovno pristupačnim mogućnostima.
 
 4. **Povratna sprega**:
-   - Kontinuirano prikupljanje i analiziranje povratnih informacija korisnika pomaže agentu da poboljša postupak procjene relevantnosti.
+   - Neprestano prikupljanje i analiziranje povratnih informacija korisnika pomaže agentu da poboljša postupak procjene relevantnosti.
    - Primjer: Uključivanje korisničkih ocjena i povratnih informacija o prethodnim preporukama radi poboljšanja budućih odgovora.
 
 #### Praktične tehnike za procjenu relevantnosti
 
 1. **Bodovanje relevantnosti**:
-   - Dodijelite ocjenu relevantnosti svakoj dohvaćenoj stavci na temelju toga koliko dobro odgovara korisnikovu upitu i preferencijama.
+   - Dodijelite bod relevantnosti svakoj dohvaćenoj stavci na temelju toga koliko odgovara korisnikovu upitu i željama.
    - Primjer:
 
      ```python
@@ -759,7 +759,7 @@ Procjena relevantnosti ključan je aspekt rada agenta umjetne inteligencije. Njo
      ```
 
 2. **Filtriranje i rangiranje**:
-   - Filtrirajte nerelevantne stavke, a preostale rangirajte na temelju njihovih ocjena relevantnosti.
+   - Uklonite nerelevantne stavke, a preostale rangirajte prema njihovim bodovima relevantnosti.
    - Primjer:
 
      ```python
@@ -769,7 +769,7 @@ Procjena relevantnosti ključan je aspekt rada agenta umjetne inteligencije. Njo
      ```
 
 3. **Obrada prirodnog jezika (NLP)**:
-   - Koristite tehnike NLP-a za razumijevanje korisnikova upita i dohvaćanje relevantnih informacija.
+   - Upotrijebite tehnike NLP-a za razumijevanje korisnikova upita i dohvaćanje relevantnih informacija.
    - Primjer:
 
      ```python
@@ -793,9 +793,9 @@ Procjena relevantnosti ključan je aspekt rada agenta umjetne inteligencije. Njo
          return items
      ```
 
-#### Primjer: procjena relevantnosti u putničkom agentu
+#### Primjer: Procjena relevantnosti u putničkoj agenciji
 
-Evo praktičnog primjera kako putnički agent može procijeniti relevantnost preporuka za putovanja:
+Evo praktičnog primjera kako Putnička agencija može procijeniti relevantnost preporuka za putovanja:
 
 ```python
 class Travel_Agent:
@@ -858,28 +858,28 @@ print("Updated Itinerary with Feedback:", updated_items)
 
 ### Pretraživanje prema namjeri
 
-Pretraživanje prema namjeri podrazumijeva razumijevanje i tumačenje svrhe ili cilja koji stoji iza korisnikova upita kako bi se dohvatili i generirali najrelevantniji i najkorisniji podaci. Ovaj pristup nadilazi jednostavno podudaranje ključnih riječi i usredotočuje se na razumijevanje stvarnih potreba korisnika i konteksta.
+Pretraživanje prema namjeri podrazumijeva razumijevanje i tumačenje temeljnog razloga ili cilja korisnikova upita kako bi se dohvatili i generirali najrelevantniji i najkorisniji podaci. Taj pristup nadilazi jednostavno podudaranje ključnih riječi i usredotočuje se na razumijevanje stvarnih potreba i konteksta korisnika.
 
-#### Ključni pojmovi u pretraživanju prema namjeri
+#### Ključni pojmovi pri pretraživanju prema namjeri
 
-1. **Razumijevanje korisničke namjere**:
-   - Korisnička namjera može se podijeliti u tri glavne vrste: informativnu, navigacijsku i transakcijsku.
-     - **Informativna namjera**: Korisnik traži informacije o nekoj temi (npr. "Koji su najbolji muzeji u Parizu?").
-     - **Navigacijska namjera**: Korisnik želi otići na određeno web-mjesto ili stranicu (npr. "Službena web-stranica muzeja Louvre").
-     - **Transakcijska namjera**: Korisnik želi izvršiti transakciju, kao što je rezervacija leta ili kupnja (npr. "Rezerviraj let za Pariz").
+1. **Razumijevanje namjere korisnika**:
+   - Namjera korisnika može se svrstati u tri glavne vrste: informativnu, navigacijsku i transakcijsku.
+     - **Informativna namjera**: Korisnik traži informacije o nekoj temi (npr. „Koji su najbolji muzeji u Parizu?”).
+     - **Navigacijska namjera**: Korisnik želi otići na određenu web-stranicu ili stranicu (npr. „Službena web-stranica muzeja Louvre”).
+     - **Transakcijska namjera**: Korisnik želi obaviti transakciju, primjerice rezervirati let ili nešto kupiti (npr. „Rezerviraj let za Pariz”).
 
 2. **Svijest o kontekstu**:
-   - Analiza konteksta korisnikova upita pomaže točno utvrditi njegovu namjeru. To uključuje razmatranje prethodnih interakcija, korisničkih preferencija i konkretnih pojedinosti trenutačnog upita.
+   - Analiza konteksta korisnikova upita pomaže u točnom prepoznavanju njegove namjere. To uključuje uzimanje u obzir prethodnih interakcija, korisničkih želja i pojedinosti trenutačnog upita.
 
 3. **Obrada prirodnog jezika (NLP)**:
-   - Za razumijevanje i tumačenje upita koje korisnici postavljaju prirodnim jezikom koriste se tehnike NLP-a. To uključuje zadatke kao što su prepoznavanje entiteta, analiza sentimenta i raščlanjivanje upita.
+   - Tehnike NLP-a upotrebljavaju se za razumijevanje i tumačenje upita koje korisnici izražavaju prirodnim jezikom. To obuhvaća zadatke kao što su prepoznavanje entiteta, analiza sentimenta i raščlamba upita.
 
 4. **Personalizacija**:
-   - Personalizacija rezultata pretraživanja na temelju korisnikove povijesti, preferencija i povratnih informacija povećava relevantnost dohvaćenih informacija.
+   - Personaliziranje rezultata pretraživanja na temelju povijesti, želja i povratnih informacija korisnika povećava relevantnost dohvaćenih informacija.
 
-#### Praktičan primjer: pretraživanje prema namjeri u putničkom agentu
+#### Praktični primjer: Pretraživanje prema namjeri u putničkoj agenciji
 
-Uzmimo putničkog agenta kao primjer i pogledajmo kako se može primijeniti pretraživanje prema namjeri.
+Uzmimo Putničku agenciju kao primjer kako bismo vidjeli kako se može implementirati pretraživanje prema namjeri.
 
 1. **Prikupljanje korisničkih preferencija**
 
@@ -892,7 +892,7 @@ Uzmimo putničkog agenta kao primjer i pogledajmo kako se može primijeniti pret
            self.user_preferences = preferences
    ```
 
-2. **Razumijevanje korisnikove namjere**
+2. **Razumijevanje korisničke namjere**
 
    ```python
    def identify_intent(query):
@@ -971,44 +971,44 @@ Uzmimo putničkog agenta kao primjer i pogledajmo kako se može primijeniti pret
 
 ## 4. Generiranje koda kao alat
 
-Agenti koji generiraju kod koriste modele umjetne inteligencije za pisanje i izvršavanje koda, rješavanje složenih problema i automatizaciju zadataka.
+Agenti za generiranje koda upotrebljavaju modele umjetne inteligencije za pisanje i izvršavanje koda, rješavanje složenih problema i automatizaciju zadataka.
 
-### Agenti koji generiraju kod
+### Agenti za generiranje koda
 
-Agenti koji generiraju kod koriste generativne modele umjetne inteligencije za pisanje i izvršavanje koda. Ti agenti mogu rješavati složene probleme, automatizirati zadatke i pružati korisne uvide generiranjem i pokretanjem koda u različitim programskim jezicima.
+Agenti za generiranje koda upotrebljavaju generativne modele umjetne inteligencije za pisanje i izvršavanje koda. Ti agenti mogu rješavati složene probleme, automatizirati zadatke i pružati vrijedne uvide generiranjem i pokretanjem koda na raznim programskim jezicima.
 
 #### Praktične primjene
 
-1. **Automatsko generiranje koda**: Generiranje isječaka koda za određene zadatke, kao što su analiza podataka, prikupljanje podataka s weba ili strojno učenje.
-2. **SQL kao RAG**: Upotreba SQL upita za dohvaćanje i manipuliranje podacima iz baza podataka.
-3. **Rješavanje problema**: Stvaranje i izvršavanje koda za rješavanje konkretnih problema, kao što su optimizacija algoritama ili analiza podataka.
+1. **Automatsko generiranje koda**: Generirajte isječke koda za određene zadatke, kao što su analiza podataka, web-scraping ili strojno učenje.
+2. **SQL kao RAG**: Upotrijebite SQL upite za dohvaćanje i obradu podataka iz baza podataka.
+3. **Rješavanje problema**: Izradite i izvršite kod za rješavanje određenih problema, primjerice za optimizaciju algoritama ili analizu podataka.
 
 #### Primjer: agent za generiranje koda za analizu podataka
 
-Zamislite da osmišljavate agenta koji generira kod. Evo kako bi mogao funkcionirati:
+Zamislite da dizajnirate agenta za generiranje koda. Evo kako bi mogao funkcionirati:
 
-1. **Zadatak**: Analizirati skup podataka kako bi se utvrdili trendovi i obrasci.
+1. **Zadatak**: Analizirati skup podataka kako bi se prepoznali trendovi i obrasci.
 2. **Koraci**:
-   - Učitati skup podataka u alat za analizu podataka.
-   - Generirati SQL upite za filtriranje i agregiranje podataka.
-   - Izvršiti upite i dohvatiti rezultate.
-   - Upotrijebiti rezultate za generiranje vizualizacija i uvida.
+   - Učitajte skup podataka u alat za analizu podataka.
+   - Generirajte SQL upite za filtriranje i agregiranje podataka.
+   - Izvršite upite i dohvatite rezultate.
+   - Upotrijebite rezultate za izradu vizualizacija i dobivanje uvida.
 3. **Potrebni resursi**: Pristup skupu podataka, alatima za analizu podataka i mogućnostima SQL-a.
-4. **Iskustvo**: Upotrijebiti rezultate prethodnih analiza kako bi se poboljšala točnost i relevantnost budućih analiza.
+4. **Iskustvo**: Upotrijebite rezultate prethodnih analiza kako biste poboljšali točnost i relevantnost budućih analiza.
 
-### Primjer: agent koji generira kod za putničkog agenta
+### Primjer: agent za generiranje koda za putovanja
 
-U ovom ćemo primjeru osmisliti agenta koji generira kod, Travel Agent, kako bi korisnicima pomogao u planiranju putovanja generiranjem i izvršavanjem koda. Taj agent može obavljati zadatke kao što su dohvaćanje mogućnosti putovanja, filtriranje rezultata i sastavljanje plana putovanja pomoću generativne umjetne inteligencije.
+U ovom ćemo primjeru osmisliti agenta za generiranje koda, agenta za putovanja, koji korisnicima pomaže u planiranju putovanja generiranjem i izvršavanjem koda. Taj agent može obavljati zadatke kao što su dohvaćanje mogućnosti putovanja, filtriranje rezultata i sastavljanje plana puta uz pomoć generativne umjetne inteligencije.
 
-#### Pregled agenta koji generira kod
+#### Pregled agenta za generiranje koda
 
 1. **Prikupljanje korisničkih preferencija**: Prikuplja korisničke podatke kao što su odredište, datumi putovanja, proračun i interesi.
 2. **Generiranje koda za dohvaćanje podataka**: Generira isječke koda za dohvaćanje podataka o letovima, hotelima i atrakcijama.
 3. **Izvršavanje generiranog koda**: Pokreće generirani kod za dohvaćanje informacija u stvarnom vremenu.
-4. **Generiranje plana putovanja**: Prikupljene podatke sastavlja u personalizirani plan putovanja.
-5. **Prilagodba na temelju povratnih informacija**: Prima povratne informacije korisnika i, po potrebi, ponovno generira kod kako bi doradio rezultate.
+4. **Izrada plana puta**: Prikupljene podatke objedinjuje u personalizirani plan putovanja.
+5. **Prilagodba na temelju povratnih informacija**: Prima povratne informacije korisnika i po potrebi ponovno generira kod kako bi doradio rezultate.
 
-#### Implementacija korak po korak
+#### Provedba korak po korak
 
 1. **Prikupljanje korisničkih preferencija**
 
@@ -1073,7 +1073,7 @@ U ovom ćemo primjeru osmisliti agenta koji generira kod, Travel Agent, kako bi 
    print("Hotel Options:", hotels)
    ```
 
-4. **Generiranje plana putovanja**
+4. **Izrada plana puta**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1116,15 +1116,15 @@ U ovom ćemo primjeru osmisliti agenta koji generira kod, Travel Agent, kako bi 
 
 ### Iskorištavanje svijesti o okruženju i zaključivanja
 
-Utemeljenje na shemi tablice doista može poboljšati postupak generiranja upita iskorištavanjem svijesti o okruženju i zaključivanja.
+Uzimanje u obzir sheme tablice može doista poboljšati proces generiranja upita iskorištavanjem svijesti o okruženju i zaključivanja.
 
-Evo primjera kako se to može učiniti:
+Evo primjera kako se to može napraviti:
 
-1. **Razumijevanje sheme**: Sustav će razumjeti shemu tablice i upotrijebiti te informacije kao temelj za generiranje upita.
+1. **Razumijevanje sheme**: Sustav će razumjeti shemu tablice i upotrijebiti te informacije za utemeljenje generiranja upita.
 2. **Prilagodba na temelju povratnih informacija**: Sustav će prilagoditi korisničke preferencije na temelju povratnih informacija i zaključiti koja polja u shemi treba ažurirati.
 3. **Generiranje i izvršavanje upita**: Sustav će generirati i izvršavati upite za dohvaćanje ažuriranih podataka o letovima i hotelima na temelju novih preferencija.
 
-Ovdje je ažurirani primjer koda u Pythonu koji obuhvaća te koncepte:
+Evo ažuriranog primjera koda na Pythonu koji obuhvaća te koncepte:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
@@ -1187,51 +1187,51 @@ print("Updated Itinerary:", updated_itinerary)
 
 #### Objašnjenje – rezervacija na temelju povratnih informacija
 
-1. **Svijest o shemi**: Rječnik `schema` definira kako treba prilagoditi preferencije na temelju povratnih informacija. Uključuje polja kao što su `favorites` i `avoid`, s odgovarajućim prilagodbama.
-2. **Prilagodba preferencija (metoda `adjust_based_on_feedback`)**: Ova metoda prilagođava preferencije na temelju korisničkih povratnih informacija i sheme.
-3. **Prilagodbe na temelju okruženja (metoda `adjust_based_on_environment`)**: Ova metoda prilagođava prilagodbe prema shemi i povratnim informacijama.
+1. **Svijest o shemi**: Rječnik `schema` definira kako treba prilagoditi preferencije na temelju povratnih informacija. Sadrži polja kao što su `favorites` i `avoid`, s odgovarajućim prilagodbama.
+2. **Prilagodba preferencija (`adjust_based_on_feedback` metoda)**: Ova metoda prilagođava preferencije na temelju korisničkih povratnih informacija i sheme.
+3. **Prilagodbe na temelju okruženja (`adjust_based_on_environment` metoda)**: Ova metoda prilagođava promjene na temelju sheme i povratnih informacija.
 4. **Generiranje i izvršavanje upita**: Sustav generira kod za dohvaćanje ažuriranih podataka o letovima i hotelima na temelju prilagođenih preferencija te simulira izvršavanje tih upita.
-5. **Generiranje plana putovanja**: Sustav stvara ažurirani plan putovanja na temelju novih podataka o letovima, hotelima i atrakcijama.
+5. **Izrada plana puta**: Sustav izrađuje ažurirani plan puta na temelju novih podataka o letovima, hotelima i atrakcijama.
 
-Ako sustav učinimo svjesnim okruženja i omogućimo mu zaključivanje na temelju sheme, može generirati točnije i relevantnije upite, što dovodi do boljih preporuka za putovanja i personaliziranijeg korisničkog iskustva.
+Tako sustav, koji je svjestan okruženja i zaključuje na temelju sheme, može generirati točnije i relevantnije upite, što dovodi do boljih preporuka za putovanja i personaliziranijeg korisničkog iskustva.
 
-### Upotreba SQL-a kao tehnike generiranja potpomognutog dohvaćanjem (RAG)
+### Upotreba SQL-a kao generiranja s proširenim dohvaćanjem (RAG) tehnika
 
-SQL (strukturirani jezik upita) moćan je alat za interakciju s bazama podataka. Kada se upotrebljava kao dio pristupa generiranja potpomognutog dohvaćanjem (RAG), SQL može dohvaćati relevantne podatke iz baza podataka radi oblikovanja odgovora ili postupaka agenata umjetne inteligencije. Istražimo kako se SQL može upotrijebiti kao tehnika RAG-a u kontekstu agenta Travel Agent.
+SQL (strukturirani jezik upita) moćan je alat za rad s bazama podataka. Kada se upotrebljava kao dio pristupa generiranja s proširenim dohvaćanjem (RAG) SQL može dohvatiti relevantne podatke iz baza podataka kako bi pružio kontekst za odgovore ili radnje agenata umjetne inteligencije i pomogao u njihovu generiranju. Pogledajmo kako se SQL može upotrebljavati kao tehnika RAG-a u kontekstu agenta za putovanja.
 
-#### Ključni koncepti
+#### Ključni pojmovi
 
-1. **Interakcija s bazom podataka**:
-   - SQL se upotrebljava za slanje upita bazama podataka, dohvaćanje relevantnih informacija i manipuliranje podacima.
-   - Primjer: Dohvaćanje pojedinosti o letovima, informacija o hotelima i atrakcija iz baze podataka o putovanjima.
+1. **Rad s bazama podataka**:
+   - SQL se upotrebljava za postavljanje upita bazama podataka, dohvaćanje relevantnih informacija i obradu podataka.
+   - Primjer: dohvaćanje podataka o letovima, hotelima i atrakcijama iz baze podataka o putovanjima.
 
 2. **Integracija s RAG-om**:
    - SQL upiti generiraju se na temelju korisničkog unosa i preferencija.
-   - Dohvaćeni podaci zatim se upotrebljavaju za generiranje personaliziranih preporuka ili postupaka.
+   - Dohvaćeni se podaci zatim upotrebljavaju za generiranje personaliziranih preporuka ili radnji.
 
 3. **Dinamičko generiranje upita**:
-   - Agent umjetne inteligencije generira dinamičke SQL upite na temelju konteksta i korisničkih potreba.
-   - Primjer: Prilagodba SQL upita za filtriranje rezultata na temelju proračuna, datuma i interesa.
+   - Agent umjetne inteligencije generira dinamičke SQL upite na temelju konteksta i potreba korisnika.
+   - Primjer: prilagodba SQL upita za filtriranje rezultata prema proračunu, datumima i interesima.
 
 #### Primjene
 
-- **Automatsko generiranje koda**: Generiranje isječaka koda za određene zadatke.
-- **SQL kao RAG**: Upotreba SQL upita za manipuliranje podacima.
-- **Rješavanje problema**: Stvaranje i izvršavanje koda za rješavanje problema.
+- **Automatsko generiranje koda**: Generirajte isječke koda za određene zadatke.
+- **SQL kao RAG**: Upotrijebite SQL upite za obradu podataka.
+- **Rješavanje problema**: Izradite i izvršite kod za rješavanje problema.
 
 **Primjer**:
 Agent za analizu podataka:
 
 1. **Zadatak**: Analizirati skup podataka kako bi se pronašli trendovi.
 2. **Koraci**:
-   - Učitati skup podataka.
-   - Generirati SQL upite za filtriranje podataka.
-   - Izvršiti upite i dohvatiti rezultate.
-   - Generirati vizualizacije i uvide.
-3. **Resursi**: Pristup skupu podataka i mogućnosti SQL-a.
-4. **Iskustvo**: Upotrijebiti prethodne rezultate za poboljšanje budućih analiza.
+   - Učitajte skup podataka.
+   - Generirajte SQL upite za filtriranje podataka.
+   - Izvršite upite i dohvatite rezultate.
+   - Izradite vizualizacije i dobijte uvide.
+3. **Resursi**: Pristup skupu podataka, mogućnosti SQL-a.
+4. **Iskustvo**: Upotrijebite prethodne rezultate za poboljšanje budućih analiza.
 
-#### Praktičan primjer: upotreba SQL-a u agentu Travel Agent
+#### Praktični primjer: upotreba SQL-a u agentu za putovanja
 
 1. **Prikupljanje korisničkih preferencija**
 
@@ -1321,19 +1321,19 @@ Agent za analizu podataka:
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Iskorištavanjem SQL-a kao dijela tehnike generiranja potpomognutog dohvaćanjem (RAG), agenti umjetne inteligencije poput agenta Travel Agent mogu dinamički dohvaćati i upotrebljavati relevantne podatke kako bi pružili točne i personalizirane preporuke.
+Iskorištavanjem SQL-a kao dijela tehnike generiranja s proširenim dohvaćanjem (RAG) agenti umjetne inteligencije poput agenta za putovanja mogu dinamički dohvaćati i upotrebljavati relevantne podatke kako bi pružili točne i personalizirane preporuke.
 
 ### Primjer metakognicije
 
-Kako bismo prikazali implementaciju metakognicije, izradimo jednostavnog agenta koji *promišlja o svojem postupku donošenja odluka* dok rješava problem. U ovom ćemo primjeru izgraditi sustav u kojem agent pokušava optimizirati izbor hotela, a zatim procjenjuje vlastito zaključivanje i prilagođava strategiju kada pogriješi ili donese neoptimalne odluke.
+Kako bismo prikazali implementaciju metakognicije, izradimo jednostavnog agenta koji *promišlja o svojem procesu donošenja odluka* dok rješava problem. U ovom ćemo primjeru izraditi sustav u kojem agent pokušava odabrati optimalan hotel, a zatim procjenjuje vlastito zaključivanje i prilagođava strategiju kada pogriješi ili donese neoptimalne odluke.
 
-To ćemo simulirati osnovnim primjerom u kojem agent bira hotele na temelju kombinacije cijene i kvalitete, ali će „promišljati” o svojim odlukama i prilagođavati se u skladu s tim.
+To ćemo simulirati jednostavnim primjerom u kojem agent odabire hotele na temelju kombinacije cijene i kvalitete, ali pritom „promišlja” o svojim odlukama i prilagođava se u skladu s tim.
 
 #### Kako ovo prikazuje metakogniciju:
 
-1. **Početna odluka**: Agent će odabrati najjeftiniji hotel, ne uzimajući u obzir utjecaj kvalitete.
-2. **Promišljanje i procjena**: Nakon početnog odabira agent će na temelju povratnih informacija korisnika provjeriti je li hotel „loš” izbor. Ako utvrdi da je kvaliteta hotela bila preniska, promislit će o svojem zaključivanju.
-3. **Prilagodba strategije**: Na temelju promišljanja agent mijenja strategiju s „najjeftinijeg” na „najviše kvalitete”, čime poboljšava svoj postupak donošenja odluka u budućim ponavljanjima.
+1. **Početna odluka**: Agent će odabrati najjeftiniji hotel, ne uzimajući u obzir utjecaj na kvalitetu.
+2. **Promišljanje i procjena**: Nakon početnog odabira agent će na temelju korisničkih povratnih informacija provjeriti je li hotel „loš” izbor. Ako utvrdi da je kvaliteta hotela bila preniska, preispitat će svoje zaključivanje.
+3. **Prilagodba strategije**: Agent prilagođava strategiju na temelju promišljanja te prelazi s odabira „najjeftinijeg” na „highest_quality”, čime poboljšava svoj proces donošenja odluka u budućim iteracijama.
 
 Evo primjera:
 
@@ -1413,19 +1413,19 @@ print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendatio
 
 #### Metakognitivne sposobnosti agenata
 
-Ključna je agentova sposobnost da:
-- Procijeni svoje prethodne odluke i postupak donošenja odluka.
-- Prilagodi svoju strategiju na temelju tog promišljanja, odnosno da primjenjuje metakogniciju.
+Ključno je to što agent može:
+- procijeniti svoje prethodne odabire i proces donošenja odluka.
+- Prilagoditi strategiju na temelju tog promišljanja, odnosno primijeniti metakogniciju.
 
-Ovo je jednostavan oblik metakognicije u kojem sustav može prilagoditi svoj postupak zaključivanja na temelju unutarnjih povratnih informacija.
+Ovo je jednostavan oblik metakognicije u kojem sustav može prilagoditi svoj proces zaključivanja na temelju internih povratnih informacija.
 
 ### Zaključak
 
-Metakognicija je moćan alat koji može znatno unaprijediti mogućnosti agenata umjetne inteligencije. Uključivanjem metakognitivnih procesa možete osmisliti inteligentnije, prilagodljivije i učinkovitije agente. Upotrijebite dodatne resurse kako biste dodatno istražili fascinantan svijet metakognicije u agentima umjetne inteligencije.
+Metakognicija je moćan alat koji može znatno unaprijediti mogućnosti agenata umjetne inteligencije. Uključivanjem metakognitivnih procesa možete osmisliti inteligentnije, prilagodljivije i učinkovitije agente. Istražite dodatne resurse kako biste saznali više o fascinantnom svijetu metakognicije u agentima umjetne inteligencije.
 
 ### Imate još pitanja o obrascu dizajna metakognicije?
 
-Pridružite se poslužitelju [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kako biste upoznali druge polaznike, sudjelovali u konzultacijama i dobili odgovore na pitanja o agentima umjetne inteligencije.
+Pridružite se [Discord poslužitelju Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) kako biste upoznali druge polaznike, prisustvovali terminima za konzultacije i dobili odgovore na pitanja o agentima umjetne inteligencije.
 
 ## Prethodna lekcija
 

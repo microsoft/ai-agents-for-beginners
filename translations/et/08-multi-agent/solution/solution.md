@@ -1,23 +1,25 @@
-**Klienditoe protsessile spetsialiseerunud agendid**:
+**Klienditoe protsessi jaoks mõeldud agendid**:
 
-- **Kliendiagent**: See agent esindab klienti ja vastutab klienditoe protsessi algatamise eest.
-- **Tugiteenuse agent**: See agent esindab tugiteenuse protsessi ja vastutab kliendile abi pakkumise eest.
-- **Eskaleerimise agent**: See agent esindab eskaleerimise protsessi ja vastutab probleemide edastamise eest kõrgemale tugitasemele.
-- **Lahenduse agent**: See agent esindab lahenduse protsessi ja vastutab klienditoe käigus tekkinud probleemide lahendamise eest.
-- **Tagasiside agent**: See agent esindab tagasiside protsessi ja vastutab kliendi tagasiside kogumise eest.
-- **Teavituse agent**: See agent esindab teavituse protsessi ja vastutab teavituste saatmise eest kliendile klienditoe erinevates etappides.
-- **Analüüsi agent**: See agent esindab analüüsi protsessi ja vastutab klienditoe protsessiga seotud andmete analüüsimise eest.
-- **Auditi agent**: See agent esindab auditi protsessi ja vastutab klienditoe protsessi korrektse läbiviimise kontrollimise eest.
-- **Raporteerimise agent**: See agent esindab raporteerimise protsessi ja vastutab klienditoe protsessi kohta aruannete koostamise eest.
-- **Teadmiste agent**: See agent esindab teadmiste protsessi ja vastutab klienditoe protsessiga seotud teadmistebaasi haldamise eest.
-- **Turvalisuse agent**: See agent esindab turvalisuse protsessi ja vastutab klienditoe protsessi turvalisuse tagamise eest.
-- **Kvaliteedi agent**: See agent esindab kvaliteedi protsessi ja vastutab klienditoe protsessi kvaliteedi tagamise eest.
-- **Vastavuse agent**: See agent esindab vastavuse protsessi ja vastutab klienditoe protsessi vastavuse tagamise eest regulatsioonide ja poliitikatega.
-- **Koolituse agent**: See agent esindab koolituse protsessi ja vastutab tugiteenuse agentide koolitamise eest, et nad oskaksid kliente aidata.
+- **Kliendiagent**: See agent esindab klienti ja vastutab tugiprotsessi algatamise eest.
+- **Tugiagent**: See agent esindab tugiprotsessi ja vastutab kliendile abi osutamise eest.
+- **Eskalatsiooniagent**: See agent esindab eskalatsiooniprotsessi ja vastutab probleemide suunamise eest kõrgema taseme toe juurde.
+- **Lahendusagent**: See agent esindab lahendusprotsessi ja vastutab tugiprotsessi käigus tekkivate probleemide lahendamise eest.
+- **Tagasisideagent**: See agent esindab tagasisideprotsessi ja vastutab kliendilt tagasiside kogumise eest.
+- **Teavitusagent**: See agent esindab teavitusprotsessi ja vastutab kliendile tugiprotsessi eri etappides teadete saatmise eest.
+- **Analüütikaagent**: See agent esindab analüütikaprotsessi ja vastutab tugiprotsessiga seotud andmete analüüsimise eest.
+- **Auditiagent**: See agent esindab auditiprotsessi ja vastutab tugiprotsessi auditeerimise eest, et tagada selle korrektne läbiviimine.
+- **Aruandlusagent**: See agent esindab aruandlusprotsessi ja vastutab tugiprotsessi kohta aruannete koostamise eest.
+- **Teadmisteagent**: See agent esindab teadmiste haldamise protsessi ja vastutab tugiprotsessiga seotud teabebaasi haldamise eest.
+- **Turbeagent**: See agent esindab turbeprotsessi ja vastutab tugiprotsessi turvalisuse tagamise eest.
+- **Kvaliteediagent**: See agent esindab kvaliteediprotsessi ja vastutab tugiprotsessi kvaliteedi tagamise eest.
+- **Vastavusagent**: See agent esindab vastavusprotsessi ja vastutab selle eest, et tugiprotsess vastaks õigusnormidele ja eeskirjadele.
+- **Koolitusagent**: See agent esindab koolitusprotsessi ja vastutab tugiagentide koolitamise eest, et nad oskaksid kliente aidata.
 
-Need on mõned agendid – kas neid oli rohkem või vähem, kui sa ootasid?
+Neid agente on päris mitu. Kas neid oli rohkem või vähem, kui ootasid?
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

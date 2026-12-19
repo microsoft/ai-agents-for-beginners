@@ -1,14 +1,14 @@
 # Polis asuransi perjalanan Contoso
 
-Polis fiktif ini adalah data pelatihan untuk contoh kursus. Polis ini tidak menggambarkan produk asuransi nyata.
+Polis fiktif ini merupakan data pelatihan untuk contoh kursus. Polis ini tidak menggambarkan produk asuransi yang nyata.
 
 ## Biaya medis darurat
 
-Biaya medis darurat yang memenuhi syarat ditanggung hingga £50,000 per pelancong. Simpan tanda terima terperinci dan hubungi tim bantuan sesegera mungkin saat situasi sudah aman.
+Biaya medis darurat yang memenuhi syarat ditanggung hingga £50.000 per pelancong. Simpan tanda terima terperinci dan hubungi tim bantuan sesegera mungkin setelah situasinya aman.
 
 ## Pembatalan perjalanan
 
-Pembatalan ditanggung hingga £2,000 per pelancong jika suatu peristiwa tak terduga yang tercantum menghalangi perjalanan. Perubahan rencana atau pembatalan yang disebabkan oleh peristiwa yang sudah diketahui tidak ditanggung.
+Pembatalan ditanggung hingga £2.000 per pelancong jika suatu peristiwa tak terduga yang tercantum menghalangi perjalanan. Perubahan rencana atau pembatalan yang disebabkan oleh peristiwa yang telah diketahui tidak ditanggung.
 
 ## Pengecualian
 
@@ -16,7 +16,7 @@ Polis ini tidak menanggung perawatan medis rutin, bagasi yang ditinggalkan tanpa
 
 ## Contoh dokumen klaim
 
-Sertakan bukti peristiwa yang ditanggung, tanda terima, dan dokumen perjalanan saat mengajukan klaim. Contoh ini tidak memuat nomor polis atau informasi pribadi yang nyata.
+Ajukan bukti peristiwa yang ditanggung, tanda terima, dan dokumen perjalanan bersama klaim. Contoh ini tidak memuat nomor polis nyata atau informasi pribadi.
 
 ---
 

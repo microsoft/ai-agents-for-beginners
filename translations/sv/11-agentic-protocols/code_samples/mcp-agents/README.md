@@ -1,48 +1,48 @@
 # Bygga kommunikationssystem mellan agenter med MCP
 
-> Det här exemplet använder MCP Python SDK 2.3.0 för att demonstrera Streamable HTTP, förloppsuppdateringar, mänsklig elicitering och ett händelselager i minnet. Klientsessioner sparas inte mellan omstarter av processen. Sampling initierad av servern används inte; anslut en modellprovider direkt när servern behöver modellgenererat innehåll.
+> Det här exemplet använder MCP Python SDK 2.3.0 för att demonstrera Streamable HTTP, förloppsuppdateringar, mänsklig elicitering och ett händelselager i minnet. Det sparar inte klientsessioner mellan omstarter av processen. Serverinitierad sampling används inte; anslut en modellprovider direkt när servern behöver modellgenererat innehåll.
 
-MCP tillhandahåller ett standardiserat sätt för värdar att ansluta till verktyg och data. Det här exemplet fokuserar på aktuella SDK-mönster för Streamable HTTP, förloppsaviseringar och elicitering. Aktuell vägledning om integrering med Agent Framework finns i [migreringsguiden för MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
+MCP tillhandahåller ett standardiserat sätt för värdar att ansluta till verktyg och data. Det här exemplet fokuserar på aktuella SDK-mönster för Streamable HTTP, förloppsaviseringar och elicitering. Aktuell vägledning om Agent Framework-integrering finns i [migreringsguiden för MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-Den fristående klienten använder `ClientSession` för att demonstrera återanrop för förlopp och elicitering direkt på protokollnivå. Detta skiljer sig från att injicera en lågnivåsession i ett Agent Framework MCP-verktyg; för ramverkshanterade MCP-verktyg använder du högnivålivscykeln `mcp.Client` som beskrivs i migreringsguiden.
+Den fristående klienten använder `ClientSession` för att demonstrera återanrop för protokollförlopp och elicitering direkt. Detta skiljer sig från att injicera en lågnivåsession i ett MCP-verktyg för Agent Framework; för MCP-verktyg som hanteras av ramverket använder du den högnivåbaserade `mcp.Client` livscykel som beskrivs i migreringsguiden.
 
-## Missuppfattningen om agenter och verktyg
+## Agentens/verktygsmissuppfattning
 
-När fler utvecklare utforskar verktyg med agentbeteenden (körs under långa perioder, kan kräva ytterligare indata under körningen osv.) är en vanlig missuppfattning att MCP främst är olämpligt eftersom tidiga exempel på dess verktygsprimitiv fokuserade på enkla förfrågnings- och svarsmönster.
+När fler utvecklare utforskar verktyg med agentliknande beteenden (körs under långa perioder, kan behöva ytterligare indata mitt under körningen osv.)är en vanlig missuppfattning att MCP i första hand är olämpligt eftersom de tidiga exemplen på verktygsprimitiven fokuserade på enkla förfrågnings- och svarsmönster.
 
-MCP-verktyg kan stödja agentbeteenden som körs länge när värden och servern implementerar relevanta protokollfunktioner:
+MCP-verktyg kan stödja långvarigt agentbeteende när värden och servern implementerar relevanta protokollfunktioner:
 
 - **Strömning och delresultat**: Förloppsuppdateringar i realtid under körning
-- **Händelseuppspelning**: En server kan tillhandahålla ett händelselager för återanslutningsflöden som stöds; det här exemplets lager finns i minnet och är inte beständigt.
-- **Beständighet**: Beständiga resurser kan behålla uppgiftstillstånd mellan omstarter av servern när de stöds av beständig lagring.
-- **Flera turer**: Elicitering låter en server begära indata från en människa. För modellgenererat innehåll anropar du en provider direkt i stället för att starta nya integrationer för sampling initierad av servern.
+- **Återspelning av händelser**: En server kan tillhandahålla ett händelselager för återanslutningsflöden som stöds; det här exemplet använder lagring i minnet, som inte är beständig.
+- **Beständighet**: Beständiga resurser kan behålla aktivitetstillstånd mellan omstarter av servern när de stöds av beständig lagring.
+- **Flera turer**: Elicitering gör det möjligt för en server att begära indata från en människa. För modellgenererat innehåll anropar du en provider direkt i stället för att starta nya serverinitierade samplingintegreringar.
 
-Dessa funktioner kan kombineras för att möjliggöra komplexa agentbaserade tillämpningar och tillämpningar med flera agenter, alla distribuerade på MCP-protokollet.
+Dessa funktioner kan kombineras för att möjliggöra komplexa agentbaserade lösningar med en eller flera agenter, alla distribuerade via MCP-protokollet.
 
-Som referens kommer vi att kalla en agent för ett "verktyg" som är tillgängligt på en MCP-server. Detta innebär att det finns ett värdprogram som implementerar en MCP-klient som upprättar en session med MCP-servern och kan anropa agenten.
+Som referens kallar vi en agent för ett ”verktyg” som är tillgängligt på en MCP-server. Detta förutsätter att det finns ett värdprogram som implementerar en MCP-klient, upprättar en session med MCP-servern och kan anropa agenten.
 
-## Vad gör ett MCP-verktyg "agentbaserat"?
+## Vad gör ett MCP-verktyg ”agentbaserat”?
 
-Innan vi går in på implementeringen ska vi fastställa vilka infrastrukturfunktioner som krävs för att stödja agenter som körs länge.
+Innan vi går in på implementeringen ska vi fastställa vilka infrastrukturfunktioner som krävs för att stödja agenter med lång körtid.
 
-> Vi definierar en agent som en enhet som kan arbeta autonomt under längre perioder och hantera komplexa uppgifter som kan kräva flera interaktioner eller justeringar baserade på återkoppling i realtid.
+> Vi definierar en agent som en entitet som kan arbeta autonomt under längre perioder och hantera komplexa uppgifter som kan kräva flera interaktioner eller justeringar utifrån återkoppling i realtid.
 
 ### 1. Strömning och delresultat
 
-Traditionella förfrågnings- och svarsmönster fungerar inte för uppgifter som körs länge. Agenter behöver tillhandahålla:
+Traditionella förfrågnings- och svarsmönster fungerar inte för uppgifter med lång körtid. Agenter behöver kunna tillhandahålla:
 
 - Förloppsuppdateringar i realtid
 - Mellanliggande resultat
 
-**MCP-stöd**: Resursuppdateringsaviseringar möjliggör strömning av delresultat, men det kräver noggrann utformning för att undvika konflikter med JSON-RPC:s 1:1-modell för förfrågningar och svar.
+**MCP-stöd**: Aviseringar om resursuppdateringar möjliggör strömning av delresultat, men det kräver noggrann utformning för att undvika konflikter med JSON-RPC:s modell med en begäran/och ett svar.
 
-| Funktion                   | Användningsfall                                                                                                                                                                    | MCP-stöd                                                                                  |
+| Funktion                    | Användningsfall                                                                                                                                                                       | MCP-stöd                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Förloppsuppdateringar i realtid | Användaren begär en migreringsuppgift för en kodbas. Agenten strömmar förloppet: "10 % – Analyserar beroenden... 25 % – Konverterar TypeScript-filer... 50 % – Uppdaterar importer..." | ✅ Förloppsaviseringar                                                                  |
-| Delresultat            | Uppgiften "Generera en bok" strömmar delresultat, t.ex. 1) Berättelsebågens disposition, 2) Kapitellista, 3) Varje kapitel när det är klart. Värden kan granska, avbryta eller styra om i varje skede. | ✅ Aviseringar kan "utökas" till att inkludera delresultat, se förslag i PR 383, 776 |
+| Förloppsuppdateringar i realtid | En användare begär en migrering av en kodbas. Agenten strömmar förloppet: ”10 % – Analyserar beroenden... 25 % – Konverterar TypeScript-filer... 50 % – Uppdaterar importer...”          | ✅ Förloppsaviseringar                                                                  |
+| Delresultat            | Uppgiften ”Generera en bok” strömmar delresultat, till exempel 1) översikt över berättelseförloppet, 2) kapitellista, 3) varje kapitel allt eftersom det blir klart. Värden kan granska, avbryta eller styra om arbetet när som helst. | ✅ Aviseringar kan ”utökas” så att de inkluderar delresultat; se förslag i PR 383 och 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 1:</strong> Det här diagrammet visar hur en MCP-agent strömmar förloppsuppdateringar och delresultat i realtid till värdprogrammet under en uppgift som körs länge, så att användaren kan övervaka körningen i realtid.
+<strong>Figur 1:</strong> Diagrammet visar hur en MCP-agent strömmar förloppsuppdateringar i realtid och delresultat till värdprogrammet under en uppgift med lång körtid, så att användaren kan följa körningen i realtid.
 </div>
 
 ```mermaid
@@ -63,21 +63,21 @@ sequenceDiagram
     Host-->>User: Complete
 ```
 
-### 2. Återupptagbarhet
+### 2. Återupptagning
 
-Agenter måste hantera nätverksavbrott på ett smidigt sätt:
+Agenter måste kunna hantera nätverksavbrott på ett smidigt sätt:
 
-- Återanslutning efter frånkoppling (av klienten)
-- Fortsättning där de slutade (omleverans av meddelanden)
+- Återanslut efter att (klienten) kopplats från
+- Fortsätt där arbetet avbröts (återleverans av meddelanden)
 
-**MCP-stöd**: Streamable HTTP kan spela upp lagrade händelser när servern tillhandahåller ett händelselager. Det här arkivets `SimpleEventStore` finns i minnet, så innehållet går förlorat när servern stoppas. SDK 2.x-klientexemplen här omfattar aktiva anslutningar; de sparar inte klientens sessions-ID:n eller återupptar en klientprocess efter omstart.
+**MCP-stöd**: Streamable HTTP kan spela upp lagrade händelser igen när servern tillhandahåller ett händelselager. Det här arkivets `SimpleEventStore` finns i minnet, så innehållet går förlorat när servern stoppas. Klientexemplen för SDK 2.x här omfattar aktiva anslutningar; de sparar inte klientens sessions-ID:n och återupptar inte en klientprocess efter en omstart.
 
 | Funktion      | Användningsfall                                                                                                                                                   | MCP-stöd                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Händelseuppspelning | En klient återansluter medan servern fortfarande körs och begär händelser efter ett lagrat händelse-ID. | ✅ Streamable HTTP kan spela upp händelser när ett händelselager har konfigurerats; det här exemplet använder lagring i minnet. |
+| Återspelning av händelser | En klient återansluter medan servern fortfarande körs och begär händelser efter ett lagrat händelse-ID. | ✅ Streamable HTTP kan spela upp händelser igen när ett händelselager har konfigurerats; det här exemplet använder lagring i minnet. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 2:</strong> Det här diagrammet visar mönstret för händelseuppspelning på serversidan. Exemplet lagrar data i minnet, så de finns inte kvar efter en omstart av servern, och klienten sparar inte sessionstillstånd.
+<strong>Figur 2:</strong> Diagrammet visar mönstret för återspelning av händelser på serversidan. Exemplet använder ett händelselager i minnet som inte överlever en omstart av servern, och klienten sparar inte sessionstillstånd.
 </div>
 
 ```mermaid
@@ -101,24 +101,24 @@ sequenceDiagram
 
 ### 3. Beständighet
 
-Agenter som körs länge behöver beständigt tillstånd:
+Agenter med lång körtid behöver beständigt tillstånd:
 
-- Resultat överlever omstarter av servern
+- Resultat finns kvar efter omstarter av servern
 - Status kan hämtas separat
 - Förloppsspårning mellan sessioner
 
-**MCP-stöd**: MCP stöder nu returtypen resurslänk för verktygsanrop. En möjlig metod är i dag att utforma ett verktyg som skapar en resurs och omedelbart returnerar en resurslänk. Verktyget kan fortsätta att hantera uppgiften i bakgrunden och uppdatera resursen. Klienten kan i sin tur välja att avfråga resursens tillstånd för att få delresultat eller fullständiga resultat (baserat på vilka resursuppdateringar servern tillhandahåller), eller prenumerera på resursen för att få uppdateringsaviseringar.
+**MCP-stöd**: MCP har nu stöd för att verktygsanrop returnerar en resurslänk. Ett möjligt mönster i dag är att utforma ett verktyg som skapar en resurs och genast returnerar en resurslänk. Verktyget kan fortsätta arbeta med uppgiften i bakgrunden och uppdatera resursen. Klienten kan i sin tur välja att kontrollera resursens tillstånd regelbundet för att få delresultat eller fullständiga resultat (utifrån de resursuppdateringar som servern tillhandahåller) eller prenumerera på resursen för att få aviseringar om uppdateringar.
 
-En begränsning här är att avfrågning av resurser eller prenumeration på uppdateringar kan förbruka resurser, vilket kan få konsekvenser i stor skala. Det finns ett öppet förslag från communityn (bland annat #992) som undersöker möjligheten att inkludera webhooks eller utlösare som servern kan anropa för att meddela klienten/värdprogrammet om uppdateringar.
+En begränsning är att regelbunden kontroll av resurser eller prenumeration på uppdateringar kan förbruka resurser, vilket får konsekvenser i stor skala. Det finns ett öppet communityförslag (som bland annat #992) undersöker möjligheten att inkludera webhooks eller utlösare som servern kan anropa för att meddela klienten/om uppdateringar i värdprogrammet.
 
 | Funktion    | Användningsfall                                                                                                                                        | MCP-stöd                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Beständighet | Servern kraschar under en datamigreringsuppgift. Resultat och förlopp finns kvar efter omstarten, och klienten kan kontrollera status och fortsätta från den beständiga resursen. | ✅ Resurslänkar med beständig lagring och statusaviseringar |
+| Beständighet | Servern kraschar under en datamigreringsuppgift. Resultat och förlopp finns kvar efter omstarten, och klienten kan kontrollera statusen och fortsätta från en beständig resurs. | ✅ Resurslänkar med beständig lagring och statusaviseringar |
 
-I dag är ett vanligt mönster att utforma ett verktyg som skapar en resurs och omedelbart returnerar en resurslänk. Verktyget kan hantera uppgiften i bakgrunden, utfärda resursaviseringar som fungerar som förloppsuppdateringar eller innehåller delresultat samt uppdatera innehållet i resursen efter behov.
+Ett vanligt mönster i dag är att utforma ett verktyg som skapar en resurs och genast returnerar en resurslänk. Verktyget kan arbeta med uppgiften i bakgrunden, skicka resursaviseringar som visar förloppet eller innehåller delresultat och uppdatera resursens innehåll vid behov.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 3:</strong> Det här diagrammet visar hur MCP-agenter använder beständiga resurser och statusaviseringar för att säkerställa att uppgifter som körs länge överlever omstarter av servern, så att klienter kan kontrollera förloppet och hämta resultat även efter fel.
+<strong>Figur 3:</strong> Diagrammet visar hur MCP-agenter använder beständiga resurser och statusaviseringar för att se till att uppgifter med lång körtid överlever omstarter av servern, så att klienter kan kontrollera förloppet och hämta resultat även efter fel.
 </div>
 
 ```mermaid
@@ -145,20 +145,20 @@ sequenceDiagram
 
 ### 4. Interaktioner med flera turer
 
-Agenter behöver ofta ytterligare indata under körningen:
+Agenter behöver ofta ytterligare indata mitt under körningen:
 
-- Förtydliganden eller godkännanden från människor
+- Förtydligande eller godkännande från en människa
 - AI-hjälp vid komplexa beslut
-- Dynamiska parameterjusteringar
+- Dynamisk justering av parametrar
 
-**MCP-stöd**: Elicitering stöder mänsklig indata. Migreringsguiden för Agent Framework avråder från nya integrationer för sampling initierad av servern; anropa modellprovidern direkt från servern när AI-genererat innehåll behövs.
+**MCP-stöd**: Elicitering stöder indata från människor. Migreringsguiden för Agent Framework avråder från nya serverinitierade samplingintegreringar; anropa modellprovidern direkt från servern när AI-genererat innehåll behövs.
 
 | Funktion                 | Användningsfall                                                                                                                                     | MCP-stöd                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Interaktioner med flera turer | En resebokningsagent ber användaren bekräfta priset innan bokningstransaktionen slutförs. | ✅ Elicitering för mänsklig indata |
+| Interaktioner med flera turer | En resebokningsagent begär att användaren bekräftar priset innan bokningstransaktionen slutförs. | ✅ Elicitering för indata från människor |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 4:</strong> Det här diagrammet visar hur en MCP-server kan begära indata från en människa under körningen; modellanrop förblir applikationens/providers ansvar.
+<strong>Figur 4:</strong> Diagrammet visar hur en MCP-server kan begära indata från en människa mitt under körningen; modellanrop är fortfarande applikationens/ansvar som provider.
 </div>
 
 ```mermaid
@@ -179,24 +179,24 @@ sequenceDiagram
     Server->>Host: ✅ Flight booked
 ```
 
-## Implementera agenter som körs länge på MCP – kodöversikt
+## Implementera agenter med lång körtid på MCP – kodöversikt
 
-Det här exemplet använder MCP Python SDK 2.3.0 med Streamable HTTP. Det demonstrerar förloppsaviseringar och elicitering; servern innehåller också ett händelselager i minnet för att illustrera händelseuppspelning. Den interaktiva klienten sparar inte sessions-ID:n eller återupptar efter en omstart av processen.
+Det här exemplet använder MCP Python SDK 2.3.0 med Streamable HTTP. Det demonstrerar förloppsaviseringar och elicitering; servern innehåller även ett händelselager i minnet för att illustrera återspelning av händelser. Den interaktiva klienten sparar inte sessions-ID:n och återupptar inte efter en omstart av processen.
 
-Vi implementerar specifikt en server med två primära agentverktyg:
+Vi implementerar en server med två huvudsakliga agentverktyg:
 
 - **Reseagent** - Simulerar en resebokningstjänst med prisbekräftelse via elicitering
-- **Forskningsagent** - Simulerar ett forskningsflöde och rapporterar att den inte söker i källor eller använder en modell
+- **Forskningsagent** - Simulerar ett forskningsflöde och meddelar att den inte söker i källor eller anropar en modell
 
-Båda verktygen demonstrerar förloppsuppdateringar. Reseverktyget begär också en mänsklig bekräftelse via elicitering. Forskningsverktyget undviker avsiktligt sampling initierad av servern; produktionsservrar bör anropa sin modellprovider direkt.
+Båda verktygen demonstrerar förloppsuppdateringar. Reseverktyget begär även mänsklig bekräftelse via elicitering. Forskningsverktyget undviker avsiktligt serverinitierad sampling; produktionsservrar bör anropa sin modellprovider direkt.
 
-### Viktiga implementeringskoncept
+### Viktiga implementeringsbegrepp
 
-Följande avsnitt visar implementering av agenter på serversidan och hantering av värden på klientsidan för varje funktion:
+Följande avsnitt visar agentimplementering på serversidan och värdhantering på klientsidan för varje funktion:
 
-#### Strömning och förloppsuppdateringar – uppgiftsstatus i realtid
+#### Strömning och förloppsuppdateringar – aktivitetsstatus i realtid
 
-Strömning gör det möjligt för agenter att tillhandahålla förloppsuppdateringar i realtid under uppgifter som körs länge, så att användarna hålls informerade om uppgiftens status och mellanliggande resultat.
+Strömning gör det möjligt för agenter att tillhandahålla förloppsuppdateringar i realtid under uppgifter med lång körtid, så att användarna hålls informerade om uppgiftens status och mellanliggande resultat.
 
 **Serverimplementering (agenten skickar förloppsaviseringar):**
 
@@ -221,7 +221,7 @@ result = await session.call_tool(
 
 #### Elicitering – begära indata från användaren
 
-Elicitering gör det möjligt för agenter att begära indata från användaren under körningen. Detta är viktigt för bekräftelser, förtydliganden eller godkännanden under uppgifter som körs länge.
+Elicitering gör det möjligt för agenter att begära indata från användaren mitt under körningen. Detta är viktigt för bekräftelser, förtydliganden eller godkännanden under uppgifter med lång körtid.
 
 **Serverimplementering (agenten begär bekräftelse):**
 
@@ -240,7 +240,7 @@ elif elicit_result.action == "decline":
     booking_cancelled = True
 ```
 
-**Klientimplementering (värden tillhandahåller ett eliciteringsåteranrop):**
+**Klientimplementering (värden tillhandahåller ett återanrop för elicitering):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -267,11 +267,11 @@ async with ClientSession(
 
 #### Modellanrop
 
-Forskningsverktyget i det här exemplet är en protokolldemonstration, inte en AI-forskare: det simulerar förlopp och rapporterar uttryckligen att det inte sökte i källor eller använde en modell. När en server behöver modellgenererat innehåll anropar du dess konfigurerade provider direkt. Den aktuella migreringsguiden för Agent Framework avråder från nya MCP-integrationer för sampling initierad av servern.
+Forskningsverktyget i det här exemplet är en protokolldemonstration, inte en AI-forskare: det simulerar förlopp och uppger uttryckligen att det inte sökte i källor eller anropade en modell. När en server behöver modellgenererat innehåll ska den anropa sin konfigurerade provider direkt. Den aktuella migreringsguiden för Agent Framework avråder från nya serverinitierade MCP-samplingintegreringar.
 
-#### Händelseuppspelning med ett händelselager
+#### Återspelning av händelser med ett händelselager
 
-Servern skickar ett `EventStore` till `MCPServer.streamable_http_app` så att transporten kan spela upp lagrade händelser. `SimpleEventStore` finns i minnet och varar endast så länge serverprocessen körs. SDK 2.x-klienterna i det här exemplet sparar inte sessions-ID:n eller återupptar efter att en klientprocess startats om.
+Servern skickar ett `EventStore` till `MCPServer.streamable_http_app` så att transporten kan spela upp lagrade händelser igen. `SimpleEventStore` finns i minnet och varar bara så länge serverprocessen körs. SDK 2.x-klienterna i det här exemplet sparar inte sessions-ID:n och återupptar inte efter en omstart av klientprocessen.
 
 **Implementering av händelselager (servern behåller sessionstillstånd):**
 
@@ -324,12 +324,12 @@ event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-Värdprogrammet kan återansluta och begära uppspelning när det behåller det nödvändiga transporttillståndet. Det här exemplet implementerar avsiktligt inte beständig tillståndslagring på klientsidan; produktionsapplikationer bör använda den aktuella SDK-livscykeln och ett beständigt uppgiftslager i stället för att kopiera ett äldre mönster med tokenfiler.
+Värdprogrammet kan återansluta och begära återspelning om det behåller det transporttillstånd som krävs. Det här exemplet implementerar avsiktligt inte beständig lagring av tillstånd på klientsidan; produktionsprogram bör använda den aktuella SDK-livscykeln och ett beständigt aktivitetslager i stället för att kopiera ett äldre mönster med tokenfiler.
 
-### Kodorganisation
+### Kodens struktur
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figur 5:</strong> Systemarkitektur för en agent baserad på MCP
+<strong>Figur 5:</strong> Arkitektur för ett MCP-baserat agentsystem
 </div>
 
 ```mermaid
@@ -353,29 +353,29 @@ graph LR
 - **`server/server.py`** - MCP-server med resebekräftelse, simulerad forskning, förloppsuppdateringar och valfri händelselagring
 - **`client/client.py`** - Interaktiv MCP SDK 2.x-klient med aktuella API:er för Streamable HTTP, förlopp och elicitering
 - **`client/long_running_client.py`** - Icke-interaktiv demonstration av förloppsaviseringar
-- **`server/event_store.py`** - Händelselager i minnet och med SQLite
+- **`server/event_store.py`** - Implementeringar av händelselager i minnet och med SQLite
 
-## Utöka till kommunikation mellan flera agenter på MCP
+## Utöka till kommunikation mellan flera agenter med MCP
 
 Implementeringen ovan kan utökas till system med flera agenter genom att förbättra värdprogrammets intelligens och omfattning:
 
-- **Intelligent uppgiftsuppdelning**: Värden analyserar komplexa användarförfrågningar och delar upp dem i deluppgifter för olika specialiserade agenter
-- **Samordning mellan flera servrar**: Värden upprätthåller anslutningar till flera MCP-servrar, som var och en exponerar olika agentfunktioner
-- **Hantering av uppgiftstillstånd**: Värden följer förloppet för flera samtidiga agentuppgifter och hanterar beroenden och sekvensering
-- **Feltålighet och återförsök**: Värden hanterar fel, implementerar återförsökslogik och omdirigerar uppgifter när agenter blir otillgängliga
-- **Resultatsyntes**: Värden kombinerar resultat från flera agenter till sammanhängande slutresultat
+- **Intelligent uppdelning av uppgifter**: Värden analyserar komplexa användarbegäranden och delar upp dem i deluppgifter för olika specialiserade agenter
+- **Samordning mellan flera servrar**: Värden upprätthåller anslutningar till flera MCP-servrar, som var och en tillhandahåller olika agentfunktioner
+- **Hantering av aktivitetstillstånd**: Värden följer förloppet för flera samtidiga agentaktiviteter och hanterar beroenden och ordningsföljd
+- **Robusthet och nya försök**: Värden hanterar fel, implementerar logik för nya försök och omdirigerar uppgifter när agenter blir otillgängliga
+- **Sammanställning av resultat**: Värden kombinerar utdata från flera agenter till sammanhängande slutresultat
 
 Värden utvecklas från en enkel klient till en intelligent orkestrerare som samordnar distribuerade agentfunktioner samtidigt som samma MCP-protokollgrund behålls.
 
 ## Slutsats
 
-MCP-verktyg kan exponera förlopp och begära indata från användaren utan att ta över värdens ansvar för modellprovidern. Håll klient- och servertillstånd tydliga och använd beständig lagring när en uppgift måste överleva omstarter av processen.
+MCP-verktyg kan visa förlopp och begära användarinmatning utan att ta över värdprogrammets ansvar för modellprovidern. Håll klientens/och serverns tillstånd tydligt, och använd beständig lagring när en uppgift måste överleva omstarter av processen.
 
 ## Kom igång
 
-Redo att bygga ditt eget system för agent-till-agent-kommunikation? Följ de här stegen:
+Redo att bygga ditt eget agent-till-agent-system? Följ dessa steg:
 
-### 1. Kör demon
+### 1. Kör demonstrationen
 
 ```bash
 # Start the server with an in-memory event store
@@ -388,12 +388,12 @@ python -m client.client --url http://127.0.0.1:8006/mcp
 **Tillgängliga kommandon i interaktivt läge:**
 
 - `travel_agent` - Boka en resa med prisbekräftelse via elicitering
-- `research_agent` - Simulera ett forskningsflöde (inga källor eller modeller används)
+- `research_agent` - Simulera ett forskningsflöde (inga källor söks och ingen modell anropas)
 - `list` - Visa alla tillgängliga verktyg
 - `help` - Visa detaljerad hjälp om kommandon
 - `quit` - Avsluta klienten
 
-Kör den korta förloppsdemon i en annan terminal med:
+Kör den korta förloppsdemonstrationen i en annan terminal med:
 
 ```bash
 python -m client.long_running_client --url http://127.0.0.1:8006/mcp
@@ -401,13 +401,13 @@ python -m client.long_running_client --url http://127.0.0.1:8006/mcp
 
 Händelselagret i minnet går förlorat när servern stoppas. Exemplet återupptar inte en klient efter en omstart av processen.
 
-### 2. Utforska och utöka
+### 2. Utforska och bygg ut
 
-- **Utforska exemplen**: Ta en titt på det här [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Utforska exemplen**: Ta en titt på [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
 - **Gå med i communityn**: Delta i MCP-diskussioner på GitHub
 - **Experimentera**: Börja med ett enkelt verktyg och lägg till förloppsaviseringar, elicitering och samordning mellan flera agenter
 
-Detta visar hur MCP möjliggör intelligent agentbeteende samtidigt som verktygsbaserad enkelhet bibehålls.
+Det här visar hur MCP möjliggör intelligenta agentbeteenden samtidigt som enkelheten i verktygsbaserat arbete bibehålls.
 
 Sammantaget utvecklas MCP-protokollspecifikationen snabbt; läsaren uppmanas att besöka den officiella dokumentationswebbplatsen för de senaste uppdateringarna - https://modelcontextprotocol.io/introduction
 

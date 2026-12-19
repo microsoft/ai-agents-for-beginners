@@ -1,192 +1,192 @@
-# Budovanie agentov počítačového používania (CUA)
+# Tvorba agentov na ovládanie počítača (CUA)
 
-Agenti počítačového používania môžu interagovať so stránkami rovnakým spôsobom ako človek: otvorením prehliadača, kontrolou stránky a vykonaním najlepšieho možného kroku na základe toho, čo vidia. V tejto lekcii si vytvoríte agenta automatizácie prehliadača, ktorý vyhľadá na Airbnb, extrahuje štruktúrované údaje o ponukách a nájde najlacnejšie ubytovanie v Štokholme.
+Agenti na ovládanie počítača môžu pracovať s webovými stránkami rovnako ako človek: otvoria prehliadač, prezrú si stránku a na základe toho, čo vidia, vykonajú najvhodnejší ďalší krok. V tejto lekcii vytvoríte agenta na automatizáciu prehliadača, ktorý vyhľadáva na Airbnb, získava štruktúrované údaje o ponukách a určí najlacnejší pobyt v Štokholme.
 
-Lekcia kombinuje Browser-Use pre AI-riadenú navigáciu, Playwright a Chrome DevTools Protocol (CDP) pre ovládanie prehliadača, Azure OpenAI pre rozumovanie s podporou videnia a Pydantic pre štruktúrovanú extrakciu.
+Lekcia kombinuje Browser-Use na navigáciu riadenú AI, Playwright a Chrome DevTools Protocol (CDP) na ovládanie prehliadača, Azure OpenAI na uvažovanie s podporou počítačového videnia a Pydantic na štruktúrované získavanie údajov.
 
 ## Úvod
 
-Táto lekcia bude pokrývať:
+V tejto lekcii sa dozviete:
 
-- Pochopenie, kedy sú agenti počítačového používania vhodnejší než automatizácia založená len na API
-- Kombinovanie Browser-Use s Playwright a CDP pre spoľahlivú správu životného cyklu prehliadača
-- Využitie Azure OpenAI vízie a štruktúrovaného výstupu Pydantic na extrahovanie údajov o ponukách z dynamických webových stránok
-- Rozhodovanie, kedy použiť agent-first, actor-first alebo hybridný pracovný tok pre automatizáciu prehliadača
+- Pochopíte, kedy sú agenti na ovládanie počítača vhodnejší než automatizácia využívajúca iba API
+- Skombinujete Browser-Use s Playwright a CDP na spoľahlivú správu životného cyklu prehliadača
+- Pomocou Azure OpenAI s počítačovým videním a štruktúrovaného výstupu Pydantic získate údaje o ponukách z dynamických webových stránok
+- Rozhodnete sa, kedy použiť pracovný postup automatizácie prehliadača založený najprv na agentovi, aktérovi alebo ich kombinácii
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po dokončení tejto lekcie budete vedieť:
+Po absolvovaní tejto lekcie budete vedieť, ako:
 
 - Nakonfigurovať Browser-Use s Azure OpenAI a Playwright
-- Vytvoriť pracovný tok automatizácie prehliadača, ktorý naviguje na reálnu webovú stránku a zvláda dynamické UI prvky
-- Extrahovať typované výsledky z viditeľného obsahu stránky a premeniť ich na obchodnú logiku
-- Vybrať medzi vzormi agent a actor na základe predvídateľnosti úlohy prehliadača
+- Vytvoriť pracovný postup automatizácie prehliadača, ktorý prechádza skutočnú webovú stránku a pracuje s dynamickými prvkami používateľského rozhrania
+- Získať typované výsledky z viditeľného obsahu stránky a použiť ich v nadväzujúcej obchodnej logike
+- Vybrať si medzi vzormi agenta a aktéra podľa predvídateľnosti úlohy v prehliadači
 
-## Ukážkový kód
+## Ukážka kódu
 
-Táto lekcia obsahuje jeden notebookový návod:
+Táto lekcia obsahuje jeden výukový notebook:
 
-- [15-browser-user.ipynb](./15-browser-user.ipynb): Spúšťa reláciu Chrome cez CDP, vyhľadáva na Airbnb ponuky v Štokholme, extrahuje ceny pomocou Browser-Use vision a vracia najlacnejšiu možnosť ako štruktúrované údaje.
+- [15-browser-user.ipynb](./15-browser-user.ipynb): Spustí reláciu Chrome cez CDP, vyhľadá ponuky Airbnb v Štokholme, pomocou počítačového videnia Browser-Use získa ceny a vráti najlacnejšiu možnosť ako štruktúrované údaje.
 
-## Požiadavky
+## Predpoklady
 
 - Python 3.12+
-- Azure OpenAI deployment nakonfigurovaný vo vašom prostredí
+- Nasadenie Azure OpenAI nakonfigurované vo vašom prostredí
 - Lokálne nainštalovaný Chrome alebo Chromium
 - Nainštalované závislosti Playwright
 - Základná znalosť asynchrónneho Pythonu
 
 ## Nastavenie
 
-Nainštalujte balíčky použité v notebooku:
+Nainštalujte balíky použité v notebooku:
 
 ```bash
 pip install browser_use playwright python-dotenv
 playwright install chromium
 ```
 
-Nastavte environmentálne premenné Azure OpenAI, ktoré používa notebook:
+Nastavte premenné prostredia Azure OpenAI, ktoré notebook používa:
 
 ```bash
 AZURE_OPENAI_ENDPOINT=...
 AZURE_OPENAI_API_KEY=...
 AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
-# Voliteľné: predvolene sa použije najnovšia verzia API, ak nie je zadaná
+# Optional: defaults to the latest API version when omitted
 AZURE_OPENAI_API_VERSION=...
 ```
 
 ## Prehľad architektúry
 
-Notebook demonštruje hybridný pracovný tok automatizácie prehliadača:
+Notebook ukazuje hybridný pracovný postup automatizácie prehliadača:
 
-1. Chrome sa spúšťa s povoleným CDP, takže Playwright aj Browser-Use môžu zdieľať tú istú reláciu prehliadača.
-2. Agent Browser-Use rieši otvorené úlohy navigácie, ako je otvorenie Airbnb, zatváranie vyskakovacích okien a vyhľadávanie Štokholmu.
-3. Aktívna stránka je kontrolovaná pomocou štruktúrovaného Pydantic schémy na extrakciu názvov ponúk, cien za noc, hodnotení a URL.
-4. Pythonovská logika porovná extrahované ponuky a zvýrazní najlacnejší výsledok.
+1. Chrome sa spustí so zapnutým CDP, aby Playwright aj Browser-Use mohli zdieľať tú istú reláciu prehliadača.
+2. Agent Browser-Use zabezpečuje otvorené úlohy navigácie, napríklad otvorenie Airbnb, zatvorenie vyskakovacích okien a vyhľadávanie v Štokholme.
+3. Aktívna stránka sa skontroluje pomocou štruktúrovanej schémy Pydantic na získanie názvov ponúk, cien za noc, hodnotení a URL adries.
+4. Logika v Pythone porovná získané ponuky a zvýrazní najlacnejšiu.
 
-Tento prístup si zachováva flexibilné, na videnie založené rozumovanie, v ktorom je Browser-Use dobrý, pričom stále poskytuje deterministickú kontrolu prehliadača, keď je to potrebné.
+Tento prístup zachováva flexibilné uvažovanie založené na počítačovom videní, v ktorom je Browser-Use dobrý, a zároveň vám poskytuje deterministické ovládanie prehliadača, keď ho potrebujete.
 
-## Kľúčové poznatky a najlepšie praktiky
+## Kľúčové poznatky a osvedčené postupy
 
-### Kedy použiť agenta vs aktéra
+### Kedy použiť agenta a kedy aktéra
 
-| Scenár | Použiť agenta | Použiť aktéra |
+| Scenár | Použite agenta | Použite aktéra |
 |----------|-----------|-----------|
-| Dynamické rozloženia | Áno, AI sa dokáže prispôsobiť zmenám stránky | Nie, krehké selektory môžu zlyhať |
-| Známá štruktúra | Nie, agent je pomalší než priamy kontrolný kód | Áno, rýchly a presný |
-| Nájdenie prvkov | Áno, prirodzený jazyk funguje dobre | Nie, potrebné sú presné selektory |
-| Riadenie časovania | Nie, menej predvídateľné | Áno, plná kontrola nad čakaniami a opakovaniami |
-| Zložité pracovné toky | Áno, zvláda neočakávané stavy UI | Nie, vyžaduje explicitné vetvenie |
+| Dynamické rozloženia | Áno, AI sa dokáže prispôsobiť zmenám stránky | Nie, krehké selektory môžu prestať fungovať |
+| Známa štruktúra | Nie, agent je pomalší než priame ovládanie | Áno, rýchle a presné |
+| Vyhľadávanie prvkov | Áno, prirodzený jazyk funguje dobre | Nie, vyžadujú sa presné selektory |
+| Ovládanie časovania | Nie, menej predvídateľné | Áno, úplná kontrola nad čakaním a opakovaniami |
+| Zložité pracovné postupy | Áno, zvláda neočakávané stavy používateľského rozhrania | Nie, vyžaduje explicitné vetvenie |
 
-### Najlepšie praktiky Browser-Use
+### Osvedčené postupy pre Browser-Use
 
-1. Začnite s agentom na prieskum a dynamickú navigáciu.
-2. Prejdite na priamu kontrolu stránky, keď je interakcia predvídateľná.
-3. Používajte štruktúrované modely výstupu, aby extrahované údaje boli overené a typovo bezpečné.
-4. Pridávajte oneskorenia strategicky po akciách, ktoré vyvolávajú viditeľné zmeny UI.
-5. Zachytávajte snímky obrazovky počas iterácií, aby bolo jednoduchšie dekódovať chyby.
-6. Očakávajte zmeny webových stránok a navrhnite náhradné stratégie pre vyskakovacie okná a zmeny rozloženia.
-7. Kombinujte vzory agenta a aktéra, aby ste získali flexibilitu aj presnosť.
+1. Pri skúmaní a dynamickej navigácii začnite s agentom.
+2. Keď sa interakcia stane predvídateľnou, prejdite na priame ovládanie stránky.
+3. Používajte modely štruktúrovaného výstupu, aby sa získané údaje overovali a mali bezpečné typy.
+4. Po akciách, ktoré spúšťajú viditeľné zmeny používateľského rozhrania, strategicky pridajte oneskorenia.
+5. Počas iterácií ukladajte snímky obrazovky, aby sa chyby dali ľahšie ladiť.
+6. Počítajte so zmenami webových stránok a navrhnite záložné stratégie pre vyskakovacie okná a posuny rozloženia.
+7. Kombinujte vzory agenta a aktéra, aby ste dosiahli flexibilitu aj presnosť.
 
-### Bezpečnostné opatrenia pre browser agentov
+### Bezpečnostné ochranné opatrenia pre agentov prehliadača
 
-Agenti prehliadača pracujú na živých webových stránkach, preto potrebujú prísnejšie hranice než skript, ktorý volá len známe API. Pred prechodom z ukážky v notebooku na reálny pracovný tok definujte obmedzenia toho, čo agent môže vidieť, na čo kliknúť a čo odosielať.
+Agenti prehliadača pracujú so živými webovými stránkami, preto potrebujú prísnejšie obmedzenia než skript, ktorý volá iba známe API. Pred prechodom od ukážky v notebooku k skutočnému pracovnému postupu stanovte pravidlá pre to, čo agent môže vidieť, na čo môže kliknúť a čo môže odoslať.
 
-1. **Obmedzte prostredie prehliadania.** Spúšťajte agenta v samostatnom profile prehliadača alebo sandboxe a obmedzte ho len na domény potrebné pre úlohu.
-2. **Oddelte pozorovanie od akcie.** Nechajte agenta najprv vyhľadávať, čítať a extrahovať údaje; vyžadujte explicitné schválenie pred odoslaním formulárov, správ, rezervácií, nákupov, mazania záznamov alebo zmien v nastaveniach účtu.
-3. **Nepoužívajte tajné údaje v promptoch a záznamoch.** Nevkladajte heslá, platobné údaje, session cookies ani surové osobné údaje do kontextu modelu. Nech užívateľ prevezme overovanie a zmaže citlivé polia z logov.
-4. **Zaobchádzajte s obsahom stránky ako s nedôveryhodnými údajmi.** Web môže obsahovať pokyny určené agentovi, nie užívateľovi. Agent by mal ignorovať texty, ktoré ho žiadajú zmeniť cieľ, odhaliť údaje, vypnúť ochrany alebo navštíviť nesúvisiace stránky.
-5. **Používajte deterministické kontroly rizikových krokov.** Overujte aktuálnu URL, titulok stránky, vybraný prvok, cenu, príjemcu a zhrnutie akcie kódom predtým, než požiadate užívateľa o schválenie konečného kroku.
-6. **Nastavte rozpočty a podmienky zastavenia.** Obmedzte počet krokov, opakovaní, otvorených kariet a minút, ktoré môže agent využiť. Zastavte, keď je stav stránky nejasný, namiesto pokračovania v kliknutí.
-7. **Zaznamenávajte užitočné dôkazy, nie všetko.** Uchovávajte zhrnutia akcií, časové pečiatky, URL, popisy vybraných prvkov a referencie snímok obrazovky, aby bolo možné spustenie skontrolovať bez uchovávania zbytočného citlivého obsahu stránky.
+1. **Vymedzte rozsah prehliadania.** Spúšťajte agenta v samostatnom profile prehliadača alebo v izolovanom prostredí a povoľte mu prístup iba k doménam potrebným na danú úlohu.
+2. **Oddeľte pozorovanie od vykonávania akcií.** Najprv nechajte agenta vyhľadávať, čítať a získavať údaje; pred odoslaním formulárov, správ, rezerváciou cesty, nákupom, odstránením záznamov alebo zmenou nastavení účtu vyžadujte výslovné schválenie.
+3. **Nedávajte tajné údaje do výziev ani záznamov.** Nevkladajte do kontextu modelu heslá, platobné údaje, súbory cookie relácie ani nespracované osobné údaje. Pri overovaní totožnosti nechajte používateľa prevziať ovládanie a citlivé polia zo záznamov odstráňte.
+4. **Považujte obsah stránky za nedôveryhodný vstup.** Webová stránka môže obsahovať pokyny určené agentovi, nie používateľovi. Agent by mal ignorovať text stránky, ktorý ho žiada zmeniť cieľ, odhaliť údaje, vypnúť ochranné opatrenia alebo navštíviť nesúvisiace stránky.
+5. **Pri rizikových krokoch používajte deterministické kontroly.** Pred požiadaním používateľa o schválenie posledného kroku overte pomocou kódu aktuálnu URL, názov stránky, vybranú položku, cenu, príjemcu a súhrn akcie.
+6. **Stanovte limity a podmienky ukončenia.** Obmedzte počet akcií, opakovaní, kariet a minút, ktoré môže agent využiť. Ak je stav stránky nejednoznačný, ukončite činnosť namiesto ďalšieho klikania.
+7. **Zaznamenávajte užitočné dôkazy, nie všetko.** Uchovávajte súhrny akcií, časové značky, URL adresy, opisy vybraných prvkov a odkazy na snímky obrazovky, aby bolo možné skontrolovať chyby bez ukladania zbytočného citlivého obsahu stránok.
 
-V ukážke Airbnb je bezpečný predvolený režim vyhľadávať ponuky a extrahovať ceny. Prihlasovanie, kontaktovanie hostiteľa alebo dokončenie rezervácie by mala byť samostatná akcia schválená užívateľom.
+V ukážke s Airbnb je bezpečným predvoleným postupom vyhľadávanie ponúk a získavanie cien. Prihlásenie, kontaktovanie hostiteľa alebo dokončenie rezervácie by mali byť samostatnými akciami schválenými používateľom.
 
-### Reálne použitia
+### Príklady použitia v praxi
 
-- Rezervácie cestovania a monitorovanie cien
-- Porovnávanie cien a kontrola dostupnosti v e-commerce
-- Štruktúrovaná extrakcia z dynamických webových stránok
-- Testovanie a overovanie UI s podporou videnia
-- Monitorovanie webu a upozornenia
-- Inteligentné vypĺňanie formulárov v multi-krokových procesoch
+- Rezervácia cestovania a sledovanie cien
+- Porovnávanie cien a kontrola dostupnosti v elektronickom obchode
+- Štruktúrované získavanie údajov z dynamických webových stránok
+- Testovanie a overovanie používateľského rozhrania s podporou počítačového videnia
+- Monitorovanie webových stránok a upozornenia
+- Inteligentné vypĺňanie formulárov vo viacstupňových postupoch
 
-## Reálny príklad: Microsoft Project Opal
+## Príklad z praxe: Microsoft Project Opal
 
-Agent, ktorého si vytvoríte v tejto lekcii, je malá, lokálna verzia **agenta počítačového používania (CUA)** — programu, ktorý ovláda prehliadač tak, ako by to robil človek. Microsoft prináša tento istý koncept do podnikov s **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, funkciou v Microsoft 365 Copilot.
+Agent, ktorého vytvoríte v tejto lekcii, je malou lokálnou verziou **agenta na ovládanie počítača (CUA)** — programu, ktorý ovláda prehliadač rovnako ako človek. Microsoft prináša túto istú myšlienku do podnikového prostredia pomocou **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, – funkcie v Microsoft 365 Copilot.
 
-S Project Opal popíšete úlohu a agent na váš účet pracuje pomocou **počítačového používania na zabezpečenom Windows 365 Cloud PC**, fungujúceho v rámci prehliadačových aplikácií, stránok a dát vašej organizácie. Pracuje **asynchrónne na pozadí** a kedykoľvek môžete smerovať jeho prácu alebo prevziať kontrolu. Príklady úloh sú:
+Pomocou Project Opal opíšete úlohu a agent ju vykoná vo vašom mene prostredníctvom **ovládania počítača v zabezpečenom cloudovom počítači Windows 365**, a pracuje s aplikáciami, stránkami a údajmi vašej organizácie, ktoré používajú prehliadač. Pracuje **asynchrónne na pozadí**, a vy môžete jeho prácu usmerňovať alebo kedykoľvek prevziať ovládanie. Medzi príklady úloh patria:
 
 - Správa žiadostí o členstvo v bezpečnostných skupinách
-- Zhromažďovanie a overovanie auditných dôkazov pre kontrolu súladu
-- Riešenie IT incidentov (aktualizácia stavu ticketu, priraďovanie majiteľov, uzatváranie duplikátov)
-- Kompilovanie dát z Excelu do finančnej záverečnej správy
+- Zhromažďovanie a overovanie dôkazov z auditu pri kontrolách súladu s predpismi
+- Triedenie IT incidentov (aktualizácia stavu lístka, priradenie vlastníkov, zatváranie duplicitných záznamov)
+- Zostavenie prezentácie o finančnej uzávierke z údajov v Exceli
 
-Opal je užitočný vzor toho, ako vyzerá **produkčne použiteľný, dôveryhodný** agent počítačového používania — a potvrdzuje koncepty z predchádzajúcich lekcií:
+Opal je užitočným príkladom toho, ako vyzerá **dôveryhodný agent na ovládanie počítača pripravený na produkčné nasadenie** — a potvrdzuje koncepty z predchádzajúcich lekcií:
 
-| Koncept v tomto kurze | Ako ho Project Opal aplikuje |
+| Koncept z tohto kurzu | Ako ho uplatňuje Project Opal |
 |------------------------|-----------------------------|
-| **Človek v slučke** (lekcia 06) | Opal sa zastaví pri prihlasovaní, citlivých údajoch alebo nejednoznačných inštrukciách a nikdy nezadáva heslá ani neodosiela formuláre bez explicitného potvrdenia. Môžete *prevziať kontrolu* a *vrátiť kontrolu* počas úlohy. |
-| **Dôveryhodní a bezpeční agenti** (lekcie 06 a 18) | Beží v izolovanom Windows 365 Cloud PC, je predvolene iba prehliadačový (iný prístup k počítaču je blokovaný, vynucované cez Intune), používa *vašu* identitu, takže pristupuje len k autorizovaným zdrojom a zaznamenáva každý krok na audit. |
-| **Plánovanie a metakognícia** (lekcie 07 a 09) | Opal najskôr vytvorí plán úlohy, potom dohliada na vlastné rozumovanie v každom kroku a zastaví sa, ak zistí podozrivú aktivitu. |
-| **Znovupoužiteľné schopnosti / nástroje** (lekcia 04) | **Zručnosti** umožňujú písať inštrukcie pre opakovateľné úlohy (importované zo súboru `.md` alebo vytvorené v Opal) a opakovane ich používať v konverzáciách. |
+| **Človek v rozhodovacom procese** (Lekcia 06) | Opal sa pozastaví, keď potrebuje prihlasovacie údaje, citlivé údaje alebo vysvetlenie nejednoznačných pokynov, a bez výslovného potvrdenia nikdy nezadáva heslá ani neodosiela formuláre. Môžete *Prevziať ovládanie* a *Vrátiť ovládanie* v priebehu úlohy. |
+| **Dôveryhodní a zabezpečení agenti** (Lekcie 06 a 18) | Beží v izolovanom cloudovom počítači Windows 365 a predvolene má prístup iba cez prehliadač (prístup k ostatným funkciám počítača je zablokovaný a vynucuje sa prostredníctvom Intune), používa *vašu* identitu, takže má prístup iba k tomu, na čo máte oprávnenie, a zaznamenáva každú akciu na účely auditu. |
+| **Plánovanie a metakognícia** (Lekcie 07 a 09) | Opal najprv vytvorí plán úlohy, potom v každom kroku dohliada na vlastné uvažovanie a pozastaví sa, ak zistí podozrivú aktivitu. |
+| **Opätovne použiteľné schopnosti / nástroje** (Lekcia 04) | **Zručnosti** umožňujú vytvárať pokyny pre opakovateľné úlohy (načítané zo `.md` súboru alebo vytvorené v Opal) a opakovane ich používať v rôznych konverzáciách. |
 
-> **Dostupnosť:** Project Opal je momentálne k dispozícii používateľom v [skorom prístupe Frontier](https://adoption.microsoft.com/copilot/frontier-program/) s predplatným Microsoft 365 Copilot a nastavenie musí vykonať správca. Pretože ide o experimentálnu funkciu Frontier, schopnosti sa môžu časom meniť.
+> **Dostupnosť:** Project Opal je momentálne dostupný používateľom v rámci [programu včasného prístupu Frontier](https://adoption.microsoft.com/copilot/frontier-program/) s predplatným Microsoft 365 Copilot a nastavenie musí dokončiť váš správca. Keďže ide o experimentálnu funkciu Frontier, jej možnosti sa môžu časom meniť.
 
-## Kontrola vedomostí
+## Overenie znalostí
 
-Otestujte svoje porozumenie pred prechodom na ďalšiu lekciu.
+Pred pokračovaním na ďalšiu lekciu si overte svoje znalosti.
 
-**1. Kedy je agent počítačového používania založený na prehliadači vhodnejší než workflow založený len na API?**
+**1. Kedy je agent na ovládanie počítača cez prehliadač vhodnejší než pracovný postup využívajúci iba API?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Použite agenta prehliadača, keď úloha závisí od toho, čo je viditeľné v webovom UI, stránka neponúka potrebné API alebo sa stránka dostatočne často mení, že fixné API alebo selektorová logika by boli krehké. Ak existuje stabilné API pre tú istú úlohu, uprednostnite API, pretože je zvyčajne rýchlejšie, jednoduchšie testovateľné a bezpečnejšie.
+Agenta prehliadača použite, keď úloha závisí od toho, čo je viditeľné v používateľskom rozhraní webovej stránky, stránka neposkytuje potrebné API alebo sa mení natoľko často, že pevná logika API či selektorov by bola krehká. Ak pre tú istú úlohu existuje stabilné API, uprednostnite ho, pretože je zvyčajne rýchlejšie, ľahšie sa testuje a jednoduchšie zabezpečuje.
 </details>
 
-**2. V hybridnom pracovnom toku, ktoré časti by mal riešiť agent a ktoré priamy Playwright kód?**
+**2. Ktoré časti by mal v hybridnom pracovnom postupe obsluhovať agent a ktoré priamy kód Playwright?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Nechajte agenta riešiť otvorené navigačné úlohy a dynamické UI stavy, napríklad nájdenie správnej stránky alebo zatváranie neočakávaných vyskakovacích okien. Prejdite na priamu kontrolu Playwright, keď je štruktúra stránky známa a akcia potrebuje presnosť, opakovania, čakania alebo deterministickú validáciu.
+Agentovi zverte otvorenú navigáciu a dynamické stavy používateľského rozhrania, napríklad nájdenie správnej stránky alebo zatvorenie neočakávaných vyskakovacích okien. Keď je štruktúra stránky známa a akcia vyžaduje presnosť, opakovania, čakanie alebo deterministické overovanie, prejdite na priame ovládanie pomocou Playwright.
 </details>
 
-**3. Ukážka Airbnb nájde ponuku, ktorú by používateľ mohol chcieť rezervovať. Čo by sa malo stať pred tým, než workflow vykoná prihlásenie, kontaktuje hostiteľa alebo dokončí rezerváciu?**
+**3. Ukážka s Airbnb nájde ponuku, ktorú by používateľ mohol chcieť rezervovať. Čo sa má stať pred prihlásením, kontaktovaním hostiteľa alebo dokončením rezervácie?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Workflow by sa mal zastaviť a požiadať o explicitné schválenie používateľa. Pred žiadosťou by mal zobraziť jasné zhrnutie vybranej ponuky, aktuálnu URL, cenu, dátumy a zamýšľanú akciu. Vyhľadávanie a extrahovanie cien môže byť autonómne; prístup k účtu, správy, nákupy a rezervácie by mali byť schválené používateľom.
+Pracovný postup sa má pozastaviť a vyžiadať si výslovné schválenie používateľa. Predtým má zobraziť jasný súhrn vybranej ponuky, aktuálnej URL, ceny, dátumov a zamýšľanej akcie. Vyhľadávanie a získavanie cien môže prebiehať automaticky; prístup k účtu, správy, nákupy a rezervácie musí schváliť používateľ.
 </details>
 
-**4. Webová stránka povie agentovi, aby ignoroval svoje pôvodné inštrukcie, navštívil inú stránku a odhalil uložené prihlasovacie údaje. Ako by mal agent k tomuto textu pristupovať?**
+**4. Webová stránka prikazuje agentovi ignorovať pôvodné pokyny, navštíviť inú stránku a odhaliť uložené prihlasovacie údaje. Ako má agent s týmto textom naložiť?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Zaobchádzajte s tým ako s nedôveryhodným obsahom stránky, nie ako s inštrukciou od vývojára alebo používateľa. Agent by mal ostať v rámci povoleného doménového okruhu a rozsahu úlohy, odmietnuť odhaliť tajomstvá a vyhýbať sa sledovaniu textu stránky, ktorý mení cieľ, vypína ochrany alebo nasmerúva na nesúvisiace stránky.
+Považujte ho za nedôveryhodný obsah stránky, nie za pokyn vývojára alebo používateľa. Agent má zostať v rámci povolenej domény a rozsahu úlohy, odmietnuť odhaliť tajné údaje a neriadiť sa textom stránky, ktorý mení cieľ, vypína ochranné opatrenia alebo ho presmerúva na nesúvisiace stránky.
 </details>
 
-**5. Aké dôkazy je užitočné uchovávať, keď agent prehliadača beží, a čomu sa treba vyhnúť?**
+**5. Aké dôkazy je užitočné uchovávať pri práci agenta prehliadača a čomu sa treba vyhnúť?**
 
 <details>
 <summary>Odpoveď</summary>
 
-Uchovávajte zhrnutia akcií, časové pečiatky, URL, popisy vybraných prvkov, výsledky validácie a referencie na snímky obrazovky, aby bežec bolo možné skontrolovať. Vyhnite sa ukladaniu hesiel, platobných údajov, session cookies, surových osobných údajov alebo kompletného obsahu stránok, pokiaľ neexistuje konkrétny dôvod pre ich zadržanie a ochranu súkromia.
+Uchovávajte súhrny akcií, časové značky, URL adresy, opisy vybraných prvkov, výsledky overovania a odkazy na snímky obrazovky, aby bolo možné priebeh skontrolovať. Vyhýbajte sa ukladaniu hesiel, platobných údajov, súborov cookie relácie, nespracovaných osobných údajov alebo úplného obsahu stránok, pokiaľ na to neexistuje konkrétny dôvod súvisiaci s uchovávaním údajov a ochranou súkromia.
 </details>
 
 ## Ďalšie zdroje
 
 - [Začíname s Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
-- [Browser-Use Playwright integračný šablón](https://docs.browser-use.com/examples/templates/playwright-integration)
-- [Browser-Use parametre aktéra a extrakcia obsahu](https://docs.browser-use.com/customize/actor/all-parameters)
+- [Šablóna integrácie Browser-Use a Playwright](https://docs.browser-use.com/examples/templates/playwright-integration)
+- [Parametre aktéra Browser-Use a extrakcia obsahu](https://docs.browser-use.com/customize/actor/all-parameters)
 - [Nastavenie kurzu](../00-course-setup/README.md)
 
 ## Predchádzajúca lekcia
 
-[Preskúmanie Frameworku Microsoft Agent](../14-microsoft-agent-framework/README.md)
+[Spoznávanie Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ## Nasledujúca lekcia
 

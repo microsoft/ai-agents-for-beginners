@@ -2,66 +2,66 @@
 
 ## 📋 Tanulási célok
 
-Ez a példa a Microsoft Agent Framework alapvető fogalmait mutatja be egy egyszerű .NET-es ügynök megvalósításán keresztül. Megismerheted az alapvető ügynökalapú mintákat, és megértheted, hogyan működnek a háttérben az intelligens ügynökök a C# és a .NET ökoszisztéma használatával.
+Ez a példa a Microsoft Agent Framework alapvető fogalmait mutatja be egy .NET-ben megvalósított alapügynökön keresztül. Megismered az alapvető ágensmintákat, és megtudod, hogyan működnek a mesterséges intelligencián alapuló ügynökök a háttérben a C# és a .NET-ökoszisztéma használatával.
 
-### Mit fogsz felfedezni?
+### Amit megismerhetsz
 
-- 🏗️ **Ügynökarchitektúra**: A .NET-es MI-ügynökök alapvető felépítésének megismerése
-- 🛠️ **Eszközintegráció**: Hogyan bővítik az ügynökök képességeiket külső függvények használatával  
-- 💬 **Párbeszédfolyamat**: Többfordulós párbeszédek és kontextus kezelése munkamenet-kezeléssel
-- 🔧 **Konfigurációs minták**: Ajánlott eljárások az ügynökök .NET-es beállításához és kezeléséhez
+- 🏗️ **Ügynökarchitektúra**: A .NET-ben megvalósított MI-ügynökök alapvető felépítése
+- 🛠️ **Eszközintegráció**: Hogyan bővítik az ügynökök a képességeiket külső függvények használatával  
+- 💬 **Beszélgetésfolyam**: Többfordulós beszélgetések és kontextus kezelése munkamenet-kezeléssel
+- 🔧 **Konfigurációs minták**: Bevált módszerek az ügynökök .NET-beli beállításához és kezeléséhez
 
-## 🎯 Tárgyalt alapfogalmak
+## 🎯 Bemutatott kulcsfogalmak
 
-### Az ügynökalapú keretrendszerek alapelvei
+### Az ágenskeretrendszer alapelvei
 
 - **Autonómia**: Hogyan hoznak az ügynökök önálló döntéseket a .NET MI-absztrakcióinak használatával
-- **Reaktivitás**: Reagálás a környezet változásaira és a felhasználói bevitelekre
+- **Reaktivitás**: Reagálás a környezet változásaira és a felhasználói bemenetekre
 - **Proaktivitás**: Kezdeményezés a célok és a kontextus alapján
-- **Társas képesség**: Természetes nyelvű kommunikáció az ügynökmunkameneteken keresztül
+- **Társas képesség**: Természetes nyelvű interakció ügynökmunkameneteken keresztül
 
 ### Technikai összetevők
 
-- **AIAgent**: Az ügynökök központi vezérlése és a párbeszédek kezelése (.NET)
-- **Eszközfüggvények**: Az ügynökképességek bővítése C#-metódusokkal és attribútumokkal
+- **AIAgent**: Az ügynökök vezérlésének és a beszélgetések kezelésének alapja (.NET)
+- **Eszközfüggvények**: Az ügynökképességek bővítése C# metódusokkal és attribútumokkal
 - **Microsoft Foundry-integráció**: Nyelvi modellek használata a Microsoft Foundry Responses API-n keresztül
-- **Biztonságos konfiguráció**: Végpontok kezelése környezeti változók használatával
+- **Biztonságos konfiguráció**: Végpontok kezelése környezeti változók alapján
 
 ## 🔧 Technológiai stack
 
-### Alaptechnológiák
+### Alapvető technológiák
 
 - Microsoft Agent Framework (.NET)
-- Microsoft Foundry-integráció (Responses API)
-- Azure.AI.Projects kliensminták
-- Környezeti változókon alapuló konfiguráció a folyamat környezetéből
+- Microsoft Foundry (Responses API) integráció
+- Azure.AI.Projects-ügyfélminták
+- Környezeti konfiguráció a folyamat környezetéből
 
 ### Ügynökképességek
 
 - Természetes nyelv megértése és létrehozása
-- Függvényhívás és eszközhasználat C#-attribútumokkal
-- Kontextusfüggő válaszok párbeszéd-munkamenetekkel
+- Függvényhívás és eszközhasználat C# attribútumokkal
+- Kontextusérzékeny válaszok beszélgetési munkamenetekkel
 - Bővíthető architektúra függőséginjektálási mintákkal
 
 ## 📚 Keretrendszerek összehasonlítása
 
-Ez a példa a Microsoft Agent Framework megközelítését szemlélteti más ügynökalapú keretrendszerekkel összehasonlítva:
+Ez a példa bemutatja a Microsoft Agent Framework megközelítését más ágenskeretrendszerekhez képest:
 
-| Funkció | Microsoft Agent Framework | Egyéb keretrendszerek |
+| Funkció | Microsoft Agent Framework | Más keretrendszerek |
 |---------|-------------------------|------------------|
-| **Integráció** | Natív Microsoft-ökoszisztéma | Változó kompatibilitás |
-| **Egyszerűség** | Letisztult, intuitív API | Gyakran bonyolult beállítás |
-| **Bővíthetőség** | Egyszerű eszközintegráció | Keretrendszertől függ |
-| **Vállalati használatra kész** | Éles környezetre készült | Keretrendszerenként változó |
+| **Integráció** | A Microsoft-ökoszisztémába natívan illeszkedik | Változó kompatibilitás |
+| **Egyszerűség** | Átlátható, intuitív API | Gyakran összetett beállítás |
+| **Bővíthetőség** | Egyszerű eszközintegráció | Keretrendszerfüggő |
+| **Vállalati használatra kész** | Éles környezetre tervezve | Keretrendszerenként változó |
 
-## 🚀 Bevezetés
+## 🚀 Első lépések
 
-Ebben a mintában az ügynökök a folyamaton belül futnak. A modellkövetkeztetéshez a projekt Responses API-ját hívják meg; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletiként jelölnek; a példák ezekre a diagnosztikákra kifejezetten feliratkoznak.
+A mintában szereplő ügynökök folyamaton belül futnak. A modell következtetéseihez a projekt Responses API-ját hívják; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérleti jellegűként jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikai jelzéseket.
 
 ### Előfeltételek
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) vagy újabb
-- Egy [Azure-előfizetés](https://azure.microsoft.com/free/), amelyhez Microsoft Foundry-projekt és Responses-kompatibilis modelltelepítés tartozik
+- Egy [Azure-előfizetés](https://azure.microsoft.com/free/) Microsoft Foundry-projekttel és Responses-kompatibilis modelltelepítéssel
 - Az [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — jelentkezz be ezzel: `az login`
 
 ### Szükséges környezeti változók
@@ -98,22 +98,22 @@ Vagy a dotnet CLI használatával:
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-A teljes kódért lásd: [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs).
+A teljes kódért lásd: [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) .
 
-## 🎓 Legfontosabb tanulságok
+## 🎓 Főbb tanulságok
 
-1. **Ügynökarchitektúra**: A Microsoft Agent Framework letisztult, típusbiztos módszert kínál MI-ügynökök .NET-ben történő létrehozásához
-2. **Eszközintegráció**: A `[Description]` attribútummal megjelölt függvények elérhető eszközökké válnak az ügynök számára
-3. **Párbeszédkontextus**: A munkamenet-kezelés lehetővé teszi a teljes kontextust figyelembe vevő, többfordulós párbeszédeket
-4. **Konfigurációkezelés**: A környezeti változók és a biztonságos hitelesítőadat-kezelés követi a .NET ajánlott eljárásait
+1. **Ügynökarchitektúra**: A Microsoft Agent Framework letisztult, típusbiztos megközelítést kínál MI-ügynökök .NET-beli létrehozásához
+2. **Eszközintegráció**: A következővel díszített függvények: `[Description]` attribútumok az ügynök számára elérhető eszközökké válnak
+3. **Beszélgetési kontextus**: A munkamenet-kezelés teljes kontextusfigyelem mellett teszi lehetővé a többfordulós beszélgetéseket
+4. **Konfigurációkezelés**: A környezeti változók és a biztonságos hitelesítőadat-kezelés követi a .NET bevált gyakorlatait
 5. **Microsoft Foundry Responses API**: Az ügynök az Azure.AI.Projects SDK-n keresztül használja a Microsoft Foundry Responses API-t
 
 ## 🔗 További források
 
-- [A Microsoft Agent Framework dokumentációja](https://learn.microsoft.com/agent-framework)
+- [Microsoft Agent Framework dokumentáció](https://learn.microsoft.com/agent-framework)
 - [Microsoft Foundry SDK-k](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET-es egyfájlos alkalmazások](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

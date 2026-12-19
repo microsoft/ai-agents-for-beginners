@@ -1,184 +1,183 @@
-# Ingineria Contextului pentru Agenții AI
+# Ingineria contextului pentru agenții IA
 
-[![Context Engineering](../../../translated_images/ro/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
+[![Ingineria contextului](../../../translated_images/ro/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
 
 > _(Faceți clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
 
-Înțelegerea complexității aplicației pentru care construiți un agent AI este importantă pentru a crea unul de încredere. Trebuie să construim Agenți AI care gestionează eficient informațiile pentru a răspunde nevoilor complexe dincolo de ingineria promptului.
+Înțelegerea complexității aplicației pentru care construiți un agent IA este importantă pentru a crea unul fiabil. Trebuie să construim agenți IA care gestionează eficient informațiile pentru a răspunde unor nevoi complexe, dincolo de ingineria prompturilor.
 
-În această lecție, vom analiza ce este ingineria contextului și rolul său în construirea agenților AI.
+În această lecție, vom vedea ce este ingineria contextului și ce rol are în construirea agenților IA.
 
 ## Introducere
 
-Această lecție va acoperi:
+În această lecție vom aborda:
 
-• **Ce este Ingineria Contextului** și de ce este diferită de ingineria promptului.
+• **Ce este ingineria contextului** și de ce diferă de ingineria prompturilor.
 
-• **Strategii pentru o inginerie eficientă a contextului**, inclusiv cum să scrieți, selectați, comprimați și izolați informațiile.
+• **Strategii pentru o inginerie eficientă a contextului**, inclusiv cum să scriem, să selectăm, să comprimăm și să izolăm informațiile.
 
-• **Eșecuri comune ale contextului** care pot deraia agentul AI și cum să le remediați.
+• **Erori frecvente de context** care pot compromite agentul IA și cum pot fi remediate.
 
-## Obiectivele de Învățare
+## Obiective de învățare
 
 După finalizarea acestei lecții, veți înțelege cum să:
 
-• **Definiți ingineria contextului** și să o diferențiați de ingineria promptului.
+• **Definiți ingineria contextului** și să o diferențiați de ingineria prompturilor.
 
-• **Identificați componentele cheie ale contextului** în aplicațiile bazate pe Modele Mari de Limbaj (LLM).
+• **Identificați componentele-cheie ale contextului** în aplicațiile cu modele lingvistice mari (LLM) .
 
-• **Aplicați strategii pentru scrierea, selectarea, comprimarea și izolarea contextului** pentru a îmbunătăți performanța agentului.
+• **Aplicați strategii de redactare, selectare, comprimare și izolare a contextului** pentru a îmbunătăți performanța agentului.
 
-• **Recunoașteți eșecurile comune ale contextului** cum ar fi intoxicarea, distragerea, confuzia și conflictul, și să implementați tehnici de atenuare.
+• **Recunoașteți erorile frecvente de context** precum otrăvirea, distragerea atenției, confuzia și conflictul și să implementați tehnici de atenuare.
 
-## Ce este Ingineria Contextului?
+## Ce este ingineria contextului?
 
-Pentru Agenții AI, contextul este ceea ce determină planificarea unui agent AI pentru a întreprinde anumite acțiuni. Ingineria contextului este practica de a asigura că agentul AI are informațiile corecte pentru a finaliza pasul următor al sarcinii. Fereastra de context este limitată ca dimensiune, așa că, în calitate de dezvoltatori de agenți, trebuie să construim sisteme și procese pentru a gestiona adăugarea, eliminarea și condensarea informațiilor din fereastra de context.
+În cazul agenților IA, contextul este cel care ghidează planificarea acțiunilor unui agent IA. Ingineria contextului este practica de a ne asigura că agentul IA dispune de informațiile potrivite pentru a finaliza următorul pas al sarcinii. Fereastra de context are o dimensiune limitată, așa că, în calitate de dezvoltatori de agenți, trebuie să construim sisteme și procese pentru a gestiona adăugarea, eliminarea și condensarea informațiilor din fereastra de context.
 
-### Ingineria Promptului vs Ingineria Contextului
+### Ingineria prompturilor versus ingineria contextului
 
-Ingineria promptului se concentrează pe un set unic de instrucțiuni statice pentru a ghida eficient agenții AI cu un set de reguli. Ingineria contextului este modul de a gestiona un set dinamic de informații, inclusiv promptul inițial, pentru a asigura că agentul AI are ceea ce îi trebuie pe parcursul timpului. Ideea principală din jurul ingineriei contextului este de a face acest proces repetabil și de încredere.
+Ingineria prompturilor se concentrează pe un singur set de instrucțiuni statice pentru a ghida eficient agenții IA printr-un set de reguli. Ingineria contextului presupune gestionarea unui set dinamic de informații, inclusiv a promptului inițial, pentru a ne asigura că agentul IA are tot ce îi trebuie în timp. Ideea principală a ingineriei contextului este să facă acest proces repetabil și fiabil.
 
-### Tipuri de Context
+### Tipuri de context
 
-[![Types of Context](../../../translated_images/ro/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
+[![Tipuri de context](../../../translated_images/ro/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
 
-Este important să ne amintim că contextul nu este un lucru singular. Informațiile de care agentul AI are nevoie pot proveni dintr-o varietate de surse diferite și depinde de noi să ne asigurăm că agentul are acces la aceste surse:
+Este important să ne amintim că contextul nu este un singur lucru. Informațiile de care are nevoie agentul IA pot proveni dintr-o varietate de surse, iar noi trebuie să ne asigurăm că agentul are acces la acestea:
 
-Tipurile de context pe care un agent AI ar putea trebui să le gestioneze includ:
+Tipurile de context pe care un agent IA ar putea trebui să le gestioneze includ:
 
-• **Instrucțiuni:** Acestea sunt ca "regulile" agentului – prompturi, mesaje de sistem, exemple few-shot (aratând AI cum să facă ceva) și descrieri ale instrumentelor pe care le poate folosi. Aici se combină focalizarea ingineriei promptului cu ingineria contextului.
+• **Instrucțiuni:** Acestea sunt precum „regulile” agentului – prompturi, mesaje de sistem, exemple few-shot (care îi arată IA-ului cum să facă ceva)și descrieri ale instrumentelor pe care le poate utiliza. Aici se îmbină accentul pus de ingineria prompturilor cu cel al ingineriei contextului.
 
-• **Cunoștințe:** Acoperă fapte, informații preluate din baze de date sau amintiri pe termen lung acumulate de agent. Aceasta include integrarea unui sistem Retrieval Augmented Generation (RAG) dacă un agent are nevoie de acces la diferite depozite de cunoștințe și baze de date.
+• **Cunoștințe:** Acestea includ fapte, informații preluate din baze de date sau amintiri pe termen lung acumulate de agent. Aici este inclusă integrarea unui sistem de generare augmentată prin recuperare (RAG) dacă agentul are nevoie de acces la diferite depozite de cunoștințe și baze de date.
 
-• **Instrumente:** Acestea sunt definițiile funcțiilor externe, API-urilor și serverelor MCP pe care agentul le poate apela, împreună cu feedback-ul (rezultatele) pe care îl primește folosindu-le.
+• **Instrumente:** Acestea sunt definițiile funcțiilor externe, ale API-urilor și ale serverelor MCP pe care agentul le poate apela, împreună cu feedbackul (rezultatelor) obținute prin utilizarea lor.
 
-• **Istoricul conversațiilor:** Dialogul continuu cu un utilizator. Pe măsură ce timpul trece, aceste conversații devin mai lungi și mai complexe, ceea ce înseamnă că ocupă spațiu în fereastra de context.
+• **Istoricul conversației:** Dialogul continuu cu un utilizator. Pe măsură ce trece timpul, aceste conversații devin mai lungi și mai complexe, ceea ce înseamnă că ocupă spațiu în fereastra de context.
 
-• **Preferințele utilizatorului:** Informații învățate despre gusturile sau neplăcerile unui utilizator în timp. Acestea pot fi stocate și apelate atunci când se iau decizii cheie pentru a ajuta utilizatorul.
+• **Preferințele utilizatorului:** Informații aflate în timp despre preferințele sau antipatiile utilizatorului. Acestea pot fi stocate și consultate pentru a ajuta utilizatorul la luarea unor decizii importante.
 
-## Strategii pentru o Inginerie Eficientă a Contextului
+## Strategii pentru o inginerie eficientă a contextului
 
 ### Strategii de planificare
 
-[![Context Engineering Best Practices](../../../translated_images/ro/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
+[![Bune practici pentru ingineria contextului](../../../translated_images/ro/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
 
-O inginerie bună a contextului începe cu o planificare bună. Iată o abordare care vă va ajuta să începeți să gândiți cum să aplicați conceptul de inginerie a contextului:
+O bună inginerie a contextului începe cu o planificare bună. Iată o abordare care vă va ajuta să începeți să vă gândiți cum să aplicați conceptul de inginerie a contextului:
 
-1. **Definiți Rezultate Clare** - Rezultatele sarcinilor ce vor fi atribuite agenților AI ar trebui să fie clar definite. Răspundeți la întrebarea – „Cum va arăta lumea când agentul AI își termină sarcina?” Cu alte cuvinte, ce schimbare, informație sau răspuns ar trebui să aibă utilizatorul după interacțiunea cu agentul AI.
-2. **Cartografiați Contextul** - Odată ce ați definit rezultatele agentului AI, trebuie să răspundeți la întrebarea „Ce informații are nevoie agentul AI pentru a finaliza această sarcină?”. Astfel puteți începe să cartografiați contextul în care pot fi localizate aceste informații.
-3. **Creați Fluxuri pentru Context** - Acum că știți unde sunt informațiile, trebuie să răspundeți la întrebarea „Cum va obține agentul aceste informații?”. Acest lucru se poate face în diverse moduri, inclusiv RAG, utilizarea serverelor MCP și alte instrumente.
+1. **Definiți rezultate clare** - Rezultatele sarcinilor atribuite agenților IA ar trebui să fie definite clar. Răspundeți la întrebarea: „Cum va arăta lumea după ce agentul IA își va încheia sarcina?” Cu alte cuvinte, ce schimbare, informație sau răspuns ar trebui să obțină utilizatorul după ce interacționează cu agentul IA.
+2. **Cartografiați contextul** - După ce ați definit rezultatele agentului IA, trebuie să răspundeți la întrebarea: „De ce informații are nevoie agentul IA pentru a finaliza această sarcină?” Astfel, puteți începe să cartografiați locurile în care pot fi găsite aceste informații.
+3. **Creați fluxuri de context** - Acum că știți unde se află informațiile, trebuie să răspundeți la întrebarea „Cum va obține agentul aceste informații?” Acest lucru se poate face în diverse moduri, inclusiv prin RAG, utilizarea serverelor MCP și alte instrumente.
 
 ### Strategii practice
 
-Planificarea este importantă, dar odată ce informațiile încep să curgă în fereastra de context a agentului, trebuie să avem strategii practice pentru a le gestiona:
+Planificarea este importantă, dar odată ce informațiile încep să ajungă în fereastra de context a agentului nostru, avem nevoie de strategii practice pentru a le gestiona:
 
 #### Gestionarea contextului
 
-În timp ce unele informații vor fi adăugate automat în fereastra de context, ingineria contextului înseamnă să preluăm un rol mai activ asupra acestor informații, ceea ce poate fi făcut prin câteva strategii:
+Deși unele informații vor fi adăugate automat în fereastra de context, ingineria contextului presupune să ne implicăm mai activ în gestionarea acestora, lucru care poate fi făcut prin câteva strategii:
 
- 1. **Agent Scratchpad**
- Aceasta permite unui agent AI să ia notițe cu informații relevante despre sarcinile curente și interacțiunile cu utilizatorul în timpul unei singure sesiuni. Aceasta ar trebui să existe în afara ferestrei de context, într-un fișier sau obiect de rulare pe care agentul îl poate recupera ulterior în sesiunea respectivă, dacă este necesar.
+ 1. **Ciornă de lucru a agentului**
+ Aceasta îi permite agentului IA să ia notițe despre informațiile relevante legate de sarcinile curente și interacțiunile cu utilizatorul pe parcursul unei singure sesiuni. Ar trebui să existe în afara ferestrei de context, într-un fișier sau într-un obiect de execuție pe care agentul îl poate recupera ulterior în timpul sesiunii, dacă este necesar.
 
  2. **Amintiri**
- Scratchpad-urile sunt bune pentru gestionarea informațiilor în afara ferestrei de context a unei singure sesiuni. Amintirile permit agenților să stocheze și să recupereze informații relevante pe parcursul mai multor sesiuni. Acestea pot include rezumate, preferințe ale utilizatorilor și feedback pentru îmbunătățiri viitoare.
+ Ciornele de lucru sunt utile pentru gestionarea informațiilor în afara ferestrei de context a unei singure sesiuni. Amintirile permit agenților să stocheze și să recupereze informații relevante de-a lungul mai multor sesiuni. Acestea pot include rezumate, preferințe ale utilizatorului și feedback pentru îmbunătățiri viitoare.
 
- 3. **Compresia contextului**
-  Odată ce fereastra de context crește și se apropie de limita sa, pot fi folosite tehnici precum rezumarea și tăierea. Aceasta include fie păstrarea doar a celor mai relevante informații, fie eliminarea mesajelor mai vechi.
+ 3. **Comprimarea contextului**
+  Odată ce fereastra de context se mărește și se apropie de limită, pot fi folosite tehnici precum rezumarea și scurtarea. Acestea presupun fie păstrarea doar a informațiilor celor mai relevante, fie eliminarea mesajelor mai vechi.
   
- 4. **Sisteme Multi-Agent**
-  Dezvoltarea unui sistem multi-agent este o formă de inginerie a contextului deoarece fiecare agent are propria fereastră de context. Modul în care acel context este împărtășit și transmis între diferiți agenți este un alt aspect de planificat când construiți aceste sisteme.
+ 4. **Sisteme cu mai mulți agenți**
+  Dezvoltarea unui sistem cu mai mulți agenți este o formă de inginerie a contextului, deoarece fiecare agent are propria fereastră de context. Modul în care contextul este partajat și transmis agenților diferiți este un alt aspect care trebuie planificat la construirea acestor sisteme.
   
- 5. **Mediile Sandbox**
-  Dacă un agent are nevoie să ruleze cod sau să proceseze cantități mari de informații într-un document, acest lucru poate consuma un număr mare de token-uri pentru a procesa rezultatele. În loc să stocheze tot acest lucru în fereastra de context, agentul poate folosi un mediu sandbox care poate rula acest cod și să citească doar rezultatele și alte informații relevante.
+ 5. **Medii izolate**
+  Dacă un agent trebuie să execute cod sau să proceseze cantități mari de informații dintr-un document, procesarea rezultatelor poate necesita un număr mare de tokenuri. În loc să stocheze toate acestea în fereastra de context, agentul poate folosi un mediu izolat care să execute codul și să citească doar rezultatele și alte informații relevante.
   
- 6. **Obiecte de stare la rulare**
-   Acest lucru se face prin crearea unor containere de informații pentru a gestiona situațiile când agentul trebuie să aibă acces la anumite informații. Pentru o sarcină complexă, aceasta îi permite agentului să stocheze rezultatele fiecărui subtask pas cu pas, permițând ca contextul să rămână conectat doar la acel subtask specific.
+ 6. **Obiecte de stare la execuție**
+   Acest lucru se realizează prin crearea unor containere de informații pentru gestionarea situațiilor în care agentul trebuie să acceseze anumite informații. Pentru o sarcină complexă, astfel agentul poate stoca rezultatele fiecărui pas al unei subt sarcini, păstrând contextul conectat doar la acea subt sarcină.
 
 #### Inspectarea contextului
 
-După ce ați aplicat una dintre aceste strategii, merită să verificați ce a primit de fapt următorul apel al modelului. O întrebare utilă pentru depanare este:
+După aplicarea uneia dintre aceste strategii, merită să verificați ce a primit efectiv modelul la următorul apel. O întrebare utilă pentru depanare este:
 
-> Agentul a încărcat prea mult context, context greșit sau a ratat contextul de care avea nevoie?
+> A încărcat agentul prea mult context, contextul greșit sau a omis contextul de care avea nevoie?
 
-Nu este necesar să înregistrați prompturi brute, ieșirile instrumentelor sau conținutul memoriei pentru a răspunde la această întrebare. În producție, se preferă înregistrările mici de inspectare a contextului care capturează numărătoare, ID-uri, hash-uri și etichete de politică:
+Nu este nevoie să înregistrați prompturi brute, rezultate ale instrumentelor sau conținutul amintirilor pentru a răspunde la această întrebare. În producție, preferați înregistrări succinte de inspecție a contextului, care să surprindă numărători, identificatori, hash-uri și etichete de politică:
 
-- **Selecție:** Monitorizați câte fragmente candidate, instrumente sau amintiri au fost luate în considerare, câte au fost selectate și ce regulă sau scor a determinat filtrarea celorlalte.
-- **Compresie:** Înregistrați intervalul sursă sau ID-ul traseului, ID-ul rezumatului, o estimare a numărului de token-uri înainte și după compresie și dacă conținutul brut a fost exclus din următorul apel.
-- **Izolare:** Notați ce subtask a rulat într-un agent, sesiune sau sandbox separat, ce rezumat limitat a fost returnat și dacă ieșirea mare a instrumentului a rămas în afara contextului agentului părinte.
-- **Memorie și RAG:** Stocați ID-uri de documente recuperate, ID-uri de memorie, scoruri, ID-uri selectate și starea redactării în locul textului recuperat complet.
-- **Siguranță și confidențialitate:** Se preferă hash-uri, ID-uri, token buckets și etichete de politică în loc de texte sensibile, argumente ale instrumentelor, rezultate ale instrumentelor sau corpuri de memorie ale utilizatorului.
+- **Selectare:** Urmăriți câte fragmente, instrumente sau amintiri candidate au fost luate în considerare, câte au fost selectate și ce regulă sau scor a determinat filtrarea celorlalte.
+- **Comprimare:** Înregistrați intervalul sursă sau ID-ul de urmărire, ID-ul rezumatului, numărul estimat de tokenuri înainte și după comprimare și dacă materialul brut a fost exclus din apelul următor.
+- **Izolare:** Notați ce subt sarcină a fost executată într-un agent, într-o sesiune sau într-un mediu izolat separat, ce rezumat cu domeniu limitat a fost returnat și dacă rezultatele voluminoase ale instrumentelor au rămas în afara contextului agentului părinte.
+- **Memorie și RAG:** Stocați ID-urile documentelor recuperate, ID-urile amintirilor, scorurile, ID-urile selectate și starea redactării, în locul textului recuperat integral.
+- **Siguranță și confidențialitate:** Preferați hash-uri, identificatori, intervale de tokenuri și etichete de politică în locul textului sensibil din prompturi, argumentelor instrumentelor, rezultatelor instrumentelor sau conținutului amintirilor utilizatorului.
 
-Scopul nu este să păstrați mai mult context. Este să lăsați suficiente dovezi pentru ca un dezvoltator să poată spune ce strategie de context a fost aplicată și dacă a schimbat următorul apel al modelului în modul intenționat.
+Scopul nu este să păstrați mai mult context, ci să lăsați suficiente dovezi pentru ca un dezvoltator să poată afla ce strategie de context a fost aplicată și dacă aceasta a modificat apelul următor al modelului în modul dorit.
 
-### Exemplu de Inginerie a Contextului
+### Exemplu de inginerie a contextului
 
-Să spunem că dorim ca un agent AI să **„Să-mi rezerve o călătorie la Paris.”**
+Să presupunem că vrem ca un agent IA să **"Îmi rezerve o călătorie la Paris."**
 
-• Un agent simplu care folosește doar ingineria promptului ar putea răspunde doar: **„Bine, când ai dori să mergi la Paris?”**. Acesta a procesat direct întrebarea pe momentul în care utilizatorul a întrebat.
+• Un agent simplu, care folosește doar ingineria prompturilor, ar putea răspunde pur și simplu: **"Bine, când ați dori să mergeți la Paris?**". A procesat doar întrebarea directă în momentul în care utilizatorul a adresat-o.
 
-• Un agent care folosește strategiile de inginerie a contextului acoperite ar face mult mai mult. Înainte de a răspunde, sistemul său ar putea:
+• Un agent care folosește strategiile de inginerie a contextului prezentate ar face mult mai mult. Înainte chiar să răspundă, sistemul său ar putea:
 
-  ◦ **Să-ți verifice calendarul** pentru date disponibile (recuperând date în timp real).
+  ◦ **Să vă verifice calendarul** pentru a găsi date disponibile (recuperând date în timp real).
 
- ◦ **Să-și amintească preferințele anterioare de călătorie** (din memoria pe termen lung) precum compania aeriană preferată, bugetul sau dacă preferi zboruri directe.
+ ◦ **Să-și amintească preferințele dvs. de călătorie anterioare** (din memoria pe termen lung) precum compania aeriană preferată, bugetul sau dacă preferați zborurile directe.
 
- ◦ **Să identifice instrumentele disponibile** pentru rezervarea zborurilor și hotelurilor.
+ ◦ **Să identifice instrumentele disponibile** pentru rezervarea zborurilor și a hotelurilor.
 
-- Apoi, un răspuns exemplu ar putea fi: „Salut [Numele tău]! Văd că ești liber în prima săptămână din octombrie. Să caut zboruri directe spre Paris cu [Compania Aeriană Preferată] în bugetul tău obișnuit de [Buget]?”. Acest răspuns mai bogat, conștient de context, demonstrează puterea ingineriei contextului.
+- Apoi, un exemplu de răspuns ar putea fi: „Salut [Your Name]! Văd că sunteți liber(ă) în prima săptămână din octombrie. Să caut zboruri directe către Paris pentru [Preferred Airline] în limita bugetului dvs. obișnuit de [Budget]?”. Acest răspuns mai bogat și adaptat contextului demonstrează puterea ingineriei contextului.
 
-## Eșecuri Comune ale Contextului
+## Erori frecvente de context
 
-### Intoxicarea Contextului
+### Otrăvirea contextului
 
-**Ce este:** Când o halucinație (informație falsă generată de LLM) sau o eroare intră în context și este repetat menționată, determinând agentul să urmărească obiective imposibile sau să dezvolte strategii fără sens.
+**Ce este:** Atunci când o halucinație (informație falsă generată de LLM) sau o eroare ajunge în context și este invocată în mod repetat, determinând agentul să urmărească obiective imposibile sau să dezvolte strategii absurde.
 
-**Ce să faci:** Implementați **validarea contextului** și **carantina**. Validați informațiile înainte să fie adăugate în memoria pe termen lung. Dacă se detectează o posibilă intoxicare, începeți fire de context noi pentru a preveni răspândirea informațiilor greșite.
+**Ce trebuie făcut:** Implementați **validarea contextului** și **carantinarea**. Validați informațiile înainte de a le adăuga în memoria pe termen lung. Dacă este detectată o posibilă otrăvire, începeți fire de context noi pentru a împiedica răspândirea informațiilor eronate.
 
-**Exemplu de rezervare a călătoriei:** Agentul tău halucinează un **zbor direct de la un aeroport mic local către un oraș internațional îndepărtat** care, de fapt, nu oferă zboruri internaționale. Acest detaliu de zbor inexistent este salvat în context. Mai târziu, când ceri agentului să rezerve, încearcă constant să găsească bilete pentru această rută imposibilă, ducând la repetate erori.
+**Exemplu de rezervare a unei călătorii:** Agentul dvs. halucinează un **zbor direct de la un aeroport local mic către un oraș internațional îndepărtat** care, de fapt, nu oferă zboruri internaționale. Detaliul despre acest zbor inexistent este salvat în context. Mai târziu, când îi cereți agentului să facă rezervarea, acesta încearcă în continuare să găsească bilete pentru această rută imposibilă, ceea ce duce la erori repetate.
 
-**Soluție:** Implementați un pas care **validă existența zborului și rutele cu o API în timp real** _înainte_ de a adăuga detaliul zborului în contextul de lucru al agentului. Dacă validarea eșuează, informația eronată este „carantinată” și nu este utilizată mai departe.
+**Soluție:** Implementați un pas care **validează existența zborurilor și a rutelor printr-un API în timp real** _înainte de_ a adăuga detaliul despre zbor în contextul de lucru al agentului. Dacă validarea eșuează, informația eronată este „carantinată” și nu mai este folosită.
 
-### Distragerea Contextului
+### Distragerea atenției în context
 
-**Ce este:** Când contextul devine atât de mare încât modelul se focusează prea mult pe istoricul acumulat în loc să folosească ceea ce a învățat în timpul antrenamentului, ducând la acțiuni repetitive sau nefolositoare. Modelele pot începe să facă greșeli chiar înainte ca fereastra de context să fie plină.
+**Ce este:** Atunci când contextul devine atât de amplu, încât modelul se concentrează prea mult asupra istoricului acumulat, în loc să folosească ceea ce a învățat în timpul antrenării, ceea ce duce la acțiuni repetitive sau inutile. Modelele pot începe să facă greșeli chiar înainte ca fereastra de context să fie plină.
 
-**Ce să faci:** Folosește **rezumarea contextului**. Periodic, comprimă informațiile acumulate în rezumate mai scurte, păstrând detaliile importante și eliminând istoricul redundant. Acest lucru ajută la „resetarea” focalizării.
+**Ce trebuie făcut:** Folosiți **rezumarea contextului**. Comprimați periodic informațiile acumulate în rezumate mai scurte, păstrând detaliile importante și eliminând istoricul redundant. Astfel, concentrarea este „resetată”.
 
-**Exemplu de rezervare a călătoriei:** Ai discutat despre diferite destinații de vis pentru o lungă perioadă, inclusiv o relatere detaliată a unei excursii cu rucsacul în urmă cu doi ani. Când în cele din urmă ceri să **„găsești un zbor ieftin pentru luna următoare,”** agentul se blochează în detaliile vechi, nerelevante, și continuă să întrebe despre echipamentul tău de backpacking sau itinerariile anterioare, ignorând cererea ta actuală.
+**Exemplu de rezervare a unei călătorii:** Ați discutat mult timp despre diverse destinații de călătorie de vis, inclusiv ați povestit în detaliu excursia cu rucsacul de acum doi ani. Când îi cereți în sfârșit să **"îmi găsească un zbor ieftin pentru** **luna viitoare****,"** agentul se împotmolește în detaliile vechi și irelevante și continuă să întrebe despre echipamentul de drumeție sau itinerariile anterioare, neglijând cererea actuală.
 
-**Soluție:** După un anumit număr de interacțiuni sau când contextul devine prea mare, agentul ar trebui să **rezume cele mai recente și relevante părți ale conversației** – concentrându-se pe datele actuale de călătorie și destinație – și să folosească acest rezumat comprimat pentru următorul apel LLM, eliminând chat-ul istoric mai puțin relevant.
+**Soluție:** După un anumit număr de schimburi sau când contextul devine prea amplu, agentul ar trebui să **rezume părțile cele mai recente și relevante ale conversației** – concentrându-se asupra datelor actuale de călătorie și a destinației – și să folosească rezumatul condensat pentru următorul apel LLM, eliminând conversația istorică mai puțin relevantă.
 
-### Confuzia Contextului
+### Confuzia contextului
 
-**Ce este:** Când contextul inutil, adesea sub formă de prea multe instrumente disponibile, determină modelul să genereze răspunsuri proaste sau să apeleze instrumente irelevante. Modelele mai mici sunt deosebit de predispuse la acest lucru.
+**Ce este:** Atunci când un context inutil, adesea sub forma unui număr prea mare de instrumente disponibile, determină modelul să genereze răspunsuri greșite sau să apeleze instrumente irelevante. Modelele mai mici sunt deosebit de predispuse la acest lucru.
 
-**Ce să faci:** Implementați **gestionarea încărcăturii instrumentelor** folosind tehnici RAG. Stocați descrierile instrumentelor într-o bază de date vectorială și selectați _doar_ cele mai relevante instrumente pentru fiecare sarcină specifică. Cercetările arată că este bine să limitați selecția de instrumente la mai puțin de 30.
+**Ce trebuie făcut:** Implementați **gestionarea setului de instrumente** folosind tehnici RAG. Stocați descrierile instrumentelor într-o bază de date vectorială și selectați _doar_ instrumentele cele mai relevante pentru fiecare sarcină specifică. Cercetările arată că selecția instrumentelor ar trebui limitată la mai puțin de 30.
 
-**Exemplu de rezervare a călătoriei:** Agentul tău are acces la zeci de instrumente: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations` etc. Întrebi, **„Care este cel mai bun mod de a te deplasa prin Paris?”** Din cauza numărului mare de instrumente, agentul se confuză și încearcă să apeleze `book_flight` _în_ Paris, sau `rent_car` chiar dacă preferi transportul public, pentru că descrierile instrumentelor se suprapun sau pur și simplu nu poate distinge cel mai bun.
+**Exemplu de rezervare a unei călătorii:** Agentul dvs. are acces la zeci de instrumente: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, etc. Întrebați: **"Care este cel mai bun mod de a mă deplasa prin Paris?"** Din cauza numărului mare de instrumente, agentul devine confuz și încearcă să apeleze `book_flight` _în_ Paris sau `rent_car` deși preferați transportul public, deoarece descrierile instrumentelor se pot suprapune sau agentul pur și simplu nu poate identifica opțiunea cea mai potrivită.
 
-**Soluție:** Folosește **RAG peste descrierile instrumentelor**. Când întrebi despre deplasarea prin Paris, sistemul recuperează dinamic _doar_ cele mai relevante instrumente, precum `rent_car` sau `public_transport_info`, bazat pe întrebarea ta, prezentând un „loadout” concentrat de instrumente către LLM.
+**Soluție:** Folosiți **RAG pentru descrierile instrumentelor**. Când întrebați cum să vă deplasați prin Paris, sistemul recuperează dinamic _doar_ instrumentele cele mai relevante, precum `rent_car` sau `public_transport_info` în funcție de solicitarea dvs., prezentând LLM-ului un set concentrat de instrumente.
 
-### Conflictul Contextului
+### Conflictul contextului
 
-**Ce este:** Când există informații contradictorii în context, ducând la raționamente inconsistente sau răspunsuri finale proaste. Acest lucru se întâmplă adesea când informațiile sosesc în etape, iar ipoteze incorecte timpurii rămân în context.
+**Ce este:** Atunci când în context există informații contradictorii, ceea ce duce la raționamente inconsecvente sau răspunsuri finale greșite. Acest lucru se întâmplă adesea când informațiile sosesc în etape, iar presupunerile inițiale, incorecte, rămân în context.
 
-**Ce să faci:** Folosește **tăierea (pruning) contextului** și **externalizarea**. Tăierea înseamnă eliminarea informațiilor învechite sau conflictuale pe măsură ce sosesc detalii noi. Externalizarea oferă modelului un spațiu de lucru „scratchpad” separat pentru a procesa informații fără a aglomera contextul principal.
+**Ce trebuie făcut:** Folosiți **eliminarea elementelor inutile din context** și **descărcarea**. Eliminarea elementelor inutile înseamnă ștergerea informațiilor învechite sau contradictorii pe măsură ce sosesc detalii noi. Descărcarea oferă modelului un spațiu de lucru separat, o „ciornă”, pentru a procesa informațiile fără a aglomera contextul principal.
 
+**Exemplu de rezervare a unei călătorii:** Inițial îi spui agentului, **"Vreau să zbor la clasa economică."** Mai târziu, în conversație, te răzgândești și spui, **"De fapt, pentru această călătorie, hai să zburăm la clasa business."** Dacă ambele instrucțiuni rămân în context, agentul ar putea primi rezultate de căutare contradictorii sau s-ar putea încurca în privința preferinței pe care ar trebui să o prioritizeze.
 
-**Exemplu de rezervare pentru călătorie:** Inițial îi spui agentului tău, **"Vreau să zbor la clasa economică."** Mai târziu în conversație, îți schimbi părerea și spui, **"De fapt, pentru această călătorie, să mergem la clasa business."** Dacă ambele instrucțiuni rămân în context, agentul ar putea primi rezultate de căutare contradictorii sau s-ar putea confunda cu privire la ce preferință să acorde prioritate.
+**Soluție:** Implementează **eliminarea din context**. Când o instrucțiune nouă o contrazice pe una veche, instrucțiunea mai veche este eliminată sau înlocuită explicit în context. Alternativ, agentul poate folosi un **spațiu de lucru temporar** pentru a reconcilia preferințele contradictorii înainte de a decide, asigurându-se că doar instrucțiunea finală și coerentă îi ghidează acțiunile.
 
-**Soluție:** Implementați **pruning-ul contextului**. Când o instrucțiune nouă contrazice pe cea veche, instrucțiunea veche este eliminată sau în mod explicit suprascrisă în context. Alternativ, agentul poate folosi un **scratchpad** pentru a reconcilia preferințele contradictorii înainte de a lua o decizie, asigurându-se că doar instrucțiunea finală și consistentă îi ghidează acțiunile.
+## Mai ai întrebări despre ingineria contextului?
 
-## Ai Mai Multe Întrebări Despre Ingineria Contextului?
+Alătură-te comunității [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la sesiuni de consultații și a primi răspunsuri la întrebările tale despre agenții AI.
+## Lecția anterioară
 
-Alătură-te pe [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la ore de consultații și a primi răspunsuri la întrebările tale despre agenții AI.
-## Lecția Anterioară
+[Protocoale agentice](../11-agentic-protocols/README.md)
 
-[Agentic Protocols](../11-agentic-protocols/README.md)
+## Lecția următoare
 
-## Lecția Următoare
-
-[Memory for AI Agents](../13-agent-memory/README.md)
+[Memoria agenților AI](../13-agent-memory/README.md)
 
 ---
 

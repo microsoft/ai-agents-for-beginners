@@ -1,20 +1,20 @@
-# 🎯 Patrones de planificación y diseño con Microsoft Foundry (API de respuestas) (.NET)
+# 🎯 Patrones de planificación y diseño con Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Objetivos de aprendizaje
 
-Este cuaderno demuestra patrones de planificación y diseño de nivel empresarial para crear agentes inteligentes con Microsoft Agent Framework en .NET y Microsoft Foundry (Responses API). Aprenderás a crear agentes capaces de descomponer problemas complejos, planificar soluciones de varios pasos y ejecutar flujos de trabajo sofisticados con las características empresariales de .NET.
+Este cuaderno demuestra patrones de planificación y diseño de nivel empresarial para crear agentes inteligentes con Microsoft Agent Framework en .NET y Microsoft Foundry (Responses API). Aprenderás a crear agentes capaces de descomponer problemas complejos, planificar soluciones de varios pasos y ejecutar flujos de trabajo sofisticados con las funciones empresariales de .NET.
 
 ## ⚙️ Requisitos previos y configuración
 
-Los agentes de esta ejecución de ejemplo se ejecutan en proceso. Llaman a la API de Responses del proyecto para la inferencia del modelo; no son versiones de agente registradas en Foundry. Los paquetes SDK fijados marcan algunos tipos de Responses y herramientas como experimentales; los ejemplos optan explícitamente por habilitar esos diagnósticos.
+Los agentes de este ejemplo se ejecutan en el proceso. Llaman a la Responses API del proyecto para inferir con el modelo; no son versiones de agentes registradas en Foundry. Algunos tipos de Responses y herramientas de los paquetes de SDK fijados están marcados como experimentales; los ejemplos aceptan explícitamente esos diagnósticos.
 
 **Entorno de desarrollo:**
 - SDK de .NET 10 o superior
-- Visual Studio con compatibilidad con .NET 10 o VS Code con la extensión de C#
+- Visual Studio compatible con .NET 10 o VS Code con C# extensión
 - Una suscripción de Azure con un proyecto de Microsoft Foundry y una implementación de modelo compatible con Responses
 - La CLI de Azure: inicia sesión con `az login`
 
-**Dependencias requeridas:**
+**Dependencias necesarias:**
 ```xml
 <PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
 <PackageReference Include="Azure.Identity" Version="1.21.0" />
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Ejecutar el código
 
-Esta lección incluye una implementación de aplicación de archivo único en .NET. Para ejecutarla:
+Esta lección incluye una implementación de aplicación de archivo único de .NET. Para ejecutarla:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -41,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-O use el comando dotnet run:
+O usa el comando dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementación del código
 
-La implementación completa está disponible en `07-dotnet-agent-framework.cs`, que demuestra:
+La implementación completa está disponible en `07-dotnet-agent-framework.cs`, donde se muestra cómo:
 
-- Carga de la configuración del entorno con DotNetEnv
-- Configuración del cliente de Microsoft Foundry y creación de un agente de IA usando `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
-- Definición de modelos de datos estructurados (Plan y TravelPlan) con serialización JSON
-- Creación de un agente de IA con salida estructurada mediante un esquema JSON
-- Ejecución de solicitudes de planificación con respuestas seguras en cuanto a tipos
+- Cargar la configuración del entorno con DotNetEnv
+- Configurar el cliente de Microsoft Foundry y crear un agente de IA usando `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Definir modelos de datos estructurados (Plan y TravelPlan) con serialización JSON
+- Crear un agente de IA con salida estructurada mediante un esquema JSON
+- Ejecutar solicitudes de planificación con respuestas seguras en cuanto a tipos
 
 ## Conceptos clave
 
-### Planificación estructurada con modelos seguros en tipo
+### Planificación estructurada con modelos seguros en cuanto a tipos
 
-El agente utiliza clases C# para definir la estructura de las salidas de planificación:
+El agente usa C# para definir la estructura de los resultados de planificación:
 
 ```csharp
 public class Plan
@@ -83,7 +83,7 @@ public class TravelPlan
 }
 ```
 
-### Esquema JSON para salidas estructuradas
+### Esquema JSON para resultados estructurados
 
 El agente está configurado para devolver respuestas que coincidan con el esquema TravelPlan:
 
@@ -107,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Instrucciones del agente de planificación
 
-El planificador recibe sus instrucciones de enrutamiento a través de `ChatOptions.Instructions` y las usa para asignar subtareas a los agentes enumerados a continuación.
+El planificador recibe sus instrucciones de enrutamiento a través de `ChatOptions.Instructions` y las usa para asignar subtareas a los agentes que se indican a continuación.
 
-- FlightBooking: Para reservar vuelos y proporcionar información de vuelos
-- HotelBooking: Para reservar hoteles y proporcionar información de hoteles
-- CarRental: Para reservar autos y proporcionar información de alquiler de autos
-- ActivitiesBooking: Para reservar actividades y proporcionar información sobre actividades
-- DestinationInfo: Para proporcionar información sobre destinos
-- DefaultAgent: Para manejar solicitudes generales
+- FlightBooking: para reservar vuelos y proporcionar información sobre vuelos
+- HotelBooking: para reservar hoteles y proporcionar información sobre hoteles
+- CarRental: para reservar autos y proporcionar información sobre alquiler de autos
+- ActivitiesBooking: para reservar actividades y proporcionar información sobre actividades
+- DestinationInfo: para proporcionar información sobre destinos
+- DefaultAgent: para gestionar solicitudes generales
 
-## Salida esperada
+## Resultado esperado
 
-Cuando ejecutes el agente con una solicitud de planificación de viaje, analizará la solicitud y generará un plan estructurado con asignaciones de tareas apropiadas a agentes especializados, formateado como JSON conforme al esquema TravelPlan.
+Cuando ejecutes el agente con una solicitud de planificación de viajes, analizará la solicitud y generará un plan estructurado con asignaciones de tareas adecuadas para agentes especializados, con formato JSON conforme al esquema TravelPlan.
 
 ---
 

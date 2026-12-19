@@ -1,23 +1,22 @@
-# Exemple de serveur Github MCP
+# Exemple de serveur MCP GitHub
 
 ## Description
 
-Ceci est une démo créée pour le Hackathon AI Agents organisé par le Microsoft Reactor.
+Il s’agit d’une démonstration créée pour le hackathon AI Agents organisé par Microsoft Reactor.
 
-L'outil est utilisé pour recommander des projets de hackathon basés sur les repos Github d'un utilisateur.
-Cela se fait par :
+Cet outil sert à recommander des projets de hackathon en fonction des dépôts GitHub d’un utilisateur.
+Cela se fait ainsi :
 
-1. **Agent Github** - Utilisation du serveur Github MCP pour récupérer les repos et les informations associées.
-2. **Agent Hackathon** - Prend les données de l'agent Github et propose des idées créatives de projets pour le hackathon basées sur les projets, les langages utilisés par l'utilisateur et les pistes de projets pour le hackathon AI Agents.
-3. **Agent Événements** - Basé sur la suggestion de l'agent hackathon, l'agent événements recommandera des événements pertinents issus de la série du Hackathon AI Agent.
-
-## Exécution du code
+1. **Agent GitHub** - Utilise le serveur MCP GitHub pour récupérer les dépôts et les informations les concernant.
+2. **Agent Hackathon** - Récupère les données de l’agent GitHub et propose des idées créatives de projets de hackathon en fonction des projets de l’utilisateur, des langages utilisés et des catégories du hackathon AI Agents.
+3. **Agent Événements** - À partir des suggestions de l’agent Hackathon, l’agent Événements recommande des événements pertinents de la série AI Agent Hackathon.
+## Exécuter le code 
 
 ### Installer les dépendances
 
-Cette interface utilisateur Chainlit facultative utilise l’intégration MCP intégrée de Chainlit. Chainlit
+Cette interface Chainlit facultative utilise l’intégration MCP intégrée de Chainlit. Chainlit
 2.12.0 nécessite actuellement `mcp<2`, tandis que les autres exemples MCP du cours utilisent
-le SDK MCP 2.3.0. Gardez cette démo dans son propre environnement virtuel :
+le SDK MCP 2.3.0. Exécutez cette démonstration dans son propre environnement virtuel :
 
 ```bash
 python -m venv .venv
@@ -26,11 +25,11 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-### Variables d'environnement
+### Variables d’environnement
 
-Cette démo utilise Microsoft Agent Framework, Azure OpenAI Service, le serveur Github MCP et Azure AI Search.
+Cette démonstration utilise Microsoft Agent Framework, Azure OpenAI Service, le serveur MCP GitHub et Azure AI Search.
 
-Assurez-vous d’avoir les variables d’environnement appropriées configurées pour utiliser ces outils :
+Assurez-vous que les variables d’environnement requises sont définies pour utiliser ces outils :
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -39,44 +38,41 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
+## Exécuter le serveur Chainlit
 
-## Exécution du serveur Chainlit
+Pour se connecter au serveur MCP, cette démonstration utilise Chainlit comme interface de conversation. 
 
-Pour se connecter au serveur MCP, cette démo utilise Chainlit comme interface de chat.
-
-Pour lancer le serveur, utilisez la commande suivante dans votre terminal :
+Pour exécuter le serveur, utilisez la commande suivante dans votre terminal :
 
 ```bash
 chainlit run app.py -w
 ```
 
+Cela devrait démarrer votre serveur Chainlit sur `localhost:8000` et remplir également votre index Azure AI Search avec le contenu `event-descriptions.md` . 
 
-Cela devrait démarrer votre serveur Chainlit sur `localhost:8000` ainsi que remplir votre index Azure AI Search avec le contenu de `event-descriptions.md`.
+## Se connecter au serveur MCP
 
-## Connexion au serveur MCP
+Pour vous connecter au serveur MCP GitHub, sélectionnez l’icône « prise » sous la zone de conversation « Saisissez votre message ici… » :
 
-Pour vous connecter au serveur Github MCP, sélectionnez l'icône de "prise" sous la zone de chat "Tapez votre message ici..":
+![Connexion MCP](../../../../../translated_images/fr/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-![MCP Connect](../../../../../translated_images/fr/mcp-chainlit-1.7ed66d648e3cfb28.webp)
-
-De là, vous pouvez cliquer sur "Connect an MCP" pour ajouter la commande permettant de se connecter au serveur Github MCP :
+Vous pouvez ensuite cliquer sur « Connect an MCP » pour ajouter la commande permettant de se connecter au serveur MCP GitHub :
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
+Remplacez "[YOUR PERSONAL ACCESS TOKEN]" par votre véritable jeton d’accès personnel. 
 
-Remplacez "[YOUR PERSONAL ACCESS TOKEN]" par votre jeton d'accès personnel réel.
+Après la connexion, vous devriez voir un (1) à côté de l’icône de prise, confirmant que la connexion est établie. Sinon, essayez de redémarrer le serveur Chainlit avec `chainlit run app.py -w`.
 
-Après la connexion, vous devriez voir un (1) à côté de l'icône de la prise pour confirmer la connexion. Sinon, essayez de redémarrer le serveur chainlit avec `chainlit run app.py -w`.
+## Utiliser la démonstration 
 
-## Utilisation de la démo
+Pour lancer le flux de travail de l’agent qui recommande des projets de hackathon, vous pouvez saisir un message comme : 
 
-Pour lancer le workflow de l'agent recommandant des projets de hackathon, vous pouvez taper un message comme :
+« Recommande des projets de hackathon pour l’utilisateur GitHub koreyspace »
 
-"Recommander des projets de hackathon pour l'utilisateur Github koreyspace"
-
-L'Agent Routeur analysera votre demande et déterminera quelle combinaison d'agents (GitHub, Hackathon et Événements) est la mieux adaptée pour traiter votre requête. Les agents collaborent pour fournir des recommandations complètes basées sur l'analyse des repos GitHub, l’idéation de projets et les événements tech pertinents.
+L’agent Routeur analysera votre demande et déterminera quelle combinaison d’agents (GitHub, Hackathon et Événements) est la mieux adaptée pour traiter votre demande. Les agents collaborent pour fournir des recommandations détaillées fondées sur l’analyse des dépôts GitHub, la conception d’idées de projets et les événements technologiques pertinents.
 
 ---
 

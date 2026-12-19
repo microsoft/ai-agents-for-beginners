@@ -2,29 +2,29 @@
 
 ## 📋 Mokymosi tikslai
 
-Šiame bloknote demonstruojami įmonės lygio įrankių integravimo šablonai, naudojant .NET skirtą Microsoft Agent Framework kartu su Microsoft Foundry (Responses API). Sužinosite, kaip kurti sudėtingus agentus su keliais specializuotais įrankiais, išnaudojant C# griežtą tipizavimą ir .NET įmonėms skirtas funkcijas.
+Šiame bloknote demonstruojami įmonėms skirti įrankių integravimo šablonai, naudojant Microsoft Agent Framework su .NET ir Microsoft Foundry (Responses API). Išmoksite kurti sudėtingus agentus su keliais specializuotais įrankiais, pasitelkdami C#kalbos griežtą tipų sistemą ir .NET įmonėms skirtas funkcijas.
 
 ### Pažangios įrankių galimybės, kurias įvaldysite
 
 - 🔧 **Kelių įrankių architektūra**: Agentų su keliomis specializuotomis galimybėmis kūrimas
-- 🎯 **Tipų saugus įrankių vykdymas**: C# kompiliavimo metu atliekamo tikrinimo išnaudojimas
-- 📊 **Įmonės įrankių šablonai**: Gamybai paruoštas įrankių kūrimas ir klaidų apdorojimas
+- 🎯 **Tipų saugus įrankių vykdymas**: Pasitelkiant C#kalbos kompiliavimo metu atliekamą tikrinimą
+- 📊 **Įmonėms skirti įrankių šablonai**: Gamybai parengtas įrankių dizainas ir klaidų apdorojimas
 - 🔗 **Įrankių komponavimas**: Įrankių derinimas sudėtingoms verslo darbo eigoms
 
 ## 🎯 .NET įrankių architektūros privalumai
 
 ### Įmonėms skirtos įrankių funkcijos
 
-- **Tikrinimas kompiliavimo metu**: Griežtas tipizavimas užtikrina įrankio parametrų teisingumą
+- **Tikrinimas kompiliavimo metu**: Griežtas tipų tikrinimas užtikrina teisingus įrankių parametrus
 - **Priklausomybių įterpimas**: IoC konteinerio integravimas įrankiams valdyti
-- **Async/Await šablonai**: Neblokuojantis įrankių vykdymas ir tinkamas išteklių valdymas
-- **Struktūrizuotas registravimas**: Integruotas registravimas įrankių vykdymui stebėti
+- **Asinchroninio/Await šablonai**: Neblokuojantis įrankių vykdymas tinkamai valdant išteklius
+- **Struktūrizuotas registravimas**: Integruotas registravimas, skirtas įrankių vykdymui stebėti
 
-### Gamybai paruošti šablonai
+### Gamybai parengti šablonai
 
-- **Išimčių apdorojimas**: Išsamus klaidų valdymas naudojant tipizuotas išimtis
-- **Išteklių valdymas**: Tinkami atlaisvinimo šablonai ir atminties valdymas
-- **Našumo stebėjimas**: Integruota metrikų ir našumo skaitiklių funkcija
+- **Išimčių apdorojimas**: Visapusiškas klaidų valdymas naudojant tipizuotas išimtis
+- **Išteklių valdymas**: Tinkami išteklių atlaisvinimo šablonai ir atminties valdymas
+- **Našumo stebėjimas**: Integruotos metrikos ir našumo skaitikliai
 - **Konfigūracijos valdymas**: Tipų saugi konfigūracija su tikrinimu
 
 ## 🔧 Techninė architektūra
@@ -32,8 +32,8 @@
 ### Pagrindiniai .NET įrankių komponentai
 
 - **Microsoft.Extensions.AI**: Vieningas įrankių abstrakcijos sluoksnis
-- **Microsoft.Agents.AI**: Įmonės lygio įrankių orkestravimas
-- **Microsoft Foundry (Responses API)**: Didelio našumo API klientas su ryšių telkiniu
+- **Microsoft.Agents.AI**: Įmonėms skirta įrankių orkestracija
+- **Microsoft Foundry (Responses API)**: Didelio našumo API klientas su jungčių telkiniu
 
 ### Įrankių vykdymo konvejeris
 
@@ -54,38 +54,38 @@ graph LR
 
 ### 1. **Duomenų apdorojimo įrankiai**
 
-- **Įvesties tikrinimas**: Griežtas tipizavimas naudojant duomenų anotacijas
+- **Įvesties tikrinimas**: Griežtas tipų tikrinimas naudojant duomenų anotacijas
 - **Transformavimo operacijos**: Tipų saugus duomenų konvertavimas ir formatavimas
-- **Verslo logika**: Srities specifiniai skaičiavimo ir analizės įrankiai
+- **Verslo logika**: Konkrečiai sričiai skirti skaičiavimo ir analizės įrankiai
 - **Išvesties formatavimas**: Struktūrizuotų atsakymų generavimas
 
 ### 2. **Integravimo įrankiai** 
 
-- **API jungtys**: REST paslaugų integravimas naudojant HttpClient
-- **Duomenų bazių įrankiai**: Entity Framework integravimas duomenims pasiekti
+- **API jungtys**: RESTful paslaugų integravimas naudojant HttpClient
+- **Duomenų bazės įrankiai**: Entity Framework integravimas duomenims pasiekti
 - **Failų operacijos**: Saugios failų sistemos operacijos su tikrinimu
 - **Išorinės paslaugos**: Trečiųjų šalių paslaugų integravimo šablonai
 
 ### 3. **Pagalbiniai įrankiai**
 
 - **Teksto apdorojimas**: Eilučių manipuliavimo ir formatavimo priemonės
-- **Datos ir laiko operacijos**: Atsižvelgiant į kultūrą atliekami datos ir laiko skaičiavimai
-- **Matematiniai įrankiai**: Tikslaus skaičiavimo ir statistinių operacijų įrankiai
+- **Datos/laiko operacijos**: Kultūrai pritaikyti datos/ir laiko skaičiavimai
+- **Matematiniai įrankiai**: Tikslaus skaičiavimo ir statistinių operacijų priemonės
 - **Tikrinimo įrankiai**: Verslo taisyklių tikrinimas ir duomenų patikra
 
-Pasirengę kurti įmonės lygio agentus su galingomis, tipų saugiomis įrankių galimybėmis .NET aplinkoje? Sukurkime profesionalaus lygio sprendimus! 🏢⚡
+Pasiruošę kurti įmonėms skirtus agentus su galingomis, tipų saugiomis įrankių galimybėmis .NET aplinkoje? Sukurkime profesionalaus lygio sprendimus! 🏢⚡
 
 ## 🚀 Pradžia
 
-Šiame pavyzdyje pateikti agentai veikia tame pačiame procese. Modelio išvadoms gauti jie naudoja projekto Responses API; tai nėra Foundry užregistruotos agentų versijos. Prisegtuose SDK paketuose kai kurie Responses ir įrankių tipai pažymėti kaip eksperimentiniai; pavyzdžiuose šie diagnostiniai pranešimai aiškiai leidžiami.
+Šiame pavyzdyje agentai veikia tame pačiame procese. Modelio išvadoms gauti jie iškviečia projekto Responses API; tai nėra Foundry registruotos agentų versijos. Prisegtų SDK paketų kai kurie Responses ir įrankių tipai pažymėti kaip eksperimentiniai; pavyzdžiuose aiškiai įjungiami šių diagnostikos pranešimų leidimai.
 
 ### Būtinosios sąlygos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) arba naujesnė versija
-- [Azure prenumerata](https://azure.microsoft.com/free/) su Microsoft Foundry projektu ir modelio diegimu, palaikančiu Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite naudodami `az login`
+- „Azure“ [prenumerata](https://azure.microsoft.com/free/) su Microsoft Foundry projektu ir Responses palaikančiu modelio dieginiu
+- „Azure“ [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite naudodami `az login`
 
-### Būtini aplinkos kintamieji
+### Privalomieji aplinkos kintamieji
 
 ```bash
 # zsh/bash
@@ -119,7 +119,7 @@ Arba naudodami dotnet CLI:
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Visą kodą rasite čia: [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
+Žr. [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) – visą kodą.
 
 ---
 

@@ -1,175 +1,175 @@
-# Bộ Nhớ cho Các Đại Lý AI 
-[![Agent Memory](../../../translated_images/vi/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# Bộ nhớ cho tác nhân AI 
+[![Bộ nhớ tác nhân](../../../translated_images/vi/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Khi thảo luận về lợi ích độc đáo của việc tạo các Đại Lý AI, chủ yếu có hai điều được đề cập: khả năng gọi công cụ để hoàn thành nhiệm vụ và khả năng cải thiện theo thời gian. Bộ nhớ là nền tảng của việc tạo ra đại lý có khả năng tự cải thiện để tạo ra trải nghiệm tốt hơn cho người dùng của chúng ta.
+Khi bàn về những lợi ích riêng biệt của việc tạo tác nhân AI, người ta chủ yếu đề cập đến hai khả năng: gọi công cụ để hoàn thành nhiệm vụ và cải thiện theo thời gian. Bộ nhớ là nền tảng để tạo ra các tác nhân có khả năng tự cải thiện, từ đó mang lại trải nghiệm tốt hơn cho người dùng.
 
-Trong bài học này, chúng ta sẽ xem xét bộ nhớ là gì đối với các Đại Lý AI và cách chúng ta có thể quản lý và sử dụng nó vì lợi ích của các ứng dụng của mình.
+Trong bài học này, chúng ta sẽ tìm hiểu bộ nhớ dành cho tác nhân AI là gì, cũng như cách quản lý và sử dụng bộ nhớ để phục vụ các ứng dụng của mình.
 
 ## Giới thiệu
 
-Bài học này sẽ bao gồm:
+Bài học này sẽ đề cập đến:
 
-• **Hiểu về Bộ Nhớ của Đại Lý AI**: Bộ nhớ là gì và tại sao nó quan trọng đối với các đại lý.
+• **Tìm hiểu về bộ nhớ của tác nhân AI**: Bộ nhớ là gì và vì sao nó thiết yếu đối với tác nhân.
 
-• **Triển khai và Lưu trữ Bộ Nhớ**: Các phương pháp thực tiễn để thêm khả năng bộ nhớ vào các đại lý AI của bạn, tập trung vào bộ nhớ ngắn hạn và dài hạn.
+• **Triển khai và lưu trữ bộ nhớ**: Các phương pháp thực tế để bổ sung khả năng ghi nhớ cho tác nhân AI, tập trung vào bộ nhớ ngắn hạn và dài hạn.
 
-• **Làm cho Đại Lý AI Tự Cải Thiện**: Cách bộ nhớ giúp các đại lý học hỏi từ các tương tác trước và cải thiện theo thời gian.
+• **Giúp tác nhân AI tự cải thiện**: Cách bộ nhớ giúp tác nhân học hỏi từ những tương tác trước đây và cải thiện theo thời gian.
 
-## Các Triển khai Có sẵn
+## Các cách triển khai hiện có
 
-Bài học này bao gồm hai hướng dẫn notebook toàn diện:
+Bài học này có hai hướng dẫn toàn diện dưới dạng notebook:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Triển khai bộ nhớ sử dụng Mem0 và Azure AI Search với Microsoft Agent Framework
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Triển khai bộ nhớ bằng Mem0 và Azure AI Search với Microsoft Agent Framework
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Triển khai bộ nhớ có cấu trúc sử dụng Cognee, tự động xây dựng đồ thị tri thức dựa trên embedding, trực quan hóa đồ thị và truy xuất thông minh
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Triển khai bộ nhớ có cấu trúc bằng Cognee, tự động xây dựng đồ thị tri thức dựa trên embedding, trực quan hóa đồ thị và truy xuất thông minh
 
-## Mục Tiêu Học Tập
+## Mục tiêu học tập
 
 Sau khi hoàn thành bài học này, bạn sẽ biết cách:
 
-• **Phân biệt giữa các loại bộ nhớ khác nhau của đại lý AI**, bao gồm bộ nhớ làm việc, ngắn hạn và dài hạn, cũng như các dạng chuyên biệt như bộ nhớ cá tính và bộ nhớ tập sự.
+• **Phân biệt các loại bộ nhớ khác nhau của tác nhân AI**, bao gồm bộ nhớ làm việc, ngắn hạn và dài hạn, cũng như các dạng chuyên biệt như bộ nhớ nhân cách và bộ nhớ theo tập.
 
-• **Triển khai và quản lý bộ nhớ ngắn hạn và dài hạn cho các đại lý AI** sử dụng Microsoft Agent Framework, tận dụng các công cụ như Mem0, Cognee, bộ nhớ Whiteboard, và tích hợp với Azure AI Search.
+• **Triển khai và quản lý bộ nhớ ngắn hạn và dài hạn cho tác nhân AI** bằng Microsoft Agent Framework, tận dụng các công cụ như Mem0, Cognee, bộ nhớ Whiteboard và tích hợp với Azure AI Search.
 
-• **Hiểu các nguyên tắc đằng sau các đại lý AI tự cải thiện** và cách các hệ thống quản lý bộ nhớ mạnh mẽ góp phần vào việc học liên tục và thích nghi.
+• **Hiểu các nguyên tắc đằng sau tác nhân AI tự cải thiện** và cách các hệ thống quản lý bộ nhớ mạnh mẽ góp phần vào việc học tập và thích ứng liên tục.
 
-## Hiểu về Bộ Nhớ Đại Lý AI
+## Tìm hiểu về bộ nhớ của tác nhân AI
 
-Về cơ bản, **bộ nhớ cho các đại lý AI đề cập đến các cơ chế cho phép họ lưu giữ và nhớ lại thông tin**. Thông tin này có thể là các chi tiết cụ thể về một cuộc trò chuyện, sở thích người dùng, hành động trước đây hoặc thậm chí mẫu đã học.
+Về cốt lõi, **bộ nhớ của tác nhân AI là các cơ chế cho phép chúng lưu giữ và nhớ lại thông tin**. Thông tin này có thể là các chi tiết cụ thể về một cuộc trò chuyện, sở thích của người dùng, hành động trước đây hoặc thậm chí là các mẫu đã học được.
 
-Nếu không có bộ nhớ, các ứng dụng AI thường không trạng thái, nghĩa là mỗi tương tác bắt đầu lại từ đầu. Điều này dẫn đến trải nghiệm người dùng lặp đi lặp lại và gây khó chịu, nơi đại lý "quên" bối cảnh hoặc sở thích trước đó.
+Không có bộ nhớ, các ứng dụng AI thường không lưu trạng thái, nghĩa là mỗi lần tương tác đều bắt đầu lại từ đầu. Điều này tạo nên trải nghiệm lặp đi lặp lại và gây khó chịu cho người dùng, khi tác nhân “quên” ngữ cảnh hoặc sở thích trước đó.
 
-### Vì sao Bộ Nhớ lại Quan Trọng?
+### Vì sao bộ nhớ lại quan trọng?
 
-trí thông minh của một đại lý gắn liền mật thiết với khả năng nhớ lại và sử dụng thông tin trong quá khứ. Bộ nhớ cho phép các đại lý:
+Trí thông minh của tác nhân gắn chặt với khả năng nhớ lại và sử dụng thông tin trong quá khứ. Bộ nhớ giúp tác nhân có thể:
 
-• **Phản chiếu**: Học hỏi từ các hành động và kết quả trước đó.
+• **Biết suy ngẫm**: Học hỏi từ các hành động và kết quả trước đây.
 
-• **Tương tác**: Duy trì bối cảnh trong một cuộc trò chuyện đang diễn ra.
+• **Tương tác**: Duy trì ngữ cảnh trong suốt cuộc trò chuyện.
 
-• **Chủ động và Phản hồi**: Dự đoán nhu cầu hoặc phản ứng phù hợp dựa trên dữ liệu lịch sử.
+• **Chủ động và phản ứng linh hoạt**: Dự đoán nhu cầu hoặc phản hồi phù hợp dựa trên dữ liệu lịch sử.
 
-• **Tự chủ**: Hoạt động độc lập hơn bằng cách dựa trên kiến thức đã lưu trữ.
+• **Tự chủ**: Hoạt động độc lập hơn bằng cách tận dụng kiến thức đã lưu trữ.
 
-Mục tiêu của việc triển khai bộ nhớ là làm cho các đại lý trở nên **đáng tin cậy và có khả năng hơn**.
+Mục tiêu của việc triển khai bộ nhớ là giúp tác nhân **đáng tin cậy và có năng lực hơn**.
 
-### Các Loại Bộ Nhớ
+### Các loại bộ nhớ
 
-#### Bộ Nhớ Làm Việc
+#### Bộ nhớ làm việc
 
-Hãy coi đây là một mảnh giấy nháp mà đại lý sử dụng trong một nhiệm vụ hoặc quá trình suy nghĩ đang diễn ra. Nó giữ thông tin ngay lập tức cần thiết để tính toán bước tiếp theo.
+Hãy hình dung đây như một tờ giấy nháp mà tác nhân sử dụng trong một nhiệm vụ hoặc quá trình suy nghĩ đang diễn ra. Nó lưu giữ thông tin tức thời cần thiết để tính toán bước tiếp theo.
 
-Đối với các đại lý AI, bộ nhớ làm việc thường lưu giữ thông tin quan trọng nhất từ một cuộc trò chuyện, ngay cả khi lịch sử trò chuyện đầy đủ dài hoặc bị cắt bớt. Nó tập trung vào việc trích xuất các yếu tố chính như yêu cầu, đề xuất, quyết định và hành động.
+Đối với tác nhân AI, bộ nhớ làm việc thường nắm bắt những thông tin phù hợp nhất trong cuộc trò chuyện, ngay cả khi toàn bộ lịch sử trò chuyện dài hoặc bị cắt bớt. Bộ nhớ này tập trung trích xuất các yếu tố chính như yêu cầu, đề xuất, quyết định và hành động.
 
-**Ví dụ về Bộ Nhớ Làm Việc**
+**Ví dụ về bộ nhớ làm việc**
 
-Trong một đại lý đặt vé du lịch, bộ nhớ làm việc có thể ghi nhớ yêu cầu hiện tại của người dùng, chẳng hạn "Tôi muốn đặt một chuyến đi đến Paris". Yêu cầu cụ thể này được giữ trong bối cảnh ngay lập tức của đại lý để hướng dẫn tương tác hiện tại.
+Trong một tác nhân đặt chuyến du lịch, bộ nhớ làm việc có thể ghi lại yêu cầu hiện tại của người dùng, chẳng hạn như “Tôi muốn đặt chuyến đi đến Paris”. Yêu cầu cụ thể này được lưu trong ngữ cảnh tức thời của tác nhân để định hướng tương tác hiện tại.
 
-#### Bộ Nhớ Ngắn Hạn
+#### Bộ nhớ ngắn hạn
 
-Loại bộ nhớ này giữ thông tin trong suốt một cuộc trò chuyện hoặc phiên làm việc duy nhất. Đây là bối cảnh của cuộc trò chuyện hiện tại, cho phép đại lý tham chiếu lại các lượt trước trong hội thoại.
+Loại bộ nhớ này lưu giữ thông tin trong thời gian diễn ra một cuộc trò chuyện hoặc phiên làm việc. Đây là ngữ cảnh của cuộc trò chuyện hiện tại, cho phép tác nhân tham chiếu lại các lượt trao đổi trước đó.
 
-Trong các mẫu SDK Python của [Microsoft Agent Framework](https://github.com/microsoft/agent-framework), điều này tương ứng với `AgentSession`, được tạo bằng `agent.create_session()`. Phiên làm việc là bộ nhớ ngắn hạn tích hợp sẵn của framework: nó giữ bối cảnh trò chuyện có sẵn khi cùng một phiên được sử dụng lại, nhưng bối cảnh đó không được lưu khi phiên kết thúc hoặc ứng dụng khởi động lại. Sử dụng bộ nhớ dài hạn cho các sự thật và sở thích cần tồn tại qua các phiên, thường thông qua cơ sở dữ liệu, chỉ mục vector, hoặc một kho lưu trữ bền vững khác.
+Trong các mẫu của [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK, phần này tương ứng với `AgentSession`, được tạo bằng `agent.create_session()`. Phiên làm việc là bộ nhớ ngắn hạn tích hợp sẵn của framework: phiên này giữ ngữ cảnh cuộc trò chuyện khả dụng khi được dùng lại, nhưng ngữ cảnh đó sẽ không được lưu lại khi phiên kết thúc hoặc ứng dụng khởi động lại. Hãy dùng bộ nhớ dài hạn cho các dữ kiện và sở thích cần được giữ lại qua nhiều phiên, thường thông qua cơ sở dữ liệu, chỉ mục vector hoặc một kho lưu trữ lâu bền khác.
 
-**Ví dụ về Bộ Nhớ Ngắn Hạn**
+**Ví dụ về bộ nhớ ngắn hạn**
 
-Nếu người dùng hỏi, "Giá vé máy bay đến Paris là bao nhiêu?" và sau đó tiếp tục với "Còn chỗ ở thì sao?", bộ nhớ ngắn hạn đảm bảo đại lý biết "ở đó" đề cập đến "Paris" trong cùng một cuộc trò chuyện.
+Nếu người dùng hỏi “Chuyến bay đến Paris giá bao nhiêu?” rồi hỏi tiếp “Thế còn chỗ ở tại đó thì sao?”, bộ nhớ ngắn hạn giúp tác nhân hiểu rằng “tại đó” là “Paris” trong cùng cuộc trò chuyện.
 
-#### Bộ Nhớ Dài Hạn
+#### Bộ nhớ dài hạn
 
-Đây là thông tin tồn tại qua nhiều cuộc trò chuyện hoặc phiên làm việc. Nó cho phép các đại lý nhớ sở thích người dùng, các tương tác lịch sử hoặc kiến thức chung trong thời gian dài. Điều này quan trọng cho việc cá nhân hóa.
+Đây là thông tin được duy trì qua nhiều cuộc trò chuyện hoặc phiên làm việc. Bộ nhớ này cho phép tác nhân ghi nhớ sở thích của người dùng, các tương tác trước đây hoặc kiến thức chung trong thời gian dài. Đây là yếu tố quan trọng để cá nhân hóa.
 
-**Ví dụ về Bộ Nhớ Dài Hạn**
+**Ví dụ về bộ nhớ dài hạn**
 
-Bộ nhớ dài hạn có thể lưu rằng "Ben thích trượt tuyết và các hoạt động ngoài trời, thích cà phê với tầm nhìn núi, và muốn tránh các dốc trượt hiểm hóc do một chấn thương trước đây". Thông tin này, được học từ các tương tác trước, ảnh hưởng đến các đề xuất trong các phiên lên kế hoạch du lịch trong tương lai, làm cho chúng rất cá nhân hóa.
+Bộ nhớ dài hạn có thể lưu rằng “Ben thích trượt tuyết và các hoạt động ngoài trời, thích uống cà phê với khung cảnh núi non và muốn tránh các đường trượt tuyết nâng cao do từng bị chấn thương”. Thông tin này, được ghi nhận từ các tương tác trước đây, ảnh hưởng đến các đề xuất trong những phiên lên kế hoạch du lịch sau này, giúp chúng được cá nhân hóa sâu hơn.
 
-#### Bộ Nhớ Cá Tính
+#### Bộ nhớ nhân cách
 
-Loại bộ nhớ chuyên biệt này giúp một đại lý phát triển "tính cách" hoặc "cá tính" nhất quán. Nó cho phép đại lý nhớ các chi tiết về bản thân hoặc vai trò dự định, làm cho các tương tác trở nên mạch lạc và tập trung hơn.
+Loại bộ nhớ chuyên biệt này giúp tác nhân phát triển một “tính cách” hoặc “nhân cách” nhất quán. Nó cho phép tác nhân ghi nhớ các chi tiết về bản thân hoặc vai trò được giao, giúp tương tác trôi chảy và tập trung hơn.
 
-**Ví dụ về Bộ Nhớ Cá Tính**
-Nếu đại lý du lịch được thiết kế để là một "chuyên gia lên kế hoạch trượt tuyết," bộ nhớ cá tính có thể củng cố vai trò này, ảnh hưởng đến câu trả lời của nó để phù hợp với giọng điệu và kiến thức của một chuyên gia.
+**Ví dụ về bộ nhớ nhân cách**
+Nếu tác nhân du lịch được thiết kế với vai trò “chuyên gia lên kế hoạch trượt tuyết”, bộ nhớ nhân cách có thể củng cố vai trò này, khiến các phản hồi phù hợp với giọng điệu và kiến thức của một chuyên gia.
 
-#### Bộ Nhớ Quy Trình Tác Vụ / Tập Sự
+#### Quy trình/Bộ nhớ theo tập
 
-Bộ nhớ này lưu lại chuỗi các bước đại lý thực hiện trong một nhiệm vụ phức tạp, bao gồm những thành công và thất bại. Nó giống như việc nhớ các "tập sự" hoặc trải nghiệm trong quá khứ để học hỏi từ chúng.
+Bộ nhớ này lưu lại trình tự các bước mà tác nhân thực hiện trong một nhiệm vụ phức tạp, bao gồm cả thành công lẫn thất bại. Có thể hình dung đây là việc ghi nhớ những “tập” hoặc trải nghiệm cụ thể trong quá khứ để rút kinh nghiệm.
 
-**Ví dụ về Bộ Nhớ Tập Sự**
+**Ví dụ về bộ nhớ theo tập**
 
-Nếu đại lý cố gắng đặt một chuyến bay cụ thể nhưng thất bại do hết chỗ, bộ nhớ tập sự có thể ghi lại thất bại này, cho phép đại lý thử các chuyến bay thay thế hoặc thông báo cho người dùng về vấn đề một cách có hiểu biết hơn trong lần thử tiếp theo.
+Nếu tác nhân đã thử đặt một chuyến bay cụ thể nhưng thất bại do hết chỗ, bộ nhớ theo tập có thể ghi lại thất bại này, giúp tác nhân thử các chuyến bay thay thế hoặc thông báo cho người dùng về vấn đề một cách đầy đủ thông tin hơn trong lần thử sau.
 
-#### Bộ Nhớ Thực Thể
+#### Bộ nhớ thực thể
 
-Điều này liên quan đến việc trích xuất và nhớ các thực thể cụ thể (như người, địa điểm hoặc vật thể) và các sự kiện từ các cuộc trò chuyện. Nó cho phép đại lý xây dựng sự hiểu biết có cấu trúc về các yếu tố chính đã được thảo luận.
+Loại bộ nhớ này trích xuất và ghi nhớ các thực thể cụ thể (như người, địa điểm hoặc sự vật) cùng các sự kiện từ cuộc trò chuyện. Nhờ đó, tác nhân có thể xây dựng hiểu biết có cấu trúc về những yếu tố chính được thảo luận.
 
-**Ví dụ về Bộ Nhớ Thực Thể**
+**Ví dụ về bộ nhớ thực thể**
 
-Từ một cuộc trò chuyện về chuyến đi trước, đại lý có thể trích xuất "Paris," "Tháp Eiffel," và "bữa tối tại nhà hàng Le Chat Noir" như các thực thể. Trong tương tác tương lai, đại lý có thể nhớ lại "Le Chat Noir" và đề nghị đặt chỗ mới ở đó.
+Từ cuộc trò chuyện về một chuyến đi trước đây, tác nhân có thể trích xuất “Paris”, “Tháp Eiffel” và “bữa tối tại nhà hàng Le Chat Noir” làm các thực thể. Trong lần tương tác sau, tác nhân có thể nhớ lại “Le Chat Noir” và đề nghị đặt chỗ mới tại đó.
 
-#### Structured RAG (Retrieval Augmented Generation - Tăng cường Truy xuất có Cấu trúc)
+#### RAG có cấu trúc (Tạo sinh tăng cường bằng truy xuất)
 
-Trong khi RAG là một kỹ thuật rộng hơn, "Structured RAG" được nhấn mạnh như một công nghệ bộ nhớ mạnh mẽ. Nó trích xuất thông tin đặc, có cấu trúc từ nhiều nguồn khác nhau (cuộc trò chuyện, email, hình ảnh) và sử dụng chúng để tăng độ chính xác, khả năng truy xuất và tốc độ trả lời. Khác với RAG cổ điển chỉ dựa vào sự tương đồng ngữ nghĩa, Structured RAG làm việc với cấu trúc vốn có của thông tin.
+Mặc dù RAG là một kỹ thuật rộng hơn, “RAG có cấu trúc” được nhấn mạnh như một công nghệ bộ nhớ mạnh mẽ. Kỹ thuật này trích xuất thông tin có cấu trúc, giàu chi tiết từ nhiều nguồn khác nhau (như cuộc trò chuyện, email, hình ảnh) và dùng thông tin đó để nâng cao độ chính xác, khả năng truy xuất và tốc độ phản hồi. Khác với RAG cổ điển vốn chỉ dựa vào độ tương đồng ngữ nghĩa, RAG có cấu trúc khai thác cấu trúc vốn có của thông tin.
 
-**Ví dụ về Structured RAG**
+**Ví dụ về RAG có cấu trúc**
 
-Thay vì chỉ khớp từ khóa, Structured RAG có thể phân tích chi tiết chuyến bay (đích đến, ngày, giờ, hãng hàng không) từ một email và lưu trữ theo cách có cấu trúc. Điều này cho phép truy vấn chính xác như "Tôi đã đặt chuyến bay nào đến Paris vào thứ Ba?"
+Thay vì chỉ so khớp từ khóa, RAG có cấu trúc có thể phân tích chi tiết chuyến bay (như điểm đến, ngày, giờ, hãng hàng không) từ email và lưu trữ chúng theo cách có cấu trúc. Nhờ đó, có thể truy vấn chính xác như “Thứ Ba tôi đã đặt chuyến bay nào đến Paris?”.
 
-## Triển khai và Lưu trữ Bộ Nhớ
+## Triển khai và lưu trữ bộ nhớ
 
-Triển khai bộ nhớ cho các đại lý AI bao gồm một quá trình hệ thống của **quản lý bộ nhớ**, bao gồm tạo, lưu trữ, truy xuất, tích hợp, cập nhật và thậm chí "quên" (hoặc xóa) thông tin. Truy xuất là một khía cạnh đặc biệt quan trọng.
+Việc triển khai bộ nhớ cho tác nhân AI bao gồm một quy trình có hệ thống để **quản lý bộ nhớ**, trong đó có tạo, lưu trữ, truy xuất, tích hợp, cập nhật và thậm chí là “quên” (hoặc xóa) thông tin. Truy xuất là một khía cạnh đặc biệt quan trọng.
 
-### Công Cụ Bộ Nhớ Chuyên Biệt
+### Các công cụ bộ nhớ chuyên dụng
 
 #### Mem0
 
-Một cách để lưu trữ và quản lý bộ nhớ đại lý là sử dụng các công cụ chuyên biệt như Mem0. Mem0 hoạt động như một lớp bộ nhớ bền vững, cho phép các đại lý nhớ lại các tương tác liên quan, lưu sở thích người dùng và bối cảnh thực tế, và học hỏi từ thành công và thất bại theo thời gian. Ý tưởng ở đây là các đại lý không trạng thái trở thành có trạng thái.
+Một cách để lưu trữ và quản lý bộ nhớ tác nhân là sử dụng các công cụ chuyên dụng như Mem0. Mem0 hoạt động như một lớp bộ nhớ lâu bền, cho phép tác nhân nhớ lại các tương tác phù hợp, lưu trữ sở thích của người dùng và ngữ cảnh thực tế, đồng thời học hỏi từ thành công và thất bại theo thời gian. Ý tưởng ở đây là biến các tác nhân không lưu trạng thái thành tác nhân có lưu trạng thái.
 
-Nó hoạt động qua **quy trình bộ nhớ hai giai đoạn: trích xuất và cập nhật**. Đầu tiên, các tin nhắn thêm vào luồng của đại lý được gửi đến dịch vụ Mem0, sử dụng Mô Hình Ngôn Ngữ Lớn (LLM) để tóm tắt lịch sử trò chuyện và trích xuất các ký ức mới. Sau đó, một giai đoạn cập nhật do LLM điều khiển xác định xem có nên thêm, sửa đổi, hay xóa các ký ức này, lưu chúng trong một kho dữ liệu lai có thể bao gồm cơ sở dữ liệu vector, đồ thị, và khóa-giá trị. Hệ thống này cũng hỗ trợ nhiều loại bộ nhớ và có thể tích hợp bộ nhớ đồ thị để quản lý mối quan hệ giữa các thực thể.
+Công cụ này hoạt động thông qua **quy trình bộ nhớ hai giai đoạn: trích xuất và cập nhật**. Trước tiên, các tin nhắn được thêm vào luồng hội thoại của tác nhân sẽ được gửi đến dịch vụ Mem0, dịch vụ này sử dụng một Mô hình Ngôn ngữ Lớn (LLM) để tóm tắt lịch sử hội thoại và trích xuất ký ức mới. Tiếp đó, giai đoạn cập nhật do LLM điều khiển sẽ xác định nên thêm, sửa đổi hay xóa những ký ức này, rồi lưu chúng trong kho dữ liệu kết hợp có thể bao gồm cơ sở dữ liệu vector, đồ thị và khóa-giá trị. Hệ thống này cũng hỗ trợ nhiều loại bộ nhớ và có thể tích hợp bộ nhớ đồ thị để quản lý mối quan hệ giữa các thực thể.
 
 #### Cognee
 
-Một phương pháp mạnh mẽ khác là sử dụng **Cognee**, bộ nhớ ngữ nghĩa mã nguồn mở cho các đại lý AI, chuyển đổi dữ liệu có cấu trúc và không có cấu trúc thành đồ thị tri thức có thể truy vấn dựa trên embedding. Cognee cung cấp kiến trúc **kép kho lưu trữ** kết hợp tìm kiếm tương đồng vector với các mối quan hệ đồ thị, cho phép đại lý hiểu không chỉ thông tin nào là tương tự mà còn cách các khái niệm liên quan với nhau.
+Một phương pháp mạnh mẽ khác là sử dụng **Cognee**, một giải pháp bộ nhớ ngữ nghĩa mã nguồn mở dành cho tác nhân AI, chuyển đổi dữ liệu có cấu trúc và phi cấu trúc thành đồ thị tri thức có thể truy vấn, được hỗ trợ bởi embedding. Cognee cung cấp **kiến trúc hai kho lưu trữ** kết hợp tìm kiếm độ tương đồng vector với các mối quan hệ trong đồ thị, giúp tác nhân hiểu không chỉ thông tin nào tương đồng mà còn cả cách các khái niệm liên hệ với nhau.
 
-Nó xuất sắc trong việc **truy xuất lai** kết hợp tương đồng vector, cấu trúc đồ thị, và lý luận LLM - từ tra cứu mảnh dữ liệu thô đến trả lời câu hỏi nhận biết đồ thị. Hệ thống duy trì **bộ nhớ sống** phát triển và mở rộng trong khi vẫn có thể truy vấn như một đồ thị kết nối, hỗ trợ cả bối cảnh phiên làm việc ngắn hạn và bộ nhớ bền vững dài hạn.
+Giải pháp này nổi bật với khả năng **truy xuất kết hợp** kết hợp độ tương đồng vector, cấu trúc đồ thị và khả năng suy luận của LLM — từ tra cứu các đoạn dữ liệu thô đến trả lời câu hỏi có nhận biết đồ thị. Hệ thống duy trì **bộ nhớ sống** không ngừng phát triển và mở rộng nhưng vẫn có thể truy vấn như một đồ thị liên kết thống nhất, hỗ trợ cả ngữ cảnh phiên ngắn hạn lẫn bộ nhớ dài hạn lâu bền.
 
-Notebook hướng dẫn Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) minh họa việc xây dựng lớp bộ nhớ hợp nhất này, với các ví dụ thực tế về nhập nguồn dữ liệu đa dạng, trực quan hóa đồ thị tri thức, và truy vấn với các chiến lược tìm kiếm khác nhau phù hợp với nhu cầu cụ thể của đại lý.
+Hướng dẫn notebook Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) minh họa cách xây dựng lớp bộ nhớ thống nhất này, kèm các ví dụ thực tế về việc nạp nhiều nguồn dữ liệu khác nhau, trực quan hóa đồ thị tri thức và truy vấn bằng các chiến lược tìm kiếm khác nhau phù hợp với nhu cầu cụ thể của tác nhân.
 
-### Lưu trữ Bộ Nhớ với RAG
+### Lưu trữ bộ nhớ bằng RAG
 
-Ngoài các công cụ bộ nhớ chuyên biệt như Mem0, bạn có thể tận dụng các dịch vụ tìm kiếm mạnh mẽ như **Azure AI Search làm backend để lưu trữ và truy xuất ký ức**, đặc biệt cho Structured RAG.
+Ngoài các công cụ bộ nhớ chuyên dụng như Mem0, bạn có thể tận dụng các dịch vụ tìm kiếm mạnh mẽ như **Azure AI Search làm backend để lưu trữ và truy xuất ký ức**, đặc biệt là cho RAG có cấu trúc.
 
-Điều này cho phép bạn căn cứ câu trả lời của đại lý vào dữ liệu của riêng bạn, đảm bảo câu trả lời chính xác và phù hợp hơn. Azure AI Search có thể được sử dụng để lưu trữ ký ức du lịch cụ thể của người dùng, danh mục sản phẩm hoặc bất kỳ kiến thức chuyên ngành nào khác.
+Điều này cho phép bạn dựa trên dữ liệu của riêng mình để tạo phản hồi cho tác nhân, đảm bảo câu trả lời phù hợp và chính xác hơn. Có thể dùng Azure AI Search để lưu trữ ký ức du lịch riêng của người dùng, danh mục sản phẩm hoặc bất kỳ kiến thức chuyên biệt nào khác.
 
-Azure AI Search hỗ trợ các khả năng như **Structured RAG**, nổi bật trong việc trích xuất và truy xuất thông tin đặc, có cấu trúc từ các tập dữ liệu lớn như lịch sử trò chuyện, email, hoặc thậm chí hình ảnh. Điều này mang lại "độ chính xác và độ thu hồi siêu việt" so với các phương pháp chia nhỏ văn bản và embedding truyền thống.
+Azure AI Search hỗ trợ các khả năng như **RAG có cấu trúc**, vốn đặc biệt hiệu quả trong việc trích xuất và truy xuất thông tin có cấu trúc, giàu chi tiết từ các tập dữ liệu lớn như lịch sử hội thoại, email hoặc thậm chí hình ảnh. So với các phương pháp chia văn bản thành đoạn và tạo embedding truyền thống, cách này mang lại “độ chính xác và khả năng truy xuất siêu phàm”.
 
-## Làm Cho Các Đại Lý AI Tự Cải Thiện
+## Giúp tác nhân AI tự cải thiện
 
-Một mô hình phổ biến cho đại lý tự cải thiện bao gồm việc giới thiệu một **"đại lý kiến thức"**. Đại lý riêng biệt này quan sát cuộc trò chuyện chính giữa người dùng và đại lý chính. Vai trò của nó là:
+Một mô hình phổ biến để xây dựng tác nhân tự cải thiện là đưa vào một **"tác nhân tri thức"**. Tác nhân riêng biệt này quan sát cuộc trò chuyện chính giữa người dùng và tác nhân chủ đạo. Vai trò của nó là:
 
-1. **Xác định thông tin có giá trị**: Xác định xem phần nào của cuộc trò chuyện đáng lưu giữ như kiến thức chung hoặc sở thích người dùng cụ thể.
+1. **Xác định thông tin có giá trị**: Xác định xem phần nào trong cuộc trò chuyện đáng được lưu làm kiến thức chung hay sở thích cụ thể của người dùng.
 
-2. **Trích xuất và tóm tắt**: Chiết xuất kiến thức hoặc sở thích thiết yếu từ cuộc trò chuyện.
+2. **Trích xuất và tóm tắt**: Chắt lọc bài học hoặc sở thích thiết yếu từ cuộc trò chuyện.
 
-3. **Lưu trữ vào cơ sở kiến thức**: Lưu giữ thông tin trích xuất, thường trong cơ sở dữ liệu vector, để có thể truy xuất sau này.
+3. **Lưu vào cơ sở tri thức**: Lưu trữ lâu dài thông tin đã trích xuất này, thường trong cơ sở dữ liệu vector, để có thể truy xuất sau đó.
 
-4. **Tăng cường các truy vấn tương lai**: Khi người dùng bắt đầu truy vấn mới, đại lý kiến thức truy xuất thông tin liên quan đã lưu và đính kèm nó vào lời nhắc của người dùng, cung cấp bối cảnh quan trọng cho đại lý chính (tương tự như RAG).
+4. **Bổ sung thông tin cho các truy vấn sau**: Khi người dùng bắt đầu một truy vấn mới, tác nhân tri thức truy xuất thông tin liên quan đã lưu và bổ sung thông tin đó vào lời nhắc của người dùng, cung cấp ngữ cảnh quan trọng cho tác nhân chủ đạo (tương tự như RAG).
 
-### Tối Ưu Hóa cho Bộ Nhớ
+### Tối ưu hóa bộ nhớ
 
-• **Quản lý Độ Trễ**: Để tránh làm chậm tương tác người dùng, một mô hình rẻ hơn và nhanh hơn có thể được sử dụng ban đầu để nhanh chóng kiểm tra xem thông tin có giá trị để lưu hoặc truy xuất không, chỉ gọi quy trình trích xuất/truy xuất phức tạp hơn khi cần thiết.
+• **Quản lý độ trễ**: Để tránh làm chậm tương tác của người dùng, ban đầu có thể dùng một mô hình rẻ hơn và nhanh hơn để nhanh chóng kiểm tra xem thông tin có đáng lưu trữ hay truy xuất hay không, và chỉ gọi quy trình trích xuất phức tạp hơn/hoặc quy trình truy xuất khi cần thiết.
 
-• **Bảo Trì Cơ Sở Kiến Thức**: Đối với cơ sở kiến thức đang phát triển, thông tin ít được sử dụng có thể được chuyển sang "lưu trữ lạnh" để quản lý chi phí.
+• **Bảo trì cơ sở tri thức**: Khi cơ sở tri thức ngày càng phát triển, có thể chuyển những thông tin ít được sử dụng sang “lưu trữ lạnh” để quản lý chi phí.
 
-## Có Thắc Mắc Hơn Về Bộ Nhớ Đại Lý?
+## Bạn còn câu hỏi về bộ nhớ tác nhân?
 
-Tham gia [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những người học khác, tham dự giờ làm việc và nhận câu trả lời cho các câu hỏi về Đại Lý AI của bạn.
-## Bài Học Trước
+Hãy tham gia [Discord của Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những người học khác, tham dự giờ tư vấn và nhận lời giải đáp cho các câu hỏi về tác nhân AI.
+## Bài học trước
 
-[Kỹ Thuật Bối Cảnh cho Đại Lý AI](../12-context-engineering/README.md)
+[Kỹ thuật ngữ cảnh cho tác nhân AI](../12-context-engineering/README.md)
 
-## Bài Học Tiếp Theo
+## Bài học tiếp theo
 
-[Khám Phá Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Khám phá Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ---
 

@@ -1,28 +1,28 @@
 # Přispívání
 
-Tento projekt vítá příspěvky a návrhy. Většina příspěvků vyžaduje, abyste souhlasili s licenční dohodou přispěvatele (CLA), ve které prohlašujete, že máte právo a skutečně nám udělujete práva k použití vašeho příspěvku. Pro podrobnosti navštivte <https://cla.opensource.microsoft.com>.
+Tento projekt vítá příspěvky a návrhy. U většiny příspěvků je nutné souhlasit se smlouvou o licenci přispěvatele (CLA) v níž prohlašujete, že máte právo udělit nám práva k využití svého příspěvku a že nám je skutečně udělujete. Podrobnosti najdete na <https://cla.opensource.microsoft.com>.
 
-Když odešlete pull request, bot CLA automaticky zjistí, zda je třeba poskytnout CLA, a příslušným způsobem označí pull request. Postupujte podle pokynů bota. Toto budete muset udělat pouze jednou pro repozitáře, které používají Microsoft CLA.
+Když odešlete žádost o začlenění změn, bot CLA automaticky zjistí, zda musíte poskytnout CLA, a žádost odpovídajícím způsobem označí. Postupujte podle pokynů bota. To budete muset udělat pouze jednou pro všechna úložiště, která používají Microsoft CLA.
 
 ## Kodex chování
 
-Tento projekt přijal [Kodex chování otevřeného zdroje Microsoft](https://opensource.microsoft.com/codeofconduct/). Pro více informací si přečtěte [FAQ k Kodexu chování](https://opensource.microsoft.com/codeofconduct/faq/) nebo kontaktujte [opencode@microsoft.com](mailto:opencode@microsoft.com) s dalšími otázkami nebo komentáři.
+Tento projekt přijal [Kodex chování pro open source projekty Microsoftu](https://opensource.microsoft.com/codeofconduct/). Další informace najdete v dokumentu [Časté dotazy ke kodexu chování](https://opensource.microsoft.com/codeofconduct/faq/) nebo se s dalšími dotazy či připomínkami obraťte na [opencode@microsoft.com](mailto:opencode@microsoft.com) .
 
-## Pokyny k pull requestům
+## Pokyny k žádostem o začlenění změn
 
-- Udržujte každý pull request zaměřený na jednu logickou změnu.
-- Otestujte ovlivněné notebooky a ukázky kódu před odesláním.
-- Při přidávání nebo změně příkladu aktualizujte příslušnou dokumentaci lekce.
-- Upravujte pouze anglický zdrojový obsah. Překlady spravuje automatizovaný překladový workflow.
-- Nezapisujte přihlašovací údaje, soubory `.env`, dočasné soubory ani generované artefakty pro vývoj.
+- Každou žádost o začlenění změn zaměřte na jednu logickou změnu.
+- Před odesláním otestujte dotčené poznámkové bloky a ukázky kódu.
+- Při přidání nebo změně příkladu aktualizujte příslušnou dokumentaci lekce.
+- Upravujte pouze zdrojový obsah v angličtině. Překlady spravuje automatizovaný překladatelský proces.
+- Neukládejte do repozitáře přihlašovací údaje, `.env` soubory, dočasné soubory ani vygenerované artefakty pro vývoj.
 
-## Redakční záběr a produkty třetích stran
+## Redakční zaměření a produkty třetích stran
 
-Tento kurz se zaměřuje na technologie Microsoft a neutrální otevřené standardy. Příspěvky by měly sloužit jasnému vzdělávacímu účelu a nesmí být primárně určeny k zavedení nebo propagaci komerčního produktu třetí strany, hostované služby, modelového routeru, SDK, MCP serveru nebo jiné nabídky specifické pro dodavatele.
+Tyto výukové materiály se zaměřují na technologie Microsoftu a otevřené standardy nezávislé na dodavatelích. Příspěvky by měly mít jasný vzdělávací účel a nesmějí být primárně určeny k představení nebo propagaci komerčního produktu třetí strany, hostované služby, směrovače modelů, sady SDK, serveru MCP ani jiné nabídky specifické pro konkrétního dodavatele.
 
-Open-source software a závislosti třetích stran mohou být zmíněny, pokud jsou nezbytné k vysvětlení otevřeného standardu nebo scénáře interoperability, jsou prezentovány neutrálně a nezaměřují se na produkt dodavatele nebo hostovaný koncový bod. Pokud váš navrhovaný příspěvek obsahuje produkt nebo službu specifickou pro dodavatele, založte issue a získejte schválení správce před odesláním pull requestu.
+Na software s otevřeným zdrojovým kódem a závislosti třetích stran lze odkazovat, pokud jsou nezbytné k vysvětlení otevřeného standardu nebo scénáře interoperability, jsou prezentovány neutrálně a příspěvek se nezaměřuje na produkt či hostovaný koncový bod konkrétního dodavatele. Pokud váš navrhovaný příspěvek zahrnuje produkt nebo službu konkrétního dodavatele, založte issue a před odesláním žádosti o začlenění změn získejte souhlas správců projektu.
 
-Přispěvatelé musí zveřejnit jakékoliv relevantní zaměstnání, vlastnictví, sponzorství nebo jinou spolupráci s produktem nebo službou uvedenou ve svém příspěvku. Nezahrnujte nepodložená tvrzení o cenách, výkonu, bezpečnosti, ochraně soukromí nebo srovnání. Spustitelné příklady nesmí ve výchozím nastavení přenášet data studenta nebo provádět veřejné akce prostřednictvím externí služby třetí strany.
+Přispěvatelé musí uvést veškeré relevantní zaměstnanecké, vlastnické, sponzorské či jiné vazby na produkt nebo službu, o nichž se v příspěvku zmiňují. Neuvádějte nepodložená tvrzení o cenách, výkonu, zabezpečení, ochraně soukromí ani srovnání. Spustitelné příklady nesmějí ve výchozím nastavení odesílat údaje studentů ani provádět veřejné akce prostřednictvím externí služby třetí strany.
 
 ---
 

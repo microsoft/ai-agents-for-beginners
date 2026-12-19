@@ -3,93 +3,93 @@ name: microsoft-docs
 ---
 # Microsoft Docs
 
-মাইক্রোসফট প্রযুক্তি ইকোসিস্টেমের জন্য গবেষণা দক্ষতা। learn.microsoft.com এবং এর বাইরের ডকুমেন্টেশন (VS Code, GitHub, Aspire, Agent Framework রেপোস) কভার করে।
+Microsoft প্রযুক্তি ইকোসিস্টেমের জন্য গবেষণা দক্ষতা। learn.microsoft.com এবং এর বাইরের ডকুমেন্টেশন কভার করে (VS Code, GitHub, Aspire, Agent Framework রিপোজিটরি).
 
 ---
 
 ## ডিফল্ট: Microsoft Learn MCP
 
-**learn.microsoft.com** এ সবকিছুর জন্য এই সরঞ্জামগুলি ব্যবহার করুন — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows, এবং আরও অনেক কিছু। এটি মাইক্রোসফট ডকুমেন্টেশন কুয়েরির প্রায় সব ক্ষেত্রে প্রধান সরঞ্জাম।
+এই টুলগুলো ব্যবহার করুন **learn.microsoft.com-এর সবকিছুর জন্য** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows এবং আরও অনেক কিছু। Microsoft ডকুমেন্টেশন-সংক্রান্ত অধিকাংশ প্রশ্নের জন্য এটিই প্রধান টুল।
 
-| সরঞ্জাম | উদ্দেশ্য |
+| টুল | উদ্দেশ্য |
 |------|---------|
-| `microsoft_docs_search` | learn.microsoft.com এ অনুসন্ধান — ধারণা, গাইড, টিউটোরিয়াল, কনফিগারেশন |
-| `microsoft_code_sample_search` | Learn ডকুমেন্ট থেকে কার্যকর কোড স্নিপেট খুঁজুন। সেরা ফলাফলের জন্য `language` (`python`, `csharp`, ইত্যাদি) ব্যবহার করুন |
-| `microsoft_docs_fetch` | নির্দিষ্ট URL থেকে সম্পূর্ণ পাতা বিষয়বস্তু পান (যখন অনুসন্ধান উদ্ধৃতি যথেষ্ট নয়) |
+| `microsoft_docs_search` | learn.microsoft.com-এ ধারণা, গাইড, টিউটোরিয়াল ও কনফিগারেশন খুঁজুন |
+| `microsoft_code_sample_search` | Learn ডকুমেন্টেশন থেকে কার্যকর কোডের উদাহরণ খুঁজুন। পাস করুন `language` (`python`, `csharp`ইত্যাদি।) সেরা ফলাফলের জন্য |
+| `microsoft_docs_fetch` | নির্দিষ্ট URL থেকে সম্পূর্ণ পৃষ্ঠার বিষয়বস্তু পান (যখন সার্চের উদ্ধৃতাংশ যথেষ্ট নয়) |
 
-অনুসন্ধানের পরে `microsoft_docs_fetch` ব্যবহার করুন যখন আপনাকে সম্পূর্ণ টিউটোরিয়াল, সব কনফিগারেশন অপশন, অথবা যখন অনুসন্ধান উদ্ধৃতি কাটা পড়ে।
+ব্যবহার করুন `microsoft_docs_fetch` সম্পূর্ণ টিউটোরিয়াল, সব কনফিগারেশন বিকল্প দরকার হলে, অথবা সার্চের উদ্ধৃতাংশ কেটে গেলে অনুসন্ধানের পরে এটি ব্যবহার করুন।
 
 ---
 
-## ব্যতিক্রম: কখন অন্যান্য সরঞ্জাম ব্যবহার করবেন
+## ব্যতিক্রম: কখন অন্য টুল ব্যবহার করবেন
 
-নিম্নলিখিত বিভাগগুলি **learn.microsoft.com এর বাইরে** রয়েছে। নির্দিষ্ট সরঞ্জামগুলি ব্যবহার করুন।
+নিচের বিভাগগুলো রয়েছে **বাইরে** learn.microsoft.com-এর। এর বদলে নির্দিষ্ট টুলটি ব্যবহার করুন।
 
-### Aspire — Aspire MCP Server (প্রাধান্যপ্রাপ্ত) বা Context7 ব্যবহার করুন
+### Aspire — Aspire MCP Server ব্যবহার করুন (অগ্রাধিকারযোগ্য) অথবা Context7
 
-Aspire ডকুমেন্টগুলি **aspire.dev** এ থাকে, Learn এ নয়। সেরা সরঞ্জাম আপনার Aspire CLI সংস্করণের উপর নির্ভর করে:
+Aspire ডকুমেন্টেশন রয়েছে **aspire.dev-এ**, Learn-এ নয়। আপনার Aspire CLI সংস্করণের ওপর নির্ভর করে সেরা টুলটি বেছে নিন:
 
-**CLI 13.2+** (সুপারিশকৃত) — Aspire MCP সার্ভার বিল্ট-ইন ডকুমেন্টেশন অনুসন্ধান সরঞ্জাম অন্তর্ভুক্ত করে:
+**CLI 13.2+** (প্রস্তাবিত) — Aspire MCP server-এ অন্তর্নির্মিত ডকুমেন্টেশন সার্চ টুল রয়েছে:
 
-| MCP সরঞ্জাম | বর্ণনা |
+| MCP টুল | বিবরণ |
 |----------|-------------|
-| `list_docs` | aspire.dev থেকে সব উপলব্ধ ডকুমেন্টেশন তালিকা করে |
-| `search_docs` | aspire.dev বিষয়বস্তুতে ওজনযুক্ত লেক্সিকাল অনুসন্ধান |
-| `get_doc` | নির্দিষ্ট ডকুমেন্ট স্লাগ দ্বারা পুনরুদ্ধার করে |
+| `list_docs` | aspire.dev থেকে উপলভ্য সব ডকুমেন্টেশনের তালিকা দেয় |
+| `search_docs` | aspire.dev-এর বিষয়বস্তুতে ওজনযুক্ত লেক্সিক্যাল সার্চ |
+| `get_doc` | স্লাগ দিয়ে নির্দিষ্ট ডকুমেন্ট আনে |
 
-এগুলি Aspire CLI 13.2 তে প্রবেশ করেছে ([PR #14028](https://github.com/microsoft/aspire/pull/14028))। আপডেট করতে: `aspire update --self --channel daily` ব্যবহার করুন।
+এগুলো Aspire CLI 13.2-এ অন্তর্ভুক্ত ([PR #14028](https://github.com/microsoft/aspire/pull/14028))-এ। আপডেট করতে: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP সার্ভার ইন্টিগ্রেশন লুকআপ (`list_integrations`, `get_integration_docs`) দেয় কিন্তু ডকুমেন্ট অনুসন্ধান **দিয়ে না**। Context7 ব্যবহার করুন:
+**CLI 13.1** — MCP server ইন্টিগ্রেশন খোঁজার সুবিধা দেয় (`list_integrations`, `get_integration_docs`) তবে **নয়** ডকুমেন্টেশন সার্চ। বিকল্প হিসেবে Context7 ব্যবহার করুন:
 
-| লাইব্রেরি আইডি | ব্যবহার ক্ষেত্র |
+| লাইব্রেরি ID | ব্যবহারের ক্ষেত্র |
 |---|---|
-| `/microsoft/aspire.dev` | প্রাথমিক — গাইড, ইন্টিগ্রেশন, CLI রেফারেন্স, ডিপ্লয়মেন্ট |
-| `/microsoft/aspire` | রানটাইম উৎস — API অন্তর্নিহিত, বাস্তবায়ন বিস্তারিত |
+| `/microsoft/aspire.dev` | প্রধান — গাইড, ইন্টিগ্রেশন, CLI রেফারেন্স, ডিপ্লয়মেন্ট |
+| `/microsoft/aspire` | রানটাইম সোর্স — API-এর অভ্যন্তরীণ বিষয়, বাস্তবায়নের বিবরণ |
 | `/communitytoolkit/aspire` | কমিউনিটি ইন্টিগ্রেশন — Go, Java, Node.js, Ollama |
 
 ### VS Code — Context7 ব্যবহার করুন
 
-VS Code ডকুমেন্টগুলি **code.visualstudio.com** এ থাকে, Learn এ নয়।
+VS Code ডকুমেন্টেশন রয়েছে **code.visualstudio.com-এ**, Learn-এ নয়।
 
-| লাইব্রেরি আইডি | ব্যবহার ক্ষেত্র |
+| লাইব্রেরি ID | ব্যবহারের ক্ষেত্র |
 |---|---|
-| `/websites/code_visualstudio` | ব্যবহারকারী ডকস — সেটিংস, বৈশিষ্ট্য, ডিবাগিং, রিমোট ডেভ |
-| `/websites/code_visualstudio_api` | এক্সটেনশন API — ওয়েবভিউ, TreeViews, কমান্ড, অবদান পয়েন্ট |
+| `/websites/code_visualstudio` | ব্যবহারকারীর ডকুমেন্টেশন — সেটিংস, বৈশিষ্ট্য, ডিবাগিং, রিমোট ডেভেলপমেন্ট |
+| `/websites/code_visualstudio_api` | এক্সটেনশন API — webview, TreeView, কমান্ড, অবদানের পয়েন্ট |
 
 ### GitHub — Context7 ব্যবহার করুন
 
-GitHub ডকস **docs.github.com** এবং **cli.github.com** এ থাকে।
+GitHub ডকুমেন্টেশন রয়েছে **docs.github.com-এ** এবং **cli.github.com-এ**.
 
-| লাইব্রেরি আইডি | ব্যবহার ক্ষেত্র |
+| লাইব্রেরি ID | ব্যবহারের ক্ষেত্র |
 |---|---|
-| `/websites/github_en` | অ্যাকশন, API, রিপোজ, সিকিউরিটি, অ্যাডমিন, কপাইলট |
-| `/websites/cli_github` | GitHub CLI (`gh`) কমান্ড এবং ফ্ল্যাগ |
+| `/websites/github_en` | Actions, API, রিপো, নিরাপত্তা, প্রশাসন, Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) কমান্ড ও ফ্ল্যাগ |
 
 ### Agent Framework — Learn MCP + Context7 ব্যবহার করুন
 
-Agent Framework টিউটোরিয়ালগুলি learn.microsoft.com এ আছে (`microsoft_docs_search` ব্যবহার করুন), কিন্তু **GitHub রেপোতে** এমন API স্তরের বিস্তারিত আছে যা প্রায়শই প্রকাশিত ডকসের চেয়ে এগিয়ে — বিশেষ করে DevUI REST API রেফারেন্স, CLI অপশন, এবং .NET ইন্টিগ্রেশন।
+Agent Framework-এর টিউটোরিয়ালগুলো learn.microsoft.com-এ রয়েছে (ব্যবহার করুন `microsoft_docs_search`), তবে **GitHub রিপোতে** API-স্তরের এমন বিস্তারিত তথ্য রয়েছে যা প্রায়ই প্রকাশিত ডকুমেন্টেশনের চেয়ে এগিয়ে থাকে—বিশেষ করে DevUI REST API রেফারেন্স, CLI বিকল্প এবং .NET ইন্টিগ্রেশনের ক্ষেত্রে।
 
-| লাইব্রেরি আইডি | ব্যবহার ক্ষেত্র |
+| লাইব্রেরি ID | ব্যবহারের ক্ষেত্র |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | টিউটোরিয়াল — DevUI গাইড, ট্র্যাকিং, ওয়ার্কফ্লো অর্কেস্ট্রেশন |
-| `/microsoft/agent-framework` | API বিস্তারিত — DevUI REST এন্ডপয়েন্ট, CLI ফ্ল্যাগ, অথ, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | টিউটোরিয়াল — DevUI গাইড, ট্রেসিং, ওয়ার্কফ্লো অর্কেস্ট্রেশন |
+| `/microsoft/agent-framework` | API-এর বিস্তারিত তথ্য — DevUI REST এন্ডপয়েন্ট, CLI ফ্ল্যাগ, প্রমাণীকরণ, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI টিপ:** Learn ওয়েবসাইট থেকে হাউ-টু গাইড এবং রেপো থেকে API স্তরের নির্দিষ্ট তথ্য (এন্ডপয়েন্ট স্কিমা, প্রক্সি কনফিগ, অথ টোকেন) অনুসন্ধান করুন।
+**DevUI টিপ:** কীভাবে করতে হয় এমন গাইডের জন্য Learn ওয়েবসাইট সোর্সে, তারপর API-স্তরের নির্দিষ্ট তথ্যের জন্য রিপো সোর্সে অনুসন্ধান করুন (এন্ডপয়েন্ট স্কিমা, প্রক্সি কনফিগারেশন, প্রমাণীকরণ টোকেন).
 
 ---
 
 ## Context7 সেটআপ
 
-যেকোন Context7 কুয়েরির জন্য, প্রথমে লাইব্রেরি আইডি নির্ধারণ করুন (সেশন প্রতি একবার):
+Context7-এর যেকোনো কোয়েরির জন্য প্রথমে লাইব্রেরি ID নির্ধারণ করুন (প্রতি সেশনে একবার):
 
-1. প্রযুক্তি নাম নিয়ে `mcp_context7_resolve-library-id` কল করুন
-2. ফিরে আসা লাইব্রেরি আইডি এবং নির্দিষ্ট কুয়েরি নিয়ে `mcp_context7_query-docs` কল করুন
+1. কল করুন `mcp_context7_resolve-library-id` প্রযুক্তির নাম দিয়ে
+2. কল করুন `mcp_context7_query-docs` ফেরত পাওয়া লাইব্রেরি ID এবং একটি নির্দিষ্ট কোয়েরি দিয়ে
 
 ---
 
-## কার্যকর কুয়েরি লিখন
+## কার্যকর কোয়েরি লেখা
 
-নির্দিষ্ট হোন — সংস্করণ, উদ্দেশ্য, এবং ভাষা অন্তর্ভুক্ত করুন:
+নির্দিষ্টভাবে বলুন — সংস্করণ, উদ্দেশ্য এবং ভাষা অন্তর্ভুক্ত করুন:
 
 ```
 # ❌ Too broad
@@ -105,10 +105,10 @@ Agent Framework টিউটোরিয়ালগুলি learn.microsoft.co
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-প্রসঙ্গ অন্তর্ভুক্ত করুন:
-- প্রাসঙ্গিক হলে **সংস্করণ** (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+প্রাসঙ্গিক তথ্য দিন:
+- **সংস্করণ** প্রাসঙ্গিক হলে (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
 - **কাজের উদ্দেশ্য** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- পলিগ্লট ডকসের জন্য **ভাষা** (`Python`, `TypeScript`, `C#`)
+- **ভাষা** বহুভাষিক ডকুমেন্টেশনের জন্য (`Python`, `TypeScript`, `C#`)
 
 ---
 

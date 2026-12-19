@@ -1,28 +1,28 @@
 # Katkıda Bulunma
 
-Bu proje katkılara ve önerilere açıktır. Çoğu katkı, katkınızı kullanma haklarını bize verdiğinizi beyan eden ve gerçekten bu hakları verdiğinizi doğrulayan bir Katkıda Bulunan Lisans Sözleşmesi'ne (CLA) kabul etmenizi gerektirir. Ayrıntılar için <https://cla.opensource.microsoft.com> adresini ziyaret edin.
+Bu proje katkıları ve önerileri memnuniyetle karşılar. Çoğu katkı, Katkıda Bulunan Lisans Sözleşmesi'ni kabul etmenizi gerektirir (CLA) katkınızı kullanma haklarını bize verme hakkına sahip olduğunuzu ve bu hakları gerçekten verdiğinizi beyan eder. Ayrıntılar için şu adresi ziyaret edin <https://cla.opensource.microsoft.com>.
 
-Bir pull isteği gönderdiğinizde, bir CLA botu otomatik olarak CLA sağlamanız gerekip gerekmediğini belirler ve pull isteğini uygun şekilde işaretler. Bot tarafından verilen talimatları izleyin. Microsoft CLA kullanan depolar genelinde bunu yalnızca bir kez yapmanız gerekecektir.
+Bir çekme isteği gönderdiğinizde, bir CLA botu CLA sağlamanız gerekip gerekmediğini otomatik olarak belirler ve çekme isteğini buna göre işaretler. Botun sağladığı talimatları izleyin. Microsoft CLA'sını kullanan depolar genelinde bunu yalnızca bir kez yapmanız gerekir.
 
 ## Davranış Kuralları
 
-Bu proje, [Microsoft Açık Kaynak Davranış Kuralları](https://opensource.microsoft.com/codeofconduct/)nı benimsemiştir. Daha fazla bilgi için [Davranış Kuralları SSS](https://opensource.microsoft.com/codeofconduct/faq/) bölümüne bakabilir veya ek soru veya yorumlar için [opencode@microsoft.com](mailto:opencode@microsoft.com) adresiyle iletişime geçebilirsiniz.
+Bu proje, [Microsoft Açık Kaynak Davranış Kuralları'nı](https://opensource.microsoft.com/codeofconduct/)benimsemiştir. Daha fazla bilgi için şu belgeye bakın: [Davranış Kuralları SSS](https://opensource.microsoft.com/codeofconduct/faq/) veya şu adresle iletişime geçin: [opencode@microsoft.com](mailto:opencode@microsoft.com) ek soru veya yorumlarınız için.
 
-## Pull isteği yönergeleri
+## Çekme isteği yönergeleri
 
-- Her pull isteğini tek bir mantıksal değişiklik üzerine odaklayın.
+- Her çekme isteğini tek bir mantıksal değişikliğe odaklı tutun.
 - Göndermeden önce etkilenen not defterlerini ve kod örneklerini test edin.
-- Bir örnek eklerken veya değiştirirken ilgili ders dokümantasyonunu güncelleyin.
-- Sadece İngilizce kaynak içeriği düzenleyin. Çeviriler otomatik çeviri iş akışı tarafından yönetilmektedir.
-- Kimlik bilgilerini, `.env` dosyalarını, geçici dosyaları veya oluşturulmuş geliştirme eserlerini göndermeyin.
+- Bir örnek eklerken veya değiştirirken ilgili ders belgelerini güncelleyin.
+- Yalnızca İngilizce kaynak içeriği düzenleyin. Çeviriler otomatik çeviri iş akışı tarafından sürdürülür.
+- Kimlik bilgilerini işlemeye almayın, `.env` dosyaları, geçici dosyaları veya oluşturulmuş geliştirme yapıtlarını.
 
-## Editoryal kapsam ve üçüncü taraf ürünler
+## Editoryal kapsam ve üçüncü taraf ürünleri
 
-Bu müfredat, Microsoft teknolojilerine ve satıcıdan bağımsız açık standartlara odaklanır. Katkılar açık bir eğitim amacına hizmet etmeli ve bir üçüncü taraf ticari ürün, barındırılan hizmet, model yönlendirici, SDK, MCP sunucusu veya diğer satıcıya özgü tekliflerin tanıtımını veya tanıtımını yapmayı amaçlamamalıdır.
+Bu müfredat Microsoft teknolojilerine ve satıcıdan bağımsız açık standartlara odaklanır. Katkılar açık bir eğitim amacına hizmet etmeli ve öncelikli olarak üçüncü taraf bir ticari ürünü, barındırılan hizmeti, model yönlendiricisini, SDK'yı, MCP sunucusunu veya satıcıya özgü başka bir teklifi tanıtmayı ya da öne çıkarmayı amaçlamamalıdır.
 
-Açık kaynak yazılım ve üçüncü taraf bağımlılıkları, açık bir standardı veya birlikte çalışabilirlik senaryosunu açıklamak için gerekli olduklarında, tarafsız olarak sunulduklarında ve bir satıcının ürünü ya da barındırılan uç nokta üzerinde odaklanılmadığında referans verilebilir. Önerdiğiniz katkı satıcıya özel bir ürün veya hizmet içeriyorsa, bir konu açın ve pull isteği göndermeden önce bakımcı onayı alın.
+Açık kaynaklı yazılımlara ve üçüncü taraf bağımlılıklarına, açık bir standardı veya birlikte çalışabilirlik senaryosunu açıklamak için gerekli olduklarında, tarafsız biçimde sunulduklarında ve bir satıcının ürünü ya da barındırılan uç noktası merkeze alınmadığında atıfta bulunulabilir. Önerdiğiniz katkı satıcıya özgü bir ürün veya hizmet içeriyorsa, çekme isteği göndermeden önce bir sorun kaydı açın ve bakım sorumlusunun onayını alın.
 
-Katkıda bulunanlar, katkılarında referans verilen bir ürün veya hizmetle ilgili herhangi bir istihdam, sahiplik, sponsorluk veya diğer ilişkiyi açıklamak zorundadır. Desteklenmeyen fiyatlandırma, performans, güvenlik, gizlilik veya karşılaştırmalı iddialar eklemeyin. Çalıştırılabilir örnekler varsayılan olarak öğrenen verilerini iletmemeli veya harici üçüncü taraf hizmetler aracılığıyla genel işlemler gerçekleştirmemelidir.
+Katkıda bulunanlar, katkılarında atıfta bulunulan bir ürün veya hizmetle ilgili istihdam, sahiplik, sponsorluk ya da başka bir bağlantı durumunu açıklamalıdır. Desteklenmeyen fiyatlandırma, performans, güvenlik, gizlilik veya karşılaştırma iddialarına yer vermeyin. Çalıştırılabilir örnekler, öğrenenlere ait verileri aktarmamalı veya varsayılan olarak harici bir üçüncü taraf hizmeti üzerinden herkese açık işlemler gerçekleştirmemelidir.
 
 ---
 

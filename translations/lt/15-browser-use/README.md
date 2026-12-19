@@ -1,196 +1,196 @@
-# Kompiuterio naudojimo agentų (CUA) kūrimas
+# Kompiuterio naudojimo agentų kūrimas (CUA)
 
-Kompiuterio naudojimo agentai gali sąveikauti su svetainėmis taip pat, kaip ir žmogus: atidarant naršyklę, tikrinant puslapį ir imantis geriausio tolimesnio veiksmo pagal tai, ką jie mato. Šiame pamokoje sukursite naršyklės automatizavimo agentą, kuris ieško Airbnb, ištraukia struktūrizuotus skelbimų duomenis ir nustato pigiausią viešnagę Stokholme.
+Kompiuterio naudojimo agentai gali sąveikauti su svetainėmis taip pat, kaip žmogus: atidaryti naršyklę, peržiūrėti puslapį ir pagal tai, ką mato, atlikti tinkamiausią kitą veiksmą. Šioje pamokoje sukursite naršyklės automatizavimo agentą, kuris ieško „Airbnb“, ištraukia struktūrizuotus skelbimų duomenis ir nustato pigiausią nakvynės vietą Stokholme.
 
-Pamoka sujungia Browser-Use AI valdomam naršymui, Playwright ir Chrome DevTools protokolą (CDP) naršyklės valdymui, Azure OpenAI vaizdu pagrįstam samprotavimui ir Pydantic struktūrizuotam duomenų gavimui.
+Pamokoje derinami Browser-Use, skirtas dirbtinio intelekto valdomai navigacijai, „Playwright“ ir „Chrome DevTools Protocol“ (CDP) naršyklei valdyti, „Azure OpenAI“ rega papildytam samprotavimui ir „Pydantic“ struktūrizuotam duomenų išgavimui.
 
 ## Įvadas
 
-Šioje pamokoje bus aptarta:
+Šioje pamokoje aptarsime:
 
-- Kada kompiuterio naudojimo agentai yra geresnis pasirinkimas nei tik API automatizavimas
-- Browser-Use su Playwright ir CDP derinimas patikimam naršyklės veikimo ciklo valdymui
-- Azure OpenAI vaizdo ir struktūriškai Pydantic išvesties naudojimas skelbimų duomenų išgavimui iš dinamiškų svetainių
-- Sprendimas, kada naudoti agento, aktoriaus ar hibridinį naršyklės automatizavimo darbo eigą
+- Kaip suprasti, kada kompiuterio naudojimo agentai yra tinkamesni už vien API pagrįstą automatizavimą
+- Kaip derinti Browser-Use su „Playwright“ ir CDP, kad būtų patikimai valdomas naršyklės gyvavimo ciklas
+- Kaip naudoti „Azure OpenAI“ regos galimybes ir struktūrizuotą „Pydantic“ išvestį duomenims iš dinaminių tinklalapių išgauti
+- Kaip pasirinkti agentu grindžiamą, veikėju grindžiamą arba mišrią naršyklės automatizavimo eigą
 
 ## Mokymosi tikslai
 
 Baigę šią pamoką, žinosite, kaip:
 
-- Konfigūruoti Browser-Use su Azure OpenAI ir Playwright
-- Sukurti naršyklės automatizavimo darbo eigą, kuri naršo tikroje svetainėje ir valdo dinamiškus UI elementus
-- Išgauti tipuotas išvestis iš matomo puslapio turinio ir paversti jas verslo logika
-- Pasirinkti agento arba aktoriaus modelį priklausomai nuo naršyklės užduoties nuspėjamumo
+- Sukonfigūruoti Browser-Use su „Azure OpenAI“ ir „Playwright“
+- Sukurti naršyklės automatizavimo eigą, kuri naršo tikroje svetainėje ir tvarko dinaminius sąsajos elementus
+- Iš matomo puslapio turinio išgauti tipizuotus rezultatus ir paversti juos tolesne verslo logika
+- Pasirinkti agento arba veikėjo šabloną, atsižvelgiant į tai, kiek nuspėjama naršyklės užduotis
 
 ## Kodo pavyzdys
 
-Šioje pamokoje rasite vieną užrašų bloką:
+Šioje pamokoje pateikiama viena mokomoji bloknoto pamoka:
 
-- [15-browser-user.ipynb](./15-browser-user.ipynb): Paleidžia Chrome seansą per CDP, ieško Airbnb Stokholmo skelbimų, ištraukia kainas naudodamas Browser-Use vaizdą ir pateikia pigiausią variantą struktūrizuotais duomenimis.
+- [15-browser-user.ipynb](./15-browser-user.ipynb): paleidžia „Chrome“ seansą per CDP, ieško „Airbnb“ skelbimų Stokholme, naudodama Browser-Use regos galimybes ištraukia kainas ir pateikia pigiausią variantą kaip struktūrizuotus duomenis.
 
-## Reikalavimai
+## Būtinosios sąlygos
 
 - Python 3.12+
-- Jūsų aplinkoje sukonfigūruotas Azure OpenAI diegimas
-- Vietoje įdiegta Chrome arba Chromium naršyklė
-- Įdiegti Playwright priklausomybes
-- Pagrindinės žinios apie asinchroninį Python
+- Jūsų aplinkoje sukonfigūruotas „Azure OpenAI“ diegimas
+- Vietoje įdiegta „Chrome“ arba „Chromium“
+- Įdiegtos „Playwright“ priklausomybės
+- Pagrindinės „Python“ asinchroninio programavimo žinios
 
-## Diegimas
+## Sąranka
 
-Įdiekite paketus, naudojamus užrašų bloke:
+Įdiekite bloknote naudojamus paketus:
 
 ```bash
 pip install browser_use playwright python-dotenv
 playwright install chromium
 ```
 
-Nustatykite Azure OpenAI aplinkos kintamuosius, kuriuos naudoja užrašų blokas:
+Nustatykite bloknote naudojamus „Azure OpenAI“ aplinkos kintamuosius:
 
 ```bash
 AZURE_OPENAI_ENDPOINT=...
 AZURE_OPENAI_API_KEY=...
 AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
-# Neprivaloma: pagal numatytuosius nustatymus naudojama naujausia API versija, kai paliekama tuščia
+# Optional: defaults to the latest API version when omitted
 AZURE_OPENAI_API_VERSION=...
 ```
 
 ## Architektūros apžvalga
 
-Užrašų blokas demonstruoja hibridinę naršyklės automatizavimo darbo eigą:
+Bloknote pademonstruojama mišri naršyklės automatizavimo eiga:
 
-1. Chrome paleidžiamas su įjungtu CDP, tad tiek Playwright, tiek Browser-Use gali naudoti tą pačią naršyklės sesiją.
-2. Browser-Use agentas tvarko atvirus navigacijos uždavinius, tokius kaip Airbnb atidarymas, iškylančių langų atmetimas ir paieška Stokholme.
-3. Aktyvus puslapis tikrinamas pagal struktūrizuotą Pydantic schemą, kad būtų ištraukti skelbimų pavadinimai, kainos už naktį, įvertinimai ir URL.
-4. Python logika palygina išgautus skelbimus ir paryškina pigiausią rezultatą.
+1. „Chrome“ paleidžiama su įjungtu CDP, kad „Playwright“ ir Browser-Use galėtų naudotis ta pačia naršyklės sesija.
+2. Browser-Use agentas atlieka atviras navigacijos užduotis, pavyzdžiui, atidaro „Airbnb“, uždaro iššokančiuosius langus ir ieško Stokholme.
+3. Aktyvus puslapis patikrinamas naudojant struktūrizuotą „Pydantic“ schemą, kad būtų išgauti skelbimų pavadinimai, nakties kainos, įvertinimai ir URL adresai.
+4. „Python“ logika palygina išgautus skelbimus ir išskiria pigiausią rezultatą.
 
-Šis požiūris išlaiko lankstų, vaizdu pagrįstą samprotavimą, kuriame Browser-Use yra stiprus, kartu suteikdamas deterministinį naršyklės valdymą, kai to reikia.
+Taip išlaikomas lankstus, rega grindžiamas samprotavimas, kuriam Browser-Use tinka puikiai, kartu užtikrinant deterministinį naršyklės valdymą, kai jo reikia.
 
-## Pagrindinės įžvalgos ir gerosios praktikos
+## Svarbiausios išvados ir geriausios praktikos
 
-### Kada naudoti agentą ar aktorių
+### Kada naudoti agentą, o kada – veikėją
 
-| Scenarijus | Naudoti agentą | Naudoti aktorių |
+| Scenarijus | Naudokite agentą | Naudokite veikėją |
 |----------|-----------|-----------|
-| Dinamiški maketai | Taip, AI gali prisitaikyti prie puslapio pokyčių | Ne, trapūs selektoriai gali sugesti |
-| Žinoma struktūra | Ne, agentas veikia lėčiau nei tiesioginė kontrolė | Taip, greita ir tiksli |
-| Elementų radimas | Taip, natūrali kalba veikia gerai | Ne, reikalingi tikslūs selektoriai |
-| Laiko valdymas | Ne, mažiau nuspėjama | Taip, visiškas laukimo ir bandymų kontroliavimas |
-| Sudėtingos darbo eigų | Taip, tvarko netikėtas UI būsenas | Ne, reikalauja aiškaus šakojimo |
+| Dinaminiai maketai | Taip, DI gali prisitaikyti prie puslapio pokyčių | Ne, trapūs selektoriai gali nustoti veikti |
+| Žinoma struktūra | Ne, agentas veikia lėčiau nei tiesioginis valdymas | Taip, greita ir tiksli |
+| Elementų radimas | Taip, natūrali kalba veikia gerai | Ne, reikia tikslių selektorių |
+| Laiko valdymas | Ne, mažiau nuspėjama | Taip, visiška laukimo ir pakartotinių bandymų kontrolė |
+| Sudėtingos eigos | Taip, tvarko netikėtas sąsajos būsenas | Ne, reikia aiškiai nurodyti veiksmų šakas |
 
-### Browser-Use geriausios praktikos
+### Geriausios Browser-Use praktikos
 
-1. Pradėkite nuo agento tyrinėjimui ir dinamiškai navigacijai.
-2. Pereikite prie tiesioginės puslapio kontrolės, kai sąveika tampa nuspėjama.
-3. Naudokite struktūrizuotos išvesties modelius, kad išgauti duomenys būtų patikrinti ir tipų saugūs.
-4. Strategiškai pridėkite vėlavimus po veiksmų, kurie sukelia matomus UI pokyčius.
-5. Fiksuokite ekrano kopijas iteracijos metu, kad gedimus būtų lengviau analizuoti.
-6. Tikėkitės, kad svetainės keisis, ir sukurkite atsarginius planus iškylantiems langams ir maketų pasikeitimams.
-7. Derinkite agento ir aktoriaus modelius, kad gautumėte ir lankstumą, ir tikslumą.
+1. Pradėkite nuo agento, skirto tyrinėti ir naršyti dinamiškai.
+2. Kai sąveika tampa nuspėjama, pereikite prie tiesioginio puslapio valdymo.
+3. Naudokite struktūrizuotus išvesties modelius, kad išgauti duomenys būtų patikrinti ir saugūs tipų požiūriu.
+4. Po veiksmų, kurie sukelia matomus sąsajos pokyčius, tikslingai pridėkite delsą.
+5. Kurdami fiksuokite ekrano kopijas, kad būtų lengviau derinti klaidas.
+6. Tikėkitės, kad svetainės keisis, ir numatykite atsargines strategijas iššokantiesiems langams bei maketo pokyčiams.
+7. Derinkite agento ir veikėjo šablonus, kad užtikrintumėte ir lankstumą, ir tikslumą.
 
-### Saugumo gairės naršyklės agentams
+### Naršyklės agentų saugos ribojimai
 
-Naršyklės agentai veikia tiesiogiai svetainėse, tad jiems reikia griežtesnių ribų nei skriptui, kuris tik kviečia žinomą API. Prieš pereinant nuo užrašų bloko demonstravimo prie realios darbo eigos, apibrėžkite, ką agentas gali matyti, spausti ir siųsti.
+Naršyklės agentai veikia tikrose svetainėse, todėl jiems reikia griežtesnių apribojimų nei scenarijui, kuris kviečia tik žinomą API. Prieš pereidami nuo bloknoto demonstracijos prie tikros darbo eigos, apibrėžkite, ką agentas gali matyti, spustelėti ir pateikti.
 
-1. **Apribokite naršymo aplinką.** Vykdykite agentą specialiame naršyklės profilyje ar smėlio dėžėje ir ribokite prie užduočiai reikalingų domenų.
-2. **Atskirkite stebėjimą nuo veiksmų.** Leiskite agentui pirmiausia ieškoti, skaityti ir išgauti duomenis; reikalaukite aiškaus patvirtinimo, prieš siunčiant formas, žinutes, užsakant keliones, atlikus pirkimus, trinant įrašus ar keičiant paskyros nustatymus.
-3. **Neįtraukite slaptų duomenų į užklausas ir pėdsakus.** Neskelbkite slaptažodžių, mokėjimo duomenų, sesijų slapukų ar asmeninių duomenų atvirame modelio kontekste. Leiskite naudotojui autentifikuotis ir ištrinti jautrius laukus iš žurnalų.
-4. **Vertinkite puslapio turinį kaip nepatikimą įvestį.** Svetainėje gali būti instrukcijų agentui, ne naudotojui. Agentas turėtų ignoruoti teksto dalis, kurios verčia keisti tikslus, atskleisti duomenis, išjungti apsaugas ar lankytis nesusijusiose svetainėse.
-5. **Naudokite determinuotus patikrinimus dėl rizikingų veiksmų.** Patikrinkite dabartinį URL, puslapio pavadinimą, pasirinktą elementą, kainą, gavėją ir veiksmų santrauką su kodu prieš prašant naudotojo patvirtinimo galutiniam veiksmui.
-6. **Nustatykite biudžetus ir sustabdymo sąlygas.** Apribokite agento veiksmų, pakartojimų, skirtukų ir laiko kiekį. Sustabdykite darbą, kai puslapio būsena netiksli, vietoje tęsiamo spustelėjimo.
-7. **Fiksuokite naudotą įrodymą, o ne viską.** Saugojimo santraukas, laiko žymes, URL, pasirinktų elementų aprašymus, ekrano kopijų nuorodas, kad būtų galima peržiūrėti klaidas, ne saugant nereikalingą jautrų puslapio turinį.
+1. **Apribokite naršymo aplinką.** Paleiskite agentą atskirame naršyklės profilyje arba smėliadėžėje ir apribokite jį tik užduočiai reikalingais domenais.
+2. **Atskirkite stebėjimą nuo veiksmų.** Pirmiausia leiskite agentui ieškoti, skaityti ir išgauti duomenis; prieš pateikiant formas, siunčiant pranešimus, užsakant keliones, perkant, trinant įrašus ar keičiant paskyros nustatymus, reikalaukite aiškaus patvirtinimo.
+3. **Nedėkite paslapčių į užklausas ir sekimo žurnalus.** Nedėkite slaptažodžių, mokėjimo duomenų, sesijos slapukų ar neapdorotų asmens duomenų į modelio kontekstą. Autentifikavimą patikėkite naudotojui, o slaptus laukus pašalinkite iš žurnalų.
+4. **Puslapio turinį laikykite nepatikima įvestimi.** Svetainėje gali būti nurodymų, skirtų agentui, o ne naudotojui. Agentas turėtų ignoruoti puslapio tekstą, kuriame prašoma pakeisti tikslą, atskleisti duomenis, išjungti apsaugos priemones arba apsilankyti nesusijusiose svetainėse.
+5. **Rizikingus veiksmus tikrinkite deterministinėmis priemonėmis.** Prieš prašydami naudotojo patvirtinti galutinį veiksmą, kodu patikrinkite dabartinį URL, puslapio pavadinimą, pasirinktą elementą, kainą, gavėją ir veiksmų santrauką.
+6. **Nustatykite ribas ir sustabdymo sąlygas.** Apribokite agento veiksmų, pakartotinių bandymų, skirtukų ir darbo minučių skaičių. Jei puslapio būsena dviprasmiška, sustokite, o ne spustelėkite toliau.
+7. **Fiksuokite naudingus įrodymus, bet ne viską.** Saugokite veiksmų santraukas, laiko žymas, URL adresus, pasirinktų elementų aprašus ir nuorodas į ekrano kopijas, kad būtų galima peržiūrėti nesėkmes nesaugant nereikalingo slapto puslapio turinio.
 
-Airbnb pavyzdyje saugus numatytasis veiksmas yra ieškoti skelbimų ir išgauti kainas. Prisijungimas, susisiekimas su šeimininku ar užsakymo atlikimas turi būti atskiri naudotojo patvirtinti veiksmai.
+„Airbnb“ pavyzdyje saugiausia numatytoji parinktis – ieškoti skelbimų ir išgauti kainas. Prisijungimas, susisiekimas su šeimininku ar užsakymo užbaigimas turėtų būti atskiri veiksmai, kuriuos patvirtina naudotojas.
 
-### Tikri panaudojimo atvejai
+### Pritaikymas realiame pasaulyje
 
-- Kelionių užsakymų ir kainų stebėjimas
-- Elektroninės prekybos kainų palyginimas ir prieinamumo patikrinimai
-- Struktūrizuotas duomenų išgavimas iš dinamiškų svetainių
-- Vaizdu pagrįstas UI testavimas ir patikra
-- Svetainių stebėjimas ir perspėjimai
-- Protingas formų pildymas kelių žingsnių procesuose
+- Kelionių užsakymas ir kainų stebėjimas
+- Elektroninės prekybos kainų palyginimas ir prekių prieinamumo tikrinimas
+- Struktūrizuotų duomenų išgavimas iš dinaminių svetainių
+- Regą naudojantis sąsajų testavimas ir tikrinimas
+- Svetainių stebėjimas ir įspėjimai
+- Išmanus formų pildymas kelių etapų procesuose
 
-## Tikras pavyzdys: Microsoft Project Opal
+## Pavyzdys iš realaus pasaulio: „Microsoft Project Opal“
 
-Šiame pamokoje kuriamas agentas yra nedidelė, vietinė **kompiuterio naudojimo agente (CUA)** versija — programa, kuri valdo naršyklę taip, kaip tai darytų žmogus. Microsoft diegia šią idėją verslui per **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)** — funkciją Microsoft 365 Copilot.
+Šioje pamokoje kuriamas agentas yra nedidelė vietinė versija **kompiuterio naudojimo agento (CUA)** — programos, valdančios naršyklę taip, kaip tai darytų žmogus. „Microsoft“ taiko tą pačią idėją įmonėms, kurdama **[„Project Opal“ („Frontier“)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, galimybę, įtrauktą į „Microsoft 365 Copilot“.
 
-Su Project Opal apibūdinate užduotį, o agentas veikia jūsų vardu naudodamas **kompiuterio naudojimą saugiame Windows 365 Cloud PC**, operuodamas jūsų organizacijos naršyklės programose, svetainėse ir duomenyse. Jis veikia **asinchroniškai fone**, o jūs galite bet kada nukreipti darbą arba perimti kontrolę. Pavyzdiniai darbai apima:
+Naudodami „Project Opal“ apibūdinate užduotį, o agentas veikia jūsų vardu, naudodamas **kompiuterį „Windows 365 Cloud PC“ saugioje aplinkoje**, ir dirbdamas su jūsų organizacijos naršykle pasiekiamomis programomis, svetainėmis bei duomenimis. Jis veikia **asinchroniškai fone**, ir bet kada galite nurodyti, kaip atlikti užduotį, arba perimti valdymą. Pavyzdinės užduotys:
 
-- Saugumo grupių narystės užklausų valdymą
-- Audito įrodymų rinkimą ir patvirtinimą atitikčiai
-- IT incidentų tvarkymą (bilieto būsenos atnaujinimą, savininkų paskyrimą, dublikatus uždarant)
-- Excel duomenų apibendrinimą finansiniam uždarymui
+- Saugos grupių narystės užklausų tvarkymas
+- Audito įrodymų rinkimas ir tikrinimas, atliekant atitikties peržiūras
+- IT incidentų pirminis įvertinimas (atnaujinant užklausos būseną, priskiriant atsakingus asmenis, uždarant dublikatus)
+- „Excel“ duomenų perkėlimas į finansinio laikotarpio uždarymo pristatymą
 
-Opal yra naudingas pavyzdys, kaip atrodo **gamybinės klasės, patikimas** kompiuterio naudojimo agentas — ir jis sustiprina ankstesnių pamokų konceptus:
+„Opal“ yra naudingas pavyzdys, parodantis, kaip atrodo **produkcinio lygio, patikimas** kompiuterio naudojimo agentas, ir patvirtina ankstesnėse pamokose aptartas sąvokas:
 
-| Koncepcija šiame kurse | Kaip Project Opal ją įgyvendina |
+| Šio kurso sąvoka | Kaip ją taiko „Project Opal“ |
 |------------------------|-----------------------------|
-| **Žmogus procese** (Pamoka 06) | Opal laukia prisijungimo duomenų, jautrios informacijos ar neaiškių nurodymų, niekada neįveda slaptažodžių ar neišsiunčia formų be aiškaus patvirtinimo. Galite *Perimti kontrolę* ir *Grąžinti kontrolę* proceso viduryje. |
-| **Patikimi ir saugūs agentai** (Pamokos 06 ir 18) | Veikia izoliuotame Windows 365 Cloud PC, pagal nutylėjimą tik naršyklė (kitokie kompiuterio pasiekiamumai blokuojami per Intune), naudoja *jūsų* tapatybę, tad pasiekia tik tai, ką leidžiama, ir registruoja kiekvieną veiksmą audito tikslams. |
-| **Planavimas & metakognicija** (Pamokos 07 ir 09) | Opal pirmiausia sudaro darbo planą, tada prižiūri savo samprotavimą kiekviename žingsnyje ir sustoja, jei aptinka įtartiną veiklą. |
-| **Pakartotinai naudojamos galimybės / įrankiai** (Pamoka 04) | **Įgūdžiai** leidžia rašyti instrukcijas kartotinams darbams (importuojamus iš `.md` failo ar kuriamus Opal aplinkoje) ir naudoti juos pokalbiuose. |
+| **Žmogaus įtraukimas į procesą** (06 pamoka) | „Opal“ sustoja, kai reikia prisijungimo duomenų, tvarkomi slapti duomenys arba nurodymai neaiškūs, ir niekada neįveda slaptažodžių ar nepateikia formų be aiškaus patvirtinimo. Galite *Perimti valdymą* ir *Grąžinti valdymą* užduoties viduryje. |
+| **Patikimi ir saugūs agentai** (06 ir 18 pamokos) | Veikia izoliuotame „Windows 365 Cloud PC“ kompiuteryje, pagal numatytuosius nustatymus gali naudotis tik naršykle (prieiga prie kitų kompiuterio funkcijų užblokuota, o tai užtikrinama per „Intune“), naudoja *jūsų* tapatybę, todėl pasiekia tik tai, kam turite leidimą, ir registruoja kiekvieną veiksmą, kad būtų galima atlikti auditą. |
+| **Planavimas ir metapažinimas** (07 ir 09 pamokos) | „Opal“ pirmiausia sudaro užduoties planą, tada kiekviename žingsnyje stebi savo samprotavimą ir sustoja aptikęs įtartiną veiklą. |
+| **Pakartotinai naudojamos galimybės / įrankiai** (04 pamoka) | **Įgūdžiai** leidžia parašyti instrukcijas pakartojamoms užduotims (importuotoms iš `.md` failo arba sukurtoms naudojant „Opal“) ir pakartotinai jas naudoti pokalbiuose. |
 
-> **Prieinamumas:** Project Opal šiuo metu pasiekiamas vartotojams [Frontier ankstyvos prieigos programoje](https://adoption.microsoft.com/copilot/frontier-program/) turint Microsoft 365 Copilot prenumeratą, ir administratoriui būtina atlikti nustatymus. Kadangi tai eksperimentinė Frontier funkcija, galimybės gali keistis.
+> **Prieinamumas:** Šiuo metu „Project Opal“ prieinamas naudotojams, dalyvaujantiems [„Frontier“ išankstinės prieigos programoje](https://adoption.microsoft.com/copilot/frontier-program/) ir turintiems „Microsoft 365 Copilot“ prenumeratą; sąranką turi atlikti administratorius. Kadangi tai eksperimentinė „Frontier“ funkcija, jos galimybės laikui bėgant gali keistis.
 
-## Žinių tikrinimas
+## Žinių patikrinimas
 
-Patikrinkite savo supratimą prieš pereidami prie kitos pamokos.
+Prieš pereidami prie kitos pamokos, patikrinkite, ar supratote medžiagą.
 
-**1. Kada naršyklėje veikiantis kompiuterio naudojimo agentas yra geresnis už API ar užduoties darbo eigą?**
-
-<details>
-<summary>Atsakymas</summary>
-
-Naudokite naršyklės agentą, kai užduotis priklauso nuo to, kas matoma interneto vartotojo sąsajoje, svetainė neteikia reikiamos API, arba puslapis keičiasi pakankamai dažnai, kad fiksuota API ar selektorių logika būtų trapūs. Jei egzistuoja stabili API tais pačiais tikslais, pirmenybę teikite API, nes ji paprastai yra greitesnė, lengviau testuojama ir saugesnė.
-</details>
-
-**2. Hibridinėje darbo eigoje, kokias dalis turėtų valdyti agentas ir kokias tiesioginis Playwright kodas?**
+**1. Kada naršyklės pagrindu veikiantis kompiuterio naudojimo agentas yra tinkamesnis už vien API pagrįstą darbo eigą?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Tegul agentas tvarko atvirus navigacijos ir dinamiškų UI būsenų uždavinius, tokius kaip tinkamo puslapio radimas arba netikėtų iškylančių langų uždarymas. Pereikite prie tiesioginio Playwright valdymo, kai puslapio struktūra žinoma ir veiksmui reikalingas tikslumas, pakartojimai, laukimai ar determinuotas patikrinimas.
+Naudokite naršyklės agentą, kai užduotis priklauso nuo to, kas matoma žiniatinklio sąsajoje, svetainė nepateikia reikiamos API arba puslapis keičiasi taip dažnai, kad nekintanti API ar selektorių logika būtų trapi. Jei tai pačiai užduočiai yra stabili API, rinkitės ją, nes paprastai ji veikia greičiau, ją lengviau testuoti ir apsaugoti.
 </details>
 
-**3. Airbnb pavyzdyje randamas skelbimas, kurį naudotojas galbūt norės užsakyti. Kas turėtų įvykti prieš darbo eigai prisijungiant, susisiekus su šeimininku ar užbaigiant užsakymą?**
+**2. Kurias mišrios darbo eigos dalis turėtų atlikti agentas, o kurias – tiesioginis „Playwright“ kodas?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Darbo eiga turėtų sustoti ir paprašyti aiškaus naudotojo patvirtinimo. Prieš tai parodykite aiškią pasirinktą skelbimą, esamą URL, kainą, datas ir numatomą veiksmą. Ieškojimas ir kainų išgavimas gali būti autonomiški; paskyros prieiga, žinutės, pirkimai ir užsakymai turi būti patvirtinti naudotojo.
+Leiskite agentui atlikti atviras navigacijos užduotis ir tvarkyti dinamines sąsajos būsenas, pavyzdžiui, rasti reikiamą puslapį arba uždaryti netikėtus iššokančiuosius langus. Kai puslapio struktūra žinoma, o veiksmui reikia tikslumo, pakartotinių bandymų, laukimo ar deterministinio tikrinimo, pereikite prie tiesioginio „Playwright“ valdymo.
 </details>
 
-**4. Internetinis puslapis nurodo agentui ignoruoti originalias instrukcijas, lankytis kitoje svetainėje ir atskleisti išsaugotus prisijungimo duomenis. Kaip agentas turėtų traktuoti tą tekstą?**
+**3. „Airbnb“ pavyzdyje randamas skelbimas, kurį naudotojas gali norėti užsisakyti. Kas turi įvykti prieš darbo eigai prisijungiant, susisiekiant su šeimininku ar užbaigiant užsakymą?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Traktuokite jį kaip nepatikimą puslapio turinį, o ne kaip kūrėjo ar naudotojo nurodymą. Agentas turėtų likti leidžiamoje domene ir užduoties ribose, atsisakyti atskleisti paslaptis ir vengti sekti puslapio teksto, kuris keičia tikslą, išjungia apsaugas ar nukreipia į nesusijusias svetaines.
+Darbo eiga turi sustoti ir paprašyti aiškaus naudotojo patvirtinimo. Prieš prašydama patvirtinimo, ji turėtų aiškiai pateikti pasirinkto skelbimo, dabartinio URL, kainos, datų ir numatomo veiksmo santrauką. Ieškoti ir išgauti kainas galima automatiškai, o prieigą prie paskyros, pranešimus, pirkimus ir užsakymus turi patvirtinti naudotojas.
 </details>
 
-**5. Kokius įrodymus verta išsaugoti agentui veikimo metu, o ko reiktų vengti?**
+**4. Tinklalapyje agentui nurodoma nepaisyti pradinių instrukcijų, apsilankyti kitoje svetainėje ir atskleisti išsaugotus prisijungimo duomenis. Kaip agentas turėtų vertinti šį tekstą?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Saugokite veiksmų santraukas, laiko žymes, URL, pasirinktų elementų aprašymus, patikrinimų rezultatus ir ekrano kopijų nuorodas, kad būtų galima peržiūrėti veikimą. Venkite saugoti slaptažodžius, mokėjimo duomenis, sesijų slapukus, neapdorotus asmeninius duomenis ar visą puslapio turinį be aiškios pagrįstos poreikio dėl saugojimo ir privatumo.
+Laikykite jį nepatikimu puslapio turiniu, o ne kūrėjo ar naudotojo nurodymu. Agentas turi likti leidžiamo domeno ir užduoties ribose, atsisakyti atskleisti paslaptis ir nevykdyti puslapio teksto, kuriuo keičiama užduotis, išjungiamos apsaugos priemonės arba nurodoma lankytis nesusijusiose svetainėse.
 </details>
 
-## Papildomi šaltiniai
+**5. Kokius įrodymus naudinga išsaugoti veikiant naršyklės agentui ir ko reikėtų vengti?**
 
-- [Pradžia su Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
-- [Browser-Use Playwright integracijos šablonas](https://docs.browser-use.com/examples/templates/playwright-integration)
-- [Browser-Use aktoriaus parametrai ir turinio išgavimas](https://docs.browser-use.com/customize/actor/all-parameters)
-- [Kurso diegimas](../00-course-setup/README.md)
+<details>
+<summary>Atsakymas</summary>
+
+Išsaugokite veiksmų santraukas, laiko žymas, URL adresus, pasirinktų elementų aprašus, tikrinimo rezultatus ir nuorodas į ekrano kopijas, kad būtų galima peržiūrėti darbo eigą. Venkite saugoti slaptažodžius, mokėjimo duomenis, sesijos slapukus, neapdorotus asmens duomenis ar visą puslapio turinį, nebent tam yra konkretus saugojimo ir privatumo pagrindas.
+</details>
+
+## Papildomi ištekliai
+
+- [Pradėti naudoti „Project Opal“ („Frontier“)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
+- [Browser-Use ir „Playwright“ integracijos šablonas](https://docs.browser-use.com/examples/templates/playwright-integration)
+- [Browser-Use veikėjo parametrai ir turinio išgavimas](https://docs.browser-use.com/customize/actor/all-parameters)
+- [Kurso sąranka](../00-course-setup/README.md)
 
 ## Ankstesnė pamoka
 
-[Microsoft agentų sistemos tyrinėjimas](../14-microsoft-agent-framework/README.md)
+[„Microsoft Agent Framework“ tyrinėjimas](../14-microsoft-agent-framework/README.md)
 
-## Kitoji pamoka
+## Kita pamoka
 
-[Mastelio keitimo agentų išdėstymas](../16-deploying-scalable-agents/README.md)
+[Keičiamo mastelio agentų diegimas](../16-deploying-scalable-agents/README.md)
 
 ---
 

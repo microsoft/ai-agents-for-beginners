@@ -2,15 +2,15 @@
 
 ## 📋 Tujuan Pembelajaran
 
-Notebook ini mendemonstrasikan pola perencanaan dan desain tingkat perusahaan untuk membangun agen cerdas menggunakan Microsoft Agent Framework di .NET dengan Microsoft Foundry (Responses API). Anda akan mempelajari cara membuat agen yang dapat menguraikan masalah kompleks, merencanakan solusi multi-langkah, dan menjalankan alur kerja canggih dengan fitur perusahaan .NET.
+Notebook ini mendemonstrasikan pola perencanaan dan desain tingkat perusahaan untuk membangun agen cerdas menggunakan Microsoft Agent Framework di .NET dengan Microsoft Foundry (Responses API). Anda akan belajar membuat agen yang dapat menguraikan masalah kompleks, merencanakan solusi multi-langkah, dan menjalankan alur kerja canggih dengan fitur tingkat perusahaan .NET.
 
 ## ⚙️ Prasyarat & Penyiapan
 
-Agen dalam sampel ini berjalan dalam proses. Agen memanggil Responses API proyek untuk inferensi model; agen ini bukan versi agen terdaftar di Foundry. Paket SDK yang dipatok menandai beberapa jenis Responses dan alat sebagai eksperimental; contoh-contohnya secara eksplisit memilih untuk menerima diagnostik tersebut.
+Agen dalam contoh ini berjalan dalam proses. Agen memanggil Responses API proyek untuk inferensi model; agen tersebut bukan versi agen terdaftar di Foundry. Paket SDK yang dipatok menandai beberapa jenis Responses dan alat sebagai eksperimental; contoh ini secara eksplisit mengaktifkan diagnostik tersebut.
 
 **Lingkungan Pengembangan:**
-- .NET 10 SDK atau yang lebih tinggi
-- Visual Studio dengan dukungan .NET 10 atau VS Code dengan ekstensi C#
+- SDK .NET 10 atau yang lebih baru
+- Visual Studio dengan dukungan .NET 10 atau VS Code dengan ekstensi C# #
 - Langganan Azure dengan proyek Microsoft Foundry dan deployment model yang mendukung Responses
 - Azure CLI — masuk dengan `az login`
 
@@ -54,14 +54,14 @@ Implementasi lengkap tersedia di `07-dotnet-agent-framework.cs`, yang mendemonst
 - Memuat konfigurasi lingkungan dengan DotNetEnv
 - Mengonfigurasi klien Microsoft Foundry dan membuat agen AI menggunakan `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Mendefinisikan model data terstruktur (Plan dan TravelPlan) dengan serialisasi JSON
-- Membuat agen AI dengan keluaran terstruktur menggunakan skema JSON
+- Membuat agen AI dengan output terstruktur menggunakan skema JSON
 - Menjalankan permintaan perencanaan dengan respons yang aman terhadap tipe
 
 ## Konsep Utama
 
-### Perencanaan Terstruktur dengan Model Aman terhadap Tipe
+### Perencanaan Terstruktur dengan Model Aman Tipe
 
-Agen menggunakan kelas C# untuk menentukan struktur keluaran perencanaan:
+Agen menggunakan C# kelas untuk menentukan struktur output perencanaan:
 
 ```csharp
 public class Plan
@@ -83,7 +83,7 @@ public class TravelPlan
 }
 ```
 
-### Skema JSON untuk Keluaran Terstruktur
+### Skema JSON untuk Output Terstruktur
 
 Agen dikonfigurasi untuk mengembalikan respons yang sesuai dengan skema TravelPlan:
 
@@ -105,9 +105,9 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Instruksi Agen Perencana
+### Instruksi Agen Perencanaan
 
-Perencana menerima instruksi peruteannya melalui `ChatOptions.Instructions` dan menggunakannya untuk menetapkan subtugas kepada agen-agen yang tercantum di bawah.
+Planner menerima instruksi peruteannya melalui `ChatOptions.Instructions` dan menggunakannya untuk menetapkan subtugas kepada agen yang tercantum di bawah.
 
 - FlightBooking: Untuk memesan penerbangan dan memberikan informasi penerbangan
 - HotelBooking: Untuk memesan hotel dan memberikan informasi hotel
@@ -116,9 +116,9 @@ Perencana menerima instruksi peruteannya melalui `ChatOptions.Instructions` dan 
 - DestinationInfo: Untuk memberikan informasi tentang destinasi
 - DefaultAgent: Untuk menangani permintaan umum
 
-## Keluaran yang Diharapkan
+## Output yang Diharapkan
 
-Saat Anda menjalankan agen dengan permintaan perencanaan perjalanan, agen akan menganalisis permintaan tersebut dan menghasilkan rencana terstruktur dengan penetapan tugas yang sesuai kepada agen khusus, yang diformat sebagai JSON sesuai dengan skema TravelPlan.
+Saat Anda menjalankan agen dengan permintaan perencanaan perjalanan, agen akan menganalisis permintaan tersebut dan menghasilkan rencana terstruktur dengan penetapan tugas yang sesuai kepada agen khusus, dalam format JSON yang sesuai dengan skema TravelPlan.
 
 ---
 

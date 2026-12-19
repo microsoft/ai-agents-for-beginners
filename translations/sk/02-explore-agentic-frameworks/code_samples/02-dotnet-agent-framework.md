@@ -1,68 +1,68 @@
-# 🔍 Preskúmanie Microsoft Agent Framework – základný agent (.NET)
+# 🔍 Skúmanie Microsoft Agent Framework – základný agent (.NET)
 
-## 📋 Ciele vzdelávania
+## 📋 Ciele výučby
 
-Tento príklad predstavuje základné koncepty Microsoft Agent Framework prostredníctvom implementácie základného agenta v .NET. Oboznámite sa so základnými vzormi agentov a pochopíte, ako inteligentní agenti fungujú na pozadí pomocou jazyka C# a ekosystému .NET.
+Tento príklad skúma základné koncepty Microsoft Agent Framework prostredníctvom implementácie základného agenta v .NET. Naučíte sa základné agentické vzory a pochopíte, ako inteligentní agenti fungujú v zákulisí pomocou C# a ekosystému .NET.
 
 ### Čo sa dozviete
 
 - 🏗️ **Architektúra agenta**: Pochopenie základnej štruktúry agentov AI v .NET
-- 🛠️ **Integrácia nástrojov**: Ako agenti využívajú externé funkcie na rozšírenie svojich možností  
+- 🛠️ **Integrácia nástrojov**: Ako agenti používajú externé funkcie na rozšírenie svojich možností  
 - 💬 **Priebeh konverzácie**: Správa viackolových konverzácií a kontextu pomocou správy relácií
-- 🔧 **Vzory konfigurácie**: Odporúčané postupy pri nastavovaní a správe agentov v .NET
+- 🔧 **Vzory konfigurácie**: Osvedčené postupy pri nastavovaní a správe agentov v .NET
 
-## 🎯 Kľúčové preberané koncepty
+## 🎯 Preberané kľúčové koncepty
 
-### Princípy agentských rámcov
+### Princípy agentického frameworku
 
 - **Autonómia**: Ako agenti prijímajú nezávislé rozhodnutia pomocou abstrakcií AI v .NET
 - **Reaktivita**: Reagovanie na zmeny prostredia a vstupy používateľov
 - **Proaktivita**: Preberanie iniciatívy na základe cieľov a kontextu
-- **Sociálne schopnosti**: Interakcia v prirodzenom jazyku prostredníctvom relácií agentov
+- **Sociálne schopnosti**: Interakcia pomocou prirodzeného jazyka v rámci relácií agenta
 
 ### Technické komponenty
 
-- **AIAgent**: Orchestrácia hlavného agenta a správa konverzácií (.NET)
-- **Funkcie nástrojov**: Rozšírenie schopností agenta pomocou metód a atribútov jazyka C#
-- **Integrácia s Microsoft Foundry**: Využívanie jazykových modelov prostredníctvom rozhrania Microsoft Foundry Responses API
-- **Zabezpečená konfigurácia**: Správa koncových bodov na základe prostredia
+- **AIAgent**: Základná orchestrácia agenta a správa konverzácií (.NET)
+- **Funkcie nástrojov**: Rozšírenie možností agenta pomocou C# metód a atribútov
+- **Integrácia s Microsoft Foundry**: Využitie jazykových modelov prostredníctvom rozhrania Responses API služby Microsoft Foundry
+- **Zabezpečená konfigurácia**: Správa koncových bodov na základe premenných prostredia
 
 ## 🔧 Technologický zásobník
 
 ### Základné technológie
 
 - Microsoft Agent Framework (.NET)
-- Integrácia s Microsoft Foundry (Responses API)
+- Microsoft Foundry (Responses API) integrácia
 - Vzory používania klienta Azure.AI.Projects
-- Konfigurácia založená na premenných prostredia procesu
+- Konfigurácia na základe prostredia procesu
 
 ### Schopnosti agenta
 
 - Porozumenie prirodzenému jazyku a jeho generovanie
-- Volanie funkcií a používanie nástrojov pomocou atribútov jazyka C#
-- Odpovede zohľadňujúce kontext v rámci konverzačných relácií
+- Volanie funkcií a používanie nástrojov s C# atribútmi
+- Odpovede zohľadňujúce kontext pomocou konverzačných relácií
 - Rozšíriteľná architektúra so vzormi vkladania závislostí
 
-## 📚 Porovnanie rámcov
+## 📚 Porovnanie frameworkov
 
-Tento príklad ukazuje prístup Microsoft Agent Framework v porovnaní s inými agentskými rámcami:
+Tento príklad ukazuje prístup Microsoft Agent Framework v porovnaní s inými agentickými frameworkmi:
 
-| Funkcia | Microsoft Agent Framework | Iné rámce |
+| Funkcia | Microsoft Agent Framework | Ostatné frameworky |
 |---------|-------------------------|------------------|
-| **Integrácia** | Natívny ekosystém Microsoftu | Rôzna kompatibilita |
-| **Jednoduchosť** | Čisté a intuitívne rozhranie API | Často zložité nastavenie |
-| **Rozšíriteľnosť** | Jednoduchá integrácia nástrojov | Závisí od rámca |
-| **Pripravenosť na podnikové nasadenie** | Vytvorené pre produkčné prostredie | Líši sa podľa rámca |
+| **Integrácia** | Prirodzená súčasť ekosystému Microsoft | Rôzna úroveň kompatibility |
+| **Jednoduchosť** | Prehľadné a intuitívne API | Často zložitá konfigurácia |
+| **Rozšíriteľnosť** | Jednoduchá integrácia nástrojov | Závisí od frameworku |
+| **Pripravenosť na podnikové nasadenie** | Vytvorené na produkčné nasadenie | Líši sa podľa frameworku |
 
 ## 🚀 Začíname
 
-Agenti v tejto ukážke bežia v procese. Na odvodzovanie modelu volajú projektové rozhranie Responses API; nejde o verzie agentov zaregistrované vo Foundry. Niektoré typy Responses a nástrojov sú v pripnutých balíkoch SDK označené ako experimentálne; príklady tieto diagnostické hlásenia výslovne povoľujú.
+Agenti v tejto ukážke bežia v rámci procesu. Na odvodzovanie modelu volajú rozhranie Responses API projektu; nejde o verzie agentov zaregistrované v Foundry. Pripnuté balíky SDK označujú niektoré typy Responses a nástrojov ako experimentálne; príklady tieto diagnostické hlásenia výslovne potláčajú.
 
 ### Predpoklady
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) alebo novšie
-- [Predplatné Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry a nasadeným modelom podporujúcim Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prihláste sa pomocou `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) alebo novší
+- Predplatné [Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry a nasadeným modelom podporujúcim Responses
+- Rozhranie [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prihláste sa pomocou `az login`
 
 ### Požadované premenné prostredia
 
@@ -84,7 +84,7 @@ az login
 
 ### Ukážkový kód
 
-Ak chcete spustiť príklad kódu,
+Ak chcete spustiť ukážkový kód,
 
 ```bash
 # zsh/bash
@@ -92,20 +92,20 @@ chmod +x ./02-dotnet-agent-framework.cs
 ./02-dotnet-agent-framework.cs
 ```
 
-Alebo pomocou rozhrania príkazového riadka dotnet:
+Alebo použite rozhranie príkazového riadka dotnet:
 
 ```bash
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-Úplný kód nájdete v súbore [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs).
+Pozrite si [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) pre kompletný kód.
 
 ## 🎓 Kľúčové poznatky
 
-1. **Architektúra agenta**: Microsoft Agent Framework ponúka čistý, typovo bezpečný spôsob vytvárania agentov AI v .NET
-2. **Integrácia nástrojov**: Funkcie označené atribútmi `[Description]` sú pre agenta dostupné ako nástroje
-3. **Kontext konverzácie**: Správa relácií umožňuje viackolové konverzácie s úplným zohľadnením kontextu
-4. **Správa konfigurácie**: Premenné prostredia a bezpečné spracovanie poverení zodpovedajú odporúčaným postupom .NET
+1. **Architektúra agenta**: Microsoft Agent Framework ponúka čistý, typovo bezpečný prístup k vytváraniu agentov AI v .NET
+2. **Integrácia nástrojov**: Funkcie označené pomocou `[Description]` atribútov sú agentovi k dispozícii ako nástroje
+3. **Kontext konverzácie**: Správa relácií umožňuje viackolové konverzácie s úplným zohľadňovaním kontextu
+4. **Správa konfigurácie**: Premenné prostredia a bezpečná správa poverení zodpovedajú osvedčeným postupom v .NET
 5. **Microsoft Foundry Responses API**: Agent používa Microsoft Foundry Responses API prostredníctvom SDK Azure.AI.Projects
 
 ## 🔗 Ďalšie zdroje
@@ -113,7 +113,7 @@ dotnet run ./02-dotnet-agent-framework.cs
 - [Dokumentácia k Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
 - [Súpravy SDK Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Jednosúborové aplikácie .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [Aplikácie .NET v jednom súbore](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

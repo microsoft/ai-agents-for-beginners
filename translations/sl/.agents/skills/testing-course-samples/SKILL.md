@@ -1,80 +1,101 @@
 ---
 name: testing-course-samples
 ---
-# Testiranje vzorcev tečaja
+# Preskušanje vzorcev tečaja
 
-Preverite, ali se zvezki lekcij in vzorci kode izvajajo na živi
-Microsoft Foundry / Azure OpenAI postavitvi. Repo vsebuje zaganjalnik v
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1), ki
-brez glave izvrši vsak Python zvezek in izpiše matriko USPEŠNO/NEUSPEŠNO.
+Preverite, ali se zvezki lekcij in vzorci kode izvajajo v okolju z aktivno
+Microsoft Foundry / nastavitvijo Azure OpenAI. Repozitorij vključuje izvajalnik na
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) ki
+brez grafičnega vmesnika izvede vsak Pythonov zvezek in izpiše matriko PASS/FAIL.
 
 ## Kdaj uporabiti
-- "Preveri vse zvezke / vzorce proti moji naročnini Azure."
-- "Hitro testiraj tečaj po nadgradnji paketov ali spremembi modelov."
-- "Katere lekcije še vedno uspešno / neuspešno delujejo v živo?"
+- »Preveri vse zvezke / in vzorce glede na mojo naročnino Azure.«
+- »Preizkusi tečaj po nadgradnji paketov ali spremembi modelov.«
+- »Katere lekcije v živem okolju še uspejo / in katere ne?«
 
-**Ne** uporabljajte tega za AI Smoke Test GitHub Action (ki preverja *razporejene*
-gostujoče agente — glej [`tests/README.md`](../../../tests/README.md)). Ta spretnost
-izvršuje zvezke lokalno.
+Tega **ne** uporabljajte za dejanje GitHub AI Smoke Test (ki preverja *uvedene*
+gostovane agente — glejte [`tests/README.md`](../../../tests/README.md)). Ta veščina
+izvaja zvezke lokalno.
 
-## Pogoji (najprej preverite)
-1. **Python 3.12+** s potrebnimi moduli tečaja: `python -m pip install -r requirements.txt`
-   plus izvrševalnik: `python -m pip install nbconvert ipykernel`.
-2. **`.env` v korenu repozitorija** (kopiraj iz [`.env.example`](../../../../../.env.example)) z vsaj:
-   - `AZURE_AI_PROJECT_ENDPOINT` — končna točka projekta Foundry
+## Predpogoji (najprej preverite)
+Pred zagonom Pythona ali nameščanjem odvisnosti preglejte izvajalnik in
+vsebino vsakega zvezka, ki ga nameravate izvesti. Uporabite `-List` za predogled izbora
+brez zagona Pythona. Ne izvajajte nepregledanih vej PR ali spremenjenih klonov
+v okolju s poverilnicami.
+
+1. **Python 3.12+** z odvisnostmi tečaja: `python -m pip install -r requirements.txt`
+   ter izvajalnik: `python -m pip install nbconvert ipykernel`.
+2. **`.env` v korenu repozitorija** (kopirajte iz [`.env.example`](../../../../../.env.example)) z vsaj:
+   - `AZURE_AI_PROJECT_ENDPOINT` — končno točko projekta Foundry
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — aktivna implementacija (npr. `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — uvedeno različico, ki ni zastarela (npr. `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) in `AZURE_OPENAI_DEPLOYMENT`
-     za lekcije, ki neposredno kličejo Azure OpenAI (Lekcija 06, 02-azure-openai, 14 predaja/človeški zanke).
-3. **`az login`** je zaključen — vzorci se prijavijo z `AzureCliCredential` (Entra ID, brez ključa).
-4. Preverite, da izvajanje modela obstaja:
+     za lekcije, ki neposredno kličejo Azure OpenAI (Lekcija 06, 02-azure-openai, predaja 14/človek-v-zanki).
+3. **`az login`** dokončano — vzorci se overjajo z `AzureCliCredential` (Entra ID, brez ključa).
+4. Preverite, ali uvedena različica modela obstaja:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## Izvajanje preverjanja
+## Zagon preverjanja
 ```powershell
-# Vsi Python zvezki (preskoči .NET, .venv, site-packages, prevode, veščinske vire)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# Ena lekcija, z daljšim časovnim zamikom na posamezno celico
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Samo našteti, kaj bi se izvedlo (brez izvedbe)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Izrecen interpreter (če `python` ni v PATH, npr. Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-Skript zapiše izvršene kopije, dnevnike po zvezkih, in `results.json` v
-`$env:TEMP\aiab-nbval` ter izstopi s številom napak.
+Izvajanje se varno prekine brez `-TrustSelectedNotebooks` in izbora
+(`-Filter`, `-Only`, ali `-All`). `-All` ni mogoče kombinirati s filtri izbora.
+Filtri so priročni izbirniki, ne varnostne meje; široki nadomestni znaki lahko
+vključijo na novo dodane zvezke. Preglejte izbrano vsebino, ne le imen datotek.
 
-Prehodne napake (HTTP 429 omejitve hitrosti z deljenim računom, občasna
-težava z žetonom `AzureCliCredential` ali časovna prekoračitev) se samodejno ponovijo
-(`-Retries`, privzeto 2, z zaostankom `-RetryDelaySeconds`, privzeto 20). Če se
-izvaja model redno pojavlja napaka 429, preverite globalno TPM kvoto naročnine
-(`az cognitiveservices usage list -l <region>`) — povišanje kapacitete ene same
-implementacije ne pomaga, če je kvota *naročnine* izčrpana.
+Potrditev zaupanja **ni peskovnik**, preverjanje podpisa ali jamstvo, da
+se koda zvezka izvaja z vašimi uporabniškimi pravicami in lahko dostopa do
+berljivih datotek (vključno z `.env`), podedovanih spremenljivk okolja, omrežnih
+virov in razpoložljivih poverilnic Azure. Sleden zvezek ali čisto drevo Git
+ne zagotavljata zaupanja. Zlonamerno spremenjen izvajalnik lahko odstrani lastno varovalo.
+Uporabite zaupanja vreden izvajalnik in ločeno uveljavljeno izolacijo brez poverilnic ali
+občutljivih priklopov, če morate pregledati ali izvesti resnično nezaupanja vredno kodo.
+
+Skript zapiše izvedene kopije, dnevnike za posamezne zvezke in `results.json` v
+`$env:TEMP\aiab-nbval` ter se zaključi s številom napak.
+
+Začasne napake (omejitve hitrosti HTTP 429 pri skupni naročnini, občasna
+`AzureCliCredential` težava z žetonom ali časovna omejitev) se samodejno znova poskusijo
+(`-Retries`, privzeto 2-krat, z `-RetryDelaySeconds` zakasnitvijo, privzeto 20). Če
+uvedena različica modela redno vrača 429, preverite kvoto GlobalStandard
+TPM (`az cognitiveservices usage list -l <region>`) — povečanje zmogljivosti posamezne
+uvedbe ne pomaga, kadar je *naročniška* kvota izčrpana.
 
 ## Razlaga rezultatov
-- `PASS` — zvezek se je uspešno izvedel od začetka do konca brez napak v celicah.
-- `FAIL` — prikaže se prva vrstica z `*Error` / `*Exception`; odprite ustrezni
-  `log_*.txt` datoteko v izhodni mapi za celoten sled napake.
-- Napaka enega zvezka je omejena z `-Timeout` (na celico), zato se zataknjena
-  celica s človek-v-zanki prikaže kot `StdinNotImplementedError` namesto da visi.
+- `PASS` — zvezek se je izvedel od začetka do konca brez napak v celicah.
+- `FAIL` — prva `*Error` / `*Exception` vrstica je prikazana; za celoten sled sklada odprite ustrezni
+  `log_*.txt` v izhodnem imeniku.
+- Napaka posameznega zvezka je omejena na `-Timeout` (celico), zato se zataknjena celica
+  človek-v-zanki prikaže kot `StdinNotImplementedError` namesto da bi povzročila zastoj.
 
-## Lekcije, ki zahtevajo dodatne vire (pričakovano ne uspejo brez njih)
+## Lekcije, ki zahtevajo dodatne vire (pričakovano bodo brez njih odpovedale)
 | Lekcija | Dodatna zahteva |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, ključ) — ima vmesno pot v pomnilniku |
-| 11 MCP / GitHub | GitHub MCP strežnik + PAT |
-| 13 spomin (cognee) | `cognee` konfiguriran z ponudnikom modela |
-| 15 uporaba brskalnika | Playwright brskalniki nameščeni (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 lokalni agent | Foundry Local runtime + preneseni model Qwen (na napravi, brez oblaka) |
-| `*-dotnet-*` zvezki | .NET Interactive jedro (privzeto izključeno; uporabi `-IncludeDotnet`) |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, ključ) — ima nadomestno pot v pomnilniku |
+| 11 MCP / GitHub | strežnik GitHub MCP + PAT |
+| 13 memory (cognee) | `cognee` konfiguriran s ponudnikom modela |
+| 15 browser-use | nameščeni brskalniki Playwright (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 lokalni agent | izvajalno okolje Foundry Local + preneseni model Qwen (v napravi, brez oblaka) |
+| `*-dotnet-*` zvezki | jedro .NET Interactive (privzeto izključeno; uporabite `-IncludeDotnet`) |
 
-## Poročanje nazaj
-Povzemite v tabeli USPEŠNO/NEUSPEŠNO združeni po lekcijah. Ločite prave regresije
-(napake kode/konfiguracije za popravilo) od vrzeli v okolju (manjkajoči Search/Foundry Local/PAT),
-in za vsak pravi spodrsljaj navedite neuspešno `log_*.txt` datoteko.
+## Poročanje
+Povzemite v tabeli PASS/FAIL, razvrščeni po lekciji. Ločite dejanske regresije
+(kode/in napake konfiguracije, ki jih je treba odpraviti) od vrzeli v okolju (manjkajoči Search/Foundry Local/PAT),
+in navedite neuspešni `log_*.txt` za vsako dejansko napako.
 
 ---
 

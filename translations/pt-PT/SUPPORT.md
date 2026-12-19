@@ -1,24 +1,32 @@
-# TODO: O mantenedor deste repositório ainda não editou este ficheiro
+# A FAZER: o responsável por este repositório ainda não editou este ficheiro
 
-**PROPRIETÁRIO DO REPOSITÓRIO**: Quer suporte de Customer Service & Support (CSS) para este produto/projeto?
+**RESPONSÁVEL PELO REPOSITÓRIO**: Pretende apoio do Customer Service & Support (CSS) para este produto/projeto
 
-- **Sem suporte CSS:** Preencha este modelo com informações sobre como reportar problemas e obter ajuda.
-- **Com suporte CSS:** Preencha um formulário de adesão em [aka.ms/onboardsupport](https://aka.ms/onboardsupport). A CSS irá trabalhar consigo/ajudar a determinar os próximos passos.
-- **Não tem a certeza?** Preencha o formulário como se a resposta fosse "Sim". A CSS ajudará a decidir.
+- **Sem suporte CSS:** Preencha este modelo com informações sobre como comunicar problemas e obter ajuda.
+- **Com suporte CSS:** Preencha um formulário de pedido em [aka.ms/onboardsupport](https://aka.ms/onboardsupport). O CSS irá/ajudá-lo a determinar os próximos passos.
+- **Não tem a certeza?** Preencha um formulário de pedido como se a resposta fosse «Sim». O CSS ajudá-lo-á a decidir.
 
-*Depois remova este primeiro título deste ficheiro SUPPORT.MD antes de publicar o seu repositório.*
+*Em seguida, remova este primeiro cabeçalho do ficheiro SUPPORT.MD antes de publicar o seu repositório.*
 
 ## Suporte
 
-## Como reportar problemas e obter ajuda  
+## Como comunicar problemas e obter ajuda  
 
-Este projeto utiliza o GitHub Issues para acompanhar bugs e pedidos de funcionalidades. Por favor, pesquise os issues existentes antes de criar novos para evitar duplicados. Para novos problemas, crie um novo Issue para reportar o bug ou pedido de funcionalidade.
+Este projeto utiliza o GitHub Issues para acompanhar erros e pedidos de funcionalidades. Pesquise os
+issues existentes antes de comunicar novos problemas para evitar duplicados. Para novos problemas, comunique o seu erro ou
+pedido de funcionalidade como uma nova Issue.
 
-Para ajuda e dúvidas sobre a utilização deste projeto, por favor **MANTENEDOR DO REPOSITÓRIO: INSIRA AQUI INSTRUÇÕES SOBRE COMO CONTACTAR OS PROPRIETÁRIOS DO REPOSITÓRIO OU A COMUNIDADE PARA OBTER AJUDA. PODERÁ SER UMA TAG DO STACK OVERFLOW OU OUTRO CANAL. ONDE VAI AJUDAR AS PESSOAS?**.
+Para obter ajuda e esclarecer dúvidas sobre a utilização deste projeto, **RESPONSÁVEL PELO REPOSITÓRIO: INSIRA AQUI AS INSTRUÇÕES
+SOBRE COMO CONTACTAR OS RESPONSÁVEIS PELO REPOSITÓRIO OU A COMUNIDADE PARA OBTER AJUDA. PODE SER UMA ETIQUETA DO STACK OVERFLOW OU OUTRO
+CANAL. ONDE IRÁ AJUDAR AS PESSOAS?**.
 
-## Política de Suporte da Microsoft  
+## Política de suporte da Microsoft  
 
-O suporte para este **PROJETO ou PRODUTO** está limitado aos recursos listados acima.
+O suporte para este **PROJETO ou PRODUTO** está limitado aos recursos indicados acima.
 
-**Aviso Legal**:  
-Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos por garantir a precisão, por favor tenha em conta que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se a tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações erradas decorrentes da utilização desta tradução.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Aviso Legal**:
+Este documento foi traduzido utilizando o serviço de tradução automática [Co-op Translator](https://github.com/Azure/co-op-translator). Embora nos esforcemos pela precisão, esteja ciente de que traduções automáticas podem conter erros ou imprecisões. O documento original na sua língua nativa deve ser considerado a fonte autorizada. Para informações críticas, recomenda-se tradução profissional humana. Não nos responsabilizamos por quaisquer mal-entendidos ou interpretações incorretas resultantes da utilização desta tradução.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

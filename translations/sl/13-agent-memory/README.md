@@ -1,175 +1,175 @@
-# Pomnilnik za AI agente
+# Pomnilnik za agente UI 
 [![Pomnilnik agenta](../../../translated_images/sl/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Ko razpravljamo o edinstvenih koristih ustvarjanja AI agentov, se večinoma govorita dve stvari: možnost klicanja orodij za dokončanje nalog in sposobnost izboljševanja skozi čas. Pomnilnik je temelj ustvarjanja samoučečega se agenta, ki lahko ustvarja boljše izkušnje za naše uporabnike.
+Ko govorimo o edinstvenih prednostih ustvarjanja agentov UI, običajno omenimo dve stvari: zmožnost klicanja orodij za dokončanje opravil in zmožnost izboljševanja skozi čas. Pomnilnik je temelj ustvarjanja agenta, ki se sam izboljšuje in lahko uporabnikom zagotavlja boljšo izkušnjo.
 
-V tej lekciji si bomo ogledali, kaj je pomnilnik za AI agente in kako ga lahko upravljamo ter uporabljamo v dobro naših aplikacij.
+V tej lekciji bomo spoznali, kaj pomeni pomnilnik za agente UI, kako ga upravljati in kako ga uporabiti v korist naših aplikacij.
 
 ## Uvod
 
-Ta lekcija bo pokrila:
+V tej lekciji bomo obravnavali:
 
-• **Razumevanje pomnilnika AI agenta**: Kaj je pomnilnik in zakaj je za agente ključen.
+• **Razumevanje pomnilnika agentov UI**: Kaj je pomnilnik in zakaj je bistven za agente.
 
-• **Implementacija in shranjevanje pomnilnika**: Praktične metode za dodajanje zmogljivosti pomnilnika vašim AI agentom, s poudarkom na kratkoročnem in dolgoročnem pomnilniku.
+• **Uvajanje in shranjevanje pomnilnika**: Praktične metode za dodajanje pomnilniških zmogljivosti agentom UI, s poudarkom na kratkoročnem in dolgoročnem pomnilniku.
 
-• **Samoučeči se AI agenti**: Kako pomnilnik omogoča agentom, da se učijo iz preteklih interakcij in se izboljšujejo skozi čas.
+• **Samostojno izboljševanje agentov UI**: Kako pomnilnik agentom omogoča učenje iz preteklih interakcij in izboljševanje skozi čas.
 
-## Razpoložljive implementacije
+## Razpoložljive izvedbe
 
-Ta lekcija vključuje dva obsežna vodiča v zvezkih:
+Ta lekcija vključuje dve obsežni vadnici v zvezkih:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implementira pomnilnik z uporabo Mem0 in Azure AI Search z Microsoft Agent Framework
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Uvede pomnilnik z uporabo Mem0 in Azure AI Search z ogrodjem Microsoft Agent Framework
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementira strukturiran pomnilnik z uporabo Cognee, ki samodejno gradi graf znanja, podprt z vdelavami, vizualizira graf in omogoča inteligentno iskanje
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Uvede strukturirani pomnilnik z uporabo Cognee, samodejno izdela graf znanja, podprt z vdelavami, vizualizira graf in omogoča inteligentno pridobivanje informacij
 
 ## Cilji učenja
 
 Po zaključku te lekcije boste znali:
 
-• **Ločiti med različnimi vrstami pomnilnika AI agentov**, vključno z delovnim, kratkoročnim in dolgoročnim pomnilnikom, pa tudi specializiranimi oblikami, kot sta persona in epizodični pomnilnik.
+• **Razlikovati med različnimi vrstami pomnilnika agentov UI**, vključno z delovnim, kratkoročnim in dolgoročnim pomnilnikom ter specializiranimi oblikami, kot sta pomnilnik persone in epizodni pomnilnik.
 
-• **Implementirati in upravljati kratkoročni in dolgoročni pomnilnik za AI agente** z uporabo Microsoft Agent Framework, pri čemer izkoristite orodja, kot so Mem0, Cognee, Whiteboard memory ter integracijo z Azure AI Search.
+• **Uvesti in upravljati kratkoročni ter dolgoročni pomnilnik za agente UI** z uporabo ogrodja Microsoft Agent Framework, orodij, kot so Mem0, Cognee in pomnilnik Whiteboard, ter integracije z Azure AI Search.
 
-• **Razumeti načela samoučečih se AI agentov** in kako robustni sistemi upravljanja pomnilnika prispevajo k neprestanemu učenju in prilagajanju.
+• **Razumeti načela samostojnega izboljševanja agentov UI** in kako zanesljivi sistemi za upravljanje pomnilnika prispevajo k nenehnemu učenju in prilagajanju.
 
-## Razumevanje pomnilnika AI agenta
+## Razumevanje pomnilnika agentov UI
 
-V svoji jedrnatosti **pomnilnik za AI agente pomeni mehanizme, ki jim dovolijo ohraniti in priklicati informacije**. Te informacije so lahko posebni podatki o pogovoru, uporabniške preference, pretekla dejanja ali celo naučeni vzorci.
+V svojem bistvu **se pomnilnik agentov UI nanaša na mehanizme, ki jim omogočajo ohranjanje in priklic informacij**. Te informacije so lahko določene podrobnosti pogovora, uporabnikove nastavitve, pretekla dejanja ali celo naučeni vzorci.
 
-Brez pomnilnika so AI aplikacije pogosto brezstatične, kar pomeni, da se vsak stik začne znova. To vodi do ponavljajoče in frustrirajoče uporabniške izkušnje, kjer agent "pozabi" prejšnji kontekst ali preference.
+Brez pomnilnika so aplikacije UI pogosto brez stanja, kar pomeni, da se vsaka interakcija začne od začetka. To vodi v ponavljajočo se in frustrirajočo uporabniško izkušnjo, pri kateri agent »pozabi« prejšnji kontekst ali nastavitve.
 
 ### Zakaj je pomnilnik pomemben?
 
-Inteligenca agenta je močno povezana z njegovo sposobnostjo priklica in uporabe preteklih informacij. Pomnilnik agentom omogoča:
+Inteligenca agenta je tesno povezana z njegovo zmožnostjo priklica in uporabe preteklih informacij. Pomnilnik omogoča, da so agenti:
 
-• **Reflektivnost**: Učenje iz preteklih dejanj in rezultatov.
+• **Refleksivni**: Učijo se iz preteklih dejanj in izidov.
 
-• **Interaktivnost**: Ohranjanje konteksta skozi tekoči pogovor.
+• **Interaktivni**: Ohranjajo kontekst med pogovorom.
 
-• **Proaktivnost in reaktivnost**: Predvidevanje potreb ali primeren odziv na podlagi zgodovinskih podatkov.
+• **Proaktivni in odzivni**: Predvidevajo potrebe ali se ustrezno odzivajo na podlagi preteklih podatkov.
 
-• **Avtonomnost**: Delovanje bolj samostojno, z uporabo shranjenega znanja.
+• **Avtonomni**: Delujejo bolj samostojno z uporabo shranjenega znanja.
 
-Cilj implementacije pomnilnika je, da so agenti bolj **zanesljivi in zmogljivi**.
+Cilj uvedbe pomnilnika je, da agenti postanejo bolj **zanesljivi in zmogljivi**.
 
 ### Vrste pomnilnika
 
 #### Delovni pomnilnik
 
-Razmislite o tem kot o listu za priboljške, ki ga agent uporablja med eno tekočo nalogo ali miselnim procesom. Vsebuje neposredne informacije, potrebne za izračun naslednjega koraka.
+Predstavljajte si ga kot list papirja, na katerega si agent zapisuje med posameznim opravilom ali miselnim procesom. V njem so neposredne informacije, potrebne za izračun naslednjega koraka.
 
-Za AI agente delovni pomnilnik pogosto zajema najbolj pomembne informacije iz pogovora, tudi če je cela zgodovina pogovora dolga ali okrnjena. Osredotoča se na izluščitev ključnih elementov, kot so zahteve, predlogi, odločitve in dejanja.
+Pri agentih UI delovni pomnilnik pogosto zajame najpomembnejše informacije iz pogovora, tudi če je celotna zgodovina klepeta dolga ali skrajšana. Osredotoča se na izluščenje ključnih elementov, kot so zahteve, predlogi, odločitve in dejanja.
 
 **Primer delovnega pomnilnika**
 
-Pri agentu za rezervacijo potovanj bi delovni pomnilnik lahko zajel trenutno uporabnikovo zahtevo, na primer "Želim rezervirati potovanje v Pariz". Ta specifična zahteva je shranjena v neposrednem kontekstu agenta za usmerjanje trenutne interakcije.
+Pri agentu za rezervacijo potovanj bi delovni pomnilnik lahko zajel trenutno uporabnikovo zahtevo, na primer »Rad bi rezerviral potovanje v Pariz«. Ta posebna zahteva se hrani v neposrednem kontekstu agenta in usmerja trenutno interakcijo.
 
 #### Kratkoročni pomnilnik
 
-Ta vrsta pomnilnika ohranja informacije za trajanje enega pogovora ali seje. Je kontekst trenutnega klepeta, ki agentu omogoča sklicevanje nazaj na prejšnje zanke v dialogu.
+Ta vrsta pomnilnika ohranja informacije med posameznim pogovorom ali sejo. Gre za kontekst trenutnega klepeta, ki agentu omogoča sklicevanje na prejšnje dele dialoga.
 
-V vzorcih Python SDK Microsoft Agent Frameworka ([https://github.com/microsoft/agent-framework](https://github.com/microsoft/agent-framework)) to ustreza `AgentSession`, ki je ustvarjen z `agent.create_session()`. Seja je vgrajeni kratkoročni pomnilnik v okviru: ohranja kontekst pogovora med uporabo iste seje, vendar ta kontekst ne vztraja, ko seja konča ali ko se aplikacija ponovno zažene. Za dejstva in preference, ki morajo preživeti več sej, uporabite dolgoročni pomnilnik, običajno preko baze podatkov, vektorskega indeksa ali druge trajne shrambe.
+V [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) vzorcih SDK-ja za Python to ustreza `AgentSession`, ustvarjenemu z `agent.create_session()`. Seja je vgrajeni kratkoročni pomnilnik ogrodja: med ponovno uporabo iste seje ohranja kontekst pogovora, vendar se ta kontekst ne ohrani po koncu seje ali ponovnem zagonu aplikacije. Za dejstva in nastavitve, ki jih je treba ohraniti med sejami, uporabite dolgoročni pomnilnik, običajno prek zbirke podatkov, vektorskega indeksa ali druge trajne shrambe.
 
 **Primer kratkoročnega pomnilnika**
 
-Če uporabnik vpraša, "Koliko bi stal let v Pariz?" in nato nadaljuje z "Kaj pa nastanitev tam?", kratkoročni pomnilnik zagotovi, da agent ve, da "tam" znotraj istega pogovora pomeni "Pariz".
+Če uporabnik vpraša: »Koliko bi stal let v Pariz?« in nato nadaljuje z: »Kaj pa nastanitev tam?«, kratkoročni pomnilnik zagotovi, da agent ve, da se »tam« nanaša na »Pariz« v okviru istega pogovora.
 
 #### Dolgoročni pomnilnik
 
-To so informacije, ki ostajajo ohranjene skozi več pogovorov ali sej. Omogoča agentom, da si zapomnijo uporabniške preference, zgodovinske interakcije ali splošno znanje skozi daljša obdobja. To je pomembno za personalizacijo.
+To so informacije, ki se ohranijo med več pogovori ali sejami. Agentom omogoča, da si dlje časa zapomnijo uporabnikove nastavitve, zgodovino interakcij ali splošno znanje. To je pomembno za prilagajanje uporabniku.
 
 **Primer dolgoročnega pomnilnika**
 
-Dolgoročni pomnilnik bi lahko shranil, da "Ben uživa v smučanju in dejavnostih na prostem, rad pije kavo s pogledom na gore in se želi izogibati zahtevnim smučarskim progama zaradi pretekle poškodbe". Te informacije, pridobljene iz prejšnjih interakcij, vplivajo na priporočila v prihodnjih sejah načrtovanja potovanj, zaradi česar so zelo personalizirana.
+Dolgoročni pomnilnik bi lahko shranil, da »Ben rad smuča in se ukvarja z dejavnostmi na prostem, rad pije kavo z razgledom na gore in se želi zaradi pretekle poškodbe izogniti zahtevnim smučarskim progam«. Te informacije, pridobljene iz preteklih interakcij, vplivajo na priporočila pri prihodnjih načrtovanjih potovanj, zato so ta zelo prilagojena uporabniku.
 
-#### Persona pomnilnik
+#### Pomnilnik persone
 
-Ta specializirana vrsta pomnilnika pomaga agentu razviti dosledno "osebnost" ali "persono". Omogoča agentu, da si zapomni podrobnosti o sebi ali svoji predvideni vlogi, zaradi česar so interakcije bolj tekoče in osredotočene.
+Ta specializirana vrsta pomnilnika agentu pomaga razviti dosledno »osebnost« ali »persono«. Agentu omogoča, da si zapomni podrobnosti o sebi ali predvideni vlogi, zato so interakcije bolj tekoče in osredotočene.
 
-**Primer persona pomnilnika**
-Če je potovalni agent zasnovan kot "strokovnjak za smučarsko načrtovanje", lahko persona pomnilnik poudari to vlogo, s čimer njegovi odzivi odražajo ton in znanje strokovnjaka.
+**Primer pomnilnika persone**
+Če je agent za potovanja zasnovan kot »strokovnjak za načrtovanje smučarskih potovanj«, lahko pomnilnik persone utrjuje to vlogo in vpliva na odgovore tako, da se ujemajo s strokovnim tonom in znanjem.
 
-#### Delovni/epizodični pomnilnik
+#### Potek dela//epizodni pomnilnik
 
-Ta pomnilnik shranjuje zaporedje korakov, ki jih agent opravi med zapleteno nalogo, vključno z uspehi in neuspehi. Je kot spominjanje določenih "epizod" ali preteklih izkušenj za učenje iz njih.
+Ta pomnilnik shranjuje zaporedje korakov, ki jih agent izvede med zahtevnim opravilom, vključno z uspehi in neuspehi. Podobno je pomnjenju določenih »epizod« oziroma preteklih izkušenj, iz katerih se lahko uči.
 
-**Primer epizodičnega pomnilnika**
+**Primer epizodnega pomnilnika**
 
-Če je agent poskušal rezervirati določen let, pa je bil neuspešen zaradi razpoložljivosti, bi epizodični pomnilnik lahko zabeležil ta neuspeh, kar agentu omogoča, da poskusi alternativne lete ali uporabnika bolj informirano obvesti o težavi ob naslednjem poskusu.
+Če je agent poskusil rezervirati določen let, vendar mu to zaradi nerazpoložljivosti ni uspelo, bi epizodni pomnilnik lahko zabeležil ta neuspeh. Ob naslednjem poskusu bi tako agent lahko poskusil najti drug let ali uporabnika bolje obveščeno seznanil s težavo.
 
 #### Pomnilnik entitet
 
-To vključuje izluščanje in pomnjenje določenih entitet (kot so ljudje, kraji ali stvari) in dogodkov iz pogovorov. Omogoča agentu, da ustvari strukturiran pregled ključnih obravnavanih elementov.
+Ta vključuje izluščenje in pomnjenje določenih entitet (kot so ljudje, kraji ali stvari,) ter dogodkov iz pogovorov. Agentu omogoča oblikovanje strukturiranega razumevanja obravnavanih ključnih elementov.
 
 **Primer pomnilnika entitet**
 
-Iz pogovora o preteklem potovanju bi agent lahko izluščil "Pariz", "Eifflov stolp" in "večerja v restavraciji Le Chat Noir" kot entitete. Pri prihodnji interakciji bi se agent lahko spomnil "Le Chat Noir" in ponudil novo rezervacijo tam.
+Iz pogovora o preteklem potovanju bi agent lahko izluščil entitete »Pariz«, »Eifflov stolp« in »večerja v restavraciji Le Chat Noir«. V prihodnji interakciji bi se agent lahko spomnil »Le Chat Noir« in ponudil, da tam opravi novo rezervacijo.
 
-#### Strukturirani RAG (Retrieval Augmented Generation)
+#### Strukturirani RAG (generiranje z razširjenim priklicem)
 
-Medtem ko je RAG širša tehnika, je "Strukturirani RAG" izpostavljen kot zmogljiva tehnologija pomnilnika. Izlušči gosto, strukturirano informacijo iz različnih virov (pogovori, e-pošta, slike) in jo uporablja za izboljšanje natančnosti, priklica in hitrosti odgovorov. Za razliko od klasičnega RAG, ki temelji zgolj na semantični podobnosti, strukturirani RAG deluje z inherentno strukturo informacij.
+Čeprav je RAG širša tehnika, je »strukturirani RAG« izpostavljen kot zmogljiva tehnologija pomnilnika. Iz različnih virov izlušči obsežne strukturirane informacije (pogovore, e-pošto, slike) ter jih uporabi za izboljšanje natančnosti, priklica in hitrosti odgovorov. Za razliko od klasičnega RAG-a, ki temelji zgolj na semantični podobnosti, strukturirani RAG uporablja vgrajeno strukturo informacij.
 
 **Primer strukturiranega RAG-a**
 
-Namesto da se ustavi pri ujemanju ključnih besed, bi strukturirani RAG lahko razčlenil podrobnosti leta (destinacija, datum, čas, letalska družba) iz e-pošte in jih shranil strukturirano. To omogoča natančna vprašanja, kot npr. "Kateri let sem rezerviral za Pariz v torek?"
+Namesto zgolj ujemanja ključnih besed bi strukturirani RAG lahko razčlenil podatke o letu (namembni kraj, datum, ura, letalska družba) iz e-poštnega sporočila in jih shranil strukturirano. To omogoča natančne poizvedbe, kot je: »Kateri let v Pariz sem rezerviral v torek?«
 
-## Implementacija in shranjevanje pomnilnika
+## Uvajanje in shranjevanje pomnilnika
 
-Implementacija pomnilnika za AI agente vključuje sistematičen postopek **upravljanja pomnilnika**, ki vključuje ustvarjanje, shranjevanje, priklic, integracijo, posodabljanje in celo "pozabljanje" (ali brisanje) informacij. Priklic je še posebej ključni vidik.
+Uvajanje pomnilnika za agente UI vključuje sistematičen proces **upravljanja pomnilnika**, ki zajema ustvarjanje, shranjevanje, pridobivanje, integracijo, posodabljanje in celo »pozabljanje« (oziroma brisanje) informacij. Pridobivanje je še posebej pomemben vidik.
 
-### Specializirana orodja za pomnilnik
+### Specializirana pomnilniška orodja
 
 #### Mem0
 
-Eden od načinov za shranjevanje in upravljanje pomnilnika agenta je uporaba specializiranih orodij, kot je Mem0. Mem0 deluje kot trajna plast pomnilnika, ki agentom omogoča priklic relevantnih interakcij, shranjevanje uporabniških preferenc in dejanskega konteksta ter učenje iz uspehov in neuspehov skozi čas. Ideja je tukaj, da se stateless agenti spremenijo v stateful.
+Eden od načinov shranjevanja in upravljanja pomnilnika agenta je uporaba specializiranih orodij, kot je Mem0. Mem0 deluje kot trajna pomnilniška plast, ki agentom omogoča priklic ustreznih interakcij, shranjevanje uporabnikovih nastavitev in dejanskega konteksta ter učenje iz uspehov in neuspehov skozi čas. Ideja je, da se agenti brez stanja spremenijo v agente s stanjem.
 
-Deluje skozi **dvostopenjski proces pomnilnika: izvleček in posodobitev**. Najprej se sporočila, dodana v nit agenta, pošljejo storitvi Mem0, ki uporablja velik jezikovni model (LLM) za povzetek zgodovine pogovora in izluščitev novih spominov. Nato faza posodobitve, ki jo vodi LLM, odloči, ali je treba te spomine dodati, spremeniti ali izbrisati, pri čemer jih shrani v hibridni podatkovni sistem, ki lahko vključuje vektorske, grafične in ključ-vrednost baze podatkov. Ta sistem podpira različne vrste pomnilnika ter lahko vključi tudi grafični pomnilnik za upravljanje odnosov med entitetami.
+Deluje prek **dvostopenjskega pomnilniškega cevovoda: izluščenja in posodobitve**. Najprej se sporočila, dodana v nit agenta, pošljejo storitvi Mem0, ki uporabi veliki jezikovni model (LLM) za povzemanje zgodovine pogovora in izluščenje novih spominov. Nato faza posodobitve, ki jo vodi LLM, določi, ali naj te spomine doda, spremeni ali izbriše, in jih shrani v hibridno podatkovno shrambo, ki lahko vključuje vektorske, grafne in ključ-vrednostne zbirke podatkov. Sistem podpira tudi različne vrste pomnilnika in lahko za upravljanje odnosov med entitetami uporablja grafni pomnilnik.
 
 #### Cognee
 
-Drugi zmogljiv pristop je uporaba **Cognee**, odprtokodnega semantičnega pomnilnika za AI agente, ki pretvarja strukturirane in nestrukturirane podatke v poizvedljiv graf znanja, podprt z vdelavami. Cognee nudi **dvo-trgovinsko arhitekturo** koja združuje vektorsko iskanje podobnosti z grafičnimi odnosi, kar agentom omogoča razumevanje ne le podobnosti informacij, ampak tudi, kako so pojmi medsebojno povezani.
+Drug zmogljiv pristop je uporaba **Cognee**, odprtokominskega semantičnega pomnilnika za agente UI, ki strukturirane in nestrukturirane podatke pretvori v poizvedljive grafe znanja, podprte z vdelavami. Cognee ponuja **arhitekturo z dvema shrambama** ki združuje iskanje na podlagi vektorske podobnosti z grafnimi povezavami, tako da agenti razumejo ne le, katere informacije so si podobne, temveč tudi, kako so koncepti med seboj povezani.
 
-Izjemen je v **hibridnem priklicu**, ki združuje vektorsko podobnost, grafično strukturo in sklepanje LLM – od iskanja surovih kosov podatkov do odgovarjanja s pomočjo grafov. Sistem vzdržuje **živi pomnilnik**, ki se razvija in raste, hkrati pa ostaja poizvedljiv kot ena povezana grafična struktura, podpira tako kratkoročni kontekst seje kot dolgoročni trajni pomnilnik.
+Odlikuje se pri **hibridnem pridobivanju** ki združuje vektorsko podobnost, grafno strukturo in sklepanje LLM – od iskanja neobdelanih odsekov do odgovarjanja na vprašanja ob upoštevanju grafa. Sistem vzdržuje **živi pomnilnik** ki se razvija in raste, hkrati pa ostaja poizvedljiv kot en povezan graf ter podpira tako kratkoročni kontekst seje kot dolgoročni trajni pomnilnik.
 
-Vodič v zvezku Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) prikazuje gradnjo te enotne pomnilniške plasti, s praktičnimi primeri vnosa različnih podatkovnih virov, vizualizacije grafa znanja in poizvedovanja z različnimi strategijami iskanja, prilagojenimi specifičnim potrebam agenta.
+Vadnica v zvezku Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) prikazuje izdelavo te poenotene pomnilniške plasti s praktičnimi primeri vnosa različnih virov podatkov, vizualizacije grafa znanja in poizvedovanja z različnimi strategijami iskanja, prilagojenimi potrebam posameznega agenta.
 
-### Shranjevanje pomnilnika z RAG
+### Shranjevanje pomnilnika z RAG-om
 
-Poleg specializiranih orodij za pomnilnik, kot je Mem0, lahko izkoristite zmogljive iskalne storitve, kot je **Azure AI Search kot podlago za shranjevanje in priklic spominov**, še posebej za strukturirani RAG.
+Poleg specializiranih pomnilniških orodij, kot je Mem0, lahko uporabite tudi zmogljive iskalne storitve, kot je **Azure AI Search kot zaledni sistem za shranjevanje in pridobivanje spominov**, zlasti za strukturirani RAG.
 
-To omogoča, da so odgovori vašega agenta utemeljeni na vaših podatkih, kar zagotavlja relevantnejše in natančnejše odgovore. Azure AI Search lahko uporablja za shranjevanje uporabniških spominov o potovanjih, katalogov izdelkov ali katerega koli drugega specifičnega področja.
+Tako lahko odgovore agenta utemeljite z lastnimi podatki, kar zagotavlja ustreznejše in natančnejše odgovore. Azure AI Search lahko uporabite za shranjevanje uporabniku prilagojenih spominov o potovanjih, katalogov izdelkov ali katerega koli drugega znanja, značilnega za določeno področje.
 
-Azure AI Search podpira zmožnosti, kot je **strukturirani RAG**, ki odlično izvleče in pridobi gosto, strukturirano informacijo iz velikih zbirk podatkov, kot so zgodovine pogovorov, e-pošta ali celo slike. To nudi "nadčloveško natančnost in priklic" v primerjavi s tradicionalnim razbijanjem besedila in pristopi z vdelavami.
+Azure AI Search podpira zmogljivosti, kot je **strukturirani RAG,**, ki je odličen za izluščenje in pridobivanje obsežnih strukturiranih informacij iz velikih naborov podatkov, kot so zgodovine pogovorov, e-pošta ali celo slike. V primerjavi s tradicionalnimi pristopi razčlenjevanja besedila na odseke in uporabe vdelav omogoča »nadčloveško natančnost in priklic«.
 
-## Samopopravila AI agentov
+## Samostojno izboljševanje agentov UI
 
-Pogost vzorec za samopopravila agente vključuje uvedbo **"agenta znanja"**. Ta ločeni agent opazuje glavni pogovor med uporabnikom in primarnim agentom. Njegova vloga je:
+Pogost vzorec za agente, ki se samostojno izboljšujejo, vključuje uvedbo **"agenta za znanje"**. Ta ločeni agent spremlja glavni pogovor med uporabnikom in primarnim agentom. Njegova vloga je:
 
-1. **Identificirati dragocene informacije**: Določiti, ali je del pogovora vreden shranjevanja kot splošno znanje ali specifično uporabniško preferenco.
+1. **Prepoznati koristne informacije**: Ugotoviti, ali je kateri koli del pogovora vreden shranjevanja kot splošno znanje ali kot določena uporabnikova nastavitev.
 
-2. **Izluščiti in povzeti**: Izluščiti bistveno učno vsebino ali preferenco iz pogovora.
+2. **Izluščiti in povzeti**: Izluščiti bistveno spoznanje ali nastavitev iz pogovora.
 
-3. **Shranjeno v bazo znanja**: Trajno shraniti to izluščeno informacijo, pogosto v vektorski bazi podatkov, da jo je mogoče pozneje priklicati.
+3. **Shraniti v zbirko znanja**: Ohraniti izluščene informacije, pogosto v vektorski zbirki podatkov, da jih bo mogoče pozneje pridobiti.
 
-4. **Dopolniti prihodnje poizvedbe**: Ko uporabnik sproži novo poizvedbo, agent znanja prikliče relevantne shranjene informacije in jih doda uporabnikovemu pozivu, s čimer zagotovi ključen kontekst primarnemu agentu (podobno kot RAG).
+4. **Obogatiti prihodnje poizvedbe**: Ko uporabnik začne novo poizvedbo, agent za znanje pridobi ustrezne shranjene informacije in jih doda uporabnikovemu pozivu ter tako primarnemu agentu zagotovi ključni kontekst (podobno kot pri RAG-u).
 
-### Optimizacije za pomnilnik
+### Optimizacije pomnilnika
 
-• **Upravljanje zamud (latency)**: Da se izognemo upočasnitvi uporabniških interakcij, se lahko sprva uporablja cenejši in hitrejši model za hitro preverjanje, ali so informacije vredne shranjevanja ali priklica, pri čemer se bolj zapleten postopek izvlečka/priklica sproži le po potrebi.
+• **Upravljanje zakasnitve**: Da ne bi upočasnili interakcij z uporabniki, lahko najprej uporabimo cenejši in hitrejši model, da hitro preveri, ali je informacije vredno shraniti ali pridobiti; zahtevnejše izluščenje pa izvedemo/postopek pridobivanja le, kadar je to potrebno.
 
-• **Vzdrževanje baze znanja**: Za rastočo bazo znanja se manj pogosto uporabljene informacije lahko premaknejo v "hladno shrambo", da se zmanjša stroške.
+• **Vzdrževanje zbirke znanja**: Pri rastoči zbirki znanja je mogoče manj pogosto uporabljene informacije premakniti v »hladno shrambo« za obvladovanje stroškov.
 
-## Imate več vprašanj o pomnilniku agenta?
+## Imate še vprašanja o pomnilniku agentov?
 
-Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) za srečanje z drugimi učenci, udeležbo na urah odprtih vrat in odgovore na vaša vprašanja o AI agentih.
+Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) in se srečajte z drugimi udeleženci, udeležite uradnih ur ter dobite odgovore na vprašanja o agentih UI.
 ## Prejšnja lekcija
 
-[Inženiring konteksta za AI agente](../12-context-engineering/README.md)
+[Inženiring konteksta za agente UI](../12-context-engineering/README.md)
 
 ## Naslednja lekcija
 
-[Raziščite Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Raziskovanje ogrodja Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ---
 

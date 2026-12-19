@@ -1,6 +1,6 @@
 # Responses API Cheat Sheet (Python + Azure OpenAI)
 
-> All snippets below assume `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` and `client` don already initialize (see client setup).
+> All snippets wey dey below assume say `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` and `client` don already initialize (see client setup).
 
 ## Basic request
 ```python
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Client setup — EntraID (recommended)
+## Client setup — EntraID (na wetin dem recommend)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Async client setup — EntraID with explicit tenant (multi-tenant)
+## Async client setup — EntraID with tenant wey dem specify (multi-tenant)
 
-When di Azure OpenAI resource dey for **different tenant** than di default, make you pass `tenant_id` explicit to di credential. Dis one dey common for dev/test wahala where di developer own home tenant no be di same with di resource tenant.
+When Azure OpenAI resource dey inside **another tenant** pass am `tenant_id` clear-clear to the credential. Na common thing for dev/test situations wey developer own home tenant different from resource tenant.
 
 ```python
 import os
@@ -76,12 +76,12 @@ from openai import AsyncOpenAI
 managed_identity_cred = ManagedIdentityCredential(
     client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential for local dev — explicit tenant_id dey important well-well
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Chain: make we try managed identity first, if e fail make we use azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -96,7 +96,7 @@ client = AsyncOpenAI(
 
 ## Async client migration — before/after
 
-Before (deprecated):
+Before (wey dem don depreciate):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -136,7 +136,7 @@ print(resp.output_text)
 
 ## Full sync migration — before/after
 
-Before (legacy — Azure OpenAI Chat Completions):
+Before (old — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -188,7 +188,7 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # new line for end
+        print()  # newline at end
 ```
 
 ## Streaming (async)
@@ -208,34 +208,34 @@ async for event in stream:
 
 ## Web app streaming — backend-to-frontend shape
 
-When you dey migrate web app wey dey stream SSE/JSONL go frontend, di **backend serialization format** go change. Make di new backend output design preserve di frontend old access pattern so frontend no need change anything.
+When you dey migrate web app wey dey stream SSE/JSONL go frontend, the **backend serialization format** go change. Design the new backend output make e preserve the way frontend dey access am now, so frontend no need any change.
 
-**Before** — Chat Completions backend normally dey serialize every chunk `choices[0]` dict:
+**Before** — Chat Completions backend dey usually serialize each chunk `choices[0]` dict:
 ```python
 # Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Frontend read: `response.delta.content` (deep path inside di choice object).
+Frontend read: `response.delta.content` (deep path enter the choice object).
 
-**After** — Responses API backend dey emit one minimal shape wey still preserve di same frontend access path:
+**After** — Responses API backend dey send small shape wey preserve the same frontend access path:
 ```python
-# New: mek e emit only wetin di frontend need
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Frontend still dey read `response.delta.content` — **no frontend change needed**.
+Frontend still dey read `response.delta.content` — **no need change frontend**.
 
-> **Key insight**: Di Responses API streaming shape (`event.type` + `event.delta`) different well well from Chat Completions (`chunk.choices[0].delta.content`). But di backend-to-frontend contract na your own to define. Shape di backend output to fit wetin di frontend don expect before.
+> **Main point**: The Responses API streaming shape (`event.type` + `event.delta`) different well-well from Chat Completions (`chunk.choices[0].delta.content`). But na you dey define your backend-to-frontend contract. Shape backend output make e match wetin frontend don already expect.
 
 ## Streaming event sequence
 
-When `stream: true`, di API dey emit events for dis order:
-1. `response.created` – response object don initialize
+When `stream: true`, the API dey send events for this order:
+1. `response.created` – response object don start
 2. `response.in_progress` – generation don start
 3. `response.output_item.added` – output item don create
 4. `response.content_part.added` – content part don start
@@ -245,11 +245,11 @@ When `stream: true`, di API dey emit events for dis order:
 8. `response.output_item.done` – output item don finish
 9. `response.completed` – full response don complete
 
-For basic text streaming, just handle `response.output_text.delta` (for text chunks) and `response.completed` (for finish).
+For basic text streaming, handle only `response.output_text.delta` (for text chunks) and `response.completed` (for finish).
 
-## Streaming error handling in web apps
+## Streaming error handling for web apps
 
-When you dey stream for web app, wrap di async iteration inside `try/except` and yield errors as JSON so frontend fit display dem wella (e.g., rate limits, transient failures):
+When you dey stream for web app, put the async iteration inside `try/except` and send errors as JSON make frontend fit show dem well (for example, rate limits, temporary failures):
 
 ```python
 @stream_with_context
@@ -272,7 +272,7 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Why this matters**: Azure OpenAI dey return `429 Too Many Requests` when e dey do rate limiting. If you no use `try/except`, di streaming response go just die silently. If you use am, frontend go get `{"error": "Too Many Requests"}` and fit show retry prompt.
+> **Why e matter**: Azure OpenAI dey return `429 Too Many Requests` when rate limit dey happen. Without the `try/except`, the streaming response go just stop without warning. With am, frontend go receive `{"error": "Too Many Requests"}` and fit show retry prompt.
 
 ## Streaming event types (Python SDK)
 
@@ -281,7 +281,7 @@ async def response_stream():
 
 ## Conversation format
 ```python
-# Di Responses API dey support conversation format through input array
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,9 +293,9 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## Content filter error handling
+## How to handle content filter error
 
-Di error body structure don change from Chat Completions to Responses API.
+The error body structure don change from Chat Completions to Responses API.
 
 Before (Chat Completions):
 ```python
@@ -313,12 +313,12 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Key differences:
-- `innererror` wrapper **don vanish** — content filter details dey now for top level of `error.body`.
-- `content_filter_result` (singular) turn to `content_filters` (plural array) wey get `content_filter_results` (plural) inside every entry.
-- Every entry inside `content_filters` get `blocked`, `source_type`, and `content_filter_results` wey get details per category (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+Main differences:
+- `innererror` wrapper don **comot** — content filter details dey for top level of `error.body`.
+- `content_filter_result` (singular) → `content_filters` (plural array) wey contain `content_filter_results` (plural) inside each entry.
+- Each entry for `content_filters` get `blocked`, `source_type`, and `content_filter_results` with details for each category (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Full Responses API content filter error body shape:
+Full shape of Responses API content filter error body:
 ```json
 {
   "message": "The response was filtered...",
@@ -343,7 +343,7 @@ Full Responses API content filter error body shape:
 
 ## Raw HTTP migration (requests/httpx)
 
-If your app dey call Azure OpenAI REST directly instead of to use SDK:
+If the app dey call Azure OpenAI REST directly instead of using SDK:
 
 Before (Chat Completions):
 ```python
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Note**: `output_text` na convenience property wey dey for Python SDK `Response` object. Di raw REST JSON response no get top-level `output_text` field — di text dey for `output[0].content[0].text`.
+> **Note**: `output_text` na convenience property for Python SDK `Response` object. Raw REST JSON response no get top-level `output_text` field — the text dey for `output[0].content[0].text`.
 
 ## Multi-turn conversation
 ```python
-# Build wan konvoshen wit Responses API
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Add the assistant response to the konvoshen
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Continue di konvoshen
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Content-typed multi-turn (explicit `input_text`/`output_text`):
+Multi-turn wey get content types (explicit `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,11 +412,11 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Multi-turn via `previous_response_id` (alternative)
+### Multi-turn through `previous_response_id` (another option)
 
-Instead of make you dey manage di conversation array yourself, you fit chain responses
-server-side using `previous_response_id`. Di API dey store every response and
-dey automatically prepend prior turns.
+Instead make you manage conversation array by yourself, you fit link responses
+for server side using `previous_response_id`. The API dey store each response and
+e dey automatically add previous turns first.
 
 ```python
 # First turn
@@ -426,7 +426,7 @@ response = client.responses.create(
 )
 print(response.output_text)
 
-# Subsequent turns — just pass di new user message + previous response ID
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,28 +435,28 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**When to use which:**
+**When to use which one:**
 
-| Approach | Pros | Cons |
+| Method | Good sides | Bad sides |
 |---|---|---|
-| `input` array (manual) | Full control over history; fit trim/summarize; no server-side storage needed (`store=False`) | More code; you dey manage di array |
-| `previous_response_id` | Easy code; automatic chaining | Need `store=True` (default); conversation dey store for server-side; no fit change history between turns |
+| `input` array (manual) | Full control over history; fit trim am/summarize am; no need server-side storage (`store=False`) | More code; na you go manage the array |
+| `previous_response_id` | Code simple; automatic chaining | E need `store=True` (default); conversation dey stored for server side; you no fit change history between turns |
 
-> **Migration note:** Most Chat Completions apps don dey manage their own message array before, so to convert to `input` array na more direct 1:1 migration. Use `previous_response_id` for new code or when you no need to manipulate conversation history.
+> **Migration note:** Most Chat Completions apps don already manage their own message array, so converting to `input` array na the more direct 1:1 migration. Use `previous_response_id` for new code or when you no need change conversation history.
 
 ## O-series reasoning models (o1, o3-mini, o3, o4-mini)
 
-O-series models get unique parameter constraints when you dey migrate to Responses API.
+O-series models get special parameter limits when you dey migrate to Responses API.
 
 ### Parameter mapping for o-series
 
 | Chat Completions (o-series) | Responses API | Notes |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Set am high (4096+) — reasoning tokens dey count for di limit |
-| `reasoning_effort` | `reasoning.effort` | Keep am as e be if e dey (low/medium/high) |
-| `temperature` | Remove or set to `1` | O-series only accept `1` |
-| `top_p` | Remove | No support for o-series |
-| `seed` | Remove | No support for Responses API |
+| `max_completion_tokens` | `max_output_tokens` | Set am high (4096+) — reasoning tokens dey count against the limit |
+| `reasoning_effort` | `reasoning.effort` | Leave as e be if e dey there (low/medium/high) |
+| `temperature` | Remove am or set am to `1` | O-series only dey accept `1` |
+| `top_p` | Remove am | O-series no support am |
+| `seed` | Remove am | Responses API no support am |
 
 ### O-series before/after
 
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Note**: O-series models fit buffer output during reasoning before to start to emit text deltas. Streaming still dey work but di first `response.output_text.delta` event fit show after longer delay than wit GPT models.
+> **Note**: O-series models fit hold output while dem dey reason before dem send text deltas. Streaming still dey work, but the first `response.output_text.delta` event fit show after longer delay pass GPT models.
 
-## Accessing reasoning tokens
+## How to access reasoning tokens
 ```python
-# Reasoning models dey use inside mind reasoning — you fit see how many reasoning tokens dem use
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,7 +499,7 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Important**: Use `max_output_tokens=1000` (no be 50–200) to cover reasoning models own internal reasoning process. Di model dey use reasoning tokens inside before e generate di final output.
+> **Important**: Use `max_output_tokens=1000` (no be 50–200) to cover the internal reasoning process of reasoning models. The model dey use reasoning tokens internally before e generate the final output.
 
 ## Structured output — JSON Schema
 ```python
@@ -529,16 +529,16 @@ print(data["answer"])
 
 ## Tool use
 
-- Define functions for `tools` with di **flat Responses API format** — `name`, `description`, and `parameters` dey for top level (no nest under `function`).
-- When model ask make you call tool, run am for your app and put di tool result for the next request as `function_call_output` item inside `input`.
-- Keep schemas simple; validate inputs before you run.
-- If you dey use `strict: true`, all properties must dey for `required` and `additionalProperties: false` na mandatory.
+- Define functions inside `tools` with the **flat Responses API format** — `name`, `description`, and `parameters` for top level (no be nested inside `function`).
+- When the model ask to call tool, run am for your app and include the tool result for the next request as `function_call_output` item inside `input`.
+- Make schemas simple; validate inputs before you run dem.
+- When you use `strict: true`, all properties must dey listed for `required` and `additionalProperties: false` na compulsory.
 
-> **⚠️ `pydantic_function_tool()` no go match**: Di `openai.pydantic_function_tool()` helper still dey generate di old Chat Completions nested format (`{"type": "function", "function": {"name": ...}}`). No use am with `responses.create()`. Define tool schemas manually or write wrapper to flatten the output.
+> **⚠️ `pydantic_function_tool()` no compatible**: The `openai.pydantic_function_tool()` helper still dey generate the old nested Chat Completions format (`{"type": "function", "function": {"name": ...}}`). No use am with `responses.create()`. Define tool schemas by hand or write wrapper to flatten the output.
 
 ### Tool definition format
 
-Di Responses API dey use **flat** tool format — `name`, `description`, `parameters` dey top-level keys (no nested under `function`).
+The Responses API dey use **flat** tool format — `name`, `description`, `parameters` na top-level keys (no be nested inside `function`).
 
 **Before (Chat Completions — nested):**
 ```python
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # All properties HAVE TO dey listed
-            "additionalProperties": False,   # E dey necessary for strict mode
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Tool call round-trip (execute and return results)
+### Tool call round-trip (run am and return results)
 
-When model request tool call, use `response.output` items + `function_call_output` — **no be** di Chat Completions `role: assistant` + `role: tool` way.
+When the model request tool call, use `response.output` items + `function_call_output` — **no be** the Chat Completions `role: assistant` + `role: tool` pattern.
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Add di model function_call tins to di conversation
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Run each tool den add di results
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,7 +630,7 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Collect di final answer wit tool results
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
@@ -639,7 +639,7 @@ if tool_calls:
 
 ### Few-shot tool call examples
 
-When you dey provide few-shot examples of tool calls inside `input`, use `function_call` and `function_call_output` items. IDs must start wit `fc_`.
+When you dey provide few-shot examples of tool calls for `input`, use `function_call` and `function_call_output` items. IDs must start with `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Built-in web search example na example wey get web search inside am
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -674,7 +674,7 @@ print(resp.output_text)
 
 ## Image input
 
-Image content items change type from `image_url` to `input_image`, and di URL change from nested object to flat string.
+Image content items dey change type from `image_url` to `input_image`, and the URL dey change from nested object to flat string.
 
 ### Image input — before (Chat Completions)
 ```python
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Key changes**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (nested object) → `"image_url": "..."` (flat string — fit be HTTPS URL or `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **Main changes**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (nested object) → `"image_url": "..."` (flat string — either HTTPS URL or `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
 
 ## Microsoft Agent Framework (MAF) migration
 
-**Check your MAF version first** — di migration depend if you dey use MAF 1.0.0+ or pre-1.0.0 beta/rc.
+**Check your MAF version first** — migration depend on whether you dey use MAF 1.0.0+ or beta wey come before 1.0.0/rc.
 
-To check: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+To check am: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-For MAF 1.0.0+ level, `OpenAIChatClient` **don dey use Responses API** already — no need to migrate.
+For MAF 1.0.0+, `OpenAIChatClient` **don already dey use Responses API** — no migration needed.
 
-If your codebase dey use legacy `OpenAIChatCompletionClient` (wey dey use `chat.completions.create`), change am to `OpenAIChatClient`:
+If the codebase dey use the old `OpenAIChatCompletionClient` (wey dey use `chat.completions.create`), replace am with `OpenAIChatClient`:
 
 Before:
 ```python
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF pre-1.0.0 (beta/rc releases)
+### MAF before 1.0.0 (beta/rc releases)
 
-For pre-1.0.0 MAF, `OpenAIChatClient` use Chat Completions. Upgrade to `agent-framework-openai>=1.0.0` where `OpenAIChatClient` dey use Responses API by default.
+For MAF before 1.0.0, `OpenAIChatClient` dey use Chat Completions. Upgrade to `agent-framework-openai>=1.0.0` where `OpenAIChatClient` dey use Responses API by default.
 
-> **Note**: Di `Agent`, `MCPStreamableHTTPTool`, and other MAF APIs never change — only di client class import and instantiation change.
+> **Note**: The `Agent`, `MCPStreamableHTTPTool`, and other MAF APIs no change — na only client class import and instantiation change.
 
 ## LangChain (`langchain-openai`) migration
 
-Add `use_responses_api=True` to `ChatOpenAI()`. Also update how you dey access message content from `.content` to `.text`.
+Add `use_responses_api=True` to `ChatOpenAI()`. Also update how message content dey accessed from `.content` to `.text`.
 
 Before:
 ```python
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... agent to call ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Key changes**: (1) `use_responses_api=True` for constructor, (2) `.content` → `.text` for response messages.
+> **Main changes**: (1) `use_responses_api=True` for constructor, (2) `.content` → `.text` for response messages.
 
 ---
 

@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: Tafuta nyaraka rasmi za Microsoft ili kupata dhana, mafunzo, na mifano
-  ya msimbo katika Azure, .NET, Agent Framework, Aspire, VS Code, GitHub, na zaidi.
-  Inatumia Microsoft Learn MCP kama chaguo la msingi, pamoja na Context7 na Aspire
-  MCP kwa maudhui yanayoishi nje ya learn.microsoft.com.
 ---
 # Microsoft Docs
 
-Uwezo wa utafiti kwa mfumo wa teknolojia ya Microsoft. Unajumuisha learn.microsoft.com na nyaraka zinazopo nje yake (VS Code, GitHub, Aspire, repos za Agent Framework).
+Ujuzi wa utafiti wa mfumo ikolojia wa teknolojia za Microsoft. Unajumuisha learn.microsoft.com na nyaraka zilizo nje yake (VS Code, GitHub, Aspire, hazina za Agent Framework).
 
 ---
 
-## Chaguo la Msingi: Microsoft Learn MCP
+## Chaguomsingi: Microsoft Learn MCP
 
-Tumia zana hizi kwa **kila kitu kwenye learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows, na zaidi. Hii ni zana kuu kwa ajili ya mchanganyiko mkubwa wa maswali ya nyaraka za Microsoft.
+Tumia zana hizi kwa **kila kitu kwenye learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows na mengineyo. Hii ndiyo zana kuu kwa hoja nyingi za nyaraka za Microsoft.
 
-| Zana | Kusudi |
+| Zana | Madhumuni |
 |------|---------|
-| `microsoft_docs_search` | Tafuta learn.microsoft.com — dhana, mwongozo, mafunzo, usanidi |
-| `microsoft_code_sample_search` | Tafuta vipande vya msimbo vinavyofanya kazi kutoka kwa nyaraka za Learn. Tumia `language` (`python`, `csharp`, nk) kwa matokeo bora |
-| `microsoft_docs_fetch` | Pata maudhui kamili ya ukurasa kutoka URL maalum (wakati vipande vya utafutaji havitoshi) |
+| `microsoft_docs_search` | Tafuta kwenye learn.microsoft.com — dhana, miongozo, mafunzo, usanidi |
+| `microsoft_code_sample_search` | Pata vijisehemu vya msimbo vinavyofanya kazi kutoka kwenye nyaraka za Learn. Weka `language` (`python`, `csharp`, n.k.) ili kupata matokeo bora |
+| `microsoft_docs_fetch` | Pata maudhui kamili ya ukurasa kutoka URL mahususi (wakati dondoo za utafutaji hazitoshi) |
 
-Tumia `microsoft_docs_fetch` baada ya utafutaji unapotaka mafunzo kamili, chaguzi zote za usanidi, au wakati vipande vya utafutaji vilivyo kifupi vinakatwa.
+Tumia `microsoft_docs_fetch` baada ya kutafuta unapohitaji mafunzo kamili, chaguo zote za usanidi, au dondoo za utafutaji zinapokatizwa.
 
 ---
 
-## Mambo ya Kutojali: Lini Utumie Zana Nyingine
+## Vighairi: Wakati wa Kutumia Zana Nyingine
 
-Makundi yafuatayo yanaishi **nje** ya learn.microsoft.com. Badala yake tumia zana maalum.
+Aina zifuatazo zinapatikana **nje ya** learn.microsoft.com. Tumia zana iliyobainishwa badala yake.
 
-### Aspire — Tumia Aspire MCP Server (iliyopendekezwa) au Context7
+### Aspire — Tumia Aspire MCP Server (unaopendekezwa) au Context7
 
-Nyaraka za Aspire ziko kwenye **aspire.dev**, si Learn. Zana bora hutegemea toleo lako la Aspire CLI:
+Nyaraka za Aspire zinapatikana kwenye **aspire.dev**, si Learn. Zana bora zaidi hutegemea toleo lako la Aspire CLI:
 
-**CLI 13.2+** (iliyopendekezwa) — Server ya Aspire MCP ina zana za kutafutia nyaraka zilizojengwa ndani:
+**CLI 13.2+** (inayopendekezwa) — Seva ya Aspire MCP inajumuisha zana za kutafuta nyaraka zilizojengewa ndani:
 
 | Zana ya MCP | Maelezo |
 |----------|-------------|
-| `list_docs` | Inaorodhesha nyaraka zote zinazopatikana kutoka aspire.dev |
-| `search_docs` | Utafutaji wa kishabiki wenye uzito katika maudhui ya aspire.dev |
-| `get_doc` | Huleta hati maalum kwa slug |
+| `list_docs` | Huorodhesha nyaraka zote zinazopatikana kutoka aspire.dev |
+| `search_docs` | Utafutaji wa kileksika wenye uzani katika maudhui ya aspire.dev |
+| `get_doc` | Hupata hati mahususi kwa kutumia slug |
 
-Hizi hupakiwa katika Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Ili kusasisha: `aspire update --self --channel daily`.
+Hizi zinapatikana kwenye Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Ili kusasisha: `aspire update --self --channel daily`.
 
-**CLI 13.1** — Server ya MCP hutoa utafutaji wa muungano (`list_integrations`, `get_integration_docs`) lakini **sio** utafutaji wa nyaraka. Rudia Context7:
+**CLI 13.1** — Seva ya MCP hutoa utafutaji wa miunganisho (`list_integrations`, `get_integration_docs`) lakini **si** utafutaji wa nyaraka. Tumia Context7 badala yake:
 
-| Kitambulisho cha Maktaba | Matumizi |
+| Kitambulisho cha maktaba | Tumia kwa |
 |---|---|
-| `/microsoft/aspire.dev` | Kuu — mwongozo, miunganiko, rejea ya CLI, usambazaji |
-| `/microsoft/aspire` | Chanzo cha wakati wa kukimbia — sehemu za ndani za API, maelezo ya utekelezaji |
-| `/communitytoolkit/aspire` | Miunganiko ya jamii — Go, Java, Node.js, Ollama |
+| `/microsoft/aspire.dev` | Kuu — miongozo, miunganisho, rejeleo la CLI, uwekaji |
+| `/microsoft/aspire` | Msimbo chanzo wa Runtime — mambo ya ndani ya API, maelezo ya utekelezaji |
+| `/communitytoolkit/aspire` | Miunganisho ya jumuiya — Go, Java, Node.js, Ollama |
 
 ### VS Code — Tumia Context7
 
-Nyaraka za VS Code ziko kwenye **code.visualstudio.com**, si Learn.
+Nyaraka za VS Code zinapatikana kwenye **code.visualstudio.com**, si Learn.
 
-| Kitambulisho cha Maktaba | Matumizi |
+| Kitambulisho cha maktaba | Tumia kwa |
 |---|---|
-| `/websites/code_visualstudio` | Nyaraka za mtumiaji — mipangilio, vipengele, urekebishaji, maendeleo ya mbali |
-| `/websites/code_visualstudio_api` | API ya ugani — webviews, TreeViews, amri, pointi za michango |
+| `/websites/code_visualstudio` | Nyaraka za mtumiaji — mipangilio, vipengele, utatuzi, uendelezaji wa mbali |
+| `/websites/code_visualstudio_api` | API ya viendelezi — webviews, TreeViews, amri, sehemu za mchango |
 
 ### GitHub — Tumia Context7
 
-Nyaraka za GitHub ziko kwenye **docs.github.com** na **cli.github.com**.
+Nyaraka za GitHub zinapatikana kwenye **docs.github.com** na **cli.github.com**.
 
-| Kitambulisho cha Maktaba | Matumizi |
+| Kitambulisho cha maktaba | Tumia kwa |
 |---|---|
-| `/websites/github_en` | Matendo, API, repos, usalama, usimamizi, Copilot |
-| `/websites/cli_github` | Amri na bendera za GitHub CLI (`gh`) |
+| `/websites/github_en` | Actions, API, hazina, usalama, usimamizi, Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) amri na bendera |
 
 ### Agent Framework — Tumia Learn MCP + Context7
 
-Mafunzo ya Agent Framework yako kwenye learn.microsoft.com (tumia `microsoft_docs_search`), lakini **repo ya GitHub** ina maelezo ya kiwango cha API ambayo mara nyingi ni mbele ya nyaraka zilizochapishwa — hasa rejea ya DevUI REST API, chaguzi za CLI, na muunganiko wa .NET.
+Mafunzo ya Agent Framework yako kwenye learn.microsoft.com (tumia `microsoft_docs_search`), lakini **hazina ya GitHub** ina maelezo ya kiwango cha API ambayo mara nyingi huwa ya hivi karibuni zaidi kuliko nyaraka zilizochapishwa — hasa rejeleo la DevUI REST API, chaguo za CLI na muunganisho wa .NET.
 
-| Kitambulisho cha Maktaba | Matumizi |
+| Kitambulisho cha maktaba | Tumia kwa |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Mafunzo — mwongozo wa DevUI, ufuatiliaji, upangaji wa mtiririko wa kazi |
-| `/microsoft/agent-framework` | Maelezo ya API — sehemu za mwisho za DevUI REST, bendera za CLI, uthibitishaji, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Mafunzo — miongozo ya DevUI, ufuatiliaji, upangaji wa mtiririko wa kazi |
+| `/microsoft/agent-framework` | Maelezo ya API — miisho ya DevUI REST, bendera za CLI, uthibitishaji, .NET `AddDevUI`/`MapDevUI` |
 
-**Kipengele cha DevUI:** Uliza chanzo cha tovuti ya Learn kwa mwongozo wa jinsi ya kufanya, kisha chanzo cha repo kwa maelezo ya kiwango cha API (miundo ya sehemu za mwisho, usanidi wa wakala, tokeni za uthibitishaji).
+**Dokezo la DevUI:** Tafuta chanzo cha tovuti ya Learn kwa miongozo ya jinsi ya kufanya, kisha chanzo cha hazina kwa maelezo mahususi ya kiwango cha API (mifumo ya miisho, usanidi wa proksi, tokeni za uthibitishaji).
 
 ---
 
 ## Usanidi wa Context7
 
-Kwa swali lolote la Context7, hakikisha kwanza kitambulisho cha maktaba (mara moja kwa kila kikao):
+Kwa hoja yoyote ya Context7, kwanza tafuta kitambulisho cha maktaba (mara moja kwa kila kipindi):
 
-1. Piga simu `mcp_context7_resolve-library-id` na jina la teknolojia
-2. Piga simu `mcp_context7_query-docs` na kitambulisho cha maktaba kilichorejeshwa na swali maalum
+1. Piga `mcp_context7_resolve-library-id` ukitumia jina la teknolojia
+2. Piga `mcp_context7_query-docs` ukitumia kitambulisho cha maktaba kilichorejeshwa na hoja mahususi
 
 ---
 
-## Kuandika Maswali yenye Ufanisi
+## Kuandika Hoja Zenye Ufanisi
 
-Kuwa maalum — jumuisha toleo, kusudi, na lugha:
+Kuwa mahususi — jumuisha toleo, dhamira na lugha:
 
 ```
 # ❌ Too broad
@@ -110,9 +106,9 @@ Kuwa maalum — jumuisha toleo, kusudi, na lugha:
 ```
 
 Jumuisha muktadha:
-- **Toleo** inapohitajika (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Kusudi la kazi** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Lugha** kwa nyaraka nyingi (`Python`, `TypeScript`, `C#`)
+- **Toleo** linapohusika (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **Dhamira ya kazi** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Lugha** kwa nyaraka za lugha nyingi (`Python`, `TypeScript`, `C#`)
 
 ---
 

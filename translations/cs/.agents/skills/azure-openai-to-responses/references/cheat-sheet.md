@@ -1,6 +1,6 @@
-# Rychlý přehled Responses API (Python + Azure OpenAI)
+# Tahák k Responses API (Python + Azure OpenAI)
 
-> Všechny níže uvedené ukázky předpokládají `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` a že `client` je již inicializován (viz nastavení klienta).
+> Všechny níže uvedené ukázky předpokládají, že `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` a `client` jsou již inicializovány (viz nastavení klienta).
 
 ## Základní požadavek
 ```python
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Nastavení klienta — API klíč
+## Nastavení klienta — klíč API
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Asynchronní nastavení klienta — EntraID
+## Nastavení asynchronního klienta — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Asynchronní nastavení klienta — EntraID s explicitním tenantem (multi-tenant)
+## Nastavení asynchronního klienta — EntraID s explicitním tenantem (pro více tenantů)
 
-Když je Azure OpenAI zdroj v **jiném tenantu** než výchozím, předávejte `tenant_id` explicitně do přihlašovacích údajů. To je běžné ve scénářích vývoje/testování, kde se domovský tenant vývojáře liší od tenantu zdroje.
+Když se prostředek Azure OpenAI nachází v **jiném tenantu** než výchozím, předejte `tenant_id` explicitně přihlašovacím údajům. To je běžné při vývoji/a testování, kdy se domovský tenant vývojáře liší od tenantu prostředku.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential pro produkci (Azure Container Apps, App Service atd.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # spravovaná identita přiřazená uživatelem
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential pro lokální vývoj — explicitní tenant_id je klíčový
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Řetězec: nejprve zkusit managed identity, jinak fallback na azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Plná synchronní migrace — před/po
+## Kompletní migrace synchronního klienta — před/po
 
-Před (legacy — Azure OpenAI Chat Completions):
+Před (starší — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Po (Responses API — Azure OpenAI v1 endpoint):
+Po (Responses API — koncový bod Azure OpenAI v1):
 ```python
 from openai import OpenAI
 import os
@@ -188,7 +188,7 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # nový řádek na konci
+        print()  # newline at end
 ```
 
 ## Streamování (asynchronní)
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Streamování webové aplikace — tvar backendu k frontendu
+## Streamování ve webové aplikaci — podoba komunikace mezi backendem a frontendem
 
-Při migraci webové aplikace, která streamuje SSE/JSONL na frontend, se **formát serializace backendu** změní. Navrhněte nový výstup backendu tak, aby zachoval stávající přístupové vzory frontendu, takže frontend nebude potřebovat žádné změny.
+Při migraci webové aplikace, která streamuje SSE/JSONL do frontendu, se mění **formát serializace backendu** Navrhněte nový výstup backendu tak, aby zachoval stávající způsoby přístupu frontendu a nebyly nutné žádné změny na straně frontendu.
 
-**Před** — Backend Chat Completions typicky serializoval slovník `choices[0]` každého kusu (`chunk`):
+**Před** — backend Chat Completions obvykle serializoval každý dílčí úsek jako `choices[0]` dict:
 ```python
-# Staré: serializovaný celý slovník voleb na každý úsek
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Frontend čte: `response.delta.content` (hluboká cesta do objektu choice).
+Čtení na frontendu: `response.delta.content` (vnořená cesta k objektu choice).
 
-**Po** — Backend Responses API vysílá minimální strukturu zachovávající stejnou přístupovou cestu frontendu:
+**Po** — backend Responses API vytváří minimální podobu, která zachovává stejnou cestu přístupu na frontendu:
 ```python
-# Nové: vysílat pouze to, co frontend potřebuje
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Frontend stále čte `response.delta.content` — **žádné změny frontendu nejsou potřeba**.
+Frontend stále čte `response.delta.content` — **nejsou potřeba žádné změny frontendu**.
 
-> **Klíčový poznatek**: Streamingový tvar Responses API (`event.type` + `event.delta`) je zásadně odlišný od Chat Completions (`chunk.choices[0].delta.content`). Ale smlouva mezi backendem a frontendem je na vás. Upravte výstup backendu tak, aby odpovídal tomu, co frontend očekává.
+> **Důležité zjištění**: Podoba streamování v Responses API (`event.type` + `event.delta`) se zásadně liší od Chat Completions (`chunk.choices[0].delta.content`). Smlouvu mezi backendem a frontendem ale určujete vy. Upravte výstup backendu tak, aby odpovídal tomu, co frontend již očekává.
 
-## Sekvence streamovacích událostí
+## Posloupnost událostí při streamování
 
-Pokud je `stream: true`, API vyšle události v tomto pořadí:
-1. `response.created` – inicializace odpovědi
-2. `response.in_progress` – začátek generování
-3. `response.output_item.added` – vytvoření výstupního prvku
-4. `response.content_part.added` – začátek části obsahu
-5. `response.output_text.delta` – textové kusy (několik, každý má `delta: string`)
+Když `stream: true`, API emituje události v tomto pořadí:
+1. `response.created` – inicializace objektu response
+2. `response.in_progress` – zahájení generování
+3. `response.output_item.added` – vytvoření výstupní položky
+4. `response.content_part.added` – zahájení části obsahu
+5. `response.output_text.delta` – textové úseky (více; každý obsahuje `delta: string`)
 6. `response.output_text.done` – dokončení generování textu
 7. `response.content_part.done` – dokončení části obsahu
-8. `response.output_item.done` – dokončení výstupního prvku
-9. `response.completed` – kompletní odpověď hotová
+8. `response.output_item.done` – dokončení výstupní položky
+9. `response.completed` – dokončení celé response
 
-Pro základní streamování textu zpracovávejte pouze `response.output_text.delta` (pro kusy textu) a `response.completed` (pro ukončení).
+Pro základní streamování textu stačí zpracovávat pouze `response.output_text.delta` (textové úseky) a `response.completed` (dokončení).
 
-## Zpracování chyb při streamování ve webových aplikacích
+## Zpracování chyb streamování ve webových aplikacích
 
-Při streamování ve webové aplikaci zabalte asynchronní iteraci do `try/except` a chybové události vydejte jako JSON, aby je frontend mohl elegantně zobrazit (např. omezení počtu požadavků, dočasné chyby):
+Při streamování ve webové aplikaci obalte asynchronní iteraci do `try/except` a předávejte chyby jako JSON, aby je frontend mohl přehledně zobrazit (např. omezení rychlosti, přechodná selhání):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Proč je to důležité**: Azure OpenAI vrací `429 Too Many Requests` při překročení limitu rychlosti. Bez `try/except` streamovací odpověď tiše skončí. S ním frontend obdrží `{"error": "Too Many Requests"}` a může zobrazit výzvu k opětovnému pokusu.
+> **Proč je to důležité**: Azure OpenAI vrací `429 Too Many Requests` při omezení rychlosti. Bez `try/except`, streamovaná odpověď se tiše ukončí. Díky němu frontend obdrží `{"error": "Too Many Requests"}` a může zobrazit výzvu k opakování.
 
-## Typy streamovacích událostí (Python SDK)
+## Typy událostí streamování (Python SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
 ## Formát konverzace
 ```python
-# Rozhraní Responses API podporuje formát konverzace prostřednictvím vstupního pole
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -295,7 +295,7 @@ print(response.output_text)
 
 ## Zpracování chyb filtru obsahu
 
-Struktura těla chyby se změnila z Chat Completions na Responses API.
+Struktura těla chyby se při přechodu z Chat Completions na Responses API změnila.
 
 Před (Chat Completions):
 ```python
@@ -313,12 +313,12 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Klíčové rozdíly:
-- Obal `innererror` **zmizel** — detaily filtru obsahu jsou nyní na nejvyšší úrovni `error.body`.
-- `content_filter_result` (jednotné číslo) → `content_filters` (množné číslo, pole) obsahující uvnitř každé položky `content_filter_results` (množné číslo).
-- Každá položka v `content_filters` zahrnuje `blocked`, `source_type` a `content_filter_results` s detailem podle kategorií (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+Hlavní rozdíly:
+- `innererror` obalová struktura **je pryč** — podrobnosti o filtru obsahu jsou nyní na nejvyšší úrovni `error.body`.
+- `content_filter_result` (jednotné číslo) → `content_filters` (pole v množném čísle) obsahující `content_filter_results` (množné číslo) uvnitř každé položky.
+- Každá položka v `content_filters` obsahuje `blocked`, `source_type`, a `content_filter_results` podrobnosti pro jednotlivé kategorie (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Kompletní tvar těla chyby filtru obsahu Responses API:
+Úplná podoba těla chyby filtru obsahu v Responses API:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ Kompletní tvar těla chyby filtru obsahu Responses API:
 }
 ```
 
-## Migrace na nízké úrovni HTTP (requests/httpx)
+## Migrace přímých HTTP požadavků (requests/httpx)
 
-Pokud aplikace volá Azure OpenAI REST přímo namísto SDK:
+Pokud aplikace volá přímo REST rozhraní Azure OpenAI místo použití SDK:
 
 Před (Chat Completions):
 ```python
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Poznámka**: `output_text` je pohodlná vlastnost v Python SDK objektu `Response`. Surová JSON REST odpověď nemá top-level pole `output_text` — text je v `output[0].content[0].text`.
+> **Poznámka**: `output_text` je pomocná vlastnost objektu `Response` Python SDK. Syrová odpověď REST ve formátu JSON nemá pole nejvyšší úrovně `output_text` — text se nachází v `output[0].content[0].text`.
 
-## Vícekolové konverzace
+## Vícekolová konverzace
 ```python
-# Vytvořte konverzaci pomocí API odpovědí
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Přidejte odpověď asistenta do konverzace
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Pokračujte v konverzaci
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Vícekolové s typovaným obsahem (explicitní `input_text`/`output_text`):
+Vícekolová konverzace s typovaným obsahem (explicitní `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Vícekolové pomocí `previous_response_id` (alternativa)
+### Vícekolová konverzace pomocí `previous_response_id` (alternativa)
 
-Místo správy pole konverzace sami můžete řetězit odpovědi
-serverově pomocí `previous_response_id`. API ukládá každou odpověď a
-automaticky předřadí předchozí kroky.
+Místo toho, abyste sami spravovali pole konverzace, můžete řetězit odpovědi
+na straně serveru pomocí `previous_response_id`. API ukládá každou odpověď a
+automaticky přidává předchozí kola.
 
 ```python
-# První tah
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Následující tahy — jednoduše předat novou uživatelskou zprávu + ID předchozí odpovědi
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Kdy co používat:**
+**Kdy kterou možnost použít:**
 
 | Přístup | Výhody | Nevýhody |
 |---|---|---|
-| Pole `input` (ručně) | Úplná kontrola nad historií; lze ořezávat/zhotovovat souhrny; není potřeba ukládání na serveru (`store=False`) | Více kódu; spravujete pole sami |
-| `previous_response_id` | Jednodušší kód; automatické řetězení | Vyžaduje `store=True` (výchozí); konverzace je uložena serverově; není možné měnit historii mezi kroky |
+| `input` pole (ruční) | Plná kontrola nad historií; lze ji zkrátit/nebo shrnout; není potřeba úložiště na straně serveru (`store=False`) | Více kódu; pole spravujete sami |
+| `previous_response_id` | Jednodušší kód; automatické řetězení | Vyžaduje `store=True` (výchozí); konverzace se ukládá na straně serveru; historii nelze mezi jednotlivými koly upravovat |
 
-> **Poznámka k migraci:** Většina aplikací Chat Completions již vlastní pole zpráv spravuje, takže přechod na pole `input` je přímější migrace 1:1. Použijte `previous_response_id` pro nový kód nebo když nepotřebujete manipulovat s historií konverzace.
+> **Poznámka k migraci:** Většina aplikací Chat Completions již spravuje vlastní pole zpráv, takže převod na `input` pole představuje přímější migraci 1:1. Použijte `previous_response_id` pro nový kód nebo pokud nepotřebujete upravovat historii konverzace.
 
-## Modely řady O (o1, o3-mini, o3, o4-mini)
+## Modely uvažování řady O (o1, o3-mini, o3, o4-mini)
 
-Modely řady O mají unikátní omezení parametrů při migraci na Responses API.
+Modely řady O mají při migraci na Responses API specifická omezení parametrů.
 
-### Mapování parametrů pro řadu o
+### Mapování parametrů pro řadu O
 
-| Chat Completions (řada o) | Responses API | Poznámky |
+| Chat Completions (řada O) | Responses API | Poznámky |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Nastavte vysoko (4096+) — počítání tokenů pro odvozování se započítává do limitu |
-| `reasoning_effort` | `reasoning.effort` | Zachovejte stávající hodnotu, pokud je přítomna (low/medium/high) |
-| `temperature` | Odstraňte nebo nastavte na `1` | Séria O přijímá pouze `1` |
-| `top_p` | Odstraňte | Není podporováno v o-sérii |
-| `seed` | Odstraňte | Není podporováno v Responses API |
+| `max_completion_tokens` | `max_output_tokens` | Nastavte vysokou hodnotu (4096+) — tokeny uvažování se započítávají do limitu |
+| `reasoning_effort` | `reasoning.effort` | Pokud je přítomen, ponechte beze změny (nízká/střední/vysoká) |
+| `temperature` | Odeberte nebo nastavte na `1` | Modely řady O přijímají pouze `1` |
+| `top_p` | Odebrat | Modely řady O nepodporují |
+| `seed` | Odebrat | V Responses API není podporováno |
 
-### O-série před/po
+### Řada O — před/po
 
-Před (Chat Completions s o-sérií):
+Před (Chat Completions s modely řady O):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Poznámka**: Modely o-série mohou během odvozování bufferovat výstup před vydáním textových delt. Streamování stále funguje, ale první událost `response.output_text.delta` může přijít po delší prodlevě než u modelů GPT.
+> **Poznámka**: Modely řady O mohou během uvažování ukládat výstup do vyrovnávací paměti a textové úseky emitovat až poté. Streamování stále funguje, ale první `response.output_text.delta` událost může dorazit s delším zpožděním než u modelů GPT.
 
-## Přístup k tokenům odvozování
+## Přístup k tokenům uvažování
 ```python
-# Modely uvažování používají vnitřní uvažování — můžete vidět, kolik uvažovacích tokenů bylo použito
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,7 +499,7 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Důležité**: Použijte `max_output_tokens=1000` (ne 50–200), aby bylo zohledněno interní odvozovací zpracování modelů. Model interně používá odvozovací tokeny před generováním konečného výstupu.
+> **Důležité**: Použijte `max_output_tokens=1000` (ne 50–200) abyste zohlednili interní proces uvažování modelů. Model před vygenerováním konečného výstupu interně používá tokeny uvažování.
 
 ## Strukturovaný výstup — JSON Schema
 ```python
@@ -529,28 +529,28 @@ print(data["answer"])
 
 ## Použití nástrojů
 
-- Definujte funkce v `tools` ve **flat formátu Responses API** — `name`, `description` a `parameters` na nejvyšší úrovni (ne zabalené pod `function`).
-- Když model požádá o volání nástroje, proveďte ho ve vaší aplikaci a zahrňte výsledek nástroje do dalšího požadavku jako položku `function_call_output` uvnitř `input`.
-- Udržujte schémata minimální; validujte vstupy před provedením.
-- Při použití `strict: true` musí být všechny vlastnosti uvedeny v `required` a `additionalProperties: false` je povinné.
+- Definujte funkce v `tools` ve **zploštělém formátu Responses API** — `name`, `description`a `parameters` na nejvyšší úrovni (nikoli vnořené pod `function`).
+- Když model požádá o zavolání nástroje, spusťte jej ve své aplikaci a výsledek nástroje přidejte do dalšího požadavku jako položku `function_call_output` uvnitř `input`.
+- Udržujte schémata co nejjednodušší; před spuštěním ověřujte vstupy.
+- Při použití `strict: true`, všechny vlastnosti musí být uvedeny v `required` a `additionalProperties: false` je povinné.
 
-> **⚠️ `pydantic_function_tool()` je nekompatibilní**: Pomocník `openai.pydantic_function_tool()` stále generuje starý Chat Completions zanořený formát (`{"type": "function", "function": {"name": ...}}`). Nepoužívejte ho s `responses.create()`. Definujte schémata nástrojů ručně nebo napište wrapper pro zploštění výstupu.
+> **⚠️ `pydantic_function_tool()` není kompatibilní**: Pomocná funkce `openai.pydantic_function_tool()` stále vytváří starý vnořený formát Chat Completions (`{"type": "function", "function": {"name": ...}}`). Nepoužívejte ji s `responses.create()`. Schémata nástrojů definujte ručně nebo napište obalovou funkci, která výstup zploští.
 
 ### Formát definice nástroje
 
-Responses API používá **flat** formát nástroje — `name`, `description`, `parameters` jsou klíče nejvyšší úrovně (ne zabalené pod `function`).
+Responses API používá **zploštělý** formát nástrojů — `name`, `description`, `parameters` jsou klíče nejvyšší úrovně (nikoli vnořené pod `function`).
 
-**Před (Chat Completions — zanořené):**
+**Před (Chat Completions — vnořené):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Po (Responses API — flat):**
+**Po (Responses API — zploštělé):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
 
-Kompletní příklad:
+Úplný příklad:
 ```python
 tools = [
     {
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-S `strict: true` (vynucení schématu):
+Při použití `strict: true` (vynucení schématu):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Všechny vlastnosti MUSÍ být uvedeny
-            "additionalProperties": False,   # Požadováno pro přísný režim
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Cesta volání nástroje (provedení a návrat výsledků)
+### Obousměrná výměna při volání nástroje (spuštění a vrácení výsledků)
 
-Když model požaduje volání nástroje, použijte položky `response.output` + `function_call_output` — **ne** vzor Chat Completions `role: assistant` + `role: tool`.
+Když model požádá o zavolání nástroje, použijte `response.output` položky + `function_call_output` — **nikoli** vzor Chat Completions `role: assistant` + `role: tool` .
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Přidejte položky function_call modelu do konverzace
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Spusťte každý nástroj a přidejte výsledky
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Získejte konečnou odpověď s výsledky nástrojů
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Příklady volání nástrojů s několika šablonami (few-shot)
+### Příklady volání nástrojů metodou few-shot
 
-Když poskytujete příklady volání nástrojů v `input`, použijte položky `function_call` a `function_call_output`. ID musí začínat na `fc_`.
+Při uvádění příkladů volání nástrojů metodou few-shot v `input`použijte `function_call` a `function_call_output` položky. ID musí začínat na `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Vestavěný příklad webového vyhledávání
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -672,11 +672,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Vstup obrázku
+## Obrazový vstup
 
-Položky obsahu obrázku mění typ z `image_url` na `input_image` a URL se mění z vnořeného objektu na prostý řetězec.
+Typ položek s obrazovým obsahem se mění z `image_url` na `input_image`, a adresa URL se mění z vnořeného objektu na plochý řetězec.
 
-### Vstup obrázku — před (Chat Completions)
+### Obrazový vstup — před (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### Vstup obrázku — po (Responses API, URL)
+### Obrazový vstup — po (Responses API, URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### Vstup obrázku — po (Responses API, base64)
+### Obrazový vstup — po (Responses API, base64)
 ```python
 import base64
 
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Klíčové změny**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (vnořený objekt) → `"image_url": "..."` (prostý řetězec — buď HTTPS URL nebo `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **Hlavní změny**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (vnořený objekt) → `"image_url": "..."` (plochý řetězec — buď HTTPS URL, nebo `data:image/...;base64,...` datová URI), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Migrace Microsoft Agent Framework (MAF)
+## Microsoft Agent Framework (MAF) migrace
 
-**Nejprve zkontrolujte vaši verzi MAF** — migrace závisí na tom, zda jste na MAF 1.0.0+ nebo na předchozí betaverzi/rc před 1.0.0.
+**Nejprve zkontrolujte verzi MAF** — postup migrace závisí na tom, zda používáte MAF 1.0.0+ nebo beta verzi před 1.0.0/rc.
 
-K ověření: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+Kontrola: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
 V MAF 1.0.0+ `OpenAIChatClient` **již používá Responses API** — migrace není potřeba.
 
-Pokud kód používá starý `OpenAIChatCompletionClient` (který používá `chat.completions.create`), nahraďte ho `OpenAIChatClient`:
+Pokud kódová základna používá starší `OpenAIChatCompletionClient` (které používá `chat.completions.create`), nahraďte jej za `OpenAIChatClient`:
 
 Před:
 ```python
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF před 1.0.0 (beta/rc verze)
+### MAF před verzí 1.0.0 (beta/vydání rc)
 
-V předchozím MAF před 1.0.0 `OpenAIChatClient` používal Chat Completions. Upgradujte na `agent-framework-openai>=1.0.0`, kde `OpenAIChatClient` již implicitně používá Responses API.
+V MAF před verzí 1.0.0 `OpenAIChatClient` používalo Chat Completions. Upgradujte na `agent-framework-openai>=1.0.0` kde `OpenAIChatClient` ve výchozím nastavení používá Responses API.
 
-> **Poznámka**: API `Agent`, `MCPStreamableHTTPTool` a další v MAF zůstávají beze změny — změní se jen import a instance klientské třídy.
+> **Poznámka**: Rozhraní `Agent`, `MCPStreamableHTTPTool`a další rozhraní MAF zůstávají beze změny — mění se pouze import a vytvoření instance třídy klienta.
 
-## Migrace LangChain (`langchain-openai`)
+## LangChain (`langchain-openai`) migrace
 
-Přidejte `use_responses_api=True` do `ChatOpenAI()`. Také aktualizujte přístup k obsahu zpráv z `.content` na `.text`.
+Přidejte `use_responses_api=True` do `ChatOpenAI()`. Změňte také přístup k obsahu zpráv z `.content` na `.text`.
 
 Před:
 ```python
@@ -819,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... vyvolání agenta ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... vyvolání agenta ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Klíčové změny**: (1) `use_responses_api=True` v konstruktoru, (2) `.content` → `.text` u odpovědních zpráv.
+> **Hlavní změny**: (1) `use_responses_api=True` v konstruktoru, (2) `.content` → `.text` u zpráv odpovědi.
 
 ---
 

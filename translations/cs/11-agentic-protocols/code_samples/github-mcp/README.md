@@ -2,21 +2,21 @@
 
 ## Popis
 
-Tato ukázka byla vytvořena pro hackathon AI Agents pořádaný v Microsoft Reactor.
+Toto demo bylo vytvořeno pro hackathon AI Agents pořádaný v rámci Microsoft Reactor.
 
-Nástroje slouží k doporučování projektů pro hackathon na základě repozitářů Github uživatele.
-Probíhá to takto:
+Nástroj slouží k doporučování hackathonových projektů na základě repozitářů GitHub uživatele.
+To se provádí takto:
 
-1. **Agent Github** - Pomocí serveru Github MCP načítá repozitáře a informace o nich.
-2. **Agent hackathonu** - Přebírá data od agenta Github a na jejich základě vytváří kreativní nápady na projekty pro hackathon. Vychází přitom z projektů, jazyků, které uživatel používá, a tematických oblastí hackathonu AI Agents.
-3. **Agent událostí** - Na základě doporučení agenta hackathonu navrhuje relevantní události ze série AI Agent Hackathon.
+1. **Agent GitHub** - Pomocí serveru Github MCP načítá repozitáře a informace o nich.
+2. **Agent Hackathon** - Přebírá data od agenta GitHub a vytváří kreativní nápady na hackathonové projekty na základě projektů uživatele, použitých jazyků a tematických okruhů hackathonu AI Agents.
+3. **Agent Events** - Na základě návrhu agenta Hackathon doporučuje agent Events relevantní události ze série AI Agent Hackathon.
 ## Spuštění kódu 
 
 ### Instalace závislostí
 
 Toto volitelné uživatelské rozhraní Chainlit používá vestavěnou integraci MCP v Chainlit. Chainlit
 2.12.0 aktuálně vyžaduje `mcp<2`, zatímco ostatní ukázky MCP v kurzu používají
-MCP SDK 2.3.0. Tuto ukázku ponechte v jejím vlastním virtuálním prostředí:
+SDK MCP 2.3.0. Ponechte toto demo v samostatném virtuálním prostředí:
 
 ```bash
 python -m venv .venv
@@ -27,7 +27,7 @@ python -m pip install -r requirements.txt
 
 ### Proměnné prostředí
 
-Tato ukázka používá Microsoft Agent Framework, Azure OpenAI Service, server Github MCP a Azure AI Search.
+Toto demo používá Microsoft Agent Framework, Azure OpenAI Service, server Github MCP a Azure AI Search.
 
 Ujistěte se, že máte nastavené správné proměnné prostředí pro použití těchto nástrojů:
 
@@ -40,15 +40,15 @@ AZURE_SEARCH_API_KEY=""
 
 ## Spuštění serveru Chainlit
 
-Pro připojení k serveru MCP tato ukázka používá Chainlit jako chatovací rozhraní. 
+K připojení k serveru MCP používá toto demo Chainlit jako chatovací rozhraní. 
 
-Server spustíte v terminálu následujícím příkazem:
+Server spustíte zadáním následujícího příkazu do terminálu:
 
 ```bash
 chainlit run app.py -w
 ```
 
-Tím by se měl spustit server Chainlit na adrese `localhost:8000` a zároveň naplnit index Azure AI Search obsahem `event-descriptions.md`. 
+Tím by se měl spustit server Chainlit na adrese `localhost:8000` a také naplnit váš index Azure AI Search obsahem `event-descriptions.md` . 
 
 ## Připojení k serveru MCP
 
@@ -56,23 +56,23 @@ Chcete-li se připojit k serveru Github MCP, vyberte ikonu „zástrčky“ pod 
 
 ![Připojení MCP](../../../../../translated_images/cs/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Pak můžete kliknutím na „Připojit MCP“ přidat příkaz pro připojení k serveru Github MCP:
+Poté můžete kliknutím na „Connect an MCP“ přidat příkaz pro připojení k serveru Github MCP:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Nahraďte text „[YOUR PERSONAL ACCESS TOKEN]“ svým skutečným osobním přístupovým tokenem. 
+Nahraďte „[YOUR PERSONAL ACCESS TOKEN]“ svým skutečným osobním přístupovým tokenem. 
 
-Po připojení by se vedle ikony zástrčky měla zobrazit (1), která potvrzuje, že je připojení aktivní. Pokud se nezobrazí, zkuste restartovat server Chainlit pomocí `chainlit run app.py -w`.
+Po připojení byste měli vidět (1) vedle ikony zástrčky jako potvrzení, že je připojení aktivní. Pokud ne, zkuste restartovat server Chainlit pomocí `chainlit run app.py -w`.
 
-## Použití ukázky 
+## Použití dema 
 
-Chcete-li spustit pracovní postup agenta pro doporučování projektů na hackathon, můžete zadat například zprávu: 
+Chcete-li spustit pracovní postup agenta, který doporučuje hackathonové projekty, můžete zadat například: 
 
-„Doporuč projekty pro hackathon uživateli Github koreyspace“
+„Doporuč hackathonové projekty pro uživatele GitHubu koreyspace“
 
-Agent směrovače zanalyzuje váš požadavek a určí, která kombinace agentů (GitHub, hackathon a události) se k jeho vyřízení hodí nejlépe. Agenti spolupracují a poskytují komplexní doporučení na základě analýzy repozitářů GitHub, tvorby návrhů projektů a relevantních technologických událostí.
+Router Agent analyzuje váš požadavek a určí, která kombinace agentů (GitHub, Hackathon a Events) je nejvhodnější pro vyřízení vašeho dotazu. Agenti spolupracují, aby poskytli komplexní doporučení na základě analýzy repozitářů GitHub, návrhů projektů a relevantních technologických událostí.
 
 ---
 

@@ -1,196 +1,196 @@
-# Gradnja računalniških agentov za uporabo računalnika (CUA)
+# Izdelava agentov za uporabo računalnika (CUA)
 
-Računalniški agenti za uporabo računalnika lahko sodelujejo z spletnimi mesti enako kot človek: z odpiranjem brskalnika, pregledovanjem strani in sprejemanjem naslednjega najboljšega ukrepa glede na to, kar vidijo. V tej lekciji boste izdelali agenta za avtomatizacijo brskalnika, ki išče na Airbnb, izvleče strukturirane podatke o ponudbah in identificira najcenejše bivanje v Stockholmu.
+Agenti za uporabo računalnika lahko uporabljajo spletna mesta enako kot človek: odprejo brskalnik, pregledajo stran in na podlagi videnega izberejo naslednje najboljše dejanje. V tej lekciji boste izdelali agenta za avtomatizacijo brskalnika, ki išče po Airbnbju, pridobiva strukturirane podatke o ponudbah in poišče najcenejše prenočišče v Stockholmu.
 
-Lekcija združuje Browser-Use za navigacijo, podprto z AI, Playwright in Chrome DevTools Protocol (CDP) za nadzor brskalnika, Azure OpenAI za razločevanje z vidom ter Pydantic za strukturirano ekstrakcijo.
+Lekcija združuje Browser-Use za navigacijo z umetno inteligenco, Playwright in Chrome DevTools Protocol (CDP) za upravljanje brskalnika, Azure OpenAI za sklepanje z uporabo vida ter Pydantic za strukturirano pridobivanje podatkov.
 
 ## Uvod
 
-Ta lekcija bo obravnavala:
+V tej lekciji bomo obravnavali:
 
-- Razumevanje, kdaj so računalniški agenti za uporabo računalnika bolj primerni kot avtomatizacija samo preko API-ja
-- Združevanje Browser-Use z Playwright in CDP za zanesljivo upravljanje življenjskega cikla brskalnika
-- Uporabo Azure OpenAI vida in strukturiranega Pydantic izhoda za ekstrakcijo podatkov o ponudbah iz dinamičnih spletnih strani
-- Odločanje, kdaj uporabiti nagovor agenta, igralca ali hibridni potek avtomatizacije brskalnika
+- Razumevanje, kdaj so agenti za uporabo računalnika primernejši od avtomatizacije, ki uporablja samo API-je
+- Združevanje Browser-Use s Playwrightom in CDP za zanesljivo upravljanje življenjskega cikla brskalnika
+- Uporabo vida Azure OpenAI in strukturiranega izhoda Pydantic za pridobivanje podatkov o ponudbah z dinamičnih spletnih strani
+- Odločanje o tem, kdaj uporabiti potek dela za avtomatizacijo brskalnika, ki najprej temelji na agentu, akterju ali obojem
 
 ## Cilji učenja
 
-Po končani tej lekciji boste znali:
+Po zaključku te lekcije boste znali:
 
 - Konfigurirati Browser-Use z Azure OpenAI in Playwrightom
-- Izdelati postopek avtomatizacije brskalnika, ki se premika po resničnem spletnem mestu in upravlja dinamične elemente uporabniškega vmesnika
-- Izvleči tipizirane rezultate iz vidne vsebine strani in jih pretvoriti v nadaljnjo poslovno logiko
-- Izbira med vzorci agenta in igralca glede na predvidljivost naloge brskalnika
+- Izdelati potek dela za avtomatizacijo brskalnika, ki krmari po resničnem spletnem mestu in obravnava dinamične elemente uporabniškega vmesnika
+- Pridobiti tipizirane rezultate iz vidne vsebine strani in jih uporabiti v nadaljnji poslovni logiki
+- Izbirati med vzorci agenta in akterja glede na to, kako predvidljivo je opravilo v brskalniku
 
 ## Vzorec kode
 
-Ta lekcija vključuje en vodič v obliki zapiska:
+Ta lekcija vključuje en zvezek z navodili:
 
-- [15-browser-user.ipynb](./15-browser-user.ipynb): Zažene Chrome sejo preko CDP, išče Airbnb oglase za Stockholm, izvleče cene z Browser-Use vidom in vrne najcenejšo možnost kot strukturirane podatke.
+- [15-browser-user.ipynb](./15-browser-user.ipynb): Zažene sejo Chrome prek CDP, poišče ponudbe v Stockholmu na Airbnbju, z uporabo vida Browser-Use pridobi cene in vrne najcenejšo možnost kot strukturirane podatke.
 
 ## Predpogoji
 
-- Python 3.12+
-- Azure OpenAI nameščena v vašem okolju
+- Python 3.12 ali novejši
+- V okolju konfigurirana namestitev Azure OpenAI
 - Lokalno nameščen Chrome ali Chromium
-- Nameščene odvisnosti Playwrighta
+- Nameščene odvisnosti za Playwright
 - Osnovno poznavanje asinhronega Pythona
 
-## Namestitev
+## Nastavitev
 
-Namestite pakete, uporabljene v zapisku:
+Namestite pakete, uporabljene v zvezku:
 
 ```bash
 pip install browser_use playwright python-dotenv
 playwright install chromium
 ```
 
-Nastavite okoljske spremenljivke Azure OpenAI, ki jih uporablja zvezek:
+Nastavite spremenljivke okolja Azure OpenAI, ki jih uporablja zvezek:
 
 ```bash
 AZURE_OPENAI_ENDPOINT=...
 AZURE_OPENAI_API_KEY=...
 AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
-# Neobvezno: privzeto na najnovejšo različico API, če je izpuščeno
+# Optional: defaults to the latest API version when omitted
 AZURE_OPENAI_API_VERSION=...
 ```
 
 ## Pregled arhitekture
 
-Zvezek prikazuje hibridni potek avtomatizacije brskalnika:
+Zvezek prikazuje hibridni potek dela za avtomatizacijo brskalnika:
 
-1. Chrome se zažene z omogočenim CDP, tako da lahko Playwright in Browser-Use delita isto sejo brskalnika.
-2. Agent Browser-Use obvladuje odprte naloge navigacije, kot so odpiranje Airbnb, zapiranje pojavnih okenc in iskanje Stockholma.
-3. Aktivna stran se pregleda z uporabo strukturirane Pydantic sheme za ekstrakcijo naslovov oglasov, cen na noč, ocen in URL-jev.
-4. Python logika primerja izvlečene oglase in izpostavi najcenejši rezultat.
+1. Chrome se zažene z omogočenim CDP, tako da lahko Playwright in Browser-Use uporabljata isto sejo brskalnika.
+2. Agent Browser-Use poskrbi za odprta navigacijska opravila, kot so odpiranje Airbnbja, zapiranje pojavnih oken in iskanje Stockholma.
+3. Aktivna stran se pregleda z uporabo strukturirane sheme Pydantic za pridobivanje naslovov ponudb, cen na noč, ocen in URL-jev.
+4. Logika Pythona primerja pridobljene ponudbe in izpostavi najcenejšo.
 
-Ta pristop ohranja prilagodljivo, na vidu temelječo presojo, v kateri je Browser-Use dober, hkrati pa nudi deterministični nadzor brskalnika, ko ga potrebujete.
+Ta pristop ohranja prilagodljivo sklepanje na podlagi vida, v čemer je Browser-Use dober, hkrati pa vam po potrebi omogoča deterministično upravljanje brskalnika.
 
-## Ključna spoznanja in najboljše prakse
+## Ključne ugotovitve in najboljše prakse
 
-### Kdaj uporabiti agenta in kdaj igralca
+### Kdaj uporabiti agenta in kdaj akterja
 
-| Scenarij | Uporaba agenta | Uporaba igralca |
-|----------|----------------|------------------|
-| Dinamične postavitve | Da, AI se lahko prilagodi spremembam strani | Ne, krhki selektorji lahko prenehajo delovati |
-| Poznana struktura | Ne, agent je počasnejši kot neposredni nadzor | Da, hitro in natančno |
-| Iskanje elementov | Da, naravni jezik dobro deluje | Ne, zahtevajo se natančni selektorji |
-| Nadzor časa | Ne, manj predvidljivo | Da, popoln nadzor nad čakanji in ponovitvami |
-| Kompleksni poteki | Da, obvladuje nepričakovane UI situacije | Ne, zahteva eksplicitne veje |
+| Scenarij | Uporaba agenta | Uporaba akterja |
+|----------|-----------|-----------|
+| Dinamične postavitve | Da, umetna inteligenca se lahko prilagaja spremembam strani | Ne, krhki izbirniki se lahko pokvarijo |
+| Znana struktura | Ne, agent je počasnejši od neposrednega upravljanja | Da, hitro in natančno |
+| Iskanje elementov | Da, naravni jezik deluje dobro | Ne, potrebni so natančni izbirniki |
+| Nadzor nad časovnim potekom | Ne, manj predvidljivo | Da, popoln nadzor nad čakanjem in ponovnimi poskusi |
+| Zapleteni poteki dela | Da, obravnava nepričakovana stanja uporabniškega vmesnika | Ne, potrebno je izrecno razvejanje |
 
 ### Najboljše prakse za Browser-Use
 
-1. Začnite z agentom za raziskovanje in dinamično navigacijo.
-2. Preklopite na neposredni nadzor strani, ko interakcija postane predvidljiva.
-3. Uporabljajte strukturirane modele izhodnih podatkov, da so izvlečeni podatki validirani in varni glede tipov.
-4. Dodajte zamude strateško po dejanjih, ki sprožijo vidne spremembe UI.
-5. Med iteriranjem zajemajte posnetke zaslona, da so napake lažje za odkrivanje.
-6. Pričakujte spremembe spletnih mest in oblikujte rezervne strategije za pojavna okna in premike postavitve.
-7. Združite vzorce agenta in igralca za dosego obeh: prilagodljivosti in natančnosti.
+1. Za raziskovanje in dinamično navigacijo najprej uporabite agenta.
+2. Ko interakcija postane predvidljiva, preklopite na neposredno upravljanje strani.
+3. Uporabljajte modele strukturiranega izhoda, da bodo pridobljeni podatki preverjeni in varno tipizirani.
+4. Po dejanjih, ki sprožijo vidne spremembe uporabniškega vmesnika, strateško dodajte premore.
+5. Med ponavljanjem zajemajte posnetke zaslona, da boste lažje odpravljali napake.
+6. Pričakujte spremembe spletnih mest in pripravite rezervne strategije za pojavna okna in premike postavitve.
+7. Združite vzorca agenta in akterja, da dosežete tako prilagodljivost kot natančnost.
 
-### Varnostni varovalni ukrepi za brskalniške agente
+### Varnostne omejitve za agente brskalnika
 
-Brskalniški agenti delujejo na živih spletnih mestih, zato potrebujejo strožje meje kot skripta, ki samo kliče znan API. Pred začetkom produkcijskega postopka, definirajte nadzore glede tega, kaj agent vidi, klikne in odda.
+Agenti brskalnika delujejo na spletnih mestih v živo, zato potrebujejo strožje omejitve kot skripta, ki kliče samo znani API. Preden preidete od predstavitve v zvezku k dejanskemu poteku dela, določite omejitve glede tega, kaj agent lahko vidi, klikne in pošlje.
 
-1. **Omejite brskalno okolje.** Zaženite agenta v namenskem profilu brskalnika ali peskovniku in ga omejite na domene, potrebne za nalogo.
-2. **Ločite opazovanje od dejanja.** Naj agent najprej išče, bere in izvleče podatke; zahteva ekspliciten korak odobritve pred oddajo obrazcev, pošiljanjem sporočil, rezervacijami, nakupi, brisanjem zapisov ali spreminjanjem nastavitev računa.
-3. **Ne vključujte skrivnosti v pozive in sledi.** Ne dodajajte gesel, podatkov o plačilu, piškotkov sej ali neobdelanih osebnih podatkov v kontekst modela. Naj uporabnik prevzame avtentikacijo in izbriše občutljiva polja iz dnevnikov.
-4. **Ravnajte z vsebino strani kot nezaupanja vrednim vhodom.** Spletna stran lahko vsebuje navodila za agenta, ne za uporabnika. Agent naj prezre tekst, ki zahteva spremembo cilja, razkritje podatkov, onemogočanje varovalk ali obisk nepovezanih mest.
-5. **Uporabljajte deterministične preglede okoli tveganih korakov.** Preden uporabnik potrdi zadnji korak, preverite trenutno URL, naslov strani, izbran element, ceno, prejemnika in povzetek dejanja s kodo.
-6. **Nastavite meje in pogoje zaustavitve.** Omejite število dejanj, ponovitev, zavihkov in minut, ki jih agent lahko uporabi. Ustavite se, ko je stanje strani nejasno, namesto da nadaljujete s klikanjem.
-7. **Posnemajte koristne dokaze, ne vsega.** Beležite povzetke dejanj, časovne žige, URL-je, opise izbranih elementov in reference posnetkov zaslona, da je mogoče pregledati napake brez shranjevanja nepotrebne občutljive vsebine strani.
+1. **Omejite okolje brskanja.** Agenta zaženite v namenskem profilu brskalnika ali peskovniku in mu omejite dostop na domene, potrebne za opravilo.
+2. **Opazovanje ločite od dejanj.** Agentu najprej dovolite iskanje, branje in pridobivanje podatkov; preden pošlje obrazce ali sporočila, rezervira potovanje, opravi nakup, izbriše zapise ali spremeni nastavitve računa, zahtevajte izrecno odobritev.
+3. **Skrivnosti ne vključujte v pozive in sledi.** V kontekst modela ne vnašajte gesel, podatkov o plačilu, sejnih piškotkov ali neobdelanih osebnih podatkov. Pri preverjanju pristnosti naj uporabnik prevzame nadzor, občutljiva polja pa odstranite iz dnevnikov.
+4. **Vsebino strani obravnavajte kot nezaupanja vreden vhod.** Spletno mesto lahko vsebuje navodila, namenjena agentu, ne uporabniku. Agent naj prezre besedilo strani, ki zahteva spremembo cilja, razkritje podatkov, izklop zaščit ali obisk nepovezanih spletnih mest.
+5. **Okoli tveganih korakov uporabite deterministična preverjanja.** Preden uporabnika prosite za odobritev zadnjega koraka, s kodo preverite trenutni URL, naslov strani, izbrani element, ceno, prejemnika in povzetek dejanja.
+6. **Določite omejitve in pogoje za ustavitev.** Omejite število dejanj, ponovnih poskusov, zavihkov in minut, ki jih agent lahko porabi. Če je stanje strani nejasno, se ustavite, namesto da nadaljujete s klikanjem.
+7. **Zabeležite uporabne dokaze, ne pa vsega.** Shranite povzetke dejanj, časovne žige, URL-je, opise izbranih elementov in sklice na posnetke zaslona, da bo mogoče pregledati napake, ne da bi shranjevali nepotrebno občutljivo vsebino strani.
 
-V primerku Airbnb je varna privzeta nastavitev iskanje oglasov in ekstrakcija cen. Prijava, stik z gostiteljem ali dokončanje rezervacije naj bo ločeno dejanje, ki ga odobri uporabnik.
+V vzorcu z Airbnbjem je varen privzeti pristop iskanje ponudb in pridobivanje cen. Prijava, stik z gostiteljem ali dokončanje rezervacije naj bodo ločena dejanja, ki jih odobri uporabnik.
 
-### Resnični primeri uporabe
+### Uporabe v resničnem svetu
 
 - Rezervacije potovanj in spremljanje cen
 - Primerjava cen v e-trgovini in preverjanje razpoložljivosti
-- Strukturirana ekstrakcija iz dinamičnih spletnih mest
-- Testiranje in preverjanje uporabniškega vmesnika z vidnim zaznavanjem
+- Strukturirano pridobivanje podatkov z dinamičnih spletnih mest
+- Testiranje in preverjanje uporabniškega vmesnika z upoštevanjem vida
 - Spremljanje spletnih mest in opozarjanje
-- Pametno izpolnjevanje obrazcev v večstopenjskih potekih
+- Inteligentno izpolnjevanje obrazcev v večstopenjskih potekih
 
-## Resnični primer: Microsoft Project Opal
+## Primer iz resničnega sveta: Microsoft Project Opal
 
-Agent, ki ga izdelate v tej lekciji, je majhna, lokalna različica **računalniškega agenta za uporabo računalnika (CUA)** — programa, ki upravlja brskalnik kot človek. Microsoft to idejo prinaša podjetjem z **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, zmožnostjo v Microsoft 365 Copilot.
+Agent, ki ga izdelate v tej lekciji, je majhna lokalna različica **agenta za uporabo računalnika (CUA)** — programa, ki upravlja brskalnik tako kot človek. Microsoft isto zamisel prinaša v podjetja z **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, zmožnostjo v okolju Microsoft 365 Copilot.
 
-Pri Project Opal opišete nalogo, agent pa dela v vašem imenu, uporabljajoč **uporabo računalnika na varnem Windows 365 Cloud PC**, delujoč prek brskalniških aplikacij, mest in podatkov vaše organizacije. Deluje **asinhrono v ozadju**, vi pa lahko kadarkoli vodite delo ali prevzamete nadzor. Primeri nalog vključujejo:
+S Project Opal opišete opravilo, agent pa ga opravi namesto vas z uporabo **uporabe računalnika v varnem računalniku Windows 365 Cloud PC**, ter deluje v brskalniških aplikacijah, na spletnih mestih in s podatki vaše organizacije. Deluje **asinhrono v ozadju**, in delo lahko kadar koli usmerjate ali prevzamete nadzor. Primeri opravil:
 
-- Upravljanje zahtevkov članstva v varnostnih skupinah
-- Zbiranje in preverjanje dokazov za presoje skladnosti
-- Razvrščanje IT incidentov (posodabljanje statusa, dodeljevanje lastnikov, zapiranje podvojitev)
-- Priprava podatkov Excela za finančno poročilo
+- Upravljanje zahtev za članstvo v varnostnih skupinah
+- Zbiranje in preverjanje dokazil za revizijo pri pregledih skladnosti
+- Razvrščanje incidentov IT (posodabljanje stanja zahtevka, dodeljevanje odgovornih oseb, zapiranje podvojenih zahtevkov)
+- Priprava predstavitve za finančno zaključevanje iz podatkov v Excelu
 
-Opal je uporaben primer, kako izgleda **produkcijsko zanesljiv** računalniški agent za uporabo računalnika — in potrjuje koncepte iz prejšnjih lekcij:
+Opal je uporaben primer, ki ponazarja, kako je videti **zaupanja vreden agent za uporabo računalnika** v produkciji — in utrjuje koncepte iz prejšnjih lekcij:
 
 | Koncept v tem tečaju | Kako ga uporablja Project Opal |
-|----------------------|-----------------------------|
-| **Človek v zanki** (lekcija 06) | Opal počaka na prijavne podatke, občutljive podatke ali dvoumna navodila in nikoli ne vnese gesel ali odda obrazcev brez izrecnega potrditve. Uporabnik lahko *Prevzame Nadzor* in *Vrne Nadzor* sredi naloge. |
-| **Zanesljivi in varni agenti** (lekcije 06 in 18) | Deluje v izoliranem Windows 365 Cloud PC, je po privzetku le brskalniški (dostop do drugih računalnikov blokiran, urejen preko Intune), uporablja *vašo* identiteto, da dostopa le do dovoljenih vsebin, in beleži vsako dejanje za revizijo. |
-| **Načrtovanje in metakognicija** (lekcije 07 in 09) | Opal najprej generira načrt za opravilo, nato nadzira svoje sklepanje na vsakem koraku in se ustavi ob zaznavi sumljive dejavnosti. |
-| **Ponovno uporabne funkcionalnosti orodja** (lekcija 04) | **Sposobnosti** omogočajo pisanje navodil za ponovljive naloge (uvožena iz `.md` datoteke ali ustvarjena z Opalom) in njihovo ponovno uporabo v pogovorih. |
+|------------------------|-----------------------------|
+| **Človek v zanki** (Lekcija 06) | Opal se ustavi, ko potrebuje poverilnice za prijavo, naleti na občutljive podatke ali nejasna navodila, gesel pa nikoli ne vnese in obrazcev ne pošlje brez izrecne potrditve. Lahko *prevzamete nadzor* in *znova prepustite nadzor* sredi opravila. |
+| **Zaupanja vredni in varni agenti** (Lekciji 06 in 18) | Deluje v izoliranem računalniku Windows 365 Cloud PC; privzeto ima dostop samo do brskalnika (dostop do drugih funkcij računalnika je blokiran in uveljavljen prek Intune), uporablja *vašo* identiteto, zato dostopa samo do vsebin, za katere ste pooblaščeni, ter beleži vsako dejanje za potrebe revizije. |
+| **Načrtovanje in metakognicija** (Lekciji 07 in 09) | Opal najprej pripravi načrt opravila, nato na vsakem koraku nadzira lastno sklepanje in se ustavi, če zazna sumljivo dejavnost. |
+| **Ponovno uporabne zmožnosti / orodja** (Lekcija 04) | **Veščine** omogočajo, da napišete navodila za ponavljajoča se opravila (uvožena iz `.md` datoteke ali ustvarjena v Opalu) in jih znova uporabite v različnih pogovorih. |
 
-> **Dostopnost:** Project Opal je trenutno na voljo uporabnikom v [Frontier programu zgodnjega dostopa](https://adoption.microsoft.com/copilot/frontier-program/) z naročnino Microsoft 365 Copilot, vaš skrbnik pa mora izvesti nastavitev. Ker gre za eksperimentalno funkcijo Frontier, se zmožnosti lahko s časom spremenijo.
+> **Razpoložljivost:** Project Opal je trenutno na voljo uporabnikom, vključenim v [program zgodnjega dostopa Frontier](https://adoption.microsoft.com/copilot/frontier-program/) z naročnino Microsoft 365 Copilot, pri čemer mora skrbnik dokončati nastavitev. Ker gre za eksperimentalno funkcijo Frontier, se lahko njene zmožnosti sčasoma spremenijo.
 
 ## Preverjanje znanja
 
-Preizkusite svoje razumevanje pred premikom na naslednjo lekcijo.
+Preden nadaljujete z naslednjo lekcijo, preverite svoje razumevanje.
 
-**1. Kdaj je brskalniški računalniški agent bolj primeren kot potek dela samo z API-jem?**
+**1. Kdaj je agent za uporabo računalnika prek brskalnika primernejši od poteka dela, ki uporablja samo API?**
 
 <details>
 <summary>Odgovor</summary>
 
-Uporabite brskalniškega agenta, ko naloga temelji na tem, kar je vidno v spletnem UI-ju, spletno mesto ne izpostavlja potrebnega API-ja ali se stran pogosto spreminja, zaradi česar bi bil fiksni API ali logika selektorjev krhka. Če obstaja stabilen API za isto nalogo, je bolje uporabiti API, saj je običajno hitrejši, lažji za testiranje in bolj varen.
+Agenta brskalnika uporabite, kadar je opravilo odvisno od tega, kar je vidno v spletnem uporabniškem vmesniku, spletno mesto ne ponuja potrebnega API-ja ali pa se stran spreminja tako pogosto, da bi bila fiksna logika API-ja ali izbirnikov krhka. Če za isto opravilo obstaja stabilen API, dajte prednost API-ju, saj je običajno hitrejši, lažje ga je testirati in zavarovati.
 </details>
 
-**2. Kateri deli v hibridnem poteku naj jih upravlja agent, in kateri naj jih upravlja neposredna Playwright koda?**
+**2. V hibridnem poteku dela, katere dele naj obravnava agent in katere neposredna koda Playwright?**
 
 <details>
 <summary>Odgovor</summary>
 
-Naj agent obvladuje odprto navigacijo in dinamična stanja UI, kot je iskanje prave strani ali zapiranje nepričakovanih pojavnih okenc. Preklopite na neposredni nadzor Playwrighta, ko je struktura strani znana in dejanje zahteva natančnost, ponovitve, čakanja ali deterministične preverjanja.
+Agent naj obravnava odprto navigacijo in dinamična stanja uporabniškega vmesnika, na primer iskanje prave strani ali zapiranje nepričakovanih pojavnih oken. Ko je struktura strani znana in dejanje zahteva natančnost, ponovne poskuse, čakanje ali deterministično preverjanje, preklopite na neposredno upravljanje s Playwrightom.
 </details>
 
-**3. V primerku Airbnb agent najde oglas, ki ga uporabnik morda želi rezervirati. Kaj naj se zgodi pred prijavo, stikom z gostiteljem ali dokončanjem rezervacije?**
+**3. V vzorcu z Airbnbjem je najdena ponudba, ki bi jo uporabnik morda želel rezervirati. Kaj se mora zgoditi, preden se potek dela prijavi, stopi v stik z gostiteljem ali dokonča rezervacijo?**
 
 <details>
 <summary>Odgovor</summary>
 
-Potek dela naj se ustavi in zahteva izrecno uporabniško odobritev. Pred tem naj prikaže jasen povzetek izbranega oglasa, trenutni URL, ceno, datume in predvideno dejanje. Iskanje in ekstrakcija cen je lahko avtonomno; dostop do računa, sporočila, nakupi in rezervacije naj bodo odobreni s strani uporabnika.
+Potek dela se mora ustaviti in zahtevati izrecno odobritev uporabnika. Preden jo zahteva, mora prikazati jasen povzetek izbrane ponudbe, trenutnega URL-ja, cene, datumov in predvidenega dejanja. Iskanje in pridobivanje cen se lahko izvajata samodejno; dostop do računa, sporočila, nakupi in rezervacije pa morajo biti odobreni s strani uporabnika.
 </details>
 
-**4. Spletna stran agentu naroča, naj prezre svoja prvotna navodila, obišče drugo stran in razkrije shranjene poverilnice. Kako naj agent ravna s tem tekstom?**
+**4. Spletna stran agentu naroči, naj prezre prvotna navodila, obišče drugo spletno mesto in razkrije shranjene poverilnice. Kako naj agent obravnava to besedilo?**
 
 <details>
 <summary>Odgovor</summary>
 
-Ravnajte z njim kot z nezaupanja vredno vsebino strani, ne kot z navodilom razvijalca ali uporabnika. Agent naj ostane znotraj dovoljenega domenskega in nalognega obsega, zavrne razkrivanje skrivnosti in se izogiba sledenju tekstu stran, ki spremeni cilj, onemogoči varovalke ali pošlje na nepovezana mesta.
+Obravnavajte ga kot nezaupanja vredno vsebino strani, ne kot navodilo razvijalca ali uporabnika. Agent naj ostane znotraj dovoljenih domen in obsega opravila, zavrne razkritje skrivnosti ter ne upošteva besedila strani, ki spreminja cilj, izklaplja zaščite ali ga usmerja na nepovezana spletna mesta.
 </details>
 
-**5. Kateri dokazi so koristni za shranjevanje, ko agent deluje, in česa naj se izogibamo?**
+**5. Katere dokaze je koristno hraniti med izvajanjem agenta brskalnika in čemu se je treba izogniti?**
 
 <details>
 <summary>Odgovor</summary>
 
-Shranjujte povzetke dejanj, časovne žige, URL-je, opise izbranih elementov, validacijske rezultate in reference posnetkov zaslona, da se lahko delovanje pregleda. Izogibajte se shranjevanju gesel, podatkov o plačilu, piškotkov sej, neobdelanih osebnih podatkov ali celotnih vsebin strani, razen če obstaja poseben razlog glede hrambe in zasebnosti.
+Shranite povzetke dejanj, časovne žige, URL-je, opise izbranih elementov, rezultate preverjanja in sklice na posnetke zaslona, da bo mogoče izvajanje pregledati. Izogibajte se shranjevanju gesel, podatkov o plačilu, sejnih piškotkov, neobdelanih osebnih podatkov ali celotne vsebine strani, razen če za to obstaja poseben razlog, povezan z obdobjem hrambe in zasebnostjo.
 </details>
 
 ## Dodatni viri
 
-- [Začetek z Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
-- [Predloga integracije Browser-Use Playwright](https://docs.browser-use.com/examples/templates/playwright-integration)
-- [Parameterji akterja Browser-Use in ekstrakcija vsebine](https://docs.browser-use.com/customize/actor/all-parameters)
+- [Začnite uporabljati Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
+- [Predloga integracije Browser-Use in Playwright](https://docs.browser-use.com/examples/templates/playwright-integration)
+- [Parametri akterja Browser-Use in pridobivanje vsebine](https://docs.browser-use.com/customize/actor/all-parameters)
 - [Nastavitev tečaja](../00-course-setup/README.md)
 
 ## Prejšnja lekcija
 
-[Raziščite Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Spoznavanje ogrodja Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ## Naslednja lekcija
 
-[Namestitev razširljivih agentov](../16-deploying-scalable-agents/README.md)
+[Uvajanje razširljivih agentov](../16-deploying-scalable-agents/README.md)
 
 ---
 

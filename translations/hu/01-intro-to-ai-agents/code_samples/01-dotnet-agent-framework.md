@@ -1,31 +1,31 @@
-# 🌍 AI utazási ügynök a Microsoft Agent Frameworkkel (.NET)
+# 🌍 AI-utazási ügynök a Microsoft Agent Frameworkkel (.NET)
 
-## 📋 A forgatókönyv áttekintése
+## 📋 A példa áttekintése
 
-Ez a példa bemutatja, hogyan építhető intelligens utazástervező ügynök a Microsoft Agent Framework for .NET használatával. Az ügynök automatikusan személyre szabott egynapos kirándulási útiterveket készíthet a világ véletlenszerű úti céljaihoz.
+Ez a példa bemutatja, hogyan építhető intelligens utazástervező ügynök a Microsoft Agent Framework for .NET használatával. Az ügynök automatikusan személyre szabott egynapos útiterveket készít véletlenszerű úti célokhoz a világ minden táján.
 
 ### Főbb képességek:
 
-- 🎲 **Véletlenszerű úti cél kiválasztása**: Egyéni eszköz használatával választ nyaralási úti célokat
+- 🎲 **Véletlenszerű úti cél kiválasztása**: Egy egyéni eszközzel kiválasztja a nyaralási úti célokat
 - 🗺️ **Intelligens utazástervezés**: Részletes, napokra lebontott útiterveket készít
-- 🔄 **Valós idejű streamelés**: Azonnali és streamelt válaszokat egyaránt támogat
+- 🔄 **Valós idejű streamelés**: Azonnali és streamelt válaszokat is támogat
 - 🛠️ **Egyéni eszközök integrációja**: Bemutatja, hogyan bővíthetők az ügynök képességei
 
-## 🔧 Műszaki architektúra
+## 🔧 Technikai architektúra
 
 ### Alapvető technológiák
 
-- **Microsoft Agent Framework**: A legújabb .NET-implementáció AI-ügynökök fejlesztéséhez
-- **Microsoft Foundry (Responses API)**: A Microsoft Foundry Responses API-t használja a modellkövetkeztetéshez
-- **Azure Identity**: Biztonságos bejelentkezés a `AzureCliCredential` használatával (`az login`)
+- **Microsoft Agent Framework**: A .NET legújabb megvalósítása AI-ügynökök fejlesztéséhez
+- **Microsoft Foundry (Responses API)**: A Microsoft Foundry Responses API-t használja a modell következtetési feladataihoz
+- **Azure Identity**: Biztonságos bejelentkezés ezzel: `AzureCliCredential` (`az login`)
 - **Biztonságos konfiguráció**: Környezeti változókon alapuló végpontkezelés
 
 ### Főbb összetevők
 
-1. **AIAgent**: A beszélgetés menetét kezelő fő ügynökvezérlő
-2. **Egyéni eszközök**: Az ügynök számára elérhető `GetRandomDestination()` függvény
-3. **Responses-ügyfél**: Microsoft Foundry Responses-alapú beszélgetési felület
-4. **Streamelési támogatás**: Valós idejű válaszgenerálási képességek
+1. **AIAgent**: A fő ügynökkoordinátor, amely kezeli a beszélgetés menetét
+2. **Egyéni eszközök**: `GetRandomDestination()` függvény, amely elérhető az ügynök számára
+3. **Responses-ügyfél**: A Microsoft Foundry Responses alapú beszélgetési felülete
+4. **Streamelés támogatása**: Valós idejű válaszgenerálási képességek
 
 ### Integrációs minta
 
@@ -40,12 +40,12 @@ graph LR
 
 ## 🚀 Első lépések
 
-A mintában szereplő ügynökök folyamaton belül futnak. A modellkövetkeztetéshez a projekt Responses API-ját hívják meg; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletiként jelölnek; a példák ezekre a diagnosztikai jelzésekre kifejezetten engedélyezik a feliratkozást.
+Az ebben a mintában szereplő ügynökök a folyamaton belül futnak. A modell következtetési feladataihoz a projekt Responses API-ját hívják meg; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletiként jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikai jelzéseket.
 
 ### Előfeltételek
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) vagy újabb
-- Egy [Azure-előfizetés](https://azure.microsoft.com/free/), amelyhez tartozik Microsoft Foundry-projekt és Responses-kompatibilis modelltelepítés
+- Egy [Azure-előfizetés](https://azure.microsoft.com/free/) Microsoft Foundry-projekttel és Responses-kompatibilis modelltelepítéssel
 - Az [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — jelentkezzen be ezzel: `az login`
 
 ### Szükséges környezeti változók
@@ -68,7 +68,7 @@ az login
 
 ### Mintakód
 
-A kódpélda futtatásához,
+A kódpélda futtatásához
 
 ```bash
 # zsh/bash
@@ -82,21 +82,21 @@ Vagy a dotnet CLI használatával:
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-A teljes kódért tekintse meg ezt: [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs).
+Lásd [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) a teljes kódot.
 
 ## 🎓 Főbb tanulságok
 
-1. **Ügynökarchitektúra**: A Microsoft Agent Framework letisztult, típusbiztos megközelítést kínál AI-ügynökök .NET-ben történő létrehozásához
-2. **Eszközintegráció**: A `[Description]` attribútummal ellátott függvények az ügynök számára elérhető eszközökké válnak
+1. **Ügynökarchitektúra**: A Microsoft Agent Framework letisztult, típusbiztos megközelítést kínál AI-ügynökök .NET-ben történő építéséhez
+2. **Eszközintegráció**: Az ezzel ellátott függvények `[Description]` attribútumok az ügynök számára elérhető eszközökké válnak
 3. **Konfigurációkezelés**: A környezeti változók és a biztonságos hitelesítőadat-kezelés követi a .NET bevált gyakorlatait
-4. **Microsoft Foundry Responses API**: Az ügynök az Azure.AI.Projects SDK-n keresztül használja a Microsoft Foundry Responses API-t
+4. **Microsoft Foundry Responses API**: Az ügynök a Microsoft Foundry Responses API-t használja az Azure.AI.Projects SDK-n keresztül
 
 ## 🔗 További források
 
-- [Microsoft Agent Framework dokumentáció](https://learn.microsoft.com/agent-framework)
+- [Microsoft Agent Framework-dokumentáció](https://learn.microsoft.com/agent-framework)
 - [Microsoft Foundry SDK-k](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET egyfájlos alkalmazások](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

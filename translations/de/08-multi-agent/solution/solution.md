@@ -1,21 +1,25 @@
-**Agentspezifisch für den Kundenserviceprozess**:
+**Agents, die speziell für den Kundenserviceprozess zuständig sind**:
 
-- **Customer agent**: Dieser Agent repräsentiert den Kunden und ist dafür verantwortlich, den Supportprozess zu starten.
-- **Support agent**: Dieser Agent steht für den Supportprozess und ist dafür zuständig, dem Kunden Unterstützung zu bieten.
-- **Escalation agent**: Dieser Agent repräsentiert den Eskalationsprozess und ist dafür verantwortlich, Probleme an eine höhere Supportebene weiterzuleiten.
-- **Resolution agent**: Dieser Agent steht für den Lösungsprozess und ist dafür zuständig, alle während des Supportprozesses auftretenden Probleme zu beheben.
-- **Feedback agent**: Dieser Agent repräsentiert den Feedbackprozess und ist dafür verantwortlich, Rückmeldungen vom Kunden einzuholen.
-- **Notification agent**: Dieser Agent steht für den Benachrichtigungsprozess und ist dafür zuständig, den Kunden in verschiedenen Phasen des Supportprozesses zu informieren.
-- **Analytics agent**: Dieser Agent repräsentiert den Analyseprozess und ist dafür verantwortlich, Daten im Zusammenhang mit dem Supportprozess auszuwerten.
-- **Audit agent**: Dieser Agent steht für den Prüfungsprozess und sorgt dafür, dass der Supportprozess korrekt durchgeführt wird.
-- **Reporting agent**: Dieser Agent repräsentiert den Berichtsprozess und ist dafür zuständig, Berichte über den Supportprozess zu erstellen.
-- **Knowledge agent**: Dieser Agent steht für den Wissensprozess und ist verantwortlich für die Pflege einer Wissensdatenbank mit Informationen zum Supportprozess.
-- **Security agent**: Dieser Agent repräsentiert den Sicherheitsprozess und sorgt für die Sicherheit des Supportprozesses.
-- **Quality agent**: Dieser Agent steht für den Qualitätsprozess und ist dafür verantwortlich, die Qualität des Supportprozesses sicherzustellen.
-- **Compliance agent**: Dieser Agent repräsentiert den Compliance-Prozess und stellt sicher, dass der Supportprozess den Vorschriften und Richtlinien entspricht.
-- **Training agent**: Dieser Agent steht für den Schulungsprozess und ist dafür zuständig, Supportmitarbeiter darin zu schulen, wie sie Kunden am besten unterstützen.
+- **Kundenagent**: Dieser Agent vertritt den Kunden und ist dafür verantwortlich, den Supportprozess einzuleiten.
+- **Supportagent**: Dieser Agent vertritt den Supportprozess und ist dafür verantwortlich, dem Kunden Unterstützung zu bieten.
+- **Eskalationsagent**: Dieser Agent vertritt den Eskalationsprozess und ist dafür verantwortlich, Probleme an eine höhere Supportebene weiterzuleiten.
+- **Lösungsagent**: Dieser Agent vertritt den Lösungsprozess und ist dafür verantwortlich, alle Probleme zu lösen, die während des Supportprozesses auftreten.
+- **Feedbackagent**: Dieser Agent vertritt den Feedbackprozess und ist dafür verantwortlich, Feedback vom Kunden einzuholen.
+- **Benachrichtigungsagent**: Dieser Agent vertritt den Benachrichtigungsprozess und ist dafür verantwortlich, den Kunden in verschiedenen Phasen des Supportprozesses zu benachrichtigen.
+- **Analyseagent**: Dieser Agent vertritt den Analyseprozess und ist dafür verantwortlich, Daten zum Supportprozess auszuwerten.
+- **Auditagent**: Dieser Agent vertritt den Auditprozess und ist dafür verantwortlich, den Supportprozess zu prüfen, um sicherzustellen, dass er ordnungsgemäß durchgeführt wird.
+- **Berichtsagent**: Dieser Agent vertritt den Berichtsprozess und ist dafür verantwortlich, Berichte zum Supportprozess zu erstellen.
+- **Wissensagent**: Dieser Agent vertritt den Wissensprozess und ist dafür verantwortlich, eine Wissensdatenbank mit Informationen zum Supportprozess zu pflegen.
+- **Sicherheitsagent**: Dieser Agent vertritt den Sicherheitsprozess und ist dafür verantwortlich, die Sicherheit des Supportprozesses zu gewährleisten.
+- **Qualitätsagent**: Dieser Agent vertritt den Qualitätsprozess und ist dafür verantwortlich, die Qualität des Supportprozesses sicherzustellen.
+- **Compliance-Agent**: Dieser Agent vertritt den Compliance-Prozess und ist dafür verantwortlich, sicherzustellen, dass der Supportprozess Vorschriften und Richtlinien entspricht.
+- **Schulungsagent**: Dieser Agent vertritt den Schulungsprozess und ist dafür verantwortlich, Supportagenten darin zu schulen, wie sie Kunden unterstützen können.
 
-Das sind einige Agents – war das mehr oder weniger, als du erwartet hast?
+Das sind einige Agenten. Waren es mehr oder weniger, als du erwartet hast?
 
-**Haftungsausschluss**:  
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Für wichtige Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Nutzung dieser Übersetzung entstehen.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,80 +1,107 @@
 ---
 name: testing-course-samples
+description: Utilizar quando for solicitado validar, testar, fazer um teste rápido
+  ou executar o notebook e os exemplos de código do curso com uma configuração ativa
+  do Microsoft Foundry / Azure OpenAI. Abrange a configuração do ambiente (.env, az
+  login, pacotes), o executor scripts/validate-notebooks.ps1, a interpretação dos
+  resultados PASS/FAIL e as lições que precisam de recursos adicionais (Azure AI Search,
+  GitHub MCP, Foundry Local, Playwright).
 ---
-# Testar os Exemplos do Curso
+# Testar os exemplos do curso
 
-Valide que os cadernos da lição e os exemplos de código funcionam numa configuração live 
-Microsoft Foundry / Azure OpenAI. O repositório inclui um executor em 
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) que 
-executa todos os cadernos Python sem interface e imprime uma matriz PASS/FAIL.
+Validar que os blocos de notas das aulas e os exemplos de código são executados com uma configuração ativa do
+Microsoft Foundry / Azure OpenAI. O repositório inclui um executor em
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) que
+executa todos os blocos de notas Python sem interface gráfica e apresenta uma matriz PASS/FAIL.
 
-## Quando usar
-- "Validar todos os cadernos / exemplos na minha subscrição Azure."
-- "Fazer um teste rápido do curso após atualizar pacotes ou alterar modelos."
-- "Quais lições ainda passam / falham em live?"
+## Quando utilizar
+- "Validar todos os blocos de notas e / exemplos com a minha subscrição do Azure."
+- "Testar rapidamente o curso após atualizar os pacotes ou alterar os modelos."
+- "Que aulas ainda passam / ou falham em produção?"
 
-Não utilize isto para o AI Smoke Test GitHub Action (que valida agentes *implantados* 
-hospedados — veja [`tests/README.md`](../../../tests/README.md)). Esta ferramenta 
-executa os cadernos localmente.
+Não **utilize** isto para a ação do GitHub AI Smoke Test (que valida *implementados*
+agentes alojados — consulte [`tests/README.md`](../../../tests/README.md)). Esta competência
+executa os blocos de notas localmente.
 
 ## Pré-requisitos (verificar primeiro)
+Antes de iniciar o Python ou instalar dependências, reveja o executor e o
+conteúdo de cada bloco de notas que tenciona executar. Utilize `-List` para pré-visualizar a seleção
+sem iniciar o Python. Não execute branches de PR não revistas nem clones adulterados
+num ambiente com credenciais.
+
 1. **Python 3.12+** com as dependências do curso: `python -m pip install -r requirements.txt`
-   mais o executor: `python -m pip install nbconvert ipykernel`.
-2. **`.env` na raiz do repositório** (copiar desde [`.env.example`](../../../../../.env.example)) com pelo menos:
-   - `AZURE_AI_PROJECT_ENDPOINT` — endpoint do projeto Foundry
+   e o executor: `python -m pip install nbconvert ipykernel`.
+2. **`.env` na raiz do repositório** (copie de [`.env.example`](../../../../../.env.example)) com, pelo menos:
+   - `AZURE_AI_PROJECT_ENDPOINT` — ponto final do projeto Foundry
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — um deployment não descontinuado (ex: `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — uma implementação não obsoleta (por exemplo, `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) e `AZURE_OPENAI_DEPLOYMENT`
-     para lições que chamam o Azure OpenAI diretamente (Lição 06, 02-azure-openai, 14 handoff/human-loop).
-3. **`az login`** concluído — os exemplos autenticam com `AzureCliCredential` (Entra ID, sem chave).
-4. Verificar que o deployment do modelo existe:
+     para aulas que chamam diretamente o Azure OpenAI (Aula 06, 02-azure-openai, transferência 14/com intervenção humana).
+3. **`az login`** concluídas — os exemplos autenticam-se com `AzureCliCredential` (Microsoft Entra ID, sem chave).
+4. Verifique se a implementação do modelo existe:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
 ## Executar a validação
 ```powershell
-# Todos os notebooks Python (exclui .NET, .venv, site-packages, traduções, recursos de competências)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# Uma única lição, com um limite de tempo mais longo por célula
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Apenas listar o que seria executado (sem execução)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Interpretador explícito (se `python` não estiver no PATH, por exemplo, alias da Windows Store)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-O script grava cópias executadas, logs por caderno, e `results.json` em
+A execução falha em modo fechado sem `-TrustSelectedNotebooks` e um filtro de seleção
+(`-Filter`, `-Only`, nem `-All`). `-All` podem ser combinados com filtros de seleção.
+Os filtros são seletores por conveniência, não limites de segurança; os caracteres universais abrangentes podem
+incluir blocos de notas recém-adicionados. Reveja o conteúdo selecionado, não apenas os nomes dos ficheiros.
+
+O reconhecimento de confiança **não é uma sandbox**, uma verificação de assinatura nem uma garantia de que
+um bloco de notas é seguro. O código dos blocos de notas é executado com os privilégios do utilizador e pode aceder a
+ficheiros legíveis (incluindo `.env`), variáveis de ambiente herdadas, recursos de rede
+e credenciais do Azure disponíveis. Um bloco de notas sob controlo de versões ou uma árvore Git limpa
+não estabelecem confiança. Um executor modificado maliciosamente pode remover a sua própria barreira.
+Utilize um executor de confiança e isolamento aplicado separadamente, sem credenciais nem
+montagens sensíveis se precisar de inspecionar ou executar código genuinamente não fiável.
+
+O script escreve cópias executadas, registos por bloco de notas e `results.json` em
 `$env:TEMP\aiab-nbval` e termina com o número de falhas.
 
-Falhas transitórias (limites HTTP 429 de taxa de uma subscrição partilhada, um ocasional
-problema de token `AzureCliCredential` ou timeout) são automaticamente re-tentadas
-(`-Retries`, padrão 2, com `-RetryDelaySeconds` em recuo, padrão 20). Se um
-deployment de modelo regularmente gerar 429, verifique a quota TPM GlobalStandard
-da subscrição (`az cognitiveservices usage list -l <region>`) — aumentar a capacidade de um
-único deployment não ajuda quando a quota da *subscrição* está esgotada.
+As falhas transitórias (limites de taxa HTTP 429 numa subscrição partilhada, uma falha ocasional do token
+`AzureCliCredential` ou um tempo limite) são repetidas automaticamente
+(`-Retries`, 2 vezes por predefinição, com `-RetryDelaySeconds` espera progressiva, 20 por predefinição). Se uma
+implementação do modelo receber erros 429 regularmente, verifique a quota GlobalStandard de
+TPM (`az cognitiveservices usage list -l <region>`) — aumentar a capacidade de uma única
+implementação não ajuda quando a *subscrição* quota está esgotada.
 
 ## Interpretar os resultados
-- `PASS` — o caderno executou completamente sem erro em células.
-- `FAIL` — mostra a primeira linha `*Error` / `*Exception`; abra o arquivo
-  `log_*.txt` correspondente na pasta de output para o traceback completo.
-- Uma falha de um único caderno é limitada por `-Timeout` (por célula), assim uma célula
-  com interação humana bloqueada aparece como `StdinNotImplementedError` em vez de travar.
+- `PASS` — o bloco de notas foi executado do início ao fim sem erros nas células.
+- `FAIL` — é apresentada a primeira `*Error` / `*Exception` linha; abra o ficheiro correspondente
+  `log_*.txt` no diretório de saída para ver o traceback completo.
+- A falha de um único bloco de notas é limitada a `-Timeout` (por célula), pelo que uma célula bloqueada de
+  intervenção humana é apresentada como `StdinNotImplementedError` em vez de ficar bloqueada.
 
-## Lições que precisam de recursos extra (espera-se que falhem sem eles)
-| Lição | Requisito extra |
+## Aulas que necessitam de recursos adicionais (que se espera que falhem sem esses recursos)
+| Aula | Requisito adicional |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, chave) — tem um caminho alternativo em memória |
-| 11 MCP / GitHub | Servidor GitHub MCP + PAT |
-| 13 memória (cognee) | `cognee` configurado com um provedor de modelo |
-| 15 uso de browser | Browsers Playwright instalados (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 agente local | Runtime Foundry Local + um modelo Qwen descarregado (no dispositivo, sem cloud) |
-| Cadernos `*-dotnet-*` | Kernel .NET Interactive (excluído por padrão; usar `-IncludeDotnet`) |
+| 05 RAG agêntico | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, chave) — tem um caminho alternativo em memória |
+| 11 MCP / GitHub | servidor GitHub MCP + PAT |
+| 13 memória (cognee) | `cognee` configurado com um fornecedor de modelos |
+| 15 browser-use | navegadores Playwright instalados (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 agente local | runtime Foundry Local + um modelo Qwen transferido (no dispositivo, sem cloud) |
+| `*-dotnet-*` blocos de notas | kernel .NET Interactive (excluído por predefinição; utilize `-IncludeDotnet`) |
 
-## Reportar resultados
-Resuma numa tabela PASS/FAIL agrupada por lição. Separe regressões genuínas
-(bugs no código/configuração para corrigir) de falhas de ambiente (falta de Search/Foundry Local/PAT),
-e aponte o `log_*.txt` falhado para cada falha real.
+## Comunicar os resultados
+Resuma numa tabela PASS/FAIL agrupada por aula. Separe regressões genuínas
+(de código/e erros de configuração a corrigir) de lacunas no ambiente (falta do Search/Foundry Local/PAT),
+e indique o `log_*.txt` para cada falha real.
 
 ---
 

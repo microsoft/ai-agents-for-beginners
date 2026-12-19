@@ -1,44 +1,42 @@
 ---
 name: jupyter-notebook
-description: ユーザーが実験、探索、またはチュートリアル用の Jupyter Notebook（`.ipynb`）を作成、スキャフォールド、または編集するよう依頼したときに使用します。バンドルされたテンプレートを優先し、ヘルパースクリプト
-  `new_notebook.py` を実行してクリーンな開始ノートブックを生成してください。
 ---
-# Jupyter Notebookのスキル
+# Jupyter Notebookスキル
 
-クリーンで再現可能な Jupyter Notebook を、主に次の2つのモード向けに作成します:
+主に次の2つの用途向けに、整然として再現可能なJupyter Notebookを作成します。
 
-- 実験および探索的解析
-- チュートリアルおよび教育向けのウォークスルー
+- 実験と探索的分析
+- チュートリアルと教育向けの手順解説
 
-同梱のテンプレートとヘルパースクリプトを使うことで、一貫した構造を保ち、JSONのミスを減らすことを推奨します。
+一貫した構成にし、JSONのミスを減らすため、同梱のテンプレートとヘルパースクリプトを優先して使用してください。
 
-## いつ使うか
-- 新しい `.ipynb` ノートブックをゼロから作成するとき。
-- ラフなノートやスクリプトを構造化されたノートブックに変換するとき。
-- 既存のノートブックをより再現可能で読みやすくリファクタリングするとき。
-- 他の人が読むまたは再実行する実験やチュートリアルを作成するとき。
+## 使用する場面
+- 新しい `.ipynb` ノートブックをゼロから作成する。
+- 大まかなメモやスクリプトを、構成の整ったノートブックに変換する。
+- 既存のノートブックをリファクタリングし、再現性と読みやすさを高める。
+- 他の人が読んだり再実行したりする実験やチュートリアルを作成する。
 
-## 決定木分析
-- リクエストが探索的、分析的、または仮説駆動型であれば、`experiment` を選びます。
-- リクエストが指導的、段階的、または特定の対象者向けであれば、`tutorial` を選びます。
-- 既存のノートブックを編集する場合はリファクタとして扱い、意図を保持して構造を改善します。
+## 判断フロー
+- 依頼が探索的、分析的、または仮説主導型の場合は、 `experiment`.
+- 依頼が教育的、段階的、または特定の対象者向けの場合は、 `tutorial`.
+- 既存のノートブックを編集する場合は、リファクタリングとして扱い、意図を保ちながら構成を改善します。
 
-## スキルパス（一度設定）
+## スキルのパス (一度設定)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-ユーザー限定スキルは `$CODEX_HOME/skills` ディレクトリにインストールされます（デフォルト：`~/.codex/skills`）。
+ユーザー単位のスキルは次の場所にインストールされます `$CODEX_HOME/skills` (デフォルト: `~/.codex/skills`).
 
 ## ワークフロー
-1. インテントを確定する。
-ノートブックの種類（`experiment` または `tutorial`）を特定する。
-目的、対象ユーザー、完了状態を明確にする。
+1. 目的を明確にする。
+ノートブックの種類を特定します: `experiment` または `tutorial`.
+目的、対象者、「完了」がどのような状態かを明確にします。
 
-2. テンプレートからスキャフォールディングする。
-ヘルパースクリプトを使用することで、ノートブックのJSONを手作業で作成する必要がなくなります。
+2. テンプレートからひな型を作成する。
+生のノートブックJSONを手作業で作成せずに済むよう、ヘルパースクリプトを使用します。
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -53,60 +51,61 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --title "Intro to embeddings" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
-3. ノートブックには、実行可能な小さなステップを記述してください。
-各コードセルは、1つのステップに焦点を絞ってください。
-目的と期待される結果を説明する短いマークダウンセルを追加してください。
-短い要約で済む場合は、長くて冗長な出力は避けてください。
 
-4. 適切なパターンを適用します。
-実験については、`references/experiment-patterns.md` を参照してください。
-チュートリアルについては、`references/tutorial-patterns.md` を参照してください。
+3. 小さく実行可能な手順でノートブックを作成する。
+各コードセルでは、1つの手順に集中します。
+目的と期待される結果を説明する短いMarkdownセルを追加します。
+短い要約で済む場合は、大きく冗長な出力を避けます。
 
-5. 既存のノートブックを編集する際は、安全に作業を進めてください。
-ノートブックの構造を維持し、全体の流れを改善する場合を除き、セルの順序変更は避けてください。
-全面的な書き換えよりも、対象を絞った編集を優先してください。
-どうしてもJSONファイルを編集する必要がある場合は、まず`references/notebook-structure.md`を確認してください。
+4. 適切なパターンを適用する。
+実験では、次の手順に従います: `references/experiment-patterns.md`.
+チュートリアルでは、次の手順に従います: `references/tutorial-patterns.md`.
+
+5. 既存のノートブックを扱う際は、安全に編集する。
+ノートブックの構成を維持し、全体の流れが改善される場合を除き、セルの並べ替えは避けます。
+全面的な書き直しより、対象を絞った編集を優先します。
+生のJSONを編集する必要がある場合は、 `references/notebook-structure.md` を先に確認します。
 
 6. 結果を検証する。
-環境が許せば、ノートブックを最初から最後まで実行してください。
-実行できない場合は、その旨を明記し、ローカル環境での検証方法を指示してください。
-最終合格チェックリストは、`references/quality-checklist.md` を参照してください。
+環境が許す場合は、ノートブックを先頭から最後まで実行します。
+実行できない場合は、その旨を明記し、ローカルでの検証方法を示します。
+最終確認には、次のチェックリストを使用します: `references/quality-checklist.md`.
 
 ## テンプレートとヘルパースクリプト
-- テンプレートは `assets/experiment-template.ipynb` と `assets/tutorial-template.ipynb` にあります。
-- ヘルパースクリプトはテンプレートを読み込み、タイトルセルを更新し、ノートブックを作成します。
+- テンプレートは `assets/experiment-template.ipynb` および `assets/tutorial-template.ipynb`.
+- ヘルパースクリプトはテンプレートを読み込み、タイトルセルを更新して、ノートブックを書き出します。
 
 スクリプトのパス:
-- `$JUPYTER_NOTEBOOK_CLI`（インストール時のデフォルト: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`）
+- `$JUPYTER_NOTEBOOK_CLI` (インストール時のデフォルト: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## 一時ファイルと出力ファイルの保存規則
-- 中間ファイルは `tmp/jupyter-notebook/` に保存し、作業完了後に削除してください。
-- このリポジトリで作業する場合は、最終成果物を `output/jupyter-notebook/` に保存してください。
-- 安定した、分かりやすいファイル名を使用してください（例：`ablation-temperature.ipynb`）。
+## 一時ファイルと出力の規則
+- 中間ファイルには `tmp/jupyter-notebook/` を使用し、作業が終わったら削除します。
+- 最終成果物は `output/jupyter-notebook/` このリポジトリで作業する場合は、の下に保存します。
+- 安定した、内容の分かりやすいファイル名を使用します (例: `ablation-temperature.ipynb`).
 
-## 依存関係（必要な場合のみインストールしてください）
-依存関係の管理には`uv`の使用を推奨します。
+## 依存関係 (必要な場合にのみインストール)
+依存関係の管理には `uv` を優先して使用します。
 
-ローカルノートブック実行のためのオプションのPythonパッケージ：
+ノートブックをローカルで実行する場合に使用できる任意のPythonパッケージ:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-同梱されているスキャフォールディングスクリプトはPython標準ライブラリのみを使用しており、追加の依存関係は不要です。
+同梱のひな型作成スクリプトはPython標準ライブラリのみを使用し、追加の依存関係は必要ありません。
 
 ## 環境
 必須の環境変数はありません。
 
-## 参照マップ
-- `references/experiment-patterns.md`: 実験の構成と経験則。
-- `references/tutorial-patterns.md`: チュートリアルの構成と教育的な流れ。
-- `references/notebook-structure.md`: ノートブックJSONの構造と安全な編集ルール。
+## 参照先一覧
+- `references/experiment-patterns.md`: 実験の構成とヒューリスティック。
+- `references/tutorial-patterns.md`: チュートリアルの構成と教育の流れ。
+- `references/notebook-structure.md`: ノートブックJSONの形式と安全な編集ルール。
 - `references/quality-checklist.md`: 最終検証チェックリスト。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-免責事項：
-本書はAI翻訳サービス「[Co-op Translator](https://github.com/Azure/co-op-translator)」を使用して翻訳されました。正確さには努めていますが、自動翻訳には誤りや不正確な箇所が含まれる可能性があります。原文（原言語の文書）を正本としてご参照ください。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈の相違についても、当社は責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

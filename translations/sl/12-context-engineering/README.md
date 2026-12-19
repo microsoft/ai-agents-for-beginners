@@ -1,184 +1,183 @@
-# Inženiring konteksta za AI agente
+# Inženiring konteksta za agente UI
 
 [![Inženiring konteksta](../../../translated_images/sl/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
 
-> _(Kliknite zgornjo sliko za ogled videa tega učnega gradiva)_
+> _(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
 
-Razumevanje kompleksnosti aplikacije, za katero razvijate AI agenta, je pomembno za izdelavo zanesljivega agenta. Potrebujemo AI agente, ki učinkovito upravljajo informacije za reševanje kompleksnih potreb, ki presegajo samo inženiring promptov.
+Razumevanje zapletenosti aplikacije, za katero gradite agenta UI, je pomembno za njegovo zanesljivost. Graditi moramo agente UI, ki učinkovito upravljajo informacije, da bi zadostili kompleksnim potrebam, ki presegajo promptno inženirstvo.
 
-V tem učnem gradivu bomo pogledali, kaj je inženiring konteksta in njegova vloga pri gradnji AI agentov.
+V tej lekciji bomo obravnavali, kaj je inženiring konteksta in kakšna je njegova vloga pri gradnji agentov UI.
 
 ## Uvod
 
-To učnim gradivu bo zajemalo:
+V tej lekciji bomo obravnavali:
 
-• **Kaj je inženiring konteksta** in zakaj se razlikuje od inženiringa promptov.
+• **Kaj je inženiring konteksta** in zakaj se razlikuje od promptnega inženirstva.
 
-• **Strategije za učinkovit inženiring konteksta**, vključno s pisanjem, izbiranjem, stiskanjem in izoliranjem informacij.
+• **Strategije za učinkovit inženiring konteksta**, vključno s tem, kako zapisovati, izbirati, stiskati in izolirati informacije.
 
-• **Pogoste napake v kontekstu**, ki lahko ovirajo vaš AI agent, in kako jih odpraviti.
+• **Pogoste napake v kontekstu** ki lahko iztirijo vašega agenta UI, in kako jih odpraviti.
 
-## Cilji učenja
+## Učni cilji
 
-Po zaključku tega učnega gradiva boste razumeli, kako:
+Po zaključku te lekcije boste razumeli, kako:
 
-• **Določiti inženiring konteksta** in ga ločiti od inženiringa promptov.
+• **opredeliti inženiring konteksta** in ga razlikovati od promptnega inženirstva.
 
-• **Prepoznati ključne komponente konteksta** v aplikacijah velikih jezikovnih modelov (LLM).
+• **prepoznati ključne sestavine konteksta** v aplikacijah velikih jezikovnih modelov (LLM) .
 
-• **Uporabiti strategije za pisanje, izbor, stiskanje in izolacijo konteksta**, da izboljšate zmogljivost agenta.
+• **uporabiti strategije za zapisovanje, izbiranje, stiskanje in izoliranje konteksta** za izboljšanje delovanja agenta.
 
-• **Prepoznati pogoste napake v kontekstu**, kot so zastrupljanje, motenje, zmeda in konflikti ter uporabiti tehnike za njihovo ublažitev.
+• **prepoznati pogoste napake v kontekstu** kot so zastrupljanje, odvračanje pozornosti, zmeda in konflikt, ter uporabiti tehnike za njihovo ublažitev.
 
 ## Kaj je inženiring konteksta?
 
-Za AI agente je kontekst tisto, kar vodi načrtovanje AI agenta za izvedbo določenih dejanj. Inženiring konteksta je praksa zagotavljanja, da AI agent ima prave informacije za dokončanje naslednjega koraka naloge. Okno konteksta je omejeno po velikosti, zato kot graditelji agentov moramo razviti sisteme in procese za upravljanje dodajanja, odstranjevanja in stiskanja informacij v oknu konteksta.
+Pri agentih UI kontekst usmerja načrtovanje dejanj agenta UI. Inženiring konteksta je praksa zagotavljanja, da ima agent UI prave informacije za izvedbo naslednjega koraka naloge. Velikost kontekstnega okna je omejena, zato moramo kot snovalci agentov zgraditi sisteme in procese za upravljanje dodajanja, odstranjevanja in zgoščevanja informacij v kontekstnem oknu.
 
-### Inženiring promptov vs inženiring konteksta
+### Promptno inženirstvo in inženiring konteksta
 
-Inženiring promptov se osredotoča na en nabor statičnih navodil za učinkovito usmerjanje AI agentov z nizom pravil. Inženiring konteksta pa upravlja dinamičen nabor informacij, vključno z začetnim promptom, da zagotovi, da ima AI agent skozi čas to, kar potrebuje. Glavna ideja inženiringa konteksta je narediti ta proces ponovljiv in zanesljiv.
+Promptno inženirstvo se osredotoča na en sam nabor statičnih navodil, ki agenta UI učinkovito usmerjajo z določenimi pravili. Inženiring konteksta pa pomeni upravljanje dinamičnega nabora informacij, vključno z začetnim pozivom, da zagotovimo, da ima agent UI sčasoma vse, kar potrebuje. Osrednja zamisel inženiringa konteksta je, da ta proces postane ponovljiv in zanesljiv.
 
 ### Vrste konteksta
 
 [![Vrste konteksta](../../../translated_images/sl/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
 
-Pomembno je vedeti, da kontekst ni le ena stvar. Informacije, ki jih AI agent potrebuje, lahko prihajajo iz različnih virov in na nas je, da zagotovimo, da ima agent dostop do teh virov:
+Pomembno je vedeti, da kontekst ni le ena sama stvar. Informacije, ki jih potrebuje agent UI, lahko prihajajo iz različnih virov, naša naloga pa je zagotoviti, da ima agent dostop do njih:
 
-Vrste konteksta, ki jih lahko AI agent upravlja, vključujejo:
+Vrste konteksta, ki jih bo agent UI morda moral upravljati, vključujejo:
 
-• **Navodila:** To so kot "pravila" za agenta – prompti, sistemska sporočila, primeri z nekaj poskusi (ki pokažejo AI, kako nekaj narediti) in opisi orodij, ki jih lahko uporablja. Tu se osredotočenost inženiringa promptov povezuje z inženiringom konteksta.
+• **Navodila:** Ta so podobna agentovim »pravilom« – pozivom, sistemskim sporočilom in primerom few-shot, (ki UI prikazujejo, kako nekaj narediti), ter opisom orodij, ki jih lahko uporablja. Tu se področji promptnega inženirstva in inženiringa konteksta prepletata.
 
-• **Znanje:** To vključuje dejstva, informacije pridobljene iz podatkovnih baz ali dolgoročne spomine, ki jih je agent akumuliral. Vključuje sistem Retrieval Augmented Generation (RAG), če agent potrebuje dostop do različnih skladišč znanja in podatkovnih baz.
+• **Znanje:** To vključuje dejstva, informacije, pridobljene iz podatkovnih baz, in dolgoročne spomine, ki jih je agent nabral. Sem spada tudi vključitev sistema Retrieval Augmented Generation (RAG) , če agent potrebuje dostop do različnih zbirk znanja in podatkovnih baz.
 
-• **Orodja:** To so definicije zunanjih funkcij, API-jev in MCP strežnikov, ki jih agent lahko kliče, skupaj s povratnimi informacijami (rezultati), ki jih pridobi z uporabo teh orodij.
+• **Orodja:** To so opredelitve zunanjih funkcij, API-jev in strežnikov MCP, ki jih lahko agent pokliče, skupaj s povratnimi informacijami (o rezultatih) njihove uporabe.
 
-• **Zgodovina pogovora:** Trenutni dialog z uporabnikom. S časom ti pogovori postajajo daljši in bolj kompleksni, kar zavzame prostor v oknu konteksta.
+• **Zgodovina pogovora:** Tekoči dialog z uporabnikom. Sčasoma postajajo ti pogovori daljši in zapletenejši, zato zavzamejo prostor v kontekstnem oknu.
 
-• **Uporabniške preference:** Informacije o uporabnikovih všečih in nevšečih skozi čas. Te bi lahko bile shranjene in klicane pri sprejemanju ključnih odločitev, da se uporabniku pomaga.
+• **Uporabniške preference:** Informacije o tem, kaj je uporabniku všeč ali ne, ki se jih agent sčasoma nauči. Te informacije lahko shrani in jih uporabi pri sprejemanju pomembnih odločitev, da bi pomagal uporabniku.
 
 ## Strategije za učinkovit inženiring konteksta
 
 ### Strategije načrtovanja
 
-[![Najboljše prakse inženiringa konteksta](../../../translated_images/sl/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
+[![Najboljše prakse za inženiring konteksta](../../../translated_images/sl/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
 
-Dober inženiring konteksta se začne z dobrim načrtovanjem. Tukaj je pristop, ki vam bo pomagal začeti razmišljati o uporabi koncepta inženiringa konteksta:
+Dober inženiring konteksta se začne z dobrim načrtovanjem. Spodaj je pristop, ki vam bo pomagal začeti razmišljati o uporabi koncepta inženiringa konteksta:
 
-1. **Določite jasne rezultate** - Rezultati nalog, ki jih bodo AI agenti opravili, morajo biti jasno določeni. Odgovorite na vprašanje - "Kako bo svet izgledal, ko bo AI agent zaključil svojo nalogo?" Z drugimi besedami, kakšna sprememba, informacija ali odgovor naj uporabnik dobi po interakciji z AI agentom.
-2. **Zemljevid konteksta** - Ko določite rezultate AI agenta, morate odgovoriti na vprašanje "Kakšne informacije AI agent potrebuje za dokončanje naloge?". Tako lahko začnete mapirati kontekst, kje so te informacije dostopne.
-3. **Ustvarite poti za kontekst** - Zdaj, ko veste, kje so informacije, morate odgovoriti na vprašanje "Kako bo agent pridobil te informacije?". To lahko naredite na različne načine, vključno z RAG, uporabo MCP strežnikov in drugih orodij.
+1. **Jasno opredelite rezultate** – Rezultati nalog, dodeljenih agentom UI, morajo biti jasno opredeljeni. Odgovorite na vprašanje: »Kako bo videti svet, ko bo agent UI končal svojo nalogo?« Z drugimi besedami: kakšno spremembo, informacijo ali odgovor naj bi uporabnik dobil po interakciji z agentom UI?
+2. **Začrtajte kontekst** – Ko opredelite rezultate dela agenta UI, morate odgovoriti na vprašanje: »Katere informacije potrebuje agent UI za dokončanje te naloge?« Tako lahko začnete določati, kje so te informacije na voljo.
+3. **Ustvarite kontekstne cevovode** – Zdaj, ko veste, kje so informacije, morate odgovoriti na vprašanje: »Kako bo agent pridobil te informacije?« To lahko dosežete na različne načine, med drugim z RAG, uporabo strežnikov MCP in drugimi orodji.
 
 ### Praktične strategije
 
-Načrtovanje je pomembno, vendar ko informacije začnejo pritekati v okno konteksta našega agenta, potrebujemo praktične strategije za njihovo upravljanje:
+Načrtovanje je pomembno, toda ko začnejo informacije pritekati v kontekstno okno agenta, potrebujemo praktične strategije za njihovo upravljanje:
 
 #### Upravljanje konteksta
 
-Medtem ko se nekatere informacije v okno konteksta dodajajo samodejno, je inženiring konteksta aktivno upravljanje s temi informacijami, kar lahko izvedemo s pomočjo nekaj strategij:
+Nekatere informacije se bodo v kontekstno okno dodale samodejno, vendar inženiring konteksta pomeni, da pri upravljanju teh informacij prevzamemo aktivnejšo vlogo. To lahko storimo z nekaj strategijami:
 
- 1. **Zapisnik agenta**
- Omogoča AI agentu, da si zabeleži pomembne informacije o trenutnih nalogah in interakcijah z uporabnikom med eno sejo. Ta zapisnik naj obstaja zunaj okna konteksta v datoteki ali objektnem prostoru, ki ga agent lahko pozneje v seji poišče, če je potrebno.
+ 1. **Agentova beležka**
+ Agentu UI omogoča, da si med posamezno sejo zapisuje pomembne informacije o trenutnih nalogah in interakcijah z uporabnikom. Beležka mora biti shranjena zunaj kontekstnega okna, v datoteki ali objektu med izvajanjem, do katerega lahko agent po potrebi pozneje dostopa v tej seji.
 
  2. **Spomini**
- Zapisniki so primerni za upravljanje informacij zunaj okna konteksta ene seje. Spomini omogočajo agentom shranjevanje in priklic ustreznih informacij čez več sej. To bi lahko vključevalo povzetke, uporabniške preference in povratne informacije za prihodnje izboljšave.
+ Beležke so primerne za upravljanje informacij zunaj kontekstnega okna posamezne seje. Spomini agentom omogočajo shranjevanje in pridobivanje pomembnih informacij v več sejah. To lahko vključuje povzetke, uporabniške preference in povratne informacije za prihodnje izboljšave.
 
  3. **Stiskanje konteksta**
-  Ko okno konteksta naraste in se približuje svoji omejitvi, lahko uporabimo tehnike, kot sta povzemanje in obrezovanje. To vključuje ohranjanje samo najbolj pomembnih informacij ali odstranitev starejših sporočil.
+  Ko se kontekstno okno veča in približuje svoji omejitvi, lahko uporabimo tehnike, kot sta povzemanje in krajšanje. Pri tem ohranimo le najpomembnejše informacije ali odstranimo starejša sporočila.
   
- 4. **Sistemi z več agenti**
-  Razvijanje sistemov z več agenti je oblika inženiringa konteksta, saj ima vsak agent svoje okno konteksta. Kako se ta kontekst deli in prenaša med različnimi agenti, je nekaj, kar je treba načrtovati pri gradnji teh sistemov.
+ 4. **Večagentni sistemi**
+  Razvoj večagentnega sistema je oblika inženiringa konteksta, saj ima vsak agent svoje kontekstno okno. Pri gradnji takih sistemov je treba načrtovati tudi, kako se kontekst deli in posreduje različnim agentom.
   
- 5. **Sandbox okolja**
-  Če agent potrebuje zagnati kodo ali obdelati velike količine informacij v dokumentu, to lahko porabi veliko število tokenov za obdelavo rezultatov. Namesto da bi vse to hranil v oknu konteksta, lahko agent uporabi sandbox okolje, ki lahko zažene kodo in le prebere rezultate ter druge relevantne informacije.
+ 5. **Pesku podobna okolja**
+  Če mora agent zagnati kodo ali obdelati velike količine informacij v dokumentu, lahko obdelava rezultatov zahteva veliko število žetonov. Namesto da vse to shranjuje v kontekstnem oknu, lahko agent uporabi peskovniško okolje, v katerem zažene kodo in prebere le rezultate ter druge pomembne informacije.
   
- 6. **Objekti stanja v izvajanju**
-   To dosežemo z ustvarjanjem vsebnikov informacij za upravljanje situacij, ko agent potrebuje dostop do določenih informacij. Pri kompleksni nalogi bi to agentu omogočilo shranjevanje rezultatov vsake podnaloge korak za korakom, kar omogoča, da ostane kontekst povezan samo s to specifično podnalogo.
+ 6. **Objekti stanja med izvajanjem**
+   To dosežemo z ustvarjanjem vsebnikov informacij za upravljanje situacij, v katerih agent potrebuje dostop do določenih informacij. Pri kompleksni nalogi bi tako agent lahko shranjeval rezultate vsakega podopravila sproti, korak za korakom, kontekst pa bi ostal povezan le s tem podopravilom.
 
-#### Pregledovanje konteksta
+#### Pregled konteksta
 
-Ko uporabite eno od teh strategij, je vredno preveriti, kaj je dejansko prejela naslednja klic modela. Koristno vprašanje za odpravljanje napak je:
+Ko uporabite eno od teh strategij, je vredno preveriti, kaj je dejansko prejela naslednja zahteva za model. Pri odpravljanju napak si lahko pomagate z vprašanjem:
 
-> Ali je agent naložil preveč konteksta, napačen kontekst ali pa je manjkalo potrebnega konteksta?
+> Ali je agent naložil preveč konteksta, napačen kontekst ali pa je spregledal kontekst, ki ga je potreboval?
 
-Za odgovor na to vprašanje ni potrebno beležiti surovih promptov, izhodov orodij ali vsebine spomina. V produkciji raje uporabljajte majhne zapise pregleda konteksta, ki zajamejo število, ID-je, heške in oznake pravil:
+Za odgovor na to vprašanje vam ni treba beležiti surovih pozivov, izhodov orodij ali vsebine spominov. V produkciji raje uporabljajte majhne zapise za pregled konteksta, ki zajemajo števila, ID-je, zgoščene vrednosti in oznake pravilnikov:
 
-- **Izbor:** Spremljajte, koliko kandidatnih kosov, orodij ali spominov je bilo obravnavanih, koliko jih je bilo izbranih in katero pravilo ali ocena je povzročila, da so ostali bili filtrirani.
-- **Stiskanje:** Zabeležite območje vira ali sledi ID, ID povzetka, ocenjeno število tokenov pred in po stiskanju ter ali je bila surova vsebina izključena iz naslednjega klica.
-- **Izolacija:** Zapišite, katera podnaloga se je izvajala v ločenem agentu, seji ali sandboxu, kateri omejeni povzetek je bil vrnjen in ali so veliki rezultati orodij ostali zunaj konteksta glavnega agenta.
-- **Spomin in RAG:** Shranjujte ID-je pridobljenih dokumentov, ID-je spomina, ocene, izbrane ID-je in stanje redakcije namesto celotnega pridobljenega besedila.
-- **Varnost in zasebnost:** Raje uporabljajte heške, ID-je, vedra tokenov in oznake pravil namesto občutljivega besedila prompta, argumentov orodij, rezultatov orodij ali teles uporabniškega spomina.
+- **Izbiranje:** Spremljajte, koliko kandidatnih odlomkov, orodij ali spominov je bilo upoštevanih, koliko jih je bilo izbranih ter katero pravilo ali ocena je povzročila izločitev preostalih.
+- **Stiskanje:** Zabeležite izvorni obseg ali ID sledi, ID povzetka, ocenjeno število žetonov pred stiskanjem in po njem ter podatek o tem, ali je bila surova vsebina izključena iz naslednje zahteve.
+- **Izolacija:** Zabeležite, katero podopravilo se je izvedlo v ločenem agentu, seji ali peskovniku, kakšen omejen povzetek je bil vrnjen in ali je obsežen izhod orodja ostal zunaj konteksta nadrejenega agenta.
+- **Pomnilnik in RAG:** Namesto celotnega pridobljenega besedila shranite ID-je pridobljenih dokumentov, ID-je spominov, ocene, izbrane ID-je in stanje redakcije.
+- **Varnost in zasebnost:** Namesto občutljivega besedila pozivov, argumentov orodij, rezultatov orodij ali vsebine uporabniških spominov raje uporabljajte zgoščene vrednosti, ID-je, razrede števila žetonov in oznake pravilnikov.
 
-Cilj ni hraniti več konteksta. Cilj je pustiti dovolj dokazov, da razvijalec lahko ugotovi, katera strategija konteksta je bila uporabljena in ali je spremenila naslednji klic modela na namenjen način.
+Cilj ni ohraniti več konteksta. Ohraniti želimo dovolj dokazov, da lahko razvijalec ugotovi, katera strategija konteksta je bila uporabljena in ali je predvideno vplivala na naslednjo zahtevo za model.
 
 ### Primer inženiringa konteksta
 
-Recimo, da želimo, da AI agent **"Rezervira potovanje v Pariz."**
+Recimo, da želimo, da agent UI **"Rezerviraj mi potovanje v Pariz."**
 
-• Preprost agent, ki uporablja samo inženiring promptov, bi morda samo odgovoril: **"V redu, kdaj želite iti v Pariz?**". Takrat je obdelal samo vaše neposredno vprašanje.
+• Preprost agent, ki uporablja samo promptno inženirstvo, bi lahko zgolj odgovoril: **"V redu, kdaj želite iti v Pariz?**". Obdelal je le vaše neposredno vprašanje v trenutku, ko ga je uporabnik zastavil.
 
-• Agent, ki uporablja strategije inženiringa konteksta, kot smo jih opisali, bi naredil veliko več. Preden odgovori, bi njegov sistem lahko:
+• Agent, ki uporablja opisane strategije inženiringa konteksta, bi naredil veliko več. Preden bi sploh odgovoril, bi lahko njegov sistem:
 
-  ◦ **Preveril koledar** za razpoložljive datume (pridobivanje podatkov v realnem času).
+  ◦ **preveril vaš koledar** in poiskal proste datume (ter pridobil podatke v realnem času).
 
- ◦ **Poklical pretekle potovalne preference** (iz dolgoročnega spomina), kot so vaša izbrana letalska družba, proračun ali ali imate raje direktne lete.
+ ◦ **priklical pretekle potovalne preference** (iz dolgoročnega pomnilnika) na primer o vaši priljubljeni letalski družbi, proračunu ali tem, ali imate raje direktne lete.
 
- ◦ **Prepoznal razpoložljiva orodja** za rezervacijo letov in hotelov.
+ ◦ **poiskal razpoložljiva orodja** za rezervacijo letov in hotelov.
 
-- Nato bi bil primer odgovora:  "Hej [Vaše ime]! Vidim, da ste prvi teden oktobra prosti. Naj poiščem direktne lete v Pariz na [izbrani letalski družbi] znotraj vašega običajnega proračuna [proračun]?". Ta bogatejši, kontekstualno ozaveščen odgovor kaže moč inženiringa konteksta.
+- Primer odgovora bi se lahko glasil: »Živjo [Your Name]! Vidim, da ste prosti prvi teden oktobra. Naj poiščem direktne lete v Pariz [Preferred Airline] v okviru vašega običajnega proračuna [Budget]?« Ta bogatejši odgovor, prilagojen kontekstu, ponazarja moč inženiringa konteksta.
 
 ## Pogoste napake v kontekstu
 
 ### Zastrupljanje konteksta
 
-**Kaj je to:** Ko halucinacija (napačna informacija, generirana z LLM) ali napaka vstopi v kontekst in se večkrat omenja, kar povzroči, da agent zasleduje nemogoče cilje ali razvije nesmiselne strategije.
+**Kaj je to:** Ko halucinacija ((napačna informacija, ki jo ustvari LLM)) ali napaka vstopi v kontekst in se nanjo večkrat sklicujemo, zaradi česar agent sledi nedosegljivim ciljem ali razvije nesmiselne strategije.
 
-**Kaj storiti:** Uporabite **preverjanje konteksta** in **izolacijo**. Validirajte informacije, preden jih dodate v dolgoročni spomin. Če zaznate možno zastrupljanje, začnite nove nitke konteksta, da preprečite širjenje napačnih informacij.
+**Kaj storiti:** Uvedite **preverjanje konteksta** in **karanteno**. Preverite informacije, preden jih dodate v dolgoročni pomnilnik. Če zaznate morebitno zastrupljanje, začnite nove niti konteksta, da preprečite širjenje napačnih informacij.
 
-**Primer rezervacije potovanja:** Vaš agent halucinira **direkten let z majhnega lokalnega letališča do oddaljenega mednarodnega mesta**, ki dejansko ne omogoča mednarodnih letov. Ta neobstoječi podatek o letu se shrani v kontekst. Kasneje, ko prosite agenta za rezervacijo, vztrajno išče vozovnice za to nemogočo pot, kar vodi do ponavljajočih napak.
+**Primer rezervacije potovanja:** Vaš agent si izmisli **direkten let z majhnega lokalnega letališča v oddaljeno mednarodno mesto** ki sploh ne ponuja mednarodnih letov. Ta neobstoječi podatek o letu se shrani v kontekst. Pozneje, ko agenta prosite za rezervacijo, še naprej išče vozovnice za to nemogočo pot, kar vodi do ponavljajočih se napak.
 
-**Rešitev:** Vključite korak, ki **preveri obstoj in poti letov s pomočjo API-ja v realnem času** _preden_ dodate podatek o letu v delovni kontekst agenta. Če validacija ne uspe, so napačne informacije "izolirane" in se ne uporabljajo naprej.
+**Rešitev:** Uvedite korak, ki **z API-jem v realnem času preveri obstoj leta in pot** _preden_ podatek o letu doda v delovni kontekst agenta. Če preverjanje ne uspe, se napačna informacija »da v karanteno« in se je ne uporablja več.
 
-### Moteči kontekst
+### Odvračanje pozornosti v kontekstu
 
-**Kaj je to:** Ko kontekst postane tako obsežen, da se model preveč osredotoči na nabrano zgodovino namesto na znanje iz usposabljanja, kar vodi do ponavljajočih ali neuporabnih dejanj. Modeli lahko začnejo delati napake že preden je okno konteksta polno.
+**Kaj je to:** Ko kontekst postane tako obsežen, da se model preveč osredotoča na nakopičeno zgodovino namesto na znanje, pridobljeno med učenjem, kar vodi v ponavljajoča se ali nekoristna dejanja. Modeli lahko začnejo delati napake, še preden je kontekstno okno polno.
 
-**Kaj storiti:** Uporabljajte **povzemanje konteksta**. Občasno stiskajte nabrane informacije v krajše povzetke, pri čemer ohranite pomembne podrobnosti in odstranite ponavljajočo se zgodovino. To pomaga "ponastaviti" fokus.
+**Kaj storiti:** Uporabite **povzemanje konteksta**. Občasno stisnite nakopičene informacije v krajše povzetke, pri čemer ohranite pomembne podrobnosti in odstranite odvečno zgodovino. Tako boste pomagali »ponastaviti« fokus.
 
-**Primer rezervacije potovanja:** Dolgo ste razpravljali o različnih sanjskih destinacijah za potovanje, vključno s podrobnim opisom vaše nahrbtnikarske poti od pred dvema letoma. Ko nazadnje prosite, da vam **"najdem poceni let za naslednji mesec,"** se agent zatakne na stare, nepomembne podrobnosti in nenehno sprašuje o vaši nahrbtnikarski opremi ali preteklih itinerarijih, pri tem pa zanemarja vašo aktualno zahtevo.
+**Primer rezervacije potovanja:** Že dolgo se pogovarjate o različnih sanjskih destinacijah, vključno s podrobnim pripovedovanjem o svojem pohodniškem potovanju izpred dveh let. Ko končno prosite agenta, naj **"mi poišče poceni let za** **naslednji mesec****,"** se agent zaplete v stare, nepomembne podrobnosti in vas še naprej sprašuje o pohodniški opremi ali preteklih načrtih poti, namesto da bi upošteval vašo trenutno zahtevo.
 
-**Rešitev:** Po določenem številu zamenjav ali ko kontekst preveč naraste, naj agent **povzame najnovejše in najbolj relevantne dele pogovora** – osredotočanje na trenutne datume potovanja in destinacijo – ter uporabi ta strnjen povzetek za naslednji klic LLM, medtem ko ne relevantni zgodovinski pogovor zavrže.
+**Rešitev:** Po določenem številu izmenjav ali ko kontekst postane preobsežen, naj agent **povzame najnovejše in najpomembnejše dele pogovora** – osredotoči naj se na trenutne datume potovanja in cilj – ter ta zgoščeni povzetek uporabi pri naslednji zahtevi za LLM, manj pomemben zgodovinski klepet pa zavrže.
 
-### Konfuzija konteksta
+### Zmeda v kontekstu
 
-**Kaj je to:** Ko nepotreben kontekst, pogosto v obliki prevelikega števila razpoložljivih orodij, povzroči, da model ustvari slabe odgovore ali kliče nepomembna orodja. Manjši modeli so še posebej dovzetni za to.
+**Kaj je to:** Ko nepotreben kontekst, pogosto v obliki prevelikega števila razpoložljivih orodij, povzroči, da model ustvari slabe odgovore ali pokliče nepomembna orodja. Manjši modeli so za to še posebej dovzetni.
 
-**Kaj storiti:** Uporabite **upravljanje izbire orodij** s tehnikami RAG. Shranjujte opise orodij v vektorski podatkovni bazi in izberite _samo_ najbolj relevantna orodja za vsako specifično nalogo. Raziskave kažejo, da je priporočljivo omejiti izbor orodij na manj kot 30.
+**Kaj storiti:** Uvedite **upravljanje nabora orodij** z uporabo tehnik RAG. Opise orodij shranite v vektorsko podatkovno bazo in izberite _samo_ najpomembnejša orodja za posamezno nalogo. Raziskave kažejo, da je izbiro orodij priporočljivo omejiti na manj kot 30.
 
-**Primer rezervacije potovanja:** Vaš agent ima dostop do desetine orodij: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations` itd. Vprašate: **"Kakšen je najboljši način za premikanje po Parizu?"** Zaradi velikega števila orodij se agent zmede in poskuša klicati `book_flight` _znotraj_ Pariza ali `rent_car`, čeprav raje uporabljate javni prevoz, ker se opisi orodij lahko prekrivajo ali pa preprosto ne zna izbrati najboljšega.
+**Primer rezervacije potovanja:** Vaš agent ima dostop do več deset orodij: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`itd. Vprašate: **"Kako se je najbolje premikati po Parizu?"** Zaradi velikega števila orodij se agent zmede in poskuša poklicati `book_flight` _v_ Parizu ali `rent_car` čeprav imate raje javni prevoz, saj se opisi orodij morda prekrivajo ali agent preprosto ne zna izbrati najprimernejšega.
 
-**Rešitev:** Uporabite **RAG nad opisi orodij**. Ko vprašate o premikanju po Parizu, sistem dinamično pridobi _samo_ najbolj relevantna orodja, kot so `rent_car` ali `public_transport_info`, glede na vaš poizvedbo, ter predstavi osredotočeno "izbor" orodij LLM-u.
+**Rešitev:** Uporabite **RAG za opise orodij**. Ko vprašate, kako se premikati po Parizu, sistem dinamično pridobi _samo_ najpomembnejša orodja, na primer `rent_car` ali `public_transport_info` glede na vaše vprašanje ter modelu LLM predstavi osredotočen nabor orodij.
 
-### Konflikt konteksta
+### Konflikt v kontekstu
 
-**Kaj je to:** Ko obstajajo nasprotujoče si informacije v kontekstu, kar vodi do nekonsistentnega sklepanja ali slabih končnih odgovorov. To se pogosto zgodi, ko informacije prihajajo postopoma, in zgodnje, napačne predpostavke ostanejo v kontekstu.
+**Kaj je to:** Ko so v kontekstu nasprotujoče si informacije, kar vodi v nedosledno sklepanje ali slabe končne odgovore. To se pogosto zgodi, ko informacije prihajajo postopoma, zgodnje napačne predpostavke pa ostanejo v kontekstu.
 
-**Kaj storiti:** Uporabite **obrezovanje konteksta** in **odtovoritev**. Obrezovanje pomeni odstranjevanje zastarelih ali nasprotujočih informacij, ko prispejo novi podatki. Odtovoritev modelu da ločen "zapisnik" delovni prostor, da lahko obdeluje informacije brez natrpanosti glavnega konteksta.
+**Kaj storiti:** Uporabite **obrezovanje konteksta** in **prenos obdelave drugam**. Obrezovanje pomeni odstranjevanje zastarelih ali nasprotujočih si informacij ob prihodu novih podrobnosti. Prenos obdelave drugam modelu zagotovi ločen delovni prostor v obliki »beležke«, v katerem lahko obdeluje informacije, ne da bi obremenjeval glavni kontekst.
 
+**Primer rezervacije potovanja:** Svojemu agentu najprej poveste, **"Želim leteti v ekonomskem razredu."** Pozneje v pogovoru si premislite in rečete, **"Pravzaprav bi za to potovanje raje letel v poslovnem razredu."** Če obe navodili ostaneta v kontekstu, lahko agent prejme nasprotujoče si rezultate iskanja ali se zmede glede tega, kateri izbiri naj da prednost.
 
-**Primer rezervacije potovanja:** Sprva svojemu agentu povedo, **"Želim leteti v ekonomski razred."** Kasneje v pogovoru spremenite mnenje in rečete, **"Pravzaprav pojdiva na tem potovanju v poslovni razred."** Če obe navodili ostaneta v kontekstu, lahko agent prejme nasprotujoče si rezultate iskanja ali pa se zmede glede tega, katero preference naj daje prednost.
+**Rešitev:** Uvedite **obrezovanje konteksta**. Ko je novo navodilo v nasprotju s starim, se starejše navodilo odstrani ali v kontekstu izrecno razveljavi. Agent lahko namesto tega uporabi **začasni zapis** za uskladitev nasprotujočih si želja pred odločitvijo, s čimer zagotovi, da njegova dejanja usmerja samo končno, dosledno navodilo.
 
-**Rešitev:** Uvedite **pruning konteksta**. Ko novo navodilo nasprotuje staremu, se starejše navodilo odstrani ali eksplicitno omogoči nadomestitev v kontekstu. Alternativno lahko agent uporabi **zvezek za beležke**, da uskladi nasprotujoče preference, preden se odloči, s čimer zagotovi, da ga pri dejavnostih vodi le končno, skladno navodilo.
+## Imate še vprašanja o inženiringu konteksta?
 
-## Imate še več vprašanj o inženirstvu konteksta?
-
-Pridružite se [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), da spoznate druge učence, se udeležite uradnih ur in dobite odgovore na svoja vprašanja o AI agentih.
+Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) in spoznajte druge udeležence, udeležite se govorilnih ur ter dobite odgovore na vprašanja o agentih umetne inteligence.
 ## Prejšnja lekcija
 
-[Agentni protokoli](../11-agentic-protocols/README.md)
+[Protokoli agentov](../11-agentic-protocols/README.md)
 
 ## Naslednja lekcija
 
-[Spomin za AI agente](../13-agent-memory/README.md)
+[Pomnilnik za agente umetne inteligence](../13-agent-memory/README.md)
 
 ---
 

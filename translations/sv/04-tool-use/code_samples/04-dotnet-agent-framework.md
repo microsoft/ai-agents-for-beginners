@@ -1,29 +1,29 @@
-# 🛠️ Avancerad användning av verktyg med Microsoft Foundry (Responses API) (.NET)
+# 🛠️ Avancerad verktygsanvändning med Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Lärandemål
 
-Den här anteckningsboken demonstrerar integrationsmönster för verktyg på företagsnivå med Microsoft Agent Framework i .NET och Microsoft Foundry (Responses API). Du får lära dig att bygga avancerade agenter med flera specialiserade verktyg och dra nytta av C#-språkets starka typning och .NET:s funktioner för företag.
+Den här anteckningsboken visar mönster för verktygsintegrering i företagsklass med Microsoft Agent Framework i .NET och Microsoft Foundry (Responses API). Du får lära dig att bygga avancerade agenter med flera specialiserade verktyg genom att utnyttja C#-språkets starka typsäkerhet och .NET:s företagsfunktioner.
 
-### Avancerade verktygsfunktioner du kommer att behärska
+### Avancerade verktygsfunktioner du får lära dig
 
 - 🔧 **Arkitektur med flera verktyg**: Bygga agenter med flera specialiserade funktioner
-- 🎯 **Typsäker verktygskörning**: Dra nytta av C#-språkets validering vid kompilering
-- 📊 **Verktygsmönster för företag**: Produktionsklara verktygsdesigner och felhantering
-- 🔗 **Verktygskomposition**: Kombinera verktyg för komplexa arbetsflöden
+- 🎯 **Typsäker verktygskörning**: Utnyttja C#-språkets validering vid kompilering
+- 📊 **Verktygsmönster för företag**: Produktionsklar verktygsdesign och felhantering
+- 🔗 **Verktygskomposition**: Kombinera verktyg för komplexa arbetsflöden i verksamheten
 
 ## 🎯 Fördelar med .NET-verktygsarkitektur
 
-### Funktioner för företagsverktyg
+### Verktygsfunktioner för företag
 
-- **Validering vid kompilering**: Stark typning säkerställer att verktygsparametrarna är korrekta
-- **Beroendeinjektion**: Integration med IoC-containrar för verktygshantering
-- **Async/await-mönster**: Icke-blockerande verktygskörning med korrekt resurshantering
-- **Strukturerad loggning**: Inbyggd loggningsintegration för övervakning av verktygskörning
+- **Validering vid kompilering**: Stark typsäkerhet säkerställer att verktygsparametrarna är korrekta
+- **Beroendeinjektion**: Integrering med IoC-containrar för verktygshantering
+- **Async/Await-mönster**: Icke-blockerande verktygskörning med korrekt resurshantering
+- **Strukturerad loggning**: Inbyggd loggningsintegrering för övervakning av verktygskörning
 
 ### Produktionsklara mönster
 
 - **Undantagshantering**: Omfattande felhantering med typade undantag
-- **Resurshantering**: Korrekt hantering av frigöring och minne
+- **Resurshantering**: Korrekt frigöring av resurser och minneshantering
 - **Prestandaövervakning**: Inbyggda mätvärden och prestandaräknare
 - **Konfigurationshantering**: Typsäker konfiguration med validering
 
@@ -32,7 +32,7 @@ Den här anteckningsboken demonstrerar integrationsmönster för verktyg på fö
 ### Centrala .NET-verktygskomponenter
 
 - **Microsoft.Extensions.AI**: Enhetligt abstraktionslager för verktyg
-- **Microsoft.Agents.AI**: Orkestrering av verktyg på företagsnivå
+- **Microsoft.Agents.AI**: Verktygsorkestrering i företagsklass
 - **Microsoft Foundry (Responses API)**: Högpresterande API-klient med anslutningspoolning
 
 ### Pipeline för verktygskörning
@@ -52,38 +52,38 @@ graph LR
 
 ## 🛠️ Verktygskategorier och mönster
 
-### 1. **Databehandlingsverktyg**
+### 1. **Databearbetningsverktyg**
 
-- **Indatavalidering**: Stark typning med dataanteckningar
-- **Transformationsåtgärder**: Typsäker datakonvertering och formatering
-- **Affärslogik**: Verktyg för domänspecifika beräkningar och analyser
+- **Indatavalidering**: Stark typsäkerhet med dataanteckningar
+- **Transformeringar**: Typsäker datakonvertering och formatering
+- **Affärslogik**: Domänspecifika verktyg för beräkning och analys
 - **Utdataformatering**: Generering av strukturerade svar
 
-### 2. **Integrationsverktyg** 
+### 2. **Integreringsverktyg** 
 
-- **API-anslutningar**: Integration med REST-tjänster via HttpClient
-- **Databasverktyg**: Entity Framework-integration för dataåtkomst
-- **Filåtgärder**: Säker hantering av filsystem med validering
-- **Externa tjänster**: Integrationsmönster för tredjepartstjänster
+- **API-anslutningar**: Integrering med RESTful-tjänster via HttpClient
+- **Databasverktyg**: Entity Framework-integrering för dataåtkomst
+- **Filåtgärder**: Säkra filsystemsåtgärder med validering
+- **Externa tjänster**: Mönster för integrering med tredjepartstjänster
 
 ### 3. **Verktyg för allmänna ändamål**
 
-- **Textbearbetning**: Verktyg för strängmanipulering och formatering
-- **Datum- och tidsåtgärder**: Kulturmedvetna datum- och tidsberäkningar
-- **Matematiska verktyg**: Precisionsberäkningar och statistiska åtgärder
+- **Textbearbetning**: Verktyg för stränghantering och formatering
+- **Datum/tidsåtgärder**: kulturmedvetna datum-/och tidsberäkningar
+- **Matematiska verktyg**: Precisionsberäkningar och statistiska operationer
 - **Valideringsverktyg**: Validering av affärsregler och dataverifiering
 
-Redo att bygga agenter på företagsnivå med kraftfulla, typsäkra verktygsfunktioner i .NET? Låt oss utforma några lösningar av professionell kvalitet! 🏢⚡
+Redo att bygga agenter i företagsklass med kraftfulla, typsäkra verktygsfunktioner i .NET? Låt oss utforma professionella lösningar! 🏢⚡
 
 ## 🚀 Kom igång
 
-Agenterna i det här exemplet körs i processen. De anropar projektets Responses API för modellinferens; de är inte registrerade agentversioner i Foundry. De låsta SDK-paketen markerar vissa Responses- och verktygstyper som experimentella; exemplen väljer uttryckligen att aktivera dessa diagnostikmeddelanden.
+Agenterna i det här exemplet körs i processen. De anropar projektets Responses API för modellinferens; de är inte registrerade agentversioner i Foundry. De låsta SDK-paketen markerar vissa Responses- och verktygstyper som experimentella; exemplen aktiverar uttryckligen dessa diagnostikmeddelanden.
 
 ### Förutsättningar
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller senare
 - En [Azure-prenumeration](https://azure.microsoft.com/free/) med ett Microsoft Foundry-projekt och en modelldistribution som stöder Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logga in med `az login`
+- Azure [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logga in med `az login`
 
 ### Nödvändiga miljövariabler
 
@@ -105,7 +105,7 @@ az login
 
 ### Exempelkod
 
-Så här kör du kodexemplet:
+Kör kodexemplet så här:
 
 ```bash
 # zsh/bash
@@ -113,7 +113,7 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Eller med dotnet CLI:
+Eller använd dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs

@@ -1,22 +1,22 @@
-# Contoso-rejseforsikringspolice
+# Contosos rejseforsikringspolice
 
-Denne fiktive police er træningsdata til kursuseksemplet. Den beskriver ikke et reelt forsikringsprodukt.
+Denne fiktive police er undervisningsmateriale til kursuseksemplet. Den beskriver ikke et reelt forsikringsprodukt.
 
 ## Akutte lægeudgifter
 
-Dækningsberettigede akutte lægeudgifter dækkes med op til £50,000 pr. rejsende. Gem specificerede kvitteringer, og kontakt assistanceafdelingen, så snart det er sikkert at gøre det.
+Berettigede akutte lægeudgifter dækkes med op til £50,000 pr. rejsende. Gem specificerede kvitteringer, og kontakt assistanceafdelingen, så snart det er sikkert at gøre det.
 
-## Afbestilling af rejse
+## Aflysning af rejse
 
-Afbestilling dækkes med op til £2,000 pr. rejsende, når en anført, uventet hændelse forhindrer rejsen. Ændrede planer eller en afbestilling forårsaget af en kendt hændelse er ikke dækket.
+Aflysning dækkes med op til £2,000 pr. rejsende, når en anført, uventet hændelse forhindrer rejsen. Ændrede planer eller aflysning som følge af en kendt hændelse er ikke dækket.
 
 ## Undtagelser
 
-Policen dækker ikke rutinemæssig lægehjælp, bagage uden opsyn eller udgifter, der overstiger de her angivne beløbsgrænser.
+Policen dækker ikke rutinemæssig lægebehandling, bagage uden opsyn eller udgifter, der overstiger de grænser, der er angivet her.
 
-## Eksempel på skadesdokumenter
+## Eksempler på skadesdokumenter
 
-Indsend dokumentation for den dækkede hændelse, kvitteringer og rejsedokumenter sammen med en skadesanmeldelse. Dette eksempel indeholder ingen reel policenummer eller personlige oplysninger.
+Indsend dokumentation for den dækkede hændelse, kvitteringer og rejsedokumenter sammen med en skadeanmeldelse. Dette eksempel indeholder ikke noget reelt policenummer eller personlige oplysninger.
 
 ---
 

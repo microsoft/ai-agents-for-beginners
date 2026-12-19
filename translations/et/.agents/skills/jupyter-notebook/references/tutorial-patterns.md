@@ -1,16 +1,16 @@
-# Juhendite mustrid
+# Õpetuste mustrid
 
-Kasuta seda struktuuri õpetamiseks ja juhendkäikudeks:
+Kasuta õpetuste ja samm-sammuliste juhendite koostamisel järgmist struktuuri:
 
-- Sihtgrupp, eeltingimused ja õpieesmärgid: ütle, kellele see on mõeldud, loetle, mida nad peaksid juba teadma, ja märgi ära, mida nad õpingute lõpuks oskavad teha.
-- Ülesehitus: anna lühike nummerdatud ülevaade, et lugejad saaksid kiirelt sirvida.
-- Samm-sammuline voog: kombineeri lühike Markdowni selgitus väikese koodilahtriga, mis töötab iseseisvalt, ja lühike tulemuse tõlgendus.
-- Ülesanded: lisa vähemalt üks ülesanne, mis tugevdab põhimõtet, ning anna vastuse raamistik järgmises lahtris.
-- Lõksud ja laiendused: too välja üks levinud viga ja kuidas seda parandada, ning paku üks valikuline laiendus uudishimulikele lugejatele.
+- Sihtrühm, eeldused ja õpieesmärgid: ütle, kellele see on mõeldud, loetle, mida lugejad peaksid juba teadma, ja kirjelda, mida nad lõpuks teha oskavad.
+- Ülevaade: esita lühike nummerdatud ülevaade, et lugejad saaksid teksti kiiresti sirvida.
+- Samm-sammuline ülesehitus: ühenda lühike Markdowni selgitus väikese, iseseisvalt käivituva koodilahtriga ning esita tulemuse lühike tõlgendus.
+- Harjutused: lisa vähemalt üks harjutus, mis kinnistab põhimõistet, ja esita järgmises lahtris vastuse raamistik.
+- Levinud komistuskivid ja edasiarendused: osuta ühele levinud veale ning selgita, kuidas seda parandada, ja paku uudishimulikele lugejatele üht vabatahtlikku edasiarendust.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Vastutusest loobumine**:
-See dokument on tõlgitud tehisintellektil põhineva tõlketeenuse Co-op Translator (https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsuse, pidage palun meeles, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokumenti selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste ega valesti tõlgendamise eest.
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

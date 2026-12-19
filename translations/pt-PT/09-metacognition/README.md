@@ -1,79 +1,79 @@
-[![Conceção Multiagente](../../../translated_images/pt-PT/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Conceção multiagente](../../../translated_images/pt-PT/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Clique na imagem acima para ver o vídeo desta aula)_
+> _(Clique na imagem acima para ver o vídeo desta lição)_
 # Metacognição em agentes de IA
 
 ## Introdução
 
-O [notebook Python](./code_samples/09-python-agent-framework.ipynb) é executado num projeto Foundry através da sessão iniciada na CLI. Siga a [configuração do curso](../00-course-setup/README.md#verify-your-setup); a chave da API apresentada num exemplo separado mais abaixo não é necessária para o notebook.
+O [notebook Python](./code_samples/09-python-agent-framework.ipynb) é executado num projeto Foundry utilizando o início de sessão da CLI. Siga a [configuração do curso](../00-course-setup/README.md#verify-your-setup); a chave de API apresentada num exemplo separado abaixo não é necessária para o notebook.
 
-Bem-vindo à aula sobre metacognição em agentes de IA! Este capítulo foi concebido para principiantes com curiosidade sobre a forma como os agentes de IA podem refletir sobre os seus próprios processos de pensamento. No final desta aula, compreenderá conceitos fundamentais e estará preparado para aplicar a metacognição na conceção de agentes de IA, com exemplos práticos.
+Bem-vindo à lição sobre metacognição em agentes de IA! Este capítulo destina-se a principiantes interessados em perceber como os agentes de IA podem refletir sobre os seus próprios processos de pensamento. No final desta lição, compreenderá os conceitos fundamentais e terá exemplos práticos que poderá aplicar na conceção de agentes de IA.
 
 ## Objetivos de aprendizagem
 
-Depois de concluir esta aula, será capaz de:
+Depois de concluir esta lição, será capaz de:
 
 1. Compreender as implicações dos ciclos de raciocínio nas definições de agentes.
-2. Utilizar técnicas de planeamento e avaliação para ajudar agentes autocorretivos.
+2. Utilizar técnicas de planeamento e avaliação para ajudar os agentes a autocorrigirem-se.
 3. Criar os seus próprios agentes, capazes de manipular código para realizar tarefas.
 
 ## Introdução à metacognição
 
-A metacognição refere-se a processos cognitivos de ordem superior que envolvem pensar sobre o próprio pensamento. Para os agentes de IA, isto significa serem capazes de avaliar e ajustar as suas ações com base na autoconsciência e em experiências passadas. A metacognição, ou «pensar sobre o pensamento», é um conceito importante no desenvolvimento de sistemas de IA agêntica. Envolve sistemas de IA conscientes dos seus próprios processos internos e capazes de monitorizar, regular e adaptar o seu comportamento em conformidade. Tal como fazemos quando lemos o ambiente ou analisamos um problema. Esta autoconsciência pode ajudar os sistemas de IA a tomar melhores decisões, identificar erros e melhorar o seu desempenho ao longo do tempo — voltando a fazer a ligação ao teste de Turing e ao debate sobre se a IA vai dominar o mundo.
+A metacognição refere-se a processos cognitivos de ordem superior que envolvem refletir sobre o próprio pensamento. No caso dos agentes de IA, isto significa serem capazes de avaliar e ajustar as suas ações com base na autoconsciência e em experiências passadas. A metacognição, ou «pensar sobre o pensamento», é um conceito importante no desenvolvimento de sistemas de IA agêntica. Envolve os sistemas de IA terem consciência dos seus próprios processos internos e serem capazes de monitorizar, regular e adaptar o seu comportamento em conformidade. Tal como fazemos quando percebemos o ambiente à nossa volta ou analisamos um problema. Esta autoconsciência pode ajudar os sistemas de IA a tomar melhores decisões, identificar erros e melhorar o seu desempenho ao longo do tempo — voltando a ligar-se ao teste de Turing e ao debate sobre se a IA irá dominar o mundo.
 
-No contexto dos sistemas de IA agêntica, a metacognição pode ajudar a enfrentar vários desafios, tais como:
-- Transparência: Garantir que os sistemas de IA conseguem explicar o seu raciocínio e as suas decisões.
-- Raciocínio: Reforçar a capacidade dos sistemas de IA para sintetizar informações e tomar decisões fundamentadas.
-- Adaptação: Permitir que os sistemas de IA se ajustem a novos ambientes e a condições em mudança.
-- Perceção: Melhorar a precisão dos sistemas de IA no reconhecimento e interpretação de dados do seu ambiente.
+No contexto dos sistemas de IA agêntica, a metacognição pode ajudar a enfrentar vários desafios, como:
+- Transparência: garantir que os sistemas de IA conseguem explicar o seu raciocínio e as suas decisões.
+- Raciocínio: melhorar a capacidade dos sistemas de IA para sintetizar informação e tomar decisões acertadas.
+- Adaptação: permitir que os sistemas de IA se ajustem a novos ambientes e a condições em mudança.
+- Perceção: melhorar a precisão dos sistemas de IA ao reconhecer e interpretar dados do ambiente que os rodeia.
 
 ### O que é a metacognição?
 
-A metacognição, ou «pensar sobre o pensamento», é um processo cognitivo de ordem superior que envolve a autoconsciência e a autorregulação dos próprios processos cognitivos. No domínio da IA, a metacognição permite que os agentes avaliem e adaptem as suas estratégias e ações, melhorando a capacidade de resolver problemas e tomar decisões. Ao compreender a metacognição, pode conceber agentes de IA que não são apenas mais inteligentes, mas também mais adaptáveis e eficientes. Na verdadeira metacognição, veria a IA a raciocinar explicitamente sobre o seu próprio raciocínio.
+A metacognição, ou «pensar sobre o pensamento», é um processo cognitivo de ordem superior que envolve a autoconsciência e a autorregulação dos próprios processos cognitivos. No domínio da IA, a metacognição permite que os agentes avaliem e adaptem as suas estratégias e ações, melhorando a capacidade de resolução de problemas e de tomada de decisões. Ao compreender a metacognição, poderá conceber agentes de IA que não sejam apenas mais inteligentes, mas também mais adaptáveis e eficientes. Numa verdadeira metacognição, veríamos a IA a raciocinar explicitamente sobre o seu próprio raciocínio.
 
-Exemplo: «Dei prioridade aos voos mais baratos porque… Talvez esteja a perder voos diretos, por isso vou verificar novamente.».
-Acompanhar como ou por que motivo escolheu uma determinada rota.
-- Registar que cometeu erros por ter confiado demasiado nas preferências do utilizador da última vez e, por isso, alterar a estratégia de tomada de decisões, não apenas a recomendação final.
-- Diagnosticar padrões como: «Sempre que vejo o utilizador mencionar “demasiada gente”, não devo limitar-me a remover determinadas atrações; também devo refletir sobre o facto de o meu método de escolha das “principais atrações” ser falho se as ordenar sempre por popularidade.»
+Exemplo: «Dei prioridade aos voos mais baratos porque… Talvez esteja a perder voos diretos; vou verificar novamente.»
+Registar como ou por que motivo escolheu determinado percurso.
+- Perceber que cometeu erros por se ter baseado demasiado nas preferências do utilizador da última vez e, por isso, modificar a estratégia de tomada de decisões, e não apenas a recomendação final.
+- Diagnosticar padrões como: «Sempre que vejo o utilizador mencionar “demasiada gente”, não devo apenas excluir algumas atrações; também devo reconhecer que o meu método de seleção das “principais atrações” é falho se as ordenar sempre pela popularidade.»
 
 ### Importância da metacognição nos agentes de IA
 
-A metacognição desempenha um papel crucial na conceção de agentes de IA por vários motivos:
+A metacognição desempenha um papel fundamental na conceção de agentes de IA por vários motivos:
 
 ![Importância da metacognição](../../../translated_images/pt-PT/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Autorreflexão: Os agentes podem avaliar o seu próprio desempenho e identificar áreas a melhorar.
-- Adaptabilidade: Os agentes podem modificar as suas estratégias com base em experiências passadas e em ambientes em mudança.
-- Correção de erros: Os agentes podem detetar e corrigir erros de forma autónoma, obtendo resultados mais precisos.
-- Gestão de recursos: Os agentes podem otimizar a utilização de recursos, como o tempo e a capacidade computacional, planeando e avaliando as suas ações.
+- Autorreflexão: os agentes podem avaliar o seu próprio desempenho e identificar áreas a melhorar.
+- Adaptabilidade: os agentes podem modificar as suas estratégias com base em experiências passadas e em ambientes em mudança.
+- Correção de erros: os agentes podem detetar e corrigir erros de forma autónoma, obtendo resultados mais precisos.
+- Gestão de recursos: os agentes podem otimizar a utilização de recursos, como o tempo e a capacidade de computação, planeando e avaliando as suas ações.
 
 ## Componentes de um agente de IA
 
-Antes de abordar os processos metacognitivos, é essencial compreender os componentes básicos de um agente de IA. Um agente de IA é normalmente composto por:
+Antes de explorar os processos metacognitivos, é essencial compreender os componentes básicos de um agente de IA. Um agente de IA é normalmente composto por:
 
-- Persona: A personalidade e as características do agente, que definem a forma como interage com os utilizadores.
-- Ferramentas: As capacidades e funções que o agente pode executar.
-- Competências: Os conhecimentos e a experiência que o agente possui.
+- Persona: a personalidade e as características do agente, que definem a forma como interage com os utilizadores.
+- Ferramentas: as capacidades e funções que o agente pode executar.
+- Competências: os conhecimentos e a experiência de que o agente dispõe.
 
-Estes componentes funcionam em conjunto para criar uma «unidade de especialização» capaz de realizar tarefas específicas.
+Estes componentes trabalham em conjunto para criar uma «unidade de especialização» capaz de realizar tarefas específicas.
 
 **Exemplo**:
-Considere um agente de viagens: um serviço de agentes que não só planeia as suas férias, como também ajusta o seu percurso com base em dados em tempo real e em experiências anteriores de viagens dos clientes.
+Considere um agente de viagens: um serviço de agentes que não só planeia as suas férias, como também ajusta o percurso com base em dados em tempo real e em experiências de viagens anteriores de clientes.
 
 ### Exemplo: metacognição num serviço de agente de viagens
 
-Imagine que está a conceber um serviço de agente de viagens baseado em IA. Este agente, «Agente de Viagens», ajuda os utilizadores a planear as suas férias. Para incorporar a metacognição, os agentes de viagens têm de avaliar e ajustar as suas ações com base na autoconsciência e em experiências passadas. Eis como a metacognição pode desempenhar um papel:
+Imagine que está a conceber um serviço de agente de viagens com tecnologia de IA. Este agente, «Travel Agent», ajuda os utilizadores a planear as suas férias. Para integrar a metacognição, o Travel Agent tem de avaliar e ajustar as suas ações com base na autoconsciência e em experiências passadas. Eis como a metacognição poderia ser aplicada:
 
 #### Tarefa atual
 
 A tarefa atual consiste em ajudar um utilizador a planear uma viagem a Paris.
 
-#### Passos para concluir a tarefa
+#### Etapas para concluir a tarefa
 
-1. **Recolher as preferências do utilizador**: Perguntar ao utilizador as datas da viagem, o orçamento, os interesses (por exemplo, museus, gastronomia, compras) e quaisquer requisitos específicos.
-2. **Obter informações**: Procurar opções de voos, alojamentos, atrações e restaurantes que correspondam às preferências do utilizador.
+1. **Recolher as preferências do utilizador**: Perguntar ao utilizador as datas da viagem, o orçamento e os interesses (por exemplo, museus, gastronomia, compras), bem como quaisquer requisitos específicos.
+2. **Obter informações**: Pesquisar opções de voos, alojamentos, atrações e restaurantes que correspondam às preferências do utilizador.
 3. **Gerar recomendações**: Fornecer um itinerário personalizado com detalhes dos voos, reservas de hotel e atividades sugeridas.
-4. **Ajustar com base no feedback**: Pedir ao utilizador que dê feedback sobre as recomendações e fazer os ajustes necessários.
+4. **Ajustar com base no feedback**: Pedir ao utilizador feedback sobre as recomendações e fazer os ajustes necessários.
 
 #### Recursos necessários
 
@@ -83,15 +83,15 @@ A tarefa atual consiste em ajudar um utilizador a planear uma viagem a Paris.
 
 #### Experiência e autorreflexão
 
-O Agente de Viagens utiliza a metacognição para avaliar o seu desempenho e aprender com experiências passadas. Por exemplo:
+O Travel Agent utiliza a metacognição para avaliar o seu desempenho e aprender com experiências passadas. Por exemplo:
 
-1. **Analisar o feedback dos utilizadores**: O Agente de Viagens analisa o feedback dos utilizadores para determinar quais as recomendações que foram bem recebidas e quais não foram. Ajusta as sugestões futuras em conformidade.
-2. **Adaptabilidade**: Se um utilizador tiver mencionado anteriormente que não gosta de lugares apinhados, o Agente de Viagens evitará recomendar locais turísticos populares durante as horas de maior afluência.
-3. **Correção de erros**: Se o Agente de Viagens tiver cometido um erro numa reserva anterior, como sugerir um hotel que estava lotado, aprende a verificar a disponibilidade de forma mais rigorosa antes de fazer recomendações.
+1. **Análise do feedback dos utilizadores**: O Travel Agent analisa o feedback dos utilizadores para determinar quais as recomendações que foram bem recebidas e quais não foram. Ajusta as sugestões futuras em conformidade.
+2. **Adaptabilidade**: Se um utilizador tiver referido anteriormente que não gosta de locais cheios, o Travel Agent evitará recomendar locais turísticos populares durante as horas de ponta no futuro.
+3. **Correção de erros**: Se o Travel Agent tiver cometido um erro numa reserva anterior, como sugerir um hotel que estava totalmente reservado, aprenderá a verificar a disponibilidade com mais rigor antes de fazer recomendações.
 
 #### Exemplo prático para programadores
 
-Eis um exemplo simplificado de como poderá ser o código do Agente de Viagens ao incorporar metacognição:
+Eis um exemplo simplificado de como poderia ser o código do Travel Agent com a integração da metacognição:
 
 ```python
 class Travel_Agent:
@@ -137,67 +137,67 @@ travel_agent.adjust_based_on_feedback(feedback)
 #### Porque é que a metacognição é importante
 
 - **Autorreflexão**: Os agentes podem analisar o seu desempenho e identificar áreas a melhorar.
-- **Adaptabilidade**: Os agentes podem modificar as estratégias com base no feedback e em condições em mudança.
+- **Adaptabilidade**: Os agentes podem modificar estratégias com base no feedback e na alteração das condições.
 - **Correção de erros**: Os agentes podem detetar e corrigir erros de forma autónoma.
-- **Gestão de recursos**: Os agentes podem otimizar a utilização de recursos, como o tempo e a capacidade computacional.
+- **Gestão de recursos**: Os agentes podem otimizar a utilização de recursos, como o tempo e a capacidade de computação.
 
-Ao incorporar a metacognição, o Agente de Viagens pode fornecer recomendações de viagem mais personalizadas e precisas, melhorando a experiência geral do utilizador.
+Ao integrar a metacognição, o Travel Agent pode fornecer recomendações de viagem mais personalizadas e precisas, melhorando a experiência global do utilizador.
 
 ---
 
 ## 2. Planeamento em agentes
 
-O planeamento é uma componente fundamental do comportamento dos agentes de IA. Consiste em definir os passos necessários para alcançar um objetivo, tendo em conta o estado atual, os recursos e os possíveis obstáculos.
+O planeamento é uma componente fundamental do comportamento dos agentes de IA. Consiste em definir as etapas necessárias para alcançar um objetivo, tendo em conta o estado atual, os recursos e os possíveis obstáculos.
 
 ### Elementos do planeamento
 
 - **Tarefa atual**: Definir claramente a tarefa.
-- **Passos para concluir a tarefa**: Dividir a tarefa em passos fáceis de gerir.
+- **Etapas para concluir a tarefa**: Dividir a tarefa em etapas geríveis.
 - **Recursos necessários**: Identificar os recursos necessários.
 - **Experiência**: Utilizar experiências passadas para orientar o planeamento.
 
 **Exemplo**:
-Eis os passos que o Agente de Viagens tem de seguir para ajudar um utilizador a planear eficazmente a sua viagem:
+Eis as etapas que o Travel Agent tem de seguir para ajudar um utilizador a planear eficazmente a sua viagem:
 
-### Passos para o Agente de Viagens
+### Etapas para o Travel Agent
 
 1. **Recolher as preferências do utilizador**
-   - Perguntar ao utilizador detalhes sobre as datas da viagem, o orçamento, os interesses e quaisquer requisitos específicos.
-   - Exemplos: «Quando está a planear viajar?» «Qual é o intervalo do seu orçamento?» «Que atividades gosta de fazer nas férias?»
+   - Pedir ao utilizador informações sobre as datas da viagem, o orçamento, os interesses e quaisquer requisitos específicos.
+   - Exemplos: «Quando está a pensar viajar?» «Qual é o intervalo do seu orçamento?» «Que atividades gosta de fazer nas férias?»
 
 2. **Obter informações**
-   - Procurar opções de viagem relevantes com base nas preferências do utilizador.
+   - Pesquisar opções de viagem relevantes com base nas preferências do utilizador.
    - **Voos**: Procurar voos disponíveis dentro do orçamento do utilizador e nas datas de viagem da sua preferência.
-   - **Alojamentos**: Encontrar hotéis ou alojamentos para arrendamento que correspondam às preferências do utilizador em termos de localização, preço e comodidades.
-   - **Atrações e restaurantes**: Identificar atrações, atividades e opções de restauração populares que correspondam aos interesses do utilizador.
+   - **Alojamentos**: Encontrar hotéis ou alojamentos para arrendar que correspondam às preferências do utilizador em termos de localização, preço e comodidades.
+   - **Atrações e restaurantes**: Identificar atrações populares, atividades e opções de restauração que correspondam aos interesses do utilizador.
 
 3. **Gerar recomendações**
    - Reunir as informações obtidas num itinerário personalizado.
-   - Fornecer detalhes como opções de voos, reservas de hotel e atividades sugeridas, assegurando que as recomendações são adaptadas às preferências do utilizador.
+   - Fornecer detalhes como opções de voos, reservas de hotel e atividades sugeridas, garantindo que as recomendações se adequam às preferências do utilizador.
 
 4. **Apresentar o itinerário ao utilizador**
-   - Partilhar o itinerário proposto com o utilizador para que o analise.
-   - Exemplo: «Eis uma sugestão de itinerário para a sua viagem a Paris. Inclui os detalhes dos voos, as reservas de hotel e uma lista de atividades e restaurantes recomendados. Diga-me o que acha!»
+   - Partilhar o itinerário proposto com o utilizador para que o reveja.
+   - Exemplo: «Eis uma sugestão de itinerário para a sua viagem a Paris. Inclui detalhes dos voos, reservas de hotel e uma lista de atividades e restaurantes recomendados. Diga-me o que pensa!"
 
 5. **Recolher feedback**
-   - Pedir ao utilizador que dê feedback sobre o itinerário proposto.
-   - Exemplos: «Gosta das opções de voos?» «O hotel é adequado às suas necessidades?» «Há alguma atividade que gostaria de adicionar ou remover?»
+   - Pedir ao utilizador feedback sobre o itinerário proposto.
+   - Exemplos: «Gosta das opções de voo?» «O hotel corresponde às suas necessidades?» «Há alguma atividade que gostaria de adicionar ou retirar?»
 
 6. **Ajustar com base no feedback**
    - Modificar o itinerário com base no feedback do utilizador.
-   - Fazer as alterações necessárias às recomendações de voos, alojamento e atividades para corresponder melhor às preferências do utilizador.
+   - Fazer as alterações necessárias às recomendações de voos, alojamento e atividades para que correspondam melhor às preferências do utilizador.
 
 7. **Confirmação final**
    - Apresentar o itinerário atualizado ao utilizador para confirmação final.
    - Exemplo: «Fiz os ajustes com base no seu feedback. Eis o itinerário atualizado. Está tudo bem assim?»
 
 8. **Reservar e confirmar as reservas**
-   - Assim que o utilizador aprovar o itinerário, avançar com a reserva de voos, alojamento e quaisquer atividades planeadas com antecedência.
-   - Enviar os detalhes da confirmação ao utilizador.
+   - Assim que o utilizador aprovar o itinerário, avançar com a reserva de voos, alojamentos e quaisquer atividades previamente planeadas.
+   - Enviar os dados de confirmação ao utilizador.
 
 9. **Prestar apoio contínuo**
    - Continuar disponível para ajudar o utilizador com quaisquer alterações ou pedidos adicionais antes e durante a viagem.
-   - Exemplo: «Se precisar de mais alguma ajuda durante a viagem, não hesite em contactar-me a qualquer momento!»
+   - Exemplo: «Se precisar de mais ajuda durante a viagem, não hesite em contactar-me a qualquer momento!"
 
 ### Exemplo de interação
 
@@ -242,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Sistema RAG corretivo
 
-Em primeiro lugar, vamos começar por compreender a diferença entre uma ferramenta RAG e o carregamento preventivo de contexto
+Comecemos por compreender a diferença entre uma ferramenta RAG e o carregamento prévio de contexto
 
-![RAG vs carregamento de contexto](../../../translated_images/pt-PT/rag-vs-context.9eae588520c00921.webp)
+![RAG vs. carregamento de contexto](../../../translated_images/pt-PT/rag-vs-context.9eae588520c00921.webp)
 
 ### Geração aumentada por recuperação (RAG)
 
-O RAG combina um sistema de recuperação com um modelo generativo. Quando é feita uma consulta, o sistema de recuperação obtém documentos ou dados relevantes de uma fonte externa, e essas informações recuperadas são utilizadas para complementar a entrada do modelo generativo. Isto ajuda o modelo a gerar respostas mais precisas e contextualmente relevantes.
+O RAG combina um sistema de recuperação com um modelo generativo. Quando é feita uma consulta, o sistema de recuperação obtém documentos ou dados relevantes de uma fonte externa, e essas informações são utilizadas para complementar a entrada do modelo generativo. Isto ajuda o modelo a gerar respostas mais precisas e contextualmente relevantes.
 
-Num sistema RAG, o agente recupera informações relevantes de uma base de conhecimentos e utiliza-as para gerar respostas ou ações adequadas.
+Num sistema RAG, o agente obtém informações relevantes de uma base de conhecimento e utiliza-as para gerar respostas ou ações adequadas.
 
 ### Abordagem RAG corretiva
 
 A abordagem RAG corretiva centra-se na utilização de técnicas RAG para corrigir erros e melhorar a precisão dos agentes de IA. Isto envolve:
 
-1. **Técnica de prompting**: Utilizar prompts específicos para orientar o agente na recuperação de informações relevantes.
-2. **Ferramenta**: Implementar algoritmos e mecanismos que permitam ao agente avaliar a relevância das informações recuperadas e gerar respostas precisas.
+1. **Técnica de solicitação**: Utilizar solicitações específicas para orientar o agente na obtenção de informações relevantes.
+2. **Ferramenta**: Implementar algoritmos e mecanismos que permitam ao agente avaliar a relevância das informações obtidas e gerar respostas precisas.
 3. **Avaliação**: Avaliar continuamente o desempenho do agente e fazer ajustes para melhorar a sua precisão e eficiência.
 
 #### Exemplo: RAG corretivo num agente de pesquisa
 
-Considere um agente de pesquisa que recupera informações da Web para responder às consultas dos utilizadores. A abordagem RAG corretiva poderá envolver:
+Considere um agente de pesquisa que obtém informações da Web para responder às consultas dos utilizadores. A abordagem RAG corretiva poderá envolver:
 
-1. **Técnica de prompting**: Formular consultas de pesquisa com base na entrada do utilizador.
-2. **Ferramenta**: Utilizar algoritmos de processamento de linguagem natural e aprendizagem automática para ordenar e filtrar os resultados da pesquisa.
-3. **Avaliação**: Analisar o feedback dos utilizadores para identificar e corrigir imprecisões nas informações recuperadas.
+1. **Técnica de solicitação**: Formular consultas de pesquisa com base nas informações fornecidas pelo utilizador.
+2. **Ferramenta**: Utilizar algoritmos de processamento de linguagem natural e de aprendizagem automática para ordenar e filtrar os resultados da pesquisa.
+3. **Avaliação**: Analisar o feedback dos utilizadores para identificar e corrigir imprecisões nas informações obtidas.
 
-### RAG corretivo no Agente de Viagens
+### RAG corretivo no Travel Agent
 
-O RAG corretivo (geração aumentada por recuperação) melhora a capacidade da IA para recuperar e gerar informações, corrigindo simultaneamente quaisquer imprecisões. Vejamos como o Agente de Viagens pode utilizar a abordagem RAG corretiva para fornecer recomendações de viagem mais precisas e relevantes.
+RAG corretivo (Geração aumentada por recuperação) melhora a capacidade de uma IA para obter e gerar informações, corrigindo quaisquer imprecisões. Vejamos como o Travel Agent pode utilizar a abordagem RAG corretiva para fornecer recomendações de viagem mais precisas e relevantes.
 
 Isto envolve:
 
-- **Técnica de prompting:** Utilizar prompts específicos para orientar o agente na recuperação de informações relevantes.
-- **Ferramenta:** Implementar algoritmos e mecanismos que permitam ao agente avaliar a relevância das informações recuperadas e gerar respostas precisas.
+- **Técnica de solicitação:** Utilizar solicitações específicas para orientar o agente na obtenção de informações relevantes.
+- **Ferramenta:** Implementar algoritmos e mecanismos que permitam ao agente avaliar a relevância das informações obtidas e gerar respostas precisas.
 - **Avaliação:** Avaliar continuamente o desempenho do agente e fazer ajustes para melhorar a sua precisão e eficiência.
 
-#### Passos para implementar o RAG corretivo no Agente de Viagens
+#### Etapas para implementar o RAG corretivo no Travel Agent
 
 1. **Interação inicial com o utilizador**
-   - O Agente de Viagens recolhe as preferências iniciais do utilizador, como o destino, as datas da viagem, o orçamento e os interesses.
+   - O Travel Agent recolhe as preferências iniciais do utilizador, como o destino, as datas da viagem, o orçamento e os interesses.
    - Exemplo:
 
      ```python
@@ -293,8 +293,8 @@ Isto envolve:
      }
      ```
 
-2. **Recuperação de informações**
-   - O Agente de Viagens recupera informações sobre voos, alojamentos, atrações e restaurantes com base nas preferências do utilizador.
+2. **Obtenção de informações**
+   - O Travel Agent obtém informações sobre voos, alojamentos, atrações e restaurantes com base nas preferências do utilizador.
    - Exemplo:
 
      ```python
@@ -304,7 +304,7 @@ Isto envolve:
      ```
 
 3. **Geração das recomendações iniciais**
-   - O Agente de Viagens utiliza as informações recuperadas para gerar um itinerário personalizado.
+   - O Travel Agent utiliza as informações obtidas para gerar um itinerário personalizado.
    - Exemplo:
 
      ```python
@@ -313,7 +313,7 @@ Isto envolve:
      ```
 
 4. **Recolha do feedback do utilizador**
-   - O Agente de Viagens pede ao utilizador que dê feedback sobre as recomendações iniciais.
+   - O Travel Agent pede ao utilizador feedback sobre as recomendações iniciais.
    - Exemplo:
 
      ```python
@@ -324,7 +324,7 @@ Isto envolve:
      ```
 
 5. **Processo RAG corretivo**
-   - **Técnica de prompting**: O Agente de Viagens formula novas consultas de pesquisa com base no feedback do utilizador.
+   - **Técnica de solicitação**: O Travel Agent formula novas consultas de pesquisa com base no feedback do utilizador.
      - Exemplo:
 
        ```python
@@ -332,7 +332,7 @@ Isto envolve:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Ferramenta**: O Agente de Viagens utiliza algoritmos para ordenar e filtrar novos resultados da pesquisa, dando destaque à relevância com base no feedback do utilizador.
+   - **Ferramenta**: O Travel Agent utiliza algoritmos para ordenar e filtrar os novos resultados da pesquisa, dando prioridade à relevância com base no feedback do utilizador.
      - Exemplo:
 
        ```python
@@ -341,7 +341,7 @@ Isto envolve:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Avaliação**: O Agente de Viagens avalia continuamente a relevância e a precisão das suas recomendações, analisando o feedback do utilizador e fazendo os ajustes necessários.
+   - **Avaliação**: O Travel Agent avalia continuamente a relevância e a precisão das suas recomendações, analisando o feedback do utilizador e fazendo os ajustes necessários.
      - Exemplo:
 
        ```python
@@ -357,7 +357,7 @@ Isto envolve:
 
 #### Exemplo prático
 
-Eis um exemplo simplificado de código Python que incorpora a abordagem RAG corretiva no Agente de Viagens:
+Eis um exemplo simplificado de código Python que integra a abordagem RAG corretiva no Travel Agent:
 
 ```python
 class Travel_Agent:
@@ -401,11 +401,11 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Carregamento antecipado de contexto
+### Carregamento antecipado do contexto
 
-O carregamento antecipado de contexto consiste em carregar contexto ou informações de base relevantes para o modelo antes de processar uma consulta. Isto significa que o modelo tem acesso a estas informações desde o início, o que pode ajudá-lo a gerar respostas mais informadas sem ter de obter dados adicionais durante o processo.
+O carregamento antecipado do contexto consiste em carregar informações de contexto ou dados de base relevantes para o modelo antes de processar uma consulta. Isto significa que o modelo tem acesso a essas informações desde o início, o que pode ajudá-lo a gerar respostas mais informadas sem ter de obter dados adicionais durante o processo.
 
-Eis um exemplo simplificado de como poderia ser um carregamento antecipado de contexto para uma aplicação de agente de viagens em Python:
+Segue-se um exemplo simplificado de como poderá ser um carregamento antecipado do contexto para uma aplicação de agente de viagens em Python:
 
 ```python
 class TravelAgent:
@@ -434,23 +434,23 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Explicação
 
-1. **Inicialização (método `__init__`)**: A classe `TravelAgent` pré-carrega um dicionário com informações sobre destinos populares, como Paris, Tóquio, Nova Iorque e Sydney. Este dicionário inclui detalhes como o país, a moeda, a língua e as principais atrações de cada destino.
+1. **Inicialização (`__init__` método)**: A `TravelAgent` classe pré-carrega um dicionário com informações sobre destinos populares, como Paris, Tóquio, Nova Iorque e Sydney. Este dicionário inclui detalhes como o país, a moeda, o idioma e as principais atrações de cada destino.
 
-2. **Obtenção de informações (método `get_destination_info`)**: Quando um utilizador faz uma consulta sobre um destino específico, o método `get_destination_info` obtém as informações relevantes do dicionário de contexto pré-carregado.
+2. **Obtenção de informações (`get_destination_info` método)**: Quando um utilizador faz uma consulta sobre um destino específico, o `get_destination_info` método obtém as informações relevantes no dicionário de contexto pré-carregado.
 
-Ao pré-carregar o contexto, a aplicação do agente de viagens pode responder rapidamente às consultas dos utilizadores sem ter de obter estas informações de uma fonte externa em tempo real. Isto torna a aplicação mais eficiente e reativa.
+Ao pré-carregar o contexto, a aplicação de agente de viagens pode responder rapidamente às consultas dos utilizadores sem ter de obter estas informações de uma fonte externa em tempo real. Isto torna a aplicação mais eficiente e reativa.
 
 ### Preparar o plano com um objetivo antes de iterar
 
-Preparar um plano com um objetivo implica começar com um objetivo claro ou um resultado pretendido em mente. Ao definir este objetivo antecipadamente, o modelo pode usá-lo como princípio orientador ao longo do processo iterativo. Isto ajuda a garantir que cada iteração se aproxima da concretização do resultado pretendido, tornando o processo mais eficiente e direcionado.
+Preparar um plano com um objetivo consiste em começar com um objetivo ou resultado pretendido claramente definido. Ao definir este objetivo antecipadamente, o modelo pode usá-lo como princípio orientador ao longo do processo iterativo. Isto ajuda a garantir que cada iteração aproxima o processo do resultado pretendido, tornando-o mais eficiente e focado.
 
-Eis um exemplo de como poderia preparar um plano de viagem com um objetivo antes de iterar, para um agente de viagens em Python:
+Segue-se um exemplo de como poderá preparar um plano de viagem com um objetivo antes de iterar, para um agente de viagens em Python:
 
 ### Cenário
 
-Um agente de viagens pretende planear umas férias personalizadas para um cliente. O objetivo é criar um itinerário de viagem que maximize a satisfação do cliente, com base nas suas preferências e no seu orçamento.
+Um agente de viagens pretende planear umas férias personalizadas para um cliente. O objetivo é criar um itinerário que maximize a satisfação do cliente, com base nas suas preferências e no seu orçamento.
 
-### Etapas
+### Passos
 
 1. Definir as preferências e o orçamento do cliente.
 2. Preparar o plano inicial com base nestas preferências.
@@ -512,53 +512,53 @@ print("Refined Plan:", refined_plan)
 
 #### Explicação do código
 
-1. **Inicialização (método `__init__`)**: A classe `TravelAgent` é inicializada com uma lista de destinos potenciais, cada um com atributos como o nome, o custo e o tipo de atividade.
+1. **Inicialização (`__init__` método)**: A `TravelAgent` classe é inicializada com uma lista de destinos possíveis, cada um com atributos como o nome, o custo e o tipo de atividade.
 
-2. **Preparação do plano (método `bootstrap_plan`)**: Este método cria um plano de viagem inicial com base nas preferências e no orçamento do cliente. Percorre a lista de destinos e adiciona-os ao plano se corresponderem às preferências do cliente e couberem no orçamento.
+2. **Preparação do plano (`bootstrap_plan` método)**: Este método cria um plano de viagem inicial com base nas preferências e no orçamento do cliente. Percorre a lista de destinos e adiciona-os ao plano se corresponderem às preferências do cliente e couberem no orçamento.
 
-3. **Correspondência com as preferências (método `match_preferences`)**: Este método verifica se um destino corresponde às preferências do cliente.
+3. **Correspondência com as preferências (`match_preferences` método)**: Este método verifica se um destino corresponde às preferências do cliente.
 
-4. **Iteração do plano (método `iterate_plan`)**: Este método aperfeiçoa o plano inicial, tentando substituir cada destino do plano por uma opção mais adequada, tendo em conta as preferências e as limitações orçamentais do cliente.
+4. **Iteração do plano (`iterate_plan` método)**: Este método aperfeiçoa o plano inicial, tentando substituir cada destino do plano por uma opção mais adequada, tendo em conta as preferências do cliente e as limitações do orçamento.
 
-5. **Cálculo do custo (método `calculate_cost`)**: Este método calcula o custo total do plano atual, incluindo um possível novo destino.
+5. **Cálculo do custo (`calculate_cost` método)**: Este método calcula o custo total do plano atual, incluindo um possível novo destino.
 
 #### Exemplo de utilização
 
-- **Plano inicial**: O agente de viagens cria um plano inicial com base nas preferências do cliente por visitas turísticas e num orçamento de 2000 $.
+- **Plano inicial**: O agente de viagens cria um plano inicial com base nas preferências do cliente por visitas turísticas e num orçamento de $2000.
 - **Plano aperfeiçoado**: O agente de viagens itera o plano, otimizando-o de acordo com as preferências e o orçamento do cliente.
 
-Ao preparar o plano com um objetivo claro (por exemplo, maximizar a satisfação do cliente) e iterar para o aperfeiçoar, o agente de viagens pode criar um itinerário de viagem personalizado e otimizado para o cliente. Esta abordagem garante que o plano de viagem corresponde às preferências e ao orçamento do cliente desde o início e melhora a cada iteração.
+Ao preparar o plano com um objetivo claro (por exemplo, maximizar a satisfação do cliente) e ao iterar para o aperfeiçoar, o agente de viagens pode criar um itinerário personalizado e otimizado para o cliente. Esta abordagem garante que o plano de viagem corresponde às preferências e ao orçamento do cliente desde o início e melhora a cada iteração.
 
-### Aproveitar os LLM para reordenar e atribuir pontuações
+### Tirar partido dos LLM para reordenar e atribuir pontuações
 
-Os Grandes Modelos de Linguagem (LLM) podem ser utilizados para reordenar e atribuir pontuações, avaliando a relevância e a qualidade dos documentos obtidos ou das respostas geradas. Eis como funciona:
+Os grandes modelos de linguagem (LLM) podem ser utilizados para reordenar e atribuir pontuações, avaliando a relevância e a qualidade dos documentos obtidos ou das respostas geradas. Eis como funciona:
 
 **Obtenção:** A etapa inicial de obtenção recolhe um conjunto de documentos ou respostas candidatos com base na consulta.
 
-**Reordenação:** O LLM avalia estes candidatos e volta a ordená-los com base na sua relevância e qualidade. Esta etapa garante que as informações mais relevantes e de maior qualidade são apresentadas em primeiro lugar.
+**Reordenação:** O LLM avalia estes candidatos e reordena-os com base na respetiva relevância e qualidade. Esta etapa garante que as informações mais relevantes e de maior qualidade são apresentadas primeiro.
 
-**Atribuição de pontuações:** O LLM atribui pontuações a cada candidato, refletindo a sua relevância e qualidade. Isto ajuda a selecionar a melhor resposta ou documento para o utilizador.
+**Atribuição de pontuações:** O LLM atribui pontuações a cada candidato, refletindo a respetiva relevância e qualidade. Isto ajuda a selecionar a melhor resposta ou documento para o utilizador.
 
-Ao tirar partido dos LLM para reordenar e atribuir pontuações, o sistema pode fornecer informações mais precisas e relevantes para o contexto, melhorando a experiência geral do utilizador.
+Ao recorrer a LLM para reordenar e atribuir pontuações, o sistema pode fornecer informações mais precisas e relevantes no contexto, melhorando a experiência geral do utilizador.
 
-Eis um exemplo de como um agente de viagens poderia utilizar um Grande Modelo de Linguagem (LLM) para reordenar e atribuir pontuações a destinos de viagem com base nas preferências do utilizador, em Python:
+Segue-se um exemplo de como um agente de viagens poderá utilizar um grande modelo de linguagem (LLM) para reordenar e atribuir pontuações a destinos de viagem com base nas preferências do utilizador, em Python:
 
-#### Cenário - Viagem com base nas preferências
+#### Cenário: viagens com base nas preferências
 
-Um agente de viagens pretende recomendar os melhores destinos a um cliente com base nas suas preferências. O LLM ajudará a reordenar e a atribuir pontuações aos destinos, para garantir que são apresentadas as opções mais relevantes.
+Um agente de viagens pretende recomendar os melhores destinos de viagem a um cliente, com base nas suas preferências. O LLM ajudará a reordenar os destinos e a atribuir-lhes pontuações, para garantir que são apresentadas as opções mais relevantes.
 
-#### Etapas:
+#### Passos:
 
 1. Recolher as preferências do utilizador.
-2. Obter uma lista de destinos de viagem potenciais.
-3. Utilizar o LLM para reordenar e atribuir pontuações aos destinos com base nas preferências do utilizador.
+2. Obter uma lista de possíveis destinos de viagem.
+3. Utilizar o LLM para reordenar os destinos e atribuir-lhes pontuações com base nas preferências do utilizador.
 
-Eis como pode atualizar o exemplo anterior para utilizar os Serviços Azure OpenAI:
+Eis como pode atualizar o exemplo anterior para utilizar o Azure OpenAI Services:
 
 #### Requisitos
 
 1. É necessária uma subscrição do Azure.
-2. Crie um recurso Azure OpenAI e obtenha a sua chave de API.
+2. Crie um recurso do Azure OpenAI e obtenha a sua chave de API.
 
 #### Exemplo de código Python
 
@@ -621,71 +621,71 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Explicação do código - Preference Booker
+#### Explicação do código: Preference Booker
 
-1. **Inicialização**: A classe `TravelAgent` é inicializada com uma lista de destinos de viagem potenciais, cada um com atributos como o nome e a descrição.
+1. **Inicialização**: A `TravelAgent` classe é inicializada com uma lista de possíveis destinos de viagem, cada um com atributos como o nome e a descrição.
 
-2. **Obtenção de recomendações (método `get_recommendations`)**: Este método gera um pedido para o serviço Azure OpenAI com base nas preferências do utilizador e faz um pedido HTTP POST à API Azure OpenAI para obter destinos reordenados e classificados.
+2. **Obtenção de recomendações (`get_recommendations` método)**: Este método gera um prompt para o serviço Azure OpenAI com base nas preferências do utilizador e envia um pedido HTTP POST à API do Azure OpenAI para obter destinos reordenados e pontuados.
 
-3. **Geração do pedido (método `generate_prompt`)**: Este método constrói um pedido para o Azure OpenAI, incluindo as preferências do utilizador e a lista de destinos. O pedido orienta o modelo para reordenar e atribuir pontuações aos destinos com base nas preferências fornecidas.
+3. **Geração do prompt (`generate_prompt` método)**: Este método cria um prompt para o Azure OpenAI, incluindo as preferências do utilizador e a lista de destinos. O prompt orienta o modelo para reordenar os destinos e atribuir-lhes pontuações com base nas preferências fornecidas.
 
-4. **Chamada à API**: A biblioteca `requests` é utilizada para fazer um pedido HTTP POST ao ponto de acesso da API Azure OpenAI. A resposta contém os destinos reordenados e classificados.
+4. **Chamada à API**: A `requests` biblioteca é utilizada para enviar um pedido HTTP POST ao ponto de acesso da API do Azure OpenAI. A resposta contém os destinos reordenados e pontuados.
 
-5. **Exemplo de utilização**: O agente de viagens recolhe as preferências do utilizador (por exemplo, interesse em visitas turísticas e diversidade cultural) e utiliza o serviço Azure OpenAI para obter recomendações de destinos de viagem reordenadas e classificadas.
+5. **Exemplo de utilização**: O agente de viagens recolhe as preferências do utilizador (por exemplo, interesse em visitas turísticas e diversidade cultural) e utiliza o serviço Azure OpenAI para obter recomendações de destinos de viagem reordenadas e pontuadas.
 
-Certifique-se de que substitui `your_azure_openai_api_key` pela sua chave de API Azure OpenAI e `https://your-endpoint.com/...` pelo URL do ponto de acesso real da sua implementação Azure OpenAI.
+Não se esqueça de substituir `your_azure_openai_api_key` pela sua chave de API do Azure OpenAI e `https://your-endpoint.com/...` pelo URL real do ponto de acesso da sua implementação do Azure OpenAI.
 
-Ao tirar partido do LLM para reordenar e atribuir pontuações, o agente de viagens pode fornecer aos clientes recomendações de viagem mais personalizadas e relevantes, melhorando a sua experiência geral.
+Ao recorrer ao LLM para reordenar e atribuir pontuações, o agente de viagens pode fornecer aos clientes recomendações de viagem mais personalizadas e relevantes, melhorando a experiência geral destes.
 
-### RAG: técnica de prompting vs ferramenta
+### RAG: técnica de prompting ou ferramenta
 
-A Geração Aumentada por Recuperação (RAG) pode ser tanto uma técnica de prompting como uma ferramenta no desenvolvimento de agentes de IA. Compreender a distinção entre as duas pode ajudar a tirar melhor partido da RAG nos seus projetos.
+A geração aumentada por recuperação (RAG) pode ser tanto uma técnica de prompting como uma ferramenta no desenvolvimento de agentes de IA. Compreender a diferença entre as duas opções pode ajudá-lo a tirar melhor partido do RAG nos seus projetos.
 
 #### RAG como técnica de prompting
 
-**O que é?**
+**Em que consiste?**
 
-- Enquanto técnica de prompting, a RAG implica formular consultas ou pedidos específicos para orientar a obtenção de informações relevantes a partir de um grande corpus ou base de dados. Estas informações são depois utilizadas para gerar respostas ou ações.
+- Como técnica de prompting, o RAG consiste em formular consultas ou prompts específicos para orientar a obtenção de informações relevantes a partir de um grande corpus ou base de dados. Estas informações são depois utilizadas para gerar respostas ou ações.
 
 **Como funciona:**
 
-1. **Formular pedidos**: Criar pedidos ou consultas bem estruturados com base na tarefa em questão ou na entrada do utilizador.
-2. **Obter informações**: Utilizar os pedidos para pesquisar dados relevantes numa base de conhecimentos ou num conjunto de dados preexistente.
-3. **Gerar uma resposta**: Combinar as informações obtidas com modelos de IA generativa para produzir uma resposta abrangente e coerente.
+1. **Formular prompts**: Crie prompts ou consultas bem estruturados com base na tarefa em causa ou na introdução do utilizador.
+2. **Obter informações**: Utilize os prompts para pesquisar dados relevantes numa base de conhecimentos ou num conjunto de dados preexistente.
+3. **Gerar uma resposta**: Combine as informações obtidas com modelos de IA generativa para produzir uma resposta completa e coerente.
 
 **Exemplo num agente de viagens**:
 
-- Entrada do utilizador: "Quero visitar museus em Paris."
-- Pedido: "Encontre os melhores museus de Paris."
-- Informações obtidas: Detalhes sobre o Museu do Louvre, o Musée d'Orsay, etc.
-- Resposta gerada: "Eis alguns dos melhores museus de Paris: Museu do Louvre, Musée d'Orsay e Centre Pompidou."
+- Introdução do utilizador: «Quero visitar museus em Paris.»
+- Prompt: «Encontra os melhores museus de Paris.»
+- Informações obtidas: detalhes sobre o Museu do Louvre, o Musée d'Orsay, etc.
+- Resposta gerada: «Eis alguns dos melhores museus de Paris: o Museu do Louvre, o Musée d'Orsay e o Centre Pompidou.»
 
 #### RAG como ferramenta
 
-**O que é?**
+**Em que consiste?**
 
-- Enquanto ferramenta, a RAG é um sistema integrado que automatiza o processo de obtenção e geração, facilitando aos programadores a implementação de funcionalidades complexas de IA sem terem de criar manualmente pedidos para cada consulta.
+- Como ferramenta, o RAG é um sistema integrado que automatiza o processo de obtenção e geração, facilitando a implementação de funcionalidades complexas de IA pelos programadores, sem terem de criar manualmente prompts para cada consulta.
 
 **Como funciona:**
 
-1. **Integração**: Incorporar a RAG na arquitetura do agente de IA, permitindo-lhe tratar automaticamente das tarefas de obtenção e geração.
-2. **Automatização**: A ferramenta gere todo o processo, desde a receção da entrada do utilizador até à geração da resposta final, sem exigir pedidos explícitos para cada etapa.
+1. **Integração**: Integre o RAG na arquitetura do agente de IA, permitindo-lhe tratar automaticamente das tarefas de obtenção e geração.
+2. **Automatização**: A ferramenta gere todo o processo, desde a receção da introdução do utilizador até à geração da resposta final, sem exigir prompts explícitos para cada etapa.
 3. **Eficiência**: Melhora o desempenho do agente ao simplificar o processo de obtenção e geração, permitindo respostas mais rápidas e precisas.
 
 **Exemplo num agente de viagens**:
 
-- Entrada do utilizador: "Quero visitar museus em Paris."
-- Ferramenta RAG: Obtém automaticamente informações sobre museus e gera uma resposta.
-- Resposta gerada: "Eis alguns dos melhores museus de Paris: Museu do Louvre, Musée d'Orsay e Centre Pompidou."
+- Introdução do utilizador: «Quero visitar museus em Paris.»
+- Ferramenta RAG: obtém automaticamente informações sobre museus e gera uma resposta.
+- Resposta gerada: «Eis alguns dos melhores museus de Paris: o Museu do Louvre, o Musée d'Orsay e o Centre Pompidou.»
 
 ### Comparação
 
-| Aspeto                 | Técnica de prompting                                        | Ferramenta                                             |
+| Aspeto                 | Técnica de prompting                                        | Ferramenta                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Manual vs automática**| Formulação manual de pedidos para cada consulta.             | Processo automatizado de obtenção e geração.          |
-| **Controlo**            | Oferece mais controlo sobre o processo de obtenção.          | Simplifica e automatiza a obtenção e a geração.       |
-| **Flexibilidade**        | Permite pedidos personalizados com base em necessidades específicas. | Mais eficiente para implementações em grande escala.   |
-| **Complexidade**         | Exige a criação e o aperfeiçoamento dos pedidos.             | Mais fácil de integrar na arquitetura de um agente de IA. |
+| **Manual vs. automático**| Formulação manual de prompts para cada consulta.               | Processo automatizado de obtenção e geração.       |
+| **Controlo**            | Oferece mais controlo sobre o processo de obtenção.             | Simplifica e automatiza a obtenção e a geração.|
+| **Flexibilidade**        | Permite criar prompts personalizados de acordo com necessidades específicas.      | Mais eficiente em implementações de grande escala.       |
+| **Complexidade**         | Exige a criação e o ajuste de prompts.                  | Mais fácil de integrar na arquitetura de um agente de IA. |
 
 ### Exemplos práticos
 
@@ -720,30 +720,30 @@ print("Top Museums in Paris:", museums)
 
 ### Avaliação da relevância
 
-A avaliação da relevância é um aspeto crucial do desempenho dos agentes de IA. Garante que as informações obtidas e geradas pelo agente são adequadas, precisas e úteis para o utilizador. Vamos explorar como avaliar a relevância em agentes de IA, incluindo exemplos e técnicas práticas.
+A avaliação da relevância é um aspeto crucial do desempenho dos agentes de IA. Garante que as informações obtidas e geradas pelo agente são adequadas, precisas e úteis para o utilizador. Vejamos como avaliar a relevância em agentes de IA, incluindo exemplos práticos e técnicas.
 
 #### Conceitos-chave na avaliação da relevância
 
-1. **Consciência do contexto**:
+1. **Compreensão do contexto**:
    - O agente tem de compreender o contexto da consulta do utilizador para obter e gerar informações relevantes.
-   - Exemplo: Se um utilizador pedir os "melhores restaurantes de Paris", o agente deve ter em conta as preferências do utilizador, como o tipo de cozinha e o orçamento.
+   - Exemplo: se um utilizador pedir os «melhores restaurantes de Paris», o agente deve ter em conta as preferências do utilizador, como o tipo de cozinha e o orçamento.
 
 2. **Precisão**:
-   - As informações fornecidas pelo agente devem estar factualmente corretas e atualizadas.
-   - Exemplo: Recomendar restaurantes atualmente abertos e com boas avaliações, em vez de opções desatualizadas ou encerradas.
+   - As informações fornecidas pelo agente devem ser factualmente corretas e atuais.
+   - Exemplo: recomendar restaurantes atualmente abertos e com boas avaliações, em vez de opções desatualizadas ou encerradas.
 
 3. **Intenção do utilizador**:
-   - O agente deve inferir a intenção do utilizador por detrás da consulta para fornecer as informações mais relevantes.
-   - Exemplo: Se um utilizador pedir "hotéis económicos", o agente deve dar prioridade a opções acessíveis.
+   - O agente deve inferir a intenção do utilizador por detrás da consulta, para fornecer as informações mais relevantes.
+   - Exemplo: se um utilizador pedir «hotéis económicos», o agente deve dar prioridade a opções acessíveis.
 
 4. **Ciclo de feedback**:
-   - Recolher e analisar continuamente o feedback dos utilizadores ajuda o agente a aperfeiçoar o processo de avaliação da relevância.
-   - Exemplo: Incorporar as classificações e o feedback dos utilizadores sobre recomendações anteriores para melhorar as respostas futuras.
+   - A recolha e análise contínuas do feedback dos utilizadores ajudam o agente a aperfeiçoar o processo de avaliação da relevância.
+   - Exemplo: incorporar as classificações e o feedback dos utilizadores sobre recomendações anteriores para melhorar as respostas futuras.
 
 #### Técnicas práticas para avaliar a relevância
 
 1. **Pontuação de relevância**:
-   - Atribuir uma pontuação de relevância a cada elemento obtido, com base no grau de correspondência com a consulta e as preferências do utilizador.
+   - Atribua uma pontuação de relevância a cada elemento obtido, com base na correspondência com a consulta e as preferências do utilizador.
    - Exemplo:
 
      ```python
@@ -758,8 +758,8 @@ A avaliação da relevância é um aspeto crucial do desempenho dos agentes de I
          return score
      ```
 
-2. **Filtragem e classificação**:
-   - Filtrar os elementos irrelevantes e ordenar os restantes com base nas respetivas pontuações de relevância.
+2. **Filtragem e ordenação**:
+   - Filtre os elementos irrelevantes e ordene os restantes com base nas respetivas pontuações de relevância.
    - Exemplo:
 
      ```python
@@ -768,8 +768,8 @@ A avaliação da relevância é um aspeto crucial do desempenho dos agentes de I
          return ranked_items[:10]  # Return top 10 relevant items
      ```
 
-3. **Processamento de linguagem natural (NLP)**:
-   - Utilizar técnicas de NLP para compreender a consulta do utilizador e obter informações relevantes.
+3. **Processamento de linguagem natural (PLN)**:
+   - Utilize técnicas de PLN para compreender a consulta do utilizador e obter informações relevantes.
    - Exemplo:
 
      ```python
@@ -780,7 +780,7 @@ A avaliação da relevância é um aspeto crucial do desempenho dos agentes de I
      ```
 
 4. **Integração do feedback dos utilizadores**:
-   - Recolher o feedback dos utilizadores sobre as recomendações fornecidas e utilizá-lo para ajustar as avaliações de relevância futuras.
+   - Recolha o feedback dos utilizadores sobre as recomendações fornecidas e utilize-o para ajustar as avaliações futuras da relevância.
    - Exemplo:
 
      ```python
@@ -795,7 +795,7 @@ A avaliação da relevância é um aspeto crucial do desempenho dos agentes de I
 
 #### Exemplo: avaliação da relevância num agente de viagens
 
-Eis um exemplo prático de como o Travel Agent pode avaliar a relevância das recomendações de viagem:
+Segue-se um exemplo prático de como o Travel Agent pode avaliar a relevância das recomendações de viagem:
 
 ```python
 class Travel_Agent:
@@ -856,30 +856,30 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### Pesquisa por intenção
+### Pesquisa baseada na intenção
 
-Pesquisar por intenção implica compreender e interpretar o propósito ou objetivo subjacente à consulta de um utilizador, para obter e gerar as informações mais relevantes e úteis. Esta abordagem vai além da simples correspondência de palavras-chave e centra-se em compreender as necessidades e o contexto reais do utilizador.
+Pesquisar com base na intenção consiste em compreender e interpretar o objetivo ou propósito subjacente à consulta de um utilizador, para obter e gerar as informações mais relevantes e úteis. Esta abordagem vai além da simples correspondência de palavras-chave e centra-se na compreensão das necessidades reais e do contexto do utilizador.
 
-#### Conceitos-chave na pesquisa por intenção
+#### Conceitos-chave na pesquisa baseada na intenção
 
-1. **Compreensão da intenção do utilizador**:
+1. **Compreender a intenção do utilizador**:
    - A intenção do utilizador pode ser categorizada em três tipos principais: informativa, navegacional e transacional.
-     - **Intenção informativa**: O utilizador procura informações sobre um tema (por exemplo, "Quais são os melhores museus de Paris?").
-     - **Intenção navegacional**: O utilizador pretende aceder a um site ou página específicos (por exemplo, "site oficial do Museu do Louvre").
-     - **Intenção transacional**: O utilizador pretende realizar uma transação, como reservar um voo ou fazer uma compra (por exemplo, "Reservar um voo para Paris").
+     - **Intenção informativa**: O utilizador procura informações sobre um tema (por exemplo, «Quais são os melhores museus de Paris?»).
+     - **Intenção navegacional**: O utilizador pretende navegar para um site ou página específicos (por exemplo, «Site oficial do Museu do Louvre»).
+     - **Intenção transacional**: O utilizador pretende realizar uma transação, como reservar um voo ou fazer uma compra (por exemplo, «Reservar um voo para Paris»).
 
-2. **Consciência do contexto**:
-   - Analisar o contexto da consulta do utilizador ajuda a identificar corretamente a sua intenção. Isto inclui ter em conta interações anteriores, preferências do utilizador e os detalhes específicos da consulta atual.
+2. **Compreensão do contexto**:
+   - Analisar o contexto da consulta do utilizador ajuda a identificar corretamente a sua intenção. Isto inclui considerar interações anteriores, preferências do utilizador e detalhes específicos da consulta atual.
 
-3. **Processamento de linguagem natural (NLP)**:
-   - São utilizadas técnicas de NLP para compreender e interpretar as consultas em linguagem natural fornecidas pelos utilizadores. Isto inclui tarefas como o reconhecimento de entidades, a análise de sentimentos e a análise sintática de consultas.
+3. **Processamento de linguagem natural (PLN)**:
+   - São utilizadas técnicas de PLN para compreender e interpretar as consultas em linguagem natural fornecidas pelos utilizadores. Estas incluem tarefas como o reconhecimento de entidades, a análise de sentimentos e a análise de consultas.
 
 4. **Personalização**:
-   - Personalizar os resultados da pesquisa com base no histórico, nas preferências e no feedback do utilizador aumenta a relevância das informações obtidas.
+   - Personalizar os resultados da pesquisa com base no histórico, nas preferências e no feedback do utilizador melhora a relevância das informações obtidas.
 
-#### Exemplo prático: pesquisa por intenção no Travel Agent
+#### Exemplo prático: pesquisa baseada na intenção num agente de viagens
 
-Vejamos o Travel Agent como exemplo para perceber como se pode implementar a pesquisa por intenção.
+Tomemos o Travel Agent como exemplo para ver como se pode implementar a pesquisa baseada na intenção.
 
 1. **Recolha das preferências do utilizador**
 
@@ -916,7 +916,7 @@ Vejamos o Travel Agent como exemplo para perceber como se pode implementar a pes
        return context
    ```
 
-4. **Pesquisar e personalizar resultados**
+4. **Pesquisar e personalizar os resultados**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -969,17 +969,17 @@ Vejamos o Travel Agent como exemplo para perceber como se pode implementar a pes
 
 ---
 
-## 4. Gerar código como ferramenta
+## 4. Geração de código como ferramenta
 
 Os agentes de geração de código utilizam modelos de IA para escrever e executar código, resolver problemas complexos e automatizar tarefas.
 
 ### Agentes de geração de código
 
-Os agentes de geração de código utilizam modelos de IA generativa para escrever e executar código. Estes agentes podem resolver problemas complexos, automatizar tarefas e fornecer informações valiosas, gerando e executando código em várias linguagens de programação.
+Os agentes de geração de código utilizam modelos de IA generativa para escrever e executar código. Estes agentes podem resolver problemas complexos, automatizar tarefas e fornecer informações úteis através da geração e execução de código em várias linguagens de programação.
 
 #### Aplicações práticas
 
-1. **Geração automática de código**: Gerar fragmentos de código para tarefas específicas, como análise de dados, extração de dados da Web ou aprendizagem automática.
+1. **Geração automatizada de código**: Gerar fragmentos de código para tarefas específicas, como análise de dados, extração de dados da Web ou aprendizagem automática.
 2. **SQL como RAG**: Utilizar consultas SQL para obter e manipular dados de bases de dados.
 3. **Resolução de problemas**: Criar e executar código para resolver problemas específicos, como otimizar algoritmos ou analisar dados.
 
@@ -988,25 +988,25 @@ Os agentes de geração de código utilizam modelos de IA generativa para escrev
 Imagine que está a conceber um agente de geração de código. Eis como poderia funcionar:
 
 1. **Tarefa**: Analisar um conjunto de dados para identificar tendências e padrões.
-2. **Passos**:
+2. **Etapas**:
    - Carregar o conjunto de dados numa ferramenta de análise de dados.
    - Gerar consultas SQL para filtrar e agregar os dados.
    - Executar as consultas e obter os resultados.
-   - Utilizar os resultados para gerar visualizações e conclusões.
-3. **Recursos necessários**: Acesso ao conjunto de dados, ferramentas de análise de dados e capacidades de SQL.
-4. **Experiência**: Utilizar resultados de análises anteriores para melhorar a exatidão e a relevância das análises futuras.
+   - Utilizar os resultados para gerar visualizações e obter informações úteis.
+3. **Recursos necessários**: Acesso ao conjunto de dados, ferramentas de análise de dados e funcionalidades SQL.
+4. **Experiência**: Utilizar os resultados de análises anteriores para melhorar a precisão e a relevância das análises futuras.
 
-### Exemplo: agente de geração de código para um agente de viagens
+### Exemplo: agente de geração de código para uma agência de viagens
 
-Neste exemplo, vamos conceber um agente de geração de código, Travel Agent, para ajudar os utilizadores a planear as suas viagens através da geração e execução de código. Este agente pode tratar de tarefas como obter opções de viagem, filtrar resultados e compilar um itinerário utilizando IA generativa.
+Neste exemplo, vamos conceber um agente de geração de código, o Travel Agent, para ajudar os utilizadores a planear as suas viagens através da geração e execução de código. Este agente pode realizar tarefas como obter opções de viagem, filtrar resultados e compilar um itinerário com recurso a IA generativa.
 
 #### Descrição geral do agente de geração de código
 
-1. **Recolha das preferências do utilizador**: Recolhe informações fornecidas pelo utilizador, como o destino, as datas da viagem, o orçamento e os interesses.
+1. **Recolha das preferências do utilizador**: Recolhe dados fornecidos pelo utilizador, como o destino, as datas da viagem, o orçamento e os interesses.
 2. **Geração de código para obter dados**: Gera fragmentos de código para obter dados sobre voos, hotéis e atrações.
 3. **Execução do código gerado**: Executa o código gerado para obter informações em tempo real.
 4. **Geração do itinerário**: Compila os dados obtidos num plano de viagem personalizado.
-5. **Ajustes com base no feedback**: Recebe feedback do utilizador e, se necessário, gera novamente o código para aperfeiçoar os resultados.
+5. **Ajustes com base no feedback**: Recebe o feedback do utilizador e volta a gerar o código, se necessário, para aperfeiçoar os resultados.
 
 #### Implementação passo a passo
 
@@ -1116,15 +1116,15 @@ Neste exemplo, vamos conceber um agente de geração de código, Travel Agent, p
 
 ### Tirar partido da consciência do ambiente e do raciocínio
 
-A geração de consultas pode, de facto, ser melhorada com base no esquema da tabela, tirando partido da consciência do ambiente e do raciocínio.
+Com base no esquema da tabela, é possível melhorar o processo de geração de consultas recorrendo à consciência do ambiente e ao raciocínio.
 
 Eis um exemplo de como o fazer:
 
-1. **Compreensão do esquema**: O sistema compreenderá o esquema da tabela e utilizará esta informação para fundamentar a geração de consultas.
+1. **Compreensão do esquema**: O sistema compreenderá o esquema da tabela e utilizará estas informações para fundamentar a geração de consultas.
 2. **Ajustes com base no feedback**: O sistema ajustará as preferências do utilizador com base no feedback e determinará quais os campos do esquema que precisam de ser atualizados.
 3. **Geração e execução de consultas**: O sistema gerará e executará consultas para obter dados atualizados sobre voos e hotéis com base nas novas preferências.
 
-Eis um exemplo atualizado de código Python que incorpora estes conceitos:
+Eis um exemplo de código Python atualizado que incorpora estes conceitos:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
@@ -1185,37 +1185,37 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Explicação - Reservar com base no feedback
+#### Explicação — reserva com base no feedback
 
-1. **Consciência do esquema**: O dicionário `schema` define como as preferências devem ser ajustadas com base no feedback. Inclui campos como `favorites` e `avoid`, com os ajustes correspondentes.
-2. **Ajuste das preferências (método `adjust_based_on_feedback`)**: Este método ajusta as preferências com base no feedback do utilizador e no esquema.
-3. **Ajustes com base no ambiente (método `adjust_based_on_environment`)**: Este método personaliza os ajustes com base no esquema e no feedback.
+1. **Consciência do esquema**: O `schema` dicionário define a forma como as preferências devem ser ajustadas com base no feedback. Inclui campos como `favorites` e `avoid`, com os ajustes correspondentes.
+2. **Ajuste das preferências (`adjust_based_on_feedback` método)**: Este método ajusta as preferências com base no feedback do utilizador e no esquema.
+3. **Ajustes com base no ambiente (`adjust_based_on_environment` método)**: Este método personaliza os ajustes com base no esquema e no feedback.
 4. **Geração e execução de consultas**: O sistema gera código para obter dados atualizados sobre voos e hotéis com base nas preferências ajustadas e simula a execução destas consultas.
 5. **Geração do itinerário**: O sistema cria um itinerário atualizado com base nos novos dados sobre voos, hotéis e atrações.
 
-Ao tornar o sistema consciente do ambiente e ao utilizar o esquema como base para o raciocínio, é possível gerar consultas mais exatas e relevantes, o que resulta em melhores recomendações de viagem e numa experiência mais personalizada para o utilizador.
+Ao tornar o sistema consciente do ambiente e ao fundamentar o raciocínio no esquema, é possível gerar consultas mais precisas e relevantes, o que permite obter melhores recomendações de viagem e proporcionar uma experiência mais personalizada ao utilizador.
 
-### Utilizar SQL como técnica de geração aumentada por recuperação (RAG)
+### Utilizar SQL como geração aumentada por recuperação (RAG) técnica
 
-SQL (Structured Query Language) é uma ferramenta poderosa para interagir com bases de dados. Quando utilizado como parte de uma abordagem de geração aumentada por recuperação (RAG), o SQL pode obter dados relevantes de bases de dados para fundamentar e gerar respostas ou ações em agentes de IA. Vamos explorar como o SQL pode ser utilizado como técnica RAG no contexto do Travel Agent.
+SQL (Linguagem de Consulta Estruturada) é uma ferramenta poderosa para interagir com bases de dados. Quando utilizado como parte de uma abordagem de geração aumentada por recuperação (RAG) o SQL pode obter dados relevantes de bases de dados para fundamentar e gerar respostas ou ações em agentes de IA. Vamos explorar como o SQL pode ser utilizado como uma técnica RAG no contexto do Travel Agent.
 
 #### Conceitos principais
 
 1. **Interação com bases de dados**:
    - O SQL é utilizado para consultar bases de dados, obter informações relevantes e manipular dados.
-   - Exemplo: Obter detalhes de voos, informações sobre hotéis e atrações de uma base de dados de viagens.
+   - Exemplo: obter detalhes de voos, informações sobre hotéis e atrações a partir de uma base de dados de viagens.
 
 2. **Integração com RAG**:
-   - As consultas SQL são geradas com base nas informações e preferências do utilizador.
-   - Os dados obtidos são então utilizados para gerar recomendações ou ações personalizadas.
+   - As consultas SQL são geradas com base nos dados fornecidos pelo utilizador e nas suas preferências.
+   - Os dados obtidos são depois utilizados para gerar recomendações ou ações personalizadas.
 
 3. **Geração dinâmica de consultas**:
    - O agente de IA gera consultas SQL dinâmicas com base no contexto e nas necessidades do utilizador.
-   - Exemplo: Personalizar consultas SQL para filtrar resultados com base no orçamento, nas datas e nos interesses.
+   - Exemplo: personalizar consultas SQL para filtrar resultados com base no orçamento, nas datas e nos interesses.
 
 #### Aplicações
 
-- **Geração automática de código**: Gerar fragmentos de código para tarefas específicas.
+- **Geração automatizada de código**: Gerar fragmentos de código para tarefas específicas.
 - **SQL como RAG**: Utilizar consultas SQL para manipular dados.
 - **Resolução de problemas**: Criar e executar código para resolver problemas.
 
@@ -1223,15 +1223,15 @@ SQL (Structured Query Language) é uma ferramenta poderosa para interagir com ba
 Um agente de análise de dados:
 
 1. **Tarefa**: Analisar um conjunto de dados para encontrar tendências.
-2. **Passos**:
+2. **Etapas**:
    - Carregar o conjunto de dados.
    - Gerar consultas SQL para filtrar os dados.
    - Executar as consultas e obter os resultados.
-   - Gerar visualizações e conclusões.
-3. **Recursos**: Acesso ao conjunto de dados, capacidades de SQL.
-4. **Experiência**: Utilizar resultados anteriores para melhorar as análises futuras.
+   - Gerar visualizações e informações úteis.
+3. **Recursos**: Acesso ao conjunto de dados e funcionalidades SQL.
+4. **Experiência**: Utilizar resultados anteriores para melhorar análises futuras.
 
-#### Exemplo prático: utilizar SQL no Travel Agent
+#### Exemplo prático: utilização de SQL no Travel Agent
 
 1. **Recolha das preferências do utilizador**
 
@@ -1321,19 +1321,19 @@ Um agente de análise de dados:
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Ao tirar partido do SQL como parte da técnica de geração aumentada por recuperação (RAG), os agentes de IA, como o Travel Agent, podem obter e utilizar dados relevantes de forma dinâmica para fornecer recomendações exatas e personalizadas.
+Ao tirar partido do SQL como parte da geração aumentada por recuperação (RAG) técnica, os agentes de IA, como o Travel Agent, podem obter e utilizar dinamicamente dados relevantes para fornecer recomendações precisas e personalizadas.
 
 ### Exemplo de metacognição
 
-Para demonstrar uma implementação de metacognição, vamos criar um agente simples que *reflete sobre o seu processo de tomada de decisões* enquanto resolve um problema. Neste exemplo, vamos construir um sistema em que um agente tenta otimizar a escolha de um hotel, mas depois avalia o seu próprio raciocínio e ajusta a sua estratégia quando comete erros ou faz escolhas subótimas.
+Para demonstrar uma implementação de metacognição, vamos criar um agente simples que *reflete sobre o seu processo de tomada de decisões* enquanto resolve um problema. Neste exemplo, vamos criar um sistema em que um agente tenta otimizar a escolha de um hotel, mas depois avalia o seu próprio raciocínio e ajusta a sua estratégia quando comete erros ou faz escolhas abaixo do ideal.
 
-Vamos simular esta situação com um exemplo básico em que o agente seleciona hotéis com base numa combinação de preço e qualidade, mas «reflete» sobre as suas decisões e ajusta-as em conformidade.
+Vamos simular esta situação com um exemplo básico em que o agente seleciona hotéis com base numa combinação de preço e qualidade, mas «reflete» sobre as suas decisões e faz os ajustes necessários.
 
-#### Como ilustra isto a metacognição:
+#### Como isto ilustra a metacognição:
 
 1. **Decisão inicial**: O agente escolherá o hotel mais barato, sem compreender o impacto da qualidade.
-2. **Reflexão e avaliação**: Após a escolha inicial, o agente verificará, com base no feedback do utilizador, se o hotel é uma má escolha. Se concluir que a qualidade do hotel era demasiado baixa, refletirá sobre o seu raciocínio.
-3. **Ajuste da estratégia**: Com base na reflexão, o agente ajusta a sua estratégia, passando de «mais barato» para «maior_qualidade», melhorando assim o seu processo de tomada de decisões em iterações futuras.
+2. **Reflexão e avaliação**: Após a escolha inicial, o agente verificará, com base no feedback do utilizador, se o hotel é uma escolha «má». Se concluir que a qualidade do hotel era demasiado baixa, refletirá sobre o seu raciocínio.
+3. **Ajuste da estratégia**: O agente ajusta a sua estratégia com base na reflexão, passando de «mais barato» para "highest_quality", melhorando assim o seu processo de tomada de decisões em iterações futuras.
 
 Eis um exemplo:
 
@@ -1411,21 +1411,21 @@ adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
-#### Capacidades de metacognição dos agentes
+#### Capacidades metacognitivas dos agentes
 
 O essencial é a capacidade do agente para:
-- Avaliar as suas escolhas anteriores e o processo de tomada de decisões.
-- Ajustar a sua estratégia com base nessa reflexão, ou seja, pôr em prática a metacognição.
+- Avaliar as suas escolhas anteriores e o seu processo de tomada de decisões.
+- Ajustar a sua estratégia com base nessa reflexão, ou seja, pôr a metacognição em prática.
 
-Esta é uma forma simples de metacognição, em que o sistema é capaz de ajustar o seu processo de raciocínio com base no feedback interno.
+Esta é uma forma simples de metacognição, em que o sistema é capaz de ajustar o seu processo de raciocínio com base em feedback interno.
 
 ### Conclusão
 
-A metacognição é uma ferramenta poderosa que pode melhorar significativamente as capacidades dos agentes de IA. Ao incorporar processos metacognitivos, pode conceber agentes mais inteligentes, adaptáveis e eficientes. Utilize os recursos adicionais para explorar mais aprofundadamente o fascinante mundo da metacognição nos agentes de IA.
+A metacognição é uma ferramenta poderosa que pode melhorar significativamente as capacidades dos agentes de IA. Ao incorporar processos metacognitivos, pode conceber agentes mais inteligentes, adaptáveis e eficientes. Consulte os recursos adicionais para explorar melhor o fascinante mundo da metacognição nos agentes de IA.
 
-### Tem mais perguntas sobre o padrão de conceção da metacognição?
+### Tem mais perguntas sobre o padrão de conceção de metacognição?
 
-Junte-se ao [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para conhecer outros formandos, participar em sessões de esclarecimento e obter respostas às suas perguntas sobre agentes de IA.
+Junte-se ao [Discord do Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para conhecer outros aprendentes, participar em sessões de esclarecimento e obter respostas às suas perguntas sobre agentes de IA.
 
 ## Lição anterior
 

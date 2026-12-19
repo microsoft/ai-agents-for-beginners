@@ -1,45 +1,41 @@
 ---
 name: jupyter-notebook
-description: Usa quando l'utente chiede di creare, strutturare o modificare notebook
-  Jupyter (`.ipynb`) per esperimenti, esplorazioni o tutorial; privilegia i modelli
-  inclusi ed esegui lo script di supporto `new_notebook.py` per generare un notebook
-  di partenza pulito.
 ---
-# Competenze Jupyter Notebook
+# Skill per Jupyter Notebook
 
 Crea notebook Jupyter puliti e riproducibili per due modalità principali:
 
-- Esperimenti e analisi esplorativa
-- Tutorial e percorsi didattici
+- Esperimenti e analisi esplorative
+- Tutorial e guide didattiche
 
-Preferisci i template inclusi e lo script di supporto per una struttura coerente e meno errori nel JSON.
+Preferisci i modelli inclusi e lo script di supporto per mantenere una struttura coerente e ridurre gli errori JSON.
 
-## Quando usare
-- Crea un nuovo notebook `.ipynb` da zero.
-- Converti appunti grezzi o script in un notebook strutturato.
-- Refattorizza un notebook esistente per renderlo più riproducibile e facile da scorrere.
-- Crea esperimenti o tutorial che saranno letti o rieseguiti da altre persone.
+## Quando usarla
+- Crea un nuovo `.ipynb` notebook da zero.
+- Converti appunti o script disordinati in un notebook strutturato.
+- Riorganizza un notebook esistente per renderlo più riproducibile e facile da consultare.
+- Crea esperimenti o tutorial che altre persone possano leggere o eseguire di nuovo.
 
 ## Albero decisionale
-- Se la richiesta è esplorativa, analitica o guidata da ipotesi, scegli `experiment`.
-- Se la richiesta è istruttiva, passo-passo o specifica per un pubblico, scegli `tutorial`.
-- Se stai modificando un notebook esistente, trattalo come una refattorizzazione: preserva l'intento e migliora la struttura.
+- Se la richiesta è esplorativa, analitica o basata su ipotesi, scegli `experiment`.
+- Se la richiesta è didattica, passo passo o rivolta a un pubblico specifico, scegli `tutorial`.
+- Se modifichi un notebook esistente, consideralo una riorganizzazione: preservane l'intento e migliora la struttura.
 
-## Percorso di competenza (impostalo una volta)
+## Percorso della skill (impostato una volta)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-Le skill a livello utente si installano sotto `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+Le skill con ambito utente vengono installate in `$CODEX_HOME/skills` (predefinito: `~/.codex/skills`).
 
 ## Flusso di lavoro
-1. Definisci l'intento.
-Identifica il tipo di notebook: `experiment` o `tutorial`.
-Registra l'obiettivo, il pubblico e cosa significa 'fatto'.
+1. Definisci chiaramente l'obiettivo.
+Individua il tipo di notebook: `experiment` oppure `tutorial`.
+Definisci l'obiettivo, il pubblico e cosa significa aver completato il lavoro.
 
-2. Crea la struttura a partire dal template.
+2. Imposta la struttura a partire dal modello.
 Usa lo script di supporto per evitare di scrivere manualmente il JSON grezzo del notebook.
 
 ```bash
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Riempi il notebook con piccoli passi eseguibili.
-Mantieni ogni cella di codice focalizzata su un solo passo.
-Aggiungi brevi celle markdown che spieghino lo scopo e il risultato atteso.
-Evita output grandi e rumorosi quando basta un breve riepilogo.
+3. Riempi il notebook con passaggi brevi ed eseguibili.
+Dedica ogni cella di codice a un solo passaggio.
+Aggiungi brevi celle Markdown che spieghino lo scopo e il risultato atteso.
+Evita output voluminosi e caotici quando basta un breve riepilogo.
 
-4. Applica il pattern giusto.
+4. Applica il modello appropriato.
 Per gli esperimenti, segui `references/experiment-patterns.md`.
 Per i tutorial, segui `references/tutorial-patterns.md`.
 
-5. Modifica in modo sicuro quando lavori con notebook esistenti.
-Preserva la struttura del notebook; evita di riordinare le celle a meno che ciò non migliori la narrazione dall'alto verso il basso.
-Preferisci modifiche mirate rispetto a riscritture complete.
-Se devi modificare il JSON grezzo, rivedi prima `references/notebook-structure.md`.
+5. Modifica in sicurezza i notebook esistenti.
+Preserva la struttura del notebook; evita di riordinare le celle, a meno che ciò non migliori il percorso dall'inizio alla fine.
+Preferisci modifiche mirate a riscritture complete.
+Se devi modificare il JSON grezzo, consulta `references/notebook-structure.md` prima.
 
-6. Valida il risultato.
-Esegui il notebook dall'alto verso il basso quando l'ambiente lo permette.
-Se l'esecuzione non è possibile, dichiaralo esplicitamente e indica come validarlo localmente.
-Usa la checklist dell'ultimo passaggio in `references/quality-checklist.md`.
+6. Convalida il risultato.
+Esegui il notebook dall'inizio alla fine, se l'ambiente lo consente.
+Se non è possibile eseguirlo, dichiaralo esplicitamente e indica come convalidarlo localmente.
+Usa la checklist di controllo finale in `references/quality-checklist.md`.
 
-## Template e script di supporto
-- I template risiedono in `assets/experiment-template.ipynb` e `assets/tutorial-template.ipynb`.
-- Lo script di supporto carica un template, aggiorna la cella del titolo e scrive un notebook.
+## Modelli e script di supporto
+- I modelli si trovano in `assets/experiment-template.ipynb` e `assets/tutorial-template.ipynb`.
+- Lo script di supporto carica un modello, aggiorna la cella del titolo e scrive un notebook.
 
 Percorso dello script:
-- `$JUPYTER_NOTEBOOK_CLI` (installato di default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+- `$JUPYTER_NOTEBOOK_CLI` (predefinito dell'installazione: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
 ## Convenzioni per file temporanei e output
-- Usa `tmp/jupyter-notebook/` per i file intermedi; elimina quando hai finito.
-- Scrivi gli artefatti finali in `output/jupyter-notebook/` quando lavori in questo repo.
+- Usa `tmp/jupyter-notebook/` per i file intermedi; eliminali al termine.
+- Salva gli artefatti finali in `output/jupyter-notebook/` quando lavori in questo repository.
 - Usa nomi di file stabili e descrittivi (per esempio, `ablation-temperature.ipynb`).
 
-## Dipendenze (installa solo quando necessario)
+## Dipendenze (installale solo quando necessario)
 Preferisci `uv` per la gestione delle dipendenze.
 
-Pacchetti Python opzionali per l'esecuzione locale dei notebook:
+Pacchetti Python facoltativi per l'esecuzione locale dei notebook:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-Lo script di scaffolding incluso utilizza solo la libreria standard di Python e non richiede dipendenze aggiuntive.
+Lo script di scaffolding incluso usa solo la libreria standard di Python e non richiede dipendenze aggiuntive.
 
 ## Ambiente
-Nessuna variabile d'ambiente richiesta.
+Non sono necessarie variabili d'ambiente.
 
-## Mappa di riferimento
-- `references/experiment-patterns.md`: struttura degli esperimenti e euristiche.
-- `references/tutorial-patterns.md`: struttura dei tutorial e flusso didattico.
-- `references/notebook-structure.md`: forma del JSON del notebook e regole per modifiche sicure.
-- `references/quality-checklist.md`: checklist finale di validazione.
+## Riferimenti
+- `references/experiment-patterns.md`: struttura e criteri euristici degli esperimenti.
+- `references/tutorial-patterns.md`: struttura dei tutorial e percorso didattico.
+- `references/notebook-structure.md`: struttura del JSON dei notebook e regole per modificarlo in sicurezza.
+- `references/quality-checklist.md`: checklist di convalida finale.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Dichiarazione di non responsabilità:
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Pur facendo del nostro meglio per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o inesattezze. Il documento originale nella sua lingua madre dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali incomprensioni o interpretazioni errate derivanti dall'uso di questa traduzione.
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

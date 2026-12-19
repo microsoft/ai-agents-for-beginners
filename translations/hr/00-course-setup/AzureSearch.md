@@ -1,39 +1,39 @@
-# Vodič za postavljanje Foundry IQ-a (Azure AI Search)
+# Foundry IQ (Azure AI Search) Vodič za postavljanje
 
-Ovaj vodič konfigurira uslugu i indeks Azure AI Search za primjere izravnog pretraživanja u tečaju. Trenutačni naziv proizvoda je **Foundry IQ (Azure AI Search)**. Povezivanje indeksa kao upravljanog alata agenta Foundry zasebna je integracija; pogledajte [Vodič za alat Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
+Ovaj vodič konfigurira uslugu i indeks Azure AI Search za primjere izravnog pretraživanja u tečaju. Trenutačni naziv proizvoda je **Foundry IQ (Azure AI Search)**. Povezivanje indeksa kao upravljanog alata agenta Foundry zasebna je integracija; pogledajte [vodič za alat Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Preduvjeti
 
 Prije početka provjerite imate li sljedeće:
 
-- Pretplatu na Azure. Ako nemate pretplatu na Azure, možete otvoriti besplatan račun na stranici [Besplatan račun za Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- Pretplatu na Azure. Ako nemate pretplatu na Azure, besplatan račun možete stvoriti na stranici [Besplatan račun za Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## 1. korak: Stvaranje računa za pohranu u Azureu
+## 1. korak: Stvaranje računa za Azure Storage
 
-1. Slijedite ove upute, [Stvaranje računa za pohranu u Azureu](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), kako biste stvorili novi račun za pohranu u Azureu.
+1. Slijedite ove upute, [Stvaranje računa za Azure Storage](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), da biste stvorili novi račun za Azure Storage.
    **NAPOMENA**: Provjerite je li vrsta računa za pohranu Standard General Purpose V2.
 
-## 2. korak: Stvaranje usluge Foundry IQ (Azure AI Search)
+## 2. korak: Stvaranje usluge Foundry IQ (Azure AI Search) usluge
 
 1. Prijavite se na [portal Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. U navigacijskom oknu s lijeve strane kliknite **Stvori resurs**.
-3. U okvir za pretraživanje upišite „Azure AI Search” i na popisu rezultata odaberite **Azure AI Search**.
-4. Kliknite gumb **Stvori**.
-5. Na kartici **Osnove** navedite sljedeće podatke:
+2. U navigacijskom oknu s lijeve strane kliknite **Stvaranje resursa**.
+3. U okvir za pretraživanje upišite „Azure AI Search” i odaberite **Azure AI Search** na popisu rezultata.
+4. Kliknite gumb **Stvori** .
+5. Na kartici **Osnovno** unesite sljedeće podatke:
    - **Pretplata**: Odaberite svoju pretplatu na Azure.
    - **Grupa resursa**: Stvorite novu grupu resursa ili odaberite postojeću.
-   - **Naziv resursa**: Unesite jedinstveni naziv usluge pretraživanja.
-   - **Regija**: Odaberite regiju koja je najbliža vašim korisnicima.
-   - **Razina cijena**: Odaberite razinu cijena koja odgovara vašim zahtjevima. Za testiranje možete započeti s besplatnom razinom.
+   - **Naziv resursa**: Unesite jedinstveni naziv za uslugu pretraživanja.
+   - **Regija**: Odaberite regiju najbližu svojim korisnicima.
+   - **Razina cijena**: Odaberite razinu cijena koja odgovara vašim potrebama. Za testiranje možete započeti s besplatnom razinom.
 6. Kliknite **Pregled + stvaranje**.
 7. Pregledajte postavke i kliknite **Stvori** da biste stvorili uslugu pretraživanja.
 
-## 3. korak: Početak rada s Foundry IQ-om (Azure AI Search)
+## 3. korak: Početak rada s Foundry IQ (Azure AI Search)
 
-1. Nakon dovršetka implementacije otvorite svoju uslugu pretraživanja na portalu Azure.
-2. U oknu pregleda usluge pretraživanja kopirajte URL. Trebao bi izgledati ovako: `https://<service-name>.search.windows.net`.
-3. **(Preporučeno)** Omogućite pristup bez ključa pomoću Microsoft Entra ID-a (RBAC), kao što je prikazano u 4. koraku u nastavku — ključ nije potreban. Primjeri u ovom vodiču stvaraju/ažuriraju indekse i prenose dokumente, za što su potrebne uloge **Suradnik usluge pretraživanja** i **Suradnik podataka indeksa pretraživanja** (ili, za provjeru autentičnosti pomoću ključa, **primarni administratorski ključ** — ne ključ upita). Samo ako ne možete koristiti RBAC, otvorite okno **Postavke > Ključevi** i kopirajte **primarni administratorski ključ**.
-4. Slijedite korake na stranici [Vodič za brzi početak](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) kako biste stvorili indeks, prenijeli podatke i izvršili pretraživanje.
+1. Kada implementacija završi, otvorite uslugu pretraživanja na portalu Azure.
+2. U oknu s pregledom usluge pretraživanja kopirajte URL. Trebao bi izgledati ovako `https://<service-name>.search.windows.net`.
+3. **(Preporučeno)** Omogućite pristup bez ključa pomoću Microsoft Entra ID-a (RBAC) kao što je prikazano u nastavku u 4. koraku — ključ nije potreban. Primjeri u ovom vodiču stvaraju/ažuriraju indekse i prenose dokumente, za što su potrebne uloge **Suradnik u usluzi pretraživanja** i **Suradnik u podacima indeksa pretraživanja** ili, za provjeru autentičnosti pomoću ključa, uloga (ili, za provjeru autentičnosti pomoću ključa, **primarni administratorski ključ** — a ne ključ za upite). Samo ako ne možete koristiti RBAC, otvorite okno **Postavke > Ključevi** i kopirajte **primarni administratorski ključ**.
+4. Slijedite korake na stranici [Vodič za brzi početak](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) da biste stvorili indeks, prenijeli podatke i izvršili pretraživanje.
 
 ## 4. korak: Korištenje alata Azure AI Search
 
@@ -57,11 +57,11 @@ Azure AI Search integrira se s raznim alatima kako bi poboljšao mogućnosti pre
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    Ako je RBAC omogućen, donji primjeri za Python i .NET SDK provjeravaju autentičnost pomoću `DefaultAzureCredential`, koji tijekom lokalnog razvoja koristi vašu sesiju `az login` — administratorski ključ nije potreban. Pogledajte [Povezivanje s Azure AI Searchom pomoću uloga](https://learn.microsoft.com/azure/search/search-security-rbac).
+    Kada je RBAC omogućen, uzorci za Python i .NET u nastavku provode provjeru autentičnosti pomoću `DefaultAzureCredential`, koji koristi vaše `az login` prijavljivanje tijekom lokalnog razvoja — administratorski ključ nije potreban. Pogledajte [Povezivanje s Azure AI Search pomoću uloga](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Zamjenska mogućnost) Provjera autentičnosti pomoću ključa** — samo ako ne možete koristiti RBAC, pohranite i administratorski ključ:
+4. **(Rezervna mogućnost) Provjera autentičnosti pomoću ključa** — samo ako ne možete koristiti RBAC, pohranite i administratorski ključ:
 
-#### Pohranite krajnju točku i API ključ za instancu Azure AI Searcha u varijable okruženja.
+#### Pohranite krajnju točku i ključ API-ja za instancu Azure AI Search u varijable okruženja.
 
    * **zsh / bash**
      ```bash
@@ -85,7 +85,7 @@ Azure AI Search integrira se s raznim alatima kako bi poboljšao mogućnosti pre
    pip install azure-search-documents azure-identity
    ```
 
-2. Upotrijebite sljedeći Python kod za stvaranje indeksa i prijenos dokumenata:
+2. Upotrijebite sljedeći Pythonov kod za stvaranje indeksa i prijenos dokumenata:
 
     ```python
     import os
@@ -126,27 +126,27 @@ Azure AI Search integrira se s raznim alatima kako bi poboljšao mogućnosti pre
 
 ### Korištenje .NET SDK-a
 
-1. Pomoću .NET 10 SDK-a pokrenite sljedeću naredbu za stvaranje indeksa i prijenos dokumenata:
+1. Uz .NET 10 SDK pokrenite sljedeću naredbu za stvaranje indeksa i prijenos dokumenata:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    Primjer za .NET koristi `DefaultAzureCredential`, koji tijekom lokalnog razvoja može upotrijebiti vašu prijavu u Azure CLI iz `az login`.
+    Uzorak za .NET koristi `DefaultAzureCredential`, koji može koristiti vašu prijavu u Azure CLI iz `az login` tijekom lokalnog razvoja.
 
-2. U datoteci [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) potražite zaključane verzije paketa, shemu indeksa, prijenos dokumenata i neobaveznu provjeru autentičnosti pomoću ključa.
+2. Pogledajte [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) za zaključane verzije paketa, shemu indeksa, prijenos dokumenata i neobaveznu provjeru autentičnosti pomoću ključa.
 
-Za detaljnije informacije pogledajte sljedeću dokumentaciju:
+Detaljnije informacije potražite u sljedećoj dokumentaciji:
 
-- [Stvaranje usluge Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
-- [Početak rada s Foundry IQ-om (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [Alat Foundry IQ (Azure AI Search) za agente](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [Stvaranje usluge Foundry IQ (Azure AI Search) usluge](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Početak rada s Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Foundry IQ (Azure AI Search) alata za agente](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Zaključak
 
-Uspješno ste postavili Azure AI Search pomoću portala Azure i integriranih alata. Sada možete istražiti naprednije značajke i mogućnosti Azure AI Searcha kako biste poboljšali svoja rješenja za pretraživanje.
+Uspješno ste postavili Azure AI Search putem portala Azure i integrirali alate. Sada možete istražiti naprednije značajke i mogućnosti usluge Azure AI Search kako biste poboljšali svoja rješenja za pretraživanje.
 
-Za dodatnu pomoć posjetite [dokumentaciju za Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
+Za dodatnu pomoć posjetite [Foundry IQ (Azure AI Search) dokumentaciju](https://learn.microsoft.com/azure/search/).
 
 ---
 

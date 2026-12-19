@@ -1,16 +1,16 @@
-# 🎯 Perancangan & Corak Reka Bentuk dengan Microsoft Foundry (Responses API) (.NET)
+# 🎯 Corak Perancangan & Reka Bentuk dengan Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Objektif Pembelajaran
 
-Buku nota ini menunjukkan corak perancangan dan reka bentuk gred perusahaan untuk membina ejen pintar menggunakan Microsoft Agent Framework dalam .NET dengan Microsoft Foundry (Responses API). Anda akan mempelajari cara mencipta ejen yang boleh menguraikan masalah kompleks, merancang penyelesaian berbilang langkah dan melaksanakan aliran kerja canggih dengan ciri perusahaan .NET.
+Buku nota ini menunjukkan corak perancangan dan reka bentuk bertaraf perusahaan untuk membina ejen pintar menggunakan Microsoft Agent Framework dalam .NET dengan Microsoft Foundry (Responses API). Anda akan belajar mencipta ejen yang boleh menguraikan masalah kompleks, merancang penyelesaian berbilang langkah dan melaksanakan aliran kerja canggih dengan ciri perusahaan .NET.
 
 ## ⚙️ Prasyarat & Persediaan
 
-Ejen dalam sampel ini berjalan dalam proses. Ejen memanggil Responses API projek untuk inferens model; ejen tersebut bukan versi ejen berdaftar dalam Foundry. Pakej SDK yang versinya ditetapkan menandakan beberapa jenis Responses dan alat sebagai percubaan; contoh-contoh ini memilih untuk menerima diagnostik tersebut secara jelas.
+Ejen dalam sampel ini berjalan dalam proses. Ejen memanggil Responses API projek untuk inferens model; ejen ini bukan versi ejen berdaftar dalam Foundry. Pakej SDK yang dipinkan menandakan sesetengah jenis Responses dan alat sebagai percubaan; contoh ini memilih untuk menerima diagnostik tersebut secara jelas.
 
 **Persekitaran Pembangunan:**
-- .NET 10 SDK atau lebih tinggi
-- Visual Studio dengan sokongan .NET 10 atau VS Code dengan sambungan C#
+- .NET 10 SDK atau lebih baharu
+- Visual Studio dengan sokongan .NET 10 atau VS Code dengan C# sambungan
 - Langganan Azure dengan projek Microsoft Foundry dan penggunaan model yang menyokong Responses
 - Azure CLI — log masuk dengan `az login`
 
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Menjalankan Kod
 
-Pelajaran ini merangkumi pelaksanaan Aplikasi Fail Tunggal .NET. Untuk menjalankannya:
+Pelajaran ini merangkumi pelaksanaan .NET Single File App. Untuk menjalankannya:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -61,7 +61,7 @@ Pelaksanaan lengkap tersedia dalam `07-dotnet-agent-framework.cs`, yang menunjuk
 
 ### Perancangan Berstruktur dengan Model Selamat Jenis
 
-Ejen menggunakan kelas C# untuk mentakrifkan struktur output perancangan:
+Ejen menggunakan C# kelas untuk mentakrifkan struktur output perancangan:
 
 ```csharp
 public class Plan
@@ -85,7 +85,7 @@ public class TravelPlan
 
 ### Skema JSON untuk Output Berstruktur
 
-Ejen dikonfigurasikan untuk mengembalikan respons yang sepadan dengan skema TravelPlan:
+Ejen dikonfigurasikan untuk memulangkan respons yang sepadan dengan skema TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -111,14 +111,14 @@ Perancang menerima arahan penghalaannya melalui `ChatOptions.Instructions` dan m
 
 - FlightBooking: Untuk menempah penerbangan dan memberikan maklumat penerbangan
 - HotelBooking: Untuk menempah hotel dan memberikan maklumat hotel
-- CarRental: Untuk menempah kereta dan memberikan maklumat penyewaan kereta
+- CarRental: Untuk menempah kereta dan memberikan maklumat sewaan kereta
 - ActivitiesBooking: Untuk menempah aktiviti dan memberikan maklumat aktiviti
 - DestinationInfo: Untuk memberikan maklumat tentang destinasi
 - DefaultAgent: Untuk mengendalikan permintaan umum
 
 ## Output yang Dijangkakan
 
-Apabila anda menjalankan ejen dengan permintaan perancangan perjalanan, ejen akan menganalisis permintaan tersebut dan menjana pelan berstruktur dengan tugasan yang sesuai kepada ejen khusus, diformatkan sebagai JSON yang mematuhi skema TravelPlan.
+Apabila anda menjalankan ejen dengan permintaan perancangan perjalanan, ejen akan menganalisis permintaan tersebut dan menjana pelan berstruktur dengan penetapan tugas yang sesuai kepada ejen khusus, diformatkan sebagai JSON yang mematuhi skema TravelPlan.
 
 ---
 

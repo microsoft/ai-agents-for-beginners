@@ -1,6 +1,6 @@
 # Meneroka Microsoft Agent Framework
 
-![Rangka Kerja Ejen](../../../translated_images/ms/lesson-14-thumbnail.90df0065b9d234ee.webp)
+![Agent Framework](../../../translated_images/ms/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
 ### Pengenalan
 
@@ -12,56 +12,56 @@ Pelajaran ini akan merangkumi:
 
 ## Matlamat Pembelajaran
 
-Selepas melengkapkan pelajaran ini, anda akan mengetahui cara untuk:
+Selepas menamatkan pelajaran ini, anda akan tahu cara untuk:
 
 - Membina Ejen AI Sedia untuk Pengeluaran menggunakan Microsoft Agent Framework
 - Menggunakan ciri teras Microsoft Agent Framework untuk Kes Penggunaan Agentik anda
 - Menggunakan corak lanjutan termasuk aliran kerja, perisian tengah dan kebolehcerapan
 
-## Contoh Kod 
+## Sampel Kod 
 
-Contoh kod untuk [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) boleh didapati dalam repositori ini di bawah fail `xx-python-agent-framework` dan `xx-dotnet-agent-framework`.
+Sampel kod untuk [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) boleh didapati dalam repositori ini di bawah `xx-python-agent-framework` dan `xx-dotnet-agent-framework` fail.
 
 ## Memahami Microsoft Agent Framework
 
-![Pengenalan Rangka Kerja](../../../translated_images/ms/framework-intro.077af16617cf130c.webp)
+![Pengenalan Framework](../../../translated_images/ms/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) ialah rangka kerja bersatu Microsoft untuk membina ejen AI. Rangka kerja ini menawarkan fleksibiliti untuk menangani pelbagai kes penggunaan agentik yang terdapat dalam persekitaran pengeluaran dan penyelidikan, termasuk:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) ialah framework bersatu Microsoft untuk membina ejen AI. Framework ini menawarkan fleksibiliti untuk menangani pelbagai jenis kes penggunaan agentik dalam persekitaran pengeluaran dan penyelidikan, termasuk:
 
-- **Orkestrasi Ejen berjujukan** dalam senario yang memerlukan aliran kerja langkah demi langkah.
-- **Orkestrasi serentak** dalam senario yang memerlukan ejen menyelesaikan tugas pada masa yang sama.
-- **Orkestrasi sembang berkumpulan** dalam senario yang membolehkan ejen bekerjasama dalam satu tugas.
-- **Orkestrasi serah tugas** dalam senario yang ejen menyerahkan tugas kepada satu sama lain apabila subtugas selesai.
-- **Orkestrasi magnetik** dalam senario yang ejen pengurus mencipta dan mengubah suai senarai tugas serta menyelaras ejen bawahan untuk menyelesaikan tugas.
+- **Orkestrasi Ejen Berjujukan** dalam senario yang memerlukan aliran kerja langkah demi langkah.
+- **Orkestrasi Serentak** dalam senario yang memerlukan ejen menyelesaikan tugas pada masa yang sama.
+- **Orkestrasi Sembang Berkumpulan** dalam senario yang membolehkan ejen bekerjasama dalam satu tugas.
+- **Orkestrasi Serah Tugas** dalam senario ejen menyerahkan tugas kepada satu sama lain apabila subtugas selesai.
+- **Orkestrasi Magnetik** dalam senario ejen pengurus mencipta dan mengubah suai senarai tugas serta menyelaras subejen untuk menyelesaikan tugas.
 
-Untuk membekalkan Ejen AI dalam Pengeluaran, MAF turut menyertakan ciri untuk:
+Untuk menyediakan Ejen AI dalam Pengeluaran, MAF turut menyertakan ciri untuk:
 
 - **Kebolehcerapan** melalui penggunaan OpenTelemetry, yang membolehkan setiap tindakan Ejen AI dipantau, termasuk penggunaan alat, langkah orkestrasi, aliran penaakulan dan pemantauan prestasi melalui papan pemuka Microsoft Foundry.
 - **Keselamatan** dengan mengehoskan ejen secara natif pada Microsoft Foundry, yang merangkumi kawalan keselamatan seperti akses berasaskan peranan, pengendalian data peribadi dan keselamatan kandungan terbina dalam.
-- **Ketahanan** kerana utas dan aliran kerja Ejen boleh dijeda, disambung semula dan dipulihkan daripada ralat, yang membolehkan proses berjalan lebih lama.
-- **Kawalan** kerana aliran kerja yang melibatkan manusia dalam gelung disokong, dengan tugas ditandakan sebagai memerlukan kelulusan manusia.
+- **Ketahanan** kerana thread dan aliran kerja Ejen boleh dihentikan sementara, disambung semula dan dipulihkan daripada ralat, sekali gus membolehkan proses berjalan lebih lama.
+- **Kawalan** kerana aliran kerja dengan penglibatan manusia disokong, dengan tugas ditandakan sebagai memerlukan kelulusan manusia.
 
-Microsoft Agent Framework juga memfokuskan kepada kesalingoperasian dengan:
+Microsoft Agent Framework juga menumpukan pada kebolehoperasian dengan:
 
-- **Bersifat agnostik awan** - Ejen boleh berjalan dalam kontena, di premis dan merentasi pelbagai awan.
-- **Bersifat agnostik penyedia** - Ejen boleh dicipta menggunakan SDK pilihan anda, termasuk Azure OpenAI dan OpenAI
-- **Mengintegrasikan piawaian terbuka** - Ejen boleh menggunakan protokol seperti Agent-to-Agent(A2A) dan Model Context Protocol (MCP) untuk menemui dan menggunakan ejen serta alat lain.
-- **Pemalam dan penyambung** - Sambungan boleh dibuat kepada perkhidmatan data dan memori seperti Microsoft Fabric, SharePoint, Pinecone dan Qdrant.
+- **Tidak bergantung pada Awan** - Ejen boleh berjalan dalam bekas, di premis dan merentas berbilang awan yang berbeza.
+- **Tidak bergantung pada Pembekal** - Ejen boleh dicipta melalui SDK pilihan anda, termasuk Azure OpenAI dan OpenAI
+- **Mengintegrasikan Piawaian Terbuka** - Ejen boleh menggunakan protokol seperti Agent-to-Agent(A2A) dan Model Context Protocol (MCP) untuk menemui dan menggunakan ejen serta alat lain.
+- **Pemalam dan Penyambung** - Sambungan boleh dibuat kepada perkhidmatan data dan memori seperti Microsoft Fabric, SharePoint, Pinecone dan Qdrant.
 
-Mari kita lihat cara ciri-ciri ini digunakan pada beberapa konsep teras Microsoft Agent Framework.
+Mari lihat cara ciri-ciri ini digunakan pada beberapa konsep teras Microsoft Agent Framework.
 
-Jalankan kod Microsoft Agent Framework anda secara setempat, gunakan kod itu pada Microsoft Foundry sebagai ejen dihoskan, atau sambungkannya kepada ejen prompt Foundry. Menggunakan ejen prompt bermakna Foundry menjalankan orkestrasi ejen tersebut; menggunakan ejen dihoskan bermakna kod anda mengendalikan orkestrasi manakala Foundry mengurus pengehosan. Semak [jenis ejen Microsoft secara ringkas dalam Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) untuk membezakan pilihan rangka kerja anda daripada pilihan masa jalan dan pengehosan.
+Jalankan kod Microsoft Agent Framework anda secara setempat, gunakan kod itu pada Microsoft Foundry sebagai ejen terhos, atau sambungkannya kepada ejen prompt Foundry. Menggunakan ejen prompt bermakna Foundry menjalankan orkestrasi ejen tersebut; menggunakan ejen terhos bermakna kod anda mengawal orkestrasi sementara Foundry mengurus pengehosan. Rujuk [Jenis ejen Microsoft sepintas lalu dalam Pelajaran 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) untuk membezakan pilihan framework anda daripada pilihan masa jalan dan pengehosan.
 
 ## Konsep Utama Microsoft Agent Framework
 
 ### Ejen
 
-![Rangka Kerja Ejen](../../../translated_images/ms/agent-components.410a06daf87b4fef.webp)
+![Agent Framework](../../../translated_images/ms/agent-components.410a06daf87b4fef.webp)
 
 **Mencipta Ejen**
 
-Penciptaan ejen dilakukan dengan mentakrifkan perkhidmatan inferens (Penyedia LLM), satu
-set arahan untuk dipatuhi oleh Ejen AI, dan `name` yang ditetapkan.
+Penciptaan ejen dilakukan dengan mentakrifkan perkhidmatan inferens (Pembekal LLM), satu
+set arahan untuk dipatuhi oleh Ejen AI, dan satu `name`.
 Pasang kebergantungan kursus dan konfigurasikan projek Microsoft Foundry anda
 menggunakan [panduan persediaan kursus](../00-course-setup/README.md) sebelum menjalankan
 contoh-contoh ini.
@@ -86,20 +86,38 @@ agent = client.as_agent(
 )
 ```
 
-Untuk titik akhir Azure OpenAI kendiri, lihat [contoh Azure OpenAI Pelajaran 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-Jika anda turut menggunakan OpenAI, tetapkan `OPENAI_API_KEY` dalam persekitaran anda. `OpenAIChatClient`
-menggunakan API Responses dan `OpenAIChatCompletionClient` menggunakan API Chat Completions.
+Untuk titik akhir Azure OpenAI kendiri, lihat [sampel Azure OpenAI Pelajaran 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+
+Agent Framework turut menyertakan dua klien OpenAI. Perbezaannya ialah API yang
+dipanggil:
+
+• **`OpenAIChatClient`**: Menggunakan Responses API, API yang lebih baharu dan digunakan oleh kursus ini untuk ejen serta alat.
+
+• **`OpenAIChatCompletionClient`**: Menggunakan Chat Completions API, API lama yang bermaksud “hantar mesej, terima balasan”, yang masih digunakan oleh banyak aplikasi sedia ada.
+
+Dalam kursus ini, kedua-dua klien bersambung kepada penggunaan model dalam Microsoft Foundry. Anda memberikan
+nilai `azure_endpoint` dan `credential`, menggunakan `AZURE_OPENAI_ENDPOINT` serta
+`AZURE_OPENAI_DEPLOYMENT` nilai daripada [panduan persediaan kursus](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
+
+Jika anda tidak pasti yang mana hendak dipilih, pilih `OpenAIChatClient`. Nilai `model` ialah
+nama penggunaan Foundry anda, jadi ia mengikut
+[jadual persaraan model Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+dan bukannya OpenAI.
 
 Untuk titik akhir Chat Completions yang serasi dengan OpenAI, nyatakan URL asas dan modelnya.
 Contoh [MiniMax](https://platform.minimaxi.com/) ini juga memerlukan `MINIMAX_API_KEY`.
@@ -112,12 +130,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-Untuk ejen jauh yang menggunakan protokol A2A, lihat [contoh A2A Pelajaran 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+Untuk ejen jauh yang menggunakan protokol A2A, lihat [sampel A2A Pelajaran 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **Menjalankan Ejen**
 
-Gunakan `agent.run()` untuk mendapatkan respons lengkap. Untuk menerima kemas kini semasa ia tiba,
-ulangi proses untuk `agent.run(..., stream=True)`.
+Gunakan `agent.run()` untuk mendapatkan respons lengkap. Untuk menerima kemas kini sebaik sahaja tersedia,
+lakukan iterasi melalui `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -130,9 +148,9 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-Setiap pelaksanaan ejen juga boleh mempunyai pilihan untuk menyesuaikan parameter seperti `max_tokens` yang digunakan oleh ejen, `tools` yang boleh dipanggil oleh ejen itu, malah `model` itu sendiri yang digunakan untuk ejen tersebut.
+Setiap pelaksanaan ejen juga boleh mempunyai pilihan untuk menyesuaikan parameter seperti `max_tokens` yang digunakan oleh ejen, `tools` yang boleh dipanggil oleh ejen tersebut, malah `model` itu sendiri yang digunakan untuk ejen.
 
-Ini berguna dalam kes yang memerlukan model atau alat tertentu untuk menyelesaikan tugas pengguna.
+Ini berguna dalam keadaan yang memerlukan model atau alat tertentu untuk menyelesaikan tugas pengguna.
 
 **Alat**
 
@@ -169,7 +187,7 @@ print(result.text)
 
 **Sesi Ejen**
 
-Gunakan `agent.create_session()` dan hantar sesi yang sama kepada setiap pelaksanaan untuk mengekalkan
+Gunakan `agent.create_session()` dan berikan sesi yang sama kepada setiap pelaksanaan untuk mengekalkan
 keadaan perbualan merentas giliran. Pelaksanaan tanpa sesi tidak berkongsi konteks
 dengan pelaksanaan seterusnya.
 
@@ -180,7 +198,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-Anda kemudian boleh mensiri sesi tersebut untuk menyimpannya bagi kegunaan kemudian:
+Anda kemudiannya boleh mensiri sesi untuk menyimpannya bagi kegunaan kemudian:
 
 ```python
 from agent_framework import AgentSession
@@ -191,13 +209,13 @@ resumed_session = AgentSession.from_dict(saved_session)
 
 **Perisian Tengah Ejen**
 
-Ejen berinteraksi dengan alat dan LLM untuk menyelesaikan tugas pengguna. Dalam sesetengah senario, kita mahu melaksanakan atau menjejak tindakan di antara interaksi ini. Perisian tengah ejen membolehkan kita berbuat demikian melalui:
+Ejen berinteraksi dengan alat dan LLM untuk menyelesaikan tugas pengguna. Dalam senario tertentu, kita mahu melaksanakan tindakan atau menjejaki interaksi ini. Perisian tengah ejen membolehkan kita berbuat demikian melalui:
 
 *Perisian Tengah Fungsi*
 
-Perisian tengah ini membolehkan kita melaksanakan tindakan di antara ejen dengan fungsi/alat yang akan dipanggilnya. Contohnya, ciri ini boleh digunakan apabila anda mahu membuat pengelogan pada panggilan fungsi.
+Perisian tengah ini membolehkan kita melaksanakan tindakan antara ejen dengan alat fungsi/yang akan dipanggilnya. Contohnya, ciri ini boleh digunakan jika anda mahu merekod panggilan fungsi.
 
-Dalam kod di bawah, `next` menentukan sama ada perisian tengah seterusnya atau fungsi sebenar yang patut dipanggil.
+Dalam kod di bawah `next` menentukan sama ada perisian tengah seterusnya atau fungsi sebenar yang patut dipanggil.
 
 ```python
 async def logging_function_middleware(
@@ -217,7 +235,7 @@ async def logging_function_middleware(
 
 *Perisian Tengah Sembang*
 
-Perisian tengah ini membolehkan kita melaksanakan atau mengelog tindakan di antara ejen dengan permintaan kepada LLM.
+Perisian tengah ini membolehkan kita melaksanakan atau merekod tindakan antara ejen dengan permintaan kepada LLM.
 
 Ini mengandungi maklumat penting seperti `messages` yang dihantar kepada perkhidmatan AI.
 
@@ -240,61 +258,121 @@ async def logging_chat_middleware(
 
 **Memori Ejen**
 
-Seperti yang dibincangkan dalam pelajaran `Agentic Memory`, memori ialah unsur penting yang membolehkan ejen beroperasi merentasi konteks yang berbeza. MAF menawarkan beberapa jenis memori yang berbeza:
+Dalam [pelajaran Memori Ejen](../13-agent-memory/README.md), anda telah melihat sebab memori penting:
+ia membolehkan ejen mengingati perkara yang anda beritahu, jadi anda tidak perlu mengulanginya.
+Microsoft Agent Framework menyediakan tiga blok binaan untuk memori, dan setiap satunya
+dibina berasaskan yang sebelumnya. Anda tidak perlu menggunakan ketiga-tiganya serentak. Mulakan dengan sesi dan
+tambahkan yang lain apabila ejen anda memerlukannya.
 
-*Storan Dalam Memori*
+*Memori jangka pendek dengan sesi*
 
-Ini ialah memori yang disimpan dalam sesi semasa masa jalan aplikasi.
+Satu **sesi** menyimpan sejarah satu perbualan. Anggaplah ia sebagai buku nota yang disimpan oleh ejen
+semasa anda berbual. Anda telah mengenali sesi dalam bahagian Sesi Ejen di atas:
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*Mesej Berterusan*
+Tiada apa-apa lagi yang perlu disediakan. Agent Framework menyimpan mesej dalam sesi untuk
+anda menggunakan **pembekal sejarah** (iaitu komponen yang memuatkan dan menyimpan mesej)
+yang dipanggil `InMemoryHistoryProvider`. Buku nota ini hanya bertahan selagi program anda berjalan.
 
-Memori ini digunakan untuk menyimpan sejarah perbualan merentasi sesi yang berbeza. Ia ditakrifkan menggunakan `chat_message_store_factory` :
+*Menyimpan perbualan untuk kemudian*
+
+Untuk menyambung perbualan selepas aplikasi anda dimulakan semula, simpan sesi itu dan muatkannya semula.
+`to_dict()` menukarkan sesi, termasuk sejarahnya, kepada data biasa yang boleh anda simpan sebagai JSON:
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*Memori Dinamik*
+Ejen boleh menjawab “Lisbon” kerana sesi yang dipulihkan masih menyimpan mesej
+sebelumnya. Aplikasi sebenar biasanya menyimpan satu sesi bagi setiap pengguna dalam pangkalan data dan bukannya
+dalam fail setempat.
 
-Memori ini ditambahkan pada konteks sebelum ejen dijalankan. Memori ini boleh disimpan dalam perkhidmatan luaran seperti mem0:
+*Memori jangka panjang dengan pembekal konteks*
+
+Kadangkala ejen patut mengingati sesuatu fakta merentas *perbualan yang* berbeza, seperti
+tempat duduk kegemaran pengembara. Satu **pembekal konteks** mengendalikan perkara ini. Ia ialah kelas kecil dengan
+dua cangkuk yang dipanggil Agent Framework pada setiap pelaksanaan:
+
+• **`before_run`**: Berjalan sebelum model dipanggil. Gunakannya untuk menambah perkara yang patut diingati oleh ejen, seperti “Pengembara ini lebih suka tempat duduk tepi tingkap”.
+
+• **`after_run`**: Berjalan selepas model membalas. Gunakannya untuk mengenal pasti fakta baharu yang wajar disimpan.
+
+Berikut ialah pembekal ringkas yang mengingati satu jenis pilihan:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
+
+Untuk menggunakannya, berikan pembekal itu kepada `as_agent()` dengan `client` yang sama yang anda cipta pada
+permulaan pelajaran ini:
+
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+Pelaksanaan kedua bermula dengan sesi baharu, jadi ia tidak dapat melihat perbualan pertama. Namun,
+ejen itu masih mencadangkan tempat duduk tepi tingkap kerana `before_run` menambahkan pilihan yang disimpan
+pada arahannya. Sesi juga terus berfungsi seperti biasa: Agent Framework menambah pembekal sejarah terbina dalamnya secara automatik melainkan anda memberikan pembekal anda sendiri.
+pembekal sejarah terbina dalam secara automatik melainkan anda memberikan pembekal anda sendiri.
+
+Contoh ini menyimpan pilihan dalam memori untuk setiap pengguna, dan ini sesuai untuk pembelajaran.
+Dalam aplikasi sebenar, anda akan menyimpannya mengikut pengguna dalam pangkalan data. Perkhidmatan memori sedia guna boleh
+disepadukan dengan cara yang sama. Contohnya, pakej pilihan `agent-framework-mem0` pakej (pra-keluaran
+ketika penulisan ini dibuat) menyediakan `Mem0ContextProvider`, yang menyimpan memori dalam
+[Mem0](../13-agent-memory/README.md#mem0).
 
 **Kebolehcerapan Ejen**
 
-Kebolehcerapan penting untuk membina sistem agentik yang boleh dipercayai dan mudah diselenggarakan. MAF berintegrasi dengan OpenTelemetry untuk menyediakan surihan dan metrik bagi kebolehcerapan yang lebih baik.
+Kebolehcerapan penting untuk membina sistem agentik yang boleh dipercayai dan mudah diselenggara. MAF berintegrasi dengan OpenTelemetry untuk menyediakan penjejakan dan metrik bagi kebolehcerapan yang lebih baik.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -310,7 +388,7 @@ counter.add(1, {"key": "value"})
 
 ### Aliran Kerja
 
-MAF menawarkan aliran kerja yang terdiri daripada langkah-langkah pratakrif untuk menyelesaikan tugas dan menyertakan ejen AI sebagai komponen dalam langkah-langkah tersebut.
+MAF menawarkan aliran kerja yang terdiri daripada langkah-langkah yang telah ditetapkan untuk menyelesaikan tugas, serta menyertakan ejen AI sebagai komponen dalam langkah tersebut.
 
 Aliran kerja terdiri daripada pelbagai komponen yang membolehkan kawalan aliran yang lebih baik. Aliran kerja juga membolehkan **orkestrasi berbilang ejen** dan **titik semak** untuk menyimpan keadaan aliran kerja.
 
@@ -318,13 +396,13 @@ Komponen teras aliran kerja ialah:
 
 **Pelaksana**
 
-Pelaksana menerima mesej input, menjalankan tugas yang diberikan, kemudian menghasilkan mesej output. Ini menggerakkan aliran kerja ke hadapan untuk menyelesaikan tugas yang lebih besar. Pelaksana boleh berupa ejen AI atau logik tersuai.
+Pelaksana menerima mesej input, melaksanakan tugas yang diberikan, kemudian menghasilkan mesej output. Ini menggerakkan aliran kerja ke hadapan ke arah penyelesaian tugas yang lebih besar. Pelaksana boleh berupa ejen AI atau logik tersuai.
 
 **Sisi**
 
-Sisi digunakan untuk mentakrifkan aliran mesej dalam aliran kerja. Sisi ini boleh berupa:
+Sisi digunakan untuk menentukan aliran mesej dalam aliran kerja. Sisi boleh berupa:
 
-*Sisi Langsung* - Sambungan ringkas satu dengan satu antara pelaksana:
+*Sisi Terus* - Sambungan satu dengan satu yang ringkas antara pelaksana:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -339,35 +417,35 @@ workflow = builder.build()
 
 *Sisi Suis-Kes* - Menghalakan mesej kepada pelaksana yang berbeza berdasarkan syarat yang ditetapkan. Contohnya, jika pelanggan perjalanan mempunyai akses keutamaan, tugas mereka akan dikendalikan melalui aliran kerja lain.
 
-*Sisi Kipas Keluar* - Menghantar satu mesej kepada berbilang sasaran.
+*Sisi Bercabang* - Menghantar satu mesej kepada berbilang sasaran.
 
-*Sisi Kipas Masuk* - Mengumpulkan berbilang mesej daripada pelaksana yang berbeza dan menghantarnya kepada satu sasaran.
+*Sisi Bergabung* - Mengumpulkan berbilang mesej daripada pelaksana yang berbeza dan menghantarnya kepada satu sasaran.
 
 **Peristiwa**
 
-Untuk memberikan kebolehcerapan yang lebih baik terhadap aliran kerja, MAF menawarkan peristiwa terbina dalam untuk pelaksanaan, termasuk:
+Untuk memberikan kebolehcerapan yang lebih baik terhadap aliran kerja, MAF menawarkan peristiwa terbina dalam bagi pelaksanaan, termasuk:
 
 - `WorkflowStartedEvent`  - Pelaksanaan aliran kerja bermula
 - `WorkflowOutputEvent` - Aliran kerja menghasilkan output
 - `WorkflowErrorEvent` - Aliran kerja mengalami ralat
 - `ExecutorInvokeEvent`  - Pelaksana mula memproses
-- `ExecutorCompleteEvent`  -  Pelaksana selesai memproses
+- `ExecutorCompleteEvent`  - Pelaksana selesai memproses
 - `RequestInfoEvent` - Permintaan dikeluarkan
 
 ## Corak MAF Lanjutan
 
-Bahagian di atas merangkumi konsep utama Microsoft Agent Framework. Apabila anda membina ejen yang lebih kompleks, berikut ialah beberapa corak lanjutan yang boleh dipertimbangkan:
+Bahagian di atas merangkumi konsep utama Microsoft Agent Framework. Semasa anda membina ejen yang lebih kompleks, berikut ialah beberapa corak lanjutan yang boleh dipertimbangkan:
 
-- **Penggubahan Perisian Tengah**: Rantaikan berbilang pengendali perisian tengah (pengelogan, pengesahan, pengehadan kadar) menggunakan perisian tengah fungsi dan sembang untuk mengawal tingkah laku ejen dengan lebih terperinci.
-- **Titik Semak Aliran Kerja**: Gunakan peristiwa aliran kerja dan pensirian untuk menyimpan dan menyambung semula proses ejen yang berjalan lama.
+- **Penggabungan Perisian Tengah**: Rantaikan berbilang pengendali perisian tengah (pengelogan, pengesahan, pengehad kadar) menggunakan perisian tengah fungsi dan sembang untuk kawalan terperinci terhadap tingkah laku ejen.
+- **Titik Semak Aliran Kerja**: Gunakan peristiwa aliran kerja dan pensirian untuk menyimpan serta menyambung semula proses ejen yang berjalan lama.
 - **Pemilihan Alat Dinamik**: Gabungkan RAG pada perihalan alat dengan pendaftaran alat MAF untuk memaparkan hanya alat yang berkaitan bagi setiap pertanyaan.
-- **Serah Tugas Berbilang Ejen**: Gunakan sisi aliran kerja dan penghalaan bersyarat untuk mengatur serah tugas antara ejen khusus.
+- **Serahan Berbilang Ejen**: Gunakan sisi aliran kerja dan penghalaan bersyarat untuk mengorkestrakan serahan antara ejen khusus.
 
-## Mengehoskan Ejen LangChain / LangGraph pada Microsoft Foundry
+## Mengehos Ejen LangChain / LangGraph pada Microsoft Foundry
 
-Microsoft Agent Framework **saling kendali antara rangka kerja** — anda tidak terhad kepada ejen yang ditulis menggunakan MAF. Jika anda sudah mempunyai ejen yang dibina dengan **LangChain** atau **LangGraph**, anda boleh menjalankannya sebagai **ejen dihoskan Microsoft Foundry** supaya Foundry mengurus masa jalan, sesi, penskalaan, identiti dan titik akhir protokol untuk anda, manakala logik ejen anda kekal dalam LangGraph.
+Microsoft Agent Framework ialah **saling kendali merentas rangka kerja** — anda tidak terhad kepada ejen yang ditulis menggunakan MAF. Jika anda sudah mempunyai ejen yang dibina menggunakan **LangChain** atau **LangGraph**, anda boleh menjalankannya sebagai **ejen yang dihoskan Microsoft Foundry** supaya Foundry mengurus masa jalan, sesi, penskalaan, identiti dan titik akhir protokol untuk anda, sementara logik ejen anda kekal dalam LangGraph.
 
-Ini dilakukan menggunakan pakej `langchain_azure_ai.agents.hosting`, yang mendedahkan graf LangGraph yang dikompil melalui protokol yang sama seperti yang digunakan oleh ejen dihoskan Foundry.
+Tindakan ini dilakukan dengan menggunakan `langchain_azure_ai.agents.hosting` pakej, yang mendedahkan graf LangGraph yang dikompil melalui protokol yang sama seperti yang digunakan oleh ejen yang dihoskan Foundry.
 
 **1. Pasang tambahan pengehosan:**
 
@@ -375,16 +453,16 @@ Ini dilakukan menggunakan pakej `langchain_azure_ai.agents.hosting`, yang mended
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-Tambahan `hosting` memasang pustaka protokol Foundry: `azure-ai-agentserver-responses` (titik akhir `/responses` yang serasi dengan OpenAI) dan `azure-ai-agentserver-invocations` (titik akhir `/invocations` generik).
+Tambahan `hosting` memasang pustaka protokol Foundry: `azure-ai-agentserver-responses` (titik akhir yang serasi dengan OpenAI `/responses` dan) titik akhir `azure-ai-agentserver-invocations` (umum `/invocations` .).
 
 **2. Pilih protokol pengehosan:**
 
 | Protokol | Kelas hos | Titik akhir | Gunakan apabila |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | Anda mahukan sembang yang serasi dengan OpenAI, penstriman, sejarah respons dan utas perbualan — pilihan lalai yang disyorkan untuk ejen perbualan. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Anda memerlukan bentuk JSON tersuai, titik akhir gaya webhook atau pemprosesan bukan perbualan. |
+| **Responses** | `ResponsesHostServer` | `/responses` | Anda mahukan sembang yang serasi dengan OpenAI, penstriman, sejarah respons dan rangkaian perbualan — pilihan lalai yang disyorkan untuk ejen perbualan. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Anda memerlukan bentuk JSON tersuai, titik akhir ala webhook atau pemprosesan bukan perbualan. |
 
-Memandangkan **API Responses ialah API utama untuk pembangunan gaya ejen dalam Foundry**, mulakan dengan `ResponsesHostServer` bagi kebanyakan ejen.
+Memandangkan **API Responses ialah API utama untuk pembangunan berasaskan ejen dalam Foundry**, mulakan dengan `ResponsesHostServer` untuk kebanyakan ejen.
 
 **3. Konfigurasikan pemboleh ubah persekitaran** (`az login` dahulu supaya `DefaultAzureCredential` boleh mengesahkan):
 
@@ -393,7 +471,7 @@ export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/pr
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Apabila ejen itu kemudiannya berjalan sebagai ejen dihoskan dalam Foundry, platform akan memasukkan `FOUNDRY_PROJECT_ENDPOINT` secara automatik.
+Apabila ejen itu kemudiannya dijalankan sebagai ejen yang dihoskan dalam Foundry, platform akan menyuntik `FOUNDRY_PROJECT_ENDPOINT` secara automatik.
 
 **4. Dedahkan ejen LangGraph melalui protokol Responses:**
 
@@ -439,19 +517,19 @@ Jalankannya secara setempat dengan `python main.py`, kemudian hantar permintaan 
 
 **Tingkah laku utama:**
 
-- **Perbualan**: Klien meneruskan perbualan dengan menghantar `previous_response_id` atau ID `conversation`. Jika graf anda dikompil dengan penyemak titik LangGraph, Foundry memautkan keadaan perbualan kepada titik semak (gunakan penyemak titik tahan lama dalam pengeluaran; `MemorySaver` memadai untuk ujian setempat).
-- **Manusia dalam gelung**: Jika graf anda menggunakan LangGraph `interrupt()`, `ResponsesHostServer` memaparkan gangguan tertangguh sebagai item Responses `function_call` / `mcp_approval_request`, dan klien menyambung semula dengan `function_call_output` / `mcp_approval_response` yang sepadan.
-- **Gunakan pada Foundry**: Contoh `ResponsesHostServer` setempat ini bukan templat penggunaan Foundry dengan sendirinya. Untuk penggunaan sebenar, ikuti [panduan mula pantas ejen dihoskan](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent) terkini, pilih laluan LangChain/LangGraph dan gunakan [contoh ejen dihoskan Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) yang diselenggarakan. Penggunaan memerlukan peranan **Pengurus Projek Foundry** dan prasyarat projek tambahan; semak templat sebelum memperuntukkan sumber.
+- **Perbualan**: Klien meneruskan perbualan dengan menghantar `previous_response_id` atau `conversation` ID. Jika graf anda dikompil dengan penyemak titik LangGraph, Foundry memautkan keadaan perbualan kepada titik semak (gunakan penyemak titik tahan lama dalam persekitaran produksi; `MemorySaver` memadai untuk ujian setempat).
+- **Campur tangan manusia**: Jika graf anda menggunakan `interrupt()`, `ResponsesHostServer` LangGraph memaparkan gangguan tertangguh sebagai item Responses `function_call` / `mcp_approval_request` , dan klien menyambung semula dengan padanan `function_call_output` / `mcp_approval_response`.
+- **Laksanakan pada Foundry**: Contoh setempat ini `ResponsesHostServer` bukan templat pelaksanaan Foundry dengan sendirinya. Untuk pelaksanaan sebenar, ikuti [panduan mula pantas ejen yang dihoskan](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent), pilih laluan LangChain/LangGraph, dan gunakan contoh [ejen yang dihoskan Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Pelaksanaan memerlukan peranan **Pengurus Projek Foundry** serta prasyarat projek tambahan; semak templat sebelum menyediakan sumber.
 
-Versi contoh ini yang boleh dijalankan secara setempat terdapat dalam [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Untuk panduan lengkap mengehos LangGraph, termasuk protokol Invocations, skema permintaan tersuai dan penyelesaian masalah, lihat [Ejen LangGraph hos sebagai ejen hos Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+Versi contoh ini yang boleh dijalankan secara setempat terdapat dalam [sampel kod/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Untuk panduan menyeluruh tentang pengehosan LangGraph, termasuk protokol Invocations, skema permintaan tersuai dan penyelesaian masalah, lihat [Hoskan ejen LangGraph sebagai ejen yang dihoskan Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## Sampel Kod 
 
-Sampel kod untuk Microsoft Agent Framework boleh didapati dalam repositori ini di bawah fail `xx-python-agent-framework` dan `xx-dotnet-agent-framework`.
+Sampel kod untuk Microsoft Agent Framework boleh ditemukan dalam repositori ini di bawah `xx-python-agent-framework` dan `xx-dotnet-agent-framework` fail.
 
-## Ada Lagi Soalan Tentang Microsoft Agent Framework?
+## Ada Lagi Soalan tentang Microsoft Agent Framework?
 
-Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk berkenalan dengan pelajar lain, menghadiri sesi waktu pejabat dan mendapatkan jawapan bagi soalan anda tentang Ejen AI.
+Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu pelajar lain, menghadiri waktu konsultasi dan mendapatkan jawapan bagi soalan anda tentang Ejen AI.
 ## Pelajaran Sebelumnya
 
 [Memori untuk Ejen AI](../13-agent-memory/README.md)

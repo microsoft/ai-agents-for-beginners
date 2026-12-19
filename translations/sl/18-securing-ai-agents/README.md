@@ -1,51 +1,51 @@
-[Oglejte si videoposnetek lekcije: Zaščita agentov UI s kriptografskimi potrdili](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Oglejte si videoposnetek lekcije: Zaščita agentov UI z uporabo kriptografskih potrdil](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Videoposnetek lekcije in sličico bo po združitvi dodala Microsoftova vsebinska ekipa, po vzorcu lekcij 14 / 15.)_
+> _(Videoposnetek lekcije in sličico bo po združitvi dodala Microsoftova vsebinska ekipa, po vzoru lekcije 14 / in 15.)_
 
-# Zaščita agentov UI s kriptografskimi potrdili
+# Zaščita agentov UI z uporabo kriptografskih potrdil
 
 ## Uvod
 
 V tej lekciji bomo obravnavali:
 
-- Zakaj so revizijske sledi agentov UI pomembne za skladnost, odpravljanje napak in zaupanje.
-- Kaj je kriptografsko potrdilo in kako se razlikuje od nepodpisane vrstice dnevnika.
-- Kako v navadnem Pythonu ustvariti podpisano potrdilo za klic orodja agenta.
+- Zakaj so revizijske sledi za agente UI pomembne za skladnost, odpravljanje napak in zaupanje.
+- Kaj je kriptografsko potrdilo in kako se razlikuje od nepodpisanega vnosa v dnevniku.
+- Kako v čistem Pythonu ustvariti podpisano potrdilo za klic orodja agenta.
 - Kako potrdilo preveriti brez povezave in zaznati nedovoljeno spreminjanje.
-- Kako povezati potrdila, tako da odstranitev ali sprememba vrstnega reda enega prekine verigo.
+- Kako povezati potrdila v verigo, tako da odstranitev ali sprememba vrstnega reda katerega koli od njih prekine verigo.
 - Kaj potrdila dokazujejo in česa izrecno ne dokazujejo.
 
 ## Cilji učenja
 
-Po zaključku te lekcije boste znali:
+Po koncu te lekcije boste znali:
 
-- Prepoznati načine odpovedi, zaradi katerih je kriptografska provenienca dejanj agentov pomembna.
-- Ustvariti potrdilo, podpisano z Ed25519, za kanonični tovor JSON.
-- Samostojno preveriti potrdilo samo z javnim ključem podpisnika.
-- Zaznati nedovoljeno spreminjanje tako, da preverjanje znova izvedete na spremenjenem potrdilu.
-- Ustvariti zaporedje potrdil, povezanih z zgoščenimi vrednostmi, in pojasniti, zakaj je veriga pomembna.
-- Prepoznati mejo med tem, kar potrdila dokazujejo (pripisljivost, celovitost, vrstni red), in tem, česar ne dokazujejo (pravilnost dejanja, ustreznost pravilnika).
+- prepoznati načine odpovedi, zaradi katerih je kriptografsko dokazovanje izvora dejanj agenta potrebno.
+- ustvariti potrdilo s podpisom Ed25519 nad kanoničnim tovorom JSON.
+- neodvisno preveriti potrdilo samo z javnim ključem podpisnika.
+- zaznati nedovoljeno spreminjanje tako, da ponovno preverite spremenjeno potrdilo.
+- ustvariti zgoščevalno povezano zaporedje potrdil in pojasniti, zakaj je veriga pomembna.
+- prepoznati mejo med tem, kar potrdila dokazujejo (pripisljivost, celovitost, vrstni red) in tem, česar ne dokazujejo (pravilnost dejanja, ustreznost pravilnika).
 
 ## Težava: revizijska sled vašega agenta
 
-Predstavljajte si, da ste za podjetje Contoso Travel uvedli agenta UI. Agent bere zahteve strank, pokliče API letov, da poišče možnosti, in v imenu stranke rezervira sedeže. V preteklem četrtletju je agent obdelal 50,000 rezervacij.
+Predstavljajte si, da ste za Contoso Travel uvedli agenta UI. Agent bere zahteve strank, pokliče API za lete, da poišče možnosti, in v imenu stranke rezervira sedeže. V preteklem četrtletju je agent obdelal 50.000 rezervacij.
 
 Danes pride revizor. Zastavi preprosto vprašanje: »Pokažite mi, kaj je naredil vaš agent.«
 
-Predate mu dnevniške datoteke. Revizor si jih ogleda in zastavi težje vprašanje: »Kako naj vem, da teh dnevnikov niso spreminjali?«
+Predate mu datoteke dnevnikov. Revizor jih pogleda in zastavi težje vprašanje: »Kako vem, da ti dnevniki niso bili urejeni?«
 
-To je težava revizijske sledi. Večina današnjih uvedb agentov se zanaša na:
+To je težava revizijske sledi. Večina uvedb agentov se danes zanaša na:
 
-- **Dnevnike aplikacije**: zapisuje jih sam agent, spreminja pa jih lahko vsak, ki ima dostop do datotečnega sistema.
-- **Storitve beleženja v oblaku**: na ravni platforme so odporne proti nedovoljenemu spreminjanju, vendar le, če revizor zaupa upravljavcu platforme.
-- **Dnevnike transakcij zbirke podatkov**: primerni so za spremembe zbirke podatkov, ne pa za poljubne klice orodij.
+- **Dnevnike aplikacije**: ki jih zapiše sam agent in jih lahko ureja vsakdo z dostopom do datotečnega sistema.
+- **Storitve beleženja v oblaku**: ki na ravni platforme zaznajo nedovoljeno spreminjanje, vendar le, če revizor zaupa upravljavcu platforme.
+- **Dnevnike transakcij podatkovne zbirke**: ki so primerni za spremembe podatkovne zbirke, ne pa za poljubne klice orodij.
 
-Nobena od teh možnosti ne more odgovoriti na revizorjevo vprašanje, ne da bi moral revizor nekomu zaupati (vam, vašemu ponudniku oblaka, ponudniku zbirke podatkov). Za interno rabo je takšno zaupanje pogosto sprejemljivo. Pri reguliranih delovnih obremenitvah (finance, zdravstvo, vse, za kar velja Akt EU o umetni inteligenci) pa ni.
+Nobena od teh možnosti ne more odgovoriti na revizorjevo vprašanje, ne da bi od njega zahtevala zaupanje v nekoga (vas, vašega ponudnika oblaka, ponudnika podatkovne zbirke). Za interno uporabo je takšno zaupanje pogosto sprejemljivo. Pri reguliranih delovnih obremenitvah (v financah, zdravstvu in vsem, za kar velja akt EU o UI)pa ni.
 
-Kriptografska potrdila omejijo to težavo, saj ustvarijo podpisano izjavo, ki jo je mogoče
-neodvisno preveriti. Revizor še vedno potrebuje neodvisen razlog za zaupanje podpisnemu ključu in
-komponenti, ki je ustvarila izjavo. Vdelani ključ dokazuje notranjo skladnost,
-ne pa identitete izdajatelja ali mesta uveljavljanja.
+Kriptografska potrdila omejijo to težavo, saj ustvarijo podpisano izjavo, ki jo je mogoče neodvisno
+preveriti. Revizor še vedno potrebuje razlog zunaj same izjave, da zaupa podpisnemu ključu in
+komponenti, ki je izjavo ustvarila. Vdelani ključ dokazuje notranjo skladnost,
+ne pa identitete izdajatelja ali mesta uveljavljanja pravil.
 
 ## Kaj je kriptografsko potrdilo?
 
@@ -84,25 +84,25 @@ Minimalno potrdilo je videti takole:
 }
 ```
 
-Bistvene so tri lastnosti:
+Pomembne so tri lastnosti:
 
-1. **Podpis**. Potrdilo podpiše prehod agenta z zasebnim ključem Ed25519. Vsakdo z ustreznim javnim ključem lahko podpis preveri brez povezave. Zanašajoča se stranka mora ta ključ pripeti ali ga pridobiti iz zaupanja vrednega registra zunaj potrdila. Nedovoljeno spreminjanje katerega koli podpisanega polja razveljavi podpis.
+1. **Podpis**. Potrdilo podpiše prehod agenta z zasebnim ključem Ed25519. Vsakdo, ki ima ustrezni javni ključ, lahko podpis preveri brez povezave. Stranka, ki se zanaša na potrdilo, mora ta ključ vnaprej določiti ali ga pridobiti iz zaupanja vrednega registra zunaj potrdila. Nedovoljena sprememba katerega koli podpisanega polja razveljavi podpis.
 
-2. **Kanonično kodiranje**. Pred podpisom se potrdilo serializira po shemi JSON Canonicalization Scheme (JCS, RFC 8785). Tako zagotovimo, da dve implementaciji, ki ustvarita enako logično potrdilo, ustvarita tudi povsem enak izhod v bajtih. Brez kanonizacije bi različni serializatorji JSON ustvarili različna podpisa za isto vsebino.
+2. **Kanonično kodiranje**. Pred podpisom je potrdilo serializirano z uporabo sheme kanonikalizacije JSON (JCS, RFC 8785). Tako zagotovimo, da dve izvedbi, ki ustvarita isto logično potrdilo, ustvarita enak izhod po bajtih. Brez kanonikalizacije bi različni serializatorji JSON ustvarili različna podpisa za isto vsebino.
 
-3. **Povezovanje zgoščenih vrednosti**. Polje `previous_receipt_hash` povezuje vsako potrdilo s predhodnim. Odstranitev ali sprememba vrstnega reda potrdila prekine predstavljeno zaporedje. Zaznavanje skrajšanja ali spremembe, ki jo izvede podpisnik, zahteva tudi pripeto trenutno glavo verige, neodvisno potrjeno kontrolno točko ali overjeno zavezo za zaprto množico.
+3. **Zgoščevalno povezovanje**. Polje `previous_receipt_hash` poveže vsako potrdilo s predhodnim. Odstranitev ali sprememba vrstnega reda potrdila prekine predloženo zaporedje. Zaznavanje skrajšanja ali preoblikovanja, ki ga nadzoruje podpisnik, zahteva tudi vnaprej določen trenutni vrh verige, neodvisno overjeno kontrolno točko ali overjeno zavezo za zaprto množico.
 
 Te lastnosti skupaj zagotavljajo tri jamstva:
 
 - **Pripisljivost ključu**: ta ključ je podpisal to vsebino. Organizacijska ali človeška identiteta zahteva zaupanja vredno povezavo s ključem.
 - **Celovitost**: vsebina se od podpisa ni spremenila.
-- **Vrstni red znotraj preverjenega zaporedja**: to potrdilo je povezano s tem predhodnim potrdilom.
+- **Vrstni red v preverjenem zaporedju**: to potrdilo se povezuje s tem predhodnikom.
 
 ## Ustvarjanje potrdila v Pythonu
 
-Za ustvarjanje potrdila ne potrebujete posebne knjižnice. Kriptografski primitivni elementi so široko dostopni, logika pa obsega le nekaj deset vrstic kode Python.
+Za ustvarjanje potrdila ne potrebujete posebne knjižnice. Kriptografski primitivi so široko dostopni, logika pa obsega le nekaj deset vrstic kode Python.
 
-Praktične vaje v `code_samples/18-signed-receipts.ipynb` prikazujejo celoten potek. Datoteka `code_samples/18-signed-receipts.execution-receipt.json`, ki je pod nadzorom izvorne kode, beleži natančno zgoščeno vrednost zvezka, okolje Python, število celic in rezultate preverjanj pri zadnjem čistem izvajanju, ne da bi spreminjala shranjene rezultate lekcije. Povzetek:
+Praktične vaje v `code_samples/18-signed-receipts.ipynb` vas vodijo skozi celoten postopek. Z izvorno kodo nadzorovani `code_samples/18-signed-receipts.execution-receipt.json` zapis beleži natančno zgoščeno vrednost zvezka, okolje Python, število celic in preverjanja iz zadnjega čistega izvajanja, ne da bi spremenil shranjene rezultate lekcije. Povzetek:
 
 ```python
 import json
@@ -154,9 +154,9 @@ receipt = {
 }
 ```
 
-To je celoten postopek podpisovanja. Vaje v zvezku podrobno obravnavajo vsak korak.
+To je celoten postopek podpisovanja. Vaje v zvezku vas vodijo skozi vsak korak.
 
-## Preverjanje potrdila in zaznavanje nedovoljenega spreminjanja
+## Preverjanje potrdila in zaznavanje nedovoljenih sprememb
 
 Preverjanje je obratni postopek:
 
@@ -206,20 +206,20 @@ def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
         return False
 ```
 
-Ta funkcija prejme potrdilo in javni ključ izdajatelja ter vrne `True`, če je podpis veljaven, sicer pa `False`, tudi kadar vhod ni pravilno oblikovan. Brez omrežnega klica in brez storitve za preverjanje: ko imate ključ izdajatelja, lahko preverjanje v celoti opravite lokalno in brez povezave. Še vedno pa potrebujete ta ključ, ki ga morate pridobiti iz drugega vira, ne iz potrdila samega.
+Ta funkcija prejme potrdilo in javni ključ izdajatelja ter vrne `True` če je podpis veljaven, in `False` sicer, tudi če je vhod nepravilen. Ne potrebuje omrežnega klica ali storitve za preverjanje: ko imate ključ izdajatelja, preverjanje poteka v celoti lokalno in brez povezave. Vendar še vedno potrebujete ta ključ, pridobljen od drugod in ne iz samega potrdila.
 
-Za prikaz zaznavanja nedovoljenega spreminjanja zvezek obravnava:
+Za prikaz zaznavanja nedovoljenih sprememb zvezek vodi skozi naslednje korake:
 
-1. Ustvarjanje veljavnega potrdila in potrditev, da prestane preverjanje.
-2. Spreminjanje enega bajta polja `tool_args_hash`.
-3. Ponovno izvajanje preverjanja in opazovanje, kako ne uspe.
-4. Ponovno nedovoljeno spreminjanje, tokrat pa še vnovično podpisovanje s ključem, ki ga je ustvaril napadalec, in vdelava tega ključa v potrdilo.
+1. Ustvarjanje veljavnega potrdila in potrditev, da ga je mogoče preveriti.
+2. Sprememba enega bajta polja `tool_args_hash` .
+3. Ponovno preverjanje, pri katerem preverjanje spodleti.
+4. Ponovno nedovoljeno spreminjanje, tokrat pa tudi ponovni podpis s ključem, ki ga je ustvaril napadalec, in vdelava tega ključa v potrdilo.
 
-Pri četrtem koraku se velja ustaviti. Potrdilo je notranje skladno: njegov podpis je pristen glede na njegovo vsebino in ključ, ki ga vsebuje, zato uspešno prestane preverjanje s ključem, ki je v njem. Ne uspe le, ko ga preverimo z dejanskim ključem izdajatelja. Drugi in tretji korak odkrijeta napadalca, ki se ni potrudil s ponovnim podpisovanjem; četrti pa tistega, ki se je.
+Pri četrtem koraku se je vredno ustaviti. Potrdilo je notranje skladno: njegov podpis je pristen za njegovo vsebino in ključ, ki ga vsebuje, zato ga je mogoče preveriti s ključem, ki je v njem. Preverjanje spodleti le, če ga preverimo z dejanskim ključem izdajatelja. Drugi in tretji korak odkrijeta napadalca, ki se ni potrudil znova podpisati; četrti korak odkrije tistega, ki se je.
 
-To je praktični prikaz, da so potrdila odporna proti nedovoljenemu spreminjanju: vsaka sprememba podpisanega polja prekine podpis, če preverjate s ključem, ki ga ni priskrbel napadalec. Sam objekt `signature` ni del podpisanih bajtov, zato mora ključ, ki ga uporabite za preverjanje, izvirati iz drugega vira, ne iz potrdila.
+To je praktičen prikaz, da je pri potrdilih mogoče zaznati nedovoljene spremembe: vsaka sprememba podpisanega polja prekine podpis, če preverjanje opravite s ključem, ki ga napadalec ni priskrbel. Sam objekt `signature` je zunaj podpisanih bajtov, zato mora ključ, s katerim preverjate, izvirati od drugod in ne iz potrdila.
 
-## Povezovanje potrdil za večstopenjske agente
+## Povezovanje potrdil pri agentih z več koraki
 
 Eno podpisano potrdilo ščiti eno dejanje. Veriga potrdil ščiti zaporedje.
 
@@ -233,130 +233,130 @@ flowchart LR
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Vsako potrdilo beleži zgoščeno vrednost predhodnega potrdila. Če bi napadalec želel neopazno odstraniti potrdilo 2, bi moral:
+Vsako potrdilo beleži zgoščeno vrednost predhodnega potrdila. Da bi napadalec neopazno odstranil potrdilo 2, bi moral:
 
-- Spremeniti polje `previous_receipt_hash` v potrdilu 3 (s tem bi prekinil podpis potrdila 3) ALI
-- Ponarediti nov podpis za spremenjeno potrdilo 3 (za to bi potreboval zasebni ključ agenta).
+- spremeniti polje `previous_receipt_hash` v potrdilu 3 (in s tem prekiniti podpis potrdila 3)ALI
+- ustvariti nov podpis za spremenjeno potrdilo 3 (za kar bi potreboval zasebni ključ agenta).
 
-Če je zasebni ključ v strojnem trezorju ključev in preverjevalci vsako potrdilo preverijo z javnim ključem izdajatelja, pridobljenim neodvisno (iz objavljenega nabora JWK ali pripete konfiguracijske vrednosti), nobenega od napadov ni mogoče izvesti brez zaznave. Objaviti ključ v vsakem potrdilu ni dovolj: napadalec lahko znova podpiše z lastnim ključem in namesto njega vdelá tega, kar je primer `04_resigned_receipt.json`.
+Če je zasebni ključ v strojnem trezorju ključev in preverjevalci vsako potrdilo preverijo z javnim ključem izdajatelja, ki so ga pridobili neodvisno (na primer iz objavljenega nabora JWK ali iz vnaprej določenega konfiguracijskega parametra), nobenega od napadov ni mogoče izvesti brez zaznave. Objava ključa v vsakem potrdilu ne zadostuje: napadalec lahko znova podpiše z lastnim ključem in namesto tega vdelá tega; v tem primeru gre za ponaredek `04_resigned_receipt.json`.
 
-Zvezek prikazuje:
+Zvezek vodi skozi naslednje korake:
 
 1. Ustvarjanje verige treh potrdil.
-2. Preverjanje, da se `previous_receipt_hash` vsakega potrdila ujema z dejansko zgoščeno vrednostjo predhodnega potrdila.
+2. Preverjanje, da se zgoščena vrednost vsakega potrdila `previous_receipt_hash` ujema z dejansko zgoščeno vrednostjo predhodnega potrdila.
 3. Nedovoljeno spreminjanje potrdila na sredini in opazovanje, kako se veriga prekine prav na tej točki.
 
 Tako ustvarite revizijsko sled, ki jo lahko zunanji revizor preveri z uporabo svojih
-pripetih ključev izdajatelja in kontrolnih točk verige, ne da bi zaupal vaši spremenljivi shrambi dnevnikov.
+vnaprej določenih ključev izdajateljev in kontrolnih točk verige, ne da bi zaupal vašemu spremenljivemu skladišču dnevnikov.
 
-## Kaj potrdila dokazujejo (in česa ne)
+## Kaj potrdila dokazujejo (in česa ne dokazujejo)
 
-To je najpomembnejši razdelek te lekcije. Potrdila so zmogljiva, vendar je njihova moč omejena.
+To je najpomembnejši razdelek te lekcije. Potrdila so zmogljiva, vendar imajo omejen doseg.
 
 **Potrdila dokazujejo tri stvari:**
 
 1. **Pripisljivost**: določen ključ je podpisal določen tovor.
 2. **Celovitost**: tovor se od podpisa ni spremenil.
-3. **Vrstni red znotraj predstavljenega, preverjenega zaporedja**: to potrdilo je povezano s tem predhodnim potrdilom.
+3. **Vrstni red v predloženem preverjenem zaporedju**: to potrdilo se povezuje s tem predhodnikom.
 
 **Potrdila NE dokazujejo:**
 
-1. **Pravilnosti**: da je bilo dejanje agenta pravo dejanje. Potrdilo je mogoče enako brezhibno podpisati za napačen odgovor kot za pravilnega.
-2. **Skladnosti s pravilnikom**: da je bil pravilnik, naveden v `policy_id`, dejansko ovrednoten ali da bi to dejanje dovolil, če bi ga preverili. Potrdilo beleži, kaj je bilo zatrjevano, ne pa, kaj je bilo uveljavljeno.
-3. **Identitete, ki presega ključ**: potrdilo pravi »ta ključ je podpisal to vsebino«. Ne pravi pa »to je odobril ta človek«. Povezava ključa z osebo ali organizacijo zahteva ločeno infrastrukturo identitet (imenik, register javnih ključev itd.).
-4. **Resničnosti vhodnih podatkov**: če agent prejme spremenjen poziv in se nanj odzove, potrdilo zvesto zabeleži dejanje. Potrdila so nadaljnji korak po preverjanju vhodnih podatkov, ne pa njegova zamenjava.
-5. **Izvedbe ali učinka v resničnem svetu**: potrdilo po klicu zabeleži, kaj naj bi se po navedbah izdajatelja zgodilo. Dokaz, da je bila zahteva sprejeta, ali uskladitev zunanjega učinka zahtevata dokaze dejanskega izvajalca ali ponudniške meje.
-6. **Popolnosti**: odsotnost potrdila lahko pomeni, da je bilo dejanje blokirano, izpuščeno, izgubljeno ali da zanj ni bilo vzpostavljeno beleženje. Odsotnost postane dokaz le znotraj overjene zaprte množice.
-7. **Zaupanja vrednega časa**: podpisan časovni žig dokazuje, da je podpisnik navedel to vrednost, ne pa, da je bila pravilna. Zaupanja vreden čas zahteva ločen časovni organ ali potrjeno kontrolno točko.
+1. **Pravilnosti**: da je bilo dejanje agenta pravilno. Potrdilo je mogoče enako brezhibno podpisati za napačen kot za pravilen odgovor.
+2. **Skladnosti s pravilnikom**: da je bil pravilnik, naveden v `policy_id` dejansko ovrednoten ali da bi to dejanje dovolil, če bi ga preverili. Potrdilo beleži, kaj je bilo zatrjevano, ne pa tega, kaj je bilo uveljavljeno.
+3. **Identitete, ki presega ključ**: potrdilo pravi »ta ključ je podpisal to vsebino«. Ne pravi pa »ta človek je to odobril«. Povezava ključa z osebo ali organizacijo zahteva ločeno infrastrukturo identitet (na primer imenik, register javnih ključev itd.).
+4. **Resničnosti vhodnih podatkov**: če agent prejme spremenjen poziv in na njegovi podlagi ukrepa, potrdilo zvesto zabeleži dejanje. Potrdila so odvisna od preverjanja vhodnih podatkov, ne nadomeščajo ga.
+5. **Izvedbe ali učinka v resničnem svetu**: potrdilo po klicu beleži, kaj njegov izdajatelj trdi, da se je zgodilo. Dokazovanje sprejema ali uskladitev zunanjega učinka zahteva dokaze dejanskega izvajalca ali ponudnika.
+6. **Popolnosti**: odsotno potrdilo lahko pomeni, da je bilo dejanje blokirano, izpuščeno, izgubljeno ali da beleženje ni bilo uvedeno. Odsotnost postane dokaz le znotraj overjene zaprte množice.
+7. **Zaupanja vrednega časa**: podpisan časovni žig dokazuje, da je podpisnik navedel to vrednost, ne pa, da je bila pravilna. Zaupanja vreden čas zahteva ločen časovni organ ali overjeno kontrolno točko.
 
-**Ključ v potrdilu ni ključ, s katerim preverjate.** To izhaja iz tretje točke in je tisti primer, ko mora ta razlika spremeniti vašo kodo, ne le vaše razumevanje. `public_key` v zgornjem vzorcu je tam zato, da je primer samostojen. Preverjevalec mu nikoli ne sme zaupati. Vsakdo lahko vzame potrdilo, ga spremeni, podpiše s ključem, ki ga je sam ustvaril, in ta ključ vdelá vanj; rezultat bo povsem uspešno prestal preverjanje glede na samega sebe. To je primer `04_resigned_receipt.json` v `sample_receipts/` in zato `verify_receipt` zgoraj prejme ključ kot argument, namesto da bi ga prebral iz potrdila. Ključ izdajatelja pridobite neodvisno, iz nabora JWK na spodnjem produkcijskem kontrolnem seznamu ali iz drugega sidra, ki ste ga vnaprej pripeli, in preverite z njim. Podpis, preverjen s ključem, ki je prispel v istem ovoju, dokazuje le, da je ovoj notranje skladen.
+**Ključ v potrdilu ni ključ, s katerim preverjate.** To izhaja iz 3. točke in je eno mesto, kjer mora ta razlika spremeniti vašo kodo, ne le vašega razumevanja. Vzorec `public_key` zgoraj vsebuje ključ, da je primer samozadosten. Preverjevalnik mu nikoli ne sme zaupati. Vsakdo lahko vzame potrdilo, ga spremeni, podpiše s ključem, ki ga je sam ustvaril, in vanj vdelá ta ključ; rezultat se bo z njim popolnoma pravilno preveril. To je ponaredek `04_resigned_receipt.json` v `sample_receipts/`in zato `verify_receipt` zgoraj kot argument prejme ključ, namesto da bi ga prebral iz potrdila. Ključ izdajatelja pridobite neodvisno, iz nabora JWK na spodnjem produkcijskem kontrolnem seznamu ali iz drugega zaupanja vrednega vira, ki ste ga določili vnaprej, in preverjanje opravite z njim. Podpis, preverjen s ključem, ki je prispel v isti ovojnici, dokazuje le, da je ovojnica notranje skladna.
 
 Ta meja je pomembna iz dveh razlogov:
 
-- Pove vam, za kaj so potrdila uporabna: vedenje agentov postane mogoče revidirati in odporno proti nedovoljenemu spreminjanju, tudi prek organizacijskih meja.
-- Pove vam, katere dodatne plasti še potrebujete: preverjanje vhodnih podatkov (lekcija 6), uveljavljanje pravilnikov (na kratko obravnavano spodaj) in infrastrukturo identitet (ni v obsegu te lekcije).
+- Pokaže vam, za kaj so potrdila uporabna: za preverljivost vedenja agenta in zaznavanje nedovoljenih sprememb, tudi prek organizacijskih meja.
+- Pokaže vam, katere dodatne plasti še potrebujete: preverjanje vhodnih podatkov (lekcija 6), uveljavljanje pravilnikov (na kratko obravnavano spodaj)in infrastrukturo identitet (zunaj obsega te lekcije).
 
-Pogosta napaka je domneva, da »imamo potrdila« pomeni »naše upravljanje je urejeno«. To ne drži. Potrdila so temelj. Upravljanje je sistem, ki ga zgradite na tem temelju.
+Pogosta napaka je domneva, da »imamo potrdila« pomeni »naše delovanje je upravljano«. To ne drži. Potrdila so temelj. Upravljanje je sistem, ki ga zgradite na njem.
 
 ## Povezovanje podpisa odobritelja z natančnim dejanjem
 
-Tretja točka zgoraj si zasluži svoj razdelek: potrdilo o dejanju pravi »ta ključ je podpisal to vsebino«, nikoli pa »to je odobril človek«. Pri dejanjih z visokim tveganjem (vračila denarja, brisanja, bančna nakazila) lahko ločen podpis odobritelja poveže natančno dejanje. Povezava tega ključa s človekom in preverjanje človekove prisotnosti ostajata ločeni odgovornosti.
+Zasluži si, da 3. točko obravnavamo v svojem razdelku: potrdilo o dejanju pravi »ta ključ je podpisal to vsebino«, nikoli pa »človek je to odobril«. Pri dejanjih z visokim tveganjem (vračilih denarja, brisanjih, bančnih nakazilih), lahko ločen podpis odobritelja poveže natančno dejanje z odobritvijo. Povezava tega ključa s človekom in preverjanje njegove prisotnosti sta ločeni odgovornosti.
 
-Nadaljevalni zvezek `code_samples/human-authorization-receipts.ipynb` doda drugo vrsto potrdila, `human.approval.v1`, v enaki obliki ovoja kot potrdila v tej lekciji (tipiziran tovor, podpisan z Ed25519 na podlagi svojih kanoničnih bajtov JCS, pri čemer je objekt `signature` zunaj podpisanih bajtov). Ključ odobritelja podpiše **celotno kanonično dejanje in njegovo zgoščeno vrednost**; ključ agenta podpiše trditev, ki vsebuje **isto zgoščeno vrednost dejanja** in `parent_approval_ref`, `receipt_hash` odobritve, po enakem dogovoru kot `previous_receipt_hash` v verigi, ki ste jo ustvarili zgoraj. En sam `verify_chain` preveri oba artefakta z uporabo **ločenih pripetih registrov ključev** (ključi odobriteljev proti ključem agentov), zato je pot kode skupna, pristojnosti pa nikoli niso združene.
+Nadaljevalni zvezek `code_samples/human-authorization-receipts.ipynb` doda drugo vrsto potrdila, `human.approval.v1`, v enaki obliki ovojnice kot potrdila v lekciji (tipiziran tovor, podpisan z Ed25519 nad njegovimi kanoničnimi bajti JCS, pri čemer je objekt `signature` zunaj podpisanih bajtov). Ključ odobritelja podpiše **celotno kanonično dejanje in njegovo zgoščeno vrednost**; ključ agenta podpiše trditev, ki vsebuje **isto zgoščeno vrednost dejanja** in `parent_approval_ref`, pri čemer je `receipt_hash` odobritve enak kot pri `previous_receipt_hash` v verigi, ki ste jo ustvarili zgoraj. En `verify_chain` preveri oba artefakta z uporabo **ločeno vnaprej določenih registrov ključev** (ključev odobriteljev v primerjavi s ključi agentov), zato je pot kode skupna, pristojnosti pa nikoli niso združene.
 
-Lastnost, ki jo to zagotavlja, natančno opisana: *pripeti ključ odobritelja je podpisal točno to
+Skrbno opisana lastnost, ki jo to zagotavlja: *vnaprej določeni ključ odobritelja je podpisal točno to
 dejanje, ključ agenta pa je pozneje podpisal izjavo z isto zgoščeno vrednostjo dejanja.*
-To je koristen dokaz, vendar samo po sebi ne dokazuje, da je bilo dejanje izvedeno. Za
-nadzor nad izvedbo je treba natančno odobritev tudi rezervirati in porabiti natanko enkrat na
-dejanski meji izvajalca; neznani izidi pri ponudniku morajo ostati neznani, namesto da bi se
-slepo znova poskusili. Preizkusne zavrnitve v zvezku preverjajo plast verige potrdil:
+To je uporaben dokaz, vendar samo po sebi ne dokazuje, da je bilo dejanje izvedeno. Za
+nadzor izvedbe je treba natančno odobritev tudi rezervirati in porabiti samo enkrat na
+meji dejanskega izvajalca; neznani izidi ponudnika morajo ostati neznani in se ne smejo
+slepo znova poskusiti. Preskusni primeri zavrnitev v zvezku preverjajo plast verige potrdil:
 
-- nedovoljeno spreminjanje, zmedeni namestnik, ponarejeni ključi na kateri koli strani in napačno oblikovan vhod;
-- **zastarela pristojnost**: podpis, ki je še vedno veljaven, a je vseeno zavrnjen, ker se je različica pravilnika spremenila, je bil ključ odobritelja odstranjen iz pripetega registra ali pa je odobritev potekla pred navedenim časom preverjanja;
-- **zamenjava zgoščene vrednosti**: veljavno podpisano potrdilo o dejanju, ki se sklicuje na *resnično* odobritev, vendar ta odobritev zavezuje k *drugemu* kanoničnemu dejanju.
+- nedovoljeno spreminjanje, zamenjavo vlog posrednika, ponarejene ključe na obeh straneh in nepravilen vhod;
+- **zastarela pristojnost**: podpis, ki se še vedno uspešno preveri, vendar je kljub temu zavrnjen, ker se je spremenila različica pravilnika, ker je bil ključ odobritelja odstranjen iz vnaprej določenega registra ali ker je odobritev potekla pred navedenim časom preverjanja;
+- **zamenjava zgoščene vrednosti**: veljavno podpisano potrdilo o dejanju, ki kaže na *resnično* odobritev, ki pa velja za *drugačno* kanonično dejanje.
 
-Vsaka napaka povzroči zavrnitev z drugačnim razlogom, zato lahko revizor ob branju zavrnitve ugotovi, ali je pristojnost zastarela ali se je navedeno dejanje spremenilo. Preverjanje je samo za branje in ga je mogoče ponavljati: ne porabi odobritve in ne pokliče ponudnika. Ločen izvajalec potrebuje trajno, atomsko zaščito pred ponovitvijo ter izrecne izide za uspeh, neuspeh in nedoločen izid. Potrdilo o človeški odobritvi je izobraževalna sestava, opredeljena v tej lekciji, ne pa vrsta potrdila, ki jo določa `draft-farley-acta-signed-receipts`.
+Vsaka napaka povzroči zavrnitev z različnim razlogom, zato lahko revizor iz zavrnitve razbere, ali je pristojnost zastarela ali se je zatrjevano dejanje spremenilo. Preverjanje je samo za branje in ga je mogoče ponavljati: odobritve ne porabi in ne pokliče ponudnika. Ločen izvajalec potrebuje trajno, atomsko zaščito pred ponovitvami ter izrecne izide za uspeh, neuspeh in nedoločen rezultat. Potrdilo o človeški odobritvi je poučna kombinacija, opredeljena v tej lekciji, ne pa vrsta potrdila, določena v `draft-farley-acta-signed-receipts`.
 
 ## Produkcijski viri
 
 Koda Python v tej lekciji je namenoma zelo kratka, da lahko preberete vsako vrstico in natančno razumete, kaj se dogaja. V produkciji imate dve možnosti:
 
-1. **Gradite neposredno na kriptografskih primitivih.** Zgornjih 50 vrstic zadostuje za številne primere uporabe. PyNaCl (Ed25519) in paket `jcs` (kanonični JSON) sta dobro vzdrževani in revidirani knjižnici.
+1. **Gradite neposredno na kriptografskih primitivih.** Zgornjih 50 vrstic zadostuje za številne primere uporabe. PyNaCl (Ed25519) in `jcs` paket (kanonični JSON) sta dobro vzdrževani in revidirani knjižnici.
 
-2. **Uporabite produkcijsko knjižnico za potrdila.** Več odprtokodnih projektov uporablja enak vzorec z dodatnimi funkcijami (rotacija ključev, paketno preverjanje, distribucija JWK Set, integracija z mehanizmi pravilnikov):
-   - Cevovod podpisovanja uporablja dogovore JCS in signature-scope iz neodvisnega osnutka IETF Internet-Draft ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revizija 02). Plosko izobraževalno potrdilo v tej lekciji se razlikuje od ovojnice `{payload, signature}` v osnutku in ni predstavljeno kot skladna implementacija. Osnutek objavlja skupni nabor preizkusov skladnosti ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) za implementacije, ki uporabljajo njegovo žično obliko.
-   - Microsoft Agent Governance Toolkit sestavlja potrdila z odločitvami o pravilnikih, ki temeljijo na Cedarju; za primer od začetka do konca si oglejte Tutorial 33 v tem repozitoriju.
-   - Paketa `protect-mcp` (npm) in `@veritasacta/verify` (npm) zagotavljata implementacijo podpisovanja potrdil in preverjanja brez povezave, ki temelji na Node.js. Namenjena sta ovijanju katerega koli strežnika MCP z revizijsko sledjo, pri kateri so posegi zaznavni, vključno s potekom, zadržanim za sopodpis, pri katerem začasno ustavljeno dejanje ustvari potrdilo o odobritvi, vezano na izvleček dejanja (v namiznem poteku je podprto z WebAuthn), po enakem vzorcu potrdila o odobritvi kot v zgornjem zvezku o odobritvi s strani človeka.
-   - SDK za Python **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) zagotavlja enak vzorec podpisovanja Ed25519 + JCS v Pythonu z integracijami za LangChain in CrewAI, vključno z objavljenimi testnimi vektorji za navzkrižno preverjanje in preslikavo skladnosti, prispevano prek [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
-   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** zagotavlja dopolnilno plast za uveljavljanje natančnega dejanja: potrdila o odobritvi, ki jih je mogoče preveriti brez povezave, vnaprej določeno pooblastilo WebAuthn ali kvoruma, enkratno porabo na meji izvajalnika in izrecno pot za nedoločen izid. Njegovi prilagojevalniki ogrodij obravnavajo potrdilo kot nujen dokaz, ne pa kot dokaz, da je prišlo do zunanjega učinka.
+2. **Uporabite produkcijsko knjižnico za potrdila.** Več odprtokodnih projektov izvaja isti vzorec z dodatnimi funkcijami (rotacija ključev, paketno preverjanje, distribucija JWK Set, integracija z mehanizmi pravilnikov):
+   - Cevovod za podpisovanje uporablja konvencije JCS in obsega podpisa iz neodvisnega osnutka IETF za internet ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), revizija 02). Izobraževalno potrdilo v tej lekciji ima preprosto strukturo in se razlikuje od ovojnice v osnutku; ne predstavljamo ga kot skladne izvedbe. Osnutek objavlja skupni nabor testov skladnosti `{payload, signature}` ter ni predstavljena kot skladna izvedba. Osnutek objavlja skupni nabor testov skladnosti ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) za izvedbe, ki ciljajo na njegov žični format.
+   - Microsoft Agent Governance Toolkit povezuje potrdila z odločitvami pravilnikov, ki temeljijo na Cedarju; za primer od začetka do konca glejte Tutorial 33 v tem repozitoriju.
+   - Paket `protect-mcp` (npm) in `@veritasacta/verify` (npm) zagotavljata izvedbo podpisovanja potrdil in preverjanja brez povezave na osnovi Node.js, namenjeno ovijanju poljubnega strežnika MCP s sledjo revizije, odporno proti nedovoljenim spremembam, vključno s potekom, ki čaka na sopodpis, pri katerem začasno zaustavljeno dejanje odda potrdilo o odobritvi, vezano na zgoščeno vrednost dejanja (v namiznem poteku, podprtem z WebAuthn), kar je enak vzorec potrdila o odobritvi kot v zgornjem zvezku o človeški avtorizaciji.
+   - SDK **[nobulex](https://github.com/arian-gogani/nobulex)** za Python (`pip install nobulex`) zagotavlja enak vzorec podpisovanja Ed25519 + JCS v Pythonu z integracijami LangChain in CrewAI, vključno z objavljenimi testnimi vektorji za navzkrižno preverjanje in preslikavo skladnosti, prispevano prek [zahteve za vključitev v OWASP #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[Protokol EMILIA](https://github.com/emiliaprotocol/emilia-protocol)** zagotavlja dopolnilno plast uveljavljanja za natančno določena dejanja: potrdila o odobritvi, ki jih je mogoče preveriti brez povezave, pripeto avtoriteto WebAuthn ali kvoruma, enkratno porabo na meji izvrševalnika in izrecno pot za nedoločen izid. Njegovi adapterji za ogrodja potrdilo obravnavajo kot nujen dokaz, ne pa kot dokaz, da je prišlo do zunanjega učinka.
 
-Odločitev med lastno implementacijo in uporabo knjižnice je podobna odločitvi med pisanjem lastne knjižnice JWT in uporabo preizkušene knjižnice: oboje je smiselno; knjižnica prihrani čas in zmanjša obseg revizije; pristop od začetka pa vas prisili, da razumete vsak primitiv. Ta lekcija uči pristop od začetka, da boste imeli podlago za obe možnosti.
+Odločitev med lastno izdelavo in uporabo knjižnice je podobna odločitvi med pisanjem lastne knjižnice JWT in uporabo preizkušene: oboje je smiselno; knjižnica prihrani čas in zmanjša obseg revizije, pristop od začetka pa vas prisili, da razumete vsak primitiv. Ta lekcija uči pristop od začetka, da boste imeli temelje za katero koli možnost.
 
 ## Preverjanje znanja
 
-Preden nadaljujete s praktično vajo, preverite svoje razumevanje.
+Pred praktično vajo preverite svoje razumevanje.
 
 **1. Potrdilo je podpisano z agentovim zasebnim ključem Ed25519. Revizor ima samo javni ključ. Ali lahko revizor potrdilo preveri brez povezave?**
 
 <details>
 <summary>Odgovor</summary>
 
-Da, za kriptografsko preverjanje sta potrebna le javni ključ in podpisani bajti. Revizor
-mora še vedno pridobiti in določiti sprejeti javni ključ neodvisno od potrdila.
+Da, za kriptografsko preverjanje potrebujete le javni ključ in podpisane bajte. Revizor
+mora še vedno pridobiti in pripeti sprejeti javni ključ neodvisno od potrdila.
 Ko je ta konfiguracija zaupanja vzpostavljena, omrežni klic ni potreben.
 </details>
 
-**2. Napadalec spremeni polje `policy_id` v potrdilu, da bi trdil, da je zanj veljal bolj permisiven pravilnik. Podpis je bil ustvarjen nad izvirnim vsebnikom. Kaj se zgodi med preverjanjem?**
+**2. Napadalec spremeni polje `policy_id` potrdila, da bi trdil, da zanj velja pravilnik z manj omejitvami. Podpis je bil izračunan nad prvotnim koristnim tovorom. Kaj se zgodi med preverjanjem?**
 
 <details>
 <summary>Odgovor</summary>
 
-Preverjanje ne uspe. Podpis je bil izračunan nad kanoničnimi bajti izvirnega vsebnika; sprememba katerega koli polja vsebnika te bajte spremeni, zaradi česar podpis ni veljaven. Napadalec bi moral za ustvarjanje novega veljavnega podpisa imeti zasebni ključ, ki pa ga nima.
+Preverjanje ne uspe. Podpis je bil izračunan nad kanoničnimi bajti prvotnega koristnega tovora; vsaka sprememba polja koristnega tovora te bajte spremeni, zato podpis postane neveljaven. Napadalec bi za nov veljaven podpis potreboval zasebni ključ, ki pa ga nima.
 </details>
 
-**3. Zakaj potrdilo vključuje `tool_args_hash` in `result_hash`, namesto surovih argumentov in rezultata?**
+**3. Zakaj potrdilo vsebuje polji `tool_args_hash` in `result_hash` namesto surovih argumentov in rezultata?**
 
 <details>
 <summary>Odgovor</summary>
 
-Dva razloga. Prvič, potrdilo bo morda treba arhivirati ali prenašati v okoljih, kjer je uhajanje surove vsebine (osebno določljivi podatki, poslovni podatki) težava. Zgoščevanje ohrani potrdilo majhno, vsebina pa ostane zasebna; revizor preveri, ali se izvleček ujema z ločeno shranjeno kopijo dejanske vsebine. Drugič, izvlečki imajo določeno velikost; velikost potrdila z izvlečki je omejena ne glede na velikost vhodov in izhodov.
+Dva razloga. Prvič, potrdilo bo morda treba arhivirati ali posredovati v okoljih, kjer razkritje surove vsebine (osebni podatki, poslovni podatki) predstavlja težavo. Zgoščevanje ohranja majhnost potrdila in zasebnost vsebine; revizor preveri, ali se zgoščena vrednost ujema z ločeno shranjeno kopijo dejanske vsebine. Drugič, zgoščene vrednosti imajo določeno dolžino, zato je velikost potrdila z zgoščenimi vrednostmi omejena ne glede na velikost vhodov in izhodov.
 </details>
 
-**4. Polje `previous_receipt_hash` poveže vsako potrdilo z njegovim predhodnikom. Če napadalec tiho izbriše potrdilo iz sredine verige, kaj postane neveljavno?**
+**4. Polje `previous_receipt_hash` poveže vsako potrdilo z njegovim predhodnikom. Če napadalec neopazno izbriše potrdilo iz sredine verige, kaj postane neveljavno?**
 
 <details>
 <summary>Odgovor</summary>
 
-Vsako potrdilo, ki je sledilo izbrisanemu. Njihova polja `previous_receipt_hash` se ne ujemajo več z dejansko verigo (ker potrdilo, na katero so se sklicevala, ne obstaja več ali pa veriga zdaj kaže na drugega predhodnika). Da bi prikril izbris, bi moral napadalec znova podpisati vsa poznejša potrdila, za kar potrebuje zasebni ključ izdajatelja. Ponovni podpis s katerim koli drugim ključem ne uspe pri preverjanju z uporabo ključa izdajatelja.
+Vsako potrdilo, izdano po izbrisanem. Njihova polja `previous_receipt_hash` se ne ujemajo več z dejansko verigo (ker potrdilo, na katero so se sklicevala, ne obstaja več ali ker veriga zdaj kaže na drugega predhodnika). Da bi prikril izbris, bi moral napadalec znova podpisati vsa poznejša potrdila, za kar bi potreboval zasebni ključ izdajatelja. Ponovni podpis s katerim koli drugim ključem pri preverjanju z izdajateljevim ključem ne uspe.
 </details>
 
-**5. Potrdilo se uspešno preveri. Ali to dokazuje, da je bilo agentovo dejanje pravilno, utemeljeno ali skladno s pravilnikom?**
+**5. Potrdilo je uspešno preverjeno. Ali to dokazuje, da je bilo agentovo dejanje pravilno, utemeljeno ali skladno s pravilnikom?**
 
 <details>
 <summary>Odgovor</summary>
 
-Ne. Ob vnaprej določenem ključu in kontekstu verige veljavno potrdilo dokazuje pripisljivost podpisa,
-celovitost vsebine in povezavo s predstavljenim predhodnikom. NE dokazuje, da je bilo
+Ne. Ob pripetem ključu in kontekstu verige veljavno potrdilo dokazuje pripis podpisa,
+celovitost vsebine in povezavo s predloženim predhodnikom. NE dokazuje pa, da je bilo
 dejanje pravilno ali izvedeno, da je bil pravilnik ovrednoten, da je časovni žig
 zaupanja vreden ali da je nabor zapisov popoln. To je najpomembnejša omejitev v tej lekciji.
 </details>
@@ -367,67 +367,67 @@ Odprite `code_samples/18-signed-receipts.ipynb` in dokončajte vse štiri razdel
 
 1. **Razdelek 1**: Podpišite svoje prvo potrdilo in ga preverite.
 2. **Razdelek 2**: Spremenite potrdilo in opazujte, kako preverjanje ne uspe.
-3. **Razdelek 3**: Sestavite verigo treh potrdil in preverite celovitost verige.
-4. **Razdelek 4**: Uporabite vzorec za agenta, zgrajenega z Microsoft Agent Framework: ovijte klic orodja v podpisovanje potrdil, nato pa potrdilo preverite neodvisno.
+3. **Razdelek 3**: Sestavite verigo treh potrdil in preverite njeno celovitost.
+4. **Razdelek 4**: Uporabite vzorec za agenta, zgrajenega z Microsoft Agent Framework: ovijte klic orodja v podpisovanje potrdila, nato pa potrdilo preverite neodvisno.
 
-**Dodatni izziv 1:** razširite shemo potrdila z dodatnim poljem po lastni izbiri (na primer ID-jem zahteve za sledenje), posodobite kanonično logiko podpisovanja, da ga bo vključevala, in preverite, ali je potrdilo še vedno mogoče pravilno serializirati in preveriti. Nato po podpisu spremenite polje in preverite, ali preverjanje ne uspe. Tako boste bolje razumeli, kako vsak bajt kanoničnega kodiranja prispeva k podpisu.
+**Izziv za dodatno vajo 1:** razširite shemo potrdila z dodatnim poljem po lastni izbiri (na primer z ID-jem zahteve za sledenje), posodobite logiko kanoničnega podpisovanja, da ga vključuje, in potrdite, da je potrdilo še vedno mogoče izmenično kodirati in preveriti. Nato po podpisu spremenite polje in potrdite, da preverjanje ne uspe. Tako boste morali razumeti, kako vsak bajt kanoničnega kodiranja prispeva k podpisu.
 
-**Dodatni izziv 2:** združite izvlečka SHA-256 dveh svojih potrdil (njuna kanonična bajta združite v determinističnem vrstnem redu) in dobljeni izvleček pred podpisom vdelajte kot novo polje v tretje potrdilo. Preverite, ali je vsa tri potrdila še vedno mogoče pravilno serializirati in preveriti. Pravkar ste izdelali dokaz vključitve v enem koraku: vsak, ki ima tretje potrdilo, lahko dokaže, da sta prvi dve potrdili obstajali v času njegovega podpisa, ne da bi razkril njuno vsebino. To je vzorec, ki ga v večjem obsegu uporabljajo potrdila s selektivnim razkritjem (zaveze Merkle, RFC 6962).
+**Izziv za dodatno vajo 2:** izračunajte zgoščeno vrednost SHA-256 za dve svoji potrdili skupaj (njune kanonične bajte združite v determinističnem vrstnem redu) in dobljeno zgoščeno vrednost vdelajte kot novo polje v tretje potrdilo, preden ga podpišete. Preverite, ali je vsa tri potrdila še vedno mogoče izmenično kodirati in preveriti. Pravkar ste izdelali enostopenjski dokaz vključitve: vsakdo, ki ima tretje potrdilo, lahko dokaže, da sta prvi dve obstajali ob njegovem podpisu, ne da bi moral razkriti njuno vsebino. To je vzorec, ki ga potrdila z selektivnim razkritjem uporabljajo v velikem obsegu (Merklejeve zaveze, RFC 6962).
 
 ## Zaključek
 
-Kriptografska potrdila AI-agentom zagotavljajo revizijsko sled, ki je:
+Kriptografska potrdila agentom UI zagotavljajo revizijsko sled, ki je:
 
-- **Neodvisno preverljiva ob vnaprej določenem zaupanju**: stranka s sprejetimi javnimi ključi in podpisanimi bajti lahko potrdilo preveri brez odvisnosti od storitve.
-- **Zaznavno spremenjena**: vsaka sprememba razveljavi podpis.
-- **Prenosljiva**: potrdilo je majhna datoteka JSON; mogoče ga je arhivirati, prenašati in preverjati kjer koli.
-- **Usklajena s standardi**: temelji na Ed25519 (RFC 8032), JCS (RFC 8785) in SHA-256, široko uporabljenih primitivih.
+- **Neodvisno preverljiva ob pripetem zaupanju**: stranka s sprejetimi javnimi ključi in podpisanimi bajti lahko preverjanje izvede brez odvisnosti od storitve.
+- **Odporna proti nedovoljenim spremembam**: vsaka sprememba razveljavi podpis.
+- **Prenosljiva**: potrdilo je majhna datoteka JSON; arhivirate jo lahko, pošljete in preverite kjer koli.
+- **Usklajena s standardi**: temelji na Ed25519 (RFC 8032), JCS (RFC 8785)in SHA-256, ki so vsi široko uporabljani primitivni elementi.
 
-Niso nadomestilo za preverjanje vhodnih podatkov, uveljavljanje pravilnikov, sprejemanje pri izvajalniku,
-dokaze o izidu, nadzor popolnosti ali infrastrukturo identitete. So temelj
-za te plasti. V reguliranih potekih dela ali potekih dela med več organizacijami potrdila omogočajo
-neodvisno preverjanje konkretnih izjav izdajatelja v skladu z revizorjevo lastno konfiguracijo zaupanja.
+Niso nadomestilo za preverjanje veljavnosti vhodov, uveljavljanje pravilnikov, odobritev izvrševalnika,
+dokaze o izidu, nadzor popolnosti ali infrastrukturo identitet. So temelj
+za te plasti. V reguliranih potekih dela ali potekih med več organizacijami potrdila omogočajo neodvisno preverjanje konkretnih
+trditev izdajatelja v skladu z revizorjevo lastno konfiguracijo zaupanja.
 
 Najpomembnejše sporočilo: potrdila dokazujejo, da je določen ključ podpisal določeno
-vsebino. Priložen časovni žig je izjava podpisnika, razen če je čas posebej potrjen. Potrdilo
+vsebino. Časovni žig v potrdilu je trditev podpisnika, razen če je čas neodvisno potrjen. Potrdilo
 ne dokazuje, da je bila njegova vsebina resnična, da je bilo dejanje izvedeno ali da je
-nabor zapisov popoln. Te razlike imejte vedno jasno v mislih.
+nabor zapisov popoln. Te razlike jasno upoštevajte.
 
 ## Kontrolni seznam za produkcijo
 
-Ko boste pripravljeni, da od te lekcije preidete k uvajanju agentov, ki podpisujejo potrdila, v resničnem okolju:
+Ko boste pripravljeni to lekcijo nadgraditi z uvajanjem agentov, ki podpisujejo potrdila, v resničnem okolju:
 
-- [ ] **Premaknite ključ za podpisovanje z razvijalčevega prenosnika.** Uporabite Azure Key Vault, AWS KMS ali strojni varnostni modul. Zasebni ključ, s katerim podpisujete potrdila, ne sme nikoli biti v sistemu za nadzor različic ali v navadnem besedilu na aplikacijskih računalnikih.
-- [ ] **Vzpostavite zaupanje v ključe za preverjanje.** Objavite ključe prek JWK Set ali registra, nato pa naj odvisne stranke določijo sprejeto identiteto izdajatelja, nabor ključev in pravilnik rotacije zunaj posameznih potrdil. Sam ključ, vdelan v potrdilo, ni sidro zaupanja.
-- [ ] **Zasidrajte verigo zunaj sistema.** Občasno zapišite najnovejši izvleček glave verige v dnevnik preglednosti (Sigstore Rekor, časovni žigovni organ RFC 3161 ali drug interni sistem), da lahko zunanja stranka potrdi »ta veriga je obstajala ob tem času«.
-- [ ] **Potrdila shranjujte nespremenljivo.** Shranjevanje objektov samo z dodajanjem (Azure Storage s pravilniki nespremenljivosti, AWS S3 Object Lock) preprečuje, da bi notranji uporabnik prepisal zgodovino na ravni shrambe.
-- [ ] **Določite obdobje hranjenja.** Številni režimi skladnosti zahtevajo večletno hranjenje. Načrtujte rast števila potrdil (vsako potrdilo je veliko približno 500 bajtov; agent, ki izvede 10K klicev na dan, ustvari približno 1.8 GB na leto).
-- [ ] **Dokumentirajte, česa potrdila ne pokrivajo.** Potrdila dokazujejo pripisljivost, celovitost in vrstni red. Vaš operativni priročnik mora izrecno navesti, kateri dodatni nadzorni ukrepi (preverjanje vhodnih podatkov, uveljavljanje pravilnikov, omejevanje hitrosti, infrastruktura identitete) so del vašega pristopa k upravljanju poleg potrdil.
+- [ ] **Umaknite podpisni ključ z razvijalčevega prenosnika.** Uporabite Azure Key Vault, AWS KMS ali strojni varnostni modul. Zasebni ključ za podpisovanje potrdil ne sme biti nikoli shranjen v sistemu za nadzor različic ali v odprtem besedilu na računalnikih z aplikacijo.
+- [ ] **Vzpostavite zaupanje v ključe za preverjanje.** Objavite ključe prek JWK Set ali registra, nato pa naj odvisne stranke pripnejo sprejeto identiteto izdajatelja, nabor ključev in pravilnik rotacije zunaj posameznih potrdil. Sam vdelani ključ ni sidro zaupanja.
+- [ ] **Zasidrajte verigo navzven.** Občasno zapišite zgoščeno vrednost glave najnovejše verige v dnevnik preglednosti (Sigstore Rekor, časovni žig RFC 3161 ali drugi notranji sistem) da lahko zunanja stranka potrdi: »Ta veriga je obstajala ob tem času.«
+- [ ] **Potrdila shranjujte nespremenljivo.** Shramba blobov, v katero je mogoče samo dodajati (Azure Storage s pravilniki nespremenljivosti, AWS S3 Object Lock) preprečuje notranjemu uporabniku prepisovanje zgodovine na ravni shrambe.
+- [ ] **Določite obdobje hrambe.** Številni režimi skladnosti zahtevajo večletno hrambo. Načrtujte rast števila potrdil (vsako potrdilo je veliko ~500 bajtov; agent, ki izvede 10K klicev na dan, ustvari ~1.8 GB na leto).
+- [ ] **Dokumentirajte, česa potrdila ne pokrivajo.** Potrdila dokazujejo pripis, celovitost in vrstni red. V svojem priročniku za postopke morate izrecno navesti, kateri dodatni nadzori (preverjanje veljavnosti vhodov, uveljavljanje pravilnikov, omejevanje hitrosti, infrastruktura identitet) so poleg potrdil del vašega pristopa k upravljanju.
 
-### Imate še vprašanja o zaščiti AI-agentov?
+### Imate še vprašanja o varovanju agentov UI?
 
-Pridružite se strežniku [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord), spoznajte druge udeležence, udeležite se uradnih ur in dobite odgovore na vprašanja o AI-agentih.
+Pridružite se strežniku [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) in spoznajte druge udeležence, udeležite se uradnih ur ter dobite odgovore na vprašanja o agentih UI.
 
-## Kaj sledi tej lekciji
+## Po tej lekciji
 
-Ta lekcija obravnava podpisovanje posameznega potrdila in zaporedja, povezana z izvlečki. Isti primitivi se sestavljajo v več naprednejših vzorcev, na katere lahko naletite, ko vaš pristop k upravljanju dozori:
+Ta lekcija obravnava podpisovanje posameznih potrdil in zaporedja, povezana z zgoščenimi vrednostmi. Isti primitivni elementi se združujejo v več naprednejših vzorcev, na katere lahko naletite, ko bo vaš pristop k upravljanju dozoreval:
 
-- **Selektivno razkritje.** Ko so polja potrdila zavezana neodvisno (drevo Merkle v slogu RFC 6962), lahko posamezna polja razkrijete določenim revizorjem in dokažete, da so ostala nespremenjena, ne da bi jih razkrili. Uporabno, kadar mora isto potrdilo zadostiti celoviti reviziji (ki zahteva popolnost) in predpisom o zmanjševanju količine podatkov, kot je GDPR (po katerih mora revizor videti čim manj podatkov).
-- **Preklic potrdila.** Če je ključ za podpisovanje ogrožen, potrebujete način, da vsa potrdila, podpisana s tem ključem, od določenega trenutka naprej označite kot nezaupanja vredna. Običajni vzorci: kratkotrajni ključi za podpisovanje in objavljen seznam preklicanih ključev ali dnevnik preglednosti z vnosi o preklicih.
-- **Dvostranska potrdila / potrdila z deljenim podpisom.** Nekatere implementacije razdelijo podpisani vsebnik na polovici pred izvedbo (`authorization_*`) in po izvedbi (`result_*`) z neodvisnima podpisoma. To je uporabno, kadar odločitev o pooblastilu in opaženi rezultat ustvarijo različni akterji ali ob različnem času. Ta vzorec se aditivno nadgradi na obliko potrdila, predstavljeno v tej lekciji.
-- **Sestavljanje vsebnika.** Potrdilo zapečati poljubne bajte, ki jih vstavite v `result_hash`. Vsebniki v resničnem svetu so pogosto bogatejši od rezultata posameznega klica orodja: predhodno razmišljanje pred odločitvijo (napoved modela, obravnavane možnosti, dokazi in njihova popolnost, profil tveganja, veriga odgovornosti, izid preverjanja) je lahko v celoti vključeno v vsebnik in zapečateno z enim potrdilom. Tako oblika potrdila ostane minimalistična, sheme vsebnikov pa se lahko razvijajo za posamezne domene.
-- **Skladnost med implementacijami.** Več neodvisnih implementacij iste oblike potrdila (Python, TypeScript, Rust, Go) se navzkrižno preverja z uporabo skupnih testnih vektorjev. Če izdelate lastno implementacijo, preverjanje glede na objavljene vektorje potrdi združljivost žične oblike.
-- **Prehod na postkvantno kriptografijo.** Ed25519 se danes široko uporablja, vendar ni odporen proti kvantnim računalnikom. Sama oznaka `alg` ne pomeni prehoda: profil mora določiti kodiranje ključev ML-DSA, kanonične podpisane bajte, preverjanje, pravilnik za odvisne stranke, odpornost proti znižanju ravni varnosti in semantiko prehoda. Pred trditvami o združljivosti načrtujte in preizkusite prehod z dvojnim podpisom glede na skupne testne vektorje.
+- **Selektivno razkritje.** Ko so polja potrdila neodvisno potrjena z zavezami (Merklejevo drevo v slogu RFC 6962), lahko določenim revizorjem razkrijete izbrana polja in dokažete, da so ostala nespremenjena, ne da bi jih razkrili. To je uporabno, kadar mora isto potrdilo zadostiti tako celoviti reviziji (ki zahteva popolnost) kot predpisom o minimizaciji podatkov, na primer GDPR (ki zahtevajo, da revizor vidi le toliko, kolikor je potrebno).
+- **Preklic potrdil.** Če je podpisni ključ ogrožen, potrebujete način, da vsa potrdila, podpisana s tem ključem, od določenega trenutka naprej označite kot nezaupanja vredna. Standardni vzorci: kratkoživi podpisni ključi in objavljen seznam preklicev ali dnevnik preglednosti z vnosi o preklicih.
+- **Dvostranska / potrdila z deljenim podpisom.** Nekatere izvedbe razdelijo podpisani koristni tovor na del pred izvedbo (`authorization_*`) in del po izvedbi (`result_*`) z neodvisnima podpisoma; to je uporabno, kadar odločitve o avtorizaciji in opaženi rezultat ustvarijo različni akterji ali ob različnih časih. Ta pristop je mogoče dodati na vrh oblike potrdila, predstavljene v tej lekciji.
+- **Sestavljanje koristnega tovora.** Potrdilo zapečati poljubne bajte, ki jih vanj vključite `result_hash`. Koristni tovori iz resničnega sveta so pogosto obsežnejši od rezultata enega samega klica orodja: sklepanje pred odločitvijo (napoved modela, obravnavane možnosti, dokazi in njihova popolnost, stopnja tveganja, veriga odgovornosti, izid preverjanja) so lahko vsi del koristnega tovora, ki ga zapečati eno samo potrdilo. Tako oblika potrdila ostane preprosta, sheme koristnega tovora pa se lahko razvijajo za vsako področje posebej.
+- **Skladnost med izvedbami.** Več neodvisnih izvedb enake oblike potrdila (Python, TypeScript, Rust, Go) se navzkrižno preverja z uporabo skupnih testnih vektorjev. Če izdelate lastno izvedbo, preverjanje z objavljenimi vektorji potrdi združljivost žičnega formata.
+- **Prehod na postkvantno kriptografijo.** Ed25519 je danes široko uporabljen, vendar ni odporen proti kvantnim napadom. Sama oznaka `alg` ne pomeni prehoda: profil mora določiti kodiranje ključev ML-DSA, kanonične podpisane bajte, preverjanje, pravilnik odvisnih strank, odpornost proti znižanju ravni in semantiko prehoda. Pred trditvami o združljivosti načrtujte in preizkusite prehod z dvojnim podpisom glede na skupne vektorje.
 
 ## Dodatni viri
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Osnutek IETF Internet-Draft: Podpisana potrdila o odločitvah za nadzor dostopa med računalniki</a>
-- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Odgovorna umetna inteligenca za Microsoft Foundry</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: algoritem digitalnega podpisa Edwards-Curve (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Osnutek IETF za internet: Signed Decision Receipts for Machine-to-Machine Access Control</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Odgovorna UI za Microsoft Foundry</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: algoritem digitalnega podpisa na krivulji Edwards (EdDSA)</a>
 - <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: shema kanonikalizacije JSON (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: preglednost potrdil</a> (konstrukcija drevesa Merkle, ki jo uporabljajo potrdila s selektivnim razkritjem)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Potrdila o odločitvah, preverljiva brez povezave</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Testni vektorji za preverjanje skladnosti med implementacijami</a> za obliko potrdila, uporabljeno v tej lekciji (Apache-2.0)
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: preglednost potrdil</a> (Konstrukcija Merklovega drevesa, uporabljena pri potrdilih s selektivnim razkritjem)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: potrdila odločitev, preverljiva brez povezave</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Testni vektorji za preverjanje skladnosti med izvedbami</a> za obliko potrdila, uporabljeno v tej lekciji (Apache-2.0)
 - <a href="https://pynacl.readthedocs.io/" target="_blank">Dokumentacija PyNaCl</a> (Ed25519 v Pythonu)
 
 ## Prejšnja lekcija

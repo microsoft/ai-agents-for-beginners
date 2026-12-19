@@ -164,7 +164,6 @@ Supongamos que queremos que un agente de IA **"Me reserve un viaje a París."**
 
 **Qué hacer:** Usar **poda de contexto** y **descarga**. La poda significa eliminar información desactualizada o contradictoria a medida que llegan nuevos detalles. La descarga proporciona al modelo un espacio de trabajo separado tipo "bloc de notas" para procesar información sin saturar el contexto principal.
 
-
 **Ejemplo de Reserva de Viaje:** Inicialmente le dices a tu agente, **"Quiero volar en clase económica."** Más tarde en la conversación, cambias de opinión y dices, **"De hecho, para este viaje, vamos en clase business."** Si ambas instrucciones permanecen en el contexto, el agente podría recibir resultados de búsqueda contradictorios o confundirse sobre qué preferencia dar prioridad.
 
 **Solución:** Implementa **poda del contexto**. Cuando una nueva instrucción contradice a una anterior, la instrucción más antigua se elimina o se anula explícitamente en el contexto. Alternativamente, el agente puede usar un **scratchpad** para conciliar preferencias conflictivas antes de decidir, asegurando que solo la instrucción final y consistente guíe sus acciones.

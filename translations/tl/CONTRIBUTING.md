@@ -1,28 +1,28 @@
-# Pagsasagawa ng kontribusyon
+# Mga Kontribusyon
 
-Tinatanggap ng proyektong ito ang mga kontribusyon at mungkahi. Karamihan sa mga kontribusyon ay nangangailangan na pumayag ka sa isang Contributor License Agreement (CLA) na nagsasaad na ikaw ay may karapatan, at talagang nagbibigay sa amin ng mga karapatan na gamitin ang iyong kontribusyon. Para sa mga detalye, bisitahin ang <https://cla.opensource.microsoft.com>.
+Tinatanggap ng proyektong ito ang mga kontribusyon at mungkahi. Karamihan sa mga kontribusyon ay nangangailangan ng pagsang-ayon mo sa isang Kasunduan sa Lisensya ng Contributor (CLA) na nagsasaad na may karapatan kang ibigay, at aktuwal mong ipinagkakaloob sa amin, ang mga karapatang gamitin ang iyong kontribusyon. Para sa mga detalye, bisitahin ang <https://cla.opensource.microsoft.com>.
 
-Kapag nagsumite ka ng pull request, awtomatikong tutukuyin ng isang CLA bot kung kailangan mong magbigay ng CLA at bibigyang palamuti ang pull request nang naaangkop. Sundin ang mga tagubiling ibinigay ng bot. Gagawin mo lamang ito isang beses sa mga repositoryong gumagamit ng Microsoft CLA.
+Kapag nagsumite ka ng pull request, awtomatikong tutukuyin ng CLA bot kung kailangan mong magbigay ng CLA at lalagyan nito ng naaangkop na mga tala ang pull request. Sundin ang mga tagubiling ibibigay ng bot. Isang beses mo lang ito kailangang gawin para sa lahat ng repositoryong gumagamit ng Microsoft CLA.
 
-## Kodigo ng Pag-uugali
+## Pamantayan ng Pag-uugali
 
-Inampon ng proyektong ito ang [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Para sa karagdagang impormasyon, tingnan ang [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) o makipag-ugnayan sa [opencode@microsoft.com](mailto:opencode@microsoft.com) para sa mga dagdag na tanong o puna.
+Pinagtibay ng proyektong ito ang [Pamantayan ng Pag-uugali para sa Open Source ng Microsoft](https://opensource.microsoft.com/codeofconduct/). Para sa karagdagang impormasyon, tingnan ang [Mga Madalas Itanong tungkol sa Pamantayan ng Pag-uugali](https://opensource.microsoft.com/codeofconduct/faq/) o makipag-ugnayan sa [opencode@microsoft.com](mailto:opencode@microsoft.com) kung mayroon ka pang mga tanong o komento.
 
-## Mga patnubay sa pull request
+## Mga alituntunin para sa pull request
 
-- Panatilihing nakatuon ang bawat pull request sa isang lohikal na pagbabago.
-- Subukan ang mga apektadong notebook at halimbawa ng kodigo bago isumite.
-- I-update ang kaugnay na dokumentasyon ng aralin kapag nagdagdag o nagbago ng isang halimbawa.
-- I-edit lamang ang nilalamang Ingles na pinagmulan. Pinamamahalaan ng automated translation workflow ang mga pagsasalin.
-- Huwag mag-commit ng mga kredensyal, `.env` na mga file, pansamantalang mga file, o mga nilikhang artipakto ng pag-unlad.
+- Ituon ang bawat pull request sa iisang lohikal na pagbabago.
+- Subukan ang mga apektadong notebook at sample ng code bago magsumite.
+- I-update ang kaugnay na dokumentasyon ng aralin kapag nagdaragdag o nagbabago ng halimbawa.
+- I-edit lamang ang pinagmulang nilalamang Ingles. Pinangangasiwaan ng awtomatikong workflow ng pagsasalin ang mga salin.
+- Huwag mag-commit ng mga kredensyal, `.env` file, pansamantalang file, o nabuong artifact para sa development.
 
-## Saklaw ng pag-edit at mga produktong pangatlong partido
+## Saklaw ng editoryal at mga produkto ng ikatlong partido
 
-Nakatuon ang kurikulum na ito sa mga teknolohiyang Microsoft at mga vendor-neutral na bukas na pamantayan. Ang mga kontribusyon ay dapat magsilbi ng malinaw na layunin pang-edukasyon at hindi dapat pangunahing inilaan upang ipakilala o itaguyod ang isang komersyal na produkto ng pangatlong partido, hosted service, model router, SDK, MCP server, o iba pang alok na spesipiko sa vendor.
+Nakatuon ang kurikulum na ito sa mga teknolohiya ng Microsoft at mga bukas na pamantayang walang kinikilingan sa vendor. Dapat magsilbi sa isang malinaw na layuning pang-edukasyon ang mga kontribusyon at hindi pangunahing naglalayong magpakilala o mag-promote ng komersyal na produkto ng ikatlong partido, naka-host na serbisyo, model router, SDK, MCP server, o iba pang alok na partikular sa isang vendor.
 
-Maaaring banggitin ang open-source na software at mga third-party na dependencies kapag kinakailangan upang ipaliwanag ang isang bukas na pamantayan o senaryo ng interoperability, ipinapakita nang neutral, at hindi sentralisado sa isang produkto ng vendor o hosted na endpoint. Kung ang iminungkahing kontribusyon mo ay naglalaman ng isang vendor-specific na produkto o serbisyo, magbukas ng isyu at kumuha ng pahintulot mula sa tagapangalaga bago magsumite ng pull request.
+Maaaring banggitin ang open-source software at mga dependency ng ikatlong partido kapag kailangan ang mga ito upang ipaliwanag ang isang bukas na pamantayan o sitwasyon ng interoperability, inilalahad nang walang kinikilingan, at hindi nakasentro sa produkto o naka-host na endpoint ng isang vendor. Kung may partikular na produkto o serbisyo ng vendor sa iminungkahi mong kontribusyon, magbukas ng isyu at kumuha muna ng pag-apruba ng mga maintainer bago magsumite ng pull request.
 
-Dapat isiwalat ng mga kontribyutor ang anumang kaugnay na employment, pagmamay-ari, sponsorship, o ibang ugnayan sa isang produkto o serbisyong binanggit sa kanilang kontribusyon. Huwag isama ang hindi suportadong mga pahayag tungkol sa presyo, pagganap, seguridad, privacy, o paghahambing. Ang mga natatakbong halimbawa ay hindi dapat magpadala ng data ng mag-aaral o magsagawa ng mga pampublikong aksyon sa pamamagitan ng isang panlabas na third-party na serbisyo bilang default.
+Dapat ibunyag ng mga contributor ang anumang kaugnay na trabaho, pagmamay-ari, sponsorship, o iba pang kaugnayan sa produktong o serbisyong binabanggit sa kanilang kontribusyon. Huwag magsama ng mga pahayag tungkol sa presyo, performance, seguridad, privacy, o paghahambing na walang sapat na batayan. Bilang default, hindi dapat magpadala ng datos ng mga mag-aaral o magsagawa ng mga pampublikong aksyon sa pamamagitan ng panlabas na serbisyo ng ikatlong partido ang mga halimbawang maaaring patakbuhin.
 
 ---
 

@@ -14,17 +14,17 @@ To begin, please clone or fork the GitHub Repository. This will make your own ve
 
 This can be done by clicking the link to <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">fork the repo</a>
 
-You should now have your own forked version of this course in the following link:
+You should now have your own forked version of this course at the following link:
 
 ![Forked Repo](../../../translated_images/en/forked-repo.33f27ca1901baa6a.webp)
 
 ### Shallow Clone (recommended for workshop / Codespaces)
 
-  >The full repository can be large (~3 GB) when you download full history and all files. If you're only attending the workshop or only need a few lesson folders, a shallow clone (or a sparse clone) downloads much less.
+  >The full repository can be large (~3 GB) when you download the full history and all files. If you're only attending the workshop or only need a few lesson folders, a shallow clone (or a sparse clone) downloads much less.
 
 #### Quick shallow clone — minimal history, all files
 
-Replace `<your-username>` in the below commands with your fork URL (or the upstream URL if you prefer).
+Replace `<your-username>` in the commands below with your fork URL (or the upstream URL if you prefer).
 
 To clone only the latest commit history (small download):
 
@@ -40,7 +40,7 @@ git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai
 
 #### Partial (sparse) clone — minimal blobs + only selected folders
 
-This uses partial clone and sparse-checkout (requires Git 2.25+ and recommended modern Git with partial clone support):
+This uses partial clone and sparse-checkout (requires Git 2.25+ and recommends a modern Git version with partial clone support):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
@@ -52,13 +52,13 @@ Traverse into the repo folder:
 cd ai-agents-for-beginners
 ```
 
-Then specify which folders you want (example below shows two folders):
+Then specify which folders you want (the example below shows two folders):
 
 ```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-After cloning and verifying the files, if you only need files and want to free space (no git history), please delete the repository metadata (💀irreversible — you will lose all Git functionality):
+After cloning and verifying the files, if you only need the files and want to free up space (no Git history), please delete the repository metadata (💀 irreversible — you will lose all Git functionality):
 
 ```bash
 # zsh/bash
@@ -70,22 +70,22 @@ rm -rf .git
 Remove-Item -Recurse -Force .git
 ```
 
-#### Using GitHub Codespaces (recommended to avoid local large downloads)
+#### Using GitHub Codespaces (recommended to avoid large local downloads)
 
 - Create a new Codespace for this repo via the [GitHub UI](https://github.com/codespaces).  
 
-- In the terminal of the newly created codespace, run one of the shallow/sparse clone commands above to bring only the lesson folders you need into the Codespace workspace.
+- In the terminal of the newly created Codespace, run one of the shallow/or sparse clone commands above to bring only the lesson folders you need into the Codespace workspace.
 - Optional: after cloning inside Codespaces, remove .git to reclaim extra space (see removal commands above).
-- Note: If you prefer to open the repo directly in Codespaces (without an extra clone), be aware Codespaces will construct the devcontainer environment and may still provision more than you need.
+- Note: If you prefer to open the repo directly in Codespaces (without an extra clone), be aware that Codespaces will construct the devcontainer environment and may still provision more than you need.
 
 #### Tips
 
-- Always replace the clone URL with your fork if you want to edit/commit.
+- Always replace the clone URL with your fork if you want to edit/and commit.
 - If you later need more history or files, you can fetch them or adjust sparse-checkout to include additional folders.
 
 ## Running the Code
 
-This course offers a series of Jupyter Notebooks that you can run with to get hands-on experience building AI Agents.
+This course offers a series of Jupyter Notebooks that you can run to get hands-on experience building AI Agents.
 
 The Foundry notebooks use **Microsoft Agent Framework (MAF)**. `FoundryChatClient` sends requests to the **Responses API on your Foundry project**. The agent and its Python tools run in the kernel; calling `as_agent()` does not publish a hosted agent.
 
@@ -94,17 +94,17 @@ The instructions below apply to the `*-python-agent-framework.ipynb` notebooks. 
 ## Requirements
 
 - Python 3.12+
-  - **NOTE**: If you don't have Python3.12 installed, ensure you install it.  Then create your venv using python3.12 to ensure the correct versions are installed from the requirements.txt file.
+  - **NOTE**: If you don't have Python 3.12 installed, make sure to install it. Then create your venv using python3.12 to ensure the correct versions are installed from the requirements.txt file.
   
     >Example
 
-    Create Python venv directory:
+    Create a Python venv directory:
 
     ```bash
     python -m venv venv
     ```
 
-    Then activate venv environment for:
+    Then activate the venv environment for:
 
     ```bash
     # zsh/bash
@@ -116,7 +116,7 @@ The instructions below apply to the `*-python-agent-framework.ipynb` notebooks. 
     venv\Scripts\activate
     ```
 
-- .NET 10+: For the sample codes using .NET, ensure you install [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later. Then, check your installed .NET SDK version:
+- .NET 10+: For the sample code using .NET, make sure to install [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or later. Then, check your installed .NET SDK version:
 
     ```bash
     dotnet --list-sdks
@@ -126,7 +126,7 @@ The instructions below apply to the `*-python-agent-framework.ipynb` notebooks. 
 - **Azure Subscription** — For access to Microsoft Foundry and Microsoft Foundry Agent Service.
 - **Microsoft Foundry Project** — A project with a deployed model (e.g., `gpt-5-mini`). See [Step 1](#step-1-create-a-microsoft-foundry-project) below.
 
-We have included a `requirements.txt` file in the root of this repository that contains all the required Python packages to run the code samples.
+We have included a `requirements.txt` file in the root of this repository that contains all the Python packages required to run the code samples.
 
 You can install them by running the following command in your terminal at the root of the repository:
 
@@ -177,13 +177,13 @@ az login --tenant "<tenant-id>"
 az account set --subscription "<subscription-id>"
 ```
 
-> **Why `az login`?** These notebooks use `AzureCliCredential` so they use the CLI identity you chose, not another account cached by your editor. No model API key is required. Normally you do **not** pass `--scope`: the SDK requests a token for the service. If the CLI explicitly asks you to sign in again for the Foundry audience, use `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`. Keep the `https://` prefix.
+> **Why `az login`?** These notebooks use `AzureCliCredential` so they use the CLI identity you chose, not another account cached by your editor. No model API key is required. Normally, you do **not** pass `--scope`: the SDK requests a token for the service. If the CLI explicitly asks you to sign in again for the Foundry audience, use `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`. Keep the `https://` prefix.
 
 #### Give the learner access to the project
 
 To run these notebooks against an existing deployment, use **Foundry User** (formerly **Azure AI User**) on the **Foundry project**, or equivalent data-plane permissions inherited from its parent resource. This role supports project inference and building agents. Permission to view or manage the Azure resource does not by itself grant data-plane access. Creating a project and deploying a model in Step 1 are separate administrative tasks.
 
-In the project's **Access control (IAM)**, check the learner's access before adding a role. If needed, ask someone with permission to assign roles at that scope (for example, an **Owner** there) to run the following command. Use the learner's **user object ID in the project's tenant**, not their email, tenant ID or subscription ID. The learner can get it after sign-in with `az ad signed-in-user show --query id -o tsv`. Copy the project's full Azure **resource ID** (ending in `/accounts/<account>/projects/<project>`) from its portal properties; it is **not** the HTTPS endpoint.
+In the project's **Access control (IAM)**, check the learner's access before adding a role. If needed, ask someone with permission to assign roles at that scope (for example, an **Owner** there) to run the following command. Use the learner's **user object ID in the project's tenant**, not their email, tenant ID, or subscription ID. The learner can get it after signing in with `az ad signed-in-user show --query id -o tsv`. Copy the project's full Azure **resource ID** (ending in `/accounts/<account>/projects/<project>`) from its portal properties; it is **not** the HTTPS endpoint.
 
 ```azurecli
 az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none

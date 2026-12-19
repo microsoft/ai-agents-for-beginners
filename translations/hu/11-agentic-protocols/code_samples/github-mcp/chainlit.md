@@ -1,19 +1,21 @@
-# Üdvözlünk a Chainlit világában! 🚀🤖
+# Üdvözlünk a Chainlitben! 🚀🤖
 
-Szia, Fejlesztő! 👋 Örülünk, hogy csatlakoztál hozzánk. A Chainlit egy erőteljes eszköz, amely segít prototípusok készítésében, hibakeresésben és LLM-ekre épülő alkalmazások megosztásában.
+Szia, fejlesztő! 👋 Örülünk, hogy csatlakoztál hozzánk. A Chainlit egy hatékony eszköz, amelyet az LLM-ekre épülő alkalmazások prototípusának elkészítésére, hibakeresésére és megosztására terveztünk.
 
-## Hasznos linkek 🔗
+## Hasznos hivatkozások 🔗
 
-- **Dokumentáció:** Kezdd el a munkát átfogó [Chainlit Dokumentációnkkal](https://docs.chainlit.io) 📚
-- **Discord közösség:** Csatlakozz barátságos [Chainlit Discord](https://discord.gg/k73SQ3FyUh) közösségünkhöz, hogy kérdéseket tegyél fel, megoszd projektjeidet, és kapcsolatba lépj más fejlesztőkkel! 💬
+- **Dokumentáció:** Kezdd el az átfogó [Chainlit-dokumentációnkkal](https://docs.chainlit.io) 📚
+- **Discord-közösség:** Csatlakozz barátságos [Chainlit Discord-közösségünkhöz](https://discord.gg/k73SQ3FyUh) hogy kérdezhess, megoszthasd projektjeidet, és kapcsolatba léphess más fejlesztőkkel! 💬
 
-Alig várjuk, hogy lássuk, mit hozol létre a Chainlit segítségével! Jó kódolást! 💻😊
+Alig várjuk, hogy meglássuk, mit alkotsz a Chainlittel! Jó kódolást! 💻😊
 
-## Üdvözlő képernyő
+## Üdvözlőképernyő
 
-Az üdvözlő képernyő módosításához szerkeszd a projekted gyökerében található `chainlit.md` fájlt. Ha nem szeretnél üdvözlő képernyőt, egyszerűen hagyd ezt a fájlt üresen.
+Az üdvözlőképernyő módosításához szerkeszd a `chainlit.md` fájlt a projekted gyökérkönyvtárában. Ha nem szeretnél üdvözlőképernyőt, egyszerűen hagyd üresen ezt a fájlt.
 
 ---
 
-**Felelősség kizárása**:  
-Ez a dokumentum az AI fordítási szolgáltatás [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével lett lefordítva. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Fontos információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely a fordítás használatából eredhet.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

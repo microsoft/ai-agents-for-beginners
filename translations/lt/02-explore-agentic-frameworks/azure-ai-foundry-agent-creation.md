@@ -1,20 +1,20 @@
-# Sukurkite agentą „Microsoft Foundry“
+# „Microsoft Foundry“ agento kūrimas
 
-Šiame pratime sukursite raginimų agentą „Microsoft Foundry“ projekte ir išbandysite jį naudodami fiktyvią skrydžių informaciją. „Foundry“ išsaugo modelio versiją, instrukcijas ir įrankius, tada, jums iškvietus agentą, vykdo raginimų agento ciklą. Šis pratimas neprisijungia prie tikros oro linijų bendrovės ir neužsako skrydžių.
+Šioje užduotyje „Microsoft Foundry“ projekte sukursite raginimo agentą ir išbandysite jį su išgalvota skrydžių informacija. „Foundry“ išsaugo modelio versiją, instrukcijas ir įrankius, o jums jį iškvietus paleidžia raginimo agento ciklą. Ši užduotis nesusijungia su tikra oro linijų bendrove ir neužsako skrydžių.
 
 ## Būtinosios sąlygos
 
 - „Azure“ prenumerata ir „Microsoft Foundry“ projektas su įdiegtu pokalbių modeliu.
-- Projekto vaidmuo **Foundry User**. Vadovaukitės [Kurso sąrankos instrukcijomis](../00-course-setup/README.md), kad prisijungtumėte ir patikrintumėte prieigą.
-- Modelio diegimas, pasiekiamas jūsų projekto regione. Už modelio iškvietimus gali būti taikomi mokesčiai.
+- Projektui priskirtas **Foundry User** vaidmuo. Vadovaukitės [Kurso sąrankos](../00-course-setup/README.md) instrukcijomis, kad prisijungtumėte ir patikrintumėte prieigą.
+- Jūsų projekto regione pasiekiamas modelio diegimas. Už modelio iškvietimus gali būti taikomi mokesčiai.
 
-## Sukurkite raginimų agentą
+## Raginimo agento kūrimas
 
-1. Atidarykite [„Microsoft Foundry“](https://ai.azure.com) ir pasirinkite savo projektą.
-2. Projekto pradžios puslapyje, dalyje **Sukurti agentą**, pasirinkite **Sukurti agentą**.
+1. Atidarykite [Microsoft Foundry](https://ai.azure.com) ir pasirinkite savo projektą.
+2. Projekto pagrindiniame puslapyje, skiltyje **Kurti agentą**, pasirinkite **Kurti agentą**.
 3. Įveskite unikalų agento pavadinimą, pvz., `flight-assistant-demo`.
 4. Pasirinkite įdiegtą modelį.
-5. Pridėkite instrukcijas, pavyzdžiui:
+5. Pridėkite instrukcijų, pvz.:
 
    ```text
    You are a helpful flight-information assistant for a fictional travel exercise.
@@ -24,40 +24,40 @@
    Fictional flight: Northstar 204, London to Paris, 10:30 departure.
    ```
 
-6. Pasirinkite **Sukurti**, kad atidarytumėte agento bandymų aplinką. Peržiūrėkite ir, jei būsite paraginti, įrašykite agento apibrėžtį.
+6. Pasirinkite **Kurti** kad atidarytumėte agento smėliadėžę. Jei būsite paraginti, peržiūrėkite ir išsaugokite agento apibrėžtį.
 
-## Išbandykite kelių ėjimų pokalbį
+## Kelių ėjimų pokalbio testavimas
 
 1. Paklauskite: `What time does Northstar 204 depart?`
 2. Užduokite papildomą klausimą: `Which cities does it connect?`
-3. Patikrinkite, ar agentas atsako remdamasis fiktyviomis instrukcijomis ir supranta papildomą klausimą tame pačiame pokalbyje.
+3. Įsitikinkite, kad agentas atsako remdamasis išgalvotomis instrukcijomis ir supranta papildomą klausimą tame pačiame pokalbyje.
 
-Agentas neturi skrydžių duomenų realiuoju laiku. Jo atsakymai parodo, kaip veikia instrukcijomis pagrįstas raginimų agentas; tai nėra kelionių informacija.
+Agentas neturi skrydžių duomenų realiuoju laiku. Jo atsakymai parodo, kaip veikia instrukcijomis pagrįstas raginimo agentas; tai nėra informacija apie keliones.
 
-## Išbandykite „Microsoft Copilot“ vykdymo aplinkos peržiūrą
+## Išbandykite „Microsoft Copilot harness“ peržiūros versiją
 
-„Microsoft Copilot“ vykdymo aplinka yra pasirenkama **naujo raginimų agento** vykdymo aplinka, o ne atskiras agento tipas. Norėdami ją išbandyti portale, sukurkite kitą raginimų agentą ir kurdami jį pasirinkite **Naudoti „Microsoft Copilot“ vykdymo aplinką**. Dabartinės peržiūros versijoje negalite perjungti esamo agento į šią vykdymo aplinką.
+„Microsoft Copilot harness“ yra pasirenkama vykdymo aplinka, skirta **naujam raginimo agentui,**, o ne atskiram agento tipui. Norėdami išbandyti ją portale, sukurkite kitą raginimo agentą ir kurdami pasirinkite **Naudoti „Microsoft Copilot harness“** Šioje peržiūros versijoje esamo agento perjungti į šią vykdymo aplinką negalima.
 
-Projektas turi būti palaikomame regione ir jame turi būti modelis, palaikantis samprotavimą ir įrankių iškvietimą. Peržiūros versijoje izoliuotos darbo srities priemonės įjungiamos pagal numatytuosius nustatymus, atsižvelgiant į paslaugos ir organizacijos strategiją. Bandymams naudokite fiktyvius duomenis, susipažinkite su peržiūros versijos apribojimais [„Copilot“ vykdymo aplinkos vadove](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) ir nenaudokite šios peržiūros versijos gamybinėms apkrovoms.
+Projektas turi būti palaikomame regione, o jo modelis turi palaikyti samprotavimą ir įrankių iškvietimą. Pagal numatytuosius nustatymus peržiūros versijoje įjungiami izoliuoti darbo srities įrankiai, atsižvelgiant į paslaugos ir organizacijos strategijas. Bandykite naudodami išgalvotus duomenis, peržiūrėkite peržiūros versijos apribojimus, aprašytus [„Copilot harness“ vadove](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), ir nenaudokite šios peržiūros versijos gamybinėms apkrovoms.
 
-Norėdami naudoti SDK, žr. vykdomąjį [raginimų agento vykdymo aplinkos pavyzdį](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Jis sukuria unikaliu pavadinimu pažymėtą agentą, iškviečia jį per agento apimties „Responses“ galinį punktą ir pašalina pokalbį bei agentą.
+Norėdami naudoti SDK, peržiūrėkite veikiantį [raginimo agento „harness“ pavyzdį](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Jis sukuria unikalaus pavadinimo agentą, iškviečia jį per agentui skirtą „Responses“ galinį punktą ir pašalina pokalbį bei agentą.
 
-## Rinkitės priglobtą agentą, kai jums reikia savo kodo
+## Pasirinkite talpinamą agentą, jei jums reikia savo kodo
 
-Priglobtas agentas yra kitas diegimo būdas: pateikiate programos kodą ir sistemą, o „Foundry“ paleidžia gautą paslaugą. Diegimui reikalingi papildomi projekto leidimai ir paslaugos sąranka; vien raginimų agento apibrėžtis arba vietinis `ResponsesHostServer` kodo neįdiegia.
+Talpinamas agentas yra kitoks diegimo būdas: pateikiate programos kodą ir karkasą, o „Foundry“ paleidžia gautą paslaugą. Diegimui reikia papildomų projekto teisių ir paslaugos sąrankos; vien raginimo agento apibrėžtis arba vietinis `ResponsesHostServer` pats savaime kodo neįdiegia.
 
-Vadovaukitės naujausiomis [priglobto agento greitojo darbo pradžios instrukcijomis](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ir jų [„Microsoft Agent Framework Responses“ pavyzdžiu](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Čia aprašomi projekto leidimai, modelio ir sekimo būtinieji reikalavimai, diegimas, iškvietimas ir išvalymas. Skirtumą tarp vietinių sistemos agentų ir įdiegtų agentų rasite [16 pamokoje](../16-deploying-scalable-agents/README.md).
+Vadovaukitės naujausiomis [talpinamo agento greitojo paleidimo instrukcijomis](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ir jo [„Microsoft Agent Framework Responses“ pavyzdžiu](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Jame aprašomos projekto teisės, modelio ir sekimo būtinosios sąlygos, diegimas, iškvietimas ir išvalymas. Apie skirtumą tarp vietinių karkaso agentų ir įdiegtų agentų skaitykite [16 pamokoje](../16-deploying-scalable-agents/README.md).
 
 ## Išvalymas
 
-Jei demonstracinio agento, kurį sukūrėte, nebereikia, panaikinkite tik jį. Bendrinamą projektą ir modelio diegimą palikite, jei jais naudojasi kitos pamokos ar besimokantieji. SDK vykdymo aplinkos pavyzdys automatiškai pašalina sukurtą versiją ir pokalbį.
+Jei demonstracinio agento nebereikia, panaikinkite tik jį. Palikite bendrinamą projektą ir modelio diegimą, jei jais naudojasi kitos pamokos ar besimokantieji. SDK „harness“ pavyzdys automatiškai pašalina jo sukurtą versiją ir pokalbį.
 
 ## Papildoma informacija
 
-- [Sukurkite raginimų agentą](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
-- [Raginimų agentai „Microsoft Foundry“](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
-- [Naudokite „Microsoft Copilot“ vykdymo aplinką su raginimų agentais (peržiūra)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
-- [Įdiekite priglobtą agentą](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Raginimo agento kūrimas](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Raginimo agentai „Microsoft Foundry“](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [„Microsoft Copilot harness“ naudojimas su raginimo agentais (peržiūros versija)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Talpinamo agento diegimas](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
 - [„Foundry“ vaidmenimis pagrįsta prieigos kontrolė](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---

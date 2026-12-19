@@ -2,13 +2,13 @@
 
 ## 📋 Skenaarion yleiskatsaus
 
-Tämä esimerkki havainnollistaa, miten Microsoft Agent Framework for .NET -kehyksen avulla voidaan rakentaa älykäs matkan suunnitteluagentti. Agentti voi luoda automaattisesti henkilökohtaisia päiväretkisuunnitelmia satunnaisiin kohteisiin ympäri maailmaa.
+Tämä esimerkki havainnollistaa, miten Microsoft Agent Framework for .NET -kehyksen avulla voidaan rakentaa älykäs matkan suunnitteluagentti. Agentti voi luoda automaattisesti yksilöllisiä päiväretkisuunnitelmia satunnaisiin kohteisiin ympäri maailmaa.
 
 ### Keskeiset ominaisuudet:
 
-- 🎲 **Satunnaisen kohteen valinta**: Käyttää mukautettua työkalua lomakohteiden valintaan
-- 🗺️ **Älykäs matkan suunnittelu**: Laatii yksityiskohtaisia päiväkohtaisia matkasuunnitelmia
-- 🔄 **Reaaliaikainen suoratoisto**: Tukee sekä välittömiä että suoratoistettuja vastauksia
+- 🎲 **Satunnaisen kohteen valinta**: Valitsee lomakohteita mukautetun työkalun avulla
+- 🗺️ **Älykäs matkan suunnittelu**: Luo yksityiskohtaiset päiväkohtaiset matkasuunnitelmat
+- 🔄 **Reaaliaikainen suoratoisto**: Tukee sekä välittömiä että suoratoistettavia vastauksia
 - 🛠️ **Mukautettujen työkalujen integrointi**: Havainnollistaa, miten agentin ominaisuuksia voidaan laajentaa
 
 ## 🔧 Tekninen arkkitehtuuri
@@ -16,16 +16,16 @@ Tämä esimerkki havainnollistaa, miten Microsoft Agent Framework for .NET -kehy
 ### Keskeiset teknologiat
 
 - **Microsoft Agent Framework**: Uusin .NET-toteutus tekoälyagenttien kehittämiseen
-- **Microsoft Foundry (Responses API)**: Käyttää Microsoft Foundryn Responses API:a mallin päättelyyn
-- **Azure Identity**: Suojattu sisäänkirjautuminen käyttäen `AzureCliCredential` (`az login`)
-- **Suojattu määritys**: Ympäristöön perustuva päätepisteiden hallinta
+- **Microsoft Foundry (Responses API)**: Käyttää mallin päättelyyn Microsoft Foundryn Responses APIa
+- **Azure Identity**: Suojattu kirjautuminen käyttämällä `AzureCliCredential` (`az login`)
+- **Suojattu määritys**: Ympäristöpohjainen päätepisteiden hallinta
 
 ### Keskeiset osat
 
 1. **AIAgent**: Agentin pääorkestroija, joka hallitsee keskustelun kulkua
-2. **Mukautetut työkalut**: Agentin käytettävissä oleva `GetRandomDestination()`-funktio
-3. **Responses-asiakasohjelma**: Microsoft Foundryn Responses-palveluun perustuva keskustelurajapinta
-4. **Suoratoiston tuki**: Reaaliaikaiset vastausten luontiominaisuudet
+2. **Mukautetut työkalut**: `GetRandomDestination()` agentin käytettävissä oleva funktio
+3. **Responses-asiakasohjelma**: Microsoft Foundry Responses -pohjainen keskustelurajapinta
+4. **Suoratoiston tuki**: Reaaliaikaisen vastausten luomisen ominaisuudet
 
 ### Integrointimalli
 
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 Aloittaminen
 
-Tämän esimerkin agentit suoritetaan prosessin sisällä. Ne kutsuvat projektin Responses API:a mallin päättelyyn; ne eivät ole Foundryyn rekisteröityjä agenttiversioita. Kiinnitettyjen SDK-pakettien jotkin Responses- ja työkalutyypit on merkitty kokeellisiksi; esimerkeissä nämä diagnostiikkailmoitukset otetaan erikseen käyttöön.
+Tämän esimerkin agentit suoritetaan prosessin sisällä. Ne kutsuvat projektin Responses APIa mallin päättelyä varten; ne eivät ole Foundryyn rekisteröityjä agenttiversioita. Kiinnitetyt SDK-paketit määrittävät osan Responses- ja työkalutyypeistä kokeellisiksi; esimerkit ottavat nämä diagnostiikkailmoitukset nimenomaisesti käyttöön.
 
 ### Edellytykset
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) tai uudempi
-- [Azure-tilaus](https://azure.microsoft.com/free/), jossa on Microsoft Foundry -projekti ja Responses-yhteensopiva mallin käyttöönotto
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — kirjaudu sisään komennolla `az login`
+- Azure- [tilaus](https://azure.microsoft.com/free/) jossa on Microsoft Foundry -projekti ja Responses-rajapintaa tukeva mallin käyttöönotto
+- Azure [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — kirjaudu sisään komennolla `az login`
 
 ### Vaaditut ympäristömuuttujat
 
@@ -68,7 +68,7 @@ az login
 
 ### Esimerkkikoodi
 
-Voit suorittaa koodiesimerkin seuraavasti:
+Suorita koodiesimerkki
 
 ```bash
 # zsh/bash
@@ -76,27 +76,27 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Tai dotnet CLI:tä käyttäen:
+Tai käytä dotnet CLI:tä:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Katso täydellinen koodi: [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs).
+Katso [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) koko koodi.
 
-## 🎓 Tärkeimmät opit
+## 🎓 Keskeiset opit
 
-1. **Agenttiarkkitehtuuri**: Microsoft Agent Framework tarjoaa selkeän ja tyyppiturvallisen tavan rakentaa tekoälyagentteja .NETissä
-2. **Työkalujen integrointi**: `[Description]`-määritteillä merkityt funktiot tulevat agentin käytettävissä oleviksi työkaluiksi
-3. **Määritysten hallinta**: Ympäristömuuttujien ja tunnistetietojen turvallinen käsittely noudattavat .NETin parhaita käytäntöjä
-4. **Microsoft Foundryn Responses API**: Agentti käyttää Microsoft Foundryn Responses API:a Azure.AI.Projects SDK:n kautta
+1. **Agentin arkkitehtuuri**: Microsoft Agent Framework tarjoaa selkeän ja tyyppiturvallisen tavan rakentaa tekoälyagentteja .NETissä
+2. **Työkalujen integrointi**: Funktioista, jotka on merkitty `[Description]` määritteillä, tulee agentin käytettävissä olevia työkaluja
+3. **Määritysten hallinta**: Ympäristömuuttujien käyttö ja tunnistetietojen turvallinen käsittely noudattavat .NETin parhaita käytäntöjä
+4. **Microsoft Foundry Responses API**: Agentti käyttää Microsoft Foundryn Responses APIa Azure.AI.Projects SDK:n kautta
 
 ## 🔗 Lisäresurssit
 
 - [Microsoft Agent Frameworkin dokumentaatio](https://learn.microsoft.com/agent-framework)
-- [Microsoft Foundry -SDK:t](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [Microsoft Foundryn SDK:t](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NETin yhden tiedoston sovellukset](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

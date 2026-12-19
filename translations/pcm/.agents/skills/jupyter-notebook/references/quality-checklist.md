@@ -1,18 +1,18 @@
-# Quality Checklist
+# Checklist wey show quality
 
-Before you deliver notebook:
+Before you deliver a notebook:
 
-- Run am from top to bottom at least one time (or as environment fit allow).
-- Make sure say early cells set all the needed state; no carry hidden state from before runs.
-- Keep outputs clean. No make output big if short summary fit work.
-- Make small tables, key metrics, or short printouts dey.
-- Make the story easy to read. Use headings and short bullets, no long paragraphs.
-- Only leave helpful TODOs if e necessary, and mark dem well.
-- If e no fit execute, talk the risk and how to check am for your own machine.
+- Run am from top reach bottom at least one time (or as far as the environment fit allow).
+- Make sure early cells set all the state wey dem need; avoid hidden state from earlier runs.
+- Keep outputs neat. Avoid very big outputs when short summary go work.
+- Prefer small tables, key metrics, or short printouts.
+- Make the story easy to scan. Use headings and short bullets, and avoid long paragraphs.
+- Leave helpful TODOs only when e necessary, and label dem clearly.
+- If e no possible to run am, point out the risk and how to validate am locally.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Disclaimer**:
-Dis document na translation wey AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do. Even though we dey try make am correct, abeg understand say automated translation fit get some mistakes or wahala. The original document for im correct language na di real correct source. For serious mata, make you use professional human translation. We no go responsible if people misunderstand or waka confuse because of dis translation.
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

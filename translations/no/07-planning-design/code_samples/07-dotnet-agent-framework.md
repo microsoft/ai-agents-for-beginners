@@ -1,18 +1,18 @@
-# 🎯 Planleggings- og designmønstre med Microsoft Foundry (Responses API) (.NET)
+# 🎯 Planlegging og designmønstre med Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Læringsmål
 
-Denne notatblokken viser planleggings- og designmønstre på bedriftsnivå for å bygge intelligente agenter med Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du lærer å opprette agenter som kan dele opp komplekse problemer, planlegge løsninger med flere trinn og utføre avanserte arbeidsflyter med bedriftsfunksjonene i .NET.
+Denne notatblokken demonstrerer planleggings- og designmønstre på bedriftsnivå for å bygge intelligente agenter med Microsoft Agent Framework i .NET og Microsoft Foundry (Responses API). Du lærer å opprette agenter som kan dele opp komplekse problemer, planlegge løsninger med flere trinn og utføre avanserte arbeidsflyter med bedriftsfunksjonene i .NET.
 
 ## ⚙️ Forutsetninger og oppsett
 
-Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De fastlåste SDK-pakkene markerer noen Responses- og verktøytyper som eksperimentelle; eksemplene aktiverer disse diagnostikkmeldingene eksplisitt.
+Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De låste SDK-pakkene markerer enkelte Responses- og verktøytyper som eksperimentelle; eksemplene slår uttrykkelig på disse diagnostikkmeldingene.
 
 **Utviklingsmiljø:**
 - .NET 10 SDK eller nyere
-- Visual Studio med støtte for .NET 10 eller VS Code med C#-utvidelsen
+- Visual Studio med støtte for .NET 10 eller VS Code med C# utvidelsen
 - Et Azure-abonnement med et Microsoft Foundry-prosjekt og en modelldistribusjon som støtter Responses
-- Azure CLI — logg på med `az login`
+- Azure CLI – logg på med `az login`
 
 **Nødvendige avhengigheter:**
 ```xml
@@ -29,9 +29,9 @@ AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## Kjøre koden
+## Kjøring av koden
 
-Denne leksjonen inneholder en implementering som en .NET Single File App. Slik kjører du den:
+Denne leksjonen inneholder en implementasjon som .NET Single File App. Slik kjører du den:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -41,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Du kan også bruke dotnet run-kommandoen:
+Eller bruk kommandoen dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Kodeimplementering
 
-Den fullstendige implementeringen er tilgjengelig i `07-dotnet-agent-framework.cs`, og viser:
+Den fullstendige implementasjonen finnes i `07-dotnet-agent-framework.cs`, og demonstrerer:
 
-- Laste inn miljøkonfigurasjon med DotNetEnv
-- Konfigurere Microsoft Foundry-klienten og opprette en AI-agent ved hjelp av `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
-- Definere strukturerte datamodeller (Plan og TravelPlan) med JSON-serialisering
-- Opprette en AI-agent med strukturert utdata ved hjelp av JSON-skjema
-- Utføre planleggingsforespørsler med typesikre svar
+- Innlasting av miljøkonfigurasjon med DotNetEnv
+- Konfigurering av Microsoft Foundry-klienten og opprettelse av en AI-agent ved hjelp av `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Definering av strukturerte datamodeller (Plan og TravelPlan) med JSON-serialisering
+- Opprettelse av en AI-agent med strukturert utdata ved hjelp av JSON-skjema
+- Utføring av planleggingsforespørsler med typesikre svar
 
-## Sentrale konsepter
+## Viktige konsepter
 
 ### Strukturert planlegging med typesikre modeller
 
-Agenten bruker C#-klasser til å definere strukturen til planleggingsresultatene:
+Agenten bruker C# klasser til å definere strukturen til planleggingsutdataene:
 
 ```csharp
 public class Plan
@@ -83,7 +83,7 @@ public class TravelPlan
 }
 ```
 
-### JSON-skjema for strukturerte resultater
+### JSON-skjema for strukturert utdata
 
 Agenten er konfigurert til å returnere svar som samsvarer med TravelPlan-skjemaet:
 
@@ -107,7 +107,7 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Instruksjoner for planleggingsagenten
 
-Planleggeren mottar instruksjoner om ruting via `ChatOptions.Instructions` og bruker dem til å tilordne deloppgaver til agentene som er oppført nedenfor.
+Planleggeren mottar rutingsinstruksjonene sine via `ChatOptions.Instructions` og bruker dem til å tildele deloppgaver til agentene nedenfor.
 
 - FlightBooking: For å bestille flyreiser og gi flyinformasjon
 - HotelBooking: For å bestille hoteller og gi hotellinformasjon
@@ -116,7 +116,7 @@ Planleggeren mottar instruksjoner om ruting via `ChatOptions.Instructions` og br
 - DestinationInfo: For å gi informasjon om reisemål
 - DefaultAgent: For å håndtere generelle forespørsler
 
-## Forventet resultat
+## Forventet utdata
 
 Når du kjører agenten med en forespørsel om reiseplanlegging, analyserer den forespørselen og genererer en strukturert plan med passende oppgavetildelinger til spesialiserte agenter, formatert som JSON i samsvar med TravelPlan-skjemaet.
 

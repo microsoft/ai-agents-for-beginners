@@ -1,95 +1,95 @@
 ---
 name: microsoft-docs
 ---
-# مستندات مایکروسافت
+# Microsoft Docs
 
-مهارت تحقیق در اکوسیستم فناوری مایکروسافت. شامل learn.microsoft.com و مستنداتی که خارج از آن زندگی می‌کنند (VS Code، GitHub، Aspire، مخازن Agent Framework).
+مهارت پژوهش برای اکوسیستم فناوری مایکروسافت. learn.microsoft.com و مستنداتی را پوشش می‌دهد که خارج از آن قرار دارند (مخازن VS Code، GitHub، Aspire و Agent Framework).
 
 ---
 
 ## پیش‌فرض: Microsoft Learn MCP
 
-از این ابزارها برای **همه چیز در learn.microsoft.com** استفاده کنید — Azure، .NET، M365، Power Platform، Agent Framework، Semantic Kernel، ویندوز و موارد بیشتر. این ابزار اصلی برای بیشتر پرس‌وجوهای مستندات مایکروسافت است.
+از این ابزارها برای **همه‌چیز در learn.microsoft.com** — Azure، .NET، M365، Power Platform، Agent Framework، Semantic Kernel، Windows و موارد دیگر استفاده کنید. این ابزار اصلی برای اکثریت قریب‌به‌اتفاق پرس‌وجوهای مربوط به مستندات مایکروسافت است.
 
-| ابزار | هدف |
+| ابزار | کاربرد |
 |------|---------|
-| `microsoft_docs_search` | جستجوی learn.microsoft.com — مفاهیم، راهنماها، آموزش‌ها، پیکربندی |
-| `microsoft_code_sample_search` | یافتن قطعات کد کاری از مستندات Learn. بهترین نتیجه با ارسال `language` (`python`، `csharp`، و غیره) |
-| `microsoft_docs_fetch` | دریافت محتوای کامل صفحه از یک URL خاص (وقتی که گزیده‌های جستجو کافی نیست) |
+| `microsoft_docs_search` | جست‌وجو در learn.microsoft.com — مفاهیم، راهنماها، آموزش‌ها و پیکربندی |
+| `microsoft_code_sample_search` | پیداکردن قطعه‌کدهای کاربردی از مستندات Learn. ارسال کنید `language` (`python`, `csharp`، و غیره) برای بهترین نتیجه |
+| `microsoft_docs_fetch` | دریافت محتوای کامل صفحه از یک نشانی اینترنتی مشخص (وقتی گزیده‌های جست‌وجو کافی نیستند) |
 
-پس از جستجو از `microsoft_docs_fetch` استفاده کنید وقتی نیاز به آموزش‌های کامل، همه گزینه‌های پیکربندی، یا وقتی گزیده‌های جستجو کوتاه شده‌اند دارید.
+از `microsoft_docs_fetch` پس از جست‌وجو استفاده کنید؛ وقتی به آموزش‌های کامل، همه گزینه‌های پیکربندی نیاز دارید یا گزیده‌های جست‌وجو ناقص‌اند.
 
 ---
 
 ## استثناها: چه زمانی از ابزارهای دیگر استفاده کنیم
 
-دسته‌های زیر **خارج از** learn.microsoft.com قرار دارند. به جای آن از ابزار مشخص شده استفاده کنید.
+دسته‌های زیر **خارج از** learn.microsoft.com قرار دارند. به‌جای آن از ابزار مشخص‌شده استفاده کنید.
 
 ### Aspire — استفاده از Aspire MCP Server (ترجیحی) یا Context7
 
-مستندات Aspire در **aspire.dev** است، نه Learn. بهترین ابزار به نسخه Aspire CLI شما بستگی دارد:
+مستندات Aspire در **aspire.dev**, قرار دارند، نه Learn. بهترین ابزار به نسخه Aspire CLI شما بستگی دارد:
 
-**CLI 13.2 به بالا** (توصیه شده) — سرور Aspire MCP شامل ابزارهای جستجوی مستندات داخلی است:
+**CLI 13.2+** (توصیه‌شده) — سرور Aspire MCP ابزارهای جست‌وجوی مستندات داخلی دارد:
 
-| ابزار MCP | توضیحات |
+| ابزار MCP | توضیح |
 |----------|-------------|
-| `list_docs` | فهرست تمام مستندات موجود در aspire.dev |
-| `search_docs` | جستجوی وزنی لغوی در محتوای aspire.dev |
-| `get_doc` | بازیابی سند خاص توسط slug |
+| `list_docs` | فهرست‌کردن همه مستندات موجود در aspire.dev |
+| `search_docs` | جست‌وجوی واژگانی وزن‌دار در محتوای aspire.dev |
+| `get_doc` | بازیابی یک سند مشخص بر اساس نامک |
 
-این‌ها در Aspire CLI 13.2 عرضه شده‌اند ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). برای به‌روزرسانی: `aspire update --self --channel daily`.
+این موارد در Aspire CLI 13.2 ارائه می‌شوند ([درخواست ادغام #14028](https://github.com/microsoft/aspire/pull/14028)). برای به‌روزرسانی: `aspire update --self --channel daily`.
 
-**CLI 13.1** — سرور MCP جستجوی مستندات ندارد اما جستجوی ادغام (`list_integrations`، `get_integration_docs`) را ارائه می‌دهد. در این صورت به Context7 رجوع کنید:
+**CLI 13.1** — سرور MCP امکان جست‌وجوی یکپارچه‌سازی‌ها را فراهم می‌کند (`list_integrations`, `get_integration_docs`) اما **فاقد** جست‌وجوی مستندات است. به‌جای آن از Context7 استفاده کنید:
 
-| شناسه کتابخانه | استفاده برای |
+| شناسه کتابخانه | کاربرد |
 |---|---|
-| `/microsoft/aspire.dev` | اصلی — راهنماها، ادغام‌ها، مرجع CLI، استقرار |
-| `/microsoft/aspire` | منبع زمان اجرا — جزئیات API، پیاده‌سازی |
-| `/communitytoolkit/aspire` | ادغام‌های جامعه — Go، Java، Node.js، Ollama |
+| `/microsoft/aspire.dev` | اصلی — راهنماها، یکپارچه‌سازی‌ها، مرجع CLI و استقرار |
+| `/microsoft/aspire` | کد منبع زمان اجرا — جزئیات داخلی API و پیاده‌سازی |
+| `/communitytoolkit/aspire` | یکپارچه‌سازی‌های انجمن — Go، Java، Node.js، Ollama |
 
 ### VS Code — استفاده از Context7
 
-مستندات VS Code در **code.visualstudio.com** است، نه Learn.
+مستندات VS Code در **code.visualstudio.com**, قرار دارند، نه Learn.
 
-| شناسه کتابخانه | استفاده برای |
+| شناسه کتابخانه | کاربرد |
 |---|---|
-| `/websites/code_visualstudio` | مستندات کاربر — تنظیمات، ویژگی‌ها، اشکال زدایی، توسعه از راه دور |
-| `/websites/code_visualstudio_api` | Extension API — وب‌ویوها، TreeViews، دستورات، نقاط مشارکت |
+| `/websites/code_visualstudio` | مستندات کاربری — تنظیمات، قابلیت‌ها، اشکال‌زدایی و توسعه از راه دور |
+| `/websites/code_visualstudio_api` | API افزونه‌ها — webviews، TreeViews، فرمان‌ها و نقاط توسعه |
 
 ### GitHub — استفاده از Context7
 
-مستندات GitHub در **docs.github.com** و **cli.github.com** قرار دارند.
+مستندات GitHub در **docs.github.com** و **cli.github.com**.
 
-| شناسه کتابخانه | استفاده برای |
+| شناسه کتابخانه | کاربرد |
 |---|---|
-| `/websites/github_en` | اکشن‌ها، API، مخازن، امنیت، مدیریت، Copilot |
-| `/websites/cli_github` | دستورات و گزینه‌های GitHub CLI (`gh`) |
+| `/websites/github_en` | Actions، API، مخازن، امنیت، مدیریت و Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) فرمان‌ها و پرچم‌ها |
 
 ### Agent Framework — استفاده از Learn MCP + Context7
 
-آموزش‌های Agent Framework در learn.microsoft.com هستند (از `microsoft_docs_search` استفاده کنید)، اما **مخزن GitHub** شامل جزئیات سطح API است که معمولاً جلوتر از مستندات منتشر شده است — به ویژه مرجع REST API در DevUI، گزینه‌های CLI، و ادغام .NET.
+آموزش‌های Agent Framework در learn.microsoft.com قرار دارند (از `microsoft_docs_search`)استفاده کنید، اما **مخزن GitHub** جزئیات سطح API دارد که اغلب از مستندات منتشرشده به‌روزتر است — به‌ویژه مرجع REST API مربوط به DevUI، گزینه‌های CLI و یکپارچه‌سازی .NET.
 
-| شناسه کتابخانه | استفاده برای |
+| شناسه کتابخانه | کاربرد |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | آموزش‌ها — راهنماهای DevUI، ردیابی، ارکستراسیون گردش کار |
-| `/microsoft/agent-framework` | جزئیات API — نقاط پایانی REST در DevUI، گزینه‌های CLI، احراز هویت، .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | آموزش‌ها — راهنماهای DevUI، رهگیری و ارکستراسیون گردش‌کار |
+| `/microsoft/agent-framework` | جزئیات API — نقاط پایانی REST مربوط به DevUI، پرچم‌های CLI، احراز هویت و .NET `AddDevUI`/`MapDevUI` |
 
-**نکته DevUI:** ابتدا منبع وب‌سایت Learn را برای راهنماهای چگونگی استفاده جستجو کنید، سپس منبع مخزن را برای جزئیات سطح API (شماره‌گذاری نقاط پایانی، پیکربندی پروکسی، توکن‌های احراز هویت) بررسی کنید.
+**نکته DevUI:** برای راهنماهای چگونگی انجام کار، منبع وب‌سایت Learn را جست‌وجو کنید و سپس برای جزئیات سطح API سراغ منبع مخزن بروید (طرح‌واره‌های نقاط پایانی، پیکربندی پراکسی، توکن‌های احراز هویت).
 
 ---
 
 ## راه‌اندازی Context7
 
-برای هر پرس‌وجوی Context7، ابتدا شناسه کتابخانه را تعیین کنید (یک بار در هر جلسه):
+برای هر پرس‌وجوی Context7، ابتدا شناسه کتابخانه را resolve کنید (یک‌بار در هر نشست):
 
-1. فراخوانی `mcp_context7_resolve-library-id` با نام فناوری
-2. فراخوانی `mcp_context7_query-docs` با شناسه کتابخانه بازگشتی و یک پرس‌وجوی خاص
+1. فراخوانی کنید `mcp_context7_resolve-library-id` با نام فناوری
+2. فراخوانی کنید `mcp_context7_query-docs` با شناسه کتابخانه بازگشتی و یک پرس‌وجوی مشخص
 
 ---
 
 ## نوشتن پرس‌وجوهای مؤثر
 
-مشخص باشید — نسخه، هدف و زبان را وارد کنید:
+مشخص باشید — نسخه، هدف و زبان را ذکر کنید:
 
 ```
 # ❌ Too broad
@@ -105,10 +105,10 @@ name: microsoft-docs
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-زمینه را شامل کنید:
-- **نسخه** در صورت مرتبط بودن (`.NET 8`، `Aspire 13`، `VS Code 1.96`)
-- **هدف کار** (`quickstart`، `tutorial`، `overview`، `limits`، `API reference`)
-- **زبان** برای مستندات چندزبانه (`Python`، `TypeScript`، `C#`)
+زمینه را هم ذکر کنید:
+- **نسخه** در صورت لزوم (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **هدف کار** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **زبان** برای مستندات چندزبانه (`Python`, `TypeScript`, `C#`)
 
 ---
 

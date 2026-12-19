@@ -1,24 +1,24 @@
 # Štruktúra notebooku
 
-Jupyter notebooks sú JSON dokumenty s týmto všeobecným tvarom:
+Notebooky Jupyter sú dokumenty JSON s touto základnou štruktúrou:
 
-- `nbformat` and `nbformat_minor`
+- `nbformat` a `nbformat_minor`
 - `metadata`
-- `cells` (zoznam markdownových a kódových buniek)
+- `cells` (zoznam buniek Markdown a kódu)
 
-Pri úprave súborov `.ipynb` programaticky:
+Pri programovej úprave `.ipynb` súborov:
 
-- Zachovajte `nbformat` a `nbformat_minor` z šablóny.
-- Udržujte `cells` ako usporiadaný zoznam; nepreusporiadajte ich, pokiaľ to nie je zámerné.
-- Pre kódové bunky nastavte `execution_count` na `null`, ak nie je známe.
-- Pre kódové bunky nastavte `outputs` na prázdny zoznam pri vytváraní kostry.
-- Pre markdown bunky zachovajte `cell_type="markdown"` a `metadata={}`.
+- Zachovajte `nbformat` a `nbformat_minor` zo šablóny.
+- Zachovajte `cells` ako usporiadaný zoznam; jeho poradie nemeňte, pokiaľ to nie je zámerné.
+- Pri bunkách s kódom nastavte `execution_count` na `null` ak nie je známy.
+- Pri bunkách s kódom nastavte `outputs` na prázdny zoznam pri vytváraní kostry.
+- V bunkách Markdown zachovajte `cell_type="markdown"` a `metadata={}`.
 
-Uprednostňujte vytváranie kostry z dodaných šablón alebo `new_notebook.py` (napríklad `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) namiesto ručného písania surového notebookového JSONu.
+Uprednostnite vytvorenie kostry pomocou pribalených šablón alebo `new_notebook.py` (napríklad `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) namiesto ručného písania surového JSON-u notebooku.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Vyhlásenie o zodpovednosti:
-Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Aj keď sa usilujeme o presnosť, berte prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho originálnom jazyku by mal byť považovaný za rozhodujúci zdroj. Pre kritické informácie odporúčame profesionálny ľudský preklad. Za žiadne nedorozumenia alebo nesprávne výklady vyplývajúce z použitia tohto prekladu nenesieme zodpovednosť.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

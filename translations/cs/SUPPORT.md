@@ -1,24 +1,32 @@
-# TODO: Správce tohoto repozitáře tento soubor zatím neupravil
+# TODO: Správce tohoto úložiště tento soubor zatím neupravil
 
-**VLASTNÍK REPOZITÁŘE**: Chcete mít podporu Customer Service & Support (CSS) pro tento produkt/projekt?
+**VLASTNÍK ÚLOŽIŠTĚ**: Chcete zákaznický servis a podporu (CSS) podporu pro tento/projekt?
 
-- **Bez CSS podpory:** Vyplňte tento formulář s informacemi o tom, jak hlásit problémy a získat pomoc.
-- **S CSS podporou:** Vyplňte vstupní formulář na [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS s vámi bude spolupracovat a pomůže vám určit další kroky.
-- **Nejste si jistí?** Vyplňte vstupní formulář, jako by byla odpověď „Ano“. CSS vám pomůže rozhodnout.
+- **Žádná podpora CSS:** Vyplňte tuto šablonu informacemi o tom, jak hlásit problémy a získat pomoc.
+- **Podpora CSS je k dispozici:** Vyplňte vstupní formulář na adrese [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS vám pomůže/určit další kroky.
+- **Nejste si jisti?** Vyplňte vstupní formulář, jako by odpověď byla „Ano“. CSS vám pomůže se rozhodnout.
 
-*Poté před zveřejněním repozitáře odstraňte tento první nadpis ze souboru SUPPORT.MD.*
+*Před zveřejněním úložiště pak odstraňte tento první nadpis ze souboru SUPPORT.MD.*
 
 ## Podpora
 
-## Jak hlásit problémy a získat pomoc
+## Jak hlásit problémy a získat pomoc  
 
-Tento projekt používá GitHub Issues pro sledování chyb a požadavků na funkce. Před založením nového problému prosím vyhledejte již existující, abyste se vyhnuli duplicitám. Nové chyby nebo požadavky na funkce založte jako nový Issue.
+Tento projekt používá GitHub Issues ke sledování chyb a požadavků na nové funkce. Před založením nového problému prosím vyhledejte existující
+problémy, abyste předešli duplicitám. Nové chyby nebo
+požadavky na nové funkce hlaste jako nový problém.
 
-Pro pomoc a dotazy ohledně používání tohoto projektu, prosím **SPRÁVCE REPOZITÁŘE: ZDE VLOŽTE POKYNY, JAK SE OBRÁTIT NA VLASTNÍKY REPOZITÁŘE NEBO KOMUNITU PRO POMOC. MŮŽE JÍT O TAG NA STACK OVERFLOW NEBO JINÝ KANÁL. KDE BUDETE LIDEM POMÁHAT?**.
+S žádostmi o pomoc a dotazy ohledně používání tohoto projektu se prosím obraťte na **SPRÁVCE ÚLOŽIŠTĚ: SEM VLOŽTE POKYNY
+JAK KONTAKTOVAT SPRÁVCE ÚLOŽIŠTĚ NEBO KOMUNITU A POŽÁDAT O POMOC. MŮŽE JÍT O ŠTÍTEK NA STACK OVERFLOW NEBO JINÝ
+KANÁL. KDE BUDETE LIDEM POMÁHAT?**.
 
-## Podpora Microsoftu
+## Zásady podpory společnosti Microsoft  
 
-Podpora pro tento **PROJEKT nebo PRODUKT** je omezena na výše uvedené zdroje.
+Podpora tohoto **PROJEKTU nebo PRODUKTU** je omezena na výše uvedené zdroje.
 
-**Prohlášení o vyloučení odpovědnosti**:  
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). I když usilujeme o přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoliv nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

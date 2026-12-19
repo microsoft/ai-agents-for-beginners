@@ -1,12 +1,12 @@
-# Jawaban Pemeriksaan Pengetahuan
+# Jawaban Kuis Pemahaman
 
 ## Pertanyaan 1
 
-**Jawaban: A2.** Banyak agen berguna ketika sebuah tugas memiliki peran spesialis yang berbeda, alat atau izin yang terpisah, dan penyerahan tugas yang jelas yang perlu dikordinasikan. Bot dukungan sederhana biasanya dapat tetap menjadi satu agen saja. Volume besar permintaan yang identik terutama merupakan masalah skala dan tidak memerlukan desain multi-agen secara otomatis.
+**Jawaban: A2.** Beberapa agen berguna ketika suatu tugas memiliki peran spesialis yang berbeda, alat atau izin terpisah, serta serah terima yang jelas dan perlu dikoordinasikan. Bot dukungan sederhana biasanya dapat tetap menggunakan satu agen. Volume tinggi permintaan yang identik terutama merupakan masalah skalabilitas dan tidak dengan sendirinya mengharuskan desain multiagen.
 
 ## Pertanyaan 2
 
-**Jawaban: A1.** Satu agen biasanya lebih mudah untuk diuji, diamati, dan dijalankan ketika satu set instruksi dan alat dapat menangani tugas tersebut. Akses ke beberapa alat tidak secara otomatis memerlukan beberapa agen. Peran terpisah dengan izin dan persyaratan audit yang berbeda mungkin membenarkan desain multi-agen.
+**Jawaban: A1.** Satu agen biasanya lebih mudah diuji, dipantau, dan dioperasikan ketika satu rangkaian instruksi dan alat dapat menangani tugas tersebut. Akses ke beberapa alat tidak otomatis mengharuskan penggunaan beberapa agen. Peran terpisah dengan izin dan persyaratan audit yang berbeda dapat menjadi alasan untuk menggunakan desain multiagen.
 
 ---
 

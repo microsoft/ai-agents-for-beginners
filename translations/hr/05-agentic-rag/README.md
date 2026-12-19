@@ -1,151 +1,151 @@
 [![Agentic RAG](../../../translated_images/hr/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
-> _(Kliknite gornju sliku da biste pogledali videozapis ove lekcije)_
+> _(Kliknite sliku iznad da biste pogledali videozapis ove lekcije)_
 
 # Agentic RAG
 
-Ova lekcija pruža sveobuhvatan pregled Agentic Retrieval-Augmented Generation (Agentic RAG), novog AI paradigme u kojoj veliki jezični modeli (LLM-ovi) samostalno planiraju sljedeće korake dok dohvaćaju informacije iz vanjskih izvora. Za razliku od statičnih obrazaca dohvaćanja pa čitanja, Agentic RAG uključuje iterativne pozive LLM-u, isprepletene s pozivima alata ili funkcija te strukturiranim izlazima. Sustav procjenjuje rezultate, dorađuje upite, po potrebi poziva dodatne alate i nastavlja ovaj ciklus dok ne postigne zadovoljavajuće rješenje.
+Ova lekcija pruža sveobuhvatan pregled sustava Agentic RAG (Agentic RAG), novog pristupa umjetnoj inteligenciji u kojem veliki jezični modeli (LLM-ovi) samostalno planiraju sljedeće korake dok dohvaćaju informacije iz vanjskih izvora. Za razliku od statičnih obrazaca dohvaćanja pa čitanja, Agentic RAG uključuje iterativne pozive LLM-u, isprepletene s pozivima alata ili funkcija i strukturiranim izlazima. Sustav procjenjuje rezultate, poboljšava upite, po potrebi poziva dodatne alate i nastavlja taj ciklus dok ne postigne zadovoljavajuće rješenje.
 
 ## Uvod
 
-Za [Python bilježnicu](./code_samples/05-python-agent-framework.ipynb) dovršite [postavljanje bilježnice u Foundryju](../00-course-setup/README.md#verify-your-setup). Njezina je baza znanja u memoriji: nije potrebna usluga Azure AI Search, indeks ni ključ.
+Za [Pythonovu bilježnicu](./code_samples/05-python-agent-framework.ipynb), dovršite [postavljanje bilježnice Foundry](../00-course-setup/README.md#verify-your-setup). Baza znanja pohranjena je u memoriji: nisu potrebni servis Azure AI Search, indeks ni ključ.
 
-U ovoj ćete lekciji naučiti
+U ovoj ćete lekciji obraditi
 
-- **Razumjeti Agentic RAG:**  Upoznati se s novom paradigmom u AI-ju u kojoj veliki jezični modeli (LLM-ovi) samostalno planiraju sljedeće korake dok dohvaćaju informacije iz vanjskih izvora podataka.
-- **Shvatiti iterativni pristup stvaratelja i provjeravatelja:** Razumjeti petlju iterativnih poziva LLM-u, isprepletenih s pozivima alata ili funkcija te strukturiranim izlazima, osmišljenu za poboljšanje točnosti i obradu neispravno oblikovanih upita.
-- **Istražiti praktične primjene:** Prepoznati scenarije u kojima Agentic RAG dolazi do izražaja, kao što su okruženja u kojima je točnost na prvom mjestu, složene interakcije s bazama podataka i dugotrajni tijekovi rada.
+- **Razumijevanje sustava Agentic RAG:**  Upoznajte novi pristup umjetnoj inteligenciji u kojem veliki jezični modeli (LLM-ovi) samostalno planiraju sljedeće korake dok dohvaćaju informacije iz vanjskih izvora podataka.
+- **Razumijevanje iterativnog pristupa tvorca i provjeravatelja:** Shvatite iterativni niz poziva LLM-u, isprepletenih s pozivima alata ili funkcija i strukturiranim izlazima, osmišljen kako bi poboljšao točnost i obradio neispravne upite.
+- **Istraživanje praktičnih primjena:** Prepoznajte situacije u kojima Agentic RAG dolazi do izražaja, kao što su okruženja u kojima je točnost na prvom mjestu, složene interakcije s bazama podataka i dugotrajni tijekovi rada.
 
 ## Ciljevi učenja
 
-Nakon dovršetka ove lekcije znat ćete kako/razumjeti:
+Nakon završetka ove lekcije znat ćete kako/razumjeti:
 
-- **Razumijevanje Agentic RAG-a:** Upoznati se s novom paradigmom u AI-ju u kojoj veliki jezični modeli (LLM-ovi) samostalno planiraju sljedeće korake dok dohvaćaju informacije iz vanjskih izvora podataka.
-- **Iterativni pristup stvaratelja i provjeravatelja:** Shvatiti koncept petlje iterativnih poziva LLM-u, isprepletenih s pozivima alata ili funkcija te strukturiranim izlazima, osmišljene za poboljšanje točnosti i obradu neispravno oblikovanih upita.
-- **Preuzimanje odgovornosti za proces zaključivanja:** Razumjeti sposobnost sustava da preuzme odgovornost za vlastiti proces zaključivanja i odlučuje kako pristupiti problemima bez oslanjanja na unaprijed definirane putanje.
-- **Tijek rada:** Razumjeti kako agentni model samostalno odlučuje dohvatiti izvješća o tržišnim trendovima, utvrditi podatke o konkurenciji, usporediti interne pokazatelje prodaje, sintetizirati nalaze i procijeniti strategiju.
-- **Iterativne petlje, integracija alata i memorija:** Upoznati se s oslanjanjem sustava na obrazac interakcije u petlji, održavanjem stanja i memorije kroz korake kako bi se izbjegle ponavljajuće petlje i donosile informirane odluke.
-- **Rješavanje načina otkazivanja i samoispravljanje:** Istražiti robusne mehanizme samoispravljanja sustava, uključujući ponavljanje i ponovno postavljanje upita, korištenje dijagnostičkih alata i oslanjanje na ljudski nadzor.
-- **Granice autonomije:** Razumjeti ograničenja Agentic RAG-a, s naglaskom na autonomiju specifičnu za domenu, ovisnost o infrastrukturi i poštovanje zaštitnih mjera.
-- **Praktični slučajevi upotrebe i vrijednost:** Prepoznati scenarije u kojima Agentic RAG dolazi do izražaja, kao što su okruženja u kojima je točnost na prvom mjestu, složene interakcije s bazama podataka i dugotrajni tijekovi rada.
-- **Upravljanje, transparentnost i povjerenje:** Upoznati se s važnošću upravljanja i transparentnosti, uključujući objašnjivo zaključivanje, kontrolu pristranosti i ljudski nadzor.
+- **Razumijevanje sustava Agentic RAG:** Upoznajte novi pristup umjetnoj inteligenciji u kojem veliki jezični modeli (LLM-ovi) samostalno planiraju sljedeće korake dok dohvaćaju informacije iz vanjskih izvora podataka.
+- **Iterativni pristup tvorca i provjeravatelja:** Shvatite koncept iterativnog niza poziva LLM-u, isprepletenih s pozivima alata ili funkcija i strukturiranim izlazima, osmišljenog za poboljšanje točnosti i obradu neispravnih upita.
+- **Preuzimanje upravljanja procesom zaključivanja:** Shvatite sposobnost sustava da upravlja vlastitim procesom zaključivanja i donosi odluke o pristupu problemima bez oslanjanja na unaprijed definirane putove.
+- **Tijek rada:** Shvatite kako agentski model samostalno odlučuje dohvatiti izvješća o tržišnim trendovima, utvrditi podatke o konkurenciji, povezati interne prodajne pokazatelje, sintetizirati nalaze i procijeniti strategiju.
+- **Iterativne petlje, integracija alata i memorija:** Saznajte kako se sustav oslanja na obrazac interakcije u petlji, pri čemu održava stanje i memoriju kroz više koraka kako bi izbjegao ponavljanje i donosio informirane odluke.
+- **Obrada načina otkaza i samoispravljanje:** Istražite robusne mehanizme samoispravljanja sustava, uključujući iteraciju i ponovno postavljanje upita, upotrebu dijagnostičkih alata i oslanjanje na ljudski nadzor kao pričuvnu mjeru.
+- **Granice autonomije:** Shvatite ograničenja sustava Agentic RAG, s naglaskom na autonomiju ograničenu na određenu domenu, ovisnost o infrastrukturi i poštovanje zaštitnih ograničenja.
+- **Praktični slučajevi upotrebe i vrijednost:** Prepoznajte situacije u kojima Agentic RAG dolazi do izražaja, kao što su okruženja u kojima je točnost na prvom mjestu, složene interakcije s bazama podataka i dugotrajni tijekovi rada.
+- **Upravljanje, transparentnost i povjerenje:** Saznajte koliko su važni upravljanje i transparentnost, uključujući objašnjivo zaključivanje, kontrolu pristranosti i ljudski nadzor.
 
 ## Što je Agentic RAG?
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) nova je paradigma u AI-ju u kojoj veliki jezični modeli (LLM-ovi) samostalno planiraju sljedeće korake dok dohvaćaju informacije iz vanjskih izvora. Za razliku od statičnih obrazaca dohvaćanja pa čitanja, Agentic RAG uključuje iterativne pozive LLM-u, isprepletene s pozivima alata ili funkcija te strukturiranim izlazima. Sustav procjenjuje rezultate, dorađuje upite, po potrebi poziva dodatne alate i nastavlja ovaj ciklus dok ne postigne zadovoljavajuće rješenje. Ovaj iterativni pristup „stvaratelja i provjeravatelja” poboljšava točnost, obrađuje neispravno oblikovane upite i osigurava visokokvalitetne rezultate.
+Generiranje prošireno agentskim dohvatom (Agentic RAG) novi je pristup umjetnoj inteligenciji u kojem veliki jezični modeli (LLM-ovi) samostalno planiraju sljedeće korake dok dohvaćaju informacije iz vanjskih izvora. Za razliku od statičnih obrazaca dohvaćanja pa čitanja, Agentic RAG uključuje iterativne pozive LLM-u, isprepletene s pozivima alata ili funkcija i strukturiranim izlazima. Sustav procjenjuje rezultate, poboljšava upite, po potrebi poziva dodatne alate i nastavlja taj ciklus dok ne postigne zadovoljavajuće rješenje. Ovaj iterativni pristup „tvorca i provjeravatelja” poboljšava točnost, obrađuje neispravne upite i osigurava visokokvalitetne rezultate.
 
-Sustav aktivno preuzima odgovornost za vlastiti proces zaključivanja, preoblikuje neuspjele upite, odabire različite metode dohvaćanja i integrira više alata — kao što su vektorsko pretraživanje u Azure AI Searchu, SQL baze podataka ili prilagođeni API-ji — prije nego što oblikuje konačan odgovor. Prepoznatljivo svojstvo agentnog sustava njegova je sposobnost da preuzme odgovornost za vlastiti proces zaključivanja. Tradicionalne implementacije RAG-a oslanjaju se na unaprijed definirane putanje, ali agentni sustav samostalno određuje slijed koraka na temelju kvalitete pronađenih informacija.
+Sustav aktivno upravlja vlastitim procesom zaključivanja, preoblikuje neuspjele upite, bira različite metode dohvaćanja i integrira više alata — poput vektorskog pretraživanja u Azure AI Searchu, SQL baza podataka ili prilagođenih API-ja — prije nego što oblikuje konačni odgovor. Osobina koja razlikuje agentski sustav jest njegova sposobnost da upravlja vlastitim procesom zaključivanja. Tradicionalne implementacije sustava RAG oslanjaju se na unaprijed definirane putove, dok agentski sustav samostalno određuje slijed koraka na temelju kvalitete pronađenih informacija.
 
-## Definiranje Agentic Retrieval-Augmented Generation (Agentic RAG)
+## Definiranje generiranja proširenog agentskim dohvatom (Agentic RAG)
 
-Agentic Retrieval-Augmented Generation (Agentic RAG) nova je paradigma u razvoju AI-ja u kojoj LLM-ovi ne samo da dohvaćaju informacije iz vanjskih izvora podataka nego i samostalno planiraju sljedeće korake. Za razliku od statičnih obrazaca dohvaćanja pa čitanja ili pažljivo skriptiranih nizova uputa, Agentic RAG uključuje petlju iterativnih poziva LLM-u, isprepletenih s pozivima alata ili funkcija te strukturiranim izlazima. Pri svakom koraku sustav procjenjuje dobivene rezultate, odlučuje treba li doraditi upite, po potrebi poziva dodatne alate i nastavlja ovaj ciklus dok ne postigne zadovoljavajuće rješenje.
+Generiranje prošireno agentskim dohvatom (Agentic RAG) novi je pristup razvoju umjetne inteligencije u kojem LLM-ovi ne samo da dohvaćaju informacije iz vanjskih izvora podataka nego i samostalno planiraju sljedeće korake. Za razliku od statičnih obrazaca dohvaćanja pa čitanja ili pažljivo skriptiranih nizova upita, Agentic RAG uključuje petlju iterativnih poziva LLM-u, isprepletenih s pozivima alata ili funkcija i strukturiranim izlazima. U svakom koraku sustav procjenjuje dobivene rezultate, odlučuje treba li poboljšati upite, po potrebi poziva dodatne alate i nastavlja taj ciklus dok ne postigne zadovoljavajuće rješenje.
 
-Ovaj iterativni način rada „stvaratelja i provjeravatelja” osmišljen je za poboljšanje točnosti, obradu neispravno oblikovanih upita prema strukturiranim bazama podataka (npr. NL2SQL) i osiguravanje uravnoteženih, visokokvalitetnih rezultata. Umjesto da se oslanja isključivo na pažljivo osmišljene lance uputa, sustav aktivno preuzima odgovornost za vlastiti proces zaključivanja. Može preoblikovati neuspjele upite, odabrati različite metode dohvaćanja i integrirati više alata — kao što su vektorsko pretraživanje u Azure AI Searchu, SQL baze podataka ili prilagođeni API-ji — prije nego što oblikuje konačan odgovor. Time se uklanja potreba za pretjerano složenim okvirima za orkestraciju. Umjesto toga, relativno jednostavna petlja „poziv LLM-u → upotreba alata → poziv LLM-u → …” može proizvesti sofisticirane rezultate utemeljene na kvalitetnim podacima.
+Ovaj iterativni način rada „tvorca i provjeravatelja” osmišljen je za poboljšanje točnosti, obradu neispravnih upita prema strukturiranim bazama podataka (npr. NL2SQL)te osiguravanje uravnoteženih i visokokvalitetnih rezultata. Umjesto da se oslanja isključivo na pažljivo osmišljene nizove upita, sustav aktivno upravlja vlastitim procesom zaključivanja. Može preoblikovati neuspjele upite, odabrati različite metode dohvaćanja i integrirati više alata — poput vektorskog pretraživanja u Azure AI Searchu, SQL baza podataka ili prilagođenih API-ja — prije nego što oblikuje konačni odgovor. Time se uklanja potreba za pretjerano složenim okvirima za orkestraciju. Umjesto toga, razmjerno jednostavna petlja „poziv LLM-a → upotreba alata → poziv LLM-a → …” može proizvesti sofisticirane rezultate utemeljene na pouzdanim informacijama.
 
-![Osnovna petlja Agentic RAG-a](../../../translated_images/hr/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+![Osnovna petlja sustava Agentic RAG](../../../translated_images/hr/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-## Preuzimanje odgovornosti za proces zaključivanja
+## Preuzimanje upravljanja procesom zaključivanja
 
-Prepoznatljivo svojstvo zbog kojeg je sustav „agentni” njegova je sposobnost da preuzme odgovornost za vlastiti proces zaključivanja. Tradicionalne implementacije RAG-a često ovise o tome da ljudi unaprijed definiraju putanju za model: lanac razmišljanja koji opisuje što treba dohvatiti i kada.
-No kad je sustav uistinu agentni, samostalno odlučuje kako pristupiti problemu. Ne izvršava samo skriptu; autonomno određuje slijed koraka na temelju kvalitete pronađenih informacija.
-Na primjer, ako se od njega zatraži izrada strategije lansiranja proizvoda, neće se oslanjati isključivo na uputu koja detaljno opisuje cijeli tijek rada za istraživanje i donošenje odluka. Umjesto toga, agentni model samostalno odlučuje:
+Osobina koja sustav čini „agentskim” jest njegova sposobnost da upravlja vlastitim procesom zaključivanja. Tradicionalne implementacije sustava RAG često ovise o tome da ljudi unaprijed definiraju put za model: lanac razmišljanja koji određuje što i kada treba dohvatiti.
+No, kada je sustav uistinu agentski, sam odlučuje kako pristupiti problemu. Ne izvršava samo skriptu, nego samostalno određuje slijed koraka na temelju kvalitete pronađenih informacija.
+Primjerice, ako dobije zadatak izraditi strategiju lansiranja proizvoda, ne oslanja se samo na upit koji opisuje cijeli tijek istraživanja i donošenja odluka. Umjesto toga, agentski model samostalno odlučuje:
 
 1. Dohvatiti aktualna izvješća o tržišnim trendovima pomoću Bing Web Groundinga
-2. Utvrditi relevantne podatke o konkurenciji pomoću Azure AI Searcha.
-3.	Usporediti povijesne interne pokazatelje prodaje pomoću Azure SQL Databasea.
-4. Sintetizirati nalaze u koherentnu strategiju orkestriranu putem Azure OpenAI Servicea.
-5.	Procijeniti strategiju radi utvrđivanja nedostataka ili nedosljednosti te, ako je potrebno, pokrenuti novi krug dohvaćanja.
-O svim tim koracima — doradi upita, odabiru izvora i ponavljanju sve dok model nije „zadovoljan” odgovorom — odlučuje model, a ne čovjek koji ih unaprijed skriptira.
+2. Pronaći relevantne podatke o konkurenciji pomoću Azure AI Searcha.
+3.	Povezati povijesne interne prodajne pokazatelje pomoću Azure SQL Databasea.
+4. Sintetizirati nalaze u usklađenu strategiju orkestriranu putem Azure OpenAI Servicea.
+5.	Procijeniti strategiju kako bi otkrio nedostatke ili nedosljednosti te, prema potrebi, pokrenuo novi krug dohvaćanja.
+O svim tim koracima — poboljšavanju upita, odabiru izvora i ponavljanju postupka dok ne bude „zadovoljan” odgovorom — odlučuje model, a ne unaprijed napisana skripta koju je izradio čovjek.
 
 ## Iterativne petlje, integracija alata i memorija
 
 ![Arhitektura integracije alata](../../../translated_images/hr/tool-integration.0f569710b5c17c10.webp)
 
-Agentni sustav oslanja se na obrazac interakcije u petlji:
+Agentski sustav oslanja se na obrazac interakcije u petlji:
 
-- **Početni poziv:** Cilj korisnika (odnosno korisnička uputa) predstavlja se LLM-u.
-- **Pozivanje alata:** Ako model utvrdi da nedostaju informacije ili da su upute dvosmislene, odabire alat ili metodu dohvaćanja — primjerice upit vektorskoj bazi podataka (npr. hibridno pretraživanje u Azure AI Searchu nad privatnim podacima) ili strukturirani SQL poziv — kako bi prikupio dodatni kontekst.
-- **Procjena i dorada:** Nakon pregleda vraćenih podataka model odlučuje jesu li informacije dovoljne. Ako nisu, dorađuje upit, isprobava drugi alat ili prilagođava pristup.
-- **Ponavljanje do zadovoljavajućeg rezultata:** Ovaj se ciklus nastavlja dok model ne utvrdi da ima dovoljno jasnoće i dokaza za pružanje konačnog, dobro obrazloženog odgovora.
-- **Memorija i stanje:** Budući da sustav održava stanje i memoriju kroz korake, može se prisjetiti prethodnih pokušaja i njihovih rezultata, izbjeći ponavljajuće petlje i donositi informiranije odluke kako napreduje.
+- **Početni poziv:** Cilj korisnika (odnosno korisnički upit) predstavlja se LLM-u.
+- **Pozivanje alata:** Ako model utvrdi da nedostaju informacije ili da su upute dvosmislene, odabire alat ili metodu dohvaćanja — primjerice, upit vektorskoj bazi podataka (npr. hibridno pretraživanje privatnih podataka u Azure AI Searchu) ili strukturirani SQL poziv — kako bi prikupio dodatni kontekst.
+- **Procjena i poboljšavanje:** Nakon pregleda vraćenih podataka model odlučuje jesu li informacije dovoljne. Ako nisu, poboljšava upit, isprobava drugi alat ili prilagođava pristup.
+- **Ponavljanje do postizanja zadovoljavajućeg rezultata:** Ovaj se ciklus nastavlja dok model ne utvrdi da ima dovoljno jasnoće i dokaza za pružanje konačnog, dobro obrazloženog odgovora.
+- **Memorija i stanje:** Budući da sustav održava stanje i memoriju kroz više koraka, može se prisjetiti prethodnih pokušaja i njihovih ishoda, izbjeći ponavljanja i donositi informiranije odluke tijekom rada.
 
-S vremenom se tako stvara dojam sve dubljeg razumijevanja, što modelu omogućuje da se snalazi u složenim zadacima s više koraka bez potrebe za stalnim ljudskim intervencijama ili preoblikovanjem uputa.
+S vremenom se tako stvara dojam razvijajućeg razumijevanja, što modelu omogućuje snalaženje u složenim zadacima s više koraka bez potrebe da čovjek stalno intervenira ili preoblikuje upit.
 
-## Obrada načina otkazivanja i samoispravljanje
+## Obrada načina otkaza i samoispravljanje
 
-Autonomija Agentic RAG-a uključuje i robusne mehanizme samoispravljanja. Kad sustav zapne — primjerice, kad dohvaća nerelevantne dokumente ili naiđe na neispravno oblikovane upite — može:
+Autonomija sustava Agentic RAG uključuje i robusne mehanizme samoispravljanja. Kada sustav naiđe na prepreku — primjerice, dohvati nerelevantne dokumente ili naiđe na neispravne upite — može:
 
-- **Ponavljati i ponovno postavljati upite:** Umjesto vraćanja odgovora male vrijednosti, model pokušava nove strategije pretraživanja, preoblikuje upite prema bazi podataka ili pregledava alternativne skupove podataka.
-- **Koristiti dijagnostičke alate:** Sustav može pozvati dodatne funkcije koje mu pomažu otkloniti pogreške u koracima zaključivanja ili potvrditi točnost dohvaćenih podataka. Alati kao što je Azure AI Tracing bit će važni za robusno praćenje vidljivosti i nadzora.
-- **Osloniti se na ljudski nadzor:** U situacijama s visokim rizikom ili ponavljanim neuspjesima model može označiti nesigurnost i zatražiti ljudsko vodstvo. Kad čovjek pruži povratne informacije za ispravak, model tu pouku može primijeniti ubuduće.
+- **Ponoviti postupak i ponovno postaviti upit:** Umjesto da vrati odgovore male vrijednosti, model pokušava s novim strategijama pretraživanja, preoblikuje upite prema bazi podataka ili pregledava alternativne skupove podataka.
+- **Upotrijebiti dijagnostičke alate:** Sustav može pozvati dodatne funkcije osmišljene za otklanjanje poteškoća u koracima zaključivanja ili provjeru točnosti dohvaćenih podataka. Alati poput Azure AI Tracinga bit će važni za robusnu vidljivost i nadzor.
+- **Osloniti se na ljudski nadzor:** U situacijama s visokim rizikom ili opetovanim neuspjesima model može označiti nesigurnost i zatražiti ljudsku pomoć. Nakon što čovjek pruži korektivne povratne informacije, model ih može uzeti u obzir u daljnjem radu.
 
-Ovaj iterativni i dinamični pristup omogućuje modelu kontinuirano poboljšavanje te osigurava da sustav ne radi samo jednokratno, nego uči iz pogrešaka tijekom sesije.
+Ovaj iterativni i dinamični pristup omogućuje modelu kontinuirano poboljšavanje, pa on nije samo sustav koji daje jednokratan odgovor, već uči iz vlastitih pogrešaka tijekom sesije.
 
 ![Mehanizam samoispravljanja](../../../translated_images/hr/self-correction.da87f3783b7f174b.webp)
 
 ## Granice autonomije
 
-Unatoč autonomiji unutar pojedinog zadatka, Agentic RAG nije isto što i umjetna opća inteligencija. Njegove „agentne” mogućnosti ograničene su alatima, izvorima podataka i pravilima koje su osigurali ljudski programeri. Ne može izumiti vlastite alate ni izaći izvan postavljenih granica domene. Umjesto toga, izvrsno dinamički orkestrira dostupne resurse.
-Ključne razlike u odnosu na naprednije oblike AI-ja uključuju:
+Unatoč autonomiji unutar zadatka, Agentic RAG nije usporediv s općom umjetnom inteligencijom. Njegove „agentske” mogućnosti ograničene su alatima, izvorima podataka i pravilima koje su zadali ljudski razvojni inženjeri. Ne može sam izumljati alate ni izaći izvan postavljenih granica domene. Umjesto toga, odlikuje se dinamičnom orkestracijom dostupnih resursa.
+Ključne razlike u odnosu na naprednije oblike umjetne inteligencije uključuju:
 
-1. **Autonomija specifična za domenu:** Sustavi Agentic RAG usmjereni su na ostvarivanje ciljeva koje je definirao korisnik unutar poznate domene, koristeći strategije poput preoblikovanja upita ili odabira alata radi poboljšanja rezultata.
-2. **Ovisnost o infrastrukturi:** Mogućnosti sustava ovise o alatima i podacima koje integriraju programeri. Bez ljudske intervencije ne može prijeći te granice.
-3. **Poštovanje zaštitnih mjera:** Etičke smjernice, pravila usklađenosti i poslovne politike i dalje su vrlo važni. Slobodu agenta uvijek ograničavaju sigurnosne mjere i mehanizmi nadzora (nadamo se?)
+1. **Autonomija ograničena na određenu domenu:** Sustavi Agentic RAG usmjereni su na ostvarivanje ciljeva koje je definirao korisnik unutar poznate domene, a za poboljšanje rezultata koriste strategije poput preoblikovanja upita ili odabira alata.
+2. **Ovisnost o infrastrukturi:** Mogućnosti sustava ovise o alatima i podacima koje su integrirali razvojni inženjeri. Bez ljudske intervencije ne može nadići ta ograničenja.
+3. **Poštovanje zaštitnih ograničenja:** Etičke smjernice, pravila usklađenosti i poslovne politike i dalje su vrlo važni. Sloboda agenta uvijek je ograničena sigurnosnim mjerama i mehanizmima nadzora (nadamo se?)
 
 ## Praktični slučajevi upotrebe i vrijednost
 
-Agentic RAG posebno je koristan u scenarijima koji zahtijevaju iterativnu doradu i preciznost:
+Agentic RAG dolazi do izražaja u situacijama koje zahtijevaju iterativno poboljšavanje i preciznost:
 
-1. **Okruženja u kojima je točnost na prvom mjestu:** U provjerama usklađenosti, regulatornoj analizi ili pravnim istraživanjima agentni model može opetovano provjeravati činjenice, pregledavati više izvora i preoblikovati upite dok ne izradi temeljito provjeren odgovor.
-2. **Složene interakcije s bazama podataka:** Pri radu sa strukturiranim podacima, gdje upiti često mogu ne uspjeti ili ih je potrebno prilagoditi, sustav može samostalno dorađivati upite pomoću Azure SQL-a ili Microsoft Fabric OneLakea, osiguravajući da konačno dohvaćanje odgovara namjeri korisnika.
-3. **Dugotrajni tijekovi rada:** Dugotrajnije sesije mogu se razvijati kako se pojavljuju nove informacije. Agentic RAG može neprekidno uključivati nove podatke i mijenjati strategije kako saznaje više o području problema.
+1. **Okruženja u kojima je točnost na prvom mjestu:** Pri provjerama usklađenosti, regulatornoj analizi ili pravnom istraživanju agentski model može opetovano provjeravati činjenice, konzultirati više izvora i preoblikovati upite dok ne sastavi temeljito provjeren odgovor.
+2. **Složene interakcije s bazama podataka:** Pri radu sa strukturiranim podacima, gdje upiti često mogu ne uspjeti ili ih je potrebno prilagoditi, sustav može samostalno poboljšavati upite pomoću Azure SQL-a ili Microsoft Fabric OneLakea te tako osigurati da konačno dohvaćanje odgovara namjeri korisnika.
+3. **Dugotrajni tijekovi rada:** Tijekom duljih sesija mogu se pojaviti nove informacije. Agentic RAG može kontinuirano uključivati nove podatke i mijenjati strategije kako sve više uči o području problema.
 
 ## Upravljanje, transparentnost i povjerenje
 
-Kako ti sustavi postaju autonomniji u zaključivanju, upravljanje i transparentnost ključni su:
+Kako ovi sustavi postaju autonomniji u zaključivanju, upravljanje i transparentnost postaju ključni:
 
-- **Objašnjivo zaključivanje:** Model može pružiti revizijski trag upita koje je postavio, izvora koje je pregledao i koraka zaključivanja koje je poduzeo da bi došao do zaključka. Alati kao što su Azure AI Content Safety i Azure AI Tracing / GenAIOps mogu pomoći u održavanju transparentnosti i ublažavanju rizika.
-- **Kontrola pristranosti i uravnoteženo dohvaćanje:** Programeri mogu prilagoditi strategije dohvaćanja kako bi osigurali razmatranje uravnoteženih i reprezentativnih izvora podataka te redovito revidirati izlaze radi otkrivanja pristranosti ili iskrivljenih obrazaca pomoću prilagođenih modela za napredne organizacije koje se bave podatkovnom znanošću i koriste Azure Machine Learning.
-- **Ljudski nadzor i usklađenost:** Za osjetljive zadatke ljudska je provjera i dalje nužna. Agentic RAG ne zamjenjuje ljudsko prosuđivanje pri donošenju odluka s visokim ulozima — on ga nadopunjuje pružajući temeljitije provjerene mogućnosti.
+- **Objašnjivo zaključivanje:** Model može pružiti revizijski trag upita koje je postavio, izvora koje je konzultirao i koraka zaključivanja kojima je došao do zaključka. Alati poput Azure AI Content Safetyja i Azure AI Tracinga / te GenAIOpsa mogu pomoći u očuvanju transparentnosti i ublažavanju rizika.
+- **Kontrola pristranosti i uravnoteženo dohvaćanje:** Razvojni inženjeri mogu prilagoditi strategije dohvaćanja kako bi osigurali razmatranje uravnoteženih i reprezentativnih izvora podataka te redovito provjeravati izlaze radi otkrivanja pristranosti ili iskrivljenih obrazaca pomoću prilagođenih modela za napredne organizacije koje se bave znanošću o podacima i koriste Azure Machine Learning.
+- **Ljudski nadzor i usklađenost:** Ljudska provjera i dalje je nužna za osjetljive zadatke. Agentic RAG ne zamjenjuje ljudsku prosudbu pri donošenju odluka s velikim posljedicama, nego je nadopunjuje pružanjem temeljitije provjerenih mogućnosti.
 
-Ključno je imati alate koji pružaju jasnu evidenciju radnji. Bez njih otklanjanje pogrešaka u procesu s više koraka može biti vrlo teško. U nastavku je primjer izvođenja agenta iz alata Literal AI (tvrtke koja stoji iza Chainlita):
+Neophodni su alati koji pružaju jasan zapis radnji. Bez njih otklanjanje poteškoća u procesu s više koraka može biti vrlo teško. Pogledajte sljedeći primjer agenta koji je pokrenula tvrtka Literal AI (tvrtka koja stoji iza Chainlita) :
 
-![Primjer izvođenja agenta](../../../translated_images/hr/AgentRunExample.471a94bc40cbdc0c.webp)
+![PrimjerPokretanjaAgenta](../../../translated_images/hr/AgentRunExample.471a94bc40cbdc0c.webp)
 
 ## Zaključak
 
-Agentic RAG predstavlja prirodan napredak u načinu na koji AI sustavi obrađuju složene zadatke koji zahtijevaju mnogo podataka. Usvajanjem obrasca interakcije u petlji, samostalnim odabirom alata i doradom upita sve dok ne postigne visokokvalitetan rezultat, sustav nadilazi statično slijeđenje uputa i postaje prilagodljiviji donositelj odluka svjestan konteksta. Iako su te agentne mogućnosti i dalje ograničene infrastrukturom i etičkim smjernicama koje definiraju ljudi, omogućuju bogatije, dinamičnije i naposljetku korisnije AI interakcije za poduzeća i krajnje korisnike.
+Agentic RAG prirodan je razvoj načina na koji sustavi umjetne inteligencije obrađuju složene zadatke koji zahtijevaju mnogo podataka. Primjenom obrasca interakcije u petlji, samostalnim odabirom alata i poboljšavanjem upita sve dok ne postigne visokokvalitetan rezultat, sustav nadilazi statično praćenje upita i postaje prilagodljiviji donositelj odluka svjestan konteksta. Iako su te agentske mogućnosti i dalje ograničene infrastrukturom koju definiraju ljudi i etičkim smjernicama, omogućuju bogatije, dinamičnije i naposljetku korisnije interakcije s umjetnom inteligencijom za poduzeća i krajnje korisnike.
 
-### Imate li još pitanja o Agentic RAG-u?
+### Imate još pitanja o sustavu Agentic RAG?
 
-Pridružite se poslužitelju [Microsoft Foundry na Discordu](https://discord.com/invite/ATgtXmAS5D) kako biste upoznali druge polaznike, sudjelovali u terminima za konzultacije i dobili odgovore na pitanja o AI agentima.
+Pridružite se poslužitelju [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kako biste upoznali druge polaznike, sudjelovali u terminima za konzultacije i dobili odgovore na pitanja o AI agentima.
 
 ## Dodatni resursi
 
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementacija generiranja potpomognutog dohvaćanjem (RAG) uz Azure OpenAI Service: Saznajte kako upotrebljavati vlastite podatke uz Azure OpenAI Service. Ovaj modul na Microsoft Learnu pruža sveobuhvatan vodič za implementaciju RAG-a</a>
-- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluacija i praćenje vidljivosti u Microsoft Foundryju</a>
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Implementacija generiranja proširenog dohvatom (RAG) pomoću Azure OpenAI Servicea: saznajte kako upotrebljavati vlastite podatke uz Azure OpenAI Service. Ovaj modul Microsoft Learn pruža sveobuhvatan vodič za implementaciju sustava RAG</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Procjena i vidljivost u Microsoft Foundryju</a>
 - <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Što je Agentic RAG | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: cjelovit vodič za generiranje potpomognuto dohvaćanjem temeljeno na agentima – Novosti iz svijeta generiranja RAG</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentski RAG: ubrzajte svoj RAG reformulacijom upita i samostalnim postavljanjem upita! Hugging Faceov kuhar otvorenog koda za AI</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: cjelovit vodič za generiranje prošireno dohvatom utemeljeno na agentima – vijesti iz svijeta generiranja proširenog dohvatom</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentski RAG: unaprijedite svoj RAG preoblikovanjem upita i samostalnim upitima! Kuharica za umjetnu inteligenciju otvorenog koda Hugging Face</a>
 - <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">Dodavanje agentskih slojeva u RAG</a>
 - <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Budućnost asistenata za znanje: Jerry Liu</a>
 - <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Kako izgraditi agentske RAG sustave</a>
-- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Upotreba usluge Microsoft Foundry Agent za skaliranje AI agenata</a>
+- <a href="https://ignite.microsoft.com/sessions/BRK102?source=sessions" target="_blank">Korištenje usluge Microsoft Foundry Agent Service za skaliranje AI agenata</a>
 
 ### Akademski radovi
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Iterativno usavršavanje uz samostalnu povratnu informaciju</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Jezični agenti s verbalnim učenjem potkrepljenjem</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Veliki jezični modeli mogu se samostalno ispravljati uz kritiku interaktivnu s alatima</a>
-- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentsko generiranje s dohvaćanjem i proširivanjem: pregled agentskog RAG-a</a>
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: iterativno usavršavanje uz samopovratne informacije</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: jezični agenti s verbalnim učenjem potkrepljenim povratnom informacijom</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: veliki jezični modeli mogu se samostalno ispravljati uz kritičko vrednovanje interakcijom s alatima</a>
+- <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentsko generiranje potpomognuto dohvatom: pregled agentskog RAG-a</a>
 
-## Brzo testiranje ovog agenta (neobavezno)
+## Brzo testiranje ovog agenta (Neobavezno)
 
-Nakon što naučite implementirati agente u [lekciji 16](../16-deploying-scalable-agents/README.md), možete brzo testirati `TravelRAGAgent` iz ove lekcije — provjeravajući ostaju li njegovi odgovori utemeljeni u bazi znanja — pomoću [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Pogledajte [`tests/README.md`](../tests/README.md) kako biste saznali kako ga pokrenuti.
+Nakon što naučite implementirati agente u [Lekcija 16](../16-deploying-scalable-agents/README.md), možete brzo testirati ovu lekciju `TravelRAGAgent` — provjeravajući ostaju li njezini odgovori utemeljeni u bazi znanja — pomoću [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Pogledajte [`tests/README.md`](../tests/README.md) kako je pokrenuti.
 
 ## Prethodna lekcija
 
-[Obrazac dizajna za upotrebu alata](../04-tool-use/README.md)
+[Obrazac dizajna upotrebe alata](../04-tool-use/README.md)
 
 ## Sljedeća lekcija
 

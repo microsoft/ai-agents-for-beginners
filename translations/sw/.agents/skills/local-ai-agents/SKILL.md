@@ -2,39 +2,39 @@
 name: local-ai-agents
 license: MIT
 ---
-# Kuunda Maajenti ya AI wa Ndani kwa kutumia Foundry Local na Qwen
+# Kuunda Mawakala wa AI wa Ndani kwa Foundry Local na Qwen
 
-> Ujuzi wa msaidizi kwa [Somo la 17 – Kuunda Maajenti ya AI wa Ndani](../../../17-creating-local-ai-agents/README.md).
-> Tumia kusaidia mwanafunzi kujenga ajenti anayefikiria, kuitisha zana, na kutafuta
-> nyaraka kabisa kwenye mashine yao wenyewe — hakuna utabiri wa wingu. Weka kila
-> mapendekezo kwa msingi wa maudhui ya somo na daftari linaloweza kuendeshwa.
+> Ujuzi saidizi wa [Somo la 17 – Kuunda Mawakala wa AI wa Ndani](../../../17-creating-local-ai-agents/README.md).
+> Tumia kusaidia mwanafunzi kujenga wakala unaofikiri, unaotumia zana, na kutafuta
+> nyaraka kwenye mashine yake pekee — bila makisio ya modeli ya wingu. Weka kila
+> pendekezo kwenye maudhui ya somo na daftari linaloweza kuendeshwa.
 
-## Vichocheo
+## Vichochezi
 
-Washa ujuzi huu wakati mwanafunzi anapotaka:
-- Kuendesha ajenti **kabisa kwenye kifaa** kwa sababu za faragha, gharama, au kutokuwa mtandaoni.
-- Hudumia mfano ndani kwa kutumia **Foundry Local** na kuunganishwa kupitia sehemu ya OpenAI inayolingana.
-- Tumia mfano wa **Qwen unaoitisha kazi** kuendesha miito thabiti ya zana za ndani.
-- Ongeza **RAG ya ndani** (Chroma) au **seva ya MCP ya ndani**.
-- Buni mkakati wa routing **mchanganyiko** wa ndani/wingu.
+Washa ujuzi huu mwanafunzi anapotaka:
+- Kuendesha wakala **kwenye kifaa chenyewe** kwa sababu za faragha, gharama au matumizi bila mtandao.
+- Kutoa modeli ndani ya kifaa kwa kutumia **Foundry Local** na kuunganisha kupitia kituo cha mwisho kinachoendana na OpenAI.
+- Kutumia modeli ya **Qwen ya kuita vitendaji** ili kuwezesha miito ya zana ya ndani inayotegemeka.
+- Kuongeza **RAG ya ndani** (ya Chroma) au **seva ya ndani ya MCP**.
+- Kubuni mkakati wa uelekezaji **mseto** wa ndani/na wa wingu.
 
-## Mfano wa msingi wa akili
+## Mfano mkuu wa kiakili
 
-SLM huuziana upana kwa ajili ya faragha, gharama, na uendeshaji wa kutokuwa mtandaoni. Mkakati unaoshinda:
-**mruhusu SLM kuamua na ruhusu zana zifanye kazi ngumu.** The
-mfano hauitaji *kujua* msimbo wa chanzo — unahitaji kujua wakati wa kuita
-`read_file` na `search_docs`. Hiyo hufanya kazi kwa nguvu ya SLM (maamuzi yaliyopimwa
-kama uchaguzi wa zana) na kuondoa udhaifu wake (maarifa makubwa, hoja ndefu za marudio mengi).
+SLM hubadilisha upana wa uwezo kwa faragha, gharama nafuu na utendaji bila mtandao. Mkakati unaofaa
+ni: **iache SLM iratibu na zana zifanye kazi nzito.** Modeli
+haihitaji *kujua* msimbo wote — inahitaji kujua wakati wa kuita
+`read_file` na `search_docs`. Hilo linatumia vizuri uwezo wa SLM wa kufanya maamuzi yenye mipaka (yenye upeo maalum
+kama vile kuchagua zana) na kuepuka udhaifu wake wa (maarifa mapana na hoja ndefu za hatua nyingi
+.).
 
+## Kwa nini vipengele hivi mahususi
 
-## Kwa nini vipande hivi maalum
+- **Foundry Local** hutoa **kituo cha mwisho cha HTTP kinachoendana na OpenAI**, ili msimbo wa wakala wa wingu uweze kutumiwa kwa kubadilisha tu `base_url` (na kutumia ufunguo wa API wa ndani wa majaribio). Pia huchagua kiotomatiki muundo bora wa ujenzi (CPU/GPU/NPU) kwa mashine hiyo.
+- **Modeli za Qwen** hufunzwa kwa ajili ya kuita vitendaji na hutoa miito ya zana iliyoundwa vizuri kwa uthabiti — hili ndilo linalogeuza modeli ya ndani ya *mazungumzo* kuwa wakala wa ndani wa *kiwakala*.
+- **Chroma** huendeshwa ndani ya mchakato na kuhifadhi vekta kwenye diski, kwa hiyo mchakato mzima wa RAG (kupachika → kuhifadhi → kupata → kufikiri) hubaki ndani ya kifaa.
+- **MCP** ni njia ya mawasiliano, si huduma ya wingu: seva ya MCP inaweza kuendeshwa ndani ya kifaa kupitia `stdio`.
 
-- **Foundry Local** inaonyesha **kiunganishi cha HTTP kinacholingana na OpenAI**, kwa hivyo msimbo wa wakala wa wingu huhamishwa kwa kubadilisha tu `base_url` (na kutumia ufunguo wa API wa sehemu ya eneo la karibu). Pia huchagua kwa moja kwa moja ujenzi bora zaidi (CPU/GPU/NPU) kwa mashine.
-- Mifano ya **Qwen** imefunzwa kwa ajili ya kuita kazi na kutoa maombi ya zana yaliyoandikwa vizuri kila mara — hii ndiyo inayoifanya mfano wa *chat* wa eneo la karibu kuwa *wakala* wa eneo la karibu.
-- **Chroma** hufanya kazi ndani ya mchakato na kuhifadhi vector kwenye diski, hivyo mchakato wote wa RAG (weka → hifadhi → lipua → tata) unabaki kuwa wa eneo la karibu.
-- **MCP** ni usafirishaji, si huduma ya wingu: seva ya MCP inaweza kuendeshwa kwa karibu kupitia `stdio`.
-
-## Mambo muhimu ya kuanzisha
+## Mambo muhimu ya usanidi
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +55,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-~8 GB RAM ni kiwango cha chini halisi; GPU/NPU husaidia lakini haijalishi.
+~GB 8 za RAM ni kiwango cha chini kinachowezekana; GPU/au NPU husaidia lakini haihitajiki.
 
-## Mifumo muhimu ya kuiga
+## Miundo muhimu ya kuiga
 
-Elekeza mwanafunzi kwenye daftari
+Mwelekeze mwanafunzi kwenye daftari
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Zana zilizotengwa**: kila zana ya faili hutatua njia na kukataa chochote nje ya mizizi moja ya mradi — hata kwa karibu, zana hufanya kazi kwa ruhusa za mtumiaji.
-- **Mzunguko wa kuita zana**: sajili zana na muundo wa zana wa OpenAI, fanya kazi za zana zilizoombwa kwa karibu, rudisha matokeo, rudia hadi jibu la mwisho.
-- **RAG ya karibu**: ongeza hati katika mkusanyiko wa Chroma; `search_docs` hurejesha vipande vya juu-k.
-- **MCP ya karibu**: ungana na seva ya karibu kupitia `stdio`; elekeza kwenye saraka ya mradi na thibitisha matokeo yake.
+- **Zana zilizowekewa sandbox**: kila zana ya faili hutatua njia za faili na kukataa chochote kilicho nje ya mzizi mmoja wa mradi — hata ikiwa inatumika ndani ya kifaa, zana huendeshwa kwa ruhusa za mtumiaji.
+- **Mzunguko wa kuita zana**: sajili zana kwa kutumia taratibu za zana za OpenAI, endesha zana zilizoombwa ndani ya kifaa, rudisha matokeo, kisha rudia hadi jibu la mwisho lipatikane.
+- **RAG ya ndani**: ongeza au sasisha hati kwenye mkusanyiko wa Chroma; `search_docs` hurejesha vipande k bora zaidi.
+- **MCP ya ndani**: unganisha kwenye seva ya ndani kupitia `stdio`; iweke kwenye saraka ya mradi na uthibitishe matokeo yake.
 
-## Usanifu mchanganyiko (eneo la karibu kama mojawapo ya mifano)
+## Uelekezaji mseto (ya ndani ikiwa mojawapo ya modeli)
 
-| Hali | Ambapo inaendeshwa |
+| Hali | Huendeshwa wapi |
 |-----------|---------------|
-| Data nyeti / isiyo mtandaoni | SLM ya karibu |
-| Kazi rahisi, iliyopimwa | SLM ya karibu (cheap, fast) |
-| Hoja ngumu ya marudio mengi juu ya data isiyo nyeti | Mfano wa wingu |
-| Tukio la kutokea kwa hitilafu kwenye wingu | SLM ya karibu (kuharibika kwa heshima) |
+| Data nyeti / bila mtandao | SLM ya ndani |
+| Kazi rahisi yenye mipaka | SLM ya ndani (nafuu, ya haraka) |
+| Hoja ngumu za hatua nyingi kuhusu data isiyo nyeti | Modeli ya wingu |
+| Wingu likikosekana | SLM ya ndani (kudorora kwa utendaji kwa njia inayokubalika) |
 
-Hii inaakisi wazo la kuongoza modeli kutoka Somo la 16, na sehemu ya kazi kama moja
-ya njia. Pendelea miundo inayorejea eneo la karibu ili wakala aendelee kuwa na
-ubora duni kuliko kushindwa kabisa.
+Hii inafanana na wazo la kuelekeza modeli kutoka Somo la 16, huku kituo cha kazi kikiwa mojawapo
+ya njia. Pendelea miundo inayorejea kwenye modeli ya ndani ili wakala apungue
+ubora badala ya kushindwa kabisa.
 
-## Mipaka kwa msaidizi
+## Vizuizi vya usalama kwa msaidizi
 
-- Hifadhi kila operesheni ya faili/zana ikiwa ndani ya saraka iliyotengwa kwa mradi.
-- Usitume msimbo au data kwenda kwenye wingu wakati lengo lililotajwa la mwanafunzi ni faragha/isiyo mtandaoni — hifadhi mchakato mzima eneo la karibu.
-- Weka matarajio halisi kwa ubora wa SLM; tegemea zana na RAG kuliko maarifa yaliyohifadhiwa ya mfano.
-- Kumbuka kuwa Somo la 17 halina **kiunganishi cha Majibu ya Foundry**, hivyo jaribio la moshi la wingu halihitaji kutekelezwa — thibitisha kwa kuendesha daftari kwa karibu.
+- Weka kila zana ya/uendeshaji wa faili kwenye saraka ya mradi iliyowekewa sandbox.
+- Usitume msimbo au data kwenye wingu ikiwa lengo lililotajwa na mwanafunzi ni faragha/au matumizi bila mtandao — weka mchakato mzima ndani ya kifaa.
+- Weka matarajio halisi kuhusu ubora wa SLM; tegemea zana na RAG badala ya maarifa yaliyokaririwa na modeli.
+- Kumbuka kuwa Somo la 17 halina **mwisho** wa Foundry Responses, kwa hiyo hatua ya majaribio ya wingu haitumiki — thibitisha kwa kuendesha daftari ndani ya kifaa.
 
 ---
 

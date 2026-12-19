@@ -1,80 +1,107 @@
 ---
 name: testing-course-samples
+description: Naudokite, kai prašoma patikrinti, išbandyti, atlikti greitąjį testą
+  arba paleisti kurso bloknotą ir kodo pavyzdžius naudojant veikiančią Microsoft Foundry
+  / Azure OpenAI konfigūraciją. Apima aplinkos nustatymą (.env, az login, paketai),
+  scripts/validate-notebooks.ps1 vykdyklę, PASS/FAIL rezultatų interpretavimą ir tai,
+  kurioms pamokoms reikia papildomų išteklių (Azure AI Search, GitHub MCP, Foundry
+  Local, Playwright).
 ---
-# Kurso pavyzdžių testavimas
+# Kursų pavyzdžių testavimas
 
-Patikrinkite, ar pamokų užrašų knygelės ir kodo pavyzdžiai veikia su veikia
-Microsoft Foundry / Azure OpenAI konfigūracija. Repozitorijoje pateiktas vykdytojas
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1), kuris
-vykdo kiekvieną Python užrašų knygelę be sąveikos ir išspausdina PASIŽIŪRĖTI/NEPASIŽIŪRĖTI matricą.
+Patikrinkite, ar pamokų bloknotai ir kodo pavyzdžiai veikia su veikiančia
+Microsoft Foundry / Azure OpenAI sąranka. Saugykloje pateikiama vykdymo priemonė adresu
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) kuri
+vykdo kiekvieną Python bloknotą be grafinės sąsajos ir pateikia PASS/FAIL rezultatų matricą.
 
 ## Kada naudoti
-- "Patikrinti visas užrašų knygeles / pavyzdžius pagal mano Azure prenumeratą."
-- "Greitas kurso testavimas po paketų atnaujinimo ar modelių keitimo."
-- "Kurios pamokos dar veikia / neveikia tiesiogiai?"
+- „Patikrinti visus bloknotus / pavyzdžius pagal mano Azure prenumeratą.“
+- „Patikrinti kursą po paketų atnaujinimo arba modelių pakeitimo.“
+- „Kurios pamokos vis dar veikia / ar neveikia realioje aplinkoje?“
 
-**Nenaudokite** to AI Smoke Test GitHub Action (kuris tikrina *diegtus* 
-talpinamus agentus — žr. [`tests/README.md`](../../../tests/README.md)). Ši priemonė
-paleidžia užrašų knygeles vietoje.
+Nereikėtų **naudoti** šiam AI Smoke Test GitHub veiksmui (kuris tikrina *įdiegtus*
+priglobtus agentus — žr. [`tests/README.md`](../../../tests/README.md)). Šis įgūdis
+vykdo bloknotus vietoje.
 
-## Išankstiniai reikalavimai (patikrinkite pirmiausia)
+## Būtinosios sąlygos (pirmiausia patikrinkite)
+Prieš paleisdami Python arba diegdami priklausomybes, peržiūrėkite vykdymo priemonę ir
+visų bloknotų, kuriuos planuojate vykdyti, turinį. Naudokite `-List` pasirinkimui peržiūrėti
+nepaleisdami Python. Nevykdykite neperžiūrėtų PR šakų ar modifikuotų klonų
+aplinkoje, kurioje yra prisijungimo duomenų.
+
 1. **Python 3.12+** su kurso priklausomybėmis: `python -m pip install -r requirements.txt`
-   + vykdytojui: `python -m pip install nbconvert ipykernel`.
-2. **`.env` faile repo šaknyje** (kopijuokite iš [`.env.example`](../../../../../.env.example)) turi būti bent:
-   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry projekto galinis taškas
+   ir vykdiklį: `python -m pip install nbconvert ipykernel`.
+2. **`.env` saugyklos šakniniame kataloge** (nukopijuokite iš [`.env.example`](../../../../../.env.example)) su bent šiomis reikšmėmis:
+   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry projekto galinis punktas
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — nepasenęs diegimas (pvz., `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — nepasenęs diegimas (pvz. `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) ir `AZURE_OPENAI_DEPLOYMENT`
-     pamokoms, kurios tiesiogiai naudoja Azure OpenAI (06 pamoka, 02-azure-openai, 14 perdavimas/žmogaus ciklas).
-3. Atliktas **`az login`** — pavyzdžiai autentifikuojasi su `AzureCliCredential` (Entra ID, be rakto).
-4. Patikrinkite, ar modelio diegimas egzistuoja:
+     pamokoms, kurios tiesiogiai naudoja Azure OpenAI (06 pamoka, 02-azure-openai, 14 handoff/žmogaus įtraukimu į ciklą).
+3. **`az login`** užbaigtos — pavyzdžiai autentifikuojami naudojant `AzureCliCredential` (Entra ID, be raktų).
+4. Patikrinkite, ar modelio diegimas yra:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
 ## Tikrinimo vykdymas
 ```powershell
-# Visi Python užrašų knygelės (neįtraukia .NET, .venv, site-packages, vertimų, įgūdžių išteklių)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# Viena pamoka su ilgesniu laiko limitu kiekvienai ląstelei
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Tik surašyti, kas būtų vykdoma (vykdymas nevykdomas)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Aiškus interpretatorius (jei `python` nėra PATH, pvz., Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-Skriptas įrašo vykdomas kopijas, kiekvienos užrašų knygelės žurnalus ir `results.json` į
-`$env:TEMP\aiab-nbval` ir išeina su nepavykusių skaičiumi.
+Vykdymas saugiai nutraukiamas, jei nėra `-TrustSelectedNotebooks` ir pasirinkimo
+(`-Filter`, `-Only`, arba `-All`). `-All` negali būti derinami su pasirinkimo filtrais.
+Filtrai yra patogūs pasirinkimo kriterijai, o ne saugumo ribos; platūs pakaitos simboliai gali
+įtraukti naujai pridėtus bloknotus. Peržiūrėkite pasirinktą turinį, ne tik failų vardus.
 
-Laikini nesėkmingi bandymai (bendros prenumeratos HTTP 429 ribos, kartais
-`AzureCliCredential` tokeno klaidos ar timeout) automatiškai bandomi iš naujo
-(`-Retries`, numatyta 2, su `-RetryDelaySeconds` pauze, numatyta 20). Jei
-modelio diegimas nuolat sukelia 429 klaidą, patikrinkite prenumeratos GlobalStandard
-TPM kvotą (`az cognitiveservices usage list -l <region>`) — atskirai didinant vieno
-diegimo pajėgumą nepadeda, kai išeikvota *prenumeratos* kvota.
+Pasitikėjimo patvirtinimas **nėra smėliadėžė**, parašo patikra ar garantija, kad
+bloknoto kodas yra saugus. Bloknoto kodas vykdomas su jūsų naudotojo teisėmis ir gali pasiekti
+skaitomus failus (įskaitant `.env`), paveldėtus aplinkos kintamuosius, tinklo
+išteklius ir pasiekiamus Azure prisijungimo duomenis. Sekamas bloknotas arba švari Git medžio būsena
+neįrodo, kad turinys patikimas. Kenkėjiškai pakeista vykdymo priemonė gali panaikinti savo pačios apsaugą.
+Naudokite patikimą vykdymo priemonę ir atskirai užtikrinamą izoliaciją be prisijungimo duomenų ar
+jautrių prijungtų išteklių, jei reikia tikrinti arba vykdyti iš tikrųjų nepatikimą kodą.
 
-## Rezultatų interpretacija
-- `PASS` — užrašų knygelė prabėgo nuo pradžios iki galo be klaidų.
+Scenarijus įrašo įvykdytas kopijas, kiekvieno bloknoto žurnalus ir `results.json` į
+`$env:TEMP\aiab-nbval` bei baigia darbą, nurodydamas nesėkmių skaičių.
+
+Laikinosios nesėkmės (bendros prenumeratos HTTP 429 dažnio apribojimai, retkarčiais pasitaikantis
+`AzureCliCredential` prieigos rakto nesklandumas arba skirtasis laikas) bandomi dar kartą automatiškai
+(`-Retries`, pagal numatytuosius nustatymus 2 kartus, taikant `-RetryDelaySeconds` eksponentinį laukimą, pagal numatytuosius nustatymus 20). Jei
+modelio diegimas nuolat gauna 429 klaidas, patikrinkite prenumeratos GlobalStandard
+TPM kvotą (`az cognitiveservices usage list -l <region>`) — didinant vieno
+diegimo pajėgumą nepadės, kai *prenumeratos* kvota išnaudota.
+
+## Rezultatų aiškinimas
+- `PASS` — bloknotas įvykdytas nuo pradžios iki pabaigos be langelio klaidų.
 - `FAIL` — rodoma pirmoji `*Error` / `*Exception` eilutė; atidarykite atitinkamą
-  `log_*.txt` išvesties kataloge, kad matytumėte pilną klaidos seką.
-- Vienos užrašų knygelės nesėkmė ribojama `-Timeout` (vienam langeliui), todėl
-  pakibusį žmogaus ciklo langelį pakeičia `StdinNotImplementedError`, o ne pakimba.
+  `log_*.txt` išvesties kataloge, kad pamatytumėte visą traceback.
+- Vieno bloknoto nesėkmę riboja `-Timeout` (kiekviename langelyje), todėl užstrigęs
+  žmogaus įtraukimo į ciklą langelis rodomas kaip `StdinNotImplementedError` , o ne užstringa.
 
-## Pamokos, kurioms reikalingi papildomi ištekliai (tikėtina, kad nepavyks be jų)
-| Pamoka | Papildomi reikalavimai |
+## Pamokos, kurioms reikia papildomų išteklių (tikimasi, kad be jų nepavyks)
+| Pamoka | Papildomas reikalavimas |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, raktas) — turi atminties atsarginį kelią |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, raktas) — yra atsarginis kelias naudojant atmintį |
 | 11 MCP / GitHub | GitHub MCP serveris + PAT |
-| 13 atmintis (cognee) | `cognee` sukonfigūruotas su modelio tiekėju |
-| 15 naršyklės naudojimas | Įdiegti Playwright naršyklės (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 vietinis agentas | Foundry Local vykdymo aplinka + atsisiųstas Qwen modelis (vietoje, be debesies) |
-| `*-dotnet-*` užrašų knygelės | .NET Interactive branduolys (pagal nutylėjimą išimtas; naudokite `-IncludeDotnet`) |
+| 13 memory (cognee) | `cognee` sukonfigūruotas naudojant modelio teikėją |
+| 15 browser-use | įdiegtos Playwright naršyklės (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Local vykdymo aplinka + atsisiųstas Qwen modelis (įrenginyje, be debesijos) |
+| `*-dotnet-*` bloknotai | .NET Interactive branduolys (pagal numatytuosius nustatymus neįtraukiama; naudokite `-IncludeDotnet`) |
 
-## Ataskaitos grąžinimas
-Apibendrinkite PASIŽIŪRĖTI/NEPASIŽIŪRĖTI lentelę suskirstytą pagal pamokas. Atskirai nurodykite tikras regresijas
-(kodo / konfigūracijos klaidas) nuo aplinkos trūkumų (neprieinamos Search/Foundry Local/PAT),
-ir paminėkite raspiančius `log_*.txt` failus kiekvienam tikram nesklandumui.
+## Atsiskaitymas
+Apibendrinkite PASS/FAIL lentelėje, sugrupuotoje pagal pamokas. Atskirkite tikrąsias regresijas
+(kodo/konfigūracijos klaidų, kurias reikia taisyti) nuo aplinkos trūkumų (trūkstamos Search/Foundry Local/PAT),
+ir nurodykite nepavykusį `log_*.txt` kiekvienai tikrai nesėkmei.
 
 ---
 

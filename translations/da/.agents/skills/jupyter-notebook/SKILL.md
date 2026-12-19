@@ -1,45 +1,42 @@
 ---
 name: jupyter-notebook
-description: Bruges når brugeren beder om at oprette, opsætte eller redigere Jupyter-notebooks
-  (`.ipynb`) til eksperimenter, udforskninger eller vejledninger; foretræk de medfølgende
-  skabeloner og kør hjælpeskriptet `new_notebook.py` for at generere en ren start-notebook.
 ---
 # Jupyter Notebook-færdighed
 
-Opret rene, reproducerbare Jupyter-notebooks til to primære tilstande:
+Opret rene, reproducerbare Jupyter-notesbøger til to primære formål:
 
 - Eksperimenter og eksplorativ analyse
 - Vejledninger og undervisningsorienterede gennemgange
 
-Brug helst de medfølgende skabeloner og hjælpeprogrammet for konsistent struktur og færre JSON-fejl.
+Foretræk de medfølgende skabeloner og hjælpescriptet for at få en ensartet struktur og undgå JSON-fejl.
 
-## Hvornår man skal bruge det
-- Opret en ny `.ipynb`-notebook fra bunden.
-- Konverter grove noter eller scripts til en struktureret notebook.
-- Refaktorér en eksisterende notebook for at gøre den mere reproducerbar og let at overskue.
-- Byg eksperimenter eller vejledninger, der vil blive læst eller genkørt af andre.
+## Hvornår skal den bruges?
+- Opret en ny `.ipynb` notesbog fra bunden.
+- Konvertér løse noter eller scripts til en struktureret notesbog.
+- Refaktorér en eksisterende notesbog, så den bliver mere reproducerbar og nemmere at overskue.
+- Lav eksperimenter eller vejledninger, som andre skal læse eller køre igen.
 
 ## Beslutningstræ
-- Hvis anmodningen er eksplorativ, analytisk eller hypotesedrevet, vælg `experiment`.
-- Hvis anmodningen er instruktionsbaseret, trin-for-trin eller målgruppe-specifik, vælg `tutorial`.
-- Hvis du redigerer en eksisterende notebook, behandl det som en refaktorering: bevar hensigten og forbedr strukturen.
+- Hvis anmodningen er eksplorativ, analytisk eller hypotesedrevet, skal du vælge `experiment`.
+- Hvis anmodningen er instruktiv, trinvis eller målrettet en bestemt målgruppe, skal du vælge `tutorial`.
+- Hvis du redigerer en eksisterende notesbog, skal du betragte det som en refaktorering: Bevar hensigten, og forbedr strukturen.
 
-## Færdighedsvej (opsæt én gang)
+## Færdighedens sti (angives én gang)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+Brugerafgrænsede færdigheder installeres under `$CODEX_HOME/skills` (standard: `~/.codex/skills`).
 
 ## Arbejdsgang
-1. Fastlæg intentionen.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+1. Fastlæg hensigten.
+Find ud af, hvilken type notesbog det er: `experiment` eller `tutorial`.
+Beskriv målet, målgruppen og hvad det vil sige, at opgaven er løst.
 
-2. Scaffold fra skabelonen.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. Opret grundstrukturen ud fra skabelonen.
+Brug hjælpescriptet for at undgå at skrive rå notebook-JSON i hånden.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -55,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Fyld notebooken med små, kørbare trin.
-Hold hver kodecelle fokuseret på ét trin.
-Tilføj korte markdown-celler, der forklarer formålet og forventet resultat.
-Undgå store, støjende outputs når et kort sammendrag er tilstrækkeligt.
+3. Udfyld notesbogen med små trin, der kan køres.
+Lad hver kodecelle fokusere på ét trin.
+Tilføj korte Markdown-celler, der forklarer formålet og det forventede resultat.
+Undgå store, støjende output, når et kort resumé er tilstrækkeligt.
 
-4. Anvend det rigtige mønster.
-For eksperimenter, følg `references/experiment-patterns.md`.
-For vejledninger, følg `references/tutorial-patterns.md`.
+4. Følg det relevante mønster.
+Følg for eksperimenter `references/experiment-patterns.md`.
+Følg for vejledninger `references/tutorial-patterns.md`.
 
-5. Rediger forsigtigt når du arbejder med eksisterende notebooks.
-Bevar notebook-strukturen; undgå at omarrangere celler medmindre det forbedrer fortællingen fra top til bund.
-Foretræk målrettede rettelser frem for fulde omskrivninger.
-Hvis du er nødt til at redigere rå JSON, gennemgå `references/notebook-structure.md` først.
+5. Redigér sikkert, når du arbejder med eksisterende notesbøger.
+Bevar notesbogens struktur; undgå at ændre rækkefølgen af celler, medmindre det forbedrer fortællingen fra start til slut.
+Foretræk målrettede redigeringer frem for fuldstændige omskrivninger.
+Hvis du er nødt til at redigere rå JSON, skal du gennemgå `references/notebook-structure.md` først.
 
-6. Valider resultatet.
-Kør notebooken fra top til bund når miljøet tillader det.
-Hvis kørsel ikke er muligt, sig det eksplicit og beskriv hvordan man validerer lokalt.
-Brug den endelige tjekliste i `references/quality-checklist.md`.
+6. Validér resultatet.
+Kør notesbogen fra start til slut, når miljøet tillader det.
+Hvis det ikke er muligt at køre den, skal du sige det tydeligt og beskrive, hvordan den kan valideres lokalt.
+Brug tjeklisten til den afsluttende gennemgang i `references/quality-checklist.md`.
 
-## Skabeloner og hjælpe-script
-- Skabeloner ligger i `assets/experiment-template.ipynb` og `assets/tutorial-template.ipynb`.
-- Hjælpe-scriptet indlæser en skabelon, opdaterer titelcellen og skriver en notebook.
+## Skabeloner og hjælpescript
+- Skabelonerne findes i `assets/experiment-template.ipynb` og `assets/tutorial-template.ipynb`.
+- Hjælpescriptet indlæser en skabelon, opdaterer titelcellen og skriver en notesbog.
 
 Scriptsti:
-- `$JUPYTER_NOTEBOOK_CLI` (installeret som standard: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+- `$JUPYTER_NOTEBOOK_CLI` (standardinstallation: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Midlertidige filer og outputkonventioner
-- Brug `tmp/jupyter-notebook/` til midlertidige filer; slet når du er færdig.
-- Skriv endelige artefakter under `output/jupyter-notebook/` når du arbejder i dette repo.
+## Konventioner for midlertidige filer og output
+- Brug `tmp/jupyter-notebook/` til mellemliggende filer; slet dem, når du er færdig.
+- Gem de endelige artefakter under `output/jupyter-notebook/` når du arbejder i dette repo.
 - Brug stabile, beskrivende filnavne (for eksempel, `ablation-temperature.ipynb`).
 
-## Afhængigheder (installer kun når nødvendigt)
-Foretræk `uv` til afhængighedsstyring.
+## Afhængigheder (installer kun efter behov)
+Foretræk `uv` til håndtering af afhængigheder.
 
-Valgfrie Python-pakker til lokal notebook-udførelse:
+Valgfrie Python-pakker til lokal kørsel af notesbøger:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-Det medfølgende scaffold-script bruger kun Python-standardbiblioteket og kræver ikke ekstra afhængigheder.
+Det medfølgende script til oprettelse af grundstrukturen bruger kun Pythons standardbibliotek og kræver ingen ekstra afhængigheder.
 
 ## Miljø
-Ingen krævede miljøvariabler.
+Der kræves ingen miljøvariabler.
 
-## Referencemappe
-- `references/experiment-patterns.md`: struktur for eksperimenter og heuristikker.
-- `references/tutorial-patterns.md`: vejledningsstruktur og undervisningsforløb.
-- `references/notebook-structure.md`: notebookens JSON-form og regler for sikker redigering.
-- `references/quality-checklist.md`: endelig tjekliste for validering.
+## Referenceoversigt
+- `references/experiment-patterns.md`: struktur og heuristikker for eksperimenter.
+- `references/tutorial-patterns.md`: struktur og undervisningsforløb for vejledninger.
+- `references/notebook-structure.md`: notebook-JSON-format og regler for sikker redigering.
+- `references/quality-checklist.md`: endelig valideringstjekliste.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Ansvarsfraskrivelse**:
-Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiske oversættelser kan indeholde fejl eller unøjagtigheder. Det oprindelige dokument på originalsproget bør anses for den autoritative kilde. For kritisk information anbefales en professionel menneskelig oversættelse. Vi er ikke ansvarlige for eventuelle misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
+Dette dokument er blevet oversat ved hjælp af AI-oversættelsestjenesten [Co-op Translator](https://github.com/Azure/co-op-translator). Selvom vi bestræber os på nøjagtighed, skal du være opmærksom på, at automatiserede oversættelser kan indeholde fejl eller unøjagtigheder. Det originale dokument på dets oprindelige sprog bør betragtes som den autoritative kilde. For kritisk information anbefales professionel menneskelig oversættelse. Vi påtager os intet ansvar for misforståelser eller fejltolkninger, der opstår som følge af brugen af denne oversættelse.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

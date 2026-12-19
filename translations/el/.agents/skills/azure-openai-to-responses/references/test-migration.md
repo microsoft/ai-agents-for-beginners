@@ -1,10 +1,10 @@
-# Μεταφορά Υποδομής Δοκιμών
+# Μετάβαση υποδομής δοκιμών
 
-Όταν μεταφέρετε μια βάση κώδικα από το Chat Completions στο Responses API, **οι δοκιμές σπάνε με προβλέψιμους τρόπους**. Αυτή η αναφορά καλύπτει τι πρέπει να διορθώσετε.
+Κατά τη μετάβαση μιας βάσης κώδικα από το Chat Completions στο Responses API, **οι δοκιμές αποτυγχάνουν με προβλέψιμους τρόπους**. Αυτός ο οδηγός αναφοράς καλύπτει τι πρέπει να διορθώσετε.
 
 ---
 
-## Προσομοίωση Ροών Απαντήσεων (Python pytest)
+## Προσομοίωση αποκρίσεων ροής (Python pytest)
 
 ### Βασικές κλάσεις mock
 
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Διατήρηση κενών: προσθέστε κενό πριν από όλες τις λέξεις εκτός της πρώτης
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Δρομολόγηση mock απαντήσεων ανά περιεχόμενο μηνύματος
+### Δρομολόγηση αποκρίσεων mock με βάση το περιεχόμενο μηνύματος
 
-Πραγματικές εφαρμογές παρέχουν διαφορετικές απαντήσεις με βάση το prompt. Δρομολογήστε με βάση το `input` (όχι τα `messages`):
+Οι πραγματικές εφαρμογές δίνουν διαφορετικές απαντήσεις ανάλογα με το prompt. Κάντε δρομολόγηση με βάση το `input` (όχι `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Το API Απαντήσεων χρησιμοποιεί 'input' όχι 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -56,12 +56,12 @@ async def mock_acreate(*args, **kwargs):
 
 ### Διαδρομές monkeypatch
 
-| Τύπος πελάτη | Διαδρομή Monkeypatch |
-|-------------|---------------------|
+| Τύπος client | Διαδρομή monkeypatch |
+|-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (sync) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (σύγχρονο) | `openai.resources.responses.Responses.create` |
 
-> **Προηγούμενο** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
+> **Πριν** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **Μετά** (Responses): `openai.resources.responses.AsyncResponses.create`
 
 ### Πλήρες παράδειγμα fixture
@@ -69,7 +69,7 @@ async def mock_acreate(*args, **kwargs):
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... Οι κλάσεις MockResponseEvent και AsyncResponseIterator εδώ ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. Ενημέρωση mock fixtures
+## 1. Ενημέρωση fixture mock
 
-Αντικαταστήστε τα mocks βασισμένα σε `ChatCompletionChunk` με το παραπάνω πρότυπο `MockResponseEvent` / `AsyncResponseIterator`. Βασικές αλλαγές:
+Αντικαταστήστε `ChatCompletionChunk`mocks που βασίζονται σε - με το `MockResponseEvent` / `AsyncResponseIterator` παραπάνω μοτίβο. Βασικές αλλαγές:
 
-| Πριν (mock Chat Completions) | Μετά (mock Responses) |
-|-------------------------------|-----------------------|
+| Πριν (Mock Chat Completions) | Μετά (Mock Responses) |
+|-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
 | `finish_reason="stop"` στο chunk | `event.type == "response.completed"` |
-| Chunk `prompt_filter_results` ειδικό για Azure | Αφαιρέστε εντελώς |
-| `content_filter_results` ανά επιλογή ειδικό για Azure | Αφαιρέστε εντελώς |
+| Ειδικά για Azure `prompt_filter_results` chunk | Καταργήστε εντελώς |
+| Ειδικά για Azure `content_filter_results` ανά choice | Καταργήστε εντελώς |
 | `kwargs.get("messages")` στο mock | `kwargs.get("input")` στο mock |
 
 ---
 
-## 2. Ενημέρωση snapshot / golden αρχείων
+## 2. Ενημέρωση snapshot / golden files
 
-Εάν το σύνολο δοκιμών χρησιμοποιεί snapshot testing (π.χ., `pytest-snapshot`, syrupy ή χειροποίητα JSONL snapshots), το αναμενόμενο σχήμα εξόδου αλλάζει:
+Αν η σουίτα δοκιμών χρησιμοποιεί δοκιμές snapshot (π.χ., `pytest-snapshot`, syrupy ή χειροποίητα στιγμιότυπα JSONL), αλλάζει η αναμενόμενη μορφή εξόδου:
 
-**Προηγούμενο** (Chat Completions streaming JSONL):
+**Πριν** (JSONL ροής Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Μετά** (Responses API streaming JSONL):
+**Μετά** (JSONL ροής Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Το νέο σχήμα είναι δραματικά πιο απλό — χωρίς πεδία `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs` ή `content_filter_results`. Ενημερώστε ή αναδημιουργήστε όλα τα αρχεία snapshot.
+Η νέα μορφή είναι πολύ απλούστερη — χωρίς `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, ή `content_filter_results` πεδία. Ενημερώστε ή αναδημιουργήστε όλα τα αρχεία snapshot.
 
-> **Συμβουλή**: Εκτελέστε τις δοκιμές με `--snapshot-update` (pytest-snapshot) ή `--update-snapshots` (syrupy) μετά τη μετανάστευση για αυτόματη αναδημιουργία.
-
----
-
-## 3. Ενημέρωση των assertions στις δοκιμές
-
-Συνηθισμένες αποτυχίες assertions:
-
-| Παλιά assertion | Πρόβλημα | Νέα assertion |
-|----------------|----------|-------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` δεν έχει το attribute `_azure_ad_token_provider` | `isinstance(client, AsyncOpenAI)` και `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | Δεν υπάρχει `api_version` στο `OpenAI` / `AsyncOpenAI` | Αφαιρέστε εντελώς |
-| `isinstance(client, AsyncAzureOpenAI)` | Ο τύπος πελάτη άλλαξε | `isinstance(client, AsyncOpenAI)` |
+> **Συμβουλή**: Εκτελέστε τις δοκιμές με `--snapshot-update` (pytest-snapshot) ή `--update-snapshots` (syrupy) μετά τη μετάβαση για αυτόματη αναδημιουργία.
 
 ---
 
-## 4. Ενημέρωση μεταβλητών περιβάλλοντος στα test fixtures
+## 3. Ενημέρωση assertions δοκιμών
 
-Συχνά οι δοκιμές ορίζουν env vars μέσω `monkeypatch.setenv`. Ενημερώστε τα ως εξής:
+Συνήθεις αστοχίες assertions:
 
-| Παλιά env var | Νέα env var | Σημειώσεις |
-|--------------|------------|----------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Τυπική σύμβαση Azure Identity SDK |
-| `AZURE_OPENAI_VERSION` | Αφαιρέστε | Δεν χρειάζεται `api_version` |
-| `AZURE_OPENAI_API_VERSION` | Αφαιρέστε | Δεν χρειάζεται `api_version` |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Κρατήστε (ακόμα χρειάζεται για `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Κρατήστε (όνομα ανάπτυξης για παράμετρο `model`) |
+| Παλαιό assertion | Πρόβλημα | Νέο assertion |
+|--------------|---------|---------------|
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` δεν έχει `_azure_ad_token_provider` attribute | `isinstance(client, AsyncOpenAI)` και `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | Δεν υπάρχει `api_version` στο `OpenAI`/`AsyncOpenAI` | Καταργήστε εντελώς |
+| `isinstance(client, AsyncAzureOpenAI)` | Ο τύπος client άλλαξε | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 5. Αναζήτηση κώδικα δοκιμών που χρειάζεται μετανάστευση
+## 4. Ενημέρωση μεταβλητών περιβάλλοντος στα fixture δοκιμών
+
+Οι δοκιμές συχνά ορίζουν μεταβλητές περιβάλλοντος μέσω `monkeypatch.setenv`. Ενημερώστε τα εξής:
+
+| Παλιά μεταβλητή περιβάλλοντος | Νέα μεταβλητή περιβάλλοντος | Σημειώσεις |
+|-------------|-------------|-------|
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Τυπική σύμβαση του Azure Identity SDK |
+| `AZURE_OPENAI_VERSION` | Κατάργηση | Δεν υπάρχει `api_version` απαραίτητο |
+| `AZURE_OPENAI_API_VERSION` | Κατάργηση | Δεν υπάρχει `api_version` απαραίτητο |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Διατήρηση (εξακολουθεί να απαιτείται για `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Διατήρηση (όνομα ανάπτυξης για `model` παράμετρο) |
+
+---
+
+## 5. Αναζήτηση κώδικα δοκιμών που χρειάζεται μετάβαση
 
 ```bash
-# Πρότυπα κληρονομιάς ειδικά για δοκιμές
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

@@ -1,80 +1,101 @@
 ---
 name: testing-course-samples
 ---
-# သင်တန်းနမူနာများကို စမ်းသပ်ခြင်း
+# သင်ခန်းစာနမူနာများကို စမ်းသပ်ခြင်း
 
-သင်ခန်းစာ မှတ်စုစာအုပ်များနှင့် ကုဒ်နမူနာများကို live
-Microsoft Foundry / Azure OpenAI စနစ်တစ်ခုအားတည်ဆောက်၍ စမ်းသပ်ခြင်း။ repo တွင်
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) တွင် runner တစ်ခုပါဝင်ပြီး
-Python မှတ်စုစာအုပ်အားလုံးကို headlessly အလုပ်လုပ်စေပြီး PASS/FAIL matrix ကို 출력တယ်။
+သင်ခန်းစာ notebook များနှင့် ကုဒ်နမူနာများကို တိုက်ရိုက်အသုံးပြုနိုင်သော
+Microsoft Foundry / Azure OpenAI စနစ်ထည့်သွင်းမှုနှင့်အတူ အလုပ်လုပ်ကြောင်း အတည်ပြုပါ။ repo တွင် runner တစ်ခု ပါဝင်ပြီး
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) ကို
+Python notebook တစ်ခုစီကို headless ပုံစံဖြင့် လုပ်ဆောင်ကာ PASS/FAIL ဇယားကို ထုတ်ပေးသည်။
 
-## ဘယ်အချိန်တွင် အသုံးပြုမလဲ
-- "ကျွန်ုပ်၏ Azure subscription နှင့်အတူ နိုတ်ဘုတ်များ / ဥပမာများအားလုံးကို စစ်ဆေးခြင်း။"
-- "ပက်ကေ့ဂျ်များကို မြှင့်တင်ခြင်း သို့မဟုတ် မော်ဒယ်များကို ပြောင်းလဲခြင်း ပြီးနောက် သင်တန်းကို Smoke-test ဆောင်ရွက်ခြင်း။"
-- "ဘယ်သင်ခန်းစာများသည် တိုက်ရိုက်စမ်းသပ်မှုမှ အောင်မြင် / မအောင်မြင်နေလဲ?"
+## မည်သည့်အခါ အသုံးပြုမည်
+- "ကျွန်ုပ်၏ Azure subscription နှင့် notebook / နမူနာများအားလုံးကို အတည်ပြုစစ်ဆေးရန်။"
+- "package များကို အဆင့်မြှင့်ခြင်း သို့မဟုတ် model များကို ပြောင်းလဲခြင်းပြီးနောက် သင်တန်းကို smoke-test လုပ်ရန်။"
+- "မည်သည့်သင်ခန်းစာများက တိုက်ရိုက်အလုပ်လုပ်နေဆဲဖြစ်ပြီး / မည်သည့်သင်ခန်းစာများက မအောင်မြင်တော့သနည်း။"
 
-AI Smoke Test GitHub Action (မည်သည့် *deploy လုပ်ထားသော* ကို အတည်ပြုသည့်) အတွက် မသုံးရပေ။ 
-hosted agents — ကြည့်ပါ [`tests/README.md`](../../../tests/README.md))။ ဒီကျွမ်းကျင်မှုက
-notebook များကို ဒေသတွင်းတွင် ချပြင်ပြီး အလုပ်လုပ်စေသည်။
+ဤအရာကို **မ** သုံးပါနှင့် — AI Smoke Test GitHub Action အတွက် (အတည်ပြုသည့်အရာမှာ *ဖြန့်ချိထားသော*
+hosted agent များဖြစ်သည် — ကြည့်ရန် [`tests/README.md`](../../../tests/README.md))။ ဤ skill သည်
+notebook များကို စက်တွင်း၌ လုပ်ဆောင်သည်။
 
-## မတိုင်မီလိုအပ်ချက်များ (ပထမဦးစွာ စစ်ဆေးပါ)
-1. **Python 3.12+** နှင့် course dependencies: `python -m pip install -r requirements.txt`
-   နှင့် executor ကိုလည်း: `python -m pip install nbconvert ipykernel`။
-2. **`.env` ကို repo root တွင်** (ကူးယူပါ [`.env.example`](../../../../../.env.example)) အနည်းဆုံးပါရှိရမည် -
+## ကြိုတင်လိုအပ်ချက်များ (အရင်စစ်ဆေးပါ)
+Python ကို စတင်ခြင်း သို့မဟုတ် dependency များထည့်သွင်းခြင်းမပြုမီ runner နှင့်
+လုပ်ဆောင်ရန်စီစဉ်ထားသော notebook တစ်ခုစီ၏ အကြောင်းအရာကို ပြန်လည်စစ်ဆေးပါ။ ရွေးချယ်မှုကို `-List` Python ကို မစတင်ဘဲ အစမ်းကြည့်ရန်
+ပြန်လည်မစစ်ဆေးရသေးသော PR branch များ သို့မဟုတ် ပြုပြင်မွမ်းမံထားသော clone များကို အထောက်အထားအဖြစ်အသုံးပြုသည့် credential များရှိသော ပတ်ဝန်းကျင်တွင် မလုပ်ဆောင်ပါနှင့်။
+။
+
+1. **Python 3.12+** သင်တန်း၏ dependency များနှင့်အတူ — `python -m pip install -r requirements.txt`
+   အပြင် executor ကိုလည်း ထည့်သွင်းပါ — `python -m pip install nbconvert ipykernel`.
+2. **`.env` repo ၏ root directory တွင်** (မှ ကူးယူပါ [`.env.example`](../../../../../.env.example)) အနည်းဆုံး အောက်ပါတို့ပါဝင်ရမည် —
    - `AZURE_AI_PROJECT_ENDPOINT` — Foundry project endpoint
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — deprecated မဟုတ်သော deployment တစ်ခု (ဥပမာ `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — မပယ်ဖျက်ရသေးသော deployment တစ်ခု (ဥပမာ `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) နှင့် `AZURE_OPENAI_DEPLOYMENT`
-     Azure OpenAI ကိုတိုက်ရိုက်ခေါ်သုံးသော သင်ခန်းစာများအတွက် (သင်ခန်းစာ 06, 02-azure-openai, 14 handoff/human-loop)။
-3. **`az login`** ပြီးစီးပြီးသား — နမူနာများသည် `AzureCliCredential` ဖြင့် Authenticate လုပ်သည် (Entra ID, keyless)။
-4. မော်ဒယ် deployment ရှိပါစေကြောင်းအတည်ပြုပါ -
-   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`။
+     Azure OpenAI ကို တိုက်ရိုက်ခေါ်သည့် သင်ခန်းစာများအတွက် (Lesson 06, 02-azure-openai, 14 handoff/human-loop).
+3. **`az login`** ပြီးစီးသည် — နမူနာများသည် အောက်ပါတို့ကို အသုံးပြု၍ အထောက်အထားပြသည် — `AzureCliCredential` (Entra ID၊ key မလိုဘဲ).
+4. model deployment ရှိကြောင်း အတည်ပြုပါ —
+   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## အတည်ပြုခြင်းကို ပြုလုပ်ခြင်း
+## အတည်ပြုစစ်ဆေးမှုကို လုပ်ဆောင်ခြင်း
 ```powershell
-# All Python notebooks (skips .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# A single lesson, with a longer per-cell timeout
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Just list what would run (no execution)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Explicit interpreter (if `python` is not on PATH, e.g. Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
- စက္ကန့်ကိုလက်ခံပြီး သေချာပြုလုပ်ထားသော မိတ္တူများ၊ per-notebook logs နှင့် `results.json` ကို
-`$env:TEMP\aiab-nbval` သိုလှောင်ပြီး မအောင်မြင်မှု အရေအတွက်နဲ့ ထွက်ခွာသည်။
+အောက်ပါတို့မပါလျှင် လုပ်ဆောင်မှုကို ချက်ချင်းရပ်တန့်သည် — `-TrustSelectedNotebooks` နှင့် ရွေးချယ်မှုတစ်ခု
+(`-Filter`, `-Only`, သို့မဟုတ် `-All`). `-All` ရွေးချယ်မှု filter များနှင့် တွဲသုံး၍မရပါ။
+Filter များသည် အဆင်ပြေစေရန် ရွေးချယ်ပေးသည့်အရာများသာဖြစ်ပြီး လုံခြုံရေးအတားအဆီးများ မဟုတ်ပါ။ အလွန်ကျယ်ပြန့်သော wildcard များကြောင့်
+အသစ်ထည့်ထားသော notebook များ ပါဝင်သွားနိုင်သည်။ ဖိုင်အမည်များကိုသာမကြည့်ဘဲ ရွေးချယ်ထားသော အကြောင်းအရာများကို ပြန်လည်စစ်ဆေးပါ။
 
-အရက်ရှားသော အဆို့အတားများ (shared-subscription HTTP 429 rate limits, ကြိမ်တိုင်း
-`AzureCliCredential` token hiccup တစ်ခဏအကြိမ်ကြိမ် ဖြစ်ခြင်း သို့မဟုတ် timeout) ကို အလိုအလျောက် ပြန်လည်ကြိုးစားသည်
-(`-Retries`, ပုံမှန် 2, `-RetryDelaySeconds` backoff နဲ့, ပုံမှန် 20)။ မော်ဒယ် deployment မှ
-စဉ်ဆက်မပြတ် 429 ဖြစ်နေပါက subscription ၏ GlobalStandard
-TPM quota (`az cognitiveservices usage list -l <region>`) ကိုစစ်ဆေးပါ — တစ်ခုတည်းသော
-deployment ၏ မှတ်တမ်းတိုးမြှင့်ခြင်းသည် *subscription* quota ပြည့်သွားသောအချိန်တွင် အကျိုးမရှိပါ။
+ယုံကြည်စိတ်ချကြောင်း အသိအမှတ်ပြုချက်သည် **sandbox မဟုတ်ပါ၊**, signature စစ်ဆေးချက် သို့မဟုတ်
+notebook သည် လုံခြုံကြောင်း အာမခံချက်လည်း မဟုတ်ပါ။ Notebook ကုဒ်သည် သင့်အသုံးပြုသူ၏ ခွင့်ပြုချက်များဖြင့် လုပ်ဆောင်ပြီး အောက်ပါတို့ကို ဝင်ရောက်အသုံးပြုနိုင်သည် —
+ဖတ်ရှုနိုင်သော ဖိုင်များ၊ (ဥပမာ `.env`), အမွေဆက်ခံထားသော environment variable များ၊ ကွန်ရက်
+ရင်းမြစ်များနှင့် ရရှိနိုင်သော Azure credential များ။ မှတ်တမ်းတင်ထားသော notebook သို့မဟုတ် သန့်ရှင်းသော Git tree ရှိခြင်းက ယုံကြည်စိတ်ချရကြောင်း သက်သေမပြနိုင်ပါ။ အန္တရာယ်ရှိစွာ ပြုပြင်ထားသော runner တစ်ခုက ၎င်း၏ကိုယ်ပိုင်ကာကွယ်မှုကို ဖယ်ရှားနိုင်သည်။
+။
+ယုံကြည်စိတ်ချရသော runner ကို အသုံးပြုပြီး၊
+တကယ်မယုံကြည်ရသော ကုဒ်ကို စစ်ဆေးရန် သို့မဟုတ် လုပ်ဆောင်ရန်လိုပါက credential များနှင့် အထိခိုက်မခံသော mount များမပါဘဲ သီးခြားပြဋ္ဌာန်းထားသော isolation ကို အသုံးပြုပါ။
 
-## ရလဒ်များကို ဖတ်ရှုခြင်း
-- `PASS` — notebook ကို အဆင်ပြေအောင် အဆုံးသတ် cell error မရှိဘဲ run ခြင်း။
-- `FAIL` — ပထမဆုံး `*Error` / `*Exception` ကုဒ်တန်းပြသည်။ သင့်တော်သော
-  `log_*.txt` ကို output directory မှာဖွင့်ပြီး လုံးဝ traceback ကို ကြည့်ရှုပါ။
-- တစ်ခုတည်းသော notebook ၏ မအောင်မြင်မှုကို `-Timeout` (per cell) ဖြင့် ကန့်သတ်ထားပြီး၊ လူ့ loop ၏ cell မှာ ကိုင်တွယ်သေချာမှုမရှိဘဲ
-  `StdinNotImplementedError` အဖြစ် ပြသပါသည်။
+script သည် လုပ်ဆောင်ထားသော မိတ္တူများ၊ notebook တစ်ခုစီအတွက် log များနှင့် `results.json` ကို
+`$env:TEMP\aiab-nbval` ရေးသားပေးပြီး မအောင်မြင်မှုအရေအတွက်ကို exit code အဖြစ် ပြန်ပေးသည်။
 
-## အပိုအရင်းအမြစ်များ လိုအပ်သော သင်ခန်းစာများ (မရှိမဖြစ် ပြုတ်မည်ဟုမျှော်လင့်)
-| သင်ခန်းစာ | အပို လိုအပ်ချက် |
+ယာယီမအောင်မြင်မှုများဖြစ်သည့် (မျှဝေသုံးစွဲသော subscription တွင် HTTP 429 rate limit များ၊ တစ်ခါတစ်ရံဖြစ်သော
+`AzureCliCredential` token ပြဿနာ သို့မဟုတ် အချိန်ကုန်ဆုံးမှုတို့ကို) အလိုအလျောက် ပြန်လည်ကြိုးစားသည်
+(`-Retries`, မူလတန်ဖိုး 2 ကြိမ်၊ `-RetryDelaySeconds` စောင့်ဆိုင်းချိန်ကို တိုးမြှင့်ခြင်းဖြင့်၊ မူလတန်ဖိုး 20)။ အကယ်၍
+model deployment တစ်ခုတွင် 429 မကြာခဏဖြစ်နေပါက subscription ၏ GlobalStandard
+TPM quota ကို (`az cognitiveservices usage list -l <region>`) စစ်ဆေးပါ — တစ်ခုတည်းသော
+deployment ၏ capacity ကို တိုးမြှင့်ခြင်းက *subscription* quota ပြည့်နေသည့်အခါ အထောက်အကူမဖြစ်ပါ။
+
+## ရလဒ်များကို အဓိပ္ပာယ်ဖော်ခြင်း
+- `PASS` — notebook သည် cell အမှားမရှိဘဲ အစမှအဆုံး လုပ်ဆောင်ခဲ့သည်။
+- `FAIL` — ပထမ `*Error` / `*Exception` စာကြောင်းကို ပြထားသည်။ traceback အပြည့်အစုံကို ကြည့်ရန် output directory ထဲရှိ ကိုက်ညီသော
+  `log_*.txt` ဖိုင်ကို ဖွင့်ပါ။
+- Notebook တစ်ခုတည်း၏ မအောင်မြင်မှုကို `-Timeout` (cell တစ်ခုစီအတွက်)ကန့်သတ်ထားသဖြင့် ရပ်တန့်နေသော
+  လူပါဝင်ဆောင်ရွက်ရသည့် cell သည် `StdinNotImplementedError` တွင် ပေါ်လာပြီး လုပ်ဆောင်မှုကို အကန့်အသတ်မရှိ စောင့်ဆိုင်းနေစေမည်မဟုတ်ပါ။
+
+## အပိုရင်းမြစ်များလိုအပ်သော သင်ခန်းစာများ (ထိုရင်းမြစ်များမရှိလျှင် မအောင်မြင်ရန် မျှော်လင့်ထားသည်)
+| သင်ခန်းစာ | အပိုလိုအပ်ချက် |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, key) — in-memory fallback လမ်းကြောင်းပါရှိသည် |
-| 11 MCP / GitHub | GitHub MCP server + PAT |
-| 13 memory (cognee) | `cognee` ကို model provider ဖြင့် ဖြည့်စွက်ထားသည် |
-| 15 browser-use | Playwright browsers ထည့်သွင်းထားသည် (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry Local runtime နှင့် Qwen model ကြိုးပမ်းကုန်ပြီး (on-device, မိုဃ်းမှမဟုတ်) |
-| `*-dotnet-*` notebooks | .NET Interactive kernel (default အနေဖြင့် ထားမှပိတ်ထားတယ်; `-IncludeDotnet` ကို အသုံးပြုပါ) |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, key) — မမ်မိုရီအတွင်း fallback နည်းလမ်းတစ်ခု ပါဝင်သည် |
+| 11 MCP / GitHub | GitHub MCP server နှင့် PAT |
+| 13 memory (cognee) | `cognee` model provider တစ်ခုဖြင့် စီစဉ်သတ်မှတ်ထားသည် |
+| 15 browser-use | Playwright browser များကို ထည့်သွင်းထားရမည် (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Local runtime နှင့် ဒေါင်းလုဒ်လုပ်ထားသော Qwen model တစ်ခု (စက်ပေါ်တွင် လုပ်ဆောင်သည်၊ cloud မလိုပါ) |
+| `*-dotnet-*` notebook များ | .NET Interactive kernel (မူလအားဖြင့် ဖယ်ထုတ်ထားသည်။ အသုံးပြုရန် `-IncludeDotnet`) |
 
-## ပြန်တင်ပြခြင်း
-သင်ခန်းစာ အလိုက် အုပ်စုဖွဲ့ပြီး PASS/FAIL အဇယားအဖြစ် အနှစ်ချုပ်တင်ပြပါ။ အမှန်တကယ် ပြောင်းလဲမှုများ
-(ကုဒ်/config အမှားများ ပြင်ဆင်ရန်) နှင့် ပတ်ဝန်းကျင်ဆိုင်ရာ ပြဿနာများ (Search/Foundry Local/PAT မရှိခြင်း) ကို ခွဲခြားပါ။
-နှင့် ပျက်ကွက်ခြင်း တစ်ခုချင်းစီအတွက် မအောင်မြင်သော `log_*.txt` ကို ဖော်ပြပါ။
+## ပြန်လည်တင်ပြခြင်း
+PASS/FAIL ဇယားအဖြစ် သင်ခန်းစာအလိုက် အုပ်စုဖွဲ့၍ အကျဉ်းချုပ်တင်ပြပါ။ ပြင်ဆင်ရန်လိုအပ်သော အမှန်တကယ် regression များကို သီးခြားဖော်ပြပါ။
+(ကုဒ်/ပြင်ဆင်ရမည့် config ချို့ယွင်းချက်များ) နှင့် ပတ်ဝန်းကျင်ဆိုင်ရာ လိုအပ်ချက်မပြည့်မှုများကို ခွဲခြားပါ (Search မရှိခြင်း/Foundry Local/PAT),
+တို့ကို ဖော်ပြပြီး အမှန်တကယ် မအောင်မြင်မှုတစ်ခုစီအတွက် မအောင်မြင်သော `log_*.txt` ကို ကိုးကားဖော်ပြပါ။
 
 ---
 

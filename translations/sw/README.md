@@ -8,18 +8,18 @@
 [![Wachangiaji wa GitHub](https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
 [![Masuala ya GitHub](https://img.shields.io/github/issues/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/issues/?WT.mc_id=academic-105485-koreyst)
 [![Maombi ya kuvuta ya GitHub](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
-[![Tunakaribisha PR](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
+[![Tunakaribisha maombi ya kuvuta](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
 ### 🌐 Usaidizi wa Lugha Nyingi
 
-#### Tafsiri zinazosimamiwa kwa [Co-op Translator](https://github.com/Azure/co-op-translator)
+#### Tafsiri zinazodumishwa na [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Kiarabu](../ar/README.md) | [Kibengali](../bn/README.md) | [Kibulgaria](../bg/README.md) | [Kiburma (Myanmar)](../my/README.md) | [Kichina (Kilichorahisishwa)](../zh-CN/README.md) | [Kichina (Cha Jadi, Hong Kong)](../zh-HK/README.md) | [Kichina (Cha Jadi, Macau)](../zh-MO/README.md) | [Kichina (Cha Jadi, Taiwan)](../zh-TW/README.md) | [Kikroatia](../hr/README.md) | [Kicheki](../cs/README.md) | [Kidenmaki](../da/README.md) | [Kiholanzi](../nl/README.md) | [Kiestonia](../et/README.md) | [Kifini](../fi/README.md) | [Kifaransa](../fr/README.md) | [Kijerumani](../de/README.md) | [Kigiriki](../el/README.md) | [Kiebrania](../he/README.md) | [Kihindi](../hi/README.md) | [Kihungaria](../hu/README.md) | [Kiindonesia](../id/README.md) | [Kiitaliano](../it/README.md) | [Kijapani](../ja/README.md) | [Kikannada](../kn/README.md) | [Kikhmer](../km/README.md) | [Kikorea](../ko/README.md) | [Kilithuania](../lt/README.md) | [Kimalei](../ms/README.md) | [Kimalayalam](../ml/README.md) | [Kimarathi](../mr/README.md) | [Kinepali](../ne/README.md) | [Pijini ya Nigeria](../pcm/README.md) | [Kinorwei](../no/README.md) | [Kiajemi (Farsi)](../fa/README.md) | [Kipolandi](../pl/README.md) | [Kireno (Brazili)](../pt-BR/README.md) | [Kireno (Ureno)](../pt-PT/README.md) | [Kipunjabi (Gurmukhi)](../pa/README.md) | [Kiromania](../ro/README.md) | [Kirusi](../ru/README.md) | [Kiserbia (Kisiriliki)](../sr/README.md) | [Kislovakia](../sk/README.md) | [Kislovenia](../sl/README.md) | [Kihispania](../es/README.md) | [Kiswahili](./README.md) | [Kiswidi](../sv/README.md) | [Kitagalogi (Kifilipino)](../tl/README.md) | [Kitamil](../ta/README.md) | [Kitelugu](../te/README.md) | [Kithai](../th/README.md) | [Kituruki](../tr/README.md) | [Kiukraini](../uk/README.md) | [Kiurdu](../ur/README.md) | [Kivietinamu](../vi/README.md)
+[Kiarabu](../ar/README.md) | [Kibengali](../bn/README.md) | [Kibulgaria](../bg/README.md) | [Kiburma (Myanmar)](../my/README.md) | [Kichina (Kilichorahisishwa)](../zh-CN/README.md) | [Kichina (Cha Jadi, Hong Kong)](../zh-HK/README.md) | [Kichina (Cha Jadi, Macau)](../zh-MO/README.md) | [Kichina (Cha Jadi, Taiwan)](../zh-TW/README.md) | [Kroeshia](../hr/README.md) | [Kicheki](../cs/README.md) | [Kidenmaki](../da/README.md) | [Kiholanzi](../nl/README.md) | [Kiestonia](../et/README.md) | [Kifini](../fi/README.md) | [Kifaransa](../fr/README.md) | [Kijerumani](../de/README.md) | [Kigiriki](../el/README.md) | [Kiebrania](../he/README.md) | [Kihindi](../hi/README.md) | [Kihungaria](../hu/README.md) | [Kiindonesia](../id/README.md) | [Kiitaliano](../it/README.md) | [Kijapani](../ja/README.md) | [Kikanada](../kn/README.md) | [Kikambodia](../km/README.md) | [Kikorea](../ko/README.md) | [Kilithuania](../lt/README.md) | [Kimalesia](../ms/README.md) | [Kimalayalam](../ml/README.md) | [Kimarathi](../mr/README.md) | [Kinepali](../ne/README.md) | [Pidgin ya Nigeria](../pcm/README.md) | [Kinorwe](../no/README.md) | [Kiajemi (Kiajemi)](../fa/README.md) | [Kipolandi](../pl/README.md) | [Kireno (Brazili)](../pt-BR/README.md) | [Kireno (Ureno)](../pt-PT/README.md) | [Kipunjabi (Gurmukhi)](../pa/README.md) | [Kiromania](../ro/README.md) | [Kirusi](../ru/README.md) | [Kiserbia (Kiriliki)](../sr/README.md) | [Kislovakia](../sk/README.md) | [Kislovenia](../sl/README.md) | [Kihispania](../es/README.md) | [Kiswahili](./README.md) | [Kiswidi](../sv/README.md) | [Kitagalogi (Kifilipino)](../tl/README.md) | [Kitamil](../ta/README.md) | [Kitelugu](../te/README.md) | [Kithai](../th/README.md) | [Kituruki](../tr/README.md) | [Kiukrainia](../uk/README.md) | [Kiurdu](../ur/README.md) | [Kivietinamu](../vi/README.md)
 
-> **Unapendelea Kuunganisha Kwenye Kompyuta Yako?**
+> **Unapendelea Kuklonisha Kwenye Kompyuta Yako?**
 >
-> Hifadhi hii ina tafsiri za lugha zaidi ya 50, zinazoongeza kwa kiasi kikubwa ukubwa wa upakuaji. Ili kuunganisha bila tafsiri, tumia sparse checkout:
+> Hazina hii ina tafsiri za lugha zaidi ya 50, ambazo huongeza kwa kiasi kikubwa ukubwa wa upakuaji. Ili kuiklonisha bila tafsiri, tumia sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -38,7 +38,7 @@
 > Hii inakupa kila kitu unachohitaji ili kukamilisha kozi kwa upakuaji wa haraka zaidi.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Kwa chaguo zaidi za lugha, tazama [lugha zinazotumika na Co-op Translator](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md).**
+**Kwa chaguo za ziada za lugha, tazama [lugha zinazotumika katika Co-op Translator](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md).**
 
 [![Wanaofuatilia GitHub](https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst)
 [![Fork za GitHub](https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst)
@@ -49,76 +49,76 @@
 
 ## 🌱 Kuanza
 
-Kozi hii ina masomo yanayohusu misingi ya kujenga Mawakala wa AI. Kila somo linashughulikia mada yake, kwa hiyo anza popote upendapo!
+Kozi hii ina masomo yanayofundisha misingi ya kujenga Mawakala wa AI. Kila somo linashughulikia mada yake, kwa hivyo unaweza kuanza popote upendapo!
 
-Kozi hii inapatikana katika lugha nyingi. Nenda kwenye [lugha zinazopatikana hapa](#-multi-language-support). 
+Kozi hii ina usaidizi wa lugha nyingi. Nenda kwenye [lugha zinazopatikana hapa](#-multi-language-support). 
 
-Ikiwa ungependa njia ya kujifunza inayopendekezwa na vidokezo vya mapitio kwa kila somo, tazama [Mwongozo wa Masomo](./STUDY_GUIDE.md).
+Ikiwa ungependa kupata mwongozo wa kujifunza unaopendekezwa na vidokezo vya mapitio kwa kila somo, tazama [Mwongozo wa Kujifunza](./STUDY_GUIDE.md).
 
-Ikiwa hii ni mara yako ya kwanza kujenga kwa kutumia miundo ya AI zalishi, angalia kozi yetu ya [AI Zalishi kwa Wanaoanza](https://aka.ms/genai-beginners), inayojumuisha masomo 21 kuhusu kujenga kwa kutumia GenAI.
+Ikiwa hii ni mara yako ya kwanza kujenga kwa kutumia modeli za AI Zalishi, angalia [AI Zalishi kwa Wanaoanza](https://aka.ms/genai-beginners) kozi, inayojumuisha masomo 21 kuhusu kujenga kwa kutumia GenAI.
 
-Usisahau [kuweka nyota (🌟) kwenye hifadhi hii](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) na [kuunda fork ya hifadhi hii](https://github.com/microsoft/ai-agents-for-beginners/fork) ili kuendesha msimbo.
+Usisahau kuweka [nyota kwenye (🌟) hazina hii](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) na [ufanye fork ya hazina hii](https://github.com/microsoft/ai-agents-for-beginners/fork) ili kuendesha msimbo.
 
-### Kutana na Wanafunzi Wengine, Pata Majibu ya Maswali Yako
+### Kutana na Wanafunzi Wenzako na Upate Majibu ya Maswali Yako
 
-Ukikwama au una maswali yoyote kuhusu kujenga Mawakala wa AI, jiunge na Kituo chetu maalum cha Discord katika [Discord ya Microsoft Foundry](https://aka.ms/ai-agents/discord).
+Ukikwama au una maswali yoyote kuhusu kujenga Mawakala wa AI, jiunge na kituo chetu maalumu cha Discord kwenye [Discord ya Microsoft Foundry](https://aka.ms/ai-agents/discord).
 
 ### Unachohitaji 
 
-Kila somo katika kozi hii linajumuisha mifano ya msimbo, inayopatikana katika folda ya code_samples. Unaweza [kuunda fork ya hifadhi hii](https://github.com/microsoft/ai-agents-for-beginners/fork) ili kuunda nakala yako mwenyewe.  
+Kila somo katika kozi hii linajumuisha mifano ya msimbo, inayopatikana kwenye code_samples folda. Unaweza [kufanya fork ya hazina hii](https://github.com/microsoft/ai-agents-for-beginners/fork) ili kuunda nakala yako mwenyewe.  
 
-Daftari kuu za Python huendesha mawakala wa Microsoft Agent Framework katika kernel yako ya Jupyter na kuita Responses API kwenye mradi wa Microsoft Foundry. Kuendesha daftari hakusambazi wakala. Masomo ya baadaye yanahusu mawakala wa vidokezo vinavyosimamiwa na kusambaza msimbo wako mwenyewe kama wakala mwenyeji.
+Notibuku kuu za Python huendesha mawakala wa Microsoft Agent Framework ndani ya kernel yako ya Jupyter na kuita Responses API kwenye mradi wa Microsoft Foundry. Kuendesha notibuku hakusambazi wakala. Masomo ya baadaye yanashughulikia mawakala wa vidokezo wanaosimamiwa na kusambaza msimbo wako mwenyewe kama wakala mwenyeji.
 
-- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — usajili wa Azure unahitajika kwa mifano ya wingu. Akaunti ya kibinafsi ya Microsoft inaweza kutumika; akaunti ya kazini au shuleni na mpangaji mpya hazihitajiki. Tazama [Usanidi wa Kozi](./00-course-setup/README.md) kwa maelezo ya kuingia na ufikiaji wa mradi.
+- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — mifano ya wingu inahitaji usajili wa Azure. Unaweza kutumia akaunti binafsi ya Microsoft; akaunti ya kazini au shuleni na mpangaji mpya hazihitajiki. Tazama [Mipangilio ya Kozi](./00-course-setup/README.md) kwa maelezo ya kuingia na ufikiaji wa mradi.
 
 Kozi hii inatumia mifumo na huduma zifuatazo za Mawakala wa AI kutoka Microsoft:
 
 - [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/agent-framework/overview/)
 - [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 
-Baadhi ya mifano ya msimbo pia inatumia watoa huduma mbadala wanaooana na OpenAI kama vile [MiniMax](https://platform.minimaxi.com/), ambayo hutoa miundo yenye muktadha mpana (hadi tokeni 204K). Tazama [Usanidi wa Kozi](./00-course-setup/README.md) kwa maelezo ya usanidi.
+Baadhi ya sampuli za msimbo pia zinaunga mkono watoa huduma mbadala wanaooana na OpenAI kama vile [MiniMax](https://platform.minimaxi.com/), inayotoa modeli zenye muktadha mkubwa (hadi tokeni 204K). Tazama [Mipangilio ya Kozi](./00-course-setup/README.md) kwa maelezo ya usanidi.
 
-Kwa maelezo zaidi kuhusu kuendesha msimbo wa kozi hii, nenda kwenye [Usanidi wa Kozi](./00-course-setup/README.md).
+Kwa maelezo zaidi kuhusu kuendesha msimbo wa kozi hii, nenda kwenye [Mipangilio ya Kozi](./00-course-setup/README.md).
 
 ## 🙏 Ungependa kusaidia?
 
-Je, una mapendekezo au umepata makosa ya tahajia au ya msimbo? [Wasilisha suala](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) au [Unda ombi la kuvuta](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
+Je, una mapendekezo au umegundua makosa ya tahajia au ya msimbo? [Fungua suala](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) au [Unda ombi la kuvuta](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
 
 
 ## 📂 Kila somo linajumuisha
 
-- Somo lililoandikwa katika README yake, likiwa na video pale inapopatikana
-- Mifano ya msimbo ya Python na/au .NET; mifano mingi ya Python ya wingu hutumia Microsoft Agent Framework pamoja na Microsoft Foundry
-- Viungo vya nyenzo za ziada ili kuendelea na masomo yako
+- Somo lililoandikwa kwenye README yake, pamoja na video inapopatikana
+- Python na/au sampuli za msimbo za .NET; mifano mingi ya Python ya wingu hutumia Microsoft Agent Framework pamoja na Microsoft Foundry
+- Viungo vya nyenzo za ziada ili kuendeleza ujifunzaji wako
 
 
 ## 🗃️ Masomo
 
-| **Somo**                                   | **Maandishi na Msimbo**                                    | **Video**                                                  | **Masomo ya Ziada**                                                                     |
+| **Somo**                                   | **Maandishi na Msimbo**                                    | **Video**                                                  | **Kujifunza Zaidi**                                                                     |
 |----------------------------------------------|----------------------------------------------------|------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| Utangulizi wa Mawakala wa AI na Matumizi ya Mawakala       | [Kiungo](./01-intro-to-ai-agents/README.md)          | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Kuchunguza Mifumo ya Uwakala wa AI              | [Kiungo](./02-explore-agentic-frameworks/README.md)  | [Video](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Kuelewa Miundo ya Usanifu wa Uwakala wa AI     | [Kiungo](./03-agentic-design-patterns/README.md)     | [Video](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Muundo wa Matumizi ya Zana                      | [Kiungo](./04-tool-use/README.md)                    | [Video](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| RAG ya Kiuwakala                                  | [Kiungo](./05-agentic-rag/README.md)                 | [Video](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Utangulizi wa Mawakala wa AI na Matumizi Yao       | [Kiungo](./01-intro-to-ai-agents/README.md)          | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Kuchunguza Mifumo ya Mawakala wa AI              | [Kiungo](./02-explore-agentic-frameworks/README.md)  | [Video](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Kuelewa Miundo ya Usanifu wa Mawakala wa AI     | [Kiungo](./03-agentic-design-patterns/README.md)     | [Video](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Muundo wa Usanifu wa Matumizi ya Zana                      | [Kiungo](./04-tool-use/README.md)                    | [Video](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| RAG ya Kiwakala                                  | [Kiungo](./05-agentic-rag/README.md)                 | [Video](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Kujenga Mawakala wa AI Wanaoaminika               | [Kiungo](./06-building-trustworthy-agents/README.md) | [Video](https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK ) | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Muundo wa Upangaji                      | [Kiungo](./07-planning-design/README.md)             | [Video](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Muundo wa Mawakala Wengi                   | [Kiungo](./08-multi-agent/README.md)                 | [Video](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Muundo wa Utambuzi wa Fikra                 | [Kiungo](./09-metacognition/README.md)               | [Video](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Mawakala wa AI katika Uzalishaji                      | [Kiungo](./10-ai-agents-production/README.md)        | [Video](https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Kutumia Itifaki za Kiuwakala (MCP, A2A na NLWeb) | [Kiungo](./11-agentic-protocols/README.md)           | [Video](https://youtu.be/X-Dh9R3Opn8)                                 | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Muundo wa Usanifu wa Mipango                      | [Kiungo](./07-planning-design/README.md)             | [Video](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Muundo wa Usanifu wa Mawakala Wengi                   | [Kiungo](./08-multi-agent/README.md)                 | [Video](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Muundo wa Usanifu wa Utambuzi wa Fikra za Mtu                 | [Kiungo](./09-metacognition/README.md)               | [Video](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Mawakala wa AI Katika Mazingira ya Uzalishaji                      | [Kiungo](./10-ai-agents-production/README.md)        | [Video](https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl)  | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Kutumia Itifaki za Kiwakala (MCP, A2A na NLWeb) | [Kiungo](./11-agentic-protocols/README.md)           | [Video](https://youtu.be/X-Dh9R3Opn8)                                 | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | Uhandisi wa Muktadha kwa Mawakala wa AI            | [Kiungo](./12-context-engineering/README.md)         | [Video](https://youtu.be/F5zqRV7gEag)                                 | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Kusimamia Kumbukumbu za Kiuwakala                      | [Kiungo](./13-agent-memory/README.md)     |      [Video](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
+| Kusimamia Kumbukumbu za Kiwakala                      | [Kiungo](./13-agent-memory/README.md)     |      [Video](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
 | Kuchunguza Microsoft Agent Framework                         | [Kiungo](./14-microsoft-agent-framework/README.md)                            |                                                            |                                                                                        |
-| Kujenga Mawakala wa Matumizi ya Kompyuta (CUA)           | [Kiungo](./15-browser-use/README.md)     |                                                            | [Kiungo](https://docs.browser-use.com/examples/templates/playwright-integration)         |
-| Kusambaza Mawakala Wanaoweza Kupanuliwa                    | [Kiungo](./16-deploying-scalable-agents/README.md) |                                                    | [Kiungo](https://learn.microsoft.com/azure/foundry/agents/overview)                      |
+| Kujenga Mawakala Wanaotumia Kompyuta (CUA)           | [Kiungo](./15-browser-use/README.md)     |                                                            | [Kiungo](https://docs.browser-use.com/examples/templates/playwright-integration)         |
+| Kusambaza Mawakala Wanaoweza Kukua                    | [Kiungo](./16-deploying-scalable-agents/README.md) |                                                    | [Kiungo](https://learn.microsoft.com/azure/foundry/agents/overview)                      |
 | Kuunda Mawakala wa AI wa Ndani                     | [Kiungo](./17-creating-local-ai-agents/README.md)  |                                                    | [Kiungo](https://learn.microsoft.com/azure/foundry-local/get-started)                   |
 | Kulinda Mawakala wa AI                           | [Kiungo](./18-securing-ai-agents/README.md)  |                                                            | [Kiungo](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 
 ## 🎒 Kozi Nyingine
 
-Timu yetu hutengeneza kozi nyingine! Ziangalie:
+Timu yetu hutengeneza kozi nyingine! Angalia:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -155,45 +155,45 @@ Timu yetu hutengeneza kozi nyingine! Ziangalie:
 ---
  
 ### Mfululizo wa Copilot
-[![Copilot kwa Upangaji Programu wa Ushirikiano na AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
+[![Copilot kwa Upangaji Programu Shirikishi wa AI](https://img.shields.io/badge/Copilot%20for%20AI%20Paired%20Programming-FACC15?style=for-the-badge&labelColor=E5E7EB&color=FACC15)](https://aka.ms/GitHubCopilotAI?WT.mc_id=academic-105485-koreyst)
 [![Copilot kwa C#/.NET](https://img.shields.io/badge/Copilot%20for%20C%23/.NET-FBBF24?style=for-the-badge&labelColor=E5E7EB&color=FBBF24)](https://github.com/microsoft/mastering-github-copilot-for-dotnet-csharp-developers?WT.mc_id=academic-105485-koreyst)
-[![Safari ya Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
+[![Matukio ya Copilot](https://img.shields.io/badge/Copilot%20Adventure-FDE68A?style=for-the-badge&labelColor=E5E7EB&color=FDE68A)](https://github.com/microsoft/CopilotAdventures?WT.mc_id=academic-105485-koreyst)
 <!-- CO-OP TRANSLATOR OTHER COURSES END -->
 
-## 🌟 Shukrani za Jumuiya
+## 🌟 Shukrani kwa Jumuiya
 
-Tunamshukuru [Shivam Goyal](https://www.linkedin.com/in/shivam2003/) kwa kuchangia sampuli muhimu za msimbo zinazoonyesha RAG ya Kiajenti. 
+Tunamshukuru [Shivam Goyal](https://www.linkedin.com/in/shivam2003/) kwa kuchangia mifano muhimu ya msimbo inayoonyesha RAG ya Kiajenti. 
 
 ## Kuchangia
 
-Mradi huu unakaribisha michango na mapendekezo.  Michango mingi inahitaji ukubali
-Mkataba wa Leseni ya Wachangiaji (CLA) unaoeleza kuwa una haki ya kutupatia, na kwa kweli unatupatia,
+Mradi huu unakaribisha michango na mapendekezo. Michango mingi inahitaji ukubali
+Mkataba wa Leseni ya Mchangiaji (CLA) ukithibitisha kwamba una haki ya kutupatia, na kwa hakika unatupatia
 haki za kutumia mchango wako. Kwa maelezo zaidi, tembelea <https://cla.opensource.microsoft.com>.
 
-Unapotuma ombi la kuvuta (pull request), roboti ya CLA itaamua kiotomatiki kama unahitaji kutoa
-CLA na kuweka alama zinazofaa kwenye PR (kwa mfano, ukaguzi wa hali, maoni). Fuata tu maagizo
-yaliyotolewa na roboti. Utahitaji kufanya hivi mara moja tu kwa hazina zote zinazotumia CLA yetu.
+Unapotuma ombi la kuvuta mabadiliko (pull request), roboti ya CLA itaamua kiotomatiki ikiwa unahitaji kutoa
+CLA na kuweka maelezo yanayofaa kwenye PR (kwa mfano, ukaguzi wa hali, maoni). Fuata tu maagizo
+yaliyotolewa na roboti. Utahitaji kufanya hivi mara moja tu katika hazina zote zinazotumia CLA yetu.
 
-Mradi huu umechukua [Kanuni za Maadili za Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/).
+Mradi huu umepitisha [Kanuni za Maadili ya Chanzo Huria za Microsoft](https://opensource.microsoft.com/codeofconduct/).
 Kwa maelezo zaidi, tazama [Maswali Yanayoulizwa Mara kwa Mara kuhusu Kanuni za Maadili](https://opensource.microsoft.com/codeofconduct/faq/) au
-wasiliana na [opencode@microsoft.com](mailto:opencode@microsoft.com) ukiwa na maswali au maoni yoyote ya ziada.
+wasiliana na [opencode@microsoft.com](mailto:opencode@microsoft.com) ukiwa na maswali au maoni mengine yoyote.
 
 ## Alama za Biashara
 
-Mradi huu unaweza kuwa na alama za biashara au nembo za miradi, bidhaa au huduma. Matumizi yaliyoidhinishwa ya alama za biashara au
-nembo za Microsoft yanategemea na lazima yafuate
-[Mwongozo wa Alama za Biashara na Chapa wa Microsoft](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
-Matumizi ya alama za biashara au nembo za Microsoft katika matoleo yaliyorekebishwa ya mradi huu hayapaswi kusababisha mkanganyiko au kudokeza udhamini wa Microsoft.
+Mradi huu unaweza kuwa na alama za biashara au nembo za miradi, bidhaa au huduma. Matumizi yaliyoidhinishwa ya alama za biashara au nembo za Microsoft
+yanategemea na lazima yafuate
+[Miongozo ya Alama za Biashara na Chapa ya Microsoft](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
+Matumizi ya alama za biashara au nembo za Microsoft katika matoleo yaliyorekebishwa ya mradi huu hayapaswi kusababisha mkanganyiko au kuashiria ufadhili wa Microsoft.
 Matumizi yoyote ya alama za biashara au nembo za wahusika wengine yanategemea sera za wahusika hao.
 
-## Kupata Usaidizi
+## Pata Usaidizi
 
 
-Ukikwama au una maswali yoyote kuhusu kuunda programu za AI, jiunge na:
+Ukiwa umekwama au una maswali yoyote kuhusu kutengeneza programu za AI, jiunge na:
 
-[![Discord ya Microsoft Foundry](https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&logo=discord&color=5865f2&logoColor=fff)](https://aka.ms/foundry/discord)
+[![Microsoft Foundry Discord](https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&logo=discord&color=5865f2&logoColor=fff)](https://aka.ms/foundry/discord)
 
-Ikiwa una maoni kuhusu bidhaa au umekumbana na hitilafu wakati wa kuunda, tembelea:
+Ikiwa una maoni kuhusu bidhaa au unakumbana na hitilafu unapoitengeneza, tembelea:
 
 [![Jukwaa la Wasanidi Programu la Microsoft Foundry](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 

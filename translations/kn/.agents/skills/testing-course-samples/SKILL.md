@@ -3,78 +3,99 @@ name: testing-course-samples
 ---
 # ಕೋರ್ಸ್ ಮಾದರಿಗಳನ್ನು ಪರೀಕ್ಷಿಸುವುದು
 
-ಪಾಠದ ನೋಟ್‌ಬುಕುಗಳು ಮತ್ತು ಕೋಡ್ ಮಾದರಿಗಳು ಲೈವ್ Microsoft Foundry / Azure OpenAI ಸೆಟ್‌ಅಪ್ ವಿರುದ್ಧ ಚಾಲನೆಯಲ್ಲಿವೆ ಎಂದು
-ಮಾನ್ಯವಿಡಿ. ರೆಪೋದಲ್ಲಿ
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) ನಲ್ಲಿ ಒಂದು ರನ್ನರ್ ಕಳುಹಿಸಲಾಗಿದೆ
-ಅದು ಪ್ರತೀ ಪೈಥಾನ್ ನೋಟ್‌ಬುಕ್ ಅನ್ನು ಹೆಡ್‌ಲೆಸ್ ಆಗಿ ಕಾರ್ಯಗತಗೊಳಿಸಿ PASS/FAIL ಮ್ಯಾಟ್ರಿಕ್ಸ್ ಅನ್ನು ಮುದ್ರಿಸುತ್ತದೆ.
+ಪಾಠದ ನೋಟ್‌ಬುಕ್‌ಗಳು ಮತ್ತು ಕೋಡ್ ಮಾದರಿಗಳು ಲೈವ್
+Microsoft Foundry / Azure OpenAI ಸೆಟಪ್‌ನಲ್ಲಿ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತವೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ. ರೆಪೊದಲ್ಲಿ ರನ್ನರ್ ಇದೆ:
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) ಅದು
+ಪ್ರತಿಯೊಂದು Python ನೋಟ್‌ಬುಕ್ ಅನ್ನು ಹೆಡ್‌ಲೆಸ್ ಆಗಿ ಕಾರ್ಯಗತಗೊಳಿಸಿ PASS/FAIL ಮ್ಯಾಟ್ರಿಕ್ಸ್ ಅನ್ನು ಮುದ್ರಿಸುತ್ತದೆ.
 
-## ಯಾವಾಗ ಬಳಸುವುದು
-- "ನನ್ನ Azure ಸಬ್ಸ್ಕ್ರಿಪ್‌ಷನ್ ವಿರುದ್ಧ ಎಲ್ಲಾ ನೋಟ್‌ಬುಕ್‌ಗಳು / ಮಾದರಿಗಳನ್ನು ಮಾನ್ಯವಿಡಿ."
-- "ಪ್ಯಾಕೇಜುಗಳನ್ನು ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿದ ನಂತರ ಅಥವಾ ಮಾದರಿಗಳನ್ನು ಬದಲಾಯಿಸಿದ ನಂತರ ಕೋರ್ಸ್‌ನ್ನು ಸ್ಮೋಕ್-ಟೆಸ್ಟ್ ಮಾಡಿ."
-- "ಯಾವ ಪಾಠಗಳು ಇನ್ನೂ ಲೈವ್‌ನಲ್ಲಿ ಪಾಸ್ / ಫೇಲಾಗಿವೆ?"
+## ಯಾವಾಗ ಬಳಸಬೇಕು
+- "ನನ್ನ Azure subscription ವಿರುದ್ಧ ಎಲ್ಲಾ ನೋಟ್‌ಬುಕ್ / ಮಾದರಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ."
+- "ಪ್ಯಾಕೇಜ್‌ಗಳನ್ನು ಅಪ್‌ಗ್ರೇಡ್ ಮಾಡಿದ ನಂತರ ಅಥವಾ ಮಾದರಿಗಳನ್ನು ಬದಲಾಯಿಸಿದ ನಂತರ ಕೋರ್ಸ್‌ನ ಸ್ಮೋಕ್ ಪರೀಕ್ಷೆ ಮಾಡಿ."
+- "ಲೈವ್‌ನಲ್ಲಿ ಯಾವ ಪಾಠಗಳು ಯಶಸ್ವಿಯಾಗುತ್ತವೆ / ವಿಫಲವಾಗುತ್ತವೆ?"
 
-AI ಸ್ಮೋಕ್ ಟೆಸ್ಟ್ GitHub ಕ್ರಿಯೆ (deploy ಆದುದನ್ನು ಮಾನ್ಯ ಮಾಡುವಂತೆ)ಗಾಗಿ ಇದನ್ನು **ಬಳಸಬೇಡಿ**.
-ಹೋಸ್ಟ್ ಮಾಡಿದ ಏಜೆಂಟ್ಗಳು — ನೋಡಿ [`tests/README.md`](../../../tests/README.md)). ಈ ಕೌಶಲ್ಯವು
-ನೋಟ್‌ಬುಕ್‌ಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ನಿರ್ವಹಿಸುತ್ತದೆ.
+ಇದನ್ನು **ಬಳಸಬೇಡಿ** AI Smoke Test GitHub Action ಗಾಗಿ (ಇದು ಪರಿಶೀಲಿಸುವ *ನಿಯೋಜಿಸಲಾದ*
+ಹೋಸ್ಟ್ ಮಾಡಿದ ಏಜೆಂಟ್‌ಗಳು — ನೋಡಿ [`tests/README.md`](../../../tests/README.md)). ಈ ಸ್ಕಿಲ್
+ನೋಟ್‌ಬುಕ್‌ಗಳನ್ನು ಸ್ಥಳೀಯವಾಗಿ ಕಾರ್ಯಗತಗೊಳಿಸುತ್ತದೆ.
 
 ## ಪೂರ್ವಾಪೇಕ್ಷಿತಗಳು (ಮೊದಲು ಪರಿಶೀಲಿಸಿ)
-1. **Python 3.12+** ಕೋರ್ಸ್ ಅವಲಂಬನೆಗಳೊಂದಿಗೆ: `python -m pip install -r requirements.txt`
-   ಜೊತೆಗೆ ಎಕ್ಸಿಕ್ಯೂಟರ್: `python -m pip install nbconvert ipykernel`.
-2. **`.env` ರೆಪೊ ಮೂಲದಲ್ಲಿ** (ನಕಲು ಮಾಡಿ [`.env.example`](../../../../../.env.example)) ಕನಿಷ್ಠ:
-   - `AZURE_AI_PROJECT_ENDPOINT` — ಫೌಂಡರಿ ಪ್ರಾಜೆಕ್ಟ್ ಎಂಡ್ಪಾಯಿಂಟ್
+Python ಪ್ರಾರಂಭಿಸುವ ಮೊದಲು ಅಥವಾ ಅವಲಂಬನೆಗಳನ್ನು ಸ್ಥಾಪಿಸುವ ಮೊದಲು, ರನ್ನರ್ ಮತ್ತು ನೀವು ಕಾರ್ಯಗತಗೊಳಿಸಲು ಉದ್ದೇಶಿಸಿರುವ
+ಪ್ರತಿಯೊಂದು ನೋಟ್‌ಬುಕ್‌ನ ವಿಷಯಗಳನ್ನು ಪರಿಶೀಲಿಸಿ. ಇದನ್ನು ಬಳಸಿ `-List` Python ಪ್ರಾರಂಭಿಸದೆ ಆಯ್ಕೆಯ ಪೂರ್ವವೀಕ್ಷಣೆ ಮಾಡಲು
+ಪರಿಶೀಲಿಸದ PR ಶಾಖೆಗಳನ್ನು ಅಥವಾ ತಿರುಚಲಾದ ಕ್ಲೋನ್‌ಗಳನ್ನು ರುಜುವಾತುಗಳು ಲಭ್ಯವಿರುವ ಪರಿಸರದಲ್ಲಿ ಕಾರ್ಯಗತಗೊಳಿಸಬೇಡಿ.
+Python 3.12
+
+1. **ಕೋರ್ಸ್‌ನ ಅವಲಂಬನೆಗಳೊಂದಿಗೆ:+** ಮತ್ತು ಎಕ್ಸಿಕ್ಯೂಟರ್: `python -m pip install -r requirements.txt`
+   ರೆಪೊದ ಮೂಲದಲ್ಲಿರುವ `python -m pip install nbconvert ipykernel`.
+2. **`.env` ಇಂದ ನಕಲಿಸಿ** (ಕನಿಷ್ಠ ಇವುಗಳೊಂದಿಗೆ: [`.env.example`](../../../../../.env.example)) — Foundry ಪ್ರಾಜೆಕ್ಟ್ ಎಂಡ್‌ಪಾಯಿಂಟ್
+   - `AZURE_AI_PROJECT_ENDPOINT` — ಹಳೆಯದಾಗದ ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — ಡಿಪ್ರೆಶಿಯೇಟ್ ಆಗದ ನಿಯೋಜನೆ (ಉದಾ: `gpt-5-mini`)
-   - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) ಮತ್ತು `AZURE_OPENAI_DEPLOYMENT`
-     ಆಜೂರ್ ಓಪನ್‌ಎಐ ನೇರವಾಗಿ ಕರೆಮಾಡುವ ಪಾಠಗಳಿಗಾಗಿ (ಪಾಠ 06, 02-azure-openai, 14 ಹ್ಯಾಂಡ್‌ಆಫ್/ಹ್ಯೂಮನ್ಲೂಪ್).
-3. **`az login`** പൂರ್ಣಗೊಂಡಿದೆ — ನಮೂನೆಗಳು `AzureCliCredential` (ಎಂಟ್ರಾ ಐಡಿ, ಕೀವಿಲ್ಲದ) ಮೂಲಕ ಪ್ರಮಾಣೀಕರಿಸಿ.
-4. ಮಾದರಿ ನಿಯೋಜನೆ ಇರುತ್ತದೆ ಎಂದು ಪರಿಶೀಲಿಸಿ:
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — ಉದಾಹರಣೆಗೆ (ಮತ್ತು `gpt-5-mini`)
+   - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) Azure OpenAI ಅನ್ನು ನೇರವಾಗಿ ಕರೆಯುವ ಪಾಠಗಳಿಗೆ `AZURE_OPENAI_DEPLOYMENT`
+     Lesson 06, 02-azure-openai, 14 handoff (human-loop/ಪೂರ್ಣಗೊಂಡಿದೆ — ಮಾದರಿಗಳು ಇದರೊಂದಿಗೆ ದೃಢೀಕರಿಸುತ್ತವೆ).
+3. **`az login`** Entra ID, ಕೀ ಇಲ್ಲದೆ `AzureCliCredential` (ಮಾದರಿ ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್ ಅಸ್ತಿತ್ವದಲ್ಲಿದೆಯೇ ಎಂದು ಪರಿಶೀಲಿಸಿ:).
+4. ಪರಿಶೀಲನೆ ಕಾರ್ಯಗತಗೊಳಿಸುವುದು
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## ಮಾನ್ಯತೆ ಚಲಾಯಿಸುವುದು
+## ಇಲ್ಲದಿದ್ದರೆ ಕಾರ್ಯಗತಗೊಳಿಸುವಿಕೆ ಸುರಕ್ಷಿತವಾಗಿ ವಿಫಲಗೊಳ್ಳುತ್ತದೆ
 ```powershell
-# All Python notebooks (skips .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# A single lesson, with a longer per-cell timeout
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Just list what would run (no execution)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Explicit interpreter (if `python` is not on PATH, e.g. Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-ಸ್ಕ್ರಿಪ್ಟ್ ನಿರ್ವಹಿಸಲಾದ ಪ್ರತಿಗಳನ್ನು, ಪ್ರತಿನೋಟ್‌ಬುಕ್ ಲಾಗ್‌ಗಳನ್ನು ಮತ್ತು `results.json` ಅನ್ನು
-`$env:TEMP\aiab-nbval` ಗೆ ಬರೆಯುತ್ತದೆ ಮತ್ತು ವಿಫಲತೆಗಳ ಸಂಖ್ಯೆಯಿಂದ ನಿರ್ಗಮಿಸುತ್ತದೆ.
+ಮತ್ತು ಆಯ್ಕೆ `-TrustSelectedNotebooks` , ಅಥವಾ
+(`-Filter`, `-Only`ಆಯ್ಕೆ ಫಿಲ್ಟರ್‌ಗಳೊಂದಿಗೆ ಸಂಯೋಜಿಸಲಾಗುವುದಿಲ್ಲ. `-All`). `-All` ಫಿಲ್ಟರ್‌ಗಳು ಅನುಕೂಲಕ್ಕಾಗಿ ಆಯ್ಕೆಮಾಡುವ ಸಾಧನಗಳು ಮಾತ್ರ, ಭದ್ರತಾ ಗಡಿಗಳಲ್ಲ; ವಿಶಾಲ ವೈಲ್ಡ್‌ಕಾರ್ಡ್‌ಗಳು ಹೊಸದಾಗಿ ಸೇರಿಸಲಾದ ನೋಟ್‌ಬುಕ್‌ಗಳನ್ನು
+ಸೇರಿಸಬಹುದು. ಆಯ್ಕೆಮಾಡಿದ ವಿಷಯಗಳನ್ನು ಪರಿಶೀಲಿಸಿ; ಫೈಲ್‌ಹೆಸರುಗಳನ್ನು ಮಾತ್ರವಲ್ಲ.
+ನಂಬಿಕೆಯ ಸ್ವೀಕೃತಿ
 
-ತಾತ್ಕಾಲಿಕ ವಿಫಲತೆಗಳು (ಹಂಚಿಕೆಯಾಗಿರುವ ಸಬ್ಸ್ಕ್ರಿಪ್ಷನ್ HTTP 429 ದರ ಮಿತಿ, ಕೆಲವೊಂದು
-`AzureCliCredential` ಟೋಕನ್ ತೊಂದರೆ, ಅಥವಾ ಟೈಮೌಟ್) ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಪುನರಾರಂಭವಾಗುತ್ತವೆ
-(`-Retries`, ಡೀಫಾಲ್ಟ್ 2, `-RetryDelaySeconds` ಬ್ಯಾಕ್ಓಫ್, ಡೀಫಾಲ್ಟ್ 20). ಒಂದು ಮಾದರಿ ನಿಯೋಜನೆ ನಿಯಮಿತವಾಗಿ 429 ಆಗಿದ್ದರೆ,
-ಸಬ್ಸ್ಕ್ರಿಪ್ಷನ್‌ನ GlobalStandard TPM ಕ್ವೋಟಾವನ್ನು ಪರಿಶೀಲಿಸಿ (`az cognitiveservices usage list -l <region>`) — ಒಬ್ಬ
-ನಿಯೋಜನೆಯ ಸಾಮರ್ಥ್ಯವನ್ನು ಹೆಚ್ಚಿಸುವುದು ಸಹಾಯ ಮಾಡುವುದಿಲ್ಲ, *ಸಬ್ಸ್ಕ್ರಿಪ್ಷನ್* ಕ್ವೋಟা ಮುಗಿದಾಗ.
+ಸ್ಯಾಂಡ್‌ಬಾಕ್ಸ್ ಅಲ್ಲ **ಸಹಿ ಪರಿಶೀಲನೆ ಅಥವಾ**, ನೋಟ್‌ಬುಕ್ ಸುರಕ್ಷಿತವಾಗಿದೆ ಎಂಬ ಭರವಸೆ ಅಲ್ಲ. ನೋಟ್‌ಬುಕ್‌ನ ಕೋಡ್ ನಿಮ್ಮ ಬಳಕೆದಾರ ಸವಲತ್ತುಗಳೊಂದಿಗೆ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ ಮತ್ತು ಪ್ರವೇಶಿಸಬಹುದಾದ
+ಫೈಲ್‌ಗಳು
+ಇವುಗಳನ್ನೂ ಒಳಗೊಂಡಂತೆ (ಪರಂಪರೆಯಿಂದ ಬಂದ ಪರಿಸರ ವೇರಿಯೇಬಲ್‌ಗಳು, ನೆಟ್‌ವರ್ಕ್ `.env`)ಸಂಪನ್ಮೂಲಗಳು ಮತ್ತು ಲಭ್ಯವಿರುವ Azure ರುಜುವಾತುಗಳನ್ನು ಪ್ರವೇಶಿಸಬಹುದು. ಟ್ರ್ಯಾಕ್ ಮಾಡಲಾದ ನೋಟ್‌ಬುಕ್ ಅಥವಾ ಸ್ವಚ್ಛ Git ಟ್ರೀ
+ನಂಬಿಕೆಯನ್ನು ಖಚಿತಪಡಿಸುವುದಿಲ್ಲ. ದುರುದ್ದೇಶಪೂರ್ವಕವಾಗಿ ಬದಲಾಯಿಸಲಾದ ರನ್ನರ್ ತನ್ನದೇ ಗೇಟ್ ಅನ್ನು ತೆಗೆದುಹಾಕಬಹುದು.
+ನಿಜವಾಗಿಯೂ ನಂಬಿಕೆಗೆ ಅರ್ಹವಲ್ಲದ ಕೋಡ್ ಅನ್ನು ಪರಿಶೀಲಿಸಬೇಕಾದರೆ ಅಥವಾ ಕಾರ್ಯಗತಗೊಳಿಸಬೇಕಾದರೆ, ರುಜುವಾತುಗಳು ಅಥವಾ ಸೂಕ್ಷ್ಮ ಮೌಂಟ್‌ಗಳಿಲ್ಲದ ಪ್ರತ್ಯೇಕವಾಗಿ ಜಾರಿಗೊಳಿಸಲಾದ ಪ್ರತ್ಯೇಕೀಕರಣದೊಂದಿಗೆ ನಂಬಲರ್ಹ ರನ್ನರ್ ಬಳಸಿ.
+ಸ್ಕ್ರಿಪ್ಟ್ ಕಾರ್ಯಗತಗೊಳಿಸಿದ ಪ್ರತಿಗಳು, ಪ್ರತಿ ನೋಟ್‌ಬುಕ್‌ನ ಲಾಗ್‌ಗಳು ಮತ್ತು
+ಇದಕ್ಕೆ ಬರೆಯುತ್ತದೆ
 
+ಮತ್ತು ವೈಫಲ್ಯಗಳ ಸಂಖ್ಯೆಯೊಂದಿಗೆ ನಿರ್ಗಮಿಸುತ್ತದೆ. `results.json` ತಾತ್ಕಾಲಿಕ ವೈಫಲ್ಯಗಳು
+`$env:TEMP\aiab-nbval` ಹಂಚಿಕೆಯ subscription‌ನ HTTP 429 ದರ ಮಿತಿಗಳು, ಸಾಂದರ್ಭಿಕ
 
-- `PASS` — ನೋಟ್‌ಬುಕ್ ಆರಂಭದಿಂದ ಅಂತಿಮ ತನಕ ದೋಷವಿಲ್ಲದೆ ಓಡಿತು.
-- `FAIL` — ಮೊದಲ `*Error` / `*Exception` ಸಾಲು ತೋರಿಸಲಾಗಿದೆ; ಹೊಂದಾಣಿಕೆಯ
-  `log_*.txt` ಅನ್ನು ಪೂರ್ಣ ಟ್ರೇಸ್‌ಬ್ಯಾಕ್‌ಗೆ ಔಟ್‌ಪುಟ್ ಡೈರಲ್ಲಿ ತೆರೆಯಿರಿ.
-- ಒಬ್ಬ ನೋಟ್‌ಬುಕ್‌ನ одна ವಿಫಲತೆ `-Timeout` (ಪ್ರತಿ ಸೆಲ್) ಮೂಲಕ ಮಿತಿಮೀರುತ್ತದೆ, ಆದ್ದರಿಂದ ಹಂಗ್
-  ಮನುಷ್ಯ-ಇನ್-ದ-ಲೂಪ್ ಸೆಲ್ `StdinNotImplementedError` ಆಗಿ ಕಾಣುತ್ತದೆ ಹ್ಯಾಂಗ್ ಆಗುವುದಕ್ಕೆ ಬದಲು.
+ಟೋಕನ್ ತೊಂದರೆ ಅಥವಾ ಸಮಯ ಮೀರಿಕೆ (ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಪ್ರಯತ್ನಿಸಲಾಗುತ್ತದೆ
+`AzureCliCredential` , ಡೀಫಾಲ್ಟ್ 2, ಜೊತೆಗೆ) ವಿರಾಮದ ಅವಧಿ, ಡೀಫಾಲ್ಟ್ 20
+(`-Retries`. ಒಂದು ವೇಳೆ `-RetryDelaySeconds` ಮಾದರಿ ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್‌ನಲ್ಲಿ ನಿಯಮಿತವಾಗಿ 429 ದೋಷಗಳು ಬರುತ್ತಿದ್ದರೆ, subscription‌ನ GlobalStandard)TPM ಕೋಟಾವನ್ನು ಪರಿಶೀಲಿಸಿ
+— ಒಂದೇ
+ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್‌ನ ಸಾಮರ್ಥ್ಯವನ್ನು ಹೆಚ್ಚಿಸುವುದರಿಂದ ಪ್ರಯೋಜನವಿಲ್ಲ, ಏಕೆಂದರೆ (`az cognitiveservices usage list -l <region>`) subscription‌ನ
+ಕೋಟಾ ಖಾಲಿಯಾಗಿದೆ. *ಫಲಿತಾಂಶಗಳನ್ನು ಅರ್ಥೈಸುವುದು* — ನೋಟ್‌ಬುಕ್ ಅಂತ್ಯದಿಂದ ಅಂತ್ಯದವರೆಗೆ ಯಾವುದೇ ಸೆಲ್ ದೋಷವಿಲ್ಲದೆ ಕಾರ್ಯನಿರ್ವಹಿಸಿದೆ.
 
+## — ಮೊದಲ
+- `PASS` ಸಾಲನ್ನು ತೋರಿಸಲಾಗುತ್ತದೆ; ಸಂಪೂರ್ಣ ಟ್ರೇಸ್‌ಬ್ಯಾಕ್‌ಗಾಗಿ ಔಟ್‌ಪುಟ್ ಡೈರೆಕ್ಟರಿಯಲ್ಲಿರುವ ಹೊಂದಾಣಿಕೆಯ
+- `FAIL` ಅನ್ನು ತೆರೆಯಿರಿ. `*Error` / `*Exception` ಒಂದೇ ನೋಟ್‌ಬುಕ್‌ನ ವೈಫಲ್ಯಕ್ಕೆ ಮಿತಿ
+  `log_*.txt` ಪ್ರತಿ ಸೆಲ್‌ಗೆ
+- ಇರುತ್ತದೆ; ಆದ್ದರಿಂದ ಸ್ಥಗಿತಗೊಂಡ `-Timeout` (human-in-the-loop ಸೆಲ್ ಹೀಗೆ ತೋರಿಸುತ್ತದೆ)ಬದಲಾಗಿ ಸ್ಥಗಿತಗೊಳ್ಳುವುದಿಲ್ಲ.
+  ಹೆಚ್ಚುವರಿ ಸಂಪನ್ಮೂಲಗಳ ಅಗತ್ಯವಿರುವ ಪಾಠಗಳು `StdinNotImplementedError` ಅವುಗಳಿಲ್ಲದೆ ವಿಫಲವಾಗುವ ನಿರೀಕ್ಷೆಯಿದೆ
 
-| ಪಾಠ | ಹೆಚ್ಚುವರಿ ಅವಶ್ಯಕತೆ |
+## ಪಾಠ (ಹೆಚ್ಚುವರಿ ಅಗತ್ಯ)
+| 05 Agentic RAG | Azure AI Search |
 |--------|-------------------|
-| 05 ಏಜೆಂಟಿಕ್ RAG | ಆಜೂರ್ AI ಶೋಧನೆ (`AZURE_SEARCH_SERVICE_ENDPOINT`, ಕೀ) — ಈ_MEMORY ಫಾಲ್‌ಬ್ಯಾಕ್ ಮಾರ್ಗವನ್ನು ಹೊಂದಿದೆ |
-| 11 MCP / GitHub | GitHub MCP ಸರ್ವರ್ + PAT |
-| 13 ಮೆಮೊರಿ (ಕೊಗ್ನಿ) | `cognee` ಮಾದರಿ ಒದಗಿಸುವವರೊಂದಿಗೆ ಸಂರಚಿಸಲಾಗಿದೆ |
-| 15 ಬ್ರೌಸರಿನ ಬಳಕೆ | ಪ್ಲೈರೈಟ್ ಬ್ರೌಸರ್‌ಗಳು ಸ್ಥಾಪಿತ (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 ಸ್ಥಳೀಯ ಏಜೆಂಟ್ | ಫೌಂಡರಿ ಸ್ಥಳೀಯ ರನ್‌ಟೈಮ್ + ಡೌನ್‌ಲೋಡ್ ಮಾಡಲಾದ ಕ್ವೆನ್ ಮಾದರಿ (ಡಿವೈಸ್ ಮೇಲೆ, ಕ್ಲೌಡ್ ಇಲ್ಲ) |
-| `*-dotnet-*` ನೋಟ್ಬುಕ್‌ಗಳು | .NET ಇಂಟರಾಕ್ಟಿವ್ ಕಣೆಲ್ (ಡೀಫಾಲ್ಟ್‌ನಲ್ಲಿ ಹೊರತುಪಡಿಸಲಾಗಿದೆ; ಉಪಯೋಗಿಸಿ `-IncludeDotnet`) |
+| , ಕೀ | — ಮೆಮೊರಿಯಲ್ಲೇ ಬಳಸುವ ಪರ್ಯಾಯ ಮಾರ್ಗವನ್ನು ಹೊಂದಿದೆ (`AZURE_SEARCH_SERVICE_ENDPOINT`11 MCP) GitHub |
+| GitHub MCP server + PAT / 13 ಮೆಮೊರಿ | cognee |
+| ಮಾದರಿ ಪೂರೈಕೆದಾರರೊಂದಿಗೆ ಕಾನ್ಫಿಗರ್ ಮಾಡಲಾಗಿದೆ (15 browser-use) | `cognee` Playwright ಬ್ರೌಸರ್‌ಗಳನ್ನು ಸ್ಥಾಪಿಸಲಾಗಿದೆ |
+| 17 ಸ್ಥಳೀಯ ಏಜೆಂಟ್ | Foundry Local ರನ್‌ಟೈಮ್ + ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ Qwen ಮಾದರಿ (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| ಸಾಧನದಲ್ಲೇ ಕಾರ್ಯನಿರ್ವಹಿಸುತ್ತದೆ, ಕ್ಲೌಡ್ ಅಗತ್ಯವಿಲ್ಲ | ನೋಟ್‌ಬುಕ್‌ಗಳು (.NET Interactive ಕರ್ನಲ್) |
+| `*-dotnet-*` ಡೀಫಾಲ್ಟ್ ಆಗಿ ಹೊರಗಿಡಲಾಗಿದೆ; ಇದನ್ನು ಬಳಸಿ | ಫಲಿತಾಂಶಗಳನ್ನು ವರದಿ ಮಾಡುವುದು (ಪಾಠದ ಪ್ರಕಾರ ಗುಂಪುಗೊಳಿಸಿದ PASS `-IncludeDotnet`) |
 
-
-## ವರದಿ ಮರುಪಡೆಯುವುದು
-ಪಾಠದ ಮೂಲಕ ಗುಂಪುಗೊಳಿಸಿದ PASS/FAIL ಪಟ್ಟಿಯಾಗಿ ಸಾರಾಂಶ ಕೊಡಿ. ನಿಜವಾದ ಹಿಂಬಾಲನೆಗಳನ್ನು ವಿಭಜಿಸಿ  
-(ಕೊಡ್/ಕಾನ್ಫಿಗರೇಷನ್ ದೋಷಗಳನ್ನು ಸರಿಪಡಿಸಲು) ಪರಿಸರ ಗಣಕದ ಕೊರತೆಗಳಿಂದ (ಹೊಂದಿಕೆ ಇಲ್ಲದ Search/Foundry Local/PAT),  
-ಮತ್ತು ಪ್ರತಿ ನಿಜವಾದ ವಿಫಲತೆಗಾಗಿ ವಿಫಲವಾಗುವ `log_*.txt` ಅನ್ನು ಉಲ್ಲೇಖಿಸಿ.  
+## FAIL ಪಟ್ಟಿಯಾಗಿ ಸಾರಾಂಶ ನೀಡಿ. ನಿಜವಾದ ರಿಗ್ರೆಷನ್‌ಗಳನ್ನು ಪ್ರತ್ಯೇಕಿಸಿ
+ಸರಿಪಡಿಸಬೇಕಾದ ಕೋಡ್/ಕಾನ್ಫಿಗರೇಶನ್ ದೋಷಗಳಿಂದ
+(ಪರಿಸರದ ಕೊರತೆಗಳನ್ನು/ಇವುಗಳಿಂದ ಪ್ರತ್ಯೇಕಿಸಿ) Search ಇಲ್ಲದಿರುವುದು (Foundry Local/PAT/ಮತ್ತು ವಿಫಲವಾದ),
+ಪ್ರತಿ ನಿಜವಾದ ವೈಫಲ್ಯಕ್ಕೂ ಉಲ್ಲೇಖಿಸಿ. `log_*.txt` ಪ್ರತಿ ನಿಜವಾದ ವೈಫಲ್ಯಕ್ಕೂ ಉಲ್ಲೇಖಿಸಿ.
 
 ---
 

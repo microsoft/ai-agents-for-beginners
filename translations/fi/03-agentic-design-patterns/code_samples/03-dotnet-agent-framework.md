@@ -1,22 +1,22 @@
-# 🎨 Agenttisuunnittelun mallit Microsoft Foundryn avulla (Responses API) (.NET)
+# 🎨 Agenttiset suunnittelumallit Microsoft Foundryssa (Responses API) (.NET)
 
 ## 📋 Oppimistavoitteet
 
-Tämä esimerkki esittelee yritystason suunnittelumalleja älykkäiden agenttien rakentamiseen .NETissä Microsoft Agent Frameworkin avulla ja integroimiseen Microsoft Foundryyn (Responses API). Opit ammattimaisia malleja ja arkkitehtuuritapoja, joiden avulla agenteista tulee tuotantovalmiita, ylläpidettäviä ja skaalautuvia.
+Tässä esimerkissä esitellään yritystason suunnittelumalleja älykkäiden agenttien rakentamiseen Microsoft Agent Frameworkilla .NETissä ja Microsoft Foundrylla (Responses API) -integraation avulla. Opit ammattimaisia malleja ja arkkitehtuurisia lähestymistapoja, joiden ansiosta agentit ovat valmiita tuotantoon, ylläpidettäviä ja skaalautuvia.
 
 ### Yritystason suunnittelumallit
 
-- 🏭 **Factory-malli**: Agenttien yhdenmukainen luominen riippuvuusinjektion avulla
-- 🔧 **Builder-malli**: Agenttien sujuva määritys ja käyttöönotto
+- 🏭 **Tehdasmalli**: Agenttien luonnin yhdenmukaistaminen riippuvuusinjektiolla
+- 🔧 **Rakentajamalli**: Sujuva agentin määritys ja käyttöönotto
 - 🧵 **Säieturvalliset mallit**: Samanaikaisten keskustelujen hallinta
-- 📋 **Repository-malli**: Työkalujen ja ominaisuuksien järjestelmällinen hallinta
+- 📋 **Tietovarastomalli**: Työkalujen ja toimintojen hallittu organisointi
 
-## 🎯 .NET-kohtaiset arkkitehtuuriedut
+## 🎯 .NET-kohtaiset arkkitehtuuriset edut
 
-### Yritystason ominaisuudet
+### Yrityskäyttöön tarkoitetut ominaisuudet
 
 - **Vahva tyypitys**: Käännösaikainen validointi ja IntelliSense-tuki
-- **Riippuvuusinjektio**: Sisäänrakennettu DI-säilöintegraatio
+- **Riippuvuusinjektio**: Sisäänrakennettu DI-säilön integrointi
 - **Määritysten hallinta**: IConfiguration- ja Options-mallit
 - **Async/Await**: Ensiluokkainen tuki asynkroniselle ohjelmoinnille
 
@@ -24,16 +24,16 @@ Tämä esimerkki esittelee yritystason suunnittelumalleja älykkäiden agenttien
 
 - **Lokituksen integrointi**: ILogger- ja rakenteisen lokituksen tuki
 - **Kuntotarkistukset**: Sisäänrakennettu valvonta ja diagnostiikka
-- **Määritysten validointi**: Vahva tyypitys tietomerkintöjen avulla
-- **Virheenkäsittely**: Jäsennelty poikkeusten hallinta
+- **Määritysten validointi**: Vahva tyypitys data-annotaatioiden avulla
+- **Virheenkäsittely**: Poikkeusten jäsennelty hallinta
 
 ## 🔧 Tekninen arkkitehtuuri
 
-### .NETin ydinkomponentit
+### Keskeiset .NET-komponentit
 
 - **Microsoft.Extensions.AI**: Yhtenäiset tekoälypalveluiden abstraktiot
-- **Microsoft.Agents.AI**: Yritystason agenttien orkestrointikehys
-- **Microsoft Foundry (Responses API)**: Tehokkaat API-asiakasmallit
+- **Microsoft.Agents.AI**: Yrityskäyttöön tarkoitettu agenttien orkestrointikehys
+- **Microsoft Foundry (Responses API)**: Suorituskykyiset API-asiakasmallit
 - **Määritysjärjestelmä**: appsettings.json- ja ympäristöintegraatio
 
 ### Suunnittelumallien toteutus
@@ -46,88 +46,88 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Esiteltävät yritystason mallit
+## 🏗️ Esitellyt yritystason mallit
 
 ### 1. **Luontimallit**
 
-- **Agent Factory**: Agenttien keskitetty luominen yhdenmukaisilla määrityksillä
-- **Builder-malli**: Sujuva API agenttien monimutkaiseen määritykseen
-- **Singleton-malli**: Jaetut resurssit ja määritysten hallinta
+- **Agenttitehdas**: Agenttien keskitetty luonti yhdenmukaisilla määrityksillä
+- **Rakentajamalli**: Sujuva API monimutkaisten agenttien määritykseen
+- **Singleton-malli**: Jaettujen resurssien ja määritysten hallinta
 - **Riippuvuusinjektio**: Löyhä kytkentä ja testattavuus
 
-### 2. **Toimintamallit**
+### 2. **Käyttäytymismallit**
 
-- **Strategy-malli**: Vaihdettavissa olevat työkalujen suoritustavat
-- **Command-malli**: Kapseloidut agenttitoiminnot, joissa on kumoa- ja tee uudelleen -toiminnot
-- **Observer-malli**: Tapahtumapohjainen agentin elinkaaren hallinta
-- **Template Method -malli**: Agenttien suoritusprosessien yhdenmukaistaminen
+- **Strategiamalli**: Vaihdettavissa olevat työkalujen suoritusstrategiat
+- **Komentomalli**: Kapseloidut agenttitoiminnot, joissa on kumoamisominaisuus/uudelleen tekeminen
+- **Tarkkailijamalli**: Tapahtumapohjainen agentin elinkaaren hallinta
+- **Templaattimenetelmä**: Agentin suoritusprosessien yhdenmukaistaminen
 
 ### 3. **Rakennemallit**
 
-- **Adapter-malli**: Microsoft Foundryn (Responses API) integrointikerros
-- **Decorator-malli**: Agentin ominaisuuksien laajentaminen
-- **Facade-malli**: Yksinkertaistetut agenttien vuorovaikutusrajapinnat
-- **Proxy-malli**: Laiska lataus ja välimuistitus suorituskyvyn parantamiseksi
+- **Sovitinmalli**: Microsoft Foundry (Responses API) integrointikerros
+- **Koristemalli**: Agentin toimintojen laajentaminen
+- **Julkisivumalli**: Yksinkertaistetut agenttien käyttöliittymät
+- **Välityspalvelinmalli**: Laiska lataus ja välimuistin käyttö suorituskyvyn parantamiseksi
 
-## 📚 .NETin suunnitteluperiaatteet
+## 📚 .NET-suunnitteluperiaatteet
 
 ### SOLID-periaatteet
 
-- **Yksi vastuu**: Jokaisella komponentilla on yksi selkeä tarkoitus
-- **Avoin/suljettu**: Laajennettavissa ilman muutoksia
+- **Yhden vastuun periaate**: Jokaisella komponentilla on yksi selkeä tarkoitus
+- **Avoin/Suljettu**: Laajennettavissa ilman muutoksia
 - **Liskovin korvausperiaate**: Rajapintoihin perustuvat työkalutoteutukset
-- **Rajapintojen eriyttäminen**: Rajatut ja yhtenäiset rajapinnat
-- **Riippuvuuksien kääntäminen**: Riippuvuus abstraktioista, ei konkreettisista toteutuksista
+- **Rajapintojen eriyttämisperiaate**: Tarkkarajaiset, yhtenäiset rajapinnat
+- **Riippuvuuksien kääntämisperiaate**: Riippuvuuksien tulee kohdistua abstraktioihin, ei konkreettisiin toteutuksiin
 
 ### Puhdas arkkitehtuuri
 
 - **Toimialuekerros**: Agenttien ja työkalujen keskeiset abstraktiot
 - **Sovelluskerros**: Agenttien orkestrointi ja työnkulut
-- **Infrastruktuurikerros**: Microsoft Foundryn (Responses API) integrointi ja ulkoiset palvelut
+- **Infrastruktuurikerros**: Microsoft Foundry (Responses API) integrointi ja ulkoiset palvelut
 - **Esityskerros**: Käyttäjän vuorovaikutus ja vastausten muotoilu
 
-## 🔒 Yritystason huomioitavaa
+## 🔒 Yrityskäytön huomioitavat seikat
 
 ### Tietoturva
 
-- **Tunnistetietojen hallinta**: API-avainten turvallinen käsittely IConfigurationin avulla
-- **Syötteiden validointi**: Vahva tyypitys ja tietomerkintöihin perustuva validointi
-- **Tulosteiden puhdistaminen**: Vastausten turvallinen käsittely ja suodatus
-- **Tarkastuslokitus**: Kattava toimintojen seuranta
+- **Tunnistetietojen hallinta**: API-avainten turvallinen käsittely IConfigurationilla
+- **Syötteen validointi**: Vahva tyypitys ja data-annotaatioihin perustuva validointi
+- **Tulosteen puhdistaminen**: Vastausten turvallinen käsittely ja suodatus
+- **Auditointilokitus**: Toimintojen kattava seuranta
 
 ### Suorituskyky
 
-- **Asynkroniset mallit**: Estämättömät I/O-toiminnot
-- **Yhteyksien yhdistäminen**: HTTP-asiakkaiden tehokas hallinta
-- **Välimuistitus**: Vastausten välimuistitus suorituskyvyn parantamiseksi
+- **Async-mallit**: Estämättömät I/O-operaatiot
+- **Yhteyksien poolaus**: HTTP-asiakkaiden tehokas hallinta
+- **Välimuisti**: Vastausten tallentaminen välimuistiin suorituskyvyn parantamiseksi
 - **Resurssien hallinta**: Asianmukaiset vapautus- ja siivousmallit
 
 ### Skaalautuvuus
 
-- **Säieturvallisuus**: Samanaikaisen agenttien suorituksen tuki
-- **Resurssien yhdistäminen**: Resurssien tehokas käyttö
-- **Kuormituksen hallinta**: Nopeusrajoitukset ja taustapaineen käsittely
+- **Säieturvallisuus**: Samanaikaisen agenttisuorituksen tuki
+- **Resurssien poolaus**: Resurssien tehokas hyödyntäminen
+- **Kuormituksen hallinta**: Nopeusrajoitus ja taustapaineen hallinta
 - **Valvonta**: Suorituskykymittarit ja kuntotarkistukset
 
 ## 🚀 Tuotantoon käyttöönotto
 
 - **Määritysten hallinta**: Ympäristökohtaiset asetukset
-- **Lokitusstrategia**: Rakenteinen lokitus korrelaatiotunnisteiden avulla
-- **Virheenkäsittely**: Poikkeusten globaali käsittely ja asianmukainen palautuminen
-- **Valvonta**: Sovelluksen suorituskykyhavainnot ja suorituskykylaskurit
-- **Testaus**: Yksikkötestit, integraatiotestit ja kuormitustestausmallit
+- **Lokitusstrategia**: Rakenteinen lokitus korrelaatiotunnisteilla
+- **Virheenkäsittely**: Poikkeusten yleinen käsittely ja asianmukainen palautuminen
+- **Valvonta**: Sovelluksen suorituskykytiedot ja suorituskykylaskurit
+- **Testaus**: Yksikkötestit, integrointitestit ja kuormitustestauksen mallit
 
-Oletko valmis rakentamaan yritystason älykkäitä agentteja .NETillä? Suunnitellaan jotain kestävää! 🏢✨
+Valmis rakentamaan yritystason älykkäitä agentteja .NETillä? Suunnitellaan kestävä ratkaisu! 🏢✨
 
 ## 🚀 Aloittaminen
 
-Tämän esimerkin agentit suoritetaan prosessin sisällä. Ne kutsuvat projektin Responses APIa mallin päättelyä varten; ne eivät ole Foundryyn rekisteröityjä agenttiversioita. Kiinnitetyt SDK-paketit merkitsevät osan Responses- ja työkalutyypeistä kokeellisiksi; esimerkit ottavat kyseiset diagnostiikat käyttöön erikseen.
+Tämän esimerkin agentit suoritetaan prosessin sisällä. Ne kutsuvat projektin Responses API:a mallin päättelyä varten; ne eivät ole Foundryyn rekisteröityjä agenttiversioita. Kiinnitetyt SDK-paketit merkitsevät osan Responses- ja työkalutyypeistä kokeellisiksi; esimerkeissä nämä diagnostiikkailmoitukset hyväksytään eksplisiittisesti.
 
 ### Edellytykset
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) tai uudempi
-- [Azure-tilaus](https://azure.microsoft.com/free/), jossa on Microsoft Foundry -projekti ja Responses-rajapintaa tukeva mallin käyttöönotto
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — kirjaudu sisään komennolla `az login`
+- Azure- [tilaus](https://azure.microsoft.com/free/) jossa on Microsoft Foundry -projekti ja Responses-yhteensopiva mallin käyttöönotto
+- Azure [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — kirjaudu sisään komennolla `az login`
 
 ### Vaaditut ympäristömuuttujat
 
@@ -163,7 +163,7 @@ Tai dotnet CLI:n avulla:
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Katso täydellinen koodi kohdasta [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
+Katso [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) koko koodi.
 
 ---
 

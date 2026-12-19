@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: వినియోగదారు ప్రయోగాలు, అన్వేషణలు లేదా పాఠ్యాల కోసం Jupyter నోట్‌బుక్స్
-  (`.ipynb`) సృష్టించమని, ఆధార నిర్మాణం (scaffold) చేయమని లేదా సవరిచమని అడిగినప్పుడు
-  ఉపయోగించండి; బండిల్ చేయబడ్డ టెంప్లేట్లను ప్రాధాన్యంగా ఉపయోగించి సహాయక స్క్రిప్ట్
-  `new_notebook.py` ని నడపండి ఒక శుభ్రమైన ప్రారంభ నోట్‌బుక్ రూపొందించడానికి.
 ---
 # Jupyter Notebook నైపుణ్యం
 
-రెండు ప్రధాన మోడ్‌ల కోసం శుభ్రంగా, పునఃరుత్పాదకంగా ఉండే Jupyter నోట్‌బుక్స్ సృష్టించండి:
+రెండు ప్రధాన విధానాల కోసం శుభ్రమైన, పునరుత్పాదించగల Jupyter నోట్‌బుక్‌లను సృష్టించండి:
 
-- ప్రయోగాలు మరియు అన్వेषణాత్మక విశ్లేషణ
-- ట్యుటోరియల్స్ మరియు చెప్పుకునేందుకు ఉద్దేశించిన వాక్థ్రూస్
+- ప్రయోగాలు మరియు అన్వేషణాత్మక విశ్లేషణ
+- పాఠాలు మరియు బోధనపై దృష్టి పెట్టిన మార్గదర్శకాలు
 
-సంయుక్తంగా ఉన్న టెంప్లేట్లు మరియు సహాయ స్క్రిప్ట్‌ను ప్రాధాన్యతగా ఉపయోగించండి, తద్వారా ఒకరూపమైన నిర్మాణం మరియు తక్కువ JSON తప్పులను పొందవచ్చు.
+స్థిరమైన నిర్మాణం, తక్కువ JSON పొరపాట్ల కోసం అందించిన టెంప్లేట్‌లు మరియు సహాయక స్క్రిప్ట్‌కు ప్రాధాన్యత ఇవ్వండి.
 
-## When to use
-- కొత్తగా ఒక `.ipynb` నోట్‌బుక్‌ను క్రొత్తగా సృష్టించండి.
-- ముడి గమనికలు లేదా స్క్రిప్టులను ఒక నిర్మిత నోట్‌బుక్‌గా మార్పిడీ చేయండి.
-- ఇప్పటికే ఉన్న నోట్‌బుక్‌ను మరింత పునఃరుత్పాదకంగా మరియు సులభంగా సమీక్షించదగినదిగా పునఃరూపకల్పన చేయండి.
-- ఇతరులు చదవబోయే లేదా మళ్ళీ నడిపే ప్రయోగాలు లేదా ట్యుటోరియల్స్ నిర్మించండి.
+## ఎప్పుడు ఉపయోగించాలి
+- కొత్త `.ipynb` మొదటి నుంచీ నోట్‌బుక్‌ను సృష్టించండి.
+- అసంపూర్ణ గమనికలు లేదా స్క్రిప్ట్‌లను క్రమబద్ధమైన నోట్‌బుక్‌గా మార్చండి.
+- ఇప్పటికే ఉన్న నోట్‌బుక్‌ను మరింత పునరుత్పాదించగలిగేలా, త్వరగా చదవగలిగేలా పునర్వ్యవస్థీకరించండి.
+- ఇతరులు చదివే లేదా మళ్లీ అమలు చేసే ప్రయోగాలు లేదా పాఠాలను రూపొందించండి.
 
-## Decision tree
-- అభ్యర్థన అన్వేషణాత్మక, విశ్లేషణాత్మక లేదా తాత్త్విక-ఒప్పందంతో ఉంటే, `experiment` ను ఎంచుకోండి.
-- అభ్యర్థన బోధనాత్మక, దశ-బై-దశ లేదా ఇతర ప్రేక్షకులకు ఉద్దేశించబడినదై ఉంటే, `tutorial` ను ఎంచుకోండి.
-- ఒకటి ఉన్న నోట్‌బుక్‌ను సవరించేటప్పుడు, దానిని రిఫ్యాక్టర్‌గా తీసుకోండి: ఉద్దేశ్యాన్ని నిలుపుకోండి మరియు నిర్మాణాన్ని మెరుగుపరచండి.
+## నిర్ణయ వృక్షం
+- అభ్యర్థన అన్వేషణాత్మకమైనది, విశ్లేషణాత్మకమైనది లేదా పరికల్పన ఆధారితమైనది అయితే, ఎంచుకోండి `experiment`.
+- అభ్యర్థన బోధనాత్మకమైనది, దశలవారీగా ఉండేది లేదా నిర్దిష్ట ప్రేక్షకుల కోసం అయితే, ఎంచుకోండి `tutorial`.
+- ఇప్పటికే ఉన్న నోట్‌బుక్‌ను సవరించేటప్పుడు, దాన్ని పునర్వ్యవస్థీకరణగా పరిగణించండి: ఉద్దేశాన్ని అలాగే ఉంచి, నిర్మాణాన్ని మెరుగుపరచండి.
 
-## Skill path (set once)
+## నైపుణ్య మార్గం (ఒక్కసారి సెట్ చేయండి)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+వినియోగదారునికి పరిమితమైన నైపుణ్యాలు ఇక్కడ ఇన్‌స్టాల్ అవుతాయి `$CODEX_HOME/skills` (డిఫాల్ట్: `~/.codex/skills`).
 
-## Workflow
-1. Lock the intent.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+## పని విధానం
+1. ఉద్దేశాన్ని నిర్ధారించండి.
+నోట్‌బుక్ రకాన్ని గుర్తించండి: `experiment` లేదా `tutorial`.
+లక్ష్యం, ప్రేక్షకులు, అలాగే పని పూర్తయినట్టు దేన్ని పరిగణించాలో నమోదు చేయండి.
 
-2. Scaffold from the template.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. టెంప్లేట్‌తో ప్రాథమిక నిర్మాణాన్ని రూపొందించండి.
+నోట్‌బుక్ JSONను చేతితో రాయాల్సిన అవసరం లేకుండా సహాయక స్క్రిప్ట్‌ను ఉపయోగించండి.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Fill the notebook with small, runnable steps.
-Keep each code cell focused on one step.
-Add short markdown cells that explain the purpose and expected result.
-Avoid large, noisy outputs when a short summary works.
+3. చిన్నగా, అమలు చేయగల దశలతో నోట్‌బుక్‌ను నింపండి.
+ప్రతి కోడ్ సెల్‌ను ఒక దశపై మాత్రమే దృష్టి పెట్టేలా ఉంచండి.
+ఉద్దేశం, ఆశించిన ఫలితాన్ని వివరించే చిన్న మార్క్‌డౌన్ సెల్‌లను జోడించండి.
+చిన్న సారాంశం సరిపోతే పెద్ద, గందరగోళమైన అవుట్‌పుట్‌లను నివారించండి.
 
-4. Apply the right pattern.
-For experiments, follow `references/experiment-patterns.md`.
-For tutorials, follow `references/tutorial-patterns.md`.
+4. సరైన నమూనాను అనుసరించండి.
+ప్రయోగాల కోసం, అనుసరించండి `references/experiment-patterns.md`.
+పాఠాల కోసం, అనుసరించండి `references/tutorial-patterns.md`.
 
-5. Edit safely when working with existing notebooks.
-Preserve the notebook structure; avoid reordering cells unless it improves the top-to-bottom story.
-Prefer targeted edits over full rewrites.
-If you must edit raw JSON, review `references/notebook-structure.md` first.
+5. ఇప్పటికే ఉన్న నోట్‌బుక్‌లతో పనిచేసేటప్పుడు జాగ్రత్తగా సవరించండి.
+నోట్‌బుక్ నిర్మాణాన్ని అలాగే ఉంచండి; మొదటి నుంచి చివరి వరకు సాగే కథనానికి మెరుగుదల కలిగితే తప్ప సెల్‌ల క్రమాన్ని మార్చకండి.
+మొత్తం తిరిగి రాయడం కంటే లక్ష్యిత సవరణలకు ప్రాధాన్యత ఇవ్వండి.
+ముడి JSONను సవరించాల్సి వస్తే, ముందుగా సమీక్షించండి `references/notebook-structure.md` ముందుగా.
 
-6. Validate the result.
-Run the notebook top-to-bottom when the environment allows.
-If execution is not possible, say so explicitly and call out how to validate locally.
-Use the final pass checklist in `references/quality-checklist.md`.
+6. ఫలితాన్ని ధృవీకరించండి.
+పరిసరాలు అనుమతిస్తే నోట్‌బుక్‌ను మొదటి నుంచి చివరి వరకు అమలు చేయండి.
+అమలు చేయడం సాధ్యం కాకపోతే, ఆ విషయాన్ని స్పష్టంగా చెప్పి, స్థానికంగా ఎలా ధృవీకరించాలో తెలియజేయండి.
+చివరి తనిఖీ జాబితాను ఉపయోగించండి `references/quality-checklist.md`.
 
-## Templates and helper script
-- Templates live in `assets/experiment-template.ipynb` and `assets/tutorial-template.ipynb`.
-- The helper script loads a template, updates the title cell, and writes a notebook.
+## టెంప్లేట్‌లు మరియు సహాయక స్క్రిప్ట్
+- టెంప్లేట్‌లు ఇక్కడ ఉన్నాయి `assets/experiment-template.ipynb` మరియు `assets/tutorial-template.ipynb`.
+- సహాయక స్క్రిప్ట్ ఒక టెంప్లేట్‌ను లోడ్ చేసి, శీర్షిక సెల్‌ను అప్‌డేట్ చేసి, నోట్‌బుక్‌ను రాస్తుంది.
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+స్క్రిప్ట్ మార్గం:
+- `$JUPYTER_NOTEBOOK_CLI` (ఇన్‌స్టాల్ చేసిన డిఫాల్ట్: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Temp and output conventions
-- Use `tmp/jupyter-notebook/` for intermediate files; delete when done.
-- Write final artifacts under `output/jupyter-notebook/` when working in this repo.
-- Use stable, descriptive filenames (for example, `ablation-temperature.ipynb`).
+## తాత్కాలిక మరియు అవుట్‌పుట్ ఫైళ్ల పద్ధతులు
+- మధ్యంతర ఫైళ్ల కోసం `tmp/jupyter-notebook/` ను ఉపయోగించండి; పని పూర్తయ్యాక తొలగించండి.
+- ఈ రిపోలో పనిచేసేటప్పుడు తుది ఆర్టిఫాక్ట్‌లను `output/jupyter-notebook/` కింద భద్రపరచండి.
+- స్థిరమైన, వివరణాత్మక ఫైల్ పేర్లను ఉపయోగించండి (ఉదాహరణకు, `ablation-temperature.ipynb`).
 
-## Dependencies (install only when needed)
-Prefer `uv` for dependency management.
+## డిపెండెన్సీలు (అవసరమైనప్పుడే ఇన్‌స్టాల్ చేయండి)
+ప్రాధాన్యత ఇవ్వండి `uv` డిపెండెన్సీల నిర్వహణ కోసం.
 
-Optional Python packages for local notebook execution:
+స్థానికంగా నోట్‌బుక్‌ను అమలు చేయడానికి ఐచ్ఛిక Python ప్యాకేజీలు:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+అందించిన ప్రాథమిక నిర్మాణ స్క్రిప్ట్ Python ప్రామాణిక లైబ్రరీని మాత్రమే ఉపయోగిస్తుంది; అదనపు డిపెండెన్సీలు అవసరం లేదు.
 
-## Environment
-No required environment variables.
+## పరిసరం
+అవసరమైన పరిసర వేరియబుల్స్ ఏవీ లేవు.
 
-## Reference map
-- `references/experiment-patterns.md`: experiment structure and heuristics.
-- `references/tutorial-patterns.md`: tutorial structure and teaching flow.
-- `references/notebook-structure.md`: notebook JSON shape and safe editing rules.
-- `references/quality-checklist.md`: final validation checklist.
+## సూచనల జాబితా
+- `references/experiment-patterns.md`: ప్రయోగాల నిర్మాణం మరియు హ్యూరిస్టిక్‌లు.
+- `references/tutorial-patterns.md`: పాఠాల నిర్మాణం మరియు బోధనా క్రమం.
+- `references/notebook-structure.md`: నోట్‌బుక్ JSON ఆకృతి మరియు సురక్షిత సవరణ నియమాలు.
+- `references/quality-checklist.md`: తుది ధృవీకరణ తనిఖీ జాబితా.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-నిరాకరణ:
-ఈ పత్రాన్ని AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ద్వారా అనువదించబడింది. మేము ఖచ్చితత్వానికి యత్నిస్తామొక్క, కాని స్వయంచాలక అనువాదాలలో పొరపాట్లు లేదా తప్పులు ఉండే అవకాశం ఉందని దయచేసి గమనించండి. మూల భాషలోని అసలైన పత్రాన్ని అధికారిక మూలంగా పరిగణించాలి. ముఖ్యమైన సమాచారానికి వృత్తిపరమైన మానవ అనువాదాన్ని సిఫార్సు చేయబడుతుంది. ఈ అనువాదాన్ని ఉపయోగించడం వల్ల ఏర్పడిన ఏవైనా అపార్థాలు లేదా తప్పైన అనువయానాల కోసం మేము బాధ్యులం కము.
+**అస్వీకరణ**:
+ఈ పత్రం AI అనువాద సేవ [Co-op Translator](https://github.com/Azure/co-op-translator) ఉపయోగించి అనువదించబడింది. మేము ఖచ్చితత్వానికి ప్రయత్నిస్తున్నప్పటికీ, ఆటోమేటెడ్ అనువాదాలు తప్పులు లేదా అసమగ్రతలను కలిగి ఉండవచ్చు. దాని స్వదేశ భాషలో ఉన్న అసలు పత్రాన్ని అధికారం కలిగిన మూలంగా పరిగణించాలి. కీలకమైన సమాచారం కోసం, ప్రొఫెషనల్ మానవ అనువాదాన్ని సిఫారసు చేస్తాము. ఈ అనువాదం ఉపయోగం వల్ల కలిగే ఏవైనా అపార్థాలు లేదా తప్పుదారులు కోసం మేము బాధ్యత వహించము.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

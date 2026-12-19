@@ -1,56 +1,56 @@
 # کاوش در Microsoft Agent Framework
 
-![Agent Framework](../../../translated_images/fa/lesson-14-thumbnail.90df0065b9d234ee.webp)
+![چارچوب Agent](../../../translated_images/fa/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
 ### مقدمه
 
-در این درس با موارد زیر آشنا می‌شوید:
+در این درس به این موارد می‌پردازیم:
 
-- آشنایی با Microsoft Agent Framework: ویژگی‌های کلیدی و ارزش آن  
-- کاوش در مفاهیم کلیدی Microsoft Agent Framework
+- آشنایی با Microsoft Agent Framework: ویژگی‌ها و ارزش‌های کلیدی  
+- بررسی مفاهیم کلیدی Microsoft Agent Framework
 - الگوهای پیشرفته MAF: گردش‌کارها، میان‌افزار و حافظه
 
 ## اهداف یادگیری
 
-پس از پایان این درس، می‌دانید چگونه:
+پس از تکمیل این درس، می‌دانید چگونه:
 
-- عامل‌های هوش مصنوعی آمادهٔ تولید را با Microsoft Agent Framework بسازید
-- ویژگی‌های اصلی Microsoft Agent Framework را در موارد کاربرد عامل‌محور خود به‌کار بگیرید
-- از الگوهای پیشرفته، ازجمله گردش‌کارها، میان‌افزار و مشاهده‌پذیری استفاده کنید
+- عامل‌های هوش مصنوعی آمادهٔ محیط عملیاتی را با Microsoft Agent Framework بسازید
+- ویژگی‌های اصلی Microsoft Agent Framework را برای موارد کاربرد عامل‌محور خود به‌کار بگیرید
+- از الگوهای پیشرفته، از جمله گردش‌کارها، میان‌افزار و مشاهده‌پذیری، استفاده کنید
 
 ## نمونه‌های کد 
 
-نمونه‌های کد مربوط به [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) در این مخزن و در مسیر `xx-python-agent-framework` و `xx-dotnet-agent-framework` می‌توانید پیدا کنید.
+نمونه‌های کد مربوط به [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) را می‌توانید در این مخزن، در مسیر `xx-python-agent-framework` و `xx-dotnet-agent-framework` پیدا کنید.
 
 ## آشنایی با Microsoft Agent Framework
 
 ![معرفی چارچوب](../../../translated_images/fa/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) چارچوب یکپارچهٔ مایکروسافت برای ساخت عامل‌های هوش مصنوعی است. این چارچوب انعطاف‌پذیری لازم را برای پرداختن به طیف گستردهٔ موارد کاربرد عامل‌محور در محیط‌های تولیدی و پژوهشی فراهم می‌کند، ازجمله:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) چارچوب یکپارچهٔ مایکروسافت برای ساخت عامل‌های هوش مصنوعی است. این چارچوب انعطاف‌پذیری لازم برای پاسخ‌گویی به طیف گستردهٔ موارد کاربرد عامل‌محور در محیط‌های عملیاتی و پژوهشی را فراهم می‌کند، از جمله:
 
-- **هماهنگ‌سازی ترتیبی عامل‌ها** در سناریوهایی که به گردش‌کارهای گام‌به‌گام نیاز است.
-- **هماهنگ‌سازی هم‌زمان** در سناریوهایی که عامل‌ها باید هم‌زمان کارها را انجام دهند.
-- **هماهنگ‌سازی گفت‌وگوی گروهی** در سناریوهایی که عامل‌ها می‌توانند برای انجام یک کار با هم همکاری کنند.
-- **هماهنگ‌سازی واگذاری** در سناریوهایی که عامل‌ها با تکمیل زیروظایف، کار را به یکدیگر واگذار می‌کنند.
-- **هماهنگ‌سازی مغناطیسی** در سناریوهایی که یک عاملِ مدیر فهرست کارها را ایجاد و اصلاح می‌کند و هماهنگی عامل‌های فرعی را برای تکمیل کار بر عهده دارد.
+- **هماهنگ‌سازی ترتیبی عامل‌ها** در موقعیت‌هایی که به گردش‌کارهای گام‌به‌گام نیاز است.
+- **هماهنگ‌سازی هم‌زمان** در موقعیت‌هایی که عامل‌ها باید هم‌زمان وظایفی را انجام دهند.
+- **هماهنگ‌سازی گفت‌وگوی گروهی** در موقعیت‌هایی که عامل‌ها می‌توانند برای انجام یک کار با هم همکاری کنند.
+- **هماهنگ‌سازی واگذاری کار** در موقعیت‌هایی که عامل‌ها با تکمیل زیروظایف، کار را به یکدیگر واگذار می‌کنند.
+- **هماهنگ‌سازی مغناطیسی** در موقعیت‌هایی که یک عامل مدیر، فهرستی از وظایف ایجاد و اصلاح می‌کند و هماهنگی عامل‌های فرعی را برای تکمیل کار بر عهده می‌گیرد.
 
-برای ارائهٔ عامل‌های هوش مصنوعی در محیط تولید، MAF همچنین این قابلیت‌ها را دربر دارد:
+برای عرضهٔ عامل‌های هوش مصنوعی در محیط عملیاتی، MAF همچنین این قابلیت‌ها را در نظر گرفته است:
 
-- **مشاهده‌پذیری** ازطریق OpenTelemetry؛ به‌طوری‌که هر اقدام عامل هوش مصنوعی، ازجمله فراخوانی ابزار، مراحل هماهنگ‌سازی، جریان‌های استدلال و پایش عملکرد، ازطریق داشبوردهای Microsoft Foundry قابل ردیابی است.
-- **امنیت** با میزبانی بومی عامل‌ها در Microsoft Foundry که کنترل‌های امنیتی‌ای مانند دسترسی مبتنی بر نقش، رسیدگی خصوصی به داده‌ها و ایمنی محتوای تعبیه‌شده را دربر دارد.
-- **پایداری** زیرا رشته‌های عامل و گردش‌کارها می‌توانند متوقف شوند، از سر گرفته شوند و از خطاها بازیابی شوند؛ این قابلیت اجرای فرایندهای طولانی‌تر را ممکن می‌کند.
-- **کنترل** زیرا از گردش‌کارهای دارای حضور انسان در حلقه پشتیبانی می‌شود و می‌توان کارها را نیازمند تأیید انسانی علامت‌گذاری کرد.
+- **مشاهده‌پذیری** از طریق استفاده از OpenTelemetry؛ به‌طوری‌که هر کنش عامل هوش مصنوعی، از جمله فراخوانی ابزار، گام‌های هماهنگ‌سازی، جریان‌های استدلال و پایش عملکرد، از طریق داشبوردهای Microsoft Foundry قابل مشاهده است.
+- **امنیت** با میزبانی بومی عامل‌ها در Microsoft Foundry که شامل کنترل‌های امنیتی مانند دسترسی مبتنی بر نقش، مدیریت خصوصی داده‌ها و ایمنی محتوای داخلی است.
+- **پایداری** زیرا رشته‌ها و گردش‌کارهای عامل می‌توانند متوقف شوند، از سر گرفته شوند و پس از خطا بازیابی شوند؛ این قابلیت اجرای فرایندهای طولانی‌تر را ممکن می‌سازد.
+- **کنترل** زیرا از گردش‌کارهایی با حضور انسان در حلقه پشتیبانی می‌شود که در آن‌ها وظایف به تأیید انسانی نیاز دارند.
 
-تمرکز دیگر Microsoft Agent Framework بر تعامل‌پذیری است که از راه‌های زیر فراهم می‌شود:
+Microsoft Agent Framework همچنین بر تعامل‌پذیری تمرکز دارد و این کار را از راه‌های زیر انجام می‌دهد:
 
-- **استقلال از ابر** - عامل‌ها می‌توانند در کانتینرها، در محل و در چندین ابر مختلف اجرا شوند.
-- **استقلال از ارائه‌دهنده** - عامل‌ها را می‌توان با SDK دلخواهتان، ازجمله Azure OpenAI و OpenAI، ساخت
-- **یکپارچه‌سازی استانداردهای باز** - عامل‌ها می‌توانند از پروتکل‌هایی مانند Agent-to-Agent(A2A) و Model Context Protocol (MCP) برای کشف و استفاده از عامل‌ها و ابزارهای دیگر بهره ببرند.
-- **افزونه‌ها و اتصال‌دهنده‌ها** - می‌توان به داده‌ها و سرویس‌های حافظه‌ای مانند Microsoft Fabric، SharePoint، Pinecone و Qdrant متصل شد.
+- **مستقل بودن از ابر** - عامل‌ها می‌توانند در کانتینرها، به‌صورت محلی و در چندین ابر مختلف اجرا شوند.
+- **مستقل بودن از ارائه‌دهنده** - عامل‌ها را می‌توان با SDK دلخواه شما، از جمله Azure OpenAI و OpenAI، ایجاد کرد
+- **ادغام استانداردهای باز** - عامل‌ها می‌توانند از پروتکل‌هایی مانند Agent-to-Agent(A2A) و Model Context Protocol (MCP) برای کشف و استفاده از عامل‌ها و ابزارهای دیگر بهره بگیرند.
+- **افزونه‌ها و اتصال‌دهنده‌ها** - می‌توان به سرویس‌های داده و حافظه مانند Microsoft Fabric، SharePoint، Pinecone و Qdrant متصل شد.
 
-بیایید ببینیم این قابلیت‌ها چگونه در برخی از مفاهیم اصلی Microsoft Agent Framework به‌کار می‌روند.
+بیایید ببینیم این قابلیت‌ها چگونه در برخی از مفاهیم اصلی Microsoft Agent Framework به‌کار گرفته می‌شوند.
 
-کد Microsoft Agent Framework خود را به‌صورت محلی اجرا کنید، آن را به‌عنوان عامل میزبانی‌شده در Microsoft Foundry مستقر کنید یا آن را به یک عاملِ اعلانِ Foundry متصل کنید. استفاده از عاملِ اعلان یعنی Foundry هماهنگ‌سازی آن عامل را اجرا می‌کند؛ استقرار عامل میزبانی‌شده یعنی کد شما مالک هماهنگ‌سازی است و Foundry میزبانی را مدیریت می‌کند. برای تمایز میان انتخاب چارچوب و انتخاب محیط اجرا و میزبانی، به [نمای کلی انواع عامل‌های Microsoft در درس ۰۲](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) مراجعه کنید.
+کد Microsoft Agent Framework خود را به‌صورت محلی اجرا کنید، آن را به‌عنوان عامل میزبانی‌شده در Microsoft Foundry مستقر کنید یا به یک عاملِ مبتنی بر اعلان در Foundry وصل کنید. استفاده از عامل مبتنی بر اعلان یعنی Foundry هماهنگ‌سازی آن عامل را اجرا می‌کند؛ اما با استقرار یک عامل میزبانی‌شده، کد شما مسئول هماهنگ‌سازی است و Foundry میزبانی را مدیریت می‌کند. برای تفکیک [انواع عامل‌های مایکروسافت در یک نگاه، در درس ۰۲](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) و انتخاب چارچوب از گزینه‌های زمان اجرا و میزبانی، این مطلب را مرور کنید.
 
 ## مفاهیم کلیدی Microsoft Agent Framework
 
@@ -58,11 +58,11 @@
 
 ![Agent Framework](../../../translated_images/fa/agent-components.410a06daf87b4fef.webp)
 
-**ساخت عامل‌ها**
+**ایجاد عامل‌ها**
 
-ساخت عامل با تعریف سرویس استنتاج (ارائه‌دهندهٔ LLM)، یک
-مجموعه دستورالعمل برای پیروی عامل هوش مصنوعی و یک `name`.
-وابستگی‌های دوره را نصب و پروژهٔ Microsoft Foundry خود را پیکربندی کنید
+ایجاد عامل با تعریف سرویس استنتاج آغاز می‌شود (ارائه‌دهندهٔ LLM)، مجموعه‌ای از
+دستورالعمل‌هایی که عامل هوش مصنوعی باید دنبال کند، و یک `name`.
+وابستگی‌های دوره را نصب کنید و پروژهٔ Microsoft Foundry خود را پیکربندی کنید
 با استفاده از [راهنمای راه‌اندازی دوره](../00-course-setup/README.md) پیش از اجرای
 این نمونه‌ها.
 
@@ -86,20 +86,38 @@ agent = client.as_agent(
 )
 ```
 
-برای یک نقطهٔ پایانی مستقل Azure OpenAI، به نمونهٔ [Azure OpenAI درس ۲](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-مراجعه کنید. اگر از OpenAI هم استفاده می‌کنید، در محیط خود `OPENAI_API_KEY` را تنظیم کنید. `OpenAIChatClient`
-از Responses API استفاده می‌کند و `OpenAIChatCompletionClient` از Chat Completions API استفاده می‌کند.
+برای نقطهٔ پایانی مستقل Azure OpenAI، به [نمونهٔ Azure OpenAI درس ۲](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+
+همچنین دو کلاینت OpenAI دارد. تفاوت آن‌ها در این است که کدام
+API را فراخوانی می‌کنند:
+
+• **`OpenAIChatClient`**: از Responses API استفاده می‌کند؛ API جدیدتری که این دوره برای عامل‌ها و ابزارها به‌کار می‌برد.
+
+• **`OpenAIChatCompletionClient`**: از Chat Completions API استفاده می‌کند؛ API قدیمی‌ترِ ارسال پیام و دریافت پاسخ که بسیاری از برنامه‌های موجود هنوز از آن استفاده می‌کنند.
+
+در این دوره، هر دو کلاینت به استقرار یک مدل در Microsoft Foundry متصل می‌شوند. مقادیر
+آن‌ها را `azure_endpoint` و `credential`را با استفاده از `AZURE_OPENAI_ENDPOINT` و
+`AZURE_OPENAI_DEPLOYMENT` مقادیر موجود در [راهنمای راه‌اندازی دوره](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
+
+اگر مطمئن نیستید کدام را انتخاب کنید، `OpenAIChatClient`را انتخاب کنید. مقدار `model` نام
+استقرار Foundry شماست؛ بنابراین از
+[برنامهٔ زمان‌بندی بازنشستگی مدل‌های Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+پیروی می‌کند، نه برنامهٔ OpenAI.
 
 برای یک نقطهٔ پایانی Chat Completions سازگار با OpenAI، نشانی پایه و مدل آن را مشخص کنید.
 این [MiniMax](https://platform.minimaxi.com/) نمونه همچنین به `MINIMAX_API_KEY`.
@@ -112,7 +130,7 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-برای عامل‌های راه دوری که از پروتکل A2A استفاده می‌کنند، به نمونهٔ [A2A درس ۱۱](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+برای عامل‌های راه‌دور که از پروتکل A2A استفاده می‌کنند، به [نمونهٔ A2A درس ۱۱](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **اجرای عامل‌ها**
 
@@ -130,13 +148,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-هر بار اجرای عامل می‌تواند گزینه‌هایی برای سفارشی‌سازی پارامترهایی مانند `max_tokens` مورد استفادهٔ عامل، `tools` ابزارهایی که آن عامل می‌تواند فراخوانی کند و حتی `model` خودِ مورد استفاده برای عامل داشته باشد.
+همچنین می‌توان برای هر اجرای عامل، گزینه‌هایی جهت سفارشی‌سازی پارامترهایی مانند `max_tokens` مورد استفادهٔ عامل، `tools` که آن عامل مجاز به فراخوانی آن است، و حتی `model` خودِ عامل تنظیم کرد.
 
-این قابلیت در مواردی مفید است که برای انجام کار کاربر به مدل‌ها یا ابزارهای مشخصی نیاز باشد.
+این قابلیت در مواردی سودمند است که برای انجام وظیفهٔ کاربر، به مدل‌ها یا ابزارهای مشخصی نیاز باشد.
 
 **ابزارها**
 
-ابزارها را می‌توان هم هنگام تعریف عامل مشخص کرد:
+ابزارها را می‌توان هنگام تعریف عامل نیز مشخص کرد:
 
 ```python
 from typing import Annotated
@@ -160,7 +178,7 @@ agent_with_tools = client.as_agent(
 )
 ```
 
-و هم هنگام اجرای عامل:
+و همچنین هنگام اجرای عامل:
 
 ```python
 result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
@@ -169,9 +187,9 @@ print(result.text)
 
 **نشست‌های عامل**
 
-از `agent.create_session()` استفاده کنید و همان نشست را به هر بار اجرا بدهید تا
-وضعیت گفت‌وگو میان نوبت‌ها حفظ شود. اجرایی که نشست نداشته باشد، زمینه را با اجرای بعدی به‌اشتراک نمی‌گذارد
-با اجرای بعدی.
+از `agent.create_session()` استفاده کنید و در هر اجرا همان نشست را ارسال کنید تا
+وضعیت گفت‌وگو در طول نوبت‌ها حفظ شود. اجرای بدون نشست، زمینه را با اجرای بعدی به اشتراک نمی‌گذارد
+، بنابراین اجرای بعدی به آن دسترسی ندارد.
 
 ```python
 session = agent.create_session()
@@ -191,11 +209,11 @@ resumed_session = AgentSession.from_dict(saved_session)
 
 **میان‌افزار عامل**
 
-عامل‌ها برای انجام کارهای کاربر با ابزارها و LLMها تعامل می‌کنند. در برخی سناریوها می‌خواهیم در میانهٔ این تعامل‌ها کاری انجام دهیم یا آن‌ها را ردیابی کنیم. میان‌افزار عامل این امکان را از راه‌های زیر فراهم می‌کند:
+عامل‌ها برای انجام وظایف کاربران با ابزارها و LLMها تعامل می‌کنند. در برخی موقعیت‌ها، می‌خواهیم در جریان این تعامل‌ها کنشی را اجرا کنیم یا آن‌ها را ردیابی کنیم. میان‌افزار عامل این کار را از راه‌های زیر ممکن می‌سازد:
 
 *میان‌افزار تابع*
 
-این میان‌افزار به ما امکان می‌دهد اقدامی را میان عامل و یک ابزار تابع/که قرار است فراخوانی کند، اجرا کنیم. برای نمونه، می‌توان از آن برای ثبت گزارش فراخوانی تابع استفاده کرد.
+این میان‌افزار امکان اجرای کنش را میان عامل و تابعی فراهم می‌کند/که قرار است فراخوانی کند. برای نمونه، زمانی از آن استفاده می‌شود که بخواهید فراخوانی تابع را ثبت کنید.
 
 در کد زیر، `next` مشخص می‌کند که میان‌افزار بعدی فراخوانی شود یا خود تابع.
 
@@ -217,9 +235,9 @@ async def logging_function_middleware(
 
 *میان‌افزار چت*
 
-این میان‌افزار به ما امکان می‌دهد اقدامی را میان عامل و درخواست‌هایی که به LLM فرستاده می‌شوند اجرا یا ثبت کنیم.
+این میان‌افزار امکان اجرای کنش یا ثبت گزارش را در فاصلهٔ میان عامل و درخواست‌های ارسالی به LLM فراهم می‌کند.
 
-این میان‌افزار اطلاعات مهمی مانند `messages` ارسال‌شده به سرویس هوش مصنوعی را دربر دارد.
+این شامل اطلاعات مهمی مانند `messages` است که به سرویس هوش مصنوعی فرستاده می‌شوند.
 
 ```python
 async def logging_chat_middleware(
@@ -240,61 +258,121 @@ async def logging_chat_middleware(
 
 **حافظهٔ عامل**
 
-همان‌طور که در `Agentic Memory` درس مطرح شد، حافظه برای کارکرد عامل در زمینه‌های مختلف اهمیت دارد. MAF چندین نوع حافظه ارائه می‌دهد:
+در درس [حافظهٔ عامل](../13-agent-memory/README.md)دیدید که چرا حافظه اهمیت دارد:
+حافظه به عامل امکان می‌دهد آنچه را به او گفته‌اید به خاطر بسپارد؛ بنابراین لازم نیست حرفتان را تکرار کنید.
+Microsoft Agent Framework سه ابزار اصلی برای حافظه در اختیارتان می‌گذارد و هرکدام
+بر پایهٔ مورد قبلی ساخته می‌شود. لازم نیست هر سه را هم‌زمان به‌کار بگیرید. با نشست‌ها شروع کنید و
+وقتی عاملتان به قابلیت‌های دیگر نیاز پیدا کرد، آن‌ها را اضافه کنید.
 
-*ذخیره‌سازی درون‌حافظه‌ای*
+*حافظهٔ کوتاه‌مدت با نشست‌ها*
 
-این حافظه در طول اجرای برنامه و در نشست‌ها ذخیره می‌شود.
+یک **نشست** تاریخچهٔ یک گفت‌وگو را نگه می‌دارد. می‌توانید آن را مانند دفترچه‌ای تصور کنید که عامل
+هنگام گفت‌وگو با شما نگه می‌دارد. در بخش نشست‌های عامل در بالا با نشست‌ها آشنا شدید:
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*پیام‌های پایدار*
+نیازی به تنظیمات اضافی نیست. Agent Framework پیام‌ها را در نشست برای
+شما نگه می‌دارد و از یک **ارائه‌دهندهٔ تاریخچهٔ داخلی** (استفاده می‌کند؛ مؤلفه‌ای که پیام‌ها را بارگذاری و ذخیره می‌کند)
+به نام `InMemoryHistoryProvider`. این دفترچه فقط تا زمانی باقی می‌ماند که برنامه‌تان در حال اجرا باشد.
 
-این حافظه برای ذخیرهٔ تاریخچهٔ گفت‌وگو در نشست‌های مختلف به‌کار می‌رود. با استفاده از `chat_message_store_factory` :
+*ذخیرهٔ گفت‌وگو برای استفادهٔ بعدی*
+
+برای ادامهٔ گفت‌وگو پس از راه‌اندازی دوبارهٔ برنامه، نشست را ذخیره و دوباره بارگذاری کنید.
+`to_dict()` نشست، از جمله تاریخچهٔ آن، را به دادهٔ ساده‌ای تبدیل می‌کند که می‌توانید به‌صورت JSON ذخیره کنید:
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*حافظهٔ پویا*
+عامل می‌تواند پاسخ بدهد: لیسبون، چون نشست بازیابی‌شده همچنان پیام‌های قبلی را در خود دارد.
+در یک برنامهٔ واقعی، معمولاً برای هر کاربر یک نشست ذخیره‌شده را در پایگاه داده نگه می‌دارند،
+نه در یک فایل محلی.
 
-این حافظه پیش از اجرای عامل‌ها به زمینه افزوده می‌شود. این حافظه‌ها را می‌توان در سرویس‌های بیرونی مانند mem0 ذخیره کرد:
+*حافظهٔ بلندمدت با ارائه‌دهنده‌های زمینه*
+
+گاهی عامل باید واقعیتی را در *گفت‌وگوهای* مختلف به خاطر بسپارد، مثلاً
+صندلی دلخواه یک مسافر. این کار را یک **ارائه‌دهندهٔ زمینه** انجام می‌دهد. این یک کلاس کوچک با
+دو نقطهٔ اتصال است که Agent Framework در هر اجرا فراخوانی می‌کند:
+
+• **`before_run`**: پیش از فراخوانی مدل اجرا می‌شود. از آن برای افزودن چیزهایی استفاده کنید که عامل باید به خاطر بسپارد، مانند اینکه این مسافر صندلی کنار پنجره را ترجیح می‌دهد.
+
+• **`after_run`**: پس از پاسخ مدل اجرا می‌شود. از آن برای یافتن واقعیت‌های تازه‌ای استفاده کنید که ارزش نگه‌داشتن دارند.
+
+در اینجا یک ارائه‌دهندهٔ کوچک داریم که یک نوع ترجیح را به خاطر می‌سپارد:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
+
+برای استفاده از آن، ارائه‌دهنده را به `as_agent()` همراه با همان `client` که در
+ابتدای این درس ایجاد کردید، ارسال کنید:
+
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+اجرای دوم با یک نشست تازه شروع می‌شود، بنابراین به گفت‌وگوی اول دسترسی ندارد. بااین‌حال،
+عامل همچنان صندلی کنار پنجره را پیشنهاد می‌کند، زیرا `before_run` ترجیح ذخیره‌شده را به دستورالعمل‌هایش اضافه کرده است
+. نشست‌ها نیز مانند گذشته کار می‌کنند: Agent Framework ارائه‌دهندهٔ تاریخچهٔ داخلی خود را
+به‌طور خودکار اضافه می‌کند، مگر اینکه ارائه‌دهندهٔ خودتان را مشخص کنید.
+
+این نمونه ترجیحات همهٔ کاربران را در حافظه نگه می‌دارد که برای یادگیری مناسب است.
+در یک برنامهٔ واقعی، آن‌ها را برای هر کاربر در پایگاه داده ذخیره می‌کنید. سرویس‌های آمادهٔ حافظه نیز
+به همین شیوه به برنامه افزوده می‌شوند. برای نمونه، بستهٔ اختیاری `agent-framework-mem0` بسته (که در زمان نگارش، نسخهٔ پیش‌انتشار
+بود،) قابلیت `Mem0ContextProvider`را فراهم می‌کند که حافظه‌ها را در
+[Mem0](../13-agent-memory/README.md#mem0).
 
 **مشاهده‌پذیری عامل**
 
-مشاهده‌پذیری برای ساخت سیستم‌های عامل‌محورِ قابل‌اعتماد و نگهداشت‌پذیر اهمیت دارد. MAF با OpenTelemetry یکپارچه می‌شود تا ردیابی‌ها و سنجه‌هایی برای مشاهده‌پذیری بهتر فراهم کند.
+مشاهده‌پذیری برای ساخت سامانه‌های عامل‌محورِ قابل‌اعتماد و نگهداشت‌پذیر اهمیت دارد. MAF با OpenTelemetry یکپارچه می‌شود تا ردگیری‌ها و سنجه‌هایی برای مشاهده‌پذیری بهتر فراهم کند.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -310,15 +388,15 @@ counter.add(1, {"key": "value"})
 
 ### گردش‌کارها
 
-MAF گردش‌کارهایی با مراحل ازپیش‌تعریف‌شده برای تکمیل یک کار ارائه می‌دهد که عامل‌های هوش مصنوعی را نیز به‌عنوان مؤلفه‌هایی در آن مراحل دربر می‌گیرند.
+MAF گردش‌کارهایی با گام‌های ازپیش‌تعریف‌شده برای تکمیل یک کار ارائه می‌دهد که عامل‌های هوش مصنوعی را نیز به‌عنوان مؤلفه‌هایی در این گام‌ها در بر می‌گیرند.
 
-گردش‌کارها از مؤلفه‌های گوناگونی تشکیل شده‌اند که کنترل جریان را بهبود می‌دهند. گردش‌کارها همچنین امکان **هماهنگ‌سازی چندعاملی** و **نقطه‌وارسازی** را برای ذخیرهٔ وضعیت گردش‌کار فراهم می‌کنند.
+گردش‌کارها از مؤلفه‌های گوناگونی ساخته می‌شوند که امکان کنترل بهتر جریان را فراهم می‌کنند. گردش‌کارها همچنین از **هماهنگ‌سازی چندعاملی** و **نقطهٔ بازرسی** برای ذخیرهٔ وضعیت گردش‌کار پشتیبانی می‌کنند.
 
-اجزای اصلی گردش‌کار عبارت‌اند از:
+مؤلفه‌های اصلی یک گردش‌کار عبارت‌اند از:
 
 **اجراکننده‌ها**
 
-اجراکننده‌ها پیام‌های ورودی را دریافت می‌کنند، وظایف محول‌شده را انجام می‌دهند و سپس پیام خروجی تولید می‌کنند. این کار گردش‌کار را به‌سوی تکمیل کار بزرگ‌تر پیش می‌برد. اجراکننده می‌تواند عامل هوش مصنوعی یا منطق سفارشی باشد.
+اجراکننده‌ها پیام‌های ورودی را دریافت می‌کنند، وظایف محول‌شده را انجام می‌دهند و سپس پیام خروجی تولید می‌کنند. به این ترتیب، گردش‌کار برای تکمیل وظیفهٔ بزرگ‌تر پیش می‌رود. اجراکننده می‌تواند عامل هوش مصنوعی یا منطق سفارشی باشد.
 
 **یال‌ها**
 
@@ -335,67 +413,67 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*یال‌های شرطی* - پس از برقرارشدن شرطی مشخص فعال می‌شوند. برای نمونه، اگر اتاق‌های هتل موجود نباشند، یک اجراکننده می‌تواند گزینه‌های دیگری پیشنهاد دهد.
+*یال‌های شرطی* - پس از برآورده‌شدن شرطی مشخص فعال می‌شوند. برای مثال، اگر اتاق‌های هتل موجود نباشند، یک اجراکننده می‌تواند گزینه‌های دیگری پیشنهاد کند.
 
-*یال‌های چندشاخه‌ای* - پیام‌ها را بر اساس شرایط تعریف‌شده به اجراکننده‌های مختلف هدایت می‌کنند. برای نمونه، اگر مشتریِ سفر دسترسی ویژه داشته باشد، کارهای او از مسیر گردش‌کار دیگری انجام می‌شود.
+*یال‌های چندشاخه‌ای* - پیام‌ها را بر اساس شرایط تعریف‌شده به اجراکننده‌های مختلف هدایت می‌کنند. برای مثال، اگر مشتریِ مسافر دسترسی ویژه داشته باشد، وظایف او از طریق گردش‌کار دیگری انجام می‌شوند.
 
-*یال‌های انشعابی* - یک پیام را به چند مقصد می‌فرستند.
+*یال‌های پخش* - یک پیام را به چند مقصد می‌فرستند.
 
-*یال‌های ادغامی* - چند پیام را از اجراکننده‌های مختلف جمع‌آوری می‌کنند و به یک مقصد می‌فرستند.
+*یال‌های تجمیع* - چند پیام را از اجراکننده‌های مختلف گردآوری می‌کنند و به یک مقصد می‌فرستند.
 
 **رویدادها**
 
-برای مشاهده‌پذیری بهتر گردش‌کارها، MAF رویدادهای اجراییِ تعبیه‌شده‌ای ارائه می‌دهد، ازجمله:
+برای بهبود مشاهده‌پذیری گردش‌کارها، MAF رویدادهای داخلی اجرای گردش‌کار را ارائه می‌دهد، از جمله:
 
 - `WorkflowStartedEvent`  - اجرای گردش‌کار آغاز می‌شود
 - `WorkflowOutputEvent` - گردش‌کار خروجی تولید می‌کند
-- `WorkflowErrorEvent` - گردش‌کار با خطا روبه‌رو می‌شود
+- `WorkflowErrorEvent` - گردش‌کار با خطا مواجه می‌شود
 - `ExecutorInvokeEvent`  - اجراکننده پردازش را آغاز می‌کند
 - `ExecutorCompleteEvent`  - اجراکننده پردازش را به پایان می‌رساند
 - `RequestInfoEvent` - درخواستی صادر می‌شود
 
 ## الگوهای پیشرفتهٔ MAF
 
-بخش‌های بالا مفاهیم کلیدی Microsoft Agent Framework را پوشش می‌دهند. هنگام ساخت عامل‌های پیچیده‌تر، الگوهای پیشرفتهٔ زیر را در نظر بگیرید:
+بخش‌های بالا مفاهیم کلیدی Microsoft Agent Framework را پوشش می‌دهند. هنگام ساخت عامل‌های پیچیده‌تر، الگوهای پیشرفتهٔ زیر را نیز در نظر بگیرید:
 
-- **ترکیب میان‌افزارها**: چندین گردانندهٔ میان‌افزار را به‌هم زنجیر کنید (ثبت گزارش، احراز هویت، محدودسازی نرخ) با استفاده از میان‌افزار تابع و چت، کنترل دقیقی بر رفتار عامل داشته باشید.
-- **نقطه‌وارسازی گردش‌کار**: برای ذخیره و ازسرگیری فرایندهای طولانی‌مدت عامل، از رویدادهای گردش‌کار و سریال‌سازی استفاده کنید.
-- **انتخاب پویای ابزار**: بازیابی اطلاعات از توصیف ابزارها را با ثبت ابزارهای MAF ترکیب کنید تا برای هر پرس‌وجو فقط ابزارهای مرتبط ارائه شوند.
-- **واگذاری میان چند عامل**: برای هماهنگ‌سازی واگذاری کار میان عامل‌های تخصصی، از یال‌های گردش‌کار و مسیریابی شرطی استفاده کنید.
+- **ترکیب میان‌افزارها**: چندین مدیریت‌کنندهٔ میان‌افزار را به هم زنجیر کنید (مانند ثبت گزارش، احراز هویت و محدودسازی نرخ) و با استفاده از میان‌افزار تابع و چت، کنترل دقیقی بر رفتار عامل داشته باشید.
+- **نقطهٔ بازرسی گردش‌کار**: برای ذخیره و ازسرگیری فرایندهای طولانی‌مدت عامل، از رویدادهای گردش‌کار و سریال‌سازی استفاده کنید.
+- **انتخاب پویای ابزار**: بازیابی تقویت‌شده با تولید (RAG) را بر اساس توصیف ابزارها با ثبت ابزارهای MAF ترکیب کنید تا برای هر پرس‌وجو فقط ابزارهای مرتبط ارائه شوند.
+- **واگذاری کار میان چند عامل**: برای هماهنگ‌سازی واگذاری کار میان عامل‌های تخصصی، از یال‌های گردش‌کار و مسیریابی شرطی استفاده کنید.
 
 ## میزبانی عامل‌های LangChain / و LangGraph در Microsoft Foundry
 
-Microsoft Agent Framework **با چارچوب‌های دیگر تعامل‌پذیر است** — محدود به عامل‌هایی نیستید که با MAF نوشته شده‌اند. اگر از پیش عاملی با **LangChain** یا **LangGraph**, ساخته‌اید، می‌توانید آن را به‌عنوان یک **عامل میزبانی‌شده در Microsoft Foundry** اجرا کنید تا Foundry محیط اجرا، نشست‌ها، مقیاس‌پذیری، هویت و نقاط پایانی پروتکل را برایتان مدیریت کند و منطق عامل شما در LangGraph باقی بماند.
+Microsoft Agent Framework **قابل‌هم‌کنش با چارچوب‌های دیگر است** — محدود به عامل‌هایی نیستید که با MAF نوشته شده‌اند. اگر از قبل عاملی ساخته‌اید که با **LangChain** یا **LangGraph**, می‌توانید آن را به‌عنوان یک **عامل میزبانی‌شده در Microsoft Foundry** اجرا کنید تا Foundry زمان اجرا، نشست‌ها، مقیاس‌پذیری، هویت و نقاط پایانی پروتکل را مدیریت کند و منطق عامل شما در LangGraph باقی بماند.
 
-این کار با `langchain_azure_ai.agents.hosting` انجام می‌شود؛ این بسته یک گراف کامپایل‌شدهٔ LangGraph را با همان پروتکل‌هایی ارائه می‌کند که عامل‌های میزبانی‌شدهٔ Foundry به‌کار می‌برند.
+این کار با استفاده از `langchain_azure_ai.agents.hosting` انجام می‌شود؛ این بسته یک گراف کامپایل‌شده LangGraph را از طریق همان پروتکل‌هایی ارائه می‌کند که عامل‌های میزبانی‌شده در Foundry استفاده می‌کنند.
 
-**۱. افزونهٔ میزبانی را نصب کنید:**
+**۱. افزونه میزبانی را نصب کنید:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-افزونهٔ `hosting` کتابخانه‌های پروتکل Foundry را نصب می‌کند: `azure-ai-agentserver-responses` (نقطهٔ پایانی سازگار با OpenAI برای `/responses` و نقطهٔ پایانی) و `azure-ai-agentserver-invocations` (عمومی برای `/invocations` .).
+افزونه `hosting` کتابخانه‌های پروتکل Foundry را نصب می‌کند: `azure-ai-agentserver-responses` (نقطه پایانی سازگار با OpenAI `/responses` و) نقطه پایانی عمومی `azure-ai-agentserver-invocations` (و `/invocations` نقطه پایانی).
 
 **۲. پروتکل میزبانی را انتخاب کنید:**
 
-| پروتکل | کلاس میزبان | نقطهٔ پایانی | مناسب برای |
+| پروتکل | کلاس میزبان | نقطه پایانی | زمان استفاده |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | وقتی به گفت‌وگوی سازگار با OpenAI، پخش جریانی، تاریخچهٔ پاسخ‌ها و رشته‌بندی گفت‌وگو نیاز دارید — گزینهٔ پیش‌فرض پیشنهادی برای عامل‌های گفت‌وگومحور. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | وقتی به قالب JSON سفارشی، نقطهٔ پایانی شبیه وب‌هوک یا پردازش غیرگفت‌وگومحور نیاز دارید. |
+| **Responses** | `ResponsesHostServer` | `/responses` | وقتی به گفت‌وگوی سازگار با OpenAI، جریان‌سازی، تاریخچه پاسخ‌ها و رشته‌بندی مکالمه نیاز دارید — گزینه پیش‌فرض پیشنهادی برای عامل‌های مکالمه‌ای. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | وقتی به قالب JSON سفارشی، نقطه پایانی به سبک webhook یا پردازش غیرمکالمه‌ای نیاز دارید. |
 
-ازآنجاکه **Responses API، API اصلی برای توسعهٔ عامل‌ها در Foundry است**, برای بیشتر عامل‌ها با `ResponsesHostServer` شروع کنید.
+از آنجا که **Responses API، رابط برنامه‌نویسی اصلی برای توسعه عامل‌محور در Foundry است،**, برای `ResponsesHostServer` بیشتر عامل‌ها از آن شروع کنید.
 
-**۳. متغیرهای محیطی را پیکربندی کنید** (`az login` را ابتدا تنظیم کنید تا `DefaultAzureCredential` بتواند احراز هویت کند):
+**۳. متغیرهای محیطی را پیکربندی کنید** (`az login` ابتدا تا `DefaultAzureCredential` بتواند احراز هویت کند):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-وقتی عامل بعداً به‌عنوان عامل میزبانی‌شده در Foundry اجرا شود، پلتفرم به‌طور خودکار `FOUNDRY_PROJECT_ENDPOINT` را تزریق می‌کند.
+وقتی عامل بعداً به‌عنوان عامل میزبانی‌شده در Foundry اجرا شود، پلتفرم آن را به‌طور خودکار تزریق می‌کند `FOUNDRY_PROJECT_ENDPOINT` .
 
-**۴. عامل LangGraph را ازطریق پروتکل Responses ارائه کنید:**
+**۴. عامل LangGraph را از طریق پروتکل Responses ارائه کنید:**
 
 ```python
 import os
@@ -439,19 +517,19 @@ if __name__ == "__main__":
 
 **رفتارهای کلیدی:**
 
-- **گفت‌وگوها**: کلاینت‌ها با ارسال `previous_response_id` یا یک `conversation` ادامهٔ گفت‌وگو را انجام می‌دهند. اگر گراف شما با یک نقطه‌وارساز LangGraph کامپایل شده باشد، Foundry وضعیت گفت‌وگو را به نقطهٔ وارسی پیوند می‌دهد (در محیط تولید از نقطه‌وارساز پایدار استفاده کنید؛ `MemorySaver` برای آزمایش محلی مناسب است).
-- **حضور انسان در حلقه**: اگر گراف شما از LangGraph استفاده کند، `interrupt()`, `ResponsesHostServer` وقفهٔ درانتظار را به‌صورت یک آیتم Responses ارائه می‌دهد و کلاینت‌ها با یک `function_call` / `mcp_approval_request` هماهنگ، اجرا را از سر می‌گیرند. `function_call_output` / `mcp_approval_response`.
-- **استقرار در Foundry**: این نمونهٔ محلی `ResponsesHostServer` به‌تنهایی الگوی استقرار در Foundry نیست. برای استقرار واقعی، از راهنمای فعلی [شروع سریع عامل میزبانی‌شده](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)پیروی کنید، مسیر LangChain/و مسیر LangGraph آن را انتخاب کنید و از نمونهٔ نگهداشت‌شدهٔ [عامل میزبانی‌شدهٔ Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)استفاده کنید. استقرار به نقش **مدیر پروژهٔ Foundry** و پیش‌نیازهای دیگری برای پروژه نیاز دارد؛ پیش از فراهم‌سازی منابع، الگو را بررسی کنید.
+- **مکالمات**: کلاینت‌ها با ارسال `previous_response_id` یا یک `conversation` شناسه، مکالمه را ادامه می‌دهند. اگر گراف شما با یک بررسی‌گر نقطه‌ای LangGraph کامپایل شده باشد، Foundry وضعیت مکالمه را به نقطه بررسی پیوند می‌دهد (در محیط عملیاتی از یک بررسی‌گر نقطه‌ای پایدار استفاده کنید؛ `MemorySaver` برای آزمایش محلی مناسب است).
+- **حضور انسان در حلقه**: اگر گراف شما از LangGraph استفاده کند، `interrupt()`, `ResponsesHostServer` وقفه معلق را به‌صورت یک مورد Responses نمایش می‌دهد، و کلاینت‌ها با یک مورد منطبق از سر می‌گیرند `function_call` / `mcp_approval_request` . `function_call_output` / `mcp_approval_response`.
+- **استقرار در Foundry**: این `ResponsesHostServer` نمونه به‌تنهایی الگوی استقرار در Foundry نیست. برای استقرار واقعی، راهنمای شروع سریع عامل میزبانی‌شده فعلی را دنبال کنید، [راهنمای شروع سریع عامل میزبانی‌شده](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)مسیر LangChain آن را انتخاب کنید و از نمونه نگه‌داری‌شده/مسیر LangGraph [عامل میزبانی‌شده در Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)استفاده کنید. استقرار به نقش **مدیر پروژه Foundry** و پیش‌نیازهای دیگری برای پروژه نیاز دارد؛ پیش از فراهم‌سازی منابع، الگو را بررسی کنید.
 
-نسخه‌ای محلی و قابل اجرا از این مثال در [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) موجود است. برای راهنمای کامل میزبانی LangGraph، شامل پروتکل Invocations، طرح‌واره‌های سفارشی درخواست و عیب‌یابی، به [میزبانی عامل‌های LangGraph به‌عنوان عامل‌های میزبانی‌شده در Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents) مراجعه کنید.
+نسخه‌ای قابل اجرا به‌صورت محلی از این نمونه در [نمونه‌های کد/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py)قرار دارد. برای راهنمای کامل میزبانی LangGraph، از جمله پروتکل Invocations، طرح‌واره‌های درخواست سفارشی و عیب‌یابی، به این مطلب مراجعه کنید: [میزبانی عامل‌های LangGraph به‌عنوان عامل‌های میزبانی‌شده در Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## نمونه‌های کد 
 
-نمونه‌های کد Microsoft Agent Framework در این مخزن، در فایل‌های `xx-python-agent-framework` و `xx-dotnet-agent-framework` یافت می‌شوند.
+نمونه‌های کد Microsoft Agent Framework را می‌توانید در این مخزن، در پوشه `xx-python-agent-framework` و فایل‌های `xx-dotnet-agent-framework` پیدا کنید.
 
-## پرسش‌های بیشتری درباره Microsoft Agent Framework دارید؟
+## درباره Microsoft Agent Framework پرسش‌های بیشتری دارید؟
 
-برای آشنایی با دیگر یادگیرندگان، شرکت در ساعات مشاوره و دریافت پاسخ پرسش‌هایتان درباره عامل‌های هوش مصنوعی، به [دیسکورد Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) بپیوندید.
+به [Discord مربوط به Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) بپیوندید تا با دیگران آشنا شوید، در ساعات پرسش‌وپاسخ شرکت کنید و پاسخ پرسش‌هایتان درباره عامل‌های هوش مصنوعی را بگیرید.
 ## درس قبلی
 
 [حافظه برای عامل‌های هوش مصنوعی](../13-agent-memory/README.md)

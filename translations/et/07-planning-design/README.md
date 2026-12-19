@@ -1,55 +1,55 @@
-[![Planeerimise disainimuster](../../../translated_images/et/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Planeerimise kujundusmuster](../../../translated_images/et/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
+> _(Klõpsake ülaloleval pildil, et vaadata selle õppetunni videot)_
 
-# Planeerimise disain
+# Planeerimise kavandamine
 
 ## Sissejuhatus
 
 Selles õppetunnis käsitletakse järgmist:
 
-* Selge üldise eesmärgi määratlemine ja keeruka ülesande jagamine hallatavateks ülesanneteks.
-* Struktureeritud väljundi kasutamine töökindlamate ja masinloetavate vastuste saamiseks.
-* Sündmustepõhise lähenemise rakendamine dünaamiliste ülesannete ja ootamatu sisendi käsitlemiseks.
+* Selge üldeesmärgi määratlemine ja keeruka ülesande jagamine hallatavateks ülesanneteks.
+* Struktureeritud väljundi kasutamine usaldusväärsemate ja masinloetavate vastuste saamiseks.
+* Sündmustepõhise lähenemisviisi rakendamine dünaamiliste ülesannete ja ootamatute sisendite käsitlemiseks.
 
 ## Õpieesmärgid
 
-Pärast selle õppetunni läbimist oskate:
+Pärast selle õppetunni läbimist mõistate järgmist:
 
-* Määratleda tehisintellekti agendi üldise eesmärgi ja selle seada, tagades, et agent teab selgelt, mida tuleb saavutada.
-* Jaotada keeruka ülesande hallatavateks alamülesanneteks ja korraldada need loogilisse järjekorda.
-* Varustada agendid sobivate tööriistadega (nt otsingutööriistad või andmeanalüütika tööriistad), otsustada, millal ja kuidas neid kasutatakse, ning lahendada tekkivaid ootamatuid olukordi.
-* Hinnata alamülesannete tulemusi, mõõta jõudlust ja korrata tegevusi lõpliku väljundi täiustamiseks.
+* Määratleda ja seada tehisintellekti agendile üldeesmärk, et see teaks selgelt, mida on vaja saavutada.
+* Jagada keerukas ülesanne hallatavateks alamülesanneteks ja korraldada need loogilisse järjestusse.
+* Varustada agendid õigete tööriistadega (nt otsingutööriistade või andmeanalüüsi tööriistadega), otsustada, millal ja kuidas neid kasutada, ning tulla toime tekkivate ootamatute olukordadega.
+* Hinnata alamülesannete tulemusi, mõõta jõudlust ja tegevusi korrata, et lõpptulemust parandada.
 
-## Üldise eesmärgi määratlemine ja ülesande osadeks jaotamine
+## Üldeesmärgi määratlemine ja ülesande osadeks jaotamine
 
 ![Eesmärkide ja ülesannete määratlemine](../../../translated_images/et/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Enamik päriselulisi ülesandeid on liiga keerukad, et neid ühe sammuga lahendada. Tehisintellekti agent vajab planeerimise ja tegevuse suunamiseks lühidat eesmärki. Vaatleme näiteks järgmist eesmärki:
+Enamik päriselus ette tulevaid ülesandeid on liiga keerukad, et neid ühe sammuga lahendada. Tehisintellekti agent vajab lühikest eesmärki, mis suunaks tema planeerimist ja tegevust. Mõelge näiteks järgmisele eesmärgile:
 
     "Generate a 3-day travel itinerary."
 
-Ehkki seda on lihtne sõnastada, vajab see siiski täpsustamist. Mida selgem on eesmärk, seda paremini saavad agent (ja võimalikud inimkaastöötajad) keskenduda õige tulemuse saavutamisele, näiteks põhjaliku reisikava koostamisele, mis sisaldab lennuvariante, hotellisoovitusi ja tegevusettepanekuid.
+Ehkki eesmärki on lihtne sõnastada, vajab see siiski täpsustamist. Mida selgem on eesmärk, seda paremini saavad (agent ja kõik inimkaasautorid) keskenduda õige tulemuse saavutamisele, näiteks koostada põhjalik reisikava, mis sisaldab lennuvõimalusi, hotellisoovitusi ja tegevusettepanekuid.
 
 ### Ülesande osadeks jaotamine
 
-Suured või keerukad ülesanded muutuvad hallatavamaks, kui need jagada väiksemateks, eesmärgipõhisteks alamülesanneteks.
-Reisikava näite puhul võiks eesmärgi jaotada järgmiselt:
+Suured või keerukad ülesanded muutuvad hõlpsamini hallatavaks, kui need jagada väiksemateks eesmärgipärasteks alamülesanneteks.
+Reisikava näite puhul võiks eesmärgi jagada järgmisteks osadeks:
 
 * Lennupiletite broneerimine
 * Hotelli broneerimine
 * Autorent
 * Isikupärastamine
 
-Seejärel saab iga alamülesande lahendada selleks määratud agent või protsess. Üks agent võib spetsialiseeruda parimate lennupakkumiste otsimisele, teine keskenduda hotellide broneerimisele jne. Koordineeriv ehk „järgmise etapi” agent saab seejärel tulemused kokku panna ühtseks reisikavaks, mis esitatakse lõppkasutajale.
+Seejärel saavad iga alamülesandega tegeleda spetsiaalsed agendid või protsessid. Üks agent võib keskenduda parimate lennupakkumiste otsimisele, teine hotellide broneerimisele jne. Koordineeriv ehk „järgnev“ agent saab tulemused kokku panna ühtseks reisikavaks, mis edastatakse lõppkasutajale.
 
-See modulaarne lähenemine võimaldab ka järk-järgult täiustada. Näiteks võite lisada toidusoovitustele või kohalike tegevuste soovitustele spetsialiseerunud agente ning reisikava aja jooksul täiustada.
+Selline modulaarne lähenemisviis võimaldab ka järk-järgulisi täiustusi. Näiteks võiksite lisada toidusoovitustele või kohalikele tegevustele spetsialiseerunud agente ja reisikava aja jooksul täiustada.
 
 ### Struktureeritud väljund
 
-Suured keelemudelid (LLM-id) saavad genereerida struktureeritud väljundit (nt JSON), mida järgmise etapi agendid või teenused saavad hõlpsamini parsida ja töödelda. See on eriti kasulik mitme agendiga keskkonnas, kus saame pärast planeerimisväljundi saamist nende ülesannetega edasi tegeleda.
+Suured keelemudelid (LLM-id) suudavad luua struktureeritud väljundi (nt JSON-i) mida järgnevad agendid või teenused saavad hõlpsamini parsida ja töödelda. See on eriti kasulik mitmeagendilises kontekstis, kus saame planeerimisväljundi saamise järel need ülesanded käivitada.
 
-Järgmine Pythoni koodinäide demonstreerib lihtsat planeerimisagenti, mis jaotab eesmärgi alamülesanneteks ja genereerib struktureeritud plaani:
+Järgmine Pythoni koodinäide demonstreerib lihtsat planeerimisagenti, mis jaotab eesmärgi alamülesanneteks ja koostab struktureeritud plaani:
 
 ```python
 from pydantic import BaseModel
@@ -111,16 +111,16 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Planeerimisagent mitme agendi orkestreerimisega
+### Mitmeagendilise orkestreerimisega planeerimisagent
 
-Selles näites saab semantilise ruuteri agent kasutajalt päringu (nt „Vajan oma reisiks hotelli plaani.”).
+Selles näites saab semantilise ruuteri agent kasutajalt päringu (nt „Mul on vaja reisi jaoks hotelliplaani.“).
 
 Seejärel planeerija:
 
-* Võtab vastu hotelliplaani: planeerija kasutab kasutaja sõnumit ja loob süsteemiviiba (mis sisaldab teavet saadaolevate agentide kohta) alusel struktureeritud reisiplaani.
-* Loetleb agendid ja nende tööriistad: agentide register sisaldab agentide loendit (nt lendude, hotellide, autorendi ja tegevuste jaoks) koos nende pakutavate funktsioonide või tööriistadega.
-* Suunab plaani vastavatele agentidele: olenevalt alamülesannete arvust saadab planeerija sõnumi kas otse spetsiaalsele agendile (ühe ülesandega stsenaariumide puhul) või koordineerib mitme agendi koostööd grupivestluse halduri kaudu.
-* Võtab tulemuse kokku: lõpuks võtab planeerija loodud plaani selguse huvides kokku.
+* Võtab vastu hotelliplaani: planeerija võtab kasutaja sõnumi ja koostab süsteemiviiba põhjal ((sh saadaolevate agentide üksikasjad)), struktureeritud reisiplaani.
+* Loetleb agendid ja nende tööriistad: agentide register sisaldab agentide loendit (nt lennu-, hotelli-, autorendi- ja tegevusagentide) ning nende pakutavaid funktsioone või tööriistu.
+* Suunab plaani vastavatele agentidele: olenevalt alamülesannete arvust saadab planeerija sõnumi kas otse spetsialiseeritud agendile (ühe ülesandega olukordades) või koordineerib mitmeagendilist koostööd grupivestluse halduri kaudu.
+* Teeb tulemusest kokkuvõtte: lõpuks teeb planeerija loodud plaanist selguse huvides kokkuvõtte.
 Järgmine Pythoni koodinäide illustreerib neid samme:
 
 ```python
@@ -189,7 +189,7 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-Järgnevalt on esitatud eelmise koodi väljund; seejärel saate kasutada seda struktureeritud väljundit, et suunata see `assigned_agent` juurde ja teha reisiplaan lõppkasutajale kokkuvõtlikult teatavaks.
+Järgnevalt on eelmise koodi väljund; seejärel saate seda struktureeritud väljundit kasutada suunamiseks `assigned_agent` ja reisiplaani lõppkasutajale kokkuvõtmiseks.
 
 ```json
 {
@@ -220,15 +220,15 @@ Järgnevalt on esitatud eelmise koodi väljund; seejärel saate kasutada seda st
 }
 ```
 
-Viige lõpule [Foundry märkmiku seadistamine](../00-course-setup/README.md#verify-your-setup) ja käivitage seejärel [planeerimise märkmik](./code_samples/07-python-agent-framework.ipynb). Selle broneerimistööriistad on simuleeritud; reisiteenuse mandaatandmeid pole vaja.
+Viige lõpule [Foundry märkmiku seadistus](../00-course-setup/README.md#verify-your-setup), seejärel käivitage [planeerimismärkmik](./code_samples/07-python-agent-framework.ipynb). Selle broneerimistööriistad on simuleeritud; reisiteenuse kasutamise mandaate pole vaja.
 
 ### Iteratiivne planeerimine
 
-Mõned ülesanded nõuavad edasi-tagasi suhtlust või ümberplaneerimist, mille puhul ühe alamülesande tulemus mõjutab järgmist. Näiteks kui agent avastab lennupiletite broneerimisel ootamatu andmevormingu, võib tal olla vaja strateegiat kohandada enne hotellide broneerimisega jätkamist.
+Mõned ülesanded nõuavad edasi-tagasi suhtlust või uuesti planeerimist, kus ühe alamülesande tulemus mõjutab järgmist. Näiteks kui agent avastab lennupiletite broneerimisel ootamatu andmevormingu, võib ta enne hotellibroneeringutega jätkamist oma strateegiat kohandada.
 
-Lisaks võib kasutaja tagasiside (nt inimese otsus, et ta eelistab varasemat lendu) käivitada osalise ümberplaneerimise. Selline dünaamiline ja iteratiivne lähenemine tagab, et lõplik lahendus vastab päriselu piirangutele ja kasutaja muutuvatele eelistustele.
+Lisaks võib kasutaja tagasiside (nt kui inimene otsustab, et eelistab varasemat lendu) käivitada osalise ümberplaneerimise. Selline dünaamiline ja iteratiivne lähenemisviis tagab, et lõplik lahendus vastab tegeliku elu piirangutele ja muutuvatele kasutajaeelistustele.
 
-nt koodinäide
+nt näidiskood
 
 ```python
 import os
@@ -256,19 +256,19 @@ response = client.create_response(
 # .. re-plan and send the tasks to respective agents
 ```
 
-Põhjalikumaks planeerimiseks vaadake Magnetic One’i <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogipostitust</a> keerukate ülesannete lahendamise kohta.
+Põhjalikuma planeerimise kohta vaadake Magnetic One'i <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogipostitust</a> , mis käsitleb keerukate ülesannete lahendamist.
 
 ## Kokkuvõte
 
-Selles artiklis käsitlesime näidet sellest, kuidas luua planeerija, mis saab dünaamiliselt valida määratletud saadaolevaid agente. Planeerija väljund jaotab ülesanded osadeks ja määrab neile agendid, et neid saaks täita. Eeldatakse, et agentidel on juurdepääs ülesande täitmiseks vajalikele funktsioonidele/tööriistadele. Lisaks agentidele saate edasiseks kohandamiseks kaasata ka muid mustreid, nagu refleksioon, kokkuvõtte koostamine ja ringvestlus.
+Selles artiklis vaatlesime näidet, kuidas luua planeerija, mis saab dünaamiliselt valida määratletud saadaolevaid agente. Planeerija väljund jaotab ülesanded osadeks ja määrab agendid nende täitmiseks. Eeldatakse, et agentidel on juurdepääs funktsioonidele/tööriistadele, mida ülesande täitmiseks vaja läheb. Lisaks agentidele saate edasiseks kohandamiseks kasutada ka muid mustreid, näiteks refleksiooni, kokkuvõtjat ja ringvestlust.
 
-## Täiendavad ressursid
+## Lisaressursid
 
-Magentic One – üldotstarbeline mitme agendiga süsteem keerukate ülesannete lahendamiseks, mis on saavutanud muljetavaldavaid tulemusi mitmel keerukal agentide võimekuse etalonil. Viide: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Selles teostuses loob orkestreerija ülesandepõhised plaanid ja delegeerib ülesanded saadaolevatele agentidele. Lisaks planeerimisele kasutab orkestreerija ka jälgimismehhanismi, et jälgida ülesande edenemist ja vajaduse korral plaane ümber teha.
+Magentic One – üldotstarbeline mitmeagendisüsteem keerukate ülesannete lahendamiseks, mis on saavutanud muljetavaldavaid tulemusi mitmel keerukal agentide võrdlustestil. Viide: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Selles teostuses koostab orkestreerija ülesandepõhised plaanid ja delegeerib ülesanded saadaolevatele agentidele. Lisaks planeerimisele kasutab orkestreerija ülesande edenemise jälgimiseks seiremehhanismi ja koostab vajaduse korral uue plaani.
 
-### Kas teil on planeerimise disainimustri kohta veel küsimusi?
+### Kas teil on planeerimise kujundusmustri kohta veel küsimusi?
 
-Liituge [Microsoft Foundry Discordi serveriga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agentide küsimustele.
+Liituge [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D) , et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agentide kohta käivatele küsimustele.
 
 ## Eelmine õppetund
 
@@ -276,7 +276,7 @@ Liituge [Microsoft Foundry Discordi serveriga](https://discord.com/invite/ATgtXm
 
 ## Järgmine õppetund
 
-[Mitme agendi disainimuster](../08-multi-agent/README.md)
+[Mitmeagendiline kujundusmuster](../08-multi-agent/README.md)
 
 ---
 

@@ -1,11 +1,11 @@
 # Tworzenie agenta w Microsoft Foundry
 
-W tym ćwiczeniu utworzysz agenta promptowego w projekcie Microsoft Foundry i przetestujesz go, używając fikcyjnych informacji o lotach. Foundry przechowuje wersję modelu, instrukcje i narzędzia, a następnie uruchamia pętlę agenta promptowego po jego wywołaniu. To ćwiczenie nie łączy się z prawdziwą linią lotniczą ani nie rezerwuje lotów.
+W tym ćwiczeniu utworzysz agenta promptowego w projekcie Microsoft Foundry i przetestujesz go, korzystając z fikcyjnych informacji o lotach. Foundry przechowuje wersję modelu, instrukcje i narzędzia, a następnie uruchamia pętlę agenta promptowego po jego wywołaniu. To ćwiczenie nie łączy się z prawdziwą linią lotniczą ani nie rezerwuje lotów.
 
 ## Wymagania wstępne
 
 - Subskrypcja platformy Azure i projekt Microsoft Foundry z wdrożonym modelem czatu.
-- Rola **Foundry User** w projekcie. Postępuj zgodnie z instrukcjami w sekcji [Konfiguracja kursu](../00-course-setup/README.md), aby się zalogować i zweryfikować dostęp.
+- Rola **Foundry User** w projekcie. Postępuj zgodnie z instrukcjami w [Konfiguracja kursu](../00-course-setup/README.md) , aby się zalogować i sprawdzić dostęp.
 - Wdrożenie modelu dostępne w regionie projektu. Wywołania modelu mogą wiązać się z opłatami.
 
 ## Tworzenie agenta promptowego
@@ -24,39 +24,39 @@ W tym ćwiczeniu utworzysz agenta promptowego w projekcie Microsoft Foundry i pr
    Fictional flight: Northstar 204, London to Paris, 10:30 departure.
    ```
 
-6. Wybierz **Utwórz**, aby otworzyć plac zabaw agenta. Przejrzyj i zapisz definicję agenta, jeśli pojawi się odpowiedni monit.
+6. Wybierz **Utwórz** , aby otworzyć plac zabaw agenta. Przejrzyj i zapisz definicję agenta, jeśli pojawi się odpowiedni monit.
 
-## Testowanie wieloetapowej konwersacji
+## Testowanie konwersacji wieloetapowej
 
 1. Zapytaj: `What time does Northstar 204 depart?`
 2. Zadaj pytanie uzupełniające: `Which cities does it connect?`
-3. Upewnij się, że agent odpowiada na podstawie fikcyjnych instrukcji i rozumie pytanie uzupełniające w ramach tej samej konwersacji.
+3. Sprawdź, czy agent odpowiada na podstawie fikcyjnych instrukcji i rozumie pytanie uzupełniające w ramach tej samej konwersacji.
 
-Agent nie ma dostępu do danych o lotach w czasie rzeczywistym. Jego odpowiedzi pokazują, jak zachowuje się agent promptowy oparty na instrukcjach; nie są informacjami dotyczącymi podróży.
+Agent nie ma dostępu do aktualnych danych o lotach. Jego odpowiedzi pokazują działanie agenta promptowego opartego na instrukcjach; nie są informacjami dotyczącymi podróży.
 
-## Wypróbuj wersję zapoznawczą środowiska wykonawczego Microsoft Copilot
+## Wypróbuj wersję zapoznawczą środowiska Microsoft Copilot harness
 
-Środowisko wykonawcze Microsoft Copilot to opcjonalne środowisko uruchomieniowe dla **nowego agenta promptowego**, a nie osobny typ agenta. Aby wypróbować je w portalu, utwórz kolejnego agenta promptowego i podczas tworzenia wybierz **Użyj środowiska Microsoft Copilot**. W obecnej wersji zapoznawczej nie można przełączyć istniejącego agenta na to środowisko uruchomieniowe.
+Microsoft Copilot harness to opcjonalne środowisko uruchomieniowe dla **nowego agenta promptowego**, a nie odrębny typ agenta. Aby wypróbować je w portalu, utwórz kolejnego agenta promptowego i podczas tworzenia wybierz **Użyj Microsoft Copilot harness** . W obecnej wersji zapoznawczej nie można przełączyć istniejącego agenta na to środowisko uruchomieniowe.
 
-Projekt musi znajdować się w obsługiwanym regionie i mieć model obsługujący rozumowanie oraz wywoływanie narzędzi. W wersji zapoznawczej domyślnie włączone są narzędzia odizolowanego obszaru roboczego, z zastrzeżeniem zasad usługi i organizacji. Testuj z fikcyjnymi danymi, zapoznaj się z ograniczeniami wersji zapoznawczej w [przewodniku po środowisku Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) i nie używaj tej wersji zapoznawczej w obciążeniach produkcyjnych.
+Projekt musi znajdować się w obsługiwanym regionie i zawierać model obsługujący rozumowanie oraz wywoływanie narzędzi. W wersji zapoznawczej domyślnie włączone są izolowane narzędzia obszaru roboczego, z zastrzeżeniem zasad usługi i organizacji. Testuj na fikcyjnych danych, sprawdź ograniczenia wersji zapoznawczej w [przewodniku po Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)i nie używaj tej wersji zapoznawczej w obciążeniach produkcyjnych.
 
-Informacje o użyciu zestawu SDK znajdziesz w gotowym do uruchomienia [przykładzie środowiska agenta promptowego](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Tworzy on agenta o unikatowej nazwie, wywołuje go za pośrednictwem punktu końcowego Responses o zakresie agenta oraz usuwa konwersację i agenta.
+Informacje o korzystaniu z zestawu SDK znajdziesz w gotowym do uruchomienia przykładzie [harness agenta promptowego](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Tworzy on agenta o unikatowej nazwie, wywołuje go za pośrednictwem punktu końcowego Responses przypisanego do agenta oraz usuwa konwersację i agenta.
 
 ## Wybierz agenta hostowanego, gdy potrzebujesz własnego kodu
 
-Agent hostowany to odrębna ścieżka wdrażania: dostarczasz kod aplikacji i platformę, a Foundry uruchamia wynikową usługę. Wdrożenie wymaga dodatkowych uprawnień do projektu i konfiguracji usługi; sama definicja agenta promptowego lub lokalny `ResponsesHostServer` nie powodują wdrożenia kodu.
+Agent hostowany to odrębna ścieżka wdrażania: dostarczasz kod aplikacji i framework, a Foundry uruchamia wynikową usługę. Wdrożenie wymaga dodatkowych uprawnień projektu i konfiguracji usługi; definicja agenta promptowego lub lokalny `ResponsesHostServer` samodzielnie nie wdraża kodu.
 
-Postępuj zgodnie z aktualnym [przewodnikiem szybkiego startu dla agentów hostowanych](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) i jego [przykładem Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Opisuje on uprawnienia do projektu, wymagania wstępne dotyczące modelu i śledzenia, wdrażanie, wywoływanie oraz czyszczenie. Informacje o różnicy między lokalnymi agentami platformy a wdrożonymi agentami znajdziesz w [lekcji 16](../16-deploying-scalable-agents/README.md).
+Skorzystaj z aktualnego [przewodnika Szybki start dla agentów hostowanych](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) i przykładu [Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Opisano w nim uprawnienia projektu, wymagania wstępne dotyczące modelu i śledzenia, wdrażanie, wywoływanie oraz czyszczenie. Informacje o różnicach między lokalnymi agentami frameworka a wdrożonymi agentami znajdziesz w [Lekcji 16](../16-deploying-scalable-agents/README.md).
 
-## Czyszczenie
+## Czyszczenie zasobów
 
-Usuń utworzonego agenta demonstracyjnego, jeśli już go nie potrzebujesz. Zachowaj współdzielony projekt i wdrożenie modelu, jeśli korzystają z nich inne lekcje lub uczestnicy. Przykład z zestawem SDK automatycznie usuwa utworzoną wersję i konwersację.
+Usuń tylko utworzonego agenta demonstracyjnego, jeśli nie jest już potrzebny. Zachowaj współdzielony projekt i wdrożenie modelu, jeśli korzystają z nich inne lekcje lub uczestnicy. Przykład SDK harness automatycznie usuwa utworzoną przez siebie wersję i konwersację.
 
 ## Dalsza lektura
 
 - [Tworzenie agenta promptowego](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
 - [Agenci promptowi w Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
-- [Używanie środowiska Microsoft Copilot z agentami promptowymi (wersja zapoznawcza)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Korzystanie z Microsoft Copilot harness z agentami promptowymi (wersja zapoznawcza)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
 - [Wdrażanie agenta hostowanego](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
 - [Kontrola dostępu oparta na rolach w Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 

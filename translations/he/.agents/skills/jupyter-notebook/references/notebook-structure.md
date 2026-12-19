@@ -1,24 +1,24 @@
 # מבנה המחברת
 
-מחברות Jupyter הן מסמכי JSON בעלי מבנה כללי כזה:
+מחברות Jupyter הן מסמכי JSON במבנה הכללי הבא:
 
-- `nbformat` and `nbformat_minor`
+- `nbformat` ו־ `nbformat_minor`
 - `metadata`
-- `cells` (רשימה של תאי markdown ותאי קוד)
+- `cells` (רשימה של תאי Markdown ותאי קוד)
 
-When editing `.ipynb` files programmatically:
+בעת עריכה של `.ipynb` קבצים באופן תוכנתי:
 
-- שמרו על `nbformat` ו-`nbformat_minor` מהתבנית.
-- השאירו את `cells` כרשימה מסודרת; אל תחליפו את הסדר אלא אם בכוונה.
-- עבור תאי קוד, קבעו את `execution_count` ל-`null` כאשר אינו ידוע.
-- עבור תאי קוד, קבעו את `outputs` לרשימה ריקה בעת יצירת השלד.
-- עבור תאי markdown, שמרו על `cell_type="markdown"` ו-`metadata={}`.
+- יש לשמר את `nbformat` ו־ `nbformat_minor` מהתבנית.
+- יש לשמור את `cells` כרשימה מסודרת; אין לשנות את הסדר אלא אם כן הדבר מכוון.
+- בתאי קוד, יש להגדיר את `execution_count` ל־ `null` כאשר הוא אינו ידוע.
+- בתאי קוד, יש להגדיר את `outputs` לרשימה ריקה בעת יצירת שלד.
+- בתאי Markdown, יש לשמור על `cell_type="markdown"` ו־ `metadata={}`.
 
-העדיפו שימוש בתבניות המצורפות או ב-`new_notebook.py` (לדוגמה, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) במקום כתיבת JSON הגולמי של המחברת באופן ידני.
+מומלץ ליצור שלד באמצעות התבניות המצורפות או `new_notebook.py` (לדוגמה, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) במקום לכתוב ידנית JSON גולמי של מחברת.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-הצהרת אחריות:
-מסמך זה תורגם באמצעות שירות תרגום מבוסס בינה מלאכותית Co-op Translator (https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, שימו לב כי תרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו כמקור הסמכות. עבור מידע קריטי מומלץ תרגום מקצועי על ידי מתרגם אנושי. איננו אחראים לכל אי-הבנה או פרשנות שגויה הנובעת משימוש בתרגום זה.
+**כתב ויתור**:
+מסמך זה תורגם באמצעות שירות תרגום אוטומטי [Co-op Translator](https://github.com/Azure/co-op-translator). למרות שאנו שואפים לדיוק, יש לקחת בחשבון שתרגומים אוטומטיים עלולים להכיל שגיאות או אי-דיוקים. יש להחשיב את המסמך המקורי בשפתו הטבעית כמקור הסמכות. למידע קריטי מומלץ להשתמש בתרגום מקצועי על ידי מתרגם אדם. אנו לא אחראים לכל אי-הבנה או פירוש שגוי הנובע מהשימוש בתרגום זה.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

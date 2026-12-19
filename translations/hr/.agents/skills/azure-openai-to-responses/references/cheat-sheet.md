@@ -1,6 +1,6 @@
-# Cheatsheet Responses API (Python + Azure OpenAI)
+# Kratki vodič za Responses API (Python + Azure OpenAI)
 
-> Svi donji primjeri pretpostavljaju `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` i da je `client` već inicijaliziran (vidi postavljanje klijenta).
+> Svi isječci u nastavku pretpostavljaju `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` i `client` već je inicijaliziran (pogledajte postavljanje klijenta).
 
 ## Osnovni zahtjev
 ```python
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Asinkrono postavljanje klijenta — EntraID s eksplicitnim zakupcem (multi-tenant)
+## Asinkrono postavljanje klijenta — EntraID s izričitim tenantom (više-tenantski)
 
-Kad je Azure OpenAI resurs u **drugom zakupcu** nego zadani, proslijedite `tenant_id` eksplicitno u vjerodajnice. Ovo je uobičajeno u razvojnim/testnim scenarijima gdje se matični zakupac developera razlikuje od zakupa resursa.
+Kada se resurs Azure OpenAI nalazi u **drugom tenantu** od zadanog, proslijedite `tenant_id` izričito vjerodajnici. To je uobičajeno u razvojnim/i testnim scenarijima u kojima se početni tenant razvojnog inženjera razlikuje od tenanta resursa.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential za produkciju (Azure Container Apps, App Service, itd.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # korisnički dodijeljeni upravljani identitet
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential za lokalni razvoj — eksplicitni tenant_id je kritičan
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Lanac: prvo probaj upravljani identitet, ako ne ide, poslužiti se azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,7 +94,7 @@ client = AsyncOpenAI(
 )
 ```
 
-## Migracija asinkronog klijenta — prije/nakon
+## Asinkrona migracija klijenta — prije/poslije
 
 Prije (zastarjelo):
 ```python
@@ -114,7 +114,7 @@ resp = await client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Nakon:
+Poslije:
 ```python
 from openai import AsyncOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Potpuna sinkrona migracija — prije/nakon
+## Potpuna sinkrona migracija — prije/poslije
 
-Prije (nasljeđeni — Azure OpenAI Chat Completions):
+Prije (naslijeđeno — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Nakon (Responses API — Azure OpenAI v1 endpoint):
+Poslije (Responses API — krajnja točka Azure OpenAI v1):
 ```python
 from openai import OpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Streaming (sinkroni)
+## Strujanje (sinkrono)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # novi red na kraju
+        print()  # newline at end
 ```
 
-## Streaming (asinkroni)
+## Strujanje (asinkrono)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Streaming web aplikacije — oblik između backenda i frontenda
+## Strujanje web-aplikacije — oblik od pozadine do sučelja
 
-Prilikom migracije web aplikacije koja streama SSE/JSONL prema frontendu, **format serijalizacije backenda** se mijenja. Dizajnirajte novi izlaz backenda da očuva postojeće obrasce pristupa frontendu kako frontend ne bi trebao promjene.
+Pri migraciji web-aplikacije koja prosljeđuje SSE/JSONL sučelju, mijenja se **format serijalizacije pozadine** Osmislite novi izlaz pozadine tako da sačuva postojeće obrasce pristupa sučelja, kako ne bi bilo potrebno mijenjati sučelje.
 
-**Prije** — backend Chat Completions tipično serijalizirao `choices[0]` rječnik za svaki komad:
+**Prije** — pozadina Chat Completions obično je serijalizirala svaki dio toka kao `choices[0]` dict:
 ```python
-# Staro: serijalizirani puni izborni rječnik po komadu
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Frontend čita: `response.delta.content` (duboki put do objekta izbora).
+Sučelje čita: `response.delta.content` (duboku putanju unutar objekta choice).
 
-**Nakon** — Responses API backend emitira minimalni oblik očuvavajući isti put pristupa frontendu:
+**Poslije** — pozadina Responses API-ja emitira minimalni oblik koji čuva isti put pristupa sučelja:
 ```python
-# Novo: emitiraj samo ono što frontend treba
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Frontend i dalje čita `response.delta.content` — **nije potrebna promjena frontenda**.
+Sučelje i dalje čita `response.delta.content` — **nisu potrebne promjene sučelja**.
 
-> **Ključni uvid**: Streaming oblik Responses API (`event.type` + `event.delta`) je u svojoj biti drugačiji od Chat Completions (`chunk.choices[0].delta.content`). No vaš ugovor između backenda i frontenda definirate vi. Oblik outputa backenda oblikujte prema onome što frontend već očekuje.
+> **Ključna napomena**: Oblik strujanja Responses API-ja (`event.type` + `event.delta`) bitno se razlikuje od oblika Chat Completions (`chunk.choices[0].delta.content`). No, ugovor između pozadine i sučelja definirate vi. Oblikujte izlaz pozadine tako da odgovara onome što sučelje već očekuje.
 
-## Redoslijed događaja streaminga
+## Slijed događaja strujanja
 
-Kad je `stream: true`, API emitira događaje ovim redom:
+Kada `stream: true`, API emitira događaje ovim redoslijedom:
 1. `response.created` – objekt odgovora inicijaliziran
-2. `response.in_progress` – započeta generacija
-3. `response.output_item.added` – kreiran izlazni element
-4. `response.content_part.added` – započet dio sadržaja
-5. `response.output_text.delta` – dijelovi teksta (više njih, svaki ima `delta: string`)
-6. `response.output_text.done` – generiranje teksta završeno
-7. `response.content_part.done` – dio sadržaja završen
-8. `response.output_item.done` – izlazni element završen
-9. `response.completed` – kompletan odgovor dovršen
+2. `response.in_progress` – generiranje započeto
+3. `response.output_item.added` – stavka izlaza stvorena
+4. `response.content_part.added` – dio sadržaja započet
+5. `response.output_text.delta` – tekstualni dijelovi (više njih, svaki ima `delta: string`)
+6. `response.output_text.done` – generiranje teksta dovršeno
+7. `response.content_part.done` – dio sadržaja dovršen
+8. `response.output_item.done` – stavka izlaza dovršena
+9. `response.completed` – cijeli odgovor dovršen
 
-Za osnovni tekst streaming, obrađujte samo `response.output_text.delta` (za dijelove teksta) i `response.completed` (za završetak).
+Za osnovno strujanje teksta obrađujte samo `response.output_text.delta` (za tekstualne dijelove) i `response.completed` (za završetak).
 
-## Obrada pogrešaka u streamingu u web aplikacijama
+## Obrada pogrešaka strujanja u web-aplikacijama
 
-Prilikom streaminga u web aplikaciji omotajte asinkronu iteraciju unutar `try/except` i vraćajte pogreške kao JSON da ih frontend može prikazati elegantno (npr. limit brzine, privremene pogreške):
+Pri strujanju u web-aplikaciji omotajte asinkronu iteraciju u `try/except` i emitijte pogreške kao JSON kako bi ih sučelje moglo prikladno prikazati (npr. ograničenja brzine, prolazni neuspjesi):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Zašto je ovo važno**: Azure OpenAI vraća `429 Too Many Requests` prilikom ograničenja brzine. Bez `try/except` streaming odgovor se tiho prekida. S `try/except`, frontend dobiva `{"error": "Too Many Requests"}` i može prikazati poruku za pokušaj ponovo.
+> **Zašto je to važno**: Azure OpenAI vraća `429 Too Many Requests` pri ograničavanju brzine. Bez `try/except`, odgovor strujanja neprimjetno se prekida. Uz to, sučelje prima `{"error": "Too Many Requests"}` i može prikazati upit za ponovni pokušaj.
 
-## Tipovi događaja streaminga (Python SDK)
+## Vrste događaja strujanja (Python SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
 ## Format razgovora
 ```python
-# API za odgovore podržava format razgovora putem ulaznog niza
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,9 +293,9 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## Obrada pogrešaka filtera sadržaja
+## Obrada pogrešaka filtra sadržaja
 
-Struktura tijela pogreške promijenjena je iz Chat Completions u Responses API.
+Struktura tijela pogreške promijenila se prelaskom s Chat Completions na Responses API.
 
 Prije (Chat Completions):
 ```python
@@ -305,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Nakon (Responses API):
+Poslije (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 Ključne razlike:
-- `innererror` omot je **nestao** — detalji filtera sadržaja sada se nalaze na vrhu `error.body`.
-- `content_filter_result` (jednina) → `content_filters` (mnoga polja) sadrže `content_filter_results` (mnoga) unutar svakog unosa.
-- Svaki unos u `content_filters` uključuje `blocked`, `source_type` i `content_filter_results` s pojedinačnim detaljima po kategoriji (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` omotač je **uklonjen** — pojedinosti filtra sadržaja sada su na najvišoj razini od `error.body`.
+- `content_filter_result` (jednina) → `content_filters` (množina, polje) koje sadrži `content_filter_results` (množinu) unutar svakog unosa.
+- Svaki unos u `content_filters` sadrži `blocked`, `source_type`, i `content_filter_results` s pojedinostima po kategorijama (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Cjelokupni oblik tijela pogreške filtera sadržaja Responses API:
+Potpuni oblik tijela pogreške filtra sadržaja Responses API-ja:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ Cjelokupni oblik tijela pogreške filtera sadržaja Responses API:
 }
 ```
 
-## Raw HTTP migracija (requests/httpx)
+## Migracija sirovih HTTP zahtjeva (zahtjevi/httpx)
 
-Ako aplikacija poziva Azure OpenAI REST direktno umjesto korištenja SDK-a:
+Ako aplikacija izravno poziva REST API Azure OpenAI-ja umjesto da koristi SDK:
 
 Prije (Chat Completions):
 ```python
@@ -357,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-Nakon (Responses API):
+Poslije (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Napomena**: `output_text` je pomoćna svojstvo na Python SDK objektu `Response`. Raw REST JSON odgovor nema vršno polje `output_text` — tekst je u `output[0].content[0].text`.
+> **Napomena**: `output_text` svojstvo je za praktičnost u objektu `Response` Python SDK-a. Sirovi REST JSON odgovor nema polje najviše razine `output_text` — tekst se nalazi u `output[0].content[0].text`.
 
-## Višekratni razgovor
+## Razgovor s više izmjena
 ```python
-# Izgradite razgovor s Responses API-jem
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Dodajte odgovor asistenta u razgovor
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Nastavite razgovor
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Višekratni razgovor sa sadržajem (eksplicitno `input_text`/`output_text`):
+Razgovor s više izmjena i tipiziranim sadržajem (izričit `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Višekratni putem `previous_response_id` (alternativa)
+### Razgovor s više izmjena putem `previous_response_id` (alternativa)
 
-Umjesto da sami upravljate nizom razgovora, možete nizati odgovore
+Umjesto da sami upravljate poljem razgovora, možete ulančavati odgovore
 na strani poslužitelja pomoću `previous_response_id`. API pohranjuje svaki odgovor i
-automatski predponira prethodne korake.
+automatski dodaje prethodne izmjene na početak.
 
 ```python
-# Prvi potez
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Sljedeći potezi — samo proslijedite novu korisničku poruku + ID prethodnog odgovora
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Kada koristiti što:**
+**Kada što koristiti:**
 
 | Pristup | Prednosti | Nedostaci |
 |---|---|---|
-| niz `input` (ručno) | Potpuna kontrola nad poviješću; može se prikratiti/sumarizirati; nije potrebna pohrana na serveru (`store=False`) | Više koda; sami upravljate nizom |
-| `previous_response_id` | Jednostavniji kod; automatsko nizanje | Zahtijeva `store=True` (zadano); razgovor pohranjen na serveru; ne može mijenjati povijest između koraka |
+| `input` polje (ručno) | Potpuna kontrola nad poviješću; može se skratiti/ili sažeti; nije potrebna pohrana na strani poslužitelja (`store=False`) | Više koda; sami upravljate poljem |
+| `previous_response_id` | Jednostavniji kod; automatsko ulančavanje | Zahtijeva `store=True` (zadano); razgovor se pohranjuje na strani poslužitelja; povijest se ne može mijenjati između izmjena |
 
-> **Napomena o migraciji:** Većina Chat Completions aplikacija već upravlja vlastitim nizom poruka, stoga je konverzija u niz `input` izravnija 1:1 migracija. Koristite `previous_response_id` za novi kod ili kad ne trebate manipulirati poviješću razgovora.
+> **Napomena o migraciji:** Većina aplikacija Chat Completions već upravlja vlastitim poljem poruka, pa je pretvorba u `input` polje izravnija migracija u omjeru 1:1. Koristite `previous_response_id` za novi kod ili kada ne morate mijenjati povijest razgovora.
 
-## O-serija modela za rezoniranje (o1, o3-mini, o3, o4-mini)
+## Modeli za zaključivanje serije O (o1, o3-mini, o3, o4-mini)
 
-O-serija modela ima jedinstvena ograničenja parametara prilikom migracije na Responses API.
+Modeli serije O imaju jedinstvena ograničenja parametara pri migraciji na Responses API.
 
-### Mapiranje parametara za o-seriju
+### Mapiranje parametara za modele serije O
 
-| Chat Completions (o-serija) | Responses API | Bilješke |
+| Chat Completions (serija O) | Responses API | Napomene |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Postavite visoko (4096+) — rezonantni tokeni se računaju u ograničenje |
-| `reasoning_effort` | `reasoning.effort` | Ostavite nepromijenjeno ako postoji (low/medium/high) |
-| `temperature` | Uklonite ili postavite na `1` | O-serija prima samo `1` |
-| `top_p` | Uklonite | Nije podržano na o-seriji |
-| `seed` | Uklonite | Nije podržano u Responses API |
+| `max_completion_tokens` | `max_output_tokens` | Postavite na visoku vrijednost (4096+) — tokeni za zaključivanje uračunavaju se u ograničenje |
+| `reasoning_effort` | `reasoning.effort` | Ostavite kako jest ako postoji (nisko/srednje/visoko) |
+| `temperature` | Uklonite ili postavite na `1` | Modeli serije O prihvaćaju samo `1` |
+| `top_p` | Uklonite | Nije podržano u modelima serije O |
+| `seed` | Uklonite | Nije podržano u Responses API-ju |
 
-### O-serija prije/nakon
+### Modeli serije O — prije/poslije
 
-Prije (Chat Completions s o-serijom):
+Prije (Chat Completions s modelima serije O):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -471,7 +471,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Nakon (Responses API):
+Poslije (Responses API):
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Napomena**: O-serija modeli mogu predmemorirati izlaz tijekom rezoniranja prije emitiranja tekstualnih delti. Streaming i dalje funkcionira, ali prvi događaj `response.output_text.delta` može kasniti više nego kod GPT modela.
+> **Napomena**: Modeli serije O mogu međuspremati izlaz tijekom zaključivanja prije emitiranja tekstualnih delta. Strujanje i dalje funkcionira, no prvi `response.output_text.delta` događaj može stići sa znatno većim kašnjenjem nego kod modela GPT.
 
-## Pristup rezonantnim tokenima
+## Pristup tokenima za zaključivanje
 ```python
-# Modeli zaključivanja koriste unutarnje zaključivanje — možete vidjeti koliko je zaključnih tokena upotrijebljeno
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Važno**: Koristite `max_output_tokens=1000` (ne 50–200) da pokrijete internu rezonantnu proceduru modela. Model interno koristi rezonantne tokene prije generiranja konačnog izlaza.
+> **Važno**: Koristite `max_output_tokens=1000` (a ne 50–200) kako biste uzeli u obzir interni postupak zaključivanja modela. Model interno koristi tokene za zaključivanje prije nego što generira konačni izlaz.
 
-## Strukturirani izlaz — JSON Shema
+## Strukturirani izlaz — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -527,30 +527,30 @@ data = json.loads(resp.output_text)
 print(data["answer"])
 ```
 
-## Korištenje alata
+## Upotreba alata
 
-- Definirajte funkcije u `tools` koristeći **flat format Responses API** — `name`, `description` i `parameters` na vršnoj razini (ne ugniježdene pod `function`).
-- Kad model zatraži pozivanje alata, izvršite ga u aplikaciji i uključite rezultat alata u sljedeći zahtjev kao stavku `function_call_output` unutar `input`.
-- Držite sheme minimalnima; validirajte ulaze prije izvršenja.
-- Kad koristite `strict: true`, sva svojstva moraju biti navedena u `required` i `additionalProperties: false` je obavezno.
+- Definirajte funkcije u `tools` uz **ravni format Responses API-ja** — `name`, `description`, i `parameters` na najvišoj razini (a ne ugniježđeno unutar `function`).
+- Kada model zatraži poziv alata, izvršite ga u svojoj aplikaciji i uključite rezultat alata u sljedeći zahtjev kao `function_call_output` stavku unutar `input`.
+- Sheme neka budu minimalne; prije izvršavanja provjerite ulazne podatke.
+- Pri upotrebi `strict: true`, sva svojstva moraju biti navedena u `required` i `additionalProperties: false` je obavezno.
 
-> **⚠️ `pydantic_function_tool()` nije kompatibilan**: pomoćna funkcija `openai.pydantic_function_tool()` još uvijek generira stari ugniježđeni format Chat Completions (`{"type": "function", "function": {"name": ...}}`). Nemojte ga koristiti s `responses.create()`. Definirajte sheme alata ručno ili napišite omotač koji izravnava izlaz.
+> **⚠️ `pydantic_function_tool()` nije kompatibilno**: Pomoćna funkcija `openai.pydantic_function_tool()` i dalje generira stari ugniježđeni format Chat Completions (`{"type": "function", "function": {"name": ...}}`). Nemojte je koristiti s `responses.create()`. Ručno definirajte sheme alata ili napišite omotač za izravnavanje izlaza.
 
 ### Format definicije alata
 
-Responses API koristi **flat** format alata — `name`, `description`, `parameters` su vršna ključa (ne ugniježđeni pod `function`).
+Responses API upotrebljava **ravni** format alata — `name`, `description`, `parameters` ključevi su na najvišoj razini (a ne ugniježđeni unutar `function`).
 
 **Prije (Chat Completions — ugniježđeno):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Nakon (Responses API — flat):**
+**Poslije (Responses API — ravno):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
 
-Cjeloviti primjer:
+Potpuni primjer:
 ```python
 tools = [
     {
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-S `strict: true` (primjena sheme):
+Uz `strict: true` (nametanje sheme):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Sve osobine MORAJU biti navedene
-            "additionalProperties": False,   # Potrebno za strogi način rada
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Poziv alata u oba smjera (izvrši i vrati rezultate)
+### Ciklus poziva alata (izvršavanje i vraćanje rezultata)
 
-Kad model zatraži poziv alata, koristite `response.output` stavke + `function_call_output` — **ne** obrazac Chat Completions `role: assistant` + `role: tool`.
+Kada model zatraži poziv alata, koristite `response.output` stavke + `function_call_output` — **a ne** obrazac Chat Completions `role: assistant` + `role: tool` .
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Dodajte stavke function_call modela u razgovor
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Izvršite svaki alat i dodajte rezultate
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,7 +630,7 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Dobijte konačni odgovor s rezultatima alata
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
@@ -639,7 +639,7 @@ if tool_calls:
 
 ### Primjeri poziva alata s nekoliko primjera
 
-Kad dajete nekoliko primjera poziva alata u `input`, koristite stavke `function_call` i `function_call_output`. ID-jevi moraju počinjati s `fc_`.
+Pri navođenju primjera poziva alata s nekoliko primjera u `input`, upotrijebite `function_call` i `function_call_output` stavke. ID-jevi moraju počinjati s `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Primjer ugrađenog web pretraživanja
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -674,7 +674,7 @@ print(resp.output_text)
 
 ## Unos slike
 
-Stavke sadržaja slike mijenjaju tip s `image_url` na `input_image`, a URL se mijenja iz ugniježđenog objekta u ravni string.
+Vrsta stavki sa slikovnim sadržajem mijenja se iz `image_url` u `input_image`, a URL se mijenja iz ugniježđenog objekta u ravan niz.
 
 ### Unos slike — prije (Chat Completions)
 ```python
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### Unos slike — nakon (Responses API, URL)
+### Unos slike — poslije (Responses API, URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### Unos slike — nakon (Responses API, base64)
+### Unos slike — poslije (Responses API, base64)
 ```python
 import base64
 
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Ključne promjene**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (ugnježđeni objekt) → `"image_url": "..."` (ravni string — ili HTTPS URL ili `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **Ključne promjene**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (ugniježđeni objekt) → `"image_url": "..."` (ravni niz — HTTPS URL ili `data:image/...;base64,...` URI podataka), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Migracija Microsoft Agent Frameworka (MAF)
+## Microsoft Agent Framework (MAF) migracija
 
-**Prvo provjerite verziju MAF-a** — migracija ovisi o tome jeste li na MAF 1.0.0+ ili pre-1.0.0 beta/rc.
+**Najprije provjerite verziju MAF-a** — migracija ovisi o tome koristite li MAF 1.0.0+ ili beta-verziju prije 1.0.0/rc.
 
 Za provjeru: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-U MAF 1.0.0+ `OpenAIChatClient` **već koristi Responses API** — nije potrebna migracija.
+U MAF-u 1.0.0+, `OpenAIChatClient` **već koristi Responses API** — migracija nije potrebna.
 
-Ako kod koristi naslijeđeni `OpenAIChatCompletionClient` (koji koristi `chat.completions.create`), zamijenite ga s `OpenAIChatClient`:
+Ako se u bazi koda koristi naslijeđeni `OpenAIChatCompletionClient` (koji koristi `chat.completions.create`), zamijenite ga s `OpenAIChatClient`:
 
 Prije:
 ```python
@@ -778,7 +778,7 @@ client = OpenAIChatCompletionClient(
 )
 ```
 
-Nakon:
+Poslije:
 ```python
 from agent_framework.openai import OpenAIChatClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF pre-1.0.0 (beta/rc verzije)
+### MAF prije 1.0.0 (beta/rc izdanja)
 
-U pre-1.0.0 MAF, `OpenAIChatClient` je koristio Chat Completions. Nadogradite na `agent-framework-openai>=1.0.0` gdje `OpenAIChatClient` po defaultu koristi Responses API.
+U MAF-u prije 1.0.0, `OpenAIChatClient` koristio se Chat Completions. Nadogradite na `agent-framework-openai>=1.0.0` gdje `OpenAIChatClient` prema zadanim postavkama koristi Responses API.
 
-> **Napomena**: `Agent`, `MCPStreamableHTTPTool` i ostali MAF API ostaju nepromijenjeni — samo se mijenja uvoz i instanciranje klase klijenta.
+> **Napomena**: Ostaju nepromijenjeni `Agent`, `MCPStreamableHTTPTool`, kao i drugi API-ji MAF-a — mijenjaju se samo uvoz i instanciranje klase klijenta.
 
-## Migracija LangChain (`langchain-openai`)
+## LangChain (`langchain-openai`) migracija
 
-Dodajte `use_responses_api=True` pri `ChatOpenAI()`. Također ažurirajte pristup sadržaju poruka s `.content` na `.text`.
+Dodajte `use_responses_api=True` u `ChatOpenAI()`. Ažurirajte i pristup sadržaju poruke s `.content` na `.text`.
 
 Prije:
 ```python
@@ -819,12 +819,12 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... pozivanje agenta ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
 
-Nakon:
+Poslije:
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... pozivanje agenta ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Ključne promjene**: (1) `use_responses_api=True` u konstruktoru, (2) `.content` → `.text` kod poruka odgovora.
+> **Ključne promjene**: (1) `use_responses_api=True` u konstruktoru, (2) `.content` → `.text` na porukama odgovora.
 
 ---
 

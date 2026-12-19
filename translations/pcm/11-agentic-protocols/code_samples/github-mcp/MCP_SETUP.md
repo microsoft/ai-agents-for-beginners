@@ -1,11 +1,11 @@
-# MCP Server Integration Guide
+# Guide on How to Integrate MCP Server
 
-## Wetin you go need
-- Node.js wey don dey install (version 14 or higher)
+## Wetin You Need Before You Start
+- Make Node.js dey installed (version 14 or higher)
 - npm package manager
-- Python environment wey get all di things wey e need
+- Python environment wey get the dependencies wey you need
 
-## How you go set am up
+## Steps to Set Am Up
 
 1. **Install MCP Server Package**
    ```bash
@@ -16,62 +16,62 @@
    ```bash
    npx @modelcontextprotocol/server-github
    ```
-   Di server go start and show one connection URL.
+   The server suppose start and show connection URL.
 
-3. **Check di Connection**
-   - Look for di plug icon (🔌) for your Chainlit interface
-   - One number (1) go show near di plug icon wey mean say connection don work well
-   - Di console go show: "GitHub plugin setup completed successfully" (plus other status lines)
+3. **Check Say Connection Dey Work**
+   - Find the plug icon (🔌) for your Chainlit interface
+   - One number (1) suppose show beside the plug icon to show say connection don work
+   - The console suppose show: "GitHub plugin setup completed successfully" (plus other status lines)
 
-## How you go solve wahala
+## How to Fix Problems
 
-### Di wahala wey dey happen well well
+### Common Problems
 
-1. **Port wahala**
+1. **Port Conflict**
    ```bash
    Error: listen EADDRINUSE: address already in use
    ```
-   How you go solve am: Change di port like dis:
+   Solution: Change the port with:
    ```bash
    npx @modelcontextprotocol/server-github --port 3001
    ```
 
-2. **Authentication wahala**
-   - Make sure say GitHub credentials dey set well
-   - Check say di .env file get di tokens wey e need
-   - Confirm say GitHub API dey work
+2. **Authentication Problems**
+   - Make sure say GitHub credentials don set up well
+   - Check say the .env file get the tokens wey you need
+   - Check say GitHub API access dey work
 
-3. **Connection no work**
-   - Make sure say server dey run for di port wey you expect
+3. **Connection No Work**
+   - Make sure say server dey run for the port wey you expect
    - Check firewall settings
-   - Confirm say Python environment get di packages wey e need
+   - Check say Python environment get the packages wey you need
 
-## How you go know say connection don work
+## How to Check Connection
 
-Your MCP server don connect well if:
+Your MCP server don connect well when:
 1. Console show "GitHub plugin setup completed successfully"
 2. Connection logs show "✓ MCP Connection Status: Active"
 3. GitHub commands dey work for chat interface
 
 ## Environment Variables
 
-Di ones wey you need for your .env file:
+Wey you need for your .env file:
 ```
 GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
 ```
 
-## How you go test di Connection
+## Test Connection
 
-Send dis test message for chat:
+Send this test message for chat:
 ```
 Show me the repositories for username: [GitHub Username]
 ```
-If e work well, e go show repository information.
+If e work, the response go show repository information.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-**Disclaimer**:  
-Dis dokyument don use AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator) do di translation. Even though we dey try make am correct, abeg make you sabi say machine translation fit get mistake or no dey accurate well. Di original dokyument wey dey for im native language na di one wey you go take as di correct source. For important information, e better make professional human translator check am. We no go fit take blame for any misunderstanding or wrong interpretation wey fit happen because you use dis translation.
+**Disclaimer**:
+Dis document don translate wit AI translation service [Co-op Translator](https://github.com/Azure/co-op-translator). Even tho we dey try make am correct, abeg make you know say automated translation fit get errors or mistakes. Di original document for dia own language na im be di correct source. For important info, make person wey sabi human translation do am. We no go responsible for any misunderstanding or wrong understanding wey fit happen because of dis translation.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

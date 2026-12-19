@@ -164,7 +164,6 @@ Disons que nous voulons qu'un agent IA **"Réserve-moi un voyage à Paris."**
 
 **Que faire :** Utilisez la **taille du contexte (pruning)** et le **déchargement**. La taille du contexte signifie supprimer les informations obsolètes ou contradictoires à mesure que de nouveaux détails arrivent. Le déchargement donne au modèle un espace de travail "scratchpad" séparé pour traiter l'information sans encombrer le contexte principal.
 
-
 **Exemple de réservation de voyage :** Vous dites d'abord à votre agent, **"Je veux voyager en classe économique."** Plus tard dans la conversation, vous changez d'avis et dites, **"En fait, pour ce voyage, prenons la classe affaires."** Si les deux instructions restent dans le contexte, l'agent pourrait recevoir des résultats de recherche contradictoires ou être confus quant à la préférence à privilégier.
 
 **Solution :** Mettez en œuvre une **taille du contexte**. Lorsqu'une nouvelle instruction contredit une ancienne, l'instruction plus ancienne est supprimée ou explicitement remplacée dans le contexte. Alternativement, l'agent peut utiliser un **carnet de notes** pour concilier les préférences conflictuelles avant de décider, assurant que seule l'instruction finale et cohérente guide ses actions.

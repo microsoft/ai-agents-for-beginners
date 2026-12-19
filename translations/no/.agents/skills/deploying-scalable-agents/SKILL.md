@@ -5,90 +5,90 @@ license: MIT
 # Distribuere skalerbare agenter med Microsoft Foundry
 
 > Tilhørende ferdighet for [Leksjon 16 – Distribuere skalerbare agenter](../../../16-deploying-scalable-agents/README.md).
-> Bruk den til å hjelpe en deltaker med å flytte en agent fra prototype til en skalerbar og observerbar
+> Bruk den til å hjelpe en deltaker med å flytte en agent fra prototype til en skalerbar, observerbar
 > produksjonsdistribusjon. Forankre alle anbefalinger i leksjonsinnholdet og
 > den kjørbare notatboken; ikke finn på Foundry-API-er.
 
 ## Utløsere
 
-Aktiver denne ferdigheten når en deltaker vil:
-- Distribuere en agent til Microsoft Foundry som en **vertsbasert agent** og gjøre den versjonert/observerbar.
-- Velge mellom distribusjonsmønstrene **klientvertsbasert, vertsbasert agent og agentarbeidsflyt**.
-- Legge til **modellruting**, **responsbufring** eller **begrenset samtidighet** for å kontrollere forsinkelse og kostnader.
+Aktiver denne ferdigheten når en deltaker ønsker å:
+- Distribuere en agent til Microsoft Foundry som en **vertsbasert agent** og gjøre den versjonert/og observerbar.
+- Velge mellom **klientvertsbasert distribusjon, vertsbasert agent og agentarbeidsflyt** som distribusjonsmønstre.
+- Legge til **modellruting**, **hurtigbufring av svar**, eller **begrenset samtidighet** for å styre ventetid og kostnader.
 - Legge til en **evalueringsport** slik at en dårlig agentversjon ikke kan settes i produksjon.
-- Legge til et **godkjenningstrinn med menneskelig medvirkning** for handlinger med høy risiko.
-- Instrumentere en agent med **OpenTelemetry**-sporing for observerbarhet i produksjon.
+- Legge til et **godkjenningstrinn med menneskelig involvering** for handlinger med høy risiko.
+- Instrumentere en agent med **OpenTelemetry** -sporing for observerbarhet i produksjon.
 - **Røykteste** en distribuert agent som en rask kontroll etter distribusjon.
 
-## Grunnleggende tankemodell
+## Grunnleggende mental modell
 
-En produksjonsagent består for det meste av det operative skjelettet *rundt* modellen (~80 %),
-ikke av selve modellen. Knytt alle anbefalinger til ett av disse hensynene:
+En produksjonsagent består for det meste av det operative skjelettet *rundt* modellen (~80%),
+ikke selve modellen. Knytt hver anbefaling til ett av disse hensynene:
 
 | Hensyn | Prototype → Produksjon |
 |---------|------------------------|
-| Hosting | notatbok → versjonert, vertsbasert tjeneste |
+| Drift | notatbok → versjonert vertstjeneste |
 | Identitet | din `az login` → administrert identitet + avgrenset RBAC |
-| Tilstand | i minnet → ekstern lagring av tråder/minne |
-| Feil | sporingstilbakeslag → forsøk på nytt, reservealternativer, varsler |
-| Kostnad | «noen få cent» → sporet, rutet, bufret, budsjettert |
-| Kvalitet | vurdering med det blotte øye → automatisert evalueringsport |
-| Tillit | du godkjenner → retningslinjer + menneskelig medvirkning |
+| Tilstand | minnebasert → eksternalisert tråd/minnelager |
+| Feil | stakksporing → nye forsøk, reservealternativer, varsler |
+| Kostnad | «noen få cent» → sporet, rutet, hurtigbufret, budsjettert |
+| Kvalitet | vurdering med øyemål → automatisert evalueringsport |
+| Tillit | du godkjenner → retningslinjer + menneskelig involvering |
 
 ## Distribusjonsmønstre (velg ett, eller kombiner)
 
-1. **Klientvertsbasert** — resonneringsløkken kjører i prosessen din. Maksimal kontroll; du har ansvaret for skalering/tilstand.
-2. **Vertsbasert agent (Foundry Agent Service)** — Foundry er vert for løkken, lagrer tråder, håndhever RBAC og innholdssikkerhet, og viser agenten i portalen. Mindre kontroll, mye mindre operasjonell overflate.
-3. **Agentarbeidsflyt** — flere agenter/verktøy satt sammen i en graf med forgreninger, godkjenningsnoder og varige kontrollpunkter.
+1. **Klientvertsbasert** — resonneringsløkken kjører i prosessen din. Maksimal kontroll; du har ansvar for skalering/og tilstand.
+2. **Vertsbasert agent (Foundry Agent Service)** — Foundry drifter løkken, lagrer tråder, håndhever RBAC/og innholdssikkerhet og viser agenten i portalen. Mindre kontroll, langt mindre operativt arbeid.
+3. **Agentarbeidsflyt** — flere agenter/og verktøy satt sammen i en graf med forgreninger, godkjenningsnoder og varige kontrollpunkter.
 
 ## Livssyklus (løkken som setter en agent i produksjon)
 
 `create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
-**Frakoblet evaluering er en port, ikke en ettertanke** — en versjon settes ikke i produksjon
-med mindre den klarer terskelen. Observasjon på nett gir reelle feil tilbake
-til det frakoblede testsettet.
+**Evaluering utenfor produksjon er en port, ikke noe man tar etterpå** — en versjon settes ikke i produksjon
+før den passerer terskelen. Observerbarhet i produksjon fører reelle feil tilbake
+til testsettet for evaluering utenfor produksjon.
 
-## Spaker for skalering og kostnader (i prioritert rekkefølge)
+## Skalerings- og kostnadsgrep (i prioritert rekkefølge)
 
-1. **Tilpass modellstørrelsen** — bruk den minste modellen som passerer evalueringsporten.
-2. **Ruting etter kompleksitet** — liten/rask modell for enkle forespørsler, stor modell for reell resonnering (egen klassifikator eller Foundry Model Router).
-3. **Bufring** — håndter nesten identiske forespørsler uten å kalle en modell.
-4. **Tilstandsløst design + begrenset samtidighet** — flytt tilstanden ut; prøv på nytt med økende ventetid.
+1. **Velg en modell med passende størrelse** — bruk den minste modellen som passerer evalueringsporten.
+2. **Ruting etter kompleksitet** — en liten/og rask modell for enkle forespørsler, en stor modell for reell resonnering (egen klassifikator eller Foundry Model Router).
+3. **Hurtigbufring** — besvar nesten identiske forespørsler uten å kalle en modell.
+4. **Tilstandsløst design + begrenset samtidighet** — eksternaliser tilstand; prøv på nytt med økende ventetid.
 
-## Viktige mønstre som skal gjenskapes
+## Viktige mønstre å gjenskape
 
-Vis deltakeren disse mønstrene i notatboken
+Vis deltakeren til disse mønstrene i notatboken
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Forespørselshåndterer**: buffer → rute etter kompleksitet → sporingsspenn → kjør → buffer.
-- **Evalueringsport**: vurder et frakoblet testsett; returner `pass_rate >= threshold` og distribuer bare hvis det er sant.
+- **Forespørselshåndterer**: hurtigbuffer → rut etter kompleksitet → sporingsspenn → kjør → hurtigbuffer.
+- **Evalueringsport**: skår et testsett utenfor produksjon; returner `pass_rate >= threshold` og distribuer bare hvis den er sann.
 - **Menneskelig godkjenning**: `@tool(approval_mode="always_require")` for handlinger som store refusjoner.
 - **Sporing**: pakk hver forespørsel inn i `tracer.start_as_current_span(...)` og angi attributter som `routed.model`, `customer.id`.
 
 ## Røyktesting av en distribuert agent
 
-Etter distribusjonen må du kontrollere at endepunktet faktisk svarer (en grønn distribusjon kan fortsatt være
-taus). Bruk handlingen [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-via [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-med katalogen i [`tests/`](../../../tests/README.md). Kjørerprogrammet sender hver
-forespørsel med POST til `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+Etter distribusjon må du kontrollere at endepunktet faktisk svarer (en grønn distribusjon kan fortsatt være
+taus). Bruk [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+-handlingen via [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+med katalogen i [`tests/`](../../../tests/README.md). Testkjøreren sender hver
+forespørsel til `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
 og kontrollerer svarteksten. Bruk **Foundry Agent Consumer** på agenten, eller
-på prosjektet hvis det er flere agenter. Be om et token for Foundry-målgruppen.
+på prosjektet for flere agenter. Be om et token for Foundry-målgruppen.
 
-Legg kontrollene i lag: **røyktest** (tilgjengelig/svarer, ved hver distribusjon) → **frakoblet
-evaluering** (god nok til å settes i produksjon, før promotering) → **evaluering på nett** (hvordan
-fungerer den i praksis, kontinuerlig).
+Lagdel kontrollene: **røyketest** (tilgjengelig/og svarer, hver distribusjon) → **offline
+evaluering** (god nok til å settes i produksjon, før oppgradering) → **evaluering i produksjon** (hvordan
+går den ute i den virkelige verden, kontinuerlig).
 
 ## Kontroller for virksomheter
 
-- **RBAC**: Gi hver vertsbaserte agent en administrert identitet med minst mulige rettigheter.
-- **MCP i produksjon**: Behandle hver MCP-server som en ikke-betrodd grense — lås versjonen, avgrens identiteten, valider utdata, begrens forespørselsfrekvensen, og ikke eksponer hemmeligheter.
+- **RBAC**: gi hver vertsbaserte agent en administrert identitet med minste nødvendige privilegier.
+- **MCP i produksjon**: behandle hver MCP-server som en grense du ikke kan stole på — lås versjonen, avgrens identiteten, valider utdata, begrens forespørselsraten, og eksponer aldri hemmeligheter.
 
 ## Sikkerhetstiltak for assistenten
 
-- Foretrekk det kanoniske mønsteret `FoundryChatClient(...)` + `provider.as_agent(...)` som brukes i hele kurset.
-- Ikke lov resultater fra Azure i sanntid som du ikke har bekreftet; anbefal røyktestarbeidsflyten for å bekrefte en distribusjon.
-- Knytt alltid råd om evaluering og kostnader sammen: Evalueringen setter kvalitetsgulvet, mens ruting/bufring holder kostnadene nær dette gulvet.
+- Foretrekk det kanoniske `FoundryChatClient(...)` + `provider.as_agent(...)` mønsteret som brukes gjennom hele kurset.
+- Ikke lov resultater fra Azure i sanntid som du ikke har verifisert; anbefal røyketestarbeidsflyten for å bekrefte en distribusjon.
+- Knytt råd om evaluering og kostnader sammen: evaluering setter kvalitetsgulvet, ruting/og hurtigbufring holder kostnadene nær dette gulvet.
 
 ---
 

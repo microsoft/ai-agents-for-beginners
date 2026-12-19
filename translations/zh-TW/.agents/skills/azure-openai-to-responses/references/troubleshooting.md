@@ -1,84 +1,83 @@
-# 故障排除、風險表格與注意事項
+# 疑難排解、風險表與注意事項
 
-## 400 錯誤故障排除
+## 400 錯誤疑難排解
 
-| 錯誤 | 修正方法 |
+| 錯誤 | 修正方式 |
 |-------|-----|
-| `missing_required_parameter: tools[0].name` | 工具定義使用舊的 Chat Completions 巢狀格式 | 從 `{"type": "function", "function": {"name": ...}}` 扁平化為 `{"type": "function", "name": ..., "parameters": ...}` — name、description、parameters 放在頂層 |
-| `unknown_parameter: input[N].tool_calls` | 多回合工具結果使用舊的 Chat Completions 格式 | 將 `{"role": "assistant", "tool_calls": [...]}` + `{"role": "tool", ...}` 替換成 `response.output` 項目 + `{"type": "function_call_output", "call_id": ..., "output": ...}` |
-| `invalid_function_parameters: 'required' is required` | `strict: true` 的工具缺少 `required` 陣列 | 當 `strict: true` 時，所有屬性必須列在 `required` 中，且必須設定 `additionalProperties: false` |
-| `invalid_function_parameters: 'additionalProperties' is required` | `strict: true` 工具缺少 `additionalProperties: false` | 在參數物件中加入 `"additionalProperties": false` |
-| `invalid input[N].id: Expected an ID that begins with 'fc'` | Few-shot function_call 的 ID 前綴錯誤 | 函數調用 ID 必須以 `fc_` 開頭（例如 `fc_example1`），不能是 `call_` |
-| `missing_required_parameter: text.format.name` | 在 format 字典中加入 `"name"` 鍵（例如 `"name": "Output"`） |
-| `invalid_type: text.format` | 確保 `text.format` 是含有 `type`、`name`、`strict`、`schema` 鍵的字典，而非字串 |
-| `invalid input content type` | 使用 `input_text`/`output_text` 內容類型，替代 Chat 的 `text` |
-| `invalid input content type`（圖片） | 圖片內容仍使用 `"type": "image_url"` | 改為 `"type": "input_image"` |
-| `Expected object, got string` 在 `image_url` | `image_url` 仍是巢狀物件 `{"url": "..."}` | 扁平為純字串：`"image_url": "https://..."` 或 `"image_url": "data:image/...;base64,..."` |
-| `integer below minimum value` 對 `max_output_tokens` | Azure OpenAI 最小值是 **16**。測試用建議用 50+，正式環境用 1000+。 |
-| 串流時出現 `429 Too Many Requests` | 速率限制。將串流包在 `try/except` 中，向前端產生錯誤 JSON，實作退避/重試機制。 |
-| 內容過濾錯誤時發生 `KeyError: 'innererror'` | Responses API 內容過濾錯誤回應體結構改變 | Chat Completions 用 `error.body["innererror"]["content_filter_result"]`；Responses API 改為 `error.body["content_filters"][0]["content_filter_results"]`（複數，包在陣列內）。重新撰寫所有 `innererror` 存取。 |
+| `missing_required_parameter: tools[0].name` | 工具定義使用舊版 Chat Completions 巢狀格式 | 將 `{"type": "function", "function": {"name": ...}}` 改為 `{"type": "function", "name": ..., "parameters": ...}` — name、description、parameters 放在最上層 |
+| `unknown_parameter: input[N].tool_calls` | 多輪工具結果使用舊版 Chat Completions 格式 | 將 `{"role": "assistant", "tool_calls": [...]}` + `{"role": "tool", ...}` 替換為 `response.output` items + `{"type": "function_call_output", "call_id": ..., "output": ...}` |
+| `invalid_function_parameters: 'required' is required` | `strict: true` 缺少 tool `required` 陣列 | 當 `strict: true`時，所有屬性都必須列在 `required` 中，且 `additionalProperties: false` 必須設為 |
+| `invalid_function_parameters: 'additionalProperties' is required` | `strict: true` 缺少 tool `additionalProperties: false` | 將 `"additionalProperties": false` 加入 parameters 物件 |
+| `invalid input[N].id: Expected an ID that begins with 'fc'` | Few-shot function_call ID 前綴錯誤 | Function call ID 必須以 `fc_` (例如， `fc_example1`)開頭，而不是 `call_` |
+| `missing_required_parameter: text.format.name` | 將 `"name"` 鍵加入格式字典 (例如， `"name": "Output"`) |
+| `invalid_type: text.format` | 請確保 `text.format` 是包含以下項目的字典： `type`, `name`, `strict`, `schema` 鍵，而不是字串 |
+| `invalid input content type` | 使用 `input_text`/`output_text` content 類型，而非 Chat `text` |
+| `invalid input content type` (image) | 映像內容仍使用 `"type": "image_url"` | 請改為 `"type": "input_image"` |
+| `Expected object, got string` 位於 `image_url` | `image_url` 仍是巢狀物件 `{"url": "..."}` | 攤平成一般字串： `"image_url": "https://..."` 或 `"image_url": "data:image/...;base64,..."` |
+| `integer below minimum value` 至少 `max_output_tokens` | Azure OpenAI 的最低值為 **16** 。測試請使用 50 以上，正式環境請使用 1000 以上。 |
+| `429 Too Many Requests` 串流期間 | 受到速率限制。請將串流包在 `try/except`中，將錯誤 JSON 傳送給前端，並實作退避機制/重試。 |
+| `KeyError: 'innererror'` 發生內容篩選器錯誤時 | Responses API 的內容篩選器錯誤本文結構已變更 | Chat Completions 使用 `error.body["innererror"]["content_filter_result"]`；Responses API 使用 `error.body["content_filters"][0]["content_filter_results"]` (複數形式，且位於陣列內)。請重寫所有 `innererror` 存取方式。 |
 
 ---
 
 ## 遷移風險表
 
-| 症狀 | 可能錯誤 | 修正方法 |
+| 症狀 | 可能的錯誤 | 修正方式 |
 |---------|---------------|-----|
-| 空白的 `output_text` / 回應被截斷 | 推理模型的 `max_output_tokens` 設定太低 | 設定 `max_output_tokens=1000` 或更高 — 推理令牌會佔用額度 |
-| `400 invalid_type: text.format` | 傳入 `response_format` 字串而非 `text.format` 字典 | 使用 `text={"format": {"type": "json_schema", "name": "...", "strict": True, "schema": {...}}}` |
-| 在 `/openai/v1/responses` 出現 `404 Not Found` | `base_url` 錯誤 — 缺少 `/openai/v1/` 後綴 | 確保 `base_url=f"{endpoint}/openai/v1/"`（包含尾斜線） |
-| 切換至 `OpenAI()` 後出現 `401 Unauthorized` | `api_key` 未設或 token provider 傳遞錯誤 | EntraID：`api_key=token_provider`（可呼叫物件）。API 金鑰：`api_key=os.environ["AZURE_OPENAI_API_KEY"]` |
-| 模型回覆 `deployment not found` | `model` 參數與 Azure 部署名稱不符 | 使用 `model=os.environ["AZURE_OPENAI_DEPLOYMENT"]` — 這是部署名稱，不是模型名稱 |
-| `json.loads(resp.output_text)` 報 `JSONDecodeError` | 未嚴格執行 schema 或模型不支援嚴格 JSON | 確認 schema 中 `"strict": True`，並驗證模型支援結構化輸出 |
-| 串流沒有產生 `delta` 事件 | 檢查錯誤的事件類型 | 篩選條件為 `event.type == "response.output_text.delta"`，不是 Chat 的 `chat.completion.chunk` |
-| 遷移後影像輸入出現 `400` 錯誤 | 圖片內容類型未更新 | 將 `"type": "image_url"` 改成 `"type": "input_image"` 並扁平 `"image_url": {"url": "..."}` 改為 `"image_url": "..."`（純字串） |
-| 工具呼叫無限循環 | 下一次 `input` 中缺少工具結果 | 執行工具後，在下一個請求的 `input` 中加入 `{"type": "function_call_output", "call_id": ..., "output": ...}` 項目 |
-| GPT-5 或 o 系列模型出現 `temperature` 錯誤 | 明確指定非 1 的 `temperature` | 移除 `temperature` 或設為 `1`，適用 GPT-5 和 o 系列模型（o1、o3-mini、o3、o4-mini） |
-| o 系列模型報 `top_p` 錯誤 | 不支援 `top_p` | 針對 o 系列模型移除 `top_p` |
-| `max_completion_tokens` 無法識別 | 使用 Azure 特定參數 | 將 `max_completion_tokens` 換成 `max_output_tokens`。o 系列設定 4096+（推理令牌佔用額度）。 |
-| o 系列模型輸出空白或被截斷 | `max_output_tokens` 設定太低 | o 系列內部使用推理令牌。設定 `max_output_tokens=4096` 或更高 — 不要設成 500–1000。 |
-| `max_output_tokens` 出現 `400 integer_below_min_value` | 數值小於 16 | Azure OpenAI 強制 `max_output_tokens >= 16`。煙霧測試使用 50+，正式環境使用 1000+。 |
-| 串流中途出現 `429 Too Many Requests` | Azure OpenAI 被速率限制 | 串流會在沒有錯誤提示的情況下斷掉。務必將 `async for event in await coroutine:` 包在 `try/except`，並將 `{"error": str(e)}` 傳給前端。 |
-| 使用 `AzureDeveloperCliCredential` 發生 `CredentialUnavailableError` | 租戶錯誤或未登入 | 明確傳遞 `tenant_id=os.getenv("AZURE_TENANT_ID")`。本機執行 `azd auth login --tenant <tenant-id>`。 |
-| 使用 GitHub 模型 (`models.github.ai`) 回傳 `404 Not Found` | GitHub 模型不支援 Responses API | 徹底移除 GitHub 模型程式碼路徑。請使用 Azure OpenAI、OpenAI 或相容的本地端點（例如支援 Responses 的 Ollama）。 |
-| MAF `OpenAIChatCompletionClient` 仍使用 Chat Completions | MAF 版本 1.0.0 以上使用舊版客戶端 | 在 MAF 1.0.0 以上版本中，`OpenAIChatClient` 預設改用 Responses API。將 `OpenAIChatCompletionClient` 替換為 `OpenAIChatClient`。若版本早於 1.0.0，請更新至 `agent-framework-openai>=1.0.0`。 |
-| LangChain 代理呼叫工具時回傳空白或失敗 | `ChatOpenAI` 未使用 Responses API | 在 `ChatOpenAI(...)` 新增 `use_responses_api=True`。回應訊息屬性 `.content` 改用 `.text`。 |
-| 內容過濾錯誤處理時發生 `KeyError: 'innererror'` | Responses API 的錯誤體結構改變 | 將 `error.body["innererror"]["content_filter_result"]["jailbreak"]` 改為 `error.body["content_filters"][0]["content_filter_results"]["jailbreak"]`。`innererror` 包裝層已移除；內容過濾詳情現存於頂層 `content_filters` 陣列中，陣列項目包含複數的 `content_filter_results`。 |
-| 使用原始 HTTP 呼叫 `/openai/deployments/.../chat/completions` 回傳 404 | 舊的 Chat Completions REST 端點 | 將 URL 改寫為 `/openai/v1/responses`。請求體 `messages` 改為 `input`，新增 `max_output_tokens` 與 `store: false`，移除 `api-version` 查詢參數。解析回應時，從 `choices[0].message.content` 改為 `output[0].content[0].text`（註：`output_text` 是 SDK 的便利屬性，原始 REST JSON 中無此欄位）。 |
+| 空白 `output_text` / 回應遭截斷 | `max_output_tokens` 對推理模型而言太低 | 設為 `max_output_tokens=1000` 或更高 — 推理 token 也會計入上限 |
+| `400 invalid_type: text.format` | 傳入了 `response_format` 字串，而不是 `text.format` 字典 | 使用 `text={"format": {"type": "json_schema", "name": "...", "strict": True, "schema": {...}}}` |
+| `404 Not Found` 位於 `/openai/v1/responses` | 錯誤的 `base_url` — 缺少 `/openai/v1/` 後綴 | 請確保 `base_url=f"{endpoint}/openai/v1/"` (結尾有斜線) |
+| `401 Unauthorized` 切換至 `OpenAI()` | `api_key` 未設定，或未正確傳入 token 提供者 | 對於 EntraID： `api_key=token_provider` (可呼叫物件)。對於 API 金鑰： `api_key=os.environ["AZURE_OPENAI_API_KEY"]` |
+| 模型回傳 `deployment not found` | `model` 參數與 Azure 部署名稱不符 | 使用 `model=os.environ["AZURE_OPENAI_DEPLOYMENT"]` — 這是部署名稱，而非模型名稱 |
+| `json.loads(resp.output_text)` 引發 `JSONDecodeError` | 未強制執行結構描述，或模型不支援嚴格 JSON | 請確保 `"strict": True` 已在結構描述中設定，並確認模型支援結構化輸出 |
+| 串流未產生任何 `delta` 事件 | 檢查了錯誤的事件類型 | 請篩選 `event.type == "response.output_text.delta"`，而不是 Chat 的 `chat.completion.chunk` |
+| `400` 遷移後輸入映像時發生錯誤 | 映像內容類型未更新 | 請變更 `"type": "image_url"` → `"type": "input_image"` 並攤平 `"image_url": {"url": "..."}` → `"image_url": "..."` (一般字串) |
+| 工具呼叫無限循環 | 後續請求中缺少工具結果 `input` | 執行工具後，請將一個 `{"type": "function_call_output", "call_id": ..., "output": ...}` 項目附加至下一個請求中的 `input` 內容 |
+| `temperature` 使用 GPT-5 或 o 系列時發生錯誤 | 明確設定的 `temperature` 值不是 1 | 移除 `temperature` 或設為 `1` 以供 GPT-5 和 o 系列模型使用 (o1、o3-mini、o3、o4-mini) |
+| `top_p` 使用 o 系列時發生錯誤 | `top_p` 不支援 | 以 o 系列模型為目標時，請移除 `top_p` 未辨識 |
+| `max_completion_tokens` 使用 Azure 專用參數 | 替換 | 為 `max_completion_tokens` 。o 系列請設為 4096 以上 `max_output_tokens`推理 token 也會計入上限 (空白). |
+| o 系列輸出遭截斷/太低 | `max_output_tokens` o 系列會在內部使用推理 token。請設為 | 或更高 — 不要設為 500–1000。 `max_output_tokens=4096` 適用於 |
+| `400 integer_below_min_value` 低於 16 的值 `max_output_tokens` | Azure OpenAI 強制要求 | 。冒煙測試請使用 50 以上，正式環境請使用 1000 以上。 `max_output_tokens >= 16`串流中途 |
+| `429 Too Many Requests` 受到 Azure OpenAI 的速率限制 | 若未處理錯誤，串流會無聲中斷。請務必將 | 包在 `async for event in await coroutine:` 中，並將 `try/except` 傳送 `{"error": str(e)}` 給前端。 |
+| `AzureDeveloperCliCredential` → `CredentialUnavailableError` | 租用戶錯誤或尚未登入 | 明確傳入 `tenant_id=os.getenv("AZURE_TENANT_ID")` 。請在本機執行 `azd auth login --tenant <tenant-id>` 。 |
+| `404 Not Found` 使用 GitHub Models (`models.github.ai`) | GitHub Models 不支援 Responses API | 請完全移除 GitHub Models 程式碼路徑。改用 Azure OpenAI、OpenAI 或相容的本機端點 (例如支援 Responses 的 Ollama). |
+| MAF `OpenAIChatCompletionClient` 仍在使用 Chat Completions | 在 1.0.0+ 中使用舊版 MAF 用戶端 | 在 MAF 1.0.0+ 中， `OpenAIChatClient` 預設使用 Responses API。請將 `OpenAIChatCompletionClient` 替換為 `OpenAIChatClient`。若使用 1.0.0 之前的版本，請升級至 `agent-framework-openai>=1.0.0`. |
+| LangChain 代理程式回傳空結果，或在工具呼叫時失敗 | `ChatOpenAI` 未使用 Responses API | 加入 `use_responses_api=True` 至 `ChatOpenAI(...)`。另外也請變更 `.content` → `.text` 回應訊息上的設定。 |
+| `KeyError: 'innererror'` 在內容篩選器錯誤處理常式中 | 錯誤本文結構已在 Responses API 中變更 | 請重寫 `error.body["innererror"]["content_filter_result"]["jailbreak"]` → `error.body["content_filters"][0]["content_filter_results"]["jailbreak"]`。 `innererror` 包裝層已移除；內容篩選器詳細資料現在位於頂層的 `content_filters` 陣列中，並以 `content_filter_results` (複數形式) 放在各項目內。 |
+| 原始 HTTP 呼叫至 `/openai/deployments/.../chat/completions` 回傳 404 | 舊版 Chat Completions REST 端點 | 請將 URL 改寫為 `/openai/v1/responses`。變更請求本文： `messages` → `input`，加入 `max_output_tokens` + `store: false`，移除 `api-version` 查詢參數。變更回應解析方式： `choices[0].message.content` → `output[0].content[0].text` (注意： `output_text` 是 SDK 提供的便利屬性，不存在於原始 REST JSON 中). |
 
 ---
 
 ## 注意事項
 
 1. 如果先前使用 Chat Completions 管理對話狀態，請改用 Responses 明確管理自己的狀態。
-2. 優先使用 `max_output_tokens`，取代舊有的 `max_tokens`。
-3. 遷移到 `gpt-5` 時，確保未指定 `temperature` 或將其設為 `1`。
-4. 對於使用者與系統輸入，將 Chat 的 `content[].type: "text"` 替換為 Responses 的 `content[].type: "input_text"`。
-5. 對於 `text.format`，提供正確的字典（例如 `{"type": "json_schema", "name": "Output", "schema": ..., "strict": True}`），而非純字串。
-6. `seed` 參數在 Responses 中不支援，請自請求中移除。
-7. **推理（reasoning）**：只有當原始程式已使用此功能時，才加入 `reasoning`。不要對未使用推理的模型調用額外加入此參數，因為多數非推理模型不支援。
-8. **`max_output_tokens` 大小設定**：針對推理模型（GPT-5-mini、GPT-5、o 系列），使用 `max_output_tokens=4096` 或更高，不可使用 50–1000。模型內部會使用推理令牌於輸出前，設定太低會導致回應被截斷或空白。
-9. **o 系列的 `max_completion_tokens`**：若原程式使用 Azure 特定參數 `max_completion_tokens`，請替換成 `max_output_tokens`。Responses API 不接受 `max_completion_tokens`。
-10. **o 系列的 `reasoning_effort`**：若原程式使用 `reasoning_effort`（low/medium/high），請轉換為 Responses API 的 `reasoning={"effort": "<值>"}`。
-11. **o 系列串流延遲**：o 系列模型會先執行內部推理再輸出結果。串流時首個 `response.output_text.delta` 事件會較晚出現，此為正常，表示模型正在推理而非當機。
-9. **`_azure_ad_token_provider` 已移除**：`AsyncOpenAI` / `OpenAI` 已無 `_azure_ad_token_provider` 屬性。測試或程式碼若存取此屬性，會產生 `AttributeError`。token provider 改以 `api_key` 傳入，且客戶端物件無法觀察此屬性。
-10. **快照 / golden 檔案**：若測試套件用快照測試，<strong>所有</strong>含有 Chat Completions 串流結構（`choices[0]`、`content_filter_results`、`function_call` 等）的快照檔案都必須更新為新的 Responses 結構。這常被忽略且會引起快照斷言失敗。
-11. **模擬（mock）套件路徑變動**：模擬目標從 `openai.resources.chat.AsyncCompletions.create` 改成 `openai.resources.responses.AsyncResponses.create`（同步為 `Responses.create`）。使用舊路徑不會生效，模擬無法攔截請求，導致實際呼叫API或測試失敗。
-12. **`input` 非 `messages`**：模擬函式必須讀取 `kwargs.get("input")`，非 `kwargs.get("messages")`。Responses API 使用 `input` 作為對話歷史參數。
-13. <strong>環境變數命名</strong>：Azure 身分驗證 SDK 使用 `AZURE_CLIENT_ID`（非 `AZURE_OPENAI_CLIENT_ID`）作為 `ManagedIdentityCredential(client_id=...)` 的參數。請在測試、`.env` 檔案、應用設定及 Bicep/基礎建設中改名。
-14. **`max_output_tokens` 最小值為 16**：Azure OpenAI 會對小於 16 的數值以 `400 integer_below_min_value` 拒絕。測試用建議使用 50，正式環境使用 1000 以上。舊有的 `max_tokens` 沒有此限制。
-15. **針對 `AzureDeveloperCliCredential` 的 `tenant_id`<strong>：Azure OpenAI 資源位於不同租戶時，</strong>必須**明確傳入 `tenant_id` — `AzureDeveloperCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID"))`。若缺少，認證會默認錯誤租戶，回傳 `401`。
-16. <strong>速率限制串流時行為不同</strong>：Chat Completions 常見 429 錯誤會阻止串流啟動。使用 Responses API 串流時，429 可能在串流中途發生，非同步迭代器會拋出例外。務必將串流迴圈包在 `try/except` 中，並傳出錯誤 JSON，前端才能優雅處理。
-
-17. <strong>網頁應用必須強制處理串流錯誤</strong>：模式 `try: async for event in await coroutine: ... except Exception as e: yield json.dumps({"error": str(e)})` 非常關鍵。若沒有此機制，SSE/JSONL 串流將在任何伺服器端錯誤時無聲終止，前端會掛起。
-18. <strong>工具定義必須使用扁平格式</strong>：Responses API 預期格式為 `{"type": "function", "name": ..., "parameters": ...}` — 不是 Chat Completions 嵌套的 `{"type": "function", "function": {"name": ..., "parameters": ...}}`。這是函數呼叫程式碼遷移中最常見的錯誤。
-19. **`pydantic_function_tool()` 不相容**：`openai.pydantic_function_tool()` 輔助函數仍會產生舊式的嵌套格式，請勿與 `responses.create()` 一起使用。請手動定義工具 schema 或將輸出扁平化。
-20. **工具結果需使用 `function_call_output`，而非 `role: tool`**：執行工具後，附加 `{"type": "function_call_output", "call_id": ..., "output": ...}` — 而非 `{"role": "tool", "tool_call_id": ..., "content": ...}`。助理的工具請求，使用 `messages.extend(response.output)` — 而非手動建立 `{"role": "assistant", "tool_calls": [...]}` 字典。
-21. **`strict: true` 需 `required` + `additionalProperties: false`**：在工具上使用 `strict: true` 時，每個屬性都必須列在 `required` 陣列中，且 `additionalProperties` 必須設為 `false`。任一缺失都會造成 400 錯誤。
-22. **函數呼叫 ID 有特定前綴**：在 `input` 中提供少量範例 `function_call` 項目時，`id` 欄位必須以 `fc_` 開頭，`call_id` 欄位必須以 `call_` 開頭（例如 `"id": "fc_example1", "call_id": "call_example1"`）。舊版 Chat Completions 的 `call_` 前綴用於 `id` 會被拒絕。
-23. **GitHub Models 不支援 Responses API**：若應用包含 GitHub Models 的程式碼路徑（`base_url` 指向 `models.github.ai` 或 `models.inference.ai.azure.com`），請完全移除。此無遷移路徑 — 請切換至 Azure OpenAI、OpenAI 或相容的本地端點。
-24. <strong>內容過濾錯誤主體結構變更</strong>：Chat Completions 的錯誤使用 `error.body["innererror"]["content_filter_result"]`（單數）。Responses API 錯誤使用 `error.body["content_filters"][0]["content_filter_results"]`（複數，且在陣列內）。`innererror` 鍵已不存在。直接存取 `innererror` 的程式碼執行時會拋出 `KeyError` — 這在遷移時很容易被忽略，因為只有當內容過濾觸發時才會發生。遷移期間務必搜尋 `innererror`。
-25. **原始 HTTP 呼叫需重寫 URL + 主體**：直接呼叫 Azure OpenAI REST（透過 `requests`、`httpx`、`aiohttp`）用 `/openai/deployments/{name}/chat/completions?api-version=...` 的應用必須改用 `/openai/v1/responses`。請求主體使用 `input` 取代 `messages`，並需 `max_output_tokens` 及 `store`，且移除 `api-version` 查詢參數。回應主體文字位於 `output[0].content[0].text` — <strong>非</strong> `output_text`，後者為 SDK 的便利屬性，原始 REST JSON 中無此欄位。
+2. 優先使用 `max_output_tokens` 而非舊版 `max_tokens`.
+3. 遷移至 `gpt-5`時，請確保 `temperature` 未指定，或設為 `1`.
+4. 將 Chat `content[].type: "text"` 替換為 Responses `content[].type: "input_text"` 作為使用者/／系統輸入。
+5. 對於 `text.format`請提供正確的字典 (例如， `{"type": "json_schema", "name": "Output", "schema": ..., "strict": True}`)而不是一般字串。
+6. Responses 中不支援 `seed` 參數；請從請求中移除。
+7. <strong>推理</strong>: 只有在原始程式碼已使用 `reasoning` 時才加入。請勿將 `reasoning` 加入原本沒有此參數的 API 呼叫 — 許多非推理模型不支援此參數。
+8. **`max_output_tokens` 大小設定**: 對於推理模型 (GPT-5-mini、GPT-5、o 系列)請使用 `max_output_tokens=4096` 或更高 — 不要使用 50–1000。模型會在產生可見輸出前於內部使用推理 token；上限過低會導致回應遭截斷或變成空白。
+9. **o 系列 `max_completion_tokens`**: 如果原始程式碼使用了 `max_completion_tokens` (o 系列專用的 Azure 參數)請替換為 `max_output_tokens`。Responses API 不接受 `max_completion_tokens`.
+10. **o 系列 `reasoning_effort`**: 如果原始程式碼使用 `reasoning_effort` (low/medium/high)請在 Responses API 呼叫中改用 `reasoning={"effort": "<value>"}` 。
+11. **o 系列串流延遲**: o 系列模型會在產生輸出前進行內部推理。使用串流時，第一個 `response.output_text.delta` 事件出現前的延遲會較長。這是正常現象 — 模型正在推理，並非當機。
+9. **`_azure_ad_token_provider` 已移除**: `AsyncOpenAI` / `OpenAI` 沒有 `_azure_ad_token_provider` 屬性。存取此屬性的測試或程式碼會因 `AttributeError`而失敗。Token 提供者會以 `api_key` 傳入，且無法透過用戶端物件檢視。
+10. **快照 / 基準檔案**: 如果測試套件使用快照測試， <strong>所有</strong> 包含 Chat Completions 串流資料形狀的快照檔案 (`choices[0]`, `content_filter_results`, `function_call`等) 都必須更新為新的 Responses 資料形狀。這很容易被忽略，並導致快照斷言失敗。
+11. **Mock monkeypatch 路徑**: monkeypatch 目標會從 `openai.resources.chat.AsyncCompletions.create` → `openai.resources.responses.AsyncResponses.create` (或 `Responses.create` （同步）)變更。使用舊路徑會無聲無息地失效 — mock 不會攔截呼叫，測試便會呼叫真實 API 或失敗。
+12. **`input` 而非 `messages`**: Mock 函式必須讀取 `kwargs.get("input")` 而非 `kwargs.get("messages")`。Responses API 使用 `input` 作為對話歷程。
+13. <strong>環境變數命名</strong>: Azure Identity SDK 使用 `AZURE_CLIENT_ID` (而不是 `AZURE_OPENAI_CLIENT_ID`) 。 `ManagedIdentityCredential(client_id=...)`請在測試、 `.env` 檔案、應用程式設定和 Bicep/基礎架構中重新命名。
+14. **`max_output_tokens` 最低值為 16**: Azure OpenAI 會因低於 16 的值而拒絕請求，並回傳 `400 integer_below_min_value`。冒煙測試請使用 `50` ，正式環境請使用 `1000`以上。舊版 `max_tokens` 沒有此最低值限制。
+15. **`tenant_id` 適用於 `AzureDeveloperCliCredential`**: 當 Azure OpenAI 資源位於不同的租用戶時，您 <strong>必須</strong> 明確傳入 `tenant_id` — `AzureDeveloperCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID"))`。若未傳入，認證會無聲地使用錯誤的租用戶並回傳 `401`.
+16. <strong>串流中的速率限制呈現方式不同</strong>: 使用 Chat Completions 時，429 通常會阻止串流開始。使用 Responses API 串流時，429 可能會在 <strong>串流中途</strong> 發生 — 非同步迭代器會引發例外狀況。請務必將串流迴圈包在 `try/except` 中，並傳送錯誤 JSON 行，讓前端能妥善處理。
+17. **Web 應用程式必須處理串流錯誤**: 此模式 `try: async for event in await coroutine: ... except Exception as e: yield json.dumps({"error": str(e)})` 至關重要。若缺少此模式，SSE/JSONL 串流會在任何伺服器端錯誤發生時無聲中斷，導致前端卡住。
+18. <strong>工具定義必須使用扁平格式</strong>: Responses API 預期使用 `{"type": "function", "name": ..., "parameters": ...}` — 而非 Chat Completions 的巢狀 `{"type": "function", "function": {"name": ..., "parameters": ...}}`。這是函式呼叫程式碼最常見的遷移錯誤。
+19. **`pydantic_function_tool()` 不相容**: 此 `openai.pydantic_function_tool()` 輔助程式仍會產生舊版巢狀格式。請勿搭配 `responses.create()`使用。請手動定義工具結構描述，或將輸出攤平。
+20. **工具結果使用 `function_call_output`，而非 `role: tool`**: 執行工具後，附加 `{"type": "function_call_output", "call_id": ..., "output": ...}` — 而非 `{"role": "tool", "tool_call_id": ..., "content": ...}`對於助理的工具請求，使用 `messages.extend(response.output)` — 而非手動 `{"role": "assistant", "tool_calls": [...]}` 字典。
+21. **`strict: true` 需要 `required` + `additionalProperties: false`**: 使用 `strict: true` 時，對工具的每個屬性都必須列在 `required` 陣列中，且 `additionalProperties` 必須是 `false`。缺少任一項都會導致 400 錯誤。
+22. **函式呼叫 ID 有特定前綴**: 提供 few-shot `function_call` 項目時，在 `input`中的 `id` 欄位必須以 `fc_` 而 `call_id` 欄位必須以 `call_` (例如， `"id": "fc_example1", "call_id": "call_example1"`)。使用舊版 Chat Completions `call_` 的前綴於 `id` 會遭拒。
+23. **GitHub Models 不支援 Responses API**: 如果應用程式有 GitHub Models 程式碼路徑 (`base_url` 指向 `models.github.ai` 或 `models.inference.ai.azure.com`)，請完全移除。沒有遷移途徑 — 請改用 Azure OpenAI、OpenAI 或相容的本機端點。
+24. <strong>內容篩選器錯誤本文結構已變更</strong>: Chat Completions 錯誤使用 `error.body["innererror"]["content_filter_result"]` (單數形式)Responses API 錯誤則使用 `error.body["content_filters"][0]["content_filter_results"]` (複數形式，並置於陣列中)。 `innererror` 鍵已不存在。直接存取 `innererror` 將在執行階段引發 `KeyError` 。遷移時很容易忽略這點，因為只有在內容篩選器實際觸發時才會顯現。遷移期間務必搜尋 `innererror` ，並在遷移期間進行。
+25. **原始 HTTP 呼叫需要改寫 URL 和本文**: 直接呼叫 Azure OpenAI REST 的應用程式 (透過 `requests`, `httpx`, `aiohttp`) 使用 `/openai/deployments/{name}/chat/completions?api-version=...` 必須改用 `/openai/v1/responses`要求本文使用 `input` 取代 `messages`必須包含 `max_output_tokens` 以及 `store`而且 `api-version` 查詢參數已移除。回應本文文字位於 `output[0].content[0].text` — <strong>而非</strong> `output_text`這是 SDK 提供的便利屬性，原始 REST JSON 中不存在。
 
 ---
 

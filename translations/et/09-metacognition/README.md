@@ -1,40 +1,40 @@
 [![Mitme agendi disain](../../../translated_images/et/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Selle tunni video vaatamiseks klõpsake ülaloleval pildil)_
+> _(Klõpsa ülaloleval pildil, et vaadata selle õppetunni videot)_
 # Metakognitsioon tehisintellekti agentides
 
 ## Sissejuhatus
 
-[Pythoni märkmik](./code_samples/09-python-agent-framework.ipynb) töötab Foundry projektis, kasutades teie CLI-sisselogimist. Järgige [kursuse seadistamise juhiseid](../00-course-setup/README.md#verify-your-setup); allpool eraldi näites näidatud API-võtit pole märkmiku jaoks vaja.
+See [Pythoni märkmik](./code_samples/09-python-agent-framework.ipynb) töötab Foundry projektis, kasutades sinu CLI sisselogimist. Järgi [kursuse seadistamise juhiseid](../00-course-setup/README.md#verify-your-setup); allpool eraldi näites näidatud API-võtit pole märkmiku jaoks vaja.
 
-Tere tulemast tundi, kus käsitleme metakognitsiooni tehisintellekti agentides! See peatükk on mõeldud algajatele, kes tunnevad huvi selle vastu, kuidas tehisintellekti agendid saavad oma mõtlemisprotsesse analüüsida. Tunni lõpuks mõistate peamisi mõisteid ja oskate kasutada praktilisi näiteid metakognitsiooni rakendamiseks tehisintellekti agentide disainis.
+Tere tulemast õppetundi metakognitsioonist tehisintellekti agentides! See peatükk on mõeldud algajatele, kes soovivad teada, kuidas tehisintellekti agendid saavad oma mõtteprotsesse analüüsida. Õppetunni lõpuks mõistad põhimõisteid ning oskad metakognitsiooni tehisintellekti agentide disainis praktiliste näidete abil rakendada.
 
 ## Õpieesmärgid
 
-Pärast selle tunni läbimist oskate:
+Pärast selle õppetunni läbimist oskad:
 
 1. Mõista arutlusahelate mõju agentide määratlustele.
-2. Kasutada kavandamise ja hindamise võtteid enesekorrigeerivate agentide abistamiseks.
-3. Luua oma agendid, mis suudavad ülesannete täitmiseks koodi muuta.
+2. Kasutada planeerimis- ja hindamisvõtteid, et aidata agentidel end ise korrigeerida.
+3. Luua agente, mis suudavad ülesannete täitmiseks koodiga manipuleerida.
 
-## Metakognitsiooni sissejuhatus
+## Sissejuhatus metakognitsiooni
 
-Metakognitsioon viitab kõrgema järgu kognitiivsetele protsessidele, mis hõlmavad enda mõtlemise üle mõtlemist. Tehisintellekti agentide puhul tähendab see võimet hinnata ja kohandada oma tegevust eneseteadlikkuse ja varasemate kogemuste põhjal. Metakognitsioon ehk „mõtlemine mõtlemisest“ on agentsete tehisintellektisüsteemide arendamisel oluline mõiste. See tähendab, et tehisintellektisüsteemid on teadlikud oma sisemistest protsessidest ning suudavad vastavalt oma käitumist jälgida, reguleerida ja kohandada. Sarnaselt meiega, kui tajume õhustikku või vaatleme probleemi. Selline eneseteadlikkus aitab tehisintellektisüsteemidel teha paremaid otsuseid, tuvastada vigu ja aja jooksul oma sooritust parandada – see seostub taas Turingi testi ja vaidlusega selle üle, kas tehisintellekt hakkab võimu üle võtma.
+Metakognitsioon tähendab kõrgema järgu kognitiivseid protsesse, mis hõlmavad enda mõtlemise üle mõtlemist. Tehisintellekti agentide puhul tähendab see võimet hinnata ja kohandada oma tegevust eneseteadlikkuse ning varasemate kogemuste põhjal. Metakognitsioon ehk „mõtlemine mõtlemisest“ on oluline mõiste agentsete tehisintellektisüsteemide arendamisel. See tähendab, et tehisintellektisüsteemid on teadlikud oma sisemistest protsessidest ning suudavad oma käitumist jälgida, reguleerida ja vastavalt kohandada. See sarnaneb sellega, kuidas meie loeme olukorda või uurime probleemi. Selline eneseteadlikkus aitab tehisintellektisüsteemidel teha paremaid otsuseid, tuvastada vigu ja aja jooksul oma jõudlust parandada – seostudes taas Turingi testiga ja aruteluga selle üle, kas tehisintellekt hakkab võimust võtma.
 
-Agentsete tehisintellektisüsteemide kontekstis aitab metakognitsioon lahendada mitmeid probleeme, näiteks:
-- Läbipaistvus: tagada, et tehisintellektisüsteemid suudavad selgitada oma arutluskäiku ja otsuseid.
-- Arutlus: parandada tehisintellektisüsteemide võimet teavet sünteesida ja põhjendatud otsuseid teha.
-- Kohanemine: võimaldada tehisintellektisüsteemidel kohaneda uute keskkondade ja muutuvate oludega.
+Agentsete tehisintellektisüsteemide kontekstis võib metakognitsioon aidata lahendada mitmeid probleeme, näiteks:
+- Läbipaistvus: tagada, et tehisintellektisüsteemid suudavad oma arutluskäike ja otsuseid selgitada.
+- Arutlusvõime: parandada tehisintellektisüsteemide võimet teavet sünteesida ja teha põhjendatud otsuseid.
+- Kohanemine: võimaldada tehisintellektisüsteemidel kohaneda uue keskkonna ja muutuvate tingimustega.
 - Taju: parandada tehisintellektisüsteemide täpsust keskkonnast pärinevate andmete äratundmisel ja tõlgendamisel.
 
 ### Mis on metakognitsioon?
 
-Metakognitsioon ehk „mõtlemine mõtlemisest“ on kõrgema järgu kognitiivne protsess, mis hõlmab eneseteadlikkust ja oma kognitiivsete protsesside eneseregulatsiooni. Tehisintellekti valdkonnas võimaldab metakognitsioon agentidel oma strateegiaid ja tegevusi hinnata ning kohandada, parandades seeläbi probleemide lahendamise ja otsuste tegemise võimet. Metakognitsiooni mõistmine võimaldab teil kujundada tehisintellekti agente, mis on mitte ainult intelligentsemad, vaid ka kohanemisvõimelisemad ja tõhusamad. Ehtsa metakognitsiooni korral näeksite, kuidas tehisintellekt arutleb otsesõnu omaenda arutluskäigu üle.
+Metakognitsioon ehk „mõtlemine mõtlemisest“ on kõrgema järgu kognitiivne protsess, mis hõlmab enda kognitiivsete protsesside teadvustamist ja reguleerimist. Tehisintellekti valdkonnas võimaldab metakognitsioon agentidel hinnata ja kohandada oma strateegiaid ning tegevust, parandades probleemide lahendamise ja otsuste tegemise võimet. Metakognitsiooni mõistmine aitab sul disainida tehisintellekti agente, mis pole mitte ainult intelligentsemad, vaid ka kohanemisvõimelisemad ja tõhusamad. Tõelise metakognitsiooni korral arutleks tehisintellekt sõnaselgelt omaenda arutluskäigu üle.
 
-Näide: „Seadsin odavamad lennud esikohale, sest… võib-olla jäävad otse-lennud mul märkamata, seega kontrollin uuesti.“
-Meenutab, kuidas või miks ta konkreetse marsruudi valis.
-- Märgib, et tegi vigu, kuna tugines liigselt kasutaja varasematele eelistustele, ning muudab seetõttu oma otsustusstrateegiat, mitte ainult lõplikku soovitust.
-- Tuvastab mustreid, näiteks: „Kui kasutaja ütleb „liiga rahvarohke“, ei peaks ma üksnes teatud vaatamisväärsusi eemaldama, vaid ka mõtlema sellele, et minu viis „populaarseimate vaatamisväärsuste“ valimiseks on vigane, kui järjestan neid alati populaarsuse järgi.“
+Näide: „Eelistasin odavamaid lende, sest… Võib-olla jäid mul otselennud märkamata, nii et kontrollin uuesti.“
+Jälgib, kuidas või miks ta konkreetse marsruudi valis.
+- Märkab, et tegi vigu, sest tugines liiga palju kasutaja eelmise korra eelistustele, ning muudab seetõttu oma otsustusstrateegiat, mitte ainult lõplikku soovitust.
+- Diagnoosib mustreid, näiteks: „Kui kasutaja ütleb „liiga rahvarohke“, ei peaks ma üksnes teatud vaatamisväärsusi eemaldama, vaid ka märkama, et minu „populaarseimate vaatamisväärsuste“ valimise meetod on vigane, kui järjestan need alati populaarsuse järgi.“
 
 ### Metakognitsiooni tähtsus tehisintellekti agentides
 
@@ -42,56 +42,56 @@ Metakognitsioonil on tehisintellekti agentide disainis mitu olulist rolli:
 
 ![Metakognitsiooni tähtsus](../../../translated_images/et/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Eneseanalüüs: agendid saavad hinnata enda sooritust ja leida valdkondi, mida parandada.
-- Kohanemisvõime: agendid saavad oma strateegiaid varasemate kogemuste ja muutuvate keskkondade põhjal muuta.
+- Eneseanalüüs: agendid saavad hinnata oma jõudlust ja leida valdkonnad, mida parandada.
+- Kohanemisvõime: agendid saavad varasemate kogemuste ja keskkonnamuutuste põhjal oma strateegiaid muuta.
 - Vigade parandamine: agendid saavad vigu iseseisvalt tuvastada ja parandada, saavutades täpsemaid tulemusi.
-- Ressursside haldamine: agendid saavad tegevusi kavandades ja hinnates optimeerida ressursside, näiteks aja ja arvutusvõimsuse kasutamist.
+- Ressursside haldamine: agendid saavad oma tegevust planeerides ja hinnates optimeerida selliste ressursside kasutamist nagu aeg ja arvutusvõimsus.
 
 ## Tehisintellekti agendi komponendid
 
-Enne metakognitiivsete protsesside käsitlemist on oluline mõista tehisintellekti agendi põhikomponente. Tehisintellekti agent koosneb tavaliselt järgmisest:
+Enne metakognitiivsete protsesside juurde asumist on oluline mõista tehisintellekti agendi põhikomponente. Tehisintellekti agent koosneb tavaliselt järgmisest:
 
-- Isiksus: agendi isiksus ja omadused, mis määravad, kuidas ta kasutajatega suhtleb.
-- Tööriistad: agendi võimed ja funktsioonid.
+- Persoon: agendi isiksus ja omadused, mis määravad, kuidas ta kasutajatega suhtleb.
+- Tööriistad: agendi võimalused ja funktsioonid.
 - Oskused: agendi teadmised ja asjatundlikkus.
 
-Need komponendid toimivad koos, moodustades „asjatundlikkuse üksuse“, mis saab täita konkreetseid ülesandeid.
+Need komponendid töötavad koos, luues „asjatundlikkuse üksuse“, mis suudab täita konkreetseid ülesandeid.
 
 **Näide**:
-Mõelge reisibüroo agendile, teenusele, mis ei kavanda üksnes teie puhkust, vaid kohandab ka oma tegevust reaalajas andmete ja varasemate klientide reisikogemuste põhjal.
+Mõtle reisibüroole – agenditeenusele, mis mitte ainult ei planeeri sinu puhkust, vaid kohandab ka oma tegevussuunda reaalajas andmete ja varasemate klienditeekondade kogemuste põhjal.
 
 ### Näide: metakognitsioon reisibüroo teenuses
 
-Kujutage ette, et kujundate tehisintellektil põhinevat reisibüroo teenust. See agent „Travel Agent“ aitab kasutajatel puhkust kavandada. Metakognitsiooni rakendamiseks peab Travel Agent oma tegevust eneseteadlikkuse ja varasemate kogemuste põhjal hindama ja kohandama. Metakognitsioon võib toimida järgmiselt:
+Kujuta ette, et disainid tehisintellektil põhinevat reisibüroo teenust. See agent nimega „Reisiagent“ aitab kasutajatel puhkust planeerida. Metakognitsiooni rakendamiseks peab Reisiagent hindama ja kohandama oma tegevust eneseteadlikkuse ning varasemate kogemuste põhjal. Vaatame, kuidas metakognitsioon võiks siin rolli mängida:
 
 #### Praegune ülesanne
 
-Praegune ülesanne on aidata kasutajal kavandada reisi Pariisi.
+Praegune ülesanne on aidata kasutajal Pariisi reisi planeerida.
 
 #### Ülesande täitmise sammud
 
-1. **Kasutaja eelistuste väljaselgitamine**: küsige kasutajalt reisikuupäevade, eelarve, huvide (nt muuseumid, toit, ostlemine) ja erinõuete kohta.
-2. **Teabe hankimine**: otsige kasutaja eelistustele vastavaid lennuvariante, majutuskohti, vaatamisväärsusi ja restorane.
-3. **Soovituste koostamine**: esitage isikupärastatud reisikava, mis sisaldab lennu üksikasju, hotellibroneeringuid ja soovitatud tegevusi.
-4. **Tagasiside põhjal kohandamine**: küsige kasutajalt soovituste kohta tagasisidet ja tehke vajalikud muudatused.
+1. **Kasutaja eelistuste kogumine**: Küsi kasutajalt reisi kuupäevade, eelarve ja huvide kohta (nt muuseumid, köök, ostlemine)ning võimalike erinõuete kohta.
+2. **Teabe hankimine**: Otsi kasutaja eelistustele vastavaid lennuvõimalusi, majutuskohti, vaatamisväärsusi ja restorane.
+3. **Soovituste koostamine**: Koosta isikupärastatud reisikava, mis sisaldab lennu üksikasju, hotellibroneeringuid ja soovitatud tegevusi.
+4. **Tagasiside põhjal kohandamine**: Küsi kasutajalt soovituste kohta tagasisidet ja tee vajalikud muudatused.
 
 #### Vajalikud ressursid
 
-- Juurdepääs lendude ja hotellide broneerimisandmebaasidele.
+- Juurdepääs lendude ja hotellide broneerimise andmebaasidele.
 - Teave Pariisi vaatamisväärsuste ja restoranide kohta.
-- Varasemate suhtluste käigus kogutud kasutajate tagasiside.
+- Varasematest suhtlustest pärinevad kasutajate tagasisideandmed.
 
 #### Kogemused ja eneseanalüüs
 
-Travel Agent kasutab metakognitsiooni oma soorituse hindamiseks ja varasematest kogemustest õppimiseks. Näiteks:
+Reisiagent kasutab metakognitsiooni oma jõudluse hindamiseks ja varasematest kogemustest õppimiseks. Näiteks:
 
-1. **Kasutajate tagasiside analüüsimine**: Travel Agent vaatab kasutajate tagasiside üle, et teha kindlaks, millised soovitused võeti hästi vastu ja millised mitte. See kohandab selle põhjal oma tulevasi soovitusi.
-2. **Kohanemisvõime**: kui kasutaja on varem maininud, et talle ei meeldi rahvarohked kohad, väldib Travel Agent edaspidi tipptundidel populaarsete turismiobjektide soovitamist.
-3. **Vigade parandamine**: kui Travel Agent tegi varasema broneeringu puhul vea, näiteks soovitas hotelli, kus polnud enam vabu kohti, õpib see enne soovituste tegemist saadavust põhjalikumalt kontrollima.
+1. **Kasutajate tagasiside analüüsimine**: Reisiagent vaatab kasutajate tagasiside üle, et teha kindlaks, millised soovitused võeti hästi vastu ja millised mitte. See kohandab selle põhjal oma tulevasi soovitusi.
+2. **Kohanemisvõime**: Kui kasutaja on varem maininud, et talle ei meeldi rahvarohked kohad, väldib Reisiagent edaspidi populaarsete turismiobjektide soovitamist tipptundidel.
+3. **Vigade parandamine**: Kui Reisiagent tegi varasemas broneeringus vea, näiteks soovitas hotelli, kus polnud enam vabu kohti, õpib ta enne soovituste tegemist saadavust põhjalikumalt kontrollima.
 
-#### Praktiline näide arendajatele
+#### Praktiline näide arendajale
 
-Siin on lihtsustatud näide sellest, milline võib välja näha Travel Agenti kood metakognitsiooni rakendamisel:
+Siin on lihtsustatud näide sellest, milline võiks Reisiagendi kood metakognitsiooni rakendamisel välja näha:
 
 ```python
 class Travel_Agent:
@@ -134,70 +134,70 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-#### Miks metakognitsioon on oluline
+#### Miks metakognitsioon oluline on
 
-- **Eneseanalüüs**: agendid saavad oma sooritust analüüsida ja leida valdkondi, mida parandada.
-- **Kohanemisvõime**: agendid saavad oma strateegiaid tagasiside ja muutuvate olude põhjal muuta.
-- **Vigade parandamine**: agendid saavad vigu iseseisvalt tuvastada ja parandada.
-- **Ressursside haldamine**: agendid saavad optimeerida ressursside, näiteks aja ja arvutusvõimsuse kasutamist.
+- **Eneseanalüüs**: Agendid saavad oma jõudlust analüüsida ja leida valdkonnad, mida parandada.
+- **Kohanemisvõime**: Agendid saavad tagasiside ja muutuvate tingimuste põhjal strateegiaid muuta.
+- **Vigade parandamine**: Agendid saavad vigu iseseisvalt tuvastada ja parandada.
+- **Ressursside haldamine**: Agendid saavad optimeerida ressursside, näiteks aja ja arvutusvõimsuse kasutamist.
 
-Metakognitsiooni rakendamisega saab Travel Agent pakkuda isikupärasemaid ja täpsemaid reisisoovitusi ning parandada üldist kasutajakogemust.
+Metakognitsiooni rakendades saab Reisiagent pakkuda isikupärasemaid ja täpsemaid reisisoovitusi ning parandada üldist kasutajakogemust.
 
 ---
 
-## 2. Agentide kavandamine
+## 2. Planeerimine agentides
 
-Kavandamine on tehisintellekti agendi käitumise oluline osa. See hõlmab eesmärgi saavutamiseks vajalike sammude määratlemist, võttes arvesse hetkeseisu, ressursse ja võimalikke takistusi.
+Planeerimine on tehisintellekti agendi käitumise oluline osa. See hõlmab eesmärgi saavutamiseks vajalike sammude kavandamist, võttes arvesse praegust olukorda, ressursse ja võimalikke takistusi.
 
-### Kavandamise elemendid
+### Planeerimise osad
 
-- **Praegune ülesanne**: määratlege ülesanne selgelt.
-- **Ülesande täitmise sammud**: jaotage ülesanne hallatavateks sammudeks.
-- **Vajalikud ressursid**: tehke kindlaks vajalikud ressursid.
-- **Kogemused**: kasutage varasemaid kogemusi kavandamise suunamiseks.
+- **Praegune ülesanne**: Määratle ülesanne selgelt.
+- **Ülesande täitmise sammud**: Jaga ülesanne jõukohasteks sammudeks.
+- **Vajalikud ressursid**: Tuvasta vajalikud ressursid.
+- **Kogemused**: Kasuta planeerimisel varasemaid kogemusi.
 
 **Näide**:
-Järgnevalt on toodud sammud, mida Travel Agent peab astuma, et aidata kasutajal reisi tõhusalt kavandada:
+Siin on sammud, mida Reisiagent peab astuma, et aidata kasutajal reisi tõhusalt planeerida:
 
-### Travel Agenti sammud
+### Reisiagendi sammud
 
-1. **Kasutaja eelistuste väljaselgitamine**
-   - Küsige kasutajalt reisikuupäevade, eelarve, huvide ja erinõuete kohta.
-   - Näited: „Millal kavatsete reisida?“ „Milline on teie eelarvevahemik?“ „Milliseid tegevusi teile puhkusel meeldib teha?“
+1. **Kasutaja eelistuste kogumine**
+   - Küsi kasutajalt reisi kuupäevade, eelarve, huvide ja võimalike erinõuete kohta.
+   - Näited: „Millal plaanite reisida?“ „Milline on teie eelarve?“ „Millised tegevused teile puhkusel meeldivad?“
 
 2. **Teabe hankimine**
-   - Otsige kasutaja eelistuste põhjal sobivaid reisivõimalusi.
-   - **Lennud**: otsige saadaolevaid lende, mis jäävad kasutaja eelarve piiresse ja sobivad tema eelistatud reisikuupäevadega.
-   - **Majutus**: leidke hotelle või üüripindu, mis vastavad kasutaja asukoha-, hinna- ja mugavuseelistustele.
-   - **Vaatamisväärsused ja restoranid**: tehke kindlaks populaarsed vaatamisväärsused, tegevused ja söögikohad, mis sobivad kasutaja huvidega.
+   - Otsi kasutaja eelistuste põhjal sobivaid reisivõimalusi.
+   - **Lennud**: Otsi kasutaja eelarvele ja eelistatud reisikuupäevadele vastavaid saadaolevaid lende.
+   - **Majutus**: Leia kasutaja asukoha-, hinna- ja mugavuseelistustele vastavaid hotelle või üürimaju.
+   - **Vaatamisväärsused ja restoranid**: Tuvasta populaarsed vaatamisväärsused, tegevused ja söögikohad, mis sobivad kasutaja huvidega.
 
 3. **Soovituste koostamine**
-   - Koondage hangitud teave isikupärastatud reisikavaks.
-   - Esitage lennuvariantide, hotellibroneeringute ja soovitatud tegevuste üksikasjad ning kohandage soovitused kindlasti kasutaja eelistustega.
+   - Koonda hangitud teave isikupärastatud reisikavaks.
+   - Esita üksikasjad, näiteks lennuvõimalused, hotellibroneeringud ja soovitatud tegevused, kohandades soovitused kindlasti kasutaja eelistustele.
 
 4. **Reisikava kasutajale esitamine**
-   - Jagage kavandatud reisikava kasutajaga ülevaatamiseks.
-   - Näide: „Siin on teie Pariisi reisi reisikava. See sisaldab lennu üksikasju, hotellibroneeringuid ning soovitatud tegevuste ja restoranide loendit. Andke teada, mida arvate!“
+   - Jaga kasutajaga kavandatud reisikava ülevaatamiseks.
+   - Näide: „Siin on sinu Pariisi reisi soovituslik reisikava. See sisaldab lennu üksikasju, hotellibroneeringuid ning soovitatud tegevuste ja restoranide loetelu. Anna teada, mida arvad!"
 
 5. **Tagasiside kogumine**
-   - Küsige kasutajalt kavandatud reisikava kohta tagasisidet.
-   - Näited: „Kas lennuvariandid meeldivad teile?“ „Kas hotell vastab teie vajadustele?“ „Kas soovite mõne tegevuse lisada või eemaldada?“
+   - Küsi kasutajalt kavandatud reisikava kohta tagasisidet.
+   - Näited: „Kas lennuvõimalused sobivad?“ „Kas hotell vastab teie vajadustele?“ „Kas soovite mõnda tegevust lisada või eemaldada?“
 
 6. **Tagasiside põhjal kohandamine**
-   - Muutke reisikava kasutaja tagasiside põhjal.
-   - Tehke lendude, majutuse ja tegevuste soovitustes vajalikud muudatused, et need vastaksid paremini kasutaja eelistustele.
+   - Muuda reisikava kasutaja tagasiside põhjal.
+   - Tee lendude, majutuse ja tegevuste soovitustes vajalikud muudatused, et need vastaksid paremini kasutaja eelistustele.
 
 7. **Lõplik kinnitus**
-   - Esitage uuendatud reisikava kasutajale lõplikuks kinnitamiseks.
-   - Näide: „Tegin teie tagasiside põhjal muudatused. Siin on uuendatud reisikava. Kas kõik tundub sobiv?“
+   - Esita kasutajale uuendatud reisikava lõplikuks kinnitamiseks.
+   - Näide: „Tegin sinu tagasiside põhjal muudatused. Siin on uuendatud reisikava. Kas kõik sobib?“
 
 8. **Broneeringute tegemine ja kinnitamine**
-   - Kui kasutaja on reisikava heaks kiitnud, jätkake lendude, majutuse ja kavandatud tegevuste broneerimisega.
-   - Saatke kasutajale kinnituse üksikasjad.
+   - Kui kasutaja on reisikava heaks kiitnud, jätka lendude, majutuse ja kavandatud tegevuste broneerimisega.
+   - Saada kasutajale broneeringute kinnitusandmed.
 
-9. **Pidev tugi**
-   - Olge valmis aitama kasutajat muudatuste või lisasoovide korral enne reisi ja reisi ajal.
-   - Näide: „Kui vajate reisi ajal veel abi, võtke minuga igal ajal ühendust!“
+9. **Jätkuv tugi**
+   - Ole valmis aitama kasutajat muudatuste või lisasoovidega enne reisi ja reisi ajal.
+   - Näide: „Kui vajad reisi ajal veel abi, võta minuga igal ajal ühendust!"
 
 ### Näidisvestlus
 
@@ -242,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Korrigeeriv RAG-süsteem
 
-Alustuseks mõistame RAG-tööriista ja ennetava konteksti laadimise erinevust.
+Alustuseks vaatame, mis vahe on RAG-tööriistal ja ennetaval konteksti laadimisel
 
 ![RAG ja konteksti laadimine](../../../translated_images/et/rag-vs-context.9eae588520c00921.webp)
 
 ### Otsinguga täiendatud genereerimine (RAG)
 
-RAG ühendab otsingusüsteemi generatiivse mudeliga. Päringu esitamisel hangib otsingusüsteem välisest allikast asjakohaseid dokumente või andmeid ning hangitud teavet kasutatakse generatiivse mudeli sisendi täiendamiseks. See aitab mudelil luua täpsemaid ja kontekstiga paremini sobivaid vastuseid.
+RAG ühendab otsingusüsteemi generatiivse mudeliga. Päringu esitamisel hangib otsingusüsteem välisest allikast asjakohased dokumendid või andmed ning seda teavet kasutatakse generatiivse mudeli sisendi täiendamiseks. See aitab mudelil luua täpsemaid ja kontekstiga paremini sobivaid vastuseid.
 
-RAG-süsteemis hangib agent teadmistebaasist asjakohast teavet ning kasutab seda sobivate vastuste või tegevuste loomiseks.
+RAG-süsteemis hangib agent teadmistebaasist asjakohast teavet ja kasutab seda sobivate vastuste või tegevuste koostamiseks.
 
-### Korrigeeriv RAG-lähenemine
+### Korrigeeriva RAG-i lähenemine
 
-Korrigeeriv RAG-lähenemine keskendub RAG-tehnikate kasutamisele vigade parandamiseks ja tehisintellekti agentide täpsuse suurendamiseks. See hõlmab järgmist:
+Korrigeeriva RAG-i lähenemise eesmärk on kasutada RAG-tehnikaid vigade parandamiseks ja tehisintellekti agentide täpsuse suurendamiseks. See hõlmab järgmist:
 
-1. **Juhiste andmise tehnika**: konkreetsete viipade kasutamine, et suunata agenti asjakohast teavet hankima.
-2. **Tööriist**: algoritmide ja mehhanismide rakendamine, mis võimaldavad agendil hinnata hangitud teabe asjakohasust ja luua täpseid vastuseid.
-3. **Hindamine**: agendi soorituse pidev hindamine ja muudatuste tegemine selle täpsuse ning tõhususe parandamiseks.
+1. **Viibastamise tehnika**: Konkreetsete viipade kasutamine agendi suunamiseks asjakohase teabe hankimisel.
+2. **Tööriist**: Algoritmide ja mehhanismide rakendamine, mis võimaldavad agendil hinnata hangitud teabe asjakohasust ja luua täpseid vastuseid.
+3. **Hindamine**: Agendi jõudluse pidev hindamine ja muudatuste tegemine selle täpsuse ning tõhususe parandamiseks.
 
 #### Näide: korrigeeriv RAG otsinguagendis
 
-Mõelge otsinguagendile, mis hangib veebist teavet kasutajate päringutele vastamiseks. Korrigeeriv RAG-lähenemine võib hõlmata järgmist:
+Mõtle otsinguagendile, mis hangib veebist teavet kasutajate päringutele vastamiseks. Korrigeeriv RAG-i lähenemine võib hõlmata järgmist:
 
-1. **Juhiste andmise tehnika**: otsingupäringute koostamine kasutaja sisendi põhjal.
-2. **Tööriist**: loomuliku keele töötluse ja masinõppe algoritmide kasutamine otsingutulemuste järjestamiseks ja filtreerimiseks.
-3. **Hindamine**: kasutajate tagasiside analüüsimine, et leida hangitud teabes ebatäpsusi ja need parandada.
+1. **Viibastamise tehnika**: Otsingupäringute koostamine kasutaja sisendi põhjal.
+2. **Tööriist**: Loomuliku keele töötlemise ja masinõppe algoritmide kasutamine otsingutulemuste järjestamiseks ja filtreerimiseks.
+3. **Hindamine**: Kasutajate tagasiside analüüsimine, et leida ja parandada hangitud teabe ebatäpsusi.
 
-### Korrigeeriv RAG Travel Agentis
+### Korrigeeriv RAG Reisiagendis
 
-Korrigeeriv RAG (otsinguga täiendatud genereerimine) parandab tehisintellekti võimet teavet hankida ja luua, parandades samal ajal ebatäpsusi. Vaatame, kuidas Travel Agent saab korrigeeriva RAG-lähenemise abil pakkuda täpsemaid ja asjakohasemaid reisisoovitusi.
+Korrigeeriv RAG (Otsinguga täiendatud genereerimine) parandab tehisintellekti võimet teavet hankida ja luua ning samal ajal ebatäpsusi korrigeerida. Vaatame, kuidas Reisiagent saab korrigeerivat RAG-i kasutada täpsemate ja asjakohasemate reisisoovituste andmiseks.
 
 See hõlmab järgmist:
 
-- **Juhiste andmise tehnika:** konkreetsete viipade kasutamine, et suunata agenti asjakohast teavet hankima.
-- **Tööriist:** algoritmide ja mehhanismide rakendamine, mis võimaldavad agendil hinnata hangitud teabe asjakohasust ja luua täpseid vastuseid.
-- **Hindamine:** agendi soorituse pidev hindamine ja muudatuste tegemine selle täpsuse ning tõhususe parandamiseks.
+- **Viibastamise tehnika:** Konkreetsete viipade kasutamine agendi suunamiseks asjakohase teabe hankimisel.
+- **Tööriist:** Algoritmide ja mehhanismide rakendamine, mis võimaldavad agendil hinnata hangitud teabe asjakohasust ja luua täpseid vastuseid.
+- **Hindamine:** Agendi jõudluse pidev hindamine ja muudatuste tegemine selle täpsuse ning tõhususe parandamiseks.
 
-#### Korrigeeriva RAG-i rakendamise sammud Travel Agentis
+#### Korrigeeriva RAG-i rakendamise sammud Reisiagendis
 
 1. **Esialgne suhtlus kasutajaga**
-   - Travel Agent selgitab kasutajalt välja esialgsed eelistused, näiteks sihtkoha, reisikuupäevad, eelarve ja huvid.
+   - Reisiagent kogub kasutajalt esmased eelistused, näiteks sihtkoha, reisikuupäevad, eelarve ja huvid.
    - Näide:
 
      ```python
@@ -294,7 +294,7 @@ See hõlmab järgmist:
      ```
 
 2. **Teabe hankimine**
-   - Travel Agent hangib kasutaja eelistuste põhjal teavet lendude, majutuskohtade, vaatamisväärsuste ja restoranide kohta.
+   - Reisiagent hangib kasutaja eelistuste põhjal teavet lendude, majutuskohtade, vaatamisväärsuste ja restoranide kohta.
    - Näide:
 
      ```python
@@ -304,7 +304,7 @@ See hõlmab järgmist:
      ```
 
 3. **Esialgsete soovituste koostamine**
-   - Travel Agent kasutab hangitud teavet isikupärastatud reisikava koostamiseks.
+   - Reisiagent kasutab hangitud teavet isikupärastatud reisikava koostamiseks.
    - Näide:
 
      ```python
@@ -313,7 +313,7 @@ See hõlmab järgmist:
      ```
 
 4. **Kasutaja tagasiside kogumine**
-   - Travel Agent küsib kasutajalt esialgsete soovituste kohta tagasisidet.
+   - Reisiagent küsib kasutajalt esialgsete soovituste kohta tagasisidet.
    - Näide:
 
      ```python
@@ -323,8 +323,8 @@ See hõlmab järgmist:
      }
      ```
 
-5. **Korrigeeriva RAG-i protsess**
-   - **Juhiste andmise tehnika**: Travel Agent koostab kasutaja tagasiside põhjal uued otsingupäringud.
+5. **Korrigeeriv RAG-protsess**
+   - **Viibastamise tehnika**: Reisiagent koostab kasutaja tagasiside põhjal uued otsingupäringud.
      - Näide:
 
        ```python
@@ -332,7 +332,7 @@ See hõlmab järgmist:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Tööriist**: Travel Agent kasutab algoritme uute otsingutulemuste järjestamiseks ja filtreerimiseks, rõhutades kasutaja tagasiside põhjal nende asjakohasust.
+   - **Tööriist**: Reisiagent kasutab algoritme uute otsingutulemuste järjestamiseks ja filtreerimiseks, arvestades kasutaja tagasisidest tulenevat asjakohasust.
      - Näide:
 
        ```python
@@ -341,7 +341,7 @@ See hõlmab järgmist:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Hindamine**: Travel Agent hindab pidevalt oma soovituste asjakohasust ja täpsust, analüüsides kasutaja tagasisidet ning tehes vajalikke muudatusi.
+   - **Hindamine**: Reisiagent hindab pidevalt oma soovituste asjakohasust ja täpsust, analüüsides kasutajate tagasisidet ja tehes vajalikke muudatusi.
      - Näide:
 
        ```python
@@ -357,7 +357,7 @@ See hõlmab järgmist:
 
 #### Praktiline näide
 
-Siin on lihtsustatud Pythoni koodinäide, kus Travel Agent rakendab korrigeerivat RAG-lähenemist:
+Siin on lihtsustatud Pythoni koodinäide, mis rakendab korrigeeriva RAG-i lähenemist Reisiagendis:
 
 ```python
 class Travel_Agent:
@@ -401,11 +401,11 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Konteksti ennetav laadimine
+### Ennetav konteksti laadimine
 
-Konteksti ennetav laadimine tähendab asjakohase konteksti või taustteabe laadimist mudelisse enne päringu töötlemist. See tähendab, et mudelil on see teave algusest peale olemas, mis aitab tal koostada teadlikumaid vastuseid, ilma et oleks vaja protsessi käigus täiendavaid andmeid hankida.
+Ennetava konteksti laadimise korral laaditakse asjakohane kontekst või taustteave mudelisse enne päringu töötlemist. See tähendab, et mudelil on see teave algusest peale olemas ning ta saab anda teadlikumaid vastuseid, ilma et peaks töötlemise käigus lisateavet hankima.
 
-Siin on lihtsustatud näide sellest, milline võiks näha välja konteksti ennetav laadimine Pythoni reisibüroo rakenduses:
+Järgnevalt on lihtsustatud näide sellest, kuidas võiks Pythoni reisibüroo rakenduses ennetav konteksti laadimine välja näha:
 
 ```python
 class TravelAgent:
@@ -434,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Selgitus
 
-1. **Initsialiseerimine (`__init__` meetod)**: `TravelAgent` klass laadib eellaaditult sõnastiku, mis sisaldab teavet populaarsete sihtkohtade, näiteks Pariisi, Tokyo, New Yorgi ja Sydney kohta. See sõnastik sisaldab iga sihtkoha kohta üksikasju, näiteks riigi, valuuta, keele ja peamiste vaatamisväärsuste kohta.
+1. **Initsialiseerimine (`__init__` meetod)**: Klass `TravelAgent` laadib eellaaditult sõnastiku, mis sisaldab teavet populaarsete sihtkohtade, näiteks Pariisi, Tokyo, New Yorgi ja Sydney kohta. Sõnastik sisaldab iga sihtkoha kohta näiteks riiki, valuutat, keelt ja peamisi vaatamisväärsusi.
 
-2. **Teabe hankimine (`get_destination_info` meetod)**: Kui kasutaja esitab päringu konkreetse sihtkoha kohta, hangib `get_destination_info` meetod eellaaditud kontekstisõnastikust asjakohase teabe.
+2. **Teabe hankimine (`get_destination_info` meetod)**: Kui kasutaja esitab päringu konkreetse sihtkoha kohta, `get_destination_info` meetod hangib asjakohase teabe eellaaditud konteksti sisaldavast sõnastikust.
 
-Konteksti eellaadimise abil saab reisibüroo rakendus kasutajate päringutele kiiresti vastata, ilma et peaks seda teavet reaalajas välisest allikast hankima. See muudab rakenduse tõhusamaks ja kiiremini reageerivaks.
+Konteksti eellaadimise abil saab reisibüroo rakendus kasutajate päringutele kiiresti vastata, ilma et peaks seda teavet reaalajas välisest allikast hankima. See muudab rakenduse tõhusamaks ja kiiremaks.
 
-### Plaani käivitamine eesmärgiga enne kordamist
+### Plaani algväärtustamine eesmärgiga enne kordamist
 
-Eesmärgiga plaani käivitamine tähendab alustamist selge sihi või soovitud tulemusega. Kui see eesmärk eelnevalt määratleda, saab mudel kasutada seda korduva protsessi juhtpõhimõttena. See aitab tagada, et iga kordus viib soovitud tulemuse saavutamisele lähemale, muutes protsessi tõhusamaks ja sihipärasemaks.
+Eesmärgiga plaani algväärtustamine tähendab alustamist selge eesmärgi või soovitud tulemusega. Eesmärgi eelnev määratlemine aitab mudelil kasutada seda korduva protsessi suunamiseks. Nii liigub iga kordus soovitud tulemuse saavutamisele lähemale ning protsess on tõhusam ja sihipärasem.
 
-Siin on näide sellest, kuidas võiks Pythoni reisibüroo jaoks enne kordamist eesmärgiga reisiplaani käivitada:
+Järgnevalt on näide sellest, kuidas võiks Pythoni reisibüroo rakenduses reisiplaani enne kordamist eesmärgi abil algväärtustada:
 
 ### Stsenaarium
 
-Reisibüroo soovib kliendile kavandada kohandatud puhkuse. Eesmärk on koostada reisikava, mis maksimeerib kliendi rahulolu tema eelistuste ja eelarve põhjal.
+Reisibüroo soovib koostada kliendile kohandatud puhkuseplaani. Eesmärk on luua reisikava, mis maksimeerib kliendi rahulolu, arvestades tema eelistusi ja eelarvet.
 
 ### Sammud
 
 1. Määratlege kliendi eelistused ja eelarve.
-2. Käivitage nende eelistuste põhjal esialgne plaan.
-3. Korrake ja täiustage plaani, optimeerides selle kliendi rahulolu silmas pidades.
+2. Algväärtustage nende eelistuste põhjal esialgne plaan.
+3. Täiustage plaani kordamise teel, optimeerides seda kliendi rahulolu saavutamiseks.
 
 #### Pythoni kood
 
@@ -512,40 +512,40 @@ print("Refined Plan:", refined_plan)
 
 #### Koodi selgitus
 
-1. **Initsialiseerimine (`__init__` meetod)**: `TravelAgent` klass initsialiseeritakse võimalike sihtkohtade loendiga, millest igaühel on sellised atribuudid nagu nimi, maksumus ja tegevuse tüüp.
+1. **Initsialiseerimine (`__init__` meetod)**: Klass `TravelAgent` initsialiseeritakse võimalike sihtkohtade loendiga, mille igal kirjel on sellised atribuudid nagu nimi, maksumus ja tegevuse tüüp.
 
-2. **Plaani käivitamine (`bootstrap_plan` meetod)**: See meetod koostab kliendi eelistuste ja eelarve põhjal esialgse reisiplaani. See käib läbi sihtkohtade loendi ja lisab need plaani, kui need vastavad kliendi eelistustele ja mahuvad eelarvesse.
+2. **Plaani algväärtustamine (`bootstrap_plan` meetod)**: See meetod koostab esialgse reisiplaani kliendi eelistuste ja eelarve põhjal. See läbib sihtkohtade loendi ning lisab need plaani, kui need vastavad kliendi eelistustele ja mahuvad eelarvesse.
 
 3. **Eelistustele vastavuse kontrollimine (`match_preferences` meetod)**: See meetod kontrollib, kas sihtkoht vastab kliendi eelistustele.
 
-4. **Plaani kordamine (`iterate_plan` meetod)**: See meetod täiustab esialgset plaani, püüdes asendada iga plaanis oleva sihtkoha paremini sobivaga, arvestades kliendi eelistusi ja eelarvepiiranguid.
+4. **Plaani kordamine (`iterate_plan` meetod)**: See meetod täiustab esialgset plaani, püüdes asendada iga sihtkoha plaanis paremini sobivaga, arvestades kliendi eelistusi ja eelarvepiiranguid.
 
 5. **Maksumuse arvutamine (`calculate_cost` meetod)**: See meetod arvutab praeguse plaani kogumaksumuse, sealhulgas võimaliku uue sihtkoha maksumuse.
 
 #### Kasutusnäide
 
-- **Esialgne plaan**: Reisibüroo koostab esialgse plaani, mis põhineb kliendi vaatamisväärsuste külastamise eelistusel ja 2000 dollari suurusel eelarvel.
+- **Esialgne plaan**: Reisibüroo koostab esialgse plaani kliendi vaatamisväärsuste külastamise eelistuse ja eelarve põhjal, mille suurus on $2000.
 - **Täiustatud plaan**: Reisibüroo kordab plaani, optimeerides seda kliendi eelistuste ja eelarve järgi.
 
-Käivitades plaani selge eesmärgiga (nt kliendi rahulolu maksimeerimine) ja seda täiustamiseks korrates, saab reisibüroo koostada kliendile kohandatud ja optimeeritud reisikava. See lähenemine tagab, et reisiplaan vastab kliendi eelistustele ja eelarvele algusest peale ning paraneb iga kordusega.
+Algväärtustades plaani selge eesmärgiga (nt kliendi rahulolu maksimeerimisega) ning täiustades plaani kordamise teel, saab reisibüroo koostada kliendile kohandatud ja optimeeritud reisikava. Selline lähenemine tagab, et reisiplaan vastab algusest peale kliendi eelistustele ja eelarvele ning täiustub iga kordusega.
 
-### LLM-i kasutamine ümberjärjestamiseks ja hindamiseks
+### LLM-i kasutamine tulemuste ümberjärjestamiseks ja hindamiseks
 
-Suuri keelemudeleid (LLM-e) saab kasutada ümberjärjestamiseks ja hindamiseks, hinnates hangitud dokumentide või loodud vastuste asjakohasust ja kvaliteeti. Toimimine käib järgmiselt:
+Suuri keelemudeleid (LLM-e) saab kasutada tulemuste ümberjärjestamiseks ja hindamiseks, analüüsides hangitud dokumentide või loodud vastuste asjakohasust ja kvaliteeti. See toimib järgmiselt:
 
-**Hankimine:** Esialgse hankimise etapis leitakse päringu põhjal kandidaatdokumentide või -vastuste kogum.
+**Hankimine:** Esialgse hankimise käigus leitakse päringu põhjal kandidaatdokumentide või -vastuste kogum.
 
-**Ümberjärjestamine:** LLM hindab neid kandidaate ning järjestab need asjakohasuse ja kvaliteedi põhjal ümber. See etapp tagab, et kõige asjakohasemat ja kvaliteetsemat teavet näidatakse esimesena.
+**Ümberjärjestamine:** LLM hindab kandidaate ja järjestab need ümber nende asjakohasuse ja kvaliteedi põhjal. Nii tagatakse, et kõige asjakohasem ja kvaliteetsem teave esitatakse esimesena.
 
-**Hindamine:** LLM annab igale kandidaadile hinde, mis kajastab selle asjakohasust ja kvaliteeti. See aitab valida kasutajale parima vastuse või dokumendi.
+**Hindamine:** LLM määrab igale kandidaadile hinde, mis väljendab selle asjakohasust ja kvaliteeti. See aitab valida kasutajale parima vastuse või dokumendi.
 
-Kasutades LLM-e ümberjärjestamiseks ja hindamiseks, saab süsteem pakkuda täpsemat ja kontekstiga paremini sobivat teavet, parandades üldist kasutajakogemust.
+Kasutades LLM-e ümberjärjestamiseks ja hindamiseks, saab süsteem pakkuda täpsemat ja kontekstiga paremini sobivat teavet ning parandada üldist kasutajakogemust.
 
-Siin on näide sellest, kuidas reisibüroo võiks kasutada suurt keelemudelit (LLM) reisisihtkohtade ümberjärjestamiseks ja hindamiseks kasutaja eelistuste põhjal Pythonis:
+Järgnevalt on näide sellest, kuidas reisibüroo võiks kasutada suurt keelemudelit (LLM-i) reisisihtkohtade ümberjärjestamiseks ja hindamiseks kasutaja eelistuste põhjal Pythonis:
 
-#### Stsenaarium – reisimine eelistuste põhjal
+#### Stsenaarium – eelistustel põhinev reisimine
 
-Reisibüroo soovib soovitada kliendile tema eelistuste põhjal parimaid reisisihtkohti. LLM aitab sihtkohad ümber järjestada ja neile hindeid anda, tagades, et esitatakse kõige asjakohasemad valikud.
+Reisibüroo soovib soovitada kliendile tema eelistuste põhjal parimaid reisisihtkohti. LLM aitab sihtkohad ümber järjestada ja neile hindeid anda, et esile tuua kõige asjakohasemad valikud.
 
 #### Sammud:
 
@@ -553,11 +553,11 @@ Reisibüroo soovib soovitada kliendile tema eelistuste põhjal parimaid reisisih
 2. Hankige võimalike reisisihtkohtade loend.
 3. Kasutage LLM-i sihtkohtade ümberjärjestamiseks ja hindamiseks kasutaja eelistuste põhjal.
 
-Eelmise näite Azure OpenAI teenuste kasutamiseks muutmiseks toimige järgmiselt:
+Eelmise näite Azure OpenAI teenuste kasutamiseks muutmiseks tehke järgmist:
 
 #### Nõuded
 
-1. Teil peab olema Azure'i tellimus.
+1. Teil peab olema Azure’i tellimus.
 2. Looge Azure OpenAI ressurss ja hankige oma API-võti.
 
 #### Pythoni koodi näide
@@ -621,71 +621,71 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Koodi selgitus – Preference Booker
+#### Koodi selgitus – eelistuste põhine reisisoovitaja
 
-1. **Initsialiseerimine**: `TravelAgent` klass initsialiseeritakse võimalike reisisihtkohtade loendiga, millest igaühel on sellised atribuudid nagu nimi ja kirjeldus.
+1. **Initsialiseerimine**: Klass `TravelAgent` initsialiseeritakse võimalike reisisihtkohtade loendiga, mille igal kirjel on näiteks nimi ja kirjeldus.
 
-2. **Soovituste hankimine (`get_recommendations` meetod)**: See meetod loob kasutaja eelistuste põhjal Azure OpenAI teenusele viiba ja saadab Azure OpenAI API-le HTTP POST-päringu, et saada ümberjärjestatud ja hinnatud sihtkohad.
+2. **Soovituste hankimine (`get_recommendations` meetod)**: See meetod koostab kasutaja eelistuste põhjal Azure OpenAI teenuse jaoks viiba ning saadab Azure OpenAI API-le HTTP POST-päringu, et saada ümber järjestatud ja hinnatud sihtkohad.
 
-3. **Viiba koostamine (`generate_prompt` meetod)**: See meetod koostab Azure OpenAI jaoks viiba, mis sisaldab kasutaja eelistusi ja sihtkohtade loendit. Viip suunab mudelit sihtkohti esitatud eelistuste põhjal ümber järjestama ja hindama.
+3. **Viiba koostamine (`generate_prompt` meetod)**: See meetod koostab Azure OpenAI jaoks viiba, lisades kasutaja eelistused ja sihtkohtade loendi. Viip suunab mudelit sihtkohti esitatud eelistuste põhjal ümber järjestama ja hindama.
 
-4. **API-päring**: Teeki `requests` kasutatakse Azure OpenAI API lõpp-punktile HTTP POST-päringu saatmiseks. Vastus sisaldab ümberjärjestatud ja hinnatud sihtkohti.
+4. **API-päring**: Teek `requests` kasutatakse HTTP POST-päringu saatmiseks Azure OpenAI API lõpp-punkti. Vastus sisaldab ümber järjestatud ja hinnatud sihtkohti.
 
-5. **Kasutusnäide**: Reisibüroo kogub kasutaja eelistused (nt huvi vaatamisväärsuste ja mitmekesise kultuuri vastu) ning kasutab Azure OpenAI teenust, et saada ümberjärjestatud ja hinnatud reisisihtkohtade soovitused.
+5. **Kasutusnäide**: Reisibüroo kogub kasutaja eelistused (nt huvi vaatamisväärsuste ja mitmekesise kultuuri vastu) ning kasutab Azure OpenAI teenust reisisihtkohtade kohta ümber järjestatud ja hinnatud soovituste saamiseks.
 
-Asendage `your_azure_openai_api_key` kindlasti oma tegeliku Azure OpenAI API-võtmega ja `https://your-endpoint.com/...` Azure OpenAI juurutuse tegeliku lõpp-punkti URL-iga.
+Asendage kindlasti `your_azure_openai_api_key` oma tegeliku Azure OpenAI API-võtmega ja `https://your-endpoint.com/...` Azure OpenAI juurutuse tegeliku lõpp-punkti URL-iga.
 
-Kasutades LLM-i ümberjärjestamiseks ja hindamiseks, saab reisibüroo pakkuda klientidele isikupärasemaid ja asjakohasemaid reisisoovitusi ning parandada nende üldist kogemust.
+Kasutades LLM-i ümberjärjestamiseks ja hindamiseks, saab reisibüroo pakkuda klientidele personaalsemaid ja asjakohasemaid reisisoovitusi ning parandada nende üldist kogemust.
 
 ### RAG: viibatehnika või tööriist
 
-Otsinguga täiendatud genereerimine (RAG) võib tehisintellekti agentide arendamisel olla nii viibatehnika kui ka tööriist. Nende kahe erinevuse mõistmine aitab teil RAG-i oma projektides tõhusamalt kasutada.
+Otsinguga täiendatud genereerimine (RAG) võib tehisintellekti agentide arendamisel olla nii viibatehnika kui ka tööriist. Nende eristamine aitab teil RAG-i oma projektides tõhusamalt kasutada.
 
 #### RAG viibatehnikana
 
 **Mis see on?**
 
-- Viibatehnikana hõlmab RAG konkreetsete päringute või viipade koostamist, et suunata suurest korpusest või andmebaasist asjakohase teabe hankimist. Seejärel kasutatakse seda teavet vastuste või toimingute loomiseks.
+- Viibatehnikana tähendab RAG konkreetsete päringute või viipade koostamist, et suunata asjakohase teabe hankimist suurest korpusest või andmebaasist. Seejärel kasutatakse seda teavet vastuste või tegevuste loomiseks.
 
 **Kuidas see toimib:**
 
-1. **Viipade koostamine**: Looge ülesande või kasutaja sisendi põhjal hästi struktureeritud viibad või päringud.
-2. **Teabe hankimine**: Kasutage viipasid, et otsida asjakohaseid andmeid olemasolevast teadmistebaasist või andmestikust.
-3. **Vastuse loomine**: Ühendage hangitud teave generatiivsete tehisintellekti mudelitega, et koostada põhjalik ja sidus vastus.
+1. **Viipade koostamine**: Koostage käsiloleva ülesande või kasutaja sisendi põhjal hästi struktureeritud viibad või päringud.
+2. **Teabe hankimine**: Kasutage viipasid asjakohaste andmete otsimiseks olemasolevast teadmistebaasist või andmestikust.
+3. **Vastuse loomine**: Ühendage hangitud teave generatiivse tehisintellekti mudelitega, et luua põhjalik ja sidus vastus.
 
-**Näide reisibüroos**:
+**Näide reisibüroo kohta**:
 
-- Kasutaja sisend: "Soovin külastada Pariisi muuseume."
-- Viip: "Leia Pariisi parimad muuseumid."
-- Hangitud teave: Üksikasjad Louvre'i muuseumi, Musée d'Orsay jne kohta.
-- Loodud vastus: "Siin on mõned Pariisi parimad muuseumid: Louvre'i muuseum, Musée d'Orsay ja Centre Pompidou."
+- Kasutaja sisend: »Soovin külastada Pariisi muuseume.«
+- Viip: »Leia Pariisi parimad muuseumid.«
+- Hangitud teave: andmed Louvre’i muuseumi, Musée d'Orsay ja teiste kohta.
+- Loodud vastus: »Siin on mõned Pariisi parimad muuseumid: Louvre’i muuseum, Musée d'Orsay ja Centre Pompidou.«
 
 #### RAG tööriistana
 
 **Mis see on?**
 
-- Tööriistana on RAG integreeritud süsteem, mis automatiseerib hankimise ja genereerimise protsessi, muutes arendajatele keerukate tehisintellekti funktsioonide rakendamise lihtsamaks, ilma et nad peaksid iga päringu jaoks käsitsi viipasid koostama.
+- Tööriistana on RAG integreeritud süsteem, mis automatiseerib hankimise ja genereerimise protsessi. Nii on arendajatel lihtsam rakendada keerukaid tehisintellekti funktsioone, ilma et nad peaksid iga päringu jaoks viipasid käsitsi koostama.
 
 **Kuidas see toimib:**
 
-1. **Integreerimine**: Manustage RAG tehisintellekti agendi arhitektuuri, et see saaks hankimise ja genereerimise ülesandeid automaatselt täita.
-2. **Automatiseerimine**: Tööriist haldab kogu protsessi alates kasutaja sisendi vastuvõtmisest kuni lõpliku vastuse loomiseni, ilma et igas etapis oleks vaja eraldi viipasid.
-3. **Tõhusus**: Parandab agendi jõudlust, lihtsustades hankimise ja genereerimise protsessi ning võimaldades kiiremaid ja täpsemaid vastuseid.
+1. **Integreerimine**: Integreerige RAG tehisintellekti agendi arhitektuuri, et see saaks hankimise ja genereerimise ülesandeid automaatselt täita.
+2. **Automatiseerimine**: Tööriist haldab kogu protsessi alates kasutaja sisendi saamisest kuni lõpliku vastuse loomiseni, ilma et oleks vaja iga sammu jaoks eraldi viipasid.
+3. **Tõhusus**: Parandab agendi jõudlust, muutes hankimise ja genereerimise protsessi sujuvamaks ning võimaldades kiiremaid ja täpsemaid vastuseid.
 
-**Näide reisibüroos**:
+**Näide reisibüroo kohta**:
 
-- Kasutaja sisend: "Soovin külastada Pariisi muuseume."
-- RAG-tööriist: Hangib automaatselt teavet muuseumide kohta ja koostab vastuse.
-- Loodud vastus: "Siin on mõned Pariisi parimad muuseumid: Louvre'i muuseum, Musée d'Orsay ja Centre Pompidou."
+- Kasutaja sisend: »Soovin külastada Pariisi muuseume.«
+- RAG-tööriist: hangib automaatselt muuseumide kohta teavet ja koostab vastuse.
+- Loodud vastus: »Siin on mõned Pariisi parimad muuseumid: Louvre’i muuseum, Musée d'Orsay ja Centre Pompidou.«
 
 ### Võrdlus
 
-| Aspekt                 | Viibatehnika                                                | Tööriist                                               |
+| Aspekt                 | Viibatehnika                                        | Tööriist                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Käsitsi vs automaatne**| Viipade käsitsi koostamine iga päringu jaoks.               | Automatiseeritud hankimise ja genereerimise protsess.       |
-| **Juhtimine**            | Pakub hankimise protsessi üle suuremat kontrolli.             | Lihtsustab ja automatiseerib hankimist ja genereerimist.|
-| **Paindlikkus**        | Võimaldab koostada kohandatud viipasid konkreetsete vajaduste põhjal.      | Tõhusam suuremahuliste rakenduste puhul.       |
-| **Keerukus**         | Nõuab viipade koostamist ja kohandamist.                  | Lihtsam integreerida tehisintellekti agendi arhitektuuri. |
+| **Käsitsi või automaatselt**| Iga päringu jaoks koostatakse viibad käsitsi.               | Hankimine ja genereerimine on automatiseeritud.       |
+| **Juhtimine**            | Pakub hankimisprotsessi üle suuremat kontrolli.             | Muudab hankimise ja genereerimise sujuvamaks ning automatiseerib need.|
+| **Paindlikkus**        | Võimaldab koostada vajadustele vastavaid kohandatud viipasid.      | Suuremahuliste rakenduste puhul tõhusam.       |
+| **Keerukus**         | Viipade koostamine ja kohandamine on vajalik.                  | Lihtsam integreerida tehisintellekti agendi arhitektuuri. |
 
 ### Praktilised näited
 
@@ -720,30 +720,30 @@ print("Top Museums in Paris:", museums)
 
 ### Asjakohasuse hindamine
 
-Asjakohasuse hindamine on tehisintellekti agendi jõudluse oluline aspekt. See tagab, et agendi hangitud ja loodud teave on kasutajale sobiv, täpne ja kasulik. Vaatame, kuidas tehisintellekti agentide asjakohasust hinnata, sealhulgas praktilisi näiteid ja tehnikaid.
+Asjakohasuse hindamine on tehisintellekti agendi jõudluse oluline osa. See tagab, et agendi hangitud ja loodud teave on kasutaja jaoks sobiv, täpne ja kasulik. Vaatame, kuidas hinnata tehisintellekti agentide asjakohasust, sealhulgas praktiliste näidete ja tehnikate abil.
 
-#### Asjakohasuse hindamise põhimõisted
+#### Asjakohasuse hindamise põhikontseptsioonid
 
 1. **Konteksti arvestamine**:
    - Agent peab mõistma kasutaja päringu konteksti, et hankida ja luua asjakohast teavet.
-   - Näide: Kui kasutaja küsib "Pariisi parimate restoranide" kohta, peaks agent arvestama kasutaja eelistustega, näiteks köögi tüübi ja eelarvega.
+   - Näide: kui kasutaja küsib »Parimad restoranid Pariisis«, peaks agent arvestama kasutaja eelistustega, näiteks köögi tüübi ja eelarvega.
 
 2. **Täpsus**:
    - Agendi esitatud teave peab olema faktiliselt õige ja ajakohane.
-   - Näide: Soovitada praegu avatud ja heade arvustustega restorane, mitte vananenud või suletud valikuid.
+   - Näide: aegunud või suletud restoranide asemel soovitatakse praegu avatud restorane, millel on head arvustused.
 
 3. **Kasutaja kavatsus**:
-   - Agent peaks järeldama kasutaja päringu taga oleva kavatsuse, et pakkuda kõige asjakohasemat teavet.
-   - Näide: Kui kasutaja küsib "soodsate hotellide" kohta, peaks agent eelistama taskukohaseid valikuid.
+   - Agent peaks tuletama päringust kasutaja kavatsuse, et pakkuda kõige asjakohasemat teavet.
+   - Näide: kui kasutaja küsib »Soodsad hotellid«, peaks agent eelistama taskukohaseid valikuid.
 
 4. **Tagasisideahel**:
-   - Kasutajate tagasiside pidev kogumine ja analüüsimine aitab agendil oma asjakohasuse hindamise protsessi täiustada.
-   - Näide: Kasutajate hinnangute ja varasemate soovituste kohta antud tagasiside arvestamine, et tulevasi vastuseid parandada.
+   - Kasutajate tagasiside pidev kogumine ja analüüsimine aitab agendil asjakohasuse hindamist täiustada.
+   - Näide: varasemate soovituste kohta antud kasutajahinnangute ja tagasiside arvestamine tulevaste vastuste parandamiseks.
 
-#### Praktilised asjakohasuse hindamise meetodid
+#### Asjakohasuse hindamise praktilised võtted
 
 1. **Asjakohasuse hindamine punktidega**:
-   - Andke igale hangitud üksusele asjakohasushinne selle põhjal, kui hästi see vastab kasutaja päringule ja eelistustele.
+   - Määrake igale hangitud üksusele asjakohasuse hinne selle põhjal, kui hästi see vastab kasutaja päringule ja eelistustele.
    - Näide:
 
      ```python
@@ -759,7 +759,7 @@ Asjakohasuse hindamine on tehisintellekti agendi jõudluse oluline aspekt. See t
      ```
 
 2. **Filtreerimine ja järjestamine**:
-   - Eemaldage ebaolulised üksused ja järjestage ülejäänud nende asjakohasushinnete põhjal.
+   - Eemaldage ebaolulised üksused ning järjestage ülejäänud asjakohasuse hinnete alusel.
    - Näide:
 
      ```python
@@ -769,7 +769,7 @@ Asjakohasuse hindamine on tehisintellekti agendi jõudluse oluline aspekt. See t
      ```
 
 3. **Loomuliku keele töötlemine (NLP)**:
-   - Kasutage NLP-tehnikaid kasutaja päringu mõistmiseks ja asjakohase teabe hankimiseks.
+   - Kasutage kasutaja päringu mõistmiseks ja asjakohase teabe hankimiseks loomuliku keele töötlemise võtteid.
    - Näide:
 
      ```python
@@ -779,8 +779,8 @@ Asjakohasuse hindamine on tehisintellekti agendi jõudluse oluline aspekt. See t
          return processed_query
      ```
 
-4. **Kasutajate tagasiside integreerimine**:
-   - Koguge kasutajate tagasisidet esitatud soovituste kohta ja kasutage seda tulevaste asjakohasuse hinnangute kohandamiseks.
+4. **Kasutajate tagasiside kaasamine**:
+   - Koguge esitatud soovituste kohta kasutajate tagasisidet ja kasutage seda tulevaste asjakohasushinnangute kohandamiseks.
    - Näide:
 
      ```python
@@ -795,7 +795,7 @@ Asjakohasuse hindamine on tehisintellekti agendi jõudluse oluline aspekt. See t
 
 #### Näide: asjakohasuse hindamine reisibüroos
 
-Siin on praktiline näide sellest, kuidas reisibüroo saab reisisoovituste asjakohasust hinnata:
+Järgnevalt on praktiline näide sellest, kuidas reisibüroo saab reisisoovituste asjakohasust hinnata:
 
 ```python
 class Travel_Agent:
@@ -856,30 +856,30 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### Otsing kavatsuse põhjal
+### Kavatsusepõhine otsing
 
-Kavatsuse põhjal otsimine hõlmab kasutaja päringu taga oleva eesmärgi või sihi mõistmist ja tõlgendamist, et hankida ja luua kõige asjakohasemat ja kasulikumat teavet. See lähenemine läheb kaugemale lihtsalt märksõnade sobitamisest ning keskendub kasutaja tegelike vajaduste ja konteksti mõistmisele.
+Kavatsusepõhine otsing hõlmab kasutaja päringu aluseks oleva eesmärgi või otstarbe mõistmist ja tõlgendamist, et hankida ja luua kõige asjakohasemat ja kasulikumat teavet. See lähenemine läheb märksõnade lihtsast sobitamisest kaugemale ning keskendub kasutaja tegelike vajaduste ja konteksti mõistmisele.
 
-#### Kavatsuse põhjal otsimise põhimõisted
+#### Kavatsusepõhise otsingu põhikontseptsioonid
 
 1. **Kasutaja kavatsuse mõistmine**:
-   - Kasutaja kavatsuse saab jagada kolme põhitüüpi: teabeotsinguline, navigeeriv ja tehinguline.
-     - **Teabeotsinguline kavatsus**: Kasutaja otsib teavet mingi teema kohta (nt "Millised on Pariisi parimad muuseumid?").
-     - **Navigeeriv kavatsus**: Kasutaja soovib navigeerida kindlale veebisaidile või lehele (nt "Louvre'i muuseumi ametlik veebisait").
-     - **Tehinguline kavatsus**: Kasutaja soovib sooritada tehingut, näiteks broneerida lennu või teha ostu (nt "Broneeri lend Pariisi").
+   - Kasutaja kavatsused võib jagada kolme põhitüüpi: teabeotsing, navigeerimine ja tehingu sooritamine.
+     - **Teabeotsingu kavatsus**: Kasutaja otsib teavet teema kohta (nt »Millised on Pariisi parimad muuseumid?«.).
+     - **Navigeerimiskavatsus**: Kasutaja soovib jõuda konkreetse veebisaidi või leheni (nt »Louvre’i muuseumi ametlik veebisait«.).
+     - **Tehingukavatsus**: Kasutaja soovib sooritada tehingut, näiteks broneerida lennu või teha ostu (nt »Broneeri lend Pariisi«.).
 
 2. **Konteksti arvestamine**:
-   - Kasutaja päringu konteksti analüüsimine aitab tema kavatsust täpselt tuvastada. See hõlmab varasemate suhtluste, kasutaja eelistuste ja praeguse päringu üksikasjade arvestamist.
+   - Kasutaja päringu konteksti analüüsimine aitab tema kavatsust täpselt tuvastada. Arvesse tuleb võtta varasemaid suhtlusi, kasutaja eelistusi ja praeguse päringu üksikasju.
 
 3. **Loomuliku keele töötlemine (NLP)**:
-   - Kasutajate esitatud loomuliku keele päringute mõistmiseks ja tõlgendamiseks kasutatakse NLP-tehnikaid. See hõlmab selliseid ülesandeid nagu olemituvastus, sentimentanalüüs ja päringute parsimine.
+   - Kasutajate esitatud loomulikus keeles päringute mõistmiseks ja tõlgendamiseks kasutatakse NLP-võtteid. Nende hulka kuuluvad näiteks olemite tuvastamine, sentimentanalüüs ja päringute parsimine.
 
-4. **Isikupärastamine**:
-   - Otsingutulemuste isikupärastamine kasutaja ajaloo, eelistuste ja tagasiside põhjal suurendab hangitud teabe asjakohasust.
+4. **Personaliseerimine**:
+   - Otsingutulemuste kohandamine kasutaja ajaloo, eelistuste ja tagasiside põhjal suurendab hangitud teabe asjakohasust.
 
-#### Praktiline näide: kavatsuse põhjal otsimine reisibüroos
+#### Praktiline näide: kavatsusepõhine otsing reisibüroos
 
-Võtame näiteks reisibüroo ja vaatame, kuidas kavatsuse põhjal otsimist rakendada.
+Vaatame reisibüroo näitel, kuidas kavatsusepõhist otsingut rakendada.
 
 1. **Kasutaja eelistuste kogumine**
 
@@ -916,7 +916,7 @@ Võtame näiteks reisibüroo ja vaatame, kuidas kavatsuse põhjal otsimist raken
        return context
    ```
 
-4. **Otsing ja tulemuste isikupärastamine**
+4. **Tulemuste otsimine ja isikupärastamine**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -975,40 +975,40 @@ Koodi genereerivad agendid kasutavad tehisintellekti mudeleid koodi kirjutamisek
 
 ### Koodi genereerivad agendid
 
-Koodi genereerivad agendid kasutavad generatiivse tehisintellekti mudeleid koodi kirjutamiseks ja käivitamiseks. Need agendid suudavad lahendada keerukaid probleeme, automatiseerida ülesandeid ja anda väärtuslikku teavet, genereerides ning käivitades koodi eri programmeerimiskeeltes.
+Koodi genereerivad agendid kasutavad generatiivse tehisintellekti mudeleid koodi kirjutamiseks ja käivitamiseks. Need agendid suudavad lahendada keerukaid probleeme, automatiseerida ülesandeid ning pakkuda väärtuslikke teadmisi, genereerides ja käivitades eri programmeerimiskeeltes koodi.
 
 #### Praktilised rakendused
 
-1. **Automaatne koodi genereerimine**: genereeri koodilõike konkreetsete ülesannete jaoks, näiteks andmeanalüüsiks, veebi kraapimiseks või masinõppeks.
-2. **SQL kui RAG**: kasuta andmebaasidest andmete hankimiseks ja töötlemiseks SQL-päringuid.
-3. **Probleemide lahendamine**: loo ja käivita koodi konkreetsete probleemide lahendamiseks, näiteks algoritmide optimeerimiseks või andmete analüüsimiseks.
+1. **Automaatne koodi genereerimine**: Genereeri koodilõike konkreetsete ülesannete jaoks, näiteks andmeanalüüsiks, veebi kraapimiseks või masinõppeks.
+2. **SQL kui RAG**: Kasuta andmebaasidest andmete hankimiseks ja töötlemiseks SQL-päringuid.
+3. **Probleemide lahendamine**: Loo ja käivita koodi konkreetsete probleemide lahendamiseks, näiteks algoritmide optimeerimiseks või andmete analüüsimiseks.
 
-#### Näide: andmeanalüüsi koodi genereeriv agent
+#### Näide: andmeanalüüsi jaoks koodi genereeriv agent
 
-Kujutle, et kavandad koodi genereerivat agenti. See võiks töötada järgmiselt:
+Kujutame ette, et kavandad koodi genereerivat agenti. See võiks töötada järgmiselt:
 
-1. **Ülesanne**: analüüsi andmestikku suundumuste ja mustrite tuvastamiseks.
+1. **Ülesanne**: Analüüsida andmestikku, et tuvastada suundumusi ja mustreid.
 2. **Sammud**:
    - Laadi andmestik andmeanalüüsi tööriista.
-   - Genereeri SQL-päringud andmete filtreerimiseks ja koondamiseks.
+   - Genereeri andmete filtreerimiseks ja koondamiseks SQL-päringud.
    - Käivita päringud ja hangi tulemused.
    - Kasuta tulemusi visualiseeringute ja järelduste loomiseks.
-3. **Vajalikud ressursid**: juurdepääs andmestikule, andmeanalüüsi tööriistad ja SQL-i võimalused.
-4. **Kogemus**: kasuta varasema analüüsi tulemusi tulevaste analüüside täpsuse ja asjakohasuse parandamiseks.
+3. **Vajalikud ressursid**: Juurdepääs andmestikule, andmeanalüüsi tööriistadele ja SQL-i võimalustele.
+4. **Kogemus**: Kasuta varasemaid analüüsitulemusi tulevaste analüüside täpsuse ja asjakohasuse parandamiseks.
 
-### Näide: koodi genereeriv reisiplaneerimise agent
+### Näide: reisibüroo jaoks koodi genereeriv agent
 
-Selles näites kavandame koodi genereeriva agendi Travel Agent, mis aitab kasutajatel reise planeerida, genereerides ja käivitades koodi. See agent saab generatiivse tehisintellekti abil täita selliseid ülesandeid nagu reisivõimaluste hankimine, tulemuste filtreerimine ja reisikava koostamine.
+Selles näites kavandame koodi genereeriva agendi nimega Travel Agent, mis aitab kasutajatel reise planeerida, genereerides ja käivitades koodi. See agent saab täita selliseid ülesandeid nagu reisivõimaluste hankimine, tulemuste filtreerimine ja reisikava koostamine generatiivse tehisintellekti abil.
 
 #### Koodi genereeriva agendi ülevaade
 
-1. **Kasutaja eelistuste kogumine**: kogub kasutajalt teavet, näiteks sihtkoha, reisikuupäevade, eelarve ja huvide kohta.
-2. **Andmete hankimiseks koodi genereerimine**: genereerib koodilõike lendude, hotellide ja vaatamisväärsuste kohta käivate andmete hankimiseks.
-3. **Genereeritud koodi käivitamine**: käivitab genereeritud koodi reaalajas teabe hankimiseks.
-4. **Reisikava koostamine**: koondab hangitud andmed isikupärastatud reisiplaaniks.
-5. **Tagasiside põhjal kohandamine**: saab kasutajalt tagasisidet ja genereerib vajaduse korral tulemuste täpsustamiseks koodi uuesti.
+1. **Kasutaja eelistuste kogumine**: Kogub kasutajalt sisendi, näiteks sihtkoha, reisikuupäevade, eelarve ja huvide kohta.
+2. **Andmete hankimiseks koodi genereerimine**: Genereerib koodilõike lendude, hotellide ja vaatamisväärsuste andmete hankimiseks.
+3. **Genereeritud koodi käivitamine**: Käivitab genereeritud koodi reaalajas teabe hankimiseks.
+4. **Reisikava koostamine**: Koostab hangitud andmetest isikupärastatud reisiplaani.
+5. **Tagasiside põhjal kohandamine**: Võtab vastu kasutaja tagasisidet ja vajaduse korral genereerib tulemuste täpsustamiseks koodi uuesti.
 
-#### Samm-sammuline teostus
+#### Rakendamine samm-sammult
 
 1. **Kasutaja eelistuste kogumine**
 
@@ -1116,15 +1116,15 @@ Selles näites kavandame koodi genereeriva agendi Travel Agent, mis aitab kasuta
 
 ### Keskkonnateadlikkuse ja arutlusvõime rakendamine
 
-Tabeli skeem võib keskkonnateadlikkust ja arutlusvõimet rakendades päringute genereerimise protsessi tõepoolest täiustada.
+Tabeli skeemi põhjal saab päringute genereerimist tõepoolest täiustada, rakendades keskkonnateadlikkust ja arutlusvõimet.
 
-Näide selle kohta, kuidas seda teha:
+Siin on näide, kuidas seda teha:
 
-1. **Skeemi mõistmine**: süsteem mõistab tabeli skeemi ja kasutab seda teavet päringute genereerimisel alusena.
-2. **Tagasiside põhjal kohandamine**: süsteem kohandab tagasiside põhjal kasutaja eelistusi ja otsustab, milliseid skeemi välju tuleb uuendada.
-3. **Päringute genereerimine ja käivitamine**: süsteem genereerib ja käivitab päringud, et hankida uute eelistuste alusel uuendatud lennu- ja hotelliandmed.
+1. **Skeemi mõistmine**: Süsteem mõistab tabeli skeemi ja kasutab seda teavet päringute genereerimise aluseks.
+2. **Tagasiside põhjal kohandamine**: Süsteem kohandab kasutaja eelistusi tagasiside põhjal ja arutleb, milliseid skeemi välju tuleb uuendada.
+3. **Päringute genereerimine ja käivitamine**: Süsteem genereerib ja käivitab päringuid, et uute eelistuste põhjal uuendatud lennu- ja hotelliandmeid hankida.
 
-Siin on uuendatud Pythoni koodinäide, mis rakendab neid mõisteid:
+Siin on uuendatud Pythoni koodinäide, mis neid mõisteid rakendab:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
@@ -1185,51 +1185,51 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Selgitus – tagasiside põhjal broneerimine
+#### Selgitus – broneerimine tagasiside põhjal
 
-1. **Skeemiteadlikkus**: sõnastik `schema` määratleb, kuidas tuleks eelistusi tagasiside põhjal kohandada. See sisaldab selliseid välju nagu `favorites` ja `avoid` ning neile vastavaid kohandusi.
-2. **Eelistuste kohandamine (`adjust_based_on_feedback` meetod)**: see meetod kohandab eelistusi kasutaja tagasiside ja skeemi põhjal.
-3. **Keskkonnapõhised kohandused (`adjust_based_on_environment` meetod)**: see meetod kohandab muudatusi skeemi ja tagasiside põhjal.
-4. **Päringute genereerimine ja käivitamine**: süsteem genereerib koodi uuendatud lennu- ja hotelliandmete hankimiseks kohandatud eelistuste alusel ning simuleerib nende päringute käivitamist.
-5. **Reisikava koostamine**: süsteem loob uuendatud reisikava uute lennu-, hotelli- ja vaatamisväärsuste andmete põhjal.
+1. **Skeemi arvestamine**: Sõnastik `schema` määratleb, kuidas eelistusi tagasiside põhjal kohandada. See sisaldab selliseid välju nagu `favorites` ja `avoid`, koos vastavate kohandustega.
+2. **Eelistuste kohandamine (`adjust_based_on_feedback` meetod)**: See meetod kohandab eelistusi kasutaja tagasiside ja skeemi põhjal.
+3. **Keskkonnapõhised kohandused (`adjust_based_on_environment` meetod)**: See meetod kohandab muudatusi skeemi ja tagasiside põhjal.
+4. **Päringute genereerimine ja käivitamine**: Süsteem genereerib koodi uuendatud eelistuste põhjal lennu- ja hotelliandmete hankimiseks ning simuleerib nende päringute käivitamist.
+5. **Reisikava koostamine**: Süsteem loob uute lennu-, hotelli- ja vaatamisväärsuste andmete põhjal uuendatud reisikava.
 
-Muutes süsteemi keskkonnateadlikuks ja lastes sel skeemi põhjal arutleda, saab see genereerida täpsemaid ja asjakohasemaid päringuid, mille tulemuseks on paremad reisisoovitused ja isikupärasem kasutajakogemus.
+Kui süsteem arvestab keskkonnaga ja teeb skeemi põhjal järeldusi, suudab see genereerida täpsemaid ja asjakohasemaid päringuid, mille tulemusel saavad reisisoovitused olla paremad ning kasutuskogemus isikupärasem.
 
-### SQL-i kasutamine otsinguga täiendatud genereerimise (RAG) meetodina
+### SQL-i kasutamine otsinguga täiendatud genereerimise tehnikana (RAG) tehnika
 
-SQL (Structured Query Language ehk struktureeritud päringukeel) on võimas tööriist andmebaasidega suhtlemiseks. Kui SQL-i kasutatakse osana otsinguga täiendatud genereerimise (RAG) lähenemisviisist, saab selle abil andmebaasidest asjakohaseid andmeid hankida ning kasutada neid tehisintellekti agentide vastuste või tegevuste suunamiseks ja genereerimiseks. Vaatame, kuidas saab SQL-i RAG-meetodina kasutada Travel Agenti kontekstis.
+SQL (struktureeritud päringukeel) on võimas vahend andmebaasidega suhtlemiseks. Otsinguga täiendatud genereerimise (RAG) lähenemise osana kasutatuna saab SQL andmebaasidest hankida asjakohaseid andmeid, mille põhjal tehisintellekti agendid vastuseid või toiminguid koostavad. Vaatame, kuidas saab SQL-i reisibüroo Travel Agent kontekstis RAG-tehnikana kasutada.
 
 #### Põhimõisted
 
 1. **Andmebaasiga suhtlemine**:
    - SQL-i kasutatakse andmebaasidest päringute tegemiseks, asjakohase teabe hankimiseks ja andmete töötlemiseks.
-   - Näide: lennuandmete, hotelliinfo ja vaatamisväärsuste hankimine reisiandmebaasist.
+   - Näide: lennuandmete, hotelliteabe ja vaatamisväärsuste hankimine reisiandmebaasist.
 
-2. **Integreerimine RAG-iga**:
+2. **RAG-iga lõimimine**:
    - SQL-päringud genereeritakse kasutaja sisendi ja eelistuste põhjal.
-   - Seejärel kasutatakse hangitud andmeid isikupärastatud soovituste või tegevuste loomiseks.
+   - Seejärel kasutatakse hangitud andmeid isikupärastatud soovituste või toimingute koostamiseks.
 
 3. **Dünaamiline päringute genereerimine**:
    - Tehisintellekti agent genereerib konteksti ja kasutaja vajaduste põhjal dünaamilisi SQL-päringuid.
-   - Näide: SQL-päringute kohandamine tulemuste filtreerimiseks eelarve, kuupäevade ja huvide alusel.
+   - Näide: SQL-päringute kohandamine tulemuste filtreerimiseks eelarve, kuupäevade ja huvide põhjal.
 
 #### Rakendused
 
-- **Automaatne koodi genereerimine**: genereeri konkreetsete ülesannete jaoks koodilõike.
-- **SQL kui RAG**: kasuta andmete töötlemiseks SQL-päringuid.
-- **Probleemide lahendamine**: loo ja käivita koodi probleemide lahendamiseks.
+- **Automaatne koodi genereerimine**: Genereeri koodilõike konkreetsete ülesannete jaoks.
+- **SQL kui RAG**: Kasuta andmete töötlemiseks SQL-päringuid.
+- **Probleemide lahendamine**: Loo ja käivita probleemide lahendamiseks koodi.
 
 **Näide**:
 Andmeanalüüsi agent:
 
-1. **Ülesanne**: analüüsi andmestikku suundumuste leidmiseks.
+1. **Ülesanne**: Analüüsida andmestikku suundumuste leidmiseks.
 2. **Sammud**:
    - Laadi andmestik.
    - Genereeri andmete filtreerimiseks SQL-päringud.
    - Käivita päringud ja hangi tulemused.
-   - Loo visualiseeringuid ja järeldusi.
-3. **Ressursid**: juurdepääs andmestikule, SQL-i võimalused.
-4. **Kogemus**: kasuta varasemaid tulemusi tulevaste analüüside täiustamiseks.
+   - Loo visualiseeringuid ja leia andmetest järeldusi.
+3. **Ressursid**: Juurdepääs andmestikule, SQL-i võimalused.
+4. **Kogemus**: Kasuta varasemaid tulemusi tulevaste analüüside täiustamiseks.
 
 #### Praktiline näide: SQL-i kasutamine Travel Agentis
 
@@ -1270,7 +1270,7 @@ Andmeanalüüsi agent:
        return results
    ```
 
-4. **Soovituste genereerimine**
+4. **Soovituste koostamine**
 
    ```python
    def generate_recommendations(preferences):
@@ -1321,19 +1321,19 @@ Andmeanalüüsi agent:
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Kasutades SQL-i osana otsinguga täiendatud genereerimise (RAG) meetodist, saavad tehisintellekti agendid, nagu Travel Agent, dünaamiliselt hankida ja kasutada asjakohaseid andmeid täpsete ja isikupärastatud soovituste andmiseks.
+Kasutades SQL-i otsinguga täiendatud genereerimise (RAG) tehnika osana saavad tehisintellekti agendid, näiteks Travel Agent, dünaamiliselt asjakohaseid andmeid hankida ja kasutada, et pakkuda täpseid ning isikupärastatud soovitusi.
 
 ### Metakognitsiooni näide
 
-Metakognitsiooni teostuse näitlikustamiseks loome lihtsa agendi, mis *mõtiskleb oma otsustusprotsessi üle* probleemi lahendamise ajal. Selles näites ehitame süsteemi, kus agent püüab optimeerida hotellivalikut, kuid seejärel hindab oma arutluskäiku ja kohandab strateegiat, kui teeb vigu või ebaoptimaalseid valikuid.
+Metakognitsiooni rakendamise näitlikustamiseks loome lihtsa agendi, mis *mõtiskleb oma otsustusprotsessi üle* probleemi lahendamise käigus. Selles näites loome süsteemi, milles agent püüab leida parima hotelli, hindab seejärel enda arutluskäiku ning muudab oma strateegiat, kui teeb vigu või langetab ebaoptimaalseid otsuseid.
 
-Simuleerime seda lihtsa näite abil, kus agent valib hotelle hinna ja kvaliteedi kombinatsiooni alusel, kuid „mõtiskleb” oma otsuste üle ja kohandab neid vastavalt.
+Simuleerime seda lihtsa näitega, kus agent valib hotelle hinna ja kvaliteedi kombinatsiooni põhjal, kuid „mõtiskleb” oma otsuste üle ja kohandab vastavalt oma valikuid.
 
-#### Kuidas see metakognitsiooni ilmestab:
+#### Kuidas see metakognitsiooni näitlikustab:
 
-1. **Esialgne otsus**: agent valib odavaima hotelli, mõistmata selle kvaliteedi mõju.
-2. **Mõtisklemine ja hindamine**: pärast esialgset valikut kontrollib agent kasutaja tagasiside põhjal, kas hotell oli „halb” valik. Kui selgub, et hotelli kvaliteet oli liiga madal, mõtiskleb agent oma arutluskäigu üle.
-3. **Strateegia kohandamine**: agent kohandab oma strateegiat oma mõtiskluse põhjal ja vahetab valiku „odavaim” valiku „highest_quality” vastu, parandades nii oma otsustusprotsessi järgmistes kordustes.
+1. **Esialgne otsus**: Agent valib odavaima hotelli, arvestamata selle kvaliteedi mõju.
+2. **Mõtisklemine ja hindamine**: Pärast esialgset valikut kontrollib agent kasutaja tagasiside põhjal, kas hotell oli „halb” valik. Kui selgub, et hotelli kvaliteet oli liiga madal, mõtiskleb agent oma arutluskäigu üle.
+3. **Strateegia kohandamine**: Agent kohandab oma strateegiat refleksiooni põhjal, minnes valikult „odavaim” üle valikule „highest_quality”, parandades nii oma otsustusprotsessi järgmiste korduste käigus.
 
 Siin on näide:
 
@@ -1413,23 +1413,23 @@ print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendatio
 
 #### Agentide metakognitiivsed võimed
 
-Oluline on agendi võime:
+Võtmetähtis on agendi võime:
 - Hinnata oma varasemaid valikuid ja otsustusprotsessi.
-- Kohandada oma strateegiat selle mõtiskluse põhjal, st rakendada metakognitsiooni.
+- Kohandada oma strateegiat selle refleksiooni põhjal ehk rakendada metakognitsiooni.
 
-See on metakognitsiooni lihtne vorm, kus süsteem suudab oma arutlusprotsessi sisemise tagasiside põhjal kohandada.
+See on metakognitsiooni lihtne vorm, kus süsteem suudab sisemise tagasiside põhjal oma arutlusprotsessi kohandada.
 
 ### Kokkuvõte
 
-Metakognitsioon on võimas tööriist, mis võib tehisintellekti agentide võimekust märkimisväärselt suurendada. Metakognitiivseid protsesse kaasates saad kavandada intelligentsemaid, kohanemisvõimelisemaid ja tõhusamaid agente. Kasuta lisamaterjale, et uurida lähemalt tehisintellekti agentide põnevat metakognitsiooni maailma.
+Metakognitsioon on võimas vahend, mis võib tehisintellekti agentide võimekust märkimisväärselt suurendada. Metakognitiivseid protsesse kaasates saad kavandada intelligentsemaid, kohanemisvõimelisemaid ja tõhusamaid agente. Kasuta lisamaterjale, et uurida lähemalt tehisintellekti agentide metakognitsiooni põnevat maailma.
 
-### Kas teil on metakognitsiooni kujundusmustri kohta veel küsimusi?
+### Kas teil on metakognitsiooni disainimustri kohta veel küsimusi?
 
-Liitu [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D), et kohtuda teiste õppijatega, osaleda konsultatsioonitundides ja saada vastused oma tehisintellekti agentide küsimustele.
+Liitu [Microsoft Foundry Discordi kogukonnaga](https://discord.com/invite/ATgtXmAS5D) et kohtuda teiste õppijatega, osaleda nõustamistundides ja saada vastused oma tehisintellekti agente puudutavatele küsimustele.
 
 ## Eelmine õppetund
 
-[Mitme agendi kujundusmuster](../08-multi-agent/README.md)
+[Mitme agendi disainimuster](../08-multi-agent/README.md)
 
 ## Järgmine õppetund
 

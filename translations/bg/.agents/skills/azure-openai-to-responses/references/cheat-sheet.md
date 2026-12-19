@@ -1,6 +1,6 @@
-# Резюме за Responses API (Python + Azure OpenAI)
+# Кратък справочник за Responses API (Python + Azure OpenAI)
 
-> Всички примери по-долу приемат `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` и че `client` вече е инициализиран (виж настройка на клиента).
+> Всички откъси по-долу предполагат, че `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` и `client` вече са инициализирани (вижте настройката на клиента).
 
 ## Основна заявка
 ```python
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Настройка на клиента — EntraID (препоръчително)
+## Настройка на клиента — EntraID (препоръчителна)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Асинхронна настройка на клиента — EntraID
+## Настройка на асинхронен клиент — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Асинхронна настройка на клиента — EntraID с изрично зададен тенант (мулти-тенант)
+## Настройка на асинхронен клиент — EntraID с изрично зададен клиент (многонаемателен)
 
-Когато ресурсът Azure OpenAI е в **различен тенант** от подразбиращия се, подайте `tenant_id` изрично в креденциала. Това е често срещано в развитие/тестови сценарии, където домашният тенант на разработчика е различен от този на ресурса.
+Когато ресурсът на Azure OpenAI е в **различен наемател** от този по подразбиране, подайте `tenant_id` изрично към удостоверението. Това е често срещано в среди за разработка и/тестване, когато домашният наемател на разработчика се различава от наемателя на ресурса.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential за продукция (Azure Container Apps, App Service и др.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # потребителско зададена управлявана идентичност
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential за локална разработка — изричното tenant_id е критично
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Верига: първо опитай управляваната идентичност, при неуспех използвай azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Асимхронна миграция на клиента — преди/след
+## Миграция на асинхронен клиент — преди/след
 
-Преди (непрепоръчително):
+Преди (остарял):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -136,7 +136,7 @@ print(resp.output_text)
 
 ## Пълна синхронна миграция — преди/след
 
-Преди (старата версия — Azure OpenAI Chat Completions):
+Преди (наследен — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-След (Responses API — Azure OpenAI v1 крайна точка):
+След (Responses API — крайна точка Azure OpenAI v1):
 ```python
 from openai import OpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Стрийминг (синхронен)
+## Поточно предаване (синхронно)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # нов ред в края
+        print()  # newline at end
 ```
 
-## Стрийминг (асинхронен)
+## Поточно предаване (асинхронно)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Стрийминг на уеб приложение — форма от бекенд към фронтенд
+## Поточно предаване в уеб приложение — формат от бекенда към фронтенда
 
-При миграция на уеб приложение, което стриймва SSE/JSONL към фронтенд, **форматът за сериализация в бекенда** се променя. Проектирайте новия изход на бекенда така, че да съответства на съществуващите модели за достъп на фронтенда, за да не се налагат промени във фронтенда.
+При мигриране на уеб приложение, което предава SSE/JSONL към фронтенд, форматът за сериализация на **бекенда** се променя. Проектирайте новия изход на бекенда така, че да запази съществуващите начини за достъп на фронтенда, за да не се налагат промени във фронтенда.
 
-**Преди** — бекендът на Chat Completions обикновено сериализира речника `choices[0]` на всеки фрагмент:
+**Преди** — бекендът на Chat Completions обикновено сериализираше `choices[0]` dict на всеки фрагмент:
 ```python
-# Старо: сериализиран пълен речник на изборите за всяка част
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Фронтенд чете: `response.delta.content` (дълбок път в обекта choice).
+Фронтендът чете: `response.delta.content` (дълбок път до обекта choice).
 
-**След** — бекендът на Responses API издава минимална форма, запазваща същия достъп на фронтенда:
+**След** — бекендът на Responses API генерира минимална структура, запазваща същия път за достъп на фронтенда:
 ```python
-# Ново: излъчвайте само това, от което имате нужда във фронтенда
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Фронтендът все още чете `response.delta.content` — **не са нужни промени във фронтенда**.
+Фронтендът продължава да чете `response.delta.content` — **не са нужни промени във фронтенда**.
 
-> **Ключово прозрение**: Формата за стрийминг на Responses API (`event.type` + `event.delta`) е фундаментално различна от Chat Completions (`chunk.choices[0].delta.content`). Но договорът от бекенд към фронтенд е ваше решение. Оформете изхода от бекенда така, че да отговаря на очакванията на фронтенда.
+> **Основен извод**: Форматът на поточното предаване на Responses API (`event.type` + `event.delta`) е коренно различен от този на Chat Completions (`chunk.choices[0].delta.content`). Но вие определяте договора между бекенда и фронтенда. Оформете изхода на бекенда така, че да съответства на очакванията на съществуващия фронтенд.
 
-## Ред на събитията при стрийминг
+## Последователност на събитията при поточно предаване
 
-Когато `stream: true`, API издава събития в този ред:
-1. `response.created` – инициализиране на response обекта
-2. `response.in_progress` – започнато генериране
-3. `response.output_item.added` – създаден изходен артикул
-4. `response.content_part.added` – започната част от съдържанието
-5. `response.output_text.delta` – текстови фрагменти (няколко, всеки с `delta: string`)
-6. `response.output_text.done` – приключено генериране на текст
-7. `response.content_part.done` – приключена част от съдържанието
-8. `response.output_item.done` – приключен изходен артикул
-9. `response.completed` – пълен отговор готов
+Когато `stream: true`, API излъчва събитията в следния ред:
+1. `response.created` – инициализира се обектът на отговора
+2. `response.in_progress` – започва генерирането
+3. `response.output_item.added` – създава се елементът на изхода
+4. `response.content_part.added` – започва частта със съдържанието
+5. `response.output_text.delta` – фрагменти от текст (няколко, като всеки съдържа `delta: string`)
+6. `response.output_text.done` – завършва генерирането на текста
+7. `response.content_part.done` – завършва частта със съдържанието
+8. `response.output_item.done` – завършва елементът на изхода
+9. `response.completed` – завършва целият отговор
 
-За основен текстов стрийминг се обработват само `response.output_text.delta` (за текстови фрагменти) и `response.completed` (за финал).
+За поточно предаване на обикновен текст обработвайте само `response.output_text.delta` (за фрагментите от текст) и `response.completed` (за завършването).
 
-## Обработка на грешки при стрийминг в уеб приложения
+## Обработка на грешки при поточно предаване в уеб приложения
 
-При стрийминг в уеб приложение оградете асинхронната итерация в `try/except` и връщайте грешките като JSON, за да може фронтендът да ги показва елегантно (напр. ограничения на честотата, временни грешки):
+При поточно предаване в уеб приложение обвийте асинхронната итерация в `try/except` и предавайте грешките като JSON, за да може фронтендът да ги показва по подходящ начин (например ограничения на честотата на заявките, временни неизправности):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Защо е важно това**: Azure OpenAI връща `429 Too Many Requests` при ограничение на трафика. Без `try/except` стриймингът спира тихо. С `try/except` фронтендът получава `{"error": "Too Many Requests"}` и може да покаже подкана за повтаряне.
+> **Защо това е важно**: Azure OpenAI връща `429 Too Many Requests` при ограничаване на честотата на заявките. Без `try/except`, поточният отговор просто прекъсва. С него фронтендът получава `{"error": "Too Many Requests"}` и може да покаже подкана за повторен опит.
 
-## Типове събития при стрийминг (Python SDK)
+## Типове събития при поточно предаване (Python SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
 ## Формат на разговора
 ```python
-# API-то за отговори поддържа формат на разговор чрез масив от входни данни
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,7 +293,7 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## Обработка на грешки при филтър за съдържание
+## Обработка на грешки във филтъра за съдържание
 
 Структурата на тялото на грешката се промени от Chat Completions към Responses API.
 
@@ -313,12 +313,12 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Ключови разлики:
-- Обвивката `innererror` е **премахната** — детайлите за филтъра за съдържание са вече на най-високо ниво в `error.body`.
-- `content_filter_result` (единствено) → `content_filters` (множествен масив), съдържащ `content_filter_results` (множествено) във всеки запис.
-- Всеки запис в `content_filters` включва `blocked`, `source_type` и `content_filter_results` с детайли за категории (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+Основни разлики:
+- `innererror` обвивката **премахната** — подробностите за филтъра за съдържание вече са на най-горното ниво на `error.body`.
+- `content_filter_result` (единствено число) → `content_filters` (масив в множествено число) съдържащ `content_filter_results` (множествено число) във всеки елемент.
+- Всеки елемент в `content_filters` включва `blocked`, `source_type`, както и `content_filter_results` подробности по категории (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Пълна структура на тялото на грешка за филтър за съдържание в Responses API:
+Пълна структура на тялото на грешка от филтъра за съдържание на Responses API:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ except openai.APIError as error:
 }
 ```
 
-## Миграция при Raw HTTP (requests/httpx)
+## Миграция на сурови HTTP заявки (requests/httpx)
 
-Ако приложението извиква Azure OpenAI REST директно, а не SDK:
+Ако приложението изпраща директно REST заявки към Azure OpenAI, вместо да използва SDK:
 
 Преди (Chat Completions):
 ```python
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Забележка**: `output_text` е удобство в Python SDK `Response` обекта. Суровият JSON от REST няма поле `output_text` на най-високо ниво — текстът е в `output[0].content[0].text`.
+> **Забележка**: `output_text` е удобен атрибут на обекта `Response` в Python SDK. Суровият JSON от REST отговора няма поле `output_text` най-горно ниво — текстът се намира в `output[0].content[0].text`.
 
-## Мултиходов разговор
+## Разговор с няколко хода
 ```python
-# Създайте разговор с Responses API
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Добавете отговора на асистента към разговора
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Продължете разговора
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Мултиходов с типизирано съдържание (изрично `input_text`/`output_text`):
+Разговор с няколко хода и типизирано съдържание (изрично зададен `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Мултиходов чрез `previous_response_id` (алтернативен метод)
+### Разговор с няколко хода чрез `previous_response_id` (алтернатива)
 
-Вместо сами да управлявате масива от разговори, можете да свържете отговори
-от страна на сървъра със `previous_response_id`. API записва всеки отговор и
-автоматично добавя предшестващите ходове.
+Вместо сами да управлявате масива на разговора, можете да свързвате отговорите
+от страната на сървъра чрез `previous_response_id`. API съхранява всеки отговор и
+автоматично добавя предходните ходове отпред.
 
 ```python
-# Първи ход
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Последващи ходове — просто предайте новото съобщение от потребителя + предишния ID на отговора
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Кога да използвате кой подход:**
+**Кой подход да използвате:**
 
 | Подход | Предимства | Недостатъци |
 |---|---|---|
-| Массив `input` (ръчен) | Пълен контрол върху историята; може да се изрязва/обобщава; не е нужна сървърна памет (`store=False`) | Повече код; вие управлявате масива |
-| `previous_response_id` | По-прост код; автоматично свързване | Изисква `store=True` (по подразбиране); разговора се съхранява сървърно; не може да се модифицира историята между ходовете |
+| `input` масив (ръчно) | Пълен контрол над историята; можете да я съкращавате или/обобщавате; не е необходимо съхранение от страната на сървъра (`store=False`) | Повече код; вие управлявате масива |
+| `previous_response_id` | По-прост код; автоматично свързване | Изисква `store=True` (по подразбиране); разговорът се съхранява от страната на сървъра; историята не може да се променя между ходовете |
 
-> **Забележка при миграция:** Повечето приложения Chat Completions вече управляват собствен масив с послания, затова конвертирането към масива `input` е по-пряка миграция 1:1. Използвайте `previous_response_id` за нов код или когато не трябва да променяте историята на разговора.
+> **Бележка за миграцията:** Повечето приложения Chat Completions вече управляват собствен масив от съобщения, затова преобразуването към `input` масив е по-пряка миграция 1:1. Използвайте `previous_response_id` за нов код или когато не е нужно да обработвате историята на разговора.
 
-## Модели за разсъждение серия O (o1, o3-mini, o3, o4-mini)
+## Модели за разсъждение от серия O (o1, o3-mini, o3, o4-mini)
 
-Моделите от серия O имат уникални ограничения на параметрите при миграция към Responses API.
+Моделите от серия O имат уникални ограничения за параметрите при мигриране към Responses API.
 
 ### Съответствие на параметрите за серия O
 
 | Chat Completions (серия O) | Responses API | Бележки |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Задайте високо (4096+) — токени за разсъждение се броят към лимита |
-| `reasoning_effort` | `reasoning.effort` | Оставете както е, ако е зададено (нисък/среден/висок) |
-| `temperature` | Премахнете или задайте на `1` | Серия O приема само `1` |
-| `top_p` | Премахнете | Не се поддържа на серия O |
+| `max_completion_tokens` | `max_output_tokens` | Задайте висока стойност (4096+) — токените за разсъждение се броят към ограничението |
+| `reasoning_effort` | `reasoning.effort` | Оставете без промяна, ако присъства (ниско/средно/високо) |
+| `temperature` | Премахнете или задайте стойност `1` | Серия O приема само `1` |
+| `top_p` | Премахнете | Не се поддържа в серия O |
 | `seed` | Премахнете | Не се поддържа в Responses API |
 
-### Серия O преди/след
+### Серия O — преди/след
 
-Преди (Chat Completions със серия О):
+Преди (Chat Completions със серия O):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Забележка**: Моделите серия O може да буферират изхода по време на разсъждение преди да изведат текстовите делти. Стриймингът работи, но първото събитие `response.output_text.delta` може да се появи след по-дълго забавяне в сравнение с GPT моделите.
+> **Забележка**: Моделите от серия O може да буферират изхода по време на разсъждение, преди да излъчат текстови делти. Поточното предаване продължава да работи, но първото `response.output_text.delta` събитие може да пристигне със значително по-голямо закъснение, отколкото при моделите GPT.
 
 ## Достъп до токените за разсъждение
 ```python
-# Моделите за разсъждение използват вътрешно разсъждение — можете да видите колко токена за разсъждение са използвани
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,7 +499,7 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Важно**: Използвайте `max_output_tokens=1000` (не 50–200) заради вътрешния процес на разсъждение на моделите за разсъждение. Моделът използва токени за разсъждение вътрешно преди да генерира окончателния изход.
+> **Важно**: Използвайте `max_output_tokens=1000` (а не 50–200) за да отчетете вътрешния процес на разсъждение на моделите. Моделът използва токени за разсъждение вътрешно, преди да генерира крайния изход.
 
 ## Структуриран изход — JSON Schema
 ```python
@@ -529,23 +529,23 @@ print(data["answer"])
 
 ## Използване на инструменти
 
-- Дефинирайте функции в `tools` с **плосък формат на Responses API** — `name`, `description` и `parameters` са ключове на най-високо ниво (не вложени под `function`).
-- Когато моделът поиска извикване на инструмент, изпълнете го в приложението си и включете резултата от инструмента в следващата заявка като елемент `function_call_output` в `input`.
-- Поддържайте схемите минимални; валидирайте входните данни преди изпълнение.
-- При `strict: true` всички свойства трябва да са в `required` и `additionalProperties: false` е задължително.
+- Дефинирайте функциите в `tools` със **плоския формат на Responses API** — `name`, `description`, а `parameters` на най-горното ниво (не вложени под `function`).
+- Когато моделът поиска извикване на инструмент, изпълнете го в приложението си и включете резултата от инструмента в следващата заявка като `function_call_output` елемент в рамките на `input`.
+- Сведете схемите до минимум; проверявайте входните данни преди изпълнение.
+- Когато използвате `strict: true`, всички свойства трябва да бъдат изброени в `required` и `additionalProperties: false` е задължително.
 
-> **⚠️ `pydantic_function_tool()` е несъвместим**: Помощната функция `openai.pydantic_function_tool()` още генерира стария вложен формат на Chat Completions (`{"type": "function", "function": {"name": ...}}`). Не го използвайте с `responses.create()`. Дефинирайте схемите на инструментите ръчно или напишете обвивка за изравняване на изхода.
+> **⚠️ `pydantic_function_tool()` е несъвместим**: Помощният метод `openai.pydantic_function_tool()` все още генерира стария вложен формат на Chat Completions (`{"type": "function", "function": {"name": ...}}`). Не го използвайте с `responses.create()`. Дефинирайте схемите на инструментите ръчно или напишете обвивка, която преобразува изхода в плосък формат.
 
-### Формат на дефиниция на инструмент
+### Формат на дефиницията на инструмент
 
-Responses API използва **плосък** формат на инструмента — `name`, `description`, `parameters` са ключове на най-горно ниво (не вложени под `function`).
+Responses API използва **плосък** формат на инструментите — `name`, `description`, `parameters` са ключове от най-горно ниво (не вложени под `function`).
 
-**Преди (Chat Completions — вложено):**
+**Преди (Chat Completions — вложен):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**След (Responses API — плоско):**
+**След (Responses API — плосък):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-С `strict: true` (прилагане на схемата):
+При използване на `strict: true` (проверка на съответствието със схемата):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Всички свойства ТРЯБВА да бъдат изброени
-            "additionalProperties": False,   # Задължително за строг режим
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Обратна връзка при повикване на инструмент (изпълнение и връщане на резултати)
+### Цикъл на извикване на инструмент (изпълнение и връщане на резултати)
 
-Когато моделът изисква повикване на инструмент, използвайте `response.output` елементи + `function_call_output` — **не** шаблона на Chat Completions с `role: assistant` + `role: tool`.
+Когато моделът поиска извикване на инструмент, използвайте `response.output` елементи + `function_call_output` — **а не** подхода на Chat Completions `role: assistant` + `role: tool` .
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Добавете елементите function_call на модела към разговора
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Изпълнете всеки инструмент и добавете резултатите
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Получете крайния отговор с резултатите от инструментите
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Примери за few-shot повиквания на инструменти
+### Примери за извикване на инструмент с few-shot
 
-При подаване на few-shot примери за повиквания на инструменти в `input` използвайте `function_call` и `function_call_output` елементи. ID-тата трябва да започват с `fc_`.
+Когато предоставяте few-shot примери за извиквания на инструменти в `input`, използвайте `function_call` и `function_call_output` елементи. ИД трябва да започват с `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Пример за вградена уеб търсачка
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -672,11 +672,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Вход с изображение
+## Входно изображение
 
-Обектите със съдържание на изображение сменят типа от `image_url` на `input_image`, а URL адресът се променя от вложен обект на плосък стринг.
+Типът на елементите със съдържание на изображение се променя от `image_url` на `input_image`, а URL адресът се променя от вложен обект в обикновен низ.
 
-### Вход с изображение — преди (Chat Completions)
+### Входно изображение — преди (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### Вход с изображение — след (Responses API, URL)
+### Входно изображение — след (Responses API, URL адрес)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### Вход с изображение — след (Responses API, base64)
+### Входно изображение — след (Responses API, base64)
 ```python
 import base64
 
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Ключови промени**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (вложен обект) → `"image_url": "..."` (плосък стринг — или HTTPS URL или данни URI `data:image/...;base64,...`), (3) `"type": "text"` → `"type": "input_text"`.
+> **Основни промени**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (вложен обект) → `"image_url": "..."` (обикновен низ — HTTPS URL адрес или `data:image/...;base64,...` URI с данни), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Миграция на Microsoft Agent Framework (MAF)
+## Microsoft Agent Framework (MAF) миграция
 
-**Проверете версията на MAF първо** — миграцията зависи от дали използвате MAF 1.0.0+ или предварителна версия beta/rc.
+**Първо проверете версията на MAF** — миграцията зависи от това дали използвате MAF 1.0.0+ или бета версия преди 1.0.0/rc.
 
 За проверка: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-В MAF 1.0.0+ `OpenAIChatClient` **вече използва Responses API** — не е нужна миграция.
+В MAF 1.0.0+, `OpenAIChatClient` **вече използва Responses API** — не е необходима миграция.
 
-Ако кодът използва наследения `OpenAIChatCompletionClient` (който използва `chat.completions.create`), заменете го с `OpenAIChatClient`:
+Ако кодовата база използва наследения `OpenAIChatCompletionClient` (който използва `chat.completions.create`), заменете го с `OpenAIChatClient`:
 
 Преди:
 ```python
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF преди 1.0.0 (beta/rc версии)
+### MAF преди 1.0.0 (бета/rc версии)
 
-В предишни версии на MAF `OpenAIChatClient` използваше Chat Completions. Обновете до `agent-framework-openai>=1.0.0`, където `OpenAIChatClient` по подразбиране използва Responses API.
+В MAF преди 1.0.0, `OpenAIChatClient` използваше Chat Completions. Надстройте до `agent-framework-openai>=1.0.0` където `OpenAIChatClient` използва Responses API по подразбиране.
 
-> **Бележка**: `Agent`, `MCPStreamableHTTPTool` и останалите API от MAF остават без промяна — променя се само импортът и инстанцирането на клиентския клас.
+> **Забележка**: Класът `Agent`, `MCPStreamableHTTPTool`, както и другите API на MAF, остава непроменен — променят се само импортирането и създаването на екземпляр на клиентския клас.
 
-## Миграция LangChain (`langchain-openai`)
+## LangChain (`langchain-openai`) миграция
 
-Добавете `use_responses_api=True` към `ChatOpenAI()`. Също така актуализирайте достъпа до съдържанието на съобщенията от `.content` на `.text`.
+Добавете `use_responses_api=True` към `ChatOpenAI()`. Също така актуализирайте достъпа до съдържанието на съобщението от `.content` на `.text`.
 
 Преди:
 ```python
@@ -819,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... повикване на агент ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... извикване на агент ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Ключови промени**: (1) `use_responses_api=True` в конструктора, (2) `.content` → `.text` при съобщенията на отговора.
+> **Основни промени**: (1) `use_responses_api=True` в конструктора, (2) `.content` → `.text` в съобщенията с отговор.
 
 ---
 

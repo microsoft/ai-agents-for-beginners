@@ -1,16 +1,16 @@
-# Vzorové postupy pro tutoriály
+# Struktura tutoriálů
 
-Use this structure for teaching and walkthroughs:
+Tuto strukturu použijte při výuce a při tvorbě průvodců:
 
-- Cílové publikum, předpoklady a cíle učení: uveďte, pro koho to je, vyjmenujte, co by měli již znát, a uveďte, co budou na konci umět.
-- Osnova: poskytněte krátkou číslovanou osnovu, aby si čtenáři mohli rychle projít.
-- Krok za krokem: spojte krátké vysvětlení v markdownu s malou buňkou kódu, která se spustí samostatně, a krátkým výkladem výsledku.
-- Cvičení: zahrňte alespoň jedno cvičení, které upevní klíčový koncept, a poskytněte nástin odpovědi v následující buňce.
-- Úskalí a rozšíření: upozorněte na jednu běžnou chybu a jak ji opravit, a navrhněte jedno volitelné rozšíření pro zvědavé čtenáře.
+- Cílová skupina, předpoklady a cíle učení: uveďte, pro koho je materiál určen, vypište, co by už čtenáři měli znát, a stanovte, co budou na konci umět.
+- Osnova: uveďte krátkou číslovanou osnovu, aby si ji čtenáři mohli rychle projít.
+- Postup krok za krokem: doplňte krátké vysvětlení v Markdownu malou samostatně spustitelnou buňkou s kódem a stručným výkladem výsledku.
+- Cvičení: zařaďte alespoň jedno cvičení, které upevňuje klíčový koncept, a v následující buňce uveďte osnovu řešení.
+- Úskalí a rozšíření: upozorněte na jednu častou chybu a vysvětlete, jak ji napravit. Zvídavým čtenářům navrhněte jedno volitelné rozšíření.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Prohlášení o vyloučení odpovědnosti:
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). I když usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za závazný zdroj. Pro kritické informace se doporučuje využít profesionální lidský překlad. Za jakákoli nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu neneseme odpovědnost.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

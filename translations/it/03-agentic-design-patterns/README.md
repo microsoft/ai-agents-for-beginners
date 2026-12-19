@@ -5,90 +5,90 @@
 
 ## Introduzione
 
-Esistono molti modi per pensare alla creazione di sistemi agentici di IA. Poiché l’ambiguità è una caratteristica, e non un difetto, della progettazione dell’IA generativa, a volte è difficile per gli ingegneri capire persino da dove iniziare. Abbiamo creato una serie di principi di progettazione UX incentrati sulle persone per consentire agli sviluppatori di realizzare sistemi agentici orientati ai clienti e in grado di soddisfare le loro esigenze aziendali. Questi principi di progettazione non costituiscono un’architettura prescrittiva, ma piuttosto un punto di partenza per i team che definiscono e sviluppano esperienze agentiche.
+Esistono molti modi di concepire la realizzazione di sistemi agentici basati sull’IA. Poiché nell’IA generativa l’ambiguità è una caratteristica, non un difetto, a volte per gli ingegneri è difficile capire da dove cominciare. Abbiamo creato una serie di principi di progettazione UX incentrati sulle persone, per consentire agli sviluppatori di realizzare sistemi agentici orientati ai clienti e in grado di soddisfare le loro esigenze aziendali. Questi principi di progettazione non costituiscono un’architettura prescrittiva, ma piuttosto un punto di partenza per i team che definiscono e realizzano esperienze con agenti.
 
 In generale, gli agenti dovrebbero:
 
-- Ampliare e potenziare le capacità umane (brainstorming, risoluzione dei problemi, automazione e così via)
-- Colmare le lacune di conoscenza (aiutarmi a familiarizzare con ambiti di conoscenza, traduzioni e così via)
-- Facilitare e supportare la collaborazione nei modi in cui, come individui, preferiamo lavorare con gli altri
-- Aiutarci a diventare versioni migliori di noi stessi (ad esempio, con un coach di vita o un esperto nell’organizzazione delle attività, aiutandoci ad apprendere capacità di regolazione emotiva e consapevolezza, sviluppando la resilienza e così via)
+- Ampliare e potenziare le capacità umane (brainstorming, risoluzione dei problemi, automazione ecc.)
+- Colmare le lacune di conoscenza (aiutarmi ad acquisire rapidamente familiarità con ambiti di conoscenza, traduzione ecc.)
+- Facilitare e sostenere la collaborazione secondo le modalità con cui, come individui, preferiamo lavorare con gli altri
+- Aiutarci a diventare versioni migliori di noi stessi (ad es., coach di vita/responsabile delle attività, che ci aiuta ad apprendere capacità di regolazione emotiva e consapevolezza, a sviluppare resilienza ecc.)
 
-## Contenuti della lezione
+## Questa lezione tratterà
 
-- Quali sono i principi di progettazione agentica
-- Quali linee guida seguire nell’applicazione di questi principi di progettazione
-- Alcuni esempi di utilizzo dei principi di progettazione
+- Cosa sono i principi di progettazione agentica
+- Quali linee guida seguire nell’applicare questi principi di progettazione
+- Alcuni esempi di applicazione dei principi di progettazione
 
 ## Obiettivi di apprendimento
 
 Al termine di questa lezione, sarai in grado di:
 
-1. Spiegare quali sono i principi di progettazione agentica
+1. Spiegare cosa sono i principi di progettazione agentica
 2. Spiegare le linee guida per l’utilizzo dei principi di progettazione agentica
-3. Comprendere come creare un agente utilizzando i principi di progettazione agentica
+3. Capire come creare un agente applicando i principi di progettazione agentica
 
 ## I principi di progettazione agentica
 
 ![Principi di progettazione agentica](../../../translated_images/it/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Agente (spazio)
+### Agente (Spazio)
 
-Questo è l’ambiente in cui opera l’agente. Questi principi guidano il modo in cui progettiamo agenti che interagiscono con i mondi fisici e digitali.
+È l’ambiente in cui opera l’agente. Questi principi orientano la progettazione di agenti che interagiscono con il mondo fisico e digitale.
 
-- **Connettere, non separare** – aiutare a mettere in contatto le persone con altre persone, eventi e conoscenze utili all’azione, per favorire la collaborazione e le connessioni.
-- Gli agenti aiutano a connettere eventi, conoscenze e persone.
+- **Connettere, non fondere** – aiutare a mettere in contatto persone, eventi e conoscenze fruibili, favorendo collaborazione e connessione.
+- Gli agenti aiutano a mettere in relazione eventi, conoscenze e persone.
 - Gli agenti avvicinano le persone. Non sono progettati per sostituirle o sminuirle.
-- **Facilmente accessibile, ma talvolta invisibile** – l’agente opera in gran parte in background e ci avvisa solo quando è pertinente e opportuno.
-  - L’agente è facilmente individuabile e accessibile agli utenti autorizzati su qualsiasi dispositivo o piattaforma.
-  - L’agente supporta input e output multimodali (suono, voce, testo e così via).
+- **Facilmente accessibile, ma a volte invisibile** – l’agente opera in gran parte in background e ci invia un suggerimento solo quando è pertinente e opportuno.
+  - L’agente è facilmente individuabile e accessibile agli utenti autorizzati, su qualsiasi dispositivo o piattaforma.
+  - L’agente supporta input e output multimodali (suono, voce, testo ecc.).
   - L’agente può passare senza interruzioni dal primo piano allo sfondo e da un comportamento proattivo a uno reattivo, in base a ciò che rileva delle esigenze dell’utente.
-  - L’agente può operare in forma invisibile, ma i processi in background e la collaborazione con altri agenti sono trasparenti e controllabili dall’utente.
+  - L’agente può operare in modo invisibile, ma il suo percorso di elaborazione in background e la collaborazione con altri agenti sono trasparenti e controllabili dall’utente.
 
-### Agente (tempo)
+### Agente (Tempo)
 
-Questo descrive il modo in cui l’agente opera nel tempo. Questi principi guidano il modo in cui progettiamo agenti che interagiscono con passato, presente e futuro.
+Descrive come opera l’agente nel tempo. Questi principi orientano la progettazione di agenti che interagiscono con passato, presente e futuro.
 
-- **Passato**: riflettere sulla storia, che include sia lo stato sia il contesto.
-  - L’agente fornisce risultati più pertinenti basandosi sull’analisi di dati storici più ricchi, che vanno oltre il singolo evento, le persone o gli stati.
-  - L’agente crea connessioni tra eventi passati e riflette attivamente sulla memoria per interagire con le situazioni attuali.
-- **Presente**: suggerire, anziché limitarsi a notificare.
-  - L’agente adotta un approccio completo all’interazione con le persone. Quando si verifica un evento, va oltre le notifiche statiche o altre formalità prive di dinamicità. Può semplificare i flussi di lavoro o generare dinamicamente suggerimenti per dirigere l’attenzione dell’utente al momento giusto.
-  - L’agente fornisce informazioni in base al contesto, ai cambiamenti sociali e culturali e alle intenzioni dell’utente.
-  - L’interazione con l’agente può essere graduale e aumentare di complessità nel tempo, per aiutare gli utenti a raggiungere i propri obiettivi a lungo termine.
-- **Futuro**: adattarsi ed evolversi.
+- **Passato**: Riflettere sulla storia, includendo sia lo stato sia il contesto.
+  - L’agente fornisce risultati più pertinenti analizzando dati storici più ricchi, che vanno oltre il singolo evento, le persone o gli stati.
+  - L’agente crea collegamenti tra eventi passati e attinge attivamente ai ricordi per interagire con le situazioni attuali.
+- **Presente**: Suggerire più che notificare.
+  - L’agente adotta un approccio completo all’interazione con le persone. Quando si verifica un evento, va oltre le notifiche statiche o altre formalità statiche. Può semplificare i flussi o generare dinamicamente indicazioni per orientare l’attenzione dell’utente al momento giusto.
+  - L’agente fornisce informazioni in base al contesto ambientale e ai cambiamenti sociali e culturali, adattandole alle intenzioni dell’utente.
+  - L’interazione con l’agente può essere graduale e svilupparsi nel tempo/diventando più complessa per aiutare gli utenti a raggiungere i propri obiettivi nel lungo periodo.
+- **Futuro**: Adattarsi ed evolversi.
   - L’agente si adatta a diversi dispositivi, piattaforme e modalità.
   - L’agente si adatta al comportamento e alle esigenze di accessibilità dell’utente ed è liberamente personalizzabile.
-  - L’agente viene plasmato ed evolve attraverso l’interazione continua con l’utente.
+  - L’agente viene plasmato e si evolve attraverso un’interazione continua con l’utente.
 
-### Agente (nucleo)
+### Agente (Nucleo)
 
 Questi sono gli elementi chiave del nucleo della progettazione di un agente.
 
 - **Accogliere l’incertezza, ma instaurare fiducia**.
-  - È previsto un certo livello di incertezza da parte dell’agente. L’incertezza è un elemento chiave della progettazione degli agenti.
-  - Fiducia e trasparenza sono i fondamenti della progettazione degli agenti.
-  - Gli esseri umani controllano quando l’agente è attivo o inattivo e il suo stato è sempre chiaramente visibile.
+  - È normale che l’agente presenti un certo grado di incertezza. L’incertezza è un elemento chiave della progettazione degli agenti.
+  - Fiducia e trasparenza sono elementi fondamentali della progettazione degli agenti.
+  - Le persone controllano quando l’agente è attivo/o inattivo, e lo stato dell’agente è sempre chiaramente visibile.
 
 ## Linee guida per applicare questi principi
 
-Quando applichi i principi di progettazione descritti in precedenza, segui queste linee guida:
+Quando applichi i principi di progettazione precedenti, segui queste linee guida:
 
-1. **Trasparenza**: informa l’utente del coinvolgimento dell’IA, del suo funzionamento (incluse le azioni passate) e di come fornire feedback e modificare il sistema.
-2. **Controllo**: consenti all’utente di personalizzare il sistema, specificare le proprie preferenze e controllare il sistema e i suoi attributi (inclusa la possibilità di dimenticare).
-3. **Coerenza**: punta a esperienze multimodali coerenti su diversi dispositivi e punti di accesso. Quando possibile, usa elementi UI/UX familiari (ad esempio, l’icona del microfono per l’interazione vocale) e riduci al minimo il carico cognitivo del cliente (ad esempio, fornendo risposte concise, supporti visivi e contenuti «Ulteriori informazioni»).
+1. **Trasparenza**: Informare l’utente del coinvolgimento dell’IA e del suo funzionamento (comprese le azioni passate), nonché di come fornire feedback e modificare il sistema.
+2. **Controllo**: Consentire all’utente di personalizzare il sistema, indicare le proprie preferenze e controllare il sistema e i suoi attributi (compresa la possibilità di dimenticare).
+3. **Coerenza**: Puntare a esperienze multimodali coerenti su dispositivi e punti di accesso diversi. Usare elementi UI/e UX familiari, ove possibile (ad es., l’icona del microfono per l’interazione vocale) e ridurre il più possibile il carico cognitivo del cliente (ad es., puntare su risposte concise, supporti visivi e contenuti «Scopri di più»).
 
 ## Come progettare un agente di viaggio applicando questi principi e linee guida
 
 Immagina di progettare un agente di viaggio: ecco come potresti applicare i principi e le linee guida di progettazione:
 
-1. **Trasparenza** – informa l’utente che l’agente di viaggio è un agente basato sull’IA. Fornisci alcune istruzioni di base per iniziare (ad esempio, un messaggio «Ciao» e prompt di esempio). Riporta chiaramente queste informazioni nella pagina del prodotto. Mostra l’elenco dei prompt inviati in passato dall’utente. Spiega chiaramente come fornire feedback (pollice in su o in giù, pulsante Invia feedback e così via). Indica chiaramente se l’agente è soggetto a restrizioni di utilizzo o relative agli argomenti.
-2. **Controllo** – assicurati che sia chiaro come l’utente può modificare l’agente dopo averlo creato, ad esempio intervenendo sul prompt di sistema. Consenti all’utente di scegliere quanto devono essere dettagliate le risposte dell’agente, il suo stile di scrittura e gli eventuali argomenti di cui non dovrebbe parlare. Consenti all’utente di visualizzare ed eliminare eventuali file o dati associati, prompt e conversazioni precedenti.
-3. **Coerenza** – assicurati che le icone per Condividi prompt, aggiungi un file o una foto e tagga una persona o un elemento siano standard e riconoscibili. Usa l’icona della graffetta per indicare il caricamento o la condivisione di file con l’agente e l’icona di un’immagine per indicare il caricamento di immagini.
+1. **Trasparenza** – Comunica all’utente che l’agente di viaggio è un agente basato sull’IA. Fornisci alcune istruzioni di base per iniziare (ad es., un messaggio di saluto e prompt di esempio). Documenta chiaramente queste informazioni nella pagina del prodotto. Mostra l’elenco dei prompt usati in precedenza dall’utente. Spiega chiaramente come fornire feedback (pollice in su o in giù, pulsante Invia feedback ecc.). Indica chiaramente se l’agente è soggetto a limitazioni di utilizzo o di argomento.
+2. **Controllo** – Assicurati che sia chiaro come l’utente possa modificare l’agente dopo averlo creato, ad esempio intervenendo sul System Prompt. Consenti all’utente di scegliere il livello di prolissità dell’agente, il suo stile di scrittura e gli eventuali argomenti di cui non dovrebbe parlare. Consenti all’utente di visualizzare ed eliminare i file o i dati associati, i prompt e le conversazioni precedenti.
+3. **Coerenza** – Assicurati che le icone per condividere un prompt, aggiungere un file o una foto e taggare persone o elementi siano standard e riconoscibili. Usa l’icona della graffetta per indicare il caricamento di un file/da condividere con l’agente e un’icona con un’immagine per indicare il caricamento di elementi grafici.
 
-## Codici di esempio
+## Codice di esempio
 
-Usa lo stesso accesso CLI, progetto Foundry e distribuzione del modello delle lezioni 01 e 02. Se si verifica un errore di credenziali, controlla il [ruolo di tenant, sottoscrizione e progetto](../00-course-setup/README.md#verify-your-setup) prima di cambiare account.
+Usa lo stesso accesso CLI, progetto Foundry e distribuzione del modello delle lezioni 01 e 02. Se si verifica un errore di credenziali, controlla il [tenant, la sottoscrizione e il ruolo nel progetto](../00-course-setup/README.md#verify-your-setup) prima di cambiare account.
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
@@ -96,17 +96,17 @@ Usa lo stesso accesso CLI, progetto Foundry e distribuzione del modello delle le
 
 ## Altre domande sui modelli di progettazione agentica dell’IA?
 
-Unisciti a [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) per incontrare altri studenti, partecipare agli orari di ricevimento e ricevere risposte alle tue domande sugli agenti IA.
+Unisciti al [Discord di Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) per incontrare altri studenti, partecipare alle sessioni di ricevimento e ricevere risposte alle tue domande sugli agenti IA.
 
 ## Risorse aggiuntive
 
 - <a href="https://openai.com" target="_blank">Pratiche per la governance dei sistemi di IA agentica | OpenAI</a>
 - <a href="https://microsoft.com" target="_blank">Il progetto HAX Toolkit - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Casella degli strumenti per un’IA responsabile</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Responsible AI Toolbox</a>
 
 ## Lezione precedente
 
-[Esplorare i framework agentici](../02-explore-agentic-frameworks/README.md)
+[Esplorazione dei framework agentici](../02-explore-agentic-frameworks/README.md)
 
 ## Lezione successiva
 

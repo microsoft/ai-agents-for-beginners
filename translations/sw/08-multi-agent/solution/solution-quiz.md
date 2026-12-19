@@ -1,12 +1,12 @@
-# Majibu ya Kipimo cha Maarifa
+# Majibu ya Jaribio la Maarifa
 
-## Swali 1
+## Swali la 1
 
-**Jibu: A2.** Wakala wengi ni muhimu wakati kazi ina majukumu ya kitaalamu tofauti, zana au ruhusa tofauti, na mikabala wazi inayohitaji uratibu. Roboti mdogo wa msaada kwa kawaida unaweza kubaki kama wakala mmoja. Mazoezi mengi ya aina ile ile hasa ni tatizo la upanuzi na hayahitaji muundo wa wakala wengi kwa mwenyewe.
+**Jibu: A2.** Mawakala wengi huwa na manufaa pale ambapo kazi ina majukumu mahususi ya kitaalamu, zana au ruhusa tofauti, na makabidhiano yaliyo wazi yanayohitaji kuratibiwa. Kwa kawaida, roboti rahisi ya usaidizi inaweza kubaki wakala mmoja. Idadi kubwa ya maombi yanayofanana ni suala la kuongeza uwezo wa mfumo na haihitaji yenyewe usanifu wa mawakala wengi.
 
-## Swali 2
+## Swali la 2
 
-**Jibu: A1.** Wakala mmoja kwa kawaida ni rahisi kujaribu, kutazamwa, na kuendesha wakati seti moja ya maelekezo na zana zinaweza kushughulikia kazi. Upatikanaji wa zana kadhaa hauhitaji moja kwa moja wakala kadhaa. Majukumu tofauti yenye ruhusa tofauti na mahitaji ya ukaguzi yanaweza kuhalalisha muundo wa wakala wengi.
+**Jibu: A1.** Kwa kawaida, wakala mmoja huwa rahisi zaidi kupima, kufuatilia na kuendesha wakati seti moja ya maagizo na zana inaweza kutekeleza kazi. Ufikiaji wa zana kadhaa hauhitaji moja kwa moja mawakala kadhaa. Majukumu tofauti yenye ruhusa na mahitaji tofauti ya ukaguzi yanaweza kuhalalisha usanifu wa mawakala wengi.
 
 ---
 

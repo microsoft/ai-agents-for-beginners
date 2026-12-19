@@ -1,175 +1,175 @@
-# Geheugen voor AI Agenten 
-[![Agent Memory](../../../translated_images/nl/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# Geheugen voor AI-agenten 
+[![Agentgeheugen](../../../translated_images/nl/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Bij het bespreken van de unieke voordelen van het creëren van AI Agenten, worden voornamelijk twee zaken besproken: het vermogen om tools aan te roepen om taken te voltooien en het vermogen om in de loop van de tijd te verbeteren. Geheugen ligt ten grondslag aan het creëren van een zelfverbeterende agent die betere ervaringen voor onze gebruikers kan creëren.
+Bij het bespreken van de unieke voordelen van het bouwen van AI-agenten komen vooral twee dingen aan bod: de mogelijkheid om tools aan te roepen om taken uit te voeren en de mogelijkheid om na verloop van tijd beter te worden. Geheugen vormt de basis voor het bouwen van zelfverbeterende agenten die betere ervaringen voor onze gebruikers kunnen creëren.
 
-In deze les bekijken we wat geheugen is voor AI Agenten en hoe we het kunnen beheren en gebruiken ten voordele van onze toepassingen.
+In deze les bekijken we wat geheugen voor AI-agenten is, hoe we het kunnen beheren en hoe we het kunnen inzetten ten behoeve van onze toepassingen.
 
-## Introductie
+## Inleiding
 
-Deze les behandelt:
+In deze les komen de volgende onderwerpen aan bod:
 
-• **Begrip van AI Agent Geheugen**: Wat geheugen is en waarom het essentieel is voor agenten.
+• **AI-agentgeheugen begrijpen**: Wat geheugen is en waarom het essentieel is voor agenten.
 
-• **Implementeren en Opslaan van Geheugen**: Praktische methoden voor het toevoegen van geheugenmogelijkheden aan je AI agenten, met focus op kortetermijn- en langetermijngeheugen.
+• **Geheugen implementeren en opslaan**: Praktische methoden om geheugenmogelijkheden aan je AI-agenten toe te voegen, met de nadruk op kortetermijn- en langetermijngeheugen.
 
-• **Zelfverbeterende AI Agenten Maken**: Hoe geheugen agenten in staat stelt te leren van eerdere interacties en in de loop van de tijd beter te worden.
+• **AI-agenten zelfverbeterend maken**: Hoe geheugen agenten in staat stelt te leren van eerdere interacties en zich in de loop der tijd te verbeteren.
 
-## Beschikbare Implementaties
+## Beschikbare implementaties
 
-Deze les bevat twee uitgebreide notebook tutorials:
+Deze les bevat twee uitgebreide notebook-tutorials:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implementeert geheugen met Mem0 en Azure AI Search met Microsoft Agent Framework
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implementeert geheugen met Mem0 en Azure AI Search in combinatie met Microsoft Agent Framework
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementeert gestructureerd geheugen met Cognee, automatisch opbouwen van knowledge graph gebaseerd op embeddings, visualisatie van grafiek, en intelligente opvraging
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementeert gestructureerd geheugen met Cognee, bouwt automatisch een kennisgrafiek op basis van embeddings, visualiseert de grafiek en haalt informatie intelligent op
 
 ## Leerdoelen
 
-Na het voltooien van deze les weet je hoe je:
+Na afloop van deze les weet je hoe je:
 
-• **Ondertussen verschillende typen AI agent geheugen kunt onderscheiden**, waaronder werkgeheugen, kortetermijngeheugen, langetermijngeheugen en gespecialiseerde vormen zoals persoonlijkheids- en episodisch geheugen.
+• **onderscheid maakt tussen verschillende soorten AI-agentgeheugen**, waaronder werkgeheugen, kortetermijn- en langetermijngeheugen, en gespecialiseerde vormen zoals persona- en episodisch geheugen.
 
-• **Kortetermijn- en langetermijngeheugen voor AI agenten kunt implementeren en beheren** met het Microsoft Agent Framework, gebruikmakend van tools zoals Mem0, Cognee, Whiteboard geheugen, en integratie met Azure AI Search.
+• **kortetermijn- en langetermijngeheugen voor AI-agenten implementeert en beheert** met Microsoft Agent Framework, met behulp van tools zoals Mem0, Cognee en Whiteboard-geheugen, en door integratie met Azure AI Search.
 
-• **De principes achter zelfverbeterende AI agenten kunt begrijpen** en hoe robuuste geheugensystemen bijdragen aan continue leer- en aanpassingsprocessen.
+• **de principes achter zelfverbeterende AI-agenten begrijpt** en begrijpt hoe robuuste geheugenbeheersystemen bijdragen aan continu leren en aanpassen.
 
-## Begrip van AI Agent Geheugen
+## AI-agentgeheugen begrijpen
 
-In de kern verwijst **geheugen voor AI agenten naar de mechanismen die hen in staat stellen informatie te behouden en terug te halen**. Deze informatie kan specifieke details over een gesprek zijn, gebruikersvoorkeuren, eerdere handelingen, of zelfs geleerde patronen.
+In de kern **verwijst geheugen voor AI-agenten naar de mechanismen waarmee ze informatie kunnen onthouden en zich die weer kunnen herinneren**. Deze informatie kan bestaan uit specifieke details van een gesprek, gebruikersvoorkeuren, eerdere acties of zelfs aangeleerde patronen.
 
-Zonder geheugen zijn AI-toepassingen vaak stateloos, wat betekent dat elke interactie opnieuw begint. Dit leidt tot een repetitieve en frustrerende gebruikerservaring waarbij de agent de eerdere context of voorkeuren "vergeet".
+Zonder geheugen zijn AI-toepassingen vaak stateless: elke interactie begint dan helemaal opnieuw. Dit leidt tot een repetitieve en frustrerende gebruikerservaring waarbij de agent de eerdere context of voorkeuren 'vergeet'.
 
-### Waarom is Geheugen Belangrijk?
+### Waarom is geheugen belangrijk?
 
-De intelligentie van een agent is diep verbonden met zijn vermogen om eerdere informatie te herinneren en te gebruiken. Geheugen maakt dat agenten:
+de intelligentie van een agent hangt sterk samen met zijn vermogen om informatie uit het verleden te onthouden en te benutten. Dankzij geheugen kunnen agenten:
 
-• **Reflectief** zijn: Leren van eerdere handelingen en uitkomsten.
+• **Reflectief zijn**: Leren van eerdere acties en resultaten.
 
-• **Interactief** zijn: De context van een lopend gesprek vasthouden.
+• **Interactief zijn**: De context gedurende een lopend gesprek behouden.
 
-• **Proactief en Reactief** zijn: Behoeften anticiperen of gepast reageren op basis van historische data.
+• **Proactief en reactief zijn**: Behoeften voorzien of op basis van historische gegevens gepast reageren.
 
-• **Autonoom** zijn: Meer onafhankelijk opereren door gebruik te maken van opgeslagen kennis.
+• **Autonoom zijn**: Zelfstandiger functioneren door gebruik te maken van opgeslagen kennis.
 
-Het doel van het implementeren van geheugen is om agenten **betrouwbaarder en capabeler** te maken.
+Het doel van geheugenimplementatie is agenten betrouwbaarder en **capabeler**.
 
-### Typen Geheugen
+### Soorten geheugen
 
 #### Werkgeheugen
 
-Zie dit als een kladblokje dat een agent gebruikt tijdens een enkele, lopende taak of denkproces. Het houdt directe informatie vast die nodig is om de volgende stap te berekenen.
+Zie dit als een kladpapiertje dat een agent gebruikt tijdens één doorlopende taak of gedachtegang. Het bevat direct beschikbare informatie die nodig is om de volgende stap te berekenen.
 
-Voor AI agenten vangt werkgeheugen vaak de meest relevante informatie uit een gesprek op, zelfs als de volledige gespreksgeschiedenis lang of ingekort is. Het richt zich op het extraheren van kernpunten zoals vereisten, voorstellen, beslissingen en acties.
+Bij AI-agenten bevat het werkgeheugen vaak de meest relevante informatie uit een gesprek, zelfs als de volledige chatgeschiedenis lang is of is afgekapt. Het richt zich op het ophalen van belangrijke elementen, zoals vereisten, voorstellen, beslissingen en acties.
 
-**Voorbeeld van Werkgeheugen**
+**Voorbeeld van werkgeheugen**
 
-In een reisboekingsagent kan werkgeheugen de huidige wens van de gebruiker vastleggen, zoals "Ik wil een reis naar Parijs boeken". Deze specifieke vereiste wordt vastgehouden in de directe context van de agent om de huidige interactie te begeleiden.
+Bij een reisboekingsagent kan het werkgeheugen het huidige verzoek van de gebruiker vastleggen, zoals 'Ik wil een reis naar Parijs boeken'. Deze specifieke vereiste wordt in de directe context van de agent bewaard om de huidige interactie richting te geven.
 
 #### Kortetermijngeheugen
 
-Dit type geheugen behoudt informatie gedurende een enkele conversatie of sessie. Het betreft de context van de huidige chat, waardoor de agent kan terugverwijzen naar eerdere beurten in het gesprek.
+Dit type geheugen bewaart informatie gedurende één gesprek of sessie. Het vormt de context van de huidige chat, zodat de agent kan terugverwijzen naar eerdere beurten in de dialoog.
 
-In de [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK voorbeelden correspondeert dit met `AgentSession`, aangemaakt met `agent.create_session()`. De sessie is het ingebouwde kortetermijngeheugen van het framework: het houdt de gesprekcontext beschikbaar zolang diezelfde sessie wordt hergebruikt, maar die context wordt niet bewaard wanneer de sessie eindigt of de applicatie opnieuw start. Gebruik langetermijngeheugen voor feiten en voorkeuren die sessies overstijgend moeten zijn, doorgaans via een database, vectorindex of een andere persistente opslag.
+In de [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK-voorbeelden komt dit overeen met `AgentSession`, aangemaakt met `agent.create_session()`. De sessie is het ingebouwde kortetermijngeheugen van het framework: de gesprekscontext blijft beschikbaar zolang dezelfde sessie opnieuw wordt gebruikt, maar wordt niet bewaard wanneer de sessie eindigt of de toepassing opnieuw wordt gestart. Gebruik langetermijngeheugen voor feiten en voorkeuren die sessies moeten overleven, meestal via een database, vectorindex of een andere permanente opslag.
 
-**Voorbeeld van Kortetermijngeheugen**
+**Voorbeeld van kortetermijngeheugen**
 
-Als een gebruiker vraagt: "Hoeveel kost een vlucht naar Parijs?" en vervolgens "En de accommodatie daar?", zorgt het kortetermijngeheugen ervoor dat de agent weet dat "daar" verwijst naar "Parijs" binnen hetzelfde gesprek.
+Als een gebruiker vraagt: 'Hoeveel zou een vlucht naar Parijs kosten?' en daarna vraagt: 'En wat kost accommodatie daar?', zorgt het kortetermijngeheugen ervoor dat de agent weet dat 'daar' in hetzelfde gesprek naar 'Parijs' verwijst.
 
 #### Langetermijngeheugen
 
-Dit is informatie die behouden blijft over meerdere gesprekken of sessies. Het stelt agenten in staat gebruikersvoorkeuren, historische interacties of algemene kennis over langere perioden te onthouden. Dit is belangrijk voor personalisatie.
+Dit is informatie die behouden blijft gedurende meerdere gesprekken of sessies. Hierdoor kunnen agenten gebruikersvoorkeuren, eerdere interacties of algemene kennis langere tijd onthouden. Dit is belangrijk voor personalisatie.
 
-**Voorbeeld van Langetermijngeheugen**
+**Voorbeeld van langetermijngeheugen**
 
-Een langetermijngeheugen kan opslaan dat "Ben houdt van skiën en buitenactiviteiten, houdt van koffie met uitzicht op de bergen, en wil geavanceerde skipistes vermijden vanwege een eerdere blessure". Deze informatie, geleerd uit eerdere interacties, beïnvloedt aanbevelingen in toekomstige reisplanningssessies, waardoor deze sterk gepersonaliseerd worden.
+In langetermijngeheugen kan worden opgeslagen dat 'Ben van skiën en buitenactiviteiten houdt, koffie met uitzicht op de bergen lekker vindt en vanwege een eerdere blessure moeilijke skipistes wil vermijden'. Deze informatie, geleerd uit eerdere interacties, beïnvloedt aanbevelingen tijdens toekomstige reisplanningssessies en maakt ze zeer persoonlijk.
 
-#### Persoonlijkheidsgeheugen
+#### Personageheugen
 
-Dit gespecialiseerde type geheugen helpt een agent een consistente "persoonlijkheid" of "persona" te ontwikkelen. Het stelt de agent in staat details over zichzelf of zijn bedoelde rol te onthouden, waardoor interacties vloeiender en gerichter zijn.
+Dit gespecialiseerde geheugentype helpt een agent een consistent 'karakter' of een consistente 'persona' te ontwikkelen. Hierdoor kan de agent details over zichzelf of zijn beoogde rol onthouden, wat interacties vloeiender en gerichter maakt.
 
-**Voorbeeld van Persoonlijkheidsgeheugen**
-Als de reisagent is ontworpen als een "expert ski-planner," kan persoonlijkheidsgeheugen deze rol versterken, waardoor zijn antwoorden overeenkomen met de toon en kennis van een expert.
+**Voorbeeld van personageheugen**
+Als de reisagent is ontworpen als een 'expert in skivakanties', kan personagegeheugen deze rol versterken en de antwoorden laten aansluiten bij de toon en kennis van een expert.
 
-#### Workflow/Episodisch geheugen
+#### Werkstroom/Episodisch geheugen
 
-Dit geheugen slaat de reeks stappen op die een agent onderneemt tijdens een complexe taak, inclusief successen en mislukkingen. Het is alsof het specifieke "episodes" of ervaringen herinnert om ervan te leren.
+Dit geheugen slaat de reeks stappen op die een agent tijdens een complexe taak uitvoert, inclusief successen en mislukkingen. Het is alsof de agent specifieke 'episodes' of ervaringen uit het verleden onthoudt om ervan te leren.
 
-**Voorbeeld van Episodisch Geheugen**
+**Voorbeeld van episodisch geheugen**
 
-Als de agent probeerde een specifieke vlucht te boeken maar dit faalde vanwege onbeschikbaarheid, kan episodisch geheugen deze mislukking registreren, waardoor de agent alternatieve vluchten kan proberen of de gebruiker beter kan informeren bij een volgende poging.
+Als de agent heeft geprobeerd een specifieke vlucht te boeken, maar dit door onbeschikbaarheid niet is gelukt, kan het episodisch geheugen deze mislukking vastleggen. Zo kan de agent tijdens een volgende poging alternatieve vluchten proberen of de gebruiker beter geïnformeerd over het probleem vertellen.
 
-#### Entity-geheugen
+#### Entiteitsgeheugen
 
-Dit houdt in dat specifieke entiteiten (zoals personen, plaatsen of zaken) en gebeurtenissen uit gesprekken worden geëxtraheerd en onthouden. Het stelt de agent in staat een gestructureerd begrip van belangrijke elementen te bouwen.
+Dit houdt in dat specifieke entiteiten worden geëxtraheerd en onthouden, (zoals mensen, plaatsen of dingen,) en gebeurtenissen uit gesprekken. Zo kan de agent een gestructureerd beeld opbouwen van belangrijke besproken elementen.
 
-**Voorbeeld van Entity-geheugen**
+**Voorbeeld van entiteitsgeheugen**
 
-Uit een gesprek over een eerdere reis kan de agent "Parijs," "Eiffeltoren," en "diner bij Le Chat Noir restaurant" als entiteiten extraheren. Bij een toekomstige interactie zou de agent "Le Chat Noir" kunnen herinneren en een nieuwe reservering daar kunnen aanbieden.
+Uit een gesprek over een eerdere reis kan de agent 'Parijs', 'Eiffeltoren' en 'dineren bij restaurant Le Chat Noir' als entiteiten halen. Bij een toekomstige interactie kan de agent 'Le Chat Noir' terughalen en aanbieden om daar een nieuwe reservering te maken.
 
-#### Gestructureerde RAG (Retrieval Augmented Generation)
+#### Gestructureerde RAG (Retrieval-Augmented Generation)
 
-Terwijl RAG een bredere techniek is, wordt "Gestructureerde RAG" benadrukt als een krachtige geheugentechnologie. Het extraheert dichte, gestructureerde informatie uit diverse bronnen (gesprekken, e-mails, afbeeldingen) en gebruikt dit om precisie, terugroeping en snelheid van antwoorden te verbeteren. In tegenstelling tot klassieke RAG die uitsluitend op semantische gelijkenis vertrouwt, werkt Gestructureerde RAG met de inherente structuur van informatie.
+Hoewel RAG een bredere techniek is, wordt 'Gestructureerde RAG' benadrukt als een krachtige geheugentechnologie. Deze haalt uitgebreide, gestructureerde informatie uit verschillende bronnen, (zoals gesprekken, e-mails en afbeeldingen,) en gebruikt die om de nauwkeurigheid, het terugvindvermogen en de snelheid van antwoorden te verbeteren. In tegenstelling tot klassieke RAG, die uitsluitend op semantische gelijkenis berust, werkt Gestructureerde RAG met de inherente structuur van informatie.
 
 **Voorbeeld van Gestructureerde RAG**
 
-In plaats van alleen trefwoorden te matchen, kan Gestructureerde RAG vluchtgegevens (bestemming, datum, tijd, maatschappij) uit een e-mail parseren en gestructureerd opslaan. Dit maakt nauwkeurige vragen mogelijk zoals "Welke vlucht heb ik geboekt naar Parijs op dinsdag?"
+In plaats van alleen trefwoorden te matchen, kan Gestructureerde RAG vluchtgegevens uitlezen, (zoals bestemming, datum, tijd en luchtvaartmaatschappij,) uit een e-mail en deze gestructureerd opslaan. Hierdoor zijn precieze vragen mogelijk, zoals 'Welke vlucht naar Parijs heb ik dinsdag geboekt?'
 
-## Implementeren en Opslaan van Geheugen
+## Geheugen implementeren en opslaan
 
-Het implementeren van geheugen voor AI agenten omvat een systematisch proces van **geheugenbeheer**, waaronder het genereren, opslaan, ophalen, integreren, bijwerken, en zelfs "vergeten" (of verwijderen) van informatie. Ophalen is een bijzonder cruciaal aspect.
+Het implementeren van geheugen voor AI-agenten omvat een systematisch proces van **geheugenbeheer,**, waaronder het genereren, opslaan, ophalen, integreren, bijwerken en zelfs 'vergeten' (of verwijderen van) informatie. Het ophalen van informatie is daarbij bijzonder belangrijk.
 
-### Gespecialiseerde Geheugentools
+### Gespecialiseerde geheugentools
 
 #### Mem0
 
-Een manier om agentgeheugen op te slaan en te beheren is door gespecialiseerde tools zoals Mem0 te gebruiken. Mem0 werkt als een persistente geheugenslaag, waardoor agenten relevante interacties kunnen herinneren, gebruikersvoorkeuren en feitelijke context kunnen opslaan, en kunnen leren van successen en mislukkingen in de loop van de tijd. Het idee hier is dat stateloze agenten veranderen in statenvolle agenten.
+Een manier om agentgeheugen op te slaan en te beheren is met gespecialiseerde tools zoals Mem0. Mem0 fungeert als een permanente geheugenlaag, waardoor agenten relevante interacties kunnen terughalen, gebruikersvoorkeuren en feitelijke context kunnen opslaan en in de loop der tijd kunnen leren van successen en mislukkingen. Het idee is dat stateless agenten stateful worden.
 
-Het werkt via een **tweepasige geheugen-pijplijn: extractie en update**. Eerst worden berichten die aan een agenten-thread zijn toegevoegd, naar de Mem0-service gestuurd, die een Large Language Model (LLM) gebruikt om de gespreksgeschiedenis samen te vatten en nieuwe herinneringen te extraheren. Vervolgens bepaalt een door LLM aangestuurde updatefase of deze herinneringen worden toegevoegd, gewijzigd, of verwijderd, en slaat ze op in een hybride datastore die vector-, grafiek- en key-value databases kan omvatten. Dit systeem ondersteunt ook verschillende geheugen typen en kan grafiekgeheugen integreren voor het beheren van relaties tussen entiteiten.
+Dit werkt via een **geheugenpijplijn in twee fasen: extractie en bijwerking**. Eerst worden berichten die aan de thread van een agent zijn toegevoegd naar de Mem0-service gestuurd. Die gebruikt een groot taalmodel (LLM) om de gespreksgeschiedenis samen te vatten en nieuwe herinneringen te extraheren. Vervolgens bepaalt een door een LLM aangestuurde bijwerkfase of deze herinneringen moeten worden toegevoegd, aangepast of verwijderd. Ze worden opgeslagen in een hybride gegevensopslag, die vector-, grafiek- en sleutel-waardedatabases kan omvatten. Dit systeem ondersteunt ook verschillende geheugentypen en kan grafiekgeheugen gebruiken om relaties tussen entiteiten te beheren.
 
 #### Cognee
 
-Een andere krachtige aanpak is het gebruik van **Cognee**, een open-source semantisch geheugen voor AI agenten dat gestructureerde en ongestructureerde data omzet in doorzoekbare knowledge graphs ondersteund door embeddings. Cognee levert een **dual-store architectuur** die vector-zoekacties combineert met grafiekrelaties, waardoor agenten niet alleen begrijpen welke informatie gelijk is, maar ook hoe concepten aan elkaar gerelateerd zijn.
+Een andere krachtige aanpak is het gebruik van **Cognee,**, een opensource semantisch geheugen voor AI-agenten dat gestructureerde en ongestructureerde gegevens omzet in door embeddings ondersteunde, doorzoekbare kennisgrafieken. Cognee biedt een **architectuur met twee opslagtypen,** waarin zoeken op vectorovereenkomst wordt gecombineerd met relaties in een grafiek. Hierdoor kunnen agenten niet alleen begrijpen welke informatie overeenkomt, maar ook hoe concepten met elkaar samenhangen.
 
-Het blinkt uit in **hybride opvraging** die vector gelijkenis, grafiekstructuur en LLM-redenering combineert – van ruwe chunk-lookup tot grafiekbewuste vraag-antwoord systemen. Het systeem onderhoudt een **levend geheugen** dat evolueert en groeit terwijl het doorzoekbaar blijft als één verbonden grafiek, en ondersteunt zowel kortetermijn-sessiecontext als langetermijn-persistent geheugen.
+Het blinkt uit in **hybride informatieophaling,** waarbij vectorovereenkomst, grafiekstructuur en LLM-redenering worden gecombineerd, van het opzoeken van ruwe fragmenten tot vraagbeantwoording met inzicht in de grafiek. Het systeem onderhoudt **een levend geheugen** dat zich ontwikkelt en uitbreidt, terwijl het als één verbonden grafiek doorzoekbaar blijft. Het ondersteunt zowel context voor kortetermijnsessies als permanent langetermijngeheugen.
 
-De Cognee notebook tutorial ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) demonstreert het bouwen van deze uniforme geheugenslaag, met praktische voorbeelden van het inlezen van diverse gegevensbronnen, visualisatie van de knowledge graph, en opvraging met verschillende zoekstrategieën, afgestemd op specifieke agentbehoeften.
+De Cognee-notebooktutorial ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) laat zien hoe je deze verenigde geheugenlaag bouwt, met praktische voorbeelden van het opnemen van uiteenlopende gegevensbronnen, het visualiseren van de kennisgrafiek en het uitvoeren van zoekopdrachten met verschillende zoekstrategieën die zijn afgestemd op specifieke behoeften van agenten.
 
-### Geheugen Opslaan met RAG
+### Geheugen opslaan met RAG
 
-Naast gespecialiseerde geheugentools zoals Mem0, kun je robuuste zoekservices zoals **Azure AI Search als backend gebruiken voor het opslaan en ophalen van herinneringen**, vooral voor gestructureerde RAG.
+Naast gespecialiseerde geheugentools zoals Mem0 kun je robuuste zoekservices inzetten, zoals **Azure AI Search als backend voor het opslaan en ophalen van herinneringen,**, vooral voor gestructureerde RAG.
 
-Dit stelt je in staat de antwoorden van je agent te funderen met je eigen data, wat zorgt voor relevantere en nauwkeurigere antwoorden. Azure AI Search kan worden gebruikt om gebruikersspecifieke reisherinneringen, productcatalogi of andere domeinspecifieke kennis op te slaan.
+Zo kun je de antwoorden van je agent baseren op je eigen gegevens, zodat ze relevanter en nauwkeuriger zijn. Azure AI Search kan worden gebruikt om reisherinneringen van specifieke gebruikers, productcatalogi of andere domeinspecifieke kennis op te slaan.
 
-Azure AI Search ondersteunt functies zoals **Gestructureerde RAG**, die uitblinkt in het extraheren en terugvinden van dicht, gestructureerd materiaal uit grote datasets zoals gespreksgeschiedenissen, e-mails, of zelfs afbeeldingen. Dit levert "bovennatuurlijke precisie en terugroeping" in vergelijking met traditionele tekstchunking en embedding benaderingen.
+Azure AI Search ondersteunt mogelijkheden zoals **Gestructureerde RAG,**, die uitblinkt in het extraheren en ophalen van uitgebreide, gestructureerde informatie uit grote datasets, zoals gespreksgeschiedenissen, e-mails en zelfs afbeeldingen. Dit levert vergeleken met traditionele methoden voor het opdelen van tekst in fragmenten en het maken van embeddings een 'bovenmenselijke precisie en een bovenmenselijk terugvindvermogen' op.
 
-## AI Agenten Zelfverbeterend Maken
+## AI-agenten zelfverbeterend maken
 
-Een gangbaar patroon voor zelfverbeterende agenten is het introduceren van een **"kennisagent"**. Deze aparte agent observeert het hoofdgesprek tussen de gebruiker en de primaire agent. Zijn rol is:
+Een veelgebruikt patroon voor zelfverbeterende agenten is het introduceren van een **"kennisagent."**. Deze afzonderlijke agent observeert het hoofdgesprek tussen de gebruiker en de primaire agent. Zijn rol is om:
 
-1. **Waardevolle informatie identificeren**: Bepalen of een deel van het gesprek het waard is om opgeslagen te worden als algemene kennis of specifieke gebruikersvoorkeur.
+1. **waardevolle informatie te identificeren**: te bepalen of een deel van het gesprek de moeite waard is om op te slaan als algemene kennis of als een specifieke gebruikersvoorkeur.
 
-2. **Extraheren en samenvatten**: Het essentiële leerpunt of voorkeur uit het gesprek distilleren.
+2. **informatie te extraheren en samen te vatten**: de belangrijkste les of voorkeur uit het gesprek te destilleren.
 
-3. **Opslaan in een kennisbasis**: Deze geëxtraheerde informatie persistent maken, vaak in een vectordatabase, zodat het later kan worden opgehaald.
+3. **informatie in een kennisbank op te slaan**: de geëxtraheerde informatie op te slaan, vaak in een vectordatabase, zodat deze later kan worden opgehaald.
 
-4. **Toekomstige zoekopdrachten aanvullen**: Wanneer de gebruiker een nieuwe zoekopdracht start, haalt de kennisagent relevante opgeslagen informatie op en voegt die toe aan de prompt van de gebruiker, waardoor cruciale context aan de primaire agent wordt gegeven (vergelijkbaar met RAG).
+4. **toekomstige query's aan te vullen**: Wanneer de gebruiker een nieuwe query start, haalt de kennisagent relevante opgeslagen informatie op en voegt die toe aan de prompt van de gebruiker, zodat de primaire agent over cruciale context beschikt (vergelijkbaar met RAG).
 
-### Optimalisaties voor Geheugen
+### Geheugen optimaliseren
 
-• **Latentiebeheer**: Om vertragingen bij gebruikersinteracties te vermijden, kan aanvankelijk een goedkoper, sneller model worden gebruikt om snel te controleren of informatie waardevol is om op te slaan of op te halen, en alleen bij noodzaak het complexere extractie-/ophaalproces aanroepen.
+• **Latentie beheren**: Om te voorkomen dat gebruikersinteracties trager worden, kan in eerste instantie een goedkoper, sneller model worden gebruikt om snel te controleren of informatie de moeite waard is om op te slaan of op te halen. Alleen wanneer nodig wordt het complexere extractie-/en ophaalproces aangeroepen.
 
-• **Kennisbasisonderhoud**: Voor een groeiende kennisbasis kan minder gebruikte informatie naar "koude opslag" worden verplaatst om kosten te beheersen.
+• **De kennisbank onderhouden**: Bij een groeiende kennisbank kan minder vaak gebruikte informatie naar 'koude opslag' worden verplaatst om de kosten te beheersen.
 
-## Nog Meer Vragen Over Agent Geheugen?
+## Meer vragen over agentgeheugen?
 
-Sluit je aan bij de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere leerlingen te ontmoeten, aanwezig te zijn bij spreekuren en je vragen over AI Agenten beantwoord te krijgen.
-## Vorige Les
+Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan spreekuren en antwoorden op je vragen over AI-agenten te krijgen.
+## Vorige les
 
-[Context Engineering voor AI Agenten](../12-context-engineering/README.md)
+[Contextengineering voor AI-agenten](../12-context-engineering/README.md)
 
-## Volgende Les
+## Volgende les
 
-[Verkennen van Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Microsoft Agent Framework verkennen](../14-microsoft-agent-framework/README.md)
 
 ---
 

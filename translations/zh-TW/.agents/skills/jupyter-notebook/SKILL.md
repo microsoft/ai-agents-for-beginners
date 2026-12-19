@@ -1,44 +1,42 @@
 ---
 name: jupyter-notebook
-description: 當使用者要求建立、搭建或編輯 Jupyter 筆記本（`.ipynb`）用於實驗、探索或教學時使用；優先使用隨附範本並執行輔助腳本 `new_notebook.py`
-  來產生一個乾淨的起始筆記本。
 ---
 # Jupyter Notebook 技能
 
-為兩種主要模式建立乾淨、可重現的 Jupyter 筆記本：
+為以下兩種主要用途建立整潔、可重現的 Jupyter Notebook：
 
 - 實驗與探索性分析
-- 教學與教學導向的逐步示範
+- 教學與教學導向的逐步指南
 
-優先使用內建的範本與輔助腳本，以維持一致的結構並減少 JSON 錯誤。
+優先使用隨附的範本和輔助指令碼，以維持一致的結構並減少 JSON 錯誤。
 
-## 何時使用
-- 從頭建立新的 `.ipynb` 筆記本。
-- 將粗略筆記或腳本轉換為結構化的筆記本。
-- 將現有筆記本重構為更可重現且易於瀏覽的版本。
-- 建立將由其他人閱讀或重新執行的實驗或教學內容。
+## 使用時機
+- 從頭 `.ipynb` 建立新的筆記本。
+- 將粗略筆記或指令碼轉換成結構化的筆記本。
+- 重構現有筆記本，讓它更具可重現性且易於瀏覽。
+- 建立供他人閱讀或重新執行的實驗或教學內容。
 
 ## 決策樹
-- 如果請求是探索性、分析性或以假設為驅動，選擇 `experiment`。
-- 如果請求是教學性、逐步導引或針對特定觀眾，選擇 `tutorial`。
-- 如果是在編輯現有筆記本，視為重構：保留原意並改善結構。
+- 如果需求是探索性、分析性或以假設為導向，請選擇 `experiment`.
+- 如果需求是教學性、循序漸進或針對特定受眾，請選擇 `tutorial`.
+- 如果是編輯現有筆記本，請將其視為重構：保留原意並改善結構。
 
-## 技能路徑（設定一次）
+## 技能路徑 (設定一次)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+使用者範圍的技能會安裝於 `$CODEX_HOME/skills` (預設： `~/.codex/skills`).
 
 ## 工作流程
-1. Lock the intent.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+1. 明確界定目的。
+判斷筆記本類型： `experiment` 或 `tutorial`.
+說明目標、受眾，以及如何判定「完成」。
 
-2. Scaffold from the template.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. 使用範本建立架構。
+使用輔助指令碼，以避免手動撰寫原始筆記本 JSON。
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -54,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. 填充筆記本，使用小且可執行的步驟。
-保持每個程式碼儲存格專注於單一步驟。
-新增簡短的 markdown 儲存格來說明目的與預期結果。
-當簡短摘要足夠時，避免產生大量嘈雜的輸出。
+3. 將筆記本內容拆分為小型、可執行的步驟。
+讓每個程式碼儲存格專注於一個步驟。
+加入簡短的 Markdown 儲存格，說明目的與預期結果。
+若簡短摘要已足夠，就避免產生龐大且雜亂的輸出。
 
-4. 應用正確的模式。
-對於實驗，請遵循 `references/experiment-patterns.md`。
-對於教學，請遵循 `references/tutorial-patterns.md`。
+4. 套用合適的模式。
+實驗請遵循 `references/experiment-patterns.md`.
+教學請遵循 `references/tutorial-patterns.md`.
 
-5. 在處理現有筆記本時安全地編輯。
-保留筆記本結構；除非能改善從上到下的敘事流程，否則避免重新排序儲存格。
-偏好有針對性的編輯而非全部重寫。
-如果必須編輯原始 JSON，先檢閱 `references/notebook-structure.md`。
+5. 安全地編輯現有筆記本。
+保留筆記本結構；除非調整儲存格順序能改善由上而下的敘述脈絡，否則不要調整順序。
+盡量採用針對性編輯，而非全面改寫。
+若必須直接編輯原始 JSON，請檢視 `references/notebook-structure.md` 再進行。
 
 6. 驗證結果。
-在環境允許時，從上到下執行筆記本。
-如果無法執行，請明確說明並指出如何在本機驗證。
-使用 `references/quality-checklist.md` 中的最終檢查清單。
+若環境允許，請從頭到尾執行筆記本。
+若無法執行，請明確說明，並指出如何在本機驗證。
+使用 `references/quality-checklist.md`.
 
-## 範本與輔助腳本
-- 範本位於 `assets/experiment-template.ipynb` 與 `assets/tutorial-template.ipynb`。
-- 輔助腳本會載入範本、更新標題儲存格，並寫出筆記本。
+## 範本與輔助指令碼
+- 範本位於 `assets/experiment-template.ipynb` 以及 `assets/tutorial-template.ipynb`.
+- 輔助指令碼會載入範本、更新標題儲存格，並寫入筆記本。
 
-腳本路徑：
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+指令碼路徑：
+- `$JUPYTER_NOTEBOOK_CLI` (預設安裝位置： `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
 ## 暫存與輸出慣例
-- 對於中間檔案，使用 `tmp/jupyter-notebook/`；完成後刪除。
-- 在此 repo 工作時，將最終產物寫入 `output/jupyter-notebook/`。
-- 使用穩定且具描述性的檔名（例如，`ablation-temperature.ipynb`）。
+- 使用 `tmp/jupyter-notebook/` 作為中間檔案的存放位置；完成後請刪除。
+- 將最終產出寫入 `output/jupyter-notebook/` 在此儲存庫中工作時。
+- 使用穩定且具描述性的檔名 (例如， `ablation-temperature.ipynb`).
 
-## 相依性（僅在需要時安裝）
-偏好使用 `uv` 進行相依性管理。
+## 相依性 (僅在需要時安裝)
+優先使用 `uv` 管理相依性。
 
-供本機筆記本執行的可選 Python 套件：
+用於在本機執行筆記本的選用 Python 套件：
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+隨附的架構建立指令碼僅使用 Python 標準函式庫，不需要額外相依性。
 
 ## 環境
-沒有必需的環境變數。
+沒有必要的環境變數。
 
-## 參考對照表
-- `references/experiment-patterns.md`: 實驗結構與啟發式規則。
-- `references/tutorial-patterns.md`: 教學結構與教學流程。
-- `references/notebook-structure.md`: 筆記本 JSON 形態與安全編輯規則。
-- `references/quality-checklist.md`: 最終驗證檢查清單。
+## 參考資料索引
+- `references/experiment-patterns.md`：實驗結構與啟發式指南。
+- `references/tutorial-patterns.md`：教學結構與教學流程。
+- `references/notebook-structure.md`：筆記本 JSON 結構與安全編輯規則。
+- `references/quality-checklist.md`：最終驗證檢查清單。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-免責聲明：
-本文件已透過 AI 翻譯服務 Co-op Translator (https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們力求準確，但請注意自動翻譯可能包含錯誤或不準確之處。原始語言版本的文件應被視為具權威性的來源。對於重要資訊，建議採用專業人工翻譯。因使用本翻譯而產生的任何誤解或誤譯，我們不承擔任何責任。
+**免責聲明**：
+此文件已使用 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 進行翻譯。雖然我們努力追求準確性，但請注意自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應視為權威來源。對於關鍵資訊，建議採用專業人工翻譯。我們不對因使用此翻譯所產生的任何誤解或誤譯承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

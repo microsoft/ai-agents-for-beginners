@@ -1,39 +1,39 @@
-# Foundry IQ (Azure AI Search) sąrankos vadovas
+# Foundry IQ (Azure AI Search) konfigūravimo vadovas
 
-Šiame vadove sukonfigūruojama Azure AI Search tarnyba ir indeksas tiesioginės paieškos pavyzdžiams kurse. Dabartinis produkto pavadinimas yra **Foundry IQ (Azure AI Search)**. Indekso prijungimas kaip valdomo Foundry agento įrankio yra atskira integracija; žr. [Foundry IQ įrankio vadovą](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
+Šiame vadove sukonfigūruojama Azure AI Search paslauga ir indeksas, skirti tiesioginės paieškos pavyzdžiams kurse. Dabartinis produkto pavadinimas yra **Foundry IQ (Azure AI Search)**. Indekso prijungimas kaip valdomo Foundry agento įrankio yra atskira integracija; žr. [Foundry IQ įrankio vadovą](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Būtinosios sąlygos
 
 Prieš pradėdami įsitikinkite, kad turite:
 
-- Azure prenumeratą. Jei neturite Azure prenumeratos, galite susikurti nemokamą paskyrą puslapyje [Nemokama Azure paskyra](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- Azure prenumeratą. Jei Azure prenumeratos neturite, galite susikurti nemokamą paskyrą svetainėje [Azure nemokama paskyra](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
 ## 1 veiksmas: sukurkite Azure Storage paskyrą
 
-1. Vadovaudamiesi šia instrukcija [Azure saugyklos paskyros kūrimas](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), sukurkite naują Azure Storage paskyrą.
-   **PASTABA**: įsitikinkite, kad Storage paskyros tipas yra „Standard General Purpose V2“.
+1. Vadovaudamiesi šia instrukcija, [sukurkite Azure saugyklos paskyrą](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), sukurkite naują Azure Storage paskyrą.
+   **PASTABA**: Įsitikinkite, kad saugyklos paskyros tipas yra „Standard General Purpose V2“.
 
-## 2 veiksmas: sukurkite Foundry IQ (Azure AI Search) tarnybą
+## 2 veiksmas: sukurkite Foundry IQ (Azure AI Search) paslaugą
 
 1. Prisijunkite prie [Azure portalo](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. Kairiojoje naršymo srityje spustelėkite **Kurti išteklių**.
-3. Paieškos lauke įveskite „Azure AI Search“ ir rezultatų sąraše pasirinkite **Azure AI Search**.
-4. Spustelėkite mygtuką **Kurti**.
-5. Skirtuke **Pagrindai** pateikite šią informaciją:
-   - **Prenumerata**: pasirinkite savo Azure prenumeratą.
-   - **Išteklių grupė**: sukurkite naują išteklių grupę arba pasirinkite esamą.
-   - **Ištekliaus pavadinimas**: įveskite unikalų paieškos tarnybos pavadinimą.
-   - **Regionas**: pasirinkite regioną, esantį arčiausiai jūsų naudotojų.
-   - **Kainodaros lygis**: pasirinkite jūsų poreikius atitinkantį kainodaros lygį. Testavimą galite pradėti nuo nemokamo lygio.
+2. Kairėje esančioje naršymo srityje spustelėkite **Kurti išteklių**.
+3. Paieškos lauke įveskite „Azure AI Search“ ir pasirinkite **Azure AI Search** iš rezultatų sąrašo.
+4. Spustelėkite mygtuką **Kurti** .
+5. Skirtuke **Pagrindai** nurodykite šią informaciją:
+   - **Prenumerata**: Pasirinkite savo Azure prenumeratą.
+   - **Išteklių grupė**: Sukurkite naują išteklių grupę arba pasirinkite esamą.
+   - **Ištekliaus pavadinimas**: Įveskite unikalų paieškos paslaugos pavadinimą.
+   - **Regionas**: Pasirinkite arčiausiai jūsų naudotojų esantį regioną.
+   - **Kainodaros lygis**: Pasirinkite jūsų poreikius atitinkantį kainodaros lygį. Testavimą galite pradėti naudodami nemokamą lygį.
 6. Spustelėkite **Peržiūrėti ir kurti**.
-7. Peržiūrėkite parametrus ir spustelėkite **Kurti**, kad sukurtumėte paieškos tarnybą.
+7. Peržiūrėkite parametrus ir spustelėkite **Kurti** , kad sukurtumėte paieškos paslaugą.
 
 ## 3 veiksmas: pradėkite naudoti Foundry IQ (Azure AI Search)
 
-1. Baigę diegti, Azure portale pereikite į savo paieškos tarnybą.
-2. Paieškos tarnybos apžvalgos srityje nukopijuokite URL. Jis turėtų atrodyti taip: `https://<service-name>.search.windows.net`.
-3. **(Rekomenduojama)** Įjunkite prieigą be raktų naudodami Microsoft Entra ID (RBAC), kaip parodyta toliau pateiktame 4 veiksme — rakto nereikia. Šiame vadove pateikti pavyzdžiai kuria ir atnaujina indeksus bei įkelia dokumentus, todėl jiems reikia **Search Service Contributor** ir **Search Index Data Contributor** vaidmenų (arba, naudojant autentifikavimą raktu, **pirminio administratoriaus rakto** — ne užklausų rakto). Jei negalite naudoti RBAC, atidarykite sritį **Parametrai > Raktai** ir nukopijuokite **pirminio administratoriaus raktą**.
-4. Vadovaukitės [trumpojo vadovo](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) nurodymais, kad sukurtumėte indeksą, įkeltumėte duomenis ir atliktumėte paiešką.
+1. Baigę diegti, Azure portale atverkite savo paieškos paslaugą.
+2. Paieškos paslaugos apžvalgos srityje nukopijuokite URL. Jis turėtų atrodyti taip `https://<service-name>.search.windows.net`.
+3. **(Rekomenduojama)** Įjunkite prieigą be raktų naudodami Microsoft Entra ID (RBAC) kaip parodyta 4 veiksme toliau — rakto nereikia. Šiame vadove pateikti pavyzdžiai kuria/atnaujina indeksus ir įkelia dokumentus; tam reikia vaidmenų **Search Service Contributor** ir **Search Index Data Contributor** arba, jei naudojamas autentifikavimas raktu, (arba, jei naudojamas autentifikavimas raktu, **pagrindinio administratoriaus rakto** — ne užklausos rakto). Jei negalite naudoti RBAC, atverkite sritį **Parametrai > Raktai** ir nukopijuokite **pagrindinio administratoriaus raktą**.
+4. Atlikite veiksmus, nurodytus puslapyje [Trumpasis vadovas](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) , kad sukurtumėte indeksą, įkeltumėte duomenis ir atliktumėte paiešką.
 
 ## 4 veiksmas: naudokite Azure AI Search įrankius
 
@@ -57,11 +57,11 @@ Azure AI Search integruojama su įvairiais įrankiais, kurie išplečia paieško
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    Įjungus RBAC, toliau pateikti Python ir .NET SDK pavyzdžiai autentifikuojami naudojant `DefaultAzureCredential`, kuris vietinio kūrimo metu naudoja jūsų `az login` seansą — administratoriaus rakto nereikia. Žr. [Prisijungimas prie Azure AI Search naudojant vaidmenis](https://learn.microsoft.com/azure/search/search-security-rbac).
+    Įjungus RBAC, toliau pateikti Python ir .NET SDK pavyzdžiai autentifikuojasi naudodami `DefaultAzureCredential`, kuris naudoja jūsų `az login` sesiją vietinio kūrimo metu — administratoriaus rakto nereikia. Žr. [Prisijungimas prie Azure AI Search naudojant vaidmenis](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Atsarginis variantas) Autentifikavimas raktu** — naudokite tik jei negalite naudoti RBAC; taip pat išsaugokite administratoriaus raktą:
+4. **(Atsarginis variantas) Autentifikavimas raktu** — jei negalite naudoti RBAC, išsaugokite ir administratoriaus raktą:
 
-#### Išsaugokite Azure AI Search egzemplioriaus galinį punktą ir API raktą aplinkos kintamuosiuose.
+#### Azure AI Search egzemplioriaus galinį punktą ir API raktą išsaugokite aplinkos kintamuosiuose.
 
    * **zsh / bash**
      ```bash
@@ -79,13 +79,13 @@ Azure AI Search integruojama su įvairiais įrankiais, kurie išplečia paieško
 
 ### Python SDK naudojimas
 
-1. Įdiekite Azure Cognitive Search klientų biblioteką ir Azure Identity, skirtas Python:
+1. Įdiekite Azure Cognitive Search kliento biblioteką ir Azure Identity, skirtą Python:
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. Naudokite šį Python kodą indeksui sukurti ir dokumentams įkelti:
+2. Norėdami sukurti indeksą ir įkelti dokumentus, naudokite šį Python kodą:
 
     ```python
     import os
@@ -126,27 +126,27 @@ Azure AI Search integruojama su įvairiais įrankiais, kurie išplečia paieško
 
 ### .NET SDK naudojimas
 
-1. Naudodami .NET 10 SDK, vykdykite šią komandą indeksui sukurti ir dokumentams įkelti:
+1. Naudodami .NET 10 SDK, vykdykite šią komandą, kad sukurtumėte indeksą ir įkeltumėte dokumentus:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    .NET pavyzdyje naudojamas `DefaultAzureCredential`, kuris vietinio kūrimo metu gali naudoti jūsų prisijungimą prie Azure CLI iš `az login`.
+    .NET pavyzdyje naudojama `DefaultAzureCredential`, kuri vietinio kūrimo metu gali naudoti jūsų Azure CLI prisijungimo duomenis iš `az login` vietinio kūrimo metu.
 
-2. Informacijos apie prisegtus paketus, indekso schemą, dokumentų įkėlimą ir pasirenkamą autentifikavimą raktu ieškokite faile [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs).
+2. Žr. [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) , kur nurodyti fiksuoti paketai, indekso schema, dokumentų įkėlimas ir pasirenkamas autentifikavimas raktu.
 
-Išsamesnės informacijos rasite šiuose dokumentuose:
+Išsamesnės informacijos ieškokite šioje dokumentacijoje:
 
-- [Foundry IQ (Azure AI Search) tarnybos kūrimas](https://learn.microsoft.com/azure/search/search-create-service-portal)
-- [Darbo su Foundry IQ (Azure AI Search) pradžia](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Sukurkite Foundry IQ (Azure AI Search) paslaugą](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Darbo su Foundry IQ pradžia (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
 - [Foundry IQ (Azure AI Search) įrankis agentams](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Išvada
 
 Sėkmingai nustatėte Azure AI Search naudodami Azure portalą ir integruotus įrankius. Dabar galite išbandyti pažangesnes Azure AI Search funkcijas ir galimybes, kad patobulintumėte savo paieškos sprendimus.
 
-Jei reikia papildomos pagalbos, apsilankykite [Foundry IQ (Azure AI Search) dokumentacijoje](https://learn.microsoft.com/azure/search/).
+Jei reikia daugiau pagalbos, apsilankykite [Foundry IQ (Azure AI Search) dokumentacijoje](https://learn.microsoft.com/azure/search/).
 
 ---
 

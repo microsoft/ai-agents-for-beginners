@@ -2,93 +2,93 @@
 name: deploying-scalable-agents
 license: MIT
 ---
-# Implantando agentes escaláveis com o Microsoft Foundry
+# Implantação de agentes escaláveis com o Microsoft Foundry
 
-> Habilidade complementar para [Lição 16 – Implantando agentes escaláveis](../../../16-deploying-scalable-agents/README.md).
-> Use-a para ajudar um aprendiz a levar um agente do protótipo a uma implantação escalável e observável
-> em produção. Fundamente todas as recomendações no conteúdo da lição e
-> no notebook executável; não invente APIs do Foundry.
+> Skill complementar para [Lição 16 – Implantação de agentes escaláveis](../../../16-deploying-scalable-agents/README.md).
+> Use-a para ajudar um aluno a levar um agente do protótipo a uma implantação escalável e observável
+> em produção. Fundamente cada recomendação no conteúdo da lição e no
+> notebook executável; não invente APIs do Foundry.
 
-## Gatilhos
+## Acionadores
 
-Ative esta habilidade quando um aprendiz quiser:
-- Implantar um agente no Microsoft Foundry como **agente hospedado** e torná-lo versionado/observável.
-- Escolher entre padrões de implantação **hospedado no cliente, agente hospedado e fluxo de trabalho de agente**.
-- Adicionar **roteamento de modelos**, **cache de respostas** ou **concorrência limitada** para controlar a latência e o custo.
-- Adicionar um **gate de avaliação** para impedir que uma versão ruim do agente seja lançada.
-- Adicionar uma etapa de **aprovação humana no loop** para ações de alto risco.
+Ative esta skill quando um aluno quiser:
+- Implantar um agente no Microsoft Foundry como um **agente hospedado** e torná-lo versionado e/observável.
+- Escolher entre padrões de implantação **hospedado pelo cliente, agente hospedado e fluxo de trabalho de agente** .
+- Adicionar **roteamento de modelos**, **cache de respostas**, ou **concorrência limitada** para controlar a latência e os custos.
+- Adicionar uma **etapa de avaliação** para impedir que uma versão ruim do agente seja lançada.
+- Adicionar uma **etapa de aprovação com intervenção humana** para ações de alto risco.
 - Instrumentar um agente com rastreamento do **OpenTelemetry** para observabilidade em produção.
-- **Testar rapidamente** um agente implantado como um gate rápido pós-implantação.
+- **Testar rapidamente** um agente implantado como uma verificação ágil após a implantação.
 
-## Modelo mental central
+## Modelo mental fundamental
 
-Um agente de produção é, em sua maior parte, o esqueleto operacional *em torno* do modelo (~80%),
-não o próprio modelo. Mapeie cada recomendação para uma destas preocupações:
+Um agente de produção é, em grande parte, o esqueleto operacional *em torno* do modelo (~80%),
+e não o próprio modelo. Relacione cada recomendação a uma destas preocupações:
 
 | Preocupação | Protótipo → Produção |
 |---------|------------------------|
-| Hospedagem | notebook → serviço hospedado com controle de versões |
-| Identidade | seu `az login` → identidade gerenciada + RBAC com escopo definido |
-| Estado | em memória → armazenamento externo de threads/memória |
+| Hospedagem | notebook → serviço hospedado e versionado |
+| Identidade | suas `az login` → identidade gerenciada + RBAC com escopo definido |
+| Estado | em memória → thread externalizada/armazenamento de memória |
 | Falhas | rastreamento de pilha → novas tentativas, alternativas, alertas |
-| Custo | "alguns centavos" → monitorado, roteado, armazenado em cache, orçado |
-| Qualidade | avaliação visual → gate de avaliação automatizado |
-| Confiança | você aprova → política + humano no loop |
+| Custo | “alguns centavos” → monitorado, roteado, armazenado em cache, orçado |
+| Qualidade | avaliação visual → etapa de avaliação automatizada |
+| Confiança | você aprova → política + intervenção humana |
 
-## Padrões de implantação (escolha um ou combine)
+## Padrões de implantação (escolha um ou combine vários)
 
-1. **Hospedado no cliente** — o loop de raciocínio é executado no seu processo. Controle máximo; você é responsável pelo dimensionamento/estado.
-2. **Agente hospedado (Foundry Agent Service)** — o Foundry hospeda o loop, armazena threads, aplica RBAC/segurança de conteúdo e exibe o agente no portal. Menos controle, muito menos carga operacional.
-3. **Fluxo de trabalho de agente** — vários agentes/ferramentas compostos em um grafo com ramificações, nós de aprovação e pontos de verificação duráveis.
+1. **Hospedado pelo cliente** — o ciclo de raciocínio é executado no seu processo. Controle máximo; você é responsável pelo dimensionamento/e pelo estado.
+2. **Agente hospedado (Foundry Agent Service)** — o Foundry hospeda o ciclo, armazena threads e aplica RBAC,/segurança de conteúdo e exibe o agente no portal. Menos controle, muito menos carga operacional.
+3. **Fluxo de trabalho de agente** — vários agentes e/ferramentas compostos em um grafo com ramificações, nós de aprovação e pontos de verificação duráveis.
 
-## Ciclo de vida (o ciclo que coloca um agente em produção)
+## Ciclo de vida (o ciclo de lançamento de um agente)
 
 `create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
-**A avaliação offline é um gate, não algo a ser deixado para depois** — uma versão não é lançada
-a menos que atinja o limite. A observabilidade online alimenta o conjunto de testes offline
-com falhas reais.
+**A avaliação offline é uma etapa obrigatória, não algo a ser considerado depois** — uma versão não é lançada
+a menos que atinja o limite. A observabilidade online envia falhas reais de volta
+ao conjunto de testes offline.
 
-## Alavancas de escala e custo (em ordem de prioridade)
+## Alavancas de escalabilidade e custo (em ordem de prioridade)
 
-1. **Dimensione corretamente o modelo** — use o menor modelo que passe pelo gate de avaliação.
-2. **Roteie por complexidade** — modelo pequeno/rápido para solicitações simples, modelo grande para raciocínio de fato (classificador próprio ou Foundry Model Router).
-3. **Use cache** — atenda solicitações quase idênticas sem chamar um modelo.
-4. **Projeto sem estado + concorrência limitada** — externalize o estado; tente novamente com espera progressiva.
+1. **Dimensione o modelo corretamente** — use o menor modelo que passe pela etapa de avaliação.
+2. **Roteie de acordo com a complexidade** — um modelo pequeno e/rápido para solicitações simples, um modelo grande para raciocínio de fato (classificador próprio ou Foundry Model Router).
+3. **Armazenamento em cache** — atenda solicitações quase duplicadas sem chamar um modelo.
+4. **Design sem estado + concorrência limitada** — externalize o estado; tente novamente com espera crescente.
 
-## Principais padrões a reproduzir
+## Padrões principais a reproduzir
 
-Indique ao aprendiz estes itens do notebook
+Aponte o aluno para estes padrões no notebook
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Manipulador de solicitações**: cache → roteamento por complexidade → intervalo de rastreamento → execução → cache.
-- **Gate de avaliação**: avalie um conjunto de testes offline; retorne `pass_rate >= threshold` e implante somente se for verdadeiro.
+- **Manipulador de solicitações**: cache → roteie pela complexidade → trecho de rastreamento → execute → cache.
+- **Etapa de avaliação**: avalie um conjunto de testes offline; retorne `pass_rate >= threshold` e implante somente se for verdadeiro.
 - **Aprovação humana**: `@tool(approval_mode="always_require")` para ações como reembolsos de alto valor.
 - **Rastreamento**: envolva cada solicitação em `tracer.start_as_current_span(...)` e defina atributos como `routed.model`, `customer.id`.
 
 ## Teste rápido de um agente implantado
 
-Após a implantação, verifique se o endpoint realmente responde (uma implantação verde ainda pode
-não responder). Use a ação [Teste de fumaça de IA](https://github.com/marketplace/actions/ai-smoke-test)
+Após a implantação, verifique se o endpoint realmente responde (uma implantação verde ainda pode ficar
+silenciosa). Use a [ação AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
 por meio de [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-com o catálogo em [`tests/`](../../../tests/README.md). O executor envia por POST cada
+com o catálogo em [`tests/`](../../../tests/README.md). O executor envia cada
 prompt para `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
 e verifica o texto da resposta. Use **Foundry Agent Consumer** no agente ou
-no projeto para vários agentes. Solicite um token para o público-alvo do Foundry.
+no projeto para vários agentes. Solicite um token para o público do Foundry.
 
-Organize os gates em camadas: **teste de fumaça** (acessível/respondendo, em toda implantação) → **avaliação
-offline** (bom o suficiente para lançamento, antes da promoção) → **avaliação online** (como
-está se saindo no mundo real, continuamente).
+Combine as etapas de verificação: **teste de fumaça** (acessível/respondendo; em cada implantação,) → **avaliação
+offline** (bom o suficiente para lançar, antes da promoção) → **avaliação online** (como
+está se saindo em produção, de forma contínua).
 
-## Controles empresariais
+## Controles corporativos
 
-- **RBAC**: dê a cada agente hospedado uma identidade gerenciada com o mínimo de privilégios.
-- **MCP em produção**: trate cada servidor MCP como um limite não confiável — fixe a versão, defina o escopo da identidade, valide as saídas, limite a taxa e nunca exponha segredos.
+- **RBAC**: atribua a cada agente hospedado uma identidade gerenciada com o mínimo de privilégios.
+- **MCP em produção**: trate cada servidor MCP como um limite não confiável — fixe a versão, restrinja o escopo da identidade, valide as saídas, limite a taxa de solicitações e nunca exponha segredos.
 
-## Guardrails para o assistente
+## Proteções para o assistente
 
-- Prefira o padrão canônico `FoundryChatClient(...)` + `provider.as_agent(...)` usado em todo o curso.
-- Não prometa resultados do Azure em tempo real que você não verificou; recomende o fluxo de trabalho de teste de fumaça para confirmar uma implantação.
-- Mantenha as orientações sobre avaliação e custo vinculadas: a avaliação define o nível mínimo de qualidade, e o roteamento/cache mantém o custo próximo desse nível.
+- Prefira o padrão canônico `FoundryChatClient(...)` + `provider.as_agent(...)` usado ao longo do curso.
+- Não prometa resultados em tempo real no Azure que você não tenha verificado; recomende o fluxo de trabalho de teste de fumaça para confirmar uma implantação.
+- Mantenha as recomendações sobre avaliação e custo vinculadas: a avaliação define o patamar mínimo de qualidade; o roteamento e/o cache mantêm o custo próximo desse patamar.
 
 ---
 

@@ -1,23 +1,23 @@
-# 🤝 Korporacyjne systemy przepływów pracy z wieloma agentami (.NET)
+# 🤝 Systemy przepływów pracy dla przedsiębiorstw z wieloma agentami (.NET)
 
 ## 📋 Cele nauki
 
-Ten notatnik pokazuje, jak tworzyć zaawansowane, korporacyjne systemy z wieloma agentami przy użyciu Microsoft Agent Framework w .NET z Microsoft Foundry (Responses API). Nauczysz się koordynować współpracę wielu wyspecjalizowanych agentów za pomocą uporządkowanych przepływów pracy, wykorzystując korporacyjne funkcje platformy .NET do tworzenia rozwiązań gotowych do wdrożenia produkcyjnego.
+W tym notatniku pokazano, jak tworzyć zaawansowane systemy z wieloma agentami klasy korporacyjnej przy użyciu Microsoft Agent Framework w .NET i Microsoft Foundry (Responses API). Nauczysz się koordynować pracę wielu wyspecjalizowanych agentów za pomocą ustrukturyzowanych przepływów pracy, wykorzystując funkcje .NET dla przedsiębiorstw do tworzenia gotowych do wdrożenia rozwiązań.
 
-**Możliwości systemu z wieloma agentami, które utworzysz:**
-- 👥 **Współpraca agentów**: Koordynacja agentów z bezpiecznym typowaniem i walidacją podczas kompilacji
-- 🔄 **Orkiestracja przepływów pracy**: Deklaratywne definiowanie przepływów pracy z użyciem asynchronicznych wzorców .NET
-- 🎭 **Specjalizacja ról**: Osobowości i obszary specjalizacji agentów o silnych typach
-- 🏢 **Integracja korporacyjna**: Wzorce gotowe do wdrożenia produkcyjnego z monitorowaniem i obsługą błędów
+**Funkcje systemu dla przedsiębiorstw z wieloma agentami, które utworzysz:**
+- 👥 **Współpraca agentów**: Koordynacja agentów z kontrolą typów i walidacją podczas kompilacji
+- 🔄 **Orkiestracja przepływu pracy**: Deklaratywna definicja przepływu pracy z użyciem asynchronicznych wzorców .NET
+- 🎭 **Specjalizacja ról**: Silnie typowane osobowości agentów i obszary specjalizacji
+- 🏢 **Integracja z systemami przedsiębiorstwa**: Gotowe do wdrożenia wzorce z monitorowaniem i obsługą błędów
 
 ## ⚙️ Wymagania wstępne i konfiguracja
 
-Agenci w tym przykładzie działają w procesie. Wywołują projektowe Responses API w celu wnioskowania modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie włączają te diagnostyczne komunikaty.
+Agenci w tym przykładzie działają w procesie. Wywołują interfejs Responses API projektu w celu wnioskowania modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Użyte wersje pakietów SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie włączają te diagnostyczne komunikaty.
 
 **Środowisko programistyczne:**
-- SDK .NET 10 lub nowsze
-- Visual Studio z obsługą .NET 10 lub VS Code z rozszerzeniem C#
-- Projekt Microsoft Foundry z wdrożeniem modelu obsługującym Responses; zaloguj się za pomocą `az login`
+- Zestaw SDK .NET 10 lub nowszy
+- Visual Studio z obsługą .NET 10 lub VS Code z rozszerzeniem C# rozszerzenie
+- Projekt Microsoft Foundry z wdrożonym modelem obsługującym Responses; zaloguj się za pomocą `az login`
 
 **Wymagane pakiety NuGet:**
 ```xml
@@ -28,7 +28,7 @@ Agenci w tym przykładzie działają w procesie. Wywołują projektowe Responses
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Konfiguracja środowiska** (zmienne powłoki lub nieśledzony plik `.env`):
+**Konfiguracja środowiska** (zmiennych powłoki lub nieśledzonego `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -37,7 +37,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Przykładowy kod
 
-Kompletny, działający kod do tej lekcji znajduje się w dołączonym pliku C#: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Pełny, działający kod tej lekcji znajduje się w dołączonym pliku C# plik: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Aby uruchomić przykład:
 
@@ -55,31 +55,31 @@ Lub za pomocą interfejsu wiersza poleceń .NET:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Co demonstruje ten przykład
+## Co pokazuje ten przykład
 
-Ten system przepływów pracy z wieloma agentami tworzy usługę rekomendacji podróży z hotelem, która korzysta z dwóch wyspecjalizowanych agentów:
+Ten system przepływu pracy z wieloma agentami tworzy usługę rekomendacji podróży hotelowych z udziałem dwóch wyspecjalizowanych agentów:
 
 1. **Agent FrontDesk**: Agent podróży, który poleca atrakcje i miejsca
-2. **Agent Concierge**: Weryfikuje rekomendacje, aby zapewnić autentyczne doświadczenia, które nie są typowo turystyczne
+2. **Agent Concierge**: Sprawdza rekomendacje, aby zapewnić autentyczne wrażenia z dala od typowych atrakcji turystycznych
 
 Agenci współpracują w ramach przepływu pracy, w którym:
-- Agent FrontDesk otrzymuje początkową prośbę dotyczącą podróży
-- Agent Concierge weryfikuje i udoskonala rekomendację
+- Agent FrontDesk otrzymuje początkowe zapytanie dotyczące podróży
+- Agent Concierge sprawdza i dopracowuje rekomendację
 - Przepływ pracy przesyła odpowiedzi strumieniowo w czasie rzeczywistym
 
 ## Kluczowe pojęcia
 
 ### Koordynacja agentów
-Przykład pokazuje koordynację agentów z bezpiecznym typowaniem przy użyciu Microsoft Agent Framework i walidacji podczas kompilacji.
+W przykładzie pokazano koordynację agentów z kontrolą typów przy użyciu Microsoft Agent Framework i walidacją podczas kompilacji.
 
-### Orkiestracja przepływów pracy
-Wykorzystuje deklaratywne definiowanie przepływów pracy z użyciem asynchronicznych wzorców .NET do łączenia wielu agentów w potok.
+### Orkiestracja przepływu pracy
+Deklaratywna definicja przepływu pracy z użyciem asynchronicznych wzorców .NET pozwala połączyć wielu agentów w potok.
 
-### Odpowiedzi strumieniowe
-Implementuje przesyłanie strumieniowe odpowiedzi agentów w czasie rzeczywistym za pomocą asynchronicznych enumerowalnych kolekcji i architektury sterowanej zdarzeniami.
+### Odpowiedzi przesyłane strumieniowo
+Implementuje strumieniowe przesyłanie odpowiedzi agentów w czasie rzeczywistym z użyciem asynchronicznych enumeratorów i architektury sterowanej zdarzeniami.
 
-### Integracja korporacyjna
-Pokazuje wzorce gotowe do wdrożenia produkcyjnego, w tym:
+### Integracja z systemami przedsiębiorstwa
+Przedstawia gotowe do wdrożenia wzorce, w tym:
 - Konfigurację zmiennych środowiskowych
 - Bezpieczne zarządzanie poświadczeniami
 - Obsługę błędów

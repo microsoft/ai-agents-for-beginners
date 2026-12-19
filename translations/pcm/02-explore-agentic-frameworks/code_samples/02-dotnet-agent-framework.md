@@ -1,70 +1,70 @@
-# 🔍 Make We Explore Microsoft Agent Framework - Basic Agent (.NET)
+# 🔍 Tọ Explore Microsoft Agent Framework - Basic Agent (.NET)
 
 ## 📋 Wetin You Go Learn
 
-Dis example dey explore di basic ideas of Microsoft Agent Framework through one basic agent wey dem build for .NET. You go learn di main agentic patterns and understand how intelligent agents dey work under di hood using C# and di .NET ecosystem.
+Dis example dey explore di basic concepts of Microsoft Agent Framework tru one basic agent implementation for .NET. You go learn core agentic patterns and sabi how intelligent agents dey work under di hood using C# and di .NET ecosystem.
 
 ### Wetin You Go Discover
 
-- 🏗️ **Agent Architecture**: Understand di basic structure of AI agents for .NET
-- 🛠️ **Tool Integration**: How agents dey use external functions to add more abilities  
-- 💬 **Conversation Flow**: Manage conversation wey get many turns and context with session management
-- 🔧 **Configuration Patterns**: Better ways to set up and manage agents for .NET
+- 🏗️ **Agent Architecture**: Sabi di basic structure of AI agents for .NET
+- 🛠️ **Tool Integration**: How agents dey use external functions to add more capabilities  
+- 💬 **Conversation Flow**: How to manage conversations wey get many turns and context wit session management
+- 🔧 **Configuration Patterns**: Best practices to set up and manage agents for .NET
 
-## 🎯 Main Ideas Wey Dis Example Cover
+## 🎯 Key Concepts Wey Dis Example Cover
 
 ### Agentic Framework Principles
 
-- **Autonomy**: How agents dey make their own decisions using .NET AI abstractions
-- **Reactivity**: Respond to changes for di environment and wetin users input
-- **Proactivity**: Take initiative based on goals and context
-- **Social Ability**: Communicate with natural language through agent sessions
+- **Autonomy**: How agents dey make decisions by demself using .NET AI abstractions
+- **Reactivity**: Responding to changes for di environment and wetin users input
+- **Proactivity**: Taking initiative based on goals and context
+- **Social Ability**: Interacting through natural language wit agent sessions
 
 ### Technical Components
 
 - **AIAgent**: Main agent orchestration and conversation management (.NET)
-- **Tool Functions**: Add more agent abilities with C# methods and attributes
-- **Microsoft Foundry Integration**: Use language models through Microsoft Foundry Responses API
-- **Secure Configuration**: Manage endpoints based on environment
+- **Tool Functions**: Adding more agent capabilities wit C# methods and attributes
+- **Microsoft Foundry Integration**: Using language models through Microsoft Foundry Responses API
+- **Secure Configuration**: Managing endpoints based on environment
 
 ## 🔧 Technical Stack
 
-### Main Technologies
+### Core Technologies
 
 - Microsoft Agent Framework (.NET)
 - Microsoft Foundry (Responses API) integration
 - Azure.AI.Projects client patterns
-- Configuration based on di process environment
+- Configuration wey dey use values from di process environment
 
-### Wetin Agent Fit Do
+### Agent Capabilities
 
-- Understand and generate natural language
-- Call functions and use tools with C# attributes
-- Give responses wey understand context with conversation sessions
-- Architecture wey fit grow, with dependency injection patterns
+- Understanding and generating natural language
+- Function calling and tool use wit C# attributes
+- Responses wey understand context wit conversation sessions
+- Architecture wey you fit extend using dependency injection patterns
 
 ## 📚 Framework Comparison
 
-Dis example show how Microsoft Agent Framework dey work compared to other agentic frameworks:
+Dis example show how di Microsoft Agent Framework approach dey compare wit other agentic frameworks:
 
 | Feature | Microsoft Agent Framework | Other Frameworks |
 |---------|-------------------------|------------------|
-| **Integration** | E dey work naturally with Microsoft ecosystem | Compatibility dey different |
-| **Simplicity** | Clean, easy-to-understand API | Setup dey often complex |
-| **Extensibility** | Easy to add tools | E depend on di framework |
-| **Enterprise Ready** | Dem build am for production | E dey different from framework to framework |
+| **Integration** | Native Microsoft ecosystem | Compatibility dey vary |
+| **Simplicity** | Clean, easy-to-understand API | Setup often dey complex |
+| **Extensibility** | Easy tool integration | E dey depend on di framework |
+| **Ready for Enterprise** | Dem build am for production | E dey vary from one framework to another |
 
 ## 🚀 How to Start
 
-Di agents for dis sample dey run inside di process. Dem dey call di project Responses API to make model predictions; dem no be registered agent versions for Foundry. Di SDK packages wey dem pin mark some Responses and tool types as experimental; di examples choose to opt in to those diagnostics directly.
+Di agents for dis sample dey run inside di process. Dem dey call di project Responses API for model inference; dem no be agent versions wey dem register for Foundry. Some Responses and tool types for di pinned SDK packages dey experimental; di examples explicitly opt in to those diagnostics.
 
-### Wetin You Need Before You Start
+### Wetin You Need First
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or newer
-- One [Azure subscription](https://azure.microsoft.com/free/) wey get Microsoft Foundry project and model deployment wey fit use Responses
-- Di [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in with `az login`
+- One [Azure subscription](https://azure.microsoft.com/free/) wey get Microsoft Foundry project and model deployment wey support Responses
+- Di [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in wit `az login`
 
-### Environment Variables Wey You Need
+### Environment Variables Wey You Must Set
 
 ```bash
 # zsh/bash
@@ -98,14 +98,14 @@ Or use di dotnet CLI:
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-See [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) to see di complete code.
+See [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) for di complete code.
 
-## 🎓 Main Things to Remember
+## 🎓 Main Tings to Remember
 
-1. **Agent Architecture**: Microsoft Agent Framework give clean, type-safe way to build AI agents for .NET
-2. **Tool Integration**: Functions wey get `[Description]` attributes become tools wey di agent fit use
-3. **Conversation Context**: Session management make conversation fit get many turns and still remember all di context
-4. **Configuration Management**: Environment variables and secure credential handling follow .NET best practices
+1. **Agent Architecture**: Microsoft Agent Framework dey provide one clean, type-safe way to build AI agents for .NET
+2. **Tool Integration**: Functions wey get `[Description]` attributes fit become tools wey di agent go use
+3. **Conversation Context**: Session management dey make conversations wey get many turns possible, wit full context awareness
+4. **Configuration Management**: Environment variables and secure credential handling dey follow .NET best practices
 5. **Microsoft Foundry Responses API**: Di agent dey use Microsoft Foundry Responses API through Azure.AI.Projects SDK
 
 ## 🔗 More Resources

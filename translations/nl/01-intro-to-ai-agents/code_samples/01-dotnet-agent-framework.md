@@ -2,30 +2,30 @@
 
 ## 📋 Scenario-overzicht
 
-Dit voorbeeld laat zien hoe je met het Microsoft Agent Framework voor .NET een intelligente reisplanningsagent bouwt. De agent kan automatisch gepersonaliseerde dagtriproutes genereren voor willekeurige bestemmingen over de hele wereld.
+Dit voorbeeld laat zien hoe u met Microsoft Agent Framework voor .NET een intelligente reisplanningsagent bouwt. De agent kan automatisch gepersonaliseerde dagtriproutes genereren voor willekeurige bestemmingen over de hele wereld.
 
 ### Belangrijkste mogelijkheden:
 
 - 🎲 **Willekeurige bestemming selecteren**: Gebruikt een aangepaste tool om vakantiebestemmingen te kiezen
-- 🗺️ **Intelligente reisplanning**: Maakt gedetailleerde routes voor elke dag
-- 🔄 **Realtime streaming**: Ondersteunt zowel directe als gestreamde antwoorden
-- 🛠️ **Integratie van aangepaste tools**: Laat zien hoe je de mogelijkheden van een agent uitbreidt
+- 🗺️ **Intelligente reisplanning**: Maakt gedetailleerde reisroutes voor elke dag
+- 🔄 **Realtime streaming**: Ondersteunt zowel directe als gestreamde reacties
+- 🛠️ **Integratie van aangepaste tools**: Laat zien hoe agentmogelijkheden kunnen worden uitgebreid
 
 ## 🔧 Technische architectuur
 
 ### Kerntechnologieën
 
-- **Microsoft Agent Framework**: De nieuwste .NET-implementatie voor de ontwikkeling van AI-agenten
+- **Microsoft Agent Framework**: Nieuwste .NET-implementatie voor de ontwikkeling van AI-agents
 - **Microsoft Foundry (Responses API)**: Gebruikt de Microsoft Foundry Responses API voor modelinferentie
-- **Azure Identity**: Veilige aanmelding via `AzureCliCredential` (`az login`)
-- **Veilige configuratie**: Beheer van eindpunten op basis van omgevingsvariabelen
+- **Azure Identity**: Veilig aanmelden via `AzureCliCredential` (`az login`)
+- **Beveiligde configuratie**: Endpointbeheer op basis van omgevingsvariabelen
 
 ### Belangrijkste onderdelen
 
 1. **AIAgent**: De belangrijkste agentorkestrator die de gespreksstroom afhandelt
-2. **Aangepaste tools**: De functie `GetRandomDestination()` is beschikbaar voor de agent
-3. **Responses-client**: Gespreksinterface op basis van Microsoft Foundry Responses
-4. **Streamingondersteuning**: Mogelijkheden voor het genereren van realtime antwoorden
+2. **Aangepaste tools**: `GetRandomDestination()` functie die beschikbaar is voor de agent
+3. **Responses-client**: Op Microsoft Foundry Responses gebaseerde gespreksinterface
+4. **Ondersteuning voor streaming**: Mogelijkheden voor het genereren van reacties in realtime
 
 ### Integratiepatroon
 
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 Aan de slag
 
-De agenten in dit voorbeeld worden in-process uitgevoerd. Ze roepen de Responses API van het project aan voor modelinferentie; het zijn geen geregistreerde agentversies in Foundry. De vastgezette SDK-pakketten markeren sommige Responses- en tooltypen als experimenteel; de voorbeelden schakelen expliciet in op die diagnostische meldingen.
+De agents in dit voorbeeld worden in-process uitgevoerd. Ze roepen de Responses API van het project aan voor modelinferentie; het zijn geen geregistreerde agentversies in Foundry. De vastgezette SDK-pakketten markeren sommige Responses- en tooltypen als experimenteel; in de voorbeelden wordt expliciet ingestemd met deze diagnostische meldingen.
 
 ### Vereisten
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) of hoger
 - Een [Azure-abonnement](https://azure.microsoft.com/free/) met een Microsoft Foundry-project en een modelimplementatie die Responses ondersteunt
-- De [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — meld je aan met `az login`
+- De [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — meld u aan met `az login`
 
 ### Vereiste omgevingsvariabelen
 
@@ -68,7 +68,7 @@ az login
 
 ### Voorbeeldcode
 
-Voer het volgende uit om het codevoorbeeld uit te voeren:
+Als u het codevoorbeeld wilt uitvoeren,
 
 ```bash
 # zsh/bash
@@ -76,7 +76,7 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Of gebruik de dotnet CLI:
+Of met de dotnet CLI:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
@@ -84,11 +84,11 @@ dotnet run ./01-dotnet-agent-framework.cs
 
 Zie [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) voor de volledige code.
 
-## 🎓 Belangrijkste inzichten
+## 🎓 Belangrijkste punten
 
-1. **Agentarchitectuur**: Het Microsoft Agent Framework biedt een overzichtelijke, typeveilige aanpak voor het bouwen van AI-agenten in .NET
-2. **Toolintegratie**: Functies met `[Description]`-kenmerken worden beschikbare tools voor de agent
-3. **Configuratiebeheer**: Omgevingsvariabelen en veilige verwerking van referenties volgen de best practices van .NET
+1. **Agentarchitectuur**: Microsoft Agent Framework biedt een heldere, typeveilige aanpak voor het bouwen van AI-agents in .NET
+2. **Toolintegratie**: Functies die zijn voorzien van `[Description]` attributen worden beschikbare tools voor de agent
+3. **Configuratiebeheer**: Omgevingsvariabelen en veilige referentieafhandeling volgen de aanbevolen .NET-praktijken
 4. **Microsoft Foundry Responses API**: De agent gebruikt de Microsoft Foundry Responses API via de Azure.AI.Projects SDK
 
 ## 🔗 Aanvullende bronnen
