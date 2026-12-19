@@ -1,12 +1,12 @@
-# Răspunsuri pentru Testul de Cunoștințe
+# Răspunsuri la testul de verificare a cunoștințelor
 
 ## Întrebarea 1
 
-**Răspuns: A2.** Mai mulți agenți sunt utili atunci când o sarcină are roluri specializate distincte, unelte sau permisiuni separate și predări clare care necesită coordonare. Un bot de suport simplu poate rămâne de obicei un agent unic. Un volum mare de cereri identice este în primul rând o problemă de scalare și nu necesită prin sine un design multi-agent.
+**Răspuns: A2.** Mai mulți agenți sunt utili atunci când o sarcină implică roluri specializate distincte, instrumente sau permisiuni separate și transferuri clare care necesită coordonare. De obicei, un simplu bot de asistență poate funcționa ca un singur agent. Un volum mare de solicitări identice ține în primul rând de scalare și nu necesită, în sine, o arhitectură cu mai mulți agenți.
 
 ## Întrebarea 2
 
-**Răspuns: A1.** Un singur agent este de obicei mai ușor de testat, observat și operat când un set de instrucțiuni și unelte pot gestiona sarcina. Accesul la mai multe unelte nu necesită automat mai mulți agenți. Rolurile separate cu permisiuni diferite și cerințe de audit pot justifica un design multi-agent.
+**Răspuns: A1.** De obicei, un singur agent este mai ușor de testat, monitorizat și operat atunci când aceeași serie de instrucțiuni și instrumente poate îndeplini sarcina. Accesul la mai multe instrumente nu impune automat folosirea mai multor agenți. Rolurile separate, cu permisiuni și cerințe de audit diferite, pot justifica o arhitectură cu mai mulți agenți.
 
 ---
 

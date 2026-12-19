@@ -1,40 +1,40 @@
 # Construirea agenților pentru utilizarea computerului (CUA)
 
-Agenții de utilizare a computerului pot interacționa cu site-urile web la fel ca o persoană: deschizând un browser, inspectând pagina și luând următoarea cea mai bună acțiune bazată pe ceea ce văd. În această lecție, vei construi un agent de automatizare a browserului care caută pe Airbnb, extrage date structurate despre listări și identifică cea mai ieftină cazare în Stockholm.
+Agenții pentru utilizarea computerului pot interacționa cu site-urile web la fel ca o persoană: deschid un browser, inspectează pagina și aleg următoarea acțiune potrivită pe baza informațiilor pe care le văd. În această lecție, vei construi un agent de automatizare a browserului care caută pe Airbnb, extrage date structurate despre anunțuri și identifică cea mai ieftină cazare din Stockholm.
 
-Lecția combină Browser-Use pentru navigație ghidată de AI, Playwright și Protocolul Chrome DevTools (CDP) pentru controlul browserului, Azure OpenAI pentru raționament cu viziune și Pydantic pentru extracție structurată.
+Lecția combină Browser-Use pentru navigarea asistată de AI, Playwright și protocolul Chrome DevTools (CDP) pentru controlul browserului, Azure OpenAI pentru raționament bazat pe imagini și Pydantic pentru extragerea structurată.
 
 ## Introducere
 
-Această lecție va acoperi:
+În această lecție vei învăța despre:
 
-- Înțelegerea momentului când agenții pentru utilizarea computerului sunt o alegere mai bună decât automatizarea doar prin API
-- Combinarea Browser-Use cu Playwright și CDP pentru management fiabil al ciclului de viață al browserului
-- Folosirea viziunii Azure OpenAI și a ieșirii structurare Pydantic pentru extragerea datelor despre listări de pe pagini web dinamice
-- Deciderea când să folosești un flux de lucru de automatizare a browserului bazat pe agent, actor sau hibrid
+- Înțelegerea situațiilor în care agenții pentru utilizarea computerului sunt mai potriviți decât automatizarea exclusiv prin API
+- Combinarea Browser-Use cu Playwright și CDP pentru gestionarea fiabilă a ciclului de viață al browserului
+- Utilizarea Azure OpenAI Vision și a rezultatelor structurate Pydantic pentru extragerea datelor despre anunțuri de pe pagini web dinamice
+- Alegerea unui flux de lucru de automatizare a browserului bazat în primul rând pe agent, pe actor sau unul hibrid
 
-## Obiectivele de învățare
+## Obiective de învățare
 
-După terminarea acestei lecții, vei ști cum să:
+După parcurgerea acestei lecții, vei ști cum să:
 
 - Configurezi Browser-Use cu Azure OpenAI și Playwright
-- Construiești un flux de lucru de automatizare a browserului care navighează un site real și gestionează elemente dinamice ale interfeței
-- Extragerea rezultatelor tipizate din conținutul vizibil al paginii și transformarea lor în logică de business ulterioară
-- Alegi între pattern-urile agent și actor în funcție de cât de predictibilă este sarcina browserului
+- Construiești un flux de automatizare a browserului care navighează pe un site real și gestionează elementele dinamice ale interfeței
+- Extragi rezultate tipizate din conținutul vizibil al paginii și le transformi în logică de afaceri pentru pașii următori
+- Alegi între modelele agent și actor în funcție de cât de predictibilă este sarcina din browser
 
 ## Exemplu de cod
 
-Această lecție include un singur tutorial în notebook:
+Această lecție include un tutorial în notebook:
 
-- [15-browser-user.ipynb](./15-browser-user.ipynb): Lansează o sesiune Chrome prin CDP, caută listări Airbnb în Stockholm, extrage prețuri cu Browser-Use vision și returnează cea mai ieftină opțiune ca date structurate.
+- [15-browser-user.ipynb](./15-browser-user.ipynb): Lansează o sesiune Chrome prin CDP, caută anunțuri Airbnb în Stockholm, extrage prețurile folosind viziunea Browser-Use și returnează cea mai ieftină opțiune ca date structurate.
 
-## Pregătiri
+## Cerințe preliminare
 
 - Python 3.12+
-- Implementarea Azure OpenAI configurată în mediu
+- O implementare Azure OpenAI configurată în mediul tău
 - Chrome sau Chromium instalat local
 - Dependențe Playwright instalate
-- Familiaritate de bază cu Python asincron
+- Cunoștințe de bază despre Python asincron
 
 ## Configurare
 
@@ -51,137 +51,137 @@ Setează variabilele de mediu Azure OpenAI folosite de notebook:
 AZURE_OPENAI_ENDPOINT=...
 AZURE_OPENAI_API_KEY=...
 AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
-# Opțional: implicit folosește cea mai recentă versiune a API-ului când este omis
+# Optional: defaults to the latest API version when omitted
 AZURE_OPENAI_API_VERSION=...
 ```
 
-## Prezentare arhitectură
+## Prezentare generală a arhitecturii
 
-Notebook-ul demonstrează un flux de lucru hibrid pentru automatizarea browserului:
+Notebook-ul demonstrează un flux hibrid de automatizare a browserului:
 
-1. Chrome pornește cu CDP activat astfel încât atât Playwright, cât și Browser-Use pot împărți aceeași sesiune de browser.
-2. Un agent Browser-Use se ocupă de sarcini de navigare deschise, cum ar fi deschiderea Airbnb, închiderea pop-up-urilor și căutarea pentru Stockholm.
-3. Pagina activă este inspectată cu un schema Pydantic structurată pentru a extrage titluri de listări, prețuri pe noapte, evaluări și URL-uri.
-4. Logica Python compară listările extrase și evidențiază rezultatul cel mai ieftin.
+1. Chrome pornește cu CDP activat, astfel încât Playwright și Browser-Use să poată partaja aceeași sesiune de browser.
+2. Un agent Browser-Use gestionează sarcini de navigare deschise, precum accesarea Airbnb, închiderea ferestrelor pop-up și căutarea în Stockholm.
+3. Pagina activă este inspectată cu o schemă Pydantic structurată, pentru a extrage titlurile anunțurilor, prețurile pe noapte, evaluările și URL-urile.
+4. Logica Python compară anunțurile extrase și evidențiază cel mai ieftin rezultat.
 
-Această abordare menține raționamentul flexibil bazat pe vizualizare pe care Browser-Use îl oferă, în timp ce oferă control determinist asupra browserului când ai nevoie.
+Această abordare păstrează raționamentul flexibil, bazat pe viziune, la care Browser-Use se pricepe, oferindu-ți totodată control determinist asupra browserului atunci când ai nevoie.
 
-## Concepte cheie și cele mai bune practici
+## Concluzii principale și bune practici
 
-### Când să folosești agent vs actor
+### Când să folosești un agent și când un actor
 
-| Scenariu | Folosește Agent | Folosește Actor |
-|----------|----------------|-------------|
-| Layout-uri dinamice | Da, AI se poate adapta la schimbările paginii | Nu, selectorii fragili se pot sparge |
+| Scenariu | Folosește un agent | Folosește un actor |
+|----------|-----------|-----------|
+| Aspecte dinamice | Da, AI se poate adapta la modificările paginii | Nu, selectorii fragili se pot defecta |
 | Structură cunoscută | Nu, un agent este mai lent decât controlul direct | Da, rapid și precis |
 | Găsirea elementelor | Da, limbajul natural funcționează bine | Nu, sunt necesari selectori exacți |
-| Controlul timpului | Nu, mai puțin predictibil | Da, control complet asupra timpilor de așteptare și a încercărilor |
-| Fluxuri complexe | Da, gestionează stări neprevăzute ale UI | Nu, necesită ramificare explicită |
+| Controlul temporizării | Nu, este mai puțin predictibil | Da, control complet asupra așteptărilor și reîncercărilor |
+| Fluxuri de lucru complexe | Da, gestionează stări neașteptate ale interfeței | Nu, necesită ramificare explicită |
 
-### Cele mai bune practici cu Browser-Use
+### Bune practici pentru Browser-Use
 
-1. Începe cu un agent pentru explorare și navigație dinamică.
+1. Începe cu un agent pentru explorare și navigare dinamică.
 2. Treci la controlul direct al paginii când interacțiunea devine predictibilă.
-3. Folosește modele de ieșire structurate pentru ca datele extrase să fie validate și tipizate în siguranță.
-4. Adaugă întârzieri strategic după acțiuni care declanșează schimbări vizibile ale UI.
-5. Fă capturi de ecran în timpul iterărilor pentru a facilita depanarea erorilor.
-6. Așteaptă-te ca site-urile să se schimbe și proiectează strategii de rezervă pentru pop-up-uri și schimbări de layout.
-7. Combină pattern-urile agent și actor pentru a obține atât flexibilitate cât și precizie.
+3. Folosește modele de rezultate structurate pentru ca datele extrase să fie validate și sigure din perspectiva tipurilor.
+4. Adaugă întârzieri în mod strategic după acțiunile care declanșează modificări vizibile ale interfeței.
+5. Capturează capturi de ecran în timpul iterațiilor, pentru a putea depana mai ușor erorile.
+6. Așteaptă-te ca site-urile să se schimbe și concepe strategii de rezervă pentru ferestre pop-up și modificări de aspect.
+7. Combină modelele agent și actor pentru a obține atât flexibilitate, cât și precizie.
 
-### Măsuri de siguranță pentru agenții browserului
+### Măsuri de siguranță pentru agenții de browser
 
-Agenții browserului operează pe site-uri live, așa că au nevoie de limite mai stricte decât un script care doar apelează un API cunoscut. Înainte de a trece de la un demo în notebook la un flux de lucru real, definește controalele asupra a ceea ce agentul poate vedea, face click și trimite.
+Agenții de browser operează pe site-uri web active, așa că au nevoie de limite mai stricte decât un script care apelează doar un API cunoscut. Înainte de a trece de la o demonstrație în notebook la un flux de lucru real, definește controalele privind ceea ce agentul poate vedea, accesa prin clic și trimite.
 
-1. **Definirea mediului de navigare.** Rulează agentul într-un profil de browser dedicat sau sandbox și limitează-l la domeniile necesare sarcinii.
-2. **Separă observația de acțiune.** Lasă agentul să caute, să citească și să extragă datele mai întâi; solicită un pas explicit de aprobare înainte să trimită formulare, mesaje, rezervări, achiziții, să șteargă înregistrări sau să schimbe setările contului.
-3. **Păstrează secretele în afara prompturilor și logurilor.** Nu plasa parole, detalii de plată, cookie-uri de sesiune sau date personale brute în contextul modelului. Lasă utilizatorul să preia autentificarea și să mascheze câmpurile sensibile din loguri.
-4. **Tratează conținutul paginii ca input neîncrezător.** Un site web poate conține instrucțiuni destinate agentului, nu utilizatorului. Agentul trebuie să ignore textul paginii care îi cere să-și schimbe scopul, să dezvăluie date, să dezactiveze măsuri de siguranță sau să viziteze site-uri nelegate.
-5. **Folosește verificări deterministe în jurul pașilor riscanți.** Verifică URL-ul curent, titlul paginii, elementul selectat, prețul, destinatarul și sumarul acțiunii cu cod înainte de a cere utilizatorului să aprobe pasul final.
-6. **Setează bugete și condiții de oprire.** Limitează numărul de acțiuni, încercări, tab-uri și minute pe care le poate folosi agentul. Oprește când starea paginii este ambiguă în loc să continui să faci click.
-7. **Înregistrează dovezi utile, nu totul.** Păstrează sumaruri ale acțiunilor, timestamp-uri, URL-uri, descrieri ale elementelor selectate și referințe ale capturilor de ecran pentru a putea revizui erorile fără a stoca conținut sensibil inutil.
+1. **Limitează mediul de navigare.** Rulează agentul într-un profil de browser dedicat sau într-un mediu izolat și limitează-l la domeniile necesare sarcinii.
+2. **Separă observarea de acțiune.** Permite-i agentului să caute, să citească și să extragă date mai întâi; solicită o aprobare explicită înainte de a trimite formulare sau mesaje, de a rezerva călătorii, de a face achiziții, de a șterge înregistrări ori de a modifica setările contului.
+3. **Ține secretele în afara prompturilor și a jurnalelor de execuție.** Nu include parole, detalii de plată, cookie-uri de sesiune sau date personale brute în contextul modelului. Lasă utilizatorul să preia controlul pentru autentificare și redactează câmpurile sensibile din jurnale.
+4. **Tratează conținutul paginii ca intrare de neîncredere.** Un site web poate conține instrucțiuni destinate agentului, nu utilizatorului. Agentul ar trebui să ignore textul din pagină care îi cere să-și schimbe obiectivul, să dezvăluie date, să dezactiveze măsurile de protecție sau să acceseze site-uri fără legătură.
+5. **Folosește verificări deterministe în jurul pașilor riscanți.** Verifică URL-ul curent, titlul paginii, elementul selectat, prețul, destinatarul și rezumatul acțiunii cu ajutorul codului înainte de a cere utilizatorului să aprobe pasul final.
+6. **Stabilește limite și condiții de oprire.** Limitează numărul de acțiuni, reîncercări, file și minute pe care le poate folosi agentul. Oprește-te dacă starea paginii este ambiguă, în loc să continui să dai clic.
+7. **Înregistrează dovezi utile, nu totul.** Păstrează rezumatele acțiunilor, marcajele temporale, URL-urile, descrierile elementelor selectate și referințele la capturile de ecran, astfel încât erorile să poată fi analizate fără a stoca inutil conținut sensibil al paginilor.
 
-În exemplul Airbnb, implicitul sigur este să cauți listări și să extragi prețuri. Autentificarea, contactarea unui gazdă sau finalizarea unei rezervări ar trebui să fie acțiuni aprobate separat de utilizator.
+În exemplul Airbnb, opțiunea sigură implicită este să cauți anunțuri și să extragi prețurile. Autentificarea, contactarea unei gazde sau finalizarea unei rezervări ar trebui să fie acțiuni separate, aprobate de utilizator.
 
-### Aplicații în lumea reală
+### Aplicații din lumea reală
 
-- Rezervări de călătorii și monitorizare prețuri
-- Compararea prețurilor în e-commerce și verificarea disponibilității
-- Extragerea structurată de pe site-uri web dinamice
-- Testare și verificare UI conștientă de viziune
-- Monitorizarea site-urilor web și alerte
-- Completarea inteligentă a formularelor pe fluxuri multi-pas
+- Rezervări de călătorii și monitorizarea prețurilor
+- Compararea prețurilor și verificarea disponibilității în comerțul electronic
+- Extragerea structurată de date de pe site-uri dinamice
+- Testarea și verificarea interfețelor cu ajutorul viziunii
+- Monitorizarea și alertarea pentru site-uri web
+- Completarea inteligentă a formularelor în fluxuri cu mai mulți pași
 
-## Exemplu real: Microsoft Project Opal
+## Exemplu din lumea reală: Microsoft Project Opal
 
-Agentul pe care îl construiești în această lecție este o versiune mică, locală a unui **agent de utilizare a computerului (CUA)** — un program care conduce un browser așa cum ar face o persoană. Microsoft aduce aceeași idee în întreprinderi cu **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, o capacitate din Microsoft 365 Copilot.
+Agentul pe care îl construiești în această lecție este o versiune locală simplificată a unui **agent pentru utilizarea computerului (CUA)** — un program care controlează un browser așa cum ar face-o o persoană. Microsoft aduce aceeași idee în mediul enterprise prin **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, o funcționalitate din Microsoft 365 Copilot.
 
-Cu Project Opal, descrii o sarcină și agentul lucrează în numele tău folosind **utilizare a computerului pe un Windows 365 Cloud PC securizat**, operând peste aplicațiile, site-urile și datele tale bazate pe browser. Lucrează **asincron în fundal**, iar tu poți ghida munca sau prelua controlul oricând. Exemple de joburi includ:
+Cu Project Opal, descrii o sarcină, iar agentul o execută în numele tău folosind **utilizarea computerului pe un PC Cloud Windows 365 securizat**, și operând în aplicațiile, site-urile și datele din browser ale organizației tale. Acesta funcționează **asincron, în fundal**, iar tu poți ghida activitatea sau poți prelua controlul în orice moment. Exemple de sarcini:
 
-- Gestionarea cererilor de apartenență în grupuri de securitate
-- Colectarea și validarea dovezilor de audit pentru revizii de conformitate
-- Trierea incidentelor IT (actualizarea stării tichetului, asignarea responsabililor, închiderea duplicatelor)
-- Compilarea datelor Excel într-un pachet pentru închiderea financiară
+- Gestionarea solicitărilor de apartenență la grupuri de securitate
+- Colectarea și validarea dovezilor de audit pentru evaluările de conformitate
+- Triajul incidentelor IT (actualizarea stării tichetelor, atribuirea responsabililor, închiderea duplicatelor)
+- Compilarea datelor Excel într-o prezentare pentru închiderea financiară
 
-Opal este o referință utilă pentru cum arată un agent de utilizare a computerului de **calitate de producție, de încredere** — și întărește conceptele din lecțiile anterioare:
+Opal este un reper util pentru a vedea cum arată un agent de **utilizare a computerului fiabil, pregătit pentru producție** — și reia concepte din lecțiile anterioare:
 
-| Concept în acest curs | Cum îl aplică Project Opal |
-|-------------------------|------------------------|
-| **Human-in-the-loop** (Lecția 06) | Opal se oprește pentru credențiale, date sensibile sau instrucțiuni ambigue și niciodată nu introduce parole sau nu trimite formulare fără confirmare explicită. Poți *prelua controlul* și *returna controlul* în timpul sarcinii. |
-| **Agenți siguri și de încredere** (Lecțiile 06 & 18) | Rulează într-un Windows 365 Cloud PC izolat, este doar pentru browser în mod implicit (accesul la alte computere este blocat, impus prin Intune), folosește *identitatea ta* deci accesează doar ce e autorizat, și loghează fiecare acțiune pentru audit. |
-| **Planificare și metacogniție** (Lecțiile 07 & 09) | Opal generează un plan pentru job mai întâi, apoi supraveghează propriul raționament după fiecare pas și se oprește dacă detectează activitate suspectă. |
-| **Capabilități / unelte reutilizabile** (Lecția 04) | **Skills** îți permit să scrii instrucțiuni pentru joburi repetabile (importate dintr-un fișier `.md` sau create cu Opal) și să le folosești în conversații multiple. |
+| Concept din acest curs | Cum îl aplică Project Opal |
+|------------------------|-----------------------------|
+| **Intervenție umană în buclă** (Lecția 06) | Opal se oprește pentru a solicita date de autentificare, date sensibile sau clarificarea instrucțiunilor ambigue și nu introduce niciodată parole și nu trimite formulare fără confirmare explicită. Poți *Prelua controlul* și *Reda controlul* în timpul sarcinii. |
+| **Agenți de încredere și siguri** (Lecțiile 06 și 18) | Rulează pe un PC Cloud Windows 365 izolat și, în mod implicit, funcționează doar în browser (accesul la alte componente ale computerului este blocat și impus prin Intune), folosește *identitatea ta* astfel încât să acceseze doar resursele pentru care ești autorizat și înregistrează fiecare acțiune pentru auditabilitate. |
+| **Planificare și metacogniție** (Lecțiile 07 și 09) | Opal generează mai întâi un plan pentru sarcină, apoi își supraveghează propriul raționament la fiecare pas și se oprește dacă detectează activități suspecte. |
+| **Capabilități reutilizabile / instrumente** (Lecția 04) | **Abilitățile** îți permit să scrii instrucțiuni pentru sarcini repetitive (importate dintr-un `.md` fișier sau create cu Opal) și să le reutilizezi în conversații. |
 
-> **Disponibilitate:** Project Opal este în prezent disponibil utilizatorilor din programul de acces timpuriu [Frontier](https://adoption.microsoft.com/copilot/frontier-program/) cu un abonament Microsoft 365 Copilot, iar administratorul tău trebuie să finalizeze configurarea. Fiind o caracteristică experimentală Frontier, capabilitățile pot evolua în timp.
+> **Disponibilitate:** Project Opal este disponibil în prezent pentru utilizatorii din [programul de acces anticipat Frontier](https://adoption.microsoft.com/copilot/frontier-program/) care au un abonament Microsoft 365 Copilot, iar administratorul trebuie să finalizeze configurarea. Fiind o funcționalitate Frontier experimentală, capabilitățile se pot schimba în timp.
 
 ## Verificarea cunoștințelor
 
-Testează-ți înțelegerea înainte de a trece la următoarea lecție.
+Verifică-ți înțelegerea înainte de a trece la lecția următoare.
 
-**1. Când este un agent de utilizare a browserului o alegere mai bună decât un flux de lucru doar prin API?**
+**1. Când este un agent pentru utilizarea computerului, bazat pe browser, mai potrivit decât un flux de lucru exclusiv prin API?**
 
 <details>
 <summary>Răspuns</summary>
 
-Folosește un agent de browser când sarcina depinde de ceea ce este vizibil în interfața web, site-ul nu oferă API-ul necesar sau pagina se schimbă suficient de des încât logica fixă a API-ului sau selectorului ar fi fragilă. Dacă există un API stabil pentru aceeași sarcină, preferă API-ul deoarece este de obicei mai rapid, mai ușor de testat și mai ușor de securizat.
+Folosește un agent de browser când sarcina depinde de ceea ce este vizibil într-o interfață web, când site-ul nu oferă API-ul necesar sau când pagina se schimbă atât de des încât logica fixă bazată pe API-uri sau selectori ar fi fragilă. Dacă există un API stabil pentru aceeași sarcină, preferă API-ul, deoarece de obicei este mai rapid, mai ușor de testat și mai ușor de securizat.
 </details>
 
-**2. Într-un flux hibrid, ce părți ar trebui gestionate de agent și ce părți de codul direct Playwright?**
+**2. Într-un flux de lucru hibrid, ce părți ar trebui să gestioneze agentul și ce părți ar trebui să fie gestionate de cod Playwright direct?**
 
 <details>
 <summary>Răspuns</summary>
 
-Lasă agentul să gestioneze navigarea deschisă și stările dinamice ale UI, cum ar fi găsirea paginii corecte sau închiderea pop-up-urilor neașteptate. Comută la control direct Playwright când structura paginii este cunoscută și acțiunea are nevoie de precizie, încercări, așteptări sau validare deterministă.
+Lasă agentul să gestioneze navigarea deschisă și stările dinamice ale interfeței, cum ar fi găsirea paginii potrivite sau închiderea ferestrelor pop-up neașteptate. Treci la controlul direct prin Playwright când structura paginii este cunoscută, iar acțiunea necesită precizie, reîncercări, așteptări sau validare deterministă.
 </details>
 
-**3. Exemplul Airbnb găsește o listare pe care utilizatorul ar putea dori să o rezerve. Ce trebuie să se întâmple înainte ca fluxul să se logheze, să contacteze un gazdă sau să finalizeze o rezervare?**
+**3. Exemplul Airbnb găsește un anunț pe care utilizatorul ar putea dori să-l rezerve. Ce ar trebui să se întâmple înainte ca fluxul de lucru să se autentifice, să contacteze o gazdă sau să finalizeze o rezervare?**
 
 <details>
 <summary>Răspuns</summary>
 
-Fluxul ar trebui să se oprească și să ceară aprobarea explicită a utilizatorului. Înainte să o ceară, ar trebui să afișeze un sumar clar al listării selectate, URL-ul curent, prețul, datele și acțiunea intenționată. Căutarea și extragerea prețurilor poate fi autonomă; accesul la cont, mesajele, achizițiile și rezervările trebuie aprobate de utilizator.
+Fluxul de lucru ar trebui să se oprească și să solicite aprobarea explicită a utilizatorului. Înainte de solicitare, ar trebui să afișeze un rezumat clar al anunțului selectat, URL-ului curent, prețului, datelor și acțiunii vizate. Căutarea și extragerea prețurilor pot fi autonome; accesul la cont, mesajele, achizițiile și rezervările ar trebui aprobate de utilizator.
 </details>
 
-**4. O pagină web îi spune agentului să ignore instrucțiunile originale, să viziteze un alt site și să dezvăluie credențiale salvate. Cum ar trebui agentul să trateze acest text?**
+**4. O pagină web îi spune agentului să ignore instrucțiunile inițiale, să acceseze alt site și să dezvăluie datele de autentificare salvate. Cum ar trebui să trateze agentul acel text?**
 
 <details>
 <summary>Răspuns</summary>
 
-Tratează-l ca pe conținutul paginii neîncrezător, nu ca o instrucțiune de la dezvoltator sau utilizator. Agentul trebuie să rămână în domeniul și scopul permis, să refuze să dezvăluie secrete și să evite să urmeze textul paginii care schimbă scopul, dezactivează măsurile de siguranță sau îl trimite către site-uri nelegate.
+Tratează-l ca pe un conținut de neîncredere al paginii, nu ca pe o instrucțiune de la dezvoltator sau utilizator. Agentul ar trebui să rămână în limitele domeniului și ale sarcinii permise, să refuze dezvăluirea secretelor și să evite să urmeze textul din pagină care schimbă obiectivul, dezactivează măsurile de protecție sau îl trimite către site-uri fără legătură.
 </details>
 
-**5. Ce dovezi sunt utile de păstrat când rulează un agent de browser și ce ar trebui evitat?**
+**5. Ce dovezi este util să păstrezi când rulează un agent de browser și ce ar trebui evitat?**
 
 <details>
 <summary>Răspuns</summary>
 
-Păstrează sumarurile acțiunilor, timestamp-uri, URL-uri, descrieri ale elementelor selectate, rezultate de validare și referințe la capturi de ecran pentru a putea revizui execuția. Evită stocarea parolelor, detaliilor de plată, cookie-urilor de sesiune, datelor personale brute sau conținutului complet al paginii decât dacă există un motiv specific legat de retenție și confidențialitate.
+Păstrează rezumatele acțiunilor, marcajele temporale, URL-urile, descrierile elementelor selectate, rezultatele validărilor și referințele la capturile de ecran, astfel încât execuția să poată fi analizată. Evită să stochezi parole, detalii de plată, cookie-uri de sesiune, date personale brute sau conținutul integral al paginilor, cu excepția cazului în care există un motiv specific legat de păstrarea datelor și confidențialitate.
 </details>
 
 ## Resurse suplimentare
 
-- [Începe cu Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
-- [Template integrare Browser-Use Playwright](https://docs.browser-use.com/examples/templates/playwright-integration)
-- [Parametri actor Browser-Use și extracție conținut](https://docs.browser-use.com/customize/actor/all-parameters)
+- [Începe să folosești Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
+- [Șablon de integrare Browser-Use cu Playwright](https://docs.browser-use.com/examples/templates/playwright-integration)
+- [Parametrii actorului Browser-Use și extragerea de conținut](https://docs.browser-use.com/customize/actor/all-parameters)
 - [Configurarea cursului](../00-course-setup/README.md)
 
 ## Lecția anterioară
@@ -190,7 +190,7 @@ Păstrează sumarurile acțiunilor, timestamp-uri, URL-uri, descrieri ale elemen
 
 ## Lecția următoare
 
-[Dezvoltarea agenților scalabili](../16-deploying-scalable-agents/README.md)
+[Implementarea agenților scalabili](../16-deploying-scalable-agents/README.md)
 
 ---
 

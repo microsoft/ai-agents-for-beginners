@@ -1,28 +1,28 @@
 # Contribuții
 
-Acest proiect primește contribuții și sugestii. Majoritatea contribuțiilor necesită să fiți de acord cu un Acord de Licență pentru Contribuitori (CLA) prin care declarați că aveți dreptul și acordați efectiv drepturile de a folosi contribuția dumneavoastră. Pentru detalii, vizitați <https://cla.opensource.microsoft.com>.
+Acest proiect încurajează contribuțiile și sugestiile. Majoritatea contribuțiilor necesită să fiți de acord cu un Acord de licență pentru contribuitori (CLA) prin care declarați că aveți dreptul și că acordați efectiv drepturile de utilizare a contribuției dumneavoastră. Pentru detalii, vizitați <https://cla.opensource.microsoft.com>.
 
-Când trimiteți un pull request, un bot CLA va determina automat dacă trebuie să furnizați un CLA și va marca pull request-ul corespunzător. Urmați instrucțiunile oferite de bot. Va trebui să faceți acest lucru o singură dată pentru toate depozitele care folosesc CLA-ul Microsoft.
+Când trimiteți o solicitare de integrare, un bot CLA va stabili automat dacă trebuie să furnizați un CLA și va adăuga marcajele corespunzătoare solicitării. Urmați instrucțiunile furnizate de bot. Va trebui să faceți acest lucru o singură dată pentru toate depozitele care utilizează CLA-ul Microsoft.
 
 ## Codul de conduită
 
-Acest proiect a adoptat [Codul de conduită Open Source Microsoft](https://opensource.microsoft.com/codeofconduct/). Pentru mai multe informații, consultați [Întrebări frecvente despre Codul de conduită](https://opensource.microsoft.com/codeofconduct/faq/) sau contactați [opencode@microsoft.com](mailto:opencode@microsoft.com) pentru întrebări sau comentarii suplimentare.
+Acest proiect a adoptat [Codul de conduită Microsoft pentru surse deschise](https://opensource.microsoft.com/codeofconduct/). Pentru mai multe informații, consultați [Întrebări frecvente despre codul de conduită](https://opensource.microsoft.com/codeofconduct/faq/) sau contactați [opencode@microsoft.com](mailto:opencode@microsoft.com) dacă aveți întrebări sau comentarii suplimentare.
 
-## Ghiduri pentru pull request-uri
+## Ghid pentru solicitările de integrare
 
-- Păstrați fiecare pull request concentrat pe o singură schimbare logică.
-- Testați blocurile de note și exemplele de cod afectate înainte de a le trimite.
-- Actualizați documentația lecției relevante când adăugați sau modificați un exemplu.
-- Modificați doar conținutul sursă în limba engleză. Traducerile sunt gestionate de fluxul automat de traducere.
-- Nu salvați autentificări, fișiere `.env`, fișiere temporare sau artefacte de dezvoltare generate.
+- Concentrați fiecare solicitare de integrare pe o singură modificare logică.
+- Testați notebookurile și exemplele de cod afectate înainte de trimitere.
+- Actualizați documentația lecției relevante atunci când adăugați sau modificați un exemplu.
+- Editați numai conținutul-sursă în limba engleză. Traducerile sunt gestionate prin fluxul de lucru automatizat de traducere.
+- Nu includeți în commit acreditări, `.env` fișiere, fișiere temporare sau artefacte de dezvoltare generate.
 
-## Domeniul editorial și produsele terțe
+## Domeniul editorial și produsele terților
 
-Acest curriculum se concentrează pe tehnologiile Microsoft și pe standarde deschise neutre față de furnizori. Contribuțiile ar trebui să servească un scop educațional clar și să nu fie destinate în mod principal pentru a introduce sau promova un produs comercial terț, un serviciu găzduit, un router model, SDK, server MCP sau altă ofertă specifică unui furnizor.
+Această programă se axează pe tehnologiile Microsoft și pe standarde deschise neutre din punct de vedere al furnizorilor. Contribuțiile trebuie să servească unui scop educațional clar și nu trebuie să aibă ca scop principal introducerea sau promovarea unui produs comercial terț, a unui serviciu găzduit, a unui router de modele, a unui SDK, a unui server MCP sau a unei alte oferte specifice unui furnizor.
 
-Software-ul open-source și dependențele terțe pot fi menționate atunci când sunt necesare pentru a explica un standard deschis sau un scenariu de interoperabilitate, sunt prezentate neutru și nu se axează pe un produs sau punct final găzduit specific unui furnizor. Dacă contribuția propusă include un produs sau serviciu specific unui furnizor, deschideți un issue și obțineți aprobarea administratorului înainte de a trimite un pull request.
+Software-ul cu sursă deschisă și dependențele de la terți pot fi menționate atunci când sunt necesare pentru a explica un standard deschis sau un scenariu de interoperabilitate, sunt prezentate în mod neutru și nu se axează pe produsul sau serviciul găzduit al unui furnizor. Dacă propunerea dumneavoastră de contribuție include un produs sau un serviciu specific unui furnizor, deschideți o problemă și obțineți aprobarea responsabililor de mentenanță înainte de a trimite o solicitare de integrare.
 
-Contributorii trebuie să dezvăluie orice angajare, deținere, sponsorizare sau altă afiliere relevantă cu un produs sau serviciu menționat în contribuția lor. Nu includeți afirmații nesusținute privind prețuri, performanță, securitate, confidențialitate sau comparații. Exemplele funcționale nu trebuie să transmită date ale cursanților sau să efectueze acțiuni publice printr-un serviciu extern terț în mod implicit.
+Contribuitorii trebuie să dezvăluie orice relație relevantă de angajare, proprietate, sponsorizare sau altă afiliere cu un produs sau serviciu menționat în contribuția lor. Nu includeți afirmații nesusținute despre prețuri, performanță, securitate, confidențialitate sau comparații. Exemplele executabile nu trebuie să transmită datele cursanților și nici să efectueze în mod implicit acțiuni publice prin intermediul unui serviciu extern terț.
 
 ---
 

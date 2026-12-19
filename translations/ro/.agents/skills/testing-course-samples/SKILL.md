@@ -1,81 +1,101 @@
 ---
 name: testing-course-samples
-description: "Use when asked to validate, test, smoke-test, or run the course's notebook and code samples against a live Microsoft Foundry / Azure OpenAI configuration. Covers environment setup (.env, az login, packages), the scripts/validate-notebooks.ps1 runner, interpreting PASS/FAIL results, and which lessons need extra resources (Azure AI Search, GitHub MCP, Foundry Local, Playwright)."
 ---
-# Testarea Exemplelor din Curs
+# Testarea exemplelor cursului
 
-Verificați dacă caietele de lecție și exemplele de cod funcționează cu o configurare live
-Microsoft Foundry / Azure OpenAI. Repozitoriul include un executabil la
+Validați că notebookurile lecțiilor și exemplele de cod rulează cu o instanță activă de
+Microsoft Foundry / și o configurație Azure OpenAI. Depozitul include un runner la
 [`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) care
-rulează fiecare caiet Python fără interfață și afișează o matrice PASS/FAIL.
+execută fiecare notebook Python fără interfață grafică și afișează o matrice/PASS/FAIL.
 
-## Când să utilizați
-- "Validarea tuturor caietelor / exemplelor în raport cu abonamentul meu Azure."
-- "Testare rapidă a cursului după actualizarea pachetelor sau schimbarea modelelor."
-- "Care lecții mai trec / eșuează live?"
+## Când se utilizează
+- „Validați toate notebookurile / și exemplele folosind abonamentul meu Azure.”
+- „Testați rapid cursul după actualizarea pachetelor sau schimbarea modelelor.”
+- „Ce lecții încă trec / sau eșuează în mediul activ?”
 
-Nu utilizați **pentru** GitHub Action AI Smoke Test (care validează agenții *deployed*
-găzduiți — vezi [`tests/README.md`](../../../tests/README.md)). Această abilitate
-rulează caietele local.
+Nu **folosiți** această funcționalitate pentru acțiunea GitHub AI Smoke Test (care validează *agenți găzduiți*
+implementați — consultați [`tests/README.md`](../../../tests/README.md)). Această competență
+rulează notebookurile local.
 
-## Condiții preliminare (verificați întâi)
+## Cerințe preliminare (de verificat mai întâi)
+Înainte de a porni Python sau de a instala dependențe, examinați runnerul și
+conținutul fiecărui notebook pe care intenționați să-l executați. Folosiți `-List` pentru a previzualiza selecția
+fără a porni Python. Nu executați ramuri PR neverificate sau clone modificate
+într-un mediu cu acreditări.
+
 1. **Python 3.12+** cu dependențele cursului: `python -m pip install -r requirements.txt`
    plus executorul: `python -m pip install nbconvert ipykernel`.
-2. **`.env` la rădăcina repo-ului** (copiat din [`.env.example`](../../../../../.env.example)) cu cel puțin:
-   - `AZURE_AI_PROJECT_ENDPOINT` — punctul final al proiectului Foundry
+2. **`.env` în rădăcina depozitului** (copiat din [`.env.example`](../../../../../.env.example)) cu cel puțin:
+   - `AZURE_AI_PROJECT_ENDPOINT` — endpointul proiectului Foundry
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — un deployment neînvechit (de exemplu `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — o implementare care nu este depreciată (de exemplu, `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) și `AZURE_OPENAI_DEPLOYMENT`
      pentru lecțiile care apelează direct Azure OpenAI (Lecția 06, 02-azure-openai, 14 handoff/human-loop).
-3. **`az login`** finalizat — exemplele se autentifică cu `AzureCliCredential` (Entra ID, fără cheie).
-4. Verificați existența deployment-ului modelului:
+3. **`az login`** finalizat — exemplele se autentifică folosind `AzureCliCredential` (Entra ID, fără cheie).
+4. Verificați dacă implementarea modelului există:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
 ## Rularea validării
 ```powershell
-# All Python notebooks (skips .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# A single lesson, with a longer per-cell timeout
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Just list what would run (no execution)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Explicit interpreter (if `python` is not on PATH, e.g. Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-Scriptul scrie copii executate, jurnale pe caiet și `results.json` în
-`$env:TEMP\aiab-nbval` și iese cu numărul erorilor.
+Execuția eșuează în mod implicit fără `-TrustSelectedNotebooks` și o selecție
+(`-Filter`, `-Only`sau `-All`). `-All` nu pot fi combinate cu filtrele de selecție.
+Filtrele sunt selectori de conveniență, nu limite de securitate; caracterele joker largi pot
+include notebookuri nou adăugate. Examinați conținutul selectat, nu doar numele fișierelor.
 
-Eșecurile tranzitorii (limitele de rată HTTP 429 pe abonamente partajate, o
-ezitare ocazională a token-ului `AzureCliCredential`, sau un timeout) sunt reîncercate automat
-(`-Retries`, implicit 2, cu retragere `-RetryDelaySeconds`, implicit 20). Dacă un
-deployment de model produce frecvent eroarea 429, verificați cota GlobalStandard
-TPM a abonamentului (`az cognitiveservices usage list -l <region>`) — creșterea capacității unui
-singur deployment nu ajută dacă *cota* abonamentului este epuizată.
+Confirmarea de încredere **nu este un sandbox,**, o verificare a semnăturii sau o garanție că
+un notebook este sigur. Codul notebookului rulează cu privilegiile utilizatorului și poate accesa
+fișierele care pot fi citite, (inclusiv `.env`)variabilele de mediu moștenite, resursele de rețea
+și acreditările Azure disponibile. Un notebook urmărit în Git sau un arbore Git curat
+nu constituie o dovadă de încredere. Un runner modificat cu intenții malițioase își poate elimina propria barieră.
+Folosiți un runner de încredere și o izolare aplicată separat, fără acreditări sau
+montări sensibile, dacă trebuie să inspectați sau să executați cod cu adevărat neverificat.
+
+Scriptul scrie copii executate, jurnale pentru fiecare notebook și `results.json` în
+`$env:TEMP\aiab-nbval` și se închide cu numărul de eșecuri.
+
+Eșecurile tranzitorii (limitele de rată HTTP 429 ale abonamentului partajat, o întrerupere ocazională a
+`AzureCliCredential` tokenului sau o expirare a timpului de așteptare) sunt reîncercate automat
+(`-Retries`, valoarea implicită fiind 2, cu `-RetryDelaySeconds` retragere exponențială, valoarea implicită fiind 20). Dacă o
+implementare de model primește frecvent răspunsuri 429, verificați cota GlobalStandard a abonamentului
+TPM (`az cognitiveservices usage list -l <region>`) — creșterea capacității unei singure
+implementări nu ajută atunci când *abonamentul* și-a epuizat cota.
 
 ## Interpretarea rezultatelor
-- `PASS` — caietul a rulat complet fără eroare într-o celulă.
-- `FAIL` — este afișat primul rând `*Error` / `*Exception`; deschideți fișierul
-  `log_*.txt` corespunzător din directorul de ieșire pentru urmărirea completă a erorii.
-- O singură eroare a unui caiet este limitată la `-Timeout` (pe celulă), astfel încât o celulă
-  uman-in-the-loop blocată apare ca `StdinNotImplementedError` și nu rămâne blocată.
+- `PASS` — notebookul a rulat de la un capăt la altul fără erori în celule.
+- `FAIL` — este afișată prima `*Error` / `*Exception` linie; deschideți fișierul corespunzător
+  `log_*.txt` din directorul de ieșire pentru întreaga urmă a stivei.
+- Eșecul unui singur notebook este limitat la `-Timeout` (fiecare celulă), astfel încât o celulă blocată
+  cu intervenție umană este semnalată ca `StdinNotImplementedError` în loc să blocheze execuția.
 
-## Lecții care necesită resurse suplimentare (se așteaptă să eșueze fără ele)
-| Lecția | Cerință suplimentară |
+## Lecții care necesită resurse suplimentare (se așteaptă să eșueze fără acestea)
+| Lecție | Cerință suplimentară |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, cheie) — are o rută fallback în memorie |
-| 11 MCP / GitHub | Server GitHub MCP + PAT |
-| 13 memorare (cognee) | `cognee` configurat cu un furnizor de model |
-| 15 folosire browser | Browsere Playwright instalate (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 agent local | Runtime Foundry Local + model Qwen descărcat (pe dispozitiv, fără cloud) |
-| Caiete `*-dotnet-*` | Kernel .NET Interactive (exclus implicit; folosiți `-IncludeDotnet`) |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, cheie) — are o cale de rezervă în memorie |
+| 11 MCP / GitHub | server GitHub MCP + PAT |
+| 13 memorie (cognee) | `cognee` configurat cu un furnizor de modele |
+| 15 browser-use | browsere Playwright instalate (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 agent local | runtime Foundry Local + un model Qwen descărcat (pe dispozitiv, fără cloud) |
+| `*-dotnet-*` notebookurile | nucleul .NET Interactive (exclus în mod implicit; folosiți `-IncludeDotnet`) |
 
-## Raportare înapoi
-Rezumați într-un tabel PASS/FAIL grupat pe lecție. Separați regresiile reale
-(bug-uri de cod/configurație de reparat) de lipsurile din mediu (Search/Foundry Local/PAT lipsă),
-și citați `log_*.txt` care eșuează pentru fiecare eșec real.
+## Raportare
+Rezumați într-un tabel PASS//FAIL grupat după lecție. Separați regresiile reale
+(de cod/și erorile de configurare care trebuie remediate) de lipsurile din mediu (Search lipsă/Foundry Local/PAT),
+și citați `log_*.txt` pentru fiecare eșec real.
 
 ---
 

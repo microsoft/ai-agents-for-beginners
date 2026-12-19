@@ -1,116 +1,116 @@
-[![Cum să proiectezi agenți AI buni](../../../translated_images/ro/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![Cum să proiectezi agenți AI eficienți](../../../translated_images/ro/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
-> _(Fă clic pe imaginea de mai sus pentru a vedea videoclipul acestei lecții)_
-# Principii de proiectare agentică AI
+> _(Fă clic pe imaginea de mai sus pentru a viziona videoclipul acestei lecții)_
+# Principiile de proiectare agentică pentru AI
 
 ## Introducere
 
-Există multe moduri de a aborda construirea sistemelor agentice AI. Având în vedere că ambiguitatea este o caracteristică, nu o eroare, în proiectarea IA generative, uneori le este dificil inginerilor să-și dea seama de unde să înceapă. Am creat un set de principii de proiectare UX centrate pe oameni, pentru a le permite dezvoltatorilor să construiască sisteme agentice centrate pe clienți, care să le rezolve nevoile de afaceri. Aceste principii de proiectare nu reprezintă o arhitectură prescriptivă, ci mai degrabă un punct de plecare pentru echipele care definesc și dezvoltă experiențe agentice.
+Există multe moduri de a aborda construirea sistemelor agentice de AI. Având în vedere că ambiguitatea este o caracteristică, nu un defect, în proiectarea AI generative, uneori le este dificil inginerilor să-și dea seama de unde să înceapă. Am creat un set de principii de proiectare UX centrate pe oameni, pentru a le permite dezvoltatorilor să construiască sisteme agentice centrate pe client, care să răspundă nevoilor afacerii lor. Aceste principii de proiectare nu reprezintă o arhitectură prescriptivă, ci mai degrabă un punct de plecare pentru echipele care definesc și dezvoltă experiențe cu agenți.
 
 În general, agenții ar trebui să:
 
-- Extindă și amplifice capacitățile umane (brainstorming, rezolvarea problemelor, automatizare etc.)
-- Acopere lacunele de cunoștințe (să mă pună la curent cu domenii de cunoștințe, traducere etc.)
-- Faciliteze și sprijine colaborarea în modurile în care noi, ca indivizi, preferăm să lucrăm cu ceilalți
-- Ne ajute să devenim versiuni mai bune ale noastre (de exemplu, antrenor de viață/organizator de sarcini, ajutându-ne să învățăm abilități de reglare emoțională și mindfulness, să ne dezvoltăm reziliența etc.)
+- Extindă și amplifice capacitățile umane (generare de idei, rezolvarea problemelor, automatizare etc.)
+- Acopere lacunele de cunoștințe (să mă ajute să mă pun la curent cu domenii de cunoaștere, traduceri etc.)
+- Faciliteze și să sprijine colaborarea în modurile în care preferăm, ca indivizi, să lucrăm cu ceilalți
+- Ne ajute să devenim versiuni mai bune ale noastre (de exemplu, antrenor de viață/coordonator de sarcini, care ne ajută să învățăm reglarea emoțională și abilitățile de mindfulness, să ne dezvoltăm reziliența etc.)
 
 ## Ce vei învăța în această lecție
 
 - Care sunt principiile de proiectare agentică
-- Ce îndrumări trebuie urmate la implementarea acestor principii de proiectare
+- Care sunt câteva recomandări de urmat la implementarea acestor principii de proiectare
 - Care sunt câteva exemple de utilizare a principiilor de proiectare
 
 ## Obiective de învățare
 
-După finalizarea acestei lecții, vei putea:
+După parcurgerea acestei lecții, vei putea să:
 
-1. Să explici care sunt principiile de proiectare agentică
-2. Să explici îndrumările pentru utilizarea principiilor de proiectare agentică
-3. Să înțelegi cum să construiești un agent folosind principiile de proiectare agentică
+1. Explici ce sunt principiile de proiectare agentică
+2. Explici recomandările pentru utilizarea principiilor de proiectare agentică
+3. Înțelegi cum să construiești un agent folosind principiile de proiectare agentică
 
 ## Principiile de proiectare agentică
 
-![Principii de proiectare agentică](../../../translated_images/ro/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Principiile de proiectare agentică](../../../translated_images/ro/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Agentul (spațiu)
+### Agent (Spațiu)
 
-Acesta este mediul în care funcționează agentul. Aceste principii ne ghidează în proiectarea agenților care interacționează cu lumile fizice și digitale.
+Acesta este mediul în care funcționează agentul. Aceste principii ne ghidează în proiectarea agenților care interacționează în lumi fizice și digitale.
 
-- **Conectare, nu izolare** – ajută la conectarea oamenilor cu alți oameni, evenimente și cunoștințe care pot fi puse în practică, pentru a facilita colaborarea și conectarea.
+- **Conectare, nu înlocuire** – ajută la conectarea oamenilor cu alte persoane, evenimente și cunoștințe utile, pentru a facilita colaborarea și conexiunile.
 - Agenții ajută la conectarea evenimentelor, cunoștințelor și oamenilor.
-- Agenții îi apropie pe oameni. Nu sunt proiectați să-i înlocuiască sau să-i desconsidere.
+- Agenții îi apropie pe oameni. Nu sunt concepuți să înlocuiască sau să desconsidere oamenii.
 - **Ușor accesibil, dar uneori invizibil** – agentul funcționează în mare parte în fundal și ne atrage atenția doar atunci când este relevant și potrivit.
-  - Agentul este ușor de descoperit și accesibil utilizatorilor autorizați pe orice dispozitiv sau platformă.
-  - Agentul acceptă intrări și oferă ieșiri multimodale (sunet, voce, text etc.).
-  - Agentul poate trece fără probleme din prim-plan în fundal și de la proactiv la reactiv, în funcție de modul în care percepe nevoile utilizatorului.
-  - Agentul poate funcționa într-o formă invizibilă, însă traseul proceselor sale din fundal și colaborarea cu alți agenți sunt transparente pentru utilizator și pot fi controlate de acesta.
+  - Agentul poate fi găsit și accesat cu ușurință de către utilizatorii autorizați, pe orice dispozitiv sau platformă.
+  - Agentul acceptă intrări și oferă rezultate multimodale (sunet, voce, text etc.).
+  - Agentul poate trece fără probleme din prim-plan în fundal și de la un comportament proactiv la unul reactiv, în funcție de modul în care percepe nevoile utilizatorului.
+  - Agentul poate funcționa într-un mod invizibil, însă utilizatorul poate vedea și controla traseul proceselor sale din fundal și colaborarea cu alți agenți.
 
-### Agentul (timp)
+### Agent (Timp)
 
-Acesta este modul în care agentul funcționează în timp. Aceste principii ne ghidează în proiectarea agenților care interacționează cu trecutul, prezentul și viitorul.
+Acesta este modul în care funcționează agentul de-a lungul timpului. Aceste principii ne ghidează în proiectarea agenților care interacționează cu trecutul, prezentul și viitorul.
 
 - **Trecut**: Reflectarea asupra istoricului, care include atât starea, cât și contextul.
-  - Agentul oferă rezultate mai relevante pe baza analizei unor date istorice mai ample, care depășesc evenimentul, persoanele sau stările luate izolat.
-  - Agentul stabilește conexiuni pornind de la evenimente din trecut și reflectează activ asupra memoriei pentru a interacționa cu situațiile curente.
-- **Acum**: Mai multe îndrumări, mai puține notificări.
-  - Agentul adoptă o abordare cuprinzătoare a interacțiunii cu oamenii. Când are loc un eveniment, agentul depășește notificările statice sau alte formalități statice. Agentul poate simplifica fluxurile sau genera dinamic indicații pentru a îndrepta atenția utilizatorului la momentul potrivit.
-  - Agentul furnizează informații pe baza contextului, a schimbărilor sociale și culturale și a intenției utilizatorului.
-  - Interacțiunea cu agentul poate fi graduală, evoluând și sporind în complexitate pentru a le oferi utilizatorilor mai multă putere pe termen lung.
+  - Agentul oferă rezultate mai relevante pe baza analizei unor date istorice mai bogate, care depășesc evenimentul, persoanele sau stările luate separat.
+  - Agentul stabilește conexiuni între evenimentele din trecut și reflectează activ asupra memoriei pentru a interacționa cu situațiile prezente.
+- **Prezent**: Să ofere sugestii, nu doar notificări.
+  - Agentul adoptă o abordare cuprinzătoare a interacțiunii cu oamenii. Când are loc un eveniment, agentul depășește limitele unei notificări statice sau ale unei alte formalități statice. Agentul poate simplifica fluxurile sau poate genera dinamic indicii pentru a îndrepta atenția utilizatorului la momentul potrivit.
+  - Agentul oferă informații în funcție de mediul contextual și de schimbările sociale și culturale, adaptându-le intenției utilizatorului.
+  - Interacțiunea cu agentul poate fi graduală și poate evolua/devenind mai complexă pentru a-i ajuta pe utilizatori să-și dezvolte capacitățile pe termen lung.
 - **Viitor**: Adaptare și evoluție.
-  - Agentul se adaptează la diverse dispozitive, platforme și modalități.
-  - Agentul se adaptează la comportamentul utilizatorului și la nevoile de accesibilitate și poate fi personalizat liber.
-  - Agentul este modelat și evoluează prin interacțiunea continuă cu utilizatorul.
+  - Agentul se adaptează la diferite dispozitive, platforme și modalități.
+  - Agentul se adaptează comportamentului și nevoilor de accesibilitate ale utilizatorului și poate fi personalizat în mod liber.
+  - Agentul este modelat de interacțiunea continuă cu utilizatorul și evoluează prin aceasta.
 
-### Agentul (nucleu)
+### Agent (Nucleu)
 
-Acestea sunt elementele-cheie din nucleul proiectării unui agent.
+Acestea sunt elementele esențiale ale proiectării unui agent.
 
-- **Acceptarea incertitudinii, dar consolidarea încrederii**.
-  - Este de așteptat un anumit nivel de incertitudine al agentului. Incertitudinea este un element-cheie al proiectării agenților.
-  - Încrederea și transparența sunt fundamentele proiectării agenților.
-  - Oamenii controlează momentul în care agentul este pornit/oprit, iar starea agentului este vizibilă în mod clar în orice moment.
+- **Acceptarea incertitudinii și consolidarea încrederii**.
+  - Este de așteptat ca agentul să aibă un anumit grad de incertitudine. Incertitudinea este un element-cheie al proiectării agenților.
+  - Încrederea și transparența sunt elemente fundamentale ale proiectării agenților.
+  - Oamenii controlează când agentul este activ/și inactiv, iar starea agentului este vizibilă în permanență.
 
-## Îndrumări pentru implementarea acestor principii
+## Recomandări pentru implementarea acestor principii
 
-Când folosești principiile de proiectare prezentate anterior, urmează aceste îndrumări:
+Când aplici principiile de proiectare de mai sus, urmează aceste recomandări:
 
-1. **Transparență**: Informează utilizatorul că este implicată IA, cum funcționează aceasta (inclusiv acțiunile anterioare) și cum poate oferi feedback și modifica sistemul.
-2. **Control**: Permite utilizatorului să personalizeze, să specifice preferințe și să configureze sistemul, precum și să controleze sistemul și atributele acestuia (inclusiv posibilitatea de a uita).
-3. **Consecvență**: Urmărește să oferi experiențe multimodale consecvente pe dispozitive și puncte de acces diferite. Folosește, pe cât posibil, elemente UI/UX familiare (de exemplu, pictograma microfonului pentru interacțiunea vocală) și redu cât mai mult posibil efortul cognitiv al clientului (de exemplu, urmărește să oferi răspunsuri concise, materiale vizuale și conținut de tipul „Află mai multe”).
+1. **Transparență**: Informează utilizatorul că este implicat AI-ul și cum funcționează (inclusiv acțiunile anterioare), precum și cum poate oferi feedback și modifica sistemul.
+2. **Control**: Permite-i utilizatorului să personalizeze sistemul, să specifice preferințe și să aibă control asupra sistemului și atributelor acestuia (inclusiv posibilitatea de a uita).
+3. **Consecvență**: Urmărește să oferi experiențe multimodale consecvente pe diferite dispozitive și puncte de acces. Folosește elemente UI familiare/și UX, acolo unde este posibil (de exemplu, pictograma unui microfon pentru interacțiunea vocală) și redu cât mai mult posibil efortul cognitiv al clientului (de exemplu, urmărește să oferi răspunsuri concise, elemente vizuale și conținut de tipul „Află mai multe”).
 
-## Cum să proiectezi un agent de turism folosind aceste principii și îndrumări
+## Cum să proiectezi un agent de călătorie folosind aceste principii și recomandări
 
-Imaginează-ți că proiectezi un agent de turism. Iată cum ai putea aborda utilizarea principiilor și îndrumărilor de proiectare:
+Imaginează-ți că proiectezi un agent de călătorie. Iată cum ai putea aborda utilizarea principiilor și recomandărilor de proiectare:
 
-1. **Transparență** – Informează utilizatorul că agentul de turism este un agent bazat pe IA. Oferă câteva instrucțiuni de bază despre cum să înceapă (de exemplu, un mesaj de tipul „Salut”, exemple de solicitări). Documentează clar acest lucru pe pagina produsului. Afișează lista solicitărilor pe care utilizatorul le-a făcut în trecut. Explică în mod clar cum poate oferi feedback (aprecieri pozitive și negative, butonul Trimite feedback etc.). Precizează clar dacă agentul are restricții de utilizare sau de subiect.
-2. **Control** – Asigură-te că utilizatorului îi este clar cum poate modifica agentul după ce acesta a fost creat, de exemplu, prin Promptul de sistem. Permite utilizatorului să aleagă cât de detaliat este agentul, stilul de redactare și orice subiecte despre care agentul nu ar trebui să vorbească. Permite utilizatorului să vizualizeze și să șteargă fișierele sau datele asociate, solicitările și conversațiile anterioare.
-3. **Consecvență** – Asigură-te că pictogramele pentru Partajare solicitare, adăugarea unui fișier sau a unei fotografii și etichetarea unei persoane sau a unui lucru sunt standard și ușor de recunoscut. Folosește pictograma agrafei pentru a indica încărcarea/partajarea unui fișier cu agentul și pictograma unei imagini pentru a indica încărcarea unei imagini.
+1. **Transparență** – Informează utilizatorul că agentul de călătorie este un agent bazat pe AI. Oferă câteva instrucțiuni de bază despre cum să înceapă (de exemplu, un mesaj de salut, exemple de solicitări). Documentează clar aceste informații pe pagina produsului. Afișează lista solicitărilor pe care le-a făcut utilizatorul în trecut. Explică clar cum poate oferi feedback (aprecieri pozitive și negative, butonul „Trimite feedback” etc.). Explică în mod clar dacă agentul are restricții de utilizare sau de subiect.
+2. **Control** – Asigură-te că utilizatorul știe cum poate modifica agentul după ce acesta a fost creat, de exemplu, modificând solicitarea de sistem. Permite-i utilizatorului să aleagă cât de detaliat este agentul, stilul de scriere și orice restricții privind subiectele pe care agentul nu ar trebui să le abordeze. Permite-i utilizatorului să vizualizeze și să șteargă orice fișiere sau date asociate, solicitări și conversații anterioare.
+3. **Consecvență** – Asigură-te că pictogramele pentru Partajare solicitare, adăugarea unui fișier sau a unei fotografii și etichetarea unei persoane sau a unui element sunt standard și ușor de recunoscut. Folosește pictograma agrafei pentru a indica încărcarea unui fișier/partajat cu agentul și o pictogramă de imagine pentru a indica încărcarea elementelor grafice.
 
 ## Exemple de cod
 
-Folosește aceeași autentificare CLI, același proiect Foundry și aceeași implementare a modelului ca în lecțiile 01 și 02. Dacă apare o eroare de acreditări, verifică [rolul de entitate găzduită, abonament și proiect](../00-course-setup/README.md#verify-your-setup) înainte de a schimba conturile.
+Folosește aceeași autentificare CLI, același proiect Foundry și aceeași implementare a modelului ca în lecțiile 01 și 02. Dacă apare o eroare de acreditări, verifică [rolul în tenant, abonament și proiect](../00-course-setup/README.md#verify-your-setup) înainte de a schimba conturile.
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Mai ai întrebări despre tiparele de proiectare agentică AI?
+## Ai mai multe întrebări despre modelele de proiectare agentică pentru AI?
 
-Alătură-te comunității [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la sesiuni de întrebări și răspunsuri și a primi răspunsuri la întrebările despre agenții AI.
+Alătură-te [serverului Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la sesiuni de consultanță și a primi răspunsuri la întrebările tale despre agenții AI.
 
 ## Resurse suplimentare
 
-- <a href="https://openai.com" target="_blank">Practici pentru guvernarea sistemelor de IA agentică | OpenAI</a>
+- <a href="https://openai.com" target="_blank">Practici pentru guvernanța sistemelor de AI agentică | OpenAI</a>
 - <a href="https://microsoft.com" target="_blank">Proiectul HAX Toolkit - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Trusa de instrumente pentru IA responsabilă</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Trusa de instrumente pentru AI responsabilă</a>
 
 ## Lecția anterioară
 
-[Explorarea cadrelor agentice](../02-explore-agentic-frameworks/README.md)
+[Explorarea cadrelor de lucru agentice](../02-explore-agentic-frameworks/README.md)
 
 ## Lecția următoare
 
-[Tipar de proiectare pentru utilizarea instrumentelor](../04-tool-use/README.md)
+[Model de proiectare pentru utilizarea instrumentelor](../04-tool-use/README.md)
 
 ---
 

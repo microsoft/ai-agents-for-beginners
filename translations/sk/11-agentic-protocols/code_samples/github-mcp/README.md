@@ -2,21 +2,21 @@
 
 ## Popis
 
-Išlo o ukážkovú aplikáciu vytvorenú pre hackathon AI Agents, ktorý organizoval Microsoft Reactor.
+Toto bola ukážka vytvorená pre hackathon AI Agents, ktorý sa konal v rámci Microsoft Reactor.
 
-Tento nástroj odporúča projekty na hackathon na základe repozitárov Github používateľa.
-Funguje to takto:
+Tento nástroj sa používa na odporúčanie hackathonových projektov na základe repozitárov GitHub používateľa.
+Dosahuje sa to takto:
 
-1. **Agent Github** - Pomocou servera Github MCP načíta repozitáre a informácie o nich.
-2. **Agent hackathonu** - Prevezme údaje od agenta Github a navrhne kreatívne nápady na projekty pre hackathon na základe projektov, jazykov používaných používateľom a tematických oblastí hackathonu AI Agents.
-3. **Agent podujatí** - Na základe návrhu agenta hackathonu odporučí relevantné podujatia zo série hackathonov AI Agent.
+1. **Agent GitHub** - Pomocou servera Github MCP načítať repozitáre a informácie o nich.
+2. **Agent hackathonu** - Prevezme údaje od agenta GitHub a navrhne kreatívne nápady na hackathonové projekty na základe projektov, jazykov používaných používateľom a tematických okruhov hackathonu AI Agents.
+3. **Agent podujatí** - Na základe návrhov agenta hackathonu odporučí agent podujatí relevantné podujatia zo série AI Agent Hackathon.
 ## Spustenie kódu 
 
 ### Inštalácia závislostí
 
 Toto voliteľné používateľské rozhranie Chainlit používa vstavanú integráciu MCP v Chainlit. Chainlit
-2.12.0 momentálne vyžaduje `mcp<2`, zatiaľ čo ostatné ukážky MCP v kurze používajú
-MCP SDK 2.3.0. Túto ukážku spúšťajte v samostatnom virtuálnom prostredí:
+2.12.0 v súčasnosti vyžaduje `mcp<2`, zatiaľ čo ostatné ukážky MCP v kurze používajú
+Ponechajte túto ukážku v samostatnom virtuálnom prostredí:
 
 ```bash
 python -m venv .venv
@@ -42,21 +42,21 @@ AZURE_SEARCH_API_KEY=""
 
 Na pripojenie k serveru MCP táto ukážka používa Chainlit ako chatovacie rozhranie. 
 
-Server spustíte v termináli nasledujúcim príkazom:
+Server spustíte zadaním nasledujúceho príkazu v termináli:
 
 ```bash
 chainlit run app.py -w
 ```
 
-Tým by sa mal spustiť server Chainlit na adrese `localhost:8000` a zároveň naplniť index Azure AI Search obsahom `event-descriptions.md`. 
+Tým sa spustí server Chainlit na adrese `localhost:8000` a zároveň sa naplní váš index Azure AI Search obsahom `event-descriptions.md` . 
 
 ## Pripojenie k serveru MCP
 
-Ak sa chcete pripojiť k serveru Github MCP, vyberte ikonu „zástrčky“ pod chatovacím poľom „Sem napíšte správu..“:
+Ak sa chcete pripojiť k serveru Github MCP, kliknite na ikonu „zástrčky“ pod chatovacím poľom „Sem zadajte svoju správu..“:
 
-![Pripojenie k MCP](../../../../../translated_images/sk/mcp-chainlit-1.7ed66d648e3cfb28.webp)
+![Pripojenie MCP](../../../../../translated_images/sk/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Odtiaľ môžete kliknúť na možnosť „Connect an MCP“ a pridať príkaz na pripojenie k serveru Github MCP:
+Odtiaľ môžete kliknutím na „Pripojiť MCP“ pridať príkaz na pripojenie k serveru Github MCP:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
@@ -64,15 +64,15 @@ npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[Y
 
 Nahraďte „[YOUR PERSONAL ACCESS TOKEN]“ svojím skutočným osobným prístupovým tokenom. 
 
-Po pripojení by sa vedľa ikony zástrčky mala zobraziť číslica (1), ktorá potvrdzuje, že pripojenie je aktívne. Ak sa nezobrazí, skúste reštartovať server Chainlit pomocou príkazu `chainlit run app.py -w`.
+Po pripojení by sa vedľa ikony zástrčky mala zobraziť značka (1) , ktorá potvrdzuje, že pripojenie je aktívne. Ak sa nezobrazí, skúste reštartovať server chainlit pomocou `chainlit run app.py -w`.
 
 ## Používanie ukážky 
 
-Ak chcete spustiť pracovný postup agenta na odporúčanie projektov pre hackathon, môžete napísať napríklad: 
+Ak chcete spustiť pracovný postup agenta na odporúčanie hackathonových projektov, môžete zadať napríklad túto správu: 
 
-„Odporuč projekty na hackathon používateľovi Github koreyspace“
+„Odporuč hackathonové projekty pre používateľa GitHubu koreyspace“
 
-Smerovací agent zanalyzuje vašu požiadavku a určí, ktorá kombinácia agentov (Github, hackathon a podujatia) je najvhodnejšia na jej vybavenie. Agenti spolupracujú, aby poskytli komplexné odporúčania na základe analýzy repozitárov Github, tvorby nápadov na projekty a relevantných technologických podujatí.
+Agent smerovača zanalyzuje vašu požiadavku a určí, ktorá kombinácia agentov ((GitHub, Hackathon a Events)) je najvhodnejšia na spracovanie vašej požiadavky. Agenti spolupracujú pri tvorbe komplexných odporúčaní na základe analýzy repozitárov GitHub, tvorby nápadov na projekty a relevantných technologických podujatí.
 
 ---
 

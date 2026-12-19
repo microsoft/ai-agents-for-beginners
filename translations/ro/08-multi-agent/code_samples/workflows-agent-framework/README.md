@@ -1,63 +1,63 @@
-# Construirea aplicațiilor cu mai mulți agenți folosind Microsoft Agent Framework Workflow
+# Crearea de aplicații multi-agent cu Microsoft Agent Framework Workflow
 
-Acest tutorial vă va ghida în înțelegerea și construirea aplicațiilor cu mai mulți agenți folosind Microsoft Agent Framework. Vom explora conceptele de bază ale sistemelor cu mai mulți agenți, vom aprofunda arhitectura componentei Workflow a frameworkului și vom parcurge exemple practice atât în Python, cât și în .NET, pentru diferite modele de fluxuri de lucru.
+Acest tutorial vă va ghida prin înțelegerea și crearea aplicațiilor multi-agent folosind Microsoft Agent Framework. Vom explora conceptele de bază ale sistemelor multi-agent, vom analiza arhitectura componentei Workflow din framework și vom parcurge exemple practice atât în Python, cât și în .NET pentru diferite tipare de flux de lucru.
 
 ### Cerințe preliminare Microsoft Foundry pentru fluxul de lucru condițional
 
-Fluxul de lucru condițional din lecția 8 necesită un proiect Foundry cu o implementare care acceptă Responses API, ieșire structurată și instrumentele încorporate ale exemplului. De asemenea, necesită o resursă plătită **Grounding with Bing Search** conectată la proiect. Identitatea conectată are nevoie de rolul **Foundry User** în proiect și de permisiunea de a folosi conexiunea Bing. Cereți unui administrator de proiect cu rolul **Foundry Project Manager** să creeze sau să modifice conexiunea. Urmați [Configurarea cursului](../../../00-course-setup/README.md) pentru autentificarea Azure și configurarea conexiunii.
+Fluxul de lucru condițional din Lecția 8 necesită un proiect Foundry cu o implementare care acceptă Responses API, ieșire structurată și instrumentele încorporate ale exemplului. De asemenea, necesită o resursă plătită **Grounding with Bing Search** conectată la proiect. Identitatea autentificată trebuie să aibă rolul **Foundry User** în proiect și permisiunea de a folosi conexiunea Bing. Solicitați unui administrator al proiectului cu rolul **Foundry Project Manager** să creeze sau să modifice conexiunea. Urmați instrucțiunile din [Configurarea cursului](../../../00-course-setup/README.md) pentru autentificarea în Azure și configurarea conexiunii.
 
-## 1\. Înțelegerea sistemelor cu mai mulți agenți
+## 1\. Înțelegerea sistemelor multi-agent
 
-Un agent AI este un sistem care depășește capabilitățile unui model lingvistic mare (LLM) standard. Acesta poate percepe mediul, poate lua decizii și poate întreprinde acțiuni pentru a atinge obiective specifice. Un sistem cu mai mulți agenți implică mai mulți astfel de agenți care colaborează pentru a rezolva o problemă pe care un singur agent ar avea dificultăți să o gestioneze singur sau nu ar putea să o rezolve.
+Un agent AI este un sistem care depășește capacitățile unui model lingvistic de mari dimensiuni standard (LLM). Acesta își poate percepe mediul, poate lua decizii și poate întreprinde acțiuni pentru a atinge obiective specifice. Un sistem multi-agent implică mai mulți astfel de agenți care colaborează pentru a rezolva o problemă dificilă sau imposibil de gestionat de un singur agent.
 
-### Scenarii obișnuite de aplicare
+### Scenarii obișnuite de utilizare
 
-  * **Rezolvarea problemelor complexe**: Descompunerea unei sarcini mari (de exemplu, planificarea unui eveniment la nivelul întregii companii) în sarcini secundare mai mici, gestionate de agenți specializați (de exemplu, un agent pentru buget, un agent pentru logistică și un agent pentru marketing).
-  * **Asistenți virtuali**: Un agent-asistent principal deleagă altor agenți specializați sarcini precum programarea, cercetarea și rezervările.
-  * **Crearea automată de conținut**: Un flux de lucru în care un agent redactează conținutul, altul îl verifică pentru acuratețe și ton, iar un al treilea îl publică.
+  * **Rezolvarea problemelor complexe**: Descompunerea unei sarcini ample (de exemplu, planificarea unui eveniment la nivelul întregii companii) în sarcini mai mici, gestionate de agenți specializați (de exemplu, un agent pentru buget, unul pentru logistică și unul pentru marketing).
+  * **Asistenți virtuali**: Un agent asistent principal deleagă sarcini precum programarea, cercetarea și rezervările altor agenți specializați.
+  * **Crearea automată de conținut**: Un flux de lucru în care un agent redactează conținutul, altul îi verifică acuratețea și tonul, iar un al treilea îl publică.
 
-### Modele cu mai mulți agenți
+### Tipare multi-agent
 
-Sistemele cu mai mulți agenți pot fi organizate după mai multe modele, care determină modul în care aceștia interacționează:
+Sistemele multi-agent pot fi organizate după mai multe tipare, care determină modul în care interacționează:
 
-  * **Secvențial**: Agenții lucrează într-o ordine predefinită, ca pe o linie de asamblare. Rezultatul unui agent devine intrarea următorului.
+  * **Secvențial**: Agenții lucrează într-o ordine prestabilită, ca pe o linie de asamblare. Rezultatul unui agent devine intrarea următorului.
   * **Concurent**: Agenții lucrează în paralel la diferite părți ale unei sarcini, iar rezultatele lor sunt agregate la final.
-  * **Condițional**: Fluxul de lucru urmează căi diferite în funcție de rezultatul unui agent, similar unei instrucțiuni if-then-else.
+  * **Condițional**: Fluxul de lucru urmează căi diferite în funcție de rezultatul unui agent, asemănător unei instrucțiuni if-then-else.
 
-## 2\. Arhitectura Microsoft Agent Framework Workflow
+## 2\. Arhitectura Workflow din Microsoft Agent Framework
 
-Sistemul de fluxuri de lucru al Agent Framework este un motor avansat de orchestrare, conceput pentru a gestiona interacțiuni complexe între mai mulți agenți. Se bazează pe o arhitectură bazată pe grafuri, care folosește un [model de execuție de tip Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), în care procesarea are loc în pași sincronizați numiți „superpași”.
+Sistemul de fluxuri de lucru din Agent Framework este un motor avansat de orchestrare, conceput pentru a gestiona interacțiuni complexe între mai mulți agenți. Este construit pe o arhitectură bazată pe grafuri, care folosește un [model de execuție în stil Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), în care procesarea are loc în pași sincronizați numiți „superpași”.
 
 ### Componente de bază
 
-Arhitectura este alcătuită din trei părți principale:
+Arhitectura este alcătuită din trei componente principale:
 
 1.  **Executori**: Acestea sunt unitățile fundamentale de procesare. În exemplele noastre, un `Agent` este un tip de executor. Fiecare executor poate avea mai mulți gestionari de mesaje, invocați automat în funcție de tipul mesajului primit.
-2.  **Muchii**: Acestea definesc traseul mesajelor între executori. Muchiile pot avea condiții, permițând rutarea dinamică a informațiilor prin graful fluxului de lucru.
-3.  **Flux de lucru**: Această componentă orchestrează întregul proces, gestionând executorii, muchiile și fluxul general al execuției. Se asigură că mesajele sunt procesate în ordinea corectă și transmite evenimente pentru observabilitate.
+2.  **Muchii**: Acestea definesc traseul pe care îl urmează mesajele între executori. Muchiile pot avea condiții, permițând rutarea dinamică a informațiilor prin graful fluxului de lucru.
+3.  **Flux de lucru**: Această componentă orchestrează întregul proces, gestionând executorii, muchiile și fluxul general de execuție. Se asigură că mesajele sunt procesate în ordinea corectă și transmite evenimente pentru observabilitate.
 
-*O diagramă care ilustrează componentele de bază ale sistemului de fluxuri de lucru.*
+*Diagramă care ilustrează componentele de bază ale sistemului de fluxuri de lucru.*
 
-Această structură permite construirea unor aplicații robuste și scalabile, folosind modele fundamentale precum lanțuri secvențiale, fan-out/fan-in pentru procesarea paralelă și logica switch-case pentru fluxuri condiționale.
+Această structură permite crearea de aplicații robuste și scalabile folosind tipare fundamentale precum lanțurile secvențiale, distribuirea către mai mulți executori/și reunirea rezultatelor pentru procesarea în paralel, precum și logica de tip switch-case pentru fluxurile condiționale.
 
 ## 3\. Exemple practice și analiza codului
 
-Acum, să explorăm modul de implementare a diferitelor modele de fluxuri de lucru cu ajutorul frameworkului. Vom analiza cod Python și .NET pentru fiecare exemplu.
+Acum, să explorăm cum se implementează diferite tipare de flux de lucru folosind frameworkul. Vom examina codul Python și .NET pentru fiecare exemplu.
 
 ### Cazul 1: Flux de lucru secvențial de bază
 
-Acesta este cel mai simplu model, în care rezultatul unui agent este transmis direct altuia. Scenariul nostru implică un agent hotelier `FrontDesk` care face o recomandare de călătorie, apoi verificată de un agent `Concierge`.
+Acesta este cel mai simplu tipar, în care rezultatul unui agent este transmis direct altuia. Scenariul nostru implică un agent de hotel `FrontDesk` care oferă o recomandare de călătorie, apoi aceasta este analizată de un agent `Concierge` .
 
-*Diagramă a fluxului de lucru de bază FrontDesk -\> Concierge.*
+*Diagramă a fluxului de lucru de bază Recepționer -\> Concierge.*
 
 #### Contextul scenariului
 
-Un călător cere o recomandare în Paris.
+Un călător solicită o recomandare pentru Paris.
 
-1.  Agentul `FrontDesk`, conceput pentru a fi concis, sugerează o vizită la Muzeul Luvru.
-2.  Agentul `Concierge`, care acordă prioritate experiențelor autentice, primește această sugestie. Acesta analizează recomandarea și oferă feedback, sugerând o alternativă mai locală și mai puțin turistică.
+1.  Agentul `FrontDesk` conceput pentru concizie, sugerează o vizită la Muzeul Luvru.
+2.  Agentul `Concierge` care prioritizează experiențele autentice primește această sugestie. El analizează recomandarea și oferă feedback, sugerând o alternativă mai locală și mai puțin turistică.
 
-#### Analiza implementării Python
+#### Analiza implementării în Python
 
 În exemplul Python, mai întâi definim și creăm cei doi agenți, fiecare cu instrucțiuni specifice.
 
@@ -87,15 +87,19 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Apoi, `WorkflowBuilder` este folosit pentru a construi graful. `front_desk_agent` este setat ca punct de pornire și se creează o muchie pentru a-i conecta rezultatul la `reviewer_agent`.
+Apoi, `WorkflowBuilder` este folosit pentru a construi graful. Componenta `front_desk_agent` pornește fluxul de lucru și transmite răspunsul său către `reviewer_agent`. Răspunsul evaluatorului este rezultatul fluxului de lucru.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
-În final, fluxul de lucru este executat cu solicitarea inițială a utilizatorului.
+În cele din urmă, fluxul de lucru este executat cu solicitarea inițială a utilizatorului.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Analiza implementării .NET (C\#)
+#### .NET (C\#) Analiza implementării
 
-Implementarea .NET urmează o logică foarte asemănătoare. Mai întâi, sunt definite constantele pentru numele și instrucțiunile agenților.
+Implementarea .NET urmează o logică foarte asemănătoare. Mai întâi, sunt definite constante pentru numele și instrucțiunile agenților.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Agenții .NET partajează un client Responses susținut de un model din proiectul Microsoft Foundry. `WorkflowBuilder` direcționează recomandarea de la recepție către agentul de verificare.
+Agenții .NET partajează un client Responses bazat pe model, din proiectul Microsoft Foundry. `WorkflowBuilder` direcționează recomandarea recepționerului către evaluator.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -141,23 +145,23 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Apoi, fluxul de lucru este rulat cu mesajul utilizatorului, iar rezultatele sunt transmise în flux.
+Fluxul de lucru este apoi rulat cu mesajul utilizatorului, iar rezultatele sunt transmise în flux.
 
 ### Cazul 2: Flux de lucru secvențial în mai mulți pași
 
-Acest model extinde secvența de bază pentru a include mai mulți agenți. Este ideal pentru procese care necesită mai multe etape de rafinare sau transformare.
+Acest tipar extinde secvența de bază pentru a include mai mulți agenți. Este ideal pentru procese care necesită mai multe etape de rafinare sau transformare.
 
 #### Contextul scenariului
 
-Un utilizator oferă o imagine a unei camere de zi și cere o ofertă pentru mobilier.
+Un utilizator solicită o ofertă pentru mobilier pe baza unei descrieri sau a unei imagini cu sufrageria.
 
-1.  **Sales-Agent**: Identifică obiectele de mobilier din imagine și creează o listă.
-2.  **Price-Agent**: Preia lista obiectelor și oferă o defalcare detaliată a prețurilor, incluzând opțiuni economice, medii și premium.
-3.  **Quote-Agent**: Primește lista cu prețuri și o formatează într-un document de ofertă oficial în Markdown.
+1.  **Agent de vânzări**: Identifică piesele de mobilier și creează o listă.
+2.  **Agent de prețuri**: Preia lista de articole și oferă o detaliere a prețurilor, incluzând opțiuni economice, medii și premium.
+3.  **Agent de ofertare**: Primește lista cu prețurile și o formatează ca document de ofertă oficial în Markdown.
 
-*Diagramă a fluxului de lucru Sales -\> Price -\> Quote.*
+*Diagramă a fluxului de lucru Vânzări -\> Prețuri -\> Ofertare.*
 
-#### Analiza implementării Python
+#### Analiza implementării în Python
 
 Sunt definiți trei agenți, fiecare cu un rol specializat. Fluxul de lucru este construit folosind `add_edge` pentru a crea un lanț: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-Intrarea este un `ChatMessage` care include atât textul, cât și URI-ul imaginii. Frameworkul gestionează transmiterea rezultatului fiecărui agent către următorul din secvență, până la generarea ofertei finale.
+Intrarea este o descriere textuală a camerei. Fiecare agent transmite răspunsul său următorului agent. Răspunsul agentului de ofertare este rezultatul fluxului de lucru.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Analiza implementării .NET (C\#)
+#### .NET (C\#) Analiza implementării
 
-Exemplul .NET reflectă versiunea Python. Sunt creați trei agenți (`salesAgent`, `priceAgent`, `quoteAgent`). `WorkflowBuilder` îi conectează secvențial.
+Exemplul .NET reflectă versiunea Python. Sunt creați trei agenți (`salesAgent`, `priceAgent`, `quoteAgent`) . Componenta `WorkflowBuilder` îi conectează în ordine secvențială.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-Mesajul utilizatorului este construit cu datele imaginii (sub formă de octeți) și solicitarea text. Metoda `InProcessExecution.RunStreamingAsync` inițiază fluxul de lucru, iar rezultatul final este capturat din flux.
+Mesajul utilizatorului este construit atât cu datele imaginii (sub formă de octeți) cât și cu solicitarea textuală. Metoda `InProcessExecution.RunStreamingAsync` inițiază fluxul de lucru, iar rezultatul final este preluat din flux.
 
 ### Cazul 3: Flux de lucru concurent
 
-Acest model este folosit atunci când sarcinile pot fi efectuate simultan pentru a economisi timp. Implică o etapă de „fan-out” către mai mulți agenți și o etapă de „fan-in” pentru agregarea rezultatelor.
+Acest tipar este folosit când sarcinile pot fi executate simultan pentru a economisi timp. El implică distribuirea către mai mulți agenți și reunirea rezultatelor pentru a le agrega.
 
 #### Contextul scenariului
 
-Un utilizator cere planificarea unei călătorii la Seattle.
+Un utilizator solicită planificarea unei călătorii la Seattle.
 
-1.  **Dispatcher (Fan-Out)**: Solicitarea utilizatorului este trimisă simultan către doi agenți.
-2.  **Researcher-Agent**: Cercetează atracțiile, vremea și aspectele importante pentru o călătorie la Seattle în decembrie.
-3.  **Plan-Agent**: Creează în mod independent un itinerar de călătorie detaliat, zi cu zi.
-4.  **Aggregator (Fan-In)**: Rezultatele cercetătorului și ale planificatorului sunt colectate și prezentate împreună ca rezultat final.
+1.  **Dispecer (Distribuire)**: Solicitarea utilizatorului este trimisă simultan către doi agenți.
+2.  **Agent de cercetare**: Cercetează atracțiile, vremea și aspectele importante pentru o călătorie la Seattle în decembrie.
+3.  **Agent de planificare**: Creează în mod independent un itinerar de călătorie detaliat, zi cu zi.
+4.  **Agregator (Reunire)**: Rezultatele agentului de cercetare și ale celui de planificare sunt colectate și prezentate împreună ca rezultat final.
 
-*Diagramă a fluxului de lucru concurent Researcher și Planner.*
+*Diagramă a fluxului de lucru concurent dintre agentul de cercetare și cel de planificare.*
 
-#### Analiza implementării Python
+#### Analiza implementării în Python
 
-Notebookul folosește un executor `InputDispatcher` pentru a trimite aceeași solicitare ambilor agenți. `WorkflowBuilder` distribuie apoi mesajul către aceștia și îi desemnează pe amândoi drept executori de ieșire:
+Notebookul folosește un `InputDispatcher` executor pentru a trimite aceeași solicitare ambilor agenți. `WorkflowBuilder` apoi distribuie mesajul către ambii agenți și îi desemnează ca executori de ieșire:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Ambii agenți primesc independent solicitarea originală. Planificatorul creează un itinerar pe baza acelei solicitări; în acest graf, acesta nu poate folosi răspunsul cercetătorului. Transmite în flux evenimentele de ieșire ale fluxului de lucru pentru a eticheta fiecare răspuns cu `event.executor_id`; ordinea completării poate varia, așadar nu atribuiți semnificație în funcție de poziția răspunsului.
+Ambii agenți primesc independent solicitarea inițială. Agentul de planificare creează un itinerar pe baza acestei solicitări; în acest graf, el nu poate folosi răspunsul agentului de cercetare. Transmite în flux evenimentele de ieșire ale fluxului de lucru pentru a eticheta fiecare răspuns cu `event.executor_id`; ordinea finalizării poate varia, așadar nu atribuiți semnificații în funcție de poziția răspunsului.
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -256,7 +264,7 @@ async for event in workflow.run("Plan a trip to Seattle in December", stream=Tru
         print(f"{event.executor_id}: {event.data.text}")
 ```
 
-Dacă planificatorul trebuie să folosească rezultatele cercetătorului, utilizați o muchie secvențială în locul fan-out:
+Dacă agentul de planificare trebuie să folosească rezultatele cercetării, folosiți o muchie secvențială în locul distribuirii către mai mulți agenți:
 
 ```python
 workflow = (
@@ -266,11 +274,11 @@ workflow = (
 )
 ```
 
-Graful secvențial transmite rezultatul cercetătorului planificatorului înainte ca acesta să ruleze. Consultați [exemplul de flux de lucru secvențial](#case-2-multi-step-sequential-workflow) pentru acest model.
+Graful secvențial transmite rezultatul agentului de cercetare agentului de planificare înainte ca acesta să ruleze. Consultați [exemplul de flux de lucru secvențial](#case-2-multi-step-sequential-workflow) pentru acest tipar.
 
-#### Analiza implementării .NET (C\#)
+#### .NET (C\#) Analiza implementării
 
-În .NET, acest model necesită o definiție mai explicită. Sunt creați executori personalizați (`ConcurrentStartExecutor` și `ConcurrentAggregationExecutor`) pentru a gestiona logica fan-out și fan-in.
+În .NET, acest tipar necesită o definiție mai explicită. Executorii personalizați (`ConcurrentStartExecutor` și `ConcurrentAggregationExecutor`) sunt creați pentru a gestiona logica de distribuire și reunire.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-Apoi, `WorkflowBuilder` folosește `AddFanOutEdge` și `AddFanInBarrierEdge` pentru a construi graful cu acești executori personalizați și agenții.
+Componenta `WorkflowBuilder` folosește apoi `AddFanOutEdge` și `AddFanInBarrierEdge` pentru a construi graful cu acești executori personalizați și agenții.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -318,20 +326,20 @@ var workflow = new WorkflowBuilder(startExecutor)
 
 ### Cazul 4: Flux de lucru condițional
 
-Fluxurile de lucru condiționale introduc o logică de ramificare, permițând sistemului să urmeze căi diferite în funcție de rezultatele intermediare.
+Fluxurile de lucru condiționale introduc logică de ramificare, permițând sistemului să urmeze căi diferite în funcție de rezultatele intermediare.
 
 #### Contextul scenariului
 
 Acest flux de lucru automatizează crearea și publicarea unui tutorial tehnic.
 
-1.  **Evangelist-Agent**: Scrie o ciornă a tutorialului pe baza unei schițe și a unor URL-uri.
-2.  **ContentReviewer-Agent**: Verifică ciorna. Controlează dacă numărul de cuvinte depășește 200.
+1.  **Agent de comunicare**: Redactează o versiune preliminară a tutorialului pe baza unei schițe și a unor URL-uri.
+2.  **Agent de evaluare a conținutului**: Evaluează versiunea preliminară. Verifică dacă aceasta depășește 200 de cuvinte.
 3.  **Ramificare condițională**:
-      * **Dacă este aprobat (`Yes`)**: Fluxul de lucru continuă la `Publisher-Agent`.
-      * **Dacă este respins (`No`)**: Fluxul de lucru se oprește și afișează motivul respingerii.
-4.  **Publisher-Agent**: Dacă ciorna este aprobată, acest agent salvează conținutul într-un fișier Markdown.
+      * **Dacă este aprobat (`Yes`)**: Fluxul de lucru continuă către `Publisher-Agent`.
+      * **Dacă este respins (`No`)**: Fluxul de lucru se oprește și returnează motivul respingerii.
+4.  **Agent de publicare**: Dacă versiunea preliminară este aprobată, acest agent salvează conținutul într-un fișier Markdown.
 
-#### Analiza implementării Python
+#### Analiza implementării în Python
 
 Acest exemplu folosește o funcție personalizată, `select_targets`, pentru a implementa logica condițională. Această funcție este transmisă către `add_multi_selection_edge_group` și direcționează fluxul de lucru în funcție de câmpul `review_result` din rezultatul evaluatorului.
 
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Executorii personalizați precum `to_reviewer_result` sunt utilizați pentru a analiza rezultatul JSON al agenților și a-l converti în obiecte cu tipuri stricte, pe care funcția de selecție le poate inspecta.
+Executorii personalizați, precum `to_reviewer_result` sunt folosiți pentru a analiza ieșirea JSON a agenților și a o converti în obiecte cu tipuri stricte, pe care funcția de selecție le poate inspecta.
 
-#### Analiza implementării .NET (C\#)
+#### .NET (C\#) Analiza implementării
 
-În .NET, redactorul folosește o conexiune Grounding with Bing Search a proiectului. Răspunsul structurat al evaluatorului devine un `ReviewResult`; condițiile tipizate de pe muchii selectează editorul Code Interpreter sau notificarea de revizuire.
+În .NET, agentul redactor folosește o conexiune Grounding with Bing Search a proiectului. Răspunsul structurat al evaluatorului devine un `ReviewResult`; condițiile de muchie tipizate selectează editorul Code Interpreter sau notificarea de revizuire.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Numai `Yes` ajunge la `publishExecutor`; `No` trimite motivul și ciorna înapoi pentru revizuire. Executorul de verificare respinge orice altă valoare.
+Numai `Yes` ajunge la `publishExecutor`; `No` trimite motivul și versiunea preliminară înapoi pentru revizuire. Executorul de evaluare respinge orice altă valoare.
 
 ## Concluzie
 
-Microsoft Agent Framework Workflow oferă o fundație robustă și flexibilă pentru orchestrarea sistemelor complexe cu mai mulți agenți. Folosind arhitectura bazată pe grafuri și componentele de bază, dezvoltatorii pot proiecta și implementa fluxuri de lucru sofisticate atât în Python, cât și în .NET. Indiferent dacă aplicația necesită procesare secvențială simplă, execuție paralelă sau logică condițională dinamică, frameworkul oferă instrumentele necesare pentru a construi soluții puternice, scalabile și sigure din punctul de vedere al tipurilor, bazate pe inteligență artificială.
+Microsoft Agent Framework Workflow oferă o fundație robustă și flexibilă pentru orchestrarea sistemelor multi-agent complexe. Folosind arhitectura sa bazată pe grafuri și componentele de bază, dezvoltatorii pot proiecta și implementa fluxuri de lucru sofisticate atât în Python, cât și în .NET. Indiferent dacă aplicația necesită procesare secvențială simplă, execuție paralelă sau logică condițională dinamică, frameworkul pune la dispoziție instrumentele necesare pentru a crea soluții puternice, scalabile și sigure din punctul de vedere al tipurilor, bazate pe inteligență artificială.
 
 ---
 

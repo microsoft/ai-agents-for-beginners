@@ -1,22 +1,22 @@
 # Poistná zmluva cestovného poistenia Contoso
 
-Táto fiktívna poistná zmluva je tréningovým materiálom pre ukážkový kurz. Nepopisuje skutočný poistný produkt.
+Táto fiktívna poistná zmluva je školiacim materiálom pre ukážkový kurz. Neopisuje skutočný poistný produkt.
 
 ## Náklady na neodkladnú zdravotnú starostlivosť
 
-Oprávnené náklady na neodkladnú zdravotnú starostlivosť sú kryté do výšky 50 000 £ na jedného cestujúceho. Uschovajte si podrobné účtenky a hneď, ako to bude bezpečné, kontaktujte asistenčný tím.
+Oprávnené náklady na neodkladnú zdravotnú starostlivosť sú kryté do výšky 50 000 £ na cestujúceho. Uschovajte si podrobné účtenky a hneď, ako to bude bezpečné, kontaktujte asistenčný tím.
 
-## Zrušenie cesty
+## Storno cesty
 
-Zrušenie cesty je kryté do výšky 2 000 £ na jedného cestujúceho, ak cestovaniu zabráni neočakávaná udalosť uvedená v zozname. Zmena plánov ani zrušenie cesty spôsobené známou udalosťou nie sú kryté.
+Storno je kryté do výšky 2 000 £ na cestujúceho, ak vám v cestovaní zabráni niektorá z uvedených nepredvídaných udalostí. Zmena plánov ani storno spôsobené známou udalosťou nie sú kryté.
 
-## Výluky
+## Výluky z poistenia
 
-Poistná zmluva nekryje bežnú zdravotnú starostlivosť, batožinu ponechanú bez dozoru ani náklady presahujúce limity uvedené v tomto dokumente.
+Poistenie sa nevzťahuje na bežnú zdravotnú starostlivosť, batožinu ponechanú bez dozoru ani na náklady presahujúce tu uvedené limity.
 
-## Príklady dokumentov k poistnej udalosti
+## Ukážkové doklady k poistnej udalosti
 
-K nahláseniu poistnej udalosti predložte doklad o krytej udalosti, účtenky a cestovné doklady. Tento príklad neobsahuje žiadne skutočné číslo poistnej zmluvy ani osobné údaje.
+K poistnej udalosti predložte doklad o krytej udalosti, účtenky a cestovné doklady. Tento príklad neobsahuje skutočné číslo poistnej zmluvy ani osobné údaje.
 
 ---
 

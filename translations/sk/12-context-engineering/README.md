@@ -1,180 +1,179 @@
-# Inžinierstvo kontextu pre AI agentov
+# Kontextové inžinierstvo pre AI agentov
 
-[![Inžinierstvo kontextu](../../../translated_images/sk/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
+[![Kontextové inžinierstvo](../../../translated_images/sk/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
 
-> _(Kliknite na obrázok vyššie pre zobrazenie videa z tejto lekcie)_
+> _(Kliknutím na obrázok vyššie si pozriete video k tejto lekcii)_
 
-Pochopenie komplexnosti aplikácie, pre ktorú vytvárate AI agenta, je dôležité pre vytvorenie spoľahlivého agenta. Musíme vytvárať AI agentov, ktorí efektívne spravujú informácie, aby zvládli zložité požiadavky presahujúce samotné prompt engineering.
+Pochopenie zložitosti aplikácie, pre ktorú vytvárate AI agenta, je dôležité na to, aby bol spoľahlivý. Musíme vytvárať AI agentov, ktorí efektívne spravujú informácie a riešia zložité potreby nad rámec promptového inžinierstva.
 
-V tejto lekcii si pozrieme, čo je to inžinierstvo kontextu a jeho úlohu pri vytváraní AI agentov.
+V tejto lekcii sa pozrieme na to, čo je kontextové inžinierstvo a akú úlohu zohráva pri tvorbe AI agentov.
 
 ## Úvod
 
-Táto lekcia pokryje:
+V tejto lekcii sa budeme venovať:
 
-• **Čo je inžinierstvo kontextu** a prečo sa líši od prompt engineering.
+• **Čo je kontextové inžinierstvo** a čím sa líši od promptového inžinierstva.
 
-• **Stratégie efektívneho inžinierstva kontextu**, vrátane spôsobov, ako písať, vyberať, komprimovať a izolovať informácie.
+• **Stratégiám efektívneho kontextového inžinierstva**, vrátane toho, ako informácie zapisovať, vyberať, komprimovať a izolovať.
 
-• **Bežné zlyhania kontextu**, ktoré môžu prekazit váš AI agent a ako ich opraviť.
+• **Bežným zlyhaniam kontextu** ktoré môžu narušiť fungovanie vášho AI agenta, a tomu, ako ich napraviť.
 
 ## Ciele učenia
 
-Po dokončení tejto lekcie budete vedieť, ako:
+Po dokončení tejto lekcie budete vedieť a rozumieť tomu, ako:
 
-• **Definovať inžinierstvo kontextu** a odlíšiť ho od prompt engineering.
+• **Definovať kontextové inžinierstvo** a odlíšiť ho od promptového inžinierstva.
 
-• **Identifikovať kľúčové komponenty kontextu** v aplikáciách založených na veľkých jazykových modeloch (LLM).
+• **Identifikovať kľúčové súčasti kontextu** v aplikáciách veľkých jazykových modelov (LLM) .
 
-• **Použiť stratégie písania, výberu, komprimácie a izolácie kontextu** na zlepšenie výkonu agenta.
+• **Uplatňovať stratégie na zapisovanie, výber, komprimovanie a izolovanie kontextu** s cieľom zlepšiť výkon agenta.
 
-• **Rozpoznať bežné zlyhania kontextu** ako otrava, rozptýlenie, zmätok a konflikt, a implementovať techniky ich zmiernenia.
+• **Rozpoznať bežné zlyhania kontextu** ako sú otrávenie, rozptýlenie, zmätenie a konflikt, a používať techniky na ich zmiernenie.
 
-## Čo je inžinierstvo kontextu?
+## Čo je kontextové inžinierstvo?
 
-Pre AI agentov je kontext tým, čo riadi plánovanie agenta vykonať určité akcie. Inžinierstvo kontextu je prax zabezpečiť, aby AI agent mal správne informácie na dokončenie ďalšieho kroku úlohy. Kontextové okno je obmedzené veľkosťou, takže ako tvorcovia agentov musíme budovať systémy a procesy na správu pridávania, odstraňovania a zhutňovania informácií v kontextovom okne.
+Pri AI agentoch kontext určuje, aké kroky bude AI agent plánovať. Kontextové inžinierstvo je prax zabezpečenia toho, aby mal AI agent k dispozícii správne informácie na vykonanie ďalšieho kroku úlohy. Veľkosť kontextového okna je obmedzená, preto ako tvorcovia agentov musíme vytvárať systémy a procesy na spravovanie pridávania, odstraňovania a zhŕňania informácií v kontextovom okne.
 
-### Prompt engineering vs Inžinierstvo kontextu
+### Promptové inžinierstvo verzus kontextové inžinierstvo
 
-Prompt engineering sa zameriava na jeden statický súbor inštrukcií na efektívne usmernenie AI agentov pomocou súboru pravidiel. Inžinierstvo kontextu je o správe dynamického súboru informácií, vrátane počiatočného promptu, aby agent mal to, čo potrebuje v priebehu času. Hlavnou myšlienkou inžinierstva kontextu je spraviť tento proces opakovateľným a spoľahlivým.
+Promptové inžinierstvo sa zameriava na jednu súpravu nemenných pokynov, ktoré účinne usmerňujú AI agentov pomocou súboru pravidiel. Kontextové inžinierstvo sa zaoberá spravovaním dynamickej súpravy informácií vrátane úvodného promptu, aby mal AI agent v priebehu času všetko potrebné. Hlavnou myšlienkou kontextového inžinierstva je zabezpečiť, aby bol tento proces opakovateľný a spoľahlivý.
 
 ### Typy kontextu
 
 [![Typy kontextu](../../../translated_images/sk/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
 
-Je dôležité si zapamätať, že kontext nie je len jedna vec. Informácie, ktoré AI agent potrebuje, môžu pochádzať z rôznych zdrojov a našou úlohou je zabezpečiť, aby agent mal prístup k týmto zdrojom:
+Je dôležité pamätať na to, že kontext nie je len jedna vec. Informácie, ktoré AI agent potrebuje, môžu pochádzať z rôznych zdrojov a je na nás, aby sme zabezpečili, že k nim agent bude mať prístup:
 
 Typy kontextu, ktoré môže AI agent potrebovať spravovať, zahŕňajú:
 
-• **Inštrukcie:** Sú to akési "pravidlá" agenta – prompty, systémové správy, príklady few-shot (ukazujúce AI, ako niečo robiť) a popisy nástrojov, ktoré môže používať. Tu sa stretáva prompt engineering s inžinierstvom kontextu.
+• **Pokyny:** Sú to akési „pravidlá“ agenta – prompty, systémové správy, príklady few-shot (ukazujúce AI, ako niečo urobiť), a opisy nástrojov, ktoré môže používať. Práve tu sa zameranie promptového inžinierstva spája s kontextovým inžinierstvom.
 
-• **Znalosti:** Zahŕňa fakty, informácie získané z databáz alebo dlhodobé spomienky, ktoré agent nahromadil. To zahŕňa aj integráciu systému Retrieval Augmented Generation (RAG), ak agent potrebuje prístup k rôznym úložiskám znalostí a databázam.
+• **Znalosti:** Patria sem fakty, informácie získané z databáz alebo dlhodobé spomienky, ktoré agent nazbieral. Zahŕňa to aj integráciu systému generovania s rozšíreným vyhľadávaním (RAG) , ak agent potrebuje prístup k rôznym úložiskám znalostí a databázam.
 
-• **Nástroje:** Sú to definície externých funkcií, API a MCP serverov, ktoré agent môže volať, spolu so spätnou väzbou (výsledkami) z ich použitia.
+• **Nástroje:** Sú to definície externých funkcií, API a serverov MCP, ktoré môže agent vyvolať, spolu so spätnou väzbou (vo forme výsledkov) z ich použitia.
 
-• **História konverzácie:** Prebiehajúci dialóg s používateľom. Ako čas plynie, tieto rozhovory sa predlžujú a komplikujú, čo znamená, že zaberajú miesto v kontextovom okne.
+• **História konverzácie:** Prebiehajúci dialóg s používateľom. Postupom času sú tieto konverzácie dlhšie a zložitejšie, a preto zaberajú miesto v kontextovom okne.
 
-• **Preferencie používateľa:** Informácie o tom, čo má používateľ rád alebo nemá rád, získané v priebehu času. Tieto môžu byť uložené a volané pri dôležitých rozhodnutiach na pomoc používateľovi.
+• **Preferencie používateľa:** Informácie, ktoré sa časom dozvieme o tom, čo sa používateľovi páči alebo nepáči. Môžu sa ukladať a využívať pri dôležitých rozhodnutiach, aby sme používateľovi pomohli.
 
-## Stratégie efektívneho inžinierstva kontextu
+## Stratégie efektívneho kontextového inžinierstva
 
-### Plánovacie stratégie
+### Stratégie plánovania
 
-[![Najlepšie praktiky inžinierstva kontextu](../../../translated_images/sk/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
+[![Osvedčené postupy kontextového inžinierstva](../../../translated_images/sk/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
 
-Dobrý základ inžinierstva kontextu začína dobrým plánovaním. Toto je prístup, ktorý vám pomôže začať premýšľať o tom, ako aplikovať koncept inžinierstva kontextu:
+Dobré kontextové inžinierstvo sa začína dobrým plánovaním. Tu je postup, ktorý vám pomôže zamyslieť sa nad tým, ako uplatniť koncept kontextového inžinierstva:
 
-1. **Definujte jasné výsledky** – výsledky úloh, ktoré budú AI agentom pridelené, by mali byť jasne definované. Odpovedzte na otázku – „Ako bude vyzerať svet, keď AI agent skončí svoju úlohu?“ Inými slovami, aká zmena, informácia alebo odpoveď by mala byť pre používateľa po interakcii s AI agentom.
-2. **Mapujte kontext** – Keď máte definované výsledky AI agenta, musíte odpovedať na otázku „Aké informácie agent potrebuje na dokončenie tejto úlohy?“ Toto umožní začať mapovať kontext a kde by sa tieto informácie mohli nachádzať.
-3. **Vytvorte kontextové pipeline-y** – Keď viete, kde sú informácie, musíte odpovedať na otázku „Ako agent získa tieto informácie?“ Toto sa dá riešiť rôznymi spôsobmi, vrátane RAG, využitia MCP serverov a iných nástrojov.
+1. **Definujte jasné výsledky** – Výsledky úloh, ktorými budú AI agenti poverení, by mali byť jasne definované. Odpovedzte na otázku: „Ako bude vyzerať situácia, keď AI agent dokončí svoju úlohu?“ Inými slovami, akú zmenu, informáciu alebo odpoveď by mal používateľ získať po interakcii s AI agentom.
+2. **Zmapujte kontext** – Keď definujete výsledky práce AI agenta, musíte odpovedať na otázku: „Aké informácie potrebuje AI agent na dokončenie tejto úlohy?“ Takto môžete začať mapovať, kde sa tieto informácie nachádzajú.
+3. **Vytvorte kontextové postupy** – Keď už viete, kde sa informácie nachádzajú, musíte odpovedať na otázku: „Ako agent tieto informácie získa?“ Dá sa to dosiahnuť rôznymi spôsobmi vrátane RAG, používania serverov MCP a iných nástrojov.
 
 ### Praktické stratégie
 
-Plánovanie je dôležité, ale keď sa informácie začnú hromadiť v kontextovom okne nášho agenta, potrebujeme praktické stratégie, ako ich spravovať:
+Plánovanie je dôležité, no keď informácie začnú prúdiť do kontextového okna nášho agenta, potrebujeme praktické stratégie na ich spravovanie:
 
-#### Správa kontextu
+#### Spravovanie kontextu
 
-Kým niektoré informácie sa pridávajú do kontextového okna automaticky, inžinierstvo kontextu znamená aktívnejšie riadiť tieto informácie, čo sa dá urobiť niekoľkými stratégiami:
+Niektoré informácie sa do kontextového okna pridajú automaticky, no kontextové inžinierstvo znamená aktívnejšie pracovať s týmito informáciami. Pomôcť pritom môže niekoľko stratégií:
 
- 1. **Poznámkový blok agenta (Agent Scratchpad)**
- Tento umožňuje AI agentovi robiť si poznámky o relevantných informáciách o aktuálnych úlohách a interakciách s používateľom počas jednej relácie. Mal by existovať mimo kontextového okna, napríklad v súbore alebo runtime objekte, ktorý si agent môže neskôr vyhľadať počas tejto relácie, ak je to potrebné.
+ 1. **Pracovný poznámkový blok agenta**
+ Umožňuje AI agentovi zapisovať si poznámky o dôležitých informáciách týkajúcich sa aktuálnych úloh a interakcií s používateľom počas jednej relácie. Mal by byť uložený mimo kontextového okna, v súbore alebo objekte za behu programu, ktorý si agent môže v prípade potreby počas tejto relácie neskôr načítať.
 
- 2. **Spomienky (Memories)**
- Poznámkové bloky sú vhodné na správu informácií mimo kontextového okna jednej relácie. Spomienky umožňujú agentom ukladať a vyhľadávať relevantné informácie naprieč viacerými reláciami. Môžu zahŕňať zhrnutia, preferencie používateľa a spätnú väzbu pre budúce vylepšenia.
+ 2. **Spomienky**
+ Pracovné poznámkové bloky sú vhodné na spravovanie informácií mimo kontextového okna jednej relácie. Spomienky umožňujú agentom ukladať a načítavať dôležité informácie naprieč viacerými reláciami. Môžu zahŕňať súhrny, preferencie používateľa a spätnú väzbu na budúce vylepšenia.
 
- 3. **Komprimácia kontextu**
-  Keď kontextové okno rastie a blíži sa k limitu, môžu sa použiť techniky ako zhrnutie a orezanie. Zahŕňa to buď ponechanie iba najrelevantnejších informácií alebo odstránenie starších správ.
+ 3. **Komprimovanie kontextu**
+  Keď sa kontextové okno zväčšuje a blíži k svojmu limitu, možno použiť techniky ako sumarizácia a skracovanie. Patria sem postupy, pri ktorých sa ponechajú iba najdôležitejšie informácie alebo sa odstránia staršie správy.
   
- 4. **Systémy viacerých agentov**
-  Vývoj viacagentových systémov je formou inžinierstva kontextu, pretože každý agent má svoje vlastné kontextové okno. Ako sa tento kontext zdieľa a prenáša medzi rôznymi agentmi, je ďalšou vecou, ktorú treba naplánovať pri vytváraní týchto systémov.
+ 4. **Systémy s viacerými agentmi**
+  Vývoj systému s viacerými agentmi je formou kontextového inžinierstva, pretože každý agent má vlastné kontextové okno. Pri vytváraní takýchto systémov treba naplánovať aj spôsob zdieľania a odovzdávania kontextu medzi jednotlivými agentmi.
   
- 5. **Sandboxové prostredia**
-  Ak agent potrebuje spustiť nejaký kód alebo spracovať veľké množstvo informácií v dokumente, môže to vyžadovať veľa tokenov na spracovanie výsledkov. Namiesto toho, aby boli všetky uložené v kontextovom okne, agent môže použiť sandboxové prostredie, ktoré dokáže kód spustiť a načítať iba výsledky a ďalšie relevantné informácie.
+ 5. **Prostredia sandbox**
+  Ak agent potrebuje spustiť kód alebo spracovať veľké množstvo informácií v dokumente, samotné spracovanie výsledkov môže spotrebovať veľa tokenov. Namiesto uchovávania všetkého v kontextovom okne môže agent použiť prostredie sandbox, ktoré spustí daný kód a umožní mu načítať iba výsledky a ďalšie relevantné informácie.
   
- 6. **Objekty stavu runtime (Runtime State Objects)**
-   Toto sa robí vytvorením kontajnerov informácií na riadenie situácií, keď agent potrebuje mať prístup k určitým informáciám. Pri zložitej úlohe to umožní agentovi ukladať výsledky každej podúlohy krok za krokom, čo umožní, aby kontext zostal pripojený iba k tej konkrétnej podúlohe.
+ 6. **Objekty stavu za behu programu**
+   Dosahuje sa to vytváraním kontajnerov s informáciami, ktoré spravujú situácie, keď agent potrebuje prístup k určitým údajom. Pri zložitej úlohe to agentovi umožní ukladať výsledky jednotlivých podúloh krok za krokom, takže kontext zostane naviazaný iba na danú podúlohu.
 
 #### Kontrola kontextu
 
-Po aplikovaní jednej z týchto stratégií stojí za to skontrolovať, čo ďalší modelový dotaz vlastne obdržal. Užitečnou otázkou na ladenie je:
+Po uplatnení niektorej z týchto stratégií sa oplatí skontrolovať, čo ďalšie volanie modelu skutočne dostalo. Užitočná otázka pri ladení znie:
 
-> Nahrala agent príliš veľa kontextu, zlý kontext alebo mu chýbal kontext, ktorý potreboval?
+> Načítal agent priveľa kontextu, nesprávny kontext alebo mu chýbal kontext, ktorý potreboval?
 
-Na odpoveď na túto otázku nie je potrebné zaznamenávať surové prompty, výstupy nástrojov alebo obsah pamäti. V produkcii uprednostňujte malé záznamy kontroly kontextu, ktoré zachytávajú počty, ID, hašy a štítky politiky:
+Na zodpovedanie tejto otázky nemusíte zaznamenávať surové prompty, výstupy nástrojov ani obsah spomienok. V produkčnom prostredí uprednostňujte malé záznamy o kontrole kontextu, ktoré zachytávajú počty, identifikátory, haše a označenia politík:
 
-- **Výber:** Sledujte, koľko kandidátskych kúskov, nástrojov alebo pamätí bolo zvážených, koľko bolo vybraných a ktoré pravidlo alebo skóre spôsobilo filtrovanie ostatných.
-- **Kompresia:** Zaznamenajte rozsah zdroja alebo ID stopy, ID zhrnutia, odhadovaný počet tokenov pred a po kompresii a či bol surový obsah vynechaný z ďalšieho volania.
-- **Izolácia:** Poznačte, ktorá podúloha bežala v samostatnom agentovi, relácii alebo sandboxe, aké ohraničené zhrnutie bolo vrátené a či veľké výstupy nástroja zostali mimo rodičovský kontext agenta.
-- **Pamäť a RAG:** Ukladajte ID dokumentov vyhľadávania, ID pamäte, skóre, vybrané ID a stav cenzúry namiesto plného vyhľadaného textu.
-- **Bezpečnosť a súkromie:** Uprednostňujte haše, ID, tokenové vedrá a štítky politiky namiesto citlivého textu promptu, argumentov nástroja, výsledkov nástroja alebo obsahu používateľskej pamäte.
+- **Výber:** Sledujte, koľko kandidátskych úryvkov, nástrojov alebo spomienok sa posudzovalo, koľko sa ich vybralo a ktoré pravidlo alebo skóre viedlo k odfiltrovaniu ostatných.
+- **Kompresia:** Zaznamenajte zdrojový rozsah alebo identifikátor trasovania, identifikátor súhrnu, odhadovaný počet tokenov pred kompresiou a po nej a informáciu o tom, či bol surový obsah z nasledujúceho volania vylúčený.
+- **Izolácia:** Poznačte si, ktorá podúloha prebehla v samostatnom agentovi, relácii alebo prostredí sandbox, aký ohraničený súhrn sa vrátil a či veľký výstup nástroja zostal mimo kontextu nadradeného agenta.
+- **Spomienky a RAG:** Namiesto úplného načítaného textu ukladajte identifikátory načítaných dokumentov, identifikátory spomienok, skóre, vybrané identifikátory a stav redakcie.
+- **Bezpečnosť a súkromie:** Namiesto citlivého textu promptov, argumentov nástrojov, výsledkov nástrojov alebo obsahu spomienok používateľa uprednostňujte haše, identifikátory, rozsahy počtu tokenov a označenia politík.
 
-Cieľom nie je uchovávať viac kontextu. Cieľom je zanechať dostatok dôkazov, aby vývojár mohol povedať, ktorá stratégia kontextu bola použitá a či zmenila ďalší modelový dotaz zamýšľaným spôsobom.
+Cieľom nie je uchovávať viac kontextu. Ide o to ponechať dostatok dôkazov, aby vývojár vedel určiť, ktorá stratégia spravovania kontextu sa použila a či zamýšľaným spôsobom ovplyvnila nasledujúce volanie modelu.
 
-### Príklad inžinierstva kontextu
+### Príklad kontextového inžinierstva
 
-Povedzme, že chceme, aby AI agent **„Zarezervoval mi výlet do Paríža.“**
+Povedzme, že chceme, aby AI agent **"Zarezervuj mi cestu do Paríža."**
 
-• Jednoduchý agent používajúci iba prompt engineering by mohol len odpovedať: **„Dobre, kedy by ste chceli ísť do Paríža?“**. Spracoval len vašu priamu otázku v čase, keď ste sa opýtali.
+• Jednoduchý agent, ktorý používa iba promptové inžinierstvo, by mohol odpovedať len: **"Dobre, kedy by ste chceli ísť do Paríža?**". Spracoval iba vašu priamu otázku v čase, keď ste ju položili.
 
-• Agent používajúci stratégie inžinierstva kontextu by urobil oveľa viac. Skôr, než odpovie, jeho systém by mohol:
+• Agent využívajúci stratégie kontextového inžinierstva, ktorým sme sa venovali, by urobil oveľa viac. Ešte pred odpoveďou by napríklad mohol:
 
-  ◦ **Skontrolovať váš kalendár** pre dostupné dátumy (získanie údajov v reálnom čase).
+  ◦ **Skontrolovať váš kalendár** a nájsť voľné termíny (načítaním údajov v reálnom čase).
 
- ◦ **Pripomenúť si predchádzajúce preferencie cestovania** (z dlhodobej pamäte), ako vaša obľúbená letecká spoločnosť, rozpočet alebo či uprednostňujete priame lety.
+ ◦ **Vybaviť si vaše predchádzajúce cestovateľské preferencie** (z dlhodobej pamäte) napríklad preferovanú leteckú spoločnosť, rozpočet alebo to, či uprednostňujete priame lety.
 
- ◦ **Identifikovať dostupné nástroje** na rezerváciu leteniek a hotelov.
+ ◦ **Zistiť, ktoré nástroje sú k dispozícii** na rezerváciu letov a hotelov.
 
-- Potom môže byť odpoveďou napríklad: „Ahoj [Vaše meno]! Vidím, že máte voľno v prvom týždni októbra. Mám vyhľadávať priame lety do Paríža s [preferovanou leteckou spoločnosťou] v rámci vášho obvyklého rozpočtu [rozpočet]?“. Táto bohatšia, na kontexte založená odpoveď demonštruje silu inžinierstva kontextu.
+- Príklad odpovede by potom mohol znieť: „Ahoj [Your Name]! vidím, že máš voľno prvý októbrový týždeň. Mám vyhľadať priame lety do Paríža v rámci [Preferred Airline] tvojho obvyklého rozpočtu [Budget]?“ Takáto bohatšia odpoveď zohľadňujúca kontext ukazuje silu kontextového inžinierstva.
 
 ## Bežné zlyhania kontextu
 
-### Otrava kontextu
+### Otrávenie kontextu
 
-**Čo to je:** Keď halucinácia (nepravdivá informácia generovaná LLM) alebo chyba vstúpi do kontextu a je opakovane spomínaná, čo spôsobuje, že agent sleduje nemožné ciele alebo vyvíja nezmyselné stratégie.
+**Čo to je:** Keď sa halucinácia (nepravdivá informácia vygenerovaná LLM) alebo chyba dostane do kontextu a opakovane sa na ňu odkazuje, čo spôsobí, že agent začne sledovať nedosiahnuteľné ciele alebo vytvárať nezmyselné stratégie.
 
-**Čo robiť:** Implementujte **validáciu kontextu** a **karanténu**. Overte informácie pred ich pridaním do dlhodobej pamäte. Ak sa detekuje možná otrava, začnite nové vlákna kontextu, aby sa zabránilo šíreniu zlých informácií.
+**Čo robiť:** Zaveďte **overovanie kontextu** a **karanténu**. Pred pridaním informácií do dlhodobej pamäte ich overujte. Ak sa zistí možné otrávenie, začnite nové kontextové vlákna, aby sa nesprávne informácie ďalej nešírili.
 
-**Príklad rezervácie cestovania:** Váš agent halucinuje **priamy let z malého miestneho letiska do vzdialeného medzinárodného mesta**, ktoré v skutočnosti medzinárodné lety neponúka. Tento neexistujúci detail letu sa uloží do kontextu. Neskôr, keď požiadajte agenta o rezerváciu, pokračuje v snahe nájsť letenky na tejto nemožnej trase, čo vedie k opakovaným chybám.
+**Príklad rezervácie cesty:** Agent si vymyslí **priamy let z malého miestneho letiska do vzdialeného medzinárodného mesta** ktoré v skutočnosti nemá medzinárodné lety. Tento neexistujúci údaj o lete sa uloží do kontextu. Keď neskôr požiadate agenta o rezerváciu, opakovane sa pokúša nájsť letenky na tejto nemožnej trase, čo vedie k ďalším chybám.
 
-**Riešenie:** Zaveďte krok, ktorý **overí existenciu letu a trasy pomocou API v reálnom čase** _predtým_, než sa detail letu pridá do pracovného kontextu agenta. Ak overenie zlyhá, chybná informácia je „karanténovaná“ a ďalej nepoužívaná.
+**Riešenie:** Zaveďte krok, ktorý **overí existenciu letu a trasy pomocou rozhrania API s údajmi v reálnom čase** _pred_ pridaním údajov o lete do pracovného kontextu agenta. Ak overenie zlyhá, nesprávna informácia sa „umiestni do karantény“ a ďalej sa nepoužíva.
 
-### Rozptýlenie kontextu
+### Rozptýlenie kontextom
 
-**Čo to je:** Keď kontext rastie tak veľký, že model sa príliš zameriava na nahromadenú históriu namiesto toho, čo sa naučil počas tréningu, čo vedie k opakujúcim sa alebo nepomocným akciám. Modely môžu začať robiť chyby ešte predtým, než je kontextové okno plné.
+**Čo to je:** Keď sa kontext natoľko zväčší, že sa model príliš sústreďuje na nahromadenú históriu namiesto využívania toho, čo sa naučil počas trénovania. To vedie k opakovaným alebo neužitočným činnostiam. Modely môžu začať robiť chyby ešte pred zaplnením kontextového okna.
 
-**Čo robiť:** Používajte **zhrnutie kontextu**. Pravidelne komprimujte nahromadené informácie do kratších zhrnutí, ktoré zachovávajú dôležité detaily a odstraňujú redundantnú históriu. Pomáha to „resetovať“ zameranie.
+**Čo robiť:** Použite **sumarizáciu kontextu**. Nahromadené informácie pravidelne komprimujte do kratších súhrnov, v ktorých ponecháte dôležité podrobnosti a odstránite nadbytočnú históriu. Pomáha to „obnoviť“ sústredenie.
 
-**Príklad rezervácie cestovania:** Dlho ste diskutovali o rôznych vysnívaných cestovateľských cieľoch vrátane podrobného rozprávania o vašej batohovej ceste spred dvoch rokov. Keď nakoniec požiadate **„nájdi mi lacný let na budúci mesiac“**, agent sa zamotá do starých, nerelevantných detailov a stále sa pýta na výbavu na batohovanie alebo minulé itineráre, zanedbávajúc vašu aktuálnu požiadavku.
+**Príklad rezervácie cesty:** Dlho ste sa rozprávali o rôznych vysnívaných cestovateľských destináciách vrátane podrobného opisu svojho dvojročného výletu s batohom. Keď napokon požiadate agenta, aby **"mi našiel lacný let na** **budúci mesiac****,"** agent sa zamotá v starých, nepodstatných detailoch a stále sa vypytuje na vašu výbavu na cestu s batohom alebo na predchádzajúce itineráre, pričom zanedbáva vašu aktuálnu požiadavku.
 
-**Riešenie:** Po určitej počte odoziev alebo keď kontext rastie príliš veľký by mal agent **zhrnúť najnovšie a najrelevantnejšie časti konverzácie** – zameriavajúc sa na aktuálne dátumy cesty a cieľ – a použiť toto skondenzované zhrnutie pre ďalšie volanie LLM, pričom menej relevantné historické časti rozhovoru zahodí.
+**Riešenie:** Po určitom počte výmen alebo keď sa kontext príliš zväčší by mal agent **zhrnúť najnovšie a najrelevantnejšie časti konverzácie** – so zameraním na aktuálne dátumy cesty a cieľovú destináciu – a pri ďalšom volaní LLM použiť tento skrátený súhrn, pričom menej relevantnú históriu konverzácie zahodí.
 
-### Zmätok kontextu
+### Zmätenie kontextom
 
-**Čo to je:** Keď zbytočný kontext, často vo forme príliš veľa dostupných nástrojov, spôsobuje, že model generuje zlé odpovede alebo volá nerelevantné nástroje. Najmä menšie modely sú na to náchylné.
+**Čo to je:** Keď nadbytočný kontext, často v podobe priveľkého množstva dostupných nástrojov, spôsobí, že model vytvára nesprávne odpovede alebo volá nerelevantné nástroje. Menšie modely sú na to obzvlášť náchylné.
 
-**Čo robiť:** Zaviesť **správu výberu nástrojov** pomocou RAG techník. Ukladajte popisy nástrojov do vektorovej databázy a vyberajte _len_ najrelevantnejšie nástroje pre každú špecifickú úlohu. Výskumy ukazujú, že je vhodné obmedziť výber nástrojov na menej ako 30.
+**Čo robiť:** Zaveďte **spravovanie súpravy nástrojov** pomocou techník RAG. Opisy nástrojov ukladajte do vektorovej databázy a vyberajte _iba_ najrelevantnejšie nástroje pre každú konkrétnu úlohu. Výskumy ukazujú, že výber nástrojov je vhodné obmedziť na menej než 30.
 
-**Príklad rezervácie cestovania:** Váš agent má prístup k desiatkam nástrojov: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, atď. Pýtate sa, **„Aký je najlepší spôsob, ako sa pohybovať po Paríži?“** Kvôli množstvu nástrojov sa agent zamotá a pokúša sa volať `book_flight` _v rámci_ Paríža alebo `rent_car`, hoci uprednostňujete verejnú dopravu, pretože popisy nástrojov sa môžu prekrývať alebo jednoducho nedokáže správne vybrať ten najlepší.
+**Príklad rezervácie cesty:** Váš agent má prístup k desiatkam nástrojov: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, atď. Požiadate ho: **"Aký je najlepší spôsob dopravy po Paríži?"** Pre veľký počet nástrojov sa agent zmäti a pokúsi sa zavolať `book_flight` _v rámci_ Paríža alebo `rent_car` hoci uprednostňujete verejnú dopravu, pretože opisy nástrojov sa môžu prekrývať alebo agent jednoducho nevie rozpoznať ten najvhodnejší.
 
-**Riešenie:** Použite **RAG na popisy nástrojov**. Keď sa pýtate na pohyb po Paríži, systém dynamicky vyhľadá _len_ najrelevantnejšie nástroje ako `rent_car` alebo `public_transport_info` na základe vášho dotazu a predstaví LLM sústredený „výber“ nástrojov.
+**Riešenie:** Použite **RAG nad opismi nástrojov**. Keď sa opýtate na dopravu po Paríži, systém dynamicky načíta _iba_ najrelevantnejšie nástroje, napríklad `rent_car` alebo `public_transport_info` podľa vašej požiadavky a modelu LLM predloží cielenú „súpravu“ nástrojov.
 
 ### Konflikt kontextu
 
-**Čo to je:** Keď v kontexte existujú protichodné informácie, ktoré vedú k nekonzistentnému uvažovaniu alebo zlým konečným odpovediam. Často sa to stáva, keď informácie prichádzajú etapovite a skoré nesprávne predpoklady zostávajú v kontexte.
+**Čo to je:** Keď sú v kontexte protichodné informácie, čo vedie k nekonzistentnému uvažovaniu alebo nesprávnym konečným odpovediam. Často sa to stáva, keď informácie prichádzajú postupne a v kontexte zostávajú pôvodné nesprávne predpoklady.
 
-**Čo robiť:** Používajte **prerezávanie kontextu** a **presun mimo hlavný kontext**. Prerezávanie znamená odstránenie zastaraných alebo protichodných informácií, keď prichádzajú nové detaily. Presun mimo hlavný kontext poskytuje modelu samostatný pracovný priestor („scratchpad“) na spracovanie informácií bez zahlcovania hlavného kontextu.
+**Čo robiť:** Použite **prečisťovanie kontextu** a **odkladanie mimo kontextu**. Prečisťovanie znamená odstraňovať zastarané alebo protichodné informácie, keď prichádzajú nové podrobnosti. Odkladanie mimo kontextu poskytuje modelu samostatný pracovný „poznámkový blok“ na spracovanie informácií bez zahltenia hlavného kontextu.
 
+**Príklad rezervácie cestovania:** Najprv svojmu agentovi poviete: **"Chcem letieť v ekonomickej triede."** Neskôr počas rozhovoru zmeníte názor a poviete: **"Vlastne, na túto cestu poďme v biznis triede."** Ak obe pokyny zostanú v kontexte, agent môže dostať protichodné výsledky vyhľadávania alebo sa zmiasť, ktorú preferenciu má uprednostniť.
 
-**Príklad rezervácie cestovania:** Najskôr poviete svojmu agentovi, **„Chcem lietať v ekonomickej triede.“** Neskôr v rozhovore zmeníte názor a poviete, **„Vlastne na túto cestu poďme business triedu.“** Ak obe pokyny zostanú v kontexte, agent môže dostať protichodné výsledky vyhľadávania alebo môže byť zmätený, ktorú preferenciu uprednostniť.
+**Riešenie:** Implementujte **orezávanie kontextu**. Keď nový pokyn odporuje staršiemu, starší pokyn sa z kontextu odstráni alebo sa výslovne nahradí. Agent môže prípadne použiť **poznámkový blok** na zosúladenie protichodných preferencií pred rozhodnutím, aby jeho konanie určoval iba konečný, konzistentný pokyn.
 
-**Riešenie:** Implementujte **ořezávanie kontextu**. Keď nová inštrukcia protirečí starej, staršia inštrukcia sa odstráni alebo v kontexte výslovne prekoná. Alternatívne agent môže použiť **poznámkový blok** na zladenie protichodných preferencií pred rozhodnutím, čím sa zabezpečí, že jeho činnosťami bude riadiť len konečný, konzistentný pokyn.
+## Máte ďalšie otázky o inžinierstve kontextu?
 
-## Máte viac otázok o inžinierstve kontextu?
-
-Pripojte sa k [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), aby ste sa stretli s ďalšími študentmi, zúčastnili sa konzultácií a dostali odpovede na svoje otázky o AI agentoch.
+Pridajte sa ku komunite [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) a stretnite sa s ďalšími študentmi, zúčastnite sa konzultačných hodín a získajte odpovede na otázky o AI agentoch.
 ## Predchádzajúca lekcia
 
-[Agentic Protocols](../11-agentic-protocols/README.md)
+[Agentické protokoly](../11-agentic-protocols/README.md)
 
 ## Nasledujúca lekcia
 

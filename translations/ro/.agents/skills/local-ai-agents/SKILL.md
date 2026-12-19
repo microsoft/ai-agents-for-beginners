@@ -2,39 +2,39 @@
 name: local-ai-agents
 license: MIT
 ---
-# Crearea de Agenți AI Locali cu Foundry Local și Qwen
+# Crearea agenților AI locali cu Foundry Local și Qwen
 
-> Competență complementară pentru [Lecția 17 – Crearea de Agenți AI Locali](../../../17-creating-local-ai-agents/README.md).
-> Folosește-o pentru a ajuta un cursant să construiască un agent care raționează, apelează unelte și caută
-> documentație complet pe propriul său calculator — fără inferență în cloud. Fundamentează fiecare
-> recomandare în conținutul lecției și în notebook-ul executabil.
+> Abilitate complementară pentru [Lecția 17 – Crearea agenților AI locali](../../../17-creating-local-ai-agents/README.md).
+> Folosește-o pentru a ajuta un cursant să creeze un agent care raționează, apelează instrumente și caută în
+> documentație, totul pe propriul calculator — fără inferență în cloud. Fundamentează fiecare
+> recomandare în conținutul lecției și în notebookul care poate fi rulat.
 
-## Declanșatori
+## Declanșatoare
 
-Activează această competență când un cursant dorește să:
-- Ruleze un agent **complet pe dispozitiv** pentru motive de confidențialitate, cost sau offline.
-- Servească un model local cu **Foundry Local** și să se conecteze prin endpoint-ul compatibil OpenAI.
-- Folosească un model **Qwen cu apel de funcții** pentru a conduce apeluri locale de unelte fiabile.
-- Adauge **RAG local** (Chroma) sau un **server MCP local**.
-- Proiecteze o strategie **hibridă** de rutare locală/cloud.
+Activează această abilitate când un cursant dorește să:
+- Ruleze un agent **complet pe dispozitiv** din motive de confidențialitate, cost sau pentru a lucra offline.
+- Găzduiască un model local cu **Foundry Local** și să se conecteze prin endpointul compatibil cu OpenAI.
+- Folosească un model **Qwen cu apelare de funcții** pentru a efectua în mod fiabil apeluri locale către instrumente.
+- Adauge **RAG local** (Chroma) sau un server **MCP local**.
+- Conceapă o strategie **hibridă** locală/de rutare către cloud.
 
-## Model mental de bază
+## Modelul mental de bază
 
-Un SLM face un schimb între acoperirea largă și confidențialitate, cost și funcționare offline. Strategia câștigătoare:
-**lasă SLM-ul să orchestreze și uneltele să facă munca grea.** Modelul
-nu trebuie să *cunoască* codul sursă — trebuie să știe când să apeleze
-`read_file` și `search_docs`. Aceasta exploatează punctul forte al SLM-ului (decizii limitate
-precum selecția uneltei) și evită slăbiciunea lui (cunoaștere largă, raționament multi-hop lung).
+Un SLM sacrifică amploarea în favoarea confidențialității, a costurilor reduse și a funcționării offline. Strategia câștigătoare este să
+lași **SLM-ul să orchestreze, iar instrumentele să facă munca grea.** Modelul
+nu trebuie să *cunoască* baza de cod — trebuie să știe când să apeleze
+`read_file` și `search_docs`. Asta valorifică punctele forte ale unui SLM: decizii bine delimitate (precum selecția instrumentelor
+și evită punctele sale slabe:) cunoștințe vaste, raționament multi-hop (de lungă durată
+și raționament).
 
+## De ce au fost alese aceste componente
 
-## De ce aceste componente specifice
+- **Foundry Local** expune un **endpoint HTTP compatibil cu OpenAI**, astfel încât codul agentului din cloud poate fi reutilizat modificând doar `base_url` (și folosind o cheie API locală fictivă). De asemenea, selectează automat cea mai potrivită variantă (CPU/GPU/NPU) pentru calculator.
+- **Qwen** Modelele sunt antrenate pentru apelarea funcțiilor și emit în mod consecvent apeluri de instrumente bine formate — asta transformă un model local de *chat* într-un *agent*.
+- **Chroma** rulează în proces și stochează vectorii pe disc, astfel încât întregul flux RAG (încorporare → stocare → regăsire → raționare) rămâne local.
+- **MCP** este un protocol de transport, nu un serviciu cloud: un server MCP poate rula local prin `stdio`.
 
-- **Foundry Local** expune un **endpoint HTTP compatibil OpenAI**, astfel încât codul agentului din cloud se transferă schimbând doar `base_url` (și folosind o cheie API locală fictivă). Selectează automat și cea mai bună construcție (CPU/GPU/NPU) pentru mașină.
-- Modelele **Qwen** sunt antrenate pentru apelarea funcțiilor și emit apeluri de unelte bine formate în mod constant — asta transformă un model local de *chat* într-un *agent* local.
-- **Chroma** rulează în proces și stochează vectori pe disc, deci întreg fluxul RAG (embed → stocare → preluare → raționare) rămâne local.
-- **MCP** este un transport, nu un serviciu cloud: un server MCP poate rula local peste `stdio`.
-
-## Esențialul pentru configurare
+## Elemente esențiale pentru configurare
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +55,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-~8 GB RAM este un minim realist; un GPU/NPU ajută, dar nu este necesar.
+~8 GB de RAM reprezintă un minim realist; un GPU sau un/NPU ajută, dar nu este obligatoriu.
 
-## Modele-cheie de urmat
+## Modele-cheie de reprodus
 
-Indică cursantului notebook-ul
+Îndrumă cursantul către notebookul
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Unelte în sandbox**: fiecare unealtă de fișiere rezolvă căi și respinge orice în afara unui singur rădăcină de proiect — chiar și local, o unealtă rulează cu permisiunile utilizatorului.
-- **Bucla apelului de unelte**: înregistrează uneltele cu schema OpenAI tools, execută uneltele cerute local, returnează rezultatele, repetă până la un răspuns final.
-- **RAG local**: inserează documente într-o colecție Chroma; `search_docs` returnează top-k fragmente.
-- **MCP local**: conectează-te la un server local prin `stdio`; limitează-l la un director de proiect și validează ieșirile sale.
+- **Instrumente izolate în sandbox**: fiecare instrument pentru fișiere rezolvă căile și respinge orice cale din afara unui singur director-rădăcină al proiectului — chiar și local, un instrument rulează cu permisiunile utilizatorului.
+- **Bucla de apelare a instrumentelor**: înregistrează instrumentele folosind schema tools a OpenAI, execută local instrumentele solicitate, trimite rezultatele înapoi și repetă până la obținerea unui răspuns final.
+- **RAG local**: inserează sau actualizează documentele într-o colecție Chroma; `search_docs` returnează cele mai relevante k fragmente.
+- **MCP local**: conectează-te la un server local prin `stdio`; limitează-l la un director de proiect și validează rezultatele pe care le produce.
 
-## Rutare hibridă (locală ca unul dintre modele)
+## Rutare hibridă (local ca unul dintre modele)
 
 | Situație | Unde rulează |
 |-----------|---------------|
 | Date sensibile / offline | SLM local |
-| Sarcină simplă, limitată | SLM local (ieftin, rapid) |
-| Raționament complex multi-hop pe date nesensibile | Model cloud |
-| Pană cloud | SLM local (degradare grațioasă) |
+| Sarcină simplă, bine delimitată | SLM local (ieftin, rapid) |
+| Raționament multi-hop dificil pe date nesensibile | Model cloud |
+| Indisponibilitatea cloudului | SLM local (degradare elegantă) |
 
-Aceasta oglindește ideea de rutare a modelului din Lecția 16, cu stația de lucru ca una dintre rute. Preferă designuri care să revină la local astfel încât agentul să degradeze
-calitatea în loc să eșueze complet.
+Aceasta reflectă ideea de rutare a modelelor din Lecția 16, având stația de lucru drept una
+dintre rute. Preferă proiectele care revin la varianta locală, astfel încât agentul să scadă în
+calitate, în loc să eșueze complet.
 
+## Măsuri de protecție pentru asistent
 
-## Reguli de siguranță pentru asistent
-
-- Păstrează fiecare operațiune de fișiere/unelte în limitele unui director de proiect sandboxed.
-- Nu trimite cod sau date către cloud când scopul declarat al cursantului este confidențialitatea/offline — păstrează întregul flux local.
-- Setează așteptări realiste pentru calitatea SLM; bazează-te pe unelte și RAG mai degrabă decât pe cunoștințele memorate ale modelului.
-- Reține că Lecția 17 nu are un endpoint Foundry Responses, deci acțiunea de testare în cloud nu se aplică — validează rulând notebook-ul local.
+- Limitează fiecare operație a instrumentelor pentru/fișiere la un director de proiect izolat în sandbox.
+- Nu trimite cod sau date în cloud când obiectivul declarat de cursant este confidențialitatea/sau funcționarea offline — păstrează întregul flux de lucru local.
+- Stabilește așteptări realiste privind calitatea SLM-urilor; bazează-te pe instrumente și RAG, nu pe cunoștințele memorate de model.
+- Reține că Lecția 17 nu are un endpoint **Foundry** Responses, așadar acțiunea de testare rapidă în cloud nu se aplică — validează rulând notebookul local.
 
 ---
 

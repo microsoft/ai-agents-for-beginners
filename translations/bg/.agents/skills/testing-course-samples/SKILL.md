@@ -3,78 +3,99 @@ name: testing-course-samples
 ---
 # Тестване на примерите от курса
 
-Валидирайте, че тетрадките на уроците и примерите с код се изпълняват спрямо активна
-Microsoft Foundry / Azure OpenAI конфигурация. Репозиторият предоставя скрипт за изпълнение на
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1), който
+Проверете дали учебните тетрадки и примерният код се изпълняват при свързване към активна
+Microsoft Foundry / среда на Azure OpenAI. Хранилището включва изпълнител в
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) който
 изпълнява всяка Python тетрадка без графичен интерфейс и отпечатва матрица PASS/FAIL.
 
-## Кога да се използва
-- "Валидирайте всички тетрадки / примери спрямо моя Azure абонамент."
-- "Направете бърз тест на курса след ъпгрейд на пакети или промяна на модели."
-- "Кои уроци все още минават / не минават на живо?"
+## Кога да използвате
+- „Проверете всички тетрадки / примерни файлове спрямо абонамента ми за Azure.“
+- „Изпълнете бърз тест на курса след надстройка на пакетите или промяна на моделите.“
+- „Кои уроци все още минават / се провалят при реално изпълнение?“
 
-Не използвайте това за AI Smoke Test GitHub Action (който валидира *публикувани*
-хостнати агенти — вижте [`tests/README.md`](../../../tests/README.md)). Тази функционалност
+Не **използвайте** това за GitHub Action AI Smoke Test (който проверява *разгърнати*
+хоствани агенти — вижте [`tests/README.md`](../../../tests/README.md)). Това умение
 изпълнява тетрадките локално.
 
 ## Предварителни изисквания (проверете първо)
-1. **Python 3.12+** с зависимости от курса: `python -m pip install -r requirements.txt`
-   плюс изпълнителя: `python -m pip install nbconvert ipykernel`.
-2. **`.env` в корена на репото** (копирайте от [`.env.example`](../../../../../.env.example)) с поне:
-   - `AZURE_AI_PROJECT_ENDPOINT` — крайна точка на Foundry проекта
+Преди да стартирате Python или да инсталирате зависимости, прегледайте изпълнителя и
+съдържанието на всяка тетрадка, която планирате да изпълните. Използвайте `-List` за предварителен преглед на избора
+без да стартирате Python. Не изпълнявайте непрегледани клонове на PR или подправени копия
+в среда с налични идентификационни данни.
+
+1. **Python 3.12+** със зависимостите на курса: `python -m pip install -r requirements.txt`
+   и изпълнителя: `python -m pip install nbconvert ipykernel`.
+2. **`.env` в основната директория на хранилището** (копирайте от [`.env.example`](../../../../../.env.example)) с поне следните стойности:
+   - `AZURE_AI_PROJECT_ENDPOINT` — крайна точка на проекта Foundry
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — неоттеглено разгръщане (например `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — внедряване, което не е оттеглено (например `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) и `AZURE_OPENAI_DEPLOYMENT`
-     за уроците, които ползват Azure OpenAI директно (Урок 06, 02-azure-openai, 14 handoff/human-loop).
-3. **`az login`** изпълнено — примерите удостоверяват чрез `AzureCliCredential` (Entra ID, без ключ).
-4. Проверете дали разгръщането на модела съществува:
+     за уроците, които извикват Azure OpenAI директно (Урок 06, 02-azure-openai, предаване 14/с участието на човек).
+3. **`az login`** завършени — примерите се удостоверяват с `AzureCliCredential` (Entra ID, без ключ).
+4. Проверете дали внедряването на модела съществува:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## Изпълнение на валидацията
+## Изпълнение на проверката
 ```powershell
-# Всички Python тетрадки (пропуска .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# Един урок, с по-дълго време за изчакване на клетка
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Просто изброява какво би се изпълнило (без изпълнение)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Ясен интерпретатор (ако `python` не е в PATH, например псевдоним от Windows Store)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-Скриптът записва изпълнени копия, дневници за всяка тетрадка и `results.json` в
-`$env:TEMP\aiab-nbval` и излиза с брой на неуспешните тестове.
+Изпълнението се прекратява при липса на `-TrustSelectedNotebooks` и избор
+(`-Filter`, `-Only`, или `-All`). `-All` не могат да се комбинират с филтри за избор.
+Филтрите са удобни селектори, а не граници за сигурност; широките заместващи символи могат
+да включат новодобавени тетрадки. Преглеждайте избраното съдържание, а не само имената на файловете.
 
-Временни грешки (HTTP 429 ограничения на споделен абонамент, случайни
-прекъсвания на `AzureCliCredential` токена или таймаути) се повтарят автоматично
-(`-Retries`, по подразбиране 2, с `-RetryDelaySeconds` пауза, по подразбиране 20). Ако някое
-разгръщане на модел редовно дава 429, проверете квотата GlobalStandard
-TPM на абонамента (`az cognitiveservices usage list -l <region>`) — увеличаването на капацитета на
-единично разгръщане не помага, ако квотата на *абонамента* е изчерпана.
+Потвърждението за доверие **не е пясъчник**, проверка на подпис или гаранция, че
+тетрадката е безопасна. Кодът в тетрадката се изпълнява с привилегиите на потребителя ви и може да има достъп до
+файлове, които могат да се четат (включително `.env`), наследени променливи на средата, мрежови
+ресурси и налични идентификационни данни за Azure. Проследявана тетрадка или чисто Git дърво
+не гарантира доверие. Злонамерено променен изпълнител може да премахне собствената си защита.
+Използвайте надежден изпълнител и отделно наложена изолация без идентификационни данни или
+чувствителни монтирания, ако трябва да проверявате или изпълнявате действително ненадежден код.
 
-## Интерпретиране на резултатите
-- `PASS` — тетрадката се изпълни изцяло без грешки в клетки.
-- `FAIL` — показва се първият ред `*Error` / `*Exception`; отворете съответния
-  `log_*.txt` в изходната папка за пълния traceback.
-- Провал на една тетрадка е ограничен от `-Timeout` (за всяка клетка), така че зацикляща
-  клетка с човешка намеса се показва като `StdinNotImplementedError` вместо да замръзне.
+Скриптът записва изпълнени копия, регистрационни файлове за всяка тетрадка и `results.json` в
+`$env:TEMP\aiab-nbval` и приключва с броя на неуспешните изпълнения.
 
-## Уроци, които изискват допълнителни ресурси (очакват се неуспехи без тях)
+Временните неуспешни изпълнения (ограниченията HTTP 429 за честотата на заявките при споделен абонамент, моментно
+`AzureCliCredential` смущение с токена или изчакване на времето) се повтарят автоматично
+(`-Retries`, по подразбиране 2 пъти, с `-RetryDelaySeconds` интервал на изчакване, по подразбиране 20). Ако дадено
+внедряване на модел редовно връща 429, проверете квотата GlobalStandard за
+TPM (`az cognitiveservices usage list -l <region>`) — увеличаването на капацитета на едно
+внедряване не помага, когато *абонаментната* квота е изчерпана.
+
+## Тълкуване на резултатите
+- `PASS` — тетрадката се изпълни от начало до край без грешки в клетките.
+- `FAIL` — показва се първият `*Error` / `*Exception` ред; отворете съответния
+  `log_*.txt` в изходната директория за пълното проследяване на стека.
+- Неуспешното изпълнение на отделна тетрадка е ограничено до `-Timeout` (за клетка), така че блокирала клетка с участие на човек се показва като
+  вместо да блокира изпълнението. `StdinNotImplementedError` вместо да блокира изпълнението.
+
+## Уроци, които изискват допълнителни ресурси (се очаква да не минат без тях)
 | Урок | Допълнително изискване |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, ключ) — има резервен маршрут с памет |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, ключ) — има резервен вариант с памет в процеса |
 | 11 MCP / GitHub | GitHub MCP сървър + PAT |
-| 13 memory (cognee) | `cognee` конфигуриран с доставчик на модел |
-| 15 browser-use | Инсталирани браузъри Playwright (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry Local runtime + изтеглен Qwen модел (на устройството, без облак) |
-| `*-dotnet-*` тетрадки | .NET Interactive kernel (изключени по подразбиране; използвайте `-IncludeDotnet`) |
+| 13 памет (cognee) | `cognee` конфигурирано с доставчик на модел |
+| 15 browser-use | инсталирани браузъри Playwright (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 локален агент | време за изпълнение Foundry Local + изтеглен модел Qwen (на устройството, без облак) |
+| `*-dotnet-*` тетрадки | ядро .NET Interactive (изключени по подразбиране; използвайте `-IncludeDotnet`) |
 
-## Отчитане обратно
-Сумирайте като таблица PASS/FAIL групирана по урок. Разделете на реални регресии
-(грешки в код/конфигурация за оправяне) от липси в средата (липсващ Search/Foundry Local/PAT),
-и цитирате неуспелия `log_*.txt` за всеки реален провал.
+## Докладване
+Обобщете резултатите в таблица PASS/FAIL, групирана по урок. Отделете реалните регресии
+(в кода/от грешките в конфигурацията, които трябва да се поправят) от липсващите ресурси на средата (липсващ Search/Foundry Local/PAT),
+и посочете неуспешния `log_*.txt` за всеки реален неуспех.
 
 ---
 
