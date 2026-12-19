@@ -1,61 +1,61 @@
 # Multi-agenttoepassingen bouwen met Microsoft Agent Framework Workflow
 
-Deze zelfstudie begeleidt je bij het begrijpen en bouwen van multi-agenttoepassingen met Microsoft Agent Framework. We verkennen de kernconcepten van multi-agentsystemen, bekijken de architectuur van de Workflow-component van het framework en lopen praktische voorbeelden door in zowel Python als .NET voor verschillende workflowpatronen.
+Deze handleiding laat je kennismaken met het bouwen van multi-agenttoepassingen met Microsoft Agent Framework. We verkennen de basisconcepten van multi-agentsystemen, duiken in de architectuur van de Workflow-component van het framework en bekijken praktische voorbeelden in zowel Python als .NET voor verschillende workflowpatronen.
 
 ### Vereisten voor Microsoft Foundry voor de conditionele workflow
 
-De conditionele workflow van les 8 vereist een Foundry-project met een implementatie die de Responses API, gestructureerde uitvoer en de ingebouwde hulpprogramma's van het voorbeeld ondersteunt. Ook is een betaalde resource **Grounding with Bing Search** vereist die met het project is verbonden. De aangemelde identiteit heeft **Foundry User**-machtigingen voor het project nodig en moet de Bing-verbinding mogen gebruiken. Vraag een projectbeheerder met de rol **Foundry Project Manager** om de verbinding te maken of te wijzigen. Volg [Course Setup](../../../00-course-setup/README.md) voor het aanmelden bij Azure en het instellen van de verbinding.
+Voor de conditionele workflow in les 8 is een Foundry-project nodig met een implementatie die de Responses API, gestructureerde uitvoer en de ingebouwde tools van het voorbeeld ondersteunt. Ook is een betaalde **Grounding with Bing Search** resource vereist die met het project is verbonden. De aangemelde identiteit moet de rol **Foundry User** hebben in het project en toestemming hebben om de Bing-verbinding te gebruiken. Vraag een projectbeheerder met de rol **Foundry Project Manager** om de verbinding te maken of te wijzigen. Volg [Cursusinstellingen](../../../00-course-setup/README.md) voor aanmelding bij Azure en het instellen van de verbinding.
 
 ## 1\. Inzicht in multi-agentsystemen
 
-Een AI-agent is een systeem dat meer kan dan een standaard Large Language Model (LLM). Het kan zijn omgeving waarnemen, beslissingen nemen en acties uitvoeren om specifieke doelen te bereiken. Een multi-agentsysteem bestaat uit meerdere van zulke agents die samenwerken om een probleem op te lossen dat voor één agent alleen moeilijk of onmogelijk zou zijn.
+Een AI-agent is een systeem dat meer kan dan een standaard groot taalmodel (LLM). Het kan zijn omgeving waarnemen, beslissingen nemen en acties uitvoeren om specifieke doelen te bereiken. Een multi-agentsysteem bestaat uit meerdere van zulke agents die samenwerken om een probleem op te lossen dat voor één agent alleen moeilijk of onmogelijk zou zijn.
 
 ### Veelvoorkomende toepassingsscenario's
 
-  * **Complexe probleemoplossing**: Een grote taak (bijvoorbeeld het plannen van een bedrijfsevenement) opsplitsen in kleinere deeltaken die worden uitgevoerd door gespecialiseerde agents (bijvoorbeeld een budgetagent, een logistieke agent en een marketingagent).
-  * **Virtuele assistenten**: Een primaire assistent-agent delegeert taken zoals plannen, onderzoek en reserveringen aan andere gespecialiseerde agents.
-  * **Geautomatiseerde contentcreatie**: Een workflow waarin één agent content opstelt, een andere de nauwkeurigheid en toon ervan controleert en een derde deze publiceert.
+  * **Complexe problemen oplossen**: Een grote taak opsplitsen (bijvoorbeeld het plannen van een bedrijfsevenement) in kleinere subtaken die door gespecialiseerde agents worden uitgevoerd (bijvoorbeeld een budgetagent, een logistieke agent en een marketingagent).
+  * **Virtuele assistenten**: Een primaire assistent-agent delegeert taken als plannen, onderzoek en reserveringen aan andere gespecialiseerde agents.
+  * **Geautomatiseerde contentcreatie**: Een workflow waarin één agent content opstelt, een andere deze controleert op nauwkeurigheid en toon, en een derde de content publiceert.
 
 ### Multi-agentpatronen
 
-Multi-agentsystemen kunnen volgens verschillende patronen worden georganiseerd, die bepalen hoe de agents met elkaar samenwerken:
+Multi-agentsystemen kunnen volgens verschillende patronen worden georganiseerd, die bepalen hoe ze met elkaar communiceren:
 
-  * **Sequentieel**: Agents werken in een vooraf bepaalde volgorde, zoals aan een lopende band. De uitvoer van de ene agent wordt de invoer voor de volgende.
+  * **Sequentieel**: Agents werken in een vooraf bepaalde volgorde, zoals aan een assemblagelijn. De uitvoer van de ene agent wordt de invoer voor de volgende.
   * **Gelijktijdig**: Agents werken parallel aan verschillende onderdelen van een taak en hun resultaten worden aan het einde samengevoegd.
   * **Conditioneel**: De workflow volgt verschillende paden op basis van de uitvoer van een agent, vergelijkbaar met een if-then-else-instructie.
 
-## 2\. De Workflow-architectuur van Microsoft Agent Framework
+## 2\. De workflowarchitectuur van Microsoft Agent Framework
 
-Het workflowsysteem van Agent Framework is een geavanceerde orkestratie-engine die is ontworpen om complexe interacties tussen meerdere agents te beheren. Het is gebouwd op een grafiekgebaseerde architectuur die gebruikmaakt van een [uitvoeringsmodel in Pregel-stijl](https://kowshik.github.io/JPregel/pregel_paper.pdf), waarin de verwerking plaatsvindt in gesynchroniseerde stappen die 'supersteps' worden genoemd.
+Het workflowsysteem van Agent Framework is een geavanceerde orkestratie-engine die complexe interacties tussen meerdere agents beheert. Het is gebaseerd op een grafiekarchitectuur die gebruikmaakt van een [uitvoeringsmodel in Pregel-stijl](https://kowshik.github.io/JPregel/pregel_paper.pdf), waarbij de verwerking plaatsvindt in gesynchroniseerde stappen die 'supersteps' worden genoemd.
 
 ### Kerncomponenten
 
 De architectuur bestaat uit drie hoofdonderdelen:
 
-1.  **Executors**: Dit zijn de fundamentele verwerkingseenheden. In onze voorbeelden is een `Agent` een type executor. Elke executor kan meerdere berichtafhandelaars hebben die automatisch worden aangeroepen op basis van het type bericht dat is ontvangen.
-2.  **Edges**: Deze bepalen het pad dat berichten tussen executors volgen. Edges kunnen voorwaarden hebben, waardoor informatie dynamisch door de workflowgrafiek kan worden gerouteerd.
-3.  **Workflow**: Deze component orkestreert het volledige proces en beheert de executors, edges en de algehele uitvoeringsstroom. De component zorgt ervoor dat berichten in de juiste volgorde worden verwerkt en streamt gebeurtenissen voor observatie.
+1.  **Executors**: Dit zijn de fundamentele verwerkingseenheden. In onze voorbeelden is een `Agent` een type executor. Elke executor kan meerdere berichtafhandelaars hebben die automatisch worden aangeroepen op basis van het type bericht dat wordt ontvangen.
+2.  **Edges**: Deze bepalen het pad dat berichten tussen executors afleggen. Edges kunnen voorwaarden hebben, zodat informatie dynamisch door de workflowgrafiek kan worden gerouteerd.
+3.  **Workflow**: Deze component orkestreert het hele proces en beheert de executors, edges en de algehele uitvoeringsstroom. De component zorgt ervoor dat berichten in de juiste volgorde worden verwerkt en streamt gebeurtenissen voor observatie.
 
 *Een diagram met de kerncomponenten van het workflowsysteem.*
 
-Deze structuur maakt het mogelijk robuuste en schaalbare toepassingen te bouwen met fundamentele patronen zoals sequentiële ketens, fan-out/fan-in voor parallelle verwerking en switch-case-logica voor conditionele stromen.
+Met deze structuur kun je robuuste en schaalbare toepassingen bouwen met basispatronen zoals sequentiële ketens, fan-out/en fan-in voor parallelle verwerking, en switch-case-logica voor conditionele stromen.
 
 ## 3\. Praktische voorbeelden en codeanalyse
 
 Laten we nu bekijken hoe je met het framework verschillende workflowpatronen implementeert. Voor elk voorbeeld bekijken we zowel Python- als .NET-code.
 
-### Geval 1: Eenvoudige sequentiële workflow
+### Casus 1: eenvoudige sequentiële workflow
 
-Dit is het eenvoudigste patroon, waarbij de uitvoer van de ene agent rechtstreeks wordt doorgegeven aan een andere. Ons scenario betreft een hotel-`FrontDesk`-agent die een reisaanbeveling doet, die vervolgens wordt beoordeeld door een `Concierge`-agent.
+Dit is het eenvoudigste patroon: de uitvoer van de ene agent wordt rechtstreeks doorgegeven aan een andere. In ons scenario geeft een hotel `FrontDesk` agent een reisaanbeveling, die vervolgens wordt beoordeeld door een `Concierge` agent.
 
-*Diagram van de eenvoudige FrontDesk -\> Concierge-workflow.*
+*Diagram van de eenvoudige FrontDesk-\> Concierge-workflow.*
 
 #### Achtergrond van het scenario
 
 Een reiziger vraagt om een aanbeveling in Parijs.
 
-1.  De `FrontDesk`-agent, die is ontworpen om beknopt te zijn, stelt voor het Louvre te bezoeken.
-2.  De `Concierge`-agent, die authentieke ervaringen vooropstelt, ontvangt deze suggestie. De agent beoordeelt de aanbeveling en geeft feedback, met als suggestie een lokaler, minder toeristisch alternatief.
+1.  De `FrontDesk` agent, die is ontworpen om beknopt te zijn, stelt een bezoek aan het Louvre voor.
+2.  De `Concierge` agent, die authentieke ervaringen belangrijk vindt, ontvangt deze suggestie. De agent beoordeelt de aanbeveling en geeft feedback, met het voorstel voor een lokaler alternatief dat minder op toeristen is gericht.
 
 #### Analyse van de Python-implementatie
 
@@ -87,15 +87,19 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Vervolgens wordt de `WorkflowBuilder` gebruikt om de grafiek samen te stellen. De `front_desk_agent` wordt ingesteld als beginpunt en er wordt een edge gemaakt om de uitvoer ervan met de `reviewer_agent` te verbinden.
+Vervolgens wordt de `WorkflowBuilder` gebruikt om de grafiek samen te stellen. De `front_desk_agent` start de workflow en geeft het antwoord door aan de `reviewer_agent`. Het antwoord van de beoordelaar is de uitvoer van de workflow.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
-Tot slot wordt de workflow uitgevoerd met de eerste gebruikersprompt.
+Ten slotte wordt de workflow uitgevoerd met de oorspronkelijke gebruikersprompt.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -107,7 +111,7 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Analyse van de .NET-implementatie (C\#)
+#### .NET (C\#) analyse van de implementatie
 
 De .NET-implementatie volgt een vergelijkbare logica. Eerst worden constanten gedefinieerd voor de namen en instructies van de agents.
 
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-De .NET-agents delen een modelgestuurde Responses-client van het Microsoft Foundry-project. `WorkflowBuilder` routeert de aanbeveling van de receptie naar de beoordelaar.
+De .NET-agents delen een Responses-client die gebruikmaakt van een model uit het Microsoft Foundry-project. `WorkflowBuilder` stuurt de aanbeveling van de frontdesk door naar de beoordelaar.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -141,25 +145,25 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Vervolgens wordt de workflow uitgevoerd met het bericht van de gebruiker en worden de resultaten gestreamd.
+Vervolgens wordt de workflow uitgevoerd met het bericht van de gebruiker en worden de resultaten teruggestreamd.
 
-### Geval 2: Sequentiële workflow met meerdere stappen
+### Casus 2: sequentiële workflow met meerdere stappen
 
-Dit patroon breidt de eenvoudige reeks uit met meer agents. Het is ideaal voor processen waarvoor meerdere verfijnings- of transformatiestappen nodig zijn.
+Dit patroon breidt de eenvoudige sequentie uit met meer agents. Het is ideaal voor processen die meerdere fasen van verfijning of transformatie vereisen.
 
 #### Achtergrond van het scenario
 
-Een gebruiker geeft een afbeelding van een woonkamer en vraagt om een offerte voor meubels.
+Een gebruiker vraagt om een offerte voor meubels op basis van een beschrijving of afbeelding van een woonkamer.
 
-1.  **Sales-Agent**: Identificeert de meubelstukken op de afbeelding en maakt een lijst.
-2.  **Price-Agent**: Neemt de lijst met artikelen en geeft een gedetailleerd prijsoverzicht, met opties voor een beperkt, gemiddeld en hoog budget.
-3.  **Quote-Agent**: Ontvangt de geprijsde lijst en zet deze om in een formeel offertedocument in Markdown.
+1.  **Sales-Agent**: Identificeert de meubelstukken en stelt een lijst samen.
+2.  **Price-Agent**: Neemt de lijst met artikelen en geeft een gedetailleerde prijsopgave, met budget-, middenklasse- en premiumopties.
+3.  **Quote-Agent**: Ontvangt de lijst met prijzen en maakt er een formeel offertedocument in Markdown van.
 
-*Diagram van de Sales -\> Price -\> Quote-workflow.*
+*Diagram van de Sales-\> Price-\> Quote-workflow.*
 
 #### Analyse van de Python-implementatie
 
-Er worden drie agents gedefinieerd, elk met een gespecialiseerde rol. De workflow wordt opgebouwd met `add_edge` om een keten te maken: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Er worden drie agents gedefinieerd, elk met een gespecialiseerde rol. De workflow wordt samengesteld met `add_edge` om een keten te maken: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-De invoer is een `ChatMessage` met zowel tekst als de URI van de afbeelding. Het framework geeft de uitvoer van elke agent door aan de volgende in de reeks, totdat de uiteindelijke offerte is gegenereerd.
+De invoer is een tekstuele beschrijving van de kamer. Elke agent geeft zijn antwoord door aan de volgende agent. Het antwoord van de offerte-agent is de uitvoer van de workflow.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Analyse van de .NET-implementatie (C\#)
+#### .NET (C\#) analyse van de implementatie
 
-Het .NET-voorbeeld komt overeen met de Python-versie. Er worden drie agents (`salesAgent`, `priceAgent`, `quoteAgent`) gemaakt. De `WorkflowBuilder` verbindt ze in een sequentiële reeks.
+Het .NET-voorbeeld weerspiegelt de Python-versie. Er worden drie agents (`salesAgent`, `priceAgent`, `quoteAgent`) gemaakt. De `WorkflowBuilder` verbindt ze in een sequentiële keten.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-Het bericht van de gebruiker wordt samengesteld met zowel de afbeeldingsgegevens (als bytes) als de tekstprompt. De methode `InProcessExecution.RunStreamingAsync` start de workflow en de uiteindelijke uitvoer wordt uit de stream vastgelegd.
+Het bericht van de gebruiker wordt samengesteld met zowel de afbeeldingsgegevens (als bytes) als de tekstprompt. De `InProcessExecution.RunStreamingAsync` methode start de workflow en de uiteindelijke uitvoer wordt uit de stream opgehaald.
 
-### Geval 3: Gelijktijdige workflow
+### Casus 3: gelijktijdige workflow
 
-Dit patroon wordt gebruikt wanneer taken gelijktijdig kunnen worden uitgevoerd om tijd te besparen. Het omvat een 'fan-out' naar meerdere agents en een 'fan-in' om de resultaten samen te voegen.
+Dit patroon wordt gebruikt wanneer taken gelijktijdig kunnen worden uitgevoerd om tijd te besparen. Het bestaat uit een 'fan-out' naar meerdere agents en een 'fan-in' om de resultaten samen te voegen.
 
 #### Achtergrond van het scenario
 
 Een gebruiker vraagt om een reis naar Seattle te plannen.
 
-1.  **Dispatcher (fan-out)**: Het verzoek van de gebruiker wordt gelijktijdig naar twee agents gestuurd.
+1.  **Dispatcher (Fan-out)**: Het verzoek van de gebruiker wordt tegelijkertijd naar twee agents gestuurd.
 2.  **Researcher-Agent**: Onderzoekt bezienswaardigheden, het weer en belangrijke aandachtspunten voor een reis naar Seattle in december.
-3.  **Plan-Agent**: Maakt zelfstandig een gedetailleerd reisschema per dag.
-4.  **Aggregator (fan-in)**: De uitvoer van zowel de onderzoeker als de planner wordt verzameld en samen als eindresultaat gepresenteerd.
+3.  **Plan-Agent**: Stelt zelfstandig een gedetailleerd reisschema per dag op.
+4.  **Aggregator (Fan-in)**: De uitvoer van zowel de onderzoeker als de planner wordt verzameld en samen als eindresultaat gepresenteerd.
 
-*Diagram van de gelijktijdige workflow van Researcher en Planner.*
+*Diagram van de gelijktijdige workflow van de Researcher en de Planner.*
 
 #### Analyse van de Python-implementatie
 
-Het notebook gebruikt een `InputDispatcher`-executor om hetzelfde verzoek naar beide agents te sturen. `WorkflowBuilder` stuurt dat bericht vervolgens uit naar beide agents en wijst ze aan als uitvoer-executors:
+Het notebook gebruikt een `InputDispatcher` executor om hetzelfde verzoek naar beide agents te sturen. `WorkflowBuilder` die dat bericht vervolgens naar beide agents verspreidt en ze allebei als uitvoer-executors aanwijst:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Beide agents ontvangen het oorspronkelijke verzoek onafhankelijk van elkaar. De planner maakt op basis van dat verzoek een reisschema; in deze grafiek kan de planner het antwoord van de onderzoeker niet gebruiken. Stream de uitvoergebeurtenissen van de workflow om elk antwoord met zijn `event.executor_id` te labelen; de volgorde waarin ze worden voltooid kan variëren, dus ken geen betekenis toe op basis van de positie van het antwoord.
+Beide agents ontvangen onafhankelijk van elkaar het oorspronkelijke verzoek. De planner maakt op basis van dat verzoek een reisschema; in deze grafiek kan de planner het antwoord van de onderzoeker niet gebruiken. Stream de uitvoergebeurtenissen van de workflow om elk antwoord te voorzien van het label `event.executor_id`; de volgorde van voltooiing kan variëren, dus ken geen betekenis toe op basis van de positie van het antwoord.
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -268,7 +276,7 @@ workflow = (
 
 De sequentiële grafiek geeft de uitvoer van de onderzoeker door aan de planner voordat de planner wordt uitgevoerd. Zie het [voorbeeld van een sequentiële workflow](#case-2-multi-step-sequential-workflow) voor dit patroon.
 
-#### Analyse van de .NET-implementatie (C\#)
+#### .NET (C\#) analyse van de implementatie
 
 In .NET vereist dit patroon een explicietere definitie. Er worden aangepaste executors (`ConcurrentStartExecutor` en `ConcurrentAggregationExecutor`) gemaakt om de fan-out- en fan-in-logica af te handelen.
 
@@ -316,24 +324,24 @@ var workflow = new WorkflowBuilder(startExecutor)
             .Build();
 ```
 
-### Geval 4: Conditionele workflow
+### Casus 4: conditionele workflow
 
-Conditionele workflows introduceren vertakkingslogica, waardoor het systeem verschillende paden kan volgen op basis van tussenresultaten.
+Conditionele workflows introduceren vertakkingslogica, zodat het systeem verschillende paden kan volgen op basis van tussentijdse resultaten.
 
 #### Achtergrond van het scenario
 
-Deze workflow automatiseert het maken en publiceren van een technische zelfstudie.
+Deze workflow automatiseert het maken en publiceren van een technische handleiding.
 
-1.  **Evangelist-Agent**: Schrijft een concept van de zelfstudie op basis van een gegeven overzicht en URL's.
-2.  **ContentReviewer-Agent**: Beoordeelt het concept en controleert of het meer dan 200 woorden bevat.
+1.  **Evangelist-Agent**: Schrijft een conceptversie van de handleiding op basis van een gegeven outline en URL's.
+2.  **ContentReviewer-Agent**: Beoordeelt het concept. De agent controleert of het aantal woorden hoger is dan 200.
 3.  **Conditionele vertakking**:
-      * **Bij goedkeuring (`Yes`)**: De workflow gaat verder naar de `Publisher-Agent`.
-      * **Bij afwijzing (`No`)**: De workflow stopt en geeft de reden voor de afwijzing als uitvoer.
+      * **Bij goedkeuring (`Yes`)**: gaat de workflow verder naar de `Publisher-Agent`.
+      * **Bij afkeuring (`No`)**: stopt de workflow en wordt de reden voor afkeuring weergegeven.
 4.  **Publisher-Agent**: Als het concept wordt goedgekeurd, slaat deze agent de content op in een Markdown-bestand.
 
 #### Analyse van de Python-implementatie
 
-Dit voorbeeld gebruikt een aangepaste functie, `select_targets`, om de conditionele logica te implementeren. Deze functie wordt doorgegeven aan `add_multi_selection_edge_group` en stuurt de workflow op basis van het veld `review_result` uit de uitvoer van de beoordelaar.
+In dit voorbeeld wordt een aangepaste functie gebruikt, `select_targets`, om de conditionele logica te implementeren. Deze functie wordt doorgegeven aan `add_multi_selection_edge_group` en stuurt de workflow aan op basis van het `review_result` veld in de uitvoer van de beoordelaar.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Aangepaste executors zoals `to_reviewer_result` worden gebruikt om de JSON-uitvoer van de agents te parseren en om te zetten in sterk getypeerde objecten die de selectiefunctie kan controleren.
+Aangepaste executors zoals `to_reviewer_result` worden gebruikt om de JSON-uitvoer van de agents te parseren en om te zetten in sterk getypeerde objecten die de selectiefunctie kan inspecteren.
 
-#### Analyse van de .NET-implementatie (C\#)
+#### .NET (C\#) analyse van de implementatie
 
-In .NET gebruikt de opsteller een Grounding with Bing Search-verbinding van het project. Het gestructureerde antwoord van de beoordelaar wordt een `ReviewResult`; getypeerde edgevoorwaarden selecteren de Code Interpreter-publicist of het revisiebericht.
+In .NET gebruikt de opsteller een Grounding with Bing Search-verbinding van het project. De gestructureerde respons van de beoordelaar wordt een `ReviewResult`; getypeerde edge-voorwaarden kiezen de Code Interpreter-publisher of de melding met het verzoek om revisie.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Alleen `Yes` bereikt `publishExecutor`; `No` stuurt de reden en het concept terug voor revisie. De beoordelaar-executor wijst elke andere waarde af.
+Alleen `Yes` bereikt `publishExecutor`; `No` stuurt de reden en het concept terug voor revisie. De review-executor wijst elke andere waarde af.
 
 ## Conclusie
 
-Microsoft Agent Framework Workflow biedt een robuuste en flexibele basis voor het orkestreren van complexe multi-agentsystemen. Door gebruik te maken van de grafiekgebaseerde architectuur en kerncomponenten kunnen ontwikkelaars geavanceerde workflows ontwerpen en implementeren in zowel Python als .NET. Of je toepassing nu eenvoudige sequentiële verwerking, parallelle uitvoering of dynamische conditionele logica vereist, het framework biedt de hulpmiddelen om krachtige, schaalbare en typeveilige AI-oplossingen te bouwen.
+Microsoft Agent Framework Workflow biedt een robuuste en flexibele basis voor het orkestreren van complexe multi-agentsystemen. Met de grafiekarchitectuur en kerncomponenten kunnen ontwikkelaars geavanceerde workflows ontwerpen en implementeren in zowel Python als .NET. Of je toepassing nu eenvoudige sequentiële verwerking, parallelle uitvoering of dynamische conditionele logica vereist, het framework biedt de hulpmiddelen om krachtige, schaalbare en typeveilige AI-oplossingen te bouwen.
 
 ---
 

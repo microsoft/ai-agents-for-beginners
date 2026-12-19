@@ -1,6 +1,6 @@
-# גיליון רמאות API לתגובות (פייתון + Azure OpenAI)
+# דף עזר ל־Responses API (Python + Azure OpenAI)
 
-> כל הקטעים שלמטה מניחים `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` ו-`client` כבר מאופשר (ראה הקמת לקוח).
+> כל קטעי הקוד להלן מניחים ש־ `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` ו־ `client` כבר מאותחל (ראו הגדרת לקוח).
 
 ## בקשה בסיסית
 ```python
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## הקמת לקוח — EntraID (מומלץ)
+## הגדרת לקוח — EntraID (מומלץ)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## הקמת לקוח — מפתח API
+## הגדרת לקוח — מפתח API
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## הקמת לקוח אסינכרוני — EntraID
+## הגדרת לקוח אסינכרונית — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## הקמת לקוח אסינכרוני — EntraID עם שוכר מפורש (רב-שוכר)
+## הגדרת לקוח אסינכרונית — EntraID עם tenant מפורש (רב־דיירים)
 
-כאשר משאב Azure OpenAI נמצא ב**שוכר שונה** מזה המוגדר כבררת מחדל, העבר `tenant_id` במפורש לאישור הזהות. זה נפוץ בתרחישי פיתוח/בדיקה שבהם שוכר הבית של המפתח שונה מהשוכר של המשאב.
+כאשר משאב Azure OpenAI נמצא ב **tenant אחר** מהברירת המחדל, יש להעביר את `tenant_id` במפורש לאישור. זה נפוץ בתרחישי פיתוח/ובדיקה שבהם tenant הבית של המפתח שונה מה־tenant של המשאב.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential עבור ייצור (Azure Container Apps, App Service, וכו')
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # זהות מנוהלת שהוקצתה למשתמש
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential לפיתוח מקומי — tenant_id מפורש הוא קריטי
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# שרשרת: נסה זהות מנוהלת קודם, חזור ל-azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## הגירת לקוח אסינכרוני — לפני/אחרי
+## העברת לקוח אסינכרוני — לפני/אחרי
 
-לפני (מושהה):
+לפני (הוצא משימוש):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## הגירת סינכרון מלאה — לפני/אחרי
+## העברה מלאה של לקוח סינכרוני — לפני/אחרי
 
-לפני (ישן — Azure OpenAI Chat Completions):
+לפני (מדור קודם — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## שידור (סינכרוני)
+## הזרמת נתונים (סינכרונית)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # מעבר שורה בסוף
+        print()  # newline at end
 ```
 
-## שידור (אסינכרוני)
+## הזרמת נתונים (אסינכרונית)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## שידור באפליקציית ווב — צורת backend אל frontend
+## הזרמת נתונים באפליקציית אינטרנט — מבנה מהשרת לחזית
 
-בעת הגירת אפליקציית ווב שמשדרת SSE/JSONL ל-frontend, **פורמט הסיריאליזציה ב-backend** משתנה. עצב את פלט ה-backend החדש לשמר את דפוסי הגישה הקיימים של ה-frontend כך שה-frontend לא יצטרך שינויים.
+בעת העברת אפליקציית אינטרנט שמשדרת SSE/JSONL אל ממשק קדמי, **פורמט הסריאליזציה של השרת** משתנה. תכננו את הפלט החדש של השרת כך שישמר את דפוסי הגישה הקיימים של הממשק הקדמי, כדי שלא יהיה צורך לשנות אותו.
 
-**לפני** — backend של Chat Completions בדרך כלל סיריאלז כיל את מילון `choices[0]` של כל חלק:
+**לפני** — שרת Chat Completions בדרך כלל סידר כל מקטע ל־ `choices[0]` dict:
 ```python
-# ישן: מילון בחירה מלא מסודר לפי קטע
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-קריאה ב-frontend: `response.delta.content` (נתיב עמוק לאובייקט הבחירה).
+קריאת הממשק הקדמי: `response.delta.content` (נתיב מקונן עמוק לתוך אובייקט הבחירה).
 
-**אחרי** — backend של Responses API משדר צורה מינימלית ששומרת על אותו נתיב גישה ב-frontend:
+**אחרי** — שרת Responses API מפיק מבנה מינימלי ששומר על אותו נתיב גישה של הממשק הקדמי:
 ```python
-# חדש: לשדר רק את מה שהחזית צריכה
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-ה-frontend עדיין קורא `response.delta.content` — **אין צורך בשינויים ב-frontend**.
+הממשק הקדמי עדיין קורא `response.delta.content` — **אין צורך בשינויים בממשק הקדמי**.
 
-> **תובנה מרכזית**: צורת השידור ב-Responses API (`event.type` + `event.delta`) שונה במהותה מ-Chat Completions (`chunk.choices[0].delta.content`). אבל החוזה בין backend ל-frontend הוא שלך להגדיר. עצב את פלט ה-backend להתאים למה שה-frontend כבר מצפה לו.
+> **תובנה מרכזית**: מבנה ההזרמה של Responses API (`event.type` + `event.delta`) שונה מהותית מזה של Chat Completions (`chunk.choices[0].delta.content`). אבל החוזה בין השרת לממשק הקדמי הוא שלכם להגדיר. התאימו את פלט השרת לציפיות הקיימות של הממשק הקדמי.
 
-## רצף אירועים בשידור
+## רצף אירועי ההזרמה
 
-כש`stream: true`, ה-API משדר אירועים בסדר זה:
-1. `response.created` – אובייקט תגובה מאותחל
-2. `response.in_progress` – ההפקה התחילה
-3. `response.output_item.added` – פריט פלט נוצר
-4. `response.content_part.added` – חלק תוכן התחיל
-5. `response.output_text.delta` – חלקי טקסט (מרובים, לכל אחד יש `delta: string`)
-6. `response.output_text.done` – הפקת הטקסט הסתיימה
-7. `response.content_part.done` – חלק תוכן הסתיים
-8. `response.output_item.done` – פריט פלט הסתיים
-9. `response.completed` – התגובה המלאה הושלמה
+כאשר `stream: true`‎, ה־API פולט אירועים לפי הסדר הבא:
+1. `response.created` – אובייקט התגובה אותחל
+2. `response.in_progress` – יצירת הפלט החלה
+3. `response.output_item.added` – פריט הפלט נוצר
+4. `response.content_part.added` – חלק התוכן החל
+5. `response.output_text.delta` – מקטעי טקסט (– כמה מקטעים, בכל אחד יש `delta: string`)
+6. `response.output_text.done` – יצירת הטקסט הסתיימה
+7. `response.content_part.done` – חלק התוכן הסתיים
+8. `response.output_item.done` – פריט הפלט הסתיים
+9. `response.completed` – התגובה כולה הושלמה
 
-לשידור טקסט בסיסי, התמודד רק עם `response.output_text.delta` (לחלקי הטקסט) ו-`response.completed` (לסיום).
+להזרמת טקסט בסיסית, צריך לטפל רק ב־ `response.output_text.delta` (עבור מקטעי טקסט) וב־ `response.completed` (עבור סיום).
 
-## טיפול בשגיאות בשידור באפליקציות ווב
+## טיפול בשגיאות הזרמה באפליקציות אינטרנט
 
-בעת שידור באפליקציית ווב, עטוף את האיטרציה האסינכרונית ב`try/except` והחזר שגיאות כ-JSON כדי שה-frontend יוכל להציג אותן בצורה נאותה (למשל, הגבלת קצב, תקלות חולפות):
+בעת הזרמה באפליקציית אינטרנט, עטפו את האיטרציה האסינכרונית בתוך `try/except` והחזירו שגיאות כ־JSON כדי שהממשק הקדמי יוכל להציג אותן בצורה נוחה (למשל, הגבלת קצב או כשלים זמניים):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **למה זה חשוב**: Azure OpenAI מחזיר `429 Too Many Requests` בעת הגבלת הקצב. בלי `try/except`, תגובת השידור מתה בשקט. איתו, ה-frontend מקבל `{"error": "Too Many Requests"}` ויכול להציג בקשת ניסיון חוזר.
+> **למה זה חשוב**: Azure OpenAI מחזיר `429 Too Many Requests` בעת הגבלת קצב. ללא `try/except`, תגובת ההזרמה מסתיימת בלי הודעה. עם זאת, הממשק הקדמי מקבל `{"error": "Too Many Requests"}` ויכול להציג בקשה לנסות שוב.
 
-## סוגי אירועי שידור (Python SDK)
+## סוגי אירועי הזרמה (ערכת ה־SDK של Python)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
-## פורמט שיחה
+## מבנה השיחה
 ```python
-# ממשק ה-API של התגובות תומך בפורמט שיחה דרך מערך קלט
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,9 +293,9 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## טיפול בשגיאות מסנן תוכן
+## טיפול בשגיאת מסנן התוכן
 
-מבנה גוף השגיאה השתנה מ-Chat Completions ל-Responses API.
+מבנה גוף השגיאה השתנה מ־Chat Completions ל־Responses API.
 
 לפני (Chat Completions):
 ```python
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 הבדלים מרכזיים:
-- העיטוף `innererror` **נעלם** — פרטי מסנן התוכן נמצאים כעת ברמת שורש של `error.body`.
-- `content_filter_result` (יחיד) → `content_filters` (מערך ברבים) שמכיל `content_filter_results` (ברבים) בתוך כל פריט.
-- כל פריט ב-`content_filters` כולל `blocked`, `source_type`, ו-`content_filter_results` עם פרטים לפי קטגוריה (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` המעטפת **הוסרה** — פרטי מסנן התוכן נמצאים כעת ברמה העליונה של `error.body`.
+- `content_filter_result` (יחיד) → `content_filters` (מערך רבים) המכיל `content_filter_results` (רבים) בתוך כל רשומה.
+- כל רשומה ב־ `content_filters` כוללת `blocked`, `source_type`, וכן `content_filter_results` פרטים לכל קטגוריה (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-מבנה גוף שגיאת מסנן תוכן מלא של Responses API:
+מבנה מלא של גוף שגיאת מסנן התוכן ב־Responses API:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ except openai.APIError as error:
 }
 ```
 
-## הגירת HTTP גולמי (requests/httpx)
+## העברת HTTP גולמית (requests/httpx)
 
-אם האפליקציה קוראת ישירות ל-Azure OpenAI REST במקום להשתמש ב-SDK:
+אם האפליקציה קוראת ישירות ל־REST של Azure OpenAI במקום להשתמש ב־SDK:
 
 לפני (Chat Completions):
 ```python
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **הערה**: `output_text` היא תכונה נוחה באובייקט `Response` של Python SDK. תגובת ה-REST הגולמית לא מכילה שדה `output_text` על הרמה העליונה — הטקסט נמצא ב-`output[0].content[0].text`.
+> **הערה**: `output_text` הוא מאפיין נוחות בערכת ה־SDK של Python של אובייקט `Response` . לתגובת JSON גולמית של REST אין שדה `output_text` ברמה העליונה — הטקסט נמצא ב־ `output[0].content[0].text`.
 
-## שיחה רב-סיבובית
+## שיחה מרובת תורות
 ```python
-# לבנות שיחה עם Responses API
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# להוסיף את תגובת העוזר לשיחה
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# להמשיך את השיחה
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-שיחה רב-סיבובית עם סוג תוכן (מפורש `input_text`/`output_text`):
+שיחה מרובת תורות עם תוכן מטיפוס מוגדר (מפורשת `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### שיחה רב-סיבובית באמצעות `previous_response_id` (חלופה)
+### ריבוי תורות באמצעות `previous_response_id` (חלופה)
 
-במקום לנהל בעצמך את מערך השיחה, אפשר לקשר תגובות
-בצד השרת באמצעות `previous_response_id`. ה-API שומר כל תגובה
-ומוסיף אוטומטית את הסיבובים הקודמים.
+במקום לנהל בעצמכם את מערך השיחה, אפשר לשרשר תגובות
+בצד השרת באמצעות `previous_response_id`. ה־API מאחסן כל תגובה ו־
+מוסיף אוטומטית את התורות הקודמים בתחילת הבקשה.
 
 ```python
-# תור ראשון
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# תורים הבאים — פשוט העבר את הודעת המשתמש החדשה + מזהה התגובה הקודמת
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,30 +435,30 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**מתי להשתמש באיזה:**
+**מתי להשתמש בכל אפשרות:**
 
 | גישה | יתרונות | חסרונות |
 |---|---|---|
-| מערך `input` (ידני) | שליטה מלאה על ההיסטוריה; אפשר לקצץ/לסכם; אין צורך באחסון בצד השרת (`store=False`) | יותר קוד; אתה מנהל את המערך |
-| `previous_response_id` | קוד פשוט יותר; קישור אוטומטי | דורש `store=True` (ברירת מחדל); השיחה נשמרת בצד השרת; לא ניתן לשנות היסטוריה בין סיבובים |
+| `input` מערך (ידני) | שליטה מלאה בהיסטוריה; אפשר לקצר או/לסכם; אין צורך באחסון בצד השרת (`store=False`) | יותר קוד; אתם מנהלים את המערך |
+| `previous_response_id` | קוד פשוט יותר; שרשור אוטומטי | דורש `store=True` (ברירת מחדל); השיחה מאוחסנת בצד השרת; אי אפשר לשנות את ההיסטוריה בין תורות |
 
-> **הערת הגירה:** רוב אפליקציות Chat Completions כבר מנהלות מערך הודעות פרטי, לכן המרת למערך `input` היא הגירה ישירה יותר. השתמש ב-`previous_response_id` לקוד חדש או כשאין צורך לשנות היסטורית שיחה.
+> **הערת העברה:** רוב האפליקציות שמשתמשות ב־Chat Completions כבר מנהלות מערך הודעות משלהן, ולכן מעבר ל־ `input` מערך הוא העברה ישירה יותר ביחס של 1:1. השתמשו ב־ `previous_response_id` בקוד חדש או כשאין צורך לשנות את היסטוריית השיחה.
 
-## דגמי זיהוי סדרת O (o1, o3-mini, o3, o4-mini)
+## מודלי reasoning מסדרת O (o1, o3-mini, o3, o4-mini)
 
-לדגמי סדרת O יש הגבלות פרמטר ייחודיות בעת ההגירה ל-Responses API.
+למודלים מסדרת O יש מגבלות ייחודיות על פרמטרים בעת מעבר ל־Responses API.
 
-### מיפוי פרמטרים לסדרת O
+### מיפוי פרמטרים עבור סדרת O
 
 | Chat Completions (סדרת O) | Responses API | הערות |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | הגדר גבוה (4096+) — טוקנים של ההיגיון נספרים בגבול |
-| `reasoning_effort` | `reasoning.effort` | השאר כמו שהוא אם קיים (נמוך/בינוני/גבוה) |
-| `temperature` | הסר או הגדר ל`1` | סדרת O מקבלת רק `1` |
-| `top_p` | הסר | לא נתמך בסדרת O |
-| `seed` | הסר | לא נתמך ב-Responses API |
+| `max_completion_tokens` | `max_output_tokens` | הגדירו ערך גבוה (4096+) — אסימוני reasoning נכללים במגבלה |
+| `reasoning_effort` | `reasoning.effort` | השאירו ללא שינוי אם קיים (נמוך/בינוני/גבוה) |
+| `temperature` | הסירו או הגדירו ל־ `1` | סדרת O מקבלת רק `1` |
+| `top_p` | הסירו | לא נתמך בסדרת O |
+| `seed` | הסירו | לא נתמך ב־Responses API |
 
-### סדרת O לפני/אחרי
+### סדרת O — לפני/אחרי
 
 לפני (Chat Completions עם סדרת O):
 ```python
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **הערה**: דגמי סדרת O עשויים לאגור פלט במהלך ההיגיון לפני שליחת דלתא של טקסט. השידור עדיין פועל אך אירוע ה-`response.output_text.delta` הראשון עשוי להגיע באיחור יחסית לדגמי GPT.
+> **הערה**: מודלים מסדרת O עשויים לאגור פלט במהלך ה־reasoning לפני שהם פולטים הפרשי טקסט. ההזרמה עדיין פועלת, אך האירוע הראשון `response.output_text.delta` עשוי להגיע לאחר עיכוב ארוך יותר מאשר במודלי GPT.
 
-## גישה לטוקנים של היגיון
+## גישה לאסימוני reasoning
 ```python
-# מודלים של היגיון משתמשים בהיגיון פנימי — ניתן לראות כמה אסימוני היגיון שומשו
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **חשוב**: השתמש ב-`max_output_tokens=1000` (ולא 50–200) כדי לקחת בחשבון את תהליך ההיגיון הפנימי של דגמי ההיגיון. המודל משתמש בטוקני היגיון לפני יצירת הפלט הסופי.
+> **חשוב**: השתמשו ב־ `max_output_tokens=1000` (ולא ב־50–200) כדי להביא בחשבון את תהליך ה־reasoning הפנימי של מודלי reasoning. המודל משתמש באסימוני reasoning באופן פנימי לפני יצירת הפלט הסופי.
 
-## פלט מבנה — סכמת JSON
+## פלט מובנה — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -529,16 +529,16 @@ print(data["answer"])
 
 ## שימוש בכלים
 
-- הגדר פונקציות ב-`tools` בפורמט **שטוח של Responses API** — `name`, `description`, ו-`parameters` ברמה העליונה (לא מקוננים תחת `function`).
-- כשהמודל מבקש קריאה לכלי, בצע זאת באפליקציה שלך וכלול את תוצאת הכלי בבקשה הבאה כפריט `function_call_output` בתוך `input`.
-- שמור על סכמות מינימליות; אמת קלטים לפני ביצוע.
-- בעת שימוש ב-`strict: true`, כל התכונות חייבות להיות ברשימת `required` ו-`additionalProperties: false` הוא חובה.
+- הגדירו פונקציות ב־ `tools` עם **המבנה השטוח של Responses API** — `name`, `description`ו־ `parameters` ברמה העליונה (ולא בתוך `function`).
+- כשהמודל מבקש להפעיל כלי, הפעילו אותו באפליקציה וכללו את תוצאת הכלי בבקשה הבאה בתור `function_call_output` פריט בתוך `input`.
+- שמרו על סכמות מינימליות; אמתו את הקלט לפני ההפעלה.
+- בעת שימוש ב־ `strict: true`כל המאפיינים חייבים להופיע ב־ `required` ו־ `additionalProperties: false` הוא חובה.
 
-> **⚠️ `pydantic_function_tool()` אינו תואם**: הפונקציה `openai.pydantic_function_tool()` עדיין מייצרת את פורמט הצימוד הישן של Chat Completions (`{"type": "function", "function": {"name": ...}}`). אל תשתמש בה עם `responses.create()`. הגדר סכמות כלים ידנית או כתוב עטיפה להשטחת הפלט.
+> **⚠️ `pydantic_function_tool()` אינו תואם**: ה־ `openai.pydantic_function_tool()` עוזר עדיין יוצר את המבנה המקונן הישן של Chat Completions (`{"type": "function", "function": {"name": ...}}`). אל תשתמשו בו עם `responses.create()`. הגדירו סכמות כלים באופן ידני או כתבו מעטפת שתשטח את הפלט.
 
-### פורמט הגדרת כלי
+### מבנה הגדרת כלי
 
-ה-Responses API משתמש בפורמט כלי **שטוח** — `name`, `description`, `parameters` הם מפתחות עליונים (לא מקוננים תחת `function`).
+ה־Responses API משתמש במבנה כלים **שטוח** — `name`, `description`, `parameters` המפתחות הם ברמה העליונה (ולא מקוננים תחת `function`).
 
 **לפני (Chat Completions — מקונן):**
 ```python
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-עם `strict: true` (אכיפת סכימה):
+עם `strict: true` (אכיפת סכמה):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # כל התכונות חייבות להיות רשומות
-            "additionalProperties": False,   # נחוץ עבור מצב מחמיר
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### קריאת כלי סיבובית (ביצוע והחזרת תוצאות)
+### מחזור הלוך ושוב של קריאת כלי (הפעלה והחזרת תוצאות)
 
-כאשר המודל מבקש קריאה לכלי, השתמש בפריטי `response.output` + `function_call_output` — **לא** בתבנית `role: assistant` + `role: tool` של Chat Completions.
+כשהמודל מבקש קריאה לכלי, השתמשו בפריטי `response.output` ‏+ `function_call_output` — **ולא בדפוס של** Chat Completions `role: assistant` + `role: tool` .
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # הוסף את פריטי function_call של הדגם לשיחה
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # הפעל כל כלי והוסף את התוצאות
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # קבל תגובה סופית עם תוצאות הכלים
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### דוגמאות לקריאת כלי עם כמה אירועים מוקדמים
+### דוגמאות few-shot לקריאות לכלים
 
-כשמספקים דוגמאות לקריאות כלי ב-`input`, השתמש בפריטי `function_call` ו-`function_call_output`. מזהים חייבים להתחיל עם `fc_`.
+בעת מתן דוגמאות few-shot לקריאות לכלים ב־ `input`השתמשו ב־ `function_call` וב־ `function_call_output` פריטים. המזהים חייבים להתחיל ב־ `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# דוגמה לחיפוש מובנה באינטרנט
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -674,7 +674,7 @@ print(resp.output_text)
 
 ## קלט תמונה
 
-פריטי תוכן תמונה משתנים מסוג `image_url` ל-`input_image`, וכתובת ה-URL משתנה מאובייקט מקונן למחרוזת שטוחה.
+טיפוס פריטי תוכן של תמונה משתנה מ־ `image_url` ל־ `input_image`, וכתובת ה־URL משתנה מאובייקט מקונן למחרוזת שטוחה.
 
 ### קלט תמונה — לפני (Chat Completions)
 ```python
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### קלט תמונה — אחרי (Responses API, URL)
+### קלט תמונה — אחרי (Responses API, כתובת URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### קלט תמונה — אחרי (Responses API, base64)
+### קלט תמונה — אחרי (Responses API, Base64)
 ```python
 import base64
 
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **שינויים מרכזיים**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (אובייקט מקונן) → `"image_url": "..."` (מחרוזת שטוחה — או כתובת HTTPS או URI של נתוני base64 `data:image/...;base64,...`), (3) `"type": "text"` → `"type": "input_text"`.
+> **שינויים מרכזיים**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (אובייקט מקונן) → `"image_url": "..."` (מחרוזת שטוחה — כתובת HTTPS או `data:image/...;base64,...` URI של נתונים), (3) `"type": "text"` → `"type": "input_text"`.
 
-## הגירת מסגרת סוכן מיקרוסופט (MAF)
+## Microsoft Agent Framework (MAF) העברה
 
-**בדוק תחילה את גרסת MAF שלך** — ההגירה תלויה אם אתה בגרסה 1.0.0+ או ב-beta/rc שלפני 1.0.0.
+**בדקו תחילה את גרסת MAF שלכם** — תהליך ההעברה תלוי בשאלה אם אתם משתמשים ב־MAF 1.0.0 ומעלה או בגרסת בטא שלפני 1.0.0/או בגרסת rc.
 
-לבדיקה: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+כדי לבדוק: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
+### MAF 1.0.0 ומעלה (agent-framework-openai >= 1.0.0)
 
-ב-MAF 1.0.0+, `OpenAIChatClient` **כבר משתמש ב-Responses API** — לא נדרשת הגירה.
+ב־MAF 1.0.0 ומעלה, `OpenAIChatClient` **כבר משתמש ב־Responses API** — אין צורך בהעברה.
 
-אם בסיס הקוד משתמש ב-`OpenAIChatCompletionClient` הישן (שמשתמש ב-`chat.completions.create`), החלף אותו ב-`OpenAIChatClient`:
+אם בסיס הקוד משתמש ב־ `OpenAIChatCompletionClient` (הישן, שמשתמש ב־ `chat.completions.create`)החליפו אותו ב־ `OpenAIChatClient`:
 
 לפני:
 ```python
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF לפני 1.0.0 (גרסאות beta/rc)
+### MAF לפני 1.0.0 (גרסאות בטא/וגרסאות rc)
 
-ב-MAF לפני 1.0.0, `OpenAIChatClient` השתמש ב-Chat Completions. עדכן ל-`agent-framework-openai>=1.0.0` שבו `OpenAIChatClient` משתמש כברירת מחדל ב-Responses API.
+ב־MAF שלפני 1.0.0, `OpenAIChatClient` השתמש ב־Chat Completions. שדרגו ל־ `agent-framework-openai>=1.0.0` שבו `OpenAIChatClient` משתמש ב־Responses API כברירת מחדל.
 
-> **הערה**: ה-`Agent`, `MCPStreamableHTTPTool` ו-APIs אחרים של MAF נותרו ללא שינוי — רק ייבוא המחלקה וההכנסה שלו משתנים.
+> **הערה**: ה־ `Agent`, `MCPStreamableHTTPTool`ושאר ממשקי ה־API של MAF נשארים ללא שינוי — משתנים רק ייבוא מחלקת הלקוח והיצירה שלה.
 
-## הגירת LangChain (`langchain-openai`)
+## LangChain (`langchain-openai`) העברה
 
-הוסף `use_responses_api=True` ל-`ChatOpenAI()`. גם עדכן גישה לתוכן הודעות מ-`.content` ל-`.text`.
+הוסיפו את `use_responses_api=True` ל־ `ChatOpenAI()`. עדכנו גם את הגישה לתוכן ההודעה מ־ `.content` ל־ `.text`.
 
 לפני:
 ```python
@@ -819,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... קריאת סוכן ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... קריאת סוכן ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **שינויים מרכזיים**: (1) `use_responses_api=True` בבונה, (2) `.content` → `.text` בהודעות התגובה.
+> **שינויים מרכזיים**: (1) `use_responses_api=True` בבנאי, (2) `.content` → `.text` בהודעות התגובה.
 
 ---
 

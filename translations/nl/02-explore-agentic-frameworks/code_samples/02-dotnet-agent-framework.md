@@ -2,61 +2,61 @@
 
 ## 📋 Leerdoelen
 
-In dit voorbeeld verken je de fundamentele concepten van het Microsoft Agent Framework aan de hand van een basisimplementatie van een agent in .NET. Je leert de belangrijkste agentische patronen en begrijpt hoe intelligente agents onder de motorkap werken met C# en het .NET-ecosysteem.
+Dit voorbeeld verkent de fundamentele concepten van het Microsoft Agent Framework aan de hand van een basisimplementatie van een agent in .NET. Je leert de belangrijkste agentische patronen en begrijpt hoe intelligente agents onder de motorkap werken met C# # en het .NET-ecosysteem.
 
-### Wat je gaat ontdekken
+### Wat je zult ontdekken
 
-- 🏗️ **Agentarchitectuur**: De basisstructuur van AI-agents in .NET begrijpen
+- 🏗️ **Agentarchitectuur**: Inzicht in de basisstructuur van AI-agents in .NET
 - 🛠️ **Integratie van tools**: Hoe agents externe functies gebruiken om hun mogelijkheden uit te breiden  
-- 💬 **Gespreksverloop**: Meerdere gespreksbeurten en context beheren met sessiebeheer
-- 🔧 **Configuratiepatronen**: Aanbevolen procedures voor het instellen en beheren van agents in .NET
+- 💬 **Gespreksverloop**: Gesprekken met meerdere beurten en context beheren met sessiebeheer
+- 🔧 **Configuratiepatronen**: Aanbevolen werkwijzen voor het instellen en beheren van agents in .NET
 
 ## 🎯 Behandelde kernconcepten
 
 ### Principes van agentische frameworks
 
-- **Autonomie**: Hoe agents zelfstandig beslissingen nemen met .NET AI-abstracties
-- **Reactiviteit**: Reageren op veranderingen in de omgeving en gebruikersinvoer
+- **Autonomie**: Hoe agents zelfstandig beslissingen nemen met behulp van .NET AI-abstracties
+- **Reactiviteit**: Reageren op veranderingen in de omgeving en invoer van gebruikers
 - **Proactiviteit**: Initiatief nemen op basis van doelen en context
-- **Sociale vaardigheid**: Interactie via natuurlijke taal met agentsessies
+- **Sociaal vermogen**: Interactie via natuurlijke taal met agentsessies
 
 ### Technische componenten
 
 - **AIAgent**: Kernorkestratie van agents en gespreksbeheer (.NET)
-- **Toolfuncties**: De mogelijkheden van agents uitbreiden met C#-methoden en -attributen
-- **Microsoft Foundry-integratie**: Taalmodellen gebruiken via de Microsoft Foundry Responses API
-- **Veilige configuratie**: Endpointbeheer op basis van de omgeving
+- **Toolfuncties**: De mogelijkheden van agents uitbreiden met C# methoden en kenmerken
+- **Integratie met Microsoft Foundry**: Taalmodellen benutten via de Microsoft Foundry Responses API
+- **Beveiligde configuratie**: Eindpuntbeheer op basis van omgevingsvariabelen
 
 ## 🔧 Technische stack
 
 ### Kerntechnologieën
 
 - Microsoft Agent Framework (.NET)
-- Integratie met Microsoft Foundry (Responses API)
-- Azure.AI.Projects-clientpatronen
-- Omgevingsgebaseerde configuratie vanuit de procesomgeving
+- Microsoft Foundry (Responses API) integratie
+- Patronen voor de Azure.AI.Projects-client
+- Configuratie op basis van de procesomgeving
 
 ### Mogelijkheden van agents
 
 - Begrip en generatie van natuurlijke taal
-- Functieaanroepen en toolgebruik met C#-attributen
+- Functies aanroepen en tools gebruiken met C# kenmerken
 - Contextbewuste antwoorden met gesprekssessies
 - Uitbreidbare architectuur met patronen voor dependency injection
 
 ## 📚 Vergelijking van frameworks
 
-Dit voorbeeld demonstreert de aanpak van Microsoft Agent Framework in vergelijking met andere agentische frameworks:
+Dit voorbeeld laat zien hoe de aanpak van het Microsoft Agent Framework zich verhoudt tot andere agentische frameworks:
 
 | Functie | Microsoft Agent Framework | Andere frameworks |
 |---------|-------------------------|------------------|
-| **Integratie** | Oorspronkelijk Microsoft-ecosysteem | Wisselende compatibiliteit |
+| **Integratie** | Native Microsoft-ecosysteem | Wisselende compatibiliteit |
 | **Eenvoud** | Schone, intuïtieve API | Vaak complexe configuratie |
-| **Uitbreidbaarheid** | Eenvoudige toolintegratie | Afhankelijk van het framework |
+| **Uitbreidbaarheid** | Eenvoudige integratie van tools | Afhankelijk van het framework |
 | **Klaar voor ondernemingen** | Gebouwd voor productie | Verschilt per framework |
 
 ## 🚀 Aan de slag
 
-De agents in dit voorbeeld worden in het proces uitgevoerd. Ze roepen de Responses API van het project aan voor inferentie met het model; het zijn geen geregistreerde agentversies in Foundry. De vastgezette SDK-pakketten markeren sommige Responses- en tooltypen als experimenteel; de voorbeelden schakelen expliciet in voor deze diagnostische meldingen.
+De agents in dit voorbeeld worden in het proces uitgevoerd. Ze roepen de Responses API van het project aan voor modelinferentie; het zijn geen geregistreerde agentversies in Foundry. De vastgezette SDK-pakketten markeren sommige Responses- en tooltypen als experimenteel; de voorbeelden schakelen expliciet in op deze diagnostische meldingen.
 
 ### Vereisten
 
@@ -98,22 +98,22 @@ Of met de dotnet CLI:
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-Zie [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) voor de volledige code.
+Bekijk [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) voor de volledige code.
 
 ## 🎓 Belangrijkste inzichten
 
-1. **Agentarchitectuur**: Het Microsoft Agent Framework biedt een heldere, typeveilige aanpak voor het bouwen van AI-agents in .NET
-2. **Integratie van tools**: Functies met `[Description]`-attributen worden beschikbare tools voor de agent
+1. **Agentarchitectuur**: Het Microsoft Agent Framework biedt een overzichtelijke, typeveilige aanpak voor het bouwen van AI-agents in .NET
+2. **Integratie van tools**: Functies met het kenmerk `[Description]` worden beschikbare tools voor de agent
 3. **Gesprekscontext**: Sessiebeheer maakt gesprekken met meerdere beurten en volledig contextbewustzijn mogelijk
-4. **Configuratiebeheer**: Omgevingsvariabelen en veilige verwerking van referenties volgen de aanbevolen procedures voor .NET
+4. **Configuratiebeheer**: Omgevingsvariabelen en veilige referentiegegevensverwerking volgen de aanbevolen werkwijzen voor .NET
 5. **Microsoft Foundry Responses API**: De agent gebruikt de Microsoft Foundry Responses API via de Azure.AI.Projects SDK
 
 ## 🔗 Aanvullende bronnen
 
 - [Documentatie van Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [Microsoft Foundry SDK's](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [Microsoft Foundry-SDK's](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET-apps met één bestand](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

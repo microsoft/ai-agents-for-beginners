@@ -1,17 +1,17 @@
-# 🎯 Mẫu lập kế hoạch & thiết kế với Microsoft Foundry (Responses API) (.NET)
+# 🎯 Lập kế hoạch và mẫu thiết kế với Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Mục tiêu học tập
 
-Notebook này minh họa các mẫu lập kế hoạch và thiết kế cấp doanh nghiệp để xây dựng các tác tử thông minh bằng Microsoft Agent Framework trong .NET với Microsoft Foundry (Responses API). Bạn sẽ học cách tạo các tác tử có thể phân rã các vấn đề phức tạp, lập kế hoạch giải pháp gồm nhiều bước và thực thi các quy trình làm việc tinh vi với các tính năng doanh nghiệp của .NET.
+Notebook này minh họa các mẫu thiết kế và lập kế hoạch cấp doanh nghiệp để xây dựng tác tử thông minh bằng Microsoft Agent Framework trong .NET với Microsoft Foundry (Responses API). Bạn sẽ học cách tạo tác tử có thể phân rã các vấn đề phức tạp, lập kế hoạch giải pháp nhiều bước và thực thi quy trình làm việc tinh vi với các tính năng dành cho doanh nghiệp của .NET.
 
-## ⚙️ Điều kiện tiên quyết & Thiết lập
+## ⚙️ Điều kiện tiên quyết và thiết lập
 
-Các tác tử trong mẫu này chạy trong tiến trình. Chúng gọi Responses API của dự án để suy luận mô hình; chúng không phải là các phiên bản tác tử đã đăng ký trong Foundry. Một số kiểu Responses và công cụ trong các gói SDK được ghim phiên bản được đánh dấu là thử nghiệm; các ví dụ chủ động bật rõ ràng các chẩn đoán đó.
+Các tác tử trong mẫu này chạy trong quy trình. Chúng gọi project Responses API để suy luận mô hình; chúng không phải là các phiên bản tác tử đã đăng ký trong Foundry. Một số gói SDK được ghim phiên bản đánh dấu một số kiểu Responses và công cụ là thử nghiệm; các ví dụ chủ động bật các chẩn đoán đó.
 
 **Môi trường phát triển:**
 - .NET 10 SDK trở lên
-- Visual Studio hỗ trợ .NET 10 hoặc VS Code có phần mở rộng C#
-- Một gói đăng ký Azure có dự án Microsoft Foundry và một triển khai mô hình hỗ trợ Responses
+- Visual Studio hỗ trợ .NET 10 hoặc VS Code với phần mở rộng C# extension
+- Một gói đăng ký Azure có project Microsoft Foundry và bản triển khai mô hình hỗ trợ Responses
 - Azure CLI — đăng nhập bằng `az login`
 
 **Các phần phụ thuộc bắt buộc:**
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Chạy mã
 
-Bài học này bao gồm phần triển khai ứng dụng .NET dạng tệp đơn. Để chạy:
+Bài học này bao gồm một phần triển khai ứng dụng .NET Single File. Để chạy ứng dụng:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Triển khai mã
 
-Phần triển khai hoàn chỉnh có trong `07-dotnet-agent-framework.cs`, minh họa:
+Phần triển khai hoàn chỉnh có trong `07-dotnet-agent-framework.cs`, minh họa các nội dung sau:
 
 - Tải cấu hình môi trường bằng DotNetEnv
 - Cấu hình ứng dụng khách Microsoft Foundry và tạo tác tử AI bằng `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Định nghĩa các mô hình dữ liệu có cấu trúc (Plan và TravelPlan) với tuần tự hóa JSON
-- Tạo tác tử AI có đầu ra cấu trúc bằng lược đồ JSON
-- Thực thi các yêu cầu lập kế hoạch với phản hồi an toàn về kiểu
+- Tạo tác tử AI có đầu ra có cấu trúc bằng lược đồ JSON
+- Thực thi các yêu cầu lập kế hoạch với phản hồi an toàn kiểu
 
 ## Các khái niệm chính
 
-### Lập kế hoạch có cấu trúc với các mô hình an toàn về kiểu
+### Lập kế hoạch có cấu trúc với các mô hình an toàn kiểu
 
-Tác tử dùng các lớp C# để xác định cấu trúc của đầu ra lập kế hoạch:
+Tác tử sử dụng C# các lớp để xác định cấu trúc của đầu ra lập kế hoạch:
 
 ```csharp
 public class Plan
@@ -105,20 +105,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Hướng dẫn cho tác tử lập kế hoạch
+### Chỉ dẫn cho tác tử lập kế hoạch
 
-Bộ lập kế hoạch nhận hướng dẫn định tuyến thông qua `ChatOptions.Instructions` và dùng chúng để giao các tác vụ phụ cho những tác tử được liệt kê bên dưới.
+Tác tử lập kế hoạch nhận chỉ dẫn định tuyến thông qua `ChatOptions.Instructions` và dùng chúng để giao nhiệm vụ phụ cho các tác tử được liệt kê bên dưới.
 
-- FlightBooking: Để đặt vé máy bay và cung cấp thông tin chuyến bay
-- HotelBooking: Để đặt khách sạn và cung cấp thông tin khách sạn
-- CarRental: Để đặt xe và cung cấp thông tin thuê xe
-- ActivitiesBooking: Để đặt hoạt động và cung cấp thông tin về hoạt động
-- DestinationInfo: Để cung cấp thông tin về các điểm đến
-- DefaultAgent: Để xử lý các yêu cầu chung
+- FlightBooking: Đặt chuyến bay và cung cấp thông tin chuyến bay
+- HotelBooking: Đặt khách sạn và cung cấp thông tin khách sạn
+- CarRental: Đặt xe và cung cấp thông tin thuê xe
+- ActivitiesBooking: Đặt hoạt động và cung cấp thông tin về hoạt động
+- DestinationInfo: Cung cấp thông tin về các điểm đến
+- DefaultAgent: Xử lý các yêu cầu chung
 
-## Kết quả mong đợi
+## Đầu ra dự kiến
 
-Khi chạy tác tử với một yêu cầu lập kế hoạch du lịch, tác tử sẽ phân tích yêu cầu và tạo kế hoạch có cấu trúc với các nhiệm vụ được giao phù hợp cho các tác tử chuyên biệt, định dạng dưới dạng JSON tuân theo lược đồ TravelPlan.
+Khi chạy tác tử với yêu cầu lập kế hoạch du lịch, tác tử sẽ phân tích yêu cầu và tạo kế hoạch có cấu trúc với nhiệm vụ được giao phù hợp cho các tác tử chuyên biệt, định dạng dưới dạng JSON tuân theo lược đồ TravelPlan.
 
 ---
 

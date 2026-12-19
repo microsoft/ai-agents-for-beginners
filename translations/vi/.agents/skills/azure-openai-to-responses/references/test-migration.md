@@ -1,12 +1,12 @@
-# Di chuyển Cơ sở Hạ tầng Kiểm thử
+# Di chuyển cơ sở hạ tầng kiểm thử
 
-Khi di chuyển codebase từ Chat Completions sang Responses API, **kiểm thử sẽ phá vỡ theo những cách có thể dự đoán được**. Tài liệu tham khảo này đề cập những gì cần sửa.
+Khi di chuyển một codebase từ Chat Completions sang Responses API, **kiểm thử sẽ hỏng theo những cách có thể dự đoán**. Tài liệu tham khảo này trình bày những gì cần sửa.
 
 ---
 
-## Giả lập Streaming Responses (Python pytest)
+## Mô phỏng phản hồi dạng luồng (Python pytest)
 
-### Các lớp mock cốt lõi
+### Các lớp mô phỏng cốt lõi
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Giữ khoảng trắng: thêm dấu cách vào tất cả các từ ngoại trừ từ đầu tiên
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Phân luồng câu trả lời giả lập theo nội dung tin nhắn
+### Định tuyến phản hồi mô phỏng theo nội dung thông điệp
 
-Các ứng dụng thực tế phục vụ câu trả lời khác nhau dựa trên lời nhắc. Phân luồng theo `input` (không phải `messages`):
+Ứng dụng thực tế đưa ra các câu trả lời khác nhau tùy theo lời nhắc. Hãy định tuyến theo `input` (không `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # API Responses sử dụng 'input' chứ không phải 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,22 +54,22 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### Đường dẫn monkeypatch
+### Các đường dẫn monkeypatch
 
 | Loại client | Đường dẫn monkeypatch |
-|-------------|-----------------------|
+|-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (đồng bộ) | `openai.resources.responses.Responses.create` |
 
-> **Trước đây** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
-> **Sau đây** (Responses): `openai.resources.responses.AsyncResponses.create`
+> **Trước** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
+> **Sau** (Responses): `openai.resources.responses.AsyncResponses.create`
 
 ### Ví dụ đầy đủ về fixture
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... Lớp MockResponseEvent và AsyncResponseIterator ở đây ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. Cập nhật fixture giả lập
+## 1. Cập nhật fixture mô phỏng
 
-Thay thế các mock dựa trên `ChatCompletionChunk` bằng kiểu mẫu `MockResponseEvent` / `AsyncResponseIterator` đã trình bày ở trên. Thay đổi chính:
+Thay `ChatCompletionChunk`-based mocks bằng mẫu `MockResponseEvent` / `AsyncResponseIterator` ở trên. Những thay đổi chính:
 
-| Trước đây (mock Chat Completions) | Sau đây (mock Responses) |
-|-----------------------------------|-------------------------|
+| Trước (mô phỏng Chat Completions) | Sau (mô phỏng Responses) |
+|-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
 | `finish_reason="stop"` trong chunk | `event.type == "response.completed"` |
-| chunk `prompt_filter_results` riêng cho Azure | Xóa hoàn toàn |
-| `content_filter_results` riêng cho Azure trên mỗi lựa chọn | Xóa hoàn toàn |
+| dành riêng cho Azure `prompt_filter_results` chunk | Xóa hoàn toàn |
+| dành riêng cho Azure `content_filter_results` trên mỗi lựa chọn | Xóa hoàn toàn |
 | `kwargs.get("messages")` trong mock | `kwargs.get("input")` trong mock |
 
 ---
 
-## 2. Cập nhật snapshot / file golden
+## 2. Cập nhật snapshot / tệp golden
 
-Nếu bộ kiểm thử sử dụng kiểm thử snapshot (ví dụ: `pytest-snapshot`, syrupy, hoặc snapshot JSONL tự làm), hình dạng đầu ra mong đợi sẽ thay đổi:
+Nếu bộ kiểm thử sử dụng kiểm thử snapshot (ví dụ: `pytest-snapshot`syrupy hoặc snapshot JSONL tự viết)thì cấu trúc đầu ra mong đợi sẽ thay đổi:
 
-**Trước đây** (Chat Completions streaming JSONL):
+**Trước** (JSONL dạng luồng của Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Sau đây** (Responses API streaming JSONL):
+**Sau** (JSONL dạng luồng của Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Hình dạng mới đơn giản hơn rất nhiều — không có các trường `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, hoặc `content_filter_results`. Cập nhật hoặc tái tạo lại mọi file snapshot.
+Cấu trúc mới đơn giản hơn rất nhiều — không có `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`hoặc `content_filter_results` trường. Cập nhật hoặc tạo lại tất cả các tệp snapshot.
 
-> **Mẹo**: Chạy kiểm thử với `--snapshot-update` (pytest-snapshot) hoặc `--update-snapshots` (syrupy) sau khi di chuyển để tự động tái tạo.
+> **Mẹo**: Chạy kiểm thử bằng `--snapshot-update` (pytest-snapshot) hoặc `--update-snapshots` (syrupy) sau khi di chuyển để tự động tạo lại.
 
 ---
 
 ## 3. Cập nhật các khẳng định kiểm thử
 
-Những lỗi phổ biến trong các khẳng định:
+Các lỗi thường gặp ở khẳng định:
 
 | Khẳng định cũ | Vấn đề | Khẳng định mới |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` không có thuộc tính `_azure_ad_token_provider` | `isinstance(client, AsyncOpenAI)` và `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | Không có `api_version` trên `OpenAI`/`AsyncOpenAI` | Xóa hoàn toàn |
-| `isinstance(client, AsyncAzureOpenAI)` | Loại client thay đổi | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` không có `_azure_ad_token_provider` thuộc tính | `isinstance(client, AsyncOpenAI)` và `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | Không `api_version` trên `OpenAI`/`AsyncOpenAI` | Xóa hoàn toàn |
+| `isinstance(client, AsyncAzureOpenAI)` | Loại client đã thay đổi | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
 ## 4. Cập nhật biến môi trường trong fixture kiểm thử
 
-Các kiểm thử thường thiết lập biến môi trường qua `monkeypatch.setenv`. Cập nhật chúng:
+Kiểm thử thường đặt biến môi trường thông qua `monkeypatch.setenv`. Cập nhật các biến sau:
 
 | Biến môi trường cũ | Biến môi trường mới | Ghi chú |
-|--------------------|---------------------|---------|
+|-------------|-------------|-------|
 | `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Quy ước chuẩn của Azure Identity SDK |
-| `AZURE_OPENAI_VERSION` | Xóa | Không cần `api_version` |
-| `AZURE_OPENAI_API_VERSION` | Xóa | Không cần `api_version` |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Giữ lại (vẫn cần cho `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Giữ lại (tên deployment cho tham số `model`) |
+| `AZURE_OPENAI_VERSION` | Xóa | Không `api_version` cần thiết |
+| `AZURE_OPENAI_API_VERSION` | Xóa | Không `api_version` cần thiết |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Giữ lại (vẫn cần thiết cho `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Giữ lại (tên triển khai cho `model` tham số) |
 
 ---
 
-## 5. Tìm mã kiểm thử cần di chuyển
+## 5. Tìm kiếm mã kiểm thử cần di chuyển
 
 ```bash
-# Các mẫu kế thừa riêng cho kiểm thử
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

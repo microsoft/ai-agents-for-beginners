@@ -1,6 +1,6 @@
 # היכרות עם Microsoft Agent Framework
 
-![מסגרת הסוכנים](../../../translated_images/he/lesson-14-thumbnail.90df0065b9d234ee.webp)
+![Agent Framework](../../../translated_images/he/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
 ### מבוא
 
@@ -8,60 +8,60 @@
 
 - הבנת Microsoft Agent Framework: תכונות מרכזיות וערך  
 - היכרות עם המושגים המרכזיים של Microsoft Agent Framework
-- תבניות מתקדמות של MAF: תהליכי עבודה, תוכנת ביניים וזיכרון
+- תבניות מתקדמות של MAF: תהליכי עבודה, תווכה וזיכרון
 
 ## מטרות הלמידה
 
-לאחר השלמת השיעור, תדעו כיצד:
+לאחר השלמת השיעור הזה תדעו כיצד:
 
 - לבנות סוכני AI מוכנים לייצור באמצעות Microsoft Agent Framework
-- להחיל את התכונות המרכזיות של Microsoft Agent Framework על תרחישי השימוש בסוכנים שלכם
-- להשתמש בתבניות מתקדמות, כולל תהליכי עבודה, תוכנת ביניים ויכולת צפייה
+- להחיל את התכונות המרכזיות של Microsoft Agent Framework על תרחישי השימוש הסוכניים שלכם
+- להשתמש בתבניות מתקדמות, כולל תהליכי עבודה, תווכה וצפיות
 
 ## דוגמאות קוד 
 
-אפשר למצוא את דוגמאות הקוד של [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) במאגר הזה, בקבצים `xx-python-agent-framework` ו-`xx-dotnet-agent-framework`.
+דוגמאות קוד של [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) זמינות במאגר הזה תחת הקבצים `xx-python-agent-framework` ו- `xx-dotnet-agent-framework` .
 
 ## הבנת Microsoft Agent Framework
 
-![מבוא למסגרת](../../../translated_images/he/framework-intro.077af16617cf130c.webp)
+![מבוא ל-Framework](../../../translated_images/he/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) היא המסגרת המאוחדת של Microsoft לבניית סוכני AI. היא מציעה את הגמישות הדרושה להתמודדות עם מגוון רחב של תרחישי שימוש בסוכנים, בסביבות ייצור ומחקר כאחד, כולל:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) הוא מסגרת העבודה המאוחדת של Microsoft לבניית סוכני AI. הוא מציע גמישות להתמודדות עם מגוון רחב של תרחישי שימוש סוכנית בסביבות ייצור ומחקר, לרבות:
 
-- **תזמור סוכנים רציף** בתרחישים שבהם נדרשים תהליכי עבודה שלב אחר שלב.
-- **תזמור במקביל** בתרחישים שבהם סוכנים צריכים להשלים משימות בו-זמנית.
-- **תזמור בצ'אט קבוצתי** בתרחישים שבהם סוכנים יכולים לשתף פעולה במשימה אחת.
-- **תזמור באמצעות העברת משימות** בתרחישים שבהם סוכנים מעבירים את המשימה זה לזה עם השלמת משימות המשנה.
-- **תזמור מגנטי** בתרחישים שבהם סוכן מנהל יוצר ומשנה רשימת משימות ומתאם בין סוכני המשנה להשלמת המשימה.
+- **תזמור סדרתי של סוכנים** בתרחישים שבהם נדרשים תהליכי עבודה שלב אחר שלב.
+- **תזמור מקבילי** בתרחישים שבהם סוכנים צריכים להשלים משימות בו-זמנית.
+- **תזמור של צ'אט קבוצתי** בתרחישים שבהם סוכנים יכולים לשתף פעולה במשימה אחת.
+- **תזמור העברת משימות** בתרחישים שבהם סוכנים מעבירים את המשימה זה לזה עם השלמת משימות המשנה.
+- **תזמור מגנטי** בתרחישים שבהם סוכן מנהל יוצר ומשנה רשימת משימות ומתאם את עבודתם של סוכני המשנה להשלמת המשימה.
 
-כדי לספק סוכני AI בסביבת ייצור, MAF כוללת גם תכונות עבור:
+כדי לספק סוכני AI בסביבת ייצור, MAF כולל גם תכונות עבור:
 
-- **יכולת צפייה** באמצעות OpenTelemetry, כאשר כל פעולה של סוכן ה-AI, כולל הפעלת כלים, שלבי תזמור, תהליכי הסקה וניטור ביצועים, מוצגת דרך לוחות המחוונים של Microsoft Foundry.
-- **אבטחה** באמצעות אירוח סוכנים באופן מקורי ב-Microsoft Foundry, הכולל אמצעי בקרת אבטחה כגון גישה מבוססת תפקידים, טיפול בנתונים פרטיים ובטיחות תוכן מובנית.
-- **עמידות** מאחר שניתן להשהות, להמשיך ולשחזר שרשורים ותהליכי עבודה של סוכנים לאחר שגיאות, וכך לאפשר תהליכים ממושכים יותר.
-- **בקרה** באמצעות תמיכה בתהליכי עבודה עם מעורבות אדם, שבהם משימות מסומנות ככאלה הדורשות אישור אנושי.
+- **צפיות** באמצעות OpenTelemetry, כאשר כל פעולה של סוכן ה-AI — כולל הפעלת כלים, שלבי תזמור, זרימות הנמקה וניטור ביצועים דרך לוחות המחוונים של Microsoft Foundry — מתועדת.
+- **אבטחה** באירוח סוכנים באופן מקורי ב-Microsoft Foundry, הכולל בקרות אבטחה כגון גישה מבוססת תפקידים, טיפול בנתונים פרטיים ובטיחות תוכן מובנית.
+- **עמידות** מכיוון שניתן להשהות ולחדש שרשורים ותהליכי עבודה של סוכנים, וכן להתאושש משגיאות, וכך לאפשר תהליכים ממושכים יותר.
+- **בקרה** מכיוון שנתמכים תהליכי עבודה הכוללים אדם בלולאה, שבהם משימות מסומנות ככאלה הדורשות אישור אנושי.
 
-Microsoft Agent Framework מתמקדת גם ביכולת פעולה הדדית באמצעות:
+Microsoft Agent Framework מתמקדת גם בתאימות הדדית באמצעות:
 
-- **אי-תלות בענן** - סוכנים יכולים לפעול במכולות, באופן מקומי ובעננים שונים.
-- **אי-תלות בספק** - ניתן ליצור סוכנים באמצעות ערכת ה-SDK המועדפת עליכם, כולל Azure OpenAI ו-OpenAI
+- **אי-תלות בענן** - סוכנים יכולים לפעול במכולות, באופן מקומי ובמגוון עננים.
+- **אי-תלות בספק** - ניתן ליצור סוכנים באמצעות ה-SDK המועדף עליכם, כולל Azure OpenAI ו-OpenAI
 - **שילוב תקנים פתוחים** - סוכנים יכולים להשתמש בפרוטוקולים כגון Agent-to-Agent(A2A) ו-Model Context Protocol (MCP) כדי לגלות סוכנים וכלים אחרים ולהשתמש בהם.
-- **תוספים ומחברים** - ניתן ליצור חיבורים לנתונים ולשירותי זיכרון כגון Microsoft Fabric, SharePoint, Pinecone ו-Qdrant.
+- **תוספים ומחברים** - ניתן להתחבר לשירותי נתונים וזיכרון כגון Microsoft Fabric, SharePoint, Pinecone ו-Qdrant.
 
-נבחן כיצד התכונות האלה מיושמות בכמה מהמושגים המרכזיים של Microsoft Agent Framework.
+בואו נבחן כיצד התכונות האלה מיושמות בכמה מהמושגים המרכזיים של Microsoft Agent Framework.
 
-הפעילו את קוד Microsoft Agent Framework שלכם באופן מקומי, פרסו אותו ב-Microsoft Foundry כסוכן מתארח, או חברו אותו לסוכן הנחיה של Foundry. שימוש בסוכן הנחיה פירושו ש-Foundry מפעילה את התזמור של אותו סוכן; פריסת סוכן מתארח פירושה שהקוד שלכם אחראי לתזמור, בעוד Foundry מנהלת את האירוח. עיינו ב-[סוגי סוכנים של Microsoft במבט חטוף בשיעור 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) כדי להבחין בין הבחירה במסגרת לבין הבחירות בסביבת ההרצה ובאירוח.
+הריצו את קוד Microsoft Agent Framework שלכם באופן מקומי, פרסו אותו ב-Microsoft Foundry כסוכן מתארח, או חברו אותו לסוכן הנחיה של Foundry. שימוש בסוכן הנחיה פירושו ש-Foundry מפעילה את תזמור הסוכן; פריסת סוכן מתארח פירושה שהקוד שלכם אחראי לתזמור, בעוד Foundry מנהלת את האירוח. עיינו ב- [סוגי סוכני Microsoft במבט חטוף בשיעור 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) כדי להבחין בין בחירת המסגרת לבין הבחירות שלכם לגבי סביבת הריצה והאירוח.
 
-## מושגים מרכזיים של Microsoft Agent Framework
+## המושגים המרכזיים של Microsoft Agent Framework
 
 ### סוכנים
 
-![מסגרת הסוכנים](../../../translated_images/he/agent-components.410a06daf87b4fef.webp)
+![Agent Framework](../../../translated_images/he/agent-components.410a06daf87b4fef.webp)
 
 **יצירת סוכנים**
 
-יצירת סוכן מתבצעת באמצעות הגדרת שירות ההסקה (ספק LLM),
-קבוצת הוראות שעל סוכן ה-AI לפעול לפיהן, והקצאה של `name`.
+יצירת סוכן מתבצעת באמצעות הגדרת שירות ההסקה (ספק LLM), קבוצת
+הוראות שעל סוכן ה-AI לפעול לפיהן, ו- `name`.
 התקינו את התלויות של הקורס והגדירו את פרויקט Microsoft Foundry שלכם
 באמצעות [מדריך ההגדרה של הקורס](../00-course-setup/README.md) לפני הרצת
 הדוגמאות האלה.
@@ -86,23 +86,41 @@ agent = client.as_agent(
 )
 ```
 
-לנקודת קצה עצמאית של Azure OpenAI, עיינו ב-[דוגמת Azure OpenAI של שיעור 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-אם אתם משתמשים גם ב-OpenAI, הגדירו את `OPENAI_API_KEY` בסביבה שלכם. `OpenAIChatClient`
-משתמשת ב-Responses API ו-`OpenAIChatCompletionClient` משתמשת ב-Chat Completions API.
+לנקודת קצה עצמאית של Azure OpenAI, עיינו ב- [דוגמת Azure OpenAI של שיעור 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+
+Agent Framework כולל גם שני לקוחות OpenAI. ההבדל ביניהם הוא ה-
+API שבו הם משתמשים:
+
+• **`OpenAIChatClient`**: משתמש ב-Responses API, ה-API החדש יותר שבו הקורס הזה משתמש עבור סוכנים וכלים.
+
+• **`OpenAIChatCompletionClient`**: משתמש ב-Chat Completions API, ה-API הישן יותר של "שליחת הודעות וקבלת הודעה בחזרה", שבו עדיין משתמשות אפליקציות קיימות רבות.
+
+בקורס הזה, שני הלקוחות מתחברים לפריסת מודל ב-Microsoft Foundry. מעבירים להם
+את `azure_endpoint` ו- `credential`, באמצעות הערכים של `AZURE_OPENAI_ENDPOINT` ו-
+`AZURE_OPENAI_DEPLOYMENT` מתוך [מדריך ההגדרה של הקורס](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-עבור נקודת קצה תואמת OpenAI מסוג Chat Completions, ציינו את כתובת ה-URL הבסיסית ואת המודל.
-הדוגמה הזו של [MiniMax](https://platform.minimaxi.com/) דורשת גם את `MINIMAX_API_KEY`.
+אם אינכם בטוחים באיזה מהם לבחור, בחרו ב- `OpenAIChatClient`. הערך של `model` הוא
+שם הפריסה שלכם ב-Foundry, ולכן הוא פועל לפי
+[לוח הזמנים להוצאה משימוש של מודלים ב-Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+ולא של OpenAI.
+
+עבור נקודת קצה תואמת OpenAI מסוג Chat Completions, ציינו את כתובת ה-URL הבסיסית ואת המודל שלה.
+דוגמת [MiniMax](https://platform.minimaxi.com/) הזאת דורשת גם `MINIMAX_API_KEY`.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -112,12 +130,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-לסוכנים מרוחקים המשתמשים בפרוטוקול A2A, עיינו ב-[דוגמת A2A של שיעור 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+לסוכנים מרוחקים המשתמשים בפרוטוקול A2A, עיינו ב- [דוגמת A2A של שיעור 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
-**הפעלת סוכנים**
+**הרצת סוכנים**
 
-השתמשו ב-`agent.run()` כדי לקבל תגובה מלאה. כדי לקבל עדכונים עם הגעתם,
-עברו בלולאה על `agent.run(..., stream=True)`.
+השתמשו ב- `agent.run()` כדי לקבל תגובה מלאה. כדי לקבל עדכונים עם הגעתם,
+בצעו איטרציה על `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -130,13 +148,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-לכל הרצה של סוכן אפשר גם להגדיר אפשרויות להתאמה אישית של פרמטרים, כגון `max_tokens` שבו משתמש הסוכן, `tools` שהסוכן יכול לקרוא לו, ואפילו ה-`model` עצמו שבו משתמש הסוכן.
+ניתן גם להעביר לכל הרצת סוכן אפשרויות להתאמת פרמטרים כגון `max_tokens` שבהם הסוכן משתמש, `tools` שהסוכן יכול להפעיל, ואפילו את ה- `model` עצמו המשמש את הסוכן.
 
-הדבר שימושי במקרים שבהם נדרשים מודלים או כלים מסוימים להשלמת המשימה של המשתמש.
+אפשרות זו שימושית במקרים שבהם נדרשים מודלים או כלים מסוימים להשלמת משימת המשתמש.
 
 **כלים**
 
-אפשר להגדיר כלים גם בעת הגדרת הסוכן:
+ניתן להגדיר כלים גם בעת הגדרת הסוכן:
 
 ```python
 from typing import Annotated
@@ -169,8 +187,8 @@ print(result.text)
 
 **הפעלות סוכן**
 
-השתמשו ב-`agent.create_session()` והעבירו את אותה הפעלה לכל הרצה כדי לשמור על
-מצב השיחה בין תורות. הרצה ללא הפעלה אינה משתפת הקשר
+השתמשו ב- `agent.create_session()` והעבירו את אותה הפעלה לכל הרצה כדי לשמור על
+מצב השיחה בין התורות. הרצה ללא הפעלה אינה משתפת הקשר
 עם הרצה מאוחרת יותר.
 
 ```python
@@ -180,7 +198,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-לאחר מכן תוכלו לסדר את ההפעלה כדי לאחסן אותה לשימוש מאוחר יותר:
+לאחר מכן ניתן לסדר את ההפעלה ולשמור אותה לשימוש מאוחר יותר:
 
 ```python
 from agent_framework import AgentSession
@@ -189,15 +207,15 @@ saved_session = session.to_dict()
 resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**תוכנת ביניים של סוכנים**
+**תווכה לסוכנים**
 
-סוכנים מקיימים אינטראקציה עם כלים ועם LLM כדי להשלים את משימות המשתמש. בתרחישים מסוימים, נרצה לבצע פעולות או לעקוב אחריהן במהלך האינטראקציות האלה. תוכנת ביניים של סוכנים מאפשרת לנו לעשות זאת באמצעות:
+סוכנים מקיימים אינטראקציה עם כלים ועם LLMs כדי להשלים את משימות המשתמש. בתרחישים מסוימים, אנחנו רוצים לבצע פעולות או לעקוב אחריהן במהלך האינטראקציות האלה. תווכה לסוכנים מאפשרת לעשות זאת באמצעות:
 
-*תוכנת ביניים לפונקציות*
+*תווכה לפונקציות*
 
-תוכנת ביניים זו מאפשרת לנו לבצע פעולה בין הסוכן לבין פונקציה או כלי שהוא עומד לקרוא להם. דוגמה לשימוש כזה היא כאשר רוצים לרשום ביומן מידע על קריאה לפונקציה.
+תווכה זו מאפשרת לבצע פעולה בין הסוכן לבין פונקציה/שהוא עומד לקרוא לה. למשל, אפשר להשתמש בה כדי לתעד קריאה לפונקציה.
 
-בקוד שלהלן, `next` קובע אם יש לקרוא לתוכנת הביניים הבאה או לפונקציה עצמה.
+בקוד שלהלן `next` מגדיר אם יש לקרוא לתווכה הבאה או לפונקציה עצמה.
 
 ```python
 async def logging_function_middleware(
@@ -215,11 +233,11 @@ async def logging_function_middleware(
     print(f"[Function] {context.function.name} completed")
 ```
 
-*תוכנת ביניים לצ'אט*
+*תווכה לצ'אט*
 
-תוכנת ביניים זו מאפשרת לנו לבצע פעולה או לתעד אותה בין הסוכן לבין הבקשות שנשלחות ל-LLM.
+תווכה זו מאפשרת לבצע פעולה או לתעד אותה בין הסוכן לבין הבקשות שנשלחות ל-LLM.
 
-היא מכילה מידע חשוב כגון `messages` שנשלחים לשירות ה-AI.
+היא מכילה מידע חשוב כגון ה- `messages` שנשלחות לשירות ה-AI.
 
 ```python
 async def logging_chat_middleware(
@@ -238,63 +256,123 @@ async def logging_chat_middleware(
 
 ```
 
-**זיכרון סוכן**
+**זיכרון של סוכנים**
 
-כפי שנלמד בשיעור `Agentic Memory`, הזיכרון הוא רכיב חשוב שמאפשר לסוכן לפעול בהקשרים שונים. MAF מציעה כמה סוגי זיכרון:
+בשיעור [זיכרון סוכנים](../13-agent-memory/README.md), ראיתם מדוע זיכרון חשוב:
+הוא מאפשר לסוכן לזכור מה סיפרתם לו, כך שלא תצטרכו לחזור על עצמכם.
+Microsoft Agent Framework מספקת שלושה אבני בניין לזיכרון, וכל אחת מהן
+נבנית על גבי הקודמת. אין צורך להשתמש בשלושתן בבת אחת. התחילו בהפעלות,
+והוסיפו את האחרות כשהסוכן שלכם יזדקק להן.
 
-*אחסון בזיכרון*
+*זיכרון לטווח קצר באמצעות הפעלות*
 
-זהו הזיכרון שנשמר בהפעלות במהלך זמן הריצה של היישום.
+אובייקט **הפעלה** מכיל את ההיסטוריה של שיחה אחת. חשבו עליו כעל פנקס שהסוכן
+שומר בזמן השיחה. הכרתם הפעלות בסעיף הפעלות סוכן שלמעלה:
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*הודעות מתמשכות*
+אין צורך בהגדרה נוספת. Agent Framework שומרת עבורכם את ההודעות בהפעלה
+באמצעות רכיב מובנה של **ספק היסטוריה** (רכיב שטוען הודעות ושומר אותן)
+שנקרא `InMemoryHistoryProvider`. הפנקס הזה נשמר רק כל עוד התוכנית פועלת.
 
-זיכרון זה משמש לאחסון היסטוריית שיחות בין הפעלות שונות. הוא מוגדר באמצעות `chat_message_store_factory` :
+*שמירת שיחה לשימוש מאוחר יותר*
+
+כדי להמשיך שיחה לאחר הפעלה מחדש של האפליקציה, שמרו את ההפעלה וטענו אותה שוב.
+`to_dict()` הופך את ההפעלה, כולל ההיסטוריה שלה, לנתונים פשוטים שאפשר לשמור כ-JSON:
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*זיכרון דינמי*
+הסוכן יכול להשיב "ליסבון" משום שההפעלה ששוחזרה עדיין מכילה את ההודעות
+הקודמות. בדרך כלל, אפליקציה אמיתית תשמור כל הפעלה בנפרד עבור כל משתמש במסד נתונים, ולא
+בקובץ מקומי.
 
-זיכרון זה נוסף להקשר לפני הפעלת הסוכנים. ניתן לאחסן זיכרונות כאלה בשירותים חיצוניים כגון mem0:
+*זיכרון לטווח ארוך באמצעות ספקי הקשר*
+
+לפעמים הסוכן צריך לזכור עובדה בין *שיחות* שונות, כגון המושב המועדף על
+נוסע. רכיב **ספק הקשר** מטפל בכך. זוהי מחלקה קטנה עם
+שתי פעולות קריאה ש-Agent Framework מפעילה בכל הרצה:
+
+• **`before_run`**: מופעלת לפני קריאת המודל. השתמשו בה כדי להוסיף את מה שהסוכן צריך לזכור, למשל: "הנוסע הזה מעדיף מושב ליד החלון".
+
+• **`after_run`**: מופעלת לאחר שהמודל משיב. השתמשו בה כדי לזהות עובדות חדשות שכדאי לשמור.
+
+הנה ספק פשוט שזוכר סוג אחד של העדפה:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
 
-**יכולת צפייה בסוכנים**
+כדי להשתמש בו, העבירו את הספק אל `as_agent()` עם אותו `client` שיצרתם ב-
+תחילת השיעור:
 
-יכולת צפייה חשובה לבניית מערכות סוכנים אמינות וקלות לתחזוקה. MAF משתלבת עם OpenTelemetry כדי לספק מעקב ומדדים לשיפור יכולת הצפייה.
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+ההרצה השנייה מתחילה בהפעלה חדשה, ולכן אינה יכולה לראות את השיחה הראשונה. עם זאת,
+הסוכן עדיין מציע מושב ליד החלון, משום ש- `before_run` הוסיפה את ההעדפה השמורה
+להוראות שלו. גם ההפעלות ממשיכות לפעול כרגיל: Agent Framework מוסיפה את ספק ההיסטוריה
+המובנה שלה באופן אוטומטי, אלא אם תספקו ספק משלכם.
+
+בדוגמה הזאת ההעדפות נשמרות בזיכרון עבור כל המשתמשים, וזה בסדר לצורכי למידה.
+באפליקציה אמיתית, תשמרו אותן במסד נתונים בנפרד לכל משתמש. שירותי זיכרון מוכנים מתחברים
+באותו אופן. לדוגמה, החבילה האופציונלית `agent-framework-mem0` החבילה (גרסת קדם-הפצה
+נכון למועד כתיבת הדברים) מספקת `Mem0ContextProvider`, ששומר זיכרונות ב-
+[Mem0](../13-agent-memory/README.md#mem0).
+
+**צפיות של סוכנים**
+
+צפיות חשובה לבניית מערכות סוכנית אמינות וניתנות לתחזוקה. MAF משתלבת עם OpenTelemetry כדי לספק מעקב ומדדים לשיפור הצפיות.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -310,19 +388,19 @@ counter.add(1, {"key": "value"})
 
 ### תהליכי עבודה
 
-MAF מציעה תהליכי עבודה הכוללים שלבים מוגדרים מראש להשלמת משימה, ובהם סוכני AI משמשים כרכיבים בשלבים האלה.
+MAF מציעה תהליכי עבודה המורכבים משלבים מוגדרים מראש להשלמת משימה, וכוללים סוכני AI כרכיבים בשלבים האלה.
 
-תהליכי עבודה מורכבים מרכיבים שונים שמאפשרים שליטה טובה יותר בזרימת הבקרה. תהליכי עבודה מאפשרים גם **תזמור רב-סוכני** ו-**יצירת נקודות ביקורת** לשמירת מצבי תהליך העבודה.
+תהליכי עבודה מורכבים מרכיבים שונים המאפשרים שליטה טובה יותר בזרימת הבקרה. תהליכי העבודה מאפשרים גם **תזמור של כמה סוכנים** ו- **יצירת נקודות ביקורת** לשמירת מצבי תהליך העבודה.
 
 הרכיבים המרכזיים של תהליך עבודה הם:
 
 **מבצעים**
 
-מבצעים מקבלים הודעות קלט, מבצעים את המשימות שהוקצו להם ולאחר מכן מפיקים הודעת פלט. כך תהליך העבודה מתקדם לקראת השלמת המשימה הרחבה יותר. מבצעים יכולים להיות סוכני AI או לוגיקה מותאמת אישית.
+מבצעים מקבלים הודעות קלט, מבצעים את המשימות שהוקצו להם, ולאחר מכן מפיקים הודעת פלט. כך תהליך העבודה מתקדם לעבר השלמת המשימה הכוללת. המבצעים יכולים להיות סוכני AI או לוגיקה מותאמת אישית.
 
 **קשתות**
 
-קשתות משמשות להגדרת זרימת ההודעות בתהליך עבודה. סוגי הקשתות הם:
+קשתות משמשות להגדרת זרימת ההודעות בתהליך עבודה. הן יכולות להיות:
 
 *קשתות ישירות* - חיבורים פשוטים של אחד לאחד בין מבצעים:
 
@@ -335,67 +413,67 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*קשתות מותנות* - מופעלות לאחר שמתקיים תנאי מסוים. לדוגמה, כאשר חדרי המלון אינם זמינים, מבצע יכול להציע אפשרויות אחרות.
+*קשתות מותנות* - מופעלות לאחר שמתקיים תנאי מסוים. לדוגמה, כאשר אין חדרים פנויים במלונות, מבצע יכול להציע אפשרויות אחרות.
 
-*קשתות מסוג Switch-case* - מנתבות הודעות למבצעים שונים על סמך תנאים שהוגדרו. לדוגמה, אם ללקוח הנוסע יש גישת עדיפות, המשימות שלו יטופלו באמצעות תהליך עבודה אחר.
+*קשתות מסוג Switch-case* - מנתבות הודעות למבצעים שונים בהתאם לתנאים מוגדרים. לדוגמה, אם ללקוח הנוסע יש גישה בעדיפות, המשימות שלו יטופלו באמצעות תהליך עבודה אחר.
 
-*קשתות הסתעפות* - שולחות הודעה אחת ליעדים מרובים.
+*קשתות פיצול* - שולחות הודעה אחת למספר יעדים.
 
-*קשתות איחוד* - אוספות הודעות מרובות ממבצעים שונים ושולחות אותן ליעד אחד.
+*קשתות איחוד* - אוספות הודעות ממספר מבצעים שונים ושולחות אותן ליעד אחד.
 
 **אירועים**
 
-כדי לשפר את יכולת הצפייה בתהליכי עבודה, MAF מציעה אירועים מובנים לביצוע, כולל:
+כדי לספק צפיות טובה יותר בתהליכי העבודה, MAF מציעה אירועים מובנים עבור ההרצה, כולל:
 
-- `WorkflowStartedEvent`  - תחילת ביצוע תהליך העבודה
+- `WorkflowStartedEvent`  - תחילת הרצת תהליך עבודה
 - `WorkflowOutputEvent` - תהליך העבודה מפיק פלט
 - `WorkflowErrorEvent` - תהליך העבודה נתקל בשגיאה
-- `ExecutorInvokeEvent`  - המבצע מתחיל בעיבוד
-- `ExecutorCompleteEvent`  - המבצע מסיים את העיבוד
+- `ExecutorInvokeEvent`  - מבצע מתחיל בעיבוד
+- `ExecutorCompleteEvent`  - מבצע מסיים בעיבוד
 - `RequestInfoEvent` - נשלחת בקשה
 
 ## תבניות MAF מתקדמות
 
-הסעיפים שלעיל מכסים את המושגים המרכזיים של Microsoft Agent Framework. ככל שתבנו סוכנים מורכבים יותר, כדאי לשקול את התבניות המתקדמות הבאות:
+הסעיפים שלמעלה מכסים את המושגים המרכזיים של Microsoft Agent Framework. כשתבנו סוכנים מורכבים יותר, כדאי לשקול את התבניות המתקדמות הבאות:
 
-- **הרכבת תוכנת ביניים**: שרשרו כמה מטפלי תוכנת ביניים (רישום ביומן, אימות, הגבלת קצב) באמצעות תוכנת ביניים לפונקציות ולצ'אט, כדי לשלוט בהתנהגות הסוכן באופן מדויק.
-- **יצירת נקודות ביקורת בתהליכי עבודה**: השתמשו באירועי תהליך עבודה ובסידור נתונים כדי לשמור תהליכי סוכן ממושכים ולהמשיך אותם.
-- **בחירת כלים דינמית**: שלבו RAG על תיאורי כלים עם רישום כלים של MAF, כדי להציג רק כלים רלוונטיים לכל שאילתה.
-- **העברת משימות בין סוכנים**: השתמשו בקשתות של תהליך העבודה ובניתוב מותנה כדי לתזמר העברת משימות בין סוכנים מומחים.
+- **הרכבת תווכה**: שרשרו כמה מטפלי תווכה (רישום ביומן, אימות, הגבלת קצב) באמצעות תווכה לפונקציות ולצ'אט, לשליטה מדויקת בהתנהגות הסוכן.
+- **יצירת נקודות ביקורת בתהליכי עבודה**: השתמשו באירועי תהליך עבודה ובסידור נתונים כדי לשמור תהליכי סוכנים ממושכים ולחדש אותם.
+- **בחירת כלים דינמית**: שלבו RAG על תיאורי הכלים עם רישום הכלים של MAF כדי להציג רק כלים רלוונטיים לכל שאילתה.
+- **העברת משימות בין סוכנים**: השתמשו בקשתות של תהליכי עבודה ובניתוב מותנה כדי לתזמר העברת משימות בין סוכנים ייעודיים.
 
-## אירוח סוכני LangChain / LangGraph ב-Microsoft Foundry
+## אירוח סוכני LangChain / ו-LangGraph ב-Microsoft Foundry
 
-Microsoft Agent Framework **תומכת בפעולה הדדית בין מסגרות** — אינכם מוגבלים לסוכנים שנכתבו באמצעות MAF. אם כבר יש לכם סוכן שנבנה באמצעות **LangChain** או **LangGraph**, תוכלו להפעיל אותו כ-**סוכן מתארח של Microsoft Foundry**, כך ש-Foundry תנהל עבורכם את סביבת ההרצה, ההפעלות, ההתאמה לקנה מידה, הזהות ונקודות הקצה של הפרוטוקולים, בעוד שהלוגיקה של הסוכן נשארת ב-LangGraph.
+Microsoft Agent Framework הוא **תואם למסגרות אחרות** — אינך מוגבל לסוכנים שנכתבו באמצעות MAF. אם כבר יש לך סוכן שנבנה באמצעות **LangChain** או **LangGraph**, אפשר להפעיל אותו בתור **סוכן מתארח ב-Microsoft Foundry** כך ש-Foundry תנהל עבורך את סביבת הריצה, ההפעלות, ההתאמה להיקף, הזהות ונקודות הקצה של הפרוטוקולים, בעוד שהלוגיקה של הסוכן שלך נשארת ב-LangGraph.
 
-הדבר מתבצע באמצעות החבילה `langchain_azure_ai.agents.hosting`, שחושפת גרף LangGraph מקומפל דרך אותם פרוטוקולים שבהם משתמשים סוכנים מתארחים של Foundry.
+הדבר נעשה באמצעות חבילת `langchain_azure_ai.agents.hosting` שחושפת גרף LangGraph מקומפל דרך אותם פרוטוקולים שבהם משתמשים סוכנים מתארחים ב-Foundry.
 
-**1. התקינו את תוספת האירוח:**
+**1. התקנת תוספת האירוח:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-התוספת `hosting` מתקינה את ספריות הפרוטוקולים של Foundry: `azure-ai-agentserver-responses` (נקודת הקצה `/responses` התואמת ל-OpenAI) ו-`azure-ai-agentserver-invocations` (נקודת הקצה `/invocations` הכללית).
+תוספת `hosting` מתקינה את ספריות הפרוטוקול של Foundry: `azure-ai-agentserver-responses` (נקודת הקצה התואמת ל-OpenAI `/responses` נקודת קצה) ו `azure-ai-agentserver-invocations` (נקודת הקצה הגנרית `/invocations` נקודת קצה).
 
-**2. בחרו פרוטוקול אירוח:**
+**2. בחירת פרוטוקול אירוח:**
 
 | פרוטוקול | מחלקת מארח | נקודת קצה | מתי להשתמש |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | אם דרושים לכם צ'אט תואם ל-OpenAI, הזרמה, היסטוריית תגובות ושרשור שיחות — זוהי ברירת המחדל המומלצת לסוכני שיחה. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | אם דרושה לכם תבנית JSON מותאמת אישית, נקודת קצה בסגנון webhook או עיבוד שאינו שיחתי. |
+| **Responses** | `ResponsesHostServer` | `/responses` | כשרוצים צ'אט תואם ל-OpenAI, הזרמת נתונים, היסטוריית תגובות ושרשור שיחות — ברירת המחדל המומלצת לסוכנים שיחתיים. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | כשנדרשים מבנה JSON מותאם אישית, נקודת קצה בסגנון webhook או עיבוד שאינו שיחתי. |
 
-מכיוון ש-**Responses API הוא ה-API הראשי לפיתוח בסגנון סוכנים ב-Foundry**, התחילו עם `ResponsesHostServer` עבור רוב הסוכנים.
+מכיוון ש- **Responses API הוא ה-API העיקרי לפיתוח בסגנון סוכנים ב-Foundry**, התחל עם `ResponsesHostServer` עבור רוב הסוכנים.
 
-**3. הגדירו משתני סביבה** (`az login` תחילה כדי לאפשר ל-`DefaultAzureCredential` לבצע אימות):
+**3. הגדרת משתני סביבה** (`az login` תחילה, כדי ש- `DefaultAzureCredential` יוכל לבצע אימות):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-כשהסוכן יפעל בהמשך כסוכן מתארח ב-Foundry, הפלטפורמה תזריק את `FOUNDRY_PROJECT_ENDPOINT` באופן אוטומטי.
+כאשר הסוכן יפעל בהמשך כסוכן מתארח ב-Foundry, הפלטפורמה תזריק `FOUNDRY_PROJECT_ENDPOINT` באופן אוטומטי.
 
-**4. חשפו סוכן LangGraph באמצעות פרוטוקול Responses:**
+**4. חשיפת סוכן LangGraph באמצעות פרוטוקול Responses:**
 
 ```python
 import os
@@ -435,30 +513,30 @@ if __name__ == "__main__":
     main()
 ```
 
-הפעילו אותו באופן מקומי באמצעות `python main.py`, ולאחר מכן שלחו בקשת Responses אל `http://localhost:8088/responses`.
+אפשר להריץ אותו באופן מקומי באמצעות `python main.py`, ואז לשלוח בקשת Responses אל `http://localhost:8088/responses`.
 
-**התנהגויות מרכזיות:**
+**התנהגויות חשובות:**
 
-- **שיחות**: לקוחות ממשיכים שיחה באמצעות העברת `previous_response_id` או מזהה `conversation`. אם הגרף שלכם קומפל עם LangGraph checkpointer, Foundry מקשרת את מצב השיחה לנקודת הביקורת (השתמשו בסביבת ייצור ב-checkpointer עמיד; `MemorySaver` מתאים לבדיקות מקומיות).
-- **מעורבות אדם**: אם הגרף שלכם משתמש ב-`interrupt()` של LangGraph, ‏`ResponsesHostServer` חושפת את ההפרעה הממתינה כפריט `function_call` / `mcp_approval_request`, ולקוחות ממשיכים באמצעות `function_call_output` / `mcp_approval_response` תואם.
-- **פריסה ב-Foundry**: דוגמת `ResponsesHostServer` המקומית הזו אינה, כשלעצמה, תבנית פריסה של Foundry. לפריסה בפועל, פעלו לפי [מדריך ההתחלה המהירה הנוכחי לסוכנים מתארחים](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent), בחרו במסלול LangChain/LangGraph והשתמשו ב-[דוגמה המתוחזקת לסוכנים מתארחים של Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). הפריסה דורשת את התפקיד **Foundry Project Manager** ואת תנאי הסף הנוספים של הפרויקט; עיינו בתבנית לפני הקצאת המשאבים.
+- **שיחות**: הלקוחות ממשיכים שיחה על ידי העברת `previous_response_id` או `conversation` מזהה. אם הגרף שלך מקומפל עם מנגנון checkpointer של LangGraph, Foundry מקשרת את מצב השיחה לנקודת הביקורת (יש להשתמש במנגנון checkpointer עמיד בסביבת ייצור; `MemorySaver` מתאים לבדיקות מקומיות).
+- **אדם בתהליך**: אם הגרף שלך משתמש ב- `interrupt()`, `ResponsesHostServer` LangGraph, הממשק מציג את ההפסקה הממתינה כפריט מסוג Responses `function_call` / `mcp_approval_request` והלקוחות ממשיכים באמצעות פריט תואם מסוג `function_call_output` / `mcp_approval_response`.
+- **פריסה ב-Foundry**: הדוגמה המקומית הזו `ResponsesHostServer` אינה כשלעצמה תבנית פריסה ל-Foundry. לפריסה בפועל, פעל לפי המדריך העדכני להתחלה מהירה של סוכן מתארח [מדריך התחלה מהירה לסוכן מתארח](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent), בחר במסלול LangChain שלו/במסלול LangGraph, והשתמש בדוגמה המתוחזקת של [סוכן מתארח ב-Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). הפריסה דורשת את התפקיד **מנהל הפרויקט של Foundry** ותנאים מקדימים נוספים לפרויקט; יש לעיין בתבנית לפני הקצאת משאבים.
 
-גרסה מקומית שניתן להריץ של הדוגמה הזו נמצאת ב-[code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). למדריך המלא לאירוח LangGraph, כולל פרוטוקול Invocations, סכמות בקשות מותאמות אישית ופתרון בעיות, ראו [אירוח סוכני LangGraph כסוכנים מתארחים של Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+גרסה מקומית שאפשר להריץ של הדוגמה הזו נמצאת ב- [דוגמאות קוד/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). למדריך המלא לאירוח LangGraph, כולל פרוטוקול Invocations, סכמות בקשות מותאמות אישית ופתרון בעיות, ראו [אירוח סוכני LangGraph כסוכנים מתארחים ב-Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## דוגמאות קוד 
 
-ניתן למצוא דוגמאות קוד עבור Microsoft Agent Framework במאגר הזה, בקבצים `xx-python-agent-framework` ו-`xx-dotnet-agent-framework`.
+אפשר למצוא דוגמאות קוד עבור Microsoft Agent Framework במאגר הזה, בתיקייה `xx-python-agent-framework` וב `xx-dotnet-agent-framework` קבצים.
 
 ## יש לכם שאלות נוספות על Microsoft Agent Framework?
 
-הצטרפו ל-[שרת Discord של Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) כדי להכיר לומדים אחרים, להשתתף בשעות קבלה ולקבל תשובות לשאלות שלכם על סוכני AI.
+הצטרפו אל [שרת Discord של Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) כדי לפגוש לומדים אחרים, להשתתף בשעות קבלה ולקבל תשובות לשאלות שלכם על סוכני AI.
 ## השיעור הקודם
 
-[זיכרון עבור סוכני AI](../13-agent-memory/README.md)
+[זיכרון לסוכני AI](../13-agent-memory/README.md)
 
 ## השיעור הבא
 
-[בניית סוכנים לשימוש במחשב (CUA)](../15-browser-use/README.md)
+[בניית סוכנים לשליטה במחשב (CUA)](../15-browser-use/README.md)
 
 ---
 

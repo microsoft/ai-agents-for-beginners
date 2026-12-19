@@ -2,23 +2,23 @@
 
 ## 📋 Leerdoelen
 
-Gebruik Microsoft Agent Framework en een versiegebonden Microsoft Foundry-agent om een vraag over een reisverzekering te beantwoorden aan de hand van de meegeleverde `document.md`.
+Gebruik Microsoft Agent Framework en een geversioneerde Microsoft Foundry-agent om een vraag over reisverzekeringen te beantwoorden aan de hand van het aangeleverde `document.md`.
 
-- Upload het document en wacht tot het indexeren in een vector store is voltooid.
+- Upload het document en wacht tot het is geïndexeerd in een vector store.
 - Geef de agent een File Search-tool die is beperkt tot die store.
-- Vraag om een antwoord met bronvermeldingen. Stel een niet-gerelateerde vraag om te zien of de agent de instructie opvolgt om die af te wijzen.
-- Verwijder het geüploade bestand, de store en de agentversie na de oefening.
+- Vraag om een antwoord met bronvermelding. Probeer een niet-gerelateerde vraag om te zien of de agent de instructie opvolgt om die af te wijzen.
+- Verwijder na de oefening het geüploade bestand, de store en de agentversie.
 
 ## 🎯 Enterprise-RAG-architectuur
 
-### Belangrijkste enterprise-onderdelen
-- **Microsoft Foundry**: Beheerd AI-platform voor ondernemingen, met beveiliging en naleving
-- **Versiebeheer van agents**: Een declaratieve Foundry-agentdefinitie koppelt File Search aan de vector store van deze uitvoering
-- **Beheer van vector stores**: Indexering en ophalen van documenten op enterprise-niveau
-- **Identiteitsintegratie**: Microsoft Entra ID-verificatie en rolgebaseerd toegangsbeheer
+### Kerncomponenten voor ondernemingen
+- **Microsoft Foundry**: Beheerd AI-platform voor ondernemingen met beveiliging en naleving
+- **Geversioneerde agents**: Een declaratieve Foundry-agentdefinitie koppelt File Search aan de vector store van deze uitvoering
+- **Beheer van vector stores**: Documentindexering en -opvraging op ondernemingsniveau
+- **Integratie van identiteiten**: Microsoft Entra ID-verificatie en op rollen gebaseerde toegangscontrole
 
 ### Voordelen van .NET voor ondernemingen
-- **Typeveiligheid**: Validatie tijdens het compileren voor RAG-bewerkingen en gegevensstructuren
+- **Typeveiligheid**: Validatie tijdens het compileren voor RAG-bewerkingen en datastructuren
 - **Asynchrone prestaties**: Niet-blokkerende documentverwerking en zoekbewerkingen
 - **Geheugenbeheer**: Efficiënt gebruik van resources voor grote documentverzamelingen
 - **Integratiepatronen**: Native integratie met Azure-services via dependency injection
@@ -31,40 +31,40 @@ Upload document → Index in vector store → Bind store to agent version
 User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Belangrijkste .NET-onderdelen
-- **Azure.AI.Projects**: Maak een versiegebonden agent aan en verkrijg projectgebonden clients voor bestanden, vector stores en Responses.
+### Kerncomponenten van .NET
+- **Azure.AI.Projects**: Maak een geversioneerde agent en verkrijg projectgebonden clients voor bestanden, vector stores en Responses.
 - **Azure.Identity**: Gebruik `AzureCliCredential` na `az login`.
-- **Microsoft Agent Framework**: Pas de aan de versie gebonden Responses-client aan een `AIAgent` aan en stel de vraag in een `AgentSession`.
+- **Microsoft Agent Framework**: Pas de versiegebonden Responses-client aan naar een `AIAgent` en stel de vraag in een `AgentSession`.
 
-## 🔧 Enterprise-functies en -voordelen
+## 🔧 Functies en voordelen voor ondernemingen
 
-De paragrafen over beveiliging, schaalvergroting en implementatie beschrijven aandachtspunten voor het uitbreiden van dit voorbeeld, geen maatregelen die door de demo worden geïmplementeerd.
+De onderdelen over beveiliging, schaling en implementatie beschrijven overwegingen voor het uitbreiden van dit voorbeeld, niet de maatregelen die door de demo zijn geïmplementeerd.
 
 ### Beveiliging en naleving
-- **Microsoft Entra ID-integratie**: Identiteitsbeheer en verificatie voor ondernemingen
-- **Rolgebaseerde toegang**: Gedetailleerde machtigingen voor documenttoegang en bewerkingen
+- **Integratie met Microsoft Entra ID**: Identiteitsbeheer en verificatie voor ondernemingen
+- **Toegang op basis van rollen**: Gedetailleerde machtigingen voor documenttoegang en bewerkingen
 - **Gegevensbescherming**: Versleuteling van gevoelige documenten in rust en tijdens verzending
 - **Auditregistratie**: Uitgebreide activiteitenregistratie voor nalevingsvereisten
 
 ### Prestaties en schaalbaarheid
 - **Verbindingspooling**: Efficiënt beheer van verbindingen met Azure-services
-- **Asynchrone verwerking**: Niet-blokkerende bewerkingen voor scenario's met een hoge doorvoer
-- **Cachestrategieën**: Intelligente caching voor vaak geraadpleegde documenten
+- **Asynchrone verwerking**: Niet-blokkerende bewerkingen voor scenario's met hoge doorvoer
+- **Cachestrategieën**: Intelligent cachen van vaak geraadpleegde documenten
 - **Taakverdeling**: Gedistribueerde verwerking voor implementaties op grote schaal
 
 ### Beheer en bewaking
-- **Statuscontroles**: Ingebouwde bewaking voor RAG-systeemonderdelen
+- **Statuscontroles**: Ingebouwde bewaking voor componenten van RAG-systemen
 - **Prestatiestatistieken**: Gedetailleerde analyses van zoekkwaliteit en reactietijden
-- **Foutafhandeling**: Uitgebreid uitzonderingsbeheer met herhaalbeleidsregels
+- **Foutafhandeling**: Uitgebreid uitzonderingsbeheer met beleid voor opnieuw proberen
 - **Configuratiebeheer**: Omgevingsspecifieke instellingen met validatie
 
-## ⚙️ Vereisten en installatie
+## ⚙️ Vereisten en configuratie
 
-Voer de app uit vanuit `05-agentic-rag/code_samples`, zodat `document.md` wordt gevonden. Gebruik voor de notebook een C#-kernel (.NET Interactive). De vastgezette SDK-pakketten markeren sommige Responses- en tooltypen als experimenteel; in de voorbeelden wordt expliciet aangegeven dat deze diagnostische meldingen worden geaccepteerd.
+Voer uit vanuit `05-agentic-rag/code_samples` zodat `document.md` wordt opgelost. Gebruik een C# (.NET Interactive) kernel voor het notebook. De vastgezette SDK-pakketten markeren sommige Responses- en tooltypen als experimenteel; in de voorbeelden worden die diagnostische meldingen expliciet onderdrukt.
 
 **Ontwikkelomgeving:**
 - .NET 10 SDK of hoger
-- Visual Studio met ondersteuning voor .NET 10 of VS Code met de C#-extensie
+- Visual Studio met ondersteuning voor .NET 10 of VS Code met C# extensie
 - Azure-abonnement met toegang tot Microsoft Foundry
 
 **Vereiste NuGet-pakketten:**
@@ -76,45 +76,45 @@ Voer de app uit vanuit `05-agentic-rag/code_samples`, zodat `document.md` wordt 
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Omgeving en machtigingen:** Meld u aan met `az login`. Uw identiteit heeft de rol **Foundry User** voor het project nodig om de agentversie aan te maken en File Search te gebruiken. Volg [Course Setup](../../00-course-setup/README.md) om de projecttoegang te controleren. Stel deze shellvariabelen in of plaats ze in een niet-bijgehouden `.env`:
+**Omgeving en machtigingen:** Meld u aan met `az login`. Uw identiteit heeft de **Foundry User** -rol op het project nodig om de agentversie te maken en File Search te gebruiken. Volg [Cursusconfiguratie](../../00-course-setup/README.md) om de projecttoegang te controleren. Stel deze shellvariabelen in of zet ze in een bestand dat niet wordt bijgehouden met versiebeheer `.env`:
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-De implementatie moet Responses en File Search ondersteunen. De app uploadt alleen de meegeleverde `document.md`, wacht tot het indexeren is voltooid en voert daarna query's uit op de versie die de app heeft aangemaakt. De app probeert die versie, vector store en het geüploade bestand te verwijderen in `finally`. Als een uitvoering wordt onderbroken, controleer dan het project op achtergebleven items.
+De implementatie moet Responses en File Search ondersteunen. De app uploadt alleen het aangeleverde `document.md`, wacht op indexering en voert vervolgens query's uit op de versie die hij heeft gemaakt. De app probeert die versie, de vector store en het geüploade bestand te verwijderen in `finally`. Als een uitvoering wordt onderbroken, controleert u het project op achtergebleven items.
 
 ## 📊 Enterprise-RAG-patronen
 
 ### Patronen voor documentbeheer
 - **Bulkupload**: Efficiënte verwerking van grote documentverzamelingen
-- **Incrementele updates**: Realtime toevoegen en wijzigen van documenten
+- **Incrementele updates**: Documenten in realtime toevoegen en wijzigen
 - **Versiebeheer**: Documentversiebeheer en wijzigingen bijhouden
 - **Metadatabeheer**: Uitgebreide documentkenmerken en taxonomie
 
-### Zoek- en ophaalpatronen
+### Patronen voor zoeken en ophalen
 - **Hybride zoeken**: Semantisch zoeken combineren met zoeken op trefwoorden voor optimale resultaten
-- **Gefacetteerd zoeken**: Meerdimensionale filtering en categorisering
-- **Relevantieafstemming**: Aangepaste score-algoritmen voor domeinspecifieke behoeften
-- **Resultaatrangschikking**: Geavanceerde rangschikking met integratie van bedrijfslogica
+- **Gefacetteerd zoeken**: Filteren en categoriseren op meerdere dimensies
+- **Relevantie afstemmen**: Aangepaste scoringsalgoritmen voor domeinspecifieke behoeften
+- **Resultaten rangschikken**: Geavanceerd rangschikken met integratie van bedrijfslogica
 
 ### Beveiligingspatronen
-- **Beveiliging op documentniveau**: Gedetailleerd toegangsbeheer per document
-- **Gegevensclassificatie**: Automatische gevoeligheidslabels en -beveiliging
-- **Audittrails**: Uitgebreide registratie van alle RAG-bewerkingen
+- **Beveiliging op documentniveau**: Gedetailleerde toegangscontrole per document
+- **Gegevensclassificatie**: Automatische gevoeligheidslabels en bescherming
+- **Auditsporen**: Uitgebreide registratie van alle RAG-bewerkingen
 - **Privacybescherming**: Mogelijkheden voor PII-detectie en -redactie
 
-## 🔒 Enterprise-beveiligingsfuncties
+## 🔒 Beveiligingsfuncties voor ondernemingen
 
 ### Verificatie en autorisatie
-`AIProjectClient` gebruikt uw Azure CLI-identiteit. Roltoewijzingen voor het project, en niet de instructies in de prompt, bepalen wie agents kan aanmaken of geüploade bestanden kan lezen.
+`AIProjectClient` gebruikt uw Azure CLI-identiteit. Roltoewijzingen voor het project, niet instructies in de prompt, bepalen wie agents mag maken of geüploade bestanden mag lezen.
 
 ### Gegevensbescherming
 - **Versleuteling**: End-to-endversleuteling voor documenten en zoekindexen
 - **Toegangsbeheer**: Integratie met Microsoft Entra ID voor gebruikers- en groepsmachtigingen
-- **Gegevenslocatie**: Controles op geografische gegevenslocatie voor naleving
-- **Back-up en herstel**: Mogelijkheden voor geautomatiseerde back-ups en herstel na noodgevallen
+- **Gegevensresidentie**: Geografische locatiebeheer van gegevens voor naleving
+- **Back-up en herstel**: Mogelijkheden voor geautomatiseerde back-ups en herstel na calamiteiten
 
 ## 📈 Prestatieoptimalisatie
 
@@ -128,52 +128,52 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Geheugenbeheer
-- **Streamingverwerking**: Verwerk grote documenten zonder geheugenproblemen
+- **Streamverwerking**: Verwerk grote documenten zonder geheugenproblemen
 - **Resourcepooling**: Efficiënt hergebruik van kostbare resources
 - **Garbage collection**: Geoptimaliseerde patronen voor geheugentoewijzing
 - **Verbindingsbeheer**: Correcte levenscyclus van verbindingen met Azure-services
 
 ### Cachestrategieën
 - **Querycaching**: Cache vaak uitgevoerde zoekopdrachten
-- **Documentcaching**: In-memory caching voor vaak opgevraagde documenten
+- **Documentcaching**: Caching in het geheugen voor vaak gebruikte documenten
 - **Indexcaching**: Geoptimaliseerde caching van vectorindexen
-- **Resultaatcaching**: Intelligente caching van gegenereerde antwoorden
+- **Resultaatcaching**: Intelligent cachen van gegenereerde antwoorden
 
-## 📊 Gebruiksscenario's voor ondernemingen
+## 📊 Toepassingen voor ondernemingen
 
 ### Kennisbeheer
-- **Bedrijfswiki**: Intelligent zoeken in kennisdatabases van bedrijven
+- **Bedrijfswiki**: Intelligent zoeken in kennisbanken van het bedrijf
 - **Beleid en procedures**: Geautomatiseerde begeleiding bij naleving en procedures
-- **Trainingsmateriaal**: Intelligente ondersteuning bij leren en ontwikkeling
-- **Onderzoeksdatabases**: Analysesystemen voor academische publicaties en onderzoeksartikelen
+- **Trainingsmateriaal**: Intelligente ondersteuning voor leren en ontwikkeling
+- **Onderzoeksdatabases**: Systemen voor analyse van academische en onderzoeksartikelen
 
 ### Klantenondersteuning
-- **Kennisdatabase voor ondersteuning**: Geautomatiseerde antwoorden voor de klantenservice
+- **Kennisbank voor ondersteuning**: Geautomatiseerde antwoorden voor klantenservice
 - **Productdocumentatie**: Intelligent ophalen van productinformatie
-- **Handleidingen voor probleemoplossing**: Contextuele ondersteuning bij het oplossen van problemen
-- **FAQ-systemen**: Dynamische generatie van veelgestelde vragen op basis van documentverzamelingen
+- **Handleidingen voor probleemoplossing**: Contextuele hulp bij het oplossen van problemen
+- **FAQ-systemen**: Dynamisch genereren van FAQ's op basis van documentverzamelingen
 
 ### Naleving van regelgeving
-- **Juridische documentanalyse**: Intelligente analyse van contracten en juridische documenten
+- **Analyse van juridische documenten**: Intelligentie voor contracten en juridische documenten
 - **Nalevingsbewaking**: Geautomatiseerde controle op naleving van regelgeving
 - **Risicobeoordeling**: Documentgebaseerde risicoanalyse en rapportage
-- **Auditondersteuning**: Intelligent zoeken naar documenten voor audits
+- **Auditondersteuning**: Intelligent documenten opsporen voor audits
 
 ## 🚀 Productie-implementatie
 
 ### Bewaking en waarneembaarheid
 - **Application Insights**: Gedetailleerde telemetrie en prestatiebewaking
-- **Aangepaste statistieken**: Bijhouden en signaleren van bedrijfsspecifieke KPI's
-- **Gedistribueerde tracering**: Aanvragen van begin tot eind volgen door services heen
+- **Aangepaste statistieken**: Bedrijfsspecifieke KPI's bijhouden en waarschuwingen instellen
+- **Gedistribueerde tracering**: End-to-end verzoeken volgen in alle services
 - **Statusdashboards**: Realtime visualisatie van systeemstatus en prestaties
 
 ### Schaalbaarheid en betrouwbaarheid
 - **Automatisch schalen**: Automatisch schalen op basis van belasting en prestatiestatistieken
-- **Hoge beschikbaarheid**: Implementatie in meerdere regio's met failovermogelijkheden
-- **Belastingstests**: Prestatievalidatie onder enterprise-belastingsomstandigheden
-- **Herstel na noodgevallen**: Geautomatiseerde back-up- en herstelprocedures
+- **Hoge beschikbaarheid**: Implementatie in meerdere regio's met mogelijkheden voor failover
+- **Belastingstests**: Prestatievalidatie onder belasting op ondernemingsschaal
+- **Herstel na calamiteiten**: Geautomatiseerde back-up- en herstelprocedures
 
-Klaar om RAG-systemen op enterprise-niveau te bouwen die gevoelige documenten op grote schaal kunnen verwerken? Laten we intelligente kennissystemen voor ondernemingen ontwerpen! 🏢📖✨
+Klaar om RAG-systemen op ondernemingsniveau te bouwen die gevoelige documenten op grote schaal kunnen verwerken? Laten we intelligente kennissystemen voor ondernemingen ontwerpen! 🏢📖✨
 
 ## Code-implementatie
 
@@ -195,13 +195,13 @@ Of gebruik `dotnet run` rechtstreeks:
 dotnet run 05-dotnet-agent-framework.cs
 ```
 
-De code laat het volgende zien:
+De code demonstreert:
 
-1. **Pakketinstallatie**: De vereiste NuGet-pakketten voor Azure AI Agents installeren
-2. **Omgevingsconfiguratie**: Het Microsoft Foundry-eindpunt en de modelinstellingen laden
-3. **Documentupload**: Een document uploaden voor RAG-verwerking
-4. **Vector store aanmaken**: Een vector store aanmaken voor semantisch zoeken
-5. **Agentconfiguratie**: Een AI-agent instellen met mogelijkheden voor bestandzoeken
+1. **Pakketten installeren**: De vereiste NuGet-pakketten voor Azure AI Agents installeren
+2. **Omgevingsconfiguratie**: De eindpunt- en modelinstellingen van Microsoft Foundry laden
+3. **Document uploaden**: Een document uploaden voor RAG-verwerking
+4. **Vector store maken**: Een vector store maken voor semantisch zoeken
+5. **Agent configureren**: Een AI-agent instellen met mogelijkheden voor bestandzoeken
 6. **Query uitvoeren**: Query's uitvoeren op het geüploade document
 
 ---
