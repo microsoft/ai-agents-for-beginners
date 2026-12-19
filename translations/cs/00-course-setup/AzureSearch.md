@@ -1,39 +1,39 @@
-# Průvodce nastavením Foundry IQ (Azure AI Search)
+# Foundry IQ (Azure AI Search) Průvodce nastavením
 
-Tento průvodce vás provede konfigurací služby a indexu Azure AI Search pro příklady přímého vyhledávání v kurzu. Aktuální název produktu je **Foundry IQ (Azure AI Search)**. Připojení indexu jako spravovaného nástroje agenta Foundry je samostatná integrace; viz [průvodce nástrojem Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
+Tento průvodce nastavuje službu Azure AI Search a index pro příklady přímého vyhledávání v kurzu. Současný název produktu je **Foundry IQ (Azure AI Search)**. Propojení indexu jako spravovaného nástroje agenta Foundry je samostatná integrace; viz [Průvodce nástrojem Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Předpoklady
 
 Než začnete, ujistěte se, že máte následující:
 
-- Předplatné Azure. Pokud předplatné Azure nemáte, můžete si vytvořit bezplatný účet na stránce [Bezplatný účet Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- Předplatné Azure. Pokud předplatné Azure nemáte, můžete si vytvořit bezplatný účet na [Bezplatný účet Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
 ## Krok 1: Vytvoření účtu služby Azure Storage
 
-1. Podle tohoto návodu [Vytvoření účtu služby Azure Storage](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) vytvořte nový účet služby Azure Storage.
-   **POZNÁMKA**: Ujistěte se, že typ účtu služby Storage je Standard General Purpose V2.
+1. Postupujte podle tohoto návodu, [Vytvoření účtu úložiště Azure](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), a vytvořte nový účet služby Azure Storage.
+   **POZNÁMKA**: Ujistěte se, že typ účtu úložiště je Standard General Purpose V2.
 
-## Krok 2: Vytvoření služby Foundry IQ (Azure AI Search)
+## Krok 2: Vytvoření služby (Azure AI Search) Foundry IQ
 
-1. Přihlaste se na [portál Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+1. Přihlaste se k [portálu Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
 2. V navigačním podokně vlevo klikněte na **Vytvořit prostředek**.
-3. Do vyhledávacího pole zadejte „Azure AI Search“ a v seznamu výsledků vyberte **Azure AI Search**.
-4. Klikněte na tlačítko **Vytvořit**.
+3. Do vyhledávacího pole zadejte „Azure AI Search“ a vyberte **Azure AI Search** ze seznamu výsledků.
+4. Klikněte na tlačítko **Vytvořit** .
 5. Na kartě **Základy** zadejte následující informace:
    - **Předplatné**: Vyberte své předplatné Azure.
    - **Skupina prostředků**: Vytvořte novou skupinu prostředků nebo vyberte existující.
    - **Název prostředku**: Zadejte jedinečný název vyhledávací služby.
-   - **Oblast**: Vyberte oblast nejblíže svým uživatelům.
-   - **Cenová úroveň**: Zvolte cenovou úroveň, která vyhovuje vašim požadavkům. Pro testování můžete začít s úrovní Free.
+   - **Oblast**: Vyberte oblast nejbližší vašim uživatelům.
+   - **Cenová úroveň**: Zvolte cenovou úroveň, která odpovídá vašim požadavkům. Pro testování můžete začít s úrovní Free.
 6. Klikněte na **Zkontrolovat a vytvořit**.
 7. Zkontrolujte nastavení a kliknutím na **Vytvořit** vytvořte vyhledávací službu.
 
-## Krok 3: Začínáme s Foundry IQ (Azure AI Search)
+## Krok 3: Začínáme s (Azure AI Search)
 
-1. Po dokončení nasazení přejděte na vyhledávací službu na portálu Azure.
-2. V podokně přehledu vyhledávací služby zkopírujte adresu URL. Měla by vypadat takto: `https://<service-name>.search.windows.net`.
-3. **(Doporučeno)** Povolte bezklíčový přístup pomocí Microsoft Entra ID (RBAC), jak je uvedeno níže v kroku 4 — není potřeba žádný klíč. Ukázky v tomto průvodci vytvářejí nebo aktualizují indexy a nahrávají dokumenty; k tomu jsou potřeba role **Search Service Contributor** a **Search Index Data Contributor** (nebo při ověřování pomocí klíče **primární klíč správce** — nikoli dotazovací klíč). Pouze pokud nemůžete použít RBAC, otevřete podokno **Nastavení > Klíče** a zkopírujte **primární klíč správce**.
-4. Podle kroků na stránce [průvodce rychlým startem](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) vytvořte index, nahrajte data a proveďte vyhledávání.
+1. Po dokončení nasazení přejděte v portálu Azure ke své vyhledávací službě.
+2. V podokně přehledu vyhledávací služby zkopírujte adresu URL. Měla by vypadat takto `https://<service-name>.search.windows.net`.
+3. **(Doporučeno)** Povolte přístup bez klíče pomocí Microsoft Entra ID (RBAC) jak je uvedeno v kroku 4 níže – není potřeba žádný klíč. Ukázky v tomto průvodci vytvářejí/aktualizují indexy a nahrávají dokumenty, což vyžaduje role **Přispěvatel služby Search** a **Přispěvatel dat indexu Search** nebo v případě ověřování pomocí klíče roli (nebo v případě ověřování pomocí klíče **primární klíč správce** – nikoli klíč dotazu). Pokud nemůžete použít RBAC, otevřete podokno **Nastavení > Klíče** a zkopírujte **primární klíč správce**.
+4. Postupujte podle kroků na stránce [Průvodce rychlým startem](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) a vytvořte index, nahrajte data a proveďte vyhledávání.
 
 ## Krok 4: Použití nástrojů Azure AI Search
 
@@ -47,7 +47,7 @@ Azure AI Search se integruje s různými nástroji, které rozšiřují možnost
    ```bash
    az login
    ```
-3. **(Doporučeno) Povolte bezklíčový přístup pomocí Microsoft Entra ID (RBAC):**
+3. **(Doporučeno) Povolte přístup bez klíče pomocí Microsoft Entra ID (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Azure AI Search se integruje s různými nástroji, které rozšiřují možnost
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    Pokud je povoleno RBAC, ukázky Python SDK a .NET SDK níže se ověřují pomocí `DefaultAzureCredential`, které při místním vývoji využívá vaši relaci `az login` — není potřeba žádný klíč správce. Viz [Připojení k Azure AI Search pomocí rolí](https://learn.microsoft.com/azure/search/search-security-rbac).
+    Při povoleném RBAC se níže uvedené ukázky Python SDK a .NET SDK ověřují pomocí `DefaultAzureCredential`, který používá váš `az login` během místního vývoje – není potřeba klíč správce. Viz [Připojení k Azure AI Search pomocí rolí](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Záložní možnost) Ověřování pomocí klíče** — pouze pokud nemůžete použít RBAC, uložte také klíč správce:
+4. **(Náhradní možnost) Ověřování pomocí klíče** – pouze pokud nemůžete použít RBAC, uložte také klíč správce:
 
-#### Uložení koncového bodu i klíče API instance Azure AI Search do proměnných prostředí.
+#### Uložte koncový bod i klíč API instance Azure AI Search do proměnných prostředí.
 
    * **zsh / bash**
      ```bash
@@ -85,7 +85,7 @@ Azure AI Search se integruje s různými nástroji, které rozšiřují možnost
    pip install azure-search-documents azure-identity
    ```
 
-2. Pomocí následujícího kódu Python vytvořte index a nahrajte dokumenty:
+2. Pomocí následujícího kódu Pythonu vytvořte index a nahrajte dokumenty:
 
     ```python
     import os
@@ -126,27 +126,27 @@ Azure AI Search se integruje s různými nástroji, které rozšiřují možnost
 
 ### Použití .NET SDK
 
-1. Pomocí sady .NET 10 SDK spusťte následující příkaz, který vytvoří index a nahraje dokumenty:
+1. Pomocí .NET 10 SDK spusťte následující příkaz a vytvořte index a nahrajte dokumenty:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    Ukázka .NET používá `DefaultAzureCredential`, které může při místním vývoji využívat přihlášení k Azure CLI z `az login`.
+    Ukázka .NET používá `DefaultAzureCredential`, který může při místním vývoji použít vaše přihlášení k Azure CLI z `az login` během místního vývoje.
 
-2. Informace o připnutých balíčcích, schématu indexu, nahrávání dokumentů a volitelném ověřování pomocí klíče najdete v souboru [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs).
+2. Viz [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) kde najdete připnuté balíčky, schéma indexu, nahrání dokumentů a volitelné ověřování pomocí klíče.
 
 Podrobnější informace najdete v následující dokumentaci:
 
-- [Vytvoření služby Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Vytvoření služby (Azure AI Search) Foundry IQ](https://learn.microsoft.com/azure/search/search-create-service-portal)
 - [Začínáme s Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [Nástroj Foundry IQ (Azure AI Search) pro agenty](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [Nástroj (Azure AI Search) Foundry IQ pro agenty](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Závěr
 
-Úspěšně jste nastavili Azure AI Search pomocí portálu Azure a integrovaných nástrojů. Nyní můžete prozkoumat pokročilejší funkce a možnosti Azure AI Search a vylepšit tak svá řešení vyhledávání.
+Úspěšně jste nastavili Azure AI Search pomocí portálu Azure a integrovali nástroje. Nyní můžete prozkoumat pokročilejší funkce a možnosti Azure AI Search a vylepšit tak svá vyhledávací řešení.
 
-Další pomoc najdete v [dokumentaci k Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
+Další pomoc najdete v [dokumentaci Foundry IQ (Azure AI Search) dokumentaci](https://learn.microsoft.com/azure/search/).
 
 ---
 

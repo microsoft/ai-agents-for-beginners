@@ -1,102 +1,102 @@
 [![Jak navrhovat dobré agenty AI](../../../translated_images/cs/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
-> _(Kliknutím na obrázek výše zobrazíte video této lekce)_
+> _(Kliknutím na obrázek výše zobrazíte video k této lekci)_
 # Principy návrhu agentů AI
 
 ## Úvod
 
-Existuje mnoho způsobů, jak přemýšlet o vytváření agentních systémů AI. Vzhledem k tomu, že nejednoznačnost je v návrhu generativní AI vlastností, nikoli chybou, bývá pro inženýry někdy obtížné zjistit, kde vůbec začít. Vytvořili jsme sadu principů návrhu UX zaměřených na člověka, které vývojářům umožňují vytvářet agentní systémy zaměřené na zákazníky a řešit tak jejich obchodní potřeby. Tyto principy návrhu nepředstavují předepsanou architekturu, ale spíše výchozí bod pro týmy, které definují a vytvářejí agentní prostředí.
+O vytváření agentních systémů lze uvažovat mnoha způsoby. Vzhledem k tomu, že nejednoznačnost je v návrhu generativní AI vlastností, nikoli chybou, bývá pro vývojáře někdy obtížné vůbec určit, kde začít. Vytvořili jsme soubor principů návrhu UX zaměřených na člověka, které vývojářům pomohou vytvářet agentní systémy orientované na zákazníka a řešit jeho obchodní potřeby. Tyto principy návrhu nepředstavují závaznou architekturu, ale spíše výchozí bod pro týmy, které definují a vytvářejí prostředí agentů.
 
 Obecně by agenti měli:
 
-- Rozšiřovat a zvyšovat lidské schopnosti (brainstorming, řešení problémů, automatizace atd.)
-- Vyplňovat mezery ve znalostech (rychle mě seznámit s určitou oblastí znalostí, překládat atd.)
-- Usnadňovat a podporovat spolupráci způsobem, jakým jako jednotlivci s ostatními rádi pracujeme
-- Pomáhat nám stát se lepšími verzemi sebe sama (např. životní kouč/mistr úkolů, pomoc s osvojováním dovedností emoční regulace a všímavosti, budování odolnosti atd.)
+- Rozšiřovat a posilovat lidské schopnosti (brainstorming, řešení problémů, automatizace atd.)
+- Doplňovat mezery ve znalostech (pomáhat mi rychle se zorientovat v oblastech znalostí, překládat atd.)
+- Usnadňovat spolupráci a podporovat ji způsobem, který nám jako jednotlivcům při práci s ostatními vyhovuje
+- Pomáhat nám stát se lepší verzí sebe sama (např. životní kouč/organizátor úkolů, který nám pomáhá osvojit si dovednosti emoční regulace a všímavosti, budovat odolnost atd.)
 
-## Tato lekce se bude věnovat
+## Tato lekce se věnuje
 
-- Jaké jsou principy agentního návrhu
-- Jaké pokyny dodržovat při uplatňování těchto principů návrhu
+- Co jsou principy návrhu agentů
+- Jaká doporučení dodržovat při uplatňování těchto principů návrhu
 - Příklady využití principů návrhu
 
 ## Cíle výuky
 
 Po dokončení této lekce budete schopni:
 
-1. Vysvětlit, jaké jsou principy agentního návrhu
-2. Vysvětlit pokyny pro používání principů agentního návrhu
-3. Porozumět tomu, jak vytvořit agenta s využitím principů agentního návrhu
+1. Vysvětlit, co jsou principy návrhu agentů
+2. Vysvětlit doporučení pro používání principů návrhu agentů
+3. Porozumět tomu, jak vytvořit agenta podle principů návrhu agentů
 
-## Principy agentního návrhu
+## Principy návrhu agentů
 
-![Principy agentního návrhu](../../../translated_images/cs/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Principy návrhu agentů](../../../translated_images/cs/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Agent (prostor)
+### Prostor (agenta)
 
-Jde o prostředí, ve kterém agent funguje. Tyto principy určují, jak navrhujeme agenty pro interakci ve fyzickém a digitálním světě.
+Jde o prostředí, ve kterém agent funguje. Tyto principy nám pomáhají navrhovat agenty pro interakci ve fyzickém i digitálním světě.
 
-- **Propojovat, nikoli oddělovat** – pomáhat propojovat lidi s dalšími lidmi, událostmi a využitelnými znalostmi a umožňovat tak spolupráci a navazování kontaktů.
-- Agenti pomáhají propojovat události, znalosti a lidi.
-- Agenti sbližují lidi. Nejsou navrženi tak, aby lidi nahrazovali nebo znevažovali.
-- **Snadno dostupný, ale občas neviditelný** – agent funguje převážně na pozadí a upozorní nás jen tehdy, když je to relevantní a vhodné.
-  - Oprávnění uživatelé mohou agenta snadno najít a používat na jakémkoli zařízení nebo platformě.
+- **Propojovat, nikoli nahrazovat** – pomáhají propojovat lidi s dalšími lidmi, událostmi a využitelnými znalostmi, a umožňují tak spolupráci a navazování kontaktů.
+- Agenti propojují události, znalosti a lidi.
+- Agenti sbližují lidi. Jejich cílem není lidi nahrazovat ani znevažovat.
+- **Snadno dostupný, ale občas neviditelný** – agent většinou funguje na pozadí a upozorní nás jen tehdy, když je to relevantní a vhodné.
+  - Agent lze snadno najít a mají k němu přístup oprávnění uživatelé na jakémkoli zařízení či platformě.
   - Agent podporuje multimodální vstupy a výstupy (zvuk, hlas, text atd.).
-  - Agent může plynule přecházet mezi popředím a pozadím, mezi proaktivním a reaktivním režimem podle toho, jak vnímá potřeby uživatele.
-  - Agent může fungovat neviditelně, ale jeho procesy na pozadí a spolupráce s dalšími agenty jsou pro uživatele transparentní a uživatel je může ovládat.
+  - Agent může plynule přecházet mezi popředím a pozadím, stejně jako mezi proaktivním a reaktivním režimem, podle toho, jak vnímá potřeby uživatele.
+  - Agent může fungovat neviditelně, jeho procesy na pozadí i spolupráce s dalšími agenty jsou však pro uživatele transparentní a uživatel je může ovládat.
 
-### Agent (čas)
+### Čas (agenta)
 
-Jde o to, jak agent funguje v čase. Tyto principy určují, jak navrhujeme agenty, kteří interagují s minulostí, přítomností a budoucností.
+Popisuje, jak agent funguje v čase. Tyto principy nám pomáhají navrhovat agenty, kteří pracují s minulostí, přítomností i budoucností.
 
-- **Minulost**: Ohlížení za historií, která zahrnuje stav i kontext.
-  - Agent poskytuje relevantnější výsledky na základě analýzy bohatších historických dat, která nezahrnují pouze událost, osoby nebo stavy.
-  - Agent vytváří souvislosti na základě minulých událostí a aktivně pracuje se vzpomínkami, aby mohl reagovat na současné situace.
-- **Přítomnost**: Upozorňování namísto pouhého oznamování.
-  - Agent uplatňuje komplexní přístup k interakci s lidmi. Když dojde k události, agent jde nad rámec statického oznámení nebo jiné statické formality. Může zjednodušit postupy nebo dynamicky vytvářet podněty, které ve správný okamžik nasměrují pozornost uživatele.
-  - Agent poskytuje informace podle kontextu prostředí, společenských a kulturních změn a záměru uživatele.
-  - Interakce s agentem může probíhat postupně a její složitost se může vyvíjet či růst, aby uživatele dlouhodobě podporovala.
-- **Budoucnost**: Přizpůsobování se a vývoj.
+- **Minulost**: Reflektování historie, která zahrnuje stav i kontext.
+  - Agent poskytuje relevantnější výsledky na základě analýzy bohatších historických dat, která zahrnují nejen události, osoby či stavy.
+  - Agent vytváří souvislosti mezi minulými událostmi a aktivně reflektuje vzpomínky, aby mohl reagovat na současné situace.
+- **Přítomnost**: Spíše pobízet než upozorňovat.
+  - Agent uplatňuje komplexní přístup k interakci s lidmi. Když dojde k události, Agent jde nad rámec statického oznámení či jiné formální statické komunikace. Může zjednodušit pracovní postupy nebo dynamicky vytvářet podněty, které ve správný okamžik nasměrují pozornost uživatele.
+  - Agent poskytuje informace na základě kontextu prostředí i společenských a kulturních změn a přizpůsobuje je záměrům uživatele.
+  - Interakce s agentem může být postupná a rozvíjet se/a dlouhodobě růst svou složitostí, aby uživatele posilovala.
+- **Budoucnost**: Přizpůsobování a vývoj.
   - Agent se přizpůsobuje různým zařízením, platformám a modalitám.
   - Agent se přizpůsobuje chování uživatele i jeho potřebám v oblasti přístupnosti a lze jej libovolně přizpůsobit.
-  - Agent se utváří a vyvíjí prostřednictvím průběžné interakce s uživatelem.
+  - Agent se utváří a vyvíjí na základě průběžné interakce s uživatelem.
 
-### Agent (jádro)
+### Jádro (agenta)
 
-Toto jsou klíčové prvky, které tvoří jádro návrhu agenta.
+Jde o klíčové prvky, které tvoří jádro návrhu agenta.
 
-- **Přijměte nejistotu, ale budujte důvěru**.
-  - Očekává se určitá míra nejistoty agenta. Nejistota je klíčovým prvkem návrhu agenta.
-  - Důvěra a transparentnost jsou základními vrstvami návrhu agenta.
-  - Lidé rozhodují o tom, kdy je agent zapnutý či vypnutý, a jeho stav je vždy jasně viditelný.
+- **Přijímat nejistotu, ale budovat důvěru**.
+  - Určitá míra nejistoty agenta je očekávaná. Nejistota je klíčovým prvkem návrhu agenta.
+  - Důvěra a transparentnost jsou základními pilíři návrhu agenta.
+  - Lidé mají pod kontrolou, kdy je agent zapnutý/a kdy vypnutý, a stav agenta je vždy jasně viditelný.
 
-## Pokyny pro uplatňování těchto principů
+## Doporučení pro uplatňování těchto principů
 
-Při používání výše uvedených principů návrhu se řiďte následujícími pokyny:
+Při používání výše uvedených principů návrhu se řiďte těmito doporučeními:
 
-1. **Transparentnost**: Informujte uživatele o zapojení AI, o tom, jak funguje (včetně předchozích akcí), a o tom, jak poskytovat zpětnou vazbu a upravovat systém.
-2. **Ovládání**: Umožněte uživateli přizpůsobovat systém, nastavovat předvolby, personalizovat jej a ovládat systém i jeho atributy (včetně možnosti zapomenout).
-3. **Konzistence**: Usilujte o konzistentní multimodální prostředí napříč zařízeními a koncovými body. Kde je to možné, používejte známé prvky uživatelského rozhraní a prostředí (např. ikonu mikrofonu pro hlasovou interakci) a co nejvíce snižujte kognitivní zátěž zákazníka (např. stručnými odpověďmi, vizuálními pomůckami a obsahem „Další informace“).
+1. **Transparentnost**: Informujte uživatele o zapojení AI a o tom, jak funguje (včetně jejích předchozích akcí), a také o tom, jak poskytovat zpětnou vazbu a upravovat systém.
+2. **Kontrola**: Umožněte uživateli systém a jeho vlastnosti upravovat, nastavit předvolby, přizpůsobovat je a mít nad nimi kontrolu (včetně možnosti zapomenout).
+3. **Konzistence**: Usilujte o konzistentní multimodální prostředí napříč zařízeními a koncovými body. Pokud možno používejte známé prvky uživatelského rozhraní/a uživatelského prostředí (např. ikonu mikrofonu pro hlasovou interakci) a co nejvíce snižujte kognitivní zátěž zákazníka (např. stručnými odpověďmi, vizuálními pomůckami a obsahem „Další informace“).
 
-## Jak navrhnout cestovního agenta s využitím těchto principů a pokynů
+## Jak navrhnout cestovního agenta podle těchto principů a doporučení
 
-Představte si, že navrhujete cestovního agenta. Takto můžete přemýšlet o využití principů a pokynů pro návrh:
+Představte si, že navrhujete cestovního agenta. Při uplatňování principů návrhu a doporučení můžete postupovat takto:
 
-1. **Transparentnost** – Uživatel by měl vědět, že cestovní agent využívá AI. Poskytněte základní pokyny, jak začít (např. zprávu „Dobrý den“ nebo ukázkové výzvy). Jasně to uveďte na stránce produktu. Zobrazte seznam výzev, které uživatel zadal v minulosti. Jasně uveďte, jak lze poskytnout zpětnou vazbu (palec nahoru a dolů, tlačítko Odeslat zpětnou vazbu atd.). Jasně popište případná omezení používání agenta nebo témat, o kterých může mluvit.
-2. **Ovládání** – Zajistěte, aby bylo jasné, jak může uživatel agenta upravit po jeho vytvoření, například prostřednictvím systémové výzvy. Umožněte uživateli zvolit, jak podrobný agent bude, jakým stylem bude psát a o čem by agent neměl mluvit. Umožněte uživateli zobrazit a odstranit všechny související soubory nebo data, výzvy a předchozí konverzace.
-3. **Konzistence** – Zajistěte, aby ikony pro sdílení výzvy, přidání souboru či fotografie a označení osoby nebo věci byly standardní a snadno rozpoznatelné. Ikonou kancelářské sponky označte nahrání či sdílení souboru s agentem a ikonou obrázku nahrání grafiky.
+1. **Transparentnost** – Dejte uživateli vědět, že cestovní agent využívá AI. Uveďte základní pokyny, jak začít (např. zprávu „Dobrý den“ nebo ukázkové výzvy). Tyto informace jasně uveďte na stránce produktu. Zobrazte seznam výzev, které uživatel zadal dříve. Vysvětlete, jak poskytnout zpětnou vazbu (palec nahoru či dolů, tlačítko Odeslat zpětnou vazbu atd.). Jasně uveďte, zda má agent omezení týkající se používání nebo témat.
+2. **Kontrola** – Zajistěte, aby bylo jasné, jak může uživatel upravit agenta po jeho vytvoření, například prostřednictvím systémové výzvy. Umožněte uživateli zvolit míru podrobnosti odpovědí agenta, jeho styl psaní i případná omezení témat, o kterých by agent neměl mluvit. Umožněte uživateli zobrazit a odstranit všechny související soubory či data, výzvy a předchozí konverzace.
+3. **Konzistence** – Zajistěte, aby ikony pro sdílení výzvy, přidání souboru či fotografie a označení někoho nebo něčeho byly standardní a snadno rozpoznatelné. K označení nahrávání souboru použijte ikonu kancelářské sponky/a ke sdílení s agentem a ikonu obrázku pro nahrávání grafiky.
 
 ## Ukázkové kódy
 
-Použijte stejné přihlášení přes CLI, projekt Foundry a nasazení modelu jako v lekcích 01 a 02. Pokud dojde k chybě ověření přihlašovacích údajů, před změnou účtu zkontrolujte [roli tenanta, předplatného a projektu](../00-course-setup/README.md#verify-your-setup).
+Použijte stejné přihlášení k rozhraní CLI, projekt Foundry a nasazení modelu jako v lekcích 01 a 02. Pokud dojde k chybě přihlašovacích údajů, zkontrolujte [tenanta, předplatné a roli v projektu](../00-course-setup/README.md#verify-your-setup) až poté případně změňte účty.
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Máte další otázky k návrhovým vzorům agentů AI?
+## Máte další otázky ohledně návrhových vzorů agentů AI?
 
-Připojte se k [Discordu Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), kde se můžete setkat s dalšími studenty, účastnit se konzultačních hodin a získat odpovědi na otázky týkající se agentů AI.
+Připojte se k serveru [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) a setkejte se s dalšími studenty, zúčastněte se konzultačních hodin a získejte odpovědi na otázky týkající se vašich agentů AI.
 
 ## Další zdroje
 
@@ -106,11 +106,11 @@ Připojte se k [Discordu Microsoft Foundry](https://discord.com/invite/ATgtXmAS5
 
 ## Předchozí lekce
 
-[Prozkoumání agentních frameworků](../02-explore-agentic-frameworks/README.md)
+[Seznámení s agentními frameworky](../02-explore-agentic-frameworks/README.md)
 
 ## Další lekce
 
-[Návrhový vzor použití nástrojů](../04-tool-use/README.md)
+[Návrhový vzor používání nástrojů](../04-tool-use/README.md)
 
 ---
 

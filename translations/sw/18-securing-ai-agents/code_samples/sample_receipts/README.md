@@ -1,25 +1,25 @@
-# Sampuli za Tiketi
+# Faili za Sampuli za Risiti
 
-Faili nne za tiketi zilizotengenezwa awali kwa ajili ya ukaguzi bila kuendesha daftari ya kumbukumbu.
+Faili nne za risiti zilizozalishwa mapema ili zikaguliwe bila kuendesha daftari.
 
-| Faili | Ni Nini |
+| Faili | Maelezo |
 |---|---|
-| `01_valid_receipt.json` | Tiketi halali iliyosainiwa kwa wito wa zana ya `lookup_flights`. Uhakiki unarudisha Kweli. |
-| `02_tampered_receipt.json` | Tiketi ile ile yenye mabadiliko moja kwenye fani baada ya kusaini. Uhakiki unarudisha Sio Kweli. |
-| `03_chain_three_receipts.json` | Mnyororo wa tiketi tatu halali (tafuta, shikilia, kitaabu) zenye `previous_receipt_hash` zinazoziunganisha kwa ile ya awali. |
-| `04_resigned_receipt.json` | Tiketi ile ile iliyoharibika kisha kusainiwa tena na mwovu, akiwa na ufunguo wa umma wa mwovu huyo aliowekwa ndani. Inathibitishwa dhidi ya ufunguo uliomo ndani yake. Inashindwa dhidi ya ufunguo wa mtengeneza tiketi. |
+| `01_valid_receipt.json` | Risiti halali iliyotiwa saini ya `lookup_flights` mwito wa zana. Uthibitishaji hurejesha True. |
+| `02_tampered_receipt.json` | Risiti hiyo hiyo yenye sehemu moja iliyobadilishwa baada ya kutiwa saini. Uthibitishaji hurejesha False. |
+| `03_chain_three_receipts.json` | Msururu wa risiti tatu halali (search, hold, book) zilizounganishwa kwa `previous_receipt_hash` kila moja na ile iliyotangulia. |
+| `04_resigned_receipt.json` | Risiti hiyo hiyo iliyochezewa na kisha kutiwa saini upya na mshambuliaji, huku ufunguo wake wa umma ukiwa umejumuishwa. Huthibitishwa kwa kutumia ufunguo uliomo ndani yake. Huthibitishwa kuwa batili kwa kutumia ufunguo wa mtoaji. |
 
-Sampuli husaini moja kwa moja baiti za JCS za mzigo wa data kwa kutumia Ed25519.
-SHA-256 bado inatumika kwa michakato ya maudhui na viungo vya mnyororo wa tiketi, si kama
-pre-hash ya ziada kabla ya kusaini.
+Faili za sampuli hutia saini moja kwa moja baiti za JCS za kawaida za mzigo wa data kwa kutumia Ed25519.
+SHA-256 bado hutumika kwa digest za maudhui na viungo vya msururu wa risiti, lakini si kama
+hashi ya ziada kabla ya kutia saini.
 
-## Kuhakikisha sampuli
+## Kuthibitisha sampuli
 
-Katika `18-signed-receipts.ipynb`, endesha Setup na Sehemu 1 hadi 3 kwanza.
-Sehemu ya 3 hufafanua `verify_chain`; Sehemu 1 na 2 pekee hazitoshi.
-Kisha endesha kipande kinachofuata katika seli mpya, na saraka ya kazi ya daftari
-iwe imesetwa kwa `18-securing-ai-agents/code_samples`. Njia za sampuli ziko
-katika saraka hiyo.
+Ndani ya `18-signed-receipts.ipynb`, endesha Setup na Sehemu za 1 hadi 3 kwanza.
+Sehemu ya 3 inafafanua `verify_chain`; Sehemu za 1 na 2 pekee hazitoshi.
+Kisha endesha bloku ifuatayo katika kisanduku kipya, huku saraka ya kazi ya daftari ikiwa
+imewekwa kuwa `18-securing-ai-agents/code_samples`. Njia za faili za sampuli zilizo hapa chini zinahusiana
+na saraka hiyo.
 
 ```python
 import json
@@ -53,55 +53,55 @@ print(f"Forged, checked against issuer key:  "
 
 ### Kukagua mfano bila Jupyter
 
-Kutoka kwenye mzizi wa hifadhidata, install utegemezi wa somo na endesha:
+Kutoka kwenye mzizi wa hazina, sakinisha vitegemezi vya somo na uendeshe:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Vipimo hivi hufanya mfano wa Python kwenye daftari na kipande cha README
-kilichotajwa hapo juu. Pia hubaini kuwa maneno yaliyoharibiwa na funguo zisizofungamanishwa hukubaliwa na
-wachunguzi. Vipimo hukosa seli ya setup ya daftari ya `%pip` kwa sababu utegemezi
-huwekwa kando. Havibadilishi daftari wala sampuli.
+Majaribio haya huendesha mifano ya Python ya daftari na bloku halisi ya README
+hapo juu. Pia hukagua kwamba wathibitishaji hukataa kuchezea data na funguo zisizowekwa wazi.
+Majaribio huruka kisanduku cha `%pip` usanidi cha daftari kwa sababu vitegemezi
+husakinishwa kando. Hayabadili daftari wala faili za sampuli.
 
-## Jinsi hizi zilivyosababishwa
+## Jinsi hizi zilivyotengenezwa
 
-Sampuli hutumia njia hiyo hiyo ya msimbo wa daftari, kwa kutumia ufunguo wa kudumu wa kusaini
-na muda wa kudumu kwa urekebishaji kinasauri. Ili kuizalisha tena:
+Faili za sampuli hutumia njia ileile ya msimbo kama daftari, zikiwa na ufunguo mmoja thabiti wa kutia saini
+na mihuri ya muda thabiti ili baiti ziweze kuzalishwa tena sawasawa. Ili kuzalisha upya:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Skripti iko kwenye `generate_fixtures.py` katika saraka hii.)
+(Hati iko kwenye `generate_fixtures.py` katika saraka hii.)
 
-`../test_signed_receipts.py` huchunguza yote haya moja kwa moja: inaendesha
-msimbo wa daftari, huhakiki sampuli hizi nne kwa kutumia daftari
-ya `verify_receipt` na `verify_chain`, na kuthibitisha kuwa kuzalisha tena
-sampuli hutoa baiti sawa. Kutoka kwa `code_samples`:
+`../test_signed_receipts.py` hukagua haya yote kiotomatiki: huendesha msimbo wa
+daftari, huthibitisha faili hizi nne za sampuli kwa kutumia
+`verify_receipt` ya daftari na `verify_chain`, na kuthibitisha kwamba kuzalisha upya
+faili za sampuli hutoa baiti zinazofanana. Kutoka `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Kile wanafunzi wanachojifunza kwa kuchunguza JSON ghafi
+## Wanafunzi hujifunza nini kwa kukagua JSON ghafi
 
-Kusoma muundo wa tiketi ghafi huunda ufahamu ambao seli za daftari
-mara nyingi hazizitoi. Wanafunzi wanaokagua JSON mara nyingi hugundua:
+Kusoma umbizo ghafi la risiti husaidia kujenga uelewa ambao visanduku vya daftari
+havitoi kila mara. Wanafunzi wanaopitia JSON haraka mara nyingi hugundua:
 
-1. Sahihi ni mfuatano usio wazi wa base64url, lakini kila fani nyingine ni wazi
-   JSON inayosomika. Saini haitafsiri yaliyomo; inathibitisha tu.
-2. `public_key` imejumuishwa katika risiti, ambayo huifanya faili
-   kuwa huru lakini si hiyo ambayo mkaguzi anathibitisha dhidi yake. Linganisha
-   `02_tampered_receipt.json` na `04_resigned_receipt.json`: zote mbili ziliharibishwa baada ya kusainiwa,
-   lakini ya pili ilisainiwa tena kwa ufunguo wa mwadaji,
-   hivyo inathibitishwa dhidi ya ufunguo unaobeba. Ufunguo uliomo ndani
-   unakuambia faili hilo lina muafaka wa ndani. Funguo inayopatikana
-   mahali pengine tu ndiyo inakuambia nani alilitolea.
-3. Kubadilisha herufi moja ya shamba lolote nje ya `signature`, kisha
-   kulinganisha tena faili hili na `02_tampered_receipt.json`, kunafanya
-   mbinu ya kiwango cha byte kuwa halisi.
+1. Sahihi ni mfuatano usioeleweka wa base64url, lakini sehemu nyingine zote ni JSON
+   inayosomeka wazi. Sahihi haisimbaji maudhui kwa njia fiche; inathibitisha uhalisi wake.
+2. Ufunguo wa umma wa `public_key` umejumuishwa kwenye risiti, jambo linalofanya faili iwe
+   kamili yenyewe, lakini si ufunguo ambao mkaguzi huthibitisha dhidi yake. Linganisha
+   `02_tampered_receipt.json` na `04_resigned_receipt.json`: zote mbili
+   zilibadilishwa baada ya kutiwa saini, lakini ya pili ilitiwa saini upya kwa kutumia ufunguo wa mshambuliaji
+   mwenyewe, kwa hiyo inathibitishwa kwa kutumia ufunguo ilio nao. Ufunguo uliopachikwa
+   hukueleza kwamba faili ina ulinganifu wa ndani. Ufunguo uliopatikana
+   mahali pengine pekee ndio hukuambia ni nani aliyeitoa.
+3. Kubadilisha herufi moja ya sehemu yoyote iliyo nje ya `signature`, kisha
+   kulinganisha faili hii tena na `02_tampered_receipt.json`hufanya
+   utaratibu wa kiwango cha baiti ueleweke wazi.
 
 ---
 

@@ -1,28 +1,28 @@
 # Kuchangia
 
-Mradi huu unakaribisha michango na mapendekezo. Michango mingi inahitaji ukakubali Makubaliano ya Leseni ya Mchangiaji (CLA) yanayosema kuwa una hakika ya, na kweli unafanya, kutupa haki za kutumia mchango wako. Kwa maelezo, tembelea <https://cla.opensource.microsoft.com>.
+Mradi huu unakaribisha michango na mapendekezo. Kwa michango mingi, unatakiwa kukubali Mkataba wa Leseni ya Mchangiaji (CLA) unaotangaza kwamba una haki ya kutupatia, na kwa hakika unatupatia, haki za kutumia mchango wako. Kwa maelezo zaidi, tembelea <https://cla.opensource.microsoft.com>.
 
-Unapowasilisha ombi la kuvuta, bot wa CLA utaamua moja kwa moja kama unahitaji kutoa CLA na kupamba ombi la kuvuta kama inavyofaa. Fuata maelekezo yanayotolewa na bot. Utahitaji kufanya hili mara moja tu kwa hifadhidata zinazotumia Microsoft CLA.
+Unapotuma ombi la kuvuta mabadiliko, roboti ya CLA itaamua kiotomatiki ikiwa unahitaji kutoa CLA na kulipamba ombi hilo ipasavyo. Fuata maagizo yaliyotolewa na roboti. Utahitaji kufanya hivi mara moja tu katika hazina zinazotumia CLA ya Microsoft.
 
 ## Kanuni za Maadili
 
-Mradi huu umechukua [Kanuni za Maadili ya Chanzo Huria za Microsoft](https://opensource.microsoft.com/codeofconduct/). Kwa taarifa zaidi, angalia [Maswali Yanayoulizwa Mara kwa Mara juu ya Kanuni za Maadili](https://opensource.microsoft.com/codeofconduct/faq/) au wasiliana na [opencode@microsoft.com](mailto:opencode@microsoft.com) kwa maswali au maoni zaidi.
+Mradi huu umepitisha [Kanuni za Maadili za Microsoft Open Source](https://opensource.microsoft.com/codeofconduct/). Kwa maelezo zaidi, angalia [Maswali Yanayoulizwa Mara kwa Mara kuhusu Kanuni za Maadili](https://opensource.microsoft.com/codeofconduct/faq/) au wasiliana na [opencode@microsoft.com](mailto:opencode@microsoft.com) ukiwa na maswali au maoni ya ziada.
 
-## Miongozo ya ombi la kuvuta
+## Mwongozo wa maombi ya kuvuta mabadiliko
 
-- Weka kila ombi la kuvuta likilenga mabadiliko moja ya mantiki.
-- Jaribu daftari na mifano ya msimbo yaliyoathirika kabla ya kuwasilisha.
-- Sasisha nyaraka husika za somo wakati wa kuongeza au kubadilisha mfano.
-- Hariri tu yaliyomo ya asili ya Kiingereza. Tafsiri zinaendeshwa na mtiririko wa kazi wa utafsiri wa kiotomatiki.
-- Usifanye kujitolea kwa nyaraka za siri, faili za `.env`, faili za muda, au vitu vinavyotengenezwa kwa maendeleo.
+- Fanya kila ombi la kuvuta mabadiliko lihusu mabadiliko moja yenye mantiki.
+- Jaribu madaftari na sampuli za msimbo zilizoathiriwa kabla ya kuwasilisha.
+- Sasisha nyaraka husika za somo unapoongeza au kubadilisha mfano.
+- Hariri maudhui asilia ya Kiingereza pekee. Tafsiri hudumishwa na mtiririko wa kazi wa tafsiri otomatiki.
+- Usiweke kwenye hazina taarifa za uthibitishaji, `.env` faili, faili za muda, au vizalia vilivyoundwa wakati wa uendelezaji.
 
-## Eneo la uhariri na bidhaa za watu wa tatu
+## Wigo wa uhariri na bidhaa za wahusika wengine
 
-Mtaala huu unalenga teknolojia za Microsoft na viwango vya wazi visivyo tegemezi muuzaji. Michango inapaswa kuhudumia lengo la elimu wazi na haipaswi kwa msingi kuwa kuanzisha au kuhamasisha bidhaa ya biashara ya mtu wa tatu, huduma inayohudumiwa, kielekezi cha mfano, SDK, seva ya MCP, au ofa nyingine za muuzaji.
+Mtaala huu unalenga teknolojia za Microsoft na viwango huria visivyofungamana na muuzaji. Michango inapaswa kutimiza madhumuni dhahiri ya kielimu na isiwe na lengo kuu la kuanzisha au kutangaza bidhaa ya kibiashara ya mhusika mwingine, huduma inayopangishwa, kipanga modeli, SDK, seva ya MCP, au toleo lingine mahususi la muuzaji.
 
-Programu ya chanzo huria na utegemezi wa watu wa tatu yanaweza kutajwa wakati zinahitajika kuelezea kiwango wazi au hali ya ushirikiano, zinatolewa kwa upole, na hazilengi bidhaa ya muuzaji au kiungo kinachohudumiwa. Ikiwa mchango unaopendekezwa unajumuisha bidhaa au huduma ya muuzaji, fungua suala na upate idhini ya msimamizi kabla ya kuwasilisha ombi la kuvuta.
+Programu huria na vitegemezi vya wahusika wengine vinaweza kutajwa pale vinapohitajika kueleza kiwango huria au hali ya ushirikiano, vinapowasilishwa bila upendeleo, na havilengi bidhaa au sehemu ya mwisho inayopangishwa ya muuzaji fulani. Ikiwa mchango unaopendekeza unajumuisha bidhaa au huduma mahususi ya muuzaji, fungua suala na upate idhini ya wasimamizi kabla ya kuwasilisha ombi la kuvuta mabadiliko.
 
-Wachangiaji lazima wafichue uhusiano wowote muhimu wa ajira, umiliki, udhamini, au uhusiano mwingine na bidhaa au huduma inayotajwa katika mchango wao. Usijumuishe madai yasiyo ya kuungwa mkono ya bei, utendaji, usalama, faragha, au kulinganisha. Mifano inayoweza kuendeshwa hairuhusiwi kusafirisha data za wanafunzi au kufanya vitendo vya umma kupitia huduma ya mtu wa tatu ya nje kwa msingi.
+Wachangiaji lazima wafichue ajira, umiliki, udhamini, au uhusiano mwingine wowote unaohusika na bidhaa au huduma iliyotajwa katika mchango wao. Usijumuishe madai kuhusu bei, utendaji, usalama, faragha, au ulinganisho ambayo hayajaungwa mkono. Mifano inayoweza kutekelezwa haipaswi kusambaza data ya wanafunzi au kutekeleza vitendo vya umma kupitia huduma ya nje ya mhusika mwingine kwa chaguomsingi.
 
 ---
 

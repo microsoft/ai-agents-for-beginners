@@ -1,40 +1,40 @@
-# 🎨 Návrhové vzory agentních systémů s Microsoft Foundry (Responses API) (.NET)
+# 🎨 Agentické návrhové vzory s Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Cíle výuky
+## 📋 Výukové cíle
 
-Tento příklad představuje návrhové vzory na podnikové úrovni pro vytváření inteligentních agentů pomocí Microsoft Agent Framework v .NET s integrací Microsoft Foundry (Responses API). Seznámíte se s profesionálními vzory a architektonickými přístupy, díky nimž budou agenti připraveni pro produkční prostředí, snadno udržovatelní a škálovatelní.
+Tento příklad ukazuje návrhové vzory podnikové úrovně pro vytváření inteligentních agentů pomocí Microsoft Agent Frameworku v .NET s integrací Microsoft Foundry (Responses API) . Naučíte se profesionální postupy a architektonické přístupy, díky nimž budou agenti připraveni na produkční nasazení, snadno udržovatelní a škálovatelní.
 
-### Podnikové návrhové vzory
+### Návrhové vzory pro podniková řešení
 
-- 🏭 **Vzorec Factory**: Standardizovaná tvorba agentů s vkládáním závislostí
-- 🔧 **Vzorec Builder**: Plynulá konfigurace a nastavení agentů
-- 🧵 **Vzory bezpečné pro vlákna**: Správa souběžných konverzací
-- 📋 **Vzorec Repository**: Organizovaná správa nástrojů a schopností
+- 🏭 **Tovární vzor**: Standardizované vytváření agentů s vkládáním závislostí
+- 🔧 **Vzor Builder**: Plynulá konfigurace a nastavení agentů
+- 🧵 **Vzory bezpečné pro souběžný přístup**: Správa souběžných konverzací
+- 📋 **Vzor Repository**: Organizovaná správa nástrojů a funkcí
 
 ## 🎯 Architektonické výhody specifické pro .NET
 
 ### Podnikové funkce
 
 - **Silné typování**: Ověřování při kompilaci a podpora IntelliSense
-- **Vkládání závislostí**: Integrace vestavěného kontejneru DI
+- **Vkládání závislostí**: Integrace s integrovaným kontejnerem DI
 - **Správa konfigurace**: Vzory IConfiguration a Options
-- **Async/Await**: Plnohodnotná podpora asynchronního programování
+- **Async/Await**: Prvotřídní podpora asynchronního programování
 
-### Vzory připravené pro produkční prostředí
+### Vzory připravené pro produkční nasazení
 
 - **Integrace protokolování**: Podpora ILogger a strukturovaného protokolování
-- **Kontroly stavu**: Vestavěné monitorování a diagnostika
-- **Ověřování konfigurace**: Silné typování s atributy dat
+- **Kontroly stavu**: Integrované monitorování a diagnostika
+- **Ověřování konfigurace**: Silné typování pomocí atributů dat
 - **Zpracování chyb**: Strukturovaná správa výjimek
 
 ## 🔧 Technická architektura
 
 ### Základní komponenty .NET
 
-- **Microsoft.Extensions.AI**: Sjednocené abstrakce služeb AI
+- **Microsoft.Extensions.AI**: Jednotné abstrakce služeb AI
 - **Microsoft.Agents.AI**: Podnikový framework pro orchestraci agentů
-- **Microsoft Foundry (Responses API)**: Vzory vysoce výkonného klienta API
-- **Systém konfigurace**: Integrace appsettings.json a prostředí
+- **Microsoft Foundry (Responses API)**: Vzory vysoce výkonných klientů API
+- **Systém konfigurace**: Integrace souboru appsettings.json a prostředí
 
 ### Implementace návrhových vzorů
 
@@ -46,44 +46,44 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Představené podnikové vzory
+## 🏗️ Ukázky podnikových vzorů
 
-### 1. **Vzory pro vytváření**
+### 1. **Vzory pro vytváření objektů**
 
-- **Továrna agentů**: Centralizovaná tvorba agentů s jednotnou konfigurací
-- **Vzorec Builder**: Plynulé API pro komplexní konfiguraci agentů
-- **Vzorec Singleton**: Sdílené prostředky a správa konfigurace
-- **Vkládání závislostí**: Volná provázanost a testovatelnost
+- **Továrna agentů**: Centralizované vytváření agentů s konzistentní konfigurací
+- **Vzor Builder**: Plynulé rozhraní API pro složitou konfiguraci agentů
+- **Vzor Singleton**: Správa sdílených prostředků a konfigurace
+- **Vkládání závislostí**: Volná vazba a snadné testování
 
 ### 2. **Behaviorální vzory**
 
-- **Vzorec Strategy**: Zaměnitelné strategie spouštění nástrojů
-- **Vzorec Command**: Zapouzdřené operace agentů s možností vrácení a opakování
-- **Vzorec Observer**: Správa životního cyklu agentů řízená událostmi
+- **Vzor Strategy**: Zaměnitelné strategie spouštění nástrojů
+- **Vzor Command**: Zapouzdřené operace agentů s možností vrácení zpět/opakování
+- **Vzor Observer**: Správa životního cyklu agentů řízená událostmi
 - **Metoda Template**: Standardizované pracovní postupy spouštění agentů
 
 ### 3. **Strukturální vzory**
 
-- **Vzorec Adapter**: Integrační vrstva Microsoft Foundry (Responses API)
-- **Vzorec Decorator**: Rozšíření schopností agentů
-- **Vzorec Facade**: Zjednodušená rozhraní pro interakci s agenty
-- **Vzorec Proxy**: Líné načítání a ukládání do mezipaměti pro vyšší výkon
+- **Vzor Adapter**: Microsoft Foundry (Responses API) integrační vrstva
+- **Vzor Decorator**: Rozšíření funkcí agenta
+- **Vzor Facade**: Zjednodušená rozhraní pro interakci s agenty
+- **Vzor Proxy**: Líné načítání a ukládání do mezipaměti pro vyšší výkon
 
-## 📚 Návrhové principy .NET
+## 📚 Principy návrhu pro .NET
 
 ### Principy SOLID
 
-- **Jedna odpovědnost**: Každá komponenta má jeden jasný účel
-- **Otevřenost/uzavřenost**: Rozšiřitelnost bez úprav
-- **Liskovova substituce**: Implementace nástrojů založené na rozhraních
+- **Jedna odpovědnost**: Každá komponenta má jeden jasně stanovený účel
+- **Otevřený/Uzavřený**: Rozšiřitelný bez úprav
+- **Liskovové substituční pravidlo**: Implementace nástrojů založené na rozhraních
 - **Oddělení rozhraní**: Úzce zaměřená a soudržná rozhraní
-- **Obrácení závislostí**: Závislost na abstrakcích, nikoli na konkrétních implementacích
+- **Inverze závislostí**: Závislost na abstrakcích, nikoli na konkrétních implementacích
 
 ### Čistá architektura
 
 - **Doménová vrstva**: Základní abstrakce agentů a nástrojů
 - **Aplikační vrstva**: Orchestrace agentů a pracovní postupy
-- **Infrastrukturní vrstva**: Integrace Microsoft Foundry (Responses API) a externí služby
+- **Infrastrukturní vrstva**: Microsoft Foundry (Responses API) integrace a externí služby
 - **Prezentační vrstva**: Interakce s uživatelem a formátování odpovědí
 
 ## 🔒 Podniková hlediska
@@ -91,43 +91,43 @@ graph LR
 ### Zabezpečení
 
 - **Správa přihlašovacích údajů**: Bezpečné zpracování klíčů API pomocí IConfiguration
-- **Ověřování vstupů**: Silné typování a ověřování atributů dat
-- **Sanitizace výstupů**: Bezpečné zpracování a filtrování odpovědí
+- **Ověřování vstupu**: Silné typování a ověřování pomocí atributů dat
+- **Sanitizace výstupu**: Bezpečné zpracování a filtrování odpovědí
 - **Protokolování auditu**: Komplexní sledování operací
 
 ### Výkon
 
-- **Asynchronní vzory**: Neblokující operace I/O
+- **Asynchronní vzory**: Neblokující I/O operace
 - **Sdružování připojení**: Efektivní správa klientů HTTP
 - **Ukládání do mezipaměti**: Ukládání odpovědí do mezipaměti pro vyšší výkon
-- **Správa prostředků**: Správné vzory uvolňování a čištění prostředků
+- **Správa prostředků**: Správné uvolňování prostředků a vzory úklidu
 
 ### Škálovatelnost
 
-- **Bezpečnost vláken**: Podpora souběžného spouštění agentů
-- **Sdružování prostředků**: Efektivní využívání prostředků
-- **Správa zátěže**: Omezení rychlosti požadavků a zpracování zpětného tlaku
+- **Bezpečnost při souběžném přístupu**: Podpora souběžného spouštění agentů
+- **Sdružování prostředků**: Efektivní využití prostředků
+- **Správa zátěže**: Omezování rychlosti požadavků a řízení přetížení
 - **Monitorování**: Metriky výkonu a kontroly stavu
 
-## 🚀 Nasazení do produkčního prostředí
+## 🚀 Produkční nasazení
 
-- **Správa konfigurace**: Nastavení specifická pro jednotlivá prostředí
-- **Strategie protokolování**: Strukturované protokolování s ID korelace
-- **Zpracování chyb**: Globální zpracování výjimek se správným obnovením
+- **Správa konfigurace**: Nastavení specifická pro prostředí
+- **Strategie protokolování**: Strukturované protokolování s korelačními ID
+- **Zpracování chyb**: Globální zpracování výjimek se správnou obnovou
 - **Monitorování**: Application Insights a čítače výkonu
-- **Testování**: Vzory pro jednotkové, integrační a zátěžové testy
+- **Testování**: Vzory jednotkových, integračních a zátěžových testů
 
-Jste připraveni vytvářet inteligentní agenty na podnikové úrovni s .NET? Navrhněme něco robustního! 🏢✨
+Jste připraveni vytvářet inteligentní agenty podnikové úrovně v .NET? Navrhněme robustní řešení! 🏢✨
 
 ## 🚀 Začínáme
 
-Agenti v tomto příkladu běží v procesu. Pro inferenci modelu volají projektové Responses API; nejde o registrované verze agentů ve Foundry. Verze balíčků SDK jsou pevně připnuté a některé typy Responses a nástrojů označují jako experimentální; příklady výslovně povolují příslušná diagnostická upozornění.
+Agenti v této ukázce běží v procesu. Pro odvozování modelu volají projektové rozhraní Responses API; nejde o registrované verze agentů ve Foundry. Některé typy Responses a nástrojů jsou v připnutých balíčcích SDK označeny jako experimentální; příklady tato diagnostická upozornění výslovně potlačují.
 
-### Požadavky
+### Předpoklady
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) nebo vyšší
-- [Předplatné Azure](https://azure.microsoft.com/free/) s projektem Microsoft Foundry a nasazeným modelem podporujícím Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — přihlaste se pomocí `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) nebo novější
+- Předplatné [Azure](https://azure.microsoft.com/free/) s projektem Microsoft Foundry a nasazeným modelem podporujícím Responses
+- Nástroj [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — přihlaste se pomocí `az login`
 
 ### Požadované proměnné prostředí
 
@@ -149,7 +149,7 @@ az login
 
 ### Ukázkový kód
 
-Chcete-li spustit ukázku kódu,
+Chcete-li spustit ukázkový kód,
 
 ```bash
 # zsh/bash
@@ -163,7 +163,7 @@ Nebo pomocí rozhraní příkazového řádku dotnet:
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Úplný kód najdete v souboru [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
+Viz [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) pro úplný kód.
 
 ---
 

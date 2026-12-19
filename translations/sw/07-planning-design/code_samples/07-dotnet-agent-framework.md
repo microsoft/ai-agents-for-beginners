@@ -1,20 +1,20 @@
-# 🎯 Miundo ya Upangaji na Usanifu kwa kutumia Microsoft Foundry (Responses API) (.NET)
+# 🎯 Mifumo ya Upangaji na Usanifu kwa kutumia Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Malengo ya Kujifunza
 
-Daftari hili linaonyesha miundo ya upangaji na usanifu ya kiwango cha biashara ya kuunda mawakala mahiri kwa kutumia Microsoft Agent Framework katika .NET pamoja na Microsoft Foundry (Responses API). Utajifunza kuunda mawakala wanaoweza kugawa matatizo changamano katika sehemu, kupanga suluhisho za hatua nyingi, na kutekeleza mtiririko changamano wa kazi kwa kutumia vipengele vya .NET vya biashara.
+Daftari hili linaonyesha mifumo ya upangaji na usanifu ya kiwango cha biashara ya kuunda maajenti mahiri kwa kutumia Microsoft Agent Framework katika .NET pamoja na Microsoft Foundry (Responses API). Utajifunza kuunda maajenti wanaoweza kugawa matatizo changamano katika sehemu ndogo, kupanga suluhu za hatua nyingi na kutekeleza mitiririko ya kazi ya hali ya juu kwa kutumia vipengele vya biashara vya .NET.
 
 ## ⚙️ Mahitaji ya Awali na Usanidi
 
-Mawakala katika mfano huu huendeshwa ndani ya mchakato. Huita Responses API ya mradi kwa ajili ya ukisiaji wa modeli; si matoleo ya mawakala yaliyosajiliwa katika Foundry. Baadhi ya aina za Responses na zana katika vifurushi vya SDK vilivyobandikwa zimewekwa alama kuwa za majaribio; mifano hii hujijumuisha waziwazi ili kupokea uchunguzi huo.
+Maajenti katika sampuli hii huendeshwa ndani ya mchakato. Hupiga simu kwenye Responses API ya mradi kwa ajili ya makisio ya modeli; hawajasajiliwa kama matoleo ya maajenti katika Foundry. Baadhi ya aina za Responses na zana katika vifurushi vya SDK vilivyofungwa kwenye matoleo maalum zimetajwa kuwa za majaribio; mifano hii huruhusu maonyo hayo waziwazi.
 
-**Mazingira ya Uendelezaji:**
-- .NET 10 SDK au matoleo ya juu zaidi
-- Visual Studio yenye usaidizi wa .NET 10 au VS Code yenye kiendelezi cha C#
-- Usajili wa Azure wenye mradi wa Microsoft Foundry na utumiaji wa modeli unaoweza kutumia Responses
+**Mazingira ya Utengenezaji:**
+- SDK ya .NET 10 au toleo jipya zaidi
+- Visual Studio inayotumia .NET 10 au VS Code yenye C# kiendelezi
+- Usajili wa Azure wenye mradi wa Microsoft Foundry na uwekaji wa modeli unaotumia Responses
 - Azure CLI — ingia kwa kutumia `az login`
 
-**Mategemeo Yanayohitajika:**
+**Mategemezi Yanayohitajika:**
 ```xml
 <PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
 <PackageReference Include="Azure.Identity" Version="1.21.0" />
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Kuendesha Msimbo
 
-Somo hili linajumuisha utekelezaji wa .NET Single File App. Ili kuuendesha:
+Somo hili linajumuisha utekelezaji wa .NET Single File App. Ili kuliendesha:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -52,16 +52,16 @@ dotnet run 07-dotnet-agent-framework.cs
 Utekelezaji kamili unapatikana katika `07-dotnet-agent-framework.cs`, unaoonyesha:
 
 - Kupakia usanidi wa mazingira kwa kutumia DotNetEnv
-- Kusanidi kiteja cha Microsoft Foundry na kuunda wakala wa AI kwa kutumia `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
-- Kufafanua modeli za data zenye muundo (Plan na TravelPlan) kwa kutumia usanifishaji wa JSON
-- Kuunda wakala wa AI wenye matokeo yenye muundo kwa kutumia JSON schema
+- Kusanidi mteja wa Microsoft Foundry na kuunda ajenti wa AI kwa kutumia `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Kufafanua modeli za data zenye muundo (Plan na TravelPlan) kwa userialishaji wa JSON
+- Kuunda ajenti wa AI wenye matokeo yenye muundo kwa kutumia JSON schema
 - Kutekeleza maombi ya upangaji kwa majibu salama kwa aina
 
 ## Dhana Muhimu
 
-### Upangaji Wenye Muundo kwa Kutumia Modeli Salama kwa Aina
+### Upangaji Wenye Muundo kwa kutumia Modeli Salama kwa Aina
 
-Wakala hutumia madarasa ya C# kufafanua muundo wa matokeo ya upangaji:
+Ajenti hutumia C# madarasa kufafanua muundo wa matokeo ya upangaji:
 
 ```csharp
 public class Plan
@@ -85,7 +85,7 @@ public class TravelPlan
 
 ### JSON Schema kwa Matokeo Yenye Muundo
 
-Wakala husanidiwa ili kurudisha majibu yanayolingana na schema ya TravelPlan:
+Ajenti husanidiwa ili kurudisha majibu yanayolingana na schema ya TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -105,20 +105,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Maelekezo ya Wakala Mpangaji
+### Maelekezo ya Ajenti wa Upangaji
 
-Mpangaji hupokea maelekezo yake ya uelekezaji kupitia `ChatOptions.Instructions` na huyatumia kugawa kazi ndogo kwa mawakala walioorodheshwa hapa chini.
+Mpangaji hupokea maelekezo yake ya uelekezaji kupitia `ChatOptions.Instructions` na huyatumia kugawa kazi ndogo kwa maajenti walioorodheshwa hapa chini.
 
-- FlightBooking: Kwa kuweka nafasi za safari za ndege na kutoa taarifa za safari hizo
-- HotelBooking: Kwa kuweka nafasi za hoteli na kutoa taarifa za hoteli
+- FlightBooking: Kwa kuhifadhi safari za ndege na kutoa taarifa za ndege
+- HotelBooking: Kwa kuhifadhi hoteli na kutoa taarifa za hoteli
 - CarRental: Kwa kukodisha magari na kutoa taarifa za ukodishaji wa magari
-- ActivitiesBooking: Kwa kuweka nafasi za shughuli na kutoa taarifa zake
-- DestinationInfo: Kwa kutoa taarifa kuhusu maeneo ya safari
+- ActivitiesBooking: Kwa kuhifadhi shughuli na kutoa taarifa zake
+- DestinationInfo: Kwa kutoa taarifa kuhusu maeneo ya kusafiri
 - DefaultAgent: Kwa kushughulikia maombi ya jumla
 
 ## Matokeo Yanayotarajiwa
 
-Unapoendesha wakala kwa ombi la kupanga safari, utachanganua ombi hilo na kuunda mpango wenye muundo, ukiwa na ugawaji unaofaa wa kazi kwa mawakala maalumu, uliopangiliwa kama JSON inayofuata schema ya TravelPlan.
+Unapoendesha ajenti kwa ombi la kupanga safari, utachanganua ombi hilo na kuunda mpango wenye muundo na ugawaji unaofaa wa kazi kwa maajenti maalumu, uliopangiliwa kama JSON inayofuata schema ya TravelPlan.
 
 ---
 

@@ -1,25 +1,25 @@
-# Ukázkové příklady účtenek
+# Ukázkové soubory s potvrzeními
 
-Čtyři předgenerované soubory účtenek pro kontrolu bez spouštění notebooku.
+Čtyři předem vygenerované soubory s potvrzeními, které si můžete prohlédnout bez spuštění notebooku.
 
-| Soubor | Co to je |
+| Soubor | Popis |
 |---|---|
-| `01_valid_receipt.json` | Platná podepsaná účtenka pro volání nástroje `lookup_flights`. Ověření vrací True. |
-| `02_tampered_receipt.json` | Ta samá účtenka s jedním polem změněným po podepsání. Ověření vrací False. |
-| `03_chain_three_receipts.json` | Řetězec tří platných účtenek (vyhledávání, držení, rezervace) s `previous_receipt_hash` propojujícím každou s předchozím. |
-| `04_resigned_receipt.json` | Ta samá účtenka pozměněná a následně znovu podepsaná útočníkem s vloženým veřejným klíčem útočníka. Ověřuje se podle klíče v ní. Na klíč vydavatele selhává. |
+| `01_valid_receipt.json` | Platné podepsané potvrzení pro `lookup_flights` volání nástroje. Ověření vrátí True. |
+| `02_tampered_receipt.json` | Stejné potvrzení s jedním polem změněným po podepsání. Ověření vrátí False. |
+| `03_chain_three_receipts.json` | Řetězec tří platných potvrzení (search, hold, book) a `previous_receipt_hash` každé propojuje s předchozím. |
+| `04_resigned_receipt.json` | Stejné potvrzení, které bylo pozměněno a poté znovu podepsáno útočníkem; obsahuje jeho vlastní veřejný klíč. Ověření uspěje s klíčem, který obsahuje. S klíčem vydavatele selže. |
 
-Příklady podepisují kánonické bajty JCS přenosu přímo pomocí Ed25519.
-Pro obsahové digesty a odkazy v řetězci účtenek se nadále používá SHA-256,
-nikoli však jako dodatečný před-hash před podepsáním.
+Testovací soubory podepisují kanonické bajty JCS datové části přímo pomocí Ed25519.
+SHA-256 se nadále používá pro kontrolní součty obsahu a odkazy v řetězci potvrzení, nikoli jako
+dodatečný předhash před podepsáním.
 
-## Ověření příkladů
+## Ověření ukázkových souborů
 
-V `18-signed-receipts.ipynb` spusťte nejdříve Nastavení a sekce 1 až 3.
-Sekce 3 definuje `verify_chain`; samotné sekce 1 a 2 nestačí.
-Poté spusťte následující blok v nové buňce s pracovním adresářem notebooku
-nastaveným na `18-securing-ai-agents/code_samples`. Níže uvedené cesty k příkladům jsou relativní
-vůči tomuto adresáři.
+V `18-signed-receipts.ipynb`nejprve spusťte Setup a části 1 až 3.
+Část 3 definuje `verify_chain`; samotné části 1 a 2 nestačí.
+Poté spusťte následující blok v nové buňce a nastavte pracovní adresář notebooku
+na `18-securing-ai-agents/code_samples`. Níže uvedené cesty k testovacím souborům jsou relativní
+vzhledem k tomuto adresáři.
 
 ```python
 import json
@@ -53,55 +53,55 @@ print(f"Forged, checked against issuer key:  "
 
 ### Kontrola příkladu bez Jupyteru
 
-Z kořenového adresáře repozitáře nainstalujte závislosti lekce a spusťte:
+V kořenovém adresáři repozitáře nainstalujte závislosti lekce a spusťte:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Tyto testy spouštějí ukázky Pythonu z notebooku a přesný blok z README výše.
-Také kontrolují, že pozměnění a nepřipnuté klíče jsou ověřovači zamítnuty.
-Testy vynechávají buňku s nastavením `%pip` notebooku, protože závislosti
-se instalují samostatně. Notebook ani příklady nemění.
+Tyto testy spouštějí ukázky Pythonu z notebooku i přesný blok z výše uvedeného souboru README.
+Ověřují také, že ověřovací nástroje odmítnou pozměněná potvrzení a nepřipnuté klíče. Testy vynechávají buňku
+nastavení notebooku, protože závislosti `%pip` se instalují samostatně. Testy nijak nemění notebook ani testovací soubory.
+Jsou nainstalovány samostatně. Testy nijak nemění notebook ani testovací soubory.
 
-## Jak byly tyto příklady vytvořeny
+## Jak byly vygenerovány
 
-Příklady používají stejnou cestu kódu jako notebook, se jedním pevně daným podepisovacím klíčem
-a pevnými časovými razítky pro bajtovou reprodukovatelnost. Pro regeneraci:
+Testovací soubory používají stejnou cestu zpracování jako notebook, jeden pevně daný podpisový klíč a pevně daná časová razítka, aby byly bajty reprodukovatelné.
+Opětovné vygenerování:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Skript je v `generate_fixtures.py` v tomto adresáři.)
+(Skript se nachází v `generate_fixtures.py` tomto adresáři.)
 
-`../test_signed_receipts.py` toto vše automaticky kontroluje: spouští kód
-notebooku, ověřuje těchto čtyři příkladů pomocí notebookových
-`verify_receipt` a `verify_chain`, a potvrzuje, že regenerace
-příkladů dává identické bajty. Z `code_samples`:
+`../test_signed_receipts.py` vše automaticky ověřuje: spouští kód
+notebooku, ověřuje tato čtyři potvrzení pomocí
+`verify_receipt` a `verify_chain`a potvrzuje, že opětovným vygenerováním vzniknou totožné bajty. Z
+V `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Co se studenti naučí při zkoumání surového JSON
+## Co se studenti naučí při prohlížení surového JSON
 
-Čtení surového formátu účtenky buduje intuici, kterou buňky v notebooku
-nemusí vždy poskytnout. Studenti, kteří prohlížejí JSON, často zaznamenají:
+Čtení nezpracovaného formátu potvrzení pomáhá získat představu, kterou buňky notebooku ne vždy poskytují.
+Studenti, kteří si JSON zběžně prohlédnou, si často všimnou:
 
-1. Podpis je nečitelný řetězec base64url, ale všechna ostatní pole jsou jasně
-   čitelný JSON. Podpis nešifruje obsah; potvrzuje ho.
-2. `public_key` je vložen v účtence, což činí soubor
-   samostatným, ale zároveň není tím, vůči čemu auditor ověřuje. Porovnejte
-   `02_tampered_receipt.json` a `04_resigned_receipt.json`: oba byly
-   po podepsání pozměněny, ale druhý byl znovu podepsán útočníkovým
-   vlastním klíčem, takže se ověřuje vůči klíči, který obsahuje. Vložený klíč
-   vám říká, že soubor je interně konzistentní. Pouze klíč získaný
-   jinde vám řekne, kdo ho vydal.
-3. Změna jediného znaku v jakémkoli poli mimo `signature`, a poté
-   opětovné porovnání tohoto souboru s `02_tampered_receipt.json`, činí
-   mechanismus na úrovni bajtů konkrétním.
+1. Podpis je neprůhledný řetězec base64url, ale všechna ostatní pole jsou čitelný prostý JSON.
+   Podpis obsah nezašifruje; potvrzuje jeho pravost.
+2. Klíč `public_key` je vložen do potvrzení, díky čemuž je soubor soběstačný, ale auditor podle něj podpis neověřuje. Porovnejte
+   Porovnejte
+   `02_tampered_receipt.json` s `04_resigned_receipt.json`: obě byly
+   po podepsání pozměněny, ale druhé bylo znovu podepsáno vlastním klíčem útočníka, takže je lze ověřit pomocí klíče, který obsahuje. Vložený klíč
+   vlastním klíčem útočníka, takže je lze ověřit pomocí klíče, který obsahuje. Vložený klíč
+   vám říká, že soubor je vnitřně konzistentní. Jen klíč získaný
+   jinde vám řekne, kdo soubor vydal.
+3. Změna jediného znaku libovolného pole mimo `signature`, a následné
+   opětovné porovnání tohoto souboru s `02_tampered_receipt.json`demonstruje
+   mechanismus na úrovni bajtů.
 
 ---
 

@@ -2,38 +2,38 @@
 
 ## 📋 Tanulási célok
 
-Ez a jegyzetfüzet bemutatja a vállalati szintű eszközintegrációs mintákat a Microsoft Agent Framework használatával .NET-ben, a Microsoft Foundryval (Responses API). Megtanulod, hogyan építhetsz kifinomult ügynököket több, speciális eszközzel, kihasználva a C# erős típusosságát és a .NET vállalati funkcióit.
+Ez a jegyzet bemutatja a Microsoft Agent Framework használatával .NET-ben megvalósítható, nagyvállalati szintű eszközintegrációs mintákat a Microsoft Foundryval (Responses API). Megtanulod, hogyan építs összetett, több specializált eszközt használó ügynököket a C#erős típusosságának és a .NET nagyvállalati funkcióinak kihasználásával.
 
-### Az elsajátítható haladó eszközfunkciók
+### Elsajátítható haladó eszközképességek
 
-- 🔧 **Többeszközös architektúra**: Ügynökök építése több, speciális képességgel
-- 🎯 **Típusbiztos eszközvégrehajtás**: A C# fordításkori ellenőrzésének kihasználása
-- 📊 **Vállalati eszközminták**: Éles használatra kész eszköztervezés és hibakezelés
-- 🔗 **Eszközök összeállítása**: Eszközök kombinálása összetett üzleti munkafolyamatokhoz
+- 🔧 **Többeszközös architektúra**: Több, specializált képességgel rendelkező ügynökök létrehozása
+- 🎯 **Típusbiztos eszközvégrehajtás**: A C#fordítási idejű ellenőrzésének kihasználása
+- 📊 **Nagyvállalati eszközhasználati minták**: Éles használatra kész eszköztervezés és hibakezelés
+- 🔗 **Eszközök kombinálása**: Eszközök kombinálása összetett üzleti munkafolyamatokhoz
 
 ## 🎯 A .NET-eszközarchitektúra előnyei
 
-### Vállalati eszközfunkciók
+### Nagyvállalati eszközfunkciók
 
-- **Fordításkori ellenőrzés**: Az erős típusosság biztosítja az eszközparaméterek helyességét
-- **Függőséginjektálás**: IoC-konténer integrálása az eszközök kezeléséhez
-- **Async/Await minták**: Nem blokkoló eszközvégrehajtás megfelelő erőforrás-kezeléssel
-- **Strukturált naplózás**: Beépített naplózási integráció az eszközvégrehajtás felügyeletéhez
+- **Fordítási idejű ellenőrzés**: A szigorú típusosság biztosítja az eszközparaméterek helyességét
+- **Függőséginjektálás**: IoC-tároló integrációja az eszközök kezeléséhez
+- **Aszinkron/Await-minták**: Nem blokkoló eszközvégrehajtás megfelelő erőforrás-kezeléssel
+- **Strukturált naplózás**: Beépített naplózási integráció az eszközvégrehajtás figyeléséhez
 
 ### Éles használatra kész minták
 
 - **Kivételkezelés**: Átfogó hibakezelés típusos kivételekkel
 - **Erőforrás-kezelés**: Megfelelő felszabadítási minták és memóriakezelés
-- **Teljesítményfelügyelet**: Beépített metrikák és teljesítményszámlálók
-- **Konfigurációkezelés**: Típusbiztos konfiguráció ellenőrzéssel
+- **Teljesítményfigyelés**: Beépített metrikák és teljesítményszámlálók
+- **Konfigurációkezelés**: Típusbiztos, ellenőrzéssel ellátott konfiguráció
 
-## 🔧 Műszaki architektúra
+## 🔧 Technikai architektúra
 
 ### A .NET-eszközök alapvető összetevői
 
 - **Microsoft.Extensions.AI**: Egységes eszközabsztrakciós réteg
-- **Microsoft.Agents.AI**: Vállalati szintű eszközvezénylés
-- **Microsoft Foundry (Responses API)**: Nagy teljesítményű API-ügyfél kapcsolatpoolozással
+- **Microsoft.Agents.AI**: Nagyvállalati szintű eszköz-vezénylés
+- **Microsoft Foundry (Responses API)**: Nagy teljesítményű API-ügyfél kapcsolatkészletezéssel
 
 ### Eszközvégrehajtási folyamat
 
@@ -54,36 +54,36 @@ graph LR
 
 ### 1. **Adatfeldolgozó eszközök**
 
-- **Bemenetellenőrzés**: Erős típusosság adatanotációkkal
-- **Átalakítási műveletek**: Típusbiztos adatkonverzió és formázás
-- **Üzleti logika**: Tartományspecifikus számítási és elemzési eszközök
-- **Kimenetformázás**: Strukturált válaszok létrehozása
+- **Bemenet-ellenőrzés**: Szigorú típusosság adatokhoz kapcsolódó annotációkkal
+- **Átalakítási műveletek**: Típusbiztos adatkonverzió és -formázás
+- **Üzleti logika**: Doménspecifikus számítási és elemzési eszközök
+- **Kimenet formázása**: Strukturált válaszok létrehozása
 
 ### 2. **Integrációs eszközök** 
 
-- **API-csatlakozók**: RESTful szolgáltatások integrációja HttpClienttel
+- **API-csatlakozók**: RESTful szolgáltatások integrációja HttpClient használatával
 - **Adatbázis-eszközök**: Entity Framework-integráció az adateléréshez
 - **Fájlműveletek**: Biztonságos fájlrendszer-műveletek ellenőrzéssel
 - **Külső szolgáltatások**: Harmadik féltől származó szolgáltatások integrációs mintái
 
 ### 3. **Segédeszközök**
 
-- **Szövegfeldolgozás**: Karakterlánc-manipulációs és -formázási segédprogramok
-- **Dátum-/időműveletek**: Kultúrafüggő dátum- és időszámítások
+- **Szövegfeldolgozás**: Szövegmanipulációs és -formázási segédprogramok
+- **Dátum/Időműveletek**: Kultúrabeállításokat figyelembe vevő dátum-/és időszámítások
 - **Matematikai eszközök**: Precíziós számítások és statisztikai műveletek
 - **Ellenőrző eszközök**: Üzleti szabályok ellenőrzése és adatok validálása
 
-Készen állsz arra, hogy .NET-ben nagy teljesítményű, típusbiztos eszközképességekkel rendelkező, vállalati szintű ügynököket építs? Tervezzünk néhány professzionális szintű megoldást! 🏢⚡
+Készen állsz nagyvállalati szintű ügynökök építésére hatékony, típusbiztos .NET-eszközökkel? Tervezzünk professzionális megoldásokat! 🏢⚡
 
 ## 🚀 Első lépések
 
-Az ebben a példában szereplő ügynökök a folyamaton belül futnak. A modell következtetéseihez a projekt Responses API-ját hívják; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok kísérletinek jelölnek néhány Responses- és eszköztípust; a példák ezekre a diagnosztikákra kifejezetten feliratkoznak.
+A példában szereplő ügynökök folyamaton belül futnak. A projekt Responses API-ját hívják a modellkövetkeztetéshez; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletiként jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikai jelzéseket.
 
 ### Előfeltételek
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) vagy újabb
-- Egy [Azure-előfizetés](https://azure.microsoft.com/free/), benne Microsoft Foundry-projekttel és Responses API-t támogató modelltelepítéssel
-- Az [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — jelentkezz be a következővel: `az login`
+- Egy [Azure-előfizetés](https://azure.microsoft.com/free/) Microsoft Foundry-projekttel és Responses-kompatibilis modelltelepítéssel
+- Az [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — jelentkezz be ezzel: `az login`
 
 ### Szükséges környezeti változók
 
@@ -119,7 +119,7 @@ Vagy a dotnet CLI használatával:
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-A teljes kódért lásd: [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
+Lásd [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) a teljes kódot.
 
 ---
 

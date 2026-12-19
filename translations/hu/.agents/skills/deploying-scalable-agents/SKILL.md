@@ -2,93 +2,93 @@
 name: deploying-scalable-agents
 license: MIT
 ---
-# Skálázható ügynökök üzembe helyezése Microsoft Foundryban
+# Skálázható ügynökök üzembe helyezése a Microsoft Foundry használatával
 
 > Kiegészítő készség ehhez: [16. lecke – Skálázható ügynökök üzembe helyezése](../../../16-deploying-scalable-agents/README.md).
-> Használd, hogy segíts a tanulónak az ügynököt a prototípustól egy skálázható, megfigyelhető
-> éles környezetbeli telepítésig eljuttatni. Minden ajánlást alapozz a lecke tartalmára és
+> Használd arra, hogy segíts a tanulónak az ügynököt a prototípustól egy skálázható, megfigyelhető
+> éles üzembe helyezésig eljuttatni. Minden javaslatot alapozz a lecke tartalmára és
 > a futtatható jegyzetfüzetre; ne találj ki Foundry API-kat.
 
-## Kiváltó helyzetek
+## Aktiválási feltételek
 
 Akkor aktiváld ezt a készséget, ha a tanuló szeretne:
-- Ügynököt telepíteni a Microsoft Foundryba mint **hosztolt ügynököt** és verziózni, valamint/megfigyelhetővé tenni.
-- Választani a következők közül: **kliens által hosztolt, hosztolt ügynökös és ügynökmunkafolyamat-alapú** telepítési minták.
-- Hozzáadni **modell-útválasztást**, **válasz-gyorsítótárazást**, vagy **korlátozott párhuzamosságot** a késleltetés és a költség szabályozásához.
-- Hozzáadni egy **kiértékelési kaput** hogy egy hibás ügynökverzió ne kerülhessen kiadásra.
-- Hozzáadni egy **emberi jóváhagyási lépést** a magas kockázatú műveletekhez.
-- Műszerezni az ügynököt **OpenTelemetry** nyomkövetéssel az éles környezetbeli megfigyelhetőség érdekében.
-- **Füsttesztelni** a telepített ügynököt gyors telepítés utáni kapuként.
+- Egy ügynököt üzembe helyezni a Microsoft Foundryban **hosztolt ügynökként** és verziózottá tenni, valamint/megfigyelhetővé tenni.
+- Választani a következők közül: **ügyfél által hosztolt, hosztolt ügynökös és ügynök-munkafolyamatos** üzembe helyezési minták.
+- Hozzáadni **modellirányítást,**, **válaszgyorsítótárazást,**, vagy **korlátozott párhuzamosságot** a késleltetés és a költségek szabályozásához.
+- Hozzáadni egy **kiértékelési kaput,** hogy egy rossz ügynökverzió ne kerülhessen éles üzembe.
+- Hozzáadni egy **emberi jóváhagyási** lépést a magas kockázatú műveletekhez.
+- Műszerezni egy ügynököt **OpenTelemetry** nyomkövetéssel, hogy éles környezetben megfigyelhető legyen.
+- **Füsttesztelni** egy üzembe helyezett ügynököt gyors, üzembe helyezés utáni ellenőrző kapuként.
 
-## Alapvető mentális modell
+## Alapvető gondolkodási modell
 
-Egy éles környezetben működő ügynök többnyire az a működési váz, amely *körülveszi* a modellt (~80%),
-— nem maga a modell. Minden ajánlást rendelj az alábbi szempontok egyikéhez:
+Az éles ügynök többnyire az üzemeltetési váz *a* modell körül, (~80%),
+nem pedig maga a modell. Rendelj minden javaslatot az alábbi szempontok egyikéhez:
 
 | Szempont | Prototípustól az éles üzemig |
 |---------|------------------------|
-| Hosztolás | jegyzetfüzet → verziózott, hosztolt szolgáltatás |
-| Identitás | saját `az login` → felügyelt identitás + korlátozott hatókörű RBAC |
-| Állapot | memóriabeli → külső helyre szervezett szál/memóriatár |
-| Hibák | hibaverem → újrapróbálkozások, tartalék megoldások, riasztások |
-| Költség | „néhány cent” → nyomon követett, útválasztott, gyorsítótárazott, költségkerethez kötött |
+| Hosztolás | jegyzetfüzet → verziózott hosztolt szolgáltatás |
+| Identitás | a saját `az login` → felügyelt identitás + korlátozott RBAC |
+| Állapot | memóriában tárolt → külső/beszélgetésmemória-tár |
+| Hibák | veremkivonat → újrapróbálkozások, tartalék megoldások, riasztások |
+| Költség | „néhány cent” → nyomon követett, irányított, gyorsítótárazott, költségkerethez kötött |
 | Minőség | szemrevételezés → automatizált kiértékelési kapu |
 | Bizalom | te hagyod jóvá → szabályzat + emberi jóváhagyás |
 
-## Telepítési minták (válassz egyet, vagy kombináld őket)
+## Üzembe helyezési minták (válassz egyet, vagy kombináld őket)
 
-1. **Kliens által hosztolt** — a gondolkodási ciklus a saját folyamatodban fut. Maximális kontroll; te felelsz a skálázásért/és az állapotért.
-2. **Hosztolt ügynök (Foundry Agent Service)** — a Foundry hosztolja a ciklust, tárolja a szálakat, érvényesíti az RBAC-ot/és a tartalombiztonsági szabályokat, az ügynök pedig megjelenik a portálon. Kevesebb kontroll, jóval kisebb üzemeltetési teher.
-3. **Ügynökmunkafolyamat** — több ügynökből és/eszközből álló, elágazásokkal, jóváhagyási csomópontokkal és tartós ellenőrzőpontokkal rendelkező gráf.
+1. **Ügyfél által hosztolt** — a gondolkodási ciklus a saját folyamatodban fut. Maximális irányítás; a skálázásról és az/állapotról neked kell gondoskodnod.
+2. **Hosztolt ügynök (Foundry Agent Service)** — a Foundry hosztolja a ciklust, tárolja a beszélgetéseket, érvényesíti az RBAC-ot és a/tartalombiztonsági szabályokat, az ügynök pedig megjelenik a portálon. Kevesebb irányítás, jóval kisebb üzemeltetési teher.
+3. **Ügynök-munkafolyamat** — több ügynököt/és eszközt kapcsol össze egy elágazásokkal, jóváhagyási csomópontokkal és tartós ellenőrzőpontokkal rendelkező gráffá.
 
-## Életciklus (az ügynök kiadásának folyamata)
+## Életciklus (az ügynök élesítésének folyamata)
 
 `create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
-**Az offline kiértékelés kapu, nem utólagos gondolat** — egy verzió nem kerül kiadásra,
-amíg át nem lépi a küszöbértéket. Az online megfigyelhetőség visszacsatolja a valós hibákat
+**Az offline kiértékelés egy kapu, nem utólagos gondolat** — egy verzió nem kerül éles üzembe,
+amíg el nem éri a küszöbértéket. Az online megfigyelhetőség visszacsatolja a valós hibákat
 az offline tesztkészletbe.
 
 ## Skálázási és költségcsökkentési lehetőségek (fontossági sorrendben)
 
-1. **Válassz megfelelő méretű modellt** — használd a legkisebb modellt, amely átmegy a kiértékelési kapun.
-2. **Irányítsd a kéréseket összetettségük szerint** — egyszerű kérésekhez kis,/gyors modellt, valódi következtetéshez nagy modellt használj (saját osztályozó vagy Foundry Model Router).
-3. **Gyorsítótárazás** — a közel azonos kéréseket modellhívás nélkül szolgáld ki.
-4. **Állapot nélküli kialakítás + korlátozott párhuzamosság** — szervezd külső helyre az állapotot; ismételd meg a kérést exponenciális késleltetéssel.
+1. **Válaszd meg megfelelően a modell méretét** — használd a legkisebb modellt, amely átmegy a kiértékelési kapun.
+2. **Irányítsd a kéréseket összetettség szerint** — egyszerű kérésekhez kis,/gyors modell, tényleges következtetéshez nagy modell (saját osztályozó vagy Foundry Model Router).
+3. **Gyorsítótárazás** — szolgáld ki a közel azonos kéréseket újabb modellhívás nélkül.
+4. **Állapotmentes kialakítás + korlátozott párhuzamosság** — tárold külső helyen az állapotot; próbálkozz újra növekvő várakozási idővel.
 
-## Követendő minták
+## Újraalkotandó fontos minták
 
-Irányítsd a tanulót ezekhez a jegyzetfüzetből
+Mutasd meg a tanulónak ezeket a jegyzetfüzetből
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Kéréskezelő**: gyorsítótár → útválasztás összetettség szerint → nyomkövetési span → futtatás → gyorsítótár.
-- **Kiértékelési kapu**: Pontozz egy offline tesztkészletet; add vissza `pass_rate >= threshold` az értékét, és csak akkor telepíts, ha igaz.
-- **Emberi jóváhagyás**: `@tool(approval_mode="always_require")` például nagy összegű visszatérítésekhez hasonló műveletek esetén.
-- **Nyomkövetés**: csomagolj minden kérést egy `tracer.start_as_current_span(...)` és állíts be olyan attribútumokat, mint például `routed.model`, `customer.id`.
+- **Kéréskezelő**: gyorsítótárazás → irányítás összetettség szerint → nyomkövetési szakasz → futtatás → gyorsítótárazás.
+- **Kiértékelési kapu**: pontozz egy offline tesztkészletet; add vissza a `pass_rate >= threshold` értéket, és csak akkor helyezd üzembe, ha igaz.
+- **Emberi jóváhagyás**: `@tool(approval_mode="always_require")` például nagy összegű visszatérítésekhez.
+- **Nyomkövetés**: csomagolj minden kérést egy `tracer.start_as_current_span(...)` köré, és állíts be például ilyen attribútumokat: `routed.model`, `customer.id`.
 
-## Telepített ügynök füsttesztelése
+## Üzembe helyezett ügynök füsttesztelése
 
-Telepítés után ellenőrizd, hogy a végpont ténylegesen válaszol-e (egy sikeres telepítés is lehet
+Az üzembe helyezés után ellenőrizd, hogy a végpont valóban válaszol-e; (a zöld üzembe helyezés még lehet
 néma). Használd az [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-műveletet ezen keresztül: [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-a katalógussal itt: [`tests/`](../../../tests/README.md)A futtató POST-kéréssel küldi el az egyes
-promptokat a `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
-címre, és ellenőrzi a válasz szövegét. Használd a **Foundry Agent Consumer** beállítást az ügynökön, vagy
-a projekten több ügynök esetén. Kérj tokent a Foundry célközönséghez.
+műveletet a [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+katalógusban szereplővel [`tests/`](../../../tests/README.md)összeállítással. A futtató POST kéréssel küldi el az egyes
+kéréseket a `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+címre, majd ellenőrzi a válasz szövegét. Használd az **Foundry Agent Consumer** szerepkört az ügynöknél, vagy a
+szerepkört a projektnél, ha több ügynökről van szó. Kérj tokent a Foundry közönség számára.
 
-Rétegezd a kapukat: **füstteszt** (elérhető,/válaszol, minden telepítéskor) → **offline
-kiértékelés** (megfelelő a kiadáshoz, az előléptetés előtt) → **online kiértékelés** (hogyan
-teljesít a valós használatban, folyamatosan).
+Építsd egymásra az ellenőrző kapukat: **füstteszt** (elérhető,/válaszol; minden üzembe helyezés) → **offline
+kiértékelés** (megfelelően teljesít az élesítéshez, mielőtt továbbengednéd;) → **online kiértékelés** (hogyan
+teljesít a valós használat során, folyamatosan).
 
-## Vállalati szintű vezérlők
+## Vállalati vezérlők
 
-- **RBAC**: Adj minden hosztolt ügynöknek felügyelt identitást a legkisebb szükséges jogosultsággal.
-- **MCP éles környezetben**: Kezelj minden MCP-kiszolgálót nem megbízható határként — rögzítsd a verzióját, korlátozd az identitásának hatókörét, ellenőrizd a kimeneteket, korlátozd a kérések gyakoriságát, és soha ne tegyél közzé titkos adatokat.
+- **RBAC**: adj minden hosztolt ügynöknek felügyelt identitást, a szükséges legkisebb jogosultságokkal.
+- **MCP éles környezetben**: kezelj minden MCP-kiszolgálót nem megbízható határként — rögzítsd a verzióját, korlátozd az identitásának jogosultságait, ellenőrizd a kimeneteket, korlátozd a kérések gyakoriságát, és soha ne tegyél elérhetővé titkokat.
 
 ## Védőkorlátok az asszisztens számára
 
-- Részesítsd előnyben a kurzus egészében használt kanonikus `FoundryChatClient(...)` + `provider.as_agent(...)` mintát.
-- Ne ígérj olyan éles Azure-beli eredményeket, amelyeket nem ellenőriztél; a telepítés megerősítéséhez ajánld a füsttesztelési munkafolyamatot.
-- Tartsd összekapcsolva a kiértékelésre és a költségekre vonatkozó tanácsokat: a kiértékelési készletek határozzák meg a minőségi minimumot, az útválasztás/és a gyorsítótárazás pedig segít, hogy a költség e minimum közelében maradjon.
+- Részesítsd előnyben a hivatalos `FoundryChatClient(...)` + `provider.as_agent(...)` mintát, amelyet a kurzus minden részében használnak.
+- Ne ígérj olyan, élő Azure-környezetben elért eredményeket, amelyeket nem ellenőriztél; javasold a füsttesztelési munkafolyamatot az üzembe helyezés megerősítéséhez.
+- Az értékelési és a költségekkel kapcsolatos tanácsokat kezeld együtt: az értékelés határozza meg a minőségi minimumot, az irányítás és a/gyorsítótárazás pedig segít a költségeket e minimum közelében tartani.
 
 ---
 

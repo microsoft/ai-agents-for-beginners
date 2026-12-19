@@ -1,76 +1,76 @@
-[![Jinsi ya Kubuni Mawakala Bora wa AI](../../../translated_images/sw/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
+[![Jinsi ya Kubuni Ajenti Bora za AI](../../../translated_images/sw/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
 > _(Bofya picha iliyo hapo juu kutazama video ya somo hili)_
 
 # Muundo wa Matumizi ya Zana
 
-Zana zinavutia kwa sababu huruhusu mawakala wa AI kuwa na uwezo mpana zaidi. Badala ya wakala kuwa na seti ndogo ya vitendo anavyoweza kutekeleza, kuongeza zana humwezesha kutekeleza vitendo mbalimbali. Katika sura hii, tutaangalia Muundo wa Matumizi ya Zana, unaoeleza jinsi mawakala wa AI wanavyoweza kutumia zana mahususi kufikia malengo yao.
+Zana ni muhimu kwa sababu huwezesha ajenti za AI kuwa na uwezo mpana zaidi. Badala ya ajenti kuwa na seti ndogo tu ya vitendo inavyoweza kutekeleza, kuongeza zana huifanya iweze kutekeleza vitendo mbalimbali. Katika sura hii, tutaangalia Muundo wa Matumizi ya Zana, unaoeleza jinsi ajenti za AI zinavyoweza kutumia zana mahususi kufikia malengo yao.
 
 ## Utangulizi
 
 Katika somo hili, tunalenga kujibu maswali yafuatayo:
 
 - Muundo wa matumizi ya zana ni nini?
-- Ni hali zipi za matumizi zinazoweza kutekelezwa kwa kutumia muundo huu?
-- Ni vipengele/vijenzi gani vinavyohitajika kutekeleza muundo huu?
-- Ni mambo gani maalumu ya kuzingatia unapotumia Muundo wa Matumizi ya Zana kujenga mawakala wa AI wanaoaminika?
+- Ni katika hali zipi unaweza kutumika?
+- Ni vipengele gani/vijenzi vinavyohitajika ili kutekeleza muundo huu?
+- Ni mambo gani maalumu ya kuzingatia unapotumia Muundo wa Matumizi ya Zana kujenga ajenti za AI zinazoaminika?
 
 ## Malengo ya Kujifunza
 
 Baada ya kukamilisha somo hili, utaweza:
 
 - Kufafanua Muundo wa Matumizi ya Zana na madhumuni yake.
-- Kutambua hali za matumizi ambapo Muundo wa Matumizi ya Zana unafaa kutumiwa.
-- Kuelewa vipengele muhimu vinavyohitajika kutekeleza muundo huu.
-- Kutambua mambo ya kuzingatia ili kuhakikisha uaminifu wa mawakala wa AI wanaotumia muundo huu.
+- Kutambua hali ambazo Muundo wa Matumizi ya Zana unaweza kutumika.
+- Kuelewa vipengele muhimu vinavyohitajika ili kutekeleza muundo huu.
+- Kutambua mambo ya kuzingatia ili kuhakikisha uaminifu wa ajenti za AI zinazotumia muundo huu.
 
-## Muundo wa Matumizi ya Zana ni Nini?
+## Muundo wa Matumizi ya Zana ni nini?
 
-**Muundo wa Matumizi ya Zana** unalenga kuzipa LLM uwezo wa kuingiliana na zana za nje ili kufikia malengo mahususi. Zana ni msimbo ambao wakala anaweza kutekeleza ili kufanya vitendo. Zana inaweza kuwa chaguo za kukokotoa rahisi kama kikokotoo, au mwito wa API kwa huduma ya watu wengine kama vile kutafuta bei ya hisa au kupata utabiri wa hali ya hewa. Katika muktadha wa mawakala wa AI, zana zimeundwa ili mawakala wazitekeleze kutokana na **miito ya chaguo za kukokotoa iliyozalishwa na modeli**.
+Muundo wa **Matumizi ya Zana** unalenga kuzipa LLM uwezo wa kuingiliana na zana za nje ili kufikia malengo mahususi. Zana ni msimbo ambao ajenti inaweza kutekeleza ili kufanya vitendo. Zana inaweza kuwa kitendakazi rahisi kama kikokotoo, au mwito wa API kwa huduma ya nje kama vile kutafuta bei ya hisa au kupata utabiri wa hali ya hewa. Katika muktadha wa ajenti za AI, zana zimeundwa ili ajenti zizitekeleze katika kujibu **miito ya kitendakazi inayozalishwa na modeli**.
 
-## Ni hali zipi za matumizi zinazoweza kutekelezwa kwa kutumia muundo huu?
+## Ni katika hali zipi unaweza kutumika?
 
-Mawakala wa AI wanaweza kutumia zana kukamilisha kazi changamano, kupata taarifa, au kufanya maamuzi. Muundo wa matumizi ya zana hutumiwa mara nyingi katika hali zinazohitaji mwingiliano unaobadilika na mifumo ya nje, kama vile hifadhidata, huduma za wavuti, au wakalimani wa msimbo. Uwezo huu ni muhimu kwa hali mbalimbali za matumizi zikiwemo:
+Ajenti za AI zinaweza kutumia zana kukamilisha kazi changamano, kupata taarifa, au kufanya maamuzi. Muundo wa matumizi ya zana hutumiwa mara nyingi katika hali zinazohitaji mwingiliano unaobadilika na mifumo ya nje, kama vile hifadhidata, huduma za wavuti au wakalimani wa msimbo. Uwezo huu ni muhimu kwa matumizi mbalimbali, yakiwemo:
 
-- **Upatikanaji wa Taarifa Unaobadilika:** Mawakala wanaweza kuuliza API za nje au hifadhidata ili kupata data ya sasa (kwa mfano, kuuliza hifadhidata ya SQLite kwa ajili ya uchanganuzi wa data, kupata bei za hisa au taarifa za hali ya hewa).
-- **Utekelezaji na Ufasiri wa Msimbo:** Mawakala wanaweza kutekeleza msimbo au hati ili kutatua matatizo ya hisabati, kuzalisha ripoti, au kufanya uigaji.
-- **Uendeshaji Otomatiki wa Mchakato wa Kazi:** Kuweka otomatiki michakato ya kazi inayojirudia au yenye hatua nyingi kwa kuunganisha zana kama vile vipangaji kazi, huduma za barua pepe, au mifumo ya mabomba ya data.
-- **Usaidizi kwa Wateja:** Mawakala wanaweza kuingiliana na mifumo ya CRM, mifumo ya tiketi, au misingi ya maarifa ili kutatua maswali ya watumiaji.
-- **Uzalishaji na Uhariri wa Maudhui:** Mawakala wanaweza kutumia zana kama vile vikagua sarufi, vifupishaji vya maandishi, au vitathmini vya usalama wa maudhui kusaidia kazi za uundaji wa maudhui.
+- **Upatikanaji wa Taarifa Zinazobadilika:** Ajenti zinaweza kuuliza API au hifadhidata za nje ili kupata data ya sasa (kwa mfano, kuuliza hifadhidata ya SQLite kwa ajili ya uchanganuzi wa data, kupata bei za hisa au taarifa za hali ya hewa).
+- **Utekelezaji na Ufasiri wa Msimbo:** Ajenti zinaweza kutekeleza msimbo au hati ili kutatua matatizo ya kihisabati, kutoa ripoti au kufanya uigaji.
+- **Uendeshaji wa Mchakato wa Kazi Kiotomatiki:** Kufanya michakato ya kazi inayojirudia au yenye hatua nyingi kiotomatiki kwa kuunganisha zana kama vipangaji kazi, huduma za barua pepe au mifumo ya mtiririko wa data.
+- **Usaidizi kwa Wateja:** Ajenti zinaweza kuingiliana na mifumo ya CRM, mifumo ya tiketi au hifadhidata za maarifa ili kujibu maswali ya watumiaji.
+- **Uzalishaji na Uhariri wa Maudhui:** Ajenti zinaweza kutumia zana kama vikagua sarufi, vifupishaji maandishi au vikagua usalama wa maudhui kusaidia kazi za kuunda maudhui.
 
-## Ni vipengele/vijenzi gani vinavyohitajika kutekeleza muundo wa matumizi ya zana?
+## Ni vipengele gani/vijenzi vinavyohitajika ili kutekeleza muundo wa matumizi ya zana?
 
-Vijenzi hivi huiwezesha wakala wa AI kufanya kazi mbalimbali. Hebu tuangalie vipengele muhimu vinavyohitajika kutekeleza Muundo wa Matumizi ya Zana:
+Vijenzi hivi huwezesha ajenti ya AI kutekeleza kazi mbalimbali. Hebu tuangalie vipengele muhimu vinavyohitajika ili kutekeleza Muundo wa Matumizi ya Zana:
 
-- **Skima za Chaguo za Kukokotoa/Zana**: Ufafanuzi wa kina wa zana zinazopatikana, ikiwemo jina la chaguo la kukokotoa, madhumuni yake, vigezo vinavyohitajika, na matokeo yanayotarajiwa. Skima hizi huiwezesha LLM kuelewa zana zipi zinapatikana na jinsi ya kuunda maombi halali.
+- **Vitendakazi/Miundo ya Zana**: Ufafanuzi wa kina wa zana zinazopatikana, ikiwemo jina la kitendakazi, madhumuni, vigezo vinavyohitajika na matokeo yanayotarajiwa. Miundo hii huiwezesha LLM kuelewa zana zipi zinapatikana na jinsi ya kuunda maombi halali.
 
-- **Mantiki ya Utekelezaji wa Chaguo za Kukokotoa**: Hudhibiti jinsi na wakati zana zinavyoitwa kulingana na nia ya mtumiaji na muktadha wa mazungumzo. Hii inaweza kujumuisha moduli za kupanga, mbinu za kuelekeza, au mtiririko wa masharti unaoamua matumizi ya zana kulingana na hali.
+- **Mantiki ya Utekelezaji wa Vitendakazi**: Huamua jinsi na wakati zana zinapoanzishwa kulingana na nia ya mtumiaji na muktadha wa mazungumzo. Hii inaweza kujumuisha moduli za upangaji, taratibu za uelekezaji au mtiririko wa masharti unaoamua matumizi ya zana kulingana na hali.
 
-- **Mfumo wa Kushughulikia Ujumbe**: Vipengele vinavyodhibiti mtiririko wa mazungumzo kati ya ingizo za mtumiaji, majibu ya LLM, miito ya zana, na matokeo ya zana.
+- **Mfumo wa Ushughulikiaji wa Ujumbe**: Vipengele vinavyosimamia mtiririko wa mazungumzo kati ya ingizo la mtumiaji, majibu ya LLM, miito ya zana na matokeo ya zana.
 
-- **Mfumo wa Kuunganisha Zana**: Miundombinu inayounganisha wakala na zana mbalimbali, ziwe chaguo za kukokotoa rahisi au huduma changamano za nje.
+- **Mfumo wa Muunganisho wa Zana**: Miundombinu inayounganisha ajenti na zana mbalimbali, ziwe vitendakazi rahisi au huduma changamano za nje.
 
-- **Ushughulikiaji na Uthibitishaji wa Hitilafu**: Mbinu za kushughulikia hitilafu katika utekelezaji wa zana, kuthibitisha vigezo, na kudhibiti majibu yasiyotarajiwa.
+- **Ushughulikiaji wa Hitilafu na Uthibitishaji**: Mbinu za kushughulikia hitilafu katika utekelezaji wa zana, kuthibitisha vigezo na kudhibiti majibu yasiyotarajiwa.
 
-- **Usimamizi wa Hali**: Hufuatilia muktadha wa mazungumzo, mwingiliano wa awali na zana, na data endelevu ili kuhakikisha uthabiti katika mwingiliano wa zamu nyingi.
+- **Usimamizi wa Hali**: Hufuatilia muktadha wa mazungumzo, mwingiliano wa awali na zana na data inayohifadhiwa ili kuhakikisha uthabiti katika mwingiliano wa zamu nyingi.
 
-Kisha, hebu tuangalie kwa undani zaidi Miito ya Chaguo za Kukokotoa/Zana.
+Kisha, hebu tuangalie/kwa undani zaidi Miito ya Vitendakazi na Zana.
  
-### Miito ya Chaguo za Kukokotoa/Zana
+### Miito ya/Vitendakazi na Zana
 
-Miito ya chaguo za kukokotoa ndiyo njia kuu tunayowezesha Miundo Mikubwa ya Lugha (LLM) kuingiliana na zana. Mara nyingi utaona maneno 'Chaguo la Kukokotoa' na 'Zana' yakitumika kwa maana ileile kwa sababu 'chaguo za kukokotoa' (sehemu za msimbo zinazoweza kutumiwa tena) ndizo 'zana' ambazo mawakala hutumia kutekeleza kazi. Ili msimbo wa chaguo la kukokotoa uitwe, LLM lazima ilinganishe ombi la mtumiaji na maelezo ya chaguo za kukokotoa. Ili kufanya hivyo, skima iliyo na maelezo ya chaguo zote za kukokotoa zinazopatikana hutumwa kwa LLM. Kisha LLM huchagua chaguo la kukokotoa linalofaa zaidi kwa kazi hiyo na kurudisha jina na hoja zake. Chaguo la kukokotoa lililochaguliwa huitwa, na jibu lake hutumwa tena kwa LLM, ambayo hutumia taarifa hiyo kujibu ombi la mtumiaji.
+Miito ya vitendakazi ndiyo njia kuu ya kuwezesha Modeli Kubwa za Lugha (LLM) kuingiliana na zana. Mara nyingi utaona maneno 'Kitendakazi' na 'Zana' yakitumiwa kwa maana moja, kwa sababu 'vitendakazi' (vitalu vya msimbo vinavyoweza kutumika tena) ndivyo 'zana' ambazo ajenti hutumia kutekeleza kazi. Ili msimbo wa kitendakazi uitwe, LLM lazima ilinganishe ombi la mtumiaji na maelezo ya kitendakazi. Ili kufanya hivyo, LLM hutumiwa na muundo wenye maelezo ya vitendakazi vyote vinavyopatikana. Kisha LLM huchagua kitendakazi kinachofaa zaidi kwa kazi hiyo na kurudisha jina lake pamoja na hoja zake. Kitendakazi kilichochaguliwa huitwa, jibu lake hurudishwa kwa LLM, ambayo hutumia taarifa hiyo kujibu ombi la mtumiaji.
 
-Ili wasanidi programu watekeleze miito ya chaguo za kukokotoa kwa mawakala, utahitaji:
+Ili wasanidi programu watekeleze miito ya vitendakazi kwa ajenti, watahitaji:
 
-1. Modeli ya LLM inayotumia miito ya chaguo za kukokotoa
-2. Skima iliyo na maelezo ya chaguo za kukokotoa
-3. Msimbo wa kila chaguo la kukokotoa lililoelezwa
+1. Modeli ya LLM inayotumia miito ya vitendakazi
+2. Muundo wenye maelezo ya vitendakazi
+3. Msimbo wa kila kitendakazi kilichoelezwa
 
-Tutumie mfano wa kupata muda wa sasa katika jiji kuonyesha jinsi inavyofanya kazi:
+Hebu tutumie mfano wa kupata saa ya sasa katika jiji ili kueleza:
 
-1. **Anzisha LLM inayotumia miito ya chaguo za kukokotoa:**
+1. **Anzisha LLM inayotumia miito ya vitendakazi:**
 
-    Si modeli zote zinazotumia miito ya chaguo za kukokotoa, kwa hivyo ni muhimu kuhakikisha kuwa LLM unayotumia inaitumia.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> inatumia miito ya chaguo za kukokotoa. Tunaweza kuanza kwa kuanzisha mteja wa OpenAI dhidi ya Azure OpenAI **Responses API** (mwisho thabiti wa `/openai/v1/` — hakuna `api_version` inayohitajika). 
+    Si modeli zote zinazotumia miito ya vitendakazi, kwa hiyo ni muhimu kuhakikisha kuwa LLM unayotumia inaitumia.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> hutumia miito ya vitendakazi. Tunaweza kuanza kwa kuanzisha mteja wa OpenAI dhidi ya Azure OpenAI **Responses API** (endpoint thabiti `/openai/v1/` — hakuna `api_version` inayohitajika). 
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -81,10 +81,10 @@ Tutumie mfano wa kupata muda wa sasa katika jiji kuonyesha jinsi inavyofanya kaz
     deployment_name = os.environ["AZURE_OPENAI_DEPLOYMENT"]
     ```
 
-1. **Unda Skima ya Chaguo la Kukokotoa**:
+1. **Unda Muundo wa Kitendakazi**:
 
-    Kisha tutafafanua skima ya JSON iliyo na jina la chaguo la kukokotoa, maelezo ya kazi yake, na majina na maelezo ya vigezo vyake.
-    Kisha tutatumia skima hii na kuipitisha kwa mteja tuliyemuumba awali, pamoja na ombi la mtumiaji la kutafuta muda huko San Francisco. Jambo muhimu la kuzingatia ni kwamba kinachorejeshwa ni **mwito wa zana**, **si** jibu la mwisho la swali. Kama ilivyotajwa awali, LLM hurejesha jina la chaguo la kukokotoa ililolichagua kwa kazi hiyo na hoja zitakazopitishwa kwake.
+    Kisha tutafafanua muundo wa JSON wenye jina la kitendakazi, maelezo ya kazi yake, na majina pamoja na maelezo ya vigezo vya kitendakazi.
+    Kisha tutatumia muundo huu na kuupitisha kwa mteja tuliyeunda awali, pamoja na ombi la mtumiaji la kutafuta saa ya San Francisco. Jambo muhimu la kukumbuka ni kwamba **mwito wa zana** ndio unaorudishwa, **si** jibu la mwisho la swali. Kama ilivyotajwa awali, LLM hurudisha jina la kitendakazi ilichochagua kwa kazi hiyo, pamoja na hoja zitakazopitishwa kwake.
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -135,10 +135,10 @@ Tutumie mfano wa kupata muda wa sasa katika jiji kuonyesha jinsi inavyofanya kaz
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Msimbo wa chaguo la kukokotoa unaohitajika kutekeleza kazi:**
+1. **Msimbo wa kitendakazi unaohitajika kutekeleza kazi:**
 
-    Sasa kwa kuwa LLM imechagua chaguo la kukokotoa linalopaswa kuendeshwa, msimbo wa kutekeleza kazi hiyo unahitaji kuandikwa na kuendeshwa.
-    Tunaweza kuandika msimbo wa kupata muda wa sasa kwa kutumia Python. Pia tutahitaji kuandika msimbo wa kutoa jina na hoja kutoka kwenye response_message ili kupata matokeo ya mwisho.
+    Sasa kwa kuwa LLM imechagua kitendakazi kinachopaswa kuendeshwa, msimbo unaotekeleza kazi hiyo unahitaji kuandikwa na kutekelezwa.
+    Tunaweza kutekeleza msimbo wa kupata saa ya sasa kwa kutumia Python. Pia tutahitaji kuandika msimbo wa kutoa jina na hoja kutoka kwenye response_message ili kupata matokeo ya mwisho.
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ Tutumie mfano wa kupata muda wa sasa katika jiji kuonyesha jinsi inavyofanya kaz
       The current time in San Francisco is 09:24 AM.
      ```
 
-Miito ya Chaguo za Kukokotoa ndiyo kiini cha karibu miundo yote ya matumizi ya zana za mawakala, lakini wakati mwingine inaweza kuwa changamoto kuitekeleza kuanzia mwanzo.
-Kama tulivyojifunza katika [Somo la 2](../../../02-explore-agentic-frameworks), mifumo ya mawakala hutupatia vijenzi vilivyoundwa awali ili kutekeleza matumizi ya zana.
+Miito ya Vitendakazi ndiyo msingi wa karibu kila muundo wa matumizi ya zana za ajenti, lakini kuitekeleza kuanzia mwanzo kunaweza kuwa changamoto wakati mwingine.
+Kama tulivyojifunza katika [Somo la 2](../../../02-explore-agentic-frameworks) miundo ya kazi ya kiagentiki hutupatia vijenzi vilivyoundwa tayari vya kutekeleza matumizi ya zana.
  
-## Mifano ya Matumizi ya Zana kwa Kutumia Mifumo ya Mawakala
+## Mifano ya Matumizi ya Zana kwa Miundo ya Kazi ya Kiagentiki
 
-Hii hapa ni baadhi ya mifano ya jinsi unavyoweza kutekeleza Muundo wa Matumizi ya Zana kwa kutumia mifumo tofauti ya mawakala:
+Hapa kuna mifano ya jinsi unavyoweza kutekeleza Muundo wa Matumizi ya Zana kwa kutumia miundo mbalimbali ya kazi ya kiagentiki:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> ni mfumo huria wa AI wa kujenga mawakala wa AI. Hurahisisha matumizi ya miito ya chaguo za kukokotoa kwa kukuruhusu kufafanua zana kama chaguo za kukokotoa za Python zenye kiambishi `@tool`. Mfumo huu hushughulikia mawasiliano ya kurudi na mbele kati ya modeli na msimbo wako. Pia hutoa ufikiaji wa zana zilizoundwa awali kama vile File Search na Code Interpreter kupitia `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> ni mfumo wa AI wa chanzo huria wa kujenga ajenti za AI. Hurahisisha matumizi ya miito ya vitendakazi kwa kukuwezesha kufafanua zana kama vitendakazi vya Python kwa kutumia `@tool` kipambaji. Mfumo hushughulikia mawasiliano ya kwenda na kurudi kati ya modeli na msimbo wako. Pia hutoa ufikiaji wa zana zilizoundwa tayari kama File Search na Code Interpreter kupitia `FoundryChatClient`.
 
-Mchoro ufuatao unaonyesha mchakato wa miito ya chaguo za kukokotoa kwa kutumia Microsoft Agent Framework:
+Mchoro ufuatao unaonyesha mchakato wa miito ya vitendakazi kwa kutumia Microsoft Agent Framework:
 
-![miito ya chaguo za kukokotoa](../../../translated_images/sw/functioncalling-diagram.a84006fc287f6014.webp)
+![miito ya vitendakazi](../../../translated_images/sw/functioncalling-diagram.a84006fc287f6014.webp)
 
-Katika Microsoft Agent Framework, zana hufafanuliwa kama chaguo za kukokotoa zenye viambishi. Tunaweza kubadilisha chaguo la kukokotoa la `get_current_time` tuliloona awali kuwa zana kwa kutumia kiambishi `@tool`. Mfumo huu utaweka chaguo hilo la kukokotoa na vigezo vyake katika mfuatano kiotomatiki, na kuunda skima ya kutuma kwa LLM.
+Katika Microsoft Agent Framework, zana hufafanuliwa kama vitendakazi vilivyowekewa vipambaji. Tunaweza kubadilisha `get_current_time` kitendakazi tulichoona awali kuwa zana kwa kutumia `@tool` kipambaji. Mfumo utaserialisha kitendakazi na vigezo vyake kiotomatiki, na kuunda muundo wa kutuma kwa LLM.
 
 ```python
 import os
@@ -240,9 +240,9 @@ response = await agent.run("What time is it?")
 
 #### Zana kutoka kwa seva ya MCP
 
-Si lazima zana ziwe chaguo za kukokotoa katika msimbo wako mwenyewe. Seva inayotumia Model Context Protocol (MCP, iliyojadiliwa katika [Somo la 11](../11-agentic-protocols/README.md)) huchapisha zana zake pamoja na skima zake, na mfumo unaweza kuzipakia kwa njia ileile unayoweka chaguo la kukokotoa lenye kiambishi katika mfuatano. `MCPStreamableHTTPTool` huunganisha kwenye seva hiyo kupitia HTTP, kusoma skima za zana, na kuzipa modeli pamoja na zana zozote za ndani.
+Zana si lazima ziwe vitendakazi katika msimbo wako mwenyewe. Seva inayotumia Model Context Protocol (MCP, iliyojadiliwa katika [Somo la 11](../11-agentic-protocols/README.md)) huchapisha zana zake pamoja na miundo yake, na mfumo unaweza kuzipakia kwa namna ileile unavyoserialisha kitendakazi kilichowekewa kipambaji. `MCPStreamableHTTPTool` huunganisha kwenye seva kama hiyo kupitia HTTP, husoma miundo ya zana na kuziwasilisha kwa modeli pamoja na zana zozote za ndani.
 
-Mfano ulio hapa chini unatumia seva ya utafutaji wa wavuti inayopangishwa na <a href="https://keenable.ai" target="_blank">Keenable</a>. Ni bure kutumia bila akaunti au ufunguo wa API (idadi ya maombi hupunguzwa kwa kila IP), kwa hivyo vitambulisho pekee utakavyohitaji ni vile vya modeli yako. Kama ilivyo kwa zana yoyote ya mbali, hoja ambazo modeli huandika hutumwa kwa seva hiyo.
+Mfano ulio hapa chini unatumia seva ya utafutaji wa wavuti inayopangishwa na <a href="https://keenable.ai" target="_blank">Keenable</a>. Ni bure kutumia bila akaunti au ufunguo wa API (maombi yanawekewa kikomo cha kiwango kulingana na IP), kwa hiyo vitambulisho pekee unavyohitaji ni vile vya modeli yako. Kama ilivyo kwa zana yoyote ya mbali, hoja za utafutaji zinazoandikwa na modeli hutumwa kwa seva hiyo.
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,17 +263,17 @@ async with web_search:
     print(response.text)
 ```
 
-Seva huchapisha zana mbili, `search_web_pages` na `fetch_page_content`. Swali linapohitaji taarifa za sasa, modeli huita `search_web_pages`, hupokea majina, URL na vijisehemu vya maandishi, kisha huandika jibu lake kutokana na taarifa hizo, kwa kufuata mzunguko uleule uliotumika katika mfano wa `get_current_time` hapo juu.
+Seva huchapisha zana mbili, `search_web_pages` na `fetch_page_content`. Swali linapohitaji taarifa za sasa, modeli huita `search_web_pages`, hupokea majina, URL na dondoo za maandishi, kisha huandika jibu lake kwa kutumia taarifa hizo; ni mzunguko uleule kama katika `get_current_time` mfano ulio hapo juu.
   
 ### Microsoft Foundry Agent Service
 
-[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) ni huduma inayosimamiwa, si mfumo wa pili wa mawakala. Mahali ambapo zana huendeshwa ni muhimu: Foundry huendesha zana zilizopangishwa kama Code Interpreter, ilhali programu yako lazima itekeleze mwito maalum wa chaguo la kukokotoa na kurudisha matokeo yake. Mazungumzo yanaweza kuhifadhi historia katika zamu mbalimbali; API ya kawaida ya thread/run haihitajiki.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) ni huduma inayosimamiwa, si mfumo wa pili wa ajenti. Mahali ambapo zana huendeshwa ni muhimu: Foundry huendesha zana zinazopangishwa kama Code Interpreter, ilhali programu yako lazima itekeleze mwito maalumu wa kitendakazi na kurudisha matokeo yake. Mazungumzo yanaweza kuhifadhi historia katika zamu mbalimbali; API ya kawaida ya thread/run haihitajiki.
 
-Fikiria mchambuzi wa mauzo katika Contoso. Chaguo la kukokotoa la ndani linaweza kupata takwimu za mauzo zilizoidhinishwa. Kisha zana iliyopangishwa inaweza kuchanganua takwimu hizo bila kuendesha msimbo uliotengenezwa na modeli kwenye kituo cha kazi cha mchambuzi.
+Fikiria mchambuzi wa mauzo katika Contoso. Kitendakazi cha ndani kinaweza kupata takwimu za mauzo zilizoidhinishwa. Kisha zana inayopangishwa inaweza kuchanganua takwimu hizo bila kuendesha msimbo uliozalishwa na modeli kwenye kituo cha kazi cha mchambuzi.
 
-![Huduma ya Mawakala Ikifanya Kazi](../../../translated_images/sw/agent-service-in-action.34fb465c9a84659e.webp)
+![Huduma ya Ajenti Ikifanya Kazi](../../../translated_images/sw/agent-service-in-action.34fb465c9a84659e.webp)
 
-Mfano ufuatao unaonyesha hatua ya uchanganuzi pekee kwa kutumia takwimu za kubuni. Unaita Responses API ya mradi moja kwa moja, bila kuunda wakala endelevu. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) inahitaji modeli na eneo linalotumika na inaweza kusababisha gharama tofauti ya kontena. **Haihitajiki** kwa daftari la somo hili.
+Mfano ufuatao unaonyesha hatua ya uchanganuzi pekee, kwa kutumia takwimu za kubuni. Unaita Responses API ya mradi moja kwa moja bila kuunda ajenti inayodumu. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) inahitaji modeli na eneo linalotumika na inaweza kutoza ada tofauti ya kontena. Si **lazima** kwa daftari la somo.
 
 ```python
 import os
@@ -294,40 +294,40 @@ with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credentia
         print(response.output_text)
 ```
 
-## Ni mambo gani maalumu ya kuzingatia unapotumia Muundo wa Matumizi ya Zana kujenga mawakala wa AI wanaoaminika?
+## Ni mambo gani maalumu ya kuzingatia unapotumia Muundo wa Matumizi ya Zana kujenga ajenti za AI zinazoaminika?
 
-Wasiwasi wa kawaida kuhusu SQL inayozalishwa kwa nguvu na LLM ni usalama, hasa hatari ya uingizaji wa SQL au vitendo hasidi, kama vile kufuta au kuchezea hifadhidata. Ingawa wasiwasi huu una msingi, unaweza kupunguzwa kwa ufanisi kwa kusanidi ruhusa za ufikiaji wa hifadhidata ipasavyo. Kwa hifadhidata nyingi, hili huhusisha kuisanidi hifadhidata iwe ya kusoma pekee. Kwa huduma za hifadhidata kama PostgreSQL au Azure SQL, programu inapaswa kupewa jukumu la kusoma pekee (SELECT).
+Wasiwasi wa kawaida kuhusu SQL inayozalishwa kwa nguvu na LLM ni usalama, hasa hatari ya kudungwa kwa SQL au vitendo hasidi, kama vile kufuta hifadhidata au kuingilia data yake. Ingawa wasiwasi huu una msingi, unaweza kupunguzwa kwa ufanisi kwa kusanidi ipasavyo ruhusa za ufikiaji wa hifadhidata. Kwa hifadhidata nyingi, hili huhusisha kuisanidi hifadhidata iwe ya kusoma pekee. Kwa huduma za hifadhidata kama PostgreSQL au Azure SQL, programu inapaswa kupewa jukumu la kusoma pekee la (SELECT) .
 
-Kuendesha programu katika mazingira salama huongeza zaidi ulinzi. Katika hali za matumizi ya biashara, data kwa kawaida hutolewa na kubadilishwa kutoka kwenye mifumo ya uendeshaji hadi kwenye hifadhidata ya kusoma pekee au ghala la data lenye skima iliyo rahisi kutumia. Mbinu hii huhakikisha kuwa data ni salama, imeboreshwa kwa utendaji na ufikivu, na kwamba programu ina ufikiaji uliowekewa mipaka wa kusoma pekee.
+Kuendesha programu katika mazingira salama huongeza ulinzi zaidi. Katika mazingira ya biashara, data kwa kawaida hutolewa na kubadilishwa kutoka mifumo ya uendeshaji na kuwekwa katika hifadhidata au ghala la data la kusoma pekee lenye muundo unaorahisisha matumizi. Mbinu hii huhakikisha kuwa data ni salama na imeboreshwa kwa utendaji na ufikivu, na kwamba programu ina ufikiaji wenye vizuizi wa kusoma pekee.
 
 ## Mifano ya Msimbo
 
-Kamilisha [usanidi wa daftari la Foundry](../00-course-setup/README.md#verify-your-setup). Daftari la Python hutumia chaguo za kukokotoa za zana za ndani; halihitaji seva ya zana ya mbali au ufunguo wa API wa modeli.
+Kamilisha usanidi wa [daftari la Foundry](../00-course-setup/README.md#verify-your-setup). Daftari la Python hutumia vitendakazi vya zana vya ndani; halihitaji seva ya zana ya mbali au ufunguo wa API wa modeli.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
 ## Una Maswali Zaidi Kuhusu Miundo ya Matumizi ya Zana?
 
-Jiunge na [Discord ya Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria vipindi vya ushauri na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
+Jiunge na [Discord ya Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria saa za ushauri na kupata majibu ya maswali yako kuhusu Ajenti za AI.
 
-## Nyenzo za Ziada
+## Nyenzo Zaidi
 
 - <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Warsha ya Azure AI Agents Service</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Warsha ya Mawakala Wengi ya Contoso Creative Writer</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Warsha ya Contoso Creative Writer Multi-Agent</a>
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Muhtasari wa Microsoft Agent Framework</a>
 
-## Jaribio la Haraka la Wakala Huyu (Si Lazima)
+## Kujaribu Ajenti Hii kwa Haraka (Si lazima)
 
-Baada ya kujifunza kupeleka mawakala katika [Somo la 16](../16-deploying-scalable-agents/README.md), unaweza kufanya jaribio la haraka la `TravelToolAgent` la somo hili (je, bado inaita zana zake na kujibu?) kwa kutumia [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Tazama [`tests/README.md`](../tests/README.md) ili kujua jinsi ya kuliendesha.
+Baada ya kujifunza jinsi ya kupeleka ajenti katika [Somo la 16](../16-deploying-scalable-agents/README.md), unaweza kujaribu kwa haraka kama somo hili `TravelToolAgent` (bado inaita zana zake na kujibu?) kwa kutumia [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Tazama [`tests/README.md`](../tests/README.md) jinsi ya kuiendesha.
 
 ## Somo Lililotangulia
 
-[Kuelewa Miundo ya Ubunifu wa Mawakala](../03-agentic-design-patterns/README.md)
+[Kuelewa Miundo ya Ubunifu wa Kiagentiki](../03-agentic-design-patterns/README.md)
 
 ## Somo Linalofuata
 
-[RAG ya Mawakala](../05-agentic-rag/README.md)
+[RAG ya Kiagentiki](../05-agentic-rag/README.md)
 
 ---
 

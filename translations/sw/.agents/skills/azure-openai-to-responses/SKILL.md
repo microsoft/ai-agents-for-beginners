@@ -4,30 +4,30 @@ license: MIT
 ---
 # Hamisha Programu za Python kutoka Azure OpenAI Chat Completions kwenda Responses API
 
-> **MWONGOZO WA KIHALIFU — FUATA KIDHIDI**
+> **MWONGOZO RASMI — FUATA HASA**
 >
-> Ujuzi huu unahamisha misimbo ya Python inayotumia Azure OpenAI Chat Completions
-> kwenda Responses API iliyounganishwa. Fuata maagizo haya kwa usahihi.
-> Usijaribu kubuni ramani za vigezo au kufikiria maumbo ya API.
+> Ujuzi huu huhamisha misingi ya msimbo wa Python inayotumia Azure OpenAI Chat Completions
+> kwenda kwenye Responses API iliyounganishwa. Fuata maagizo haya kwa usahihi.
+> Usibuni ulinganifu wa vigezo au maumbo ya API.
 
 ---
 
-## Vichocheo
+## Vichochezi
 
-Amsha ujuzi huu wakati mtumiaji anataka:
+Washa ujuzi huu mtumiaji anapotaka:
 - Kuhamisha programu ya Python kutoka Azure OpenAI Chat Completions kwenda Responses API
-- Kuboresha matumizi ya SDK ya Python OpenAI kwa muundo mpya wa API dhidi ya Azure OpenAI
-- Kuandaa msimbo wa Python kwa modeli za GPT-5 au mpya zaidi zinazotumia Responses kwenye Azure
-- Kubadilisha kutoka `AzureOpenAI`/`AsyncAzureOpenAI` kwenda mteja wa kawaida `OpenAI`/`AsyncOpenAI` kwa kiambatisho cha v1
-- Kutatua onyo za kuachwa matumizi zinazohusiana na wajenzi wa `AzureOpenAI` au `api_version`
+- Kuboresha matumizi ya Python OpenAI SDK ili yatumie umbo la hivi karibuni la API kwenye Azure OpenAI
+- Kutayarisha msimbo wa Python kwa modeli za GPT-5 au mpya zaidi zinazohitaji Responses kwenye Azure
+- Kubadilisha kutoka `AzureOpenAI`/`AsyncAzureOpenAI` kwenda kwenye `OpenAI`/`AsyncOpenAI` ya kawaida yenye endpoint ya v1
+- Kurekebisha maonyo ya kuacha kutumika yanayohusiana na `AzureOpenAI` konstrukta za `api_version`
 
 ---
 
-## ⚠️ Uendeshaji wa Modeli — KAGUA KWANZA
+## ⚠️ Uoanifu wa Modeli — KAGUA KWANZA
 
-> **Kabla ya kuhamisha, thibitisha kuwa usaandaji wako wa Azure OpenAI unaunga mkono Responses API.**
+> **Kabla ya kuhamisha, hakikisha deployment yako ya Azure OpenAI inatumia Responses API.**
 
-### 1. Fanya mtihani wa haraka wa usaandaji (haraka zaidi)
+### 1. Jaribu deployment yako kwa jaribio la haraka (ya haraka zaidi)
 
 ```python
 import os
@@ -50,155 +50,155 @@ except Exception as e:
     print(f"❌ Deployment does NOT support Responses API: {e}")
 ```
 
-> **Kumbuka**: `max_output_tokens` ina **chini ya angalau 16** kwenye Azure OpenAI. Thamani chini ya 16 hurudisha kosa la 400. Tumia 50+ kwa majaribio ya haraka.
+> **Kumbuka**: `max_output_tokens` ina **kiwango cha chini cha 16** kwenye Azure OpenAI. Thamani zilizo chini ya 16 husababisha hitilafu ya 400. Tumia 50+ kwa majaribio ya haraka.
 
-Ikiwa hii itarudisha 404, modeli ya usaandaji haijaunga mkono Responses bado — angalia kumbukumbu hapa chini au fanya upya usaandaji ukiwa na modeli inayoungwa mkono.
+Ikiwa hili litarudisha 404, modeli ya deployment haitumii Responses bado — angalia marejeleo hapa chini au fanya deployment upya ukitumia modeli inayotumika.
 
-### 2. Angalia modeli zinapatikana katika eneo lako (inashauriwa)
+### 2. Angalia modeli zinazopatikana katika eneo lako (inayopendekezwa)
 
-Endesha chombo cha ukaguzi wa muafaka wa modeli kilicho ndani kuona ni zipi zinazounga mkono Responses API katika eneo lako maalum:
+Endesha zana iliyojengewa ndani ya uoanifu wa modeli ili kuona zinazopatikana zenye usaidizi wa Responses API katika eneo lako mahususi:
 
 ```bash
 python migrate.py models --subscription YOUR_SUB_ID --location YOUR_REGION
 ```
 
-Hii inauliza Azure ARM moja kwa moja na inaonyesha meza ya muafaka — ni modeli gani zinaunga mkono Responses, matokeo ya muundo, zana, nk. Tumia `--filter gpt-5.1,gpt-5.2` kupunguza matokeo au `--json` kwa usanifu wa skripti.
+Hii huuliza Azure ARM moja kwa moja na kuonyesha jedwali la uoanifu — modeli zinazotumia Responses, matokeo yaliyopangwa, zana, n.k. Tumia `--filter gpt-5.1,gpt-5.2` kupunguza matokeo au `--json` kwa uandishi wa hati.
 
-### 3. Kumbukumbu kamili ya msaada wa modeli
+### 3. Marejeleo kamili ya usaidizi wa modeli
 
-- **Utakaso wa moja kwa moja**: `python migrate.py models` (tazama hapo juu — maalum kwa eneo, kila wakati updated)
-- **Vinjari upatikanaji**: [Jedwali la muhtasari wa modeli na upatikanaji wa eneo](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
-- **Anza haraka & mwongozo**: **https://aka.ms/openai/start**
+- **Hoji moja kwa moja**: `python migrate.py models` (tazama hapo juu — mahsusi kwa eneo, husasishwa kila wakati)
+- **Vinjari upatikanaji**: [Jedwali la muhtasari wa modeli na upatikanaji katika maeneo](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
+- **Mwongozo wa kuanza haraka**: **https://aka.ms/openai/start**
 
 ### ⚠️ Vikwazo vya modeli za zamani
 
-> **ONYO**: Modeli za zamani (zisizozidi `gpt-4.1`) huenda zisiwe na vipengele vyote vya Responses API kikamilifu.
+> **ONYO**: Modeli za zamani (zilizotangulia `gpt-4.1`) huenda zisiweze kutumia kikamilifu vipengele vyote vya Responses API.
 >
-> Vikwazo vinavyojulikana kwa modeli za zamani:
-> - **Kigezo cha `reasoning`**: Hakinaungwa mkono kwa modeli nyingi zisizo za reasoning. Hamisha `reasoning` tu ikiwa tayari lilikuwepo katika msimbo wa awali.
-> - **Kigezo cha `seed`**: Hakinaungwa mkono kabisa katika Responses API — ondoa kutoka kwa maombi yote.
-> - **Matokeo ya muundo kupitia `text.format`**: Modeli za zamani huenda zisiwe na utekelezaji thabiti wa miundo ya JSON yenye `strict: true`.
-> - **Uratibu wa zana**: GPT-5+ hufuata mwitikio wa zana kama sehemu ya reasoning ya ndani. Modeli za zamani kwenye Responses bado zinafanya kazi lakini hazina ujumuishaji huu mzito.
-> - **Vizuizi vya joto**: Wakati wa kuhamisha kwa `gpt-5`, joto lazima liache au liwe `1`. Modeli za zamani hazina vizuizi hivi.
+> Vikwazo vinavyojulikana vya modeli za zamani:
+> - **`reasoning` kigezo**: Hakitumiki kwenye modeli nyingi zisizo za reasoning. Hamisha tu `reasoning` ikiwa kilikuwepo tayari kwenye msimbo wa awali.
+> - **`seed` kigezo**: Hakitumiki kabisa kwenye Responses API — kiondoe kwenye maombi yote.
+> - **Matokeo yaliyopangwa kupitia `text.format`**: Modeli za zamani huenda zisitekeleze `strict: true` mifumo ya JSON kwa kutegemewa.
+> - **Uratibu wa zana**: GPT-5+ huratibu miito ya zana kama sehemu ya reasoning ya ndani. Modeli za zamani kwenye Responses bado hufanya kazi lakini hazina muunganisho huu wa kina.
+> - **Vikwazo vya halijoto**: Unapohamia kwenye `gpt-5`, halijoto lazima iondolewe au iwekwe kuwa `1`. Modeli za zamani hazina kizuizi kama hicho.
 
-### Modeli za mfululizo wa O (o1, o3-mini, o3, o4-mini)
+### Modeli za reasoning za mfululizo wa O (o1, o3-mini, o3, o4-mini)
 
-Modeli za mfululizo wa O zina vikwazo maalum vya vigezo. Wakati wa kuhamisha programu zinazolenga modeli za mfululizo wa O:
+Modeli za mfululizo wa O zina vikwazo vya kipekee vya vigezo. Unapohamisha programu zinazolenga modeli za mfululizo wa O:
 
-- **`temperature`**: Lazima iwe `1` (au iachwe). Modeli za mfululizo wa O hazikubali thamani nyingine.
-- **`max_completion_tokens` → `max_output_tokens`**: Programu zinazotumia `max_completion_tokens` maalum ya Azure lazima zibadilishe kwenda `max_output_tokens`. Weka thamani kubwa (4096+) kwa sababu tokens za reasoning zinaathiri kikomo.
-- **`reasoning_effort`**: Ikiwa programu inatumia `reasoning_effort` (chini/kati/juu), endelea kuitumia — Responses API inaunga mkono kigezo hiki kwa modeli za mfululizo wa O.
-- **Tabia ya mtiririko**: Modeli za mfululizo wa O zinaweza kuhifadhi matokeo hadi reasoning itakapokamilika kabla ya kutoa matukio ya matoleo ya maandishi. Mkondo bado unaendelea, lakini `response.output_text.delta` ya kwanza inaweza kuchelewa zaidi kuliko kwa modeli za GPT.
-- **`top_p`**: Haikuungwa mkono kwa mfululizo wa O — ondoa kama ipo.
-- **Matumizi ya zana**: Modeli za mfululizo wa O zinaunga mkono zana kupitia Responses API kama za GPT, lakini ubora wa uratibu wa simu za zana hutofautiana kwa modeli.
+- **`temperature`**: Lazima iwe `1` (au iondolewe). Modeli za mfululizo wa O hazikubali thamani nyingine.
+- **`max_completion_tokens` → `max_output_tokens`**: Programu zinazotumia `max_completion_tokens` maalum ya Azure lazima zibadilishe na kutumia `max_output_tokens`. Weka thamani za juu (4096+) kwa sababu tokeni za reasoning huhesabiwa katika kikomo.
+- **`reasoning_effort`**: Ikiwa programu inatumia `reasoning_effort` (chini/wastani/juu), iache kama ilivyo — Responses API hutumia kigezo hiki kwa modeli za mfululizo wa O.
+- **Tabia ya utiririshaji**: Modeli za mfululizo wa O huenda zikahifadhi matokeo hadi reasoning ikamilike kabla ya kutoa matukio ya delta ya maandishi. Utiririshaji bado hufanya kazi, lakini ya kwanza `response.output_text.delta` huenda ikafika baada ya kuchelewa zaidi kuliko kwa modeli za GPT.
+- **`top_p`**: Haitumiki kwenye modeli za mfululizo wa O — kiondoe kikiwa kipo.
+- **Matumizi ya zana**: Modeli za mfululizo wa O hutumia zana kupitia Responses API kama modeli za GPT, lakini ubora wa uratibu wa miito ya zana hutofautiana kulingana na modeli.
 
-**Hatua — ushauri wa proactive wa modeli**: Wakati wa awamu ya ukaguzi, angalia ni modeli gani programu inalenga (majina ya usaandaji, mabadiliko ya mazingira, usanidi). Ikiwa modeli ni kabla ya `gpt-4.1` (si gpt-4.1+), mwambie mtumiaji kwa hiari:
-- Uhamisho utafanya kazi kwa maandishi ya msingi, mazungumzo, mtiririko, na zana kwenye modeli yao ya sasa.
-- Modeli mpya (`gpt-5.1`, `gpt-5.2`) zinatoa uratibu bora wa zana, utekelezaji wa matokeo ya muundo, reasoning, na upatikanaji wa eneo jipya.
-- Wanapaswa kufikiria kuboresha usaandaji wao wakati wako tayari — si vizuizi kwa uhamishaji.
+**Hatua — ushauri wa modeli mapema**: Wakati wa hatua ya kuchanganua, angalia modeli ambayo programu inalenga (majina ya deployment, env vars, usanidi). Ikiwa modeli ilitangulia `gpt-4.1` (sio gpt-4.1+), mjulishe mtumiaji mapema:
+- Uhamishaji utafanya kazi kwa maandishi ya msingi, gumzo, utiririshaji na zana kwenye modeli yake ya sasa.
+- Modeli mpya zaidi (`gpt-5.1`, `gpt-5.2`) hutoa uratibu bora wa zana, utekelezaji wa matokeo yaliyopangwa, reasoning na upatikanaji katika maeneo mbalimbali.
+- Anapaswa kufikiria kuboresha deployment yake akipokuwa tayari — hilo halizuii uhamishaji.
 
-Usizuie au ukatae kuhamisha kwa sababu ya toleo la modeli. Ushauri ni taarifa tu.
+Usizuie wala kukataa kufanya uhamishaji kwa msingi wa toleo la modeli. Ushauri huu ni wa taarifa tu.
 
-### GitHub Models HAIUNGA MKONO Responses API
+### GitHub Models HAITUMII Responses API
 
-> **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) haiungi mkono Responses API.**
+> **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) haitumii Responses API.**
 
-Ikiwa msimbo una njia ya msimbo wa GitHub Models (tazama `base_url` inayoelekeza `models.github.ai` au `models.inference.ai.azure.com`), **iondoe kabisa** wakati wa uhamishaji. Responses API inahitaji Azure OpenAI, OpenAI, au kiambatisho cha ndani kinachoweza kufanana (mfano, Ollama yenye msaada wa Responses).
+Ikiwa msingi wa msimbo una njia ya GitHub Models (tafuta `base_url` inayoelekeza kwenye `models.github.ai` au `models.inference.ai.azure.com`), **iondoe kabisa** wakati wa uhamishaji. Responses API inahitaji Azure OpenAI, OpenAI au endpoint ya ndani inayooana (k.m., Ollama yenye usaidizi wa Responses).
 
-Hatua wakati wa ukaguzi:
-- Bainisha njia zozote za msimbo za GitHub Models kwa kuondolewa.
+Hatua wakati wa uchanganuzi:
+- Weka alama kwenye njia zozote za GitHub Models ili ziondolewe.
 
 ---
 
-## Uhamishaji wa Muktadha
+## Uhamishaji wa Mfumo wa Uundaji
 
-Programu nyingi hutumia mifumo ya kiwango cha juu juu ya OpenAI. Wakati wa kuhamisha hizi, mabadiliko ya API ya mfumo ni tofauti — si tu wito wa msingi wa OpenAI.
+Programu nyingi hutumia mifumo ya kiwango cha juu juu ya OpenAI. Unapohamisha programu hizi, API ya mfumo wenyewe hubadilika — si miito ya OpenAI ya msingi pekee.
 
-### Mfumo wa Wakala wa Microsoft (MAF)
+### Microsoft Agent Framework (MAF)
 
-**Angalia toleo lako la MAF kwanza** — uhamishaji unategemea kama uko kwenye MAF 1.0.0+ au beta/rc kabla ya 1.0.0.
+**Kagua toleo lako la MAF kwanza** — uhamishaji hutegemea ikiwa unatumia MAF 1.0.0+ au beta ya kabla ya 1.0.0/rc.
 
 #### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-`OpenAIChatClient` **tunahamisha API ya Responses** — hakuna uhamisho unaohitajika. Ikiwa msimbo unatumia `OpenAIChatCompletionClient` ya zamani (inayotumia `chat.completions.create`), badilisha na `OpenAIChatClient`.
+`OpenAIChatClient` **tayari hutumia Responses API** — hakuna uhamishaji unaohitajika. Ikiwa msingi wa msimbo unatumia ya zamani `OpenAIChatCompletionClient` (inayotumia `chat.completions.create`), ibadilishe na `OpenAIChatClient`.
 
 | Kabla | Baada |
 |--------|-------|
 | `from agent_framework.openai import OpenAIChatCompletionClient` | `from agent_framework.openai import OpenAIChatClient` |
 | `OpenAIChatCompletionClient(...)` | `OpenAIChatClient(...)` |
 
-Kuangalia toleo lako: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"` 
+Kuangalia toleo lako: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-#### MAF kabla ya 1.0.0 (toleo la beta/rc)
+#### MAF ya kabla ya 1.0.0 (beta/matoleo ya rc)
 
-Katika MAF kabla ya 1.0.0, `OpenAIChatClient` lilitumia Chat Completions. Boresha kwenda `agent-framework-openai>=1.0.0` ambapo `OpenAIChatClient` hutumia Responses API kama chaguo-msingi.
+Katika MAF ya kabla ya 1.0.0, `OpenAIChatClient` ilitumia Chat Completions. Boresha hadi `agent-framework-openai>=1.0.0` ambapo `OpenAIChatClient` hutumia Responses API kwa chaguomsingi.
 
-Hakuna mabadiliko mengine yanayohitajika — API za `Agent` na zana zinaendelea kuwa ile ile.
+Hakuna mabadiliko mengine yanayohitajika — `Agent` na API za zana hubaki vilevile.
 
 ### LangChain (`langchain-openai`)
 
-Ongeza `use_responses_api=True` kwa `ChatOpenAI()`. Pia update upatikanaji wa jibu kutoka `.content` kwenda `.text`.
+Ongeza `use_responses_api=True` kwenye `ChatOpenAI()`. Pia sasisha ufikiaji wa majibu kutoka `.content` kwenda `.text`.
 
 | Kabla | Baada |
 |--------|-------|
 | `ChatOpenAI(model=..., base_url=..., api_key=...)` | `ChatOpenAI(model=..., base_url=..., api_key=..., use_responses_api=True)` |
 | `result['messages'][-1].content` | `result['messages'][-1].text` |
 
-Kwa mifano kamili ya msimbo kabla/baada, angalia [cheat-sheet.md](./references/cheat-sheet.md).
+Kwa mifano kamili ya msimbo wa kabla na/baada ya mabadiliko, tazama [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## Mwongozo wa Uhamishaji wa Mbele ya Programu
+## Mwongozo wa Uhamishaji wa Sehemu ya Mbele
 
-> **Responses API ni dhima upande wa seva.** Hamisha sehemu yako ya nyuma ya Python; mkataba wa HTTP wa mbele haupaswi kubadilika isipokuwa sehemu ya nyuma ni njia nyembamba tu — katika hali hiyo, fikiria kutumia muundo wa ombi la Responses kuondoa tabaka la tafsiri. Ikiwa mbele ya programu inaita OpenAI moja kwa moja na funguo za upande wa mteja, hamisha miito hiyo kwanza sehemu ya nyuma.
+> **Responses API ni suala la upande wa seva.** Hamisha upande wa nyuma wa Python; mkataba wa HTTP wa sehemu ya mbele unapaswa kubaki bila mabadiliko isipokuwa upande wa nyuma ni upitishaji mwembamba tu — katika hali hiyo, fikiria kutumia umbo la ombi la Responses ili kuondoa safu ya tafsiri. Ikiwa sehemu ya mbele inaipigia OpenAI moja kwa moja kwa ufunguo wa upande wa mteja, hamishia miito hiyo kwenye upande wa nyuma kwanza.
 
-### Kuachwa kwa `@microsoft/ai-chat-protocol`
+### `@microsoft/ai-chat-protocol` kuacha kutumika
 
-Kifurushi cha npm `@microsoft/ai-chat-protocol` kimeachwa na kinapaswa kubadilishwa na [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Ikiwa unakutana nacho mbele ya programu:
+Kifurushi cha `@microsoft/ai-chat-protocol` npm kimeacha kutumika na kinapaswa kubadilishwa na [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Ukikikuta kwenye sehemu ya mbele:
 
-1. Badilisha tagi ya script ya CDN:
+1. Badilisha lebo ya hati ya CDN:
    ```html
    <!-- Before -->
    <script src="https://cdn.jsdelivr.net/npm/@microsoft/ai-chat-protocol@.../dist/iife/index.js"></script>
    <!-- After -->
    <script src="https://cdn.jsdelivr.net/npm/ndjson-readablestream@1.0.7/dist/ndjson-readablestream.umd.js"></script>
    ```
-2. Ondoa kuanzishwa kwa `AIChatProtocolClient` (`new ChatProtocol.AIChatProtocolClient("/chat")`).
-3. Badilisha `client.getStreamedCompletion(messages)` kwa wito wa moja kwa moja wa `fetch()` kwa kiambatisho cha mtiririko cha sehemu ya nyuma.
-4. Badilisha `for await (const response of result)` kwa `for await (const chunk of readNDJSONStream(response.body))`.
-5. Sasisha upatikanaji wa mali kutoka `response.delta.content` / `response.error` kwenda `chunk.delta.content` / `chunk.error`.
+2. Ondoa `AIChatProtocolClient` uanzishaji (`new ChatProtocol.AIChatProtocolClient("/chat")`).
+3. Badilisha `client.getStreamedCompletion(messages)` na `fetch()` mwito wa moja kwa moja kwenda kwenye endpoint ya utiririshaji ya upande wa nyuma.
+4. Badilisha `for await (const response of result)` na `for await (const chunk of readNDJSONStream(response.body))`.
+5. Sasisha ufikiaji wa sifa kutoka `response.delta.content` / `response.error` kwenda `chunk.delta.content` / `chunk.error`.
 
 ---
 
 ## Malengo
 
-- Tazama maeneo yote ya mwito ya Python yanayotumia Chat Completions au Completions za zamani dhidi ya Azure OpenAI.
-- Pendekeza mpango wa uhamishaji na mfuatano kwa msimbo wa Python.
-- Tumia mabadiliko salama, madogo kuhamia Responses API.
-- Sasisha wito ili kutumia muundo wa matokeo ya Responses; usiweke vifuniko vya kurudisha nyuma.
-- Endesha vipimo/lints; rekebisha makosa madogo yaliyosababishwa na uhamishaji.
-- Andaa sets ndogo za mabadiliko za kupitia na toa muhtasari wa mwisho na tofauti (usifanye kuwekea).
+- Orodhesha sehemu zote za mwito wa Python zinazotumia Chat Completions au Completions ya zamani pamoja na Azure OpenAI.
+- Pendekeza mpango wa uhamishaji na mpangilio wa kazi kwa msingi wa msimbo wa Python.
+- Fanya mabadiliko salama na madogo ili kutumia Responses API.
+- Sasisha programu zinazoita API ili zitumie mpangilio wa matokeo wa Responses; usitumie vifungashio vya uoanifu wa nyuma.
+- Endesha majaribio/lint; rekebisha hitilafu ndogo zilizosababishwa na uhamishaji.
+- Andaa seti ndogo za mabadiliko zilizo rahisi kukaguliwa na utoe muhtasari wa mwisho wenye tofauti za msimbo (usifanye commit).
 
 ---
 
-## Mipaka ya Usalama
+## Vizuizi
 
-- Badilisha tu faili zilizo ndani ya ghala la git. Usiliandike nje.
-- Usidumishe vifuniko vya urudisho nyuma; hamisha msimbo kwenda muundo mpya wa API.
-- Usiachie maoni ya hatua za mpito au faili zaharibifu.
-- Hifadhi semantiki za mtiririko ikiwa zilikuwa zikitumika awali; vinginevyo tumia isiyo na mtiririko.
-- Omba idhini kabla ya kuendesha amri au miito ya mtandao ikiwa uko katika hali ya idhini.
-- Usifanye `git add`/`git commit`/`git push`; tengeneza mabadiliko ya mti wa kazi tu.
+- Rekebisha faili zilizo ndani ya eneo la kazi la git pekee. Usiandike nje yake kamwe.
+- Usihifadhi viunzi vya uoanifu wa nyuma; hamisha msimbo kwenda kwenye umbo jipya la API.
+- Usiache maoni ya/mpito au faili za nakala rudufu.
+- Hifadhi semantiki za utiririshaji ikiwa zilitumika awali; vinginevyo tumia hali isiyo ya utiririshaji.
+- Omba idhini kabla ya kuendesha amri au miito ya mtandao ikiwa hali ya idhini imewashwa.
+- Usiendeshe `git add`/`git commit`/`git push`; fanya mabadiliko kwenye working tree pekee.
 
 ---
 
-## Hatua 0: Uhamishaji wa Mteja wa Azure OpenAI (Sharti la Awali)
+## Hatua ya 0: Uhamishaji wa Mteja wa Azure OpenAI (Sharti la awali)
 
-Ikiwa msimbo unatumia wajenzi wa `AzureOpenAI` au `AsyncAzureOpenAI`, hamisha kwanza kwenda wajenzi wa kawaida wa `OpenAI` / `AsyncOpenAI`. Wajenzi maalum wa Azure wameachwa matumizi katika `openai>=1.108.1`.
+Ikiwa msingi wa msimbo unatumia `AzureOpenAI` au `AsyncAzureOpenAI` konstrukta, hamia kwanza kwenye konstrukta za kawaida za `OpenAI` / `AsyncOpenAI` . Konstrukta maalum za Azure zimeacha kutumika katika `openai>=1.108.1`.
 
 ### Kwa nini njia ya API ya v1?
 
-Kiambatisho kipya cha `/openai/v1` kinatumia mteja wa kawaida `OpenAI()` badala ya `AzureOpenAI()`, hakihitaji kigezo cha `api_version`, na hufanya kazi sawa kwenye OpenAI na Azure OpenAI. Msimbo huo wa mteja ni salama kwa siku za usoni — hakuna udhibiti wa matoleo unaohitajika.
+Endpoint mpya ya `/openai/v1` hutumia mteja wa kawaida wa `OpenAI()` badala ya `AzureOpenAI()`, haihitaji kigezo cha `api_version` na hufanya kazi vivyo hivyo kwenye OpenAI na Azure OpenAI. Msimbo huohuo wa mteja utabaki kufaa kwa siku zijazo — hakuna haja ya kusimamia matoleo.
 
 ### Mabadiliko muhimu
 
@@ -210,216 +210,215 @@ Kiambatisho kipya cha `/openai/v1` kinatumia mteja wa kawaida `OpenAI()` badala 
 | `azure_ad_token_provider` | `api_key` |
 | `api_version=...` | Ondoa kabisa |
 
-### Orodha ya usafishaji
+### Orodha ya ukaguzi wa usafishaji
 
-- Ondoa hoja ya `api_version` kutoka kwa ujenzi wa mteja.
-- Ondoa mabadiliko ya mazingira ya `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` kwenye `.env`, mipangilio ya programu, na faili za Bicep/infra.
-- Badilisha `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` kwenye `.env`, mipangilio ya programu, Bicep/infra, na vifaa vya mtihani (konvensheni ya kawaida ya SDK ya Azure Identity).
+- Ondoa `api_version` hoja kutoka kwa uundaji wa mteja.
+- Ondoa vigezo vya mazingira vya `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` kutoka kwenye `.env`, mipangilio ya programu na faili za Bicep/za miundombinu.
+- Badilisha jina la `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` katika `.env`, mipangilio ya programu, Bicep/za miundombinu na data za majaribio (kulingana na desturi ya kawaida ya Azure Identity SDK).
 - Hakikisha `openai>=1.108.1` katika `requirements.txt` au `pyproject.toml`.
 
-### Uhamishaji wa mabadiliko ya mazingira
+### Uhamishaji wa vigezo vya mazingira
 
-| Mabadiliko ya zamani | Hatua | Maelezo |
+| Kigezo cha zamani cha env | Hatua | Maelezo |
 |-------------|--------|-------|
-| `AZURE_OPENAI_VERSION` | **Ondoa** | Hakuna `api_version` inayohitajika na kiambatisho cha v1 |
-| `AZURE_OPENAI_API_VERSION` | **Ondoa** | Kama ilivyo hapo juu |
-| `AZURE_OPENAI_CLIENT_ID` | **Badilisha jina** → `AZURE_CLIENT_ID` | Konvensheni ya kawaida ya SDK ya Azure Identity kwa `ManagedIdentityCredential(client_id=...)` |
-| `AZURE_OPENAI_ENDPOINT` | **Weka** | Bado inahitajika kwa ujenzi wa `base_url` |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Weka** | Inatumiwa kama kigezo `model` katika `responses.create` |
-| `AZURE_OPENAI_API_KEY` | **Weka** | Inatumiwa kama `api_key` kwa uthibitishaji wa funguo |
+| `AZURE_OPENAI_VERSION` | **Ondoa** | Hakuna `api_version` kinachohitajika kwenye endpoint ya v1 |
+| `AZURE_OPENAI_API_VERSION` | **Ondoa** | Sawa na hapo juu |
+| `AZURE_OPENAI_CLIENT_ID` | **Badilisha jina** → `AZURE_CLIENT_ID` | Desturi ya kawaida ya Azure Identity SDK kwa `ManagedIdentityCredential(client_id=...)` |
+| `AZURE_OPENAI_ENDPOINT` | **Weka** | Bado inahitajika kwa uundaji wa `base_url` mteja |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Weka** | Hutumika kama kigezo cha `model` katika `responses.create` |
+| `AZURE_OPENAI_API_KEY` | **Weka** | Hutumika kama `api_key` kwa uthibitishaji wa ufunguo |
 
-Kwa mifano ya usanidi wa mteja (synchronous, asynchronous, EntraID, API key, multi-tenant), tazama [cheat-sheet.md](./references/cheat-sheet.md).
+Kwa mifano ya msimbo wa usanidi wa mteja (ya sync, async, EntraID, ufunguo wa API na wapangaji wengi), tazama [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## Hatua 1: Tambua Maeneo ya Mwisho ya Zamani
+## Hatua ya 1: Tambua Sehemu za Miito ya Zamani
 
-Endesha script ya [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) kutafuta maeneo yote ya mwito yanayohitaji uhamishaji:
+Endesha hati ya [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) ili kupata sehemu zote za miito zinazohitaji kuhamishwa:
 
 ```bash
 python skills/azure-openai-to-responses/scripts/detect_legacy.py .
 ```
 
-Au fanya utafutaji huu kwa mikono — kila patano ni lengo la uhamishaji:
+Au endesha utafutaji huu wewe mwenyewe — kila matokeo yanayolingana yanahitaji kuhamishwa:
 
 ```bash
-# Miito ya API ya zamani (inapaswa kuandikwa upya)
+# Legacy API calls (must rewrite)
 rg "chat\.completions\.create"
 rg "ChatCompletion\.create"
 rg "Completion\.create"
 
-# Wahariri wa mteja wa Azure waliopitwa na wakati (inapaswa kubadilishwa)
+# Deprecated Azure client constructors (must replace)
 rg "AzureOpenAI\("
 rg "AsyncAzureOpenAI\("
 
-# Mifumo ya upatikanaji wa umbo la jibu (inapaswa kusasishwa)
+# Response shape access patterns (must update)
 rg "choices\[0\]\.message\.content"
 rg "choices\[0\]\.delta\.content"
 rg "choices\[0\]\.message\.function_call"
 rg "choices\[0\]\.message\.tool_calls"
 
-# Ufafanuzi wa zana katika muundo wa zamani uliojaa (inapaswa kufumwa)
+# Tool definitions in old nested format (must flatten)
 rg '"function":\s*{\s*"name"'
 rg "pydantic_function_tool"
 
-# Matokeo ya zana katika muundo wa zamani (inapaswa kubadilishwa kuwa function_call_output)
+# Tool results in old format (must convert to function_call_output)
 rg '"role":\s*"tool"'
 rg '"tool_call_id"'
 
-# Vigezo vilivyopitwa na wakati (inapaswa kuondolewa au kubadilishwa jina)
+# Deprecated parameters (must remove or rename)
 rg "response_format"
-rg "max_tokens\b"        # badilisha jina kuwa max_output_tokens
+rg "max_tokens\b"        # rename to max_output_tokens
 rg "['\"]seed['\"]"      # remove entirely
 
-# Vigezo vya mazingira vilivyopitwa na wakati (kusafisha)
+# Deprecated env vars (clean up)
 rg "AZURE_OPENAI_API_VERSION|AZURE_OPENAI_VERSION"
-rg "AZURE_OPENAI_CLIENT_ID"  # inapaswa kuwa AZURE_CLIENT_ID
+rg "AZURE_OPENAI_CLIENT_ID"  # should be AZURE_CLIENT_ID
 
-# Vituo vya Moduli za GitHub (inapaswa kuondolewa — API ya Majibu haitegemezwi)
+# GitHub Models endpoints (must remove — Responses API not supported)
 rg "models\.github\.ai|models\.inference\.ai\.azure"
 
-# Mifumo ya urithi wa kiwango cha mfumo (inapaswa kusasishwa)
-rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: badilisha na OpenAIChatClient
-rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: inahitaji use_responses_api=True
+# Framework-level legacy patterns (must update)
+rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: replace with OpenAIChatClient
+rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: needs use_responses_api=True
 
-# Miundombinu ya mtihani (inapaswa kusasishwa)
+# Test infrastructure (must update)
 rg "ChatCompletionChunk|AsyncCompletions\.create" tests/
 rg "_azure_ad_token_provider" tests/
 rg "prompt_filter_results|content_filter_results" tests/
 rg "choices\[0\]" tests/
 
-# Upatikanaji wa mwili wa hitilafu ya kichujio cha maudhui (inapaswa kusasishwa — muundo umebadilika)
+# Content filter error body access (must update — structure changed)
 rg 'innererror.*content_filter_result|error\.body\["innererror"\]'
-rg "content_filter_result\[" # umbo la zamani la kipekee — sasa content_filter_results (wingi) ndani ya safu ya content_filters
+rg "content_filter_result\[" # old singular form — now content_filter_results (plural) inside content_filters array
 
-# Miito ya moja kwa moja ya HTTP kwa kiungo cha Chat Completions (inapaswa kusasisha URL)
+# Raw HTTP calls to Chat Completions endpoint (must update URL)
 rg "/openai/deployments/.*/chat/completions"
 rg "api-version="
 ```
 
-### Kanuni za kugundua (gundua na andika upya)
+### Vigezo vya kutambua (tambua na uandike upya)
 
 - **Mteja wa Chat Completions**: `client.chat.completions.create` → `client.responses.create(...)`.
-
-- **Majengo ya mteja wa Azure**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
-- **Vifaa**: badilisha ufafanuzi wa zana za kuiita kazi kutoka muundo uliojaa (`{"type": "function", "function": {"name": ...}}`) hadi muundo wa Spring Responses (`{"type": "function", "name": ...}`); tumia `tool_choice`; rudisha matokeo ya zana kama vitu vya `{"type": "function_call_output", "call_id": ..., "output": ...}` (sio `{"role": "tool", ...}`).
-- **Mizunguko ya zana**: wakati mfano unarudisha miito ya kazi, ongeza vitu vya `response.output` kwenye mazungumzo (sio kamusi ya mkono ya `{"role": "assistant", "tool_calls": [...]}`), kisha ongeza vitu vya `function_call_output` kwa kila matokeo.
-- **Mifano michache ya zana**: ikiwa mazungumzo yanajumuisha mifano ya miito ya zana iliyowekwa vikali, ibadilishe kuwa vitu vya `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}`. Vitambulisho lazima vianze na `fc_`.
-- **`pydantic_function_tool()`**: msaidizi huyu bado hutengeneza muundo wa zamani uliojaa na **hauendani** na `responses.create()`. Badilisha kwa ufafanuzi wa zana wa mkono au kifuniko cha kulainisha.
-- **Mizunguko mingi**: dumisha kumbukumbu ya mazungumzo katika app; pitisha kona za awali kupitia vitu vya `input`.
-- **Uundaji**: badilisha `response_format` ya ngazi ya juu ya Chat kuwa `text.format` katika Responses. Umbo halisi: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
-- **Vitu vya maudhui**: badilisha `content[].type: "text"` ya Chat kuwa `content[].type: "input_text"` kwa mizunguko ya mtumiaji/sistem.
-- **Vitu vya maudhui ya picha**: badilisha `content[].type: "image_url"` ya Chat kuwa `content[].type: "input_image"`. Sehemu ya `image_url` hubadilika kutoka kitu kilichojazwa `{"url": "..."}` kuwa mfuatiliaji rahisi. Tazama karatasi ya mbinu kwa mifano ya kabla/baada.
-- **Juhudi za kufikiri**: **hamia tu `reasoning` ikiwa tayari ipo katika msimbo wa awali**.
-- **Usimamizi wa makosa ya kichujio cha maudhui**: muundo wa mwili wa kosa umebadilika. Chat Completions ilitumia `error.body["innererror"]["content_filter_result"]` (moja); API ya Responses hutumia `error.body["content_filters"][0]["content_filter_results"]` (zaidi, ndani ya orodha). Msimbo unaotumia `innererror` utaongeza `KeyError`. Andika upya kutumia njia mpya.
-- **Miito ya moja kwa moja ya HTTP**: ikiwa app inaita Azure OpenAI REST API moja kwa moja (kupitia `requests`, `httpx`, n.k.) ikitumia `/openai/deployments/{name}/chat/completions?api-version=...`, badilisha kuwa `/openai/v1/responses`. Mwili wa ombi hubadilika: `messages` → `input`, ongeza `max_output_tokens` na `store: false`, toa parameta ya kuulizia `api-version`. Mwili wa majibu hubadilika: `choices[0].message.content` → `output[0].content[0].text` (kumbuka: `output_text` ni sifa ya urahisi ya SDK isiyoonekana katika JSON ghafi ya REST).
+- **Konstrukta za mteja wa Azure**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
+- **Zana**: geuza fasili za zana za function-calling kutoka umbizo lililopachikwa (`{"type": "function", "function": {"name": ...}}`) kwenda kwenye umbizo bapa la Responses (`{"type": "function", "name": ...}`); tumia `tool_choice`; rudisha matokeo ya zana kama `{"type": "function_call_output", "call_id": ..., "output": ...}` vipengee (si `{"role": "tool", ...}`).
+- **Mizunguko ya kwenda na kurudi ya zana**: wakati modeli inaporejesha miito ya kazi, ongeza `response.output` vipengee kwenye mazungumzo (si `{"role": "assistant", "tool_calls": [...]}` dict), kisha ongeza `function_call_output` vipengee kwa kila matokeo.
+- **Mifano ya zana ya few-shot**: ikiwa mazungumzo yanajumuisha mifano ya miito ya zana iliyowekwa moja kwa moja, ibadilishe kuwa `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` items. Vitambulisho lazima vianze na `fc_`.
+- **`pydantic_function_tool()`**: kisaidizi hiki bado huzalisha umbizo la zamani lililopachikwa na **haliendani** na `responses.create()`. Badilisha kwa ufafanuzi wa zana wa moja kwa moja au kifuniko cha kubapa muundo.
+- **Zamu nyingi**: tunza historia ya mazungumzo kwenye programu; pitisha zamu zilizotangulia kupitia `input` items.
+- **Uumbizaji**: badilisha sehemu ya kiwango cha juu ya Chat `response_format` kuwa `text.format` katika Responses. Umbo sanifu: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
+- **Vipengee vya maudhui**: badilisha Chat `content[].type: "text"` kuwa Responses `content[].type: "input_text"` kwa zamu za user/na system.
+- **Vipengee vya maudhui ya picha**: badilisha Chat `content[].type: "image_url"` kuwa Responses `content[].type: "input_image"`. Sehemu ya `image_url` hubadilika kutoka kipengee kilichopachikwa `{"url": "..."}` hadi mfuatano tambarare. Tazama jedwali la muhtasari kwa mifano ya kabla/na baada.
+- **Juhudi za urazini**: **hamisha tu `reasoning` ikiwa tayari zipo kwenye msimbo wa awali**.
+- **Udhibiti wa hitilafu za kichujio cha maudhui**: muundo wa kiini cha hitilafu umebadilika. Chat Completions ilitumia `error.body["innererror"]["content_filter_result"]` (umoja); Responses API hutumia `error.body["content_filters"][0]["content_filter_results"]` (wingi, ndani ya safu). Msimbo unaofikia `innererror` utasababisha `KeyError`. Andika upya ili utumie njia mpya.
+- **Miito ya HTTP ghafi**: ikiwa programu inaita Azure OpenAI REST API moja kwa moja (kupitia `requests`, `httpx`, n.k.) kwa kutumia `/openai/deployments/{name}/chat/completions?api-version=...`, andika upya ili utumie `/openai/v1/responses`. Kiini cha ombi hubadilika: `messages` → `input`, ongeza `max_output_tokens` na `store: false`, ondoa `api-version` kigezo cha query. Kiini cha jibu hubadilika: `choices[0].message.content` → `output[0].content[0].text` (kumbuka: `output_text` ni sifa ya urahisishaji ya SDK ambayo haipo kwenye JSON ghafi ya REST).
 
 ---
 
-## Hatua ya 2: Tekeleza Uhamiaji
+## Hatua ya 2: Tekeleza Uhamishaji
 
-### Vidokezo vya uhamiaji (Chat Completions → Responses)
+### Maelezo ya uhamishaji (Chat Completions → Responses)
 
-- **Kwa nini uhamie**: Responses ni API ya umoja kwa maandishi, zana, na utiririshaji; Chat Completions ni ya zamani. Kwa GPT-5, Responses inahitajika kwa utendaji bora zaidi.
-- **HTTP**: eneo la Azure linabadilika kutoka `/openai/deployments/{name}/chat/completions` kuwa `/openai/v1/responses`.
-- **Sehemu**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` inabaki.
-- **Uundaji**: `response_format` → `text.format` yenye kitu halali.
-- **Vitu vya maudhui**: Badilisha `content[].type: "text"` ya Chat kuwa `content[].type: "input_text"` kwa mizunguko ya mtumiaji/sistem.
-- **Vitu vya picha maudhui**: Badilisha `content[].type: "image_url"` ya Chat kuwa `content[].type: "input_image"`. Lainisha sehemu ya `image_url` kutoka `{"image_url": {"url": "..."}}` kuwa `{"image_url": "..."}` (inafuata mfuatiliaji wa kawaida - URL ya HTTPS au URI ya data ya base64 `data:image/...;base64,...`).
+- **Kwa nini uhamishe**: Responses ndiyo API iliyounganishwa ya maandishi, zana na utiririshaji; Chat Completions ni ya zamani. Kwa GPT-5, Responses inahitajika ili kupata utendaji bora.
+- **HTTP**: mwisho wa Azure hubadilika kutoka `/openai/deployments/{name}/chat/completions` hadi `/openai/v1/responses`.
+- **Sehemu**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` hubaki.
+- **Uumbizaji**: `response_format` → `text.format` kwa kutumia kitu sahihi.
+- **Vipengee vya maudhui**: Badilisha Chat `content[].type: "text"` kuwa Responses `content[].type: "input_text"` kwa zamu za system/na user.
+- **Vipengee vya maudhui ya picha**: Badilisha Chat `content[].type: "image_url"` kuwa Responses `content[].type: "input_image"`. Bapa sehemu ya `image_url` kutoka `{"image_url": {"url": "..."}}` hadi `{"image_url": "..."}` (mfuatano wa kawaida — URL ya HTTPS au `data:image/...;base64,...` URI ya data).
 
-### Marejeleo ya ramani ya parameta
+### Marejeleo ya ulinganifu wa vigezo
 
-| Chat Completions | API ya Responses |
-|-----------------|---------------------|
+| Chat Completions | Responses API |
+|-----------------|---------------|
 | `prompt` | `input` |
-| `messages` | `input` (orodha ya vitu) |
+| `messages` | `input` (safu ya vipengee) |
 | `max_tokens` | `max_output_tokens` |
 | `response_format` | `text.format` (kitu) |
 | `temperature` | `temperature` (haijabadilika) |
 | `stop` | `stop` (haijabadilika) |
 | `frequency_penalty` | `frequency_penalty` (haijabadilika) |
 | `presence_penalty` | `presence_penalty` (haijabadilika) |
-| `tools` / kuitwa kwa kazi | `tools` (haijabadilika) |
-| `seed` | **Toa** (haitekelezwi) |
-| `store` | `store` (wekwa `false`) |
+| `tools` / miito ya kazi | `tools` (haijabadilika) |
+| `seed` | **Ondoa** (haitumiki) |
+| `store` | `store` (imewekwa kuwa `false`) |
 | `content[].type: "text"` | `content[].type: "input_text"` |
 | `content[].type: "image_url"` | `content[].type: "input_image"` |
-| `"image_url": {"url": "..."}` | `"image_url": "..."` (mfuatiliaji mwepesi) |
+| `"image_url": {"url": "..."}` | `"image_url": "..."` (mfuatano tambarare) |
 
-Kwa mifano kamili ya kabla/baada ya msimbo, ona [cheat-sheet.md](./references/cheat-sheet.md).
+Kwa mifano kamili ya msimbo wa kabla/na baada, tazama [cheat-sheet.md](./references/cheat-sheet.md).
 
-Kwa uhamiaji wa miundombinu ya majaribio (mock, snapshot, uthibitisho), ona [test-migration.md](./references/test-migration.md).
+Kwa uhamishaji wa miundombinu ya majaribio (mocks, snapshots na assertions), tazama [test-migration.md](./references/test-migration.md).
 
-Kwa kutatua matatizo na vidokezo, ona [troubleshooting.md](./references/troubleshooting.md).
+Kwa utatuzi wa hitilafu na mambo ya kuzingatia, tazama [troubleshooting.md](./references/troubleshooting.md).
 
 ---
 
-## Uhifadhi wa Data & Hali
+## Uhifadhi wa Data na Hali
 
 - Weka `store: false` kwenye maombi yote ya Responses.
-- Usitegemee vitambulisho vya ujumbe wa awali au muktadha ulihifadhiwa kwenye seva; dumisha hali udhibitiwa na mteja na punguza metadata.
+- Usiegemee vitambulisho vya ujumbe wa awali au muktadha uliohifadhiwa kwenye seva; dhibiti hali upande wa mteja na punguza metadata.
 
 ---
 
-## Vigezo vya Kukubalika
+## Vigezo vya Kukubaliwa
 
-### Vizuizi vya kiwango cha msimbo (vyote lazima vipite)
+### Vigezo vya msimbo (lazima vyote vipite)
 
-- [ ] Hakuna mechi ya `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` katika faili zilizohamishwa.
-- [ ] Hakuna mechi ya `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — majengo yote yatumia `OpenAI`/`AsyncOpenAI` na eneo la v1.
-- [ ] Hakuna mechi ya `rg "models\.github\.ai|models\.inference\.ai\.azure"` — njia za msimbo za GitHub Models zimeondolewa.
-- [ ] Hakuna mechi ya `rg "OpenAIChatCompletionClient"` — msimbo wa MAF 1.0.0+ unatumia `OpenAIChatClient` (inayotumia API ya Responses). Kabla ya 1.0.0, sasisha kuwa `agent-framework-openai>=1.0.0`.
-- [ ] Mito yote ya `ChatOpenAI(...)` inajumuisha `use_responses_api=True`.
-- [ ] Hakuna mechi ya `rg "choices\[0\]"` — upatikanaji wote wa majibu unatumia `resp.output_text` au muundo wa output wa Responses.
-- [ ] Hakuna `response_format` ngazi ya juu; mafanikio yote ya kimuundo yanatumia `text={"format": {...}}`.
-- [ ] `openai>=1.108.1` na `azure-identity` katika `requirements.txt` au `pyproject.toml`; utegemezi umewekwa tena.
-- [ ] `store=False` imewekwa katika kila simu ya `responses.create`.
-- [ ] Hakuna `api_version` katika ujenzi wa mteja; `AZURE_OPENAI_API_VERSION` imeondolewa kutoka kwa faili za mazingira na miundombinu.
+- [ ] Hakuna matokeo ya utafutaji ya `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` kwenye faili zilizohamishwa.
+- [ ] Hakuna matokeo ya utafutaji ya `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — vijenzi vyote vinatumia `OpenAI`/`AsyncOpenAI` pamoja na endpoint ya v1.
+- [ ] Hakuna matokeo ya utafutaji ya `rg "models\.github\.ai|models\.inference\.ai\.azure"` — njia za msimbo za GitHub Models zimeondolewa.
+- [ ] Hakuna matokeo ya utafutaji ya `rg "OpenAIChatCompletionClient"` — msimbo wa MAF 1.0.0+ unatumia `OpenAIChatClient` (ambayo hutumia Responses API). Kwa matoleo ya kabla ya 1.0.0, sasisha hadi `agent-framework-openai>=1.0.0`.
+- [ ] Miito yote ya `ChatOpenAI(...)` inajumuisha `use_responses_api=True`.
+- [ ] Hakuna matokeo ya utafutaji ya `rg "choices\[0\]"` — ufikiaji wote wa majibu unatumia `resp.output_text` au taratibu ya matokeo ya Responses.
+- [ ] Hakuna `response_format` katika kiwango cha juu; matokeo yote yaliyopangwa hutumia `text={"format": {...}}`.
+- [ ] `openai>=1.108.1` na `azure-identity` katika `requirements.txt` au `pyproject.toml`; vitegemezi vimesakinishwa upya.
+- [ ] `store=False` imewekwa kwenye kila `responses.create` mwito.
+- [ ] Hakuna `api_version` katika uundaji wa mteja; `AZURE_OPENAI_API_VERSION` imeondolewa kwenye faili za env na miundombinu.
 
-### Vizuizi vya miundombinu ya majaribio (vyote lazima vipite)
+### Vigezo vya miundombinu ya majaribio (lazima vyote vipite)
 
-- [ ] Hakuna mechi ya `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
-- [ ] Hakuna mechi ya `rg "_azure_ad_token_provider" tests/` — kuthibitisha kumesasishwa kuangalia `isinstance(client, AsyncOpenAI)` au `base_url`.
-- [ ] Hakuna mechi ya `rg "prompt_filter_results|content_filter_results" tests/` — mock za kichujio maalum za Azure zimeondolewa.
-- [ ] Mock fixtures hutumia `kwargs.get("input")` si `kwargs.get("messages")`.
-- [ ] Faili za snapshot / dhahabu zimesasishwa kuwa umbo la utiririshaji la Responses (hakuna `choices[0]`, `function_call`, `logprobs`, n.k.).
-- [ ] `pytest` inapitisha bila makosa baada ya masasisho yote ya majaribio.
+- [ ] Hakuna matokeo ya utafutaji ya `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
+- [ ] Hakuna matokeo ya utafutaji ya `rg "_azure_ad_token_provider" tests/` — assertions zimesasishwa ili kukagua `isinstance(client, AsyncOpenAI)` au `base_url`.
+- [ ] Hakuna matokeo ya utafutaji ya `rg "prompt_filter_results|content_filter_results" tests/` — mocks za kichujio maalum cha Azure zimeondolewa.
+- [ ] Fixtures za mock zinatumia `kwargs.get("input")` sio `kwargs.get("messages")`.
+- [ ] Faili za snapshot / za marejeo zimesasishwa ziendane na umbo la utiririshaji la Responses (hakuna `choices[0]`, `function_call`, `logprobs`, n.k.).
+- [ ] `pytest` hupita bila hitilafu baada ya masasisho yote ya majaribio.
 
-### Vizuizi vya tabia (hakikisha kwa mkono au kupitia kifaa cha majaribio)
+### Vigezo vya tabia (thibitisha mwenyewe au kupitia mfumo wa majaribio)
 
-- [ ] **Umaliziaji wa msingi**: `responses.create` isiyotiririka inarudisha `output_text` isiyo tupu.
-- [ ] **Ulinganifu wa utiririshaji**: ikiwa msimbo wa awali ulitumia utiririshaji, msimbo uliohamishwa hutiririsha na kutoa matukio ya `response.output_text.delta` yenye tofauti zisizo tupu.
-- [ ] **Matokeo ya kimuundo**: ikiwa unatumia `text.format` yenye `json_schema`, `json.loads(resp.output_text)` inafanikiwa na inalingana na schema.
-- [ ] **Mzunguko wa kuitwa zana**: ikiwa zana zina tumika, mfano hutoa miito ya zana, app inatekeleza, na ombi linalofuata hurejesha `output_text` ya mwisho (hakuna mzunguko usioisha).
-- [ ] **Ulinganifu wa Async**: ikiwa `AsyncAzureOpenAI` ilitumika, mfano wa `AsyncOpenAI` unafanya kazi kwa `await`.
-- [ ] **Kiwango cha makosa**: hakuna makosa mapya ya 400/401/404 ikilinganishwa na msingi wa kabla ya uhamiaji.
+- [ ] **Ukamilishaji wa msingi**: isiyotiririsha `responses.create` hurejesha `output_text`.
+- [ ] **Usawa wa utiririshaji**: ikiwa msimbo wa awali ulitumia utiririshaji, msimbo uliohamishwa hutiririsha na kutoa `response.output_text.delta` matukio yenye delta zisizo tupu.
+- [ ] **Matokeo yaliyopangwa**: ikiwa unatumia `text.format` pamoja na `json_schema`, `json.loads(resp.output_text)` hufanikiwa na kuendana na taratibu.
+- [ ] **Mzunguko wa miito ya zana**: ikiwa zana zinatumika, modeli hutoa miito ya zana, programu huzitekeleza, na ombi la ufuatiliaji hurejesha `output_text` (hakuna mzunguko usioisha).
+- [ ] **Usawa wa async**: ikiwa `AsyncAzureOpenAI` ilitumika, `AsyncOpenAI` sawa hufanya kazi pamoja na `await`.
+- [ ] **Kiwango cha hitilafu**: hakuna hitilafu mpya za 400/401/au 404 ikilinganishwa na msingi wa kabla ya uhamishaji.
 
-### Yanayopaswa Kutolewa
+### Vinavyowasilishwa
 
-- Muhtasari unajumuisha faili zilizohaririwa, idadi za maeneo ya miito ya zamani kabla/baada, na hatua zinazofuata.
-- Mabadiliko ni mabadiliko ya mti wa kazi tu (hakuna commits).
+- Muhtasari unajumuisha faili zilizohaririwa, hesabu za kabla/na baada za sehemu za zamani za mwito, na hatua zinazofuata.
+- Mabadiliko ni marekebisho ya working tree pekee (hakuna commits).
 
 ---
 
 ## Mahitaji ya Toleo la SDK
 
-| Kipengee | Toleo la chini |
+| Kifurushi | Toleo la Chini Linalohitajika |
 |---------|----------------|
 | `openai` | `>=1.108.1` |
-| `azure-identity` | Ya hivi karibuni (kwa uthibitishaji wa EntraID) |
+| `azure-identity` | La Hivi Karibuni (kwa uthibitishaji wa EntraID) |
 
 ---
 
 ## Marejeleo
 
-- [Karatasi ya Mbinu — vipande vyote vya msimbo](./references/cheat-sheet.md)
-- [Uhamiaji wa Jaribio — mock, snapshot, uthibitisho](./references/test-migration.md)
-- [Matatua ya Matatizo — makosa, jedwali la hatari, vidokezo](./references/troubleshooting.md)
-- [detect_legacy.py — kijkeo kiotomatiki](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
+- [Jedwali la Muhtasari — vijisehemu vyote vya msimbo](./references/cheat-sheet.md)
+- [Uhamishaji wa Majaribio — mocks, snapshots na assertions](./references/test-migration.md)
+- [Utatuzi wa Hitilafu — hitilafu, jedwali la hatari na mambo ya kuzingatia](./references/troubleshooting.md)
+- [detect_legacy.py — kichanganuzi cha kiotomatiki](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
 - [Azure OpenAI Starter Kit](https://aka.ms/openai/start)
-- [Hati za API za Azure OpenAI Responses](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
-- [Mzunguko wa toleo la API la Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
-- [Marejeleo ya API ya OpenAI Responses](https://platform.openai.com/docs/api-reference/responses)
+- [Nyaraka za Azure OpenAI Responses API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
+- [Mzunguko wa maisha wa matoleo ya Azure OpenAI API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
+- [Marejeleo ya OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses)
 
 ---
 

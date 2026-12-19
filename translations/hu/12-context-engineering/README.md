@@ -1,184 +1,183 @@
-# Kontextusmérnökség AI ügynökök számára
+# Kontextusmérnökség AI-ügynökökhöz
 
 [![Kontextusmérnökség](../../../translated_images/hu/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
 
-> _(Kattints a fenti képre a lecke videójának megtekintéséhez)_
+> _(A fenti képre kattintva megtekintheti a lecke videóját)_
 
-Fontos megérteni az alkalmazás összetettségét, amelyhez AI ügynököt építesz, ha megbízható ügynököt szeretnél készíteni. Olyan AI ügynököket kell alkotnunk, amelyek hatékonyan kezelik az információkat, hogy összetettebb igényeket is kielégítsenek a prompt-mérnökségen túl.
+Fontos megérteni annak az alkalmazásnak az összetettségét, amelyhez AI-ügynököt építünk, hogy megbízható ügynököt hozhassunk létre. Olyan AI-ügynököket kell építenünk, amelyek hatékonyan kezelik az információkat, és így a prompttervezésen túlmutató összetett igényeket is kielégítenek.
 
-Ebben a leckében megnézzük, mi az a kontextusmérnökség, és milyen szerepet tölt be az AI ügynökök építésében.
+Ebben a leckében azt vizsgáljuk meg, mi a kontextusmérnökség, és milyen szerepet játszik az AI-ügynökök építésében.
 
 ## Bevezetés
 
-Ez a lecke az alábbiakat fogja lefedni:
+A leckében a következőket vesszük át:
 
-• **Mi a kontextusmérnökség** és miben különbözik a prompt-mérnökségtől.
+• **Mi a kontextusmérnökség** és miben különbözik a prompttervezéstől.
 
-• **Stratégiák a hatékony kontextusmérnökséghez**, beleértve az információ írását, kiválasztását, tömörítését és elkülönítését.
+• **Hatékony kontextusmérnökségi stratégiák**, beleértve az információk megírását, kiválasztását, tömörítését és elkülönítését.
 
-• **Gyakori kontextushibák**, amelyek meghiúsíthatják az AI ügynököd működését, és hogyan lehet ezeket orvosolni.
+• **Gyakori kontextushibák** amelyek kisiklatják az AI-ügynököt, és azok kijavítása.
 
 ## Tanulási célok
 
-A lecke elvégzése után tudni fogod, hogyan:
+A lecke elvégzése után meg fogja érteni, hogyan lehet:
 
-• **Határozd meg a kontextusmérnökséget** és különböztesd meg a prompt-mérnökségtől.
+• **meghatározni a kontextusmérnökséget** és megkülönböztetni a prompttervezéstől.
 
-• **Azonosítsd a kontextus kulcselemeit** a Nagy Nyelvi Modell (LLM) alkalmazásokban.
+• **azonosítani a kontextus fő összetevőit** a nagy nyelvi modelleket használó (LLM) alkalmazásokban.
 
-• **Alkalmazz stratégiákat a kontextus írására, kiválasztására, tömörítésére és elkülönítésére**, hogy javítsd az ügynök teljesítményét.
+• **stratégiákat alkalmazni a kontextus megírására, kiválasztására, tömörítésére és elkülönítésére** az ügynök teljesítményének javítása érdekében.
 
-• **Ismerd fel a gyakori kontextushibákat**, mint például mérgezés, elterelés, zavarodottság és összeütközés, valamint alkalmazz enyhítő technikákat.
+• **felismerni a gyakori kontextushibákat** például a mérgezést, a figyelemelterelést, a zavart és az ütközést, valamint enyhítő intézkedéseket alkalmazni.
 
-## Mi az a kontextusmérnökség?
+## Mi a kontextusmérnökség?
 
-AI ügynökök esetén a kontextus az, ami vezérli az AI Ügynök tervét egy adott cselekvés végrehajtására. A kontextusmérnökség az a gyakorlat, amikor biztosítjuk, hogy az AI ügynök rendelkezzen a megfelelő információval a feladat következő lépésének végrehajtásához. A kontextusablak mérete korlátozott, így ügynöképítőként olyan rendszereket és folyamatokat kell kialakítanunk, amelyek kezelik az információ hozzáadását, eltávolítását és tömörítését a kontextusablakban.
+Az AI-ügynökök esetében a kontextus határozza meg, hogy az ügynök milyen műveletek végrehajtását tervezi. A kontextusmérnökség annak biztosítását jelenti, hogy az AI-ügynök a feladat következő lépésének elvégzéséhez szükséges információkkal rendelkezzen. A kontextusablak mérete korlátozott, ezért az ügynökök fejlesztőiként olyan rendszereket és folyamatokat kell kialakítanunk, amelyek kezelik a kontextusablakban lévő információk hozzáadását, eltávolítását és tömörítését.
 
-### Prompt-mérnökség vs Kontextusmérnökség
+### Prompttervezés és kontextusmérnökség
 
-A prompt-mérnökség egyetlen statikus utasítássorozatra fókuszál, hogy hatékonyan vezérelje az AI ügynököket szabályok alkalmazásával. A kontextusmérnökség dinamikus információk halmazának kezelését jelenti, ideértve az eredeti promptot is, hogy az AI ügynök idővel rendelkezzen a szükséges információval. A kontextusmérnökség fő célja, hogy ez a folyamat ismételhető és megbízható legyen.
+A prompttervezés statikus utasítások egyetlen készletére összpontosít, amely szabályokkal hatékonyan irányítja az AI-ügynököket. A kontextusmérnökség ezzel szemben annak módja, hogy miként kezeljünk dinamikus információkészletet – beleértve a kezdeti promptot is –, hogy az AI-ügynök idővel is rendelkezzen mindazzal, amire szüksége van. A kontextusmérnökség lényege, hogy ez a folyamat megismételhető és megbízható legyen.
 
-### Kontextustípusok
+### A kontextus típusai
 
-[![Kontextustípusok](../../../translated_images/hu/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
+[![A kontextus típusai](../../../translated_images/hu/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
 
-Fontos megjegyezni, hogy a kontextus nem csupán egyetlen dolog. Az AI ügynök által szükséges információ különböző forrásokból származhat, és rajtunk múlik, hogy biztosítsuk ezekhez a forrásokhoz való hozzáférést:
+Fontos észben tartani, hogy a kontextus nem egyetlen dolog. Az AI-ügynök számára szükséges információk sokféle forrásból származhatnak, és nekünk kell gondoskodnunk arról, hogy az ügynök hozzáférjen ezekhez a forrásokhoz:
 
-A kontextus, amelyet egy AI ügynöknek kezelnie kell, az alábbiakat foglalhatja magában:
+Az AI-ügynök által kezelendő kontextus típusai többek között a következők:
 
-• **Utasítások:** Ezek az ügynök „szabályai” – promptok, rendszerüzenetek, néhány példaként bemutatott eset (amikor megmutatják az AI-nak, hogyan kell valamit csinálni), valamint az általa használható eszközök leírása. Itt találkozik a prompt-mérnökség és a kontextusmérnökség fókusza.
+• **Utasítások:** Ezek olyanok, mint az ügynök „szabályai”: promptok, rendszerüzenetek, néhány példán alapuló minták (amelyek megmutatják az AI-nak, hogyan végezzen el valamit), valamint az általa használható eszközök leírásai. Itt kapcsolódik össze a prompttervezés és a kontextusmérnökség.
 
-• **Tudás:** Tények, adatbázisokból lekért információk vagy az ügynök által felhalmozott hosszú távú emlékek. Ide tartozik a Retrieval Augmented Generation (RAG) rendszer integrálása, ha ügynöknek különféle tudásbázisokhoz és adatbázisokhoz kell hozzáférnie.
+• **Tudás:** Ide tartoznak a tények, az adatbázisokból lekért információk, illetve az ügynök által felhalmozott hosszú távú emlékek. Ez magában foglalja a Retrieval Augmented Generation, azaz a visszakereséssel bővített generálás (RAG) rendszerének integrálását is, ha az ügynöknek különböző tudástárakhoz és adatbázisokhoz kell hozzáférnie.
 
-• **Eszközök:** Külső függvények, API-k és MCP szerverek definíciói, amelyeket az ügynök hívhat, valamint az ezek használatából származó visszacsatolások (eredmények).
+• **Eszközök:** Ezek azok a külső függvények, API-k és MCP-szerverek definíciói, amelyeket az ügynök meghívhat, valamint az ezek használata során kapott visszajelzések (eredményei) .
 
-• **Beszélgetés Előzmények:** A felhasználóval folytatott folyamatban lévő párbeszéd. Az idő múlásával ezek egyre hosszabbak és összetettebbek lesznek, így egyre több helyet foglalnak el a kontextusablakban.
+• **Beszélgetési előzmények:** A felhasználóval folytatott párbeszéd. Idővel ezek a beszélgetések hosszabbá és összetettebbé válnak, így egyre több helyet foglalnak el a kontextusablakban.
 
-• **Felhasználói Preferenciák:** Az idővel megtanult információk a felhasználó kedveléseiről vagy nem kedveléseiről. Ezeket tárolni lehet, és előhívásuk segíthet fontos döntések meghozatalánál a felhasználó támogatására.
+• **Felhasználói preferenciák:** A felhasználó kedveléseiről vagy ellenérzéseiről idővel szerzett információk. Ezek eltárolhatók és előhívhatók a fontos döntések meghozatalakor, hogy segítsék a felhasználót.
 
-## Hatékony Kontextusmérnökség Stratégiái
+## Stratégiák a hatékony kontextusmérnökséghez
 
-### Tervezési Stratégiák
+### Tervezési stratégiák
 
-[![Kontextusmérnökség Legjobb Gyakorlatai](../../../translated_images/hu/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
+[![A kontextusmérnökség bevált gyakorlatai](../../../translated_images/hu/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
 
-A jó kontextusmérnökség jó tervezéssel kezdődik. Íme egy olyan megközelítés, amely segít elkezdeni gondolkodni a kontextusmérnökség alkalmazásáról:
+A jó kontextusmérnökség a megfelelő tervezéssel kezdődik. A következő megközelítés segít átgondolni, hogyan alkalmazhatja a kontextusmérnökség elvét:
 
-1. **Határozd meg az egyértelmű eredményeket** – Az AI ügynöknek kiosztott feladatok eredményeit pontosan definiálni kell. Válaszolj a kérdésre: „Hogy fog kinézni a világ, amikor az AI ügynök befejezte feladatát?” Más szóval, milyen változást, információt vagy választ kell kapnia a felhasználónak az AI ügynökkel való interakció után.
-2. **Térképezd fel a kontextust** – Miután meghatároztad az AI ügynök eredményeit, meg kell válaszolnod a kérdést: „Milyen információra van szüksége az AI ügynöknek a feladat elvégzéséhez?” Így elkezdheted térképezni, hol található meg ez az információ.
-3. **Hozz létre kontextus csatornákat** – Mivel most már tudod, hol van az információ, válaszold meg a kérdést: „Hogyan fogja az ügynök ezt az információt megszerezni?” Ezt többféleképpen lehet megtenni, beleértve a RAG használatát, MCP szerverek és más eszközök alkalmazását.
+1. **Határozza meg egyértelműen az eredményeket** – Világosan meg kell határozni, milyen eredményeket várunk az AI-ügynökökre bízott feladatoktól. Válaszolja meg a kérdést: „Milyen lesz a világ, amikor az AI-ügynök befejezte a feladatát?” Más szóval: milyen változásnak kell bekövetkeznie, milyen információhoz kell jutnia vagy milyen választ kell kapnia a felhasználónak az AI-ügynökkel való interakció után?
+2. **Térképezze fel a kontextust** – Miután meghatározta az AI-ügynök által elérendő eredményeket, válaszolnia kell a következő kérdésre: „Milyen információra van szüksége az AI-ügynöknek a feladat elvégzéséhez?” Így elkezdheti feltérképezni, hol találhatók ezek az információk.
+3. **Hozzon létre kontextusfolyamatokat** – Most, hogy már tudja, hol találhatók az információk, azt kell megválaszolnia: „Hogyan fogja az ügynök megszerezni ezeket az információkat?” Erre többféle megoldás létezik, például a RAG, az MCP-szerverek és más eszközök használata.
 
 ### Gyakorlati stratégiák
 
-A tervezés fontos, de amikor az információ elkezd beáramlani az ügynök kontextusablakába, gyakorlati stratégiákra van szükség annak kezelésére:
+A tervezés fontos, de amint az információk elkezdenek beáramlani az ügynök kontextusablakába, gyakorlati stratégiákra van szükségünk a kezelésükhöz:
 
-#### Kontextus kezelése
+#### A kontextus kezelése
 
-Bár egyes információk automatikusan kerülnek be a kontextusablakba, a kontextusmérnökség aktívabb szerepvállalást jelent az információval kapcsolatban, amit néhány stratégia segítségével meg lehet valósítani:
+Bár bizonyos információk automatikusan kerülnek be a kontextusablakba, a kontextusmérnökség aktívabb szerepvállalást jelent az információk kezelésében. Ehhez többféle stratégia is alkalmazható:
 
- 1. **Ügynök jegyzetfüzet**
- Ez lehetővé teszi, hogy egy AI ügynök jegyzeteket készítsen az aktuális feladatokról és a felhasználóval folytatott interakciókról egy munkamenet során. Ez a jegyzetfüzet a kontextusablakon kívül kell, hogy legyen, például egy fájlban vagy futásidejű objektumban, amelyet az ügynök később előhívhat, ha szükséges.
+ 1. **Az ügynök jegyzettömbje**
+ Ez lehetővé teszi, hogy az AI-ügynök egyetlen munkamenet során feljegyezze az aktuális feladattal és a felhasználói interakciókkal kapcsolatos lényeges információkat. Ennek a kontextusablakon kívül, egy fájlban vagy futásidejű objektumban kell lennie, ahonnan az ügynök szükség esetén később előhívhatja a munkamenet során.
 
  2. **Emlékek**
- A jegyzetfüzetek jók az információk egy munkameneten túli kezelésére, a hosszabb távú emlékek pedig lehetővé teszik az ügynökök számára, hogy több munkameneten át releváns információkat tároljanak és előhívjanak. Ez magában foglalhat összefoglalókat, felhasználói preferenciákat és visszajelzéseket a jövőbeni fejlesztésekhez.
+ A jegyzettömbök hasznosak az egyetlen munkamenet kontextusablakán kívüli információk kezelésére. Az emlékek lehetővé teszik, hogy az ügynökök több munkameneten át tárolják és előhívják a releváns információkat. Ezek közé tartozhatnak összefoglalók, felhasználói preferenciák és a jövőbeni fejlesztéshez felhasználható visszajelzések.
 
- 3. **Kontextus tömörítése**
-  Amint a kontextusablak nő és eléri a limitet, alkalmazhatók olyan technikák, mint az összefoglalás és a ritkítás. Ez jelentheti, hogy csak a legfontosabb információ marad meg, vagy a régebbi üzenetek eltávolítását.
+ 3. **A kontextus tömörítése**
+  Amikor a kontextusablak megtelik, és közel kerül a határértékéhez, olyan technikák alkalmazhatók, mint az összefoglalás és a rövidítés. Ez jelentheti a legfontosabb információk megtartását vagy a régebbi üzenetek eltávolítását.
   
  4. **Többügynökös rendszerek**
-  Többügynökös rendszerek fejlesztése a kontextusmérnökség egyik formája, mivel minden ügynöknek megvan a saját kontextusablaka. Annak megtervezése, hogy hogyan történik a kontextus megosztása és átadása az egyes ügynökök között, további szempontot jelent ezeknek a rendszereknek az építésekor.
+  A többügynökös rendszer fejlesztése a kontextusmérnökség egyik formája, mivel minden ügynöknek saját kontextusablaka van. A rendszerek építésekor azt is meg kell tervezni, hogyan osztjuk meg és adjuk át a kontextust a különböző ügynökök között.
   
- 5. **Sandbox környezetek**
-  Ha egy ügynöknek kódot kell futtatnia vagy nagy mennyiségű információt kell feldolgoznia egy dokumentumban, ez sok token feldolgozását igényli. Ahelyett, hogy mindez a kontextusablakban tárolódna, az ügynök használhat egy sandbox környezetet, amely képes lefuttatni a kódot, és csak az eredményeket és a többi releváns információt olvassa be.
+ 5. **Homokozókörnyezetek**
+  Ha egy ügynöknek kódot kell futtatnia vagy egy dokumentumban nagy mennyiségű információt kell feldolgoznia, az eredmények feldolgozása sok tokent igényelhet. Ahelyett, hogy mindezt a kontextusablakban tárolnánk, az ügynök homokozókörnyezetet használhat a kód futtatására, és csak az eredményeket, valamint az egyéb releváns információkat olvashatja be.
   
- 6. **Futásidejű állapot objektumok**
-   Ez úgy valósul meg, hogy információs tárolókat hozunk létre olyan helyzetek kezelésére, amikor az ügynöknek hozzáférést kell kapnia bizonyos információkhoz. Egy összetett feladat esetén ez lehetővé teszi az ügynök számára, hogy lépésről lépésre tárolja a részfeladatok eredményeit, így a kontextus csak az adott részfeladathoz kapcsolódik.
+ 6. **Futásidejű állapotobjektumok**
+   Ez információtárolók létrehozásával valósítható meg, amelyek kezelik azokat a helyzeteket, amikor az ügynöknek hozzá kell férnie bizonyos információkhoz. Összetett feladat esetén az ügynök ezekben lépésről lépésre eltárolhatja az egyes részfeladatok eredményeit, így a kontextus csak az adott részfeladathoz kapcsolódó információkat tartalmazza.
 
-#### Kontextus vizsgálata
+#### A kontextus ellenőrzése
 
-Miután alkalmaztad valamelyik stratégiát, érdemes ellenőrizni, milyen kontextust kapott valójában a következő modellhívás. Egy hasznos hibakeresési kérdés:
+E stratégiák valamelyikének alkalmazása után érdemes ellenőrizni, hogy a modell következő hívása ténylegesen mit kapott meg. Hasznos hibakeresési kérdés:
 
-> Az ügynök túl sok kontextust töltött be, rossz kontextust, vagy hiányzott neki szükséges kontextus?
+> Túl sok kontextust töltött be az ügynök, rossz kontextust töltött be, vagy kihagyta a számára szükséges kontextust?
 
-A kérdés megválaszolásához nem szükséges a nyers promptokat, eszköz kimeneteket vagy memória tartalmakat naplózni. A gyártásban előnyben részesítsd a kisebb kontextusvizsgálati rekordokat, amelyek számlálásokat, azonosítókat, hash-kódokat és szabályzati címkéket tartalmaznak:
+A kérdés megválaszolásához nem kell naplózni a nyers promptokat, az eszközök kimeneteit vagy az emlékek tartalmát. Éles környezetben inkább olyan rövid kontextus-ellenőrzési rekordokat használjon, amelyek darabszámokat, azonosítókat, hash-eket és szabályzati címkéket rögzítenek:
 
-- **Kiválasztás:** Kövesd nyomon, hány jelölt tömböt, eszközt vagy memóriát vizsgáltak meg, hányat választottak ki, és mely szabály vagy pontszám miatt szűrtek ki másokat.
-- **Tömörítés:** Rögzítsd a forrás tartományt vagy a nyomkövetési azonosítót, az összefoglaló azonosítóját, becsült token számot tömörítés előtt és után, valamint azt, hogy a nyers tartalom kizárásra került-e a következő hívásból.
-- **Elkülönítés:** Jegyezd fel, melyik részfeladat futott külön ügynökben, munkamenetben vagy sandboxban, milyen kötött összefoglaló tért vissza, és hogy a nagy eszközkimenet kívül maradt-e a fő ügynök kontextusán.
-- **Memória és RAG:** Tárold a lekért dokumentumazonosítókat, memóriaazonosítókat, pontszámokat, kiválasztott azonosítókat és az átfogalmazási státuszt a teljes lekért szöveg helyett.
-- **Biztonság és adatvédelem:** Előnyben részesítsd a hash-kódokat, azonosítókat, token-vödröket és szabályzati címkéket a kényes prompt szöveg, eszközargumentumok, eszközeredmények vagy felhasználói memória tartalmak helyett.
+- **Kiválasztás:** Kövesse nyomon, hogy hány lehetséges szövegrészletet, eszközt vagy emléket vettek számításba, ezek közül hányat választottak ki, valamint azt, hogy milyen szabály vagy pontszám alapján szűrték ki a többit.
+- **Tömörítés:** Rögzítse a forrástartományt vagy a trace id-t, az összefoglaló azonosítóját, a tömörítés előtti és utáni becsült tokenszámot, valamint azt, hogy a nyers tartalom kimaradt-e a következő hívásból.
+- **Elkülönítés:** Jegyezze fel, melyik részfeladat futott külön ügynökben, munkamenetben vagy homokozóban, milyen korlátozott összefoglaló érkezett vissza, illetve hogy a nagy eszközkimenet a szülőügynök kontextusán kívül maradt-e.
+- **Memória és RAG:** A teljes lekért szöveg helyett tárolja a lekért dokumentumok azonosítóit, a memóriaazonosítókat, a pontszámokat, a kiválasztott azonosítókat és a kitakarás állapotát.
+- **Biztonság és adatvédelem:** Az érzékeny prompts szövege, eszközargumentumok, eszközeredmények vagy felhasználói emlékek tartalma helyett részesítse előnyben a hash-eket, azonosítókat, tokenkategóriákat és szabályzati címkéket.
 
-A cél nem több kontextus tárolása, hanem elegendő bizonyíték hagyása, hogy a fejlesztő meg tudja mondani, melyik kontextusstratégia futott le és hogy az a következő modellhívást a szándékolt módon változtatta meg.
+A cél nem az, hogy több kontextust őrizzünk meg. Csupán annyi bizonyítékot kell hagynunk, hogy a fejlesztő meg tudja állapítani, melyik kontextusstratégia futott le, és a kívánt módon módosította-e a modell következő hívását.
 
-### Kontextusmérnökség példa
+### Példa a kontextusmérnökségre
 
-Tegyük fel, hogy egy AI ügynököt szeretnénk arra kérni, hogy **"Foglaljon nekem egy utazást Párizsba."**
+Tegyük fel, hogy azt szeretnénk, ha egy AI-ügynök **"Foglaljon nekem egy utat Párizsba."**
 
-• Egy egyszerű ügynök, amely csak prompt-mérnökséget használ, lehet, hogy csak azt válaszolja: **"Rendben, mikor szeretnél Párizsba utazni?"** Csak az adott pillanatban feltett kérdést dolgozza fel.
+• Egy egyszerű, kizárólag prompttervezést használó ügynök talán csak ennyit válaszolna: **"Rendben, mikor szeretne Párizsba utazni?**". Csak a közvetlenül feltett kérdését dolgozta fel, abban a pillanatban, amikor a felhasználó feltette.
 
-• Egy ügynök, amely a kontextusmérnökségi stratégiákat alkalmazza, ennél sokkal többet tesz. Mielőtt válaszolna, a rendszere lehet, hogy:
+• A tárgyalt kontextusmérnökségi stratégiákat alkalmazó ügynök ennél sokkal többet tenne. Mielőtt válaszolna, a rendszere például:
 
-  ◦ **Ellenőrzi a naptáradat**, hogy szabad időpontokat találjon (valós idejű adatok lekérése).
+  ◦ **ellenőrizné a naptárát** a szabad időpontokért (valós idejű adatok lekérésével).
 
- ◦ **Felidézi a korábbi utazási preferenciáidat** (hosszú távú memóriából), mint például a kedvenc légitársaságod, költségvetésed vagy az, hogy közvetlen járatokat preferálsz-e.
+ ◦ **felidézné korábbi utazási preferenciáit** (a hosszú távú memóriából) például az előnyben részesített légitársaságot, a költségkeretet vagy azt, hogy a közvetlen járatokat részesíti-e előnyben.
 
- ◦ **Azonosítja az elérhető eszközöket** a repülőjegy- és szállásfoglaláshoz.
+ ◦ **azonosítaná az elérhető eszközöket** a repülőjegy- és szállásfoglaláshoz.
 
-- Majd egy példa válasz lehet: "Szia [A te neved]! Látom, hogy az október első hetében szabad vagy. Keressek közvetlen járatokat Párizsba a [Kedvenc légitársaság]-nál a szokásos [Költségvetés] kereteden belül?" Ez a gazdagabb, kontextus-értő válasz jól szemlélteti a kontextusmérnökség erejét.
+- Ezután például így válaszolhatna: „Szia [Your Name]! Látom, hogy október első hetében ráér. Keressek közvetlen járatokat Párizsba a [Preferred Airline] az Ön szokásos, [Budget]keretén belül?” Ez a gazdagabb, kontextust figyelembe vevő válasz jól mutatja a kontextusmérnökség erejét.
 
 ## Gyakori kontextushibák
 
 ### Kontextusmérgezés
 
-**Mi ez:** Amikor egy hallucináció (hamis információ, amelyet az LLM generál) vagy hiba bekerül a kontextusba és ismételten hivatkoznak rá, az ügynök lehetetlen célokat tűz ki vagy értelmetlen stratégiákat dolgoz ki.
+**Mi ez?:** Amikor egy hallucináció (az LLM által generált hamis információ) vagy egy hiba bekerül a kontextusba, és az ügynök ismételten hivatkozik rá, így lehetetlen célokat próbál elérni vagy értelmetlen stratégiákat alakít ki.
 
-**Mit tegyél:** Vezess be **kontextus érvényesítést** és **karantént**. Érvényesítsd az információkat mielőtt azok bekerülnének a hosszú távú memóriába. Ha potenciális mérgezést észlelsz, indíts új kontextus-vonalakat, hogy megakadályozd a rossz információ terjedését.
+**Mit tegyünk?:** Alkalmazzon **kontextusellenőrzést** és **elkülönítést**. Ellenőrizze az információkat, mielőtt bekerülnek a hosszú távú memóriába. Ha potenciális mérgezést észlel, indítson új kontextusszálakat, hogy megakadályozza a hibás információ terjedését.
 
-**Utazásfoglalási példa:** Az ügynököd hallucinál egy **közvetlen járatot egy kis helyi repülőtérről egy távoli nemzetközi városba**, amely valójában nem kínál nemzetközi járatokat. Ez a nem létező járat részlete bekerül a kontextusba. Később, amikor az ügynökhöz fordulsz foglalásért, állandóan próbál jegyeket találni erre a lehetetlen járatra, ami ismételt hibákhoz vezet.
+**Példa az utazásfoglalásra:** Az ügynök hallucinál egy **közvetlen járatot egy kisebb helyi repülőtérről egy távoli nemzetközi városba** amely valójában nem is indít nemzetközi járatokat. Ez a nem létező járatra vonatkozó adat bekerül a kontextusba. Később, amikor arra kéri az ügynököt, hogy foglaljon, az újra és újra megpróbál jegyet keresni erre a lehetetlen útvonalra, ami ismétlődő hibákhoz vezet.
 
-**Megoldás:** Vezess be egy lépést, amely **valós idejű API-val ellenőrzi a járat létezését és útvonalat** _mielőtt_ a járat részlet bekerül az ügynök működési kontextusába. Ha az ellenőrzés sikertelen, a hibás információ „karanténba” kerül, és nem használják tovább.
+**Megoldás:** Vezessen be egy lépést, amely **valós idejű API-val ellenőrzi a járatok és útvonalak létezését** _mielőtt_ a járatra vonatkozó adat bekerülne az ügynök munkakontextusába. Ha az ellenőrzés sikertelen, a hibás információ „karanténba kerül”, és a továbbiakban nem használják fel.
 
-### Kontextuselterelés
+### Kontextusból eredő figyelemelterelés
 
-**Mi ez:** Amikor a kontextus olyan nagy lesz, hogy a modell túlzottan az összegyűjtött előzményekre koncentrál ahelyett, hogy a tanulás során szerzett ismereteket használná, ismétlődő vagy haszontalan cselekvésekhez vezetve. A modellek még a kontextusablak telítődése előtt hibázni kezdenek.
+**Mi ez?:** Amikor a kontextus annyira nagyra nő, hogy a modell túlságosan az összegyűlt előzményekre összpontosít, és nem arra, amit a tanítás során megtanult. Ez ismétlődő vagy haszontalan műveletekhez vezethet. A modellek már azelőtt is hibázni kezdhetnek, hogy a kontextusablak megtelne.
 
-**Mit tegyél:** Használj **kontextus összefoglalást**. Időszakosan tömörítsd az összegyűlt információkat rövidebb összefoglalókba, megtartva a fontos részleteket, miközben eltávolítod a felesleges előzményeket. Ez segít „újraindítani” a fókuszt.
+**Mit tegyünk?:** Használjon **kontextus-összefoglalást**. Rendszeresen tömörítse rövidebb összefoglalókba az összegyűlt információkat, megtartva a fontos részleteket és eltávolítva a fölösleges előzményeket. Ez segít „újraindítani” a fókuszt.
 
-**Utazásfoglalási példa:** Hosszú ideje beszélgetsz különböző álomutazási célokról, beleértve egy részletes beszámolót a két évvel ezelőtti hátizsákos utadról. Amikor végül arra kéred, hogy **„találj egy olcsó járatot a következő hónapra”**, az ügynök belebonyolódik a régi, relevánsatlan részletekbe, és folyton az utazófelszerelésed vagy korábbi útiterv részleteit kérdezi, figyelmen kívül hagyva a jelenlegi kérésedet.
+**Példa az utazásfoglalásra:** Már hosszú ideje beszélgetnek különféle álomutazási célpontokról, többek között részletesen felelevenítik a két évvel ezelőtti hátizsákos útját. Amikor végül azt kéri, hogy **"keressen nekem egy olcsó repülőjegyet** **a következő hónapra****,"** az ügynök belegabalyodik a régi, irreleváns részletekbe, és tovább kérdez a hátizsákos felszereléséről vagy a korábbi útiterveiről, miközben figyelmen kívül hagyja az aktuális kérését.
 
-**Megoldás:** Egy bizonyos mennyiségű forduló után vagy amikor a kontextus túl nagy lesz, az ügynöknek **összefoglalnia kell a beszélgetés legfrissebb és legfontosabb részeit** – a jelenlegi utazási dátumaidra és célpontodra koncentrálva –, és ezt a tömörített összefoglalót használnia a következő LLM híváshoz, miközben elveti a kevésbé releváns múltbeli beszélgetést.
+**Megoldás:** Bizonyos számú forduló után, vagy ha a kontextus túl nagyra nő, az ügynöknek **össze kell foglalnia a beszélgetés legutóbbi és legrelevánsabb részeit** – az aktuális utazási dátumokra és úti célra összpontosítva –, majd ezt a tömörített összefoglalót kell használnia a következő LLM-híváshoz, a kevésbé releváns korábbi beszélgetés elhagyásával.
 
-### Kontextuszavar
+### Kontextusból eredő zavar
 
-**Mi ez:** Amikor felesleges kontextus, gyakran túl sok elérhető eszköz formájában, rossz válaszokat generál vagy nem releváns eszközöket hív meg a modell. A kisebb modellek különösen hajlamosak erre.
+**Mi ez?:** Amikor a szükségtelen kontextus – gyakran a túl sok rendelkezésre álló eszköz miatt – arra készteti a modellt, hogy rossz válaszokat adjon vagy irreleváns eszközöket hívjon meg. A kisebb modellek különösen hajlamosak erre.
 
-**Mit tegyél:** Vezess be **eszközök kiválasztásának kezelését** RAG technikák használatával. Tárold az eszközök leírását egy vektoriális adatbázisban, és válaszd ki _csak_ a legrelevánsabb eszközöket az adott feladathoz. Kutatások szerint 30 alatti eszközválasztás javasolt.
+**Mit tegyünk?:** Alkalmazzon **eszközkészlet-kezelést** RAG-technikák használatával. Tárolja az eszközleírásokat egy vektoradatbázisban, és válassza ki _csak_ az egyes feladatokhoz leginkább releváns eszközöket. Kutatások szerint érdemes 30 alatt tartani a kiválasztott eszközök számát.
 
-**Utazásfoglalási példa:** Az ügynököd számos eszközhöz fér hozzá: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, stb. Megkérdezed: **„Mi a legjobb módja a közlekedésnek Párizsban?”** Az eszközök nagy száma miatt az ügynök zavarba jön, és megpróbálja hívni a `book_flight`-et _Párizson belül_, vagy a `rent_car`-t, holott te inkább tömegközlekedést preferálsz, mert az eszközleírások átfedik egymást, vagy nem tudja felismerni a legjobbat.
+**Példa az utazásfoglalásra:** Az ügynök több tucat eszközhöz fér hozzá: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, és így tovább. Ön pedig ezt kérdezi: **"„Mi a legjobb módja annak, hogy közlekedjek Párizsban?"** A rengeteg eszköz miatt az ügynök összezavarodik, és megpróbálja meghívni a következőt: `book_flight` _valamin belül_ vagy a következőt: `rent_car` pedig Ön a tömegközlekedést részesíti előnyben, mivel az eszközleírások átfedhetik egymást, vagy az ügynök egyszerűen nem tudja eldönteni, melyik a legjobb.
 
-**Megoldás:** Használj **RAG-et az eszközleírások fölött**. Amikor a közlekedést kérdezed Párizsban, a rendszer dinamikusan lekéri _csak_ a legrelevánsabb eszközöket, mint a `rent_car` vagy `public_transport_info`, kérésed alapján, így egy fókuszált eszközkészletet mutat az LLM-nek.
+**Megoldás:** Használjon **RAG-ot az eszközleírások felett**. Amikor arról kérdez, hogyan közlekedjen Párizsban, a rendszer dinamikusan lekéri _csak_ a leginkább releváns eszközöket, például a következőt: `rent_car` vagy a következőt: `public_transport_info` a lekérdezése alapján, majd a fókuszált eszközkészletet adja át az LLM-nek.
 
 ### Kontextusütközés
 
-**Mi ez:** Amikor ellentmondásos információk vannak a kontextusban, ami következetlen érveléshez vagy rossz végső válaszokhoz vezet. Ez gyakran akkor fordul elő, amikor az információk fokozatosan érkeznek, és a korai, helytelen feltételezések még mindig benne maradnak a kontextusban.
+**Mi ez?:** Amikor a kontextus egymásnak ellentmondó információkat tartalmaz, ami következetlen gondolatmenethez vagy rossz végső válaszokhoz vezet. Ez gyakran akkor fordul elő, amikor az információk több lépésben érkeznek, és a korai, hibás feltételezések a kontextusban maradnak.
 
-**Mit tegyél:** Használj **kontextus-ritkítást** és **átterhelést**. A ritkítás azt jelenti, hogy eltávolítod a régi vagy ellentmondásos információkat, amint új részletek érkeznek. Az átterhelés külön „jegyzetfüzetet” (scratchpad) ad a modellnek, hogy ott dolgozza fel az információkat a fő kontextus rendetlenítése nélkül.
+**Mit tegyünk?:** Használjon **kontextustisztítást** és **kiszervezést**. A tisztítás az elavult vagy ellentmondó információk eltávolítását jelenti, amikor új részletek érkeznek. A kiszervezés külön „jegyzettömb-munkaterületet” biztosít a modellnek az információk feldolgozásához, így azok nem zsúfolják tele a fő kontextust.
 
+**Utazásfoglalási példa:** Kezdetben azt mondod az ügynöködnek, **"Turistaosztályon szeretnék repülni."** Később a beszélgetés során meggondolod magad, és azt mondod, **"Igazából ezen az úton inkább business osztályon szeretnék utazni."** Ha mindkét utasítás a kontextusban marad, az ügynök ellentmondásos keresési eredményeket kaphat, vagy összezavarodhat, hogy melyik preferenciát részesítse előnyben.
 
-**Utazási foglalás példája:** Először az ügynöködnek azt mondod, **„Gazdaságos osztályon szeretnék repülni.”** Később a beszélgetés során meggondolod magad, és azt mondod, **„Valójában ezen az úton üzleti osztályra váltsunk.”** Ha mindkét utasítás megmarad a kontextusban, az ügynök ellentmondásos keresési eredményeket kaphat, vagy összezavarodhat, hogy melyik preferenciát helyezze előtérbe.
+**Megoldás:** Alkalmazz **kontextusritkítást**. Amikor egy új utasítás ellentmond egy réginek, a régebbi utasítás törlődik vagy kifejezetten felülírják a kontextusban. Alternatívaként az ügynök használhat egy **jegyzettömböt** az ellentmondó preferenciák összeegyeztetésére a döntés előtt, így biztosítva, hogy a cselekvéseit csak a végső, következetes utasítás irányítsa.
 
-**Megoldás:** Vezessük be a **kontextus lekicsinyítést**. Amikor egy új utasítás ellentmond a réginek, a régebbi utasítás eltávolításra kerül vagy kifejezetten felülírásra a kontextusban. Alternatívaként az ügynök használhat egy **vázlatfüzetet**, hogy egyeztesse az ellentmondó preferenciákat mielőtt döntést hoz, biztosítva, hogy csak a végleges, egységes utasítás irányítsa a cselekedeteit.
+## Több kérdésed van a kontextustervezésről?
 
-## További kérdéseid vannak a kontextus kialakításáról?
+Csatlakozz a [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) közösséghez, ahol találkozhatsz más tanulókkal, részt vehetsz fogadóórákon, és választ kaphatsz az AI-ügynökökkel kapcsolatos kérdéseidre.
+## Előző lecke
 
-Csatlakozz a [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) közösséghez, hogy találkozz más tanulókkal, részt vegyél nyitott beszélgetéseken, és választ kapj az AI ügynökeiddel kapcsolatos kérdéseidre.
-## Előző Lecke
+[Ügynöki protokollok](../11-agentic-protocols/README.md)
 
-[Agentikus protokollok](../11-agentic-protocols/README.md)
+## Következő lecke
 
-## Következő Lecke
-
-[Memória az AI ügynökök számára](../13-agent-memory/README.md)
+[Memória az AI-ügynökök számára](../13-agent-memory/README.md)
 
 ---
 

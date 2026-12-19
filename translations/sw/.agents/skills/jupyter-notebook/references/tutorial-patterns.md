@@ -1,17 +1,16 @@
-# Mifumo ya Mafunzo
+# Miundo ya Mafunzo
 
-Tumia muundo huu kwa kufundisha na maelekezo ya hatua kwa hatua:
+Tumia muundo huu kufundishia na kuonyesha hatua kwa hatua:
 
-- Hadhira, mahitaji ya awali, na malengo ya kujifunza: sema ni kwa nani, orodhesha wanachohitaji kujua tayari, na eleza watakavyoweza kufanya mwishoni.
-- Muhtasari: toa muhtasari mfupi uliopangwa kwa nambari ili wasomaji wapitie kwa haraka.
-- Mtiririko wa hatua kwa hatua: ambatanisha maelezo mafupi ya markdown na seli ndogo ya msimbo inayotekeleza yenyewe na ufasiri mfupi wa matokeo.
-- Mazoezi: jumuisha angalau zoezi moja linalosisitiza dhana kuu na utoe muundo wa jibu katika seli inayofuata.
-- Makosa ya kawaida na nyongeza: taja kosa moja la kawaida na jinsi ya kulitatua, na pendekeza nyongeza moja ya hiari kwa wasomaji wenye udadisi.
+- Hadhira, mahitaji ya awali na malengo ya kujifunza: eleza ni kwa ajili ya nani, orodhesha mambo ambayo wanapaswa kuwa tayari wanayajua, na taja watakachoweza kufanya kufikia mwisho.
+- Muhtasari: toa muhtasari mfupi wenye nambari ili wasomaji waweze kuupitia kwa haraka.
+- Mtiririko wa hatua kwa hatua: oanisha maelezo mafupi ya Markdown na kisanduku kidogo cha msimbo kinachoweza kuendeshwa chenyewe, pamoja na ufafanuzi mfupi wa matokeo.
+- Mazoezi: jumuisha angalau zoezi moja linalosisitiza dhana kuu na utoe kiolezo cha jibu katika kisanduku kinachofuata.
+- Mitego na upanuzi: taja kosa moja la kawaida na jinsi ya kulirekebisha, na upendekeze upanuzi mmoja wa hiari kwa wasomaji wadadisi.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Taarifa ya kutokuwa na dhamana:
-
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au ukosefu wa usahihi. Nyaraka ya asili katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo chenye mamlaka. Kwa taarifa muhimu, inapendekezwa kutumia tafsiri ya mtaalamu wa kibinadamu. Hatuwajibiki kwa kutokuelewana au tafsiri potofu zitokanazo na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

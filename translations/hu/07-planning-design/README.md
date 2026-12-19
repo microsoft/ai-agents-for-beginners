@@ -1,55 +1,55 @@
 [![Tervezési mintázat](../../../translated_images/hu/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Kattints a fenti képre a lecke videójának megtekintéséhez)_
+> _(A lecke videójának megtekintéséhez kattintson a fenti képre)_
 
-# Tervezés
+# A tervezés megtervezése
 
 ## Bevezetés
 
-A leckében a következőket vesszük át:
+A lecke a következőket tárgyalja:
 
-* Világos, átfogó cél meghatározása és egy összetett feladat kezelhető részfeladatokra bontása.
-* Strukturált kimenet használata a megbízhatóbb és géppel olvasható válaszok érdekében.
+* Egyértelmű, átfogó cél meghatározása, valamint az összetett feladat kisebb, kezelhető részekre bontása.
+* Strukturált kimenet használata a megbízhatóbb, géppel feldolgozható válaszok érdekében.
 * Eseményvezérelt megközelítés alkalmazása a dinamikus feladatok és a váratlan bemenetek kezelésére.
 
 ## Tanulási célok
 
-A lecke elvégzése után megérted a következőket:
+A lecke elvégzése után megismeri a következőket:
 
-* Átfogó cél meghatározása és kitűzése egy AI-ügynök számára, biztosítva, hogy az egyértelműen tudja, mit kell elérnie.
-* Egy összetett feladat kezelhető részfeladatokra bontása és logikus sorrendbe rendezése.
-* Az ügynökök felvértezése a megfelelő eszközökkel (pl. keresőeszközökkel vagy adatelemző eszközökkel), annak eldöntése, hogy mikor és hogyan használják őket, valamint a felmerülő váratlan helyzetek kezelése.
+* Átfogó cél meghatározása és kitűzése egy AI-ügynök számára, hogy egyértelműen tudja, mit kell elérnie.
+* Összetett feladat felbontása kezelhető részfeladatokra, valamint ezek logikus sorrendbe rendezése.
+* Az ügynökök ellátása a megfelelő eszközökkel (például keresőeszközökkel vagy adatelemző eszközökkel), annak eldöntése, hogy mikor és hogyan használják őket, valamint a felmerülő váratlan helyzetek kezelése.
 * A részfeladatok eredményeinek értékelése, a teljesítmény mérése és a műveletek ismételt finomítása a végső kimenet javítása érdekében.
 
 ## Az átfogó cél meghatározása és a feladat lebontása
 
 ![Célok és feladatok meghatározása](../../../translated_images/hu/defining-goals-tasks.d70439e19e37c47a.webp)
 
-A valós feladatok többsége túl összetett ahhoz, hogy egyetlen lépésben meg lehessen oldani. Az AI-ügynöknek tömör célra van szüksége, amely irányt ad a tervezésének és a műveleteinek. Például vegyük a következő célt:
+A valós feladatok többsége túl összetett ahhoz, hogy egyetlen lépésben megoldható legyen. Az AI-ügynöknek szüksége van egy tömör célra, amely irányt ad a tervezésének és a műveleteinek. Vegyük például a következő célt:
 
     "Generate a 3-day travel itinerary."
 
-Bár egyszerű megfogalmazni, még pontosításra szorul. Minél világosabb a cél, annál jobban tud az ügynök (és az együttműködő emberek) a megfelelő eredmény elérésére összpontosítani, például egy átfogó útiterv elkészítésére, amely repülőjárat-lehetőségeket, szállodai ajánlásokat és programjavaslatokat tartalmaz.
+Bár egyszerű megfogalmazni, pontosítani kell. Minél világosabb a cél, annál jobban (az ügynök és az emberi közreműködők) összpontosíthatnak a megfelelő eredmény elérésére, például egy átfogó útiterv elkészítésére, amely repülési lehetőségeket, szállodajavaslatokat és programötleteket is tartalmaz.
 
-### A feladat lebontása
+### Feladatbontás
 
-A nagy vagy bonyolult feladatok kezelhetőbbé válnak, ha kisebb, célorientált részfeladatokra bontjuk őket.
-Az útiterv példájánál a célt a következő részfeladatokra bonthatod:
+A nagy vagy összetett feladatok könnyebben kezelhetők, ha kisebb, célorientált részfeladatokra bontjuk őket.
+Az útiterv példájánál maradva, a célt a következőkre bonthatja:
 
 * Repülőjegy-foglalás
-* Szállodafoglalás
+* Szállásfoglalás
 * Autóbérlés
 * Személyre szabás
 
-Ezután minden részfeladattal külön ügynökök vagy folyamatok foglalkozhatnak. Az egyik ügynök például a legjobb repülőjegy-ajánlatok keresésére szakosodhat, egy másik a szállodafoglalásokra összpontosíthat, és így tovább. Egy koordináló vagy „lefelé irányuló” ügynök ezután egyetlen összefüggő útitervvé állíthatja össze ezeket az eredményeket a végfelhasználó számára.
+Ezután minden részfeladatot külön erre kijelölt ügynökök vagy folyamatok végezhetnek el. Az egyik ügynök a legjobb repülőjegy-ajánlatok keresésére szakosodhat, egy másik pedig a szállásfoglalásra, és így tovább. Egy koordináló, más néven „downstream” ügynök ezután egyetlen, egységes útitervvé állíthatja össze az eredményeket a végfelhasználó számára.
 
-Ez a moduláris megközelítés fokozatos továbbfejlesztést is lehetővé tesz. Például hozzáadhatsz külön ügynököket az éttermi ajánlásokhoz vagy a helyi programjavaslatokhoz, és idővel finomíthatod az útitervet.
+Ez a moduláris megközelítés fokozatos fejlesztéseket is lehetővé tesz. Például külön ügynököket adhat hozzá étteremajánlásokhoz vagy helyi programjavaslatokhoz, majd idővel tovább finomíthatja az útitervet.
 
 ### Strukturált kimenet
 
-A nagy nyelvi modellek (LLM-ek) strukturált kimenetet (pl. JSON-t) tudnak létrehozni, amelyet a későbbi ügynökök vagy szolgáltatások könnyebben feldolgozhatnak. Ez különösen hasznos többügynökös környezetben, ahol a tervezési kimenet kézhezvétele után végrehajthatjuk ezeket a feladatokat.
+A nagy nyelvi modellek (LLM-ek) strukturált kimenetet tudnak generálni (például JSON-t) amelyet a további feldolgozást végző ügynökök vagy szolgáltatások könnyebben értelmezhetnek és feldolgozhatnak. Ez különösen hasznos többügynökös környezetben, ahol a tervezési kimenet kézhezvétele után végrehajthatjuk ezeket a feladatokat.
 
-A következő Python-kódrészlet egy egyszerű tervezőügynököt mutat be, amely részfeladatokra bont egy célt, és strukturált tervet állít elő:
+Az alábbi Python-kódrészlet egy egyszerű tervezőügynököt mutat be, amely részfeladatokra bont egy célt, majd strukturált tervet készít:
 
 ```python
 from pydantic import BaseModel
@@ -113,14 +113,14 @@ pprint(json.loads(response_content))
 
 ### Tervezőügynök többügynökös összehangolással
 
-Ebben a példában egy szemantikus útválasztó ügynök felhasználói kérést kap (pl. „Szállodai tervre van szükségem az utazásomhoz.”).
+Ebben a példában egy Semantic Router Agent felhasználói kérést kap (például: „Szállástervre van szükségem az utazásomhoz.”).
 
 A tervező ezután:
 
-* Megkapja a szállodai terv kérését: A tervező feldolgozza a felhasználó üzenetét, majd egy rendszerszintű prompt alapján (amely tartalmazza az elérhető ügynökök adatait) strukturált utazási tervet készít.
-* Felsorolja az ügynököket és eszközeiket: Az ügynökregiszter tartalmazza az ügynökök listáját (pl. a repülőjáratokkal, szállodákkal, autóbérléssel és programokkal foglalkozókat), valamint az általuk kínált függvényeket vagy eszközöket.
-* A tervet a megfelelő ügynökökhöz irányítja: A részfeladatok számától függően a tervező vagy közvetlenül egy dedikált ügynöknek küldi az üzenetet (egyetlen feladatos helyzetekben), vagy egy csoportos csevegést kezelőn keresztül koordinálja a többügynökös együttműködést.
-* Összefoglalja az eredményt: Végül a tervező az áttekinthetőség érdekében összefoglalja az elkészült tervet.
+* Fogadja a szállástervre vonatkozó kérést: A tervező feldolgozza a felhasználó üzenetét, majd egy rendszerprompt alapján (amely tartalmazza az elérhető ügynökök adatait), strukturált útitervet készít.
+* Felsorolja az ügynököket és az eszközeiket: Az ügynöknyilvántartás az ügynökök listáját tárolja (például a repülőjegyekkel, szállással, autóbérléssel és programokkal foglalkozó ügynökökét) valamint az általuk kínált függvényeket vagy eszközöket.
+* A tervet a megfelelő ügynökökhöz irányítja: A részfeladatok számától függően a tervező közvetlenül egy erre kijelölt ügynöknek küldi el az üzenetet (egyetlen feladat esetén) vagy többügynökös együttműködés esetén egy csoportos csevegést kezelő koordinátoron keresztül hangolja össze a munkát.
+* Összefoglalja az eredményt: Végül a tervező az érthetőség kedvéért összefoglalja az elkészült tervet.
 A következő Python-kódminta szemlélteti ezeket a lépéseket:
 
 ```python
@@ -189,7 +189,7 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-A következő a korábbi kód kimenete; ezt a strukturált kimenetet felhasználhatod arra, hogy az útitervet az `assigned_agent` segítségével a megfelelő helyre irányítsd, majd összefoglald a végfelhasználónak.
+Az előző kód kimenete a következő; ezt a strukturált kimenetet felhasználhatja az útiterv továbbítására `assigned_agent` és a végfelhasználónak szánt összefoglalására.
 
 ```json
 {
@@ -220,15 +220,15 @@ A következő a korábbi kód kimenete; ezt a strukturált kimenetet felhasznál
 }
 ```
 
-Fejezd be a [Foundry-jegyzetfüzet beállítását](../00-course-setup/README.md#verify-your-setup), majd futtasd a [tervezési jegyzetfüzetet](./code_samples/07-python-agent-framework.ipynb). A foglalási eszközök szimuláltak; nincs szükség utazási szolgáltatásokhoz tartozó hitelesítő adatokra.
+Végezze el a következőt: [Foundry-jegyzetfüzet beállítása](../00-course-setup/README.md#verify-your-setup), majd futtassa a következőt: [tervezési jegyzetfüzet](./code_samples/07-python-agent-framework.ipynb). A foglalási eszközök szimuláltak; nincs szükség utazási szolgáltatásokhoz tartozó hitelesítő adatokra.
 
 ### Iteratív tervezés
 
-Egyes feladatok oda-vissza egyeztetést vagy újratervezést igényelnek, amikor az egyik részfeladat eredménye befolyásolja a következőt. Ha például az ügynök egy váratlan adatformátumot fedez fel a repülőjegyek foglalása közben, lehet, hogy módosítania kell a stratégiáján, mielőtt továbblép a szállodafoglalásra.
+Egyes feladatok oda-vissza egyeztetést vagy újratervezést igényelnek, amikor az egyik részfeladat eredménye befolyásolja a következőt. Ha például az ügynök váratlan adatformátumot talál a repülőjegyek foglalása közben, előfordulhat, hogy módosítania kell a stratégiáján, mielőtt áttér a szállásfoglalásra.
 
-Emellett a felhasználói visszajelzés (pl. ha valaki úgy dönt, hogy inkább egy korábbi járatot választana) részleges újratervezést indíthat el. Ez a dinamikus, iteratív megközelítés biztosítja, hogy a végső megoldás összhangban legyen a valós korlátokkal és a változó felhasználói preferenciákkal.
+Emellett a felhasználói visszajelzés (például ha egy ember úgy dönt, hogy inkább egy korábbi járatot választana) részleges újratervezést indíthat el. Ez a dinamikus, iteratív megközelítés biztosítja, hogy a végső megoldás igazodjon a valós korlátokhoz és a változó felhasználói preferenciákhoz.
 
-pl. mintakód
+példakód
 
 ```python
 import os
@@ -256,19 +256,19 @@ response = client.create_response(
 # .. re-plan and send the tasks to respective agents
 ```
 
-Átfogóbb tervezéshez tekintsd meg a Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogbejegyzését</a>, amely az összetett feladatok megoldásáról szól.
+Átfogóbb tervezéshez tekintse meg a Magnetic One-t <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogbejegyzést</a> az összetett feladatok megoldásáról.
 
 ## Összefoglalás
 
-Ebben a cikkben egy példán keresztül megvizsgáltuk, hogyan hozhatunk létre olyan tervezőt, amely dinamikusan kiválasztja a definiált, elérhető ügynököket. A tervező kimenete részfeladatokra bontja a feladatokat, és hozzárendeli az ügynököket a végrehajtásukhoz. Feltételezzük, hogy az ügynökök hozzáférnek a feladat végrehajtásához szükséges függvényekhez/eszközökhöz. Az ügynökök mellett további mintákat is beépíthetsz, például önreflexiót, összefoglalót és körkörös csevegést a további testreszabás érdekében.
+Ebben a cikkben egy példán keresztül megvizsgáltuk, hogyan hozhatunk létre olyan tervezőt, amely dinamikusan kiválasztja a meghatározott, elérhető ügynököket. A tervező kimenete felbontja a feladatokat, és végrehajtásukhoz hozzárendeli az ügynököket. Feltételezzük, hogy az ügynökök hozzáférnek a feladat elvégzéséhez szükséges függvényekhez/a feladat végrehajtásához szükséges eszközökhöz. Az ügynökök mellett más mintázatokat is beépíthet, például reflexiót, összefoglalót vagy körkörös csevegést, hogy tovább testre szabja a rendszert.
 
 ## További források
 
-A Magentic One egy általános célú többügynökös rendszer összetett feladatok megoldására, amely több kihívást jelentő, ügynökalapú teljesítményteszten is lenyűgöző eredményeket ért el. Hivatkozás: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Ebben a megvalósításban a vezénylő feladatspecifikus terveket készít, és a feladatokat a rendelkezésre álló ügynökökhöz rendeli. A tervezés mellett a vezénylő nyomon követési mechanizmust is alkalmaz a feladat előrehaladásának figyelésére, és szükség szerint újratervezi a feladatot.
+A Magentic One egy általános célú, többügynökös rendszer összetett feladatok megoldására, amely lenyűgöző eredményeket ért el számos kihívást jelentő, ügynökalapú teljesítményteszten. Hivatkozás: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Ebben a megvalósításban a koordinátor feladatspecifikus terveket készít, és kiosztja a feladatokat az elérhető ügynököknek. A tervezés mellett a koordinátor nyomon követi a feladat előrehaladását, és szükség szerint újratervezi a folyamatot.
 
-### További kérdéseid vannak a tervezési mintázattal kapcsolatban?
+### További kérdései vannak a tervezési mintázattal kapcsolatban?
 
-Csatlakozz a [Microsoft Foundry Discordhoz](https://discord.com/invite/ATgtXmAS5D), ismerkedj meg más tanulókkal, vegyél részt fogadóórákon, és kapj választ az AI-ügynökökkel kapcsolatos kérdéseidre.
+Csatlakozzon a következőhöz: [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ismerkedjen meg más tanulókkal, vegyen részt fogadóórákon, és kapjon választ az AI-ügynökökkel kapcsolatos kérdéseire.
 
 ## Előző lecke
 

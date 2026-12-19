@@ -2,21 +2,21 @@
 
 Sera hii ya kubuni ni data ya mafunzo kwa sampuli ya kozi. Haielezi bidhaa halisi ya bima.
 
-## Gharama za matibabu ya dharura
+## Gharama za dharura za matibabu
 
-Gharama zinazostahiki za matibabu ya dharura hulipiwa hadi £50,000 kwa kila msafiri. Hifadhi risiti zenye maelezo ya bidhaa na uwasiliane na timu ya usaidizi mara tu itakapokuwa salama kufanya hivyo.
+Gharama zinazostahiki za dharura za matibabu hulipiwa hadi £50,000 kwa kila msafiri. Hifadhi risiti zenye maelezo ya bidhaa na uwasiliane na timu ya usaidizi mara tu inapokuwa salama kufanya hivyo.
 
 ## Kughairi safari
 
-Gharama za kughairi hulipiwa hadi £2,000 kwa kila msafiri wakati tukio lisilotarajiwa lililotajwa linazuia safari. Mabadiliko ya mipango au kughairi kunakosababishwa na tukio linalojulikana hakufunikwi.
+Kughairi hulipiwa hadi £2,000 kwa kila msafiri tukio lisilotarajiwa lililoorodheshwa linapozuia safari. Mabadiliko ya mipango au kughairi kunakosababishwa na tukio lililojulikana hakulipiwi.
 
-## Vitu visivyolipiwa
+## Vighairi
 
-Sera hailipii matibabu ya kawaida, mizigo iliyoachwa bila uangalizi, au gharama zinazozidi viwango vilivyotajwa hapa.
+Sera hii hailipii huduma za kawaida za matibabu, mizigo iliyoachwa bila uangalizi, au gharama zinazozidi viwango vilivyotajwa hapa.
 
-## Nyaraka za mfano za dai
+## Nyaraka za mfano za madai
 
-Wasilisha uthibitisho wa tukio linalolipiwa, risiti na hati za safari pamoja na dai. Mfano huu hauna nambari halisi ya sera wala taarifa zozote za kibinafsi.
+Wasilisha uthibitisho wa tukio linalolipiwa, risiti na hati za usafiri pamoja na dai. Mfano huu hauna nambari halisi ya sera wala taarifa binafsi.
 
 ---
 

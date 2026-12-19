@@ -1,12 +1,16 @@
-# Microsoft Open Source Kodex chování
+# Kodex chování pro open source společnosti Microsoft
 
-Tento projekt přijal [Microsoft Open Source Kodex chování](https://opensource.microsoft.com/codeofconduct/).
+Tento projekt přijal [Kodex chování pro open source společnosti Microsoft](https://opensource.microsoft.com/codeofconduct/).
 
 Zdroje:
 
-- [Microsoft Open Source Kodex chování](https://opensource.microsoft.com/codeofconduct/)
-- [Často kladené otázky k Microsoft Kodexu chování](https://opensource.microsoft.com/codeofconduct/faq/)
-- Kontaktujte [opencode@microsoft.com](mailto:opencode@microsoft.com) s dotazy nebo připomínkami
+- [Kodex chování pro open source společnosti Microsoft](https://opensource.microsoft.com/codeofconduct/)
+- [Časté dotazy ke kodexu chování společnosti Microsoft](https://opensource.microsoft.com/codeofconduct/faq/)
+- Kontaktujte [opencode@microsoft.com](mailto:opencode@microsoft.com) v případě dotazů nebo obav
 
-**Prohlášení o vyloučení odpovědnosti**:  
-Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). I když usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho mateřském jazyce by měl být považován za závazný zdroj. Pro důležité informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoliv nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

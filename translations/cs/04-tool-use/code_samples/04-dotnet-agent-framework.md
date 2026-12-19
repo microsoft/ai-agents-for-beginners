@@ -2,38 +2,38 @@
 
 ## 📋 Cíle výuky
 
-Tento notebook ukazuje vzory integrace nástrojů na podnikové úrovni s využitím Microsoft Agent Framework v .NET a Microsoft Foundry (Responses API). Naučíte se vytvářet sofistikované agenty s více specializovanými nástroji a využívat přitom silné typování jazyka C# a podnikové funkce .NET.
+Tento notebook ukazuje vzory integrace nástrojů na podnikové úrovni pomocí Microsoft Agent Frameworku v .NET s Microsoft Foundry (Responses API). Naučíte se vytvářet sofistikované agenty s několika specializovanými nástroji a využívat#silné typování jazyka C a podnikové funkce .NET.
 
 ### Pokročilé možnosti nástrojů, které si osvojíte
 
 - 🔧 **Architektura s více nástroji**: Vytváření agentů s více specializovanými schopnostmi
-- 🎯 **Typově bezpečné spouštění nástrojů**: Využití validace při kompilaci v jazyce C#
-- 📊 **Podnikové vzory pro nástroje**: Návrh nástrojů připravených pro produkční nasazení a zpracování chyb
-- 🔗 **Kompozice nástrojů**: Kombinování nástrojů pro komplexní podnikové pracovní postupy
+- 🎯 **Typově bezpečné spouštění nástrojů**: Využití C#s kontrolou při kompilaci
+- 📊 **Vzory podnikových nástrojů**: Návrh nástrojů a zpracování chyb připravené pro produkční prostředí
+- 🔗 **Kompozice nástrojů**: Kombinování nástrojů pro složité podnikové pracovní postupy
 
 ## 🎯 Výhody architektury nástrojů v .NET
 
-### Funkce podnikových nástrojů
+### Podnikové funkce nástrojů
 
-- **Validace při kompilaci**: Silné typování zajišťuje správnost parametrů nástrojů
-- **Vkládání závislostí**: Integrace s kontejnerem IoC pro správu nástrojů
-- **Vzory Async/Await**: Neblokující spouštění nástrojů se správou prostředků
-- **Strukturované protokolování**: Vestavěná integrace protokolování pro monitorování spouštění nástrojů
+- **Ověřování při kompilaci**: Silné typování zajišťuje správnost parametrů nástrojů
+- **Vkládání závislostí**: Integrace kontejneru IoC pro správu nástrojů
+- **Asynchronní//await vzory**: Neblokující spouštění nástrojů se správnou správou prostředků
+- **Strukturované protokolování**: Vestavěná integrace protokolování pro sledování spouštění nástrojů
 
-### Vzory připravené pro produkční nasazení
+### Vzory připravené pro produkční prostředí
 
-- **Zpracování výjimek**: Komplexní správa chyb s typovanými výjimkami
+- **Zpracování výjimek**: Komplexní správa chyb pomocí typovaných výjimek
 - **Správa prostředků**: Správné vzory uvolňování prostředků a správa paměti
 - **Monitorování výkonu**: Vestavěné metriky a čítače výkonu
-- **Správa konfigurace**: Typově bezpečná konfigurace s validací
+- **Správa konfigurace**: Typově bezpečná konfigurace s ověřováním
 
 ## 🔧 Technická architektura
 
-### Základní komponenty nástrojů v .NET
+### Základní komponenty nástrojů pro .NET
 
 - **Microsoft.Extensions.AI**: Jednotná abstraktní vrstva nástrojů
 - **Microsoft.Agents.AI**: Orchestrace nástrojů na podnikové úrovni
-- **Microsoft Foundry (Responses API)**: Vysoce výkonný klient API s fondem připojení
+- **Microsoft Foundry (Responses API)**: Vysoce výkonný klient API s opakovaným využíváním připojení
 
 ### Proces spouštění nástrojů
 
@@ -54,36 +54,36 @@ graph LR
 
 ### 1. **Nástroje pro zpracování dat**
 
-- **Ověřování vstupu**: Silné typování s datovými anotacemi
+- **Ověřování vstupů**: Silné typování s anotacemi dat
 - **Transformační operace**: Typově bezpečný převod a formátování dat
-- **Obchodní logika**: Nástroje pro výpočty a analýzu specifické pro danou doménu
+- **Podniková logika**: Nástroje pro výpočty a analýzy specifické pro danou doménu
 - **Formátování výstupu**: Generování strukturovaných odpovědí
 
 ### 2. **Integrační nástroje** 
 
 - **Konektory API**: Integrace služeb RESTful pomocí HttpClient
-- **Databázové nástroje**: Integrace Entity Framework pro přístup k datům
-- **Operace se soubory**: Zabezpečené operace se souborovým systémem s validací
+- **Databázové nástroje**: Integrace Entity Frameworku pro přístup k datům
+- **Operace se soubory**: Zabezpečené operace se souborovým systémem s ověřováním
 - **Externí služby**: Vzory integrace služeb třetích stran
 
 ### 3. **Pomocné nástroje**
 
-- **Zpracování textu**: Pomocné nástroje pro manipulaci s řetězci a jejich formátování
-- **Operace s datem a časem**: Výpočty data a času zohledňující jazykové prostředí
+- **Zpracování textu**: Nástroje pro manipulaci s řetězci a jejich formátování
+- **Datum//časové operace**: Výpočty data zohledňující místní nastavení//času
 - **Matematické nástroje**: Přesné výpočty a statistické operace
-- **Nástroje pro validaci**: Ověřování obchodních pravidel a kontrola dat
+- **Validační nástroje**: Ověřování podnikových pravidel a kontrola dat
 
-Jste připraveni vytvářet agenty na podnikové úrovni s výkonnými, typově bezpečnými nástroji v .NET? Pojďme navrhnout profesionální řešení! 🏢⚡
+Jste připraveni vytvářet agenty na podnikové úrovni s výkonnými, typově bezpečnými nástroji v .NET? Navrhněme profesionální řešení! 🏢⚡
 
 ## 🚀 Začínáme
 
-Agenti v tomto ukázkovém příkladu běží v rámci procesu. Pro odvozování modelu volají projektové Responses API; nejde o verze agentů zaregistrované ve Foundry. Některé typy Responses a nástrojů jsou v připnutých balíčcích SDK označeny jako experimentální; příklady tyto diagnostické zprávy výslovně potlačují.
+Agenti v této ukázce běží v rámci procesu. Pro odvozování modelu volají projektové Responses API; nejde o registrované verze agentů ve Foundry. Připnuté balíčky SDK označují některé typy Responses a nástrojů jako experimentální; příklady tato diagnostická upozornění výslovně povolují.
 
-### Požadavky
+### Předpoklady
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) nebo novější
-- [Předplatné Azure](https://azure.microsoft.com/free/) s projektem Microsoft Foundry a nasazením modelu podporujícím Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — přihlaste se pomocí `az login`
+- Předplatné [Azure](https://azure.microsoft.com/free/) s projektem Microsoft Foundry a nasazeným modelem podporujícím Responses
+- Nástroj [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — přihlaste se pomocí `az login`
 
 ### Požadované proměnné prostředí
 
@@ -105,7 +105,7 @@ az login
 
 ### Ukázkový kód
 
-Chcete-li spustit ukázku kódu,
+Chcete-li spustit ukázkový kód,
 
 ```bash
 # zsh/bash
@@ -119,7 +119,7 @@ Nebo pomocí rozhraní příkazového řádku dotnet:
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Úplný kód najdete v [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
+Úplný kód najdete [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) .
 
 ---
 

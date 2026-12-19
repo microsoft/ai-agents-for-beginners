@@ -1,97 +1,97 @@
 [![Többügynökös tervezés](../../../translated_images/hu/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(A lecke videójának megtekintéséhez kattints a fenti képre)_
-# Metakogníció az AI-ügynökökben
+> _(Kattints a fenti képre az oktatóvideó megtekintéséhez)_
+# Metakogníció az MI-ügynökökben
 
 ## Bevezetés
 
-A [Python-jegyzetfüzet](./code_samples/09-python-agent-framework.ipynb) egy Foundry-projektben fut a CLI-bejelentkezésed használatával. Kövesd a [kurzus beállítására vonatkozó útmutatót](../00-course-setup/README.md#verify-your-setup); az alábbi külön példában látható API-kulcsra nincs szükség a jegyzetfüzethez.
+A [Python-jegyzetfüzet](./code_samples/09-python-agent-framework.ipynb) a CLI-bejelentkezéseddel egy Foundry-projektben fut. Kövesd a [kurzus beállítási útmutatóját](../00-course-setup/README.md#verify-your-setup); az alábbi külön példában bemutatott API-kulcsra nincs szükség a jegyzetfüzet használatához.
 
-Üdvözlünk az AI-ügynökök metakogníciójáról szóló leckében! Ez a fejezet azoknak a kezdőknek készült, akiket érdekel, hogyan gondolkodhatnak az AI-ügynökök a saját gondolkodási folyamataikról. A lecke végére megérted az alapvető fogalmakat, és gyakorlati példák segítségével alkalmazhatod a metakogníciót az AI-ügynökök tervezése során.
+Üdvözlünk az MI-ügynökök metakogníciójáról szóló leckében! Ez a fejezet azoknak a kezdőknek szól, akiket érdekel, hogyan gondolkodhatnak az MI-ügynökök a saját gondolkodási folyamataikról. A lecke végére megérted a legfontosabb fogalmakat, és gyakorlati példák segítségével alkalmazhatod a metakogníciót az MI-ügynökök tervezésében.
 
 ## Tanulási célok
 
 A lecke elvégzése után képes leszel:
 
 1. Megérteni az ügynökdefiníciókban szereplő gondolkodási ciklusok következményeit.
-2. Tervezési és értékelési technikákat használni az önkorrekcióra képes ügynökök támogatásához.
-3. Saját ügynököket létrehozni, amelyek képesek kódot módosítani feladatok elvégzéséhez.
+2. Tervezési és értékelési technikákat alkalmazni az önkorrekcióra képes ügynökök támogatására.
+3. Saját ügynököket létrehozni, amelyek feladatok elvégzéséhez kódot tudnak módosítani.
 
 ## Bevezetés a metakognícióba
 
-A metakogníció magasabb rendű kognitív folyamatokra utal, amelyek során a saját gondolkodásunkról gondolkodunk. Az AI-ügynökök esetében ez azt jelenti, hogy képesek értékelni és módosítani a cselekvéseiket az öntudatosságuk és a korábbi tapasztalataik alapján. A metakogníció, vagyis a „gondolkodásról való gondolkodás” fontos fogalom az ágensalapú AI-rendszerek fejlesztésében. Lényege, hogy az AI-rendszerek tudatában vannak saját belső folyamataiknak, és képesek ennek megfelelően megfigyelni, szabályozni és módosítani a viselkedésüket. Hasonlóan ahhoz, ahogy mi is felmérjük a helyzetet vagy megvizsgálunk egy problémát. Ez az öntudatosság segíthet az AI-rendszereknek jobb döntéseket hozni, hibákat felismerni és idővel javítani a teljesítményüket – ismét visszakapcsolva a Turing-teszthez és ahhoz a vitához, hogy az AI átveszi-e majd az uralmat.
+A metakogníció magasabb rendű kognitív folyamatokat jelent, amelyek során a saját gondolkodásunkról gondolkodunk. Az MI-ügynökök esetében ez azt jelenti, hogy képesek értékelni és módosítani a cselekvéseiket önismeretük és korábbi tapasztalataik alapján. A metakogníció, vagyis a „gondolkodásról való gondolkodás” fontos fogalom az ágensalapú MI-rendszerek fejlesztésében. Azt jelenti, hogy az MI-rendszerek tisztában vannak saját belső folyamataikkal, és képesek ennek megfelelően figyelemmel kísérni, szabályozni és módosítani a viselkedésüket. Hasonlóan ahhoz, ahogyan mi is felmérjük a helyzetet, vagy megvizsgálunk egy problémát. Ez az önismeret segíthet az MI-rendszereknek jobb döntéseket hozni, felismerni a hibákat és idővel javítani a teljesítményüket – ismét visszakapcsolva a Turing-teszthez és ahhoz a vitához, hogy átveszi-e az MI az irányítást.
 
-Az ágensalapú AI-rendszerek esetében a metakogníció több kihívás megoldásában segíthet, például:
-- Átláthatóság: Annak biztosítása, hogy az AI-rendszerek meg tudják magyarázni az érvelésüket és a döntéseiket.
-- Érvelés: Az AI-rendszerek információszintézisre és megalapozott döntések meghozatalára való képességének javítása.
-- Alkalmazkodás: Lehetővé tenni az AI-rendszerek számára, hogy alkalmazkodjanak az új környezetekhez és a változó feltételekhez.
-- Észlelés: Az AI-rendszerek pontosságának javítása a környezetükből származó adatok felismerése és értelmezése során.
+Az ágensalapú MI-rendszerekben a metakogníció számos kihívás kezelésében segíthet, például:
+- Átláthatóság: annak biztosítása, hogy az MI-rendszerek meg tudják magyarázni az érvelésüket és a döntéseiket.
+- Következtetés: az MI-rendszerek információszintetizáló és megalapozott döntéseket hozó képességének fejlesztése.
+- Alkalmazkodás: annak lehetővé tétele, hogy az MI-rendszerek alkalmazkodjanak az új környezetekhez és a változó körülményekhez.
+- Észlelés: az MI-rendszerek környezetükből származó adatok felismerésének és értelmezésének pontossá tétele.
 
 ### Mi a metakogníció?
 
-A metakogníció, vagyis a „gondolkodásról való gondolkodás” egy magasabb rendű kognitív folyamat, amely magában foglalja a saját kognitív folyamataink tudatosítását és önszabályozását. Az AI területén a metakogníció képessé teszi az ügynököket arra, hogy értékeljék és módosítsák stratégiáikat és cselekvéseiket, ezáltal javítva problémamegoldó és döntéshozó képességüket. A metakogníció megértésével olyan AI-ügynököket tervezhetsz, amelyek nemcsak intelligensebbek, hanem alkalmazkodóbbak és hatékonyabbak is. A valódi metakogníció során az AI kifejezetten a saját érveléséről érvel.
+A metakogníció, vagyis a „gondolkodásról való gondolkodás” olyan magasabb rendű kognitív folyamat, amely magában foglalja a kognitív folyamatainkkal kapcsolatos önismeretet és azok önszabályozását. Az MI területén a metakogníció képessé teszi az ügynököket stratégiáik és cselekvéseik értékelésére és módosítására, ezáltal javítva problémamegoldó és döntéshozó képességeiket. A metakogníció megértésével olyan MI-ügynököket tervezhetsz, amelyek nemcsak intelligensebbek, hanem alkalmazkodóképesebbek és hatékonyabbak is. Valódi metakogníció esetén az MI kifejezetten a saját érveléséről gondolkodik.
 
-Példa: „Az olcsóbb járatokat részesítettem előnyben, mert… Lehet, hogy lemaradok a közvetlen járatokról, úgyhogy nézzük meg újra.”
-Követi, hogyan vagy miért választott egy adott útvonalat.
-- Megjegyzi, hogy hibázott, mert túlságosan a felhasználó legutóbbi preferenciáira támaszkodott, ezért nem csupán a végső ajánlást, hanem a döntéshozatali stratégiáját is módosítja.
-- Olyan mintákat tár fel, mint például: „Valahányszor a felhasználó azt mondja, hogy »túl zsúfolt«, nemcsak bizonyos látványosságokat kell kihagynom, hanem azt is át kell gondolnom, hogy hibás-e a módszerem a »legnépszerűbb látványosságok« kiválasztására, ha mindig népszerűség szerint rangsorolok.”
+Példa: „Az olcsóbb járatokat részesítettem előnyben, mert… Lehet, hogy lemaradok a közvetlen járatokról, ezért nézzük meg újra.”
+Nyomon követi, hogyan vagy miért választott egy adott útvonalat.
+- Felismeri, hogy azért hibázott, mert túlzottan támaszkodott a felhasználó korábbi preferenciáira, ezért nem csupán a végső ajánlást, hanem a döntéshozatali stratégiáját is módosítja.
+- Olyan mintázatokat azonosít, mint például: „Valahányszor a felhasználó azt mondja, hogy »túl zsúfolt«, nemcsak bizonyos látnivalókat kell kihagynom, hanem azt is át kell gondolnom, hogy hibás a »legnépszerűbb látnivalók« kiválasztási módszerem, ha mindig a népszerűség alapján rangsorolok.”
 
-### A metakogníció jelentősége az AI-ügynökökben
+### A metakogníció jelentősége az MI-ügynökökben
 
-A metakogníció több okból is kulcsfontosságú az AI-ügynökök tervezésében:
+A metakogníció több okból is kulcsszerepet játszik az MI-ügynökök tervezésében:
 
 ![A metakogníció jelentősége](../../../translated_images/hu/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Önreflexió: Az ügynökök felmérhetik saját teljesítményüket, és azonosíthatják a fejlesztendő területeket.
-- Alkalmazkodóképesség: Az ügynökök a korábbi tapasztalataik és a változó környezet alapján módosíthatják stratégiáikat.
-- Hibajavítás: Az ügynökök önállóan észlelhetik és kijavíthatják a hibákat, így pontosabb eredményekhez jutnak.
-- Erőforrás-gazdálkodás: Az ügynökök a cselekvéseik megtervezésével és értékelésével optimalizálhatják az erőforrások, például az idő és a számítási kapacitás felhasználását.
+- Önreflexió: az ügynökök értékelhetik saját teljesítményüket, és azonosíthatják a fejlesztendő területeket.
+- Alkalmazkodóképesség: az ügynökök korábbi tapasztalataik és a változó környezet alapján módosíthatják stratégiáikat.
+- Hibajavítás: az ügynökök önállóan észlelhetik és kijavíthatják a hibákat, így pontosabb eredményeket érhetnek el.
+- Erőforrás-kezelés: az ügynökök tevékenységeik megtervezésével és értékelésével optimalizálhatják az erőforrások, például az idő és a számítási kapacitás felhasználását.
 
-## Az AI-ügynök összetevői
+## Az MI-ügynök összetevői
 
-Mielőtt belemennénk a metakognitív folyamatokba, fontos megérteni az AI-ügynökök alapvető összetevőit. Egy AI-ügynök jellemzően a következőkből áll:
+Mielőtt belevágnánk a metakognitív folyamatokba, fontos megérteni az MI-ügynök alapvető összetevőit. Egy MI-ügynök jellemzően a következőkből áll:
 
-- Személyiség: Az ügynök személyisége és jellemzői, amelyek meghatározzák, hogyan kommunikál a felhasználókkal.
-- Eszközök: Az ügynök által végrehajtható képességek és funkciók.
-- Készségek: Az ügynök birtokában lévő tudás és szakértelem.
+- Perszóna: az ügynök személyisége és jellemzői, amelyek meghatározzák, hogyan lép kapcsolatba a felhasználókkal.
+- Eszközök: az ügynök által végrehajtható képességek és funkciók.
+- Készségek: az ügynök birtokában lévő tudás és szakértelem.
 
-Ezek az összetevők együtt egy „szakértelem-egységet” alkotnak, amely meghatározott feladatok elvégzésére képes.
+Ezek az összetevők együtt alkotnak egy „szakértelmi egységet”, amely konkrét feladatok végrehajtására képes.
 
 **Példa**:
-Gondoljunk egy utazási ügynökre: ez egy olyan ügynökszolgáltatás, amely nemcsak megtervezi a nyaralásodat, hanem az útvonalát is módosítja a valós idejű adatok és az ügyfelek korábbi utazási tapasztalatai alapján.
+Vegyünk például egy utazási ügynököt, egy olyan ügynöki szolgáltatást, amely nemcsak megtervezi a nyaralásodat, hanem valós idejű adatok és korábbi ügyfélutazások tapasztalatai alapján az útvonalát is módosítja.
 
 ### Példa: metakogníció egy utazási ügynöki szolgáltatásban
 
-Képzeld el, hogy egy AI-alapú utazási ügynöki szolgáltatást tervezel. Ez az „Travel Agent” nevű ügynök segít a felhasználóknak megtervezni a nyaralásukat. A metakogníció beépítéséhez a Travel Agentnek az öntudatossága és korábbi tapasztalatai alapján kell értékelnie és módosítania a cselekvéseit. Íme, hogyan játszhat szerepet a metakogníció:
+Képzeld el, hogy egy MI-alapú utazási ügynöki szolgáltatást tervezel. Ez az „Utazási ügynök” segít a felhasználóknak megtervezni a nyaralásukat. A metakogníció beépítéséhez az Utazási ügynöknek önismerete és korábbi tapasztalatai alapján kell értékelnie és módosítania a cselekvéseit. Így működhet a metakogníció:
 
 #### Aktuális feladat
 
-Az aktuális feladat egy párizsi utazás megtervezésében segíteni a felhasználónak.
+Az aktuális feladat egy Párizsba utazó felhasználó útjának megtervezése.
 
 #### A feladat elvégzésének lépései
 
-1. **A felhasználói preferenciák összegyűjtése**: Kérdezd meg a felhasználót az utazás időpontjáról, a költségkeretéről, az érdeklődési köreiről (pl. múzeumok, konyha, vásárlás) és az esetleges különleges igényeiről.
-2. **Információk lekérése**: Keress a felhasználó preferenciáinak megfelelő repülőjáratokat, szállásokat, látványosságokat és éttermeket.
-3. **Ajánlások összeállítása**: Készíts személyre szabott útitervet a járatok adataival, a szállodafoglalásokkal és a javasolt programokkal.
+1. **A felhasználói preferenciák felmérése**: Kérdezd meg a felhasználótól az utazás időpontját, a költségkeretét és az érdeklődési köreit (például múzeumok, gasztronómia, vásárlás), valamint az esetleges különleges igényeit.
+2. **Információk lekérése**: Keress a felhasználó preferenciáinak megfelelő repülőjáratokat, szállásokat, látnivalókat és éttermeket.
+3. **Ajánlások összeállítása**: Készíts személyre szabott útitervet a repülőjáratok adataival, a szállodafoglalásokkal és a javasolt programokkal.
 4. **Módosítás a visszajelzések alapján**: Kérj visszajelzést a felhasználótól az ajánlásokról, és végezd el a szükséges módosításokat.
 
 #### Szükséges erőforrások
 
 - Hozzáférés a repülőjegy- és szállodafoglalási adatbázisokhoz.
-- Információk a párizsi látványosságokról és éttermekről.
-- Korábbi interakciókból származó felhasználói visszajelzések.
+- Információk a párizsi látnivalókról és éttermekről.
+- A korábbi interakciókból származó felhasználói visszajelzések.
 
 #### Tapasztalat és önreflexió
 
-A Travel Agent a metakogníció segítségével értékeli a teljesítményét, és tanul a korábbi tapasztalataiból. Például:
+Az Utazási ügynök metakogníció segítségével értékeli a teljesítményét és tanul a korábbi tapasztalatokból. Például:
 
-1. **A felhasználói visszajelzések elemzése**: A Travel Agent áttekinti a felhasználói visszajelzéseket, hogy megállapítsa, mely ajánlások nyerték el a felhasználók tetszését, és melyek nem. Ennek megfelelően módosítja a jövőbeli javaslatait.
-2. **Alkalmazkodóképesség**: Ha egy felhasználó korábban jelezte, hogy nem szereti a zsúfolt helyeket, a Travel Agent a jövőben elkerüli a népszerű turistalátványosságok ajánlását csúcsidőben.
-3. **Hibajavítás**: Ha a Travel Agent hibázott egy korábbi foglalás során, például már teljesen lefoglalt szállodát ajánlott, megtanulja, hogy ajánlások megtétele előtt alaposabban ellenőrizze a szabad helyeket.
+1. **A felhasználói visszajelzések elemzése**: Az Utazási ügynök áttekinti a felhasználói visszajelzéseket, hogy megállapítsa, mely ajánlások tetszettek a felhasználóknak, és melyek nem. Ennek megfelelően módosítja a jövőbeli javaslatait.
+2. **Alkalmazkodóképesség**: Ha a felhasználó korábban jelezte, hogy nem szereti a zsúfolt helyeket, az Utazási ügynök a jövőben elkerüli a népszerű turistalátványosságok ajánlását a csúcsidőszakokban.
+3. **Hibajavítás**: Ha az Utazási ügynök korábban hibázott egy foglalás során – például egy már teljesen lefoglalt szállodát javasolt –, megtanulja, hogy az ajánlások előtt alaposabban ellenőrizze az elérhetőséget.
 
-#### Gyakorlati példa fejlesztőknek
+#### Gyakorlati fejlesztői példa
 
-Íme egy leegyszerűsített példa arra, hogyan nézhet ki a Travel Agent kódja a metakogníció beépítésekor:
+Íme egy egyszerűsített példa arra, hogyan nézhet ki az Utazási ügynök kódja, ha metakogníciót építünk bele:
 
 ```python
 class Travel_Agent:
@@ -136,68 +136,68 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 #### Miért fontos a metakogníció?
 
-- **Önreflexió**: Az ügynökök elemezhetik a teljesítményüket, és azonosíthatják a fejlesztendő területeket.
-- **Alkalmazkodóképesség**: Az ügynökök a visszajelzések és a változó feltételek alapján módosíthatják stratégiáikat.
+- **Önreflexió**: Az ügynökök elemezhetik saját teljesítményüket, és azonosíthatják a fejlesztendő területeket.
+- **Alkalmazkodóképesség**: Az ügynökök visszajelzések és a változó körülmények alapján módosíthatják stratégiáikat.
 - **Hibajavítás**: Az ügynökök önállóan észlelhetik és kijavíthatják a hibákat.
-- **Erőforrás-gazdálkodás**: Az ügynökök optimalizálhatják az erőforrások, például az idő és a számítási kapacitás felhasználását.
+- **Erőforrás-kezelés**: Az ügynökök optimalizálhatják az erőforrások, például az idő és a számítási kapacitás felhasználását.
 
-A metakogníció beépítésével a Travel Agent személyre szabottabb és pontosabb utazási ajánlásokat tud adni, javítva ezzel az általános felhasználói élményt.
+A metakogníció beépítésével az Utazási ügynök személyre szabottabb és pontosabb utazási ajánlásokat készíthet, javítva ezzel a felhasználói élmény egészét.
 
 ---
 
 ## 2. Tervezés az ügynökökben
 
-A tervezés az AI-ügynökök viselkedésének egyik alapvető eleme. Magában foglalja a cél eléréséhez szükséges lépések felvázolását az aktuális állapot, az erőforrások és a lehetséges akadályok figyelembevételével.
+A tervezés kulcsfontosságú része az MI-ügynökök viselkedésének. A cél eléréséhez szükséges lépések meghatározását jelenti, figyelembe véve a jelenlegi állapotot, az erőforrásokat és a lehetséges akadályokat.
 
 ### A tervezés elemei
 
 - **Aktuális feladat**: Határozd meg egyértelműen a feladatot.
 - **A feladat elvégzésének lépései**: Bontsd a feladatot kezelhető lépésekre.
 - **Szükséges erőforrások**: Azonosítsd a szükséges erőforrásokat.
-- **Tapasztalat**: Használd fel a korábbi tapasztalatokat a tervezéshez.
+- **Tapasztalat**: A tervezés során használd fel a korábbi tapasztalatokat.
 
 **Példa**:
-Íme azok a lépések, amelyeket a Travel Agentnek meg kell tennie ahhoz, hogy hatékonyan segítsen a felhasználónak az utazás megtervezésében:
+Az alábbiakban bemutatjuk, milyen lépéseket kell megtennie az Utazási ügynöknek ahhoz, hogy hatékonyan segítsen a felhasználónak megtervezni az utazását:
 
-### A Travel Agent lépései
+### Az Utazási ügynök lépései
 
-1. **A felhasználói preferenciák összegyűjtése**
-   - Kérdezd meg a felhasználót az utazás időpontjáról, a költségkeretéről, az érdeklődési köreiről és az esetleges különleges igényeiről.
+1. **A felhasználói preferenciák felmérése**
+   - Kérdezd meg a felhasználótól az utazás időpontját, a költségkeretét, az érdeklődési köreit és az esetleges különleges igényeit.
    - Példák: „Mikor tervezel utazni?” „Mekkora a költségkereted?” „Milyen tevékenységeket szeretsz nyaralás közben?”
 
 2. **Információk lekérése**
    - Keress a felhasználói preferenciáknak megfelelő utazási lehetőségeket.
-   - **Repülőjáratok**: Keress a felhasználó költségkeretének és a számára megfelelő utazási időpontoknak megfelelő elérhető járatokat.
-   - **Szállások**: Keress a felhasználó elhelyezkedésre, árra és szolgáltatásokra vonatkozó preferenciáinak megfelelő szállodákat vagy kiadó ingatlanokat.
-   - **Látványosságok és éttermek**: Azonosítsd azokat a népszerű látványosságokat, programokat és étkezési lehetőségeket, amelyek megfelelnek a felhasználó érdeklődési köreinek.
+   - **Repülőjáratok**: Keress a felhasználó költségkeretének és előnyben részesített utazási időpontjainak megfelelő elérhető járatokat.
+   - **Szálláshelyek**: Keress olyan szállodákat vagy bérelhető szállásokat, amelyek megfelelnek a felhasználó elhelyezkedésre, árra és szolgáltatásokra vonatkozó preferenciáinak.
+   - **Látnivalók és éttermek**: Azonosítsd azokat a népszerű látnivalókat, programokat és étkezési lehetőségeket, amelyek illeszkednek a felhasználó érdeklődési köréhez.
 
 3. **Ajánlások összeállítása**
    - Állítsd össze a lekért információkból a személyre szabott útitervet.
-   - Add meg a járatokra vonatkozó lehetőségeket, a szállodafoglalásokat és a javasolt programokat, és ügyelj arra, hogy az ajánlásokat a felhasználó preferenciáihoz igazítsd.
+   - Add meg a repülőjáratokra, szállodafoglalásokra és javasolt programokra vonatkozó részleteket, ügyelve arra, hogy az ajánlásokat a felhasználó preferenciáihoz igazítsd.
 
 4. **Az útiterv bemutatása a felhasználónak**
    - Oszd meg a javasolt útitervet a felhasználóval, hogy átnézhesse.
-   - Példa: „Íme egy javasolt útiterv a párizsi utazásodhoz. Tartalmazza a járatok adatait, a szállodafoglalásokat, valamint az ajánlott programok és éttermek listáját. Mondd el, mit gondolsz!”
+   - Példa: „Íme egy javasolt útiterv a párizsi utazásodhoz. Tartalmazza a repülőjáratok adatait, a szállodafoglalásokat, valamint az ajánlott programok és éttermek listáját. Mondd el, mit gondolsz róla!"
 
-5. **Visszajelzés kérése**
+5. **Visszajelzés gyűjtése**
    - Kérj visszajelzést a felhasználótól a javasolt útitervről.
-   - Példák: „Tetszenek a járatlehetőségek?” „Megfelel az igényeidnek a szálloda?” „Van olyan program, amelyet hozzáadnál vagy törölnél?”
+   - Példák: „Tetszenek a repülőjáratokra vonatkozó lehetőségek?” „Megfelelnek az igényeidnek a szálláshelyek?” „Van olyan program, amelyet hozzáadnál vagy kihagynál?”
 
 6. **Módosítás a visszajelzések alapján**
    - Módosítsd az útitervet a felhasználó visszajelzései alapján.
-   - Végezd el a szükséges módosításokat a repülőjáratokra, a szállásokra és a programokra vonatkozó ajánlásokon, hogy jobban megfeleljenek a felhasználó preferenciáinak.
+   - Végezd el a szükséges módosításokat a repülőjáratokkal, a szállással és a programokkal kapcsolatos ajánlásokon, hogy azok jobban megfeleljenek a felhasználó preferenciáinak.
 
 7. **Végső megerősítés**
    - Mutasd be a frissített útitervet a felhasználónak végső jóváhagyásra.
-   - Példa: „A visszajelzésed alapján elvégeztem a módosításokat. Íme a frissített útiterv. Minden rendben van?”
+   - Példa: „A visszajelzésed alapján elvégeztem a módosításokat. Íme a frissített útiterv. Minden megfelelőnek tűnik?”
 
-8. **Foglalás és visszaigazolás**
+8. **Foglalások véglegesítése és visszaigazolása**
    - Miután a felhasználó jóváhagyta az útitervet, foglald le a repülőjáratokat, a szállásokat és az előre megtervezett programokat.
    - Küldd el a visszaigazolás részleteit a felhasználónak.
 
-9. **Folyamatos támogatás nyújtása**
-   - Maradj elérhető, hogy segíts a felhasználónak az utazás előtt és alatt felmerülő módosításokkal vagy további kérésekkel.
-   - Példa: „Ha az utazásod alatt további segítségre van szükséged, bármikor fordulj hozzám!”
+9. **Folyamatos támogatás biztosítása**
+   - Az utazás előtt és közben is maradj elérhető, hogy segíts a felhasználónak a módosításokban és az egyéb kérésekben.
+   - Példa: „Ha további segítségre van szükséged az utazásod során, bármikor fordulj hozzám!"
 
 ### Példapárbeszéd
 
@@ -240,48 +240,48 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-## 3. Korrekciós RAG-rendszer
+## 3. Helyesbítő RAG-rendszer
 
-Először kezdjük azzal, hogy megértjük a RAG-eszköz és az előzetes kontextusbetöltés közötti különbséget.
+Először is nézzük meg, miben különbözik a RAG-eszköz az előzetes kontextusbetöltéstől
 
 ![RAG és kontextusbetöltés](../../../translated_images/hu/rag-vs-context.9eae588520c00921.webp)
 
-### Retrieval-Augmented Generation (RAG)
+### Visszakereséssel kiegészített generálás (RAG)
 
-A RAG egyesíti a visszakereső rendszert egy generatív modellel. Amikor lekérdezést küldenek be, a visszakereső rendszer releváns dokumentumokat vagy adatokat kér le egy külső forrásból, majd ezeket a lekért információkat a generatív modell bemenetének kiegészítésére használja. Ez segít a modellnek pontosabb és a kontextus szempontjából relevánsabb válaszokat generálni.
+A RAG egyesíti a visszakereső rendszert egy generatív modellel. Lekérdezés esetén a visszakereső rendszer külső forrásból szerzi meg a releváns dokumentumokat vagy adatokat, majd ezek az információk kiegészítik a generatív modell bemenetét. Ez segíti a modellt abban, hogy pontosabb, a kontextushoz jobban illeszkedő válaszokat adjon.
 
-Egy RAG-rendszerben az ügynök releváns információkat keres vissza egy tudásbázisból, és ezeket használja fel megfelelő válaszok vagy műveletek generálására.
+A RAG-rendszerben az ügynök releváns információkat kér le egy tudásbázisból, majd ezeket használja fel megfelelő válaszok vagy műveletek létrehozásához.
 
-### Korrekciós RAG-megközelítés
+### A helyesbítő RAG-megközelítés
 
-A korrekciós RAG-megközelítés arra összpontosít, hogy a RAG-technikák segítségével kijavítsa a hibákat és javítsa az AI-ügynökök pontosságát. Ennek részei:
+A helyesbítő RAG-megközelítés a RAG-technikák használatára összpontosít az MI-ügynökök hibáinak javítása és pontosságának növelése érdekében. Ennek részei:
 
-1. **Promptolási technika**: Konkrét promptok használata, amelyek irányítják az ügynököt a releváns információk visszakeresésében.
-2. **Eszköz**: Algoritmusok és mechanizmusok megvalósítása, amelyek lehetővé teszik az ügynök számára a lekért információk relevanciájának értékelését és pontos válaszok generálását.
-3. **Értékelés**: Az ügynök teljesítményének folyamatos felmérése és módosítások végrehajtása a pontosság és a hatékonyság javítása érdekében.
+1. **Promptolási technika**: Konkrét promptok használata az ügynök releváns információk lekérésének irányítására.
+2. **Eszköz**: Olyan algoritmusok és mechanizmusok megvalósítása, amelyek lehetővé teszik az ügynök számára a lekért információk relevanciájának értékelését és pontos válaszok létrehozását.
+3. **Értékelés**: Az ügynök teljesítményének folyamatos felmérése, valamint módosítások végrehajtása a pontosság és a hatékonyság növelése érdekében.
 
-#### Példa: korrekciós RAG egy keresőügynökben
+#### Példa: helyesbítő RAG egy keresőügynökben
 
-Vegyünk egy keresőügynököt, amely a weben keres információkat a felhasználói kérdések megválaszolásához. A korrekciós RAG-megközelítés a következőket foglalhatja magában:
+Vegyünk egy keresőügynököt, amely a felhasználói kérdések megválaszolásához információkat kér le az internetről. A helyesbítő RAG-megközelítés például a következőket foglalhatja magában:
 
-1. **Promptolási technika**: Keresési lekérdezések megfogalmazása a felhasználó bemenete alapján.
+1. **Promptolási technika**: Keresőkifejezések megfogalmazása a felhasználó megadott szövege alapján.
 2. **Eszköz**: Természetesnyelv-feldolgozási és gépi tanulási algoritmusok használata a keresési eredmények rangsorolására és szűrésére.
-3. **Értékelés**: A felhasználói visszajelzések elemzése a lekért információk pontatlanságainak felismerésére és kijavítására.
+3. **Értékelés**: A felhasználói visszajelzések elemzése a lekért információk pontatlanságainak azonosítása és kijavítása érdekében.
 
-### Korrekciós RAG a Travel Agentben
+### Helyesbítő RAG az Utazási ügynökben
 
-A korrekciós RAG (Retrieval-Augmented Generation) javítja az AI információ-visszakeresési és -generálási képességét, miközben kijavítja az esetleges pontatlanságokat. Nézzük meg, hogyan használhatja a Travel Agent a korrekciós RAG-megközelítést pontosabb és relevánsabb utazási ajánlások nyújtására.
+Helyesbítő RAG (A visszakereséssel kiegészített generálás) növeli az MI képességét az információk lekérésére és létrehozására, miközben kijavítja a pontatlanságokat. Nézzük meg, hogyan használhatja az Utazási ügynök a helyesbítő RAG-megközelítést pontosabb és relevánsabb utazási ajánlások készítéséhez.
 
-Ennek részei:
+Ennek lépései:
 
-- **Promptolási technika:** Konkrét promptok használata, amelyek irányítják az ügynököt a releváns információk visszakeresésében.
-- **Eszköz:** Algoritmusok és mechanizmusok megvalósítása, amelyek lehetővé teszik az ügynök számára a lekért információk relevanciájának értékelését és pontos válaszok generálását.
-- **Értékelés:** Az ügynök teljesítményének folyamatos felmérése és módosítások végrehajtása a pontosság és a hatékonyság javítása érdekében.
+- **Promptolási technika:** Konkrét promptok használata az ügynök releváns információk lekérésének irányítására.
+- **Eszköz:** Olyan algoritmusok és mechanizmusok megvalósítása, amelyek lehetővé teszik az ügynök számára a lekért információk relevanciájának értékelését és pontos válaszok létrehozását.
+- **Értékelés:** Az ügynök teljesítményének folyamatos felmérése, valamint módosítások végrehajtása a pontosság és a hatékonyság növelése érdekében.
 
-#### A korrekciós RAG megvalósításának lépései a Travel Agentben
+#### A helyesbítő RAG megvalósításának lépései az Utazási ügynökben
 
-1. **Kezdeti interakció a felhasználóval**
-   - A Travel Agent összegyűjti a felhasználó kezdeti preferenciáit, például az úti célt, az utazás időpontját, a költségkeretet és az érdeklődési köröket.
+1. **Első kapcsolatfelvétel a felhasználóval**
+   - Az Utazási ügynök összegyűjti a felhasználó kezdeti preferenciáit, például az úti célt, az utazás időpontját, a költségkeretet és az érdeklődési köröket.
    - Példa:
 
      ```python
@@ -293,8 +293,8 @@ Ennek részei:
      }
      ```
 
-2. **Információk visszakeresése**
-   - A Travel Agent a felhasználói preferenciák alapján információkat keres a repülőjáratokról, a szállásokról, a látványosságokról és az éttermekről.
+2. **Információk lekérése**
+   - Az Utazási ügynök a felhasználó preferenciái alapján információkat kér le a repülőjáratokról, a szállásokról, a látnivalókról és az éttermekről.
    - Példa:
 
      ```python
@@ -304,7 +304,7 @@ Ennek részei:
      ```
 
 3. **Kezdeti ajánlások összeállítása**
-   - A Travel Agent a lekért információk segítségével személyre szabott útitervet állít össze.
+   - Az Utazási ügynök a lekért információk felhasználásával személyre szabott útitervet készít.
    - Példa:
 
      ```python
@@ -312,8 +312,8 @@ Ennek részei:
      print("Suggested Itinerary:", itinerary)
      ```
 
-4. **Felhasználói visszajelzés gyűjtése**
-   - A Travel Agent visszajelzést kér a felhasználótól a kezdeti ajánlásokról.
+4. **Felhasználói visszajelzések gyűjtése**
+   - Az Utazási ügynök visszajelzést kér a felhasználótól a kezdeti ajánlásokról.
    - Példa:
 
      ```python
@@ -323,8 +323,8 @@ Ennek részei:
      }
      ```
 
-5. **Korrekciós RAG-folyamat**
-   - **Promptolási technika**: A Travel Agent a felhasználói visszajelzések alapján új keresési lekérdezéseket fogalmaz meg.
+5. **A helyesbítő RAG folyamata**
+   - **Promptolási technika**: Az Utazási ügynök a felhasználói visszajelzések alapján új keresőkifejezéseket fogalmaz meg.
      - Példa:
 
        ```python
@@ -332,7 +332,7 @@ Ennek részei:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Eszköz**: A Travel Agent algoritmusokkal rangsorolja és szűri az új keresési eredményeket, a felhasználói visszajelzések alapján hangsúlyozva a relevanciát.
+   - **Eszköz**: Az Utazási ügynök algoritmusok segítségével rangsorolja és szűri az új keresési eredményeket, a felhasználói visszajelzések alapján kiemelve a relevánsakat.
      - Példa:
 
        ```python
@@ -341,7 +341,7 @@ Ennek részei:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Értékelés**: A Travel Agent folyamatosan értékeli ajánlásai relevanciáját és pontosságát a felhasználói visszajelzések elemzésével, és elvégzi a szükséges módosításokat.
+   - **Értékelés**: Az Utazási ügynök a felhasználói visszajelzések elemzésével folyamatosan értékeli ajánlásai relevanciáját és pontosságát, és elvégzi a szükséges módosításokat.
      - Példa:
 
        ```python
@@ -357,7 +357,7 @@ Ennek részei:
 
 #### Gyakorlati példa
 
-Íme egy leegyszerűsített Python-kódpélda, amely a korrekciós RAG-megközelítést alkalmazza a Travel Agentben:
+Íme egy egyszerűsített Python-kódpélda, amely a helyesbítő RAG-megközelítést alkalmazza az Utazási ügynökben:
 
 ```python
 class Travel_Agent:
@@ -401,11 +401,11 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Proaktív kontextusbetöltés
+### Előzetes kontextusbetöltés
 
-A proaktív kontextusbetöltés során a modell egy lekérdezés feldolgozása előtt betölti a releváns kontextust vagy háttérinformációkat. Ez azt jelenti, hogy a modell kezdettől fogva hozzáfér ezekhez az információkhoz, így megalapozottabb válaszokat tud generálni anélkül, hogy a folyamat során további adatokat kellene lekérnie.
+Az előzetes kontextusbetöltés során a lekérdezés feldolgozása előtt releváns kontextust vagy háttér-információkat töltünk be a modellbe. Ez azt jelenti, hogy a modell már a kezdetektől hozzáfér ezekhez az információkhoz, így további adatok lekérése nélkül is tájékozottabb válaszokat tud adni.
 
-Íme egy leegyszerűsített példa arra, hogyan nézhet ki a proaktív kontextusbetöltés egy Pythonban készült utazási ügynöki alkalmazás esetében:
+Íme egy egyszerűsített példa arra, hogyan nézhet ki egy előzetes kontextusbetöltés egy Pythonban írt utazási ügynök alkalmazásban:
 
 ```python
 class TravelAgent:
@@ -434,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Magyarázat
 
-1. **Inicializálás (`__init__` metódus)**: A `TravelAgent` osztály előre betölt egy szótárat, amely olyan népszerű úti célokról tartalmaz információkat, mint Párizs, Tokió, New York és Sydney. A szótár minden úti cél esetében olyan adatokat tartalmaz, mint az ország, a pénznem, a nyelv és a főbb látnivalók.
+1. **Inicializálás (`__init__` metódus)**: Az `TravelAgent` osztály előre betölt egy szótárat, amely olyan népszerű úti célokról tartalmaz információkat, mint Párizs, Tokió, New York és Sydney. A szótár minden úti cél esetén olyan adatokat tartalmaz, mint az ország, a pénznem, a nyelv és a főbb látnivalók.
 
-2. **Információk lekérése (`get_destination_info` metódus)**: Amikor a felhasználó egy adott úti célról kérdez, a `get_destination_info` metódus lekéri a releváns információkat az előre betöltött kontextusszótárból.
+2. **Információk lekérése (`get_destination_info` metódus)**: Amikor a felhasználó egy adott úti célról kérdez, a `get_destination_info` metódus kikeresi a releváns információkat az előre betöltött kontextusszótárból.
 
-A kontextus előzetes betöltésével az utazási ügynöki alkalmazás gyorsan válaszolhat a felhasználók kérdéseire anélkül, hogy valós időben külső forrásból kellene lekérnie ezeket az információkat. Ez hatékonyabbá és gyorsabbá teszi az alkalmazást.
+A kontextus előzetes betöltésével az utazási ügynök alkalmazás gyorsan válaszolhat a felhasználói kérdésekre anélkül, hogy valós időben külső forrásból kellene lekérnie az információkat. Ez hatékonyabbá és gyorsabb reakcióképességűvé teszi az alkalmazást.
 
-### A terv elindítása egy céllal, majd iterálás
+### A terv elindítása egy céllal az iteráció előtt
 
-A terv cél alapján történő elindítása azt jelenti, hogy egyértelmű céllal vagy kívánt eredménnyel kezdünk. A cél előzetes meghatározásával a modell irányelvként használhatja azt az iteratív folyamat során. Ez segít biztosítani, hogy minden iteráció közelebb vigyen a kívánt eredmény eléréséhez, így a folyamat hatékonyabb és fókuszáltabb lesz.
+A terv célkitűzéssel történő elindítása azt jelenti, hogy egyértelmű céllal vagy kívánt eredménnyel kezdünk. Ha ezt a célt előre meghatározzuk, a modell az iteratív folyamat során vezérelvként használhatja. Ez segít biztosítani, hogy minden iteráció közelebb vigyen a kívánt eredmény eléréséhez, így a folyamat hatékonyabbá és fókuszáltabbá válik.
 
-Íme egy példa arra, hogyan indíthatunk el egy utazási tervet egy céllal, majd finomíthatjuk iterációval egy Pythonban készült utazási ügynöki alkalmazásban:
+Íme egy példa arra, hogyan indíthatunk el egy utazási tervet egy céllal az iteráció előtt egy Pythonban írt utazási ügynök esetében:
 
 ### Forgatókönyv
 
-Egy utazási ügynök személyre szabott nyaralást szeretne tervezni egy ügyfélnek. A cél olyan útiterv készítése, amely az ügyfél preferenciái és költségkerete alapján maximalizálja az elégedettségét.
+Egy utazási ügynök személyre szabott nyaralást szeretne megtervezni egy ügyfél számára. A cél olyan útiterv összeállítása, amely az ügyfél preferenciái és költségkerete alapján maximalizálja az elégedettségét.
 
 ### Lépések
 
 1. Határozza meg az ügyfél preferenciáit és költségkeretét.
-2. Készítse el a kezdeti tervet ezek alapján a preferenciák alapján.
-3. Finomítsa a tervet iterációval, az ügyfél elégedettségének optimalizálásával.
+2. Indítsa el a kezdeti tervet ezek alapján a preferenciák alapján.
+3. Finomítsa iteratív módon a tervet az ügyfél elégedettségének optimalizálásához.
 
 #### Python-kód
 
@@ -512,46 +512,46 @@ print("Refined Plan:", refined_plan)
 
 #### A kód magyarázata
 
-1. **Inicializálás (`__init__` metódus)**: A `TravelAgent` osztály potenciális úti célok listájával inicializálódik. Minden úti cél olyan attribútumokkal rendelkezik, mint a név, a költség és a tevékenység típusa.
+1. **Inicializálás (`__init__` metódus)**: Az `TravelAgent` osztály egy lehetséges úti célokat tartalmazó listával inicializálódik; minden úti cél olyan attribútumokkal rendelkezik, mint a név, a költség és a tevékenység típusa.
 
-2. **A terv elindítása (`bootstrap_plan` metódus)**: Ez a metódus kezdeti utazási tervet készít az ügyfél preferenciái és költségkerete alapján. Végigiterál az úti célok listáján, és hozzáadja őket a tervhez, ha megfelelnek az ügyfél preferenciáinak, és beleférnek a költségkeretbe.
+2. **A terv elindítása (`bootstrap_plan` metódus)**: Ez a metódus az ügyfél preferenciái és költségkerete alapján elkészíti a kezdeti utazási tervet. Végigiterál az úti célok listáján, és hozzáadja azokat a tervhez, amelyek megfelelnek az ügyfél preferenciáinak, és beleférnek a költségkeretbe.
 
-3. **Preferenciák egyeztetése (`match_preferences` metódus)**: Ez a metódus ellenőrzi, hogy egy úti cél megfelel-e az ügyfél preferenciáinak.
+3. **A preferenciák egyeztetése (`match_preferences` metódus)**: Ez a metódus ellenőrzi, hogy egy úti cél megfelel-e az ügyfél preferenciáinak.
 
-4. **A terv iterálása (`iterate_plan` metódus)**: Ez a metódus finomítja a kezdeti tervet úgy, hogy megpróbálja a terv minden úti célját egy jobb egyezéssel rendelkezőre cserélni, figyelembe véve az ügyfél preferenciáit és költségkeretét.
+4. **A terv iteratív finomítása (`iterate_plan` metódus)**: Ez a metódus úgy finomítja a kezdeti tervet, hogy megpróbálja a benne szereplő úti célokat jobban megfelelőkre cserélni, figyelembe véve az ügyfél preferenciáit és költségkeretét.
 
-5. **Költség kiszámítása (`calculate_cost` metódus)**: Ez a metódus kiszámítja az aktuális terv teljes költségét, beleértve egy lehetséges új úti célt is.
+5. **A költség kiszámítása (`calculate_cost` metódus)**: Ez a metódus kiszámítja a jelenlegi terv teljes költségét, beleértve egy esetleges új úti célt is.
 
 #### Példahasználat
 
-- **Kezdeti terv**: Az utazási ügynök kezdeti tervet készít az ügyfél városnézés iránti preferenciái és 2000 dolláros költségkerete alapján.
-- **Finomított terv**: Az utazási ügynök iterál a terven, optimalizálva azt az ügyfél preferenciáihoz és költségkeretéhez.
+- **Kezdeti terv**: Az utazási ügynök az ügyfél városnézés iránti preferenciái és a $2000.
+- **Finomított terv**: Az utazási ügynök iteratív módon finomítja a tervet, optimalizálva azt az ügyfél preferenciái és költségkerete alapján.
 
-Azzal, hogy az utazási ügynök egyértelmű céllal (például az ügyfél elégedettségének maximalizálásával) indítja el a tervet, majd iterációval finomítja azt, személyre szabott és optimalizált útitervet készíthet az ügyfél számára. Ez a megközelítés biztosítja, hogy az utazási terv már a kezdetektől igazodjon az ügyfél preferenciáihoz és költségkeretéhez, majd minden iterációval tovább javuljon.
+Azzal, hogy a tervet egyértelmű céllal indítja el (például az ügyfél elégedettségének maximalizálásával) és iteratív módon finomítja azt, az utazási ügynök személyre szabott és optimalizált útitervet készíthet az ügyfélnek. Ez a megközelítés biztosítja, hogy az utazási terv már kezdetben is megfeleljen az ügyfél preferenciáinak és költségkeretének, majd minden iterációval tovább javuljon.
 
-### Az LLM használata az újrarangsoroláshoz és a pontozáshoz
+### A nagy nyelvi modellek használata újrarangsorolásra és pontozásra
 
-A nagy nyelvi modellek (LLM-ek) a lekért dokumentumok vagy generált válaszok relevanciájának és minőségének értékelésével használhatók újrarangsorolásra és pontozásra. Így működik:
+A nagy nyelvi modellek (LLM-ek) használhatók újrarangsorolásra és pontozásra a lekért dokumentumok vagy létrehozott válaszok relevanciájának és minőségének értékelésével. Így működik:
 
 **Lekérés:** A kezdeti lekérési lépés a lekérdezés alapján lekéri a lehetséges dokumentumok vagy válaszok egy csoportját.
 
-**Újrarangsorolás:** Az LLM kiértékeli ezeket a lehetséges elemeket, és relevanciájuk, valamint minőségük alapján újrarangsorolja őket. Ez a lépés biztosítja, hogy a legrelevánsabb és legjobb minőségű információk jelenjenek meg elsőként.
+**Újrarangsorolás:** Az LLM értékeli ezeket a jelölteket, majd relevanciájuk és minőségük alapján újrarangsorolja őket. Ez a lépés biztosítja, hogy először a legrelevánsabb és legjobb minőségű információk jelenjenek meg.
 
-**Pontozás:** Az LLM pontszámot rendel minden lehetséges elemhez, tükrözve azok relevanciáját és minőségét. Ez segít kiválasztani a felhasználó számára legjobb választ vagy dokumentumot.
+**Pontozás:** Az LLM pontszámot rendel minden jelölthöz, amely tükrözi annak relevanciáját és minőségét. Ez segít kiválasztani a felhasználó számára legjobb választ vagy dokumentumot.
 
-Az LLM-ek újrarangsorolásra és pontozásra való felhasználásával a rendszer pontosabb és a kontextus szempontjából relevánsabb információkat nyújthat, javítva a felhasználói élményt.
+Az LLM-ek újrarangsorolásra és pontozásra való használatával a rendszer pontosabb és kontextus szempontjából relevánsabb információkat tud nyújtani, javítva ezzel az általános felhasználói élményt.
 
-Íme egy példa arra, hogyan használhat egy utazási ügynök nagy nyelvi modellt (LLM) a felhasználói preferenciák alapján kiválasztott úti célok újrarangsorolására és pontozására Pythonban:
+Íme egy példa arra, hogyan használhat egy utazási ügynök egy nagy nyelvi modellt (LLM-et) az úti célok felhasználói preferenciák szerinti újrarangsorolására és pontozására Pythonban:
 
 #### Forgatókönyv – Utazás a preferenciák alapján
 
-Egy utazási ügynök a felhasználó preferenciái alapján szeretné ajánlani a legjobb úti célokat az ügyfélnek. Az LLM segít újrarangsorolni és pontozni az úti célokat, hogy a legrelevánsabb lehetőségek jelenjenek meg.
+Egy utazási ügynök az ügyfél preferenciái alapján szeretné ajánlani a legjobb úti célokat. Az LLM segít újrarangsorolni és pontozni az úti célokat, hogy a legrelevánsabb lehetőségek jelenjenek meg.
 
 #### Lépések:
 
 1. Gyűjtse össze a felhasználói preferenciákat.
 2. Kérje le a lehetséges úti célok listáját.
-3. Használja az LLM-et az úti célok felhasználói preferenciák alapján történő újrarangsorolásához és pontozásához.
+3. Az LLM segítségével rangsorolja újra és pontozza az úti célokat a felhasználói preferenciák alapján.
 
 Így módosíthatja az előző példát az Azure OpenAI Services használatához:
 
@@ -621,71 +621,71 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### A kód magyarázata – Preferenciaértékelő
+#### Kódmagyarázat – Preference Booker
 
-1. **Inicializálás**: A `TravelAgent` osztály a lehetséges úti célok listájával inicializálódik; mindegyik olyan attribútumokkal rendelkezik, mint a név és a leírás.
+1. **Inicializálás**: Az `TravelAgent` osztály egy lehetséges úti célokat tartalmazó listával inicializálódik; minden úti cél olyan attribútumokkal rendelkezik, mint a név és a leírás.
 
-2. **Ajánlások lekérése (`get_recommendations` metódus)**: Ez a metódus a felhasználó preferenciái alapján promptot állít elő az Azure OpenAI szolgáltatás számára, majd HTTP POST-kérést küld az Azure OpenAI API-nak az újrarangsorolt és pontozott úti célok lekéréséhez.
+2. **Ajánlások lekérése (`get_recommendations` metódus)**: Ez a metódus a felhasználó preferenciái alapján promptot állít össze az Azure OpenAI szolgáltatás számára, majd HTTP POST-kérést küld az Azure OpenAI API-nak, hogy megkapja az újrarangsorolt és pontozott úti célokat.
 
-3. **Prompt generálása (`generate_prompt` metódus)**: Ez a metódus promptot állít össze az Azure OpenAI számára, beleértve a felhasználó preferenciáit és az úti célok listáját. A prompt arra irányítja a modellt, hogy a megadott preferenciák alapján rangsorolja újra és pontozza az úti célokat.
+3. **A prompt létrehozása (`generate_prompt` metódus)**: Ez a metódus összeállít egy promptot az Azure OpenAI számára, amely tartalmazza a felhasználó preferenciáit és az úti célok listáját. A prompt arra kéri a modellt, hogy a megadott preferenciák alapján rangsorolja újra és pontozza az úti célokat.
 
 4. **API-hívás**: A `requests` könyvtár HTTP POST-kérés küldésére szolgál az Azure OpenAI API-végpontjára. A válasz az újrarangsorolt és pontozott úti célokat tartalmazza.
 
-5. **Példahasználat**: Az utazási ügynök összegyűjti a felhasználói preferenciákat (például a városnézés és a sokszínű kultúra iránti érdeklődést), majd az Azure OpenAI szolgáltatással újrarangsorolt és pontozott utazási ajánlásokat kér le.
+5. **Példahasználat**: Az utazási ügynök összegyűjti a felhasználói preferenciákat (például a városnézés és a sokszínű kultúra iránti érdeklődést) majd az Azure OpenAI szolgáltatással újrarangsorolt és pontozott utazási ajánlásokat kér le.
 
-Ne felejtse el a `your_azure_openai_api_key` helyére a tényleges Azure OpenAI API-kulcsát, a `https://your-endpoint.com/...` helyére pedig az Azure OpenAI-telepítés tényleges végpont-URL-jét írni.
+Ne felejtse el lecserélni a `your_azure_openai_api_key` értéket a tényleges Azure OpenAI API-kulcsára, a `https://your-endpoint.com/...` értéket pedig az Azure OpenAI-telepítés tényleges végpont-URL-címére.
 
-Az LLM újrarangsorolásra és pontozásra való felhasználásával az utazási ügynök személyre szabottabb és relevánsabb utazási ajánlásokat nyújthat az ügyfeleknek, javítva az általános élményt.
+Az LLM újrarangsorolásra és pontozásra való használatával az utazási ügynök személyre szabottabb és relevánsabb utazási ajánlásokat adhat az ügyfeleknek, javítva ezzel az általános élményüket.
 
 ### RAG: promptolási technika vagy eszköz
 
-A visszakereséssel kiegészített generálás (RAG) egyszerre lehet promptolási technika és eszköz az AI-ügynökök fejlesztésében. A kettő közötti különbség megértése segíthet abban, hogy hatékonyabban használd a RAG-et a projektjeidben.
+A visszakereséssel kiegészített generálás ((RAG)) az AI-ügynökök fejlesztése során promptolási technikaként és eszközként is használható. A kettő közötti különbség megértése segíthet abban, hogy hatékonyabban alkalmazza a RAG-et a projektjeiben.
 
 #### A RAG mint promptolási technika
 
 **Mi ez?**
 
-- Promptolási technikaként a RAG konkrét lekérdezések vagy promptok megfogalmazását jelenti, amelyek egy nagy korpuszból vagy adatbázisból származó releváns információk lekérését irányítják. Ezt az információt ezután válaszok vagy műveletek előállítására használják fel.
+- Promptolási technikaként a RAG konkrét lekérdezések vagy promptok megfogalmazását jelenti, amelyek egy nagy korpuszból vagy adatbázisból származó releváns információk lekérését irányítják. Ezeket az információkat aztán válaszok vagy műveletek létrehozására használják.
 
 **Hogyan működik:**
 
-1. **Promptok megfogalmazása**: Hozzon létre jól strukturált promptokat vagy lekérdezéseket az adott feladat vagy a felhasználó bemenete alapján.
+1. **Promptok megfogalmazása**: Hozzon létre az adott feladat vagy a felhasználói bemenet alapján jól strukturált promptokat vagy lekérdezéseket.
 2. **Információk lekérése**: A promptok segítségével keressen releváns adatokat egy meglévő tudásbázisból vagy adathalmazból.
-3. **Válasz generálása**: A lekért információkat generatív AI-modellekkel kombinálva átfogó és összefüggő választ állíthat elő.
+3. **Válasz létrehozása**: A lekért információkat generatív AI-modellekkel kombinálva hozzon létre átfogó és koherens választ.
 
-**Példa egy utazási ügynök esetében**:
+**Példa utazási ügynök esetén**:
 
-- Felhasználói bemenet: „Párizsi múzeumokat szeretnék meglátogatni.”
+- Felhasználói bemenet: „Szeretnék múzeumokat meglátogatni Párizsban.”
 - Prompt: „Keresse meg Párizs legjobb múzeumait.”
-- Lekért információk: Adatok a Louvre-ról, a Musée d'Orsay-ról stb.
-- Generált válasz: „Íme néhány Párizs legjobb múzeuma közül: a Louvre, a Musée d'Orsay és a Centre Pompidou.”
+- Lekért információk: adatok a Louvre-ról, a Musée d'Orsay-ról stb.
+- Létrehozott válasz: „Íme Párizs néhány legjobb múzeuma: a Louvre, a Musée d'Orsay és a Centre Pompidou.”
 
 #### A RAG mint eszköz
 
 **Mi ez?**
 
-- Eszközként a RAG egy integrált rendszer, amely automatizálja a lekérési és generálási folyamatot, így a fejlesztők könnyebben valósíthatnak meg összetett AI-funkciókat anélkül, hogy minden lekérdezéshez kézzel kellene promptokat készíteniük.
+- Eszközként a RAG egy integrált rendszer, amely automatizálja a lekérési és generálási folyamatot, így a fejlesztők könnyebben valósíthatnak meg összetett AI-funkciókat anélkül, hogy minden lekérdezéshez manuálisan kellene promptokat készíteniük.
 
 **Hogyan működik:**
 
-1. **Integráció**: Ágyazza be a RAG-et az AI-ügynök architektúrájába, így az automatikusan kezelheti a lekérési és generálási feladatokat.
-2. **Automatizálás**: Az eszköz a teljes folyamatot kezeli a felhasználói bemenet fogadásától a végső válasz generálásáig, anélkül, hogy minden lépéshez külön promptokra lenne szükség.
+1. **Integráció**: Építse be a RAG-et az AI-ügynök architektúrájába, így az automatikusan kezeli a lekérési és generálási feladatokat.
+2. **Automatizálás**: Az eszköz a teljes folyamatot kezeli a felhasználói bemenet fogadásától a végső válasz létrehozásáig, anélkül, hogy minden lépéshez külön promptokra lenne szükség.
 3. **Hatékonyság**: A lekérési és generálási folyamat egyszerűsítésével javítja az ügynök teljesítményét, és gyorsabb, pontosabb válaszokat tesz lehetővé.
 
-**Példa egy utazási ügynök esetében**:
+**Példa utazási ügynök esetén**:
 
-- Felhasználói bemenet: „Párizsi múzeumokat szeretnék meglátogatni.”
-- RAG-eszköz: Automatikusan lekéri a múzeumokkal kapcsolatos információkat, és választ generál.
-- Generált válasz: „Íme néhány Párizs legjobb múzeuma közül: a Louvre, a Musée d'Orsay és a Centre Pompidou.”
+- Felhasználói bemenet: „Szeretnék múzeumokat meglátogatni Párizsban.”
+- RAG-eszköz: Automatikusan lekéri a múzeumokról szóló információkat, és választ generál.
+- Létrehozott válasz: „Íme Párizs néhány legjobb múzeuma: a Louvre, a Musée d'Orsay és a Centre Pompidou.”
 
 ### Összehasonlítás
 
-| Szempont                | Promptolási technika                                        | Eszköz                                                |
+| Szempont                 | Promptolási technika                                        | Eszköz                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Kézi vagy automatikus**| Promptok kézi megfogalmazása minden lekérdezéshez.         | Automatizált lekérési és generálási folyamat.         |
-| **Irányítás**            | Nagyobb irányítást biztosít a lekérési folyamat felett.     | Egyszerűsíti és automatizálja a lekérést és a generálást.|
-| **Rugalmasság**          | Lehetővé teszi az egyedi igényekhez igazított promptok használatát. | Hatékonyabb nagy léptékű megvalósítások esetén.       |
-| **Összetettség**         | A promptok megírását és finomhangolását igényli.            | Könnyebben integrálható az AI-ügynök architektúrájába. |
+| **Manuális vagy automatikus**| A promptok manuális megfogalmazása minden lekérdezéshez.               | Automatizált lekérési és generálási folyamat.       |
+| **Szabályozás**            | Nagyobb szabályozást biztosít a lekérési folyamat felett.             | Egyszerűsíti és automatizálja a lekérést és a generálást.|
+| **Rugalmasság**        | Egyedi igények alapján testre szabott promptokat tesz lehetővé.      | Nagy léptékű megvalósítások esetén hatékonyabb.       |
+| **Összetettség**         | A promptok megfogalmazását és finomhangolását igényli.                  | Könnyebben integrálható az AI-ügynök architektúrájába. |
 
 ### Gyakorlati példák
 
@@ -720,30 +720,30 @@ print("Top Museums in Paris:", museums)
 
 ### A relevancia értékelése
 
-A relevancia értékelése kulcsfontosságú az AI-ügynök teljesítménye szempontjából. Biztosítja, hogy az ügynök által lekért és generált információk megfelelőek, pontosak és hasznosak legyenek a felhasználó számára. Nézzük meg, hogyan értékelhető a relevancia az AI-ügynökökben, gyakorlati példákkal és technikákkal együtt.
+A relevancia értékelése az AI-ügynökök teljesítményének alapvető eleme. Biztosítja, hogy az ügynök által lekért és létrehozott információk megfelelőek, pontosak és hasznosak legyenek a felhasználó számára. Nézzük meg, hogyan értékelhető a relevancia az AI-ügynököknél, gyakorlati példákkal és technikákkal együtt.
 
-#### A relevancia értékelésének kulcsfogalmai
+#### A relevanciaértékelés alapfogalmai
 
 1. **Kontextusérzékenység**:
    - Az ügynöknek meg kell értenie a felhasználói lekérdezés kontextusát ahhoz, hogy releváns információkat kérjen le és állítson elő.
    - Példa: Ha a felhasználó „Párizs legjobb éttermeiről” kérdez, az ügynöknek figyelembe kell vennie a felhasználó preferenciáit, például a konyha típusát és a költségkeretet.
 
 2. **Pontosság**:
-   - Az ügynök által nyújtott információknak tényszerűen helyesnek és naprakésznek kell lenniük.
+   - Az ügynök által közölt információknak tényszerűen helyesnek és naprakésznek kell lenniük.
    - Példa: Jelenleg nyitva tartó, jó értékelésű éttermek ajánlása elavult vagy bezárt lehetőségek helyett.
 
 3. **Felhasználói szándék**:
    - Az ügynöknek következtetnie kell a lekérdezés mögötti felhasználói szándékra, hogy a legrelevánsabb információkat nyújthassa.
-   - Példa: Ha a felhasználó „megfizethető szállodákat” keres, az ügynöknek a kedvező árú lehetőségeket kell előnyben részesítenie.
+   - Példa: Ha a felhasználó „kedvező árú szállodákról” kérdez, az ügynöknek a megfizethető lehetőségeket kell előnyben részesítenie.
 
-4. **Visszacsatolási kör**:
-   - A felhasználói visszajelzések folyamatos gyűjtése és elemzése segít az ügynöknek finomítani a relevanciaértékelési folyamatát.
-   - Példa: A korábbi ajánlásokra adott felhasználói értékelések és visszajelzések beépítése a későbbi válaszok javítása érdekében.
+4. **Visszacsatolási ciklus**:
+   - A felhasználói visszajelzések folyamatos gyűjtése és elemzése segít az ügynöknek finomítani a relevanciaértékelési folyamatot.
+   - Példa: A korábbi ajánlásokra adott értékelések és visszajelzések felhasználása a jövőbeli válaszok javítására.
 
 #### Gyakorlati technikák a relevancia értékelésére
 
 1. **Relevanciapontozás**:
-   - Rendeljen relevanciapontszámot minden lekért elemhez aszerint, hogy mennyire felel meg a felhasználó lekérdezésének és preferenciáinak.
+   - Rendeljen relevanciapontszámot minden lekért elemhez annak alapján, hogy mennyire felel meg a felhasználó lekérdezésének és preferenciáinak.
    - Példa:
 
      ```python
@@ -759,7 +759,7 @@ A relevancia értékelése kulcsfontosságú az AI-ügynök teljesítménye szem
      ```
 
 2. **Szűrés és rangsorolás**:
-   - Szűrje ki a nem releváns elemeket, és rangsorolja a többit a relevanciapontszámuk alapján.
+   - Szűrje ki a nem releváns elemeket, a többit pedig rangsorolja a relevanciapontszáma alapján.
    - Példa:
 
      ```python
@@ -769,7 +769,7 @@ A relevancia értékelése kulcsfontosságú az AI-ügynök teljesítménye szem
      ```
 
 3. **Természetesnyelv-feldolgozás (NLP)**:
-   - Használjon NLP-technikákat a felhasználó lekérdezésének megértéséhez és a releváns információk lekéréséhez.
+   - Használjon NLP-technikákat a felhasználói lekérdezés megértésére és releváns információk lekérésére.
    - Példa:
 
      ```python
@@ -779,8 +779,8 @@ A relevancia értékelése kulcsfontosságú az AI-ügynök teljesítménye szem
          return processed_query
      ```
 
-4. **Felhasználói visszajelzések integrálása**:
-   - Gyűjtsön felhasználói visszajelzéseket a megadott ajánlásokról, és használja fel őket a későbbi relevanciaértékelések módosítására.
+4. **Felhasználói visszajelzés integrálása**:
+   - Gyűjtsön felhasználói visszajelzéseket a megadott ajánlásokról, és használja fel azokat a jövőbeli relevanciaértékelések módosítására.
    - Példa:
 
      ```python
@@ -858,28 +858,28 @@ print("Updated Itinerary with Feedback:", updated_items)
 
 ### Keresés a szándék alapján
 
-A szándék alapján történő keresés során megértjük és értelmezzük a felhasználói lekérdezés mögötti célt vagy szándékot, hogy a legrelevánsabb és leghasznosabb információkat kérjük le és állítsuk elő. Ez a megközelítés túlmutat a kulcsszavak egyszerű egyeztetésén: a felhasználó tényleges igényeinek és kontextusának megértésére összpontosít.
+A szándék szerinti keresés során megértjük és értelmezzük a felhasználói lekérdezés mögötti célt vagy szándékot, hogy a lehető legrelevánsabb és leghasznosabb információkat kérjük le és állítsuk elő. Ez a megközelítés túlmutat az egyszerű kulcsszó-egyeztetésen, és a felhasználó tényleges igényeinek, valamint kontextusának megértésére összpontosít.
 
-#### A szándék alapján történő keresés kulcsfogalmai
+#### A szándék szerinti keresés alapfogalmai
 
 1. **A felhasználói szándék megértése**:
    - A felhasználói szándék három fő típusba sorolható: információs, navigációs és tranzakciós.
-     - **Információs szándék**: A felhasználó egy témáról keres információt (például: „Melyek Párizs legjobb múzeumai?”).
-     - **Navigációs szándék**: A felhasználó egy adott webhelyre vagy oldalra szeretne eljutni (például: „A Louvre Múzeum hivatalos webhelye”).
+     - **Információs szándék**: A felhasználó egy témáról szeretne információt szerezni (például: „Melyek Párizs legjobb múzeumai?”).
+     - **Navigációs szándék**: A felhasználó egy adott webhelyre vagy oldalra szeretne eljutni (például: „A Louvre hivatalos webhelye”).
      - **Tranzakciós szándék**: A felhasználó tranzakciót szeretne végrehajtani, például repülőjegyet foglalni vagy vásárolni (például: „Foglaljon repülőjegyet Párizsba”).
 
 2. **Kontextusérzékenység**:
-   - A felhasználói lekérdezés kontextusának elemzése segít a szándék pontos azonosításában. Ennek része a korábbi interakciók, a felhasználói preferenciák és az aktuális lekérdezés konkrét részleteinek figyelembevétele.
+   - A felhasználói lekérdezés kontextusának elemzése segít pontosan azonosítani a szándékot. Ennek része a korábbi interakciók, a felhasználói preferenciák és az aktuális lekérdezés konkrét részleteinek figyelembevétele.
 
 3. **Természetesnyelv-feldolgozás (NLP)**:
-   - Az NLP-technikák segítségével megérthetők és értelmezhetők a felhasználók természetes nyelven megfogalmazott lekérdezései. Ide tartozik például az entitásfelismerés, az érzelemelemzés és a lekérdezések elemzése.
+   - Az NLP-technikák segítségével értelmezzük a felhasználók által megadott természetes nyelvű lekérdezéseket. Ide tartoznak többek között az entitásfelismerés, a szentimentelemzés és a lekérdezés feldolgozása.
 
 4. **Személyre szabás**:
-   - A keresési eredményeknek a felhasználó előzményei, preferenciái és visszajelzései alapján történő személyre szabása növeli a lekért információk relevanciáját.
+   - A keresési eredmények felhasználó előzményei, preferenciái és visszajelzései alapján történő személyre szabása növeli a lekért információk relevanciáját.
 
 #### Gyakorlati példa: Keresés a szándék alapján egy utazási ügynökben
 
-Nézzük meg a Travel Agent példáján, hogyan valósítható meg a szándék alapján történő keresés.
+Nézzük meg a Travel Agent példáján keresztül, hogyan valósítható meg a szándék szerinti keresés.
 
 1. **Felhasználói preferenciák összegyűjtése**
 
@@ -916,7 +916,7 @@ Nézzük meg a Travel Agent példáján, hogyan valósítható meg a szándék a
        return context
    ```
 
-4. **Eredmények keresése és személyre szabása**
+4. **Keresés és az eredmények személyre szabása**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -952,7 +952,7 @@ Nézzük meg a Travel Agent példáján, hogyan valósítható meg a szándék a
        return personalized[:10]  # Return top 10 personalized results
    ```
 
-5. **Példa a használatra**
+5. **Példahasználat**
 
    ```python
    travel_agent = Travel_Agent()
@@ -971,44 +971,44 @@ Nézzük meg a Travel Agent példáján, hogyan valósítható meg a szándék a
 
 ## 4. Kódgenerálás eszközként
 
-A kódgeneráló ügynökök AI-modelleket használnak kód írására és futtatására, összetett problémák megoldására és feladatok automatizálására.
+A kódgeneráló ügynökök AI-modelleket használnak kód írására és végrehajtására, összetett problémák megoldására és feladatok automatizálására.
 
 ### Kódgeneráló ügynökök
 
-A kódgeneráló ügynökök generatív AI-modelleket használnak kód írására és futtatására. Ezek az ügynökök összetett problémákat oldhatnak meg, feladatokat automatizálhatnak, valamint értékes betekintést nyújthatnak azáltal, hogy különböző programozási nyelveken kódot generálnak és futtatnak.
+A kódgeneráló ügynökök generatív AI-modellekkel írnak és hajtanak végre kódot. Ezek az ügynökök összetett problémákat oldhatnak meg, feladatokat automatizálhatnak, és értékes betekintést nyújthatnak azáltal, hogy különböző programozási nyelveken kódot generálnak és futtatnak.
 
 #### Gyakorlati alkalmazások
 
-1. **Automatizált kódgenerálás**: Kódrészletek generálása konkrét feladatokhoz, például adatelemzéshez, webes adatgyűjtéshez vagy gépi tanuláshoz.
-2. **SQL mint RAG**: SQL-lekérdezések használata adatok adatbázisokból való lekérésére és kezelésére.
-3. **Problémamegoldás**: Kód létrehozása és futtatása konkrét problémák megoldására, például algoritmusok optimalizálására vagy adatok elemzésére.
+1. **Automatikus kódgenerálás**: Kódrészletek generálása adott feladatokhoz, például adatelemzéshez, webkaparáshoz vagy gépi tanuláshoz.
+2. **SQL RAG-ként**: SQL-lekérdezések használata adatbázisokból történő adatok lekérésére és kezelésére.
+3. **Problémamegoldás**: Kód létrehozása és végrehajtása konkrét problémák megoldására, például algoritmusok optimalizálására vagy adatok elemzésére.
 
-#### Példa: Kódgeneráló ügynök adatelemzéshez
+#### Példa: adatelemző kódgeneráló ügynök
 
-Képzelje el, hogy egy kódgeneráló ügynököt tervez. Így működhet:
+Képzeljük el, hogy egy kódgeneráló ügynököt tervezünk. Így működhet:
 
-1. **Feladat**: Egy adatkészlet elemzése trendek és mintázatok azonosításához.
+1. **Feladat**: Egy adatkészlet elemzése trendek és mintázatok azonosítására.
 2. **Lépések**:
    - Az adatkészlet betöltése egy adatelemző eszközbe.
    - SQL-lekérdezések generálása az adatok szűréséhez és összesítéséhez.
    - A lekérdezések végrehajtása és az eredmények lekérése.
-   - Az eredmények felhasználása vizualizációk és meglátások létrehozásához.
+   - Az eredmények felhasználása vizualizációk és elemzések készítéséhez.
 3. **Szükséges erőforrások**: Hozzáférés az adatkészlethez, adatelemző eszközökhöz és SQL-funkciókhoz.
-4. **Tapasztalat**: A korábbi elemzések eredményeinek felhasználása a jövőbeli elemzések pontosságának és relevanciájának javítására.
+4. **Tapasztalat**: Korábbi elemzési eredmények felhasználása a későbbi elemzések pontosságának és relevanciájának javítására.
 
-### Példa: Kódgeneráló ügynök utazási ügynökként
+### Példa: kódgeneráló utazási ügynök
 
-Ebben a példában egy Travel Agent nevű kódgeneráló ügynököt tervezünk, amely kód generálásával és végrehajtásával segíti a felhasználókat utazásaik megtervezésében. Ez az ügynök olyan feladatokat tud kezelni, mint az utazási lehetőségek lekérése, az eredmények szűrése és egy útiterv összeállítása generatív AI segítségével.
+Ebben a példában egy Travel Agent nevű kódgeneráló ügynököt tervezünk, amely kód generálásával és végrehajtásával segíti a felhasználókat az utazás megtervezésében. Az ügynök olyan feladatokat tud ellátni, mint az utazási lehetőségek lekérése, az eredmények szűrése és az útiterv összeállítása generatív AI segítségével.
 
 #### A kódgeneráló ügynök áttekintése
 
 1. **Felhasználói preferenciák összegyűjtése**: Összegyűjti a felhasználói adatokat, például az úti célt, az utazás dátumait, a költségkeretet és az érdeklődési köröket.
 2. **Adatlekérő kód generálása**: Kódrészleteket generál a repülőjáratokra, szállodákra és látnivalókra vonatkozó adatok lekéréséhez.
 3. **A generált kód végrehajtása**: Futtatja a generált kódot, hogy valós idejű információkat kérjen le.
-4. **Útiterv generálása**: A lekért adatokat személyre szabott utazási tervvé állítja össze.
-5. **Módosítás a visszajelzések alapján**: Fogadja a felhasználói visszajelzéseket, és szükség esetén újragenerálja a kódot az eredmények finomításához.
+4. **Útiterv készítése**: A lekért adatokat személyre szabott utazási tervvé állítja össze.
+5. **Visszajelzés alapján történő módosítás**: Fogadja a felhasználói visszajelzéseket, és szükség esetén újragenerálja a kódot az eredmények finomításához.
 
-#### Lépésről lépésre történő megvalósítás
+#### Megvalósítás lépésről lépésre
 
 1. **Felhasználói preferenciák összegyűjtése**
 
@@ -1073,7 +1073,7 @@ Ebben a példában egy Travel Agent nevű kódgeneráló ügynököt tervezünk,
    print("Hotel Options:", hotels)
    ```
 
-4. **Útiterv generálása**
+4. **Útiterv készítése**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1089,7 +1089,7 @@ Ebben a példában egy Travel Agent nevű kódgeneráló ügynököt tervezünk,
    print("Suggested Itinerary:", itinerary)
    ```
 
-5. **Módosítás a visszajelzések alapján**
+5. **Visszajelzés alapján történő módosítás**
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
@@ -1114,17 +1114,17 @@ Ebben a példában egy Travel Agent nevű kódgeneráló ügynököt tervezünk,
    print("Updated Itinerary:", updated_itinerary)
    ```
 
-### A környezetérzékenység és a következtetés kihasználása
+### A környezetérzékelés és az érvelés kiaknázása
 
-A tábla sémájának figyelembevétele valóban javíthatja a lekérdezések generálásának folyamatát a környezetérzékenység és a következtetés kihasználásával.
+A táblázat sémájának figyelembevétele valóban javíthatja a lekérdezésgenerálási folyamatot a környezetérzékelés és az érvelés kiaknázásával.
 
-Íme egy példa arra, hogyan lehet ezt megvalósítani:
+Íme egy példa arra, hogyan valósítható meg ez:
 
-1. **A séma megértése**: A rendszer megérti a tábla sémáját, és ezt az információt használja fel a lekérdezés-generálás megalapozásához.
-2. **Módosítás a visszajelzések alapján**: A rendszer a visszajelzések alapján módosítja a felhasználói preferenciákat, és következtet arra, hogy a séma mely mezőit kell frissíteni.
-3. **Lekérdezések generálása és végrehajtása**: A rendszer lekérdezéseket generál és hajt végre, hogy az új preferenciák alapján frissített repülőjárat- és szállodaadatokat kérjen le.
+1. **A séma megértése**: A rendszer megérti a táblázat sémáját, és ezt az információt használja a lekérdezésgenerálás megalapozására.
+2. **Visszajelzés alapján történő módosítás**: A rendszer a visszajelzés alapján módosítja a felhasználói preferenciákat, és megállapítja, hogy a séma mely mezőit kell frissíteni.
+3. **Lekérdezések generálása és végrehajtása**: A rendszer lekérdezéseket generál és hajt végre, hogy az új preferenciák alapján frissített repülőjárat- és szállodai adatokat kérjen le.
 
-Íme egy frissített Python-kódpélda, amely megvalósítja ezeket az elveket:
+Íme egy frissített Python-kódpélda, amely ezeket a fogalmakat is tartalmazza:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
@@ -1185,53 +1185,53 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Magyarázat – Foglalás visszajelzés alapján
+#### Magyarázat – visszajelzésen alapuló foglalás
 
-1. **Sémaismeret**: A `schema` szótár meghatározza, hogyan kell a visszajelzések alapján módosítani a preferenciákat. Olyan mezőket tartalmaz, mint a `favorites` és a `avoid`, valamint a hozzájuk tartozó módosításokat.
-2. **Preferenciák módosítása (`adjust_based_on_feedback` metódus)**: Ez a metódus a felhasználói visszajelzések és a séma alapján módosítja a preferenciákat.
-3. **Környezetalapú módosítások (`adjust_based_on_environment` metódus)**: Ez a metódus a séma és a visszajelzések alapján testre szabja a módosításokat.
-4. **Lekérdezések generálása és végrehajtása**: A rendszer kódot generál a módosított preferenciák alapján frissített repülőjárat- és szállodaadatok lekéréséhez, majd szimulálja e lekérdezések végrehajtását.
-5. **Útiterv generálása**: A rendszer frissített útitervet készít az új repülőjárat-, szálloda- és látnivalóadatok alapján.
+1. **Sémaérzékenység**: A `schema` szótár határozza meg, hogyan kell módosítani a preferenciákat a visszajelzés alapján. Olyan mezőket tartalmaz, mint a `favorites` és a `avoid`, a hozzájuk tartozó módosításokkal együtt.
+2. **Preferenciák módosítása (`adjust_based_on_feedback` metódus)**: Ez a metódus a felhasználói visszajelzés és a séma alapján módosítja a preferenciákat.
+3. **Környezetalapú módosítások (`adjust_based_on_environment` metódus)**: Ez a metódus a sémához és a visszajelzéshez igazítja a módosításokat.
+4. **Lekérdezések generálása és végrehajtása**: A rendszer kódot generál, amely a módosított preferenciák alapján lekéri a frissített repülőjárat- és szállodai adatokat, majd szimulálja e lekérdezések végrehajtását.
+5. **Útiterv készítése**: A rendszer az új repülőjárat-, szálloda- és látnivalóadatok alapján frissített útitervet állít össze.
 
-A rendszert környezetérzékennyé téve és a séma alapján következtetve pontosabb és relevánsabb lekérdezéseket lehet generálni, ami jobb utazási ajánlásokat és személyre szabottabb felhasználói élményt eredményez.
+Ha a rendszert környezetérzékennyé tesszük, és a séma alapján érvel, pontosabb és relevánsabb lekérdezéseket tud generálni, ami jobb utazási ajánlásokhoz és személyre szabottabb felhasználói élményhez vezet.
 
-### Az SQL használata visszakereséssel kiegészített generálási (RAG) technikaként
+### Az SQL használata a visszakereséssel bővített generálásban (RAG) technika
 
-Az SQL (Structured Query Language) az adatbázisokkal való interakció hatékony eszköze. A visszakereséssel kiegészített generálási (RAG) megközelítés részeként használva az SQL releváns adatokat kérhet le az adatbázisokból, amelyek segítenek az AI-ügynökök válaszainak vagy műveleteinek kialakításában és generálásában. Nézzük meg, hogyan használható az SQL RAG-technikaként a Travel Agent kontextusában.
+Az SQL (Structured Query Language) az adatbázisokkal való interakció hatékony eszköze. Ha a visszakereséssel bővített generálás (RAG) megközelítés részeként használják, az SQL releváns adatokat kérhet le az adatbázisokból, amelyek az AI-ügynökök válaszainak vagy műveleteinek megalapozására és létrehozására szolgálnak. Nézzük meg, hogyan használható az SQL RAG-technikaként a Travel Agent kontextusában.
 
 #### Alapfogalmak
 
-1. **Interakció az adatbázissal**:
-   - Az SQL adatbázisok lekérdezésére, releváns információk lekérésére és adatok kezelésére szolgál.
-   - Példa: Repülőjáratok részleteinek, szállodai információknak és látnivalóknak a lekérése egy utazási adatbázisból.
+1. **Adatbázisokkal való interakció**:
+   - Az SQL-lel lekérdezhetők az adatbázisok, visszakereshetők a releváns információk és kezelhetők az adatok.
+   - Példa: repülőjáratok részleteinek, szállodai információknak és látnivalóknak a lekérése egy utazási adatbázisból.
 
 2. **Integráció a RAG-gal**:
-   - Az SQL-lekérdezések a felhasználói bemenetek és preferenciák alapján jönnek létre.
-   - A lekért adatok ezután személyre szabott ajánlások vagy műveletek generálására szolgálnak.
+   - Az SQL-lekérdezések a felhasználói bemenet és preferenciák alapján készülnek.
+   - A lekért adatokat ezután személyre szabott ajánlások vagy műveletek létrehozására használják.
 
-3. **Dinamikus lekérdezés-generálás**:
+3. **Dinamikus lekérdezésgenerálás**:
    - Az AI-ügynök a kontextus és a felhasználói igények alapján dinamikus SQL-lekérdezéseket generál.
-   - Példa: SQL-lekérdezések testre szabása az eredmények költségkeret, dátumok és érdeklődési körök szerinti szűréséhez.
+   - Példa: az SQL-lekérdezések testreszabása a költségkeret, a dátumok és az érdeklődési körök szerinti szűréshez.
 
 #### Alkalmazások
 
-- **Automatizált kódgenerálás**: Kódrészletek generálása konkrét feladatokhoz.
-- **SQL mint RAG**: SQL-lekérdezések használata adatok kezelésére.
-- **Problémamegoldás**: Kód létrehozása és végrehajtása problémák megoldására.
+- **Automatikus kódgenerálás**: Kódrészletek generálása adott feladatokhoz.
+- **SQL RAG-ként**: SQL-lekérdezések használata az adatok kezelésére.
+- **Problémamegoldás**: Kód létrehozása és végrehajtása problémák megoldásához.
 
 **Példa**:
-Adatelemző ügynök:
+Egy adatelemző ügynök:
 
-1. **Feladat**: Egy adatkészlet elemzése trendek kereséséhez.
+1. **Feladat**: Egy adatkészlet elemzése trendek feltárására.
 2. **Lépések**:
    - Az adatkészlet betöltése.
-   - SQL-lekérdezések generálása az adatok szűréséhez.
+   - SQL-lekérdezések generálása az adatok szűrésére.
    - A lekérdezések végrehajtása és az eredmények lekérése.
-   - Vizualizációk és meglátások generálása.
+   - Vizualizációk és elemzések készítése.
 3. **Erőforrások**: Hozzáférés az adatkészlethez, SQL-funkciók.
 4. **Tapasztalat**: A korábbi eredmények felhasználása a jövőbeli elemzések javítására.
 
-#### Gyakorlati példa: SQL használata a Travel Agentben
+#### Gyakorlati példa: az SQL használata a Travel Agentben
 
 1. **Felhasználói preferenciák összegyűjtése**
 
@@ -1270,7 +1270,7 @@ Adatelemző ügynök:
        return results
    ```
 
-4. **Ajánlások generálása**
+4. **Ajánlások készítése**
 
    ```python
    def generate_recommendations(preferences):
@@ -1321,19 +1321,19 @@ Adatelemző ügynök:
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Az SQL-t a visszakereséssel kiegészített generálás (RAG) technikájának részeként használva az olyan AI-ügynökök, mint a Travel Agent, dinamikusan kérhetnek le és használhatnak fel releváns adatokat pontos és személyre szabott ajánlások nyújtásához.
+Az SQL használatával a visszakereséssel bővített generálás (RAG) technikájának részeként az olyan AI-ügynökök, mint a Travel Agent, dinamikusan kérhetnek le és használhatnak fel releváns adatokat, hogy pontos és személyre szabott ajánlásokat nyújtsanak.
 
 ### Példa a metakognícióra
 
-A metakogníció megvalósításának bemutatásához hozzunk létre egy egyszerű ügynököt, amely egy probléma megoldása közben *reflektál a döntéshozatali folyamatára*. Ebben a példában egy olyan rendszert építünk, amelyben az ügynök megpróbálja optimalizálni a szállodaválasztást, majd értékeli saját következtetéseit, és módosítja a stratégiáját, ha hibázik vagy nem optimális döntéseket hoz.
+A metakogníció megvalósításának bemutatásához hozzunk létre egy egyszerű ügynököt, amely *reflektál a döntéshozatali folyamatára* egy probléma megoldása közben. Ebben a példában egy olyan rendszert építünk, amelyben az ügynök megpróbálja kiválasztani a legjobb szállodát, majd értékeli saját érvelését, és módosítja stratégiáját, ha hibázik vagy nem optimális döntést hoz.
 
-Ezt egy egyszerű példával szimuláljuk, amelyben az ügynök az ár és a minőség kombinációja alapján választ szállodát, de „reflektál” a döntéseire, és ennek megfelelően módosítja azokat.
+Ezt egy egyszerű példán keresztül szimuláljuk: az ügynök az ár és a minőség kombinációja alapján választ szállodákat, de „reflektál” a döntéseire, és ennek megfelelően módosítja azokat.
 
-#### Hogyan szemlélteti ez a metakogníciót:
+#### Így szemlélteti ez a metakogníciót:
 
-1. **Kezdeti döntés**: Az ügynök a legolcsóbb szállodát választja, anélkül hogy felmérné a minőség hatását.
-2. **Reflexió és értékelés**: A kezdeti választás után az ügynök a felhasználói visszajelzés alapján ellenőrzi, hogy a szálloda „rossz” választás volt-e. Ha azt tapasztalja, hogy a szálloda minősége túl alacsony volt, átgondolja a következtetéseit.
-3. **Stratégia módosítása**: Az ügynök a reflexiója alapján módosítja a stratégiáját, a „legolcsóbb”-ról a „legjobb minőségű”-re vált, így javítja a döntéshozatali folyamatát a későbbi iterációk során.
+1. **Kezdeti döntés**: Az ügynök a legolcsóbb szállodát választja, anélkül, hogy figyelembe venné a minőség hatását.
+2. **Reflexió és értékelés**: A kezdeti választás után az ügynök felhasználói visszajelzés alapján ellenőrzi, hogy a szálloda „rossz” választás-e. Ha úgy találja, hogy a szálloda minősége túl alacsony volt, felülvizsgálja az érvelését.
+3. **Stratégia módosítása**: Az ügynök a reflexiója alapján módosítja a stratégiáját, és a „legolcsóbb” helyett a „highest_quality” lehetőséget választja, így a későbbi lépésekben javítja a döntéshozatali folyamatát.
 
 Íme egy példa:
 
@@ -1415,17 +1415,17 @@ print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendatio
 
 A lényeg az ügynök azon képessége, hogy:
 - Értékelje korábbi döntéseit és döntéshozatali folyamatát.
-- A reflexió alapján módosítsa a stratégiáját, vagyis a metakogníciót a gyakorlatban alkalmazza.
+- A reflexió alapján módosítsa a stratégiáját, vagyis metakogníciót alkalmazzon.
 
-Ez a metakogníció egyszerű formája, amelyben a rendszer képes a belső visszajelzések alapján módosítani a következtetési folyamatát.
+Ez a metakogníció egyszerű formája, amelyben a rendszer képes belső visszajelzés alapján módosítani az érvelési folyamatát.
 
 ### Összegzés
 
-A metakogníció hatékony eszköz, amely jelentősen növelheti az AI-ügynökök képességeit. A metakognitív folyamatok beépítésével intelligensebb, alkalmazkodóképesebb és hatékonyabb ügynököket tervezhet. A további források segítségével mélyebben is felfedezheti a metakogníció izgalmas világát az AI-ügynökökben.
+A metakogníció hatékony eszköz, amely jelentősen bővítheti az AI-ügynökök képességeit. Metakognitív folyamatok beépítésével intelligensebb, alkalmazkodóképesebb és hatékonyabb ügynököket tervezhet. A metakogníció AI-ügynökökben való alkalmazásának további megismeréséhez tekintse meg a kiegészítő forrásokat.
 
 ### További kérdései vannak a metakogníciós tervezési mintával kapcsolatban?
 
-Csatlakozzon a [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) közösséghez, ismerkedjen meg más tanulókkal, vegyen részt fogadóórákon, és kapjon választ az AI-ügynökökkel kapcsolatos kérdéseire.
+Csatlakozzon a [Microsoft Foundry Discord-közösséghez](https://discord.com/invite/ATgtXmAS5D) hogy találkozzon más tanulókkal, részt vegyen fogadóórákon, és választ kapjon az AI-ügynökökkel kapcsolatos kérdéseire.
 
 ## Előző lecke
 

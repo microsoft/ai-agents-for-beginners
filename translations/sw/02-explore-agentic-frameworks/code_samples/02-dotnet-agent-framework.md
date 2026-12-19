@@ -1,68 +1,68 @@
-# 🔍 Kuchunguza Microsoft Agent Framework - Wakala Rahisi (.NET)
+# 🔍 Kuchunguza Microsoft Agent Framework - Wakala Msingi (.NET)
 
 ## 📋 Malengo ya Kujifunza
 
-Mfano huu unachunguza dhana za msingi za Microsoft Agent Framework kupitia utekelezaji wa wakala rahisi katika .NET. Utajifunza mifumo msingi ya mawakala na kuelewa jinsi mawakala mahiri wanavyofanya kazi ndani kwa kutumia C# na mfumo ikolojia wa .NET.
+Mfano huu unachunguza dhana za msingi za Microsoft Agent Framework kupitia utekelezaji wa wakala msingi katika .NET. Utajifunza mifumo ya msingi ya kiwakala na kuelewa jinsi mawakala wenye akili hufanya kazi ndani kwa kutumia C# na mfumo ikolojia wa .NET.
 
-### Utakayogundua
+### Utajifunza Nini
 
-- 🏗️ **Usanifu wa Wakala**: Kuelewa muundo msingi wa mawakala wa AI katika .NET
-- 🛠️ **Ujumuishaji wa Zana**: Jinsi mawakala wanavyotumia vitendaji vya nje kupanua uwezo  
+- 🏗️ **Muundo wa Wakala**: Kuelewa muundo msingi wa mawakala wa AI katika .NET
+- 🛠️ **Ujumuishaji wa Zana**: Jinsi mawakala hutumia vitendaji vya nje kupanua uwezo wao  
 - 💬 **Mtiririko wa Mazungumzo**: Kusimamia mazungumzo ya zamu nyingi na muktadha kwa kutumia usimamizi wa vipindi
 - 🔧 **Miundo ya Usanidi**: Mbinu bora za kusanidi na kusimamia mawakala katika .NET
 
-## 🎯 Dhana Muhimu Zinazozungumziwa
+## 🎯 Dhana Muhimu Zinazoshughulikiwa
 
-### Kanuni za Mfumo wa Mawakala
+### Kanuni za Mfumo wa Kiwakala
 
-- **Kujitegemea**: Jinsi mawakala wanavyofanya maamuzi huru kwa kutumia dhahania za AI za .NET
-- **Kuitikia**: Kujibu mabadiliko ya mazingira na ingizo za mtumiaji
-- **Kuchukua Hatua**: Kuchukua hatua kwa kuzingatia malengo na muktadha
-- **Uwezo wa Kijamii**: Kuingiliana kwa lugha ya kawaida kupitia vipindi vya wakala
+- **Uhuru wa Kutenda**: Jinsi mawakala hufanya maamuzi huru kwa kutumia dhahania za AI za .NET
+- **Mwitikio**: Kujibu mabadiliko ya mazingira na maingizo ya mtumiaji
+- **Uchukuaji Hatua**: Kuchukua hatua kwa kuzingatia malengo na muktadha
+- **Uwezo wa Kijamii**: Kuwasiliana kwa lugha ya kawaida kupitia vipindi vya wakala
 
 ### Vipengele vya Kiufundi
 
-- **AIAgent**: Upangaji wa msingi wa wakala na usimamizi wa mazungumzo (.NET)
-- **Vitendaji vya Zana**: Kupanua uwezo wa wakala kwa kutumia mbinu na sifa za C#
+- **AIAgent**: Uratibu mkuu wa wakala na usimamizi wa mazungumzo (.NET)
+- **Vitendaji vya Zana**: Kupanua uwezo wa wakala kwa kutumia C# mbinu na sifa
 - **Ujumuishaji wa Microsoft Foundry**: Kutumia miundo ya lugha kupitia Responses API ya Microsoft Foundry
-- **Usanidi Salama**: Usimamizi wa endpoint unaotegemea mazingira
+- **Usanidi Salama**: Usimamizi wa sehemu ya mwisho unaotegemea mazingira
 
-## 🔧 Teknolojia Zinazotumika
+## 🔧 Rundo la Teknolojia
 
-### Teknolojia Msingi
+### Teknolojia Kuu
 
 - Microsoft Agent Framework (.NET)
-- Ujumuishaji wa Microsoft Foundry (Responses API)
-- Miundo ya mteja ya Azure.AI.Projects
+- Microsoft Foundry (Responses API) ujumuishaji
+- Miundo ya mteja wa Azure.AI.Projects
 - Usanidi unaotegemea mazingira kutoka kwenye mazingira ya mchakato
 
 ### Uwezo wa Wakala
 
-- Kuelewa na kuzalisha lugha ya kawaida
-- Kuita vitendaji na kutumia zana kwa kutumia sifa za C#
+- Uelewa na uzalishaji wa lugha ya kawaida
+- Uuitaji wa vitendaji na matumizi ya zana kwa kutumia C# sifa
 - Majibu yanayozingatia muktadha kupitia vipindi vya mazungumzo
-- Usanifu unaoweza kupanuliwa kwa kutumia miundo ya uwekaji wa vitegemezi
+- Muundo unaoweza kupanuliwa kwa kutumia miundo ya uwekaji wa utegemezi
 
 ## 📚 Ulinganisho wa Mifumo
 
-Mfano huu unaonyesha mbinu ya Microsoft Agent Framework ikilinganishwa na mifumo mingine ya mawakala:
+Mfano huu unaonyesha mbinu ya Microsoft Agent Framework ikilinganishwa na mifumo mingine ya kiwakala:
 
 | Kipengele | Microsoft Agent Framework | Mifumo Mingine |
 |---------|-------------------------|------------------|
-| **Ujumuishaji** | Mfumo ikolojia asilia wa Microsoft | Utangamano wa aina mbalimbali |
-| **Urahisi** | API safi na rahisi kuelewa | Mara nyingi usanidi mgumu |
-| **Uwezo wa Kupanuka** | Ujumuishaji rahisi wa zana | Hutegemea mfumo |
-| **Tayari kwa Biashara** | Imeundwa kwa ajili ya uzalishaji | Hutofautiana kulingana na mfumo |
+| **Ujumuishaji** | Mfumo ekolojia asilia wa Microsoft | Uoanifu wa aina mbalimbali |
+| **Urahisi** | API safi na rahisi kueleweka | Mara nyingi usanidi wake ni changamano |
+| **Uwezo wa Kupanuliwa** | Ujumuishaji rahisi wa zana | Hutegemea mfumo husika |
+| **Tayari kwa Matumizi ya Biashara** | Imeundwa kwa ajili ya matumizi ya uzalishaji | Hutofautiana kulingana na mfumo |
 
-## 🚀 Kuanza
+## 🚀 Anza
 
-Mawakala katika sampuli hii huendeshwa ndani ya mchakato. Huitisha Responses API ya mradi ili kufanya makisio ya modeli; si matoleo ya mawakala yaliyosajiliwa katika Foundry. Vifurushi vya SDK vilivyobainishwa vinaashiria baadhi ya aina za Responses na zana kuwa za majaribio; mifano hujumuisha ruhusa kwa uchunguzi huo waziwazi.
+Mawakala katika sampuli hii huendeshwa ndani ya mchakato. Hutumia Responses API ya mradi kufanya makisio ya modeli; si matoleo ya mawakala yaliyosajiliwa katika Foundry. Vifurushi vya SDK vilivyobandikwa huashiria baadhi ya aina za Responses na zana kuwa za majaribio; mifano hii hujijumuisha wazi kwenye uchunguzi huo.
 
 ### Mahitaji ya Awali
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) au toleo jipya zaidi
-- [Usajili wa Azure](https://azure.microsoft.com/free/) wenye mradi wa Microsoft Foundry na utumaji wa modeli inayotumia Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — ingia kwa kutumia `az login`
+- Usajili wa [Azure](https://azure.microsoft.com/free/) wenye mradi wa Microsoft Foundry na uwekaji wa modeli unaotumia Responses
+- Azure [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — ingia ukitumia `az login`
 
 ### Vigezo vya Mazingira Vinavyohitajika
 
@@ -82,7 +82,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Msimbo wa Mfano
+### Sampuli ya Msimbo
 
 Ili kuendesha mfano wa msimbo,
 
@@ -102,18 +102,18 @@ Tazama [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-framework
 
 ## 🎓 Mambo Muhimu ya Kukumbuka
 
-1. **Usanifu wa Wakala**: Microsoft Agent Framework hutoa mbinu safi na salama kwa aina za data ya kuunda mawakala wa AI katika .NET
-2. **Ujumuishaji wa Zana**: Vitendaji vilivyopambwa kwa sifa za `[Description]` huwa zana zinazopatikana kwa wakala
-3. **Muktadha wa Mazungumzo**: Usimamizi wa vipindi huwezesha mazungumzo ya zamu nyingi yanayozingatia muktadha kikamilifu
-4. **Usimamizi wa Usanidi**: Vigezo vya mazingira na utunzaji salama wa kitambulisho hufuata mbinu bora za .NET
-5. **Microsoft Foundry Responses API**: Wakala hutumia Microsoft Foundry Responses API kupitia SDK ya Azure.AI.Projects
+1. **Muundo wa Wakala**: Microsoft Agent Framework hutoa mbinu safi na salama kwa aina za data ya kujenga mawakala wa AI katika .NET
+2. **Ujumuishaji wa Zana**: Vitendaji vilivyopambwa kwa kutumia `[Description]` sifa huwa zana zinazopatikana kwa wakala
+3. **Muktadha wa Mazungumzo**: Usimamizi wa vipindi huwezesha mazungumzo ya zamu nyingi yenye ufahamu kamili wa muktadha
+4. **Usimamizi wa Usanidi**: Vigezo vya mazingira na ushughulikiaji salama wa vitambulisho hufuata mbinu bora za .NET
+5. **Microsoft Foundry Responses API**: Wakala hutumia Microsoft Foundry Responses API kupitia Azure.AI.Projects SDK
 
-## 🔗 Nyenzo za Ziada
+## 🔗 Nyenzo Zaidi
 
 - [Nyaraka za Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
 - [SDK za Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Programu za Faili Moja za .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 
