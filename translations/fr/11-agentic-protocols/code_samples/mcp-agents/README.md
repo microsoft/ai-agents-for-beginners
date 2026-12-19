@@ -1,164 +1,164 @@
-# Construire des systèmes de communication agent-à-agent avec MCP
+# Créer des systèmes de communication d’agent à agent avec MCP
 
-> Cet exemple utilise le SDK MCP Python 2.3.0 pour illustrer Streamable HTTP, les mises à jour de progression, la sollicitation humaine et un magasin d’événements en mémoire. Il ne conserve pas les sessions client après le redémarrage du processus. L’échantillonnage initié par le serveur n’est pas utilisé ; connectez directement un fournisseur de modèle lorsque le serveur a besoin de contenu généré par un modèle.
+> Cet exemple utilise le SDK Python MCP 2.3.0 pour présenter Streamable HTTP, les mises à jour de progression, la sollicitation humaine et un magasin d’événements en mémoire. Il ne conserve pas les sessions client après le redémarrage du processus. L’échantillonnage initié par le serveur n’est pas utilisé ; connectez directement un fournisseur de modèles lorsque le serveur a besoin de contenu généré par un modèle.
 
-MCP fournit aux hôtes un moyen standard de se connecter aux outils et aux données. Cet exemple porte sur les modèles actuels du SDK pour HTTP diffusible, les notifications de progression et l’élicitation. Pour obtenir les recommandations actuelles sur l’intégration d’Agent Framework, consultez le [guide de migration du SDK MCP 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
+MCP fournit un moyen standard pour que les hôtes se connectent aux outils et aux données. Cet exemple met l’accent sur les modèles actuels du SDK pour Streamable HTTP, les notifications de progression et la sollicitation. Pour obtenir les recommandations actuelles sur l’intégration d’Agent Framework, consultez le [guide de migration du SDK MCP 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-Le client autonome utilise `ClientSession` pour illustrer directement les callbacks de progression et d’élicitation au niveau du protocole. Cela diffère de l’injection d’une session de bas niveau dans un outil MCP d’Agent Framework ; pour les outils MCP gérés par le framework, utilisez le cycle de vie de haut niveau `mcp.Client` décrit dans le guide de migration.
+Le client autonome utilise `ClientSession` pour illustrer directement les rappels de progression et de sollicitation au niveau du protocole. Cette approche est distincte de l’injection d’une session de bas niveau dans un outil MCP d’Agent Framework ; pour les outils MCP gérés par le framework, utilisez le cycle de vie de haut niveau `mcp.Client` décrit dans le guide de migration.
 
-## La méprise Agent/Outil
+## L’agent/et l’idée fausse concernant les outils
 
-À mesure que davantage de développeurs explorent des outils avec des comportements agentiques (fonctionnant sur de longues périodes, pouvant nécessiter des entrées supplémentaires en cours d'exécution, etc.), une idée fausse courante est que MCP est inadéquat principalement parce que les premiers exemples d'outils primitifs se concentraient sur des modèles simples de requête-réponse.
+À mesure que davantage de développeurs explorent des outils dotés de comportements agentiques (qui s’exécutent longtemps, peuvent nécessiter des informations supplémentaires en cours d’exécution, etc.), une idée fausse courante consiste à croire que MCP ne convient pas, principalement parce que les premiers exemples de sa primitive d’outil se concentraient sur de simples échanges requête-réponse.
 
-Les outils MCP peuvent prendre en charge un comportement d’agent de longue durée lorsque l’hôte et le serveur implémentent les fonctionnalités de protocole pertinentes :
+Les outils MCP peuvent prendre en charge des comportements agentiques de longue durée lorsque l’hôte et le serveur implémentent les fonctionnalités de protocole correspondantes :
 
-- **Diffusion en continu et résultats partiels** : mises à jour de la progression en temps réel pendant l’exécution
-- **Relecture des événements** : un serveur peut fournir un magasin d’événements pour les flux de reconnexion pris en charge ; le magasin de cet exemple est en mémoire et n’est pas persistant.
-- **Persistance** : les ressources persistantes peuvent conserver l’état des tâches après le redémarrage du serveur lorsqu’elles reposent sur un stockage durable.
-- **Plusieurs tours** : la sollicitation permet à un serveur de demander une intervention humaine. Pour le contenu généré par un modèle, appelez directement un fournisseur au lieu de démarrer de nouvelles intégrations d’échantillonnage initiées par le serveur.
+- **Diffusion en continu et résultats partiels**: Mises à jour de progression en temps réel pendant l’exécution
+- **Relecture des événements**: Un serveur peut fournir un magasin d’événements pour les flux de reconnexion pris en charge ; le magasin de cet exemple est en mémoire et n’est pas durable.
+- **Durabilité**: Des ressources persistantes peuvent conserver l’état des tâches après le redémarrage du serveur si elles reposent sur un stockage durable.
+- **Interactions à plusieurs tours**: La sollicitation permet à un serveur de demander une intervention humaine. Pour du contenu généré par un modèle, appelez directement un fournisseur plutôt que de mettre en place de nouvelles intégrations d’échantillonnage initiées par le serveur.
 
-Ces fonctionnalités peuvent être combinées pour permettre des applications agentiques complexes et multi-agents, toutes déployées sur le protocole MCP.
+Ces fonctionnalités peuvent être combinées pour créer des applications agentiques complexes et multi-agents, toutes déployées sur le protocole MCP.
 
-Pour référence, nous désignerons un agent comme un « outil » disponible sur un serveur MCP. Cela implique l'existence d'une application hôte qui implémente un client MCP établissant une session avec le serveur MCP et pouvant appeler l'agent.
+Pour référence, nous appellerons « outil » un agent disponible sur un serveur MCP. Cela implique l’existence d’une application hôte qui implémente un client MCP établissant une session avec le serveur MCP et pouvant appeler l’agent.
 
-## Qu'est-ce qui rend un outil MCP « agentique » ?
+## Qu’est-ce qui rend un outil MCP « agentique » ?
 
-Avant de plonger dans l'implémentation, établissons quelles capacités d'infrastructure sont nécessaires pour supporter des agents long-terme.
+Avant d’aborder l’implémentation, déterminons les capacités d’infrastructure nécessaires à la prise en charge d’agents de longue durée.
 
-> Nous définirons un agent comme une entité pouvant fonctionner de manière autonome sur de longues périodes, capable de gérer des tâches complexes nécessitant potentiellement plusieurs interactions ou ajustements basés sur des retours en temps réel.
+> Nous définirons un agent comme une entité capable de fonctionner de manière autonome pendant de longues périodes et de gérer des tâches complexes pouvant nécessiter plusieurs interactions ou des ajustements fondés sur des retours en temps réel.
 
-### 1. Streaming & Résultats Partiels
+### 1. Diffusion en continu et résultats partiels
 
-Les modèles traditionnels requête-réponse ne fonctionnent pas pour des tâches longues. Les agents doivent fournir :
+Les modèles traditionnels de requête-réponse ne conviennent pas aux tâches de longue durée. Les agents doivent pouvoir fournir :
 
-- Mises à jour de progression en temps réel
-- Résultats intermédiaires
+- Des mises à jour de progression en temps réel
+- Des résultats intermédiaires
 
-**Support MCP** : Les notifications de mise à jour de ressources permettent de diffuser des résultats partiels, bien que cela nécessite une conception soignée pour éviter les conflits avec le modèle requête/réponse 1:1 de JSON-RPC.
+**Prise en charge par MCP**: Les notifications de mise à jour des ressources permettent de diffuser des résultats partiels, mais cela nécessite une conception minutieuse afin d’éviter les conflits avec le modèle requête/réponse 1:1 de JSON-RPC.
 
-| Fonctionnalité             | Cas d'usage                                                                                                                                                                    | Support MCP                                                                                |
-| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| Mises à jour en temps réel | L'utilisateur demande une tâche de migration de code. L'agent diffuse la progression : "10 % - Analyse des dépendances... 25 % - Conversion des fichiers TypeScript... 50 % - Mise à jour des imports..." | ✅ Notifications de progression                                                            |
-| Résultats partiels        | La tâche « Générer un livre » diffuse des résultats partiels, ex. : 1) Plan de l'arc narratif, 2) Liste des chapitres, 3) Chaque chapitre au fur et à mesure de sa complétion. L'hôte peut inspecter, annuler ou rediriger à tout moment. | ✅ Les notifications peuvent être « étendues » pour inclure des résultats partiels voir propositions PR 383, 776 |
+| Fonctionnalité                    | Cas d’utilisation                                                                                                                                                                       | Prise en charge par MCP                                                                                |
+| -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
+| Mises à jour de progression en temps réel | Un utilisateur demande une migration de base de code. L’agent diffuse sa progression : « 10 % - Analyse des dépendances... 25 % - Conversion des fichiers TypeScript... 50 % - Mise à jour des imports... »          | ✅ Notifications de progression                                                                  |
+| Résultats partiels            | La tâche « Générer un livre » diffuse des résultats partiels, par exemple : 1) Plan de l’intrigue, 2) Liste des chapitres, 3) Chaque chapitre dès qu’il est terminé. L’hôte peut examiner, annuler ou réorienter le travail à tout moment. | ✅ Les notifications peuvent être « étendues » pour inclure des résultats partiels ; voir les propositions des PR 383 et 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figure 1 :</strong> Ce diagramme illustre comment un agent MCP diffuse des mises à jour en temps réel de progression et des résultats partiels à l'application hôte lors d'une tâche longue, permettant à l'utilisateur de suivre l'exécution en temps réel.
+<strong>Figure 1 :</strong> Ce diagramme illustre la façon dont un agent MCP diffuse des mises à jour de progression en temps réel et des résultats partiels à l’application hôte pendant une tâche de longue durée, permettant à l’utilisateur de suivre l’exécution en temps réel.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Application Hôte<br/>(Client MCP)
-    participant Server as Serveur MCP<br/>(Outil Agent)
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
 
-    User->>Host: Démarrer une tâche longue
-    Host->>Server: Appeler agent_tool()
+    User->>Host: Start long task
+    Host->>Server: Call agent_tool()
 
-    loop Mises à jour de progression
-        Server-->>Host: Progression + résultats partiels
-        Host-->>User: Flux de mises à jour
+    loop Progress Updates
+        Server-->>Host: Progress + partial results
+        Host-->>User: Stream updates
     end
 
-    Server-->>Host: ✅ Résultat final
-    Host-->>User: Terminé
+    Server-->>Host: ✅ Final result
+    Host-->>User: Complete
 ```
 
-### 2. Résumabilité
+### 2. Reprise après interruption
 
-Les agents doivent gérer gracieusement les interruptions réseau :
+Les agents doivent gérer avec élégance les interruptions réseau :
 
-- Se reconnecter après une déconnexion (client)
-- Continuer depuis le point d'interruption (redélivrance des messages)
+- Se reconnecter après une (déconnexion du) client
+- Reprendre là où ils en étaient (remise des messages)
 
-**Prise en charge de MCP** : HTTP diffusable peut rejouer les événements stockés lorsque le serveur fournit un magasin d’événements. Le `SimpleEventStore` de ce dépôt est en mémoire, donc son contenu est perdu à l’arrêt du serveur. Les exemples de client SDK 2.x présentés ici couvrent les connexions actives ; ils ne conservent pas les ID de session client et ne reprennent pas un processus client après son redémarrage.
+**Prise en charge par MCP**: Streamable HTTP peut rejouer les événements stockés lorsque le serveur fournit un magasin d’événements. Le `SimpleEventStore` de ce dépôt est en mémoire : son contenu est donc perdu à l’arrêt du serveur. Les exemples de client du SDK 2.x présentés ici couvrent les connexions actives ; ils ne conservent pas les identifiants de session client et ne reprennent pas un processus client après un redémarrage.
 
-| Fonctionnalité      | Cas d’utilisation                                                                                                                                                   | Prise en charge MCP                                                                |
+| Fonctionnalité      | Cas d’utilisation                                                                                                                                                   | Prise en charge par MCP                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Relecture des événements | Un client se reconnecte alors que le serveur est toujours en cours d’exécution et demande les événements après un ID d’événement stocké. | ✅ Streamable HTTP peut rejouer les événements lorsqu’un magasin d’événements est configuré ; cet exemple utilise un stockage en mémoire. |
+| Relecture des événements | Un client se reconnecte alors que le serveur est toujours en cours d’exécution et demande les événements suivant un identifiant d’événement stocké. | ✅ Streamable HTTP peut rejouer les événements lorsqu’un magasin d’événements est configuré ; cet exemple utilise un stockage en mémoire. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figure 2 :</strong> Ce diagramme montre le modèle de rejeu des événements côté serveur. Le magasin en mémoire de l’exemple ne survit pas au redémarrage du serveur, et son client ne conserve pas l’état de la session.
+<strong>Figure 2 :</strong> Ce diagramme montre le modèle de relecture des événements côté serveur. Le magasin en mémoire de l’exemple ne survit pas au redémarrage du serveur, et son client ne conserve pas l’état de session.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Application hôte<br/>(Client MCP)
-    participant Server as Serveur MCP<br/>(Outil Agent)
-    participant Store as Stockage d'événements
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant Store as Event Store
 
-    User->>Host: Démarrer la tâche
-    Host->>Server: Appeler l'outil [session : abc123]
-    Server->>Store: Enregistrer les événements
+    User->>Host: Start task
+    Host->>Server: Call tool [session: abc123]
+    Server->>Store: Save events
 
-    Note over Host,Server: 💥 Connexion perdue
+    Note over Host,Server: 💥 Connection lost
 
-    Host->>Server: Reconnexion [session : abc123]
-    Store-->>Server: Rejouer les événements
-    Server-->>Host: Se mettre à jour + continuer
-    Host-->>User: ✅ Terminé
+    Host->>Server: Reconnect [session: abc123]
+    Store-->>Server: Replay events
+    Server-->>Host: Catch up + continue
+    Host-->>User: ✅ Complete
 ```
 
 ### 3. Durabilité
 
-Les agents de longue durée ont besoin d'un état persistant :
+Les agents de longue durée ont besoin d’un état persistant :
 
-- Les résultats survivent aux redémarrages du serveur
-- Le statut peut être récupéré de manière asynchrone
-- Suivi de progression à travers les sessions
+- Les résultats sont conservés après le redémarrage du serveur
+- L’état peut être récupéré hors bande
+- Suivi de la progression entre les sessions
 
-**Support MCP** : MCP supporte désormais un type de retour de lien vers une ressource pour les appels d'outil. Aujourd'hui, un schéma possible est de concevoir un outil qui crée une ressource et retourne immédiatement un lien vers cette ressource. L'outil peut continuer à traiter la tâche en arrière-plan et mettre à jour la ressource. Le client peut alors interroger périodiquement l'état de la ressource pour obtenir des résultats partiels ou complets (selon les mises à jour fournies par le serveur) ou s'abonner à la ressource pour recevoir des notifications.
+**Prise en charge par MCP**: MCP prend désormais en charge un type de retour « lien vers une ressource » pour les appels d’outils. Une approche possible consiste à concevoir un outil qui crée une ressource et renvoie immédiatement un lien vers celle-ci. L’outil peut poursuivre le traitement de la tâche en arrière-plan et mettre à jour la ressource. Le client peut alors choisir d’interroger l’état de cette ressource pour obtenir des résultats partiels ou complets (selon les mises à jour de ressource fournies par le serveur,) ou de s’abonner à la ressource pour recevoir des notifications de mise à jour.
 
-Une limitation ici est que le sondage des ressources ou l’abonnement aux mises à jour peut consommer des ressources avec des implications à grande échelle. Une proposition communautaire ouverte (y compris #992) explore la possibilité d'inclure des webhooks ou déclencheurs que le serveur pourrait appeler pour notifier le client/application hôte des mises à jour.
+Une limite de cette approche est que l’interrogation des ressources ou l’abonnement aux mises à jour peut consommer des ressources et avoir des conséquences à grande échelle. Une proposition communautaire est en cours (qui, notamment, #992) étudie la possibilité d’inclure des webhooks ou des déclencheurs que le serveur pourrait appeler pour notifier le client/hôte des mises à jour.
 
-| Fonctionnalité | Cas d'usage                                                                                                                               | Support MCP                                                        |
-| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Durabilité    | Le serveur plante durant une tâche de migration de données. Les résultats et la progression survivent au redémarrage, le client peut vérifier le statut et continuer depuis la ressource persistante. | ✅ Liens ressources avec stockage persistant et notifications de statut |
+| Fonctionnalité    | Cas d’utilisation                                                                                                                                        | Prise en charge par MCP                                                        |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
+| Durabilité | Le serveur plante pendant une tâche de migration de données. Les résultats et la progression sont conservés après le redémarrage ; le client peut consulter l’état et reprendre à partir de la ressource persistante. | ✅ Liens vers des ressources avec stockage persistant et notifications d’état |
 
-Aujourd'hui, un schéma courant est un outil qui crée une ressource et retourne immédiatement un lien vers elle. L'outil peut en arrière-plan traiter la tâche, émettre des notifications servant de mises à jour de progression ou inclure des résultats partiels, et mettre à jour le contenu de la ressource selon les besoins.
+Une approche courante consiste aujourd’hui à concevoir un outil qui crée une ressource et renvoie immédiatement un lien vers celle-ci. L’outil peut traiter la tâche en arrière-plan, émettre des notifications de ressource servant de mises à jour de progression ou contenant des résultats partiels, et mettre à jour le contenu de la ressource au besoin.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figure 3 :</strong> Ce diagramme montre comment les agents MCP utilisent des ressources persistantes et des notifications de statut pour garantir que les tâches longues survivent aux redémarrages du serveur, permettant aux clients de vérifier la progression et de récupérer les résultats même après des pannes.
+<strong>Figure 3 :</strong> Ce diagramme montre comment les agents MCP utilisent des ressources persistantes et des notifications d’état pour garantir que les tâches de longue durée survivent aux redémarrages du serveur, permettant aux clients de vérifier la progression et de récupérer les résultats même après une panne.
 </div>
 
 ```mermaid
 sequenceDiagram
     participant User
-    participant Host as Application Hôte<br/>(Client MCP)
-    participant Server as Serveur MCP<br/>(Outil Agent)
-    participant DB as Stockage Persistant
+    participant Host as Host App<br/>(MCP Client)
+    participant Server as MCP Server<br/>(Agent Tool)
+    participant DB as Persistent Storage
 
-    User->>Host: Démarrer la tâche
-    Host->>Server: Appeler l’outil
-    Server->>DB: Créer ressource + mises à jour
-    Server-->>Host: 🔗 Lien de ressource
+    User->>Host: Start task
+    Host->>Server: Call tool
+    Server->>DB: Create resource + updates
+    Server-->>Host: 🔗 Resource link
 
-    Note over Server: 💥 Redémarrage du serveur
+    Note over Server: 💥 Server restart
 
-    User->>Host: Vérifier le statut
-    Host->>Server: Obtenir la ressource
-    Server->>DB: Charger l’état
-    Server-->>Host: Progrès actuel
-    Server->>DB: Terminer + notifier
-    Host-->>User: ✅ Terminé
+    User->>Host: Check status
+    Host->>Server: Get resource
+    Server->>DB: Load state
+    Server-->>Host: Current progress
+    Server->>DB: Complete + notify
+    Host-->>User: ✅ Complete
 ```
 
-### 4. Interactions Multi-Tours
+### 4. Interactions à plusieurs tours
 
-Les agents ont souvent besoin d'entrées supplémentaires en cours d'exécution :
+Les agents ont souvent besoin d’informations supplémentaires en cours d’exécution :
 
-- Clarifications ou approbations humaines
-- Assistance IA pour des décisions complexes
+- Demande de clarification ou approbation humaine
+- Assistance par IA pour les décisions complexes
 - Ajustement dynamique des paramètres
 
-**Prise en charge de MCP** : l’élicitation prend en charge la saisie humaine. Le guide de migration d’Agent Framework déconseille les nouvelles intégrations d’échantillonnage initiées par le serveur ; appelez directement le fournisseur de modèles depuis le serveur lorsque du contenu généré par l’IA est nécessaire.
+**Prise en charge par MCP**: La sollicitation permet de recueillir des informations auprès d’une personne. Le guide de migration d’Agent Framework déconseille les nouvelles intégrations d’échantillonnage MCP initiées par le serveur ; lorsque du contenu généré par l’IA est nécessaire, appelez directement le fournisseur de modèles depuis le serveur.
 
-| Fonctionnalité          | Cas d’utilisation                                                                                                                            | Prise en charge MCP                                    |
+| Fonctionnalité                 | Cas d’utilisation                                                                                                                                     | Prise en charge par MCP                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Interactions à plusieurs tours | L’agent de réservation de voyage demande à l’utilisateur de confirmer le prix avant de finaliser la transaction de réservation. | ✅ Sollicitation d’une saisie humaine |
+| Interactions à plusieurs tours | Un agent de réservation de voyages demande à l’utilisateur de confirmer le prix avant de finaliser la réservation. | ✅ Sollicitation pour recueillir des informations humaines |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figure 4 :</strong> Ce diagramme montre comment un serveur MCP peut demander une intervention humaine en cours d’exécution ; les appels au modèle restent de la responsabilité de l’application/du fournisseur.
+<strong>Figure 4 :</strong> Ce diagramme illustre comment un serveur MCP peut demander une intervention humaine en cours d’exécution ; les appels au modèle restent de la responsabilité du/fournisseur de l’application.
 </div>
 
 ```mermaid
@@ -179,26 +179,26 @@ sequenceDiagram
     Server->>Host: ✅ Flight booked
 ```
 
-## Implémenter des agents long-terme sur MCP - Vue d'ensemble du code
+## Implémenter des agents de longue durée sur MCP - Présentation du code
 
-Cet exemple utilise le SDK Python MCP 2.3.0 avec Streamable HTTP. Il montre les notifications de progression et l’élicitation ; le serveur inclut également un magasin d’événements en mémoire pour illustrer le rejeu des événements. Le client interactif ne persiste pas les identifiants de session et ne reprend pas après un redémarrage du processus.
+Cet exemple utilise le SDK Python MCP 2.3.0 avec Streamable HTTP. Il présente les notifications de progression et la sollicitation ; le serveur inclut également un magasin d’événements en mémoire pour illustrer la relecture des événements. Le client interactif ne conserve pas les identifiants de session et ne reprend pas après le redémarrage d’un processus.
 
-Plus précisément, nous implémentons un serveur avec deux agents principaux :
+Plus précisément, nous implémentons un serveur doté de deux outils d’agent principaux :
 
-- **Agent de voyage** - Simule un service de réservation de voyages avec confirmation des prix via élicitation
-- **Agent de recherche** - Simule un flux de recherche et indique qu'il n'interroge ni sources ni modèle
+- **Agent de voyage** - Simule un service de réservation de voyages avec confirmation du prix par sollicitation
+- **Agent de recherche** - Simule un flux de recherche et indique qu’il n’interroge ni sources ni modèle
 
-Les deux outils présentent des mises à jour de progression. L’outil de voyage demande également une confirmation humaine par le biais de la sollicitation. L’outil de recherche évite intentionnellement l’échantillonnage initié par le serveur ; les serveurs de production doivent appeler directement leur fournisseur de modèle.
+Les deux outils illustrent les mises à jour de progression. L’outil de voyage demande également une confirmation humaine au moyen de la sollicitation. L’outil de recherche évite délibérément l’échantillonnage initié par le serveur ; en production, les serveurs doivent appeler directement leur fournisseur de modèles.
 
-### Concepts clés d'implémentation
+### Concepts clés de l’implémentation
 
-Les sections suivantes montrent l’implémentation côté serveur des agents et la gestion côté client hôte pour chaque fonctionnalité :
+Les sections suivantes présentent l’implémentation des agents côté serveur et la gestion côté client hôte pour chaque fonctionnalité :
 
-#### Streaming & Mises à jour de progression - Statut de tâche temps réel
+#### Diffusion en continu et mises à jour de progression - État des tâches en temps réel
 
-Le streaming permet aux agents de fournir des mises à jour en temps réel de progression durant les tâches longues, tenant les utilisateurs informés du statut de la tâche et des résultats intermédiaires.
+La diffusion en continu permet aux agents de fournir des mises à jour de progression en temps réel pendant les tâches de longue durée, afin que les utilisateurs soient informés de l’état de la tâche et des résultats intermédiaires.
 
-**Implémentation serveur (l’agent envoie des notifications de progression) :**
+**Implémentation du serveur (l’agent envoie des notifications de progression):**
 
 ```python
 # From server/server.py - Travel agent sending progress updates
@@ -207,7 +207,7 @@ for i, step in enumerate(steps):
     await anyio.sleep(2)  # Simulate work
 ```
 
-**Implémentation client (l’hôte reçoit les mises à jour de progression) :**
+**Implémentation du client (l’hôte reçoit les mises à jour de progression):**
 
 ```python
 async def progress_callback(progress, total, message):
@@ -219,11 +219,11 @@ result = await session.call_tool(
 )
 ```
 
-#### Élucidation - Demander une entrée utilisateur
+#### Sollicitation - Demande d’informations à l’utilisateur
 
-L’élucidation permet aux agents de demander une entrée utilisateur en cours d’exécution. Ceci est essentiel pour confirmations, clarifications ou approbations pendant des tâches longues.
+La sollicitation permet aux agents de demander des informations à l’utilisateur en cours d’exécution. Elle est essentielle pour obtenir des confirmations, des clarifications ou des approbations pendant les tâches de longue durée.
 
-**Implémentation serveur (l'agent demande confirmation) :**
+**Implémentation du serveur (l’agent demande une confirmation):**
 
 ```python
 # From server/server.py - Travel agent requesting price confirmation
@@ -240,7 +240,7 @@ elif elicit_result.action == "decline":
     booking_cancelled = True
 ```
 
-**Implémentation client (l'hôte fournit un callback d'élucidation) :**
+**Implémentation du client (l’hôte fournit un rappel de sollicitation):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -265,15 +265,15 @@ async with ClientSession(
 ) as session:
 ```
 
-#### Appels de modèles
+#### Appels au modèle
 
-L’outil de recherche de cet exemple est une démonstration de protocole, et non un chercheur en IA : il simule une progression et indique explicitement qu’il n’a interrogé ni sources ni modèle. Lorsqu’un serveur a besoin de contenu généré par un modèle, appelez directement le fournisseur qui lui est configuré. Le guide de migration actuel d’Agent Framework déconseille les nouvelles intégrations d’échantillonnage MCP initiées par le serveur.
+Dans cet exemple, l’outil de recherche est une démonstration du protocole, et non un chercheur doté d’IA : il simule la progression et indique explicitement qu’il n’a interrogé ni sources ni modèle. Lorsqu’un serveur a besoin de contenu généré par un modèle, il doit appeler directement le fournisseur configuré. Le guide de migration actuel d’Agent Framework déconseille les nouvelles intégrations d’échantillonnage MCP initiées par le serveur.
 
 #### Relecture des événements avec un magasin d’événements
 
-Le serveur transmet un `EventStore` à `MCPServer.streamable_http_app` afin que le transport puisse rejouer les événements stockés. `SimpleEventStore` est en mémoire et ne dure que le temps de vie du processus serveur. Les clients du SDK 2.x de cet exemple ne conservent pas les ID de session et ne reprennent pas après le redémarrage d’un processus client.
+Le serveur transmet un `EventStore` à `MCPServer.streamable_http_app` afin que le transport puisse rejouer les événements stockés. `SimpleEventStore` est en mémoire et n’existe que pendant la durée de vie du processus serveur. Les clients du SDK 2.x de cet exemple ne conservent pas les identifiants de session et ne reprennent pas après le redémarrage d’un processus client.
 
-**Implémentation de l’Event Store (serveur conserve l’état de session) :**
+**Implémentation du magasin d’événements (le serveur conserve l’état de session):**
 
 ```python
 # From server/event_store.py - Simple in-memory event store
@@ -324,58 +324,58 @@ event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-L’application hôte peut se reconnecter et demander une relecture lorsqu’elle conserve l’état de transport requis. Cet exemple n’implémente volontairement pas la persistance de l’état côté client ; les applications de production doivent utiliser le cycle de vie actuel du SDK et un magasin de tâches durable plutôt que de reprendre un ancien modèle reposant sur un fichier de jeton.
+L’application hôte peut se reconnecter et demander la relecture si elle conserve l’état de transport requis. Cet exemple ne met volontairement pas en œuvre la persistance de l’état côté client ; les applications de production doivent utiliser le cycle de vie actuel du SDK et un magasin de tâches durable plutôt que de reprendre un ancien modèle de fichier de jeton.
 
 ### Organisation du code
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Figure 5 :</strong> Architecture du système d’agents basé sur MCP
+<strong>Figure 5 :</strong> Architecture d’un système d’agents basé sur MCP
 </div>
 
 ```mermaid
 graph LR
-    User([Utilisateur]) -->|"Tâche"| Host["Hôte<br/>(Client MCP)"]
-    Host -->|lister les outils| Server[Serveur MCP]
-    Server -->|Expose| AgentsTools[Agents comme Outils]
-    AgentsTools -->|Tâche| AgentA[Agent de Voyage]
-    AgentsTools -->|Tâche| AgentB[Agent de Recherche]
+    User([User]) -->|"Task"| Host["Host<br/>(MCP Client)"]
+    Host -->|list tools| Server[MCP Server]
+    Server -->|Exposes| AgentsTools[Agents as Tools]
+    AgentsTools -->|Task| AgentA[Travel Agent]
+    AgentsTools -->|Task| AgentB[Research Agent]
 
-    Host -->|Surveille| StateUpdates[Progrès & Mises à jour d’État]
-    Server -->|Publie| StateUpdates
+    Host -->|Monitors| StateUpdates[Progress & State Updates]
+    Server -->|Publishes| StateUpdates
 
     class User user;
     class AgentA,AgentB agent;
     class Host,Server,StateUpdates core;
 ```
 
-**Fichiers clés :**
+**Fichiers clés:**
 
-- **`server/server.py`** - Serveur MCP avec confirmation de voyage, recherche simulée, mises à jour de progression et stockage facultatif des événements
-- **`client/client.py`** - Client interactif du SDK MCP 2.x avec les API actuelles Streamable HTTP, de progression et de sollicitation
+- **`server/server.py`** - Serveur MCP avec confirmation de voyage, recherche simulée, mises à jour de progression et stockage d’événements facultatif
+- **`client/client.py`** - Client interactif du SDK MCP 2.x utilisant les API actuelles de Streamable HTTP, de progression et de sollicitation
 - **`client/long_running_client.py`** - Démonstration non interactive des notifications de progression
-- **`server/event_store.py`** - Implémentations de stockage d’événements en mémoire et SQLite
+- **`server/event_store.py`** - Implémentations de magasins d’événements en mémoire et SQLite
 
-## Extension vers la communication multi-agent sur MCP
+## Étendre MCP à la communication multi-agents
 
-L’implémentation ci-dessus peut être étendue aux systèmes multi-agents en enrichissant l’intelligence et la portée de l’application hôte :
+L’implémentation ci-dessus peut être étendue aux systèmes multi-agents en améliorant l’intelligence et le périmètre de l’application hôte :
 
-- **Décomposition intelligente des tâches** : L’hôte analyse les requêtes utilisateurs complexes et les décompose en sous-tâches pour différents agents spécialisés
-- **Coordination multi-serveurs** : L’hôte maintient des connexions à plusieurs serveurs MCP, chacun exposant différentes capacités d’agents
-- **Gestion d’état de tâches** : L’hôte suit la progression à travers plusieurs tâches agents concurrentes, gérant dépendances et séquençage
-- **Résilience & Reprises** : L’hôte gère les échecs, implémente une logique de réessai, et redirige les tâches quand des agents deviennent indisponibles
-- **Synthèse de résultats** : L’hôte combine les sorties de multiples agents en résultats finaux cohérents
+- **Décomposition intelligente des tâches**: L’hôte analyse les demandes complexes des utilisateurs et les divise en sous-tâches destinées à différents agents spécialisés
+- **Coordination multi-serveurs**: L’hôte maintient des connexions à plusieurs serveurs MCP, chacun exposant différentes capacités d’agent
+- **Gestion de l’état des tâches**: L’hôte suit la progression de plusieurs tâches d’agent simultanées et gère les dépendances ainsi que l’ordonnancement
+- **Résilience et nouvelles tentatives**: L’hôte gère les défaillances, met en œuvre une logique de nouvelle tentative et réachemine les tâches lorsque des agents deviennent indisponibles
+- **Synthèse des résultats**: L’hôte combine les sorties de plusieurs agents pour produire des résultats finaux cohérents
 
-L’hôte évolue d’un simple client à un orchestrateur intelligent, coordonnant les capacités distribuées des agents tout en conservant la même base du protocole MCP.
+L’hôte évolue d’un simple client à un orchestrateur intelligent, coordonnant des capacités d’agent distribuées tout en conservant les mêmes fondations protocolaires MCP.
 
 ## Conclusion
 
-Les outils MCP peuvent exposer la progression et demander des informations à l’utilisateur sans prendre en charge les responsabilités de l’hôte en matière de fournisseur de modèles. Maintenez un état client/serveur explicite et utilisez un stockage durable lorsqu’une tâche doit survivre aux redémarrages du processus.
+Les outils MCP peuvent exposer la progression et demander des informations à l’utilisateur sans prendre en charge les responsabilités de l’hôte concernant le fournisseur de modèles. Veillez à expliciter l’état du client/et du serveur, et utilisez un stockage durable lorsqu’une tâche doit survivre au redémarrage d’un processus.
 
 ## Pour commencer
 
-Prêt à construire votre propre système agent2agent ? Suivez ces étapes :
+Prêt à créer votre propre système agent à agent ? Suivez ces étapes :
 
-### 1. Lancer la démo
+### 1. Exécuter la démonstration
 
 ```bash
 # Start the server with an in-memory event store
@@ -385,12 +385,12 @@ python -m server.server --port 8006
 python -m client.client --url http://127.0.0.1:8006/mcp
 ```
 
-**Commandes disponibles en mode interactif :**
+**Commandes disponibles en mode interactif:**
 
-- `travel_agent` - Réserver un voyage avec confirmation du prix via élicitation
+- `travel_agent` - Réserver un voyage avec confirmation du prix par sollicitation
 - `research_agent` - Simuler un flux de recherche (aucune source ni aucun modèle n’est interrogé)
 - `list` - Afficher tous les outils disponibles
-- `help` - Afficher l’aide détaillée des commandes
+- `help` - Afficher l’aide détaillée sur les commandes
 - `quit` - Quitter le client
 
 Exécutez la courte démonstration de progression dans un autre terminal avec :
@@ -399,17 +399,17 @@ Exécutez la courte démonstration de progression dans un autre terminal avec :
 python -m client.long_running_client --url http://127.0.0.1:8006/mcp
 ```
 
-Le magasin d’événements en mémoire est perdu lorsque le serveur s’arrête. L’exemple ne reprend pas un client après le redémarrage d’un processus.
+Le magasin d’événements en mémoire est perdu à l’arrêt du serveur. L’exemple ne reprend pas un client après le redémarrage d’un processus.
 
 ### 2. Explorer et étendre
 
-- **Explorez les exemples** : Découvrez [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Rejoignez la communauté** : Participez aux discussions sur MCP sur GitHub
-- **Expérimentez** : Commencez par un outil simple, puis ajoutez des notifications de progression, de l’élicitation et de la coordination multi-agents
+- **Explorer les exemples**: Consultez ce [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Rejoindre la communauté**: Participez aux discussions sur MCP sur GitHub
+- **Expérimenter**: Commencez par un outil simple, puis ajoutez des notifications de progression, la sollicitation et la coordination multi-agents
 
-Ceci démontre comment MCP permet des comportements intelligents d’agents tout en maintenant la simplicité d’outils.
+Cela montre comment MCP permet des comportements d’agent intelligents tout en conservant la simplicité des outils.
 
-Globalement, la spécification du protocole MCP évolue rapidement ; le lecteur est invité à consulter le site officiel de documentation pour les mises à jour les plus récentes - https://modelcontextprotocol.io/introduction
+Dans l’ensemble, la spécification du protocole MCP évolue rapidement ; il est conseillé au lecteur de consulter le site Web de la documentation officielle pour connaître les mises à jour les plus récentes - https://modelcontextprotocol.io/introduction
 
 ---
 

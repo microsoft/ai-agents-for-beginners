@@ -1,22 +1,21 @@
-# Ejemplo de Servidor MCP de Github
+# Ejemplo de servidor MCP de GitHub
 
 ## Descripción
 
-Esta fue una demostración creada para el Hackathon de Agentes de IA organizado a través del Microsoft Reactor.
+Esta es una demostración creada para el hackatón de agentes de IA organizado por Microsoft Reactor.
 
-La herramienta se utiliza para recomendar proyectos de hackathon basados en los repositorios de Github de un usuario.
-Esto se realiza mediante:
+La herramienta se utiliza para recomendar proyectos de hackatón según los repositorios de GitHub de un usuario.
+Esto se hace de la siguiente manera:
 
-1. **Agente de Github** - Usando el Servidor MCP de Github para recuperar repositorios e información sobre esos repositorios.
-2. **Agente de Hackathon** - Toma los datos del Agente de Github y propone ideas creativas de proyectos para hackathon basadas en los proyectos, los lenguajes usados por el usuario y las categorías de proyecto para el hackathon de Agentes de IA.
-3. **Agente de Eventos** - Basado en la sugerencia del agente de hackathon, el agente de eventos recomendará eventos relevantes de la serie Hackathon de Agentes de IA.
-
-## Ejecutando el código 
+1. **Agente de GitHub** - Usa el servidor MCP de GitHub para recuperar repositorios e información sobre ellos.
+2. **Agente de hackatón** - Toma los datos del agente de GitHub y propone ideas creativas para proyectos de hackatón, basándose en los proyectos, los lenguajes utilizados por el usuario y las categorías del hackatón de agentes de IA.
+3. **Agente de eventos** - A partir de las sugerencias del agente de hackatón, el agente de eventos recomienda eventos relevantes de la serie de hackatones de agentes de IA.
+## Ejecución del código 
 
 ### Instalar dependencias
 
 Esta interfaz de usuario opcional de Chainlit utiliza la integración MCP integrada de Chainlit. Chainlit
-2.12.0 actualmente requiere `mcp<2`, mientras que los otros ejemplos de MCP del curso usan
+2.12.0 requiere actualmente `mcp<2`, mientras que los otros ejemplos de MCP del curso usan
 MCP SDK 2.3.0. Mantén esta demostración en su propio entorno virtual:
 
 ```bash
@@ -26,11 +25,11 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-### Variables de Entorno
+### Variables de entorno
 
-Esta demostración usa el Microsoft Agent Framework, Azure OpenAI Service, el Servidor MCP de Github y Azure AI Search.
+Esta demostración utiliza Microsoft Agent Framework, Azure OpenAI Service, el servidor MCP de GitHub y Azure AI Search.
 
-Asegúrate de tener las variables de entorno adecuadas configuradas para usar estas herramientas:
+Asegúrate de tener configuradas las variables de entorno adecuadas para usar estas herramientas:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -39,10 +38,9 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
+## Ejecución del servidor Chainlit
 
-## Ejecutando el Servidor Chainlit
-
-Para conectarse al servidor MCP, esta demostración utiliza Chainlit como interfaz de chat.
+Para conectarse al servidor MCP, esta demostración utiliza Chainlit como interfaz de chat. 
 
 Para ejecutar el servidor, usa el siguiente comando en tu terminal:
 
@@ -50,33 +48,31 @@ Para ejecutar el servidor, usa el siguiente comando en tu terminal:
 chainlit run app.py -w
 ```
 
+Esto debería iniciar el servidor Chainlit en `localhost:8000` y también completar el índice de Azure AI Search con el `event-descriptions.md` contenido. 
 
-Esto debería iniciar tu servidor Chainlit en `localhost:8000` así como llenar tu índice de Azure AI Search con el contenido de `event-descriptions.md`.
+## Conexión al servidor MCP
 
-## Conectándose al Servidor MCP
+Para conectarte al servidor MCP de GitHub, selecciona el icono de «enchufe» debajo del cuadro de chat «Escribe tu mensaje aquí..»:
 
-Para conectarte al Servidor MCP de Github, selecciona el icono de "enchufe" debajo del cuadro de chat "Escribe tu mensaje aquí..":
+![Conectar MCP](../../../../../translated_images/es/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-![MCP Connect](../../../../../translated_images/es/mcp-chainlit-1.7ed66d648e3cfb28.webp)
-
-Desde allí puedes hacer clic en "Connect an MCP" para añadir el comando que conecta con el Servidor MCP de Github:
+Desde allí, puedes hacer clic en «Conectar un MCP» para añadir el comando que permite conectarse al servidor MCP de GitHub:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
+Sustituye «[YOUR PERSONAL ACCESS TOKEN]» por tu token de acceso personal real. 
 
-Reemplaza "[YOUR PERSONAL ACCESS TOKEN]" con tu Token de Acceso Personal real.
+Después de conectarte, deberías ver un (1) junto al icono de enchufe para confirmar que está conectado. Si no es así, prueba a reiniciar el servidor de Chainlit con `chainlit run app.py -w`.
 
-Después de conectarte, deberías ver un (1) junto al icono del enchufe confirmando que está conectado. Si no, intenta reiniciar el servidor chainlit con `chainlit run app.py -w`.
+## Uso de la demostración 
 
-## Usando la Demostración 
+Para iniciar el flujo de trabajo del agente que recomienda proyectos de hackatón, puedes escribir un mensaje como: 
 
-Para iniciar el flujo de trabajo del agente para recomendar proyectos de hackathon, puedes escribir un mensaje como:
+«Recomienda proyectos de hackatón para el usuario de GitHub koreyspace»
 
-"Recomienda proyectos de hackathon para el usuario de Github koreyspace"
-
-El Agente Router analizará tu solicitud y determinará qué combinación de agentes (GitHub, Hackathon y Eventos) es la más adecuada para manejar tu consulta. Los agentes trabajan juntos para proporcionar recomendaciones comprensivas basadas en el análisis de repositorios de GitHub, ideación de proyectos y eventos tecnológicos relevantes.
+El agente enrutador analizará tu solicitud y determinará qué combinación de agentes (GitHub, Hackathon y Events) es la más adecuada para atender tu consulta. Los agentes colaboran para ofrecer recomendaciones completas basadas en el análisis de repositorios de GitHub, la ideación de proyectos y eventos tecnológicos relevantes.
 
 ---
 

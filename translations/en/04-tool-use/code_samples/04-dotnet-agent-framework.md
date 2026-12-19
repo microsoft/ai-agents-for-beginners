@@ -121,8 +121,6 @@ dotnet run ./04-dotnet-agent-framework.cs
 
 See [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) for the complete code.
 
-
-
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->

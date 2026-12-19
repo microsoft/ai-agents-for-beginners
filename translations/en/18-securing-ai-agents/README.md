@@ -238,7 +238,7 @@ Each receipt records the hash of the receipt before it. To remove receipt 2 sile
 - Modify receipt 3's `previous_receipt_hash` field (breaks receipt 3's signature), OR
 - Forge a new signature on a modified receipt 3 (requires the agent's private key).
 
-If the private key is in a hardware key vault and verifiers check every receipt against the issuer's public key, obtained independently (a published JWK Set or a pinned config value), neither attack is feasible without detection. Publishing the key inside each receipt is not enough: an attacker can re-sign with their own key and embed that one instead, which is fixture `04_resigned_receipt.json`.
+If the private key is in a hardware key vault and verifiers check every receipt against the issuer's public key, obtained independently (a published JWK Set or a pinned config value), neither attack is feasible without detection. Publishing the key inside each receipt is not enough: an attacker can re-sign with their own key and embed that one instead, which is a fixture `04_resigned_receipt.json`.
 
 The notebook walks through:
 

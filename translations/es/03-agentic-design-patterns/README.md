@@ -1,116 +1,116 @@
 [![Cómo diseñar buenos agentes de IA](../../../translated_images/es/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
 > _(Haz clic en la imagen de arriba para ver el video de esta lección)_
-# Principios de Diseño de Agentes de IA
+# Principios de diseño agéntico de IA
 
 ## Introducción
 
-Hay muchas maneras de pensar en la construcción de sistemas de agentes de IA. Dado que la ambigüedad es una característica y no un error en el diseño de la IA generativa, a veces resulta difícil para los ingenieros saber por dónde empezar. Hemos creado un conjunto de Principios de Diseño centrados en la experiencia del usuario para que los desarrolladores puedan construir sistemas de agentes centrados en el cliente y satisfacer sus necesidades empresariales. Estos principios de diseño no son una arquitectura prescriptiva, sino más bien un punto de partida para los equipos que están definiendo y construyendo experiencias de agentes.
+Hay muchas maneras de abordar la creación de sistemas agénticos de IA. Dado que, en el diseño de la IA generativa, la ambigüedad es una característica y no un defecto, a veces resulta difícil para los ingenieros saber siquiera por dónde empezar. Hemos creado un conjunto de principios de diseño de UX centrados en las personas para que los desarrolladores puedan crear sistemas agénticos centrados en el cliente que respondan a sus necesidades empresariales. Estos principios de diseño no son una arquitectura prescriptiva, sino un punto de partida para los equipos que definen y desarrollan experiencias con agentes.
 
 En general, los agentes deberían:
 
-- Ampliar y escalar las capacidades humanas (lluvia de ideas, resolución de problemas, automatización, etc.)
-- Cubrir las lagunas de conocimiento (ponernos al día en dominios de conocimiento, traducción, etc.)
-- Facilitar y apoyar la colaboración de la manera en que preferimos trabajar con otros como individuos
-- Hacernos mejores versiones de nosotros mismos (por ejemplo, coach de vida/jefe de tareas, ayudándonos a aprender habilidades de regulación emocional y atención plena, construyendo resiliencia, etc.)
+- Ampliar las capacidades humanas y multiplicarlas (lluvia de ideas, resolución de problemas, automatización, etc.)
+- Cubrir las lagunas de conocimiento (ponerme al día en áreas de conocimiento, traducir, etc.)
+- Facilitar y apoyar la colaboración de las maneras en que preferimos trabajar con otras personas
+- Ayudarnos a ser mejores versiones de nosotros mismos (por ejemplo, coach de vida/maestro de tareas, que nos ayude a aprender habilidades de regulación emocional y atención plena, a desarrollar resiliencia, etc.)
 
-## Esta lección cubrirá
+## En esta lección se abordará
 
-- Qué son los Principios de Diseño de Agentes
-- Algunas pautas para seguir al implementar estos principios de diseño
+- Qué son los principios de diseño agéntico
+- Qué pautas se deben seguir al aplicar estos principios de diseño
 - Algunos ejemplos de uso de los principios de diseño
 
 ## Objetivos de aprendizaje
 
-Después de completar esta lección, podrás:
+Al completar esta lección, podrás:
 
-1. Explicar qué son los Principios de Diseño de Agentes
-2. Explicar las pautas para usar los Principios de Diseño de Agentes
-3. Entender cómo construir un agente usando los Principios de Diseño de Agentes
+1. Explicar qué son los principios de diseño agéntico
+2. Explicar las pautas para usar los principios de diseño agéntico
+3. Comprender cómo crear un agente usando los principios de diseño agéntico
 
-## Los Principios de Diseño de Agentes
+## Los principios de diseño agéntico
 
-![Principios de Diseño de Agentes](../../../translated_images/es/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Principios de diseño agéntico](../../../translated_images/es/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Agente (Espacio)
+### Espacio (del agente)
 
-Este es el entorno en el que opera el agente. Estos principios informan cómo diseñamos agentes para interactuar en mundos físicos y digitales.
+Este es el entorno en el que opera el agente. Estos principios orientan el diseño de agentes que interactúan en mundos físicos y digitales.
 
-- **Conectar, no colapsar** – ayudar a conectar personas con otras personas, eventos y conocimientos accionables para facilitar la colaboración y la conexión.
+- **Conectar, no reemplazar** : ayudar a conectar a las personas con otras personas, eventos y conocimientos prácticos para facilitar la colaboración y la conexión.
 - Los agentes ayudan a conectar eventos, conocimientos y personas.
-- Los agentes acercan a las personas. No están diseñados para reemplazar o menospreciar a las personas.
-- **Fácilmente accesible pero ocasionalmente invisible** – el agente opera mayormente en segundo plano y solo nos impulsa cuando es relevante y apropiado.
-  - El agente es fácilmente descubrible y accesible para usuarios autorizados en cualquier dispositivo o plataforma.
-  - El agente soporta entradas y salidas multimodales (sonido, voz, texto, etc.).
-  - El agente puede transitar sin problemas entre primer plano y fondo; entre ser proactivo y reactivo, según su percepción de las necesidades del usuario.
-  - El agente puede operar de manera invisible, pero su proceso en segundo plano y colaboración con otros agentes es transparente y controlable por el usuario.
+- Los agentes acercan a las personas. No están diseñados para reemplazarlas ni menospreciarlas.
+- **Fácilmente accesible, pero a veces invisible** : el agente opera principalmente en segundo plano y solo nos avisa cuando es pertinente y apropiado.
+  - El agente es fácil de encontrar y está disponible para los usuarios autorizados en cualquier dispositivo o plataforma.
+  - El agente admite entradas y salidas multimodales (sonido, voz, texto, etc.).
+  - El agente puede pasar sin interrupciones del primer plano al segundo plano, y de proactivo a reactivo, según cómo perciba las necesidades del usuario.
+  - El agente puede operar de forma invisible, pero el usuario puede ver y controlar tanto su proceso en segundo plano como su colaboración con otros agentes.
 
 ### Agente (Tiempo)
 
-Así es como el agente opera a través del tiempo. Estos principios informan cómo diseñamos agentes que interactúan a través del pasado, presente y futuro.
+Así es como opera el agente a lo largo del tiempo. Estos principios orientan el diseño de agentes que interactúan con el pasado, el presente y el futuro.
 
-- **Pasado**: Reflexionando sobre la historia que incluye tanto estado como contexto.
-  - El agente proporciona resultados más relevantes basados en el análisis de datos históricos más ricos más allá solo del evento, personas o estados.
-  - El agente crea conexiones a partir de eventos pasados y reflexiona activamente en la memoria para relacionarse con situaciones actuales.
-- **Ahora**: Impulsar más que solo notificar.
-  - El agente incorpora un enfoque comprensivo para interactuar con personas. Cuando ocurre un evento, el agente va más allá de una notificación estática u otra formalidad estática. El agente puede simplificar flujos o generar dinámicamente señales para dirigir la atención del usuario en el momento adecuado.
-  - El agente entrega información basada en el entorno contextual, cambios sociales y culturales y adaptada a la intención del usuario.
-  - La interacción con el agente puede ser gradual, evolucionando/creciendo en complejidad para empoderar a los usuarios a largo plazo.
-- **Futuro**: Adaptando y evolucionando.
-  - El agente se adapta a diversos dispositivos, plataformas y modalidades.
-  - El agente se adapta al comportamiento del usuario, necesidades de accesibilidad, y es libremente personalizable.
-  - El agente se moldea y evoluciona a través de la interacción continua con el usuario.
+- **Pasado**: Reflexionar sobre el historial, que incluye tanto el estado como el contexto.
+  - El agente ofrece resultados más pertinentes basándose en el análisis de datos históricos más completos, que van más allá del evento, las personas o los estados.
+  - El agente establece conexiones a partir de eventos pasados y reflexiona activamente sobre los recuerdos para interactuar con situaciones actuales.
+- **Presente**: Sugerir en vez de solo notificar.
+  - El agente adopta un enfoque integral para interactuar con las personas. Cuando ocurre un evento, va más allá de una notificación estática u otra formalidad estática. Puede simplificar los flujos o generar indicaciones dinámicas para dirigir la atención del usuario en el momento adecuado.
+  - El agente proporciona información basada en el entorno contextual y en los cambios sociales y culturales, y adaptada a la intención del usuario.
+  - La interacción con el agente puede ser gradual y evolucionar/y adquirir mayor complejidad para empoderar a los usuarios a largo plazo.
+- **Futuro**: Adaptarse y evolucionar.
+  - El agente se adapta a distintos dispositivos, plataformas y modalidades.
+  - El agente se adapta al comportamiento y a las necesidades de accesibilidad del usuario, y se puede personalizar libremente.
+  - El agente se moldea y evoluciona mediante la interacción continua con el usuario.
 
 ### Agente (Núcleo)
 
-Estos son los elementos clave en el núcleo del diseño de un agente.
+Estos son los elementos clave del núcleo del diseño de un agente.
 
-- **Aceptar la incertidumbre pero establecer confianza**.
-  - Se espera un cierto nivel de incertidumbre en el agente. La incertidumbre es un elemento clave en el diseño del agente.
-  - La confianza y transparencia son capas fundamentales del diseño del agente.
-  - Los humanos controlan cuándo el agente está encendido o apagado y el estado del agente es claramente visible en todo momento.
+- **Aceptar la incertidumbre, pero generar confianza**.
+  - Es de esperar que exista cierto grado de incertidumbre en el agente. La incertidumbre es un elemento clave del diseño de agentes.
+  - La confianza y la transparencia son pilares fundamentales del diseño de agentes.
+  - Las personas controlan cuándo está activado el agente/o desactivado, y el estado del agente está siempre claramente visible.
 
-## Las Pautas para Implementar Estos Principios
+## Pautas para aplicar estos principios
 
-Cuando uses los principios de diseño anteriores, sigue las siguientes pautas:
+Al usar los principios de diseño anteriores, sigue estas pautas:
 
-1. **Transparencia**: Informar al usuario que se emplea IA, cómo funciona (incluidas acciones pasadas) y cómo dar retroalimentación y modificar el sistema.
-2. **Control**: Permitir al usuario personalizar, especificar preferencias y personalizar, y tener control sobre el sistema y sus atributos (incluida la capacidad de olvidar).
-3. **Consistencia**: Buscar experiencias consistentes y multimodales en dispositivos y terminales. Usar elementos de UI/UX familiares donde sea posible (p. ej., ícono de micrófono para interacción por voz) y reducir la carga cognitiva del cliente tanto como sea posible (p. ej., respuestas concisas, ayudas visuales y contenido de ‘Aprender más’).
+1. **Transparencia**: Informar al usuario de que interviene la IA y de cómo funciona (incluidas las acciones anteriores), y de cómo proporcionar comentarios y modificar el sistema.
+2. **Control**: Permitir que el usuario personalice el sistema, indique sus preferencias y controle el sistema y sus atributos (incluida la posibilidad de olvidar).
+3. **Coherencia**: Procurar ofrecer experiencias multimodales coherentes en todos los dispositivos y puntos de conexión. Usar elementos de UI/y UX conocidos siempre que sea posible (por ejemplo, un icono de micrófono para la interacción por voz) y reducir al máximo la carga cognitiva del cliente (por ejemplo, procurar que las respuestas sean concisas e incluir ayudas visuales y contenido de «Más información»).
 
-## Cómo Diseñar un Agente de Viajes usando Estos Principios y Pautas
+## Cómo diseñar un agente de viajes usando estos principios y pautas
 
-Imagina que estás diseñando un agente de viajes, aquí te mostramos cómo podrías pensar en usar los Principios y Pautas de Diseño:
+Imagina que estás diseñando un agente de viajes. Así podrías plantearte el uso de los principios y las pautas de diseño:
 
-1. **Transparencia** – Haz saber al usuario que el agente de viajes es un agente habilitado con IA. Proporciona algunas instrucciones básicas para comenzar (p. ej., un mensaje de "Hola", ejemplos de comandos). Documenta esto claramente en la página del producto. Muestra la lista de comandos que el usuario ha preguntado en el pasado. Explica claramente cómo dar retroalimentación (pulgar arriba y abajo, botón de enviar retroalimentación, etc.). Articula claramente si el agente tiene restricciones de uso o de temas.
-2. **Control** – Asegúrate de que esté claro cómo el usuario puede modificar el agente después de haber sido creado, con cosas como el Prompt del Sistema. Permite que el usuario elija cuán prolijo es el agente, su estilo de escritura y cualquier advertencia sobre lo que el agente no debe comentar. Permite al usuario ver y eliminar archivos o datos asociados, comandos y conversaciones pasadas.
-3. **Consistencia** – Asegúrate de que los íconos para compartir comando, añadir un archivo o foto y etiquetar a alguien o algo sean estándar y reconocibles. Usa el ícono de clip para indicar carga/compartir archivos con el agente, y un ícono de imagen para indicar subida de gráficos.
+1. **Transparencia** : informar al usuario de que el agente de viajes utiliza IA. Proporcionar instrucciones básicas para empezar (por ejemplo, un mensaje de «Hola» y sugerencias de indicaciones). Documentar claramente esta información en la página del producto. Mostrar la lista de indicaciones que el usuario ha usado anteriormente. Explicar claramente cómo enviar comentarios (pulgares arriba y abajo, botón «Enviar comentarios», etc.). Explicar claramente si el agente tiene restricciones de uso o de temas.
+2. **Control** : asegurarse de que quede claro cómo puede modificar el usuario el agente una vez creado, por ejemplo, mediante el System Prompt. Permitir que el usuario elija el nivel de detalle del agente, su estilo de escritura y cualquier tema del que no deba hablar. Permitir que el usuario consulte y elimine los archivos o datos asociados, las indicaciones y las conversaciones anteriores.
+3. **Coherencia** : asegurarse de que los iconos para compartir una indicación, añadir un archivo o una foto y etiquetar a alguien o algo sean estándar y reconocibles. Usar el icono de clip para indicar que se puede cargar un archivo/y compartirlo con el agente, y un icono de imagen para indicar que se pueden cargar gráficos.
 
 ## Códigos de ejemplo
 
-Usa el mismo inicio de sesión de CLI, proyecto de Foundry e implementación del modelo que en las lecciones 01 y 02. Si se produce un error de credenciales, comprueba el [inquilino, la suscripción y el rol del proyecto](../00-course-setup/README.md#verify-your-setup) antes de cambiar de cuenta.
+Usa el mismo inicio de sesión de CLI, proyecto de Foundry e implementación de modelo que en las lecciones 01 y 02. Si se produce un error de credenciales, comprueba el [inquilino, la suscripción y el rol en el proyecto](../00-course-setup/README.md#verify-your-setup) antes de cambiar de cuenta.
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## ¿Tienes más preguntas sobre los patrones de diseño de agentes de IA?
+## ¿Tienes más preguntas sobre los patrones de diseño agéntico de IA?
 
-Únete al [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para conocer a otros estudiantes, asistir a horas de oficina y obtener respuestas a tus preguntas sobre agentes de IA.
+Únete al [Discord de Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para conocer a otros estudiantes, asistir a sesiones de consulta y obtener respuestas a tus preguntas sobre agentes de IA.
 
 ## Recursos adicionales
 
-- <a href="https://openai.com" target="_blank">Prácticas para Gobernar Sistemas de IA Agéntica | OpenAI</a>
-- <a href="https://microsoft.com" target="_blank">El Proyecto HAX Toolkit - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Caja de Herramientas de IA Responsable</a>
+- <a href="https://openai.com" target="_blank">Prácticas para gobernar sistemas de IA agéntica | OpenAI</a>
+- <a href="https://microsoft.com" target="_blank">El proyecto HAX Toolkit - Microsoft Research</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Caja de herramientas de IA responsable</a>
 
 ## Lección anterior
 
-[Explorando Frameworks Agénticos](../02-explore-agentic-frameworks/README.md)
+[Exploración de marcos agénticos](../02-explore-agentic-frameworks/README.md)
 
-## Próxima lección
+## Lección siguiente
 
-[Patrón de Diseño de Uso de Herramientas](../04-tool-use/README.md)
+[Patrón de diseño de uso de herramientas](../04-tool-use/README.md)
 
 ---
 

@@ -87,12 +87,16 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Next, the `WorkflowBuilder` is used to construct the graph. The `front_desk_agent` is set as the starting point, and an edge is created to connect its output to the `reviewer_agent`.
+Next, the `WorkflowBuilder` is used to construct the graph. The `front_desk_agent` starts the workflow and passes its response to the `reviewer_agent`. The reviewer's response is the workflow output.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
 Finally, the workflow is executed with the initial user prompt.
@@ -149,9 +153,9 @@ This pattern extends the basic sequence to include more agents. It's ideal for p
 
 #### Scenario Background
 
-A user provides an image of a living room and asks for a furniture quote.
+A user asks for a furniture quote based on a description or image of a living room.
 
-1.  **Sales-Agent**: Identifies the furniture items in the image and creates a list.
+1.  **Sales-Agent**: Identifies the furniture items and creates a list.
 2.  **Price-Agent**: Takes the list of items and provides a detailed price breakdown, including budget, mid-range, and premium options.
 3.  **Quote-Agent**: Receives the priced list and formats it into a formal quote document in Markdown.
 
@@ -170,21 +174,25 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-The input is a `ChatMessage` that includes both text and the image URI. The framework handles passing the output of each agent to the next in the sequence until the final quote is generated.
+The input is a text description of the room. Each agent passes its response to the next agent. The quote agent's response is the workflow output.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic

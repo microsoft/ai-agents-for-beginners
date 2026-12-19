@@ -1,91 +1,91 @@
-# 🛠️ Utilisation avancée des outils avec Microsoft Foundry (API Responses) (.NET)
+# 🛠️ Utilisation avancée des outils avec Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Objectifs d'apprentissage
+## 📋 Objectifs d’apprentissage
 
-Ce notebook présente des modèles d’intégration d’outils de niveau entreprise à l’aide de Microsoft Agent Framework dans .NET avec Microsoft Foundry (Responses API). Vous apprendrez à créer des agents sophistiqués dotés de plusieurs outils spécialisés, en tirant parti du typage fort de C# et des fonctionnalités d’entreprise de .NET.
+Ce notebook présente des modèles d’intégration d’outils de niveau entreprise à l’aide du Microsoft Agent Framework en .NET avec Microsoft Foundry (Responses API). Vous apprendrez à créer des agents sophistiqués dotés de plusieurs outils spécialisés, en tirant parti de C#pour son typage fort et des fonctionnalités d’entreprise de .NET.
 
-### Capacités avancées des outils que vous maîtriserez
+### Fonctionnalités avancées des outils que vous maîtriserez
 
-- 🔧 **Architecture Multi-Outils** : Construction d’agents avec plusieurs capacités spécialisées
-- 🎯 **Exécution d’Outils Typée** : Exploiter la validation à la compilation de C#
-- 📊 **Modèles d'Outils Entreprise** : Conception d’outils prêts pour la production et gestion des erreurs
-- 🔗 **Composition d’Outils** : Combinaison d’outils pour des flux métier complexes
+- 🔧 **Architecture multi-outils**: Créer des agents dotés de plusieurs fonctionnalités spécialisées
+- 🎯 **Exécution d’outils avec sécurité des types**: Exploiter C#pour sa validation à la compilation
+- 📊 **Modèles d’outils pour l’entreprise**: Conception d’outils et gestion des erreurs prêts pour la production
+- 🔗 **Composition d’outils**: Combiner des outils pour des processus métier complexes
 
-## 🎯 Avantages de l’Architecture d’Outils .NET
+## 🎯 Avantages de l’architecture des outils .NET
 
-### Fonctionnalités d’Outils Entreprise
+### Fonctionnalités des outils pour l’entreprise
 
-- **Validation à la Compilation** : Le typage fort garantit la justesse des paramètres d’outils
-- **Injection de Dépendances** : Intégration du conteneur IoC pour la gestion des outils
-- **Modèles Async/Await** : Exécution non bloquante des outils avec gestion appropriée des ressources
-- **Journalisation Structurée** : Intégration native de la journalisation pour le suivi d’exécution des outils
+- **Validation à la compilation**: Le typage fort garantit la validité des paramètres des outils
+- **Injection de dépendances**: Intégration au conteneur IoC pour la gestion des outils
+- **Async/Await**: Exécution non bloquante des outils avec une gestion appropriée des ressources
+- **Journalisation structurée**: Intégration de la journalisation pour surveiller l’exécution des outils
 
-### Modèles Prêts pour la Production
+### Modèles prêts pour la production
 
-- **Gestion des Exceptions** : Gestion complète des erreurs avec exceptions typées
-- **Gestion des Ressources** : Modèles de disposition correcte et gestion de la mémoire
-- **Suivi des Performances** : Métriques intégrées et compteurs de performance
-- **Gestion de Configuration** : Configuration typée avec validation
+- **Gestion des exceptions**: Gestion complète des erreurs avec des exceptions typées
+- **Gestion des ressources**: Modèles de libération appropriés et gestion de la mémoire
+- **Surveillance des performances**: Métriques et compteurs de performance intégrés
+- **Gestion de la configuration**: Configuration avec sécurité des types et validation
 
-## 🔧 Architecture Technique
+## 🔧 Architecture technique
 
 ### Composants principaux des outils .NET
 
-- **Microsoft.Extensions.AI** : Couche d’abstraction unifiée des outils
-- **Microsoft.Agents.AI** : Orchestration des outils de niveau entreprise
-- **Microsoft Foundry (Responses API)** : Client API haute performance avec mise en pool des connexions
+- **Microsoft.Extensions.AI**: Couche d’abstraction unifiée des outils
+- **Microsoft.Agents.AI**: Orchestration des outils de niveau entreprise
+- **Microsoft Foundry (Responses API)**: Client API hautes performances avec regroupement des connexions
 
-### Pipeline d’Exécution des Outils
+### Pipeline d’exécution des outils
 
 ```mermaid
 graph LR
-    A[Requête Utilisateur] --> B[Analyse de l'Agent]
-    B --> C[Sélection de l'Outil]
-    C --> D[Validation du Type]
-    B --> E[Liaison des Paramètres]
-    E --> F[Exécution de l'Outil]
+    A[User Request] --> B[Agent Analysis]
+    B --> C[Tool Selection]
+    C --> D[Type Validation]
+    B --> E[Parameter Binding]
+    E --> F[Tool Execution]
     C --> F
-    F --> G[Traitement du Résultat]
+    F --> G[Result Processing]
     D --> G
-    G --> H[Réponse]
+    G --> H[Response]
 ```
 
-## 🛠️ Catégories et Modèles d’Outils
+## 🛠️ Catégories et modèles d’outils
 
-### 1. **Outils de Traitement des Données**
+### 1. **Outils de traitement des données**
 
-- **Validation d’Entrée** : Typage fort avec annotations de données
-- **Opérations de Transformation** : Conversion et formatage de données typé
-- **Logique Métier** : Outils de calcul et d’analyse spécifiques au domaine
-- **Formatage de Sortie** : Génération de réponses structurées
+- **Validation des entrées**: Typage fort avec des annotations de données
+- **Opérations de transformation**: Conversion et mise en forme des données avec sécurité des types
+- **Logique métier**: Outils de calcul et d’analyse propres au domaine
+- **Mise en forme des sorties**: Génération de réponses structurées
 
-### 2. **Outils d’Intégration**
+### 2. **Outils d’intégration** 
 
-- **Connecteurs API** : Intégration de services RESTful avec HttpClient
-- **Outils de Base de Données** : Intégration Entity Framework pour accès aux données
-- **Opérations sur Fichiers** : Opérations sécurisées sur le système de fichiers avec validation
-- **Services Externes** : Modèles d’intégration de services tiers
+- **Connecteurs d’API**: Intégration de services RESTful avec HttpClient
+- **Outils de base de données**: Intégration d’Entity Framework pour l’accès aux données
+- **Opérations sur les fichiers**: Opérations sécurisées sur le système de fichiers avec validation
+- **Services externes**: Modèles d’intégration de services tiers
 
-### 3. **Outils Utilitaires**
+### 3. **Outils utilitaires**
 
-- **Traitement de Texte** : Utilitaires de manipulation et formatage de chaînes
-- **Opérations Date/Heure** : Calculs date/heure sensibles à la culture
-- **Outils Mathématiques** : Calculs de précision et opérations statistiques
-- **Outils de Validation** : Validation des règles métier et vérification de données
+- **Traitement de texte**: Utilitaires de manipulation et de mise en forme des chaînes
+- **Opérations sur les dates/et les heures**: calculs de date adaptés à la culture/et d’heure
+- **Outils mathématiques**: Calculs de précision et opérations statistiques
+- **Outils de validation**: Validation des règles métier et vérification des données
 
-Prêt à créer des agents de qualité entreprise avec des capacités d’outils puissantes et typées en .NET ? Architecturons des solutions professionnelles ! 🏢⚡
+Prêt à créer des agents de niveau entreprise dotés de puissantes fonctionnalités d’outils à sécurité des types en .NET ? Concevons des solutions professionnelles! 🏢⚡
 
-## 🚀 Démarrage
+## 🚀 Pour commencer
 
-Les agents de cet exemple s’exécutent dans le processus. Ils appellent l’API Responses du projet pour l’inférence du modèle ; ils ne sont pas des versions d’agents enregistrées dans Foundry. Les versions verrouillées des packages SDK marquent certains types Responses et d’outils comme expérimentaux ; les exemples activent explicitement ces diagnostics.
+Les agents de cet exemple s’exécutent en processus. Ils appellent le projet Responses API pour l’inférence du modèle ; ils ne sont pas des versions d’agents enregistrées dans Foundry. Les packages SDK épinglés marquent certains types Responses et d’outils comme expérimentaux ; les exemples activent explicitement les diagnostics correspondants.
 
 ### Prérequis
 
-- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) ou version ultérieure
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ou version ultérieure
 - Un [abonnement Azure](https://azure.microsoft.com/free/) avec un projet Microsoft Foundry et un déploiement de modèle compatible avec Responses
-- L’[interface de ligne de commande Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — connectez-vous avec `az login`
+- L’ [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — connectez-vous avec `az login`
 
-### Variables d’Environnement Requises
+### Variables d’environnement requises
 
 ```bash
 # zsh/bash
@@ -103,7 +103,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Exemple de Code
+### Exemple de code
 
 Pour exécuter l’exemple de code,
 
@@ -113,15 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Ou en utilisant la CLI dotnet :
+Ou avec la CLI dotnet :
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Voir [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) pour le code complet.
-
-
+Consultez [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) pour obtenir le code complet.
 
 ---
 

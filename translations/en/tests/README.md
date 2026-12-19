@@ -1,5 +1,17 @@
 # Agent Smoke Tests
 
+## Notebook runner regression checks
+
+Run `python -m unittest discover -s tests -p test_validate_notebooks.py` with
+PowerShell (`pwsh`) on PATH. These offline checks use a stub interpreter and
+temporary notebooks; they do not execute notebook cells, use Azure credentials,
+or require course dependencies. They verify that execution requires explicit
+trust and selection, while `-List` never starts Python. Live notebook execution
+is separate and requires reviewing the runner and selected notebooks first; see
+the [validation guide](../.agents/skills/testing-course-samples/SKILL.md).
+
+## Hosted agent smoke tests
+
 This folder holds **smoke-test catalogs** for the agents you build in the course.
 A smoke test is a cheap, fast check that a **deployed Microsoft Foundry hosted
 agent** is reachable, responding, and following its most basic prompt

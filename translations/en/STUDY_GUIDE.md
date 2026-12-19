@@ -239,7 +239,6 @@ Before moving on, try answering these questions:
 6. When should the agent ask for human approval?
 7. What logs, traces, or receipts would help you debug or audit the agent later?
 
-
 ## Suggested Capstone Exercise
 
 At the end of the course, build a small agent that helps a learner navigate this

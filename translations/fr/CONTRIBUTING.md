@@ -1,28 +1,28 @@
-# Contribution
+# Contribuer
 
-Ce projet accepte les contributions et suggestions. La plupart des contributions nécessitent que vous acceptiez un Accord de Licence de Contributeur (CLA) déclarant que vous avez le droit, et que vous accordez effectivement, les droits de nous permettre d'utiliser votre contribution. Pour plus de détails, visitez <https://cla.opensource.microsoft.com>.
+Ce projet accueille les contributions et les suggestions. La plupart des contributions nécessitent que vous acceptiez un accord de licence de contribution (CLA) déclarant que vous avez le droit d’accorder, et que vous accordez effectivement, les droits d’utiliser votre contribution. Pour en savoir plus, consultez <https://cla.opensource.microsoft.com>.
 
-Lorsque vous soumettez une pull request, un bot CLA déterminera automatiquement si vous devez fournir un CLA et décorera la pull request en conséquence. Suivez les instructions fournies par le bot. Vous n'aurez besoin de le faire qu'une seule fois pour les dépôts utilisant le CLA Microsoft.
+Lorsque vous soumettez une demande de tirage, un robot CLA déterminera automatiquement si vous devez fournir une CLA et ajoutera les mentions appropriées à la demande de tirage. Suivez les instructions fournies par le robot. Vous n’aurez à le faire qu’une seule fois pour l’ensemble des dépôts qui utilisent la CLA de Microsoft.
 
 ## Code de conduite
 
-Ce projet a adopté le [Code de conduite open source Microsoft](https://opensource.microsoft.com/codeofconduct/). Pour plus d'informations, consultez la [FAQ du Code de conduite](https://opensource.microsoft.com/codeofconduct/faq/) ou contactez [opencode@microsoft.com](mailto:opencode@microsoft.com) pour toute question ou commentaire supplémentaire.
+Ce projet a adopté le [Code de conduite Open Source de Microsoft](https://opensource.microsoft.com/codeofconduct/). Pour en savoir plus, consultez la [FAQ sur le code de conduite](https://opensource.microsoft.com/codeofconduct/faq/) ou contactez [opencode@microsoft.com](mailto:opencode@microsoft.com) pour toute question ou remarque supplémentaire.
 
-## Directives pour les pull requests
+## Directives relatives aux demandes de tirage
 
-- Gardez chaque pull request centrée sur un seul changement logique.
-- Testez les notebooks et exemples de code concernés avant de soumettre.
-- Mettez à jour la documentation de la leçon concernée lors de l'ajout ou la modification d'un exemple.
-- Modifiez uniquement le contenu source en anglais. Les traductions sont maintenues par le processus automatique de traduction.
-- Ne validez pas de fichiers de type credentials, `.env`, fichiers temporaires ou artefacts de développement générés.
+- Limitez chaque demande de tirage à une seule modification logique.
+- Testez les blocs-notes et les exemples de code concernés avant de soumettre vos modifications.
+- Mettez à jour la documentation de la leçon concernée lorsque vous ajoutez ou modifiez un exemple.
+- Modifiez uniquement le contenu source en anglais. Les traductions sont gérées par le processus de traduction automatisé.
+- Ne validez pas d’identifiants, `.env` fichiers, fichiers temporaires ou artefacts de développement générés.
 
-## Portée éditoriale et produits tiers
+## Périmètre éditorial et produits tiers
 
-Ce cursus se concentre sur les technologies Microsoft et les standards ouverts neutres. Les contributions doivent avoir un objectif éducatif clair et ne doivent pas avoir pour but principal d’introduire ou promouvoir un produit commercial tiers, service hébergé, routeur modèle, SDK, serveur MCP ou autre offre spécifique à un fournisseur.
+Ce programme pédagogique se concentre sur les technologies Microsoft et les normes ouvertes indépendantes des fournisseurs. Les contributions doivent répondre à un objectif pédagogique clair et ne doivent pas avoir principalement pour but de présenter ou de promouvoir un produit commercial tiers, un service hébergé, un routeur de modèles, un SDK, un serveur MCP ou toute autre offre propre à un fournisseur.
 
-Les logiciels open source et dépendances tierces peuvent être référencés lorsqu’ils sont nécessaires pour expliquer un standard ouvert ou un scénario d’interopérabilité, qu’ils sont présentés de manière neutre et ne sont pas centrés sur un produit ou un point de terminaison hébergé par un fournisseur. Si votre contribution proposée inclut un produit ou service spécifique à un fournisseur, ouvrez un problème (issue) et obtenez l’approbation d’un mainteneur avant de soumettre une pull request.
+Les logiciels open source et les dépendances tierces peuvent être mentionnés lorsqu’ils sont nécessaires à l’explication d’une norme ouverte ou d’un scénario d’interopérabilité, qu’ils sont présentés de manière neutre et qu’ils ne mettent pas l’accent sur le produit ou le point de terminaison hébergé d’un fournisseur. Si la contribution que vous proposez inclut un produit ou service propre à un fournisseur, ouvrez une issue et obtenez l’approbation des responsables du projet avant de soumettre une demande de tirage.
 
-Les contributeurs doivent divulguer tout emploi pertinent, propriété, parrainage ou autre affiliation avec un produit ou service référencé dans leur contribution. N’incluez pas d’affirmations non prises en charge sur le prix, les performances, la sécurité, la confidentialité ou les comparatifs. Les exemples exécutables ne doivent pas transmettre de données apprenant ni effectuer d’actions publiques via un service tiers externe par défaut.
+Les contributeurs doivent déclarer tout emploi, toute participation au capital, tout parrainage ou toute autre affiliation pertinente avec un produit ou service mentionné dans leur contribution. N’incluez aucune affirmation non étayée sur les prix, les performances, la sécurité, la confidentialité ou les comparaisons. Par défaut, les exemples exécutables ne doivent ni transmettre les données des apprenants ni effectuer d’actions publiques par l’intermédiaire d’un service tiers externe.
 
 ---
 
