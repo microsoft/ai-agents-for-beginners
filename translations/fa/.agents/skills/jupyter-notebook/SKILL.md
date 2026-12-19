@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: زمانی استفاده شود که کاربر درخواست ایجاد، ساختاردهی یا ویرایش دفترچه‌های
-  Jupyter (`.ipynb`) برای آزمایش‌ها، کاوش‌ها یا آموزش‌ها را دارد؛ از قالب‌های همراه
-  ترجیحاً استفاده کنید و اسکریپت کمکی `new_notebook.py` را اجرا کنید تا یک دفترچهٔ
-  آغازین تمیز تولید شود.
 ---
-# مهارت Jupyter Notebook
+# مهارت نوت‌بوک Jupyter
 
-دفترچه‌های Jupyter تمیز و بازتولیدپذیر برای دو حالت اصلی ایجاد کنید:
+برای دو کاربرد اصلی، نوت‌بوک‌های Jupyter تمیز و بازتولیدپذیر ایجاد کنید:
 
-- آزمایش‌ها و تجزیه و تحلیل اکتشافی
-- آموزش‌ها و راهنماهای آموزشی مرحله‌به‌مرحله
+- آزمایش‌ها و تحلیل اکتشافی
+- آموزش‌ها و راهنماهای آموزشی
 
-قالب‌های بسته‌بندی‌شده و اسکریپت کمکی را برای ساختار یکنواخت و کاهش خطاهای JSON ترجیح دهید.
+برای داشتن ساختاری یکدست و جلوگیری از خطاهای JSON، قالب‌های همراه و اسکریپت کمکی را ترجیح دهید.
 
-## When to use
-- یک دفترچه جدید `.ipynb` از ابتدا ایجاد کنید.
-- یادداشت‌ها یا اسکریپت‌های خام را به یک دفترچه ساختارمند تبدیل کنید.
-- یک دفترچه موجود را بازسازی کنید تا قابل بازتولیدتر و قابل مرور سریع‌تر باشد.
-- آزمایش‌ها یا آموزش‌هایی بسازید که توسط دیگران خوانده یا دوباره اجرا شوند.
+## چه زمانی استفاده کنیم
+- یک `.ipynb` نوت‌بوک را از ابتدا ایجاد کنید.
+- یادداشت‌ها یا اسکریپت‌های خام را به یک نوت‌بوک ساختاریافته تبدیل کنید.
+- یک نوت‌بوک موجود را بازآرایی کنید تا بازتولیدپذیرتر و مرور آن آسان‌تر شود.
+- آزمایش‌ها یا آموزش‌هایی بسازید که دیگران آن‌ها را بخوانند یا دوباره اجرا کنند.
 
-## Decision tree
-- اگر درخواست اکتشافی، تحلیلی، یا مبتنی بر فرضیه است، `experiment` را انتخاب کنید.
-- اگر درخواست آموزشی، مرحله‌به‌مرحله، یا ویژهٔ مخاطب است، `tutorial` را انتخاب کنید.
-- اگر در حال ویرایش یک دفترچه موجود هستید، آن را به‌عنوان یک بازسازی (refactor) در نظر بگیرید: هدف را حفظ کنید و ساختار را بهبود دهید.
+## درخت تصمیم
+- اگر درخواست اکتشافی، تحلیلی یا مبتنی بر فرضیه است، `experiment`.
+- اگر درخواست آموزشی، گام‌به‌گام یا متناسب با مخاطبی خاص است، `tutorial`.
+- اگر نوت‌بوک موجودی را ویرایش می‌کنید، آن را بازآرایی در نظر بگیرید: هدف اصلی را حفظ و ساختار را بهبود دهید.
 
-## Skill path (set once)
+## مسیر مهارت (یک‌بار تنظیم شود)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+مهارت‌های مختص کاربر در مسیر زیر نصب می‌شوند: `$CODEX_HOME/skills` (پیش‌فرض: `~/.codex/skills`).
 
-## Workflow
-1. هدف را تثبیت کنید.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+## گردش کار
+1. هدف را مشخص کنید.
+نوع نوت‌بوک را مشخص کنید: `experiment` یا `tutorial`.
+هدف، مخاطب و تعریف «انجام‌شده» را مشخص کنید.
 
-2. از قالب پایه‌ای (scaffold) استفاده کنید.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. با استفاده از قالب، چارچوب اولیه را بسازید.
+برای پرهیز از نوشتن دستی JSON خام نوت‌بوک، از اسکریپت کمکی استفاده کنید.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. دفترچه را با گام‌های کوچک و قابل اجرا پر کنید.
-Keep each code cell focused on one step.
-Add short markdown cells that explain the purpose and expected result.
-Avoid large, noisy outputs when a short summary works.
+3. نوت‌بوک را با گام‌های کوچک و قابل‌اجرا تکمیل کنید.
+هر سلول کد را به یک گام مشخص اختصاص دهید.
+سلول‌های کوتاه Markdown اضافه کنید که هدف و نتیجهٔ مورد انتظار را توضیح دهند.
+اگر خلاصه‌ای کوتاه کافی است، از خروجی‌های حجیم و پرنویز پرهیز کنید.
 
-4. الگوی مناسب را اعمال کنید.
-For experiments, follow `references/experiment-patterns.md`.
-For tutorials, follow `references/tutorial-patterns.md`.
+4. الگوی مناسب را به‌کار ببرید.
+برای آزمایش‌ها، از این الگو پیروی کنید: `references/experiment-patterns.md`.
+برای آموزش‌ها، از این الگو پیروی کنید: `references/tutorial-patterns.md`.
 
-5. هنگام کار با دفترچه‌های موجود، با احتیاط ویرایش کنید.
-Preserve the notebook structure; avoid reordering cells unless it improves the top-to-bottom story.
-Prefer targeted edits over full rewrites.
-If you must edit raw JSON, review `references/notebook-structure.md` first.
+5. هنگام کار با نوت‌بوک‌های موجود، با احتیاط ویرایش کنید.
+ساختار نوت‌بوک را حفظ کنید؛ مگر آنکه جابه‌جایی سلول‌ها روایت از ابتدا تا انتها را بهتر کند، از این کار بپرهیزید.
+ویرایش‌های هدفمند را به بازنویسی کامل ترجیح دهید.
+اگر ناچارید JSON خام را ویرایش کنید، ابتدا این مورد را بررسی کنید: `references/notebook-structure.md` ابتدا.
 
 6. نتیجه را اعتبارسنجی کنید.
-Run the notebook top-to-bottom when the environment allows.
-If execution is not possible, say so explicitly and call out how to validate locally.
-Use the final pass checklist in `references/quality-checklist.md`.
+اگر محیط اجازه می‌دهد، نوت‌بوک را از ابتدا تا انتها اجرا کنید.
+اگر اجرا ممکن نیست، این موضوع را صریحاً بیان کنید و روش اعتبارسنجی محلی را توضیح دهید.
+از چک‌لیست بررسی نهایی در این بخش استفاده کنید: `references/quality-checklist.md`.
 
-## Templates and helper script
-- قالب‌ها در `assets/experiment-template.ipynb` و `assets/tutorial-template.ipynb` قرار دارند.
-- اسکریپت کمکی یک قالب را بارگذاری می‌کند، سلول عنوان را به‌روزرسانی می‌کند، و یک دفترچه می‌نویسد.
+## قالب‌ها و اسکریپت کمکی
+- قالب‌ها در این مسیر قرار دارند: `assets/experiment-template.ipynb` و `assets/tutorial-template.ipynb`.
+- اسکریپت کمکی یک قالب را بارگیری می‌کند، سلول عنوان را به‌روزرسانی می‌کند و یک نوت‌بوک می‌نویسد.
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (نصب پیش‌فرض: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+مسیر اسکریپت:
+- `$JUPYTER_NOTEBOOK_CLI` (پیش‌فرض نصب‌شده: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Temp and output conventions
-- از `tmp/jupyter-notebook/` برای فایل‌های میانی استفاده کنید؛ پس از اتمام حذف کنید.
-- آثار نهایی را در `output/jupyter-notebook/` بنویسید وقتی در این مخزن کار می‌کنید.
-- از نام‌فایل‌های پایدار و توصیفی استفاده کنید (برای مثال، `ablation-temperature.ipynb`).
+## قراردادهای فایل موقت و خروجی
+- از `tmp/jupyter-notebook/` برای فایل‌های میانی استفاده کنید؛ پس از پایان کار آن‌ها را حذف کنید.
+- هنگام کار در این مخزن، خروجی‌های نهایی را در این مسیر بنویسید: `output/jupyter-notebook/` هنگام کار در این مخزن.
+- از نام‌های فایل باثبات و گویا استفاده کنید (برای مثال، `ablation-temperature.ipynb`).
 
-## Dependencies (install only when needed)
-Prefer `uv` for dependency management.
+## وابستگی‌ها (فقط در صورت نیاز نصب کنید)
+استفاده از `uv` را برای مدیریت وابستگی‌ها ترجیح دهید.
 
-Optional Python packages for local notebook execution:
+بسته‌های اختیاری پایتون برای اجرای محلی نوت‌بوک:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+اسکریپت همراه برای ساخت چارچوب اولیه فقط از کتابخانهٔ استاندارد پایتون استفاده می‌کند و به وابستگی اضافی نیاز ندارد.
 
-## Environment
-هیچ متغیر محیطی اجباری وجود ندارد.
+## محیط
+هیچ متغیر محیطی الزامی نیست.
 
-## Reference map
-- `references/experiment-patterns.md`: ساختار آزمایش و قواعد سرانگشتی.
-- `references/tutorial-patterns.md`: ساختار آموزش و جریان تدریس.
-- `references/notebook-structure.md`: شکل JSON دفترچه و قوانین ویرایش ایمن.
+## راهنمای ارجاعات
+- `references/experiment-patterns.md`: ساختار آزمایش و روش‌های ابتکاری.
+- `references/tutorial-patterns.md`: ساختار آموزش و روند تدریس.
+- `references/notebook-structure.md`: شکل JSON نوت‌بوک و قواعد ویرایش ایمن.
 - `references/quality-checklist.md`: چک‌لیست اعتبارسنجی نهایی.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-سلب مسئولیت:
-این سند با استفاده از سرویس ترجمهٔ مبتنی بر هوش مصنوعی Co-op Translator (https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است حاوی خطاها یا نادرستی‌هایی باشند. نسخهٔ اصلی سند به زبان مادری‌اش باید به‌عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمهٔ حرفه‌ای انسانی توصیه می‌شود. ما در قبال هر گونه سوءتفاهم یا تفسیر نادرستی که از استفاده از این ترجمه ناشی شود، مسئولیتی نداریم.
+**سلب مسئولیت**:
+این سند با استفاده از سرویس ترجمه هوش مصنوعی [Co-op Translator](https://github.com/Azure/co-op-translator) ترجمه شده است. در حالی که ما در تلاش برای دقت هستیم، لطفاً توجه داشته باشید که ترجمه‌های خودکار ممکن است شامل خطاها یا نادرستی‌هایی باشند. سند اصلی به زبان مادری خود باید به عنوان منبع معتبر در نظر گرفته شود. برای اطلاعات حیاتی، ترجمه حرفه‌ای انسانی توصیه می‌شود. ما در قبال هرگونه سوء تفاهم یا برداشت نادرست ناشی از استفاده از این ترجمه مسئولیتی نداریم.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

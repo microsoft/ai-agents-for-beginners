@@ -1,24 +1,24 @@
 # 笔记本结构
 
-Jupyter 笔记本是具有以下高层结构的 JSON 文档:
+Jupyter 笔记本是 JSON 文档，其高层结构如下：
 
 - `nbformat` 和 `nbformat_minor`
 - `metadata`
-- `cells` (一个由 Markdown 和代码单元组成的列表)
+- `cells` (Markdown 和代码单元格的列表)
 
-在以编程方式编辑 `.ipynb` 文件时:
+以编程方式编辑 `.ipynb` 文件时：
 
-- 保持模板中的 `nbformat` 和 `nbformat_minor`.
-- 将 `cells` 保持为有序列表；除非有意，否则不要重新排序.
-- 对于代码单元，当未知时将 `execution_count` 设置为 `null`.
-- 对于代码单元，在搭建脚手架时将 `outputs` 设置为空列表.
-- 对于 Markdown 单元，保持 `cell_type="markdown"` 和 `metadata={}`.
+- 保留 `nbformat` 和 `nbformat_minor` （来自模板）。
+- 将 `cells` 保留为有序列表；除非有意为之，否则不要重新排序。
+- 对于代码单元格，将 `execution_count` 设为 `null` （未知时）。
+- 对于代码单元格，将 `outputs` 设为空列表，以便搭建框架。
+- 对于 Markdown 单元格，保留 `cell_type="markdown"` 和 `metadata={}`.
 
-优先从捆绑的模板或 `new_notebook.py` (例如 `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) 进行脚手架搭建，而不是手工编写原始笔记本 JSON.
+最好使用随附模板进行搭建，或 `new_notebook.py` (例如， `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) 而不是手动编写原始 notebook JSON。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-免责声明：
-本文件使用 AI 翻译服务 Co‑op Translator (https://github.com/Azure/co-op-translator) 翻译而成。尽管我们尽力确保准确，但请注意自动翻译可能包含错误或不准确之处。应将原始语言的文档视为权威来源。对于重要信息，建议采用专业人工翻译。对于因使用本翻译而导致的任何误解或错误解读，我们概不负责。
+**免责声明**：
+本文件由 AI 翻译服务 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻译完成。尽管我们力求准确，但请注意，自动翻译可能包含错误或不准确之处。原始语言版文件应视为权威来源。对于重要信息，建议使用专业人工翻译。我们对因使用本翻译而产生的任何误解或误释不承担责任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

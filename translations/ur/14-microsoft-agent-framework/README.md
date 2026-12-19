@@ -1,70 +1,70 @@
-# مائیکروسافٹ ایجنٹ فریم ورک کا جائزہ
+# Microsoft Agent Framework کا جائزہ
 
-![ایجنٹ فریم ورک](../../../translated_images/ur/lesson-14-thumbnail.90df0065b9d234ee.webp)
+![Agent Framework](../../../translated_images/ur/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
 ### تعارف
 
 اس سبق میں یہ موضوعات شامل ہوں گے:
 
-- مائیکروسافٹ ایجنٹ فریم ورک کو سمجھنا: اہم خصوصیات اور افادیت  
-- مائیکروسافٹ ایجنٹ فریم ورک کے اہم تصورات کا جائزہ
+- Microsoft Agent Framework کی تفہیم: اہم خصوصیات اور فوائد  
+- Microsoft Agent Framework کے اہم تصورات کا جائزہ
 - جدید MAF پیٹرنز: ورک فلو، مڈل ویئر، اور میموری
 
 ## سیکھنے کے اہداف
 
-اس سبق کو مکمل کرنے کے بعد، آپ جان سکیں گے کہ:
+یہ سبق مکمل کرنے کے بعد، آپ جان سکیں گے کہ:
 
-- مائیکروسافٹ ایجنٹ فریم ورک کا استعمال کرتے ہوئے پروڈکشن کے لیے تیار AI ایجنٹس بنانا
-- اپنے ایجنٹ پر مبنی استعمال کے معاملات میں مائیکروسافٹ ایجنٹ فریم ورک کی بنیادی خصوصیات لاگو کرنا
-- ورک فلو، مڈل ویئر، اور مشاہدہ پذیری سمیت جدید پیٹرنز استعمال کرنا
+- Microsoft Agent Framework استعمال کرتے ہوئے پروڈکشن کے لیے تیار AI ایجنٹس کیسے بنائے جاتے ہیں
+- اپنے ایجنٹک استعمال کے معاملات میں Microsoft Agent Framework کی بنیادی خصوصیات کیسے لاگو کی جاتی ہیں
+- ورک فلو، مڈل ویئر، اور مشاہدہ پذیری سمیت جدید پیٹرنز کیسے استعمال کیے جاتے ہیں
 
 ## کوڈ کے نمونے 
 
-[مائیکروسافٹ ایجنٹ فریم ورک (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) کے کوڈ کے نمونے اس ریپوزٹری میں `xx-python-agent-framework` اور `xx-dotnet-agent-framework` فائلوں کے تحت مل سکتے ہیں۔
+کے کوڈ کے نمونے [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) اس ذخیرے میں یہاں دستیاب ہیں: `xx-python-agent-framework` اور `xx-dotnet-agent-framework` فائلیں۔
 
-## مائیکروسافٹ ایجنٹ فریم ورک کو سمجھنا
+## Microsoft Agent Framework کو سمجھنا
 
 ![فریم ورک کا تعارف](../../../translated_images/ur/framework-intro.077af16617cf130c.webp)
 
-[مائیکروسافٹ ایجنٹ فریم ورک (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) AI ایجنٹس بنانے کے لیے مائیکروسافٹ کا متحد فریم ورک ہے۔ یہ پروڈکشن اور تحقیقی ماحول دونوں میں پائے جانے والے مختلف ایجنٹ پر مبنی استعمال کے معاملات کو پورا کرنے کی لچک فراہم کرتا ہے، جن میں شامل ہیں:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) AI ایجنٹس بنانے کے لیے Microsoft کا متحدہ فریم ورک ہے۔ یہ پروڈکشن اور تحقیقی ماحول، دونوں میں نظر آنے والے ایجنٹک استعمال کے مختلف معاملات سے نمٹنے کی لچک فراہم کرتا ہے، جن میں شامل ہیں:
 
 - **ترتیبی ایجنٹ آرکیسٹریشن** ایسے حالات میں جہاں مرحلہ وار ورک فلو درکار ہوں۔
 - **متوازی آرکیسٹریشن** ایسے حالات میں جہاں ایجنٹس کو بیک وقت کام مکمل کرنے ہوں۔
-- **گروپ چیٹ آرکیسٹریشن** ایسے حالات میں جہاں ایجنٹس ایک کام پر مل کر تعاون کر سکتے ہوں۔
-- **ہینڈ آف آرکیسٹریشن** ایسے حالات میں جہاں ذیلی کام مکمل ہونے پر ایجنٹس کام ایک دوسرے کے حوالے کرتے ہوں۔
-- **میگنیٹک آرکیسٹریشن** ایسے حالات میں جہاں ایک مینیجر ایجنٹ کاموں کی فہرست بناتا اور اس میں ترمیم کرتا ہے، اور کام مکمل کرنے کے لیے ذیلی ایجنٹس کے درمیان ہم آہنگی سنبھالتا ہے۔
+- **گروپ چیٹ آرکیسٹریشن** ایسے حالات میں جہاں ایجنٹس کسی ایک کام پر مل کر تعاون کر سکیں۔
+- **ہینڈ آف آرکیسٹریشن** ایسے حالات میں جہاں ذیلی کام مکمل ہونے کے ساتھ ایجنٹس کام ایک دوسرے کے حوالے کریں۔
+- **میگنیٹک آرکیسٹریشن** ایسے حالات میں جہاں ایک مینیجر ایجنٹ کاموں کی فہرست بنائے اور اس میں ترمیم کرے، اور کام مکمل کرنے کے لیے ذیلی ایجنٹس کے درمیان ہم آہنگی پیدا کرے۔
 
 پروڈکشن میں AI ایجنٹس فراہم کرنے کے لیے، MAF میں یہ خصوصیات بھی شامل ہیں:
 
-- **مشاہدہ پذیری** OpenTelemetry کے ذریعے، جس میں AI ایجنٹ کا ہر عمل شامل ہے، مثلاً ٹول کا استعمال، آرکیسٹریشن کے مراحل، استدلال کے سلسلے، اور Microsoft Foundry ڈیش بورڈز کے ذریعے کارکردگی کی نگرانی۔
-- **سیکیورٹی** Microsoft Foundry پر ایجنٹس کو مقامی طور پر میزبانی کر کے، جس میں کردار پر مبنی رسائی، نجی ڈیٹا کی ہینڈلنگ، اور بلٹ اِن مواد کی حفاظت جیسے سیکیورٹی کنٹرول شامل ہیں۔
-- **پائیداری** کیونکہ ایجنٹ تھریڈز اور ورک فلو کو روکا، دوبارہ شروع کیا، اور خرابیوں سے بحال کیا جا سکتا ہے، جس سے طویل عرصے تک چلنے والے عمل ممکن ہوتے ہیں۔
-- **کنٹرول** کیونکہ ہیومن اِن دی لوپ ورک فلو معاونت یافتہ ہیں، جہاں کاموں کو انسانی منظوری کے متقاضی کے طور پر نشان زد کیا جاتا ہے۔
+- **مشاہدہ پذیری** OpenTelemetry کے ذریعے، جہاں AI ایجنٹ کی ہر کارروائی—بشمول ٹول کی طلبی، آرکیسٹریشن کے مراحل، استدلال کے بہاؤ، اور Microsoft Foundry ڈیش بورڈز کے ذریعے کارکردگی کی نگرانی—دیکھی جا سکتی ہے۔
+- **سکیورٹی** ایجنٹس کو Microsoft Foundry پر مقامی طور پر ہوسٹ کرنے کے ذریعے، جس میں کردار پر مبنی رسائی، نجی ڈیٹا کی حفاظت، اور مواد کی اندرونی حفاظتی جانچ جیسے سکیورٹی کنٹرول شامل ہیں۔
+- **پائیداری** چونکہ ایجنٹ تھریڈز اور ورک فلو رک سکتے ہیں، دوبارہ شروع ہو سکتے ہیں اور خرابیوں سے بحال ہو سکتے ہیں، جس سے طویل دورانیے کے عمل ممکن ہوتے ہیں۔
+- **کنٹرول** چونکہ انسانی مداخلت والے ورک فلو معاون ہیں، جن میں کاموں پر انسانی منظوری درکار ہونے کا نشان لگایا جا سکتا ہے۔
 
-مائیکروسافٹ ایجنٹ فریم ورک درج ذیل طریقوں سے باہمی عمل پذیری پر بھی توجہ دیتا ہے:
+Microsoft Agent Framework کی توجہ باہمی عمل پذیری پر بھی ہے، جس کے لیے یہ:
 
-- **کلاؤڈ سے غیر وابستہ ہونا** - ایجنٹس کنٹینرز میں، آن پریمیسس، اور مختلف کلاؤڈز پر چل سکتے ہیں۔
-- **فراہم کنندہ سے غیر وابستہ ہونا** - ایجنٹس آپ کے پسندیدہ SDK کے ذریعے بنائے جا سکتے ہیں، بشمول Azure OpenAI اور OpenAI
-- **اوپن اسٹینڈرڈز کا انضمام** - ایجنٹس دوسرے ایجنٹس اور ٹولز کو دریافت کرنے اور استعمال کرنے کے لیے Agent-to-Agent(A2A) اور Model Context Protocol (MCP) جیسے پروٹوکول استعمال کر سکتے ہیں۔
-- **پلگ اِنز اور کنیکٹرز** - Microsoft Fabric، SharePoint، Pinecone، اور Qdrant جیسی ڈیٹا اور میموری سروسز سے کنکشن قائم کیے جا سکتے ہیں۔
+- **کلاؤڈ سے غیر وابستہ ہے** - ایجنٹس کنٹینرز، مقامی سرورز، اور متعدد مختلف کلاؤڈز پر چل سکتے ہیں۔
+- **فراہم کنندہ سے غیر وابستہ ہے** - ایجنٹس آپ کے پسندیدہ SDK کے ذریعے بنائے جا سکتے ہیں، بشمول Azure OpenAI اور OpenAI۔
+- **کھلے معیارات کو یکجا کرتا ہے** - ایجنٹس Agent-to-Agent جیسے پروٹوکول استعمال کر سکتے ہیں(A2A) اور Model Context Protocol (MCP) کے ذریعے دوسرے ایجنٹس اور ٹولز کو تلاش کرنے اور استعمال کرنے کے لیے۔
+- **پلگ اِنز اور کنیکٹرز** - Microsoft Fabric، SharePoint، Pinecone اور Qdrant جیسی ڈیٹا اور میموری سروسز سے کنکشن قائم کیے جا سکتے ہیں۔
 
-آئیے دیکھتے ہیں کہ ان خصوصیات کو مائیکروسافٹ ایجنٹ فریم ورک کے کچھ بنیادی تصورات پر کیسے لاگو کیا جاتا ہے۔
+آئیے دیکھتے ہیں کہ Microsoft Agent Framework کے چند بنیادی تصورات میں یہ خصوصیات کیسے لاگو ہوتی ہیں۔
 
-اپنا مائیکروسافٹ ایجنٹ فریم ورک کوڈ مقامی طور پر چلائیں، اسے Microsoft Foundry پر میزبان ایجنٹ کے طور پر تعینات کریں، یا اسے Foundry پرامپٹ ایجنٹ سے منسلک کریں۔ پرامپٹ ایجنٹ استعمال کرنے کا مطلب ہے کہ Foundry اس ایجنٹ کی آرکیسٹریشن چلاتا ہے؛ میزبان ایجنٹ تعینات کرنے کا مطلب ہے کہ آپ کا کوڈ آرکیسٹریشن کا مالک ہوتا ہے جبکہ Foundry میزبانی سنبھالتا ہے۔ اپنے فریم ورک کے انتخاب کو رن ٹائم اور میزبانی کے انتخاب سے الگ رکھنے کے لیے [سبق 02 میں مائیکروسافٹ ایجنٹ کی اقسام کا مختصر جائزہ](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) دیکھیں۔
+اپنا Microsoft Agent Framework کوڈ مقامی طور پر چلائیں، اسے Microsoft Foundry پر ہوسٹ کردہ ایجنٹ کے طور پر تعینات کریں، یا اسے Foundry کے پرامپٹ ایجنٹ سے منسلک کریں۔ پرامپٹ ایجنٹ استعمال کرنے کا مطلب ہے کہ Foundry اس ایجنٹ کی آرکیسٹریشن چلاتا ہے؛ ہوسٹ کردہ ایجنٹ کی تعیناتی کا مطلب ہے کہ آرکیسٹریشن آپ کا کوڈ سنبھالتا ہے، جبکہ Foundry ہوسٹنگ کا انتظام کرتا ہے۔ جائزہ لیں [سبق 02 میں Microsoft ایجنٹ کی اقسام کا ایک نظر میں جائزہ](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) تاکہ اپنے فریم ورک کے انتخاب کو رن ٹائم اور ہوسٹنگ کے انتخاب سے الگ رکھ سکیں۔
 
-## مائیکروسافٹ ایجنٹ فریم ورک کے اہم تصورات
+## Microsoft Agent Framework کے اہم تصورات
 
 ### ایجنٹس
 
-![ایجنٹ فریم ورک](../../../translated_images/ur/agent-components.410a06daf87b4fef.webp)
+![Agent Framework](../../../translated_images/ur/agent-components.410a06daf87b4fef.webp)
 
 **ایجنٹس بنانا**
 
-ایجنٹ بنانے کے لیے استنباطی سروس (LLM فراہم کنندہ) متعین کی جاتی ہے،
-AI ایجنٹ کے لیے ہدایات کا ایک مجموعہ مقرر کیا جاتا ہے، اور ایک `name` تفویض کیا جاتا ہے۔
-یہ مثالیں چلانے سے پہلے کورس کے انحصارات انسٹال کریں اور اپنے Microsoft Foundry پروجیکٹ کو
-[کورس سیٹ اپ گائیڈ](../00-course-setup/README.md) استعمال کرتے ہوئے ترتیب دیں۔
-
+ایجنٹ بنانے کے لیے انفرنس سروس متعین کریں (LLM فراہم کنندہ)، ایک
+AI ایجنٹ کے لیے ہدایات کا مجموعہ، اور ایک مختص کردہ `name`.
+کورس کی انحصاریاں انسٹال کریں اور اپنا Microsoft Foundry پروجیکٹ ترتیب دیں
+کا استعمال کرتے ہوئے [کورس کی سیٹ اپ گائیڈ](../00-course-setup/README.md) چلانے سے پہلے
+یہ مثالیں۔
 
 ```python
 import os
@@ -86,23 +86,41 @@ agent = client.as_agent(
 )
 ```
 
-الگ Azure OpenAI اینڈ پوائنٹ کے لیے، [سبق 2 کا Azure OpenAI نمونہ](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb) دیکھیں۔
-اگر آپ OpenAI بھی استعمال کرتے ہیں تو اپنے ماحول میں `OPENAI_API_KEY` سیٹ کریں۔ `OpenAIChatClient`
-Responses API استعمال کرتا ہے اور `OpenAIChatCompletionClient` Chat Completions API استعمال کرتا ہے۔
+ایک خودمختار Azure OpenAI اینڈپوائنٹ کے لیے، دیکھیں [سبق 2 کا Azure OpenAI نمونہ](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+
+Agent Framework میں دو OpenAI کلائنٹس بھی شامل ہیں۔ ان میں فرق اس بات کا ہے کہ وہ کون سی
+API استعمال کرتے ہیں:
+
+• **`OpenAIChatClient`**: Responses API استعمال کرتا ہے، جو جدید تر API ہے اور اس کورس میں ایجنٹس اور ٹولز کے لیے استعمال ہوتی ہے۔
+
+• **`OpenAIChatCompletionClient`**: Chat Completions API استعمال کرتا ہے، جو پرانی "پیغامات بھیجیں، جواب میں پیغام پائیں" API ہے اور اب بھی بہت سی موجودہ ایپس میں استعمال ہوتی ہے۔
+
+اس کورس میں، دونوں کلائنٹس Microsoft Foundry میں ماڈل ڈیپلائمنٹ سے منسلک ہوتے ہیں۔ آپ انہیں یہ قدریں دیتے ہیں:
+انہیں `azure_endpoint` اور `credential`، استعمال کرتے ہوئے `AZURE_OPENAI_ENDPOINT` اور
+`AZURE_OPENAI_DEPLOYMENT` کی قدریں [کورس کی سیٹ اپ گائیڈ](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-OpenAI سے مطابقت رکھنے والے Chat Completions اینڈ پوائنٹ کے لیے، اس کا بنیادی URL اور ماڈل بتائیں۔
-اس [MiniMax](https://platform.minimaxi.com/) نمونے کے لیے `MINIMAX_API_KEY` بھی درکار ہے۔
+اگر آپ کو یقین نہ ہو کہ کون سا منتخب کریں، تو `OpenAIChatClient`منتخب کریں۔ `model` قدر آپ کے Foundry ڈیپلائمنٹ کا
+نام ہے، اس لیے یہ اس کے مطابق ہوتا ہے
+[Foundry ماڈل کی ریٹائرمنٹ کے شیڈول](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+نہ کہ OpenAI کے شیڈول کے۔
+
+OpenAI سے مطابقت رکھنے والے Chat Completions اینڈپوائنٹ کے لیے، اس کا بنیادی URL اور ماڈل متعین کریں۔
+اس [MiniMax](https://platform.minimaxi.com/) مثال کے لیے یہ بھی درکار ہے `MINIMAX_API_KEY`.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -112,12 +130,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-A2A پروٹوکول استعمال کرنے والے ریموٹ ایجنٹس کے لیے، [سبق 11 کا A2A نمونہ](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb) دیکھیں۔
+A2A پروٹوکول استعمال کرنے والے ریموٹ ایجنٹس کے لیے، دیکھیں [سبق 11 کا A2A نمونہ](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **ایجنٹس چلانا**
 
-مکمل جواب کے لیے `agent.run()` استعمال کریں۔ اپ ڈیٹس موصول ہونے کے ساتھ دیکھنے کے لیے،
-`agent.run(..., stream=True)` پر تکرار کریں۔
+مکمل جواب حاصل کرنے کے لیے استعمال کریں `agent.run()` ۔ اپ ڈیٹس موصول ہوتے ہی حاصل کرنے کے لیے،
+پر اعادہ کریں `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -130,13 +148,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-ایجنٹ کے ہر رن میں پیرامیٹرز کو حسب ضرورت بنانے کے اختیارات بھی ہو سکتے ہیں، مثلاً ایجنٹ کے ذریعے استعمال ہونے والا `max_tokens`، وہ `tools` جسے ایجنٹ کال کر سکتا ہے، اور حتیٰ کہ ایجنٹ کے لیے استعمال ہونے والا خود `model` بھی۔
+ہر ایجنٹ رَن میں پیرامیٹرز حسب ضرورت بنانے کے اختیارات بھی ہو سکتے ہیں، مثلاً `max_tokens` جو ایجنٹ استعمال کرتا ہے، `tools` وہ ایجنٹ جنہیں کال کر سکتا ہے، اور حتیٰ کہ خود `model` جو ایجنٹ کے لیے استعمال ہوتا ہے۔
 
-یہ ان صورتوں میں مفید ہے جہاں صارف کا کام مکمل کرنے کے لیے مخصوص ماڈلز یا ٹولز درکار ہوں۔
+یہ ان صورتوں میں مفید ہے جب صارف کا کام مکمل کرنے کے لیے مخصوص ماڈلز یا ٹولز درکار ہوں۔
 
 **ٹولز**
 
-ٹولز ایجنٹ کی تعریف کرتے وقت بھی متعین کیے جا سکتے ہیں:
+ایجنٹ کی تعریف کرتے وقت بھی ٹولز متعین کیے جا سکتے ہیں:
 
 ```python
 from typing import Annotated
@@ -169,9 +187,9 @@ print(result.text)
 
 **ایجنٹ سیشنز**
 
-`agent.create_session()` استعمال کریں اور ہر رن میں وہی سیشن دیں تاکہ
-مختلف ٹرنز کے دوران گفتگو کی حالت برقرار رہے۔ بغیر سیشن کے چلایا گیا رن بعد کے رن
-کے ساتھ سیاق و سباق شیئر نہیں کرتا۔
+استعمال کریں `agent.create_session()` اور ہر رَن میں وہی سیشن دیں تاکہ
+بات چیت کی حالت مختلف ادوار میں برقرار رہے۔ سیشن کے بغیر رَن سیاق و سباق کا اشتراک نہیں کرتا
+کسی بعد کے رَن کے ساتھ۔
 
 ```python
 session = agent.create_session()
@@ -180,7 +198,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-اس کے بعد آپ سیشن کو بعد میں استعمال کرنے کے لیے سیریلائز کر کے محفوظ کر سکتے ہیں:
+اس کے بعد آپ سیشن کو بعد میں استعمال کے لیے محفوظ کرنے کی خاطر سیریلائز کر سکتے ہیں:
 
 ```python
 from agent_framework import AgentSession
@@ -191,13 +209,13 @@ resumed_session = AgentSession.from_dict(saved_session)
 
 **ایجنٹ مڈل ویئر**
 
-ایجنٹس صارف کے کام مکمل کرنے کے لیے ٹولز اور LLMs کے ساتھ تعامل کرتے ہیں۔ بعض حالات میں، ہم ان تعاملات کے درمیان کوئی عمل انجام دینا یا ان کا سراغ رکھنا چاہتے ہیں۔ ایجنٹ مڈل ویئر ہمیں یہ کام کرنے کے قابل بناتا ہے:
+ایجنٹس صارف کے کام مکمل کرنے کے لیے ٹولز اور LLMs سے تعامل کرتے ہیں۔ بعض حالات میں، ہم ان تعاملات کے درمیان کارروائی کرنا یا ان کا سراغ رکھنا چاہتے ہیں۔ ایجنٹ مڈل ویئر ہمیں یہ کام کرنے کے قابل بناتا ہے، مثلاً:
 
 *فنکشن مڈل ویئر*
 
-یہ مڈل ویئر ہمیں ایجنٹ اور اس فنکشن/ٹول کے درمیان کوئی عمل انجام دینے دیتا ہے جسے ایجنٹ کال کرے گا۔ مثال کے طور پر، اسے فنکشن کال پر لاگنگ کرنے کے لیے استعمال کیا جا سکتا ہے۔
+یہ مڈل ویئر ایجنٹ اور اس فنکشن کے درمیان کارروائی کرنے کی سہولت دیتا ہے/ٹول جسے وہ کال کرنے والا ہے۔ اس کا ایک استعمال یہ ہو سکتا ہے کہ آپ فنکشن کال کی لاگنگ کرنا چاہیں۔
 
-نیچے دیے گئے کوڈ میں `next` یہ متعین کرتا ہے کہ اگلا مڈل ویئر کال کیا جائے یا اصل فنکشن۔
+نیچے دیے گئے کوڈ میں `next` متعین کرتا ہے کہ اگلا مڈل ویئر چلایا جائے یا اصل فنکشن۔
 
 ```python
 async def logging_function_middleware(
@@ -217,9 +235,9 @@ async def logging_function_middleware(
 
 *چیٹ مڈل ویئر*
 
-یہ مڈل ویئر ہمیں ایجنٹ اور LLM کو بھیجی جانے والی درخواستوں کے درمیان کوئی عمل انجام دینے یا اسے لاگ کرنے دیتا ہے۔
+یہ مڈل ویئر ایجنٹ اور LLM کو بھیجی جانے والی درخواستوں کے درمیان کارروائی کرنے یا لاگ درج کرنے کی سہولت دیتا ہے۔
 
-اس میں اہم معلومات شامل ہوتی ہیں، مثلاً `messages` جو AI سروس کو بھیجے جا رہے ہیں۔
+اس میں اہم معلومات شامل ہوتی ہیں، مثلاً `messages` جو AI سروس کو بھیجی جا رہی ہیں۔
 
 ```python
 async def logging_chat_middleware(
@@ -240,61 +258,121 @@ async def logging_chat_middleware(
 
 **ایجنٹ میموری**
 
-`Agentic Memory` سبق میں بتایا گیا ہے کہ میموری ایجنٹ کو مختلف سیاق و سباق میں کام کرنے کے قابل بنانے کا ایک اہم جزو ہے۔ MAF میں میموری کی کئی مختلف اقسام موجود ہیں:
+میں [ایجنٹ میموری کا سبق](../13-agent-memory/README.md)آپ نے دیکھا کہ میموری کیوں اہم ہے:
+یہ ایجنٹ کو آپ کی بتائی ہوئی باتیں یاد رکھنے دیتی ہے، تاکہ آپ کو انہیں بار بار دہرانا نہ پڑے۔
+Microsoft Agent Framework میموری کے لیے تین بنیادی اجزا فراہم کرتا ہے، اور ہر ایک
+پچھلے جز پر قائم ہوتا ہے۔ آپ کو تینوں ایک ساتھ درکار نہیں۔ سیشنز سے شروع کریں اور
+جب آپ کے ایجنٹ کو ضرورت ہو تو باقی اجزا شامل کریں۔
 
-*اِن میموری اسٹوریج*
+*سیشنز کے ساتھ قلیل مدتی میموری*
 
-یہ وہ میموری ہے جو ایپلیکیشن کے رن ٹائم کے دوران سیشنز میں محفوظ ہوتی ہے۔
+ایک **سیشن** ایک گفتگو کی تاریخ محفوظ رکھتا ہے۔ اسے ایک ایسی نوٹ بک سمجھیں جسے ایجنٹ
+بات کرتے ہوئے اپنے پاس رکھتا ہے۔ آپ اوپر ایجنٹ سیشنز کے حصے میں سیشنز سے واقف ہو چکے ہیں:
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*مستقل پیغامات*
+اس کے لیے کچھ اضافی ترتیب دینے کی ضرورت نہیں۔ Agent Framework سیشن میں پیغامات آپ کے لیے محفوظ رکھتا ہے،
+ایک بلٹ اِن **تاریخ فراہم کنندہ** (یعنی ایسا جزو جو پیغامات لوڈ اور محفوظ کرتا ہے،)
+جسے `InMemoryHistoryProvider`کہتے ہیں۔ یہ نوٹ بک صرف اس وقت تک رہتی ہے جب تک آپ کا پروگرام چلتا ہے۔
 
-یہ میموری مختلف سیشنز کے دوران گفتگو کی تاریخ محفوظ کرنے کے لیے استعمال ہوتی ہے۔ اسے `chat_message_store_factory` کے ذریعے متعین کیا جاتا ہے:
+*گفتگو کو بعد کے لیے محفوظ کرنا*
+
+اپنی ایپ دوبارہ شروع ہونے کے بعد گفتگو جاری رکھنے کے لیے، سیشن محفوظ کریں اور اسے دوبارہ لوڈ کریں۔
+`to_dict()` سیشن کو، اس کی تاریخ سمیت، سادہ ڈیٹا میں بدلتا ہے جسے آپ JSON کے طور پر محفوظ کر سکتے ہیں:
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*متحرک میموری*
+ایجنٹ "لزبن" کا جواب دے سکتا ہے کیونکہ بحال کیے گئے سیشن میں پہلے کے پیغامات اب بھی موجود ہیں۔
+حقیقی ایپ میں عموماً ہر صارف کا ایک محفوظ کردہ سیشن ڈیٹا بیس میں رکھا جائے گا،
+مقامی فائل میں نہیں۔
 
-یہ میموری ایجنٹس چلانے سے پہلے سیاق و سباق میں شامل کی جاتی ہے۔ ان میموریوں کو mem0 جیسی بیرونی سروسز میں محفوظ کیا جا سکتا ہے:
+*سیاق و سباق فراہم کنندگان کے ساتھ طویل مدتی میموری*
+
+کبھی کبھی ایجنٹ کو کوئی حقیقت مختلف *الگ الگ* گفتگوؤں میں یاد رکھنی چاہیے، مثلاً کسی
+مسافر کی پسندیدہ نشست۔ ایک **سیاق و سباق فراہم کنندہ** یہ کام کرتا ہے۔ یہ ایک چھوٹی سی کلاس ہے جس میں
+دو ہُکس ہوتے ہیں جنہیں Agent Framework ہر رَن پر کال کرتا ہے:
+
+• **`before_run`**: ماڈل کو کال کرنے سے پہلے چلتا ہے۔ اسے وہ بات شامل کرنے کے لیے استعمال کریں جو ایجنٹ کو یاد رکھنی چاہیے، مثلاً "یہ مسافر کھڑکی والی نشست پسند کرتا ہے"۔
+
+• **`after_run`**: ماڈل کے جواب کے بعد چلتا ہے۔ اسے ایسی نئی باتیں تلاش کرنے کے لیے استعمال کریں جنہیں محفوظ رکھنا مفید ہو۔
+
+یہاں ایک چھوٹا سا فراہم کنندہ ہے جو ایک قسم کی ترجیح یاد رکھتا ہے:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
+
+اسے استعمال کرنے کے لیے، فراہم کنندہ کو دیں `as_agent()` اسی `client` کے ساتھ جسے آپ نے اس سبق کے
+آغاز میں بنایا تھا:
+
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+دوسرا رَن ایک نیا سیشن شروع کرتا ہے، اس لیے اسے پہلی گفتگو نظر نہیں آ سکتی۔ پھر بھی
+ایجنٹ کھڑکی والی نشست تجویز کرتا ہے، کیونکہ `before_run` نے محفوظ کردہ ترجیح
+اس کی ہدایات میں شامل کر دی۔ سیشنز پہلے کی طرح کام کرتے رہتے ہیں: Agent Framework اپنا
+بلٹ اِن تاریخ فراہم کنندہ خودکار طور پر شامل کرتا ہے، الا یہ کہ آپ اپنا فراہم کنندہ دیں۔
+
+اس مثال میں ہر صارف کی ترجیحات میموری میں رکھی جاتی ہیں، جو سیکھنے کے لیے ٹھیک ہے۔
+حقیقی ایپ میں آپ انہیں فی صارف ڈیٹا بیس میں محفوظ کریں گے۔ پہلے سے تیار میموری سروسز بھی
+اسی طرح منسلک ہوتی ہیں۔ مثال کے طور پر، اختیاری `agent-framework-mem0` پیکیج (ایک پری ریلیز
+تحریر کے وقت) فراہم کرتا ہے `Mem0ContextProvider`، جو میموریز کو اس میں محفوظ کرتا ہے
+[Mem0](../13-agent-memory/README.md#mem0).
 
 **ایجنٹ کی مشاہدہ پذیری**
 
-قابلِ اعتماد اور قابلِ نگہداشت ایجنٹ پر مبنی نظام بنانے کے لیے مشاہدہ پذیری اہم ہے۔ بہتر مشاہدہ پذیری کے لیے MAF، ٹریسنگ اور میٹرکس فراہم کرنے کی خاطر OpenTelemetry کے ساتھ مربوط ہے۔
+قابلِ اعتماد اور قابلِ دیکھ بھال ایجنٹک نظام بنانے کے لیے مشاہدہ پذیری اہم ہے۔ بہتر مشاہدہ پذیری کے لیے MAF، ٹریسنگ اور میٹرکس فراہم کرنے کی غرض سے OpenTelemetry کے ساتھ مربوط ہوتا ہے۔
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -312,19 +390,19 @@ counter.add(1, {"key": "value"})
 
 MAF پہلے سے متعین مراحل پر مشتمل ورک فلو فراہم کرتا ہے جو کوئی کام مکمل کرتے ہیں، اور ان مراحل میں AI ایجنٹس کو اجزا کے طور پر شامل کرتے ہیں۔
 
-ورک فلو مختلف اجزا سے بنائے جاتے ہیں جو کنٹرول فلو کو بہتر بناتے ہیں۔ ورک فلو **کثیر ایجنٹ آرکیسٹریشن** اور ورک فلو کی حالتیں محفوظ کرنے کے لیے **چیک پوائنٹنگ** کو بھی ممکن بناتے ہیں۔
+ورک فلو مختلف اجزا سے بنتے ہیں جو کنٹرول کے بہاؤ کو بہتر بناتے ہیں۔ ورک فلو یہ بھی ممکن بناتے ہیں کہ **کثیر ایجنٹ آرکیسٹریشن** اور **چیک پوائنٹنگ** کے ذریعے ورک فلو کی حالتیں محفوظ کی جائیں۔
 
 ورک فلو کے بنیادی اجزا یہ ہیں:
 
 **ایگزیکیوٹرز**
 
-ایگزیکیوٹرز اِن پٹ پیغامات وصول کرتے ہیں، اپنے تفویض کردہ کام انجام دیتے ہیں، اور پھر ایک آؤٹ پٹ پیغام تیار کرتے ہیں۔ اس سے بڑے کام کی تکمیل کی جانب ورک فلو آگے بڑھتا ہے۔ ایگزیکیوٹرز AI ایجنٹ یا حسبِ ضرورت منطق پر مشتمل ہو سکتے ہیں۔
+ایگزیکیوٹرز اِن پٹ پیغامات وصول کرتے ہیں، انہیں سونپے گئے کام انجام دیتے ہیں، اور پھر ایک آؤٹ پٹ پیغام تیار کرتے ہیں۔ اس طرح ورک فلو بڑے کام کی تکمیل کی جانب آگے بڑھتا ہے۔ ایگزیکیوٹرز AI ایجنٹ یا حسبِ ضرورت منطق ہو سکتے ہیں۔
 
 **ایجز**
 
-ورک فلو میں پیغامات کے بہاؤ کی تعریف کے لیے ایجز استعمال کیے جاتے ہیں۔ یہ درج ذیل ہو سکتے ہیں:
+ورک فلو میں پیغامات کے بہاؤ کی وضاحت کے لیے ایجز استعمال ہوتے ہیں۔ یہ کئی اقسام کے ہو سکتے ہیں:
 
-*براہِ راست ایجز* - ایگزیکیوٹرز کے درمیان سادہ ون ٹو ون کنکشنز:
+*براہِ راست ایجز* - ایگزیکیوٹرز کے درمیان سادہ، ایک سے ایک کنکشنز:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -335,67 +413,67 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*مشروط ایجز* - کسی مخصوص شرط پوری ہونے کے بعد فعال ہوتے ہیں۔ مثال کے طور پر، جب ہوٹل کے کمرے دستیاب نہ ہوں تو ایک ایگزیکیوٹر دوسرے اختیارات تجویز کر سکتا ہے۔
+*مشروط ایجز* - کسی مخصوص شرط کے پورا ہونے کے بعد فعال ہوتے ہیں۔ مثال کے طور پر، اگر ہوٹل کے کمرے دستیاب نہ ہوں تو ایک ایگزیکیوٹر دوسرے اختیارات تجویز کر سکتا ہے۔
 
-*سوئچ کیس ایجز* - متعین شرائط کی بنیاد پر پیغامات کو مختلف ایگزیکیوٹرز تک پہنچاتے ہیں۔ مثال کے طور پر، اگر سفر کرنے والے صارف کو ترجیحی رسائی حاصل ہو تو اس کے کام کسی دوسرے ورک فلو کے ذریعے سنبھالے جائیں گے۔
+*سوئچ کیس ایجز* - طے شدہ شرائط کی بنیاد پر پیغامات کو مختلف ایگزیکیوٹرز تک پہنچاتے ہیں۔ مثال کے طور پر، اگر کسی مسافر صارف کو ترجیحی رسائی حاصل ہو تو اس کے کام کسی دوسرے ورک فلو کے ذریعے سنبھالے جائیں۔
 
 *فین آؤٹ ایجز* - ایک پیغام متعدد اہداف کو بھیجتے ہیں۔
 
-*فین اِن ایجز* - مختلف ایگزیکیوٹرز سے متعدد پیغامات جمع کر کے ایک ہدف کو بھیجتے ہیں۔
+*فین اِن ایجز* - مختلف ایگزیکیوٹرز سے متعدد پیغامات جمع کرکے ایک ہدف کو بھیجتے ہیں۔
 
 **ایونٹس**
 
-ورک فلو کی بہتر مشاہدہ پذیری کے لیے، MAF عمل درآمد کے لیے بلٹ اِن ایونٹس فراہم کرتا ہے، جن میں شامل ہیں:
+ورک فلو کی بہتر مشاہدہ پذیری کے لیے، MAF عمل درآمد کے دوران یہ بلٹ اِن ایونٹس فراہم کرتا ہے:
 
 - `WorkflowStartedEvent`  - ورک فلو کا عمل درآمد شروع ہوتا ہے
 - `WorkflowOutputEvent` - ورک فلو آؤٹ پٹ تیار کرتا ہے
 - `WorkflowErrorEvent` - ورک فلو میں خرابی پیش آتی ہے
-- `ExecutorInvokeEvent`  - ایگزیکیوٹر پراسیسنگ شروع کرتا ہے
-- `ExecutorCompleteEvent`  -  ایگزیکیوٹر پراسیسنگ مکمل کرتا ہے
+- `ExecutorInvokeEvent`  - ایگزیکیوٹر کارروائی شروع کرتا ہے
+- `ExecutorCompleteEvent`  - ایگزیکیوٹر کارروائی مکمل کرتا ہے
 - `RequestInfoEvent` - ایک درخواست جاری کی جاتی ہے
 
 ## جدید MAF پیٹرنز
 
-اوپر کے حصوں میں مائیکروسافٹ ایجنٹ فریم ورک کے اہم تصورات کا احاطہ کیا گیا ہے۔ زیادہ پیچیدہ ایجنٹس بناتے وقت، ان جدید پیٹرنز پر غور کریں:
+اوپر کے حصوں میں Microsoft Agent Framework کے اہم تصورات کا احاطہ کیا گیا ہے۔ زیادہ پیچیدہ ایجنٹس بناتے وقت، ان جدید پیٹرنز پر غور کریں:
 
-- **مڈل ویئر کی ترکیب**: ایجنٹ کے رویے پر باریک بینی سے کنٹرول کے لیے فنکشن اور چیٹ مڈل ویئر استعمال کرتے ہوئے متعدد مڈل ویئر ہینڈلرز (لاگنگ، تصدیق، شرح کی حد بندی) کو جوڑیں۔
-- **ورک فلو چیک پوائنٹنگ**: طویل عرصے تک چلنے والے ایجنٹ کے عمل محفوظ کرنے اور دوبارہ شروع کرنے کے لیے ورک فلو ایونٹس اور سیریلائزیشن استعمال کریں۔
-- **متحرک ٹول کا انتخاب**: ہر سوال کے لیے صرف متعلقہ ٹولز پیش کرنے کی خاطر ٹول کی تفصیلات پر RAG کو MAF کی ٹول رجسٹریشن کے ساتھ یکجا کریں۔
-- **کثیر ایجنٹ ہینڈ آف**: مخصوص ایجنٹس کے درمیان ہینڈ آف کی آرکیسٹریشن کے لیے ورک فلو ایجز اور مشروط روٹنگ استعمال کریں۔
+- **مڈل ویئر کی ترکیب**: متعدد مڈل ویئر ہینڈلرز کو سلسلہ وار جوڑیں (لاگنگ، توثیق، شرح کی حد بندی) ایجنٹ کے رویے پر باریک بینی سے کنٹرول کے لیے فنکشن اور چیٹ مڈل ویئر استعمال کریں۔
+- **ورک فلو چیک پوائنٹنگ**: طویل دورانیے کے ایجنٹ عمل کو محفوظ کرنے اور دوبارہ شروع کرنے کے لیے ورک فلو ایونٹس اور سیریلائزیشن استعمال کریں۔
+- **متحرک ٹول انتخاب**: ہر سوال کے لیے صرف متعلقہ ٹولز پیش کرنے کی خاطر ٹول کی تفصیلات پر RAG کو MAF کی ٹول رجسٹریشن کے ساتھ یکجا کریں۔
+- **کثیر ایجنٹ ہینڈ آف**: خصوصی ایجنٹس کے درمیان ہینڈ آف کو منظم کرنے کے لیے ورک فلو ایجز اور مشروط روٹنگ استعمال کریں۔
 
-## Microsoft Foundry پر LangChain / LangGraph ایجنٹس کی میزبانی
+## LangChain ایجنٹس کی ہوسٹنگ / Microsoft Foundry پر LangGraph ایجنٹس
 
-مائیکروسافٹ ایجنٹ فریم ورک **فریم ورک کے ساتھ باہمی عمل پذیری** فراہم کرتا ہے — آپ صرف MAF سے بنائے گئے ایجنٹس تک محدود نہیں ہیں۔ اگر آپ کے پاس پہلے سے **LangChain** یا **LangGraph** کے ساتھ بنایا گیا ایجنٹ ہے، تو آپ اسے **Microsoft Foundry میزبان ایجنٹ** کے طور پر چلا سکتے ہیں، تاکہ Foundry آپ کے لیے رن ٹائم، سیشنز، اسکیلنگ، شناخت، اور پروٹوکول اینڈ پوائنٹس سنبھالے، جبکہ آپ کے ایجنٹ کی منطق LangGraph میں برقرار رہے۔
+Microsoft Agent Framework ایسا ہے جو **فریم ورکس کے درمیان باہمی طور پر قابلِ تعامل** — آپ صرف MAF کے ساتھ لکھے گئے ایجنٹس تک محدود نہیں ہیں۔ اگر آپ نے پہلے ہی کوئی ایجنٹ بنایا ہے **LangChain** یا **LangGraph**, تو آپ اسے بطور **Microsoft Foundry hosted agent** چلا سکتے ہیں، تاکہ Foundry آپ کے لیے رن ٹائم، سیشنز، اسکیلنگ، شناخت اور پروٹوکول اینڈ پوائنٹس کا انتظام کرے، جبکہ آپ کے ایجنٹ کی منطق LangGraph میں برقرار رہے۔
 
-یہ کام `langchain_azure_ai.agents.hosting` پیکیج کے ذریعے کیا جاتا ہے، جو ایک کمپائل شدہ LangGraph گراف کو انہی پروٹوکولز پر فراہم کرتا ہے جو Foundry کے میزبان ایجنٹس استعمال کرتے ہیں۔
+یہ کام `langchain_azure_ai.agents.hosting` پیکیج کے ذریعے ہوتا ہے، جو ایک compiled LangGraph گراف کو انہی پروٹوکولز پر دستیاب کرتا ہے جنہیں Foundry کے hosted agents استعمال کرتے ہیں۔
 
-**1. میزبانی کا اضافی پیکیج انسٹال کریں:**
+**1. ہوسٹنگ کے لیے اضافی پیکیج انسٹال کریں:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-`hosting` اضافی پیکیج Foundry کے پروٹوکول کی لائبریریاں انسٹال کرتا ہے: `azure-ai-agentserver-responses` (OpenAI سے مطابقت رکھنے والا `/responses` اینڈ پوائنٹ) اور `azure-ai-agentserver-invocations` (عمومی `/invocations` اینڈ پوائنٹ)۔
+یہ `hosting` اضافی پیکیج Foundry کی پروٹوکول لائبریریاں انسٹال کرتا ہے: `azure-ai-agentserver-responses` (OpenAI سے مطابقت رکھنے والا `/responses` اینڈ پوائنٹ) اور `azure-ai-agentserver-invocations` (عمومی `/invocations` اینڈ پوائنٹ).
 
-**2. میزبانی کا پروٹوکول منتخب کریں:**
+**2. ہوسٹنگ پروٹوکول منتخب کریں:**
 
-| پروٹوکول | ہوسٹ کلاس | اینڈ پوائنٹ | کب استعمال کریں |
+| پروٹوکول | ہوسٹ کلاس | اینڈ پوائنٹ | استعمال کریں جب |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | جب آپ OpenAI سے مطابقت رکھنے والی چیٹ، اسٹریمنگ، جوابی تاریخ، اور گفتگو کے تھریڈز چاہتے ہوں — گفتگو کرنے والے ایجنٹس کے لیے تجویز کردہ ڈیفالٹ۔ |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | جب آپ کو حسبِ ضرورت JSON ساخت، ویب ہُک طرز کا اینڈ پوائنٹ، یا غیر گفتگویی پراسیسنگ درکار ہو۔ |
+| **Responses** | `ResponsesHostServer` | `/responses` | آپ کو OpenAI سے مطابقت رکھنے والی چیٹ، اسٹریمنگ، جوابات کی سرگزشت اور گفتگو کو آگے بڑھانے کی سہولت درکار ہو — گفتگو پر مبنی ایجنٹس کے لیے تجویز کردہ طے شدہ انتخاب۔ |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | آپ کو حسبِ ضرورت JSON ساخت، webhook طرز کے اینڈ پوائنٹ یا غیر گفتگویی پروسیسنگ درکار ہو۔ |
 
-چونکہ **Responses API، Foundry میں ایجنٹ طرز کی ڈیولپمنٹ کے لیے بنیادی API ہے**، اس لیے زیادہ تر ایجنٹس کے لیے `ResponsesHostServer` سے آغاز کریں۔
+چونکہ **Foundry میں ایجنٹ طرز کی تیاری کے لیے بنیادی API، Responses API ہے**, اس لیے زیادہ تر ایجنٹس کے لیے `ResponsesHostServer` سے آغاز کریں۔
 
-**3. ماحول کے متغیرات ترتیب دیں** (`az login` پہلے تاکہ `DefaultAzureCredential` تصدیق کر سکے):
+**3. ماحول کے متغیرات ترتیب دیں** (`az login` پہلے `DefaultAzureCredential` تاکہ تصدیق ہو سکے):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-بعد میں جب ایجنٹ Foundry میں میزبان ایجنٹ کے طور پر چلے گا، تو پلیٹ فارم خودکار طور پر `FOUNDRY_PROJECT_ENDPOINT` فراہم کرے گا۔
+جب ایجنٹ بعد میں Foundry میں hosted agent کے طور پر چلے گا، تو پلیٹ فارم خودکار طور پر `FOUNDRY_PROJECT_ENDPOINT` داخل کرے گا۔
 
-**4. Responses پروٹوکول کے ذریعے LangGraph ایجنٹ فراہم کریں:**
+**4. Responses پروٹوکول کے ذریعے LangGraph ایجنٹ دستیاب کریں:**
 
 ```python
 import os
@@ -435,26 +513,26 @@ if __name__ == "__main__":
     main()
 ```
 
-اسے `python main.py` کے ساتھ مقامی طور پر چلائیں، پھر `http://localhost:8088/responses` کو Responses درخواست بھیجیں۔
+اسے مقامی طور پر چلائیں `python main.py`، پھر ایک Responses درخواست بھیجیں `http://localhost:8088/responses`.
 
-**اہم رویے:**
+**اہم رویّے:**
 
-- **گفتگوئیں**: کلائنٹس `previous_response_id` یا `conversation` ID فراہم کر کے گفتگو جاری رکھتے ہیں۔ اگر آپ کا گراف LangGraph چیک پوائنٹر کے ساتھ کمپائل کیا گیا ہو، تو Foundry گفتگو کی حالت کو چیک پوائنٹ سے منسلک کرتا ہے (پروڈکشن میں پائیدار چیک پوائنٹر استعمال کریں؛ مقامی جانچ کے لیے `MemorySaver` کافی ہے)۔
-- **ہیومن اِن دی لوپ**: اگر آپ کا گراف LangGraph `interrupt()` استعمال کرتا ہے، تو `ResponsesHostServer` زیرِ التوا مداخلت کو Responses `function_call` / `mcp_approval_request` آئٹم کے طور پر ظاہر کرتا ہے، اور کلائنٹس مماثل `function_call_output` / `mcp_approval_response` کے ساتھ دوبارہ شروع کرتے ہیں۔
-- **Foundry پر تعینات کریں**: یہ مقامی `ResponsesHostServer` مثال بذاتِ خود Foundry تعیناتی کا ٹیمپلیٹ نہیں ہے۔ حقیقی تعیناتی کے لیے موجودہ [میزبان ایجنٹ کی فوری شروعات کی رہنمائی](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent) پر عمل کریں، اس کا LangChain/LangGraph راستہ منتخب کریں، اور برقرار رکھے گئے [Foundry میزبان ایجنٹ کے نمونے](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) کو استعمال کریں۔ تعیناتی کے لیے **Foundry Project Manager** کا کردار اور پروجیکٹ کی اضافی شرائط درکار ہیں؛ وسائل فراہم کرنے سے پہلے ٹیمپلیٹ کا جائزہ لیں۔
+- **گفتگوئیں**: کلائنٹس یہ فراہم کرکے گفتگو جاری رکھتے ہیں `previous_response_id` یا `conversation` ID۔ اگر آپ کا گراف LangGraph checkpointer کے ساتھ مرتب کیا گیا ہے، تو Foundry گفتگو کی حالت کو checkpoint سے منسلک کرتا ہے (پروڈکشن میں پائیدار checkpointer استعمال کریں؛ `MemorySaver` مقامی جانچ کے لیے کافی ہے).
+- **انسانی مداخلت**: اگر آپ کا گراف LangGraph استعمال کرتا ہے `interrupt()`, `ResponsesHostServer` زیرِ التوا interrupt کو Responses کے ایک `function_call` / `mcp_approval_request` آئٹم کے طور پر ظاہر کرتا ہے، اور کلائنٹس اس سے مطابقت رکھنے والا فراہم کرکے دوبارہ شروع کرتے ہیں `function_call_output` / `mcp_approval_response`.
+- **Foundry پر تعینات کریں**: یہ مقامی `ResponsesHostServer` مثال بذاتِ خود Foundry پر تعیناتی کا ٹیمپلیٹ نہیں ہے۔ حقیقی تعیناتی کے لیے، موجودہ [hosted-agent فوری آغاز گائیڈ](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)منتخب کریں، اس کا LangChain/LangGraph راستہ اختیار کریں اور برقرار رکھا جانے والا [Foundry hosted-agent نمونہ](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)استعمال کریں۔ تعیناتی کے لیے **Foundry Project Manager** کا کردار اور پروجیکٹ کی اضافی شرائط درکار ہیں؛ وسائل فراہم کرنے سے پہلے ٹیمپلیٹ کا جائزہ لیں۔
 
-اس مثال کا مقامی طور پر چلنے کے قابل ورژن [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) میں موجود ہے۔ Invocations پروٹوکول، حسبِ ضرورت درخواست کے اسکیما، اور خرابیوں کا سراغ لگانے سمیت LangGraph کی میزبانی کے مکمل رہنما کے لیے، [LangGraph ایجنٹس کو Foundry کے میزبان ایجنٹس کے طور پر میزبانی کرنا](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents) دیکھیں۔
+اس مثال کا قابلِ عمل مقامی ورژن یہاں موجود ہے: [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py)۔ Invocations پروٹوکول، حسبِ ضرورت درخواست اسکیماؤں اور مسائل کے حل سمیت، LangGraph ہوسٹنگ کی مکمل رہنمائی کے لیے دیکھیں [LangGraph ایجنٹس کو Foundry کے hosted agents کے طور پر ہوسٹ کریں](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## کوڈ کے نمونے 
 
-Microsoft Agent Framework کے کوڈ کے نمونے اس ریپوزٹری میں `xx-python-agent-framework` اور `xx-dotnet-agent-framework` فائلوں کے تحت مل سکتے ہیں۔
+Microsoft Agent Framework کے کوڈ نمونے اس ریپوزٹری میں یہاں مل سکتے ہیں: `xx-python-agent-framework` اور `xx-dotnet-agent-framework` فائلیں۔
 
 ## Microsoft Agent Framework کے بارے میں مزید سوالات ہیں؟
 
-دوسرے سیکھنے والوں سے ملنے، دفتری اوقات میں شرکت کرنے اور اپنے AI ایجنٹس کے سوالات کے جواب پانے کے لیے [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) میں شامل ہوں۔
+شامل ہوں [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) تاکہ دوسرے سیکھنے والوں سے ملیں، دفتری اوقات میں شرکت کریں اور اپنے AI ایجنٹس سے متعلق سوالات کے جواب حاصل کریں۔
 ## پچھلا سبق
 
-[AI ایجنٹس کے لیے میموری](../13-agent-memory/README.md)
+[AI ایجنٹس کے لیے یادداشت](../13-agent-memory/README.md)
 
 ## اگلا سبق
 
