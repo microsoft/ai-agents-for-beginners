@@ -1,17 +1,17 @@
-# 🎯 Planavimo ir projektavimo šablonai su Microsoft Foundry (Responses API) (.NET)
+# 🎯 Planavimas ir projektavimo šablonai naudojant Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Mokymosi tikslai
 
-Šiame bloknote pateikiami įmonės lygio planavimo ir projektavimo šablonai, skirti kurti išmaniuosius agentus naudojant Microsoft Agent Framework .NET aplinkoje su Microsoft Foundry (Responses API). Išmoksite kurti agentus, kurie gali išskaidyti sudėtingas problemas, planuoti kelių etapų sprendimus ir vykdyti sudėtingas darbo eigas, pasitelkdami .NET įmonėms skirtas funkcijas.
+Šiame bloknote pateikiami įmonėms skirti planavimo ir projektavimo šablonai, skirti išmaniesiems agentams kurti naudojant Microsoft Agent Framework su .NET ir Microsoft Foundry (Responses API). Išmoksite kurti agentus, kurie gali išskaidyti sudėtingas problemas, planuoti kelių žingsnių sprendimus ir vykdyti sudėtingas darbo eigas, pasitelkdami .NET įmonėms skirtas funkcijas.
 
 ## ⚙️ Būtinosios sąlygos ir sąranka
 
-Šiame pavyzdyje pateikti agentai veikia procese. Modelio išvadoms jie iškviečia projekto Responses API; tai nėra Foundry registruotos agentų versijos. Kai kurie prisegtų SDK paketų Responses ir įrankių tipai pažymėti kaip eksperimentiniai; pavyzdžiuose aiškiai pasirenkama gauti šią diagnostinę informaciją.
+Šiame pavyzdyje pateikti agentai veikia tame pačiame procese. Jie iškviečia projekto Responses API modelio išvadoms gauti; Foundry jie nėra užregistruoti kaip agentų versijos. Kai kurie prisegtų SDK paketų Responses ir įrankių tipai yra eksperimentiniai; pavyzdžiuose šios diagnostikos parinktys aiškiai įjungiamos.
 
 **Kūrimo aplinka:**
 - .NET 10 SDK arba naujesnė versija
-- Visual Studio su .NET 10 palaikymu arba VS Code su C# plėtiniu
-- Azure prenumerata su Microsoft Foundry projektu ir Responses palaikančiu modelio diegimu
+- Visual Studio su .NET 10 palaikymu arba VS Code su C# plėtinys
+- Azure prenumerata su Microsoft Foundry projektu ir Responses palaikančiu modelio dieginiu
 - Azure CLI — prisijunkite naudodami `az login`
 
 **Būtinos priklausomybės:**
@@ -29,9 +29,9 @@ AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## Kodo vykdymas
+## Kodo paleidimas
 
-Šioje pamokoje pateikiamas .NET vieno failo programos įgyvendinimas. Norėdami ją paleisti:
+Šioje pamokoje pateikiamas .NET vieno failo programos sprendimas. Norėdami jį paleisti:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -41,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Arba naudokite dotnet run komandą:
+Arba naudokite komandą dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -49,17 +49,17 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Kodo įgyvendinimas
 
-Visą įgyvendinimą rasite `07-dotnet-agent-framework.cs`; jame pateikiama:
+Visas įgyvendinimas pateiktas faile `07-dotnet-agent-framework.cs`, kuriame demonstruojama:
 
 - Aplinkos konfigūracijos įkėlimas naudojant DotNetEnv
-- Microsoft Foundry kliento konfigūravimas ir AI agento kūrimas naudojant `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
-- Struktūrizuotų duomenų modelių (Plan ir TravelPlan) apibrėžimas naudojant JSON serializavimą
-- AI agento su struktūrizuota išvestimi kūrimas naudojant JSON schemą
-- Planavimo užklausų vykdymas naudojant tipų saugias atsakymų reikšmes
+- Microsoft Foundry kliento konfigūravimas ir DI agento kūrimas naudojant `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Struktūrizuotų duomenų modelių apibrėžimas (Plan ir TravelPlan) su JSON serializavimu
+- DI agento su struktūrizuota išvestimi kūrimas naudojant JSON schemą
+- Planavimo užklausų vykdymas naudojant tipizuotus atsakymus
 
 ## Pagrindinės sąvokos
 
-### Struktūrizuotas planavimas naudojant tipų saugius modelius
+### Struktūrizuotas planavimas naudojant tipizuotus modelius
 
 Agentas naudoja C# klases planavimo išvesties struktūrai apibrėžti:
 
@@ -83,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### JSON schema struktūrizuotoms išvestims
+### JSON schema struktūrizuotai išvestiai
 
-Agentas sukonfigūruotas grąžinti TravelPlan schemą atitinkančius atsakymus:
+Agentas sukonfigūruotas grąžinti atsakymus, atitinkančius TravelPlan schemą:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -107,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Planavimo agento instrukcijos
 
-Planuotojas maršruto parinkimo instrukcijas gauna per `ChatOptions.Instructions` ir pagal jas priskiria papildomas užduotis toliau išvardytiems agentams.
+Planavimo agentas maršruto parinkimo instrukcijas gauna per `ChatOptions.Instructions` ir naudoja jas užduotims toliau išvardytiems agentams priskirti.
 
 - FlightBooking: skrydžiams užsakyti ir informacijai apie skrydžius pateikti
 - HotelBooking: viešbučiams užsakyti ir informacijai apie viešbučius pateikti
 - CarRental: automobiliams užsakyti ir informacijai apie automobilių nuomą pateikti
 - ActivitiesBooking: veikloms užsakyti ir informacijai apie veiklas pateikti
-- DestinationInfo: informacijai apie kelionių tikslus pateikti
-- DefaultAgent: bendroms užklausoms tvarkyti
+- DestinationInfo: informacijai apie kelionės vietas pateikti
+- DefaultAgent: bendro pobūdžio užklausoms tvarkyti
 
-## Numatyta išvestis
+## Numatoma išvestis
 
-Paleidus agentą su kelionės planavimo užklausa, jis ją išanalizuos ir sugeneruos struktūrizuotą planą, tinkamai priskirdamas užduotis specializuotiems agentams. Planas bus suformatuotas kaip JSON ir atitiks TravelPlan schemą.
+Paleidus agentą su kelionės planavimo užklausa, jis ją išanalizuos ir sugeneruos struktūrizuotą planą, kuriame užduotys bus tinkamai priskirtos specializuotiems agentams. Planas bus suformatuotas kaip JSON ir atitiks TravelPlan schemą.
 
 ---
 

@@ -1,18 +1,18 @@
 # Kokybės kontrolinis sąrašas
 
-Prieš pateikiant užrašų knygelę:
+Prieš pateikdami užrašinę:
 
-- Paleiskite jį nuo pradžios iki pabaigos bent kartą (arba tiek, kiek leidžia aplinka).
-- Užtikrinkite, kad ankstyvieji langeliai nustatytų visą reikalingą būseną; venkite paslėptos būsenos iš ankstesnių vykdymų.
-- Laikykite rezultatus tvarkingus. Venkite didelių išvedimų, kai užtenka trumpos santraukos.
-- Teikite pirmenybę mažoms lentelėms, pagrindiniams rodikliams arba trumpoms išvestims.
-- Laikykite tekstą lengvai peržvelgiamą. Naudokite antraštes ir trumpus punktus, venkite ilgų pastraipų.
-- Palikite naudingus TODO tik kai būtina, ir aiškiai juos pažymėkite.
-- Jei vykdymas neįmanomas, nurodykite riziką ir kaip patikrinti lokaliai.
+- Paleiskite ją bent kartą nuo pradžios iki pabaigos (arba tiek, kiek leidžia aplinka).
+- Užtikrinkite, kad ankstyvosios ląstelės nustatytų visą reikiamą būseną; venkite paslėptos būsenos iš ankstesnių paleidimų.
+- Pasirūpinkite tvarkingomis išvestimis. Venkite milžiniškų išvesčių, jei pakanka trumpos santraukos.
+- Pirmenybę teikite mažoms lentelėms, pagrindiniams rodikliams arba trumpoms išvestims.
+- Pasirūpinkite, kad tekstą būtų galima greitai peržvelgti. Naudokite antraštes ir trumpus sąrašo punktus, venkite ilgų pastraipų.
+- Palikite naudingų TODO pastabų tik tada, kai būtina, ir aiškiai jas pažymėkite.
+- Jei vykdyti neįmanoma, nurodykite riziką ir kaip patikrinti vietoje.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Atsakomybės apribojimas:
-Šis dokumentas buvo išverstas pasinaudojant dirbtinio intelekto vertimo paslauga [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, atkreipkite dėmesį, kad automatizuoti vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo pirminėje kalboje turėtų būti laikomas autoritetingu šaltiniu. Svarbios informacijos atveju rekomenduojama kreiptis į profesionalų vertėją. Mes neatsakome už jokius nesusipratimus ar neteisingus aiškinimus, kilusius dėl šio vertimo naudojimo.
+**Atsakomybės apribojimas**:
+Šis dokumentas buvo išverstas naudojant dirbtinio intelekto vertimo paslaugą [Co-op Translator](https://github.com/Azure/co-op-translator). Nors siekiame tikslumo, prašome atkreipti dėmesį, kad automatiniai vertimai gali turėti klaidų ar netikslumų. Originalus dokumentas jo gimtąja kalba laikomas autoritetingu šaltiniu. Svarbiai informacijai rekomenduojama naudoti profesionalų žmogiškąjį vertimą. Mes neatsakome už jokius nesusipratimus ar neteisingą interpretaciją, kilusią naudojantis šiuo vertimu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

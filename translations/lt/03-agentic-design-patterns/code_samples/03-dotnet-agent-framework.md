@@ -2,29 +2,29 @@
 
 ## 📋 Mokymosi tikslai
 
-Šiame pavyzdyje demonstruojami įmonių lygio projektavimo šablonai, skirti kurti išmaniuosius agentus naudojant Microsoft Agent Framework .NET aplinkoje ir integruojant Microsoft Foundry (Responses API). Susipažinsite su profesionaliais šablonais ir architektūriniais metodais, padedančiais paruošti agentus darbui gamybinėje aplinkoje, užtikrinti jų priežiūrą ir mastelio keitimą.
+Šiame pavyzdyje demonstruojami įmonės lygio projektavimo šablonai, skirti išmaniesiems agentams kurti naudojant Microsoft Agent Framework .NET aplinkoje ir Microsoft Foundry (Responses API) integraciją. Sužinosite profesionalių šablonų ir architektūrinių metodų, dėl kurių agentai yra paruošti naudoti gamybinėje aplinkoje, lengvai prižiūrimi ir plečiami.
 
-### Įmonių projektavimo šablonai
+### Įmonės lygio projektavimo šablonai
 
 - 🏭 **Gamyklos šablonas**: Standartizuotas agentų kūrimas naudojant priklausomybių įterpimą
-- 🔧 **Kūrimo priemonės šablonas**: Sklandi agento konfigūracija ir sąranka
-- 🧵 **Saugių gijų šablonai**: Lygiagretus pokalbių valdymas
+- 🔧 **Kūrėjo šablonas**: Lanksti agentų konfigūracija ir paruošimas
+- 🧵 **Gijų saugūs šablonai**: Lygiagretus pokalbių valdymas
 - 📋 **Saugyklos šablonas**: Tvarkingas įrankių ir galimybių valdymas
 
-## 🎯 .NET specifiniai architektūros privalumai
+## 🎯 .NET būdingi architektūriniai pranašumai
 
-### Įmonių funkcijos
+### Įmonėms skirtos funkcijos
 
-- **Griežtas tipizavimas**: Kompiliavimo metu atliekamas tikrinimas ir IntelliSense palaikymas
-- **Priklausomybių įterpimas**: Integracija su įtaisytuoju DI konteineriu
+- **Statinis tipizavimas**: Kompiliavimo metu atliekamas tikrinimas ir IntelliSense palaikymas
+- **Priklausomybių įterpimas**: Integracija su įtaisytaisiais DI konteineriais
 - **Konfigūracijos valdymas**: IConfiguration ir Options šablonai
-- **Async/Await**: Pirminis asinchroninio programavimo palaikymas
+- **Async/Await**: Visavertis asinchroninio programavimo palaikymas
 
 ### Gamybinei aplinkai paruošti šablonai
 
 - **Žurnalų integravimas**: ILogger ir struktūrizuotų žurnalų palaikymas
 - **Būklės patikros**: Įtaisytasis stebėjimas ir diagnostika
-- **Konfigūracijos tikrinimas**: Griežtas tipizavimas naudojant duomenų anotacijas
+- **Konfigūracijos tikrinimas**: Statinis tipizavimas naudojant duomenų anotacijas
 - **Klaidų apdorojimas**: Struktūrizuotas išimčių valdymas
 
 ## 🔧 Techninė architektūra
@@ -32,9 +32,9 @@
 ### Pagrindiniai .NET komponentai
 
 - **Microsoft.Extensions.AI**: Suvienodintos DI paslaugų abstrakcijos
-- **Microsoft.Agents.AI**: Įmonėms skirtas agentų orkestravimo karkasas
+- **Microsoft.Agents.AI**: Įmonės lygio agentų orkestravimo sistema
 - **Microsoft Foundry (Responses API)**: Didelio našumo API kliento šablonai
-- **Konfigūracijos sistema**: appsettings.json ir aplinkos integracija
+- **Konfigūracijos sistema**: appsettings.json ir aplinkos integravimas
 
 ### Projektavimo šablonų įgyvendinimas
 
@@ -46,67 +46,67 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Demonstruojami įmonių šablonai
+## 🏗️ Demonstruojami įmonės lygio šablonai
 
 ### 1. **Kūrimo šablonai**
 
-- **Agentų gamykla**: Centralizuotas agentų kūrimas su nuoseklia konfigūracija
-- **Kūrimo priemonės šablonas**: Sklandi API sudėtingai agentų konfigūracijai
-- **Singleton šablonas**: Bendrinami ištekliai ir konfigūracijos valdymas
-- **Priklausomybių įterpimas**: Laisvas susiejimas ir galimybė testuoti
+- **Agentų gamykla**: Centralizuotas agentų kūrimas naudojant nuoseklią konfigūraciją
+- **Kūrėjo šablonas**: Lanksti API sudėtingai agentų konfigūracijai
+- **Viengubo egzemplioriaus šablonas**: Bendrų išteklių ir konfigūracijos valdymas
+- **Priklausomybių įterpimas**: Laisvas susiejimas ir testuojamumas
 
 ### 2. **Elgsenos šablonai**
 
 - **Strategijos šablonas**: Keičiamos įrankių vykdymo strategijos
-- **Komandos šablonas**: Inkapsuliuotos agento operacijos su anuliavimo ir pakartojimo funkcijomis
-- **Stebėtojo šablonas**: Įvykiais pagrįstas agento gyvavimo ciklo valdymas
-- **Šabloninio metodo šablonas**: Standartizuotos agento vykdymo sekos
+- **Komandos šablonas**: Inkapsuliuotos agento operacijos su anuliavimo/ir pakartojimo funkcija
+- **Stebėtojo šablonas**: Įvykiais grindžiamas agento gyvavimo ciklo valdymas
+- **Šablono metodo šablonas**: Standartizuotos agentų vykdymo darbo eigos
 
 ### 3. **Struktūriniai šablonai**
 
 - **Adapterio šablonas**: Microsoft Foundry (Responses API) integravimo sluoksnis
 - **Dekoratoriaus šablonas**: Agentų galimybių išplėtimas
-- **Fasado šablonas**: Supaprastintos sąsajos sąveikai su agentais
-- **Tarpinio serverio šablonas**: Tingusis įkėlimas ir spartinančioji atmintinė našumui užtikrinti
+- **Fasado šablonas**: Supaprastintos agentų sąveikos sąsajos
+- **Tarpinio objekto šablonas**: Tingusis įkėlimas ir spartinančioji atmintinė našumui pagerinti
 
 ## 📚 .NET projektavimo principai
 
 ### SOLID principai
 
-- **Vienintelė atsakomybė**: Kiekvienas komponentas turi vieną aiškią paskirtį
-- **Atviras / uždaras**: Galimybė plėsti nekeičiant
-- **Liskovo substitucija**: Sąsajomis pagrįsti įrankių įgyvendinimai
-- **Sąsajų atskyrimas**: Tikslinės, darnios sąsajos
-- **Priklausomybių inversija**: Priklausyti nuo abstrakcijų, o ne konkrečių realizacijų
+- **Vienos atsakomybės principas**: Kiekvienas komponentas turi vieną aiškią paskirtį
+- **Atviras/uždaras**: Išplečiamas nekeičiant esamos realizacijos
+- **Liskovo pakeičiamumo principas**: Įrankių realizavimas pagal sąsajas
+- **Sąsajų atskyrimo principas**: Tikslingos, vientisos sąsajos
+- **Priklausomybių apvertimo principas**: Priklausykite nuo abstrakcijų, o ne konkrečių realizacijų
 
 ### Švari architektūra
 
 - **Domeno sluoksnis**: Pagrindinės agentų ir įrankių abstrakcijos
-- **Programos sluoksnis**: Agentų orkestravimas ir darbo sekos
-- **Infrastruktūros sluoksnis**: Microsoft Foundry (Responses API) integracija ir išorinės paslaugos
-- **Pateikimo sluoksnis**: Naudotojų sąveika ir atsakymų formatavimas
+- **Taikomosios programos sluoksnis**: Agentų orkestravimas ir darbo eigos
+- **Infrastruktūros sluoksnis**: Microsoft Foundry (Responses API) integravimas ir išorinės paslaugos
+- **Pateikimo sluoksnis**: Naudotojo sąveika ir atsakymų formatavimas
 
-## 🔒 Įmonių aspektai
+## 🔒 Įmonės lygio aspektai
 
 ### Sauga
 
-- **Kredencialų valdymas**: Saugus API raktų tvarkymas naudojant IConfiguration
-- **Įvesties tikrinimas**: Griežtas tipizavimas ir tikrinimas pagal duomenų anotacijas
-- **Išvesties valymas**: Saugus atsakymų apdorojimas ir filtravimas
+- **Prisijungimo duomenų valdymas**: Saugus API raktų tvarkymas naudojant IConfiguration
+- **Įvesties tikrinimas**: Statinis tipizavimas ir duomenų anotacijų tikrinimas
+- **Išvesties išvalymas**: Saugus atsakymų apdorojimas ir filtravimas
 - **Audito žurnalai**: Išsamus operacijų sekimas
 
 ### Našumas
 
-- **Asinchroniniai šablonai**: Neblokuojančios įvesties ir išvesties operacijos
+- **Asinchroninio programavimo šablonai**: Neužblokuojančios įvesties/išvesties operacijos
 - **Ryšių telkinys**: Efektyvus HTTP klientų valdymas
-- **Spartinimas**: Atsakymų spartinančioji atmintinė geresniam našumui
-- **Išteklių valdymas**: Tinkamas išteklių atlaisvinimas ir išvalymo šablonai
+- **Spartinančioji atmintinė**: Atsakymų saugojimas spartinančiojoje atmintinėje našumui pagerinti
+- **Išteklių valdymas**: Tinkamas išteklių atlaisvinimas ir išvalymas
 
 ### Mastelio keitimas
 
-- **Gijų sauga**: Lygiagretaus agentų vykdymo palaikymas
-- **Išteklių telkiniai**: Efektyvus išteklių naudojimas
-- **Apkrovos valdymas**: Užklausų dažnio ribojimas ir atgalinio slėgio valdymas
+- **Gijų saugumas**: Lygiagretaus agentų vykdymo palaikymas
+- **Išteklių telkinys**: Efektyvus išteklių naudojimas
+- **Apkrovos valdymas**: Spartos ribojimas ir apkrovos slopinimo valdymas
 - **Stebėjimas**: Našumo metrikos ir būklės patikros
 
 ## 🚀 Diegimas gamybinėje aplinkoje
@@ -115,19 +115,19 @@ graph LR
 - **Žurnalų strategija**: Struktūrizuoti žurnalai su koreliacijos ID
 - **Klaidų apdorojimas**: Visuotinis išimčių apdorojimas ir tinkamas atkūrimas
 - **Stebėjimas**: Programos įžvalgos ir našumo skaitikliai
-- **Testavimas**: Vienetiniai, integraciniai ir apkrovos testai
+- **Testavimas**: Vienetų, integracinio ir apkrovos testavimo šablonai
 
-Pasiruošę kurti įmonių lygio išmaniuosius agentus su .NET? Sukurkime patikimą architektūrą! 🏢✨
+Pasiruošę kurti įmonės lygio išmaniuosius agentus su .NET? Sukurkime patikimą architektūrą! 🏢✨
 
 ## 🚀 Pradžia
 
-Šiame pavyzdyje pateikti agentai veikia tame pačiame procese. Modelio išvadoms jie kviečia projekto Responses API; tai nėra Foundry užregistruotos agentų versijos. Kai kuriuos Responses ir įrankių tipus prisegtuose SDK paketuose žymi kaip eksperimentinius; pavyzdžiuose aiškiai įjungiami su šiais diagnostikos pranešimais susiję nustatymai.
+Šiame pavyzdyje pateikti agentai veikia tame pačiame procese. Modelio išvadoms gauti jie iškviečia projekto Responses API; jie nėra Foundry užregistruotos agentų versijos. Prisegtuose SDK paketuose kai kurie Responses ir įrankių tipai pažymėti kaip eksperimentiniai; pavyzdžiuose šie diagnostiniai pranešimai aiškiai įjungti.
 
 ### Būtinosios sąlygos
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) arba naujesnis
-- [Azure prenumerata](https://azure.microsoft.com/free/) su Microsoft Foundry projektu ir Responses palaikančiu modelio diegimu
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite naudodami `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ar naujesnė
+- „ [Azure“ prenumerata](https://azure.microsoft.com/free/) su Microsoft Foundry projektu ir Responses palaikančio modelio dieginiu
+- — [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite naudodami `az login`
 
 ### Būtini aplinkos kintamieji
 
@@ -147,7 +147,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Pavyzdinis kodas
+### Pavyzdžio kodas
 
 Norėdami paleisti kodo pavyzdį,
 
@@ -163,7 +163,7 @@ Arba naudodami dotnet CLI:
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Visą kodą rasite čia: [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
+Žr. [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) visą kodą.
 
 ---
 

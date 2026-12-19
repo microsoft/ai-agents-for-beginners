@@ -1,25 +1,25 @@
-# Pavyzdinės kvitų konfigūracijos
+# Pavyzdiniai kvitų failai
 
-Keturi iš anksto sugeneruoti kvitų failai peržiūrai be užrašų vykdymo.
+Keturi iš anksto sugeneruoti kvitų failai, kuriuos galima peržiūrėti nepaleidžiant bloknoto.
 
-| Failas | Kas tai yra |
+| Failas | Kas tai |
 |---|---|
-| `01_valid_receipt.json` | Galiojantis pasirašytas kvitas už `lookup_flights` įrankio kvietimą. Tikrinimas grąžina True. |
-| `02_tampered_receipt.json` | Tas pats kvitas, kurio vienas laukas pakeistas po pasirašymo. Tikrinimas grąžina False. |
-| `03_chain_three_receipts.json` | Trys galiojančių kvitų grandinė (paieška, rezervacija, užsakymas) su `previous_receipt_hash`, jungiančiu kiekvieną su ankstesniu. |
-| `04_resigned_receipt.json` | Tas pats kvitas, suklastotas ir vėl pasirašytas atakotojo, kuriame įterptas atakotojo viešasis raktas. Tikrina su raktu faile. Nepavyksta su išdavimo rakto tikrinimu. |
+| `01_valid_receipt.json` | Galiojantis pasirašytas kvitas, skirtas `lookup_flights` įrankio iškvietimui. Patikra grąžina True. |
+| `02_tampered_receipt.json` | Tas pats kvitas su vienu lauku, pakeistu po pasirašymo. Patikra grąžina False. |
+| `03_chain_three_receipts.json` | Trijų galiojančių kvitų grandinė (search, hold, book) kurioje `previous_receipt_hash` kiekvienas susietas su ankstesniu. |
+| `04_resigned_receipt.json` | Tas pats kvitas, pakeistas ir vėliau iš naujo pasirašytas užpuoliko, įterpus jo paties viešąjį raktą. Patikra sėkminga naudojant jame esantį raktą, bet nepavyksta naudojant išdavėjo raktą. |
 
-Konfigūracijos pasirašo krautojo kanoninį JCS baitų vaizdą tiesiogiai su Ed25519.
-SHA-256 vis dar naudojamas turinio santraukoms ir kvitų grandinės nuorodoms, ne kaip
-papildomas priešpasirašymo maišos žingsnis.
+Bandomieji failai tiesiogiai pasirašo kanoninius naudingosios apkrovos JCS baitus naudodami Ed25519.
+SHA-256 ir toliau naudojama turinio santraukoms ir kvitų grandinės saitams apskaičiuoti, bet ne kaip
+papildomas išankstinis maišos skaičiavimas prieš pasirašymą.
 
 ## Pavyzdžių tikrinimas
 
-Užrašinyje `18-signed-receipts.ipynb` pirmiausia vykdykite Setup ir skirsnius 1 iki 3.
-Skyrius 3 apibrėžia `verify_chain`; vien tik skyriai 1 ir 2 nepakankami.
-Tada vykdykite žemiau esantį bloką naujame langelyje, užrašinio darbinę direktoriją
-nustatykite į `18-securing-ai-agents/code_samples`. Konfigūracijų keliai yra santykiniai
-šiame kataloge.
+Faile `18-signed-receipts.ipynb`, pirmiausia paleiskite Setup ir 1–3 skyrius.
+3 skyriuje apibrėžiamas `verify_chain`; vien 1 ir 2 skyrių nepakanka.
+Tada paleiskite toliau pateiktą bloką naujame langelyje, nustatę bloknoto darbinį katalogą
+į `18-securing-ai-agents/code_samples`. Toliau nurodyti bandomųjų failų keliai yra santykiniai
+šio katalogo atžvilgiu.
 
 ```python
 import json
@@ -51,24 +51,24 @@ print(f"Forged, checked against issuer key:  "
       f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-### Pavyzdžio tikrinimas be Jupyter
+### Pavyzdžio tikrinimas nenaudojant Jupyter
 
-Iš saugyklos šakninio katalogo įdiekite pamokos priklausomybes ir paleiskite:
+Iš saugyklos šakninio katalogo įdiekite mokomosios medžiagos priklausomybes ir paleiskite:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Šie testai vykdo užrašo Python pavyzdžius ir tiksliai aukščiau esančią README dalį.
-Jie taip pat tikrina, kad klastojimas ir nevaržomi raktai būtų atmetami
-tikrinimo metu. Testai praleidžia užrašo `%pip` setup langelį, nes priklausomybės
-įdiegtos atskirai. Jie nekeičia užrašo ar konfigūracijų.
+Šie testai vykdo bloknoto Python pavyzdžius ir tikslų pirmiau pateiktą README bloką.
+Jie taip pat patikrina, ar tikrintuvai atmeta pakeistus kvitus ir nepririštus raktus. Testai praleidžia bloknoto
+sąrankos langelį, nes priklausomybės `%pip` įdiegiamos atskirai. Jie nekeičia bloknoto ar bandomųjų failų.
+Jie nekeičia bloknoto ar bandomųjų failų.
 
-## Kaip tai buvo sugeneruota
+## Kaip jie buvo sugeneruoti
 
-Konfigūracijos naudoja tą patį kodo kelią kaip ir užrašas, su fiksuotu pasirašymo raktu
-ir fiksuotais laiko žymenimis baitų atkuriamumui. Norint iš naujo sugeneruoti:
+Bandomiesiems failams naudotas tas pats kodo kelias kaip ir bloknote, vienas fiksuotas pasirašymo raktas ir fiksuotos laiko žymos, kad baitai būtų atkuriami identiškai. Norėdami sugeneruoti iš naujo:
+Norėdami sugeneruoti iš naujo:
 
 ```bash
 python3 generate_fixtures.py
@@ -76,32 +76,32 @@ python3 generate_fixtures.py
 
 (Skriptas yra `generate_fixtures.py` šiame kataloge.)
 
-`../test_signed_receipts.py` automatiškai patikrina visa tai: vykdo
-užrašo kodą, patikrina šias keturias konfigūracijas su užrašo
-`verify_receipt` ir `verify_chain`, ir patvirtina, kad iš naujo generuotos
-konfigūracijos turi identiškus baitus. Iš `code_samples`:
+`../test_signed_receipts.py` automatiškai visa tai patikrina: paleidžia
+bloknoto kodą, patikrina šiuos keturis bandomuosius failus naudodamas bloknoto
+`verify_receipt` ir `verify_chain`ir patvirtina, kad iš naujo sugeneravus
+Iš `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Ko studentai išmoksta nagrinėdami neapdorotą JSON
+## Ko mokiniai išmoksta peržiūrėdami neapdorotą JSON
 
-Skaitant neapdorotą kvito formatą atsiranda intuicija, kurios langeliai užraše
-ne visada suteikia. Studentai, greitai peržvelgę JSON, dažnai pastebi:
+Skaitant neapdorotą kvito formatą geriau suprantami dalykai, kurių bloknoto langeliai ne visada atskleidžia.
+JSON peržvelgę mokiniai dažnai pastebi:
 
-1. Parašas yra neaiški base64url eilutė, bet visi kiti laukai yra paprastas
-   skaitomas JSON. Parašas neslepia turinio; jis jį liudija.
-2. `public_key` yra įterptas kvite, kas daro failą
-   savarankišką, bet ne tai, ką auditorius tikrina. Palyginkite
+1. Parašas yra nepermatoma base64url eilutė, tačiau visi kiti laukai pateikti įskaitomu JSON formatu. Parašas turinio neužšifruoja – jis patvirtina jo autentiškumą.
+   Parašas turinio neužšifruoja – jis patvirtina jo autentiškumą.
+2. Į kvitą įterptas `public_key` dėl to failas yra
+   Palyginkite
    `02_tampered_receipt.json` su `04_resigned_receipt.json`: abu buvo
-   pakeisti po pasirašymo, bet antrąjį vėl pasirašė atakotojas
-   savo raktu, todėl jis tikrinamas su savo raktu. Įterptas raktas
-   nurodo, kad failas yra viduje nuoseklus. Tik raktas,
-   paimtas iš kitos vietos, nurodo, kas jį išdavė.
-3. Pakoregavus vieną simbolį bet kuriame lauke, išskyrus `signature`,
-   ir po to vėl palyginus šį failą su `02_tampered_receipt.json`,
-   baitų lygmens mechanizmas tampa aiškus.
+   pakeisti po pasirašymo, tačiau antrasis iš naujo pasirašytas užpuoliko
+   paties raktu, todėl patikra sėkminga naudojant jame esantį raktą. Įterptas raktas
+   parodo, kad failas yra viduje nuoseklus. Tik kitur gautas raktas
+   parodo, kas jį išdavė.
+3. Pakeitus vieną bet kurio lauko, esančio už `signature`ribų, simbolį ir tada
+   dar kartą palyginus šį failą su `02_tampered_receipt.json`konkrečiai parodo baitų lygmens mechanizmą.
+   konkrečiai parodo baitų lygmens mechanizmą.
 
 ---
 

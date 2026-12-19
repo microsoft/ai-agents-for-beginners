@@ -1,31 +1,31 @@
-# 🌍 AI kelionių agentas su Microsoft Agent Framework (.NET)
+# 🌍 Kelionių agentas su Microsoft Agent Framework (.NET)
 
 ## 📋 Scenarijaus apžvalga
 
-Šiame pavyzdyje parodoma, kaip naudojant Microsoft Agent Framework for .NET sukurti išmanų kelionių planavimo agentą. Agentas gali automatiškai sudaryti suasmenintus vienos dienos kelionių maršrutus į atsitiktines pasaulio vietas.
+Šiame pavyzdyje parodoma, kaip naudojant Microsoft Agent Framework for .NET sukurti išmanų kelionių planavimo agentą. Agentas gali automatiškai sudaryti suasmenintus vienos dienos kelionių maršrutus į atsitiktinai parinktas vietas visame pasaulyje.
 
 ### Pagrindinės galimybės:
 
-- 🎲 **Atsitiktinės kelionės vietos parinkimas**: naudoja pasirinktinį įrankį atostogų vietoms parinkti
-- 🗺️ **Išmanus kelionės planavimas**: sudaro išsamius diena po dienos maršrutus
-- 🔄 **Srautinis perdavimas realiuoju laiku**: palaiko tiek tiesioginius, tiek srautinius atsakymus
-- 🛠️ **Pasirinktinių įrankių integravimas**: parodo, kaip išplėsti agento galimybes
+- 🎲 **Atsitiktinės kelionės vietos parinkimas**: Naudojamas pasirinktinis įrankis atostogų vietoms parinkti
+- 🗺️ **Išmanus kelionės planavimas**: Sudaromi išsamūs kiekvienos dienos maršrutai
+- 🔄 **Srautinis atsakymų teikimas realiuoju laiku**: Palaikomi tiek momentiniai, tiek srautiniai atsakymai
+- 🛠️ **Pasirinktinių įrankių integravimas**: Parodoma, kaip išplėsti agento galimybes
 
 ## 🔧 Techninė architektūra
 
 ### Pagrindinės technologijos
 
-- **Microsoft Agent Framework**: naujausia .NET realizacija, skirta AI agentams kurti
-- **Microsoft Foundry (Responses API)**: modelio išvadoms generuoti naudojama Microsoft Foundry Responses API
-- **Azure Identity**: saugus prisijungimas naudojant `AzureCliCredential` (`az login`)
-- **Saugi konfigūracija**: galinių punktų valdymas pagal aplinką
+- **Microsoft Agent Framework**: Naujausia .NET realizacija, skirta DI agentams kurti
+- **Microsoft Foundry (Responses API)**: Modelio išvadoms gauti naudojama Microsoft Foundry Responses API
+- **Azure Identity**: Saugus prisijungimas naudojant `AzureCliCredential` (`az login`)
+- **Saugi konfigūracija**: Galinių punktų valdymas pagal aplinką
 
 ### Pagrindiniai komponentai
 
-1. **AIAgent**: pagrindinis agento koordinatorius, valdantis pokalbio eigą
-2. **Pasirinktiniai įrankiai**: agentui pasiekiama funkcija `GetRandomDestination()`
-3. **Responses klientas**: pokalbių sąsaja, pagrįsta Microsoft Foundry Responses
-4. **Srautinio perdavimo palaikymas**: atsakymų generavimo realiuoju laiku galimybės
+1. **AIAgent**: Pagrindinis agentų orkestratorius, valdantis pokalbio eigą
+2. **Pasirinktiniai įrankiai**: `GetRandomDestination()` agentui prieinama funkcija
+3. **Responses klientas**: Pokalbio sąsaja, pagrįsta Microsoft Foundry Responses
+4. **Srautinis atsakymų teikimas**: Galimybė generuoti atsakymus realiuoju laiku
 
 ### Integravimo šablonas
 
@@ -38,15 +38,15 @@ graph LR
     D --> E
 ```
 
-## 🚀 Pradžia
+## 🚀 Darbo pradžia
 
-Šiame pavyzdyje pateikti agentai vykdomi tame pačiame procese. Modelio išvadoms generuoti jie iškviečia projekto Responses API; jie nėra Foundry užregistruotos agentų versijos. Prisegtieji SDK paketai kai kuriuos Responses ir įrankių tipus žymi kaip eksperimentinius; pavyzdžiuose aiškiai įjungiamas šių diagnostikos pranešimų rodymas.
+Šiame pavyzdyje agentai veikia tame pačiame procese. Modelio išvadoms gauti jie iškviečia projekto Responses API; tai nėra Foundry užregistruotos agentų versijos. Kai kurie prisegtų SDK paketų Responses ir įrankių tipai pažymėti kaip eksperimentiniai; pavyzdžiuose aiškiai įjungiama šių diagnostikos pranešimų išimtis.
 
 ### Būtinosios sąlygos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) arba naujesnė versija
-- [Azure prenumerata](https://azure.microsoft.com/free/) su Microsoft Foundry projektu ir Responses palaikančiu modelio diegimu
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite naudodami `az login`
+- Turėkite [Azure prenumeratą](https://azure.microsoft.com/free/) su Microsoft Foundry projektu ir Responses palaikančiu modelio dieginiu
+- Naudokite [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) – prisijunkite naudodami `az login`
 
 ### Būtini aplinkos kintamieji
 
@@ -76,20 +76,20 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Arba naudodami dotnet CLI:
+arba naudodami dotnet CLI:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Visą kodą rasite čia: [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs).
+Žr. [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) visą kodą.
 
 ## 🎓 Pagrindinės išvados
 
-1. **Agento architektūra**: Microsoft Agent Framework suteikia aiškų ir tipų saugumą užtikrinantį būdą kurti AI agentus naudojant .NET
-2. **Įrankių integravimas**: funkcijos, pažymėtos `[Description]` atributais, tampa agentui prieinamais įrankiais
-3. **Konfigūracijos valdymas**: aplinkos kintamųjų naudojimas ir saugus kredencialų tvarkymas atitinka geriausią .NET praktiką
-4. **Microsoft Foundry Responses API**: agentas naudoja Microsoft Foundry Responses API per Azure.AI.Projects SDK
+1. **Agento architektūra**: Microsoft Agent Framework suteikia aiškų, tipų sauga pagrįstą būdą kurti DI agentus .NET aplinkoje
+2. **Įrankių integravimas**: Funkcijos su dekoratoriumi `[Description]` atributais tampa agentui prieinamais įrankiais
+3. **Konfigūracijos valdymas**: Aplinkos kintamieji ir saugus kredencialų tvarkymas atitinka geriausią .NET praktiką
+4. **Microsoft Foundry Responses API**: Agentas naudoja Microsoft Foundry Responses API per Azure.AI.Projects SDK
 
 ## 🔗 Papildomi ištekliai
 
