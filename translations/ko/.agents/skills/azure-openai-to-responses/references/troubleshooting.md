@@ -1,84 +1,83 @@
 # 문제 해결, 위험 표 및 주의 사항
 
-## 400번대 오류 문제 해결
+## 400 오류 문제 해결
 
 | 오류 | 해결 방법 |
 |-------|-----|
-| `missing_required_parameter: tools[0].name` | 도구 정의가 이전 Chat Completions 중첩 형식을 사용함 | `{"type": "function", "function": {"name": ...}}`에서 `{"type": "function", "name": ..., "parameters": ...}`로 평탄화 — name, description, parameters는 최상위에 위치해야 함 |
-| `unknown_parameter: input[N].tool_calls` | 다중 턴 도구 결과가 이전 Chat Completions 형식을 사용함 | `{"role": "assistant", "tool_calls": [...]}` + `{"role": "tool", ...}`를 `response.output` 항목 + `{"type": "function_call_output", "call_id": ..., "output": ...}`로 교체 |
-| `invalid_function_parameters: 'required' is required` | `strict: true` 도구에 `required` 배열 누락 | `strict: true`일 때는 모든 속성이 `required`에 나열되어야 하며 `additionalProperties: false`가 설정되어야 함 |
-| `invalid_function_parameters: 'additionalProperties' is required` | `strict: true` 도구에 `additionalProperties: false` 누락 | 파라미터 객체에 `"additionalProperties": false` 추가 |
-| `invalid input[N].id: Expected an ID that begins with 'fc'` | 몇 샷 function_call ID 접두사 오류 | 함수 호출 ID는 `call_`가 아닌 `fc_`로 시작해야 함 (예: `fc_example1`) |
-| `missing_required_parameter: text.format.name` | 형식 딕셔너리에 `"name"` 키 추가 (예: `"name": "Output"`) |
-| `invalid_type: text.format` | `text.format`이 문자열이 아닌 `type`, `name`, `strict`, `schema` 키가 있는 딕셔너리인지 확인 |
-| `invalid input content type` | Chat `text` 대신 `input_text`/`output_text` 콘텐츠 유형 사용 |
-| `invalid input content type` (이미지) | 이미지 콘텐츠 유형이 여전히 `"type": "image_url"` | `"type": "input_image"`로 변경 |
-| `Expected object, got string` on `image_url` | `image_url`이 여전히 `{"url": "..."}` 중첩 객체 | 평탄화하여 단순 문자열로: `"image_url": "https://..."` 또는 `"image_url": "data:image/...;base64,..."` |
-| `integer below minimum value` for `max_output_tokens` | Azure OpenAI에서 최소 값은 <strong>16</strong>임. 테스트에는 50+, 프로덕션에는 1000+ 사용 |
-| `429 Too Many Requests` during streaming | 속도 제한됨. 스트리밍을 `try/except`로 감싸고, 오류 JSON을 프런트엔드에 전달, 백오프/재시도 구현 |
-| `KeyError: 'innererror'` on content filter error | Responses API에서 콘텐츠 필터 오류 본문 구조 변경됨 | Chat Completions는 `error.body["innererror"]["content_filter_result"]` 사용; Responses API는 `error.body["content_filters"][0]["content_filter_results"]` (복수 및 배열 내부) 사용. 모든 `innererror` 접근 방식 수정 필요 |
+| `missing_required_parameter: tools[0].name` | 도구 정의에서 이전 Chat Completions 중첩 형식을 사용함 | 다음 형식에서 `{"type": "function", "function": {"name": ...}}` 다음 형식으로 `{"type": "function", "name": ..., "parameters": ...}` 변환하세요 — name, description, parameters는 최상위 수준에 있어야 합니다 |
+| `unknown_parameter: input[N].tool_calls` | 여러 턴에 걸친 도구 결과에서 이전 Chat Completions 형식을 사용함 | 다음을 `{"role": "assistant", "tool_calls": [...]}` + `{"role": "tool", ...}` 다음으로 `response.output` items + `{"type": "function_call_output", "call_id": ..., "output": ...}` |
+| `invalid_function_parameters: 'required' is required` | `strict: true` tool이 누락됨 `required` 배열 | 일 때는 `strict: true`모든 속성을 다음에 나열해야 하며 `required` 그리고 `additionalProperties: false` 다음으로 설정해야 합니다 |
+| `invalid_function_parameters: 'additionalProperties' is required` | `strict: true` tool이 누락됨 `additionalProperties: false` | 다음을 `"additionalProperties": false` parameters 객체에 추가하세요 |
+| `invalid input[N].id: Expected an ID that begins with 'fc'` | 퓨샷 function_call ID의 접두사가 잘못됨 | 함수 호출 ID는 다음으로 시작해야 합니다 `fc_` (예: `fc_example1`)가 아니라 `call_` |
+| `missing_required_parameter: text.format.name` | 다음을 추가하세요 `"name"` format 딕셔너리에 key를 (예: `"name": "Output"`) |
+| `invalid_type: text.format` | 다음이 `text.format` 다음을 포함하는 딕셔너리인지 확인하세요: `type`, `name`, `strict`, `schema` 키 — 문자열이 아님 |
+| `invalid input content type` | 다음을 사용하세요 `input_text`/`output_text` Chat 대신 content 유형을 `text` |
+| `invalid input content type` (이미지) | 이미지 콘텐츠도 여전히 다음을 사용합니다 `"type": "image_url"` | 다음으로 변경하세요 `"type": "input_image"` |
+| `Expected object, got string` 의 `image_url` | `image_url` 은 여전히 중첩 객체입니다 `{"url": "..."}` | 일반 문자열로 변환하세요: `"image_url": "https://..."` 또는 `"image_url": "data:image/...;base64,..."` |
+| `integer below minimum value` 의 경우 `max_output_tokens` | 최솟값은 **16** Azure OpenAI에서의 값입니다. 테스트에는 50 이상, 프로덕션에는 1000 이상을 사용하세요. |
+| `429 Too Many Requests` 스트리밍 도중 | 속도 제한이 발생했습니다. 스트리밍을 다음으로 감싸세요 `try/except`, 프런트엔드에 오류 JSON을 전달하고 재시도 백오프를 구현하세요/재시도. |
+| `KeyError: 'innererror'` 콘텐츠 필터 오류 발생 시 | Responses API에서 콘텐츠 필터 오류 본문 구조가 변경됨 | Chat Completions에서는 다음을 사용했습니다 `error.body["innererror"]["content_filter_result"]`; Responses API에서는 다음을 사용합니다 `error.body["content_filters"][0]["content_filter_results"]` (복수형이며 배열 안에 있습니다). 모든 `innererror` 접근을 다시 작성하세요. |
 
 ---
 
 ## 마이그레이션 위험 표
 
-| 증상 | 가능성 있는 실수 | 해결 방법 |
+| 증상 | 가능성 높은 실수 | 해결 방법 |
 |---------|---------------|-----|
-| 빈 `output_text` / 잘린 응답 | 추론 모델에 `max_output_tokens`가 너무 낮음 | `max_output_tokens=1000` 이상으로 설정 — 추론 토큰도 한도에 포함 |
-| `400 invalid_type: text.format` | `response_format` 문자열을 `text.format` 딕셔너리 대신 전달 | `text={"format": {"type": "json_schema", "name": "...", "strict": True, "schema": {...}}}` 사용 |
-| `/openai/v1/responses`에서 `404 Not Found` | `/openai/v1/` 접미사 누락된 잘못된 `base_url` | `base_url=f"{endpoint}/openai/v1/"` (슬래시 포함)인지 확인 |
-| `OpenAI()`로 전환 후 `401 Unauthorized` | `api_key` 미설정 또는 토큰 공급자 전달 오류 | EntraID: `api_key=token_provider` (호출 가능한 객체). API 키: `api_key=os.environ["AZURE_OPENAI_API_KEY"]` |
-| 모델이 `deployment not found` 반환 | `model` 매개변수가 Azure 배포 이름과 일치하지 않음 | `model=os.environ["AZURE_OPENAI_DEPLOYMENT"]` 사용 — 배포 이름이고 모델 이름이 아님 |
-| `json.loads(resp.output_text)`에서 `JSONDecodeError` 발생 | 스키마 미적용 또는 모델이 엄격한 JSON 미지원 | 스키마에 `"strict": True` 설정 확인 및 모델이 구조화 출력 지원 확인 |
-| 스트리밍에 `delta` 이벤트 없음 | 잘못된 이벤트 유형 검사 | `event.type == "response.output_text.delta"` 필터링, Chat의 `chat.completion.chunk`가 아님 |
-| 마이그레이션 후 이미지 입력에서 `400` 오류 | 이미지 콘텐츠 유형 업데이트 누락 | `"type": "image_url"` → `"type": "input_image"` 변경 및 `"image_url": {"url": "..."}` → `"image_url": "..."` (단순 문자열) 평탄화 |
-| 도구 호출 무한 루프 | 후속 `input`에 도구 결과 누락 | 도구 실행 후 다음 요청의 `input`에 `{"type": "function_call_output", "call_id": ..., "output": ...}` 항목 추가 |
-| GPT-5 또는 o-series에서 `temperature` 오류 | 1 이외의 명시적 `temperature` 값 | GPT-5 및 o-series 모델(o1, o3-mini, o3, o4-mini)에서는 `temperature` 제거하거나 `1`로 설정 |
-| o-series에서 `top_p` 오류 | `top_p` 지원 안 됨 | o-series 모델 대상일 때 `top_p` 제거 |
-| `max_completion_tokens` 인식 안 됨 | Azure 전용 매개변수 사용 | `max_completion_tokens`를 `max_output_tokens`로 교체. o-series 대상 시 4096+ 설정 (추론 토큰 포함) |
-| o-series 출력이 비거나 잘림 | `max_output_tokens` 지나치게 낮음 | o-series는 내부 추론 토큰 사용. `max_output_tokens=4096` 이상 설정 — 500~1000 아님 |
-| `400 integer_below_min_value` for `max_output_tokens` | 값이 16 미만 | Azure OpenAI는 `max_output_tokens >= 16` 필수. smoke 테스트 50+, 프로덕션 1000+ 사용 |
-| 스트림 중간에 `429 Too Many Requests` | Azure OpenAI 속도 제한 | 스트림이 오류 없이 중단됨. 항상 `async for event in await coroutine:`를 `try/except`로 감싸고 `{"error": str(e)}`를 프런트엔드에 전달 |
-| `AzureDeveloperCliCredential` → `CredentialUnavailableError` | 잘못된 테넌트 또는 로그인 안 됨 | `tenant_id=os.getenv("AZURE_TENANT_ID")` 명시적으로 전달. 로컬에서 `azd auth login --tenant <tenant-id>` 실행 |
-| GitHub Models (`models.github.ai`) 사용 시 `404 Not Found` | GitHub 모델은 Responses API 지원 안 함 | GitHub Models 코드 경로 완전히 제거. Azure OpenAI, OpenAI 또는 Responses 지원 로컬 엔드포인트(e.g., Ollama) 사용 |
-| MAF `OpenAIChatCompletionClient`가 여전히 Chat Completions 사용 | 1.0.0 이상에서 레거시 MAF 클라이언트 사용 | MAF 1.0.0 이상에서 `OpenAIChatClient`가 기본으로 Responses API 사용. `OpenAIChatCompletionClient` → `OpenAIChatClient` 교체. 1.0.0 이전 버전은 `agent-framework-openai>=1.0.0`로 업그레이드. |
-| LangChain 에이전트가 도구 호출 시 비거나 실패 | `ChatOpenAI`가 Responses API 미사용 | `ChatOpenAI(...)`에 `use_responses_api=True` 추가. 응답 메시지의 `.content`를 `.text`로 변경 |
-| 콘텐츠 필터 오류 처리기에서 `KeyError: 'innererror'` | Responses API에서 오류 본문 구조 변경 | `error.body["innererror"]["content_filter_result"]["jailbreak"]` → `error.body["content_filters"][0]["content_filter_results"]["jailbreak"]`로 수정. `innererror` 래퍼 제거, 콘텐츠 필터 세부 정보는 최상위 `content_filters` 배열 내부 각 항목의 복수형 `content_filter_results`에 존재 |
-| `/openai/deployments/.../chat/completions`에 대한 원시 HTTP 호출이 404 반환 | 이전 Chat Completions REST 엔드포인트 사용 | URL을 `/openai/v1/responses`로 바꾸고, 요청 본문에서 `messages` → `input` 변경, `max_output_tokens` + `store: false` 추가, `api-version` 쿼리 파라미터 제거. 응답 파싱 시 `choices[0].message.content` → `output[0].content[0].text` 변경 (참고: `output_text`는 SDK 편의 속성이며 원시 REST JSON에 없음). |
+| 비어 있는 `output_text` / 잘린 응답 | `max_output_tokens` 추론 모델에 비해 너무 낮음 | 다음을 설정하세요 `max_output_tokens=1000` 이상으로 설정하세요 — 추론 토큰도 제한에 포함됩니다 |
+| `400 invalid_type: text.format` | 전달된 값이 `response_format` 문자열이고 `text.format` 딕셔너리가 아님 | 다음을 사용하세요 `text={"format": {"type": "json_schema", "name": "...", "strict": True, "schema": {...}}}` |
+| `404 Not Found` 의 `/openai/v1/responses` | 잘못된 `base_url` — 다음이 누락됨 `/openai/v1/` 접미사 | 다음을 확인하세요 `base_url=f"{endpoint}/openai/v1/"` (끝에 슬래시가 있는지) |
+| `401 Unauthorized` 로 전환한 후 `OpenAI()` | `api_key` 설정되지 않았거나 토큰 공급자가 올바르게 전달되지 않음 | EntraID의 경우: `api_key=token_provider` (호출 가능한 객체). API 키의 경우: `api_key=os.environ["AZURE_OPENAI_API_KEY"]` |
+| 모델이 반환하는 값이 `deployment not found` | `model` 매개변수가 Azure 배포 이름과 일치하지 않음 | 다음을 사용하세요 `model=os.environ["AZURE_OPENAI_DEPLOYMENT"]` — 이는 모델 이름이 아니라 배포 이름입니다 |
+| `json.loads(resp.output_text)` 에서 오류 발생 `JSONDecodeError` | 스키마가 적용되지 않았거나 모델이 strict JSON을 지원하지 않음 | 다음을 확인하세요 `"strict": True` 이 스키마에 포함되어 있는지 확인하고, 모델이 구조화된 출력을 지원하는지 확인하세요 |
+| 스트리밍에서 다음 이벤트가 생성되지 않음: `delta` 이벤트 | 잘못된 이벤트 유형을 확인하고 있음 | 다음으로 필터링하세요 `event.type == "response.output_text.delta"`, Chat의 항목이 아니라 `chat.completion.chunk` |
+| `400` 마이그레이션 후 이미지 입력에서 오류 발생 | 이미지 콘텐츠 유형이 업데이트되지 않음 | 다음을 변경하세요 `"type": "image_url"` → `"type": "input_image"` 그리고 다음을 일반 `"image_url": {"url": "..."}` → `"image_url": "..."` (문자열로 변환하세요) |
+| 도구 호출이 무한 반복됨 | 후속 요청에 도구 결과가 누락됨 `input` | 도구를 실행한 후 다음을 추가하세요 `{"type": "function_call_output", "call_id": ..., "output": ...}` 항목을 `input` 다음 요청에 추가하세요 |
+| `temperature` GPT-5 또는 o-series에서 오류 발생 | 명시적인 `temperature` 값이 1이 아님 | 다음을 제거하세요 `temperature` 또는 다음으로 설정하세요 `1` GPT-5 및 o-series 모델의 경우 (o1, o3-mini, o3, o4-mini) |
+| `top_p` o-series에서 오류 발생 | `top_p` 지원되지 않음 | 다음을 제거하세요 `top_p` o-series 모델을 대상으로 할 때 |
+| `max_completion_tokens` 인식되지 않음 | Azure 전용 매개변수를 사용함 | 다음으로 바꾸세요 `max_completion_tokens` 다음으로 `max_output_tokens`. o-series에서는 4096 이상으로 설정하세요 (추론 토큰도 제한에 포함됩니다). |
+| 비어 있고/o-series의 출력이 잘림 | `max_output_tokens` 너무 낮음 | O-series는 내부적으로 추론 토큰을 사용합니다. 다음으로 설정하세요 `max_output_tokens=4096` 이상으로 설정하세요 — 500~1000이 아닙니다. |
+| `400 integer_below_min_value` 의 `max_output_tokens` | 16 미만인 값 | Azure OpenAI는 다음을 적용합니다 `max_output_tokens >= 16`. 스모크 테스트에는 50 이상, 프로덕션에는 1000 이상을 사용하세요. |
+| `429 Too Many Requests` 스트리밍 도중 | Azure OpenAI에서 속도 제한됨 | 오류 처리가 없으면 스트림이 알림 없이 끊깁니다. 항상 다음으로 감싸세요 `async for event in await coroutine:` 로 `try/except` 다음을 전달하세요 `{"error": str(e)}` 프런트엔드에. |
+| `AzureDeveloperCliCredential` → `CredentialUnavailableError` | 잘못된 테넌트이거나 로그인되지 않음 | 다음을 명시적으로 `tenant_id=os.getenv("AZURE_TENANT_ID")` 전달하세요. 로컬에서 `azd auth login --tenant <tenant-id>` 실행하세요. |
+| `404 Not Found` GitHub Models를 사용 중 (`models.github.ai`) | GitHub Models는 Responses API를 지원하지 않음 | GitHub Models 코드 경로를 완전히 제거하세요. Azure OpenAI, OpenAI 또는 호환되는 로컬 엔드포인트를 사용하세요 (예: Responses를 지원하는 Ollama). |
+| MAF가 `OpenAIChatCompletionClient` 여전히 Chat Completions를 사용 중 | 1.0.0 이상에서 레거시 MAF 클라이언트를 사용 중 | MAF 1.0.0 이상에서는 `OpenAIChatClient` 기본적으로 Responses API를 사용합니다. 다음을 `OpenAIChatCompletionClient` 다음으로 바꾸세요 `OpenAIChatClient`. 1.0.0 이전 버전이라면 다음으로 업그레이드하세요 `agent-framework-openai>=1.0.0`. |
+| LangChain 에이전트가 빈 결과를 반환하거나 도구 호출에서 실패함 | `ChatOpenAI` Responses API를 사용하지 않음 | 다음을 추가하세요 `use_responses_api=True` 에 `ChatOpenAI(...)`. 또한 응답 메시지에서 다음을 `.content` → `.text` 으로 변경하세요. |
+| `KeyError: 'innererror'` 콘텐츠 필터 오류 처리기에서 | 오류 본문 구조가 Responses API에서 변경됨 | 다음을 다시 작성하세요 `error.body["innererror"]["content_filter_result"]["jailbreak"]` → `error.body["content_filters"][0]["content_filter_results"]["jailbreak"]`. `innererror` 래퍼가 사라졌습니다. 이제 콘텐츠 필터 세부 정보는 최상위 수준의 `content_filters` 배열에 있으며 `content_filter_results` (복수형이) 각 항목 안에 있습니다. |
+| 원시 HTTP 호출에서 `/openai/deployments/.../chat/completions` 404 오류 반환 | 이전 Chat Completions REST 엔드포인트 | URL을 다음으로 다시 작성하세요 `/openai/v1/responses`. 요청 본문을 변경하세요: `messages` → `input`, 다음을 추가하고 `max_output_tokens` + `store: false`, 다음을 제거하세요 `api-version` 쿼리 매개변수. 응답 파싱을 변경하세요: `choices[0].message.content` → `output[0].content[0].text` (참고: `output_text` 은 SDK 편의 속성이며 원시 REST JSON에는 없습니다). |
 
 ---
 
 ## 주의 사항
 
-1. 이전에 Chat Completions로 대화 상태를 관리했다면 Responses로 명시적으로 상태를 관리해야 합니다.
-2. 구버전 `max_tokens`보다는 `max_output_tokens`를 사용하는 것이 좋습니다.
-3. `gpt-5`로 마이그레이션 시 `temperature`가 지정되어있거나 1이 아닌 경우가 없도록 확인하세요.
-4. Chat의 `content[].type: "text"` 대신 Responses의 `content[].type: "input_text"`를 사용자/시스템 입력에 사용하세요.
-5. `text.format`에는 일반 문자열이 아닌 적절한 딕셔너리(예: `{"type": "json_schema", "name": "Output", "schema": ..., "strict": True}`)를 제공해야 합니다.
-6. Responses는 `seed` 매개변수를 지원하지 않으므로 요청에서 제거하세요.
-7. **추론(reasoning)**: 원래 코드에서 이미 `reasoning`을 사용했다면 포함하세요. 그렇지 않은 API 호출에 `reasoning`을 추가하지 마세요 — 많은 비추론 모델이 이 매개변수를 지원하지 않습니다.
-8. **`max_output_tokens` 크기**: 추론 모델(GPT-5-mini, GPT-5, o-series)은 `max_output_tokens=4096` 이상을 사용하세요 — 50~1000은 안 됩니다. 모델은 출력 전에 내부적으로 추론 토큰을 사용하므로 너무 낮으면 출력이 잘리거나 비게 됩니다.
-9. **O-series `max_completion_tokens`**: 원래 코드에서 Azure 전용 `max_completion_tokens`를 사용했다면 `max_output_tokens`로 교체하세요. Responses API는 `max_completion_tokens`를 허용하지 않습니다.
-10. **O-series `reasoning_effort`**: 원래 코드에서 `reasoning_effort`(low/medium/high)를 사용했다면 Responses API 호출에서 `reasoning={"effort": "<값>"}`로 마이그레이션하세요.
-11. **O-series 스트리밍 지연**: O-series 모델은 출력 생성 전에 내부적으로 추론을 수행합니다. 스트리밍 시 첫 번째 `response.output_text.delta` 이벤트까지 더 긴 지연이 발생할 수 있습니다. 이것은 정상이며 모델이 멈춘 것이 아닙니다.
-9. **`_azure_ad_token_provider`가 사라짐**: `AsyncOpenAI` / `OpenAI`에는 `_azure_ad_token_provider` 속성이 없습니다. 이 속성에 접근하는 테스트나 코드는 `AttributeError`를 발생시킵니다. 토큰 공급자는 `api_key`로 전달되며 클라이언트 객체에서 확인할 수 없습니다.
-10. **스냅샷/골든 파일**: 테스트 스위트가 스냅샷 테스트를 사용할 경우, Chat Completions 스트리밍 형태(`choices[0]`, `content_filter_results`, `function_call` 등)를 포함하는 모든 스냅샷 파일을 새로운 Responses 형태로 업데이트해야 합니다. 이 부분을 놓치기 쉽고 스냅샷 실패 원인이 됩니다.
-11. **모킹 몽키패치 경로**: 몽키패치 대상이 `openai.resources.chat.AsyncCompletions.create`에서 `openai.resources.responses.AsyncResponses.create`(또는 동기일 경우 `Responses.create`)로 변경됨. 이전 경로를 사용하면 아무 작동을 하지 않아 모킹이 인터셉트하지 못하고 실제 API 호출 또는 테스트 실패가 발생합니다.
-12. **`input`이므로 `messages` 아님**: 모킹 함수는 `kwargs.get("input")`을 읽어야 하며 `kwargs.get("messages")`가 아님. Responses API는 대화 이력을 `input`으로 사용합니다.
-13. **환경 변수 명명**: Azure Identity SDK는 `ManagedIdentityCredential(client_id=...)`에 `AZURE_CLIENT_ID`를 사용합니다 (`AZURE_OPENAI_CLIENT_ID`가 아님). 테스트, `.env` 파일, 앱 설정 및 Bicep/인프라에서 이름 변경 필요.
-14. **`max_output_tokens` 최소값은 16**: Azure OpenAI는 16 미만 값을 `400 integer_below_min_value` 오류로 거부합니다. smoke 테스트에는 50, 프로덕션에는 1000 이상 사용. 이전 `max_tokens`에는 최소값 제한 없음.
-15. **`AzureDeveloperCliCredential`용 `tenant_id`**: Azure OpenAI 리소스가 다른 테넌트에 있을 경우 `tenant_id=os.getenv("AZURE_TENANT_ID")`를 반드시 명시적으로 전달해야 합니다. 없으면 자격 증명이 잘못된 테넌트를 조용히 사용하여 `401` 오류가 납니다.
-16. **스트리밍에서 속도 제한이 다르게 나타남**: Chat Completions에서는 429가 스트림 시작 자체를 차단하는 경우가 많았으나 Responses API 스트리밍에서는 429가 **스트림 중간에** 발생할 수 있으며 비동기 반복기에서 예외를 일으킵니다. 항상 스트리밍 루프를 `try/except`로 감싸고 오류 JSON 라인을 반환하여 프런트엔드가 우아하게 처리할 수 있도록 하세요.
-
-17. **웹 앱에서는 스트리밍 오류 처리가 필수입니다**: 패턴 `try: async for event in await coroutine: ... except Exception as e: yield json.dumps({"error": str(e)})`가 매우 중요합니다. 이 패턴 없이는 SSE/JSONL 스트림이 서버 측 오류 시 조용히 중단되고 프런트엔드는 멈춥니다.
-18. **도구 정의는 평탄화된 형식을 사용해야 합니다**: Responses API는 `{"type": "function", "name": ..., "parameters": ...}`를 기대하며, Chat Completions의 중첩된 `{"type": "function", "function": {"name": ..., "parameters": ...}}` 형식은 허용하지 않습니다. 이는 함수 호출 코드에서 가장 흔한 마이그레이션 오류입니다.
-19. **`pydantic_function_tool()`는 호환되지 않습니다**: `openai.pydantic_function_tool()` 헬퍼는 아직 구형 중첩 형식을 생성합니다. `responses.create()`와 함께 사용하지 마십시오. 도구 스키마를 수동으로 정의하거나 출력을 평탄화하십시오.
-20. **도구 결과는 `function_call_output`을 사용하고 `role: tool`을 사용하지 마십시오**: 도구 실행 후에는 `{"type": "function_call_output", "call_id": ..., "output": ...}`를 추가해야 하며, `{"role": "tool", "tool_call_id": ..., "content": ...}`는 사용하지 않습니다. 어시스턴트의 도구 요청에는 `messages.extend(response.output)`를 사용하고, 수동으로 `{"role": "assistant", "tool_calls": [...]}` 딕셔너리를 사용하지 마십시오.
-21. **`strict: true`는 `required` + `additionalProperties: false` 요구**: 도구에서 `strict: true`를 사용할 때는 모든 속성이 `required` 배열에 있어야 하며 `additionalProperties`는 `false`여야 합니다. 둘 중 하나라도 빠지면 400 오류가 발생합니다.
-22. **함수 호출 ID는 특정 접두사를 가져야 합니다**: `input`에 제공하는 few-shot `function_call` 항목에서 `id` 필드는 `fc_`로 시작해야 하고 `call_id` 필드는 `call_`로 시작해야 합니다(예: `"id": "fc_example1", "call_id": "call_example1"`). 이전 Chat Completions의 `call_` 접두사를 `id`에 사용하는 것은 거부됩니다.
-23. **GitHub Models는 Responses API를 지원하지 않습니다**: 앱에 GitHub Models 경로(`base_url`이 `models.github.ai` 또는 `models.inference.ai.azure.com`을 가리키는 경우)가 있다면 전부 제거하십시오. 마이그레이션 경로가 없습니다 — Azure OpenAI, OpenAI 또는 호환 가능한 로컬 엔드포인트로 전환해야 합니다.
-24. **콘텐츠 필터 오류 본문 구조가 변경되었습니다**: Chat Completions 오류는 `error.body["innererror"]["content_filter_result"]` (단수)를 사용했지만, Responses API 오류는 `error.body["content_filters"][0]["content_filter_results"]` (복수, 배열 내부)를 사용합니다. `innererror` 키는 더 이상 존재하지 않습니다. `innererror`를 직접 접근하는 코드는 런타임에 `KeyError`를 발생시키므로 마이그레이션 과정에서 쉽게 놓치기 쉽습니다. 콘텐츠 필터가 실제로 작동할 때만 드러나므로 마이그레이션 시 항상 `innererror`를 grep 하십시오.
-25. **원시 HTTP 호출은 URL과 본문 재작성 필요**: `/openai/deployments/{name}/chat/completions?api-version=...` 경로로 직접 Azure OpenAI REST를 호출하는 앱(`requests`, `httpx`, `aiohttp` 사용)은 `/openai/v1/responses`로 전환해야 합니다. 요청 본문은 `messages` 대신 `input`을 사용하고 `max_output_tokens`와 `store`가 필요하며, 쿼리 매개변수 `api-version`은 제거됩니다. 응답 본문 텍스트는 `output[0].content[0].text`에 있으며 — **`output_text`가 아닙니다**. `output_text`는 SDK 편의 속성으로 원시 REST JSON에는 없습니다.
+1. 이전에 대화 상태 관리에 Chat Completions를 사용했다면 Responses에서 직접 상태를 명시적으로 관리하세요.
+2. 레거시보다 다음을 우선 사용하세요 `max_output_tokens` 보다 `max_tokens`.
+3. 로 마이그레이션할 때는 `gpt-5`다음이 `temperature` 지정되지 않았거나 다음으로 설정되어 있는지 확인하세요 `1`.
+4. Chat을 Responses로 `content[].type: "text"` 바꾸세요 `content[].type: "input_text"` 사용자 입력에/시스템 입력에
+5. 의 경우 `text.format`올바른 딕셔너리를 전달하세요 (예: `{"type": "json_schema", "name": "Output", "schema": ..., "strict": True}`)일반 문자열이 아니라
+6. 매개변수는 `seed` Responses에서 지원되지 않으므로 요청에서 제거하세요.
+7. <strong>추론</strong>: 다음만 포함하세요 `reasoning` 원래 코드에서 이미 사용했다면. 다음을 추가하지 마세요 `reasoning` 이 매개변수가 없던 API 호출에 — 추론을 지원하지 않는 비추론 모델이 많습니다.
+8. **`max_output_tokens` 크기 설정**: 추론 모델에서는 (GPT-5-mini, GPT-5, o-series)다음으로 설정하세요 `max_output_tokens=4096` 이상으로 설정하세요 — 50~1000이 아닙니다. 모델은 사용자에게 보이는 출력을 생성하기 전에 내부적으로 추론 토큰을 사용합니다. 제한이 너무 낮으면 응답이 잘리거나 비어 있게 됩니다.
+9. **O-series `max_completion_tokens`**: 원래 코드에서 다음을 사용했다면 `max_completion_tokens` (o-series 전용 Azure 매개변수)다음으로 바꾸세요 `max_output_tokens`. Responses API는 다음을 허용하지 않습니다 `max_completion_tokens`.
+10. **O-series `reasoning_effort`**: 원래 코드에서 다음을 사용한다면 `reasoning_effort` (낮음/중간/높음)Responses API 호출에서는 다음으로 마이그레이션하세요 `reasoning={"effort": "<value>"}` .
+11. **O-series 스트리밍 지연**: O-series 모델은 출력을 생성하기 전에 내부 추론을 수행합니다. 스트리밍에서는 첫 번째 이벤트가 생성되기까지 더 오래 걸릴 수 있습니다 `response.output_text.delta` 이벤트. 정상적인 현상입니다. 모델이 멈춘 것이 아니라 추론 중입니다.
+9. **`_azure_ad_token_provider` 은 더 이상 없습니다**: `AsyncOpenAI` / `OpenAI` 에는 다음이 없습니다 `_azure_ad_token_provider` 속성. 이 속성에 접근하는 테스트나 코드는 다음 오류를 발생시킵니다 `AttributeError`. 토큰 공급자는 다음으로 전달되며 `api_key` 클라이언트 객체에서 확인할 수 없습니다.
+10. **스냅샷 / 골든 파일**: 테스트 스위트에서 스냅샷 테스트를 사용한다면 <strong>모든</strong> Chat Completions 스트리밍 형식이 포함된 스냅샷 파일 (`choices[0]`, `content_filter_results`, `function_call`등) 을 새로운 Responses 형식에 맞게 업데이트해야 합니다. 놓치기 쉬우며 스냅샷 어설션 실패의 원인이 됩니다.
+11. **모의 객체 monkeypatch 경로**: monkeypatch 대상은 다음에서 변경됩니다 `openai.resources.chat.AsyncCompletions.create` → `openai.resources.responses.AsyncResponses.create` (또는 `Responses.create` 동기식의 경우). 이전 경로를 사용하면 아무런 알림 없이 작동하지 않습니다. 모의 객체가 가로채지 못해 테스트가 실제 API를 호출하거나 실패합니다.
+12. **`input` 아님 `messages`**: 모의 함수는 다음을 읽어야 합니다 `kwargs.get("input")` 아님 `kwargs.get("messages")`. Responses API는 대화 기록에 다음을 사용합니다 `input` .
+13. **환경 변수 이름**: Azure Identity SDK는 다음을 사용합니다 `AZURE_CLIENT_ID` (대신 `AZURE_OPENAI_CLIENT_ID`) 의 `ManagedIdentityCredential(client_id=...)`. 테스트, `.env` 파일, 앱 설정 및 Bicep/인프라에서 이름을 변경하세요.
+14. **`max_output_tokens` 최솟값은 16입니다**: Azure OpenAI는 16 미만의 값을 거부하며 다음 오류를 반환합니다 `400 integer_below_min_value`. 다음을 사용하세요 `50` 스모크 테스트에는 `1000`+, 프로덕션에는 사용하세요. 이전 `max_tokens` 에는 이러한 최솟값이 없었습니다.
+15. **`tenant_id` 의 경우 `AzureDeveloperCliCredential`**: Azure OpenAI 리소스가 다른 테넌트에 있는 경우 <strong>반드시</strong> 다음을 명시적으로 `tenant_id` 전달해야 합니다 — `AzureDeveloperCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID"))`. 전달하지 않으면 자격 증명이 알림 없이 잘못된 테넌트를 사용해 다음을 반환합니다 `401`.
+16. **스트리밍에서는 속도 제한이 다른 방식으로 나타남**: Chat Completions에서는 일반적으로 429 오류가 발생하면 스트림이 시작되지 않았습니다. Responses API 스트리밍에서는 429 오류가 **스트리밍 도중** 발생할 수 있습니다 — 비동기 반복자에서 예외가 발생합니다. 스트리밍 루프는 항상 다음으로 감싸세요 `try/except` 그리고 오류 JSON 행을 전달하여 프런트엔드가 정상적으로 처리할 수 있게 하세요.
+17. **웹 앱에서는 스트리밍 오류 처리가 필수입니다**: 패턴은 `try: async for event in await coroutine: ... except Exception as e: yield json.dumps({"error": str(e)})` 매우 중요합니다. 이 처리가 없으면 SSE/JSONL 스트림에서 서버 측 오류가 발생할 때마다 알림 없이 연결이 끊기고 프런트엔드가 멈춥니다.
+18. **도구 정의는 평탄화된 형식을 사용해야 함**: Responses API는 다음을 기대합니다 `{"type": "function", "name": ..., "parameters": ...}` — Chat Completions의 중첩 형식이 아니라 `{"type": "function", "function": {"name": ..., "parameters": ...}}`. 함수 호출 코드에서 가장 흔히 발생하는 마이그레이션 오류입니다.
+19. **`pydantic_function_tool()` 은 호환되지 않습니다**: 는 `openai.pydantic_function_tool()` 헬퍼에서 여전히 이전 중첩 형식을 생성합니다. 다음과 함께 사용하지 마세요 `responses.create()`. 도구 스키마를 직접 정의하거나 출력 형식을 평탄화하세요.
+20. **도구 결과에는 `function_call_output`를 사용하고, `role: tool`**: 도구를 실행한 후에는 `{"type": "function_call_output", "call_id": ..., "output": ...}` — ...이 아니라 `{"role": "tool", "tool_call_id": ..., "content": ...}`어시스턴트의 도구 요청에는 `messages.extend(response.output)` — 수동으로 만든 `{"role": "assistant", "tool_calls": [...]}` dict.
+21. **`strict: true` 에는 `required` + `additionalProperties: false`**: 사용할 때 `strict: true` 도구에서 모든 속성을 `required` 배열에 나열해야 하며, `additionalProperties` 반드시 `false`이어야 합니다. 둘 중 하나라도 빠지면 400 오류가 발생합니다.
+22. **함수 호출 ID에는 특정 접두사가 있습니다**: few-shot `function_call` 항목을 제공할 때는, `input`필드는 다음으로 시작해야 합니다: `id` 그리고 `fc_` 필드는 다음으로 시작해야 합니다: `call_id` 필드는 다음으로 시작해야 합니다: `call_` (예: `"id": "fc_example1", "call_id": "call_example1"`)입니다. 이전 Chat Completions `call_` 에 사용하는 접두사는 `id` 거부됩니다.
+23. **GitHub Models는 Responses API를 지원하지 않습니다**: 앱에 GitHub Models 코드 경로가 있다면 (`base_url` 을 가리키는 `models.github.ai` 또는 `models.inference.ai.azure.com`)완전히 제거하세요. 마이그레이션 경로는 없으므로 Azure OpenAI, OpenAI 또는 호환되는 로컬 엔드포인트로 전환하세요.
+24. **콘텐츠 필터 오류 본문 구조가 변경됨**: Chat Completions 오류에서는 `error.body["innererror"]["content_filter_result"]` (단수형)Responses API 오류에서는 `error.body["content_filters"][0]["content_filter_results"]` (복수형을 배열 안에)사용합니다. `innererror` 키는 더 이상 존재하지 않습니다. 이를 직접 참조하는 코드는 `innererror` 발생시킵니다 `KeyError` 런타임에 오류를 — 콘텐츠 필터가 실제로 작동할 때만 드러나므로 마이그레이션 중 놓치기 쉽습니다. 항상 `innererror` 를 마이그레이션 중에 검색하세요.
+25. **원시 HTTP 호출은 URL과 본문을 다시 작성해야 함**: Azure OpenAI REST를 직접 호출하는 앱은 (을 통해 `requests`, `httpx`, `aiohttp`) 를 사용하므로 `/openai/deployments/{name}/chat/completions?api-version=...` 로 전환해야 합니다 `/openai/v1/responses`요청 본문에서는 `input` 대신 `messages`가 필요하며 `max_output_tokens` 그리고 `store`그리고 `api-version` 쿼리 매개변수는 제거됩니다. 응답 본문 텍스트는 `output[0].content[0].text` — **에 있는 것이 아니라** `output_text`에 있습니다. 이는 원시 REST JSON에는 없는 SDK 편의 속성입니다.
 
 ---
 

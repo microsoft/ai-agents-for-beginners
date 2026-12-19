@@ -1,30 +1,30 @@
-# 🌍 Microsoft Agent Framework を使用した AI 旅行エージェント (.NET)
+# 🌍 Microsoft Agent FrameworkによるAI旅行エージェント (.NET)
 
 ## 📋 シナリオの概要
 
-この例では、Microsoft Agent Framework for .NET を使用して、インテリジェントな旅行計画エージェントを構築する方法を紹介します。このエージェントは、世界中のランダムな目的地への、個人に合わせた日帰り旅行の旅程を自動生成できます。
+この例では、Microsoft Agent Framework for .NETを使用して、インテリジェントな旅行計画エージェントを構築する方法を紹介します。このエージェントは、世界中のランダムな目的地への、パーソナライズされた日帰り旅行の旅程を自動で作成できます。
 
-### 主な機能:
+### 主な機能：
 
-- 🎲 <strong>目的地のランダム選択</strong>: カスタムツールを使用して旅行先を選択
+- 🎲 <strong>目的地のランダム選択</strong>: カスタムツールを使って旅行先を選択
 - 🗺️ <strong>インテリジェントな旅行計画</strong>: 日ごとの詳細な旅程を作成
-- 🔄 <strong>リアルタイムのストリーミング</strong>: 即時応答とストリーミング応答の両方をサポート
+- 🔄 <strong>リアルタイムストリーミング</strong>: 即時応答とストリーミング応答の両方に対応
 - 🛠️ <strong>カスタムツールの統合</strong>: エージェントの機能を拡張する方法を紹介
 
 ## 🔧 技術アーキテクチャ
 
 ### 主要なテクノロジー
 
-- **Microsoft Agent Framework**: AI エージェント開発向けの最新の .NET 実装
-- **Microsoft Foundry (Responses API)**: モデル推論に Microsoft Foundry Responses API を使用
-- **Azure Identity**: 安全なサインインに使用 `AzureCliCredential` (`az login`)
-- <strong>安全な構成</strong>: 環境変数に基づくエンドポイント管理
+- **Microsoft Agent Framework**: AIエージェント開発のための最新の.NET実装
+- **Microsoft Foundry (Responses API)**: モデル推論にMicrosoft Foundry Responses APIを使用
+- **Azure Identity**: 次を使用したセキュアなサインイン `AzureCliCredential` (`az login`)
+- <strong>セキュアな構成</strong>: 環境変数によるエンドポイント管理
 
-### 主要コンポーネント
+### 主要なコンポーネント
 
-1. **AIAgent**: 会話の流れを処理するメインのエージェントオーケストレーター
-2. <strong>カスタムツール</strong>: `GetRandomDestination()` エージェントで利用可能な関数
-3. **Responses クライアント**: Microsoft Foundry Responses に基づく会話インターフェイス
+1. **AIAgent**: 会話の流れを管理する主要なエージェントオーケストレーター
+2. <strong>カスタムツール</strong>: `GetRandomDestination()` エージェントが利用できる関数
+3. **Responsesクライアント**: Microsoft Foundry Responsesをベースとした会話インターフェイス
 4. <strong>ストリーミングのサポート</strong>: リアルタイムの応答生成機能
 
 ### 統合パターン
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 はじめに
 
-このサンプルのエージェントはプロセス内で実行されます。モデル推論にはプロジェクトの Responses API を呼び出します。Foundry にエージェントのバージョンとして登録されるわけではありません。固定された SDK パッケージでは、一部の Responses 型とツール型が試験段階として指定されています。このサンプルでは、それらの診断に明示的にオプトインしています。
+このサンプルのエージェントはプロセス内で実行されます。モデル推論にはプロジェクトのResponses APIを呼び出します。Foundryに登録されたエージェントのバージョンではありません。固定されたSDKパッケージでは、一部のResponsesおよびツールの型が試験的なものとして指定されています。各例では、これらの診断へのオプトインを明示的に行っています。
 
 ### 前提条件
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 以上
-- 次のものが必要です: [Azure サブスクリプション](https://azure.microsoft.com/free/) （Microsoft Foundry プロジェクトと Responses 対応モデルのデプロイを含む）
-- 次の [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) を使ってサインインしてください: `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 以降
+- 次のもの [Azureサブスクリプション](https://azure.microsoft.com/free/) Microsoft FoundryプロジェクトとResponses対応モデルのデプロイを含むもの
+- 次のもの [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — 次のコマンドでサインインします `az login`
 
 ### 必須の環境変数
 
@@ -76,27 +76,27 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-または dotnet CLI を使用する場合:
+またはdotnet CLIを使用する場合：
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-完全なコードは [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) をご覧ください。
+完全なコードについては [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) をご覧ください。
 
 ## 🎓 主なポイント
 
-1. <strong>エージェントのアーキテクチャ</strong>: Microsoft Agent Framework は、.NET で AI エージェントを構築するための、シンプルで型安全なアプローチを提供します
-2. <strong>ツールの統合</strong>: で装飾された関数は、 `[Description]` エージェントで利用可能なツールになります
-3. <strong>構成管理</strong>: 環境変数と安全な認証情報の処理には、.NET のベストプラクティスが適用されています
-4. **Microsoft Foundry Responses API**: エージェントは Azure.AI.Projects SDK を通じて Microsoft Foundry Responses API を使用します
+1. <strong>エージェントアーキテクチャ</strong>: Microsoft Agent Frameworkは、.NETでAIエージェントを構築するための、明快で型安全なアプローチを提供します
+2. <strong>ツールの統合</strong>: 次の属性が付与された関数は `[Description]` エージェントが利用できるツールになります
+3. <strong>構成管理</strong>: 環境変数とセキュアな資格情報の取り扱いは、.NETのベストプラクティスに従います
+4. **Microsoft Foundry Responses API**: エージェントはAzure.AI.Projects SDKを通じてMicrosoft Foundry Responses APIを使用します
 
-## 🔗 その他のリソース
+## 🔗 関連リソース
 
-- [Microsoft Agent Framework のドキュメント](https://learn.microsoft.com/agent-framework)
+- [Microsoft Agent Frameworkのドキュメント](https://learn.microsoft.com/agent-framework)
 - [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NETシングルファイルアプリ](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

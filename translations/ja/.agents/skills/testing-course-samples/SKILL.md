@@ -3,78 +3,99 @@ name: testing-course-samples
 ---
 # コースサンプルのテスト
 
-レッスン用ノートブックおよびコードサンプルが実際の
-Microsoft Foundry / Azure OpenAI 環境で動作するかを検証します。このリポジトリには
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) という
-ランナーが付属しており、全てのPythonノートブックをヘッドレス実行し、
+レッスンのノートブックとコードサンプルが、稼働中の
+Microsoft Foundry / Azure OpenAI 環境で実行できることを検証します。リポジトリには、次の場所にランナーが用意されています
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) これは
+すべての Python ノートブックをヘッドレスで実行し、PASS/FAIL の一覧を出力します。
 
+## 使用する場面
+- 「すべてのノートブックと / サンプルを自分の Azure サブスクリプションで検証したい。」
+- 「パッケージのアップグレードやモデルの変更後に、コースのスモークテストをしたい。」
+- 「どのレッスンが実環境で成功し、 / 失敗するかを知りたい。」
 
-## 使用タイミング
-- "すべてのノートブック／サンプルを自分のAzureサブスクリプションで検証したいとき。"
-- "パッケージのアップグレードやモデル変更後にコースのスモークテストを行いたいとき。"
-
-
-AI Smoke Test GitHub Action（<em>デプロイ済み</em>ホストエージェントを検証するもの—[`tests/README.md`](../../../tests/README.md)参照）には<strong>使用しないでください</strong>。このスキルは
+次の用途には **使用しないでください：** AI Smoke Test GitHub Action (による検証対象は <em>デプロイ済みの</em>
+ホストされたエージェントです。詳しくは [`tests/README.md`](../../../tests/README.md))を参照してください。このスキルは
 ノートブックをローカルで実行します。
 
-## 前提条件（最初にチェック）
-1. **Python 3.12+** とコース依存パッケージ：`python -m pip install -r requirements.txt`
-   および実行用：`python -m pip install nbconvert ipykernel`。
-2. リポジトリルートに **`.env`**（[`.env.example`](../../../../../.env.example) からコピー）を用意し、少なくとも以下を設定：
-   - `AZURE_AI_PROJECT_ENDPOINT` — Foundryプロジェクトのエンドポイント
+## 前提条件 (最初に確認)
+Python を起動したり依存関係をインストールしたりする前に、ランナーと、
+実行する予定の各ノートブックの内容を確認してください。選択内容を `-List` Python を起動せずにプレビューするには
+を使用してください。レビューしていない PR ブランチや改変されたクローンを、認証情報のある環境で実行しないでください
+。
+
+1. **Python 3.12+** コースの依存関係付き： `python -m pip install -r requirements.txt`
+   さらに実行プログラム： `python -m pip install nbconvert ipykernel`.
+2. **`.env` リポジトリのルートに** (からコピー [`.env.example`](../../../../../.env.example)) 最低限、以下を設定：
+   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry プロジェクトのエンドポイント
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — 廃止されていないデプロイメント名（例：`gpt-5-mini`）
-   - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) と `AZURE_OPENAI_DEPLOYMENT`
-     これはAzure OpenAIを直接呼び出すレッスン用（Lesson 06、02-azure-openai、14 handoff/human-loop）。
-3. **`az login`** の完了 — サンプルは `AzureCliCredential` で認証します（Entra ID、キーレス）。
-4. モデルデプロイメントが存在するか確認：
-   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`。
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — 非推奨ではないデプロイ (例： `gpt-5-mini`)
+   - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) および `AZURE_OPENAI_DEPLOYMENT`
+     Azure OpenAI を直接呼び出すレッスン向け (Lesson 06、02-azure-openai、14 handoff/human-loop).
+3. **`az login`** 完了 — サンプルは次を使って認証します `AzureCliCredential` (Entra ID、キー不要).
+4. モデルのデプロイが存在することを確認：
+   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## 検証の実行方法
+## 検証の実行
 ```powershell
-# すべてのPythonノートブック（.NET、.venv、site-packages、translations、スキルアセットはスキップ）
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# 1つのレッスン、セルごとのタイムアウトが長い
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# 実行されるものをリスト表示するだけ（実行はしない）
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# 明示的なインタプリタ（`python`がPATHにない場合、例：Windowsストアのエイリアス）
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-スクリプトは実行済みのコピー、ノートブックごとのログ、`results.json`を
-`$env:TEMP\aiab-nbval` に書き出し、失敗数を終了コードとして返します。
+次がない場合、実行は安全側に停止します `-TrustSelectedNotebooks` と選択指定
+(`-Filter`, `-Only`または `-All`). `-All` を選択フィルターと併用することはできません。
+フィルターは便利な選択手段であり、セキュリティ境界ではありません。広範なワイルドカードは
+新たに追加されたノートブックを含む可能性があります。ファイル名だけでなく、選択された内容を確認してください。
 
-一時的な失敗（共有サブスクリプションのHTTP 429レート制限、たまに起こる
-`AzureCliCredential` トークンの不具合、タイムアウト）は自動的に
-リトライされます（`-Retries`（デフォルト2）および `-RetryDelaySeconds` バックオフ（デフォルト20秒））。モデルデプロイメントが頻繁に429を返す場合は、
-サブスクリプションのGlobalStandard
-TPMクォータ（`az cognitiveservices usage list -l <region>`）を確認してください。単一の
-デプロイメントの容量増強は、<em>サブスクリプション</em> クォータが枯渇している場合は効果がありません。
+信頼確認は <strong>サンドボックスではなく</strong>, 、署名チェックでも、
+ノートブックが安全であるという保証でもありません。ノートブックのコードはユーザー権限で実行され、アクセスできます
+読み取り可能なファイル (（次を含む `.env`)）、継承された環境変数、ネットワークリソース、および利用可能な Azure 認証情報に。追跡対象のノートブックやクリーンな Git ツリーであっても、
+信頼性が確立されるわけではありません。悪意を持って改変されたランナーは、自身のゲートを削除できます。
+信頼できるランナーを使用し、認証情報や機密性の高いマウントを含まない、別途強制される隔離環境で
+本当に信頼できないコードを調査または実行する必要がある場合は
+。
+
+スクリプトは実行済みコピー、ノートブックごとのログ、および `results.json` に書き込み
+`$env:TEMP\aiab-nbval` 、失敗数を終了コードとして返します。
+
+一時的な失敗 (共有サブスクリプションでの HTTP 429 レート制限、まれな
+`AzureCliCredential` トークンの不調、またはタイムアウト) は自動的に再試行されます
+(`-Retries`（既定値は2回）、 `-RetryDelaySeconds` バックオフ（既定値は20秒）)。もし
+モデルのデプロイで頻繁に429が発生する場合は、サブスクリプションの GlobalStandard
+TPM クォータを確認してください (`az cognitiveservices usage list -l <region>`) — 1つの
+デプロイの容量を増やしても、 <em>サブスクリプションの</em> クォータが枯渇している場合は効果がありません。
 
 ## 結果の解釈
-- `PASS` — ノートブックはセルエラーなく最後まで実行されました。
-- `FAIL` — 最初の `*Error` / `*Exception` 行が表示されます。完全なトレースバックは、
-  出力ディレクトリ内の該当する `log_*.txt` を開いて確認してください。
-- 単一ノートブックの失敗は `-Timeout`（セルごと）により制限されます。つまり、
-  ハングしたヒューマンインザループセルは `StdinNotImplementedError` として検出され、ハング状態にはなりません。
+- `PASS` — ノートブックはセルエラーなしで最初から最後まで実行されました。
+- `FAIL` — 最初の `*Error` / `*Exception` 行が表示されます。完全なトレースバックは、出力ディレクトリ内の該当する
+  `log_*.txt` を開いてください。
+- 1つのノートブックの失敗は、 `-Timeout` (セル単位のタイムアウトによって)制限されるため、ハングした
+  human-in-the-loop セルの停止は `StdinNotImplementedError` として表示され、実行がハングし続けることはありません。
 
-## 追加リソースが必要なレッスン（無ければ失敗が予想される）
+## 追加リソースが必要なレッスン (それらがない場合は失敗する想定)
 | レッスン | 追加要件 |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search（`AZURE_SEARCH_SERVICE_ENDPOINT`、キー）— インメモリのフォールバックパスあり |
-| 11 MCP / GitHub | GitHub MCPサーバー + PAT |
-| 13 memory (cognee) | `cognee` がモデルプロバイダーで設定されていること |
-| 15 browser-use | Playwrightのブラウザがインストール済み（`playwright install`） + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry Localランタイム + ダウンロード済みQwenモデル（デバイス内、クラウド不要） |
-| `*-dotnet-*` ノートブック | .NET Interactiveカーネル（既定では除外；`-IncludeDotnet` 使用で含む） |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`、キー) — インメモリのフォールバック経路あり |
+| 11 MCP / GitHub | GitHub MCP サーバー + PAT |
+| 13 memory (cognee) | `cognee` モデルプロバイダーを設定済み |
+| 15 browser-use | Playwright ブラウザーをインストール済み (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Local ランタイム + ダウンロード済みの Qwen モデル (オンデバイス、クラウド不要) |
+| `*-dotnet-*` ノートブック | .NET Interactive カーネル (既定では除外。使用するには `-IncludeDotnet`) |
 
-## 結果の報告
-レッスン単位でまとめたPASS／FAILテーブルを作成します。実際のリグレッション
-（修正すべきコード・設定のバグ）と環境不足（Search/Foundry Local/PATの未設定）を区別し、
-本物の失敗ごとに該当する `log_*.txt` を記載してください。
+## 報告
+PASS//FAIL 表としてレッスンごとにまとめてください。修正すべき実際のリグレッション（
+(コード上の/設定不具合）を) 環境上の不足（ (Search の欠落/Foundry Local/PAT）と分けてください),
+また、実際の各失敗について該当する `log_*.txt` を引用してください。
 
 ---
 

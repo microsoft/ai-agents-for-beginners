@@ -1,12 +1,12 @@
-# テストインフラ移行
+# テストインフラストラクチャの移行
 
-Chat Completions から Responses API へコードベースを移行する際、<strong>テストは予測可能な形で壊れます</strong>。このリファレンスは修正すべき点をカバーします。
+コードベースを Chat Completions から Responses API に移行すると、 <strong>テストは予測可能な形で失敗します</strong>. 修正すべき点をこのリファレンスで説明します。
 
 ---
 
 ## ストリーミングレスポンスのモック (Python pytest)
 
-### コアモッククラス
+### 基本となるモッククラス
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # 空白を保持する: 最初の単語以外のすべての単語の前にスペースを追加する
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### メッセージ内容によるモックレスポンスのルーティング
+### メッセージの内容に応じたモックレスポンスの振り分け
 
-実際のアプリはプロンプトに基づき異なる回答を提供します。`messages` ではなく `input` によってルーティングしてください：
+実際のアプリでは、プロンプトに応じて異なる回答を返します。次の方法で振り分けます。 `input` (ではなく `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # レスポンスAPIは 'messages' ではなく 'input' を使用します
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,22 +54,22 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### Monkeypatch パス
+### モンキーパッチのパス
 
-| クライアントタイプ | Monkeypatch パス |
+| クライアントの種類 | モンキーパッチのパス |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (同期) | `openai.resources.responses.Responses.create` |
 
-> <strong>以前</strong> (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
-> <strong>以降</strong> (Responses): `openai.resources.responses.AsyncResponses.create`
+> <strong>変更前</strong> (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
+> <strong>変更後</strong> (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### フルフィクスチャ例
+### フィクスチャの全体例
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... ここに MockResponseEvent と AsyncResponseIterator クラス ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -85,73 +85,73 @@ def mock_openai_responses(monkeypatch):
 
 ## 1. モックフィクスチャを更新する
 
-`ChatCompletionChunk` ベースのモックを上記の `MockResponseEvent` / `AsyncResponseIterator` パターンに置き換えます。主な変更点：
+置き換えます `ChatCompletionChunk`ベースのモックを上記の `MockResponseEvent` / `AsyncResponseIterator` パターンにします。主な変更点:
 
-| 以前 (Chat Completions モック) | 以降 (Responses モック) |
+| 変更前 (Chat Completions のモック) | 変更後 (Responses のモック) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| チャンク内の `finish_reason="stop"` | `event.type == "response.completed"` |
-| Azure特有の `prompt_filter_results` チャンク | 完全に削除 |
-| Azure特有の選択ごとの `content_filter_results` | 完全に削除 |
-| モック内の `kwargs.get("messages")` | モック内の `kwargs.get("input")` |
+| `finish_reason="stop"` チャンク内 | `event.type == "response.completed"` |
+| Azure 固有の `prompt_filter_results` チャンク | 完全に削除 |
+| Azure 固有の `content_filter_results` 選択肢ごと | 完全に削除 |
+| `kwargs.get("messages")` モック内 | `kwargs.get("input")` モック内 |
 
 ---
 
 ## 2. スナップショット / ゴールデンファイルを更新する
 
-テストスイートでスナップショットテスト（例：`pytest-snapshot`、syrupy、手作りJSONLスナップショット）を使っている場合、期待される出力の形状が変わります：
+テストスイートでスナップショットテストを使用している場合 (例: `pytest-snapshot`、syrupy、または独自形式の JSONL スナップショット)、期待される出力形式が変わります:
 
-<strong>以前</strong> (Chat Completions ストリーミングJSONL):
+<strong>変更前</strong> (Chat Completions のストリーミング JSONL):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-<strong>以降</strong> (Responses API ストリーミングJSONL):
+<strong>変更後</strong> (Responses API のストリーミング JSONL):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-新しい形状は劇的にシンプルです — `function_call`、`refusal`、`role`、`tool_calls`、`index`、`logprobs`、`content_filter_results` のフィールドはありません。すべてのスナップショットファイルを更新または再生成してください。
+新しい形式は大幅にシンプルです。 `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`も `content_filter_results` フィールドもありません。すべてのスナップショットファイルを更新または再生成してください。
 
-> <strong>ヒント</strong>: 移行後は `--snapshot-update` (pytest-snapshot) または `--update-snapshots` (syrupy) を付けてテストを実行し、自動再生成しましょう。
+> <strong>ヒント</strong>: テストを実行する際は `--snapshot-update` (pytest-snapshot) または `--update-snapshots` (syrupy) を使うと、移行後に自動で再生成できます。
 
 ---
 
-## 3. テストアサーションを更新する
+## 3. テストのアサーションを更新する
 
-よくあるアサーションの障害：
+よくあるアサーションの破損:
 
-| 旧アサーション | 問題点 | 新アサーション |
+| 古いアサーション | 問題 | 新しいアサーション |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` に `_azure_ad_token_provider` 属性なし | `isinstance(client, AsyncOpenAI)` および `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | `OpenAI`/`AsyncOpenAI` に `api_version` なし | 完全に削除 |
-| `isinstance(client, AsyncAzureOpenAI)` | クライアントタイプが変更された | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` にはありません `_azure_ad_token_provider` 属性 | `isinstance(client, AsyncOpenAI)` および `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | なし `api_version` の `OpenAI`/`AsyncOpenAI` | 完全に削除 |
+| `isinstance(client, AsyncAzureOpenAI)` | クライアントの種類が変更された | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. テストフィクスチャ内の環境変数を更新する
+## 4. テストフィクスチャの環境変数を更新する
 
-テストはしばしば `monkeypatch.setenv` で環境変数をセットします。これらを更新してください：
+テストでは多くの場合、環境変数を `monkeypatch.setenv`経由で設定します。次の項目を更新してください:
 
-| 旧環境変数名 | 新環境変数名 | 備考 |
+| 古い環境変数 | 新しい環境変数 | 備考 |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | 標準Azure Identity SDKの規約 |
-| `AZURE_OPENAI_VERSION` | 削除 | `api_version` は不要 |
-| `AZURE_OPENAI_API_VERSION` | 削除 | `api_version` は不要 |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | 維持（`base_url`に必要） |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | 維持（`model`パラメーターのデプロイ名用） |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Azure Identity SDK の標準的な規約 |
+| `AZURE_OPENAI_VERSION` | 削除 | 不要 `api_version` 不要 |
+| `AZURE_OPENAI_API_VERSION` | 削除 | 不要 `api_version` 不要 |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | 維持 (に引き続き必要 `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | 維持 (のデプロイ名 `model` パラメーター) |
 
 ---
 
 ## 5. 移行が必要なテストコードを検索する
 
 ```bash
-# テスト固有のレガシーパターン
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

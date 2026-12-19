@@ -1,24 +1,24 @@
 # ノートブックの構造
 
-Jupyter ノートブックは、次のようなハイレベルな構成を持つ JSON ドキュメントです:
+Jupyterノートブックは、次のような大まかな構造を持つJSONドキュメントです：
 
-- `nbformat` and `nbformat_minor`
+- `nbformat` と `nbformat_minor`
 - `metadata`
-- `cells` (マークダウンとコードセルのリスト)
+- `cells` (Markdownセルとコードセルのリスト)
 
-When editing `.ipynb` files programmatically:
+プログラムで編集する際は `.ipynb` ファイル：
 
-- テンプレートから `nbformat` と `nbformat_minor` を保持してください。
-- `cells` を順序付きリストとして保持してください; 意図的でない限り順序を変更しないでください。
-- コードセルでは、`execution_count` を不明な場合は `null` に設定してください。
-- コードセルでは、スキャフォルディング時に `outputs` を空のリストに設定してください。
-- マークダウンセルでは、`cell_type="markdown"` と `metadata={}` を保持してください。
+- 維持し `nbformat` と `nbformat_minor` をテンプレートから引き継ぎます。
+- 順序付きリストである `cells` として維持し、意図的な場合を除いて並べ替えないでください。
+- コードセルでは、 `execution_count` を `null` に設定します。不明な場合は
+- コードセルでは、 `outputs` を、ひな形を作成する際は空のリストに設定します。
+- Markdownセルでは、次の項目を保持します： `cell_type="markdown"` と `metadata={}`.
 
-生のノートブック JSON を手作業で作成するのではなく、バンドルされたテンプレートや `new_notebook.py`（例えば `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`）からスキャフォルディングすることを推奨します。
+同梱テンプレートを使ったひな形作成、または `new_notebook.py` (たとえば `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) を使い、生のノートブックJSONを手作業で作成するのは避けてください。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-免責事項:
-本書はAI翻訳サービス「Co‑op Translator」(https://github.com/Azure/co-op-translator) を使用して翻訳されました。正確性には努めておりますが、自動翻訳には誤りや不正確な箇所が含まれる可能性があることをご承知おきください。原文（原言語）が正確な情報源として優先されます。重要な情報については、専門の翻訳者による翻訳をお勧めします。本翻訳の利用により生じたいかなる誤解や誤訳についても、当社は責任を負いません。
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
