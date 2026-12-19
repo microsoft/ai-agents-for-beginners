@@ -2,25 +2,25 @@
 
 ## 📋 Lernziele
 
-Verwenden Sie das Microsoft Agent Framework und einen versionierten Microsoft-Foundry-Agenten, um eine Frage zur Reiseversicherung anhand des bereitgestellten `document.md` zu beantworten.
+Verwenden Sie Microsoft Agent Framework und einen versionierten Microsoft Foundry-Agenten, um eine Frage zur Reiseversicherung anhand des bereitgestellten `document.md`.
 
 - Laden Sie das Dokument hoch und warten Sie, bis die Indizierung in einem Vektorspeicher abgeschlossen ist.
-- Stellen Sie dem Agenten ein File-Search-Tool bereit, das auf diesen Speicher beschränkt ist.
-- Bitten Sie um eine Antwort mit Quellenangaben. Stellen Sie eine nicht damit zusammenhängende Frage, um zu prüfen, ob der Agent seiner Anweisung zum Ablehnen folgt.
+- Weisen Sie dem Agenten ein File-Search-Tool zu, das auf diesen Speicher beschränkt ist.
+- Bitten Sie um eine Antwort mit Quellenangaben. Stellen Sie eine themenfremde Frage, um zu sehen, ob der Agent seiner Anweisung folgt, diese abzulehnen.
 - Entfernen Sie nach der Übung die hochgeladene Datei, den Speicher und die Agentenversion.
 
 ## 🎯 Enterprise-RAG-Architektur
 
 ### Zentrale Enterprise-Komponenten
-- **Microsoft Foundry**: Verwaltete Enterprise-KI-Plattform mit Sicherheits- und Compliancefunktionen
+- **Microsoft Foundry**: Verwaltete Enterprise-KI-Plattform mit Sicherheits- und Compliance-Funktionen
 - **Versionierte Agenten**: Eine deklarative Foundry-Agentendefinition bindet File Search an den Vektorspeicher dieses Durchlaufs
-- **Vektorspeicherverwaltung**: Dokumentindizierung und -abruf auf Enterprise-Niveau
-- **Identitätsintegration**: Microsoft-Entra-ID-Authentifizierung und rollenbasierte Zugriffssteuerung
+- **Vektorspeicherverwaltung**: Indizierung und Abruf von Dokumenten in Enterprise-Qualität
+- **Identitätsintegration**: Microsoft Entra ID-Authentifizierung und rollenbasierte Zugriffskontrolle
 
-### Vorteile von .NET für Unternehmen
+### Enterprise-Vorteile von .NET
 - **Typsicherheit**: Validierung von RAG-Vorgängen und Datenstrukturen zur Kompilierzeit
-- **Asynchrone Leistung**: Nicht blockierende Dokumentverarbeitungs- und Suchvorgänge
-- **Speicherverwaltung**: Effiziente Ressourcennutzung für große Dokumentensammlungen
+- **Asynchrone Leistung**: Nicht blockierende Dokumentverarbeitung und Suchvorgänge
+- **Speicherverwaltung**: Effiziente Ressourcennutzung für große Dokumentsammlungen
 - **Integrationsmuster**: Native Azure-Dienstintegration mit Dependency Injection
 
 ## 🏗️ Technische Architektur
@@ -32,39 +32,39 @@ User question → Project Responses API → File Search → Grounded answer
 ```
 
 ### Zentrale .NET-Komponenten
-- **Azure.AI.Projects**: Erstellen Sie einen versionierten Agenten und rufen Sie projektbezogene Clients für Dateien, Vektorspeicher und Responses ab.
+- **Azure.AI.Projects**: Erstellen Sie einen versionierten Agenten und rufen Sie projektbezogene Datei-, Vektorspeicher- und Responses-Clients ab.
 - **Azure.Identity**: Verwenden Sie `AzureCliCredential` nach `az login`.
-- **Microsoft Agent Framework**: Passen Sie den an eine Version gebundenen Responses-Client an ein `AIAgent` an und stellen Sie die Frage in einem `AgentSession`.
+- **Microsoft Agent Framework**: Passen Sie den an die Version gebundenen Responses-Client an ein `AIAgent` an und stellen Sie die Frage in einem `AgentSession`.
 
 ## 🔧 Enterprise-Funktionen und -Vorteile
 
-Die Abschnitte zu Sicherheit, Skalierung und Bereitstellung beschreiben Aspekte zur Erweiterung dieses Beispiels, keine vom Demo implementierten Kontrollen.
+In den Abschnitten zu Sicherheit, Skalierung und Bereitstellung werden Aspekte zur Erweiterung dieses Beispiels beschrieben, nicht jedoch im Demo implementierte Kontrollmechanismen.
 
 ### Sicherheit und Compliance
-- **Microsoft-Entra-ID-Integration**: Verwaltung und Authentifizierung von Unternehmensidentitäten
-- **Rollenbasierter Zugriff**: Fein abgestufte Berechtigungen für den Dokumentzugriff und Vorgänge
-- **Datenschutz**: Verschlüsselung gespeicherter und übertragener sensibler Dokumente
-- **Überwachungsprotokollierung**: Umfassende Aktivitätsverfolgung für Compliance-Anforderungen
+- **Microsoft Entra ID-Integration**: Identitätsverwaltung und Authentifizierung für Unternehmen
+- **Rollenbasierter Zugriff**: Granulare Berechtigungen für Dokumentzugriff und Vorgänge
+- **Datenschutz**: Verschlüsselung vertraulicher Dokumente bei Speicherung und Übertragung
+- **Auditprotokollierung**: Umfassende Aktivitätsverfolgung für Compliance-Anforderungen
 
 ### Leistung und Skalierbarkeit
-- **Verbindungspooling**: Effiziente Verwaltung von Verbindungen zu Azure-Diensten
+- **Verbindungspooling**: Effiziente Verwaltung von Azure-Dienstverbindungen
 - **Asynchrone Verarbeitung**: Nicht blockierende Vorgänge für Szenarien mit hohem Durchsatz
-- **Caching-Strategien**: Intelligentes Caching häufig abgerufener Dokumente
-- **Lastenausgleich**: Verteilte Verarbeitung für Bereitstellungen im großen Maßstab
+- **Caching-Strategien**: Intelligentes Caching häufig aufgerufener Dokumente
+- **Lastenausgleich**: Verteilte Verarbeitung für umfangreiche Bereitstellungen
 
 ### Verwaltung und Überwachung
-- **Integritätsprüfungen**: Integrierte Überwachung von RAG-Systemkomponenten
+- **Integritätsprüfungen**: Integrierte Überwachung der RAG-Systemkomponenten
 - **Leistungsmetriken**: Detaillierte Analysen zur Suchqualität und Antwortzeit
 - **Fehlerbehandlung**: Umfassende Ausnahmebehandlung mit Wiederholungsrichtlinien
 - **Konfigurationsverwaltung**: Umgebungsspezifische Einstellungen mit Validierung
 
 ## ⚙️ Voraussetzungen und Einrichtung
 
-Führen Sie den Befehl von `05-agentic-rag/code_samples` aus, damit `document.md` aufgelöst wird. Verwenden Sie für das Notebook einen C#-Kernel (.NET Interactive). Bei den festgelegten SDK-Paketen sind einige Responses- und Tooltypen als experimentell gekennzeichnet; in den Beispielen werden die entsprechenden Diagnosen ausdrücklich zugelassen.
+Führen Sie den Vorgang aus `05-agentic-rag/code_samples` damit `document.md` aufgelöst wird. Verwenden Sie einen C# (.NET Interactive) Kernel für das Notebook. Bei den festgelegten SDK-Paketen sind einige Responses- und Tooltypen als experimentell gekennzeichnet; in den Beispielen werden diese Diagnosen explizit berücksichtigt.
 
 **Entwicklungsumgebung:**
 - .NET 10 SDK oder höher
-- Visual Studio mit .NET-10-Unterstützung oder VS Code mit der C#-Erweiterung
+- Visual Studio mit Unterstützung für .NET 10 oder VS Code mit der C# Erweiterung
 - Azure-Abonnement mit Zugriff auf Microsoft Foundry
 
 **Erforderliche NuGet-Pakete:**
@@ -76,39 +76,39 @@ Führen Sie den Befehl von `05-agentic-rag/code_samples` aus, damit `document.md
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Umgebung und Berechtigungen:** Melden Sie sich mit `az login` an. Ihre Identität benötigt im Projekt die Rolle **Foundry User**, um die Agentenversion zu erstellen und File Search zu verwenden. Befolgen Sie [Kurseinrichtung](../../00-course-setup/README.md), um den Projektzugriff zu überprüfen. Legen Sie diese Shell-Variablen fest oder tragen Sie sie in eine nicht nachverfolgte Datei `.env` ein:
+**Umgebung und Berechtigungen:** Melden Sie sich mit `az login`an. Ihre Identität benötigt im Projekt die Rolle **Foundry User** , um die Agentenversion zu erstellen und File Search zu verwenden. Folgen Sie [Kurseinrichtung](../../00-course-setup/README.md) , um den Projektzugriff zu überprüfen. Legen Sie diese Shellvariablen fest oder speichern Sie sie in einer nicht nachverfolgten `.env`:
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-Die Bereitstellung muss Responses und File Search unterstützen. Die App lädt nur das bereitgestellte `document.md` hoch, wartet auf die Indizierung und fragt anschließend die von ihr erstellte Version ab. Sie versucht, diese Version, den Vektorspeicher und die hochgeladene Datei in `finally` zu löschen. Prüfen Sie bei einer unterbrochenen Ausführung, ob im Projekt Ressourcen zurückgeblieben sind.
+Die Bereitstellung muss Responses und File Search unterstützen. Die App lädt nur das bereitgestellte `document.md`hoch, wartet auf die Indizierung und fragt dann die von ihr erstellte Version ab. Sie versucht, diese Version, den Vektorspeicher und die hochgeladene Datei zu löschen `finally`. Wenn ein Durchlauf unterbrochen wird, überprüfen Sie das Projekt auf zurückgebliebene Ressourcen.
 
 ## 📊 Enterprise-RAG-Muster
 
 ### Muster für die Dokumentverwaltung
-- **Massenupload**: Effiziente Verarbeitung großer Dokumentensammlungen
+- **Massen-Upload**: Effiziente Verarbeitung großer Dokumentsammlungen
 - **Inkrementelle Aktualisierungen**: Hinzufügen und Ändern von Dokumenten in Echtzeit
-- **Versionskontrolle**: Dokumentversionierung und Nachverfolgung von Änderungen
+- **Versionskontrolle**: Dokumentversionierung und Änderungsverfolgung
 - **Metadatenverwaltung**: Umfangreiche Dokumentattribute und Taxonomie
 
 ### Such- und Abrufmuster
-- **Hybride Suche**: Kombination semantischer Suche mit Stichwortsuche für optimale Ergebnisse
+- **Hybridsuche**: Kombination aus semantischer Suche und Stichwortsuche für optimale Ergebnisse
 - **Facettierte Suche**: Mehrdimensionale Filterung und Kategorisierung
-- **Relevanzoptimierung**: Individuelle Bewertungsalgorithmen für domänenspezifische Anforderungen
-- **Ergebnisrangfolge**: Erweiterte Rangfolge mit Integration von Geschäftslogik
+- **Relevanzoptimierung**: Benutzerdefinierte Bewertungsalgorithmen für domänenspezifische Anforderungen
+- **Ergebnisranking**: Erweitertes Ranking mit Integration von Geschäftslogik
 
 ### Sicherheitsmuster
-- **Sicherheit auf Dokumentebene**: Fein abgestufte Zugriffskontrolle für jedes Dokument
+- **Dokumentsicherheit**: Granulare Zugriffskontrolle für jedes Dokument
 - **Datenklassifizierung**: Automatische Kennzeichnung und Schutz sensibler Daten
-- **Prüfpfade**: Umfassende Protokollierung aller RAG-Vorgänge
+- **Audit-Trails**: Umfassende Protokollierung aller RAG-Vorgänge
 - **Datenschutz**: Funktionen zur Erkennung und Schwärzung personenbezogener Daten
 
 ## 🔒 Enterprise-Sicherheitsfunktionen
 
 ### Authentifizierung und Autorisierung
-`AIProjectClient` verwendet Ihre Azure-CLI-Identität. Projektrollenzuweisungen – nicht Anweisungen in der Eingabeaufforderung – bestimmen, wer Agenten erstellen oder hochgeladene Dateien lesen darf.
+`AIProjectClient` verwendet Ihre Azure-CLI-Identität. Rollenzuweisungen im Projekt – nicht Anweisungen in der Eingabeaufforderung – bestimmen, wer Agenten erstellen oder hochgeladene Dateien lesen darf.
 
 ### Datenschutz
 - **Verschlüsselung**: Durchgängige Verschlüsselung für Dokumente und Suchindizes
@@ -128,56 +128,56 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Speicherverwaltung
-- **Streamingverarbeitung**: Verarbeitung großer Dokumente ohne Speicherprobleme
-- **Ressourcenpooling**: Effiziente Wiederverwendung kostenintensiver Ressourcen
+- **Streamverarbeitung**: Verarbeiten Sie große Dokumente ohne Speicherprobleme
+- **Ressourcenpooling**: Effiziente Wiederverwendung kostspieliger Ressourcen
 - **Garbage Collection**: Optimierte Muster für die Speicherzuweisung
-- **Verbindungsverwaltung**: Ordnungsgemäßer Lebenszyklus von Verbindungen zu Azure-Diensten
+- **Verbindungsverwaltung**: Ordnungsgemäße Verwaltung des Lebenszyklus von Azure-Dienstverbindungen
 
 ### Caching-Strategien
-- **Abfrage-Caching**: Zwischenspeichern häufig ausgeführter Suchvorgänge
+- **Abfrage-Caching**: Häufig ausgeführte Suchvorgänge zwischenspeichern
 - **Dokument-Caching**: In-Memory-Caching häufig verwendeter Dokumente
 - **Index-Caching**: Optimiertes Caching von Vektorindizes
-- **Ergebnis-Caching**: Intelligentes Zwischenspeichern generierter Antworten
+- **Ergebnis-Caching**: Intelligentes Caching generierter Antworten
 
 ## 📊 Enterprise-Anwendungsfälle
 
 ### Wissensmanagement
 - **Unternehmens-Wiki**: Intelligente Suche in unternehmensweiten Wissensdatenbanken
-- **Richtlinien und Verfahren**: Automatisierte Compliance- und Verfahrenshinweise
+- **Richtlinien und Verfahren**: Automatisierte Compliance- und Verfahrensberatung
 - **Schulungsmaterialien**: Intelligente Unterstützung für Lernen und Entwicklung
-- **Forschungsdatenbanken**: Systeme zur Analyse akademischer Arbeiten und Forschungspublikationen
+- **Forschungsdatenbanken**: Analysesysteme für wissenschaftliche Arbeiten und Forschungsarbeiten
 
 ### Kundensupport
 - **Support-Wissensdatenbank**: Automatisierte Antworten für den Kundenservice
 - **Produktdokumentation**: Intelligenter Abruf von Produktinformationen
 - **Anleitungen zur Fehlerbehebung**: Kontextbezogene Unterstützung bei der Problemlösung
-- **FAQ-Systeme**: Dynamische Erstellung häufig gestellter Fragen aus Dokumentensammlungen
+- **FAQ-Systeme**: Dynamische Erstellung von FAQs aus Dokumentsammlungen
 
 ### Einhaltung gesetzlicher Vorschriften
-- **Analyse rechtlicher Dokumente**: Intelligente Analyse von Verträgen und Rechtsdokumenten
+- **Analyse juristischer Dokumente**: Intelligente Analyse von Verträgen und juristischen Dokumenten
 - **Compliance-Überwachung**: Automatisierte Prüfung der Einhaltung gesetzlicher Vorschriften
-- **Risikobewertung**: Dokumentbasierte Risikoanalyse und Berichterstattung
+- **Risikobewertung**: Dokumentbasierte Risikoanalyse und Berichterstellung
 - **Audit-Unterstützung**: Intelligente Dokumentensuche für Audits
 
-## 🚀 Produktivbereitstellung
+## 🚀 Bereitstellung in der Produktion
 
 ### Überwachung und Beobachtbarkeit
-- **Application Insights**: Detaillierte Telemetrie und Leistungsüberwachung
-- **Benutzerdefinierte Metriken**: Erfassung und Alarmierung geschäftsspezifischer KPIs
-- **Verteiltes Tracing**: Durchgängige Nachverfolgung von Anforderungen über mehrere Dienste hinweg
-- **Integritätsdashboards**: Visualisierung des Systemzustands und der Leistung in Echtzeit
+- **Application Insights**: Detaillierte Telemetrie- und Leistungsüberwachung
+- **Benutzerdefinierte Metriken**: Überwachung und Alarmierung geschäftsspezifischer KPIs
+- **Verteiltes Tracing**: Durchgängige Anforderungsverfolgung über Dienste hinweg
+- **Integritätsdashboards**: Echtzeitvisualisierung von Systemintegrität und Leistung
 
 ### Skalierbarkeit und Zuverlässigkeit
 - **Automatische Skalierung**: Automatische Skalierung auf Grundlage von Auslastungs- und Leistungsmetriken
 - **Hohe Verfügbarkeit**: Bereitstellung in mehreren Regionen mit Failover-Funktionen
-- **Lasttests**: Leistungsvalidierung unter Enterprise-Auslastungsbedingungen
+- **Lasttests**: Leistungsvalidierung unter Enterprise-Auslastung
 - **Notfallwiederherstellung**: Automatisierte Sicherungs- und Wiederherstellungsverfahren
 
-Sind Sie bereit, RAG-Systeme auf Enterprise-Niveau zu entwickeln, die sensible Dokumente in großem Umfang verarbeiten können? Entwickeln wir intelligente Wissenssysteme für Unternehmen! 🏢📖✨
+Sind Sie bereit, RAG-Systeme in Enterprise-Qualität zu entwickeln, die vertrauliche Dokumente im großen Maßstab verarbeiten können? Lassen Sie uns intelligente Wissenssysteme für Unternehmen entwerfen! 🏢📖✨
 
 ## Codeimplementierung
 
-[Notebook-Version](./05-dotnet-agent-framework.ipynb) · [Dateibasierte App](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
+[Notebook-Ausgabe](./05-dotnet-agent-framework.ipynb) · [Dateibasierte App](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 So führen Sie das Beispiel aus:
 
@@ -189,20 +189,20 @@ chmod +x 05-dotnet-agent-framework.cs
 ./05-dotnet-agent-framework.cs
 ```
 
-Oder verwenden Sie direkt `dotnet run`:
+Oder verwenden Sie `dotnet run` direkt:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
 ```
 
-Der Code veranschaulicht:
+Der Code demonstriert:
 
 1. **Paketinstallation**: Installation der erforderlichen NuGet-Pakete für Azure AI Agents
-2. **Umgebungskonfiguration**: Laden der Microsoft-Foundry-Endpunkt- und Modelleinstellungen
-3. **Dokumentupload**: Hochladen eines Dokuments zur RAG-Verarbeitung
+2. **Umgebungskonfiguration**: Laden der Microsoft Foundry-Endpunkt- und Modelleinstellungen
+3. **Dokument-Upload**: Hochladen eines Dokuments zur RAG-Verarbeitung
 4. **Erstellung eines Vektorspeichers**: Erstellen eines Vektorspeichers für die semantische Suche
-5. **Agentenkonfiguration**: Einrichten eines KI-Agenten mit Funktionen zur Dateisuche
-6. **Abfrageausführung**: Ausführen von Abfragen zum hochgeladenen Dokument
+5. **Agentenkonfiguration**: Einrichten eines KI-Agenten mit File-Search-Funktionen
+6. **Abfrageausführung**: Ausführen von Abfragen für das hochgeladene Dokument
 
 ---
 

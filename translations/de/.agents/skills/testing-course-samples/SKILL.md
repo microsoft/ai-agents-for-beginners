@@ -1,80 +1,107 @@
 ---
 name: testing-course-samples
+description: Verwenden, wenn darum gebeten wird, das Notebook und die Codebeispiele
+  des Kurses mit einer aktiven Microsoft-Foundry-/Azure-OpenAI-Konfiguration zu validieren,
+  zu testen, einem Smoke-Test zu unterziehen oder auszuführen. Behandelt die Umgebungseinrichtung
+  (.env, az login, Pakete), den Runner scripts/validate-notebooks.ps1, die Interpretation
+  von PASS/FAIL-Ergebnissen und die Lektionen, für die zusätzliche Ressourcen erforderlich
+  sind (Azure AI Search, GitHub MCP, Foundry Local, Playwright).
 ---
-# Testen der Kursbeispiele
+# Kursbeispiele testen
 
-Überprüfen Sie, ob die Lektion-Notebooks und Codebeispiele mit einer aktiven
-Microsoft Foundry / Azure OpenAI-Installation ausgeführt werden können. Das Repository
-enthält einen Runner unter [`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1), der
-jedes Python-Notebook kopflos ausführt und eine PASS/FAIL-Matrix ausgibt.
+Stellen Sie sicher, dass die Kursnotizbücher und Codebeispiele mit einer aktiven
+Microsoft Foundry / Azure OpenAI-Konfiguration ausgeführt werden. Das Repository enthält einen Runner unter
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) der
+alle Python-Notebooks ohne Benutzeroberfläche ausführt und eine PASS-/FAIL-Matrix ausgibt.
 
-## Wann verwenden
-- "Alle Notebooks / Beispiele gegen mein Azure-Abonnement validieren."
-- "Smoke-Test des Kurses nach Paket-Upgrades oder Modelländerungen."
-- "Welche Lektionen bestehen / scheitern live noch?"
+## Wann Sie dies verwenden sollten
+- „Alle Notebooks / und Beispiele mit meinem Azure-Abonnement validieren.“
+- „Den Kurs nach dem Aktualisieren von Paketen oder Ändern von Modellen einem Smoke-Test unterziehen.“
+- „Welche Lektionen bestehen / fallen bei Live-Tests durch?“
 
-Verwenden Sie dies **nicht** für die AI Smoke Test GitHub Action (die *bereitgestellte*
-gehostete Agenten validiert – siehe [`tests/README.md`](../../../tests/README.md)). Dieses Tool
+Verwenden Sie dies **nicht** für die GitHub-Aktion „AI Smoke Test“ (die *bereitgestellte*
+gehostete Agents validiert – siehe [`tests/README.md`](../../../tests/README.md)). Diese Anleitung
 führt die Notebooks lokal aus.
 
 ## Voraussetzungen (zuerst prüfen)
+Bevor Sie Python starten oder Abhängigkeiten installieren, überprüfen Sie den Runner und den
+Inhalt jedes Notebooks, das Sie ausführen möchten. Verwenden Sie `-List` um die Auswahl in der Vorschau anzuzeigen
+ohne Python zu starten. Führen Sie keine ungeprüften PR-Branches oder manipulierten Klone
+in einer Umgebung mit Anmeldeinformationen aus.
+
 1. **Python 3.12+** mit Kursabhängigkeiten: `python -m pip install -r requirements.txt`
-   plus den Executor: `python -m pip install nbconvert ipykernel`.
-2. **`.env` im Repo-Stammverzeichnis** (kopieren von [`.env.example`](../../../../../.env.example)) mit mindestens:
-   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry-Projekt-Endpunkt
+   sowie den Executor: `python -m pip install nbconvert ipykernel`.
+2. **`.env` im Stammverzeichnis des Repositorys** (Kopie aus [`.env.example`](../../../../../.env.example)) mit mindestens:
+   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry-Projektendpunkt
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — eine nicht veraltete Bereitstellung (z.B. `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — eine nicht veraltete Bereitstellung (z. B. `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) und `AZURE_OPENAI_DEPLOYMENT`
-     für Lektionen, die Azure OpenAI direkt verwenden (Lektion 06, 02-azure-openai, 14 handoff/human-loop).
-3. **`az login`** abgeschlossen — Beispiele authentifizieren sich mit `AzureCliCredential` (Entra ID, schlüssellos).
-4. Verifizieren Sie, dass die Modell-Bereitstellung existiert:
+     für Lektionen, die Azure OpenAI direkt aufrufen (Lektion 06, 02-azure-openai, 14 Handoff/Human-in-the-Loop).
+3. **`az login`** abgeschlossen — Beispiele authentifizieren sich mit `AzureCliCredential` (Entra ID, ohne Schlüssel).
+4. Überprüfen Sie, ob die Modellbereitstellung vorhanden ist:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## Ausführen der Validierung
+## Validierung ausführen
 ```powershell
-# Alle Python-Notebooks (überspringt .NET, .venv, site-packages, Übersetzungen, Skill-Assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# Eine einzelne Lektion, mit einer längeren Zeitüberschreitung pro Zelle
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Nur auflisten, was ausgeführt würde (keine Ausführung)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Expliziter Interpreter (wenn `python` nicht im PATH ist, z.B. Windows Store Alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-Das Skript schreibt ausgeführte Kopien, Pro-Notebook-Protokolle und `results.json` nach
-`$env:TEMP\aiab-nbval` und beendet sich mit der Anzahl der Fehler.
+Die Ausführung wird fail-closed abgebrochen, wenn `-TrustSelectedNotebooks` und eine Auswahl
+(`-Filter`, `-Only`, oder `-All`). `-All` können nicht mit Auswahlfiltern kombiniert werden.
+Filter sind praktische Auswahlmöglichkeiten, keine Sicherheitsgrenzen; breite Platzhalter können
+neu hinzugefügte Notebooks einschließen. Überprüfen Sie den ausgewählten Inhalt, nicht nur die Dateinamen.
 
-Vorübergehende Fehler (geteilte Abonnement-HTTP 429 Rate Limits, ein gelegentlicher
-`AzureCliCredential` Token-Fehler oder ein Timeout) werden automatisch erneut versucht
-(`-Retries`, Standard 2, mit `-RetryDelaySeconds` Verzögerung, Standard 20). Wenn eine
-Modell-Bereitstellung regelmäßig 429-Fehler verursacht, prüfen Sie die GlobalStandard
-TPM-Quote des Abonnements (`az cognitiveservices usage list -l <region>`) — die Erhöhung der Kapazität
-einer einzelnen Bereitstellung hilft nicht, wenn die *Abonnement*-Quote erschöpft ist.
+Die Vertrauensbestätigung ist **keine Sandbox**, Signaturprüfung oder Garantie dafür, dass
+Notebook-Code wird mit Ihren Benutzerberechtigungen ausgeführt und kann auf
+lesbare Dateien (einschließlich `.env`), geerbte Umgebungsvariablen, Netzwerk
+Ressourcen und verfügbare Azure-Anmeldeinformationen zugreifen. Ein versioniertes Notebook oder ein sauberer Git-Baum
+begründet kein Vertrauen. Ein böswillig veränderter Runner kann seine eigene Sperre entfernen.
+Verwenden Sie einen vertrauenswürdigen Runner und separat erzwungene Isolation ohne Anmeldeinformationen oder
+sensible Einbindungen, wenn Sie tatsächlich nicht vertrauenswürdigen Code untersuchen oder ausführen müssen.
+
+Das Skript schreibt ausgeführte Kopien, Pro-Notebook-Protokolle und `results.json` nach
+`$env:TEMP\aiab-nbval` und wird mit der Anzahl der Fehler beendet.
+
+Vorübergehende Fehler (HTTP-429-Ratenbegrenzungen bei gemeinsam genutzten Abonnements, gelegentliche
+`AzureCliCredential` Token-Aussetzer oder ein Timeout) werden automatisch erneut versucht
+(`-Retries`, standardmäßig 2-mal, mit `-RetryDelaySeconds` Backoff, standardmäßig 20). Wenn eine
+Modellbereitstellung regelmäßig HTTP 429 zurückgibt, prüfen Sie das GlobalStandard-
+TPM-Kontingent (`az cognitiveservices usage list -l <region>`) — die Kapazität einer einzelnen
+Bereitstellung zu erhöhen hilft nicht, wenn das *Abonnement* Kontingent erschöpft ist.
 
 ## Ergebnisse interpretieren
-- `PASS` — das Notebook lief durchgängig ohne Zellfehler.
-- `FAIL` — die erste `*Error` / `*Exception` Zeile wird angezeigt; öffnen Sie die zugehörige
-  `log_*.txt` im Ausgabeverzeichnis für den vollständigen Traceback.
-- Ein einzelnes Notebook-Fehlschlagen ist durch `-Timeout` (pro Zelle) begrenzt, sodass eine
-  hängende human-in-the-loop Zelle als `StdinNotImplementedError` statt hängend angezeigt wird.
+- `PASS` — das Notebook wurde ohne Zellfehler vollständig ausgeführt.
+- `FAIL` — die erste `*Error` / `*Exception` Zeile wird angezeigt; öffnen Sie die passende
+  `log_*.txt` im Ausgabeverzeichnis, um den vollständigen Stacktrace anzuzeigen.
+- Der Fehler eines einzelnen Notebooks ist auf `-Timeout` (pro Zelle)begrenzt, sodass eine festhängende
+  Human-in-the-Loop-Zelle als `StdinNotImplementedError` angezeigt wird, statt dass der Prozess hängen bleibt.
 
-## Lektionen, die zusätzliche Ressourcen benötigen (erwarten das Scheitern ohne diese)
+## Lektionen, die zusätzliche Ressourcen benötigen (ohne diese erwartungsgemäß fehlschlagen)
 | Lektion | Zusätzliche Anforderung |
-|--------|-----------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, Schlüssel) — hat einen In-Memory-Fallback |
-| 11 MCP / GitHub | GitHub MCP Server + PAT |
-| 13 memory (cognee) | `cognee` konfiguriert mit einem Modellanbieter |
-| 15 browser-use | Playwright-Browser installiert (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry Local Runtime + ein heruntergeladenes Qwen-Modell (lokal, kein Cloud) |
-| `*-dotnet-*` Notebooks | .NET Interactive Kernel (standardmäßig ausgeschlossen; verwenden Sie `-IncludeDotnet`) |
+|--------|-------------------|
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, Schlüssel) — verfügt über einen In-Memory-Fallback-Pfad |
+| 11 MCP / GitHub | GitHub-MCP-Server + PAT |
+| 13 Memory (cognee) | `cognee` mit einem Modellanbieter konfiguriert |
+| 15 Browser-Use | Playwright-Browser installiert (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 lokaler Agent | Foundry Local-Laufzeit + heruntergeladenes Qwen-Modell (auf dem Gerät, keine Cloud) |
+| `*-dotnet-*` Notebooks | .NET-Interactive-Kernel (standardmäßig ausgeschlossen; verwenden Sie `-IncludeDotnet`) |
 
 ## Rückmeldung
-Fassen Sie die Ergebnisse als PASS/FAIL-Tabelle nach Lektionen zusammen. Trennen Sie echte Regressionen
-(Code-/Konfigurationsfehler, die zu beheben sind) von Umgebungsproblemen (fehlende Search/Foundry Local/PAT),
-und verweisen Sie bei jedem echten Fehler auf die fehlerhaften `log_*.txt`.
+Fassen Sie die Ergebnisse als PASS-/FAIL-Tabelle nach Lektion gruppiert zusammen. Trennen Sie echte Regressionen
+(Code-/Konfigurationsfehler, die behoben werden müssen) von Lücken in der Umgebung (fehlendes Search/Foundry Local/PAT),
+und nennen Sie `log_*.txt` für jeden tatsächlichen Fehler.
 
 ---
 

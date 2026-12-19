@@ -1,69 +1,69 @@
 # استكشاف Microsoft Agent Framework
 
-![إطار عمل الوكلاء](../../../translated_images/ar/lesson-14-thumbnail.90df0065b9d234ee.webp)
+![Agent Framework](../../../translated_images/ar/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
-### المقدمة
+### مقدمة
 
-سيتناول هذا الدرس:
+سيتناول هذا الدرس ما يلي:
 
-- فهم Microsoft Agent Framework: الميزات والقيمة الأساسية  
+- التعرّف على Microsoft Agent Framework: الميزات والقيمة الأساسية  
 - استكشاف المفاهيم الأساسية لـ Microsoft Agent Framework
-- أنماط MAF المتقدمة: سير العمل والبرامج الوسيطة والذاكرة
+- أنماط MAF المتقدمة: سير العمل والبرمجيات الوسيطة والذاكرة
 
-## أهداف التعلم
+## أهداف التعلّم
 
 بعد إكمال هذا الدرس، ستعرف كيفية:
 
 - إنشاء وكلاء ذكاء اصطناعي جاهزين للإنتاج باستخدام Microsoft Agent Framework
 - تطبيق الميزات الأساسية لـ Microsoft Agent Framework على حالات استخدام الوكلاء لديك
-- استخدام الأنماط المتقدمة، بما فيها سير العمل والبرامج الوسيطة وقابلية الملاحظة
+- استخدام الأنماط المتقدمة، بما في ذلك سير العمل والبرمجيات الوسيطة وقابلية الملاحظة
 
 ## نماذج التعليمات البرمجية 
 
-يمكن العثور على نماذج التعليمات البرمجية لـ [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) في هذا المستودع ضمن الملفين `xx-python-agent-framework` و`xx-dotnet-agent-framework`.
+يمكن العثور على نماذج التعليمات البرمجية لـ [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) في هذا المستودع ضمن ملفات `xx-python-agent-framework` و `xx-dotnet-agent-framework` .
 
-## فهم Microsoft Agent Framework
+## التعرّف على Microsoft Agent Framework
 
-![مقدمة إلى إطار العمل](../../../translated_images/ar/framework-intro.077af16617cf130c.webp)
+![مقدمة حول إطار العمل](../../../translated_images/ar/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) هو إطار عمل Microsoft الموحد لإنشاء وكلاء الذكاء الاصطناعي. ويوفر المرونة اللازمة للتعامل مع مجموعة متنوعة من حالات استخدام الوكلاء في بيئات الإنتاج والبحث، بما في ذلك:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) هو إطار عمل موحّد من Microsoft لإنشاء وكلاء الذكاء الاصطناعي. ويوفر المرونة اللازمة لمعالجة مجموعة واسعة من حالات استخدام الوكلاء في بيئات الإنتاج والبحث، بما في ذلك:
 
-- **تنسيق الوكلاء بالتتابع** في الحالات التي تتطلب سير عمل خطوة بخطوة.
-- **التنسيق المتزامن** في الحالات التي يتعين فيها على الوكلاء إكمال المهام في الوقت نفسه.
-- **تنسيق الدردشة الجماعية** في الحالات التي يمكن للوكلاء فيها التعاون معًا على مهمة واحدة.
-- **تنسيق تسليم المهام** في الحالات التي يسلّم فيها الوكلاء المهمة بعضهم إلى بعض عند إكمال المهام الفرعية.
-- **التنسيق المغناطيسي** في الحالات التي ينشئ فيها وكيل مدير قائمة مهام ويعدّلها، ويتولى تنسيق الوكلاء الفرعيين لإكمال المهمة.
+- **تنسيق الوكلاء المتسلسل** في السيناريوهات التي تتطلب سير عمل خطوة بخطوة.
+- **التنسيق المتزامن** في السيناريوهات التي يتعين فيها على الوكلاء إكمال المهام في الوقت نفسه.
+- **تنسيق الدردشة الجماعية** في السيناريوهات التي يمكن فيها للوكلاء التعاون على مهمة واحدة.
+- **تنسيق تسليم المهام** في السيناريوهات التي يسلّم فيها الوكلاء المهمة بعضهم إلى بعض عند اكتمال المهام الفرعية.
+- **التنسيق المغناطيسي** في السيناريوهات التي ينشئ فيها وكيل مدير قائمة مهام ويعدّلها، ويتولى تنسيق الوكلاء الفرعيين لإكمال المهمة.
 
-لتقديم وكلاء الذكاء الاصطناعي في بيئة الإنتاج، يتضمن MAF أيضًا ميزات من أجل:
+لتقديم وكلاء الذكاء الاصطناعي في بيئات الإنتاج، يتضمن MAF أيضًا ميزات خاصة بـ:
 
-- **قابلية الملاحظة** باستخدام OpenTelemetry، حيث تتم مراقبة كل إجراء ينفّذه وكيل الذكاء الاصطناعي، بما في ذلك استدعاء الأدوات وخطوات التنسيق وتدفقات الاستدلال ومراقبة الأداء عبر لوحات معلومات Microsoft Foundry.
-- **الأمان** من خلال استضافة الوكلاء بشكل أصيل على Microsoft Foundry، التي تتضمن عناصر تحكم أمنية مثل الوصول المستند إلى الأدوار والتعامل مع البيانات الخاصة وسلامة المحتوى المضمنة.
-- **الاستمرارية** إذ يمكن إيقاف سلاسل الوكلاء وسير العمل مؤقتًا واستئنافها واستعادتها من الأخطاء، ما يتيح تشغيل العمليات لفترات أطول.
-- **التحكم** إذ يتم دعم سير العمل الذي يتضمن تدخل الإنسان، حيث تُحدد المهام التي تتطلب موافقة بشرية.
+- **قابلية الملاحظة** من خلال استخدام OpenTelemetry، حيث يُرصد كل إجراء للوكيل، بما في ذلك استدعاء الأدوات وخطوات التنسيق وتدفقات الاستدلال ومراقبة الأداء عبر لوحات معلومات Microsoft Foundry.
+- **الأمان** من خلال استضافة الوكلاء محليًا على Microsoft Foundry، الذي يتضمن عناصر تحكم أمنية مثل الوصول المستند إلى الأدوار والتعامل مع البيانات الخاصة وسلامة المحتوى المضمنة.
+- **المتانة** إذ يمكن إيقاف سلاسل الوكلاء وسير العمل مؤقتًا واستئنافها واستعادتها من الأخطاء، ما يتيح تنفيذ عمليات أطول.
+- **التحكم** إذ يتوفر دعم لسير العمل الذي يتضمن تدخّل الإنسان، حيث تُحدَّد المهام التي تتطلب موافقة بشرية.
 
-يركز Microsoft Agent Framework أيضًا على قابلية التشغيل البيني من خلال:
+يركّز Microsoft Agent Framework أيضًا على قابلية التشغيل البيني من خلال:
 
-- **الاستقلال عن السحابة** - يمكن تشغيل الوكلاء في الحاويات وفي البيئات المحلية وعبر سُحب مختلفة متعددة.
-- **الاستقلال عن موفّر الخدمة** - يمكن إنشاء الوكلاء باستخدام مجموعة تطوير البرامج التي تفضلها، بما في ذلك Azure OpenAI وOpenAI.
-- **التكامل مع المعايير المفتوحة** - يمكن للوكلاء استخدام بروتوكولات مثل Agent-to-Agent(A2A) وModel Context Protocol (MCP) لاكتشاف الوكلاء والأدوات الأخرى واستخدامها.
-- **المكونات الإضافية والموصلات** - يمكن إنشاء اتصالات بمصادر البيانات وخدمات الذاكرة مثل Microsoft Fabric وSharePoint وPinecone وQdrant.
+- **الاستقلال عن السحابة** - يمكن تشغيل الوكلاء في حاويات أو محليًا في المؤسسة أو عبر سُحب متعددة مختلفة.
+- **الاستقلال عن موفّر الخدمة** - يمكن إنشاء الوكلاء باستخدام حزمة SDK التي تفضلها، بما في ذلك Azure OpenAI وOpenAI
+- **تكامل المعايير المفتوحة** - يمكن للوكلاء استخدام بروتوكولات مثل Agent-to-Agent(A2A) وModel Context Protocol (MCP) لاكتشاف الوكلاء والأدوات الأخرى واستخدامها.
+- **المكونات الإضافية والموصلات** - يمكن إنشاء اتصالات بخدمات البيانات والذاكرة مثل Microsoft Fabric وSharePoint وPinecone وQdrant.
 
 لنلقِ نظرة على كيفية تطبيق هذه الميزات على بعض المفاهيم الأساسية لـ Microsoft Agent Framework.
 
-شغّل التعليمات البرمجية لـ Microsoft Agent Framework محليًا، أو انشرها على Microsoft Foundry بوصفها وكيلاً مستضافًا، أو صِلها بوكيل مطالبات في Foundry. يعني استخدام وكيل المطالبات أن Foundry يتولى تنسيق ذلك الوكيل؛ أما نشر وكيل مستضاف فيعني أن تعليماتك البرمجية تتولى التنسيق بينما يدير Foundry الاستضافة. راجع [أنواع وكلاء Microsoft بإيجاز في الدرس 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) للتمييز بين اختيار إطار العمل وخيارات بيئة التشغيل والاستضافة.
+شغّل تعليمات Microsoft Agent Framework البرمجية محليًا، أو انشرها على Microsoft Foundry كوكيل مستضاف، أو صِلها بوكيل موجّه من Foundry. عند استخدام وكيل موجّه، يتولى Foundry تنسيق ذلك الوكيل؛ أما عند نشر وكيل مستضاف، فتتولى تعليماتك البرمجية التنسيق بينما يدير Foundry الاستضافة. راجع [نظرة سريعة على أنواع وكلاء Microsoft في الدرس 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) للفصل بين اختيار إطار العمل وخيارات بيئة التشغيل والاستضافة.
 
 ## المفاهيم الأساسية لـ Microsoft Agent Framework
 
 ### الوكلاء
 
-![إطار عمل الوكلاء](../../../translated_images/ar/agent-components.410a06daf87b4fef.webp)
+![Agent Framework](../../../translated_images/ar/agent-components.410a06daf87b4fef.webp)
 
 **إنشاء الوكلاء**
 
-يتم إنشاء الوكيل بتحديد خدمة الاستدلال (موفّر نموذج اللغة الكبير)، ومجموعة من
-التعليمات التي يجب أن يتبعها وكيل الذكاء الاصطناعي، و`name` معيّن.
-ثبّت تبعيات الدورة وأعِد تكوين مشروع Microsoft Foundry
-باستخدام [دليل إعداد الدورة](../00-course-setup/README.md) قبل تشغيل
+يتم إنشاء الوكلاء عبر تحديد خدمة الاستدلال (موفّر LLM)، ومجموعة
+من التعليمات التي ينبغي لوكيل الذكاء الاصطناعي اتباعها، بالإضافة إلى تعيين `name`.
+ثبّت تبعيات الدورة التدريبية وهيّئ مشروع Microsoft Foundry
+باستخدام [دليل إعداد الدورة التدريبية](../00-course-setup/README.md) قبل تشغيل
 هذه الأمثلة.
 
 ```python
@@ -87,22 +87,40 @@ agent = client.as_agent(
 ```
 
 للاطلاع على نقطة نهاية مستقلة لـ Azure OpenAI، راجع [نموذج Azure OpenAI للدرس 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-إذا كنت تستخدم OpenAI أيضًا، فعيّن `OPENAI_API_KEY` في بيئتك. يستخدم `OpenAIChatClient`
-واجهة Responses API، بينما يستخدم `OpenAIChatCompletionClient` واجهة Chat Completions API.
+
+يتضمن Agent Framework أيضًا عميلين لـ OpenAI. ويكمن الاختلاف بينهما في واجهة
+برمجة التطبيقات التي يستدعيانها:
+
+• **`OpenAIChatClient`**: يستخدم واجهة Responses API، وهي الواجهة الأحدث التي تستخدمها هذه الدورة التدريبية للوكلاء والأدوات.
+
+• **`OpenAIChatCompletionClient`**: يستخدم واجهة Chat Completions API، وهي الواجهة الأقدم التي ترسل الرسائل وتتلقى رسالة، وما زالت تستخدمها العديد من التطبيقات الحالية.
+
+في هذه الدورة التدريبية، يتصل كلا العميلين بعملية نشر نموذج في Microsoft Foundry. مرّر إليهما
+القيمتين `azure_endpoint` و `credential`، باستخدام `AZURE_OPENAI_ENDPOINT` و
+`AZURE_OPENAI_DEPLOYMENT` من [دليل إعداد الدورة التدريبية](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-بالنسبة إلى نقطة نهاية Chat Completions المتوافقة مع OpenAI، حدّد عنوان URL الأساسي والنموذج.
-يتطلب مثال [MiniMax](https://platform.minimaxi.com/) هذا أيضًا `MINIMAX_API_KEY`.
+إذا لم تكن متأكدًا من الخيار المناسب، فاختر `OpenAIChatClient`. أما `model` القيمة فهي
+اسم عملية النشر في Foundry، لذا فهي تتبع
+[جدول تقاعد النماذج في Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+بدلًا من جدول OpenAI.
+
+لنقطة نهاية Chat Completions متوافقة مع OpenAI، حدّد عنوان URL الأساسي والنموذج.
+يتطلب هذا [MiniMax](https://platform.minimaxi.com/) المثال أيضًا `MINIMAX_API_KEY`.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -112,11 +130,11 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-للاطلاع على الوكلاء البعيدين الذين يستخدمون بروتوكول A2A، راجع [نموذج A2A للدرس 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+للوكلاء البعيدين الذين يستخدمون بروتوكول A2A، راجع [نموذج A2A للدرس 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **تشغيل الوكلاء**
 
-استخدم `agent.run()` للحصول على استجابة كاملة. لاستلام التحديثات فور ورودها،
+استخدم `agent.run()` للحصول على استجابة كاملة. ولتلقي التحديثات فور وصولها،
 كرّر العملية على `agent.run(..., stream=True)`.
 
 ```python
@@ -130,13 +148,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-يمكن أن تتضمن كل عملية تشغيل للوكيل أيضًا خيارات لتخصيص معلمات مثل `max_tokens` التي يستخدمها الوكيل، و`tools` التي يستطيع الوكيل استدعاءها، وحتى `model` نفسه الذي يستخدمه الوكيل.
+يمكن أيضًا تخصيص خيارات كل تشغيل لوكيل، مثل المعلمات `max_tokens` التي يستخدمها الوكيل، `tools` والتي يمكن لهذا الوكيل استدعاءها، وحتى `model` نفسه المستخدم للوكيل.
 
-يفيد هذا في الحالات التي تتطلب نماذج أو أدوات محددة لإكمال مهمة المستخدم.
+يفيد هذا عند الحاجة إلى نماذج أو أدوات محددة لإنجاز مهمة المستخدم.
 
 **الأدوات**
 
-يمكن تعريف الأدوات عند تعريف الوكيل:
+يمكن تحديد الأدوات عند تعريف الوكيل:
 
 ```python
 from typing import Annotated
@@ -169,9 +187,9 @@ print(result.text)
 
 **جلسات الوكلاء**
 
-استخدم `agent.create_session()` ومرّر الجلسة نفسها إلى كل عملية تشغيل للاحتفاظ
-بحالة المحادثة بين الأدوار. لا تشارك عملية التشغيل التي لا تستخدم جلسة أي سياق
-مع عملية تشغيل لاحقة.
+استخدم `agent.create_session()` ومرّر الجلسة نفسها إلى كل تشغيل للحفاظ على
+حالة المحادثة عبر الأدوار. ولا يشارك التشغيل الذي لا يتضمن جلسة السياق
+مع تشغيل لاحق.
 
 ```python
 session = agent.create_session()
@@ -180,7 +198,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-يمكنك بعد ذلك إجراء تسلسل للجلسة لتخزينها واستخدامها لاحقًا:
+يمكنك بعد ذلك تسلسل الجلسة لتخزينها واستخدامها لاحقًا:
 
 ```python
 from agent_framework import AgentSession
@@ -189,15 +207,15 @@ saved_session = session.to_dict()
 resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**البرامج الوسيطة للوكلاء**
+**البرمجيات الوسيطة للوكلاء**
 
-يتفاعل الوكلاء مع الأدوات ونماذج اللغة الكبيرة لإكمال مهام المستخدم. في بعض الحالات، نريد تنفيذ إجراءات أو تتبعها أثناء هذه التفاعلات. تتيح لنا البرامج الوسيطة للوكلاء فعل ذلك من خلال:
+يتفاعل الوكلاء مع الأدوات ونماذج اللغة الكبيرة لإنجاز مهام المستخدم. وفي بعض السيناريوهات، نرغب في تنفيذ إجراءات أو تتبّع ما يحدث أثناء هذه التفاعلات. وتتيح لنا البرمجيات الوسيطة للوكلاء ذلك من خلال:
 
-*البرامج الوسيطة للوظائف*
+*البرمجيات الوسيطة للوظائف*
 
-تتيح لنا هذه البرامج الوسيطة تنفيذ إجراء بين الوكيل والوظيفة/الأداة التي سيستدعيها. ومن أمثلة استخدامها تسجيل استدعاء الوظيفة.
+تتيح لنا هذه البرمجيات الوسيطة تنفيذ إجراء بين الوكيل ووظيفة/الأداة التي سيستدعيها. ومن أمثلة استخدامها تسجيل استدعاء الوظيفة.
 
-في التعليمات البرمجية أدناه، تحدد `next` ما إذا كان ينبغي استدعاء البرنامج الوسيط التالي أم الوظيفة الفعلية.
+في التعليمة البرمجية أدناه، `next` يحدد ما إذا كان ينبغي استدعاء البرمجية الوسيطة التالية أو الوظيفة الفعلية.
 
 ```python
 async def logging_function_middleware(
@@ -215,11 +233,11 @@ async def logging_function_middleware(
     print(f"[Function] {context.function.name} completed")
 ```
 
-*البرامج الوسيطة للدردشة*
+*البرمجيات الوسيطة للمحادثة*
 
-تتيح لنا هذه البرامج الوسيطة تنفيذ إجراء أو تسجيله بين الوكيل والطلبات المتبادلة مع نموذج اللغة الكبير.
+تتيح لنا هذه البرمجية الوسيطة تنفيذ إجراء أو تسجيله بين الوكيل والطلبات المرسلة إلى نموذج اللغة الكبير.
 
-وتتضمن معلومات مهمة مثل `messages` التي تُرسل إلى خدمة الذكاء الاصطناعي.
+ويتضمن ذلك معلومات مهمة مثل `messages` التي يجري إرسالها إلى خدمة الذكاء الاصطناعي.
 
 ```python
 async def logging_chat_middleware(
@@ -240,61 +258,121 @@ async def logging_chat_middleware(
 
 **ذاكرة الوكيل**
 
-كما تناولنا في درس `Agentic Memory`، تُعد الذاكرة عنصرًا مهمًا لتمكين الوكيل من العمل عبر سياقات مختلفة. يوفّر MAF عدة أنواع مختلفة من الذاكرة:
+في [درس ذاكرة الوكيل](../13-agent-memory/README.md)اطّلعت على أهمية الذاكرة:
+فهي تتيح للوكيل تذكّر ما أخبرته به، حتى لا تضطر إلى تكرار كلامك.
+يوفر Microsoft Agent Framework ثلاث لبنات أساسية للذاكرة، وتبني كل واحدة
+على السابقة. لست بحاجة إلى الثلاث كلها دفعة واحدة. ابدأ بالجلسات
+وأضف البقية عندما يحتاج إليها وكيلك.
 
-*التخزين في الذاكرة*
+*الذاكرة قصيرة الأمد باستخدام الجلسات*
 
-هذه هي الذاكرة المخزنة في الجلسات أثناء تشغيل التطبيق.
+تحتفظ **الجلسة** بسجل محادثة واحدة. فكّر فيها كأنها مفكرة يحتفظ بها الوكيل
+أثناء حديثكما. تعرّفت على الجلسات في قسم جلسات الوكلاء أعلاه:
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*الرسائل الدائمة*
+لا حاجة إلى إعداد أي شيء إضافي. يحتفظ Agent Framework بالرسائل في الجلسة نيابةً
+عنك، باستخدام موفّر **سجل المحادثة** (وهو مكوّن يحمّل الرسائل ويحفظها،)
+يُسمى `InMemoryHistoryProvider`. ولا تدوم هذه المفكرة إلا طوال فترة تشغيل برنامجك.
 
-تُستخدم هذه الذاكرة عند تخزين سجل المحادثة عبر جلسات مختلفة. ويتم تعريفها باستخدام `chat_message_store_factory`:
+*حفظ محادثة لاستخدامها لاحقًا*
+
+لمتابعة محادثة بعد إعادة تشغيل تطبيقك، احفظ الجلسة ثم حمّلها من جديد.
+`to_dict()` يحوّل الجلسة، بما فيها سجلها، إلى بيانات عادية يمكنك تخزينها بصيغة JSON:
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*الذاكرة الديناميكية*
+يستطيع الوكيل الإجابة بـ«لشبونة» لأن الجلسة المستعادة ما زالت تحتفظ بالرسائل
+السابقة. وعادةً ما يحفظ التطبيق الفعلي جلسةً لكل مستخدم في قاعدة بيانات بدلًا
+من حفظها في ملف محلي.
 
-تُضاف هذه الذاكرة إلى السياق قبل تشغيل الوكلاء. ويمكن تخزين هذه الذكريات في خدمات خارجية مثل mem0:
+*الذاكرة طويلة الأمد باستخدام موفّرات السياق*
+
+قد يحتاج الوكيل أحيانًا إلى تذكّر معلومة عبر *محادثات* مختلفة، مثل
+المقعد المفضل للمسافر. ويتولى **موفّر السياق** ذلك. وهو فئة صغيرة تتضمن
+خطافين يستدعيهما Agent Framework في كل تشغيل:
+
+• **`before_run`**: يُشغَّل قبل استدعاء النموذج. استخدمه لإضافة ما ينبغي للوكيل تذكّره، مثل «يفضّل هذا المسافر مقعدًا بجوار النافذة».
+
+• **`after_run`**: يُشغَّل بعد رد النموذج. استخدمه لاكتشاف المعلومات الجديدة الجديرة بالحفظ.
+
+إليك موفّرًا بسيطًا يتذكر نوعًا واحدًا من التفضيلات:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
+
+لاستخدامه، مرّر الموفّر إلى `as_agent()` مع `client` نفسه الذي أنشأته في
+بداية هذا الدرس:
+
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+تبدأ عملية التشغيل الثانية بجلسة جديدة، لذا لا يمكنها الاطلاع على المحادثة الأولى. ومع ذلك،
+ما زال الوكيل يقترح مقعدًا بجوار النافذة، لأن `before_run` أضاف التفضيل المحفوظ
+إلى تعليماته. وتستمر الجلسات في العمل كالمعتاد أيضًا: يضيف Agent Framework موفّر
+سجل المحادثة المضمن تلقائيًا ما لم توفّر موفّرك الخاص.
+
+يحتفظ هذا المثال بالتفضيلات في الذاكرة لجميع المستخدمين، وهذا مناسب لأغراض التعلّم.
+أما في التطبيق الفعلي، فستحفظها لكل مستخدم في قاعدة بيانات. وتتصل خدمات الذاكرة الجاهزة
+بالطريقة نفسها. على سبيل المثال، توفّر الحزمة الاختيارية `agent-framework-mem0` حزمة (إصدارًا تجريبيًا أوليًا
+وقت كتابة هذا النص) يوفّر `Mem0ContextProvider`، الذي يخزّن الذكريات في
+[Mem0](../13-agent-memory/README.md#mem0).
 
 **قابلية ملاحظة الوكلاء**
 
-تُعد قابلية الملاحظة مهمة لإنشاء أنظمة وكلاء موثوقة وسهلة الصيانة. يتكامل MAF مع OpenTelemetry لتوفير التتبّع والقياسات اللازمة لتحسين قابلية الملاحظة.
+تُعد قابلية الملاحظة مهمة لبناء أنظمة موثوقة وقابلة للصيانة قائمة على الوكلاء. ويتكامل MAF مع OpenTelemetry لتوفير التتبّع ومقاييس الأداء وتحسين قابلية الملاحظة.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -310,21 +388,21 @@ counter.add(1, {"key": "value"})
 
 ### سير العمل
 
-يوفّر MAF سير عمل يتضمن خطوات محددة مسبقًا لإكمال مهمة، ويشمل وكلاء الذكاء الاصطناعي بوصفهم مكونات ضمن تلك الخطوات.
+يوفر MAF سير عمل محددًا مسبقًا لإنجاز المهام، ويضم وكلاء ذكاء اصطناعي كمكونات ضمن خطواته.
 
-يتألف سير العمل من مكونات مختلفة تتيح تحكمًا أفضل في تدفق التنفيذ. كما يتيح سير العمل **تنسيق الوكلاء المتعددين** و**إنشاء نقاط التحقق** لحفظ حالات سير العمل.
+يتكوّن سير العمل من مكونات مختلفة تتيح تحكمًا أفضل في تدفق التنفيذ. كما يتيح سير العمل **تنسيق الوكلاء المتعددين** و **إنشاء نقاط تحقق** لحفظ حالات سير العمل.
 
 المكونات الأساسية لسير العمل هي:
 
-**المنفِّذات**
+**المنفّذات**
 
-تستقبل المنفِّذات رسائل الإدخال، وتنفّذ المهام المسندة إليها، ثم تنتج رسالة إخراج. وهذا يدفع سير العمل إلى الأمام نحو إكمال المهمة الأكبر. وقد تكون المنفِّذات وكلاء ذكاء اصطناعي أو منطقًا مخصصًا.
+تستقبل المنفّذات رسائل الإدخال، وتنفّذ المهام الموكلة إليها، ثم تنتج رسالة إخراج. وهذا يدفع سير العمل إلى الأمام نحو إكمال المهمة الأكبر. ويمكن أن تكون المنفّذات وكلاء ذكاء اصطناعي أو منطقًا مخصصًا.
 
 **الحواف**
 
-تُستخدم الحواف لتحديد تدفق الرسائل في سير العمل. ويمكن أن تكون:
+تُستخدم الحواف لتحديد تدفق الرسائل في سير العمل. وقد تكون:
 
-*الحواف المباشرة* - اتصالات بسيطة واحد إلى واحد بين المنفِّذات:
+*حواف مباشرة* - اتصالات بسيطة واحد إلى واحد بين المنفّذات:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -335,65 +413,65 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*الحواف الشرطية* - تُفعّل عند تحقق شرط معين. على سبيل المثال، عندما لا تتوفر غرف في الفنادق، يمكن لمنفِّذة اقتراح خيارات أخرى.
+*حواف شرطية* - تُفعّل عند تحقق شرط معين. فعلى سبيل المثال، عندما لا تتوفر غرف فندقية، يمكن لمنفّذ أن يقترح خيارات أخرى.
 
-*حواف التبديل حسب الحالة* - توجّه الرسائل إلى منفِّذات مختلفة استنادًا إلى شروط محددة. على سبيل المثال، إذا كان لدى عميل السفر إمكانية الوصول ذات الأولوية، فستُعالج مهامه عبر سير عمل آخر.
+*حواف التبديل حسب الحالة* - توجّه الرسائل إلى منفّذات مختلفة بناءً على شروط محددة. فعلى سبيل المثال، إذا كان عميل السفر يتمتع بأولوية الوصول، فستُعالج مهامه عبر سير عمل آخر.
 
-*حواف التوزيع* - ترسل رسالة واحدة إلى عدة وجهات.
+*حواف التفرّع* - ترسل رسالة واحدة إلى عدة وجهات.
 
-*حواف التجميع* - تجمع عدة رسائل من منفِّذات مختلفة وترسلها إلى وجهة واحدة.
+*حواف الدمج* - تجمع رسائل متعددة من منفّذات مختلفة وترسلها إلى وجهة واحدة.
 
 **الأحداث**
 
-لتحسين قابلية ملاحظة سير العمل، يوفّر MAF أحداثًا مضمنة للتنفيذ، تشمل:
+لتحسين قابلية ملاحظة سير العمل، يوفر MAF أحداثًا مضمنة للتنفيذ، تشمل:
 
-- `WorkflowStartedEvent`  - يبدأ تنفيذ سير العمل
-- `WorkflowOutputEvent` - ينتج سير العمل مخرجات
-- `WorkflowErrorEvent` - يواجه سير العمل خطأً
-- `ExecutorInvokeEvent`  - تبدأ المنفِّذة المعالجة
-- `ExecutorCompleteEvent`  -  تنتهي المنفِّذة من المعالجة
-- `RequestInfoEvent` - يصدر طلب
+- `WorkflowStartedEvent`  - بدء تنفيذ سير العمل
+- `WorkflowOutputEvent` - إصدار سير العمل لمخرجات
+- `WorkflowErrorEvent` - مواجهة سير العمل لخطأ
+- `ExecutorInvokeEvent`  - بدء المنفّذ المعالجة
+- `ExecutorCompleteEvent`  - انتهاء المنفّذ من المعالجة
+- `RequestInfoEvent` - إصدار طلب
 
 ## أنماط MAF المتقدمة
 
-تتناول الأقسام أعلاه المفاهيم الأساسية لـ Microsoft Agent Framework. عند إنشاء وكلاء أكثر تعقيدًا، إليك بعض الأنماط المتقدمة التي يجدر وضعها في الاعتبار:
+تغطي الأقسام أعلاه المفاهيم الأساسية لـ Microsoft Agent Framework. ومع إنشاء وكلاء أكثر تعقيدًا، إليك بعض الأنماط المتقدمة التي يجدر أخذها في الحسبان:
 
-- **تركيب البرامج الوسيطة**: اربط معالجات برامج وسيطة متعددة (التسجيل والمصادقة وتحديد معدل الطلبات) باستخدام البرامج الوسيطة للوظائف والدردشة للتحكم الدقيق في سلوك الوكيل.
+- **تركيب البرمجيات الوسيطة**: ربط عدة معالجات للبرمجيات الوسيطة (مثل التسجيل والمصادقة وتحديد معدل الطلبات) باستخدام البرمجيات الوسيطة للوظائف والمحادثة للتحكم الدقيق في سلوك الوكيل.
 - **إنشاء نقاط تحقق لسير العمل**: استخدم أحداث سير العمل والتسلسل لحفظ عمليات الوكلاء طويلة الأمد واستئنافها.
 - **الاختيار الديناميكي للأدوات**: اجمع بين RAG على أوصاف الأدوات وتسجيل الأدوات في MAF لعرض الأدوات ذات الصلة فقط لكل استعلام.
-- **تسليم المهام بين عدة وكلاء**: استخدم حواف سير العمل والتوجيه الشرطي لتنسيق تسليم المهام بين الوكلاء المتخصصين.
+- **تسليم المهام بين الوكلاء**: استخدم حواف سير العمل والتوجيه الشرطي لتنسيق تسليم المهام بين الوكلاء المتخصصين.
 
-## استضافة وكلاء LangChain / LangGraph على Microsoft Foundry
+## استضافة LangChain / وكلاء LangGraph على Microsoft Foundry
 
-يتوافق Microsoft Agent Framework مع **أطر العمل المختلفة** — فأنت لست مقيدًا بالوكلاء المكتوبين باستخدام MAF. إذا كان لديك وكيل أنشأته بالفعل باستخدام **LangChain** أو **LangGraph**، فيمكنك تشغيله بوصفه **وكيلاً مستضافًا على Microsoft Foundry**، بحيث يدير Foundry بيئة التشغيل والجلسات والتوسّع والهوية ونقاط نهاية البروتوكولات نيابةً عنك، بينما يظل منطق الوكيل في LangGraph.
+إطار عمل Microsoft Agent هو **قابل للتشغيل البيني مع أطر العمل** — لستَ مقيدًا بالوكلاء المكتوبين باستخدام MAF. إذا كان لديك بالفعل وكيل مبني باستخدام **LangChain** أو **LangGraph**, فيمكنك تشغيله بصفته **وكيلًا مستضافًا في Microsoft Foundry** بحيث يتولى Foundry إدارة بيئة التشغيل والجلسات والتوسّع والهوية ونقاط نهاية البروتوكول نيابةً عنك، بينما يظل منطق وكيلك في LangGraph.
 
-يتم ذلك باستخدام الحزمة `langchain_azure_ai.agents.hosting`، التي تتيح الوصول إلى رسم LangGraph مُجمّع عبر البروتوكولات نفسها التي تستخدمها الوكلاء المستضافة على Foundry.
+يتم ذلك باستخدام `langchain_azure_ai.agents.hosting` الحزمة، التي تتيح رسمًا بيانيًا مجمّعًا من LangGraph عبر البروتوكولات نفسها التي تستخدمها الوكلاء المستضافة في Foundry.
 
-**1. تثبيت الإضافة الخاصة بالاستضافة:**
+**1. تثبيت إضافة الاستضافة:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-تثبّت الإضافة `hosting` مكتبات بروتوكولات Foundry: ‏`azure-ai-agentserver-responses` (نقطة النهاية `/responses` المتوافقة مع OpenAI) و`azure-ai-agentserver-invocations` (نقطة النهاية العامة `/invocations`).
+تثبّت الإضافة `hosting` مكتبات بروتوكول Foundry: `azure-ai-agentserver-responses` (نقطة النهاية المتوافقة مع OpenAI `/responses` نقطة النهاية) و `azure-ai-agentserver-invocations` (نقطة النهاية العامة `/invocations` نقطة النهاية).
 
-**2. اختيار بروتوكول للاستضافة:**
+**2. اختيار بروتوكول الاستضافة:**
 
-| البروتوكول | فئة المضيف | نقطة النهاية | استخدمه عندما |
+| البروتوكول | فئة المضيف | نقطة النهاية | متى تُستخدم |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | تريد دردشة متوافقة مع OpenAI، وبثًا مباشرًا، وسجلًا للاستجابات، وربطًا للمحادثات — وهو الخيار الافتراضي الموصى به للوكلاء الحواريين. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | تحتاج إلى بنية JSON مخصصة، أو نقطة نهاية بأسلوب خطاف الويب، أو معالجة غير حوارية. |
+| **Responses** | `ResponsesHostServer` | `/responses` | تريد دردشة متوافقة مع OpenAI، وبثًا مباشرًا، وسجلًا للاستجابات، وترابطًا بين المحادثات — وهو الخيار الافتراضي الموصى به للوكلاء الحواريين. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | تحتاج إلى بنية JSON مخصصة، أو نقطة نهاية شبيهة بخطاف الويب، أو معالجة غير حوارية. |
 
-نظرًا إلى أن **Responses API هي واجهة API الأساسية لتطوير الوكلاء في Foundry**، ابدأ باستخدام `ResponsesHostServer` مع معظم الوكلاء.
+نظرًا إلى أن **واجهة Responses API هي الواجهة الأساسية لتطوير الوكلاء في Foundry**, ابدأ باستخدام `ResponsesHostServer` معظم الوكلاء.
 
-**3. تكوين متغيرات البيئة** (‏`az login` أولاً حتى يتمكن `DefaultAzureCredential` من المصادقة):
+**3. إعداد متغيرات البيئة** (`az login` أولًا، لكي يتمكن `DefaultAzureCredential` من المصادقة):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-عند تشغيل الوكيل لاحقًا بوصفه وكيلاً مستضافًا في Foundry، تحقن المنصة `FOUNDRY_PROJECT_ENDPOINT` تلقائيًا.
+عندما يعمل الوكيل لاحقًا بصفته وكيلًا مستضافًا في Foundry، تحقن المنصة `FOUNDRY_PROJECT_ENDPOINT` تلقائيًا.
 
 **4. إتاحة وكيل LangGraph عبر بروتوكول Responses:**
 
@@ -439,19 +517,19 @@ if __name__ == "__main__":
 
 **السلوكيات الأساسية:**
 
-- **المحادثات**: يواصل العملاء المحادثة بتمرير `previous_response_id` أو معرّف `conversation`. إذا جُمّع الرسم البياني باستخدام نقطة تحقق LangGraph، يربط Foundry حالة المحادثة بنقطة التحقق (استخدم نقطة تحقق دائمة في الإنتاج؛ ويكفي `MemorySaver` للاختبار المحلي).
-- **تدخل الإنسان**: إذا كان الرسم البياني يستخدم `interrupt()` في LangGraph، فإن `ResponsesHostServer` يعرض المقاطعة المعلّقة كعنصر `function_call` / `mcp_approval_request`، ويستأنف العملاء التنفيذ باستخدام `function_call_output` / `mcp_approval_response` مطابق.
-- **النشر على Foundry**: لا يُعد مثال `ResponsesHostServer` المحلي هذا، بمفرده، قالبًا للنشر على Foundry. لإجراء نشر فعلي، اتبع [دليل البدء السريع الحالي للوكلاء المستضافين](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)، واختر مسار LangChain/LangGraph، واستخدم [نموذج الوكيل المستضاف على Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) الذي تتم صيانته. يتطلب النشر دور **مدير مشروع Foundry** ومتطلبات مسبقة إضافية للمشروع؛ راجع القالب قبل توفير الموارد.
+- **المحادثات**: يواصل العملاء المحادثة عبر تمرير `previous_response_id` أو معرّف `conversation` المحادثة. إذا جُمّع الرسم البياني باستخدام أداة حفظ نقاط التحقق في LangGraph، يربط Foundry حالة المحادثة بنقطة التحقق (استخدم أداة حفظ نقاط تحقق دائمة في بيئة الإنتاج؛ أما `MemorySaver` فيناسب الاختبار المحلي).
+- **التفاعل البشري أثناء التنفيذ**: إذا كان الرسم البياني يستخدم `interrupt()`, `ResponsesHostServer` فإنه يعرض المقاطعة المعلّقة كعنصر `function_call` / `mcp_approval_request` ، ويستأنف العملاء التنفيذ باستخدام عنصر مطابق `function_call_output` / `mcp_approval_response`.
+- **النشر على Foundry**: هذا `ResponsesHostServer` المثال ليس، بحد ذاته، قالبًا لنشر على Foundry. لنشر فعلي، اتبع دليل البدء السريع الحالي للوكلاء المستضافة [دليل البدء السريع للوكلاء المستضافة](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)، واختر مسار LangChain/مسار LangGraph، واستخدم العينة المعتمدة [عينة الوكلاء المستضافة في Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)يتطلب النشر دور **مدير مشروع Foundry** ومتطلبات إضافية للمشروع؛ راجع القالب قبل توفير الموارد.
 
-يوجد إصدار محلي قابل للتشغيل من هذا المثال في [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). للاطلاع على الدليل الكامل لاستضافة LangGraph، بما في ذلك بروتوكول Invocations ومخططات الطلبات المخصصة واستكشاف الأخطاء وإصلاحها، راجع [استضافة وكلاء LangGraph كعملاء مستضافين في Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+تجد إصدارًا محليًا قابلًا للتشغيل من هذا المثال في [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). للاطلاع على الدليل الكامل لاستضافة LangGraph، بما في ذلك بروتوكول Invocations ومخططات الطلبات المخصصة واستكشاف الأخطاء وإصلاحها، راجع [استضافة وكلاء LangGraph بوصفهم وكلاء مستضافة في Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
-## نماذج التعليمات البرمجية 
+## عينات التعليمات البرمجية 
 
-يمكن العثور على نماذج التعليمات البرمجية لـ Microsoft Agent Framework في هذا المستودع ضمن ملفات `xx-python-agent-framework` و`xx-dotnet-agent-framework`.
+يمكن العثور على عينات التعليمات البرمجية الخاصة بإطار عمل Microsoft Agent في هذا المستودع ضمن `xx-python-agent-framework` و `xx-dotnet-agent-framework` الملفات.
 
-## هل لديك المزيد من الأسئلة حول Microsoft Agent Framework؟
+## هل لديك المزيد من الأسئلة حول إطار عمل Microsoft Agent؟
 
-انضم إلى [Discord الخاص بـ Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) للتعرّف على متعلمين آخرين، وحضور الساعات المكتبية، والحصول على إجابات عن أسئلتك حول وكلاء الذكاء الاصطناعي.
+انضم إلى [Discord الخاص بـ Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) للتواصل مع متعلمين آخرين، وحضور ساعات الاستقبال، والحصول على إجابات عن أسئلتك حول وكلاء الذكاء الاصطناعي.
 ## الدرس السابق
 
 [الذاكرة لوكلاء الذكاء الاصطناعي](../13-agent-memory/README.md)

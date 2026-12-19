@@ -1,28 +1,28 @@
-# Beiträge
+# Mitwirken
 
-Dieses Projekt freut sich über Beiträge und Vorschläge. Die meisten Beiträge erfordern, dass Sie einer Contributor License Agreement (CLA) zustimmen, in der Sie erklären, dass Sie das Recht haben und tatsächlich gewähren, uns die Rechte zur Nutzung Ihres Beitrags einzuräumen. Für Details besuchen Sie <https://cla.opensource.microsoft.com>.
+Dieses Projekt freut sich über Beiträge und Vorschläge. Für die meisten Beiträge musst du einer Contributor License Agreement (CLA) zustimmen, in der du erklärst, dass du berechtigt bist und uns tatsächlich die Rechte zur Nutzung deines Beitrags einräumst. Weitere Informationen findest du unter <https://cla.opensource.microsoft.com>.
 
-Wenn Sie eine Pull-Anfrage einreichen, wird ein CLA-Bot automatisch feststellen, ob Sie eine CLA bereitstellen müssen, und die Pull-Anfrage entsprechend kennzeichnen. Befolgen Sie die Anweisungen des Bots. Dies müssen Sie nur einmal für Repositories tun, die die Microsoft CLA verwenden.
+Wenn du einen Pull Request einreichst, prüft ein CLA-Bot automatisch, ob du ein CLA bereitstellen musst, und kennzeichnet den Pull Request entsprechend. Folge den Anweisungen des Bots. Dies musst du nur einmal für alle Repositories tun, die das Microsoft CLA verwenden.
 
 ## Verhaltenskodex
 
-Dieses Projekt hat den [Microsoft Open Source Verhaltenskodex](https://opensource.microsoft.com/codeofconduct/) übernommen. Für weitere Informationen siehe die [FAQ zum Verhaltenskodex](https://opensource.microsoft.com/codeofconduct/faq/) oder kontaktieren Sie [opencode@microsoft.com](mailto:opencode@microsoft.com) bei zusätzlichen Fragen oder Kommentaren.
+Für dieses Projekt gilt der [Microsoft-Verhaltenskodex für Open Source](https://opensource.microsoft.com/codeofconduct/). Weitere Informationen findest du in den [FAQ zum Verhaltenskodex](https://opensource.microsoft.com/codeofconduct/faq/) oder wende dich an [opencode@microsoft.com](mailto:opencode@microsoft.com) wenn du weitere Fragen oder Anmerkungen hast.
 
-## Richtlinien für Pull-Anfragen
+## Richtlinien für Pull Requests
 
-- Halten Sie jede Pull-Anfrage auf eine logische Änderung fokussiert.
-- Testen Sie betroffene Notebooks und Codebeispiele vor dem Einreichen.
-- Aktualisieren Sie die relevante Lektionendokumentation beim Hinzufügen oder Ändern eines Beispiels.
-- Bearbeiten Sie nur englische Quellinhalte. Übersetzungen werden durch den automatisierten Übersetzungsworkflow gepflegt.
-- Committen Sie keine Zugangsdaten, `.env`-Dateien, temporären Dateien oder generierten Entwicklungsartefakte.
+- Beschränke jeden Pull Request auf eine zusammenhängende Änderung.
+- Teste betroffene Notebooks und Codebeispiele, bevor du sie einreichst.
+- Aktualisiere beim Hinzufügen oder Ändern eines Beispiels die zugehörige Kursdokumentation.
+- Bearbeite nur englische Quellinhalte. Übersetzungen werden durch den automatisierten Übersetzungsworkflow gepflegt.
+- Committe keine Zugangsdaten, `.env` Dateien, temporäre Dateien oder generierte Entwicklungsartefakte.
 
 ## Redaktioneller Umfang und Produkte von Drittanbietern
 
-Dieses Curriculum konzentriert sich auf Microsoft-Technologien und herstellerneutrale offene Standards. Beiträge sollten einem klaren Bildungszweck dienen und dürfen nicht in erster Linie dazu bestimmt sein, ein kommerzielles Drittanbieterprodukt, gehosteten Dienst, Model-Router, SDK, MCP-Server oder anderes herstellerspezifisches Angebot einzuführen oder zu bewerben.
+Dieser Lehrplan konzentriert sich auf Microsoft-Technologien und herstellerneutrale offene Standards. Beiträge sollten einem klaren Bildungszweck dienen und dürfen nicht hauptsächlich dazu gedacht sein, ein kommerzielles Produkt, einen gehosteten Dienst, einen Modell-Router, ein SDK, einen MCP-Server oder ein anderes herstellerspezifisches Angebot eines Drittanbieters einzuführen oder zu bewerben.
 
-Open-Source-Software und Drittanbieterabhängigkeiten dürfen referenziert werden, wenn sie notwendig sind, um einen offenen Standard oder Interoperabilitätsszenario zu erklären, neutral dargestellt werden und nicht im Mittelpunkt eines Herstellerprodukts oder gehosteten Endpunkts stehen. Wenn Ihr vorgeschlagener Beitrag ein herstellerspezifisches Produkt oder einen Dienst beinhaltet, eröffnen Sie ein Issue und holen Sie die Zustimmung der Maintainer ein, bevor Sie eine Pull-Anfrage einreichen.
+Open-Source-Software und Abhängigkeiten von Drittanbietern dürfen erwähnt werden, wenn dies nötig ist, um einen offenen Standard oder ein Interoperabilitätsszenario zu erläutern, sie neutral dargestellt werden und kein Produkt oder gehosteter Endpunkt eines Anbieters im Mittelpunkt steht. Wenn dein vorgeschlagener Beitrag ein herstellerspezifisches Produkt oder einen entsprechenden Dienst umfasst, eröffne ein Issue und hole die Zustimmung der Maintainer ein, bevor du einen Pull Request einreichst.
 
-Beiträger müssen jede relevante Beschäftigung, Eigentümerschaft, Sponsoring oder andere Verbindung zu einem in ihrem Beitrag referenzierten Produkt oder Dienst offenlegen. Fügen Sie keine unbelegten Preis-, Leistungs-, Sicherheits-, Datenschutz- oder Vergleichsaussagen hinzu. Ausführbare Beispiele dürfen standardmäßig keine Lerndaten übertragen oder öffentliche Aktionen über einen externen Drittanbieterdienst ausführen.
+Mitwirkende müssen alle relevanten Beschäftigungsverhältnisse, Eigentumsverhältnisse, Sponsoringverhältnisse oder sonstigen Verbindungen zu einem Produkt oder Dienst offenlegen, der in ihrem Beitrag erwähnt wird. Füge keine unbelegten Aussagen zu Preisen, Leistung, Sicherheit, Datenschutz oder Vergleichen hinzu. Ausführbare Beispiele dürfen standardmäßig weder Lerndaten übertragen noch über einen externen Dienst eines Drittanbieters öffentliche Aktionen ausführen.
 
 ---
 
