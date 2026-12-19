@@ -56,10 +56,11 @@
     "translation_date": "2026-12-18T23:51:56+00:00"
   },
   "agent-setup.9bbb8755bf5df672.webp": {
-    "language_code": "bg",
-    "original_hash": "b172f5bfe3ac3bb8658f0b02fbd016cc",
+    "original_hash": "4163652d2dfec91d40a23b3f848ae7d396e125ae6a9a03adb1bb6ff4db982120",
+    "translation_date": "2026-12-19T00:08:24+00:00",
     "source_file": "02-explore-agentic-frameworks/images/agent-setup.png",
-    "translation_date": "2026-01-15T17:18:07+00:00"
+    "language_code": "bg",
+    "status": "succeeded"
   },
   "agentic-design-principles.1cfdf8b6d3cc73c2.webp": {
     "language_code": "bg",
