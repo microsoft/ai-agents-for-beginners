@@ -1,28 +1,28 @@
 # Berkontribusi
 
-Proyek ini menerima kontribusi dan saran. Sebagian besar kontribusi mengharuskan Anda menyetujui Perjanjian Lisensi Kontributor (CLA) yang menyatakan bahwa Anda memiliki hak, dan memang memberikan kepada kami hak untuk menggunakan kontribusi Anda. Untuk detailnya, kunjungi <https://cla.opensource.microsoft.com>.
+Proyek ini menyambut kontribusi dan saran. Sebagian besar kontribusi mengharuskan Anda menyetujui Perjanjian Lisensi Kontributor (CLA) yang menyatakan bahwa Anda berhak untuk memberikan, dan benar-benar memberikan, kepada kami hak untuk menggunakan kontribusi Anda. Untuk detailnya, kunjungi <https://cla.opensource.microsoft.com>.
 
-Ketika Anda mengirim permintaan tarik, bot CLA akan secara otomatis menentukan apakah Anda perlu menyediakan CLA dan memberi dekorasi pada permintaan tarik sesuai kebutuhan. Ikuti instruksi yang diberikan oleh bot. Anda hanya perlu melakukan ini sekali di seluruh repositori yang menggunakan Microsoft CLA.
+Saat Anda mengirimkan pull request, bot CLA akan secara otomatis menentukan apakah Anda perlu memberikan CLA dan menandai pull request tersebut sebagaimana mestinya. Ikuti instruksi yang diberikan oleh bot. Anda hanya perlu melakukannya satu kali untuk semua repositori yang menggunakan CLA Microsoft.
 
 ## Kode Etik
 
-Proyek ini telah mengadopsi [Kode Etik Open Source Microsoft](https://opensource.microsoft.com/codeofconduct/). Untuk informasi lebih lanjut, lihat [FAQ Kode Etik](https://opensource.microsoft.com/codeofconduct/faq/) atau hubungi [opencode@microsoft.com](mailto:opencode@microsoft.com) untuk pertanyaan atau komentar tambahan.
+Proyek ini telah mengadopsi [Kode Etik Sumber Terbuka Microsoft](https://opensource.microsoft.com/codeofconduct/). Untuk informasi lebih lanjut, lihat [FAQ Kode Etik](https://opensource.microsoft.com/codeofconduct/faq/) atau hubungi [opencode@microsoft.com](mailto:opencode@microsoft.com) jika ada pertanyaan atau komentar tambahan.
 
-## Panduan permintaan tarik
+## Panduan pull request
 
-- Jaga agar setiap permintaan tarik fokus pada satu perubahan logis.
-- Uji notebook dan contoh kode yang terpengaruh sebelum mengirim.
-- Perbarui dokumentasi pelajaran terkait saat menambahkan atau mengubah contoh.
-- Sunting hanya konten sumber bahasa Inggris. Terjemahan dipelihara oleh alur kerja terjemahan otomatis.
-- Jangan komit kredensial, file `.env`, file sementara, atau artefak pengembangan yang dihasilkan.
+- Pastikan setiap pull request berfokus pada satu perubahan yang logis.
+- Uji notebook dan contoh kode yang terdampak sebelum mengirimkannya.
+- Perbarui dokumentasi pelajaran yang relevan saat menambahkan atau mengubah contoh.
+- Hanya edit konten sumber berbahasa Inggris. Terjemahan dikelola oleh alur kerja penerjemahan otomatis.
+- Jangan commit kredensial, `.env` berkas, berkas sementara, atau artefak pengembangan yang dihasilkan.
 
-## Lingkup editorial dan produk pihak ketiga
+## Cakupan editorial dan produk pihak ketiga
 
-Kurikulum ini berfokus pada teknologi Microsoft dan standar terbuka netral vendor. Kontribusi harus memiliki tujuan edukasi yang jelas dan tidak boleh terutama dimaksudkan untuk memperkenalkan atau mempromosikan produk komersial pihak ketiga, layanan yang dihosting, router model, SDK, server MCP, atau penawaran spesifik vendor lainnya.
+Kurikulum ini berfokus pada teknologi Microsoft dan standar terbuka yang netral terhadap vendor. Kontribusi harus memiliki tujuan edukatif yang jelas dan tidak boleh terutama dimaksudkan untuk memperkenalkan atau mempromosikan produk komersial pihak ketiga, layanan terhosting, perute model, SDK, server MCP, atau penawaran spesifik vendor lainnya.
 
-Perangkat lunak sumber terbuka dan ketergantungan pihak ketiga dapat disebutkan saat diperlukan untuk menjelaskan standar terbuka atau skenario interoperabilitas, disajikan secara netral, dan tidak berpusat pada produk vendor atau titik akhir yang dihosting. Jika kontribusi yang diusulkan mencakup produk atau layanan spesifik vendor, buat isu dan dapatkan persetujuan pemelihara sebelum mengirim permintaan tarik.
+Perangkat lunak sumber terbuka dan dependensi pihak ketiga dapat disebutkan jika diperlukan untuk menjelaskan standar terbuka atau skenario interoperabilitas, disajikan secara netral, dan tidak berfokus pada produk atau endpoint terhosting milik vendor. Jika kontribusi yang Anda usulkan mencakup produk atau layanan spesifik vendor, buat issue dan dapatkan persetujuan maintainer sebelum mengirimkan pull request.
 
-Kontributor harus mengungkapkan setiap pekerjaan, kepemilikan, sponsor, atau afiliasi terkait dengan produk atau layanan yang dirujuk dalam kontribusi mereka. Jangan sertakan klaim harga, kinerja, keamanan, privasi, atau perbandingan yang tidak didukung. Contoh yang dapat dijalankan tidak boleh mengirim data pembelajar atau melakukan tindakan publik melalui layanan pihak ketiga eksternal secara default.
+Kontributor harus mengungkapkan pekerjaan, kepemilikan, sponsor, atau afiliasi lain yang relevan dengan produk atau layanan yang disebutkan dalam kontribusinya. Jangan sertakan klaim harga, kinerja, keamanan, privasi, atau perbandingan yang tidak didukung. Secara default, contoh yang dapat dijalankan tidak boleh mengirimkan data pembelajar atau melakukan tindakan publik melalui layanan eksternal pihak ketiga.
 
 ---
 

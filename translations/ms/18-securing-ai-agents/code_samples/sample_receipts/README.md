@@ -1,25 +1,25 @@
-# Contoh Fikstur Resit
+# Contoh Fail Resit
 
-Empat fail resit yang telah dijana terlebih dahulu untuk pemeriksaan tanpa menjalankan buku nota.
+Empat fail resit yang dijana terlebih dahulu untuk diperiksa tanpa menjalankan buku nota.
 
-| Fail | Apa itu |
+| Fail | Perihal |
 |---|---|
-| `01_valid_receipt.json` | Resit sah yang ditandatangani untuk panggilan alat `lookup_flights`. Pengesahan mengembalikan Nilai Benar. |
-| `02_tampered_receipt.json` | Resit yang sama dengan satu medan diubah selepas penandatanganan. Pengesahan mengembalikan Nilai Salah. |
-| `03_chain_three_receipts.json` | Rantaian tiga resit sah (carian, tahan, tempah) dengan `previous_receipt_hash` yang menghubungkan setiap satu ke yang sebelumnya. |
-| `04_resigned_receipt.json` | Resit yang sama telah diubah suai dan kemudian ditandatangani semula oleh penyerang, dengan kekunci awam penyerang disematkan. Disahkan terhadap kekunci di dalamnya. Gagal disahkan terhadap kekunci penerbit. |
+| `01_valid_receipt.json` | Resit bertandatangan yang sah untuk `lookup_flights` Pengesahan mengembalikan True. |
+| `02_tampered_receipt.json` | Resit yang sama dengan satu medan diubah suai selepas ditandatangani. Pengesahan mengembalikan False. |
+| `03_chain_three_receipts.json` | Rantaian tiga resit yang sah (carian, tahan, tempah) dengan `previous_receipt_hash` setiap satunya dipautkan kepada resit sebelumnya. |
+| `04_resigned_receipt.json` | Resit yang sama, diusik kemudian ditandatangani semula oleh penyerang, dengan kunci awam penyerang sendiri disematkan di dalamnya. Lulus pengesahan menggunakan kunci di dalamnya. Gagal menggunakan kunci pengeluar. |
 
-Kecacatan menandatangani bait JCS kanonik terus dengan Ed25519.
-SHA-256 masih digunakan untuk hash kandungan dan pautan rantaian resit, bukan sebagai
-pra-hash tambahan sebelum penandatanganan.
+Fixture ini menandatangani bait JCS kanonik bagi muatan secara langsung menggunakan Ed25519.
+SHA-256 masih digunakan untuk digest kandungan dan pautan rantaian resit, bukan sebagai
+prapencincangan tambahan sebelum penandatanganan.
 
 ## Mengesahkan sampel
 
-Dalam `18-signed-receipts.ipynb`, jalankan Setup dan Bahagian 1 hingga 3 terlebih dahulu.
-Bahagian 3 mentakrifkan `verify_chain`; Bahagian 1 dan 2 sahaja tidak mencukupi.
-Kemudian jalankan blok berikut dalam sel baru, dengan direktori kerja buku nota
-ditetapkan kepada `18-securing-ai-agents/code_samples`. Laluan kecacatan di bawah adalah relatif
-kepada direktori itu.
+Dalam `18-signed-receipts.ipynb`, jalankan Setup dan Sections 1 hingga 3 terlebih dahulu.
+Bahagian 3 mentakrifkan `verify_chain`; Sections 1 dan 2 sahaja tidak mencukupi.
+Kemudian jalankan blok berikut dalam sel baharu, dengan direktori kerja buku nota
+ditetapkan kepada `18-securing-ai-agents/code_samples`. Laluan fixture di bawah adalah relatif
+kepada direktori tersebut.
 
 ```python
 import json
@@ -51,57 +51,57 @@ print(f"Forged, checked against issuer key:  "
       f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-### Memeriksa contoh tanpa Jupyter
+### Menyemak contoh tanpa Jupyter
 
-Dari akar repositori, pasang kebergantungan pelajaran dan jalankan:
+Dari akar repositori, pasang kebergantungan pengajaran dan jalankan:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Ujian ini menjalankan contoh Python buku nota dan blok README yang tepat
-di atas. Ia juga memeriksa bahawa pengubahan dan kekunci tidak berpinned ditolak oleh
-pemeriksa. Ujian melangkau sel setup `%pip` buku nota kerana kebergantungan
-dipasang secara berasingan. Ia tidak mengubah buku nota atau kecacatan.
+Ujian ini menjalankan contoh Python dalam buku nota dan blok README yang tepat
+di atas. Ujian ini juga menyemak bahawa pengusikan dan kunci yang tidak dipinkan ditolak oleh
+pengesah. Ujian ini melangkau sel `%pip` persediaan buku nota kerana kebergantungan
+dipasang secara berasingan. Ujian ini tidak mengubah buku nota atau fixture.
 
-## Bagaimana ini dijana
+## Cara fixture ini dijana
 
-Kecacatan menggunakan laluan kod yang sama dengan buku nota, dengan satu kekunci
-tandatangan tetap dan cap masa tetap untuk penghasilan semula bait. Untuk menjana semula:
+Fixture ini menggunakan laluan kod yang sama seperti buku nota, dengan satu kunci penandatanganan tetap
+dan cap masa tetap untuk kebolehulangan bait. Untuk menjana semula:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Skrip berada di `generate_fixtures.py` dalam direktori ini.)
+(Skrip terletak di `generate_fixtures.py` dalam direktori ini.)
 
-`../test_signed_receipts.py` memeriksa semua ini secara automatik: ia menjalankan
-kod buku nota, mengesahkan keempat-empat kecacatan ini dengan buku nota
-`verify_receipt` dan `verify_chain`, dan mengesahkan bahawa menjana semula
-kecacatan memberikan bait yang sama. Dari `code_samples`:
+`../test_signed_receipts.py` menyemak semua ini secara automatik: ia menjalankan kod
+buku nota, mengesahkan empat fixture ini menggunakan
+`verify_receipt` buku nota dan `verify_chain`, serta mengesahkan bahawa penjanaan semula
+fixture menghasilkan bait yang sama. Dari `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Apa yang pelajar pelajari dari memeriksa JSON mentah
+## Perkara yang dipelajari pelajar dengan memeriksa JSON mentah
 
-Membaca format resit mentah membina intuisi yang sel-sel dalam buku nota
-tidak selalu sediakan. Pelajar yang memeriksa JSON biasanya menyedari:
+Membaca format resit mentah membina pemahaman yang tidak selalu diberikan oleh sel-sel
+dalam buku nota. Pelajar yang meneliti JSON sering menyedari bahawa:
 
-1. Tandatangan ialah rentetan base64url yang samar, tetapi setiap medan lain ialah JSON terbaca biasa.
-   Tandatangan tidak menyulitkan kandungan; ia mengesahkan kandungan itu.
-2. `public_key` disematkan dalam resit, yang menjadikan fail
-   berdiri sendiri tetapi bukan apa yang diaudit pengesah. Bandingkan
-   `02_tampered_receipt.json` dengan `04_resigned_receipt.json`: kedua-duanya
-   diubah selepas penandatanganan, tetapi yang kedua ditandatangani semula dengan kekunci
-   sendiri penyerang, jadi ia disahkan dengan kekunci yang dibawa. Kekunci yang disemat
-   memberitahu anda fail adalah konsisten secara dalaman. Hanya kekunci yang diperoleh
+1. Tandatangan ialah rentetan base64url legap, tetapi setiap medan lain ialah JSON
+   yang boleh dibaca. Tandatangan tidak menyulitkan kandungan; tandatangan mengesahkannya.
+2. Kunci `public_key` disematkan di dalam resit, menjadikan fail itu
+   serba lengkap tetapi bukan kunci yang digunakan juruaudit untuk pengesahan. Bandingkan
+   `02_tampered_receipt.json` dengan `04_resigned_receipt.json`: kedua-duanya telah
+   diubah selepas ditandatangani, tetapi yang kedua ditandatangani semula menggunakan
+   kunci penyerang sendiri, maka ia lulus pengesahan menggunakan kunci yang dibawanya. Kunci terbenam
+   memberitahu anda bahawa fail itu konsisten secara dalaman. Hanya kunci yang diperoleh
    dari tempat lain memberitahu anda siapa yang mengeluarkannya.
-3. Mengubah satu aksara mana-mana medan di luar `signature`, kemudian
-   membandingkan semula fail ini dengan `02_tampered_receipt.json` menjadikan
-   mekanisme tahap bait itu nyata.
+3. Mengubah satu aksara dalam mana-mana medan di luar `signature`, kemudian
+   membandingkan semula fail ini dengan `02_tampered_receipt.json`, menjadikan mekanisme peringkat bait
+   lebih nyata.
 
 ---
 

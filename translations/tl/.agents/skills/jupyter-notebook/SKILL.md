@@ -1,29 +1,25 @@
 ---
 name: jupyter-notebook
-description: Gamitin kapag humihiling ang gumagamit na gumawa, mag-scaffold, o mag-edit
-  ng mga Jupyter notebook (`.ipynb`) para sa mga eksperimento, eksplorasyon, o tutorial;
-  mas piliin ang mga naka-bundle na template at patakbuhin ang helper script na `new_notebook.py`
-  upang makabuo ng malinis na panimulang notebook.
 ---
 # Kasanayan sa Jupyter Notebook
 
-Gumawa ng malinis, nare-reproduce na mga Jupyter notebook para sa dalawang pangunahing modo:
+Gumawa ng malinis at madaling uliting mga Jupyter notebook para sa dalawang pangunahing gamit:
 
-- Mga eksperimento at pagsusuring eksploratoryo
-- Mga tutorial at mga hakbang-hakbang na gabay na nakatuon sa pagtuturo
+- Mga eksperimento at eksploratoryong pagsusuri
+- Mga tutorial at gabay na nakatuon sa pagtuturo
 
-Mas mainam gamitin ang mga kalakip na template at ang script na tumutulong para sa magkakatugmang istruktura at mas kaunting pagkakamali sa JSON.
+Mas mainam gamitin ang mga kasamang template at helper script para sa pare-parehong istruktura at maiwasan ang mga pagkakamali sa JSON.
 
-## Kailan gagamitin
+## Kailan ito gagamitin
 - Gumawa ng bagong `.ipynb` notebook mula sa simula.
-- I-convert ang magaspang na mga tala o mga script sa isang istrukturadong notebook.
-- I-refactor ang umiiral na notebook upang maging mas reproducible at madaling silipin.
-- Bumuo ng mga eksperimento o tutorial na babasahin o muling patatakbuhin ng ibang tao.
+- Gawing organisadong notebook ang mga di-pormal na tala o script.
+- Ayusin muli ang isang umiiral na notebook para mas madali itong ulitin at basahin nang mabilis.
+- Bumuo ng mga eksperimento o tutorial na babasahin o muling tatakbuhin ng iba.
 
-## Puno ng desisyon
-- Kung ang kahilingan ay eksploratoryo, analitikal, o pinapatakbo ng hipotesis, piliin `experiment`.
-- Kung ang kahilingan ay instruksiyonal, hakbang-hakbang, o tiyak sa madla, piliin `tutorial`.
-- Kung ine-edit ang umiiral na notebook, ituring ito bilang refactor: panatilihin ang layunin at pagbutihin ang istruktura.
+## Puno ng pagpapasya
+- Kung eksploratoryo, analitikal, o nakabatay sa hypothesis ang kahilingan, piliin ang `experiment`.
+- Kung panturo, sunod-sunod na hakbang, o para sa isang partikular na tagapakinig ang kahilingan, piliin ang `tutorial`.
+- Kung nag-eedit ng umiiral na notebook, ituring ito bilang muling pagsasaayos: panatilihin ang layunin at pagandahin ang istruktura.
 
 ## Landas ng kasanayan (itakda nang isang beses)
 
@@ -32,15 +28,15 @@ export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-Ang mga skill na naka-scope sa user ay ini-install sa ilalim ng `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+Ini-install ang mga kasanayang para sa isang user sa `$CODEX_HOME/skills` (default: `~/.codex/skills`).
 
 ## Daloy ng trabaho
-1. I-lock ang intensyon.
-   Tukuyin ang uri ng notebook: `experiment` o `tutorial`.
-   Itala ang layunin, madla, at kung ano ang itsura ng "tapos".
+1. Tukuyin ang layunin.
+Tukuyin ang uri ng notebook: `experiment` o `tutorial`.
+Itala ang layunin, tagapakinig, at kung ano ang maituturing na "tapos na".
 
-2. Gumawa ng balangkas mula sa template.
-   Gamitin ang helper script upang maiwasan ang manu-manong paglikha ng raw notebook JSON.
+2. Simulan gamit ang template.
+Gamitin ang helper script upang maiwasang manu-manong isulat ang hilaw na JSON ng notebook.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Punuan ang notebook ng maliliit at maaaring patakbuhing mga hakbang.
-   Panatilihin ang bawat code cell na nakatuon sa isang hakbang.
-   Magdagdag ng maiikling markdown cell na nagpapaliwanag ng layunin at inaasahang resulta.
-   Iwasan ang malalaki at maingay na outputs kapag sapat ang maikling buod.
+3. Punan ang notebook ng maliliit at maaaring patakbuhing hakbang.
+Ituon ang bawat code cell sa iisang hakbang.
+Magdagdag ng maiikling Markdown cell na nagpapaliwanag sa layunin at inaasahang resulta.
+Iwasan ang malalaki at maingay na output kung sapat na ang maikling buod.
 
-4. Gamitin ang tamang pattern.
-   Para sa mga eksperimento, sundin ang `references/experiment-patterns.md`.
-   Para sa mga tutorial, sundin ang `references/tutorial-patterns.md`.
+4. Ilapat ang angkop na padron.
+Para sa mga eksperimento, sundin ang `references/experiment-patterns.md`.
+Para sa mga tutorial, sundin ang `references/tutorial-patterns.md`.
 
-5. Mag-edit nang ligtas kapag nagtatrabaho sa umiiral na mga notebook.
-   Panatilihin ang istruktura ng notebook; iwasang i-reorder ang mga cell maliban kung pinapabuti nito ang daloy mula itaas pababa.
-   Mas piliin ang tumpak na pag-edit kaysa sa buong muling pagsusulat.
-   Kung kailangan mong i-edit ang raw JSON, repasuhin muna ang `references/notebook-structure.md`.
+5. Mag-edit nang ligtas kapag nagtatrabaho sa mga umiiral na notebook.
+Panatilihin ang istruktura ng notebook; iwasang baguhin ang pagkakasunod-sunod ng mga cell maliban kung mapapahusay nito ang daloy mula simula hanggang dulo.
+Mas mainam ang mga tiyak na pagbabago kaysa lubusang pagsulat muli.
+Kung kailangan mong direktang i-edit ang hilaw na JSON, suriin muna ang `references/notebook-structure.md` bago ang iba pa.
 
-6. I-validate ang resulta.
-   Patakbuhin ang notebook mula itaas pababa kapag pinapayagan ng kapaligiran.
-   Kung hindi posible ang pag-e-execute, sabihin ito nang malinaw at ilahad kung paano i-validate nang lokal.
-   Gamitin ang final pass checklist sa `references/quality-checklist.md`.
+6. Patunayan ang resulta.
+Patakbuhin ang notebook mula simula hanggang dulo kung pinapayagan ng kapaligiran.
+Kung hindi ito maaaring patakbuhin, tahasang sabihin ito at ilahad kung paano ito mabe-verify nang lokal.
+Gamitin ang checklist ng huling pagsusuri sa `references/quality-checklist.md`.
 
 ## Mga template at helper script
 - Matatagpuan ang mga template sa `assets/experiment-template.ipynb` at `assets/tutorial-template.ipynb`.
-- Ina-load ng helper script ang isang template, ina-update ang title cell, at sumusulat ng notebook.
+- Naglo-load ang helper script ng template, ina-update ang cell ng pamagat, at nagsusulat ng notebook.
 
-Script path:
+Lokasyon ng script:
 - `$JUPYTER_NOTEBOOK_CLI` (default na naka-install: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Mga konbensyon para sa temp at output
-- Gamitin ang `tmp/jupyter-notebook/` para sa mga pansamantalang file; tanggalin kapag tapos.
-- Isulat ang mga huling artifact sa ilalim ng `output/jupyter-notebook/` kapag nagtatrabaho sa repo na ito.
-- Gumamit ng matatag at naglalarawang mga filename (halimbawa, `ablation-temperature.ipynb`).
+## Mga tuntunin para sa pansamantala at output na mga file
+- Gamitin ang `tmp/jupyter-notebook/` para sa mga pansamantalang file; burahin ang mga ito kapag tapos na.
+- Isulat ang mga panghuling artifact sa `output/jupyter-notebook/` kapag nagtatrabaho sa repo na ito.
+- Gumamit ng matatag at mapaglarawang mga filename (halimbawa, `ablation-temperature.ipynb`).
 
-## Mga dependency (i-install lamang kapag kailangan)
-Mas mainam gamitin ang `uv` para sa pamamahala ng dependency.
+## Mga dependency (mag-install lamang kapag kailangan)
+Mas mainam gamitin ang `uv` para sa pamamahala ng mga dependency.
 
-Opsyonal na mga Python package para sa lokal na pag-execute ng notebook:
+Mga opsyonal na Python package para sa lokal na pagpapatakbo ng notebook:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-Ang kalakip na scaffold script ay gumagamit lamang ng Python standard library at hindi nangangailangan ng dagdag na mga dependency.
+Karaniwang Python library lamang ang ginagamit ng kasamang scaffold script, kaya hindi nito kailangan ng mga karagdagang dependency.
 
 ## Kapaligiran
-Walang kinakailangang environment variables.
+Walang kinakailangang variable ng kapaligiran.
 
 ## Mapa ng sanggunian
-- `references/experiment-patterns.md`: istruktura ng eksperimento at heuristika.
+- `references/experiment-patterns.md`: istruktura at mga heuristic ng eksperimento.
 - `references/tutorial-patterns.md`: istruktura ng tutorial at daloy ng pagtuturo.
-- `references/notebook-structure.md`: hugis ng notebook JSON at mga patakarang ligtas sa pag-edit.
-- `references/quality-checklist.md`: panghuling checklist para sa pag-validate.
+- `references/notebook-structure.md`: hugis ng JSON ng notebook at mga tuntunin sa ligtas na pag-edit.
+- `references/quality-checklist.md`: checklist ng panghuling pagpapatunay.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Paunawa:
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagaman nagsusumikap kami para sa katumpakan, pakitandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o mga di-tumpak na impormasyon. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na opisyal na sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasaling‑tao. Hindi kami mananagot para sa anumang hindi pagkakaunawaan o maling interpretasyon na magmumula sa paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

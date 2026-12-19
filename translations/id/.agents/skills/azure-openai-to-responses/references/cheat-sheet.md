@@ -1,6 +1,6 @@
-# Respon API Cheat Sheet (Python + Azure OpenAI)
+# Panduan Ringkas Responses API (Python + Azure OpenAI)
 
-> Semua potongan kode di bawah mengasumsikan `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` dan `client` sudah diinisialisasi (lihat pengaturan client).
+> Semua cuplikan di bawah mengasumsikan `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` dan `client` sudah diinisialisasi (lihat penyiapan klien).
 
 ## Permintaan dasar
 ```python
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Pengaturan client — EntraID (direkomendasikan)
+## Penyiapan klien — EntraID (direkomendasikan)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Pengaturan client — Kunci API
+## Penyiapan klien — kunci API
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Pengaturan client async — EntraID
+## Penyiapan klien asinkron — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Pengaturan client async — EntraID dengan tenant eksplisit (multi-tenant)
+## Penyiapan klien asinkron — EntraID dengan tenant eksplisit (multi-tenant)
 
-Saat sumber daya Azure OpenAI berada di **tenant berbeda** dari default, kirimkan `tenant_id` secara eksplisit ke kredensial. Ini umum dalam skenario dev/test di mana tenant rumah pengembang berbeda dari tenant sumber daya.
+Ketika sumber daya Azure OpenAI berada di **tenant yang berbeda** daripada tenant default, teruskan `tenant_id` secara eksplisit ke kredensial. Hal ini umum terjadi dalam skenario pengembangan/dan pengujian ketika tenant asal pengembang berbeda dari tenant sumber daya.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential untuk produksi (Azure Container Apps, App Service, dll.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # identitas terkelola yang ditugaskan pengguna
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential untuk pengembangan lokal — tenant_id eksplisit sangat penting
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Rantai: coba identitas terkelola terlebih dahulu, jika gagal gunakan azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Migrasi client async — sebelum/sesudah
+## Migrasi klien asinkron — sebelumnya/sesudahnya
 
-Sebelum (deprecated):
+Sebelumnya (usang):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -114,7 +114,7 @@ resp = await client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Sesudah:
+Sesudahnya:
 ```python
 from openai import AsyncOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Migrasi sinkron penuh — sebelum/sesudah
+## Migrasi sinkron penuh — sebelumnya/sesudahnya
 
-Sebelum (legacy — Azure OpenAI Chat Completions):
+Sebelumnya (lama — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Sesudah (Respon API — endpoint Azure OpenAI v1):
+Sesudahnya (Responses API — endpoint Azure OpenAI v1):
 ```python
 from openai import OpenAI
 import os
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # baris baru di akhir
+        print()  # newline at end
 ```
 
-## Streaming (async)
+## Streaming (asinkron)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -208,48 +208,48 @@ async for event in stream:
 
 ## Streaming aplikasi web — bentuk backend-ke-frontend
 
-Saat memigrasi aplikasi web yang streaming SSE/JSONL ke frontend, **format serialisasi backend** berubah. Rancang output backend baru untuk mempertahankan pola akses frontend yang ada sehingga frontend tidak perlu perubahan.
+Saat memigrasikan aplikasi web yang mengalirkan SSE/JSONL ke frontend, format serialisasi **backend** berubah. Rancang keluaran backend baru agar mempertahankan pola akses frontend yang sudah ada, sehingga frontend tidak perlu diubah.
 
-**Sebelum** — Backend Chat Completions biasanya serialisasi dict `choices[0]` setiap chunk:
+**Sebelumnya** — backend Chat Completions biasanya menserialisasi `choices[0]` dict setiap potongan:
 ```python
-# Lama: dict pilihan penuh yang diserialisasi per potongan
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Pembacaan frontend: `response.delta.content` (jalur dalam ke objek pilihan).
+Frontend membaca: `response.delta.content` (jalur bertingkat ke dalam objek choice).
 
-**Sesudah** — Backend Responses API mengeluarkan bentuk minimal yang mempertahankan jalur akses frontend yang sama:
+**Sesudahnya** — backend Responses API menghasilkan bentuk minimal yang mempertahankan jalur akses frontend yang sama:
 ```python
-# Baru: hanya mengirimkan apa yang dibutuhkan frontend
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Frontend masih membaca `response.delta.content` — **tidak perlu perubahan frontend**.
+Frontend tetap membaca `response.delta.content` — **frontend tidak perlu diubah**.
 
-> **Wawasan kunci**: Bentuk streaming Responses API (`event.type` + `event.delta`) secara fundamental berbeda dari Chat Completions (`chunk.choices[0].delta.content`). Tapi kontrak backend-ke-frontend adalah milik Anda. Bentuk output backend agar sesuai dengan yang sudah diharapkan frontend.
+> **Wawasan utama**: Bentuk streaming Responses API (`event.type` + `event.delta`) secara mendasar berbeda dari Chat Completions (`chunk.choices[0].delta.content`). Namun, kontrak backend-ke-frontend sepenuhnya Anda tentukan. Sesuaikan bentuk keluaran backend dengan yang sudah diharapkan frontend.
 
-## Urutan event streaming
+## Urutan peristiwa streaming
 
-Saat `stream: true`, API mengeluarkan event dalam urutan ini:
-1. `response.created` – objek respon diinisialisasi
-2. `response.in_progress` – generasi dimulai
-3. `response.output_item.added` – item output dibuat
+Ketika `stream: true`, API mengeluarkan peristiwa dengan urutan berikut:
+1. `response.created` – objek respons diinisialisasi
+2. `response.in_progress` – pembuatan dimulai
+3. `response.output_item.added` – item keluaran dibuat
 4. `response.content_part.added` – bagian konten dimulai
-5. `response.output_text.delta` – potongan teks (banyak, masing-masing punya `delta: string`)
-6. `response.output_text.done` – generasi teks selesai
+5. `response.output_text.delta` – potongan teks (– beberapa, masing-masing memiliki `delta: string`)
+6. `response.output_text.done` – pembuatan teks selesai
 7. `response.content_part.done` – bagian konten selesai
-8. `response.output_item.done` – item output selesai
-9. `response.completed` – respon penuh selesai
+8. `response.output_item.done` – item keluaran selesai
+9. `response.completed` – seluruh respons selesai
 
-Untuk streaming teks dasar, hanya tangani `response.output_text.delta` (untuk potongan teks) dan `response.completed` (untuk selesai).
+Untuk streaming teks dasar, tangani hanya `response.output_text.delta` (untuk potongan teks) dan `response.completed` (untuk penyelesaian).
 
-## Penanganan error streaming di aplikasi web
+## Penanganan kesalahan streaming di aplikasi web
 
-Saat streaming di aplikasi web, bungkus iterasi async dalam `try/except` dan hasilkan kesalahan sebagai JSON agar frontend bisa menampilkannya dengan baik (misal, batasan rate, kegagalan sementara):
+Saat melakukan streaming di aplikasi web, bungkus iterasi asinkron dengan `try/except` dan hasilkan kesalahan sebagai JSON agar frontend dapat menampilkannya dengan baik (misalnya, batas laju, kegagalan sementara):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Mengapa ini penting**: Azure OpenAI mengembalikan `429 Too Many Requests` saat pembatasan rate. Tanpa `try/except`, respon streaming mati tanpa suara. Dengan itu, frontend menerima `{"error": "Too Many Requests"}` dan bisa menampilkan prompt coba ulang.
+> **Mengapa ini penting**: Azure OpenAI mengembalikan `429 Too Many Requests` saat pembatasan laju. Tanpa `try/except`, respons streaming terhenti tanpa pemberitahuan. Dengan ini, frontend menerima `{"error": "Too Many Requests"}` dan dapat menampilkan permintaan untuk mencoba lagi.
 
-## Jenis event streaming (SDK Python)
+## Jenis peristiwa streaming (Python SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
 ## Format percakapan
 ```python
-# API Respon mendukung format percakapan melalui array input
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,11 +293,11 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## Penanganan error filter konten
+## Penanganan kesalahan filter konten
 
-Struktur badan error berubah dari Chat Completions ke Responses API.
+Struktur isi kesalahan berubah dari Chat Completions ke Responses API.
 
-Sebelum (Chat Completions):
+Sebelumnya (Chat Completions):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -305,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Sesudah (Responses API):
+Sesudahnya (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 Perbedaan utama:
-- Pembungkus `innererror` **hilang** — detail filter konten kini di tingkat atas `error.body`.
-- `content_filter_result` (tunggal) → `content_filters` (array jamak) berisi `content_filter_results` (jamak) di setiap entri.
-- Setiap entri dalam `content_filters` menyertakan `blocked`, `source_type`, dan `content_filter_results` dengan detail per kategori (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` pembungkusnya **dihilangkan** — detail filter konten kini berada di tingkat teratas `error.body`.
+- `content_filter_result` (tunggal) → `content_filters` (larik jamak) yang berisi `content_filter_results` (bentuk jamak) di dalam setiap entri.
+- Setiap entri dalam `content_filters` mencakup `blocked`, `source_type`dan `content_filter_results` dengan detail per kategori (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Bentuk badan error filter konten Responses API penuh:
+Bentuk lengkap isi kesalahan filter konten Responses API:
 ```json
 {
   "message": "The response was filtered...",
@@ -343,9 +343,9 @@ Bentuk badan error filter konten Responses API penuh:
 
 ## Migrasi HTTP mentah (requests/httpx)
 
-Jika aplikasi memanggil REST Azure OpenAI langsung tanpa SDK:
+Jika aplikasi memanggil REST Azure OpenAI secara langsung alih-alih menggunakan SDK:
 
-Sebelum (Chat Completions):
+Sebelumnya (Chat Completions):
 ```python
 endpoint = f"{azure_endpoint}/openai/deployments/{deployment}/chat/completions?api-version=2024-03-01-preview"
 data = {
@@ -357,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-Sesudah (Responses API):
+Sesudahnya (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Catatan**: `output_text` adalah properti kemudahan pada objek `Response` SDK Python. Respon JSON REST mentah tidak memiliki field `output_text` tingkat atas — teks ada di `output[0].content[0].text`.
+> **Catatan**: `output_text` adalah properti kemudahan pada objek `Response` SDK Python. Respons JSON REST mentah tidak memiliki bidang `output_text` tingkat teratas — teks berada di `output[0].content[0].text`.
 
 ## Percakapan multi-giliran
 ```python
-# Bangun percakapan dengan Responses API
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Tambahkan respons asisten ke percakapan
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Lanjutkan percakapan
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Multi-giliran bertipe konten (eksplisit `input_text`/`output_text`):
+Multi-giliran dengan tipe konten (eksplisit `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Multi-giliran via `previous_response_id` (alternatif)
+### Multi-giliran melalui `previous_response_id` (alternatif)
 
-Alih-alih mengelola array percakapan sendiri, Anda bisa menghubungkan respons
-sisi server menggunakan `previous_response_id`. API menyimpan setiap respons dan
-secara otomatis menyisipkan giliran sebelumnya.
+Alih-alih mengelola larik percakapan sendiri, Anda dapat merangkai respons
+di sisi server menggunakan `previous_response_id`. API menyimpan setiap respons dan
+secara otomatis menambahkan giliran sebelumnya di awal.
 
 ```python
-# Giliran pertama
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Giliran berikutnya — cukup kirim pesan pengguna baru + ID respons sebelumnya
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Kapan menggunakan mana:**
+**Kapan menggunakan yang mana:**
 
 | Pendekatan | Kelebihan | Kekurangan |
 |---|---|---|
-| array `input` (manual) | Kontrol penuh atas sejarah; bisa pangkas/ringkas; tidak perlu penyimpanan sisi server (`store=False`) | Lebih banyak kode; Anda mengelola array |
-| `previous_response_id` | Kode lebih sederhana; penghubung otomatis | Perlu `store=True` (default); percakapan disimpan sisi server; tidak bisa ubah sejarah antar giliran |
+| `input` larik (manual) | Kontrol penuh atas riwayat; dapat memangkas/atau merangkum; tidak memerlukan penyimpanan sisi server (`store=False`) | Lebih banyak kode; Anda mengelola lariknya |
+| `previous_response_id` | Kode lebih sederhana; perangkaian otomatis | Memerlukan `store=True` (default); percakapan disimpan di sisi server; riwayat tidak dapat diubah di antara giliran |
 
-> **Catatan migrasi:** Kebanyakan aplikasi Chat Completions sudah mengelola array pesan sendiri, jadi konversi ke array `input` adalah migrasi 1:1 yang lebih langsung. Gunakan `previous_response_id` untuk kode baru atau saat tidak perlu manipulasi sejarah percakapan.
+> **Catatan migrasi:** Sebagian besar aplikasi Chat Completions sudah mengelola larik pesan sendiri, jadi mengonversinya ke `input` larik merupakan migrasi 1:1 yang lebih langsung. Gunakan `previous_response_id` untuk kode baru atau jika Anda tidak perlu memanipulasi riwayat percakapan.
 
-## Model reasoning seri O (o1, o3-mini, o3, o4-mini)
+## Model penalaran seri O (o1, o3-mini, o3, o4-mini)
 
-Model seri O memiliki batasan parameter unik saat migrasi ke Responses API.
+Model seri O memiliki batasan parameter khusus saat dimigrasikan ke Responses API.
 
 ### Pemetaan parameter untuk seri O
 
 | Chat Completions (seri O) | Responses API | Catatan |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Atur tinggi (4096+) — token reasoning dihitung terhadap batas |
-| `reasoning_effort` | `reasoning.effort` | Biarkan seperti apa adanya jika ada (rendah/sedang/tinggi) |
-| `temperature` | Hapus atau set ke `1` | Seri O hanya menerima `1` |
-| `top_p` | Hapus | Tidak didukung di seri O |
+| `max_completion_tokens` | `max_output_tokens` | Atur ke tinggi (4096+) — token penalaran dihitung dalam batas |
+| `reasoning_effort` | `reasoning.effort` | Pertahankan apa adanya jika ada (rendah/sedang/tinggi) |
+| `temperature` | Hapus atau atur ke `1` | Seri O hanya menerima `1` |
+| `top_p` | Hapus | Tidak didukung pada seri O |
 | `seed` | Hapus | Tidak didukung di Responses API |
 
-### Seri O sebelum/sesudah
+### Seri O sebelumnya/sesudahnya
 
-Sebelum (Chat Completions dengan seri O):
+Sebelumnya (Chat Completions dengan seri O):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -471,7 +471,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Sesudah (Responses API):
+Sesudahnya (Responses API):
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Catatan**: Model seri O mungkin menyimpan output selama reasoning sebelum mengeluarkan delta teks. Streaming tetap bekerja, tapi event pertama `response.output_text.delta` mungkin tiba setelah delay lebih lama dibanding model GPT.
+> **Catatan**: Model seri O mungkin menahan keluaran selama penalaran sebelum mengeluarkan delta teks. Streaming tetap berfungsi, tetapi peristiwa pertama `response.output_text.delta` mungkin tiba dengan jeda lebih lama daripada pada model GPT.
 
-## Mengakses token reasoning
+## Mengakses token penalaran
 ```python
-# Model penalaran menggunakan penalaran internal — Anda dapat melihat berapa banyak token penalaran yang digunakan
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Penting**: Gunakan `max_output_tokens=1000` (bukan 50–200) untuk memperhitungkan proses reasoning internal model. Model menggunakan token reasoning secara internal sebelum menghasilkan output akhir.
+> **Penting**: Gunakan `max_output_tokens=1000` (bukan 50–200) untuk memperhitungkan proses penalaran internal model penalaran. Model menggunakan token penalaran secara internal sebelum menghasilkan keluaran akhir.
 
-## Output terstruktur — JSON Schema
+## Keluaran terstruktur — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -527,25 +527,25 @@ data = json.loads(resp.output_text)
 print(data["answer"])
 ```
 
-## Penggunaan alat (tool use)
+## Penggunaan alat
 
-- Definisikan fungsi di `tools` dengan format **flat Responses API** — `name`, `description`, dan `parameters` di tingkat atas (tidak nested di bawah `function`).
-- Saat model meminta memanggil alat, eksekusi di aplikasi Anda dan sertakan hasil alat dalam permintaan berikut sebagai item `function_call_output` di dalam `input`.
-- Pertahankan skema minimal; validasi input sebelum eksekusi.
-- Saat menggunakan `strict: true`, semua properti harus terdaftar di `required` dan `additionalProperties: false` wajib.
+- Tentukan fungsi di `tools` dengan format **Responses API datar** — `name`, `description`, dan `parameters` di tingkat teratas (bukan bersarang di bawah `function`).
+- Ketika model meminta untuk memanggil alat, jalankan alat tersebut di aplikasi Anda dan sertakan hasil alat dalam permintaan berikutnya sebagai item `function_call_output` di dalam `input`.
+- Buat skema seminimal mungkin; validasi input sebelum eksekusi.
+- Saat menggunakan `strict: true`, semua properti harus dicantumkan di `required` dan `additionalProperties: false` wajib ada.
 
-> **⚠️ `pydantic_function_tool()` tidak kompatibel**: Pembantu `openai.pydantic_function_tool()` masih menghasilkan format nested lama Chat Completions (`{"type": "function", "function": {"name": ...}}`). Jangan gunakan dengan `responses.create()`. Definisikan skema alat secara manual atau tulis pembungkus untuk meratakan output.
+> **⚠️ `pydantic_function_tool()` tidak kompatibel**: Helper `openai.pydantic_function_tool()` tetap menghasilkan format bertingkat lama dari Chat Completions (`{"type": "function", "function": {"name": ...}}`). Jangan gunakan dengan `responses.create()`. Tentukan skema alat secara manual atau tulis pembungkus untuk meratakan keluarannya.
 
 ### Format definisi alat
 
-Responses API menggunakan format alat **flat** — `name`, `description`, `parameters` adalah kunci tingkat atas (tidak nested di bawah `function`).
+Responses API menggunakan format alat **datar** — `name`, `description`, `parameters` adalah kunci tingkat teratas (bukan bersarang di bawah `function`).
 
-**Sebelum (Chat Completions — nested):**
+**Sebelumnya (Chat Completions — bertingkat):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Sesudah (Responses API — flat):**
+**Sesudahnya (Responses API — datar):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-Dengan `strict: true` (penegakan skema):
+Dengan `strict: true` (penerapan skema):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Semua properti HARUS dicantumkan
-            "additionalProperties": False,   # Diperlukan untuk mode ketat
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Putaran panggilan alat (eksekusi dan kembalikan hasil)
+### Siklus bolak-balik pemanggilan alat (jalankan dan kembalikan hasil)
 
-Saat model meminta panggilan alat, gunakan item `response.output` + `function_call_output` — **bukan** pola Chat Completions `role: assistant` + `role: tool`.
+Ketika model meminta pemanggilan alat, gunakan `response.output` item + `function_call_output` — **bukan** pola Chat Completions `role: assistant` + `role: tool` .
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Tambahkan item function_call model ke percakapan
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Jalankan setiap alat dan tambahkan hasilnya
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Dapatkan respon akhir dengan hasil alat
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Contoh panggilan alat few-shot
+### Contoh pemanggilan alat few-shot
 
-Saat menyediakan contoh panggilan alat few-shot di `input`, gunakan item `function_call` dan `function_call_output`. ID harus mulai dengan `fc_`.
+Saat memberikan contoh few-shot pemanggilan alat di `input`, gunakan `function_call` dan `function_call_output` item. ID harus dimulai dengan `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Contoh pencarian web bawaan
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -674,9 +674,9 @@ print(resp.output_text)
 
 ## Input gambar
 
-Item konten gambar mengubah tipe dari `image_url` ke `input_image`, dan URL berubah dari objek nested menjadi string datar.
+Tipe item konten gambar berubah dari `image_url` menjadi `input_image`, dan URL berubah dari objek bertingkat menjadi string datar.
 
-### Input gambar — sebelum (Chat Completions)
+### Input gambar — sebelumnya (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### Input gambar — sesudah (Responses API, URL)
+### Input gambar — sesudahnya (Responses API, URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### Input gambar — sesudah (Responses API, base64)
+### Input gambar — sesudahnya (Responses API, base64)
 ```python
 import base64
 
@@ -749,21 +749,21 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Perubahan kunci**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (objek nested) → `"image_url": "..."` (string datar — bisa URL HTTPS atau URI data `data:image/...;base64,...`), (3) `"type": "text"` → `"type": "input_text"`.
+> **Perubahan utama**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (objek bertingkat) → `"image_url": "..."` (string datar — URL HTTPS atau `data:image/...;base64,...` URI data), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Migrasi Microsoft Agent Framework (MAF)
+## Microsoft Agent Framework (MAF) migrasi
 
-**Periksa versi MAF Anda dulu** — migrasi tergantung apakah Anda menggunakan MAF 1.0.0+ atau beta/rc pra-1.0.0.
+**Periksa versi MAF Anda terlebih dahulu** — migrasi bergantung pada apakah Anda menggunakan MAF 1.0.0+ atau beta sebelum 1.0.0/rc.
 
 Untuk memeriksa: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-Pada MAF 1.0.0+, `OpenAIChatClient` **sudah menggunakan Responses API** — tidak perlu migrasi.
+Di MAF 1.0.0+, `OpenAIChatClient` **sudah menggunakan Responses API** — tidak perlu migrasi.
 
-Jika kodebase menggunakan `OpenAIChatCompletionClient` legacy (yang menggunakan `chat.completions.create`), gantikan dengan `OpenAIChatClient`:
+Jika basis kode menggunakan `OpenAIChatCompletionClient` (lama yang menggunakan `chat.completions.create`), ganti dengan `OpenAIChatClient`:
 
-Sebelum:
+Sebelumnya:
 ```python
 from agent_framework.openai import OpenAIChatCompletionClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -778,7 +778,7 @@ client = OpenAIChatCompletionClient(
 )
 ```
 
-Sesudah:
+Sesudahnya:
 ```python
 from agent_framework.openai import OpenAIChatClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -793,17 +793,17 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF pra-1.0.0 (rilis beta/rc)
+### MAF sebelum 1.0.0 (rilis beta/rc)
 
-Pada MAF pra-1.0.0, `OpenAIChatClient` menggunakan Chat Completions. Tingkatkan ke `agent-framework-openai>=1.0.0` di mana `OpenAIChatClient` menggunakan Responses API secara default.
+Di MAF sebelum 1.0.0, `OpenAIChatClient` menggunakan Chat Completions. Tingkatkan ke `agent-framework-openai>=1.0.0` yang `OpenAIChatClient` menggunakan Responses API secara default.
 
-> **Catatan**: API `Agent`, `MCPStreamableHTTPTool`, dan API MAF lain tetap tidak berubah — hanya impor dan instansiasi kelas client yang berubah.
+> **Catatan**: Kelas `Agent`, `MCPStreamableHTTPTool`dan API MAF lainnya tidak berubah — hanya impor dan instansiasi kelas klien yang berubah.
 
-## Migrasi LangChain (`langchain-openai`)
+## LangChain (`langchain-openai`) migrasi
 
-Tambahkan `use_responses_api=True` ke `ChatOpenAI()`. Juga perbarui akses konten pesan dari `.content` ke `.text`.
+Tambahkan `use_responses_api=True` ke `ChatOpenAI()`. Perbarui juga akses konten pesan dari `.content` menjadi `.text`.
 
-Sebelum:
+Sebelumnya:
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -819,12 +819,12 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... pemanggilan agen ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
 
-Sesudah:
+Sesudahnya:
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... pemanggilan agen ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Perubahan kunci**: (1) `use_responses_api=True` di konstruktor, (2) `.content` → `.text` pada pesan respons.
+> **Perubahan utama**: (1) `use_responses_api=True` di konstruktor, (2) `.content` → `.text` pada pesan respons.
 
 ---
 

@@ -1,17 +1,17 @@
-# 🎯 Mga Pattern sa Pagpaplano at Disenyo gamit ang Microsoft Foundry (Responses API) (.NET)
+# 🎯 Pagpaplano at mga Pattern ng Disenyo gamit ang Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Mga Layunin sa Pagkatuto
 
-Ipinapakita ng notebook na ito ang mga pattern sa pagpaplano at disenyo na pang-enterprise para sa pagbuo ng mga matatalinong ahente gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API). Matututuhan mong gumawa ng mga ahenteng kayang maghati-hati ng mga kumplikadong problema, magplano ng mga solusyong may maraming hakbang, at magsagawa ng mga sopistikadong workflow gamit ang mga enterprise feature ng .NET.
+Ipinapakita ng notebook na ito ang mga pattern ng pagpaplano at disenyo na pang-enterprise para sa pagbuo ng mga matatalinong agent gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API). Matututuhan mong gumawa ng mga agent na kayang hatiin ang mga komplikadong problema, magplano ng mga solusyong may maraming hakbang, at magsagawa ng mga sopistikadong workflow gamit ang mga feature ng .NET para sa enterprise.
 
 ## ⚙️ Mga Kinakailangan at Pag-setup
 
-Tumatakbo ang mga ahente sa sample na ito sa loob ng proseso. Tinatawag nila ang project Responses API para sa inference ng modelo; hindi sila mga bersyon ng ahenteng nakarehistro sa Foundry. Minamarkahan ng mga naka-pin na SDK package na eksperimental ang ilang uri ng Responses at tool; tahasang nag-o-opt in ang mga halimbawa sa mga diagnostic na iyon.
+Tumatakbo sa loob ng proseso ang mga agent sa halimbawang ito. Tinatawag nila ang project Responses API para sa model inference; hindi sila mga bersyon ng agent na nakarehistro sa Foundry. Minamarkahan ng mga naka-pin na SDK package bilang experimental ang ilang uri ng Responses at tool; tahasang pinapahintulutan ng mga halimbawa ang mga diagnostic na ito.
 
-**Kapaligiran sa Pag-develop:**
+**Kapaligiran ng Pag-develop:**
 - .NET 10 SDK o mas bago
 - Visual Studio na may suporta sa .NET 10 o VS Code na may C# extension
-- Isang Azure subscription na may Microsoft Foundry project at deployment ng modelong may suporta sa Responses
+- Isang Azure subscription na may Microsoft Foundry project at deployment ng modelong sumusuporta sa Responses
 - Ang Azure CLI — mag-sign in gamit ang `az login`
 
 **Mga Kinakailangang Dependency:**
@@ -23,7 +23,7 @@ Tumatakbo ang mga ahente sa sample na ito sa loob ng proseso. Tinatawag nila ang
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Configuration ng Kapaligiran (.env file):**
+**Pag-configure ng Kapaligiran (.env file):**
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
@@ -41,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-O gamitin ang dotnet run command:
+O gamitin ang command na dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementasyon ng Code
 
-Makikita ang kumpletong implementasyon sa `07-dotnet-agent-framework.cs`, na nagpapakita ng:
+Makikita ang buong implementasyon sa `07-dotnet-agent-framework.cs`, na nagpapakita ng mga sumusunod:
 
-- Paglo-load ng configuration ng kapaligiran gamit ang DotNetEnv
+- Pag-load ng configuration ng kapaligiran gamit ang DotNetEnv
 - Pag-configure sa Microsoft Foundry client at paggawa ng AI agent gamit ang `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Pagtukoy sa mga modelo ng structured data (Plan at TravelPlan) gamit ang JSON serialization
 - Paggawa ng AI agent na may structured output gamit ang JSON schema
-- Pagsasagawa ng mga kahilingan sa pagpaplano gamit ang mga type-safe na tugon
+- Pagsasagawa ng mga kahilingan sa pagpaplano na may mga type-safe na tugon
 
-## Mga Pangunahing Konsepto
+## Mahahalagang Konsepto
 
 ### Structured na Pagpaplano gamit ang mga Type-Safe na Modelo
 
-Gumagamit ang ahente ng mga C# class para tukuyin ang istruktura ng mga output sa pagpaplano:
+Gumagamit ang agent ng mga klase sa C# para tukuyin ang istruktura ng mga output ng pagpaplano:
 
 ```csharp
 public class Plan
@@ -85,7 +85,7 @@ public class TravelPlan
 
 ### JSON Schema para sa mga Structured na Output
 
-Naka-configure ang ahente na magbalik ng mga tugong tumutugma sa TravelPlan schema:
+Kino-configure ang agent upang magbalik ng mga tugong tumutugma sa TravelPlan schema:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -105,20 +105,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Mga Tagubilin para sa Ahente sa Pagpaplano
+### Mga Instruksiyon para sa Planning Agent
 
-Natatanggap ng planner ang mga tagubilin nito sa pagruruta sa pamamagitan ng `ChatOptions.Instructions` at ginagamit ang mga ito para magtalaga ng mga subtask sa mga ahenteng nakalista sa ibaba.
+Tinatanggap ng planner ang mga instruksiyon nito para sa pagruruta sa pamamagitan ng `ChatOptions.Instructions` at ginagamit ang mga ito upang magtalaga ng mga subtask sa mga agent na nakalista sa ibaba.
 
-- FlightBooking: Para sa pag-book ng mga flight at pagbibigay ng impormasyon tungkol sa flight
-- HotelBooking: Para sa pag-book ng mga hotel at pagbibigay ng impormasyon tungkol sa hotel
-- CarRental: Para sa pag-book ng mga sasakyan at pagbibigay ng impormasyon tungkol sa pag-upa ng kotse
-- ActivitiesBooking: Para sa pag-book ng mga aktibidad at pagbibigay ng impormasyon tungkol sa mga aktibidad
-- DestinationInfo: Para sa pagbibigay ng impormasyon tungkol sa mga destinasyon
-- DefaultAgent: Para sa paghawak ng mga pangkalahatang kahilingan
+- FlightBooking: Para mag-book ng mga flight at magbigay ng impormasyon tungkol sa mga flight
+- HotelBooking: Para mag-book ng mga hotel at magbigay ng impormasyon tungkol sa mga hotel
+- CarRental: Para mag-book ng mga kotse at magbigay ng impormasyon tungkol sa pagrenta ng kotse
+- ActivitiesBooking: Para mag-book ng mga aktibidad at magbigay ng impormasyon tungkol sa mga aktibidad
+- DestinationInfo: Para magbigay ng impormasyon tungkol sa mga destinasyon
+- DefaultAgent: Para humawak ng mga pangkalahatang kahilingan
 
 ## Inaasahang Output
 
-Kapag pinatakbo mo ang ahente gamit ang kahilingan sa pagpaplano ng paglalakbay, susuriin nito ang kahilingan at bubuo ng structured na plano na may mga angkop na pagtatalaga ng gawain sa mga espesyalisadong ahente, na naka-format bilang JSON na sumusunod sa TravelPlan schema.
+Kapag pinatakbo mo ang agent gamit ang kahilingan sa pagpaplano ng biyahe, susuriin nito ang kahilingan at bubuo ng structured na plano na may mga angkop na pagtatalaga ng gawain sa mga espesyalisadong agent, na naka-format bilang JSON na sumusunod sa TravelPlan schema.
 
 ---
 

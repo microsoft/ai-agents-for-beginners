@@ -1,42 +1,42 @@
-# 🎨 Mga Agentic Design Pattern gamit ang Microsoft Foundry (Responses API) (.NET)
+# 🎨 Mga Pattern ng Disenyong Agentic gamit ang Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Mga Layunin sa Pag-aaral
+## 📋 Mga Layunin sa Pagkatuto
 
-Ipinapakita ng halimbawang ito ang mga design pattern na pang-enterprise para sa pagbuo ng mga matatalinong agent gamit ang Microsoft Agent Framework sa .NET, na may integrasyon sa Microsoft Foundry (Responses API). Matututuhan mo ang mga propesyonal na pattern at pamamaraang pang-arkitektura na naghahanda sa mga agent para sa production, at ginagawa silang madaling panatilihin at palakihin.
+Ipinapakita ng halimbawang ito ang mga pattern ng disenyo para sa enterprise na ginagamit sa pagbuo ng mga intelligent agent gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API) integration. Matututuhan mo ang mga propesyonal na pattern at pamamaraang arkitektural na naghahanda sa mga agent para sa produksyon at ginagawa silang madaling panatilihin at palawakin.
 
-### Mga Design Pattern na Pang-enterprise
+### Mga Pattern ng Disenyo para sa Enterprise
 
-- 🏭 **Factory Pattern**: Istandardisa ang paggawa ng mga agent gamit ang dependency injection
-- 🔧 **Builder Pattern**: Maayos na pag-configure at pagse-set up ng mga agent
-- 🧵 **Mga Pattern na Ligtas sa Thread**: Pamamahala ng magkakasabay na pag-uusap
+- 🏭 **Factory Pattern**: Pamantayang paglikha ng agent gamit ang dependency injection
+- 🔧 **Builder Pattern**: Madaling sundang configuration at pagse-set up ng agent
+- 🧵 **Mga Pattern na Ligtas sa Thread**: Sabay-sabay na pamamahala ng mga pag-uusap
 - 📋 **Repository Pattern**: Organisadong pamamahala ng mga tool at kakayahan
 
-## 🎯 Mga Benepisyong Pang-arkitektura na Tiyak sa .NET
+## 🎯 Mga Benepisyong Arkitektural na Tiyak sa .NET
 
 ### Mga Feature para sa Enterprise
 
-- **Mahigpit na Pagta-type**: Pagpapatunay sa oras ng pag-compile at suporta sa IntelliSense
+- **Mahigpit na Pagta-type**: Pagpapatunay habang kino-compile at suporta sa IntelliSense
 - **Dependency Injection**: Integrasyon sa built-in na DI container
-- **Pamamahala ng Configuration**: Mga pattern ng IConfiguration at Options
-- **Async/Await**: Suporta sa asynchronous programming bilang pangunahing feature
+- **Pamamahala ng Configuration**: Mga pattern na IConfiguration at Options
+- **Async/Await**: Suporta para sa asynchronous programming bilang pangunahing kakayahan
 
-### Mga Pattern na Handa para sa Production
+### Mga Pattern na Handa para sa Produksyon
 
-- **Integrasyon sa Pagla-log**: Suporta sa ILogger at structured logging
+- **Integrasyon ng Pagla-log**: Suporta sa ILogger at structured logging
 - **Mga Health Check**: Built-in na pagsubaybay at diagnostic
 - **Pagpapatunay ng Configuration**: Mahigpit na pagta-type gamit ang mga data annotation
-- **Paghawak sa Error**: Organisadong pamamahala ng exception
+- **Pangangasiwa ng Error**: Organisadong pamamahala ng exception
 
 ## 🔧 Teknikal na Arkitektura
 
 ### Mga Pangunahing .NET Component
 
 - **Microsoft.Extensions.AI**: Pinag-isang mga abstraction para sa serbisyo ng AI
-- **Microsoft.Agents.AI**: Framework na pang-enterprise para sa orkestrasyon ng agent
+- **Microsoft.Agents.AI**: Framework ng orkestrasyon ng agent para sa enterprise
 - **Microsoft Foundry (Responses API)**: Mga pattern ng API client na may mataas na performance
-- **Sistema ng Configuration**: Integrasyon sa appsettings.json at mga environment
+- **Sistema ng Configuration**: Integrasyon sa appsettings.json at kapaligiran
 
-### Pagpapatupad ng mga Design Pattern
+### Pagpapatupad ng mga Pattern ng Disenyo
 
 ```mermaid
 graph LR
@@ -46,90 +46,90 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Mga Ipinapakitang Pattern na Pang-enterprise
+## 🏗️ Mga Ipinakitang Pattern para sa Enterprise
 
 ### 1. **Mga Pattern sa Paglikha**
 
-- **Agent Factory**: Sentralisadong paggawa ng mga agent na may pare-parehong configuration
+- **Agent Factory**: Sentralisadong paglikha ng agent gamit ang pare-parehong configuration
 - **Builder Pattern**: Fluent API para sa masalimuot na configuration ng agent
 - **Singleton Pattern**: Pamamahala ng mga pinagsasaluhang resource at configuration
-- **Dependency Injection**: Maluwag na pag-uugnay at kakayahang masubukan
+- **Dependency Injection**: Maluwag na pagkakaugnay at kakayahang masubukan
 
 ### 2. **Mga Pattern sa Pag-uugali**
 
-- **Strategy Pattern**: Mapagpapalit na mga estratehiya sa pagpapatakbo ng tool
-- **Command Pattern**: Naka-encapsulate na mga operasyon ng agent na may undo/redo
-- **Observer Pattern**: Pamamahala sa lifecycle ng agent na pinapagana ng event
-- **Template Method**: Istandardisadong mga workflow sa pagpapatakbo ng agent
+- **Strategy Pattern**: Mga mapagpapalit na estratehiya sa pagpapatakbo ng tool
+- **Command Pattern**: Mga operasyong agent na naka-encapsulate at may undo/redo
+- **Observer Pattern**: Pamamahala sa lifecycle ng agent na batay sa event
+- **Template Method**: Mga standardized na workflow sa pagpapatakbo ng agent
 
 ### 3. **Mga Pattern sa Estruktura**
 
-- **Adapter Pattern**: Layer ng integrasyon para sa Microsoft Foundry (Responses API)
-- **Decorator Pattern**: Pagpapahusay sa kakayahan ng agent
-- **Facade Pattern**: Pinapasimpleng mga interface para sa pakikipag-ugnayan sa agent
+- **Adapter Pattern**: Microsoft Foundry (Responses API) layer ng integrasyon
+- **Decorator Pattern**: Pagpapahusay sa mga kakayahan ng agent
+- **Facade Pattern**: Mga pinasimpleng interface para sa pakikipag-ugnayan sa agent
 - **Proxy Pattern**: Lazy loading at pag-cache para sa performance
 
-## 📚 Mga Prinsipyo sa Disenyo ng .NET
+## 📚 Mga Prinsipyo ng Disenyo sa .NET
 
 ### Mga Prinsipyo ng SOLID
 
 - **Iisang Responsibilidad**: May iisang malinaw na layunin ang bawat component
 - **Bukas/Sarado**: Napapalawak nang hindi binabago
-- **Pagpapalit ni Liskov**: Mga pagpapatupad ng tool na nakabatay sa interface
-- **Paghihiwalay ng Interface**: Mga nakatuon at magkakaugnay na interface
-- **Pagbabaligtad ng Dependency**: Umasa sa mga abstraction, hindi sa mga konkretong implementasyon
+- **Pagpapalit ni Liskov**: Mga implementasyon ng tool na nakabatay sa interface
+- **Paghihiwalay ng Interface**: Mga interface na nakatuon at magkakaugnay
+- **Pagbaligtad ng Dependency**: Umasa sa mga abstraction, hindi sa mga konkretong implementasyon
 
 ### Malinis na Arkitektura
 
 - **Layer ng Domain**: Mga pangunahing abstraction ng agent at tool
 - **Layer ng Application**: Orkestrasyon at mga workflow ng agent
-- **Layer ng Infrastructure**: Integrasyon sa Microsoft Foundry (Responses API) at mga panlabas na serbisyo
+- **Layer ng Infrastructure**: Microsoft Foundry (Responses API) integrasyon at mga panlabas na serbisyo
 - **Layer ng Presentation**: Pakikipag-ugnayan sa user at pag-format ng tugon
 
 ## 🔒 Mga Pagsasaalang-alang para sa Enterprise
 
 ### Seguridad
 
-- **Pamamahala ng Kredensyal**: Ligtas na pangangasiwa ng API key gamit ang IConfiguration
-- **Pagpapatunay ng Input**: Mahigpit na pagta-type at pagpapatunay gamit ang data annotation
-- **Paglilinis ng Output**: Ligtas na pagproseso at pagsala ng tugon
-- **Audit Logging**: Komprehensibong pagsubaybay sa mga operasyon
+- **Pamamahala ng Credential**: Ligtas na pangangasiwa ng API key gamit ang IConfiguration
+- **Pagpapatunay ng Input**: Mahigpit na pagta-type at pagpapatunay ng data annotation
+- **Paglilinis ng Output**: Ligtas na pagproseso at pagsala ng mga tugon
+- **Pagla-log ng Audit**: Komprehensibong pagsubaybay sa mga operasyon
 
 ### Performance
 
-- **Mga Async Pattern**: Mga operasyong I/O na hindi humaharang
+- **Mga Pattern ng Async**: Hindi humaharang na I/O na operasyon
 - **Connection Pooling**: Mahusay na pamamahala ng HTTP client
-- **Pag-cache**: Pag-cache ng tugon para mapahusay ang performance
-- **Pamamahala ng Resource**: Tamang mga pattern sa pagtatapon at paglilinis
+- **Pag-cache**: Pag-cache ng tugon para sa mas mahusay na performance
+- **Pamamahala ng Resource**: Wastong mga pattern ng pagtatapon at paglilinis
 
-### Kakayahang Palakihin
+### Scalability
 
-- **Kaligtasan ng Thread**: Suporta sa sabayang pagpapatakbo ng agent
-- **Resource Pooling**: Mahusay na paggamit ng mga resource
-- **Pamamahala ng Load**: Paghawak sa rate limiting at backpressure
+- **Kaligtasan sa Thread**: Suporta sa sabay-sabay na pagpapatakbo ng agent
+- **Resource Pooling**: Mahusay na paggamit ng resource
+- **Pamamahala ng Load**: Paglilimita sa rate at pangangasiwa ng backpressure
 - **Pagsubaybay**: Mga sukatan ng performance at mga health check
 
-## 🚀 Pag-deploy sa Production
+## 🚀 Pag-deploy sa Produksyon
 
-- **Pamamahala ng Configuration**: Mga setting na partikular sa environment
+- **Pamamahala ng Configuration**: Mga setting na partikular sa kapaligiran
 - **Estratehiya sa Pagla-log**: Structured logging na may mga correlation ID
-- **Paghawak sa Error**: Pandaigdigang paghawak sa exception na may wastong pagbawi
-- **Pagsubaybay**: Mga insight ng application at mga counter ng performance
+- **Pangangasiwa ng Error**: Pandaigdigang pangangasiwa ng exception na may wastong pagbawi
+- **Pagsubaybay**: Mga insight sa application at mga counter ng performance
 - **Pagsubok**: Mga pattern para sa unit test, integration test, at load test
 
-Handa ka na bang bumuo ng mga matatalinong agent na pang-enterprise gamit ang .NET? Magdisenyo tayo ng isang matatag na sistema! 🏢✨
+Handa ka na bang bumuo ng mga intelligent agent na pang-enterprise gamit ang .NET? Magdisenyo tayo ng matibay na solusyon! 🏢✨
 
 ## 🚀 Pagsisimula
 
-Tumatakbo sa loob ng proseso ang mga agent sa halimbawang ito. Tumatawag sila sa Responses API ng proyekto para sa model inference; hindi sila mga rehistradong bersyon ng agent sa Foundry. Minamarkahan ng mga naka-pin na SDK package na experimental ang ilang uri ng Responses at tool; tahasang pinipili ng mga halimbawa na sumali sa mga diagnostic na iyon.
+Tumatakbo sa loob ng proseso ang mga agent sa halimbawang ito. Tinatawag nila ang Responses API ng proyekto para sa inference ng modelo; hindi sila mga bersiyon ng agent na nakarehistro sa Foundry. Minamarkahan ng mga naka-pin na SDK package bilang experimental ang ilang uri ng Responses at tool; tahasang ina-enable ng mga halimbawa ang mga diagnostic na iyon.
 
 ### Mga Kinakailangan
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) o mas mataas
-- Isang [Azure subscription](https://azure.microsoft.com/free/) na may proyekto sa Microsoft Foundry at deployment ng modelong sumusuporta sa Responses
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) o mas bago
+- Isang [subscription sa Azure](https://azure.microsoft.com/free/) na may proyekto sa Microsoft Foundry at deployment ng modelong may kakayahan sa Responses
 - Ang [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — mag-sign in gamit ang `az login`
 
-### Mga Kinakailangang Environment Variable
+### Mga Kinakailangang Variable ng Kapaligiran
 
 ```bash
 # zsh/bash

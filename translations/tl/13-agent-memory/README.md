@@ -1,175 +1,175 @@
-# Memorya para sa mga AI Agents 
-[![Agent Memory](../../../translated_images/tl/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# Memory para sa mga AI Agent 
+[![Memory ng Agent](../../../translated_images/tl/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Kapag pinag-uusapan ang mga natatanging benepisyo ng paglikha ng mga AI Agents, dalawang bagay ang pangunahing tinalakay: ang kakayahang tumawag ng mga tool upang tapusin ang mga gawain at ang kakayahang umunlad sa paglipas ng panahon. Ang memorya ang pundasyon ng paglikha ng self-improving agent na maaaring gumawa ng mas magagandang karanasan para sa ating mga gumagamit.
+Kapag tinatalakay ang mga natatanging pakinabang ng paglikha ng mga AI Agent, karaniwang dalawang bagay ang pinag-uusapan: ang kakayahang tumawag ng mga tool para kumumpleto ng mga gawain at ang kakayahang umunlad sa paglipas ng panahon. Nasa pundasyon ng paglikha ng mga agent na patuloy na nagpapaunlad sa sarili at lumilikha ng mas magagandang karanasan para sa ating mga user ang memory.
 
-Sa araling ito, titingnan natin kung ano ang memorya para sa mga AI Agents at kung paano natin ito mapamamahalaan at magagamit para sa kapakinabangan ng ating mga aplikasyon.
+Sa araling ito, titingnan natin kung ano ang memory para sa mga AI Agent at kung paano natin ito mapapamahalaan at magagamit para sa kapakinabangan ng ating mga application.
 
 ## Panimula
 
 Tatalakayin sa araling ito ang:
 
-• **Pag-unawa sa Memorya ng AI Agent**: Ano ang memorya at bakit ito mahalaga para sa mga agent.
+• **Pag-unawa sa Memory ng AI Agent**: Kung ano ang memory at kung bakit ito mahalaga para sa mga agent.
 
-• **Pagpapatupad at Pag-iimbak ng Memorya**: Praktikal na mga pamamaraan para maidagdag ang mga kakayahan sa memorya sa iyong mga AI agent, na nakatuon sa pansamantala at pangmatagalang memorya.
+• **Pagpapatupad at Pag-iimbak ng Memory**: Mga praktikal na paraan para magdagdag ng mga kakayahan sa memory sa iyong mga AI agent, na nakatuon sa panandalian at pangmatagalang memory.
 
-• **Paggawa sa AI Agents na Self-Improving**: Paano pinapagana ng memorya ang mga agent upang matuto mula sa mga nakaraang interaksyon at umunlad sa paglipas ng panahon.
+• **Paggawa ng mga AI Agent na Nagpapaunlad sa Sarili**: Kung paano natututo ang mga agent mula sa mga nakaraang interaksyon at umuunlad sa paglipas ng panahon sa tulong ng memory.
 
 ## Mga Available na Implementasyon
 
-Ang araling ito ay may kasamang dalawang komprehensibong notebook tutorial:
+May dalawang komprehensibong tutorial sa notebook sa araling ito:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Nagpapatupad ng memorya gamit ang Mem0 at Azure AI Search kasama ng Microsoft Agent Framework
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Nagpapatupad ng memory gamit ang Mem0 at Azure AI Search sa Microsoft Agent Framework
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Nagpapatupad ng istrukturadong memorya gamit ang Cognee, na awtomatikong bumubuo ng knowledge graph na sinusuportahan ng mga embeddings, nagvi-visualize ng graph, at matalinong retrieval
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Nagpapatupad ng nakaayos na memory gamit ang Cognee, awtomatikong bumubuo ng knowledge graph na sinusuportahan ng mga embedding, naglalarawan ng graph, at nagsasagawa ng matalinong pagkuha ng impormasyon
 
 ## Mga Layunin sa Pagkatuto
 
-Matapos makumpleto ang araling ito, malalaman mo kung paano:
+Pagkatapos mong makumpleto ang araling ito, malalaman mo kung paano:
 
-• **Pagkakaiba-ibahin ang iba't ibang uri ng memorya ng AI agent**, kabilang ang working, short-term, at long-term memory, pati na rin ang mga espesyalisadong anyo tulad ng persona at episodic memory.
+• **Ihambing ang iba't ibang uri ng memory ng AI agent**, kabilang ang working, panandalian, at pangmatagalang memory, pati na rin ang mga espesyalisadong anyo gaya ng persona at episodic memory.
 
-• **Magpatupad at pamahalaan ang short-term at long-term memory para sa mga AI agent** gamit ang Microsoft Agent Framework, na gumagamit ng mga tool tulad ng Mem0, Cognee, Whiteboard memory, at pagsasama sa Azure AI Search.
+• **Magpatupad at mamahala ng panandalian at pangmatagalang memory para sa mga AI agent** gamit ang Microsoft Agent Framework, mga tool tulad ng Mem0, Cognee, Whiteboard memory, at integrasyon sa Azure AI Search.
 
-• **Maunawaan ang mga prinsipyo sa likod ng self-improving AI agents** at kung paano nakakatulong ang matibay na sistema ng pamamahala ng memorya sa tuluy-tuloy na pagkatuto at pag-aangkop.
+• **Unawain ang mga prinsipyo sa likod ng mga AI agent na nagpapaunlad sa sarili** at kung paano nakatutulong ang matatag na mga sistema ng pamamahala ng memory sa tuloy-tuloy na pagkatuto at pag-aangkop.
 
-## Pag-unawa sa Memorya ng AI Agent
+## Pag-unawa sa Memory ng AI Agent
 
-Sa pinakapuso nito, **ang memorya para sa mga AI agents ay tumutukoy sa mga mekanismo na nagpapahintulot sa kanila na magtago at magbalik-tanaw ng impormasyon**. Ang impormasyong ito ay maaaring mga partikular na detalye tungkol sa isang pag-uusap, mga kagustuhan ng gumagamit, mga nakaraang aksyon, o kahit mga natutunang pattern.
+Sa pinakapayak na kahulugan nito, **tumutukoy ang memory para sa mga AI agent sa mga mekanismong nagbibigay-daan sa kanilang magpanatili at maalala ang impormasyon**. Maaaring partikular na detalye ito tungkol sa isang pag-uusap, mga kagustuhan ng user, mga nakaraang pagkilos, o maging mga pattern na natutuhan.
 
-Kung walang memorya, kadalasan ay stateless ang mga AI application, ibig sabihin, nagsisimula sa simula ang bawat interaksyon. Nagdudulot ito ng paulit-ulit at nakakainis na karanasan para sa gumagamit kung saan "nakakalimutan" ng agent ang mga naunang konteksto o kagustuhan.
+Kung walang memory, madalas na walang estado ang mga AI application, ibig sabihin, nagsisimula sa umpisa ang bawat interaksyon. Nagdudulot ito ng paulit-ulit at nakapagdidismayang karanasan para sa user, kung saan “nakakalimutan” ng agent ang dating konteksto o mga kagustuhan.
 
-### Bakit Mahalaga ang Memorya?
+### Bakit Mahalaga ang Memory?
 
-Ang katalinuhan ng isang agent ay mahigpit na nakatali sa kanyang kakayahang balikan at gamitin ang mga nakaraang impormasyon. Pinapayagan ng memorya ang mga agent na maging:
+Malaki ang kaugnayan ng katalinuhan ng isang agent sa kakayahan nitong maalala at magamit ang nakaraang impormasyon. Dahil sa memory, nagiging ganito ang mga agent:
 
-• **Reflective**: Natututo mula sa mga nakaraang aksyon at resulta.
+• **Mapagnilay**: Natututo mula sa mga nakaraang pagkilos at resulta.
 
-• **Interactive**: Pinananatili ang konteksto sa isang kasalukuyang pag-uusap.
+• **Interaktibo**: Napapanatili ang konteksto sa buong pag-uusap.
 
-• **Proactive at Reactive**: Nag-aasahan ng mga pangangailangan o tumutugon nang naaayon base sa makasaysayang datos.
+• **Proaktibo at Reaktibo**: Nakahuhula sa mga pangangailangan o angkop na tumutugon batay sa makasaysayang datos.
 
-• **Autonomous**: Mas malayang nakakagawa ng operasyon sa pagbabatay sa nakasagang kaalaman.
+• **Awtonomo**: Mas nakapagsasarili sa pagkilos dahil ginagamit nito ang nakaimbak na kaalaman.
 
-Ang layunin ng pagpapatupad ng memorya ay gawing mas **mapagkakatiwalaan at may kakayahan** ang mga agent.
+Layunin ng pagpapatupad ng memory na gawing mas **maaasahan at may kakayahan**.
 
-### Mga Uri ng Memorya
+### Mga Uri ng Memory
 
 #### Working Memory
 
-Isipin ito bilang isang piraso ng scratch paper na ginagamit ng agent sa isang solong, kasalukuyang gawain o proseso ng pag-iisip. Naglalaman ito ng agarang impormasyon na kailangan para kalkulahin ang susunod na hakbang.
+Isipin ito bilang isang papel para sa mabilisang pagtatala na ginagamit ng agent sa iisang tuloy-tuloy na gawain o proseso ng pag-iisip. Naglalaman ito ng agarang impormasyong kailangan para makuwenta ang susunod na hakbang.
 
-Para sa mga AI agents, madalas na kinukuha ng working memory ang pinakamahalagang impormasyon mula sa isang pag-uusap, kahit na mahaba o putol ang buong history ng chat. Nakatuon ito sa pagkuha ng mga pangunahing elemento tulad ng mga kinakailangan, suhestiyon, desisyon, at mga aksyon.
+Para sa mga AI agent, madalas na kinukuha ng working memory ang pinakanauugnay na impormasyon mula sa isang pag-uusap, kahit mahaba o naputol ang buong kasaysayan ng chat. Nakatuon ito sa pagkuha ng mahahalagang elemento gaya ng mga kinakailangan, mungkahi, pasya, at pagkilos.
 
 **Halimbawa ng Working Memory**
 
-Sa isang travel booking agent, maaaring kunin ng working memory ang kasalukuyang kahilingan ng gumagamit, tulad ng "Gusto kong mag-book ng biyahe papuntang Paris". Ang partikular na kahilingang ito ay hawak sa agarang konteksto ng agent upang gabayan ang kasalukuyang interaksyon.
+Sa isang agent para sa pag-book ng biyahe, maaaring makuha sa working memory ang kasalukuyang hiling ng user, gaya ng “Gusto kong mag-book ng biyahe papuntang Paris.” Pinananatili ang partikular na kinakailangang ito sa agarang konteksto ng agent para gabayan ang kasalukuyang interaksyon.
 
-#### Short Term Memory
+#### Panandaliang Memory
 
-Ang uri ng memoryang ito ay nagtatago ng impormasyon para sa tagal ng isang solong pag-uusap o sesyon. Ito ang konteksto ng kasalukuyang chat, na nagpapahintulot sa agent na balikan ang mga nakaraang turno sa diyologo.
+Pinananatili ng ganitong uri ng memory ang impormasyon sa tagal ng iisang pag-uusap o session. Ito ang konteksto ng kasalukuyang chat, na nagbibigay-daan sa agent na balikan ang mga naunang palitan sa usapan.
 
-Sa mga sample ng [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK, ito ay tumutugma sa `AgentSession`, na nilikha gamit ang `agent.create_session()`. Ang sesyon ang built-in na short-term memory ng framework: pinananatili nito ang konteksto ng pag-uusap habang ginagamit muli ang parehas na sesyon, ngunit hindi iniimbak ang kontekstong iyon kapag nagtapos ang sesyon o nag-restart ang aplikasyon. Gamitin ang long-term memory para sa mga katotohanan at kagustuhan na kailangang manatili sa maraming sesyon, karaniwan sa pamamagitan ng database, vector index, o ibang persistent store.
+Sa [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) mga halimbawa ng Python SDK, tumutugma ito sa `AgentSession`, na nilikha gamit ang `agent.create_session()`. Ang session ang built-in na panandaliang memory ng framework: pinananatili nitong magagamit ang konteksto ng pag-uusap habang ginagamit muli ang parehong session, ngunit hindi nananatili ang kontekstong iyon kapag natapos ang session o nag-restart ang application. Gumamit ng pangmatagalang memory para sa mga katotohanan at kagustuhang kailangang manatili sa iba't ibang session, karaniwan sa pamamagitan ng database, vector index, o iba pang persistent na imbakan.
 
-**Halimbawa ng Short Term Memory**
+**Halimbawa ng Panandaliang Memory**
 
-Kung magtatanong ang isang gumagamit, "Magkano ang flight papuntang Paris?" at susundan ito ng "Paano naman ang akomodasyon doon?", tiniyak ng short-term memory na alam ng agent na ang "doon" ay tumutukoy sa "Paris" sa parehong pag-uusap.
+Kung magtanong ang user ng “Magkano kaya ang pamasahe sa eroplano papuntang Paris?” at sundan ito ng “Kumusta naman ang matutuluyan doon?”, tinitiyak ng panandaliang memory na alam ng agent na tumutukoy ang “doon” sa “Paris” sa loob ng parehong pag-uusap.
 
-#### Long Term Memory
+#### Pangmatagalang Memory
 
-Ito ay impormasyon na nananatili sa maraming pag-uusap o sesyon. Pinapayagan nito ang mga agent na maalala ang mga kagustuhan ng gumagamit, mga makasaysayang interaksyon, o pangkalahatang kaalaman sa mahabang panahon. Mahalaga ito para sa personalisasyon.
+Ito ang impormasyong nananatili sa maraming pag-uusap o session. Nagbibigay-daan ito sa mga agent na maalala ang mga kagustuhan ng user, mga dating interaksyon, o pangkalahatang kaalaman sa mahabang panahon. Mahalaga ito para sa pag-personalize.
 
-**Halimbawa ng Long Term Memory**
+**Halimbawa ng Pangmatagalang Memory**
 
-Maaaring itala ng long-term memory na "Gusto ni Ben ang skiing at mga panlabas na aktibidad, mahilig sa kape na may tanawin ng bundok, at nais iwasan ang advanced na ski slopes dahil sa nakaraang pinsala". Ang impormasyong ito, na natutunan mula sa mga nakaraang interaksyon, ay nakakaapekto sa mga rekomendasyon sa mga susunod na sesyon ng pagpaplano ng biyahe, na ginagawa itong napaka-personalize.
+Maaaring mag-imbak ang pangmatagalang memory ng impormasyong “Mahilig mag-ski at gumawa ng mga aktibidad sa labas si Ben, gusto niya ng kape habang tanaw ang kabundukan, at iniiwasan niya ang mahihirap na ski slope dahil sa dati niyang pinsala.” Nakaaapekto sa mga rekomendasyon sa mga susunod na pagpaplano ng biyahe ang impormasyong ito, na natutuhan mula sa mga nakaraang interaksyon, kaya nagiging lubos na naka-personalize ang mga ito.
 
-#### Persona Memory
+#### Memory ng Persona
 
-Ang espesyalisadong uri ng memoryang ito ay tumutulong sa isang agent na magkaroon ng pare-parehong "pagkatao" o "persona". Pinapayagan nito ang agent na maalala ang mga detalye tungkol sa sarili nito o sa nilalayong papel, na ginagawang mas daloy at nakatuon ang mga interaksyon.
+Tinutulungan ng espesyalisadong uri ng memory na ito ang agent na bumuo ng pare-parehong “personalidad” o “persona.” Nagbibigay-daan ito sa agent na maalala ang mga detalye tungkol sa sarili nito o sa nilalayong papel nito, kaya nagiging mas tuloy-tuloy at nakatuon ang mga interaksyon.
 
-**Halimbawa ng Persona Memory**
-Kung ang travel agent ay dinisenyo bilang isang "expert ski planner," maaaring patatagin ng persona memory ang papel na ito, na nakakaapekto sa mga tugon nito upang tumugma sa tono at kaalaman ng isang eksperto.
+**Halimbawa ng Memory ng Persona**
+Kung idinisenyo ang travel agent bilang isang “dalubhasang tagaplano ng ski,” maaaring patibayin ng memory ng persona ang papel na ito at impluwensiyahan ang mga tugon nito upang umayon sa tono at kaalaman ng isang eksperto.
 
-#### Workflow/Episodic Memory
+#### Daloy ng Gawain/Episodic Memory
 
-Itinatago ng memoryang ito ang sunod-sunod na mga hakbang na ginagawa ng agent sa isang komplikadong gawain, kasama ang mga tagumpay at kabiguan. Parang pag-alala sa mga tiyak na "episodes" o nakaraang karanasan para matuto mula rito.
+Iniimbak ng memory na ito ang pagkakasunod-sunod ng mga hakbang na ginagawa ng agent sa isang masalimuot na gawain, kasama ang mga tagumpay at kabiguan. Para itong pag-alala sa mga partikular na “episode” o nakaraang karanasan upang may matutuhan mula sa mga ito.
 
 **Halimbawa ng Episodic Memory**
 
-Kung sinubukan ng agent na mag-book ng isang partikular na flight ngunit nabigo dahil sa hindi pagkakaroon, maaaring itala ng episodic memory ang kabiguang ito, na nagpapahintulot sa agent na subukan ang mga alternatibong flight o ipaalam sa gumagamit ang isyu nang mas may alam sa susunod na pagtatangka.
+Kung sinubukan ng agent na mag-book ng partikular na flight ngunit nabigo dahil wala itong bakante, maitatala ng episodic memory ang kabiguang ito. Sa susunod na pagsubok, maaari nitong subukan ang ibang flight o ipaalam sa user ang problema sa paraang mas batay sa kaalaman.
 
-#### Entity Memory
+#### Memory ng Entity
 
-Ito ay tumutukoy sa pagkuha at pag-alala ng mga tiyak na entity (tulad ng mga tao, lugar, o bagay) at mga pangyayari mula sa mga pag-uusap. Pinapayagan nito ang agent na bumuo ng istrakturadong pag-unawa sa mga mahahalagang elemento na napag-usapan.
+Kabilang dito ang pagkuha at pag-alala sa mga partikular na entity (gaya ng mga tao, lugar, o bagay) at mga pangyayari mula sa mga pag-uusap. Nagbibigay-daan ito sa agent na bumuo ng nakaayos na pag-unawa sa mahahalagang elementong napag-usapan.
 
-**Halimbawa ng Entity Memory**
+**Halimbawa ng Memory ng Entity**
 
-Mula sa isang pag-uusap tungkol sa isang nakaraang biyahe, maaaring kunin ng agent ang "Paris," "Eiffel Tower," at "hapunan sa Le Chat Noir restaurant" bilang mga entity. Sa susunod na interaksyon, maaaring maalala ng agent ang "Le Chat Noir" at mag-alok na gumawa ng bagong reserbasyon doon.
+Mula sa pag-uusap tungkol sa isang nakaraang biyahe, maaaring kunin ng agent bilang mga entity ang “Paris,” “Eiffel Tower,” at “hapunan sa restawran na Le Chat Noir.” Sa susunod na interaksyon, maaari nitong maalala ang “Le Chat Noir” at mag-alok na gumawa roon ng bagong reserbasyon.
 
 #### Structured RAG (Retrieval Augmented Generation)
 
-Bagama't ang RAG ay isang mas malawak na teknika, ang "Structured RAG" ay binibigyang-diin bilang isang makapangyarihang teknolohiya sa memorya. Kinukuha nito ang masikip, istrakturadong impormasyon mula sa iba't ibang pinagmulan (mga pag-uusap, emails, larawan) at ginagamit ito upang mapahusay ang katumpakan, pagbabalik-tanaw, at bilis sa mga tugon. Hindi tulad ng klasikong RAG na nakabatay lamang sa semantic similarity, ang Structured RAG ay gumagana sa likas na istruktura ng impormasyon.
+Bagama't mas malawak na pamamaraan ang RAG, itinatampok ang “Structured RAG” bilang makapangyarihang teknolohiya ng memory. Kinukuha nito ang siksik at nakaayos na impormasyon mula sa iba't ibang pinagmumulan (mga pag-uusap, email, larawan) at ginagamit ito upang pahusayin ang katumpakan, recall, at bilis ng mga tugon. Hindi tulad ng klasikong RAG na semantic similarity lamang ang batayan, ginagamit ng Structured RAG ang likas na pagkakaayos ng impormasyon.
 
 **Halimbawa ng Structured RAG**
 
-Sa halip na mag-match lang ng mga keyword, maaaring i-parse ng Structured RAG ang mga detalye ng flight (destinasyon, petsa, oras, airline) mula sa isang email at i-imbak ito sa isang istrakturadong paraan. Pinapayagan nito ang tumpak na mga query tulad ng "Anong flight ang na-book ko papuntang Paris noong Martes?"
+Sa halip na mga keyword lang ang itugma, maaaring suriin ng Structured RAG ang mga detalye ng flight (destinasyon, petsa, oras, airline) mula sa isang email at iimbak ang mga ito sa nakaayos na paraan. Nagbibigay-daan ito sa mga tiyak na tanong gaya ng “Anong flight ang na-book ko papuntang Paris noong Martes?”
 
-## Pagpapatupad at Pag-iimbak ng Memorya
+## Pagpapatupad at Pag-iimbak ng Memory
 
-Ang pagpapatupad ng memorya para sa mga AI agent ay kinapapalooban ng isang sistematikong proseso ng **pamamahala ng memorya**, na kinabibilangan ng paggawa, pag-iimbak, retrieval, integrasyon, pag-update, at kahit na "pagkakalimot" (o pagtanggal) ng impormasyon. Ang retrieval ay isang napakahalagang aspeto.
+Kabilang sa sistematikong proseso ng pagpapatupad ng memory para sa mga AI agent ang **pamamahala ng memory**, na sumasaklaw sa pagbuo, pag-iimbak, pagkuha, pagsasama, pag-update, at maging “paglimot” (o pagbura) ng impormasyon. Partikular na mahalagang aspeto ang pagkuha ng impormasyon.
 
-### Mga Espesyalisadong Tool sa Memorya
+### Mga Espesyal na Tool para sa Memory
 
 #### Mem0
 
-Isang paraan upang mag-imbak at pamahalaan ang memorya ng agent ay paggamit ng mga espesyalisadong tool tulad ng Mem0. Gumagana ang Mem0 bilang isang persistent memory layer, na nagpapahintulot sa mga agent na maalala ang mga mahalagang interaksyon, itago ang mga kagustuhan ng gumagamit at katotohanan sa konteksto, at matuto mula sa mga tagumpay at kabiguan sa paglipas ng panahon. Ang ideya dito ay nagiging stateful ang mga stateless na agent.
+Isang paraan ng pag-iimbak at pamamahala sa memory ng agent ang paggamit ng mga espesyalisadong tool gaya ng Mem0. Gumagana ang Mem0 bilang patuloy na memory layer, na nagbibigay-daan sa mga agent na maalala ang mga nauugnay na interaksyon, mag-imbak ng mga kagustuhan ng user at kontekstong batay sa katotohanan, at matuto mula sa mga tagumpay at kabiguan sa paglipas ng panahon. Dito, nagiging may estado ang mga agent na dati ay walang estado.
 
-Gumagana ito sa pamamagitan ng **two-phase memory pipeline: extraction at update**. Una, ipinapadala ang mga mensahe na idinadagdag sa thread ng agent sa Mem0 service, na gumagamit ng Large Language Model (LLM) upang ibuod ang kasaysayan ng pag-uusap at kumuha ng mga bagong memorya. Sumunod, ang LLM-driven update phase ay nagtatakda kung idadagdag, babaguhin, o tatanggalin ang mga memoryang ito, na iniimbak sa isang hybrid data store na maaaring maglaman ng vector, graph, at key-value databases. Sinusuportahan din ng sistemang ito ang iba't ibang uri ng memorya at maaaring isama ang graph memory para pamahalaan ang mga relasyon sa pagitan ng mga entity.
+Gumagana ito sa pamamagitan ng **dalawang-yugtong pipeline ng memory: pagkuha at pag-update**. Una, ipinapadala sa serbisyo ng Mem0 ang mga mensaheng idinagdag sa thread ng agent. Gumagamit ito ng Large Language Model (LLM) upang ibuod ang kasaysayan ng pag-uusap at kunin ang mga bagong memory. Pagkatapos, tinutukoy sa yugtong pinatatakbo ng LLM kung idaragdag, babaguhin, o buburahin ang mga memory na ito, at iniimbak ang mga ito sa hybrid na data store na maaaring maglaman ng mga vector, graph, at key-value database. Sinusuportahan din ng sistemang ito ang iba't ibang uri ng memory at maaari nitong isama ang graph memory para pamahalaan ang mga ugnayan ng mga entity.
 
 #### Cognee
 
-Isa pang makapangyarihang pamamaraan ay ang paggamit ng **Cognee**, isang open-source semantic memory para sa mga AI agent na nagbabago ng istrukturado at hindi istrukturadong datos sa mga queryable knowledge graph na sinusuportahan ng embeddings. Nagbibigay ang Cognee ng **dual-store architecture** na pinagsasama ang vector similarity search sa graph relationships, na nagpapahintulot sa mga agent na maunawaan hindi lang kung ano ang impormasyon na magkatulad, kundi kung paano magkakaugnay ang mga konsepto sa isa't isa.
+Ang isa pang makapangyarihang paraan ay ang paggamit ng **Cognee**, isang open-source na semantic memory para sa mga AI agent na nagbabago ng nakaayos at hindi nakaayos na datos tungo sa mga knowledge graph na mahahanap at sinusuportahan ng mga embedding. Nagbibigay ang Cognee ng **arkitekturang may dalawang store** na pinagsasama ang paghahanap batay sa pagkakahawig ng vector at mga ugnayan sa graph, kaya nauunawaan ng mga agent hindi lang kung aling impormasyon ang magkatulad, kundi pati kung paano magkakaugnay ang mga konsepto.
 
-Ito ay mahusay sa **hybrid retrieval** na pinaghalo ang vector similarity, graph structure, at LLM reasoning - mula sa raw chunk lookup hanggang sa graph-aware question answering. Pinananatili ng system ang **living memory** na umuunlad at lumalago habang nananatiling mabisang ma-query bilang isang nakakonektang graph, sinusuportahan ang parehong short-term session context at long-term persistent memory.
+Mahusay ito sa **hybrid na pagkuha ng impormasyon** na pinagsasama ang pagkakahawig ng vector, istruktura ng graph, at pangangatwiran ng LLM—mula sa paghahanap ng hilaw na chunk hanggang sa pagsagot sa mga tanong na may kamalayan sa graph. Pinananatili ng sistema ang **umuunlad na memory** na nagbabago at lumalawak habang nananatiling mahahanap bilang iisang magkakaugnay na graph, at sumusuporta sa konteksto ng panandaliang session at pangmatagalang persistent memory.
 
-Ipinapakita sa Cognee notebook tutorial ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) kung paano bumuo ng iisang layer ng memorya, na may praktikal na mga halimbawa ng pag-ingest ng iba't ibang pinagkukunan ng datos, pag-visualize ng knowledge graph, at pag-query gamit ang iba't ibang search strategies na iniangkop sa partikular na pangangailangan ng agent.
+Ipinakikita ng tutorial sa notebook ng Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) kung paano buuin ang pinag-isang memory layer na ito, kasama ang mga praktikal na halimbawa ng pag-ingest ng iba't ibang pinagmumulan ng datos, paglarawan ng knowledge graph, at pagtatanong gamit ang iba't ibang estratehiya sa paghahanap na iniangkop sa mga partikular na pangangailangan ng agent.
 
-### Pag-iimbak ng Memorya gamit ang RAG
+### Pag-iimbak ng Memory gamit ang RAG
 
-Bukod sa mga espesyalisadong tool sa memorya tulad ng Mem0, maaari kang gumamit ng matatag na mga serbisyo sa paghahanap tulad ng **Azure AI Search bilang backend para sa pag-iimbak at retrieval ng mga memorya**, lalo na para sa structured RAG.
+Bukod sa mga espesyalisadong tool para sa memory gaya ng Mem0, maaari kang gumamit ng matatag na mga serbisyo sa paghahanap gaya ng **Azure AI Search bilang backend para sa pag-iimbak at pagkuha ng mga memory**, lalo na para sa Structured RAG.
 
-Pinapayagan nitong gawing grounded ang mga tugon ng iyong agent gamit ang iyong sariling datos, tinitiyak ang mas kaugnay at tumpak na mga sagot. Maaaring gamitin ang Azure AI Search para mag-imbak ng memorya sa paglalakbay na pang-gamit, mga katalogo ng produkto, o anumang iba pang espesipikong kaalaman sa domain.
+Nagbibigay-daan ito sa iyong ibatay sa sarili mong datos ang mga tugon ng agent, upang matiyak na mas nauugnay at tumpak ang mga sagot. Maaaring gamitin ang Azure AI Search para mag-imbak ng mga memory sa paglalakbay na partikular sa user, mga katalogo ng produkto, o anumang iba pang kaalamang partikular sa isang domain.
 
-Sinusuportahan ng Azure AI Search ang mga kakayahan tulad ng **Structured RAG**, na mahusay sa pagkuha at pag-retrieve ng masikip, istrakturadong impormasyon mula sa malalaking datasets tulad ng kasaysayan ng pag-uusap, mga email, o kahit mga larawan. Nagbibigay ito ng "superhuman precision and recall" kumpara sa tradisyunal na text chunking at embedding approaches.
+Sinusuportahan ng Azure AI Search ang mga kakayahan gaya ng **Structured RAG**, na mahusay sa pagkuha at pag- retrieve ng siksik at nakaayos na impormasyon mula sa malalaking dataset gaya ng mga kasaysayan ng pag-uusap, email, o maging mga larawan. Nagbibigay ito ng “katumpakan at recall na higit sa kakayahan ng tao” kumpara sa mga tradisyonal na pamamaraan ng paghahati ng teksto sa mga chunk at pag-embed.
 
-## Paggawa sa AI Agents na Self-Improve
+## Paggawa sa mga AI Agent na Nagpapaunlad sa Sarili
 
-Isang karaniwang pattern para sa mga self-improving agent ay ang pagpapakilala ng isang **"knowledge agent"**. Ang hiwalay na agent na ito ay nagmamasid sa pangunahing pag-uusap sa pagitan ng gumagamit at ang pangunahing agent. Ang tungkulin nito ay:
+Kabilang sa karaniwang pattern para sa mga agent na nagpapaunlad sa sarili ang pagdaragdag ng isang **"agent ng kaalaman"**. Inoobserbahan ng hiwalay na agent na ito ang pangunahing pag-uusap ng user at ng pangunahing agent. Tungkulin nitong:
 
-1. **Kilalanin ang mahalagang impormasyon**: Tukuyin kung may bahagi ng pag-uusap na karapat-dapat itago bilang pangkalahatang kaalaman o partikular na kagustuhan ng gumagamit.
+1. **Tukuyin ang mahalagang impormasyon**: Alamin kung may bahagi ng pag-uusap na dapat itago bilang pangkalahatang kaalaman o partikular na kagustuhan ng user.
 
-2. **Kunin at ibuod**: Ilahad ang mahalagang natutunan o kagustuhan mula sa pag-uusap.
+2. **Kunin at ibuod**: Pinaikli at binubuod ang mahahalagang natutuhan o kagustuhan mula sa pag-uusap.
 
-3. **I-imbak sa knowledge base**: Itago ang nakuha na impormasyong ito, madalas sa vector database, upang maaaring balikan sa hinaharap.
+3. **I-imbak sa knowledge base**: Panatilihin ang nakuhang impormasyong ito, kadalasan sa vector database, upang makuha ito sa ibang pagkakataon.
 
-4. **Palawakin ang mga susunod na query**: Kapag nagsimula ang gumagamit ng bagong query, kinukuha ng knowledge agent ang kaugnay na naimbak na impormasyon at idinadagdag ito sa prompt ng gumagamit, nagbibigay ng mahalagang konteksto sa pangunahing agent (katulad ng RAG).
+4. **Pagyamanin ang mga susunod na query**: Kapag nagpasimula ang user ng bagong query, kinukuha ng agent ng kaalaman ang nauugnay na nakaimbak na impormasyon at idinadagdag ito sa prompt ng user, upang mabigyan ng mahalagang konteksto ang pangunahing agent (katulad ng RAG).
 
-### Mga Optimization para sa Memorya
+### Mga Pag-optimize para sa Memory
 
-• **Pamamahala ng Latency**: Upang maiwasan ang pagpapabagal ng mga interaksyon ng gumagamit, maaaring gamitin muna ang mas mura at mas mabilis na modelo upang mabilis na suriin kung mahalaga ang impormasyon na itago o kunin, na ginagamit lamang ang mas kumplikadong extraction/retrieval process kapag kinakailangan.
+• **Pamamahala sa Latency**: Upang maiwasang bumagal ang mga interaksyon ng user, maaaring gumamit muna ng mas mura at mas mabilis na modelo para mabilis na masuri kung mahalagang iimbak o kunin ang impormasyon; saka lamang tatawagin ang mas masalimuot na proseso ng pagkuha/ng impormasyon kapag kinakailangan.
 
-• **Pagpapanatili ng Knowledge Base**: Para sa lumalaking knowledge base, ang hindi gaanong madalas gamitin na impormasyon ay maaaring ilipat sa "cold storage" upang pamahalaan ang mga gastusin.
+• **Pagpapanatili ng Knowledge Base**: Habang lumalaki ang knowledge base, maaaring ilipat sa “cold storage” ang impormasyong hindi gaanong ginagamit upang mapamahalaan ang mga gastos.
 
-## May Karagdagang Tanong Tungkol sa Agent Memory?
+## May Iba Ka Pa Bang Tanong Tungkol sa Memory ng Agent?
 
-Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) upang makipagkita sa ibang mga nag-aaral, dumalo sa office hours, at masagot ang iyong mga tanong tungkol sa AI Agents.
+Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) upang makakilala ng iba pang nag-aaral, dumalo sa office hours, at masagot ang mga tanong mo tungkol sa mga AI Agent.
 ## Nakaraang Aralin
 
-[Context Engineering for AI Agents](../12-context-engineering/README.md)
+[Context Engineering para sa mga AI Agent](../12-context-engineering/README.md)
 
 ## Susunod na Aralin
 
-[Exploring Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Paggalugad sa Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ---
 

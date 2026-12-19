@@ -1,17 +1,17 @@
 # Pola Eksperimen
 
-Gunakan struktur ini untuk pekerjaan eksplorasi dan eksperimental:
+Gunakan struktur ini untuk pekerjaan eksploratif dan eksperimen:
 
 - Judul dan tujuan: nyatakan pertanyaan dan kriteria keberhasilan.
-- Pengaturan dan reproduksibilitas: impor hanya yang Anda butuhkan, atur seed sejak awal, dan simpan konfigurasi dalam satu sel singkat.
-- Rencana: daftarkan hipotesis, sweeps, dan metrik sebelum menjalankan kode.
-- Garis dasar minimal: mulailah dengan contoh terkecil yang dapat dijalankan dan pastikan berjalan dari awal sampai akhir sebelum menambahkan kompleksitas.
-- Hasil dan catatan: ringkas temuan dalam markdown di dekat kode yang relevan dan catat metrik kunci dalam kamus kecil atau struktur mirip tabel.
-- Langkah selanjutnya: putuskan apakah melanjutkan, mengubah arah, atau menghentikan, dan tangkap ide tindak lanjut sebagai poin singkat.
+- Penyiapan dan reproduktibilitas: impor hanya yang Anda perlukan, tetapkan seed sejak awal, dan simpan konfigurasi dalam satu sel singkat.
+- Rencana: daftar hipotesis, variasi eksperimen, dan metrik sebelum menjalankan kode.
+- Baseline minimal: mulai dengan contoh terkecil yang dapat dijalankan dan pastikan contoh tersebut berjalan dari awal hingga akhir sebelum menambahkan kompleksitas.
+- Hasil dan catatan: rangkum temuan dalam markdown di dekat kode yang relevan dan catat metrik utama dalam kamus kecil atau struktur seperti tabel.
+- Langkah selanjutnya: putuskan apakah akan melanjutkan, mengubah arah, atau berhenti, dan catat ide tindak lanjut sebagai poin-poin singkat.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Penafian**:
-Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha seakurat mungkin, harap diketahui bahwa terjemahan otomatis dapat mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber otoritatif. Untuk informasi penting, disarankan menggunakan jasa penerjemah manusia profesional. Kami tidak bertanggung jawab atas kesalahpahaman atau salah tafsir yang timbul dari penggunaan terjemahan ini.
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

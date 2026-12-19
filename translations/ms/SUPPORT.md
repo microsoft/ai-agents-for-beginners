@@ -1,24 +1,32 @@
 # TODO: Penyelenggara repositori ini belum mengedit fail ini
 
-**PEMILIK REPO**: Adakah anda mahukan sokongan Khidmat Pelanggan & Sokongan (CSS) untuk produk/projek ini?
+**PEMILIK REPO**: Adakah anda mahukan Khidmat Pelanggan & Sokongan (CSS) untuk produk ini/projek?
 
-- **Tiada sokongan CSS:** Isikan templat ini dengan maklumat tentang cara untuk membuat aduan dan mendapatkan bantuan.
-- **Ya sokongan CSS:** Isikan borang pengambilan di [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS akan bekerjasama/membantu anda menentukan langkah seterusnya.
-- **Tidak pasti?** Isikan borang pengambilan seolah-olah jawapannya "Ya". CSS akan membantu anda membuat keputusan.
+- **Tiada sokongan CSS:** Isikan templat ini dengan maklumat tentang cara melaporkan isu dan mendapatkan bantuan.
+- **Ada sokongan CSS:** Isi borang permohonan di [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS akan membantu anda/menentukan langkah seterusnya.
+- **Tidak pasti?** Isi borang permohonan seolah-olah jawapannya ialah "Ya". CSS akan membantu anda membuat keputusan.
 
-*Kemudian keluarkan tajuk pertama ini dari fail SUPPORT.MD sebelum menerbitkan repositori anda.*
+*Kemudian, buang tajuk pertama ini daripada fail SUPPORT.MD sebelum menerbitkan repo anda.*
 
 ## Sokongan
 
-## Cara membuat aduan dan mendapatkan bantuan  
+## Cara mengemukakan isu dan mendapatkan bantuan  
 
-Projek ini menggunakan GitHub Issues untuk menjejaki pepijat dan permintaan ciri. Sila cari isu yang sedia ada sebelum membuat isu baru untuk mengelakkan penduaan. Untuk isu baru, buat aduan pepijat atau permintaan ciri sebagai Isu baru.
+Projek ini menggunakan GitHub Issues untuk menjejak pepijat dan permintaan ciri. Sila cari
+isu sedia ada sebelum mengemukakan isu baharu bagi mengelakkan pendua. Untuk isu baharu, laporkan pepijat atau
+permintaan ciri anda sebagai Issue baharu.
 
-Untuk bantuan dan soalan mengenai penggunaan projek ini, sila **PENYELENGGARA REPO: MASUKKAN ARAHAN DI SINI UNTUK CARA BERINTERAKSI DENGAN PEMILIK REPO ATAU KOMUNITI UNTUK BANTUAN. BOLEH JADI TAG STACK OVERFLOW ATAU SALURAN LAIN. DI MANA ANDA AKAN MEMBANTU ORANG?**.
+Untuk mendapatkan bantuan dan mengajukan soalan tentang penggunaan projek ini, sila **PENYELENGGARA REPO: MASUKKAN ARAHAN DI SINI
+TENTANG CARA MENGHUBUNGI PEMILIK REPO ATAU KOMUNITI UNTUK MENDAPATKAN BANTUAN. INI BOLEH JADI TAG STACK OVERFLOW ATAU SALURAN LAIN.
+DI MANAKAH ANDA AKAN MEMBANTU ORANG?**.
 
-## Polisi Sokongan Microsoft  
+## Dasar Sokongan Microsoft  
 
-Sokongan untuk **PROJEK atau PRODUK** ini terhad kepada sumber yang disenaraikan di atas.
+Sokongan untuk **PROJEK atau PRODUK** terhad kepada sumber yang disenaraikan di atas.
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan profesional oleh manusia adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

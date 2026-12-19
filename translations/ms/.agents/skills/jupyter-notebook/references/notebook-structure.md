@@ -1,24 +1,24 @@
 # Struktur Notebook
 
-Notebook Jupyter adalah dokumen JSON dengan struktur peringkat tinggi berikut:
+Notebook Jupyter ialah dokumen JSON dengan bentuk aras tinggi berikut:
 
 - `nbformat` dan `nbformat_minor`
 - `metadata`
-- `cells` (senarai sel markdown dan kod)
+- `cells` (senarai sel Markdown dan kod)
 
-Apabila menyunting fail `.ipynb` secara programatik:
+Apabila mengedit `.ipynb` fail secara programatik:
 
 - Kekalkan `nbformat` dan `nbformat_minor` daripada templat.
-- Kekalkan `cells` sebagai senarai berurutan; jangan menyusun semula kecuali disengajakan.
-- Untuk sel kod, tetapkan `execution_count` kepada `null` apabila tidak diketahui.
-- Untuk sel kod, tetapkan `outputs` kepada senarai kosong semasa menyediakan rangka.
-- Untuk sel markdown, kekalkan `cell_type="markdown"` dan `metadata={}`.
+- Pastikan `cells` sebagai senarai tersusun; jangan susun semula melainkan disengajakan.
+- Bagi sel kod, tetapkan `execution_count` kepada `null` apabila tidak diketahui.
+- Bagi sel kod, tetapkan `outputs` kepada senarai kosong semasa menyediakan rangka.
+- Bagi sel Markdown, kekalkan `cell_type="markdown"` dan `metadata={}`.
 
-Utamakan penggunaan rangka dari templat yang disertakan atau `new_notebook.py` (contohnya, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) daripada menulis JSON notebook mentah secara manual.
+Utamakan penyediaan rangka daripada templat yang disertakan atau `new_notebook.py` (contohnya, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) daripada menulis JSON notebook mentah secara manual.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Penafian:
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi ralat atau ketidaktepatan. Dokumen asal dalam bahasa asalnya hendaklah dianggap sebagai sumber rujukan yang sah. Untuk maklumat penting, disyorkan mendapatkan terjemahan profesional oleh penterjemah manusia. Kami tidak bertanggungjawab ke atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

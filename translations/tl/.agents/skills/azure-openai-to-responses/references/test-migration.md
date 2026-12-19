@@ -1,12 +1,12 @@
-# Migrasyon ng Test Infrastructure
+# Paglipat ng Imprastraktura ng Pagsubok
 
-Kapag nililipat ang isang codebase mula sa Chat Completions papuntang Responses API, **ang mga tests ay nasisira sa mga predictable na paraan**. Sinasaklaw ng reference na ito kung ano ang dapat ayusin.
+Kapag inililipat ang isang codebase mula sa Chat Completions patungo sa Responses API, **pumapalya ang mga pagsubok sa mga paraang mahuhulaan**. Sinasaklaw ng sangguniang ito kung ano ang dapat ayusin.
 
 ---
 
-## Pagmomock ng Streaming Responses (Python pytest)
+## Pag-mock ng mga Streaming Response (Python pytest)
 
-### Core mock na mga klase
+### Mga pangunahing mock class
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Panatilihin ang whitespace: ilagay ang espasyo sa harap ng lahat ng salita maliban sa una
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Pagruruta ng mock responses base sa nilalaman ng mensahe
+### Pag-route ng mga mock response batay sa nilalaman ng mensahe
 
-Ang mga totoong apps ay naghahain ng iba't ibang sagot base sa prompt. Magruta gamit ang `input` (hindi `messages`):
+Naghahatid ng iba't ibang sagot ang mga totoong app batay sa prompt. Mag-route batay sa `input` (hindi `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Ang Responses API ay gumagamit ng 'input' hindi 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,22 +54,22 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### Mga path na imomonkeypatch
+### Mga path ng monkeypatch
 
-| Uri ng Client | Monkeypatch path |
+| Uri ng client | Path ng monkeypatch |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (sync) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (synchronous) | `openai.resources.responses.Responses.create` |
 
-> **Dati** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
-> **Ngayon** (Responses): `openai.resources.responses.AsyncResponses.create`
+> **Bago** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
+> **Pagkatapos** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Buong halimbawa ng fixture
+### Halimbawa ng kumpletong fixture
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... Mga klase ng MockResponseEvent at AsyncResponseIterator dito ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. I-update ang mock fixtures
+## 1. I-update ang mga mock fixture
 
-Palitan ang `ChatCompletionChunk`-based na mocks ng pattern na `MockResponseEvent` / `AsyncResponseIterator` sa itaas. Mga pangunahing pagbabago:
+Palitan ang `ChatCompletionChunk`-based na mga mock gamit ang `MockResponseEvent` / `AsyncResponseIterator` pattern sa itaas. Mga pangunahing pagbabago:
 
-| Dati (Chat Completions mock) | Ngayon (Responses mock) |
+| Bago (Chat Completions mock) | Pagkatapos (Responses mock) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` sa chunk | `event.type == "response.completed"` |
-| Azure-specific na `prompt_filter_results` chunk | Alisin nang buo |
-| Azure-specific na `content_filter_results` bawat choice | Alisin nang buo |
+| `finish_reason="stop"` sa bawat chunk | `event.type == "response.completed"` |
+| Partikular sa Azure `prompt_filter_results` chunk | Alisin nang buo |
+| Partikular sa Azure `content_filter_results` sa bawat choice | Alisin nang buo |
 | `kwargs.get("messages")` sa mock | `kwargs.get("input")` sa mock |
 
 ---
 
-## 2. I-update ang snapshot / mga golden file
+## 2. I-update ang mga snapshot / mga golden file
 
-Kung gumagamit ang test suite ng snapshot testing (hal., `pytest-snapshot`, syrupy, o custom na JSONL snapshots), nagbabago ang hinahanap na hugis ng output:
+Kung gumagamit ang test suite ng snapshot testing (hal., `pytest-snapshot`, syrupy, o mga JSONL snapshot na sariling ginawa), nagbabago ang hugis ng inaasahang output:
 
-**Dati** (Chat Completions streaming JSONL):
+**Bago** (Chat Completions streaming JSONL):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Ngayon** (Responses API streaming JSONL):
+**Pagkatapos** (Responses API streaming JSONL):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Mas simple nang husto ang bagong hugis — walang `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, o mga field na `content_filter_results`. I-update o i-regenerate ang lahat ng snapshot files.
+Mas simple nang husto ang bagong format — walang `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, o `content_filter_results` field. I-update o buuing muli ang lahat ng snapshot file.
 
-> **Tip**: Patakbuhin ang mga tests gamit ang `--snapshot-update` (pytest-snapshot) o `--update-snapshots` (syrupy) pagkatapos ng migrasyon upang awtomatikong i-regenerate.
+> **Tip**: Patakbuhin ang mga test gamit ang `--snapshot-update` (pytest-snapshot) o `--update-snapshots` (syrupy) pagkatapos mag-migrate upang awtomatikong buuing muli.
 
 ---
 
-## 3. I-update ang mga test assertion
+## 3. I-update ang mga assertion sa test
 
-Mga karaniwang pagka-break ng assertion:
+Mga karaniwang pagkasira ng assertion:
 
 | Lumang assertion | Problema | Bagong assertion |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | Walang `_azure_ad_token_provider` attribute ang `AsyncOpenAI` | `isinstance(client, AsyncOpenAI)` at `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | Walang `api_version` sa `OpenAI`/`AsyncOpenAI` | Alisin nang buo |
-| `isinstance(client, AsyncAzureOpenAI)` | Nagbago ang uri ng Client | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` walang `_azure_ad_token_provider` attribute | `isinstance(client, AsyncOpenAI)` at `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | Wala `api_version` sa `OpenAI`/`AsyncOpenAI` | Alisin nang buo |
+| `isinstance(client, AsyncAzureOpenAI)` | Nagbago ang uri ng client | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. I-update ang mga environment variable sa test fixtures
+## 4. I-update ang mga environment variable sa mga test fixture
 
-Madalas mag-set ang mga tests ng env vars sa pamamagitan ng `monkeypatch.setenv`. I-update ito:
+Madalas magtakda ang mga test ng mga env var gamit ang `monkeypatch.setenv`. I-update ang mga ito:
 
-| Lumang env var | Bagong env var | Mga Tala |
+| Lumang env var | Bagong env var | Mga tala |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Karaniwang convention ng Azure Identity SDK |
-| `AZURE_OPENAI_VERSION` | Alisin | Hindi na kailangan ng `api_version` |
-| `AZURE_OPENAI_API_VERSION` | Alisin | Hindi na kailangan ng `api_version` |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Karaniwang kombensiyon ng Azure Identity SDK |
+| `AZURE_OPENAI_VERSION` | Alisin | Hindi `api_version` kailangan |
+| `AZURE_OPENAI_API_VERSION` | Alisin | Hindi `api_version` kailangan |
 | `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Panatilihin (kailangan pa rin para sa `base_url`) |
 | `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Panatilihin (pangalan ng deployment para sa `model` param) |
 
 ---
 
-## 5. Hanapin ang test code na kailangang ilipat
+## 5. Hanapin ang test code na kailangang i-migrate
 
 ```bash
-# Mga partikular na legacy na pattern para sa pagsubok
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

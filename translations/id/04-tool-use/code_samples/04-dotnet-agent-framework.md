@@ -1,41 +1,41 @@
-# 🛠️ Penggunaan Tool Tingkat Lanjut dengan Microsoft Foundry (Responses API) (.NET)
+# 🛠️ Penggunaan Alat Tingkat Lanjut dengan Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Tujuan Pembelajaran
 
-Notebook ini mendemonstrasikan pola integrasi tool tingkat perusahaan menggunakan Microsoft Agent Framework di .NET dengan Microsoft Foundry (Responses API). Anda akan belajar membangun agen canggih dengan beberapa tool khusus, memanfaatkan sistem tipe C# yang kuat dan fitur .NET untuk perusahaan.
+Notebook ini mendemonstrasikan pola integrasi alat tingkat perusahaan menggunakan Microsoft Agent Framework di .NET dengan Microsoft Foundry (Responses API). Anda akan belajar membangun agen canggih dengan beberapa alat khusus, dengan memanfaatkan C#dengan sistem tipe yang kuat dan fitur tingkat perusahaan .NET.
 
-### Kemampuan Tool Tingkat Lanjut yang Akan Anda Kuasai
+### Kemampuan Alat Tingkat Lanjut yang Akan Anda Kuasai
 
-- 🔧 **Arsitektur Multi-Tool**: Membangun agen dengan berbagai kemampuan khusus
-- 🎯 **Eksekusi Tool yang Aman terhadap Tipe**: Memanfaatkan validasi waktu kompilasi C#
-- 📊 **Pola Tool untuk Perusahaan**: Desain tool siap produksi dan penanganan kesalahan
-- 🔗 **Komposisi Tool**: Menggabungkan tool untuk alur kerja bisnis yang kompleks
+- 🔧 **Arsitektur Multi-Alat**: Membangun agen dengan beberapa kemampuan khusus
+- 🎯 **Eksekusi Alat Bertipe Aman**: Memanfaatkan C#dengan validasi saat kompilasi
+- 📊 **Pola Alat untuk Perusahaan**: Desain alat dan penanganan kesalahan yang siap produksi
+- 🔗 **Komposisi Alat**: Menggabungkan alat untuk alur kerja bisnis yang kompleks
 
-## 🎯 Manfaat Arsitektur Tool .NET
+## 🎯 Keunggulan Arsitektur Alat .NET
 
-### Fitur Tool untuk Perusahaan
+### Fitur Alat untuk Perusahaan
 
-- **Validasi Waktu Kompilasi**: Sistem tipe yang kuat memastikan parameter tool sudah benar
-- **Injeksi Dependensi**: Integrasi kontainer IoC untuk pengelolaan tool
-- **Pola Async/Await**: Eksekusi tool nonblokir dengan pengelolaan sumber daya yang tepat
-- **Pencatatan Terstruktur**: Integrasi pencatatan bawaan untuk pemantauan eksekusi tool
+- **Validasi Saat Kompilasi**: Sistem tipe kuat memastikan parameter alat sudah benar
+- **Injeksi Dependensi**: Integrasi kontainer IoC untuk pengelolaan alat
+- **Pola/Asinkron**: Eksekusi alat tanpa pemblokiran dengan pengelolaan sumber daya yang tepat
+- **Pencatatan Log Terstruktur**: Integrasi pencatatan log bawaan untuk memantau eksekusi alat
 
 ### Pola Siap Produksi
 
 - **Penanganan Pengecualian**: Pengelolaan kesalahan menyeluruh dengan pengecualian bertipe
-- **Pengelolaan Sumber Daya**: Pola pembuangan dan pengelolaan memori yang tepat
-- **Pemantauan Performa**: Metrik dan penghitung performa bawaan
-- **Pengelolaan Konfigurasi**: Konfigurasi aman terhadap tipe dengan validasi
+- **Pengelolaan Sumber Daya**: Pola pelepasan sumber daya dan pengelolaan memori yang tepat
+- **Pemantauan Kinerja**: Metrik dan penghitung kinerja bawaan
+- **Pengelolaan Konfigurasi**: Konfigurasi bertipe aman dengan validasi
 
 ## 🔧 Arsitektur Teknis
 
-### Komponen Tool Inti .NET
+### Komponen Inti Alat .NET
 
-- **Microsoft.Extensions.AI**: Lapisan abstraksi tool terpadu
-- **Microsoft.Agents.AI**: Orkestrasi tool tingkat perusahaan
+- **Microsoft.Extensions.AI**: Lapisan abstraksi alat terpadu
+- **Microsoft.Agents.AI**: Orkestrasi alat tingkat perusahaan
 - **Microsoft Foundry (Responses API)**: Klien API berkinerja tinggi dengan pengumpulan koneksi
 
-### Alur Eksekusi Tool
+### Alur Eksekusi Alat
 
 ```mermaid
 graph LR
@@ -50,40 +50,40 @@ graph LR
     G --> H[Response]
 ```
 
-## 🛠️ Kategori & Pola Tool
+## 🛠️ Kategori & Pola Alat
 
-### 1. **Tool Pemrosesan Data**
+### 1. **Alat Pemrosesan Data**
 
-- **Validasi Input**: Sistem tipe yang kuat dengan anotasi data
-- **Operasi Transformasi**: Konversi dan pemformatan data yang aman terhadap tipe
-- **Logika Bisnis**: Tool kalkulasi dan analisis khusus domain
-- **Pemformatan Output**: Pembuatan respons terstruktur
+- **Validasi Masukan**: Sistem tipe kuat dengan anotasi data
+- **Operasi Transformasi**: Konversi dan pemformatan data bertipe aman
+- **Logika Bisnis**: Alat kalkulasi dan analisis khusus domain
+- **Pemformatan Keluaran**: Pembuatan respons terstruktur
 
-### 2. **Tool Integrasi** 
+### 2. **Alat Integrasi** 
 
 - **Konektor API**: Integrasi layanan RESTful dengan HttpClient
-- **Tool Basis Data**: Integrasi Entity Framework untuk akses data
-- **Operasi File**: Operasi sistem file yang aman dengan validasi
+- **Alat Basis Data**: Integrasi Entity Framework untuk akses data
+- **Operasi Berkas**: Operasi sistem berkas yang aman dengan validasi
 - **Layanan Eksternal**: Pola integrasi layanan pihak ketiga
 
-### 3. **Tool Utilitas**
+### 3. **Alat Utilitas**
 
 - **Pemrosesan Teks**: Utilitas manipulasi dan pemformatan string
-- **Operasi Tanggal/Waktu**: Kalkulasi tanggal/waktu yang peka terhadap kultur
-- **Tool Matematika**: Kalkulasi presisi dan operasi statistik
-- **Tool Validasi**: Validasi aturan bisnis dan verifikasi data
+- **Operasi Tanggal/dan Waktu**: perhitungan tanggal yang peka terhadap budaya/dan waktu
+- **Alat Matematika**: Kalkulasi presisi dan operasi statistik
+- **Alat Validasi**: Validasi aturan bisnis dan verifikasi data
 
-Siap membangun agen tingkat perusahaan dengan kemampuan tool yang andal dan aman terhadap tipe di .NET? Mari rancang beberapa solusi kelas profesional! 🏢⚡
+Siap membangun agen tingkat perusahaan dengan kemampuan alat yang andal dan bertipe aman di .NET? Mari rancang solusi berkualitas profesional! 🏢⚡
 
 ## 🚀 Memulai
 
-Agen dalam sampel ini berjalan dalam proses. Agen memanggil project Responses API untuk inferensi model; agen tersebut bukan versi agen terdaftar di Foundry. Paket SDK yang dipatok menandai beberapa tipe Responses dan tool sebagai eksperimental; contoh-contoh ini secara eksplisit mengaktifkan diagnostik tersebut.
+Agen dalam sampel ini berjalan dalam proses. Agen tersebut memanggil Responses API proyek untuk inferensi model; agen ini bukan versi agen terdaftar di Foundry. Paket SDK yang dipatok menandai beberapa tipe Responses dan alat sebagai eksperimental; contoh-contoh ini secara eksplisit mengaktifkan diagnostik tersebut.
 
 ### Prasyarat
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) atau yang lebih baru
-- Sebuah [langganan Azure](https://azure.microsoft.com/free/) dengan project Microsoft Foundry dan deployment model yang mendukung Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — masuk dengan `az login`
+- Langganan [Azure](https://azure.microsoft.com/free/) dengan proyek Microsoft Foundry dan deployment model yang mendukung Responses
+- Azure [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — masuk dengan `az login`
 
 ### Variabel Lingkungan yang Diperlukan
 
@@ -103,7 +103,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Kode Sampel
+### Kode Contoh
 
 Untuk menjalankan contoh kode,
 
@@ -113,7 +113,7 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Atau menggunakan dotnet CLI:
+Atau gunakan dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs

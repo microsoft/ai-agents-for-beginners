@@ -2,59 +2,59 @@
 
 [![Kejuruteraan Konteks](../../../translated_images/ms/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
 
-> _(Klik gambar di atas untuk menonton video pelajaran ini)_
+> _(Klik imej di atas untuk menonton video pelajaran ini)_
 
-Memahami kerumitan aplikasi yang anda bina ejen AI untuknya adalah penting bagi menghasilkan ejen yang boleh dipercayai. Kita perlu membina Ejen AI yang menguruskan maklumat dengan berkesan untuk menangani keperluan kompleks di luar kejuruteraan prompt.
+Memahami kerumitan aplikasi yang akan dibina ejen AI anda adalah penting untuk menghasilkan ejen yang boleh dipercayai. Kita perlu membina Ejen AI yang mengurus maklumat dengan berkesan untuk menangani keperluan kompleks yang melangkaui kejuruteraan prompt.
 
-Dalam pelajaran ini, kita akan melihat apa itu kejuruteraan konteks dan peranannya dalam membina ejen AI.
+Dalam pelajaran ini, kita akan melihat maksud kejuruteraan konteks dan peranannya dalam membina ejen AI.
 
 ## Pengenalan
 
-Pelajaran ini akan merangkumi:
+Pelajaran ini akan membincangkan:
 
-• **Apa itu Kejuruteraan Konteks** dan mengapa ia berbeza daripada kejuruteraan prompt.
+• **Maksud Kejuruteraan Konteks** dan perbezaannya daripada kejuruteraan prompt.
 
-• **Strategi untuk Kejuruteraan Konteks yang berkesan**, termasuk cara menulis, memilih, memampatkan, dan mengasingkan maklumat.
+• **Strategi untuk Kejuruteraan Konteks yang berkesan**, termasuk cara menulis, memilih, memampatkan dan mengasingkan maklumat.
 
-• **Kegagalan Konteks Biasa** yang boleh menggagalkan ejen AI anda dan cara memperbaikinya.
+• **Kegagalan Konteks yang Lazim** yang boleh menggagalkan ejen AI anda serta cara mengatasinya.
 
 ## Matlamat Pembelajaran
 
-Selepas menamatkan pelajaran ini, anda akan memahami cara untuk:
+Selepas melengkapkan pelajaran ini, anda akan memahami cara untuk:
 
-• **Mendefinisikan kejuruteraan konteks** dan membezakannya daripada kejuruteraan prompt.
+• **Mentakrifkan kejuruteraan konteks** dan membezakannya daripada kejuruteraan prompt.
 
-• **Mengenal pasti komponen utama konteks** dalam aplikasi Model Bahasa Besar (LLM).
+• **Mengenal pasti komponen utama konteks** dalam aplikasi Model Bahasa Besar (LLM) .
 
-• **Mengaplikasi strategi untuk menulis, memilih, memampatkan, dan mengasingkan konteks** untuk meningkatkan prestasi ejen.
+• **Menggunakan strategi untuk menulis, memilih, memampatkan dan mengasingkan konteks** bagi meningkatkan prestasi ejen.
 
-• **Mengenal pasti kegagalan konteks biasa** seperti pencemaran, gangguan, kekeliruan, dan pertentangan, serta melaksanakan teknik mitigasi.
+• **Mengenali kegagalan konteks yang lazim** seperti keracunan, gangguan, kekeliruan dan percanggahan, serta melaksanakan teknik mitigasi.
 
-## Apa itu Kejuruteraan Konteks?
+## Apakah itu Kejuruteraan Konteks?
 
-Untuk Ejen AI, konteks adalah apa yang menggerakkan perancangan Ejen AI untuk mengambil tindakan tertentu. Kejuruteraan Konteks adalah amalan memastikan Ejen AI mempunyai maklumat yang betul untuk melengkapkan langkah seterusnya dalam tugasan. Tingkap konteks adalah terhad saiznya, jadi sebagai pembina ejen kita perlu membina sistem dan proses untuk mengurus penambahan, penghapusan, dan pemadatan maklumat dalam tingkap konteks.
+Bagi Ejen AI, kontekslah yang mendorong perancangan Ejen AI untuk mengambil tindakan tertentu. Kejuruteraan Konteks ialah amalan memastikan Ejen AI mempunyai maklumat yang tepat untuk melengkapkan langkah seterusnya dalam tugasan. Saiz tetingkap konteks adalah terhad, jadi sebagai pembina ejen, kita perlu membina sistem dan proses untuk mengurus penambahan, pembuangan dan pemadatan maklumat dalam tetingkap konteks.
 
-### Kejuruteraan Prompt vs Kejuruteraan Konteks
+### Kejuruteraan Prompt berbanding Kejuruteraan Konteks
 
-Kejuruteraan prompt memfokuskan pada satu set arahan statik untuk membimbing Ejen AI dengan satu set peraturan. Kejuruteraan konteks adalah cara mengurus set maklumat dinamik, termasuk prompt awal, untuk memastikan Ejen AI mempunyai apa yang diperlukan dari masa ke masa. Idea utama dalam kejuruteraan konteks adalah menjadikan proses ini boleh diulang dan boleh dipercayai.
+Kejuruteraan prompt tertumpu pada satu set arahan statik untuk membimbing Ejen AI dengan berkesan menggunakan satu set peraturan. Kejuruteraan konteks pula ialah cara mengurus set maklumat yang dinamik, termasuk prompt awal, bagi memastikan Ejen AI mempunyai perkara yang diperlukan dari semasa ke semasa. Idea utama kejuruteraan konteks adalah untuk menjadikan proses ini boleh diulang dan boleh dipercayai.
 
-### Jenis-jenis Konteks
+### Jenis Konteks
 
-[![Jenis-jenis Konteks](../../../translated_images/ms/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
+[![Jenis Konteks](../../../translated_images/ms/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
 
-Penting untuk diingat bahawa konteks bukan hanya satu perkara. Maklumat yang diperlukan oleh Ejen AI boleh datang dari pelbagai sumber yang berbeza dan terpulang kepada kita untuk memastikan ejen mempunyai akses kepada sumber-sumber ini:
+Penting untuk diingat bahawa konteks bukan hanya satu perkara. Maklumat yang diperlukan oleh Ejen AI boleh datang daripada pelbagai sumber, dan kita perlu memastikan ejen mempunyai akses kepada sumber-sumber ini:
 
 Jenis konteks yang mungkin perlu diurus oleh ejen AI termasuk:
 
-• **Arahan:** Ini seperti "peraturan" ejen – prompt, mesej sistem, contoh beberapa tembakan (menunjukkan cara melakukan sesuatu kepada AI), dan deskripsi alat yang boleh digunakan. Di sinilah fokus kejuruteraan prompt bergabung dengan kejuruteraan konteks.
+• **Arahan:** Ini seperti “peraturan” ejen – prompt, mesej sistem, contoh few-shot (yang menunjukkan kepada AI cara melakukan sesuatu), dan perihalan alat yang boleh digunakannya. Di sinilah tumpuan kejuruteraan prompt bergabung dengan kejuruteraan konteks.
 
-• **Pengetahuan:** Ini merangkumi fakta, maklumat yang diperoleh dari pangkalan data, atau memori jangka panjang yang telah dikumpulkan ejen. Ini termasuk integrasi sistem Generasi Diperkuatkan Pengambilan (RAG) jika ejen memerlukan akses ke pelbagai stor pengetahuan dan pangkalan data.
+• **Pengetahuan:** Ini merangkumi fakta, maklumat yang diperoleh daripada pangkalan data atau memori jangka panjang yang telah dikumpulkan oleh ejen. Ini termasuk penyepaduan sistem Retrieval Augmented Generation (RAG) jika ejen memerlukan akses kepada pelbagai gedung pengetahuan dan pangkalan data.
 
-• **Alat:** Ini adalah definisi fungsi luaran, API dan Server MCP yang boleh dipanggil oleh ejen, bersama dengan maklum balas (hasil) yang diperolehi dari penggunaannya.
+• **Alat:** Ini ialah takrifan fungsi luaran, API dan Pelayan MCP yang boleh dipanggil oleh ejen, bersama maklum balas (hasil) yang diperoleh daripada penggunaannya.
 
-• **Sejarah Perbualan:** Dialog berterusan dengan pengguna. Apabila masa berlalu, perbualan ini menjadi lebih panjang dan kompleks yang bermakna mengambil ruang dalam tingkap konteks.
+• **Sejarah Perbualan:** Dialog berterusan dengan pengguna. Apabila masa berlalu, perbualan ini menjadi lebih panjang dan kompleks, yang bermaksud ia menggunakan ruang dalam tetingkap konteks.
 
-• **Keutamaan Pengguna:** Maklumat yang dipelajari mengenai suka atau tidak suka pengguna dari masa ke masa. Ini boleh disimpan dan digunakan semasa membuat keputusan penting untuk membantu pengguna.
+• **Keutamaan Pengguna:** Maklumat yang dipelajari tentang perkara yang disukai atau tidak disukai pengguna dari semasa ke semasa. Maklumat ini boleh disimpan dan digunakan semasa membuat keputusan penting untuk membantu pengguna.
 
 ## Strategi untuk Kejuruteraan Konteks yang Berkesan
 
@@ -62,123 +62,122 @@ Jenis konteks yang mungkin perlu diurus oleh ejen AI termasuk:
 
 [![Amalan Terbaik Kejuruteraan Konteks](../../../translated_images/ms/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
 
-Kejuruteraan konteks yang baik bermula dengan perancangan yang baik. Berikut adalah pendekatan yang akan membantu anda mula memikirkan cara menerapkan konsep kejuruteraan konteks:
+Kejuruteraan konteks yang baik bermula dengan perancangan yang baik. Berikut ialah pendekatan yang akan membantu anda mula memikirkan cara menerapkan konsep kejuruteraan konteks:
 
-1. **Tentukan Keputusan yang Jelas** - Keputusan tugasan yang akan diberikan kepada Ejen AI harus ditakrif dengan jelas. Jawab soalan – "Bagaimana dunia akan kelihatan apabila Ejen AI selesai dengan tugasnya?" Dengan kata lain, apa perubahan, maklumat, atau respons yang harus diperoleh pengguna selepas berinteraksi dengan Ejen AI.
-2. **Peta Konteks** - Setelah anda menentukan keputusan Ejen AI, anda perlu menjawab soalan "Maklumat apa yang Ejen AI perlukan untuk melengkapkan tugas ini?". Dengan cara ini anda boleh mula memetakan konteks di mana maklumat itu boleh ditemui.
-3. **Cipta Saluran Konteks** - Sekarang anda tahu di mana maklumat itu berada, anda perlu menjawab soalan "Bagaimana Ejen akan dapatkan maklumat ini?". Ini boleh dilakukan dengan pelbagai cara termasuk RAG, penggunaan pelayan MCP dan alat-alat lain.
+1. **Tentukan Hasil yang Jelas** - Hasil tugasan yang akan diberikan kepada Ejen AI harus ditakrifkan dengan jelas. Jawab soalan ini: “Apakah keadaan yang akan dicapai apabila Ejen AI selesai menjalankan tugasnya?” Dalam erti kata lain, apakah perubahan, maklumat atau respons yang patut diperoleh pengguna selepas berinteraksi dengan Ejen AI.
+2. **Petakan Konteks** - Setelah anda mentakrifkan hasil Ejen AI, anda perlu menjawab soalan: “Apakah maklumat yang diperlukan oleh Ejen AI untuk menyelesaikan tugasan ini?” Dengan cara ini, anda boleh mula memetakan lokasi maklumat tersebut.
+3. **Bina Saluran Paip Konteks** - Kini setelah anda mengetahui lokasi maklumat itu, anda perlu menjawab soalan: “Bagaimanakah Ejen akan mendapatkan maklumat ini?” Hal ini boleh dilakukan dengan pelbagai cara, termasuk RAG, penggunaan pelayan MCP dan alat lain.
 
 ### Strategi Praktikal
 
-Perancangan adalah penting tetapi apabila maklumat mula mengalir ke dalam tingkap konteks ejen kita, kita perlu mempunyai strategi praktikal untuk menguruskannya:
+Perancangan itu penting, tetapi apabila maklumat mula mengalir ke dalam tetingkap konteks ejen kita, kita perlu mempunyai strategi praktikal untuk menguruskannya:
 
 #### Mengurus Konteks
 
-Walaupun sesetengah maklumat akan ditambah ke tingkap konteks secara automatik, kejuruteraan konteks adalah tentang mengambil peranan lebih aktif terhadap maklumat ini yang boleh dilakukan dengan beberapa strategi:
+Walaupun sesetengah maklumat akan ditambahkan secara automatik ke dalam tetingkap konteks, kejuruteraan konteks melibatkan peranan yang lebih aktif dalam mengurus maklumat ini, yang boleh dilakukan melalui beberapa strategi:
 
- 1. **Kertas Nota Ejen**
- Ini membenarkan Ejen AI membuat nota maklumat relevan tentang tugasan semasa dan interaksi pengguna sepanjang sesi tunggal. Ini harus wujud di luar tingkap konteks dalam fail atau objek masa jalan yang boleh diambil semula oleh ejen pada sesi ini jika diperlukan.
+ 1. **Pad Nota Ejen**
+ Ini membolehkan Ejen AI mencatat maklumat yang berkaitan tentang tugasan semasa dan interaksi pengguna dalam satu sesi. Catatan ini hendaklah disimpan di luar tetingkap konteks dalam fail atau objek masa jalan yang boleh diperoleh semula oleh ejen kemudian dalam sesi itu jika perlu.
 
  2. **Memori**
- Kertas nota baik untuk mengurus maklumat di luar tingkap konteks sesi tunggal. Memori membolehkan ejen menyimpan dan mengambil semula maklumat relevan merentasi pelbagai sesi. Ini boleh termasuk ringkasan, keutamaan pengguna dan maklum balas untuk penambahbaikan masa depan.
+ Pad nota sesuai untuk mengurus maklumat di luar tetingkap konteks bagi satu sesi. Memori membolehkan ejen menyimpan dan mendapatkan semula maklumat berkaitan merentas beberapa sesi. Ini boleh merangkumi ringkasan, keutamaan pengguna dan maklum balas untuk penambahbaikan pada masa hadapan.
 
  3. **Memampatkan Konteks**
-  Setelah tingkap konteks membesar dan hampir mencapai hadnya, teknik seperti membuat ringkasan dan pemotongan boleh digunakan. Ini termasuk sama ada menyimpan hanya maklumat yang paling relevan atau mengeluarkan mesej lama.
+  Apabila tetingkap konteks semakin besar dan hampir mencapai hadnya, teknik seperti peringkasan dan pemangkasan boleh digunakan. Ini termasuk mengekalkan hanya maklumat yang paling berkaitan atau membuang mesej yang lebih lama.
   
- 4. **Sistem Multi-Ejen**
-  Membangunkan sistem multi-ejen adalah satu bentuk kejuruteraan konteks kerana setiap ejen mempunyai tingkap konteksnya sendiri. Bagaimana konteks itu dikongsi dan disalurkan ke ejen yang berbeza adalah satu aspek yang perlu dirancang ketika membina sistem ini.
+ 4. **Sistem Berbilang Ejen**
+  Membangunkan sistem berbilang ejen ialah satu bentuk kejuruteraan konteks kerana setiap ejen mempunyai tetingkap konteks sendiri. Cara konteks itu dikongsi dan disampaikan kepada ejen yang berbeza merupakan satu lagi perkara yang perlu dirancang semasa membina sistem ini.
   
- 5. **Persekitaran Pembersihan (Sandbox)**
-  Jika ejen perlu menjalankan beberapa kod atau memproses sejumlah besar maklumat dalam dokumen, ini boleh mengambil banyak token untuk memproses hasil. Daripada menyimpan semua ini dalam tingkap konteks, ejen boleh menggunakan persekitaran pembersihan yang boleh menjalankan kod ini dan hanya membaca hasil dan maklumat relevan lain.
+ 5. **Persekitaran Kotak Pasir**
+  Jika ejen perlu menjalankan kod atau memproses sejumlah besar maklumat dalam dokumen, pemprosesan hasilnya boleh menggunakan banyak token. Daripada menyimpan semua ini dalam tetingkap konteks, ejen boleh menggunakan persekitaran kotak pasir yang mampu menjalankan kod tersebut dan hanya membaca hasil serta maklumat lain yang berkaitan.
   
- 6. **Objek Keadaan Runtime**
-   Ini dilakukan dengan mencipta bekas maklumat untuk mengurus situasi apabila Ejen perlu mempunyai akses kepada maklumat tertentu. Untuk tugasan kompleks, ini membolehkan Ejen menyimpan hasil setiap sub-tugasan secara langkah demi langkah, membolehkan konteks kekal terhubung hanya pada sub-tugasan spesifik itu.
+ 6. **Objek Keadaan Masa Jalan**
+   Hal ini dilakukan dengan mencipta bekas maklumat untuk mengurus situasi apabila Ejen perlu mengakses maklumat tertentu. Bagi tugasan yang kompleks, ini membolehkan Ejen menyimpan hasil setiap langkah subtugasan satu demi satu, supaya konteks kekal tertumpu pada subtugasan tertentu itu sahaja.
 
 #### Memeriksa Konteks
 
-Setelah anda menggunakan salah satu strategi ini, adalah berbaloi untuk memeriksa apa yang sebenarnya diterima panggilan model seterusnya. Soalan debugging yang berguna ialah:
+Selepas menggunakan salah satu strategi ini, elok juga menyemak perkara yang benar-benar diterima oleh panggilan model seterusnya. Soalan penyahpepijatan yang berguna ialah:
 
-> Adakah ejen memuatkan terlalu banyak konteks, konteks yang salah, atau terlepas konteks yang diperlukan?
+> Adakah ejen memuatkan terlalu banyak konteks, konteks yang salah atau terlepas konteks yang diperlukan?
 
-Anda tidak perlu merekodkan prompt mentah, output alat, atau kandungan memori untuk menjawab soalan itu. Dalam pengeluaran, pilih rekod pemeriksaan konteks kecil yang merangkumi kiraan, id, hash, dan label polisi:
+Anda tidak perlu merekodkan prompt mentah, output alat atau kandungan memori untuk menjawab soalan itu. Dalam persekitaran produksi, utamakan rekod pemeriksaan konteks yang ringkas, yang merekodkan bilangan, ID, cincangan dan label dasar:
 
-- **Pemilihan:** Jejak berapa banyak segmen calon, alat, atau memori dipertimbangkan, berapa banyak dipilih, dan peraturan atau skor mana yang menyebabkan yang lain ditapis keluar.
-- **Pemampatan:** Rekod julat sumber atau id jejak, id ringkasan, anggaran kiraan token sebelum dan selepas pemampatan, dan sama ada kandungan mentah dikecualikan dari panggilan seterusnya.
-- **Pengasingan:** Catatkan sub-tugasan yang dijalankan dalam ejen, sesi, atau sandbox berasingan, ringkasan terhad yang dikembalikan, dan sama ada output alat besar kekal di luar konteks ejen induk.
-- **Memori dan RAG:** Simpan id dokumen pengambilan, id memori, skor, id terpilih, dan status penyuntingan menggantikan teks penuh yang diambil.
-- **Keselamatan dan privasi:** Pilih hash, id, baldi token, dan label polisi daripada teks prompt sensitif, hujah alat, hasil alat, atau badan memori pengguna.
+- **Pemilihan:** Jejaki bilangan cebisan, alat atau memori calon yang dipertimbangkan, bilangan yang dipilih, serta peraturan atau skor yang menyebabkan yang lain ditapis.
+- **Pemampatan:** Rekodkan julat sumber atau ID surih, ID ringkasan, anggaran bilangan token sebelum dan selepas pemampatan, serta sama ada kandungan mentah dikecualikan daripada panggilan seterusnya.
+- **Pengasingan:** Catat subtugasan yang dijalankan dalam ejen, sesi atau kotak pasir yang berasingan, ringkasan terhad yang dikembalikan, dan sama ada output alat yang besar kekal di luar konteks ejen induk.
+- **Memori dan RAG:** Simpan ID dokumen dapatan semula, ID memori, skor, ID terpilih dan status penyamaran, bukannya teks penuh yang diperoleh.
+- **Keselamatan dan privasi:** Utamakan cincangan, ID, kelompok token dan label dasar berbanding teks prompt, argumen alat, hasil alat atau kandungan memori pengguna yang sensitif.
 
-Matlamatnya bukan untuk menyimpan lebih banyak konteks. Ia adalah untuk meninggalkan bukti yang cukup supaya pembangun dapat memberitahu strategi konteks mana yang dijalankan dan sama ada ia mengubah panggilan model seterusnya dengan cara yang dimaksudkan.
+Matlamatnya bukan untuk menyimpan lebih banyak konteks. Matlamatnya adalah untuk meninggalkan bukti yang mencukupi supaya pembangun dapat mengetahui strategi konteks yang digunakan dan sama ada strategi itu mengubah panggilan model seterusnya seperti yang dimaksudkan.
 
 ### Contoh Kejuruteraan Konteks
 
-Katakan kita mahu ejen AI **"Tempahkan saya perjalanan ke Paris."**
+Katakanlah kita mahu ejen AI **"Tempahkan perjalanan ke Paris untuk saya."**
 
-• Ejen mudah yang menggunakan hanya kejuruteraan prompt mungkin hanya memberi respons: **"Baik, bila anda ingin pergi ke Paris?**". Ia hanya memproses soalan langsung anda pada waktu pengguna bertanya.
+• Ejen ringkas yang hanya menggunakan kejuruteraan prompt mungkin sekadar menjawab: **"Baik, bilakah anda ingin pergi ke Paris?**". Ejen itu hanya memproses soalan langsung anda ketika pengguna bertanya.
 
-• Ejen yang menggunakan strategi kejuruteraan konteks yang dibincangkan akan melakukan lebih daripada itu. Sebelum menjawab pun, sistemnya mungkin:
+• Ejen yang menggunakan strategi kejuruteraan konteks yang dibincangkan akan melakukan lebih banyak perkara. Sebelum menjawab pun, sistemnya mungkin:
 
-  ◦ **Periksa kalendar anda** untuk tarikh yang tersedia (mengambil data masa nyata).
+  ◦ **Menyemak kalendar anda** untuk mencari tarikh yang tersedia (dan mendapatkan data masa nyata).
 
- ◦ **Kenang keutamaan perjalanan lalu** (daripada memori jangka panjang) seperti syarikat penerbangan pilihan anda, bajet, atau sama ada anda lebih suka penerbangan terus.
+ ◦ **Mengingati keutamaan perjalanan terdahulu** (daripada memori jangka panjang) seperti syarikat penerbangan pilihan anda, bajet atau sama ada anda lebih suka penerbangan terus.
 
- ◦ **Kenalpasti alat yang tersedia** untuk tempahan penerbangan dan hotel.
+ ◦ **Mengenal pasti alat yang tersedia** untuk tempahan penerbangan dan hotel.
 
-- Kemudian, contoh respons boleh jadi: "Hai [Nama Anda]! Saya nampak anda bebas minggu pertama Oktober. Haruskah saya cari penerbangan terus ke Paris dengan [Syarikat Penerbangan Pilihan] dalam bajet biasa anda [Bajet]?". Respons yang lebih kaya dan sedar konteks ini menunjukkan kuasa kejuruteraan konteks.
+- Kemudian, contoh responsnya mungkin: “Hai [Your Name]! Saya nampak anda lapang pada minggu pertama bulan Oktober. Mahukah saya mencari penerbangan terus ke Paris pada [Preferred Airline] dalam lingkungan bajet biasa anda, iaitu [Budget]?” Respons yang lebih kaya dan peka konteks ini menunjukkan kehebatan kejuruteraan konteks.
 
-## Kegagalan Konteks Biasa
+## Kegagalan Konteks yang Lazim
 
-### Pencemaran Konteks
+### Keracunan Konteks
 
-**Apa itu:** Apabila halusinasi (maklumat palsu yang dijana oleh LLM) atau ralat masuk ke dalam konteks dan dirujuk berulang kali, menyebabkan ejen mengejar matlamat yang mustahil atau membangunkan strategi tidak masuk akal.
+**Maksudnya:** Apabila halusinasi (maklumat palsu yang dijana oleh LLM) atau ralat memasuki konteks dan dirujuk berulang kali, menyebabkan ejen mengejar matlamat yang mustahil atau membentuk strategi yang tidak masuk akal.
 
-**Apa yang perlu dilakukan:** Laksanakan **pengesahan konteks** dan **kuarantin**. Sahkan maklumat sebelum ditambah ke memori jangka panjang. Jika pencemaran berpotensi dikesan, mulakan semula thread konteks untuk mengelakkan maklumat buruk itu merebak.
+**Tindakan:** Laksanakan **pengesahan konteks** dan **pengkuarantinan**. Sahkan maklumat sebelum ditambahkan ke dalam memori jangka panjang. Jika kemungkinan keracunan dikesan, mulakan rangkaian konteks baharu untuk menghalang penyebaran maklumat buruk itu.
 
-**Contoh Tempahan Perjalanan:** Ejen anda mengalami halusinasi tentang **penerbangan terus dari lapangan terbang tempatan kecil ke bandar antarabangsa jauh** yang sebenarnya tidak menawarkan penerbangan antarabangsa. Butiran penerbangan yang tidak wujud ini disimpan dalam konteks. Kemudian, apabila anda minta ejen tempah, ia terus cuba mencari tiket untuk laluan mustahil ini, menyebabkan kesilapan berulang.
+**Contoh Tempahan Perjalanan:** Ejen anda berhalusinasi tentang **penerbangan terus dari lapangan terbang tempatan yang kecil ke bandar antarabangsa yang jauh** yang sebenarnya tidak menawarkan penerbangan antarabangsa. Maklumat penerbangan yang tidak wujud ini disimpan dalam konteks. Kemudian, apabila anda meminta ejen membuat tempahan, ejen terus cuba mencari tiket untuk laluan yang mustahil ini, lalu menyebabkan ralat berulang.
 
-**Penyelesaian:** Laksanakan langkah yang **mengesahkan kewujudan penerbangan dan laluan dengan API masa nyata** _sebelum_ menambah butiran penerbangan dalam konteks kerja ejen. Jika pengesahan gagal, maklumat salah itu "dikurung" dan tidak digunakan lagi.
+**Penyelesaian:** Laksanakan langkah yang **mengesahkan kewujudan penerbangan dan laluan menggunakan API masa nyata** _sebelum_ menambahkan butiran penerbangan itu ke dalam konteks kerja ejen. Jika pengesahan gagal, maklumat yang salah itu “dikuarantin” dan tidak digunakan lagi.
 
 ### Gangguan Konteks
 
-**Apa itu:** Apabila konteks menjadi sangat besar sehingga model terlalu fokus pada sejarah terkumpul daripada menggunakan apa yang dipelajari semasa latihan, menyebabkan tindakan berulang atau tidak membantu. Model mungkin mula berbuat kesilapan walaupun sebelum tingkap konteks penuh.
+**Maksudnya:** Apabila konteks menjadi begitu besar sehingga model terlalu menumpukan perhatian pada sejarah terkumpul, dan bukannya menggunakan perkara yang dipelajarinya semasa latihan, lalu menyebabkan tindakan berulang atau tidak membantu. Model mungkin mula melakukan kesilapan walaupun sebelum tetingkap konteks penuh.
 
-**Apa yang perlu dilakukan:** Gunakan **ringkasan konteks**. Secara berkala mampatkan maklumat terkumpul menjadi ringkasan lebih pendek, mengekalkan butiran penting sambil menghapus sejarah yang berulang. Ini membantu "set semula" fokus.
+**Tindakan:** Gunakan **peringkasan konteks**. Mampatkan maklumat terkumpul secara berkala menjadi ringkasan yang lebih pendek, dengan mengekalkan butiran penting sambil membuang sejarah yang berulang. Ini membantu “menetapkan semula” tumpuan.
 
-**Contoh Tempahan Perjalanan:** Anda telah membincangkan pelbagai destinasi impian untuk masa yang lama, termasuk penceritaan terperinci tentang perjalanan backpacking dua tahun lalu. Apabila anda akhirnya minta **"carikan saya penerbangan murah untuk bulan depan,"** ejen terperangkap dengan butiran lama yang tidak relevan dan terus bertanya tentang peralatan backpacking atau jadual lama, mengabaikan permintaan semasa anda.
+**Contoh Tempahan Perjalanan:** Anda telah lama berbincang tentang pelbagai destinasi impian untuk perjalanan, termasuk menceritakan dengan terperinci tentang perjalanan ransel anda dua tahun lalu. Apabila akhirnya anda meminta **"carikan saya penerbangan murah untuk** **bulan depan****,"** ejen itu terbeban dengan butiran lama yang tidak berkaitan lalu terus bertanya tentang kelengkapan ransel atau jadual perjalanan anda yang lalu, sambil mengabaikan permintaan semasa anda.
 
-**Penyelesaian:** Selepas sejumlah pusingan atau apabila konteks terlalu besar, ejen perlu **meringkaskan bahagian terkini dan relevan perbualan** – menumpukan pada tarikh perjalanan dan destinasi anda sekarang – dan gunakan ringkasan padat itu untuk panggilan LLM seterusnya, membuang sembang sejarah kurang relevan.
+**Penyelesaian:** Selepas bilangan giliran tertentu atau apabila konteks menjadi terlalu besar, ejen sepatutnya **meringkaskan bahagian perbualan yang paling terkini dan berkaitan** – dengan menumpukan pada tarikh perjalanan dan destinasi semasa anda – lalu menggunakan ringkasan padat itu untuk panggilan LLM seterusnya, sambil membuang perbualan sejarah yang kurang berkaitan.
 
 ### Kekeliruan Konteks
 
-**Apa itu:** Apabila konteks tidak diperlukan, selalunya dalam bentuk terlalu banyak alat tersedia, menyebabkan model menghasilkan respons buruk atau memanggil alat yang tidak relevan. Model lebih kecil amat terdedah kepada ini.
+**Maksudnya:** Apabila konteks yang tidak diperlukan, selalunya dalam bentuk terlalu banyak alat yang tersedia, menyebabkan model menghasilkan respons yang buruk atau memanggil alat yang tidak berkaitan. Model yang lebih kecil amat mudah terjejas oleh perkara ini.
 
-**Apa yang perlu dilakukan:** Laksanakan **pengurusan muatan alat** menggunakan teknik RAG. Simpan deskripsi alat dalam pangkalan data vektor dan pilih _hanya_ alat yang paling relevan untuk setiap tugasan spesifik. Kajian menunjukkan hadkan pemilihan alat kurang daripada 30.
+**Tindakan:** Laksanakan **pengurusan set alat** menggunakan teknik RAG. Simpan perihalan alat dalam pangkalan data vektor dan pilih _sahaja_ alat yang paling berkaitan untuk setiap tugasan tertentu. Kajian menunjukkan bahawa pemilihan alat perlu dihadkan kepada kurang daripada 30.
 
-**Contoh Tempahan Perjalanan:** Ejen anda mempunyai akses kepada puluhan alat: `tempah_penerbangan`, `tempah_hotel`, `sewa_mobil`, `cari_tur`, `penukar_matawang`, `ramalan_cuaca`, `tempahan_restoran`, dan lain-lain. Anda bertanya, **"Apa cara terbaik untuk bergerak di Paris?"** Disebabkan bilangan alat yang banyak, ejen keliru dan cuba memanggil `tempah_penerbangan` _di dalam_ Paris, atau `sewa_mobil` walaupun anda lebih suka pengangkutan awam, kerana deskripsi alat mungkin bertindih atau ia tidak dapat membezakan yang terbaik.
+**Contoh Tempahan Perjalanan:** Ejen anda mempunyai akses kepada berpuluh-puluh alat: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, dan sebagainya. Anda bertanya, **"Apakah cara terbaik untuk bergerak di sekitar Paris?"** Disebabkan jumlah alat yang begitu banyak, ejen itu menjadi keliru dan cuba memanggil `book_flight` _di_ Paris, atau `rent_car` walaupun anda lebih suka pengangkutan awam, kerana perihalan alat mungkin bertindih atau ejen itu semata-mata tidak dapat menentukan alat yang terbaik.
 
-**Penyelesaian:** Gunakan **RAG ke atas deskripsi alat**. Apabila anda bertanya tentang cara bergerak di Paris, sistem secara dinamik mendapatkan _hanya_ alat yang paling relevan seperti `sewa_mobil` atau `maklumat_pengangkutan_awam` berdasarkan pertanyaan anda, mempersembahkan "muatan" alat yang fokus kepada LLM.
+**Penyelesaian:** Gunakan **RAG pada perihalan alat**. Apabila anda bertanya tentang cara bergerak di sekitar Paris, sistem memperoleh _sahaja_ alat yang paling berkaitan seperti `rent_car` atau `public_transport_info` berdasarkan pertanyaan anda, lalu memberikan “set alat” yang berfokus kepada LLM.
 
-### Pertentangan Konteks
+### Percanggahan Konteks
 
-**Apa itu:** Apabila maklumat bertentangan wujud dalam konteks, menyebabkan penalaran tidak konsisten atau respons akhir yang buruk. Ini sering berlaku apabila maklumat tiba secara berperingkat, dan andaian awal yang salah kekal dalam konteks.
+**Maksudnya:** Apabila terdapat maklumat yang bercanggah dalam konteks, lalu menyebabkan penaakulan yang tidak konsisten atau respons akhir yang buruk. Hal ini sering berlaku apabila maklumat tiba secara berperingkat dan andaian awal yang salah kekal dalam konteks.
 
-**Apa yang perlu dilakukan:** Gunakan **pemangkasan konteks** dan **pemindahan keluar**. Pemangkasan bermaksud mengeluarkan maklumat lapuk atau bertentangan apabila maklumat baru tiba. Pemindahan keluar memberi model ruang kerja "kertas nota" berasingan untuk memproses maklumat tanpa mengacau konteks utama.
+**Tindakan:** Gunakan **pemangkasan konteks** dan **pemindahan**. Pemangkasan bermaksud membuang maklumat lapuk atau bercanggah apabila butiran baharu tiba. Pemindahan memberikan model ruang kerja “pad nota” yang berasingan untuk memproses maklumat tanpa menyemakkan konteks utama.
 
+**Contoh Tempahan Perjalanan:** Pada mulanya, anda memberitahu ejen anda, **"Saya mahu terbang dalam kelas ekonomi."** Kemudian dalam perbualan, anda mengubah fikiran dan berkata, **"Sebenarnya, untuk perjalanan ini, mari kita pilih kelas perniagaan."** Jika kedua-dua arahan kekal dalam konteks, ejen mungkin menerima hasil carian yang bercanggah atau keliru tentang keutamaan yang perlu didahulukan.
 
-**Contoh Tempahan Perjalanan:** Pada mulanya anda memberitahu ejen anda, **"Saya mahu terbang dalam kelas ekonomi."** Kemudian dalam perbualan, anda berubah fikiran dan berkata, **"Sebenarnya, untuk perjalanan ini, mari kita guna kelas perniagaan."** Jika kedua-dua arahan itu kekal dalam konteks, ejen mungkin menerima keputusan carian yang bertentangan atau keliru tentang keutamaan mana yang perlu diberi perhatian.
+**Penyelesaian:** Laksanakan **pemangkasan konteks**. Apabila arahan baharu bercanggah dengan arahan lama, arahan yang lebih lama dialih keluar atau digantikan secara jelas dalam konteks. Sebagai alternatif, ejen boleh menggunakan **scratchpad** untuk menyelaraskan keutamaan yang bercanggah sebelum membuat keputusan, bagi memastikan hanya arahan akhir yang konsisten membimbing tindakannya.
 
-**Penyelesaian:** Laksanakan **pemangkasan konteks**. Apabila arahan baru bercanggah dengan yang lama, arahan lama akan dikeluarkan atau secara jelas ditindih dalam konteks. Sebaliknya, ejen boleh menggunakan **buku nota** untuk menyelasikan keutamaan yang bertentangan sebelum membuat keputusan, memastikan hanya arahan akhir yang konsisten yang membimbing tindakannya.
+## Ada Lagi Soalan tentang Kejuruteraan Konteks?
 
-## Ada Lebih Banyak Soalan Tentang Kejuruteraan Konteks?
-
-Sertai [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk berjumpa dengan pelajar lain, hadiri waktu pejabat dan dapatkan jawapan untuk soalan Ejen AI anda.
+Sertai [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk bertemu pelajar lain, menghadiri sesi waktu pejabat dan mendapatkan jawapan bagi soalan anda tentang Ejen AI.
 ## Pelajaran Sebelumnya
 
-[Agentic Protocols](../11-agentic-protocols/README.md)
+[Protokol Agentik](../11-agentic-protocols/README.md)
 
 ## Pelajaran Seterusnya
 
-[Memory for AI Agents](../13-agent-memory/README.md)
+[Memori untuk Ejen AI](../13-agent-memory/README.md)
 
 ---
 

@@ -1,154 +1,154 @@
 # Ejen AI untuk Pemula - Panduan Pembelajaran
 
-Gunakan panduan ini sebagai pendamping praktikal semasa anda mengikuti kursus ini. Panduan ini
-tidak bertujuan menggantikan pelajaran. Panduan ini membantu anda menentukan tempat untuk bermula, perkara yang perlu
-dicari dalam setiap pelajaran, dan cara menghubungkan idea menjadi demo ejen kecil
+Gunakan panduan ini sebagai teman praktikal semasa anda mengikuti kursus. Panduan ini
+bukan bertujuan menggantikan pelajaran. Panduan ini membantu anda menentukan tempat untuk bermula, perkara yang perlu
+dicari dalam setiap pelajaran dan cara menghubungkan idea-idea itu menjadi demo ejen kecil
 yang berfungsi.
 
-Jika ini kali pertama anda di sini, mulakan dengan langkah mudah:
+Jika ini kali pertama anda di sini, mulakan dengan ringkas:
 
 1. Baca [Persediaan Kursus](./00-course-setup/README.md).
-2. Lengkapkan Pelajaran 01-06 mengikut urutan.
+2. Selesaikan Pelajaran 01-06 mengikut urutan.
 3. Fikirkan satu idea demo kecil semasa anda belajar.
-4. Selepas setiap pelajaran, tanya: "Apakah yang boleh dilakukan oleh ejen saya sekarang yang tidak dapat dilakukannya
-   sebelum ini?"
+4. Selepas setiap pelajaran, tanya: "Apakah yang boleh dilakukan oleh ejen saya sekarang yang sebelum ini tidak
+   boleh dilakukannya?"
 
-## Demo Mudah untuk Dijadikan Rujukan
+## Demo Ringkas untuk Dijadikan Panduan
 
-Cara yang baik untuk mempelajari ejen ialah mengikuti satu idea demo sepanjang kursus.
+Cara yang baik untuk mempelajari ejen adalah dengan mengikuti satu idea demo sepanjang kursus.
 
 Contoh demo: **ejen pembantu kursus**.
 
 Pengguna bertanya:
 
-> "Saya mahu belajar cara ejen menggunakan alat. Cari pelajaran yang sesuai, ringkaskan perkara
-> yang patut saya baca dahulu, dan berikan saya satu tugasan latihan ringkas."
+> "Saya ingin mengetahui cara ejen menggunakan alat. Cari pelajaran yang sesuai, ringkaskan perkara yang
+> patut saya baca dahulu dan berikan tugasan latihan ringkas."
 
-Chatbot biasa boleh menjawab berdasarkan apa yang sudah diketahuinya. Ejen boleh melakukan lebih banyak perkara:
+Chatbot biasa boleh menjawab berdasarkan perkara yang sudah diketahuinya. Ejen boleh melakukan lebih banyak perkara:
 
 1. **Membaca atau mencari fail kursus** untuk mencari pelajaran yang sesuai.
 2. **Menggunakan alat** untuk mendapatkan pautan pelajaran, contoh atau bahan sokongan.
 3. **Merancang** laluan pembelajaran ringkas dan bukannya memberikan satu jawapan yang panjang.
-4. **Menggunakan konteks** daripada perbualan semasa untuk terus menumpukan perhatian pada
+4. **Menggunakan konteks** daripada perbualan semasa supaya kekal fokus pada
    matlamat pelajar.
 5. **Mengingati keutamaan yang berguna** jika aplikasi menyokong memori.
-6. **Menunjukkan jejak, petikan sumber atau log** supaya pengguna dapat memahami apa yang berlaku.
-7. **Menggunakan langkah perlindungan** sebelum mengambil tindakan berisiko atau menggunakan data sensitif.
+6. **Memaparkan jejak, petikan atau log** supaya pengguna dapat memahami perkara yang berlaku.
+7. **Menggunakan kawalan keselamatan** sebelum mengambil tindakan berisiko atau menggunakan data sensitif.
 
-Semasa anda mempelajari setiap pelajaran, rujuk semula demo ini dan tanya: apakah keupayaan baharu
-yang akan ditambah oleh pelajaran ini?
+Semasa mempelajari setiap pelajaran, kembali kepada demo ini dan tanya: apakah keupayaan baharu
+yang akan ditambahkan oleh pelajaran ini?
 
-## Apa yang Anda Akan Bina
+## Perkara yang Sedang Anda Bina
 
-Pada akhir kursus, anda sepatutnya dapat menerangkan dan membina sistem ejen
-yang menggabungkan komponen berikut:
+Menjelang akhir kursus, anda sepatutnya boleh menerangkan dan membina sistem ejen
+yang menggabungkan bahagian-bahagian ini:
 
-| Komponen | Maksud dalam bahasa mudah | Dalam demo |
+| Bahagian | Maksud dalam bahasa mudah | Dalam demo |
 |------|------------------------|-------------|
 | Model | Enjin penaakulan yang mentafsir permintaan pengguna | Memahami bahawa pelajar mahukan pelajaran tentang penggunaan alat |
-| Alat | Fungsi, API, fail, pelayar atau perkhidmatan yang boleh digunakan oleh ejen | Mencari dalam repo atau mendapatkan kandungan pelajaran |
-| Pengetahuan | Dokumen atau data yang digunakan sebagai asas jawapan | Fail README kursus dan bahan pelajaran |
+| Alat | Fungsi, API, fail, pelayar atau perkhidmatan yang boleh digunakan oleh ejen | Mencari dalam repositori atau mendapatkan kandungan pelajaran |
+| Pengetahuan | Dokumen atau data yang digunakan untuk menyokong jawapan | Fail README kursus dan bahan pelajaran |
 | Konteks | Maklumat yang disertakan dalam panggilan model seterusnya | Matlamat pengguna dan hasil alat |
-| Memori | Maklumat yang disimpan untuk kegunaan kemudian | Pelajar lebih suka contoh Python secara praktikal |
-| Perancangan | Memecahkan matlamat yang lebih besar kepada langkah yang lebih kecil | Cari pelajaran, ringkaskannya, cadangkan latihan |
-| Orkestrasi | Mengagihkan kerja antara alat, langkah atau ejen | Perancang memanggil alat carian, kemudian alat peringkas |
-| Kepercayaan | Keselamatan, sekuriti, penilaian dan kebolehcerapan | Merekodkan panggilan alat dan bertanya sebelum tindakan berimpak tinggi |
+| Memori | Maklumat yang disimpan untuk digunakan kemudian | Pelajar lebih suka contoh Python yang praktikal |
+| Perancangan | Memecahkan matlamat yang lebih besar kepada langkah-langkah yang lebih kecil | Mencari pelajaran, meringkaskannya dan mencadangkan latihan |
+| Orkestrasi | Menghalakan kerja merentasi alat, langkah atau ejen | Perancang memanggil alat carian, kemudian alat peringkas |
+| Kepercayaan | Keselamatan, sekuriti, penilaian dan kebolehcerapan | Merekod panggilan alat dan meminta pengesahan sebelum tindakan berimpak tinggi |
 
 ## Model, Penyedia dan Log Masuk
 
 Kebanyakan contoh Python awan menggunakan **Microsoft Agent Framework (MAF)** bersama
-`FoundryChatClient` dan penempatan model dalam projek **Microsoft Foundry** berkenaan.
-Kod ejen dan alat dijalankan dalam aplikasi atau kernel notebook anda; panggilan
-`as_agent()` tidak mewujudkan ejen Foundry yang disimpan. Beberapa pelajaran memanggil Azure
-OpenAI secara langsung melalui Responses API, manakala Pelajaran 17 dijalankan secara setempat dengan
+`FoundryChatClient` dan penggunaan model dalam projek **Microsoft Foundry** .
+Kod dan alat ejen berjalan dalam aplikasi atau kernel buku nota anda; membuat panggilan kepada
+`as_agent()` tidak menghasilkan ejen Foundry yang disimpan. Beberapa pelajaran memanggil Azure
+OpenAI secara langsung melalui Responses API, manakala Pelajaran 17 berjalan secara setempat dengan
 Foundry Local. Ikuti prasyarat setiap pelajaran dan [Persediaan Kursus](./00-course-setup/README.md).
 
-Untuk Foundry, log masuk dengan `az login` dalam persekitaran yang sama seperti kernel Jupyter
-anda. Akaun Microsoft peribadi dengan langganan Azure disokong;
-anda tidak memerlukan akaun kerja atau sekolah atau tenant baharu. Projek Foundry
-mesti berada dalam tenant dan langganan yang dipilih, dan pengguna yang log masuk memerlukan
-peranan **Foundry User** tersebut (dahulunya **Azure AI User**) atau kebenaran data-plane yang setara
-pada projek tersebut. Persediaan Kursus menerangkan pemilihan tenant,
-`AZURE_TENANT_ID`pilihan, penetapan peranan dan pengesahan persediaan.
+Untuk Foundry, log masuk menggunakan `az login` dalam persekitaran yang sama dengan kernel Jupyter anda.
+Akaun Microsoft peribadi dengan langganan Azure disokong;
+anda tidak memerlukan akaun kerja atau sekolah ataupun penyewa baharu. Projek Foundry
+mestilah berada dalam penyewa dan langganan yang dipilih, dan pengguna yang log masuk memerlukan
+peranan **Foundry User** yang (dahulunya dikenali sebagai **Azure AI User**) atau kebenaran satah data yang setara
+pada projek tersebut. Persediaan Kursus menerangkan pemilihan penyewa, pilihan
+`AZURE_TENANT_ID`, penetapan peranan dan pengesahan persediaan.
 
 Kursus ini menetapkan versi kebergantungan SDK terasnya dalam [`requirements.txt`](../../requirements.txt).
-Sesetengah pelajaran mempunyai prasyarat berasingan. Contohnya, aliran kerja Pelajaran 11
-menunjukkan kerjasama dalam proses dan tidak memerlukan A2A SDK; pasang
-keperluan A2A pilihan [yang versinya ditetapkan secara berasingan](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
-hanya apabila menyambung kepada ejen A2A jauh.
+Sesetengah pelajaran mempunyai prasyarat tersendiri. Contohnya, aliran kerja Pelajaran 11
+menunjukkan kerjasama dalam proses dan tidak memerlukan SDK A2A; pasang
+keperluan A2A pilihan yang ditetapkan versinya secara berasingan [hanya apabila menyambung kepada ejen A2A jauh.](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+Pilih penyedia berdasarkan pelajaran dan persekitaran anda:
 
 Pilih penyedia berdasarkan pelajaran dan persekitaran anda:
 
-- **Microsoft Foundry** — laluan awan utama untuk notebook agent-framework.
-- **Azure OpenAI** — digunakan secara langsung oleh sampel tertentu; tetapan endpoint dan deploymentnya
+- **Microsoft Foundry** — laluan awan utama untuk buku nota agent-framework.
+- **Azure OpenAI** — digunakan secara langsung oleh sampel tertentu; tetapan titik akhir dan penggunaan modelnya
   berasingan daripada tetapan projek Foundry.
 - **Foundry Local** — menjalankan model pada peranti melalui API yang serasi dengan OpenAI,
   tanpa projek awan. Lihat [Persediaan Kursus](./00-course-setup/README.md).
-- **MiniMax** — penyedia pilihan yang serasi dengan OpenAI untuk sampel terpilih.
+- **MiniMax** — penyedia serasi OpenAI pilihan untuk sampel terpilih.
 
 Sampel kursus tidak lagi menggunakan GitHub Models, yang ditamatkan pada Julai 2026 dan
-tidak menyokong Responses API. Nota keluaran lama mungkin masih menyebut
-migrasi tersebut.
+tidak menyokong Responses API. Nota keluaran terdahulu mungkin masih menyebut
+pemindahan tersebut.
 
-Untuk membandingkan **ejen prompt Foundry**, **ejen yang dihoskan**, dan runtime
-**Microsoft Copilot harness** pilihan, mulakan dengan [gambaran keseluruhan jenis ejen
-dalam Pelajaran 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
-Harness ialah pilihan runtime untuk ejen prompt, bukan jenis ejen yang berasingan;
+Untuk membandingkan **ejen prompt Foundry**, **ejen terhos**, dan pilihan
+**masa jalan Microsoft Copilot harness** mulakan dengan [gambaran keseluruhan jenis ejen dalam Pelajaran 02
+jenis ejen](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Harness ialah pilihan masa jalan untuk ejen prompt, bukannya jenis ejen yang berasingan;
 ia masih dalam pratonton dan tidak disyorkan untuk beban kerja produksi.
 
 ## Pilih Laluan Pembelajaran Anda
 
-Anda boleh mengikuti kursus penuh mengikut urutan, atau terus memilih laluan berdasarkan apa yang ingin
+Anda boleh mengikuti keseluruhan kursus mengikut urutan atau terus ke laluan berdasarkan perkara yang ingin
 anda bina.
 
-| Jika matlamat anda ialah untuk... | Mulakan dengan | Kemudian pelajari |
+| Jika matlamat anda ialah... | Mulakan dengan | Kemudian pelajari |
 |-----------------------|------------|------------|
-| Memahami apa itu ejen | 01, 02, 03 | 04, 05, 06 |
+| Memahami maksud ejen | 01, 02, 03 | 04, 05, 06 |
 | Membina ejen yang menggunakan alat | 04 | 05, 07, 14 |
 | Membina ejen berasaskan RAG | 05 | 04, 06, 12 |
 | Mereka bentuk aliran kerja berbilang langkah | 07 | 08, 09, 14 |
 | Memahami sistem berbilang ejen | 08 | 07, 09, 11 |
 | Menyediakan ejen untuk produksi | 06, 10 | 12, 13, 16, 18 |
-| Menggunakan dan menskalakan ejen pada Foundry | 10, 16 | 06, 13, 18 |
+| Menggunakan dan menskalakan ejen di Foundry | 10, 16 | 06, 13, 18 |
 | Membina ejen setempat / yang mengutamakan operasi luar talian | 17 | 04, 05, 11 |
 | Meneroka protokol dan automasi pelayar | 11, 15 | 10, 18 |
 
-Petua: jika anda baharu mengenali ejen, jangan langkau Pelajaran 01-06. Pelajaran ini memberi anda
-istilah yang diperlukan untuk baki kursus ini.
+Petua: jika anda baru mengenali ejen, jangan langkau Pelajaran 01-06. Pelajaran ini memberikan
+istilah yang anda perlukan untuk bahagian kursus yang seterusnya.
 
-## Panduan Setiap Pelajaran
+## Panduan Mengikut Pelajaran
 
-| Pelajaran | Apa yang anda pelajari | Cuba ini selepas pelajaran |
+| Pelajaran | Perkara yang dipelajari | Cuba ini selepas pelajaran |
 |--------|----------------|---------------------------|
-| [01 - Pengenalan kepada Ejen AI](./01-intro-to-ai-agents/README.md) | Apa yang membezakan ejen daripada chatbot asas. | Terangkan idea demo anda sebagai ejen, bukan sekadar aplikasi sembang. |
-| [02 - Rangka Kerja Agenik](./02-explore-agentic-frameworks/README.md) | Cara rangka kerja membantu dengan model, alat, keadaan dan aliran kerja, serta perbezaan antara jenis ejen Microsoft. | Pilih sama ada demo anda memerlukan ejen dalam proses, ejen prompt yang disimpan, runtime harness pratonton atau ejen yang dihoskan. |
-| [03 - Corak Reka Bentuk Agenik](./03-agentic-design-patterns/README.md) | Corak lazim untuk mereka bentuk tingkah laku ejen. | Lakarkan perjalanan pengguna sebelum menulis kod. |
-| [04 - Penggunaan Alat](./04-tool-use/README.md) | Cara ejen memanggil alat untuk mendapatkan data atau mengambil tindakan. | Takrifkan satu alat yang diperlukan oleh ejen demo anda. |
-| [05 - RAG Agenik](./05-agentic-rag/README.md) | Cara pencarian maklumat menjadikan dokumen atau data sebagai asas jawapan ejen. | Tentukan sumber pengetahuan yang patut dicari oleh demo anda. |
-| [06 - Ejen yang Boleh Dipercayai](./06-building-trustworthy-agents/README.md) | Cara menambah langkah perlindungan, pengawasan dan tingkah laku yang lebih selamat. | Tambah satu peraturan tentang bila ejen perlu bertanya kepada pengguna terlebih dahulu. |
-| [07 - Reka Bentuk Perancangan](./07-planning-design/README.md) | Cara ejen memecahkan matlamat yang lebih besar kepada langkah yang lebih kecil. | Tulis rancangan tiga langkah untuk permintaan demo anda. |
-| [08 - Reka Bentuk Berbilang Ejen](./08-multi-agent/README.md) | Cara kebergantungan berurutan dan aliran kerja fan-out/fan-in serentak menyelaraskan ejen khusus. | Tentukan sama ada ejen boleh bekerja secara bebas atau satu ejen mesti menerima output ejen lain. |
-| [09 - Metakognisi](./09-metacognition/README.md) | Cara ejen boleh menyemak dan menambah baik output mereka sendiri. | Tambah semakan kendiri terakhir sebelum ejen menjawab. |
-| [10 - Ejen AI dalam Produksi](./10-ai-agents-production/README.md) | Apa yang berubah apabila ejen beralih daripada demo kepada produksi. | Senaraikan perkara yang akan anda pantau: kualiti, kos, latensi, kegagalan. |
-| [11 - Protokol Agenik](./11-agentic-protocols/README.md) | Cara MCP, A2A dan NLWeb menghubungkan ejen kepada alat, data dan ejen lain. Contoh MCP menggunakan Python SDK 2.x semasa; aliran kerja notebook berjalan dalam proses, dan kebergantungan A2A jauh adalah pilihan. | Kenal pasti tempat protokol standard boleh memudahkan integrasi, dan bezakan kerjasama setempat daripada komunikasi A2A jauh. |
-| [12 - Kejuruteraan Konteks](./12-context-engineering/README.md) | Cara memilih, memangkas, mengasingkan dan mengurus konteks. | Tentukan perkara yang patut dimasukkan ke dalam prompt dan yang patut ditinggalkan. |
-| [13 - Memori Ejen](./13-agent-memory/README.md) | Cara ejen boleh menyimpan maklumat berguna merentas interaksi. | Pilih satu keutamaan yang selamat untuk diingati oleh demo anda. |
-| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Komponen binaan khusus rangka kerja untuk ejen dan aliran kerja, serta pengehosan ejen LangChain/LangGraph pada Microsoft Foundry. | Petakan langkah demo anda kepada konsep rangka kerja. |
-| [15 - Ejen Penggunaan Komputer](./15-browser-use/README.md) | Cara ejen boleh berinteraksi dengan pelayar atau antara muka pengguna, termasuk contoh dunia sebenar seperti Microsoft Project Opal. | Pilih satu tugas pelayar yang masih perlu mendapat pengesahan pengguna. |
-| [16 - Menggunakan Ejen Boleh Skala](./16-deploying-scalable-agents/README.md) | Cara membawa ejen daripada prototaip kepada penggunaan produksi yang boleh diskalakan dan dicerap pada Microsoft Foundry (ejen yang dihoskan, penghalaan model, caching, gerbang penilaian, ujian asap). | Senaraikan perkara berkaitan produksi yang masih diperlukan oleh demo anda: pengehosan, penghalaan, kos, penilaian. |
-| [17 - Membina Ejen AI Setempat](./17-creating-local-ai-agents/README.md) | Cara membina ejen yang mengutamakan operasi setempat dan berjalan sepenuhnya pada mesin anda dengan Foundry Local dan Qwen (alat setempat, RAG setempat, MCP setempat). | Tentukan bahagian demo anda yang patut kekal peribadi dan berjalan secara setempat. |
-| [18 - Mengamankan Ejen AI](./18-securing-ai-agents/README.md) | Cara menjadikan tindakan ejen lebih mudah diaudit dan menampakkan sebarang pengusikan. | Tentukan tindakan dalam demo anda yang patut direkodkan dalam log atau diberikan resit. |
+| [01 - Pengenalan kepada Ejen AI](./01-intro-to-ai-agents/README.md) | Perkara yang membezakan ejen daripada chatbot asas. | Terangkan idea demo anda sebagai ejen, bukan sekadar aplikasi sembang. |
+| [02 - Rangka Kerja Agentik](./02-explore-agentic-frameworks/README.md) | Cara rangka kerja membantu mengendalikan model, alat, keadaan dan aliran kerja, serta perbezaan antara jenis ejen Microsoft. | Pilih sama ada demo anda memerlukan ejen dalam proses, ejen prompt tersimpan, masa jalan harness pratonton atau ejen terhos. |
+| [03 - Corak Reka Bentuk Agentik](./03-agentic-design-patterns/README.md) | Corak umum untuk mereka bentuk tingkah laku ejen. | Lakarkan perjalanan pengguna sebelum menulis kod. |
+| [04 - Penggunaan Alat](./04-tool-use/README.md) | Cara ejen memanggil alat untuk mendapatkan data atau melakukan tindakan. | Tentukan satu alat yang diperlukan oleh ejen demo anda. |
+| [05 - RAG Agentik](./05-agentic-rag/README.md) | Cara pengambilan maklumat menyokong jawapan ejen dengan dokumen atau data. | Tentukan sumber pengetahuan yang patut dicari oleh demo anda. |
+| [06 - Ejen yang Boleh Dipercayai](./06-building-trustworthy-agents/README.md) | Cara menambahkan kawalan keselamatan, pengawasan dan tingkah laku yang lebih selamat. | Tambahkan satu peraturan tentang bila ejen patut bertanya kepada pengguna dahulu. |
+| [07 - Reka Bentuk Perancangan](./07-planning-design/README.md) | Cara ejen memecahkan matlamat yang lebih besar kepada langkah-langkah yang lebih kecil. | Tulis rancangan tiga langkah untuk permintaan demo anda. |
+| [08 - Reka Bentuk Berbilang Ejen](./08-multi-agent/README.md) | Cara kebergantungan berjujukan dan pengembangan serentak/aliran kerja pengumpulan hasil menyelaraskan ejen khusus. | Tentukan sama ada ejen boleh bekerja secara berdikari atau sama ada satu ejen perlu menerima output ejen lain. |
+| [09 - Metakognisi](./09-metacognition/README.md) | Cara ejen boleh menyemak dan menambah baik output mereka sendiri. | Tambahkan semakan kendiri terakhir sebelum ejen menjawab. |
+| [10 - Ejen AI dalam Produksi](./10-ai-agents-production/README.md) | Perkara yang berubah apabila ejen beralih daripada demo ke produksi. | Senaraikan perkara yang akan dipantau: kualiti, kos, kependaman dan kegagalan. |
+| [11 - Protokol Agentik](./11-agentic-protocols/README.md) | Cara MCP, A2A dan NLWeb menghubungkan ejen kepada alat, data dan ejen lain. Contoh MCP menggunakan SDK Python 2.x semasa; aliran kerja buku nota berjalan dalam proses dan kebergantungan A2A jauh adalah pilihan. | Kenal pasti tempat protokol standard boleh memudahkan penyepaduan, dan bezakan kerjasama setempat daripada komunikasi A2A jauh. |
+| [12 - Kejuruteraan Konteks](./12-context-engineering/README.md) | Cara memilih, meringkaskan, mengasingkan dan mengurus konteks. | Tentukan perkara yang patut dimasukkan dalam prompt dan perkara yang patut diketepikan. |
+| [13 - Memori Ejen](./13-agent-memory/README.md) | Cara ejen menyimpan maklumat berguna merentasi interaksi. | Pilih satu keutamaan selamat yang boleh diingati oleh demo anda. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Blok binaan khusus rangka kerja untuk ejen dan aliran kerja, serta pengehosan ejen LangChain/dan LangGraph di Microsoft Foundry. | Petakan langkah demo anda kepada konsep rangka kerja. |
+| [15 - Ejen Penggunaan Komputer](./15-browser-use/README.md) | Cara ejen berinteraksi dengan antara muka pelayar atau UI, termasuk contoh dunia sebenar seperti Microsoft Project Opal. | Pilih satu tugas pelayar yang masih memerlukan pengesahan pengguna. |
+| [16 - Menggunakan Ejen Berskala](./16-deploying-scalable-agents/README.md) | Cara membawa ejen daripada prototaip kepada penggunaan produksi yang berskala dan boleh diperhatikan di Microsoft Foundry (ejen terhos, penghalaan model, caching, gerbang penilaian, ujian asap). | Senaraikan perkara produksi yang masih diperlukan oleh demo anda: pengehosan, penghalaan, kos dan penilaian. |
+| [17 - Mencipta Ejen AI Setempat](./17-creating-local-ai-agents/README.md) | Cara membina ejen yang mengutamakan operasi setempat dan berjalan sepenuhnya pada mesin anda dengan Foundry Local dan Qwen (alat setempat, RAG setempat, MCP setempat). | Tentukan bahagian demo anda yang patut kekal sulit dan dijalankan secara setempat. |
+| [18 - Melindungi Ejen AI](./18-securing-ai-agents/README.md) | Cara menjadikan tindakan ejen lebih mudah diaudit dan dikesan jika diusik. | Tentukan tindakan dalam demo anda yang patut direkodkan atau diberikan resit. |
 
 ## Mengesahkan Ejen yang Digunakan dengan Ujian Asap
 
-Apabila anda menggunakan ejen (Pelajaran 16), **ujian asap** ialah pemeriksaan awal paling murah
-untuk memastikan deployment benar-benar memberikan jawapan. Repo ini menyediakan
-katalog sedia jalan di bawah [tests/](./tests/README.md) untuk ejen yang boleh digunakan dalam Pelajaran
-01, 04, 05 dan 16, yang disambungkan kepada GitHub Action
-[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) tersebut.
-Jalankannya daripada tab **Actions** selepas menggunakan ejen pelajaran tersebut.
-Ujian asap ialah gerbang pertama — penilaian luar talian dan dalam talian (Pelajaran 10 dan 16)
-memberitahu anda *sejauh mana bagusnya* ejen tersebut.
+Apabila anda menggunakan ejen (Pelajaran 16), satu **ujian asap** ialah semakan awal yang paling murah
+untuk memastikan penggunaan itu benar-benar memberikan jawapan. Repositori ini menyediakan katalog sedia untuk dijalankan
+di bawah [tests/](./tests/README.md) untuk ejen yang boleh digunakan dalam Pelajaran
+01, 04, 05 dan 16, yang disambungkan kepada
+[AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
+Action. Jalankannya daripada tab **Actions** selepas menggunakan ejen dalam pelajaran tersebut.
+Ujian asap ialah gerbang pertama — penilaian luar talian dan dalam talian dalam (Pelajaran 10 dan 16)
+memberitahu anda sejauh mana *baik* ejen itu.
 
 ## Idea Utama dalam Istilah Mesra Pemula
 
@@ -158,7 +158,7 @@ Alat ialah sesuatu yang boleh dipanggil oleh ejen untuk melakukan kerja di luar 
 mempunyai nama yang jelas, tugas yang khusus, input bertip, output yang boleh dijangka dan cara yang selamat
 untuk gagal.
 
-Untuk demo pembantu kursus, alat mungkin berupa:
+Untuk demo pembantu kursus, alatnya mungkin:
 
 - `search_lessons(query)`
 - `read_lesson(path)`
@@ -167,89 +167,89 @@ Untuk demo pembantu kursus, alat mungkin berupa:
 ### RAG dan Pengetahuan
 
 RAG membantu ejen menjawab berdasarkan bahan sumber dan bukannya meneka. Dalam
-kursus ini, bahan sumber tersebut boleh berupa README pelajaran, sampel kod atau sumber luaran
+kursus ini, bahan sumber itu boleh berupa README pelajaran, sampel kod atau sumber luaran
 yang dipautkan daripada pelajaran.
 
-Gunakan RAG apabila jawapan perlu berasaskan dokumen, data atau fail projek
+Gunakan RAG apabila jawapan perlu disokong oleh dokumen, data atau fail projek
 semasa.
 
 ### Perancangan
 
 Perancangan berguna apabila permintaan mempunyai lebih daripada satu langkah. Pastikan rancangan ringkas dan
-cukup jelas untuk diperiksa oleh pembangun atau pengguna.
+cukup jelas supaya pembangun atau pengguna boleh menyemaknya.
 
-Untuk demo ini, rancangan mungkin seperti berikut:
+Untuk demo itu, rancangan mungkin seperti berikut:
 
 1. Cari pelajaran yang berkaitan dengan penggunaan alat.
-2. Ringkaskan pelajaran yang paling relevan.
+2. Ringkaskan pelajaran yang paling berkaitan.
 3. Cadangkan satu tugasan latihan.
 
 ### Konteks
 
 Konteks ialah perkara yang dilihat oleh model pada masa ini. Konteks yang terlalu sedikit boleh menyebabkan ejen
-terlepas butiran penting. Konteks yang terlalu banyak boleh menjadikan ejen lebih perlahan, lebih mahal,
+terlepas pandang butiran penting. Konteks yang terlalu banyak boleh menjadikan ejen lebih perlahan, lebih mahal,
 atau lebih mudah keliru.
 
-Kejuruteraan konteks yang baik bermakna memilih maklumat yang sesuai untuk panggilan model
+Kejuruteraan konteks yang baik bermaksud memilih maklumat yang sesuai untuk panggilan model
 seterusnya.
 
 ### Memori
 
-Memori ialah maklumat yang disimpan untuk kegunaan kemudian. Jangan simpan semuanya. Simpan maklumat
-hanya apabila ia berguna, selamat dan mudah dikemas kini atau dipadamkan.
+Memori ialah maklumat yang disimpan untuk digunakan kemudian. Jangan simpan semuanya. Simpan maklumat
+hanya apabila maklumat itu berguna, selamat dan mudah dikemas kini atau dipadamkan.
 
-Contohnya, mengingati bahawa "pelajar lebih suka contoh Python" mungkin berguna.
-Mengingati data peribadi sensitif biasanya tidak.
+Contohnya, mengingati "pelajar lebih suka contoh Python" mungkin berguna.
+Mengingati data peribadi sensitif biasanya tidak diperlukan.
 
 ### Penilaian dan Kebolehcerapan
 
-Penilaian bertanya: adakah ejen melakukan perkara yang betul?
+Penilaian bertanya: adakah agen melakukan perkara yang betul?
 
-Kebolehcerapan bertanya: bolehkah kita melihat bagaimana perkara itu berlaku?
+Kebolehcerapan bertanya: bolehkah kita melihat cara ia berlaku?
 
-Untuk ejen produksi, jejak panggilan model, panggilan alat, konteks yang diperoleh,
+Untuk agen produksi, jejak panggilan model, panggilan alat, konteks yang diperoleh,
 kependaman, kos, kegagalan dan maklum balas pengguna.
 
 ### Kepercayaan dan Keselamatan
 
-Ejen yang boleh dipercayai memerlukan lebih daripada gesaan yang membantu. Gunakan alat dengan keistimewaan minimum,
-kelulusan manusia untuk tindakan berimpak tinggi, penyamaran data apabila diperlukan, serta log atau
-bukti untuk tindakan yang perlu diaudit.
+Agen yang boleh dipercayai memerlukan lebih daripada prompt yang membantu. Gunakan alat dengan keistimewaan minimum,
+kelulusan manusia untuk tindakan berimpak tinggi, penyamaran data apabila perlu, serta log atau
+resit untuk tindakan yang perlu diaudit.
 
 ## Rutin Semakan 15 Minit
 
 Gunakan rutin ini selepas setiap pelajaran:
 
 1. **Ringkaskan pelajaran dalam satu ayat.**
-2. **Namakan keupayaan ejen yang baharu.** Contohnya: penggunaan alat, pencarian semula,
-   perancangan, ingatan, kebolehcerapan atau keselamatan.
-3. **Tambahkan ke dalam demo pembantu kursus.** Apakah perubahan pada demo sekarang?
+2. **Namakan keupayaan agen yang baharu.** Contohnya: penggunaan alat, perolehan maklumat,
+   perancangan, memori, kebolehcerapan atau keselamatan.
+3. **Tambahkan ke dalam demo pembantu kursus.** Apakah yang berubah dalam demo sekarang?
 4. **Kenal pasti risikonya.** Apakah yang boleh berlaku jika keupayaan ini disalahgunakan?
-5. **Tulis satu soalan ujian.** Bagaimanakah anda akan memeriksa sama ada ejen berkelakuan dengan baik?
+5. **Tulis satu soalan ujian.** Bagaimanakah anda akan menyemak sama ada agen berkelakuan dengan baik?
 
 ## Semakan Kendiri Pantas
 
 Sebelum meneruskan, cuba jawab soalan-soalan ini:
 
-1. Apakah yang boleh dilakukan oleh ejen yang tidak dapat dilakukan sendiri oleh chatbot biasa?
-2. Apakah alat yang diperlukan oleh ejen anda terlebih dahulu, dan mengapa?
-3. Apakah sumber pengetahuan yang patut menjadi asas jawapan ejen?
-4. Apakah konteks yang patut disertakan dalam panggilan model seterusnya?
-5. Apakah yang patut diingati oleh ejen, dan apakah yang patut dielakkan daripada disimpan?
-6. Bilakah ejen patut meminta kelulusan manusia?
-7. Apakah log, jejak atau bukti yang dapat membantu anda menyahpepijat atau mengaudit ejen kemudian?
+1. Apakah yang boleh dilakukan oleh agen sendiri, tetapi tidak boleh dilakukan oleh chatbot biasa?
+2. Alat apakah yang diperlukan oleh agen anda terlebih dahulu, dan mengapa?
+3. Sumber pengetahuan apakah yang patut dijadikan asas bagi jawapan agen?
+4. Konteks apakah yang patut disertakan dalam panggilan model seterusnya?
+5. Apakah yang patut diingati oleh agen, dan apakah yang patut dielakkan daripada disimpan?
+6. Bilakah agen patut meminta kelulusan manusia?
+7. Log, jejak atau resit apakah yang dapat membantu anda menyahpepijat atau mengaudit agen itu kemudian?
 
 ## Latihan Projek Akhir yang Dicadangkan
 
-Pada penghujung kursus, bina ejen kecil yang membantu pelajar menavigasi repositori ini.
-
+Pada akhir kursus, bina agen kecil yang membantu pelajar menavigasi
+repositori ini.
 
 Versi minimum:
 
 - Terima topik daripada pengguna.
 - Cari pelajaran yang paling berkaitan.
-- Ringkaskan perkara yang perlu dibaca dahulu.
-- Cadangkan satu tugasan amali.
+- Ringkaskan perkara yang perlu dibaca terlebih dahulu.
+- Cadangkan satu tugasan latihan amali.
 - Tunjukkan fail pelajaran atau pautan yang digunakan.
 
 Versi lanjutan:
@@ -257,11 +257,11 @@ Versi lanjutan:
 - Ingat bahasa pengaturcaraan pilihan pelajar.
 - Gunakan pelan ringkas sebelum menjawab.
 - Tambahkan langkah semakan kendiri sebelum jawapan akhir.
-- Catat panggilan alat dan sumber yang diperoleh.
+- Log panggilan alat dan sumber yang diperoleh.
 - Minta pengesahan sebelum membuka tugas automasi pelayar atau UI.
 
-Ini memberi anda cara yang kecil tetapi realistik untuk berlatih menggunakan alat, RAG, perancangan,
-konteks, ingatan, kebolehcerapan dan kepercayaan dalam satu projek.
+Ini memberikan anda cara yang kecil tetapi realistik untuk berlatih menggunakan alat, RAG, perancangan,
+konteks, memori, kebolehcerapan dan kepercayaan dalam satu projek.
 
 ---
 

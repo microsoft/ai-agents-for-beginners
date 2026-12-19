@@ -1,52 +1,52 @@
-# Membangun Aplikasi Multi-Agen dengan Workflow Microsoft Agent Framework
+# Membangun Aplikasi Multi-Agen dengan Microsoft Agent Framework Workflow
 
-Tutorial ini akan memandu Anda memahami dan membangun aplikasi multi-agen menggunakan Microsoft Agent Framework. Kita akan menjelajahi konsep inti sistem multi-agen, mendalami arsitektur komponen Workflow framework, dan membahas contoh praktis dalam Python dan .NET untuk berbagai pola alur kerja.
+Tutorial ini akan memandu Anda memahami dan membangun aplikasi multi-agen menggunakan Microsoft Agent Framework. Kita akan mempelajari konsep inti sistem multi-agen, mendalami arsitektur komponen Workflow pada framework, dan membahas contoh praktis di Python dan .NET untuk berbagai pola alur kerja.
 
 ### Prasyarat Microsoft Foundry untuk alur kerja kondisional
 
-Alur kerja kondisional Pelajaran 8 memerlukan proyek Foundry dengan deployment yang mendukung Responses API, output terstruktur, dan alat bawaan sampel. Alur kerja ini juga memerlukan sumber daya **Grounding with Bing Search** berbayar yang terhubung ke proyek. Identitas yang masuk memerlukan peran **Foundry User** pada proyek dan izin untuk menggunakan koneksi Bing. Mintalah administrator proyek dengan peran **Foundry Project Manager** untuk membuat atau mengubah koneksi. Ikuti [Penyiapan Kursus](../../../00-course-setup/README.md) untuk masuk ke Azure dan menyiapkan koneksi.
+Alur kerja kondisional Pelajaran 8 memerlukan proyek Foundry dengan deployment yang mendukung Responses API, output terstruktur, dan alat bawaan dalam sampel. Alur kerja ini juga memerlukan sumber daya berbayar **Grounding with Bing Search** yang terhubung ke proyek. Identitas yang telah masuk memerlukan peran **Foundry User** pada proyek dan izin untuk menggunakan koneksi Bing. Minta administrator proyek yang memiliki peran **Foundry Project Manager** untuk membuat atau mengubah koneksi. Ikuti [Penyiapan Kursus](../../../00-course-setup/README.md) untuk masuk ke Azure dan menyiapkan koneksi.
 
 ## 1\. Memahami Sistem Multi-Agen
 
-Agen AI adalah sistem yang melampaui kemampuan Large Language Model (LLM) standar. Agen dapat memahami lingkungannya, mengambil keputusan, dan melakukan tindakan untuk mencapai tujuan tertentu. Sistem multi-agen melibatkan beberapa agen yang berkolaborasi untuk memecahkan masalah yang sulit atau mustahil ditangani oleh satu agen saja.
+Agen AI adalah sistem yang melampaui kemampuan Model Bahasa Besar standar (LLM). Sistem ini dapat memahami lingkungannya, mengambil keputusan, dan bertindak untuk mencapai tujuan tertentu. Sistem multi-agen melibatkan beberapa agen yang berkolaborasi untuk memecahkan masalah yang sulit atau mustahil ditangani sendiri oleh satu agen.
 
 ### Skenario Aplikasi Umum
 
-  * **Pemecahan Masalah Kompleks**: Memecah tugas besar (misalnya, merencanakan acara seluruh perusahaan) menjadi sub-tugas yang lebih kecil yang ditangani oleh agen khusus (misalnya, agen anggaran, agen logistik, agen pemasaran).
+  * **Pemecahan Masalah Kompleks**: Memecah tugas besar (misalnya, merencanakan acara tingkat perusahaan) menjadi subtugas yang lebih kecil dan ditangani oleh agen khusus (misalnya, agen anggaran, agen logistik, agen pemasaran).
   * **Asisten Virtual**: Agen asisten utama mendelegasikan tugas seperti penjadwalan, riset, dan pemesanan kepada agen khusus lainnya.
-  * **Pembuatan Konten Otomatis**: Alur kerja ketika satu agen menyusun draf konten, agen lain meninjau keakuratan dan nadanya, dan agen ketiga menerbitkannya.
+  * **Pembuatan Konten Otomatis**: Alur kerja ketika satu agen menyusun konten, agen lain meninjau keakuratan dan nadanya, lalu agen ketiga menerbitkannya.
 
 ### Pola Multi-Agen
 
-Sistem multi-agen dapat diatur dalam beberapa pola yang menentukan cara mereka berinteraksi:
+Sistem multi-agen dapat diatur dalam beberapa pola yang menentukan cara agen-agen tersebut berinteraksi:
 
-  * **Berurutan**: Agen bekerja dalam urutan yang telah ditentukan, seperti jalur perakitan. Output satu agen menjadi input bagi agen berikutnya.
+  * **Berurutan**: Agen bekerja dalam urutan yang telah ditentukan, seperti jalur perakitan. Output dari satu agen menjadi input bagi agen berikutnya.
   * **Serentak**: Agen bekerja secara paralel pada bagian tugas yang berbeda, lalu hasilnya digabungkan pada akhir proses.
   * **Kondisional**: Alur kerja mengikuti jalur yang berbeda berdasarkan output agen, serupa dengan pernyataan if-then-else.
 
 ## 2\. Arsitektur Workflow Microsoft Agent Framework
 
-Sistem alur kerja Agent Framework adalah mesin orkestrasi canggih yang dirancang untuk mengelola interaksi kompleks antara beberapa agen. Sistem ini dibangun di atas arsitektur berbasis graf yang menggunakan [model eksekusi bergaya Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), dengan pemrosesan yang berlangsung dalam langkah-langkah tersinkronisasi yang disebut "superstep."
+Sistem workflow Agent Framework adalah mesin orkestrasi canggih yang dirancang untuk mengelola interaksi kompleks di antara beberapa agen. Sistem ini dibangun dengan arsitektur berbasis graf yang menggunakan [model eksekusi bergaya Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), dengan pemrosesan yang berlangsung dalam langkah-langkah tersinkronisasi yang disebut "superstep".
 
 ### Komponen Inti
 
-Arsitektur ini terdiri dari tiga bagian utama:
+Arsitekturnya terdiri dari tiga bagian utama:
 
-1.  **Executor**: Ini adalah unit pemrosesan dasar. Dalam contoh kita, `Agent` adalah salah satu jenis executor. Setiap executor dapat memiliki beberapa penangan pesan yang otomatis dipanggil berdasarkan jenis pesan yang diterima.
-2.  **Edge**: Ini menentukan jalur yang dilalui pesan di antara executor. Edge dapat memiliki kondisi yang memungkinkan perutean informasi secara dinamis melalui graf alur kerja.
-3.  **Workflow**: Komponen ini mengorkestrasi seluruh proses dengan mengelola executor, edge, dan keseluruhan alur eksekusi. Komponen ini memastikan bahwa pesan diproses dalam urutan yang benar dan mengalirkan peristiwa untuk observabilitas.
+1.  **Executor**: Ini adalah unit pemrosesan dasar. Dalam contoh kita, sebuah `Agent` merupakan jenis executor. Setiap executor dapat memiliki beberapa penangan pesan yang otomatis dipanggil berdasarkan jenis pesan yang diterima.
+2.  **Edge**: Komponen ini menentukan jalur yang dilalui pesan di antara executor. Edge dapat memiliki kondisi, sehingga informasi dapat diarahkan secara dinamis melalui graf alur kerja.
+3.  **Workflow**: Komponen ini mengorkestrasi seluruh proses, mengelola executor, edge, dan keseluruhan alur eksekusi. Komponen ini memastikan pesan diproses dalam urutan yang benar dan mengalirkan peristiwa agar proses dapat diamati.
 
-*Diagram yang mengilustrasikan komponen inti sistem alur kerja.*
+*Diagram yang menggambarkan komponen inti sistem workflow.*
 
-Struktur ini memungkinkan pembangunan aplikasi yang tangguh dan dapat diskalakan menggunakan pola dasar seperti rangkaian berurutan, fan-out/fan-in untuk pemrosesan paralel, dan logika switch-case untuk alur kondisional.
+Struktur ini memungkinkan pembangunan aplikasi yang andal dan dapat diskalakan dengan pola dasar seperti rantai berurutan, fan-out/fan-in untuk pemrosesan paralel, dan logika switch-case untuk alur kondisional.
 
 ## 3\. Contoh Praktis dan Analisis Kode
 
-Sekarang, mari kita jelajahi cara menerapkan berbagai pola alur kerja menggunakan framework ini. Kita akan melihat kode Python dan .NET untuk setiap contoh.
+Sekarang, mari kita pelajari cara menerapkan berbagai pola alur kerja menggunakan framework ini. Kita akan melihat kode Python dan .NET untuk setiap contoh.
 
 ### Kasus 1: Alur Kerja Berurutan Dasar
 
-Ini adalah pola paling sederhana, ketika output satu agen langsung diteruskan ke agen lain. Skenario kita melibatkan agen `FrontDesk` hotel yang memberikan rekomendasi perjalanan, yang kemudian ditinjau oleh agen `Concierge`.
+Ini adalah pola paling sederhana, ketika output satu agen diteruskan langsung ke agen lain. Dalam skenario kita, sebuah hotel `FrontDesk` membuat rekomendasi perjalanan, yang kemudian ditinjau oleh agen `Concierge` .
 
 *Diagram alur kerja FrontDesk -\> Concierge dasar.*
 
@@ -54,8 +54,8 @@ Ini adalah pola paling sederhana, ketika output satu agen langsung diteruskan ke
 
 Seorang wisatawan meminta rekomendasi di Paris.
 
-1.  Agen `FrontDesk`, yang dirancang untuk memberikan jawaban singkat, menyarankan untuk mengunjungi Museum Louvre.
-2.  Agen `Concierge`, yang mengutamakan pengalaman autentik, menerima saran ini. Agen tersebut meninjau rekomendasi dan memberikan masukan, dengan menyarankan alternatif yang lebih lokal dan tidak terlalu ramai wisatawan.
+1.  Agen `FrontDesk` tersebut, yang dirancang agar ringkas, menyarankan untuk mengunjungi Museum Louvre.
+2.  Agen `Concierge` tersebut, yang mengutamakan pengalaman autentik, menerima saran ini. Agen ini meninjau rekomendasi tersebut dan memberikan masukan dengan menyarankan alternatif yang lebih lokal dan tidak terlalu berorientasi pada wisatawan.
 
 #### Analisis Implementasi Python
 
@@ -87,15 +87,19 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Selanjutnya, `WorkflowBuilder` digunakan untuk membangun graf. `front_desk_agent` ditetapkan sebagai titik awal, lalu sebuah edge dibuat untuk menghubungkan outputnya ke `reviewer_agent`.
+Selanjutnya, `WorkflowBuilder` digunakan untuk menyusun graf. Komponen `front_desk_agent` memulai alur kerja dan meneruskan responsnya ke `reviewer_agent`. Respons peninjau menjadi output alur kerja.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
-Terakhir, alur kerja dijalankan dengan prompt pengguna sebagai input awal.
+Terakhir, alur kerja dijalankan dengan prompt awal dari pengguna.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Analisis Implementasi .NET (C\#)
+#### .NET (C\#) Analisis Implementasi
 
-Implementasi .NET mengikuti logika yang sangat mirip. Pertama, konstanta untuk nama dan instruksi agen didefinisikan.
+Implementasi .NET mengikuti logika yang sangat mirip. Pertama, konstanta ditetapkan untuk nama dan instruksi agen.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Agen .NET berbagi klien Responses yang didukung model dari proyek Microsoft Foundry. `WorkflowBuilder` merutekan rekomendasi meja depan ke peninjau.
+Agen .NET berbagi klien Responses yang didukung model dari proyek Microsoft Foundry. `WorkflowBuilder` mengarahkan rekomendasi dari resepsionis kepada peninjau.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -145,21 +149,21 @@ Alur kerja kemudian dijalankan dengan pesan pengguna, dan hasilnya dialirkan kem
 
 ### Kasus 2: Alur Kerja Berurutan Multi-Langkah
 
-Pola ini memperluas urutan dasar dengan menambahkan lebih banyak agen. Pola ini ideal untuk proses yang memerlukan beberapa tahap penyempurnaan atau transformasi.
+Pola ini memperluas urutan dasar dengan menyertakan lebih banyak agen. Pola ini ideal untuk proses yang memerlukan beberapa tahap penyempurnaan atau transformasi.
 
 #### Latar Belakang Skenario
 
-Seorang pengguna memberikan gambar ruang tamu dan meminta penawaran harga furnitur.
+Pengguna meminta penawaran furnitur berdasarkan deskripsi atau gambar ruang keluarga.
 
-1.  **Agen-Penjualan**: Mengidentifikasi barang-barang furnitur dalam gambar dan membuat daftar.
-2.  **Agen-Harga**: Menerima daftar barang dan memberikan perincian harga yang mendetail, termasuk opsi hemat, menengah, dan premium.
-3.  **Agen-Penawaran**: Menerima daftar barang yang sudah diberi harga dan memformatnya menjadi dokumen penawaran resmi dalam Markdown.
+1.  **Sales-Agent**: Mengidentifikasi furnitur dan membuat daftar.
+2.  **Price-Agent**: Menerima daftar barang dan memberikan rincian harga, termasuk opsi hemat, menengah, dan premium.
+3.  **Quote-Agent**: Menerima daftar yang sudah diberi harga dan menyusunnya menjadi dokumen penawaran resmi dalam Markdown.
 
-*Diagram alur kerja Penjualan -\> Harga -\> Penawaran.*
+*Diagram alur kerja Sales -\> Price -\> Quote.*
 
 #### Analisis Implementasi Python
 
-Tiga agen didefinisikan, masing-masing dengan peran khusus. Alur kerja dibangun menggunakan `add_edge` untuk membuat rangkaian: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Tiga agen didefinisikan, masing-masing dengan peran khusus. Workflow disusun menggunakan `add_edge` untuk membuat rantai: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-Inputnya adalah `ChatMessage` yang mencakup teks dan URI gambar. Framework menangani penerusan output setiap agen ke agen berikutnya dalam urutan hingga penawaran akhir dibuat.
+Inputnya berupa deskripsi teks ruangan. Setiap agen meneruskan responsnya ke agen berikutnya. Respons agen penawaran menjadi output alur kerja.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Analisis Implementasi .NET (C\#)
+#### .NET (C\#) Analisis Implementasi
 
-Contoh .NET mencerminkan versi Python. Tiga agen (`salesAgent`, `priceAgent`, `quoteAgent`) dibuat. `WorkflowBuilder` menghubungkan mereka secara berurutan.
+Contoh .NET mencerminkan versi Python. Tiga agen (`salesAgent`, `priceAgent`, `quoteAgent`) dibuat. Komponen `WorkflowBuilder` menghubungkannya secara berurutan.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-Pesan pengguna dibuat dengan data gambar (sebagai byte) dan prompt teks. Metode `InProcessExecution.RunStreamingAsync` memulai alur kerja, dan output akhir diambil dari aliran.
+Pesan pengguna disusun dengan data gambar (sebagai byte) dan prompt teks. Metode `InProcessExecution.RunStreamingAsync` memulai alur kerja, dan output akhir diambil dari aliran.
 
 ### Kasus 3: Alur Kerja Serentak
 
-Pola ini digunakan ketika tugas dapat dilakukan secara bersamaan untuk menghemat waktu. Pola ini melibatkan "fan-out" ke beberapa agen dan "fan-in" untuk menggabungkan hasil.
+Pola ini digunakan ketika tugas dapat dilakukan secara bersamaan untuk menghemat waktu. Pola ini melibatkan "fan-out" ke beberapa agen dan "fan-in" untuk menggabungkan hasilnya.
 
 #### Latar Belakang Skenario
 
-Seorang pengguna meminta rencana perjalanan ke Seattle.
+Pengguna meminta rencana perjalanan ke Seattle.
 
-1.  **Dispatcher (Fan-Out)**: Permintaan pengguna dikirim ke dua agen sekaligus.
-2.  **Agen-Peneliti**: Meneliti objek wisata, cuaca, dan pertimbangan utama untuk perjalanan ke Seattle pada bulan Desember.
-3.  **Agen-Perencana**: Secara mandiri membuat rencana perjalanan terperinci untuk setiap hari.
+1.  **Dispatcher (Fan-Out)**: Permintaan pengguna dikirim ke dua agen secara bersamaan.
+2.  **Researcher-Agent**: Meneliti objek wisata, cuaca, dan hal-hal penting untuk perjalanan ke Seattle pada bulan Desember.
+3.  **Plan-Agent**: Secara mandiri membuat rencana perjalanan terperinci dari hari ke hari.
 4.  **Aggregator (Fan-In)**: Output dari peneliti dan perencana dikumpulkan dan disajikan bersama sebagai hasil akhir.
 
-*Diagram alur kerja serentak Peneliti dan Perencana.*
+*Diagram alur kerja serentak Researcher dan Planner.*
 
 #### Analisis Implementasi Python
 
-Notebook menggunakan executor `InputDispatcher` untuk mengirim permintaan yang sama ke kedua agen. `WorkflowBuilder` kemudian melakukan fan-out terhadap pesan tersebut dan menetapkan kedua agen sebagai executor output:
+Notebook ini menggunakan sebuah `InputDispatcher` executor untuk mengirim permintaan yang sama kepada kedua agen. `WorkflowBuilder` kemudian melakukan fan-out pada pesan tersebut dan menetapkan kedua agen sebagai executor output:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Kedua agen menerima permintaan asli secara mandiri. Perencana membuat rencana perjalanan dari permintaan tersebut; dalam graf ini, perencana tidak dapat menggunakan respons peneliti. Alirkan peristiwa output alur kerja untuk memberi label pada setiap jawaban dengan `event.executor_id`; urutan penyelesaian dapat bervariasi, jadi jangan menetapkan makna berdasarkan posisi respons.
+Kedua agen menerima permintaan awal secara mandiri. Planner membuat rencana perjalanan berdasarkan permintaan tersebut; planner tidak dapat menggunakan respons Researcher dalam graf ini. Alirkan peristiwa output workflow untuk memberi label pada setiap jawaban berdasarkan `event.executor_id`; urutan penyelesaian dapat berbeda, jadi jangan menentukan makna berdasarkan posisi respons.
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -256,7 +264,7 @@ async for event in workflow.run("Plan a trip to Seattle in December", stream=Tru
         print(f"{event.executor_id}: {event.data.text}")
 ```
 
-Jika perencana harus menggunakan temuan peneliti, gunakan edge berurutan sebagai pengganti fan-out:
+Jika Planner harus menggunakan temuan Researcher, gunakan edge berurutan alih-alih fan-out:
 
 ```python
 workflow = (
@@ -266,11 +274,11 @@ workflow = (
 )
 ```
 
-Graf berurutan meneruskan output peneliti kepada perencana sebelum perencana dijalankan. Lihat [contoh alur kerja berurutan](#case-2-multi-step-sequential-workflow) untuk pola tersebut.
+Graf berurutan meneruskan output Researcher ke Planner sebelum Planner dijalankan. Lihat [contoh workflow berurutan](#case-2-multi-step-sequential-workflow) untuk pola tersebut.
 
-#### Analisis Implementasi .NET (C\#)
+#### .NET (C\#) Analisis Implementasi
 
-Di .NET, pola ini memerlukan definisi yang lebih eksplisit. Executor khusus (`ConcurrentStartExecutor` dan `ConcurrentAggregationExecutor`) dibuat untuk menangani logika fan-out dan fan-in.
+Di .NET, pola ini memerlukan definisi yang lebih eksplisit. Executor kustom (`ConcurrentStartExecutor` dan `ConcurrentAggregationExecutor`) dibuat untuk menangani logika fan-out dan fan-in.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-`WorkflowBuilder` kemudian menggunakan `AddFanOutEdge` dan `AddFanInBarrierEdge` untuk membangun graf dengan executor khusus ini dan para agen.
+Komponen `WorkflowBuilder` kemudian menggunakan `AddFanOutEdge` dan `AddFanInBarrierEdge` untuk menyusun graf dengan executor kustom tersebut dan agen.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -324,16 +332,16 @@ Alur kerja kondisional memperkenalkan logika percabangan, sehingga sistem dapat 
 
 Alur kerja ini mengotomatiskan pembuatan dan penerbitan tutorial teknis.
 
-1.  **Agen-Evangelist**: Menulis draf tutorial berdasarkan kerangka dan URL yang diberikan.
-2.  **Agen-PeninjauKonten**: Meninjau draf. Agen ini memeriksa apakah jumlah katanya lebih dari 200 kata.
-3.  **Cabang Kondisional**:
+1.  **Evangelist-Agent**: Menulis draf tutorial berdasarkan kerangka dan URL yang diberikan.
+2.  **ContentReviewer-Agent**: Meninjau draf. Agen ini memeriksa apakah jumlah katanya lebih dari 200.
+3.  **Percabangan Kondisional**:
       * **Jika Disetujui (`Yes`)**: Alur kerja berlanjut ke `Publisher-Agent`.
-      * **Jika Ditolak (`No`)**: Alur kerja berhenti dan menghasilkan alasan penolakan.
-4.  **Agen-Penerbit**: Jika draf disetujui, agen ini menyimpan konten ke file Markdown.
+      * **Jika Ditolak (`No`)**: Alur kerja berhenti dan mengeluarkan alasan penolakan.
+4.  **Publisher-Agent**: Jika draf disetujui, agen ini menyimpan konten ke file Markdown.
 
 #### Analisis Implementasi Python
 
-Contoh ini menggunakan fungsi khusus, `select_targets`, untuk menerapkan logika kondisional. Fungsi ini diteruskan ke `add_multi_selection_edge_group` dan mengarahkan alur kerja berdasarkan bidang `review_result` dari output peninjau.
+Contoh ini menggunakan fungsi kustom, `select_targets`, untuk menerapkan logika kondisional. Fungsi ini diteruskan ke `add_multi_selection_edge_group` dan mengarahkan alur kerja berdasarkan `review_result` dari output peninjau.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Executor khusus seperti `to_reviewer_result` digunakan untuk mengurai output JSON dari agen dan mengonversinya menjadi objek bertipe kuat yang dapat diperiksa oleh fungsi pemilihan.
+Executor kustom seperti `to_reviewer_result` digunakan untuk mengurai output JSON dari agen dan mengubahnya menjadi objek bertipe kuat yang dapat diperiksa oleh fungsi pemilihan.
 
-#### Analisis Implementasi .NET (C\#)
+#### .NET (C\#) Analisis Implementasi
 
-Di .NET, penyusun draf menggunakan koneksi Grounding with Bing Search proyek. Respons terstruktur peninjau menjadi `ReviewResult`; kondisi edge bertipe memilih penerbit Code Interpreter atau pemberitahuan revisi.
+Di .NET, penyusun draf menggunakan koneksi Grounding with Bing Search proyek. Respons terstruktur dari peninjau menjadi sebuah `ReviewResult`; kondisi edge bertipe memilih publisher Code Interpreter atau pemberitahuan revisi.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Hanya `Yes` yang mencapai `publishExecutor`; `No` mengirimkan alasan dan draf kembali untuk direvisi. Executor peninjau menolak nilai lainnya.
+Hanya `Yes` yang mencapai `publishExecutor`; `No` akan mengirim alasan dan draf kembali untuk direvisi. Executor peninjau menolak nilai lainnya.
 
 ## Kesimpulan
 
-Microsoft Agent Framework Workflow menyediakan dasar yang tangguh dan fleksibel untuk mengorkestrasi sistem multi-agen yang kompleks. Dengan memanfaatkan arsitektur berbasis graf dan komponen intinya, pengembang dapat merancang dan menerapkan alur kerja canggih dalam Python maupun .NET. Baik aplikasi Anda memerlukan pemrosesan berurutan sederhana, eksekusi paralel, maupun logika kondisional dinamis, framework ini menawarkan alat untuk membangun solusi bertenaga AI yang andal, dapat diskalakan, dan aman secara tipe.
+Microsoft Agent Framework Workflow menyediakan fondasi yang andal dan fleksibel untuk mengorkestrasi sistem multi-agen yang kompleks. Dengan memanfaatkan arsitektur berbasis graf dan komponen intinya, pengembang dapat merancang dan menerapkan alur kerja canggih di Python maupun .NET. Baik aplikasi Anda memerlukan pemrosesan berurutan yang sederhana, eksekusi paralel, maupun logika kondisional dinamis, framework ini menyediakan alat untuk membangun solusi bertenaga AI yang andal, dapat diskalakan, dan aman dari sisi tipe.
 
 ---
 

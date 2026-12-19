@@ -2,67 +2,67 @@
 
 ## 📋 Objektif Pembelajaran
 
-Contoh ini meneroka konsep asas Microsoft Agent Framework melalui pelaksanaan ejen asas dalam .NET. Anda akan mempelajari corak asas ejen dan memahami cara ejen pintar berfungsi secara dalaman menggunakan C# dan ekosistem .NET.
+Contoh ini meneroka konsep asas Microsoft Agent Framework melalui pelaksanaan ejen asas dalam .NET. Anda akan mempelajari corak teras ejen dan memahami cara ejen pintar berfungsi di sebalik tabir menggunakan C# dan ekosistem .NET.
 
 ### Perkara yang Akan Anda Temui
 
 - 🏗️ **Seni Bina Ejen**: Memahami struktur asas ejen AI dalam .NET
-- 🛠️ **Penyepaduan Alat**: Cara ejen menggunakan fungsi luaran untuk mengembangkan keupayaan  
+- 🛠️ **Penyepaduan Alat**: Cara ejen menggunakan fungsi luaran untuk memperluas keupayaan  
 - 💬 **Aliran Perbualan**: Mengurus perbualan berbilang giliran dan konteks dengan pengurusan sesi
 - 🔧 **Corak Konfigurasi**: Amalan terbaik untuk persediaan dan pengurusan ejen dalam .NET
 
 ## 🎯 Konsep Utama yang Dibincangkan
 
-### Prinsip Rangka Kerja Keagenan
+### Prinsip Kerangka Agenik
 
 - **Autonomi**: Cara ejen membuat keputusan secara bebas menggunakan abstraksi AI .NET
-- **Reaktiviti**: Memberi respons kepada perubahan persekitaran dan input pengguna
+- **Reaktiviti**: Memberikan respons kepada perubahan persekitaran dan input pengguna
 - **Proaktiviti**: Mengambil inisiatif berdasarkan matlamat dan konteks
 - **Keupayaan Sosial**: Berinteraksi melalui bahasa semula jadi dengan sesi ejen
 
 ### Komponen Teknikal
 
 - **AIAgent**: Orkestrasi ejen teras dan pengurusan perbualan (.NET)
-- **Fungsi Alat**: Mengembangkan keupayaan ejen dengan kaedah dan atribut C#
-- **Penyepaduan Microsoft Foundry**: Memanfaatkan model bahasa melalui API Responses Microsoft Foundry
+- **Fungsi Alat**: Memperluas keupayaan ejen dengan kaedah dan# atribut
+- **Penyepaduan Microsoft Foundry**: Memanfaatkan model bahasa melalui Responses API Microsoft Foundry
 - **Konfigurasi Selamat**: Pengurusan titik akhir berasaskan persekitaran
 
-## 🔧 Timbunan Teknikal
+## 🔧 Tindanan Teknikal
 
 ### Teknologi Teras
 
 - Microsoft Agent Framework (.NET)
-- Penyepaduan Microsoft Foundry (API Responses)
+- Microsoft Foundry (Responses API) penyepaduan
 - Corak klien Azure.AI.Projects
 - Konfigurasi berasaskan persekitaran daripada persekitaran proses
 
 ### Keupayaan Ejen
 
 - Pemahaman dan penjanaan bahasa semula jadi
-- Panggilan fungsi dan penggunaan alat dengan atribut C#
-- Respons peka konteks dengan sesi perbualan
-- Seni bina boleh diperluas dengan corak suntikan kebergantungan
+- Pemanggilan fungsi dan penggunaan alat dengan C# atribut
+- Respons yang peka konteks dengan sesi perbualan
+- Seni bina yang boleh diperluas dengan corak suntikan kebergantungan
 
-## 📚 Perbandingan Rangka Kerja
+## 📚 Perbandingan Kerangka
 
-Contoh ini menunjukkan pendekatan Microsoft Agent Framework berbanding rangka kerja keagenan yang lain:
+Contoh ini menunjukkan pendekatan Microsoft Agent Framework berbanding kerangka agenik yang lain:
 
-| Ciri | Microsoft Agent Framework | Rangka Kerja Lain |
+| Ciri | Microsoft Agent Framework | Kerangka Lain |
 |---------|-------------------------|------------------|
 | **Penyepaduan** | Ekosistem Microsoft asli | Keserasian yang berbeza-beza |
-| **Kesederhanaan** | API yang kemas dan intuitif | Persediaan sering rumit |
-| **Kebolehlanjutan** | Penyepaduan alat yang mudah | Bergantung pada rangka kerja |
-| **Sedia untuk Perusahaan** | Dibina untuk pengeluaran | Berbeza mengikut rangka kerja |
+| **Kesederhanaan** | API yang kemas dan intuitif | Persediaan yang sering rumit |
+| **Kebolehlanjutan** | Penyepaduan alat yang mudah | Bergantung pada kerangka |
+| **Sedia untuk Perusahaan** | Dibina untuk pengeluaran | Berbeza-beza mengikut kerangka |
 
 ## 🚀 Bermula
 
-Ejen dalam sampel ini berjalan dalam proses. Ejen memanggil API Responses projek untuk inferens model; ejen ini bukan versi ejen berdaftar dalam Foundry. Pakej SDK yang dikunci versinya menandakan beberapa jenis Responses dan alat sebagai percubaan; contoh-contoh ini memilih masuk secara jelas untuk diagnostik tersebut.
+Ejen dalam sampel ini berjalan dalam proses. Ejen tersebut memanggil Responses API projek untuk inferens model; ejen tersebut bukan versi ejen berdaftar dalam Foundry. Pakej SDK yang dipinkan menandakan beberapa jenis Responses dan alat sebagai percubaan; contoh-contoh ini memilih untuk mengaktifkan diagnostik tersebut secara jelas.
 
 ### Prasyarat
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) atau lebih tinggi
-- [Langganan Azure](https://azure.microsoft.com/free/) dengan projek Microsoft Foundry dan penggunaan model yang menyokong Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — log masuk dengan `az login`
+- Langganan [Azure](https://azure.microsoft.com/free/) dengan projek Microsoft Foundry dan penggunaan model yang menyokong Responses
+- Azure CLI [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — log masuk dengan `az login`
 
 ### Pemboleh Ubah Persekitaran yang Diperlukan
 
@@ -82,7 +82,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Kod Sampel
+### Kod Contoh
 
 Untuk menjalankan contoh kod,
 
@@ -100,20 +100,20 @@ dotnet run ./02-dotnet-agent-framework.cs
 
 Lihat [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) untuk kod lengkap.
 
-## 🎓 Inti Pati Utama
+## 🎓 Rumusan Utama
 
-1. **Seni Bina Ejen**: Microsoft Agent Framework menyediakan pendekatan yang kemas dan selamat jenis untuk membina ejen AI dalam .NET
-2. **Penyepaduan Alat**: Fungsi yang dihiasi dengan atribut `[Description]` tersedia sebagai alat untuk ejen
+1. **Seni Bina Ejen**: Microsoft Agent Framework menyediakan pendekatan yang kemas dan selamat dari segi jenis untuk membina ejen AI dalam .NET
+2. **Penyepaduan Alat**: Fungsi yang dihiasi dengan `[Description]` atribut tersedia sebagai alat untuk ejen
 3. **Konteks Perbualan**: Pengurusan sesi membolehkan perbualan berbilang giliran dengan kesedaran konteks yang menyeluruh
 4. **Pengurusan Konfigurasi**: Pemboleh ubah persekitaran dan pengendalian kelayakan yang selamat mengikuti amalan terbaik .NET
-5. **API Responses Microsoft Foundry**: Ejen menggunakan API Responses Microsoft Foundry melalui SDK Azure.AI.Projects
+5. **Microsoft Foundry Responses API**: Ejen menggunakan Microsoft Foundry Responses API melalui Azure.AI.Projects SDK
 
 ## 🔗 Sumber Tambahan
 
 - [Dokumentasi Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [SDK Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Aplikasi Fail Tunggal .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

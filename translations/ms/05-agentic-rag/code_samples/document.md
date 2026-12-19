@@ -8,15 +8,15 @@ Perbelanjaan perubatan kecemasan yang layak dilindungi sehingga £50,000 bagi se
 
 ## Pembatalan perjalanan
 
-Pembatalan dilindungi sehingga £2,000 bagi setiap pengembara apabila kejadian tidak dijangka yang disenaraikan menghalang perjalanan. Perubahan rancangan atau pembatalan yang disebabkan oleh kejadian yang diketahui tidak dilindungi.
+Pembatalan dilindungi sehingga £2,000 bagi setiap pengembara apabila peristiwa tidak dijangka yang tersenarai menghalang perjalanan. Perubahan rancangan atau pembatalan yang disebabkan oleh peristiwa yang telah diketahui tidak dilindungi.
 
 ## Pengecualian
 
-Polisi ini tidak melindungi penjagaan perubatan rutin, bagasi yang ditinggalkan tanpa pengawasan atau kos yang melebihi had yang dinyatakan di sini.
+Polisi ini tidak melindungi rawatan perubatan rutin, bagasi yang ditinggalkan tanpa pengawasan atau kos yang melebihi had yang dinyatakan di sini.
 
 ## Contoh dokumen tuntutan
 
-Sertakan bukti kejadian yang dilindungi, resit dan dokumen perjalanan bersama tuntutan. Contoh ini tidak mengandungi nombor polisi sebenar atau maklumat peribadi.
+Sertakan bukti peristiwa yang dilindungi, resit dan dokumen perjalanan semasa mengemukakan tuntutan. Contoh ini tidak mengandungi nombor polisi sebenar atau maklumat peribadi.
 
 ---
 

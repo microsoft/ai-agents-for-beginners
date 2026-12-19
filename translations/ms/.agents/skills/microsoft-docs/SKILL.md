@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: Dapatkan dokumentasi rasmi Microsoft untuk mencari konsep, tutorial,
-  dan contoh kod merentasi Azure, .NET, Agent Framework, Aspire, VS Code, GitHub,
-  dan banyak lagi. Menggunakan Microsoft Learn MCP sebagai lalai, dengan Context7
-  dan Aspire MCP untuk kandungan yang berada di luar learn.microsoft.com.
 ---
 # Microsoft Docs
 
-Kemahiran penyelidikan untuk ekosistem teknologi Microsoft. Merangkumi learn.microsoft.com dan dokumentasi yang berada di luar daripadanya (VS Code, GitHub, Aspire, repos Kerangka Agen).
+Kemahiran penyelidikan untuk ekosistem teknologi Microsoft. Meliputi learn.microsoft.com dan dokumentasi di luarnya (repositori VS Code, GitHub, Aspire, Agent Framework).
 
 ---
 
 ## Lalai: Microsoft Learn MCP
 
-Gunakan alat ini untuk **segala-galanya di learn.microsoft.com** — Azure, .NET, M365, Power Platform, Kerangka Agen, Semantic Kernel, Windows, dan banyak lagi. Ini adalah alat utama untuk kebanyakan pertanyaan dokumentasi Microsoft.
+Gunakan alat ini untuk **semua kandungan di learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows dan banyak lagi. Ini ialah alat utama untuk sebahagian besar pertanyaan dokumentasi Microsoft.
 
 | Alat | Tujuan |
 |------|---------|
-| `microsoft_docs_search` | Cari learn.microsoft.com — konsep, panduan, tutorial, konfigurasi |
-| `microsoft_code_sample_search` | Cari kod snippet yang berfungsi dari dokumen Learn. Berikan `language` (`python`, `csharp`, dan lain-lain) untuk hasil terbaik |
-| `microsoft_docs_fetch` | Dapatkan kandungan halaman penuh dari URL tertentu (apabila petikan carian tidak mencukupi) |
+| `microsoft_docs_search` | Cari di learn.microsoft.com — konsep, panduan, tutorial, konfigurasi |
+| `microsoft_code_sample_search` | Cari cebisan kod berfungsi daripada dokumen Learn. Berikan `language` (`python`, `csharp`, dan sebagainya.) untuk hasil terbaik |
+| `microsoft_docs_fetch` | Dapatkan kandungan halaman penuh daripada URL tertentu (apabila petikan carian tidak mencukupi) |
 
-Gunakan `microsoft_docs_fetch` selepas carian apabila anda memerlukan tutorial lengkap, semua pilihan konfigurasi, atau apabila petikan carian dipendekkan.
+Gunakan `microsoft_docs_fetch` selepas carian apabila anda memerlukan tutorial lengkap, semua pilihan konfigurasi atau apabila petikan carian dipendekkan.
 
 ---
 
-## Pengecualian: Bila Menggunakan Alat Lain
+## Pengecualian: Bila Perlu Menggunakan Alat Lain
 
-Kategori berikut berada **di luar** learn.microsoft.com. Gunakan alat yang ditetapkan sebaliknya.
+Kategori berikut berada **di luar** learn.microsoft.com. Sebaliknya, gunakan alat yang dinyatakan.
 
-### Aspire — Gunakan Aspire MCP Server (pilihan utama) atau Context7
+### Aspire — Gunakan Aspire MCP Server (diutamakan) atau Context7
 
-Dokumen Aspire berada di **aspire.dev**, bukan Learn. Alat terbaik bergantung pada versi Aspire CLI anda:
+Dokumentasi Aspire tersedia di **aspire.dev**, bukan Learn. Alat terbaik bergantung pada versi Aspire CLI anda:
 
-**CLI 13.2+** (disyorkan) — Server Aspire MCP termasuk alat carian dokumen terbina dalam:
+**CLI 13.2+** (disyorkan) — Pelayan Aspire MCP merangkumi alat carian dokumentasi terbina dalam:
 
-| Alat MCP | Penerangan |
+| Alat MCP | Perihalan |
 |----------|-------------|
-| `list_docs` | Senaraikan semua dokumentasi tersedia dari aspire.dev |
-| `search_docs` | Carian leksikal berwajaran merentasi kandungan aspire.dev |
+| `list_docs` | Menyenaraikan semua dokumentasi yang tersedia daripada aspire.dev |
+| `search_docs` | Carian leksikal berwajaran merentas kandungan aspire.dev |
 | `get_doc` | Mendapatkan dokumen tertentu berdasarkan slug |
 
 Ini disertakan dalam Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Untuk mengemas kini: `aspire update --self --channel daily`.
 
-**CLI 13.1** — Server MCP menyediakan carian integrasi (`list_integrations`, `get_integration_docs`) tetapi **tidak** carian dokumen. Gunakan Context7 sebagai gantian:
+**CLI 13.1** — Pelayan MCP menyediakan carian integrasi (`list_integrations`, `get_integration_docs`) tetapi **tidak menyediakan** carian dokumentasi. Gunakan Context7 sebagai alternatif:
 
-| ID Perpustakaan | Digunakan untuk |
+| ID pustaka | Gunakan untuk |
 |---|---|
-| `/microsoft/aspire.dev` | Utama — panduan, integrasi, rujukan CLI, penyebaran |
-| `/microsoft/aspire` | Sumber runtime — API dalaman, butiran pelaksanaan |
+| `/microsoft/aspire.dev` | Utama — panduan, integrasi, rujukan CLI, penggunaan |
+| `/microsoft/aspire` | Kod sumber Runtime — dalaman API, butiran pelaksanaan |
 | `/communitytoolkit/aspire` | Integrasi komuniti — Go, Java, Node.js, Ollama |
 
 ### VS Code — Gunakan Context7
 
-Dokumen VS Code berada di **code.visualstudio.com**, bukan Learn.
+Dokumentasi VS Code tersedia di **code.visualstudio.com**, bukan Learn.
 
-| ID Perpustakaan | Digunakan untuk |
+| ID pustaka | Gunakan untuk |
 |---|---|
-| `/websites/code_visualstudio` | Dokumen pengguna — tetapan, ciri, debug, pembangunan jauh |
-| `/websites/code_visualstudio_api` | API peluasan — webviews, TreeViews, arahan, titik sumbangan |
+| `/websites/code_visualstudio` | Dokumentasi pengguna — tetapan, ciri, penyahpepijatan, pembangunan jauh |
+| `/websites/code_visualstudio_api` | API sambungan — paparan web, TreeView, arahan, titik sumbangan |
 
 ### GitHub — Gunakan Context7
 
-Dokumen GitHub berada di **docs.github.com** dan **cli.github.com**.
+Dokumentasi GitHub tersedia di **docs.github.com** dan **cli.github.com**.
 
-| ID Perpustakaan | Digunakan untuk |
+| ID pustaka | Gunakan untuk |
 |---|---|
-| `/websites/github_en` | Tindakan, API, repositori, keselamatan, pentadbiran, Copilot |
-| `/websites/cli_github` | Arahan dan bendera GitHub CLI (`gh`) |
+| `/websites/github_en` | Actions, API, repositori, keselamatan, pentadbiran, Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) arahan dan bendera |
 
-### Kerangka Agen — Gunakan Learn MCP + Context7
+### Agent Framework — Gunakan Learn MCP + Context7
 
-Tutorial Kerangka Agen berada di learn.microsoft.com (gunakan `microsoft_docs_search`), tetapi **repo GitHub** mempunyai butiran tahap API yang sering lebih terkini daripada dokumen yang diterbitkan — terutamanya rujukan REST API DevUI, pilihan CLI, dan integrasi .NET.
+Tutorial Agent Framework tersedia di learn.microsoft.com (gunakan `microsoft_docs_search`), tetapi **repositori GitHub** mempunyai butiran peringkat API yang sering lebih terkini daripada dokumentasi yang diterbitkan — khususnya rujukan API REST DevUI, pilihan CLI dan integrasi .NET.
 
-| ID Perpustakaan | Digunakan untuk |
+| ID pustaka | Gunakan untuk |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Tutorial — panduan DevUI, penjejakan, penataan aliran kerja |
+| `/websites/learn_microsoft_en-us_agent-framework` | Tutorial — panduan DevUI, penjejakan, orkestrasi aliran kerja |
 | `/microsoft/agent-framework` | Butiran API — titik akhir REST DevUI, bendera CLI, pengesahan, .NET `AddDevUI`/`MapDevUI` |
 
-**Petua DevUI:** Tanyakan sumber laman Learn untuk panduan cara, kemudian sumber repo untuk spesifik tahap API (skema titik akhir, konfigurasi proxy, token pengesahan).
+**Petua DevUI:** Buat pertanyaan pada sumber laman web Learn untuk panduan cara, kemudian sumber repositori untuk butiran khusus peringkat API (skema titik akhir, konfigurasi proksi, token pengesahan).
 
 ---
 
 ## Persediaan Context7
 
-Untuk mana-mana pertanyaan Context7, selesaikan ID perpustakaan terlebih dahulu (sekali setiap sesi):
+Untuk sebarang pertanyaan Context7, cari ID pustaka terlebih dahulu (sekali bagi setiap sesi):
 
 1. Panggil `mcp_context7_resolve-library-id` dengan nama teknologi
-2. Panggil `mcp_context7_query-docs` dengan ID perpustakaan yang dikembalikan dan pertanyaan khusus
+2. Panggil `mcp_context7_query-docs` dengan ID pustaka yang dikembalikan dan pertanyaan khusus
 
 ---
 
-## Menulis Pertanyaan Berkesan
+## Menulis Pertanyaan yang Berkesan
 
-Jadilah spesifik — sertakan versi, niat, dan bahasa:
+Nyatakan secara khusus — sertakan versi, tujuan dan bahasa:
 
 ```
 # ❌ Too broad
@@ -110,9 +106,9 @@ Jadilah spesifik — sertakan versi, niat, dan bahasa:
 ```
 
 Sertakan konteks:
-- **Versi** apabila relevan (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Niat tugasan** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Bahasa** untuk dokumentasi poliglot (`Python`, `TypeScript`, `C#`)
+- **Versi** jika berkaitan (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **Tujuan tugasan** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Bahasa** untuk dokumentasi berbilang bahasa (`Python`, `TypeScript`, `C#`)
 
 ---
 

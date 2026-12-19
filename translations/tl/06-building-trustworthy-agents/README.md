@@ -1,42 +1,42 @@
-[![Mga Mapagkakatiwalaang AI Agent](../../../translated_images/tl/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Mga Maaasahang AI Agent](../../../translated_images/tl/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(I-click ang larawan sa itaas para mapanood ang video ng araling ito)_
+> _(I-click ang larawan sa itaas para panoorin ang video ng araling ito)_
 
-# Pagbuo ng mga Mapagkakatiwalaang AI Agent
+# Pagbuo ng mga Maaasahang AI Agent
 
 ## Panimula
 
 Tatalakayin sa araling ito ang:
 
-- Paano bumuo at mag-deploy ng ligtas at epektibong mga AI Agent
-- Mahahalagang konsiderasyon sa seguridad kapag bumubuo ng mga AI Agent.
-- Paano pangalagaan ang privacy ng data at user kapag bumubuo ng mga AI Agent.
+- Paano bumuo at mag-deploy ng ligtas at epektibong mga AI agent
+- Mahahalagang konsiderasyon sa seguridad sa pagbuo ng mga AI agent.
+- Paano panatilihin ang privacy ng data at mga user habang bumubuo ng mga AI agent.
 
 ## Mga Layunin sa Pagkatuto
 
 Pagkatapos makumpleto ang araling ito, malalaman mo kung paano:
 
-- Tukuyin at bawasan ang mga panganib kapag gumagawa ng mga AI Agent.
-- Magpatupad ng mga hakbang sa seguridad upang matiyak na maayos na pinamamahalaan ang data at access.
-- Gumawa ng mga AI Agent na nangangalaga sa privacy ng data at nagbibigay ng de-kalidad na karanasan sa user.
+- Tukuyin at bawasan ang mga panganib sa pagbuo ng mga AI agent.
+- Magpatupad ng mga hakbang sa seguridad upang matiyak na maayos na napamamahalaan ang data at access.
+- Bumuo ng mga AI agent na nagpapanatili ng privacy ng data at nagbibigay ng de-kalidad na karanasan sa user.
 
 ## Kaligtasan
 
-Tingnan muna natin kung paano bumuo ng ligtas na mga agentic application. Nangangahulugan ang kaligtasan na gumaganap ang AI agent ayon sa disenyo nito. Bilang mga tagabuo ng mga agentic application, mayroon tayong mga pamamaraan at tool upang mapakinabangan ang kaligtasan:
+Tingnan muna natin kung paano bumuo ng mga ligtas na agentic application. Nangangahulugan ang kaligtasan na kumikilos ang AI agent ayon sa disenyo. Bilang mga tagabuo ng agentic application, mayroon tayong mga pamamaraan at tool para mapahusay ang kaligtasan:
 
 ### Pagbuo ng Framework para sa System Message
 
-Kung nakagawa ka na ng AI application gamit ang Large Language Models (LLM), alam mo ang kahalagahan ng pagdidisenyo ng matibay na system prompt o system message. Itinatakda ng mga prompt na ito ang mga meta rule, tagubilin, at gabay kung paano makikipag-ugnayan ang LLM sa user at data.
+Kung nakabuo ka na ng AI application gamit ang malalaking modelo ng wika (LLMs), alam mo ang kahalagahan ng pagdidisenyo ng matibay na system prompt o system message. Itinatakda ng mga prompt na ito ang mga tuntunin, tagubilin, at gabay kung paano makikipag-ugnayan ang LLM sa user at sa data.
 
-Para sa mga AI Agent, mas mahalaga pa ang system prompt dahil mangangailangan ang mga AI Agent ng napakatukoy na mga tagubilin upang makumpleto ang mga gawaing idinisenyo natin para sa kanila.
+Para sa mga AI agent, mas mahalaga pa ang system prompt dahil kakailanganin nila ng napakatiyak na mga tagubilin upang makumpleto ang mga gawaing idinisenyo natin para sa kanila.
 
-Upang makagawa ng mga system prompt na nasusukat, maaari tayong gumamit ng framework ng system message para bumuo ng isa o higit pang agent sa ating application:
+Para makagawa ng mga system prompt na madaling palawakin, maaari tayong gumamit ng framework para sa system message sa pagbuo ng isa o higit pang agent sa ating application:
 
 ![Pagbuo ng Framework para sa System Message](../../../translated_images/tl/system-message-framework.3a97368c92d11d68.webp)
 
 #### Hakbang 1: Gumawa ng Meta System Message 
 
-Gagamitin ng isang LLM ang meta prompt upang bumuo ng mga system prompt para sa mga agent na gagawin natin. Idinisenyo natin ito bilang template para mahusay tayong makagawa ng maraming agent kung kinakailangan.
+Gagamitin ng isang LLM ang meta prompt para gumawa ng mga system prompt para sa mga agent na bubuuin natin. Ididisenyo natin ito bilang template para mahusay tayong makagawa ng maraming agent kung kinakailangan.
 
 Narito ang isang halimbawa ng meta system message na ibibigay natin sa LLM:
 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Hakbang 2: Gumawa ng pangunahing prompt
+#### Hakbang 2: Gumawa ng Pangunahing Prompt
 
-Ang susunod na hakbang ay gumawa ng pangunahing prompt na naglalarawan sa AI Agent. Dapat mong isama ang tungkulin ng agent, mga gawaing tatapusin nito, at anumang iba pang responsibilidad nito.
+Ang susunod na hakbang ay gumawa ng pangunahing prompt na naglalarawan sa AI agent. Dapat mong isama ang papel ng agent, ang mga gawaing gagawin nito, at anumang iba pa nitong responsibilidad.
 
 Narito ang isang halimbawa:
 
@@ -57,11 +57,11 @@ Narito ang isang halimbawa:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Hakbang 3: Magbigay ng Pangunahing System Message sa LLM
+#### Hakbang 3: Ibigay ang Pangunahing System Message sa LLM
 
-Maaari na nating i-optimize ang system message na ito sa pamamagitan ng pagbibigay sa meta system message bilang system message at sa ating pangunahing system message.
+Maaari na nating pahusayin ang system message na ito sa pamamagitan ng pagbibigay sa LLM ng meta system message bilang system message, kasama ang ating pangunahing system message.
 
-Magbubunga ito ng system message na mas mahusay ang pagkakadisenyo upang gabayan ang ating mga AI agent:
+Magbubunga ito ng system message na mas mahusay na idinisenyo para gumabay sa ating mga AI agent:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -115,11 +115,11 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 #### Hakbang 4: Ulitin at Pagbutihin
 
-Ang pakinabang ng framework ng system message na ito ay ang mas madaling pagpapalawak ng paggawa ng mga system message para sa maraming agent, gayundin ang pagpapahusay sa iyong mga system message sa paglipas ng panahon. Bihirang maging maayos sa unang subok ang isang system message para sa lahat ng pangangailangan mo. Kapag nakapagsasagawa ka ng maliliit na pagbabago at pagpapahusay sa pamamagitan ng pagbabago sa pangunahing system message at pagpapadaan nito sa system, maihahambing at masusuri mo ang mga resulta.
+Ang pakinabang ng framework na ito para sa system message ay napapadali nito ang pagpapalawak ng paggawa ng mga system message para sa maraming agent, at ang patuloy na pagpapahusay sa mga ito. Bihirang gumana agad sa unang subok ang isang system message para sa lahat ng pangangailangan mo. Sa pamamagitan ng maliliit na pagbabago at pagpapahusay sa pangunahing system message at pagpapatakbo nito sa system, maihahambing at masusuri mo ang mga resulta.
 
 ## Pag-unawa sa mga Banta
 
-Upang makabuo ng mga mapagkakatiwalaang AI agent, mahalagang maunawaan at mabawasan ang mga panganib at banta sa iyong AI agent. Tingnan natin ang ilan lamang sa iba't ibang banta sa mga AI agent at kung paano ka makapaghahanda para sa mga ito.
+Para makabuo ng mga mapagkakatiwalaang AI agent, mahalagang maunawaan at mabawasan ang mga panganib at banta sa iyong AI agent. Tingnan natin ang ilan lamang sa iba't ibang banta sa mga AI agent at kung paano ka makakapagplano at makapaghahanda nang mas mabuti para sa mga ito.
 
 ![Pag-unawa sa mga Banta](../../../translated_images/tl/understanding-threats.89edeada8a97fc0f.webp)
 
@@ -127,39 +127,39 @@ Upang makabuo ng mga mapagkakatiwalaang AI agent, mahalagang maunawaan at mabawa
 
 **Paglalarawan:** Sinusubukan ng mga umaatake na baguhin ang mga tagubilin o layunin ng AI agent sa pamamagitan ng pag-prompt o pagmamanipula sa mga input.
 
-**Pagbawas ng Panganib**: Magsagawa ng mga pagsusuri sa pagpapatunay at mga filter ng input upang matukoy ang mga posibleng mapanganib na prompt bago iproseso ang mga ito ng AI Agent. Dahil karaniwang nangangailangan ang mga pag-atakeng ito ng madalas na pakikipag-ugnayan sa Agent, isa ring paraan upang maiwasan ang mga ganitong uri ng pag-atake ang paglilimita sa bilang ng mga turn sa isang pag-uusap.
+**Pagbawas ng Panganib**: Magsagawa ng mga pagsusuri sa validation at gumamit ng mga filter para sa input upang matukoy ang mga posibleng mapanganib na prompt bago iproseso ng AI Agent ang mga ito. Dahil karaniwang nangangailangan ang mga pag-atakeng ito ng paulit-ulit na pakikipag-ugnayan sa Agent, isa pang paraan para maiwasan ang mga ito ang paglilimita sa bilang ng mga palitan sa isang pag-uusap.
 
-### Access sa mga Kritikal na Sistema
+### Access sa mga Kritikal na System
 
-**Paglalarawan**: Kung may access ang isang AI agent sa mga system at serbisyong nag-iimbak ng sensitibong data, maaaring mapasok ng mga umaatake ang komunikasyon sa pagitan ng agent at ng mga serbisyong ito. Maaaring direktang pag-atake ang mga ito o di-tuwirang mga pagtatangkang makakuha ng impormasyon tungkol sa mga sistemang ito sa pamamagitan ng agent.
+**Paglalarawan**: Kung may access ang isang AI agent sa mga system at serbisyong nag-iimbak ng sensitibong data, maaaring ikompromiso ng mga umaatake ang komunikasyon sa pagitan ng agent at ng mga serbisyong ito. Maaari itong maging mga direktang pag-atake o hindi direktang pagtatangkang kumuha ng impormasyon tungkol sa mga system na ito sa pamamagitan ng agent.
 
-**Pagbawas ng Panganib**: Dapat bigyan lamang ng access ang mga AI agent sa mga system na talagang kailangan nila upang maiwasan ang mga ganitong uri ng pag-atake. Dapat ding maging ligtas ang komunikasyon sa pagitan ng agent at ng system. Isa pang paraan upang protektahan ang impormasyong ito ang pagpapatupad ng authentication at access control.
+**Pagbawas ng Panganib**: Dapat magkaroon lamang ng access ang mga AI agent sa mga system na talagang kailangan nila, upang maiwasan ang mga ganitong uri ng pag-atake. Dapat ding ligtas ang komunikasyon sa pagitan ng agent at ng system. Isa pang paraan para protektahan ang impormasyong ito ang pagpapatupad ng authentication at access control.
 
-### Sobrang Pagkarga sa mga Resource at Serbisyo
+### Pag-overload sa mga Resource at Serbisyo
 
-**Paglalarawan:** Makaka-access ang mga AI agent ng iba't ibang tool at serbisyo upang makumpleto ang mga gawain. Maaaring gamitin ng mga umaatake ang kakayahang ito upang atakehin ang mga serbisyong ito sa pamamagitan ng pagpapadala ng napakaraming kahilingan sa AI Agent, na maaaring magdulot ng mga pagkabigo ng system o malaking gastos.
+**Paglalarawan:** Maaaring gumamit ang mga AI agent ng iba't ibang tool at serbisyo para makumpleto ang mga gawain. Maaaring samantalahin ng mga umaatake ang kakayahang ito para atakihin ang mga serbisyong ito sa pamamagitan ng pagpapadala ng napakaraming request sa pamamagitan ng AI Agent, na maaaring magdulot ng mga pagkabigo ng system o matataas na gastos.
 
-**Pagbawas ng Panganib:** Magpatupad ng mga patakarang naglilimita sa bilang ng mga kahilingang maaaring ipadala ng AI agent sa isang serbisyo. Isa ring paraan upang maiwasan ang mga ganitong uri ng pag-atake ang paglilimita sa bilang ng mga turn sa pag-uusap at mga kahilingang ipinadadala sa iyong AI agent.
+**Pagbawas ng Panganib:** Magpatupad ng mga patakaran para limitahan ang bilang ng mga request na maaaring ipadala ng AI agent sa isang serbisyo. Isa pang paraan para maiwasan ang mga ganitong uri ng pag-atake ang paglilimita sa bilang ng mga palitan at request sa iyong AI agent.
 
-### Paglalason sa Knowledge Base
+### Paglasong sa Knowledge Base
 
-**Paglalarawan:** Hindi direktang tina-target ng ganitong uri ng pag-atake ang AI agent, kundi ang knowledge base at iba pang serbisyong gagamitin ng AI agent. Maaaring kabilang dito ang pagsira sa data o impormasyong gagamitin ng AI agent upang makumpleto ang isang gawain, na magreresulta sa mga may kinikilingan o hindi nilalayong tugon sa user.
+**Paglalarawan:** Hindi direktang tinatarget ng ganitong uri ng pag-atake ang AI agent; sa halip, tinatarget nito ang knowledge base at iba pang serbisyong gagamitin ng AI agent. Maaaring kabilang dito ang pagsira o pagbabago sa data o impormasyong gagamitin ng AI agent para makumpleto ang isang gawain, na magdudulot ng may kinikilingan o hindi nilalayong mga tugon sa user.
 
-**Pagbawas ng Panganib:** Regular na beripikahin ang data na gagamitin ng AI agent sa mga workflow nito. Tiyaking ligtas ang access sa data na ito at pinagkakatiwalaang mga indibidwal lamang ang makakapagbago nito upang maiwasan ang ganitong uri ng pag-atake.
+**Pagbawas ng Panganib:** Regular na beripikahin ang data na gagamitin ng AI agent sa mga workflow nito. Tiyaking ligtas ang access sa data na ito at mga pinagkakatiwalaang indibidwal lamang ang maaaring magbago rito upang maiwasan ang ganitong uri ng pag-atake.
 
-### Sunod-sunod na mga Error
+### Sunod-sunod na Pagkakamali
 
-**Paglalarawan:** Nag-a-access ang mga AI agent ng iba't ibang tool at serbisyo upang makumpleto ang mga gawain. Maaaring magdulot ang mga error na dulot ng mga umaatake ng mga pagkabigo sa iba pang sistemang nakakonekta sa AI agent, kaya lalong lumalawak at nagiging mas mahirap ayusin ang pag-atake.
+**Paglalarawan:** Gumagamit ang mga AI agent ng iba't ibang tool at serbisyo para makumpleto ang mga gawain. Maaaring magdulot ang mga pagkakamaling dulot ng mga umaatake ng mga pagkabigo sa iba pang system na nakakonekta sa AI agent, kaya lumalawak ang pag-atake at nagiging mas mahirap tuklasin at ayusin ang problema.
 
-**Pagbawas ng Panganib**: Isang paraan upang maiwasan ito ay patakbuhin ang AI Agent sa isang limitadong kapaligiran, gaya ng pagsasagawa ng mga gawain sa isang Docker container, upang maiwasan ang mga direktang pag-atake sa system. Isa pang paraan upang maiwasan ang mas malalaking pagkabigo ng system ang paggawa ng mga mekanismong pamalit at lohika sa muling pagsubok kapag nagbalik ng error ang ilang system.
+**Pagbawas ng Panganib**: Isang paraan para maiwasan ito ay patakbuhin ang AI Agent sa isang limitadong kapaligiran, gaya ng pagsasagawa ng mga gawain sa isang Docker container, upang maiwasan ang mga direktang pag-atake sa system. Isa pang paraan para maiwasan ang mas malawakang pagkabigo ng system ang paggawa ng mga fallback mechanism at retry logic kapag nagbalik ng error ang ilang system.
 
 ## Human-in-the-Loop
 
-Isa pang epektibong paraan upang bumuo ng mga mapagkakatiwalaang AI Agent system ang paggamit ng Human-in-the-loop. Lumilikha ito ng daloy kung saan nakapagbibigay ang mga user ng feedback sa mga Agent habang tumatakbo ang mga ito. Sa esensya, gumaganap ang mga user bilang mga agent sa isang multi-agent system sa pamamagitan ng pag-apruba o pagwawakas sa tumatakbong proseso.
+Isa pang epektibong paraan para bumuo ng mga mapagkakatiwalaang AI Agent system ay ang paggamit ng Human-in-the-Loop. Lumilikha ito ng daloy kung saan makakapagbigay ng feedback ang mga user sa mga Agent habang tumatakbo ang proseso. Sa madaling salita, kumikilos ang mga user bilang mga agent sa isang multi-agent system sa pamamagitan ng pag-apruba o paghinto sa prosesong isinasagawa.
 
-![Tao sa Loop](../../../translated_images/tl/human-in-the-loop.5f0068a678f62f4f.webp)
+![Human-in-the-Loop](../../../translated_images/tl/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Narito ang isang code snippet na gumagamit sa Microsoft Agent Framework upang ipakita kung paano ipinatutupad ang konseptong ito:
+Narito ang isang code snippet na gumagamit ng Microsoft Agent Framework para ipakita kung paano ipinapatupad ang konseptong ito:
 
 ```python
 import os
@@ -190,22 +190,22 @@ else:
 
 ## Konklusyon
 
-Nangangailangan ang pagbuo ng mga mapagkakatiwalaang AI agent ng maingat na disenyo, matitibay na hakbang sa seguridad, at patuloy na pag-ulit. Sa pamamagitan ng pagpapatupad ng mga sistemang gumagamit ng nakabalangkas na meta prompting, pag-unawa sa mga posibleng banta, at paggamit ng mga estratehiya sa pagbawas ng panganib, makakagawa ang mga developer ng mga AI agent na parehong ligtas at epektibo. Bukod pa rito, tinitiyak ng pagsasama ng pamamaraang human-in-the-loop na nananatiling nakaayon ang mga AI agent sa mga pangangailangan ng user habang binabawasan ang mga panganib. Habang patuloy na umuunlad ang AI, magiging mahalaga ang maagap na paninindigan sa seguridad, privacy, at mga etikal na konsiderasyon upang mapalago ang tiwala at pagiging maaasahan sa mga sistemang pinapagana ng AI.
+Nangangailangan ang pagbuo ng mga mapagkakatiwalaang AI agent ng maingat na disenyo, matitibay na hakbang sa seguridad, at patuloy na pag-ulit at pagpapahusay. Sa pamamagitan ng pagpapatupad ng mga sistematikong meta-prompting system, pag-unawa sa mga posibleng banta, at paggamit ng mga estratehiya para mabawasan ang panganib, makakabuo ang mga developer ng mga AI agent na parehong ligtas at epektibo. Bukod pa rito, tinitiyak ng paggamit ng Human-in-the-Loop na naaayon ang mga AI agent sa mga pangangailangan ng user habang pinapaliit ang mga panganib. Habang patuloy na umuunlad ang AI, magiging mahalaga ang maagap na pagharap sa seguridad, privacy, at mga etikal na konsiderasyon upang mapalago ang tiwala at pagiging maaasahan ng mga sistemang pinapagana ng AI.
 
 ## Mga Halimbawa ng Code
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Sunud-sunod na pagpapakita ng framework ng meta-prompt at system-message.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Mga gate ng pag-apruba bago ang pagkilos, pagtatalaga ng antas ng panganib, at pag-log ng audit para sa mga mapagkakatiwalaang agent.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Sunod-sunod na pagpapakita ng framework para sa meta-prompt at system message.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Mga gate para sa pag-apruba bago kumilos, pag-uuri ayon sa antas ng panganib, at pag-log para sa audit upang maging mapagkakatiwalaan ang mga agent.
 
-### May Iba Pa Bang Tanong Tungkol sa Pagbuo ng mga Mapagkakatiwalaang AI Agent?
+### May Iba Ka Pa Bang Tanong Tungkol sa Pagbuo ng mga Maaasahang AI Agent?
 
-Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) upang makakilala ng iba pang nag-aaral, dumalo sa mga oras ng konsultasyon, at masagot ang mga tanong mo tungkol sa mga AI Agent.
+Sumali sa [Discord ng Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para makakilala ng iba pang nag-aaral, dumalo sa oras ng konsultasyon, at masagot ang mga tanong mo tungkol sa mga AI Agent.
 
-## Mga Karagdagang Mapagkukunan
+## Karagdagang Sanggunian
 
 - <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Responsableng AI para sa Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Pagsusuri at pagmamasid sa Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Mga mensahe sa system para sa kaligtasan</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Mga system message para sa kaligtasan</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Template sa Pagtatasa ng Panganib</a>
 
 ## Nakaraang Aralin
@@ -214,7 +214,7 @@ Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) upa
 
 ## Susunod na Aralin
 
-[Pattern ng Disenyo sa Pagpaplano](../07-planning-design/README.md)
+[Pattern ng Disenyo para sa Pagpaplano](../07-planning-design/README.md)
 
 ---
 

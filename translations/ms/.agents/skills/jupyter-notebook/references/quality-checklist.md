@@ -1,18 +1,18 @@
 # Senarai Semak Kualiti
 
-Sebelum menyerahkan sebuah notebook:
+Sebelum menyerahkan notebook:
 
-- Jalankan dari atas ke bawah sekurang-kurangnya sekali (atau sebanyak yang dibenarkan oleh persekitaran).
-- Pastikan sel awal menetapkan semua keadaan yang diperlukan; elakkan keadaan tersembunyi dari larian sebelum ini.
-- Pastikan keluaran kemas. Elakkan keluaran yang terlalu besar apabila ringkasan pendek mencukupi.
-- Utamakan jadual kecil, metrik utama, atau cetakan ringkas.
-- Pastikan naratif mudah diimbas. Gunakan tajuk dan peluru ringkas, dan elakkan perenggan panjang.
-- Tinggalkan TODO yang berguna hanya bila perlu, dan labelkan dengan jelas.
-- Jika pelaksanaan tidak mungkin, nyatakan risikonya dan bagaimana untuk mengesahkannya secara setempat.
+- Jalankannya dari atas ke bawah sekurang-kurangnya sekali (atau setakat yang dibenarkan oleh persekitaran).
+- Pastikan sel-sel awal menetapkan semua keadaan yang diperlukan; elakkan keadaan tersembunyi daripada pelaksanaan terdahulu.
+- Pastikan output kemas. Elakkan output yang terlalu besar jika ringkasan pendek sudah memadai.
+- Utamakan jadual ringkas, metrik utama atau cetakan pendek.
+- Pastikan huraian mudah diimbas. Gunakan tajuk dan poin ringkas, serta elakkan perenggan yang panjang.
+- Sertakan TODO yang membantu hanya apabila perlu, dan labelkannya dengan jelas.
+- Jika pelaksanaan tidak dapat dilakukan, nyatakan risikonya dan cara mengesahkannya secara setempat.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Penafian:
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha mencapai ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya hendaklah dianggap sebagai sumber rujukan yang sahih. Untuk maklumat yang kritikal, disarankan menggunakan penterjemahan profesional oleh manusia. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsiran yang timbul akibat penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

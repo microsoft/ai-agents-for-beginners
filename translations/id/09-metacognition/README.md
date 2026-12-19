@@ -1,68 +1,68 @@
 [![Desain Multi-Agen](../../../translated_images/id/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Klik gambar di atas untuk menonton video pelajaran ini)_
-# Metakognisi pada Agen AI
+> _(Klik gambar di atas untuk melihat video pelajaran ini)_
+# Metakognisi dalam Agen AI
 
 ## Pendahuluan
 
-[Notebook Python](./code_samples/09-python-agent-framework.ipynb) berjalan di proyek Foundry menggunakan proses masuk CLI Anda. Ikuti [penyiapan kursus](../00-course-setup/README.md#verify-your-setup); kunci API yang ditampilkan dalam contoh terpisah di bawah tidak diperlukan untuk notebook.
+Buku catatan [Python](./code_samples/09-python-agent-framework.ipynb) berjalan di proyek Foundry menggunakan autentikasi CLI Anda. Ikuti [penyiapan kursus](../00-course-setup/README.md#verify-your-setup); kunci API yang ditampilkan dalam contoh terpisah di bawah tidak diperlukan untuk buku catatan ini.
 
-Selamat datang di pelajaran tentang metakognisi pada agen AI! Bab ini dirancang untuk pemula yang ingin tahu tentang bagaimana agen AI dapat memikirkan proses berpikirnya sendiri. Di akhir pelajaran ini, Anda akan memahami konsep-konsep utama dan dibekali contoh praktis untuk menerapkan metakognisi dalam desain agen AI.
+Selamat datang di pelajaran tentang metakognisi dalam agen AI! Bab ini dirancang untuk pemula yang ingin tahu bagaimana agen AI dapat memikirkan proses berpikirnya sendiri. Di akhir pelajaran ini, Anda akan memahami konsep-konsep utama dan dibekali contoh praktis untuk menerapkan metakognisi dalam desain agen AI.
 
 ## Tujuan Pembelajaran
 
 Setelah menyelesaikan pelajaran ini, Anda akan mampu:
 
-1. Memahami implikasi lingkaran penalaran dalam definisi agen.
-2. Menggunakan teknik perencanaan dan evaluasi untuk membantu agen mengoreksi diri.
+1. Memahami implikasi loop penalaran dalam definisi agen.
+2. Menggunakan teknik perencanaan dan evaluasi untuk membantu agen mengoreksi dirinya sendiri.
 3. Membuat agen Anda sendiri yang mampu memanipulasi kode untuk menyelesaikan tugas.
 
 ## Pengantar Metakognisi
 
-Metakognisi mengacu pada proses kognitif tingkat tinggi yang melibatkan pemikiran tentang proses berpikir diri sendiri. Bagi agen AI, ini berarti mampu mengevaluasi dan menyesuaikan tindakannya berdasarkan kesadaran diri dan pengalaman sebelumnya. Metakognisi, atau "berpikir tentang berpikir," merupakan konsep penting dalam pengembangan sistem AI agentik. Konsep ini melibatkan kesadaran sistem AI terhadap proses internalnya sendiri serta kemampuannya untuk memantau, mengatur, dan menyesuaikan perilakunya. Sama seperti yang kita lakukan saat membaca suasana atau mengamati suatu masalah. Kesadaran diri ini dapat membantu sistem AI membuat keputusan yang lebih baik, mengenali kesalahan, dan meningkatkan kinerjanya seiring waktu—sekali lagi menghubungkannya dengan tes Turing dan perdebatan mengenai apakah AI akan mengambil alih.
+Metakognisi merujuk pada proses kognitif tingkat tinggi yang melibatkan pemikiran tentang proses berpikir seseorang. Bagi agen AI, ini berarti mampu mengevaluasi dan menyesuaikan tindakannya berdasarkan kesadaran diri dan pengalaman sebelumnya. Metakognisi, atau "berpikir tentang cara berpikir", merupakan konsep penting dalam pengembangan sistem AI agentik. Metakognisi mencakup kesadaran sistem AI akan proses internalnya sendiri serta kemampuannya memantau, mengatur, dan menyesuaikan perilakunya. Mirip seperti saat kita membaca situasi atau mengamati suatu masalah. Kesadaran diri ini dapat membantu sistem AI mengambil keputusan yang lebih baik, mengidentifikasi kesalahan, dan meningkatkan kinerjanya seiring waktu—sekali lagi mengaitkannya dengan tes Turing dan perdebatan tentang apakah AI akan mengambil alih.
 
 Dalam konteks sistem AI agentik, metakognisi dapat membantu mengatasi beberapa tantangan, seperti:
 - Transparansi: Memastikan bahwa sistem AI dapat menjelaskan penalaran dan keputusannya.
-- Penalaran: Meningkatkan kemampuan sistem AI untuk menyintesis informasi dan membuat keputusan yang tepat.
+- Penalaran: Meningkatkan kemampuan sistem AI untuk menyintesis informasi dan mengambil keputusan yang tepat.
 - Adaptasi: Memungkinkan sistem AI menyesuaikan diri dengan lingkungan baru dan kondisi yang berubah.
 - Persepsi: Meningkatkan akurasi sistem AI dalam mengenali dan menafsirkan data dari lingkungannya.
 
-### Apa itu Metakognisi?
+### Apa Itu Metakognisi?
 
-Metakognisi, atau "berpikir tentang berpikir," adalah proses kognitif tingkat tinggi yang melibatkan kesadaran diri dan pengaturan diri atas proses kognitif seseorang. Dalam ranah AI, metakognisi memberdayakan agen untuk mengevaluasi dan menyesuaikan strategi serta tindakannya, sehingga meningkatkan kemampuan pemecahan masalah dan pengambilan keputusan. Dengan memahami metakognisi, Anda dapat merancang agen AI yang tidak hanya lebih cerdas, tetapi juga lebih mudah beradaptasi dan efisien. Dalam metakognisi sejati, Anda akan melihat AI secara eksplisit menalar proses penalarannya sendiri.
+Metakognisi, atau "berpikir tentang cara berpikir", adalah proses kognitif tingkat tinggi yang melibatkan kesadaran diri dan pengaturan diri atas proses kognitif seseorang. Dalam ranah AI, metakognisi memberdayakan agen untuk mengevaluasi dan menyesuaikan strategi serta tindakannya, sehingga meningkatkan kemampuan pemecahan masalah dan pengambilan keputusan. Dengan memahami metakognisi, Anda dapat merancang agen AI yang tidak hanya lebih cerdas, tetapi juga lebih adaptif dan efisien. Dalam metakognisi yang sesungguhnya, AI akan secara eksplisit bernalar tentang penalarannya sendiri.
 
-Contoh: “Saya memprioritaskan penerbangan yang lebih murah karena… Saya mungkin melewatkan penerbangan langsung, jadi saya akan memeriksanya kembali.”.
+Contoh: “Saya memprioritaskan penerbangan yang lebih murah karena… mungkin saya melewatkan penerbangan langsung, jadi akan saya periksa lagi.”.
 Melacak bagaimana atau mengapa agen memilih rute tertentu.
-- Menyadari bahwa agen melakukan kesalahan karena terlalu mengandalkan preferensi pengguna dari sebelumnya, lalu memodifikasi strategi pengambilan keputusannya, bukan hanya rekomendasi akhirnya.
-- Mendiagnosis pola seperti, “Setiap kali saya melihat pengguna menyebut ‘terlalu ramai,’ saya tidak hanya perlu menghapus atraksi tertentu, tetapi juga menyadari bahwa metode saya dalam memilih ‘atraksi terbaik’ bermasalah jika saya selalu mengurutkannya berdasarkan popularitas.”
+- Mencatat bahwa agen melakukan kesalahan karena terlalu mengandalkan preferensi pengguna sebelumnya, lalu mengubah strategi pengambilan keputusannya, bukan hanya rekomendasi akhirnya.
+- Mendiagnosis pola seperti, “Setiap kali pengguna mengatakan ‘terlalu ramai’, saya seharusnya bukan hanya menghapus objek wisata tertentu, tetapi juga menyadari bahwa metode saya dalam memilih ‘objek wisata unggulan’ bermasalah jika saya selalu mengurutkannya berdasarkan popularitas.”
 
-### Pentingnya Metakognisi pada Agen AI
+### Pentingnya Metakognisi dalam Agen AI
 
 Metakognisi memainkan peran penting dalam desain agen AI karena beberapa alasan:
 
 ![Pentingnya Metakognisi](../../../translated_images/id/importance-of-metacognition.b381afe9aae352f7.webp)
 
 - Refleksi Diri: Agen dapat menilai kinerjanya sendiri dan mengidentifikasi area yang perlu ditingkatkan.
-- Kemampuan Beradaptasi: Agen dapat mengubah strateginya berdasarkan pengalaman sebelumnya dan lingkungan yang berubah.
-- Koreksi Kesalahan: Agen dapat mendeteksi dan mengoreksi kesalahan secara mandiri, sehingga menghasilkan keluaran yang lebih akurat.
+- Adaptabilitas: Agen dapat mengubah strateginya berdasarkan pengalaman sebelumnya dan lingkungan yang berubah.
+- Koreksi Kesalahan: Agen dapat mendeteksi dan memperbaiki kesalahan secara mandiri, sehingga menghasilkan keluaran yang lebih akurat.
 - Pengelolaan Sumber Daya: Agen dapat mengoptimalkan penggunaan sumber daya, seperti waktu dan daya komputasi, dengan merencanakan dan mengevaluasi tindakannya.
 
 ## Komponen Agen AI
 
-Sebelum mendalami proses metakognitif, penting untuk memahami komponen dasar agen AI. Agen AI biasanya terdiri atas:
+Sebelum membahas proses metakognitif, penting untuk memahami komponen dasar agen AI. Agen AI biasanya terdiri atas:
 
 - Persona: Kepribadian dan karakteristik agen, yang menentukan cara agen berinteraksi dengan pengguna.
-- Alat: Kemampuan dan fungsi yang dapat dilakukan agen.
+- Alat: Kemampuan dan fungsi yang dapat dijalankan oleh agen.
 - Keterampilan: Pengetahuan dan keahlian yang dimiliki agen.
 
-Komponen-komponen ini bekerja sama untuk membentuk "unit keahlian" yang dapat melakukan tugas tertentu.
+Komponen-komponen ini bekerja sama untuk membentuk sebuah "unit keahlian" yang dapat menjalankan tugas tertentu.
 
 **Contoh**:
-Pertimbangkan layanan agen perjalanan, yaitu layanan agen yang tidak hanya merencanakan liburan Anda, tetapi juga menyesuaikan rutenya berdasarkan data waktu nyata dan pengalaman perjalanan pelanggan sebelumnya.
+Bayangkan layanan agen perjalanan yang tidak hanya merencanakan liburan Anda, tetapi juga menyesuaikan rutenya berdasarkan data waktu nyata dan pengalaman perjalanan pelanggan sebelumnya.
 
 ### Contoh: Metakognisi dalam Layanan Agen Perjalanan
 
-Bayangkan Anda sedang merancang layanan agen perjalanan yang didukung AI. Agen ini, "Travel Agent," membantu pengguna merencanakan liburan mereka. Untuk menerapkan metakognisi, Travel Agent perlu mengevaluasi dan menyesuaikan tindakannya berdasarkan kesadaran diri dan pengalaman sebelumnya. Berikut peran metakognisi:
+Bayangkan Anda sedang merancang layanan agen perjalanan bertenaga AI. Agen ini, "Travel Agent", membantu pengguna merencanakan liburan mereka. Untuk menerapkan metakognisi, Travel Agent perlu mengevaluasi dan menyesuaikan tindakannya berdasarkan kesadaran diri dan pengalaman sebelumnya. Berikut cara metakognisi dapat berperan:
 
 #### Tugas Saat Ini
 
@@ -70,26 +70,26 @@ Tugas saat ini adalah membantu pengguna merencanakan perjalanan ke Paris.
 
 #### Langkah-Langkah untuk Menyelesaikan Tugas
 
-1. **Kumpulkan Preferensi Pengguna**: Tanyakan kepada pengguna tentang tanggal perjalanan, anggaran, minat (misalnya museum, kuliner, belanja), serta persyaratan khusus lainnya.
-2. **Ambil Informasi**: Cari pilihan penerbangan, akomodasi, atraksi, dan restoran yang sesuai dengan preferensi pengguna.
-3. **Buat Rekomendasi**: Berikan rencana perjalanan yang dipersonalisasi, beserta detail penerbangan, reservasi hotel, dan aktivitas yang disarankan.
-4. **Sesuaikan Berdasarkan Masukan**: Mintalah masukan pengguna mengenai rekomendasi dan lakukan penyesuaian yang diperlukan.
+1. **Mengumpulkan Preferensi Pengguna**: Tanyakan tanggal perjalanan, anggaran, dan minat pengguna (misalnya museum, kuliner, belanja), serta persyaratan khusus apa pun.
+2. **Mengambil Informasi**: Cari pilihan penerbangan, akomodasi, objek wisata, dan restoran yang sesuai dengan preferensi pengguna.
+3. **Membuat Rekomendasi**: Berikan rencana perjalanan yang dipersonalisasi, lengkap dengan detail penerbangan, reservasi hotel, dan aktivitas yang disarankan.
+4. **Menyesuaikan Berdasarkan Masukan**: Minta masukan pengguna tentang rekomendasi tersebut dan lakukan penyesuaian yang diperlukan.
 
 #### Sumber Daya yang Dibutuhkan
 
 - Akses ke basis data pemesanan penerbangan dan hotel.
-- Informasi tentang atraksi dan restoran di Paris.
+- Informasi tentang objek wisata dan restoran di Paris.
 - Data masukan pengguna dari interaksi sebelumnya.
 
 #### Pengalaman dan Refleksi Diri
 
-Travel Agent menggunakan metakognisi untuk mengevaluasi kinerjanya dan belajar dari pengalaman sebelumnya. Misalnya:
+Travel Agent menggunakan metakognisi untuk mengevaluasi kinerjanya dan belajar dari pengalaman sebelumnya. Contohnya:
 
-1. **Menganalisis Masukan Pengguna**: Travel Agent meninjau masukan pengguna untuk menentukan rekomendasi mana yang diterima dengan baik dan mana yang tidak. Agen menyesuaikan saran berikutnya.
-2. **Kemampuan Beradaptasi**: Jika pengguna pernah menyebutkan bahwa ia tidak menyukai tempat yang ramai, Travel Agent akan menghindari merekomendasikan tempat wisata populer pada jam sibuk di kemudian hari.
-3. **Koreksi Kesalahan**: Jika Travel Agent pernah membuat kesalahan dalam pemesanan, seperti menyarankan hotel yang sudah penuh, agen akan belajar untuk memeriksa ketersediaan dengan lebih saksama sebelum membuat rekomendasi.
+1. **Menganalisis Masukan Pengguna**: Travel Agent meninjau masukan pengguna untuk menentukan rekomendasi mana yang diterima dengan baik dan mana yang tidak. Agen kemudian menyesuaikan saran berikutnya.
+2. **Adaptabilitas**: Jika pengguna pernah menyebutkan bahwa mereka tidak menyukai tempat ramai, Travel Agent akan menghindari rekomendasi tempat wisata populer pada jam sibuk di kemudian hari.
+3. **Koreksi Kesalahan**: Jika Travel Agent pernah melakukan kesalahan dalam pemesanan, seperti menyarankan hotel yang sudah penuh, agen akan belajar memeriksa ketersediaan dengan lebih teliti sebelum memberikan rekomendasi.
 
-#### Contoh Praktis bagi Pengembang
+#### Contoh Praktis untuk Pengembang
 
 Berikut contoh sederhana seperti apa kode Travel Agent saat menerapkan metakognisi:
 
@@ -134,11 +134,11 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-#### Mengapa Metakognisi Penting
+#### Alasan Metakognisi Penting
 
 - **Refleksi Diri**: Agen dapat menganalisis kinerjanya dan mengidentifikasi area yang perlu ditingkatkan.
-- **Kemampuan Beradaptasi**: Agen dapat mengubah strategi berdasarkan masukan dan kondisi yang berubah.
-- **Koreksi Kesalahan**: Agen dapat mendeteksi dan mengoreksi kesalahan secara mandiri.
+- **Adaptabilitas**: Agen dapat mengubah strategi berdasarkan masukan dan kondisi yang berubah.
+- **Koreksi Kesalahan**: Agen dapat mendeteksi dan memperbaiki kesalahan secara mandiri.
 - **Pengelolaan Sumber Daya**: Agen dapat mengoptimalkan penggunaan sumber daya, seperti waktu dan daya komputasi.
 
 Dengan menerapkan metakognisi, Travel Agent dapat memberikan rekomendasi perjalanan yang lebih personal dan akurat, sehingga meningkatkan pengalaman pengguna secara keseluruhan.
@@ -147,12 +147,12 @@ Dengan menerapkan metakognisi, Travel Agent dapat memberikan rekomendasi perjala
 
 ## 2. Perencanaan dalam Agen
 
-Perencanaan merupakan komponen penting dalam perilaku agen AI. Perencanaan melibatkan penyusunan langkah-langkah yang diperlukan untuk mencapai tujuan, dengan mempertimbangkan keadaan saat ini, sumber daya, dan kemungkinan hambatan.
+Perencanaan merupakan komponen penting dalam perilaku agen AI. Perencanaan mencakup penyusunan langkah-langkah yang diperlukan untuk mencapai tujuan dengan mempertimbangkan keadaan saat ini, sumber daya, dan kemungkinan hambatan.
 
 ### Elemen Perencanaan
 
 - **Tugas Saat Ini**: Definisikan tugas dengan jelas.
-- **Langkah-Langkah untuk Menyelesaikan Tugas**: Uraikan tugas menjadi langkah-langkah yang dapat dikelola.
+- **Langkah-Langkah untuk Menyelesaikan Tugas**: Uraikan tugas menjadi langkah-langkah yang mudah dikelola.
 - **Sumber Daya yang Dibutuhkan**: Identifikasi sumber daya yang diperlukan.
 - **Pengalaman**: Manfaatkan pengalaman sebelumnya sebagai dasar perencanaan.
 
@@ -161,43 +161,43 @@ Berikut langkah-langkah yang perlu dilakukan Travel Agent untuk membantu penggun
 
 ### Langkah-Langkah untuk Travel Agent
 
-1. **Kumpulkan Preferensi Pengguna**
-   - Tanyakan kepada pengguna detail tentang tanggal perjalanan, anggaran, minat, dan persyaratan khusus lainnya.
+1. **Mengumpulkan Preferensi Pengguna**
+   - Tanyakan detail kepada pengguna tentang tanggal perjalanan, anggaran, minat, dan persyaratan khusus apa pun.
    - Contoh: "Kapan Anda berencana bepergian?" "Berapa kisaran anggaran Anda?" "Aktivitas apa yang Anda sukai saat berlibur?"
 
-2. **Ambil Informasi**
+2. **Mengambil Informasi**
    - Cari pilihan perjalanan yang relevan berdasarkan preferensi pengguna.
-   - **Penerbangan**: Cari penerbangan yang tersedia sesuai anggaran pengguna dan tanggal perjalanan yang diinginkan.
-   - **Akomodasi**: Cari hotel atau properti sewaan yang sesuai dengan preferensi pengguna terkait lokasi, harga, dan fasilitas.
-   - **Atraksi dan Restoran**: Identifikasi atraksi populer, aktivitas, dan pilihan tempat makan yang sesuai dengan minat pengguna.
+   - **Penerbangan**: Cari penerbangan yang tersedia sesuai anggaran dan tanggal perjalanan yang diinginkan pengguna.
+   - **Akomodasi**: Temukan hotel atau properti sewaan yang sesuai dengan preferensi pengguna terkait lokasi, harga, dan fasilitas.
+   - **Objek Wisata dan Restoran**: Identifikasi objek wisata, aktivitas, dan pilihan tempat makan populer yang sesuai dengan minat pengguna.
 
-3. **Buat Rekomendasi**
+3. **Membuat Rekomendasi**
    - Susun informasi yang diperoleh menjadi rencana perjalanan yang dipersonalisasi.
-   - Berikan detail seperti pilihan penerbangan, reservasi hotel, dan aktivitas yang disarankan, serta pastikan rekomendasi disesuaikan dengan preferensi pengguna.
+   - Berikan detail seperti pilihan penerbangan, reservasi hotel, dan aktivitas yang disarankan, serta sesuaikan rekomendasi dengan preferensi pengguna.
 
-4. **Sampaikan Rencana Perjalanan kepada Pengguna**
+4. **Menyampaikan Rencana Perjalanan kepada Pengguna**
    - Bagikan rencana perjalanan yang diusulkan kepada pengguna untuk ditinjau.
    - Contoh: "Berikut rencana perjalanan yang disarankan untuk perjalanan Anda ke Paris. Rencana ini mencakup detail penerbangan, pemesanan hotel, serta daftar aktivitas dan restoran yang direkomendasikan. Beri tahu saya pendapat Anda!"
 
-5. **Kumpulkan Masukan**
-   - Mintalah masukan pengguna mengenai rencana perjalanan yang diusulkan.
+5. **Mengumpulkan Masukan**
+   - Minta masukan pengguna tentang rencana perjalanan yang diusulkan.
    - Contoh: "Apakah Anda menyukai pilihan penerbangannya?" "Apakah hotelnya sesuai dengan kebutuhan Anda?" "Apakah ada aktivitas yang ingin Anda tambahkan atau hapus?"
 
-6. **Sesuaikan Berdasarkan Masukan**
+6. **Menyesuaikan Berdasarkan Masukan**
    - Ubah rencana perjalanan berdasarkan masukan pengguna.
    - Lakukan perubahan yang diperlukan pada rekomendasi penerbangan, akomodasi, dan aktivitas agar lebih sesuai dengan preferensi pengguna.
 
 7. **Konfirmasi Akhir**
-   - Sampaikan rencana perjalanan yang telah diperbarui kepada pengguna untuk mendapatkan konfirmasi akhir.
-   - Contoh: "Saya telah melakukan penyesuaian berdasarkan masukan Anda. Berikut rencana perjalanan yang telah diperbarui. Apakah semuanya sudah sesuai?"
+   - Sampaikan rencana perjalanan yang telah diperbarui kepada pengguna untuk konfirmasi akhir.
+   - Contoh: "Saya sudah melakukan penyesuaian berdasarkan masukan Anda. Berikut rencana perjalanan yang telah diperbarui. Apakah semuanya sudah sesuai?"
 
-8. **Pesan dan Konfirmasi Reservasi**
-   - Setelah pengguna menyetujui rencana perjalanan, lanjutkan dengan memesan penerbangan, akomodasi, dan aktivitas yang telah direncanakan.
-   - Kirimkan detail konfirmasi kepada pengguna.
+8. **Memesan dan Mengonfirmasi Reservasi**
+   - Setelah pengguna menyetujui rencana perjalanan, lanjutkan dengan memesan penerbangan, akomodasi, dan aktivitas apa pun yang telah direncanakan sebelumnya.
+   - Kirim detail konfirmasi kepada pengguna.
 
-9. **Berikan Dukungan Berkelanjutan**
+9. **Memberikan Dukungan Berkelanjutan**
    - Tetap siap membantu pengguna dengan perubahan atau permintaan tambahan sebelum dan selama perjalanan.
-   - Contoh: "Jika Anda membutuhkan bantuan lebih lanjut selama perjalanan, jangan ragu untuk menghubungi saya kapan saja!"
+   - Contoh: "Jika Anda membutuhkan bantuan lebih lanjut selama perjalanan, silakan hubungi saya kapan saja!"
 
 ### Contoh Interaksi
 
@@ -242,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Sistem RAG Korektif
 
-Pertama, mari kita mulai dengan memahami perbedaan antara Alat RAG dan Pemuatan Konteks Proaktif
+Pertama, mari kita pahami perbedaan antara RAG Tool dan Pre-emptive Context Load
 
 ![RAG vs Pemuatan Konteks](../../../translated_images/id/rag-vs-context.9eae588520c00921.webp)
 
-### Generasi yang Diperkaya dengan Pengambilan (RAG)
+### Generasi Berbasis Pengambilan (RAG)
 
-RAG menggabungkan sistem pengambilan dengan model generatif. Saat kueri diajukan, sistem pengambilan mengambil dokumen atau data yang relevan dari sumber eksternal, lalu informasi yang diambil ini digunakan untuk memperkaya masukan bagi model generatif. Hal ini membantu model menghasilkan respons yang lebih akurat dan relevan secara kontekstual.
+RAG menggabungkan sistem pengambilan dengan model generatif. Saat kueri diajukan, sistem pengambilan mengambil dokumen atau data relevan dari sumber eksternal, lalu informasi yang diperoleh ini digunakan untuk memperkaya masukan bagi model generatif. Hal ini membantu model menghasilkan respons yang lebih akurat dan relevan dengan konteks.
 
-Dalam sistem RAG, agen mengambil informasi yang relevan dari basis pengetahuan dan menggunakannya untuk menghasilkan respons atau tindakan yang sesuai.
+Dalam sistem RAG, agen mengambil informasi relevan dari basis pengetahuan dan menggunakannya untuk menghasilkan respons atau tindakan yang sesuai.
 
 ### Pendekatan RAG Korektif
 
-Pendekatan RAG Korektif berfokus pada penggunaan teknik RAG untuk mengoreksi kesalahan dan meningkatkan akurasi agen AI. Pendekatan ini mencakup:
+Pendekatan RAG Korektif berfokus pada penggunaan teknik RAG untuk memperbaiki kesalahan dan meningkatkan akurasi agen AI. Ini mencakup:
 
-1. **Teknik Prompt**: Menggunakan prompt khusus untuk memandu agen mengambil informasi yang relevan.
+1. **Teknik Prompt**: Menggunakan prompt khusus untuk memandu agen dalam mengambil informasi yang relevan.
 2. **Alat**: Menerapkan algoritme dan mekanisme yang memungkinkan agen mengevaluasi relevansi informasi yang diambil dan menghasilkan respons yang akurat.
 3. **Evaluasi**: Terus menilai kinerja agen dan melakukan penyesuaian untuk meningkatkan akurasi dan efisiensinya.
 
 #### Contoh: RAG Korektif pada Agen Pencarian
 
-Pertimbangkan agen pencarian yang mengambil informasi dari web untuk menjawab kueri pengguna. Pendekatan RAG Korektif dapat mencakup:
+Bayangkan agen pencarian yang mengambil informasi dari web untuk menjawab kueri pengguna. Pendekatan RAG Korektif dapat mencakup:
 
 1. **Teknik Prompt**: Merumuskan kueri pencarian berdasarkan masukan pengguna.
 2. **Alat**: Menggunakan pemrosesan bahasa alami dan algoritme pembelajaran mesin untuk mengurutkan dan menyaring hasil pencarian.
-3. **Evaluasi**: Menganalisis masukan pengguna untuk mengidentifikasi dan mengoreksi ketidakakuratan dalam informasi yang diambil.
+3. **Evaluasi**: Menganalisis masukan pengguna untuk mengidentifikasi dan memperbaiki ketidakakuratan dalam informasi yang diambil.
 
 ### RAG Korektif pada Travel Agent
 
-RAG Korektif (Generasi yang Diperkaya dengan Pengambilan) meningkatkan kemampuan AI untuk mengambil dan menghasilkan informasi sekaligus mengoreksi ketidakakuratan. Mari kita lihat bagaimana Travel Agent dapat menggunakan pendekatan RAG Korektif untuk memberikan rekomendasi perjalanan yang lebih akurat dan relevan.
+RAG Korektif (Generasi Berbasis Pengambilan) meningkatkan kemampuan AI untuk mengambil dan menghasilkan informasi sekaligus memperbaiki ketidakakuratan. Mari kita lihat bagaimana Travel Agent dapat menggunakan pendekatan RAG Korektif untuk memberikan rekomendasi perjalanan yang lebih akurat dan relevan.
 
-Proses ini mencakup:
+Ini mencakup:
 
-- **Teknik Prompt:** Menggunakan prompt khusus untuk memandu agen mengambil informasi yang relevan.
+- **Teknik Prompt:** Menggunakan prompt khusus untuk memandu agen dalam mengambil informasi yang relevan.
 - **Alat:** Menerapkan algoritme dan mekanisme yang memungkinkan agen mengevaluasi relevansi informasi yang diambil dan menghasilkan respons yang akurat.
 - **Evaluasi:** Terus menilai kinerja agen dan melakukan penyesuaian untuk meningkatkan akurasi dan efisiensinya.
 
 #### Langkah-Langkah Menerapkan RAG Korektif pada Travel Agent
 
 1. **Interaksi Awal dengan Pengguna**
-   - Travel Agent mengumpulkan preferensi awal pengguna, seperti destinasi, tanggal perjalanan, anggaran, dan minat.
+   - Travel Agent mengumpulkan preferensi awal dari pengguna, seperti tujuan, tanggal perjalanan, anggaran, dan minat.
    - Contoh:
 
      ```python
@@ -294,7 +294,7 @@ Proses ini mencakup:
      ```
 
 2. **Pengambilan Informasi**
-   - Travel Agent mengambil informasi tentang penerbangan, akomodasi, atraksi, dan restoran berdasarkan preferensi pengguna.
+   - Travel Agent mengambil informasi tentang penerbangan, akomodasi, objek wisata, dan restoran berdasarkan preferensi pengguna.
    - Contoh:
 
      ```python
@@ -313,7 +313,7 @@ Proses ini mencakup:
      ```
 
 4. **Mengumpulkan Masukan Pengguna**
-   - Travel Agent meminta masukan pengguna mengenai rekomendasi awal.
+   - Travel Agent meminta masukan pengguna tentang rekomendasi awal.
    - Contoh:
 
      ```python
@@ -332,7 +332,7 @@ Proses ini mencakup:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Alat**: Travel Agent menggunakan algoritme untuk mengurutkan dan menyaring hasil pencarian baru, dengan mengutamakan relevansi berdasarkan masukan pengguna.
+   - **Alat**: Travel Agent menggunakan algoritme untuk mengurutkan dan menyaring hasil pencarian baru dengan mengutamakan relevansi berdasarkan masukan pengguna.
      - Contoh:
 
        ```python
@@ -341,7 +341,7 @@ Proses ini mencakup:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Evaluasi**: Travel Agent terus menilai relevansi dan akurasi rekomendasinya dengan menganalisis masukan pengguna dan melakukan penyesuaian yang diperlukan.
+   - **Evaluasi**: Travel Agent terus menilai relevansi dan keakuratan rekomendasinya dengan menganalisis masukan pengguna dan melakukan penyesuaian yang diperlukan.
      - Contoh:
 
        ```python
@@ -401,11 +401,11 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Pemuatan Konteks Proaktif
+### Pemuatan Konteks Sebelum Pemrosesan
 
-Pemuatan Konteks Proaktif melibatkan pemuatan konteks atau informasi latar belakang yang relevan ke dalam model sebelum memproses kueri. Artinya, model memiliki akses ke informasi ini sejak awal, yang dapat membantunya menghasilkan respons yang lebih informatif tanpa perlu mengambil data tambahan selama proses berlangsung.
+Pemuatan konteks sebelum pemrosesan melibatkan pemuatan konteks yang relevan atau informasi latar belakang ke dalam model sebelum memproses kueri. Artinya, model memiliki akses ke informasi ini sejak awal, sehingga dapat membantu model menghasilkan respons yang lebih informatif tanpa perlu mengambil data tambahan selama proses berlangsung.
 
-Berikut contoh sederhana tentang seperti apa pemuatan konteks proaktif untuk aplikasi agen perjalanan dalam Python:
+Berikut contoh sederhana tentang seperti apa pemuatan konteks sebelum pemrosesan untuk aplikasi agen perjalanan dalam Python:
 
 ```python
 class TravelAgent:
@@ -434,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Penjelasan
 
-1. **Inisialisasi (metode `__init__`)**: Kelas `TravelAgent` memuat terlebih dahulu sebuah kamus yang berisi informasi tentang destinasi populer seperti Paris, Tokyo, New York, dan Sydney. Kamus ini mencakup detail seperti negara, mata uang, bahasa, dan tempat wisata utama untuk setiap destinasi.
+1. **Inisialisasi (`__init__` metode)**: Kelas `TravelAgent` memuat lebih dahulu kamus yang berisi informasi tentang destinasi populer seperti Paris, Tokyo, New York, dan Sydney. Kamus ini mencakup detail seperti negara, mata uang, bahasa, dan objek wisata utama untuk setiap destinasi.
 
-2. **Mengambil Informasi (metode `get_destination_info`)**: Saat pengguna bertanya tentang destinasi tertentu, metode `get_destination_info` mengambil informasi yang relevan dari kamus konteks yang telah dimuat sebelumnya.
+2. **Mengambil Informasi (`get_destination_info` metode)**: Saat pengguna mengajukan pertanyaan tentang destinasi tertentu, `get_destination_info` metode mengambil informasi yang relevan dari kamus konteks yang telah dimuat sebelumnya.
 
-Dengan memuat konteks terlebih dahulu, aplikasi agen perjalanan dapat merespons pertanyaan pengguna dengan cepat tanpa harus mengambil informasi ini dari sumber eksternal secara langsung. Hal ini membuat aplikasi lebih efisien dan responsif.
+Dengan memuat konteks terlebih dahulu, aplikasi agen perjalanan dapat merespons kueri pengguna dengan cepat tanpa perlu mengambil informasi tersebut dari sumber eksternal secara langsung. Hal ini membuat aplikasi lebih efisien dan responsif.
 
-### Memulai Rencana dengan Tujuan Sebelum Melakukan Iterasi
+### Memulai Rencana dengan Sasaran Sebelum Melakukan Iterasi
 
-Memulai rencana dengan tujuan berarti memulainya dengan sasaran atau hasil yang ingin dicapai secara jelas. Dengan menetapkan tujuan ini sejak awal, model dapat menggunakannya sebagai prinsip panduan selama proses iteratif. Ini membantu memastikan bahwa setiap iterasi semakin mendekatkan proses ke hasil yang diinginkan, sehingga proses menjadi lebih efisien dan terfokus.
+Memulai rencana dengan sasaran berarti memulai dengan tujuan atau hasil yang jelas. Dengan menetapkan sasaran ini sejak awal, model dapat menggunakannya sebagai panduan selama proses iteratif. Ini membantu memastikan bahwa setiap iterasi semakin mendekati hasil yang diinginkan, sehingga prosesnya lebih efisien dan terarah.
 
-Berikut contoh bagaimana Anda dapat memulai rencana perjalanan dengan tujuan sebelum melakukan iterasi untuk agen perjalanan dalam Python:
+Berikut contoh cara memulai rencana perjalanan dengan sasaran sebelum melakukan iterasi untuk agen perjalanan dalam Python:
 
 ### Skenario
 
-Agen perjalanan ingin merencanakan liburan khusus untuk klien. Tujuannya adalah membuat rencana perjalanan yang memaksimalkan kepuasan klien berdasarkan preferensi dan anggaran mereka.
+Agen perjalanan ingin merencanakan liburan khusus untuk seorang klien. Tujuannya adalah membuat rencana perjalanan yang memaksimalkan kepuasan klien berdasarkan preferensi dan anggarannya.
 
 ### Langkah-langkah
 
 1. Tentukan preferensi dan anggaran klien.
 2. Mulai rencana awal berdasarkan preferensi tersebut.
-3. Lakukan iterasi untuk menyempurnakan rencana, dengan mengoptimalkan kepuasan klien.
+3. Lakukan iterasi untuk menyempurnakan rencana dan mengoptimalkan kepuasan klien.
 
 #### Kode Python
 
@@ -512,22 +512,22 @@ print("Refined Plan:", refined_plan)
 
 #### Penjelasan Kode
 
-1. **Inisialisasi (metode `__init__`)**: Kelas `TravelAgent` diinisialisasi dengan daftar destinasi potensial, yang masing-masing memiliki atribut seperti nama, biaya, dan jenis aktivitas.
+1. **Inisialisasi (`__init__` metode)**: Kelas `TravelAgent` diinisialisasi dengan daftar destinasi potensial, yang masing-masing memiliki atribut seperti nama, biaya, dan jenis aktivitas.
 
-2. **Memulai Rencana (metode `bootstrap_plan`)**: Metode ini membuat rencana perjalanan awal berdasarkan preferensi dan anggaran klien. Metode ini menelusuri daftar destinasi dan menambahkannya ke rencana jika sesuai dengan preferensi klien dan masih dalam anggaran.
+2. **Memulai Rencana (`bootstrap_plan` metode)**: Metode ini membuat rencana perjalanan awal berdasarkan preferensi dan anggaran klien. Metode ini melakukan iterasi melalui daftar destinasi dan menambahkannya ke dalam rencana jika sesuai dengan preferensi klien dan masih dalam anggaran.
 
-3. **Mencocokkan Preferensi (metode `match_preferences`)**: Metode ini memeriksa apakah suatu destinasi sesuai dengan preferensi klien.
+3. **Mencocokkan Preferensi (`match_preferences` metode)**: Metode ini memeriksa apakah suatu destinasi sesuai dengan preferensi klien.
 
-4. **Melakukan Iterasi pada Rencana (metode `iterate_plan`)**: Metode ini menyempurnakan rencana awal dengan mencoba mengganti setiap destinasi dalam rencana dengan pilihan yang lebih sesuai, dengan mempertimbangkan preferensi dan batasan anggaran klien.
+4. **Melakukan Iterasi pada Rencana (`iterate_plan` metode)**: Metode ini menyempurnakan rencana awal dengan mencoba mengganti setiap destinasi dalam rencana dengan pilihan yang lebih sesuai, dengan mempertimbangkan preferensi dan batasan anggaran klien.
 
-5. **Menghitung Biaya (metode `calculate_cost`)**: Metode ini menghitung total biaya rencana saat ini, termasuk kemungkinan destinasi baru.
+5. **Menghitung Biaya (`calculate_cost` metode)**: Metode ini menghitung total biaya rencana saat ini, termasuk destinasi baru yang mungkin ditambahkan.
 
 #### Contoh Penggunaan
 
-- **Rencana Awal**: Agen perjalanan membuat rencana awal berdasarkan preferensi klien untuk wisata melihat-lihat dan anggaran sebesar $2000.
-- **Rencana yang Disempurnakan**: Agen perjalanan melakukan iterasi pada rencana, dengan mengoptimalkannya berdasarkan preferensi dan anggaran klien.
+- **Rencana Awal**: Agen perjalanan membuat rencana awal berdasarkan preferensi klien untuk wisata keliling dan anggaran sebesar $2000.
+- **Rencana yang Disempurnakan**: Agen perjalanan melakukan iterasi pada rencana untuk mengoptimalkannya sesuai preferensi dan anggaran klien.
 
-Dengan memulai rencana dengan tujuan yang jelas (misalnya, memaksimalkan kepuasan klien) dan melakukan iterasi untuk menyempurnakannya, agen perjalanan dapat membuat rencana perjalanan yang disesuaikan dan optimal bagi klien. Pendekatan ini memastikan rencana perjalanan sesuai dengan preferensi dan anggaran klien sejak awal, serta terus membaik pada setiap iterasi.
+Dengan memulai rencana dengan sasaran yang jelas (misalnya, memaksimalkan kepuasan klien) dan melakukan iterasi untuk menyempurnakannya, agen perjalanan dapat membuat rencana perjalanan khusus yang optimal bagi klien. Pendekatan ini memastikan bahwa rencana perjalanan sesuai dengan preferensi dan anggaran klien sejak awal, lalu semakin baik pada setiap iterasi.
 
 ### Memanfaatkan LLM untuk Pemeringkatan Ulang dan Pemberian Skor
 
@@ -535,23 +535,23 @@ Model Bahasa Besar (LLM) dapat digunakan untuk melakukan pemeringkatan ulang dan
 
 **Pengambilan:** Langkah pengambilan awal mengambil sekumpulan dokumen atau respons kandidat berdasarkan kueri.
 
-**Pemeringkatan ulang:** LLM mengevaluasi kandidat-kandidat ini dan memeringkatnya ulang berdasarkan relevansi dan kualitasnya. Langkah ini memastikan bahwa informasi yang paling relevan dan berkualitas tinggi disajikan terlebih dahulu.
+**Pemeringkatan Ulang:** LLM mengevaluasi kandidat tersebut dan mengurutkannya kembali berdasarkan relevansi dan kualitas. Langkah ini memastikan bahwa informasi yang paling relevan dan berkualitas tinggi ditampilkan terlebih dahulu.
 
-**Pemberian skor:** LLM memberikan skor kepada setiap kandidat, yang mencerminkan relevansi dan kualitasnya. Ini membantu memilih respons atau dokumen terbaik bagi pengguna.
+**Pemberian Skor:** LLM memberikan skor kepada setiap kandidat untuk menunjukkan relevansi dan kualitasnya. Ini membantu memilih respons atau dokumen terbaik bagi pengguna.
 
-Dengan memanfaatkan LLM untuk pemeringkatan ulang dan pemberian skor, sistem dapat memberikan informasi yang lebih akurat dan relevan secara kontekstual, sehingga meningkatkan pengalaman pengguna secara keseluruhan.
+Dengan memanfaatkan LLM untuk pemeringkatan ulang dan pemberian skor, sistem dapat memberikan informasi yang lebih akurat dan relevan dengan konteks, sehingga meningkatkan pengalaman pengguna secara keseluruhan.
 
-Berikut contoh bagaimana agen perjalanan dapat menggunakan Model Bahasa Besar (LLM) untuk memeringkat ulang dan memberi skor pada destinasi perjalanan berdasarkan preferensi pengguna dalam Python:
+Berikut contoh cara agen perjalanan menggunakan Model Bahasa Besar (LLM) untuk melakukan pemeringkatan ulang dan pemberian skor pada destinasi wisata berdasarkan preferensi pengguna dalam Python:
 
-#### Skenario - Perjalanan berdasarkan Preferensi
+#### Skenario - Perjalanan Berdasarkan Preferensi
 
-Agen perjalanan ingin merekomendasikan destinasi perjalanan terbaik kepada klien berdasarkan preferensi mereka. LLM akan membantu memeringkat ulang dan memberi skor pada destinasi untuk memastikan pilihan yang paling relevan disajikan.
+Agen perjalanan ingin merekomendasikan destinasi wisata terbaik kepada klien berdasarkan preferensi mereka. LLM akan membantu mengurutkan ulang dan memberikan skor pada destinasi tersebut untuk memastikan pilihan yang paling relevan ditampilkan.
 
 #### Langkah-langkah:
 
 1. Kumpulkan preferensi pengguna.
-2. Ambil daftar destinasi perjalanan potensial.
-3. Gunakan LLM untuk memeringkat ulang dan memberi skor pada destinasi berdasarkan preferensi pengguna.
+2. Ambil daftar destinasi wisata potensial.
+3. Gunakan LLM untuk mengurutkan ulang dan memberikan skor pada destinasi berdasarkan preferensi pengguna.
 
 Berikut cara memperbarui contoh sebelumnya agar menggunakan Azure OpenAI Services:
 
@@ -621,75 +621,75 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Penjelasan Kode - Pemilih Preferensi
+#### Penjelasan Kode - Preference Booker
 
-1. **Inisialisasi**: Kelas `TravelAgent` diinisialisasi dengan daftar destinasi perjalanan potensial, yang masing-masing memiliki atribut seperti nama dan deskripsi.
+1. **Inisialisasi**: Kelas `TravelAgent` diinisialisasi dengan daftar destinasi wisata potensial, yang masing-masing memiliki atribut seperti nama dan deskripsi.
 
-2. **Mendapatkan Rekomendasi (metode `get_recommendations`)**: Metode ini membuat prompt untuk layanan Azure OpenAI berdasarkan preferensi pengguna dan mengirim permintaan HTTP POST ke API Azure OpenAI untuk mendapatkan destinasi yang telah diperingkat ulang dan diberi skor.
+2. **Mendapatkan Rekomendasi (`get_recommendations` metode)**: Metode ini membuat perintah untuk layanan Azure OpenAI berdasarkan preferensi pengguna dan mengirimkan permintaan HTTP POST ke API Azure OpenAI untuk mendapatkan destinasi yang telah diurutkan ulang dan diberi skor.
 
-3. **Membuat Prompt (metode `generate_prompt`)**: Metode ini menyusun prompt untuk Azure OpenAI, termasuk preferensi pengguna dan daftar destinasi. Prompt tersebut mengarahkan model untuk memeringkat ulang dan memberi skor pada destinasi berdasarkan preferensi yang diberikan.
+3. **Membuat Perintah (`generate_prompt` metode)**: Metode ini menyusun perintah untuk Azure OpenAI, termasuk preferensi pengguna dan daftar destinasi. Perintah tersebut memandu model untuk mengurutkan ulang dan memberikan skor pada destinasi berdasarkan preferensi yang diberikan.
 
-4. **Panggilan API**: Pustaka `requests` digunakan untuk mengirim permintaan HTTP POST ke endpoint API Azure OpenAI. Responsnya berisi destinasi yang telah diperingkat ulang dan diberi skor.
+4. **Panggilan API**: Pustaka `requests` digunakan untuk mengirimkan permintaan HTTP POST ke titik akhir API Azure OpenAI. Responsnya berisi destinasi yang telah diurutkan ulang dan diberi skor.
 
-5. **Contoh Penggunaan**: Agen perjalanan mengumpulkan preferensi pengguna (misalnya, minat pada wisata melihat-lihat dan budaya yang beragam) dan menggunakan layanan Azure OpenAI untuk mendapatkan rekomendasi destinasi perjalanan yang telah diperingkat ulang dan diberi skor.
+5. **Contoh Penggunaan**: Agen perjalanan mengumpulkan preferensi pengguna (misalnya, minat pada wisata keliling dan budaya yang beragam) dan menggunakan layanan Azure OpenAI untuk mendapatkan rekomendasi destinasi wisata yang telah diurutkan ulang dan diberi skor.
 
-Pastikan untuk mengganti `your_azure_openai_api_key` dengan kunci API Azure OpenAI Anda yang sebenarnya dan `https://your-endpoint.com/...` dengan URL endpoint sebenarnya dari deployment Azure OpenAI Anda.
+Pastikan untuk mengganti `your_azure_openai_api_key` dengan kunci API Azure OpenAI Anda yang sebenarnya dan `https://your-endpoint.com/...` dengan URL titik akhir aktual dari deployment Azure OpenAI Anda.
 
 Dengan memanfaatkan LLM untuk pemeringkatan ulang dan pemberian skor, agen perjalanan dapat memberikan rekomendasi perjalanan yang lebih personal dan relevan kepada klien, sehingga meningkatkan pengalaman mereka secara keseluruhan.
 
-### RAG: Teknik Prompting vs. Alat
+### RAG: Teknik Perintah vs. Alat
 
-Retrieval-Augmented Generation (RAG) dapat menjadi teknik prompting maupun alat dalam pengembangan agen AI. Memahami perbedaan keduanya dapat membantu Anda memanfaatkan RAG dengan lebih efektif dalam proyek Anda.
+Retrieval-Augmented Generation (RAG) dapat berfungsi sebagai teknik perintah maupun alat dalam pengembangan agen AI. Memahami perbedaan keduanya dapat membantu Anda memanfaatkan RAG dengan lebih efektif dalam proyek Anda.
 
-#### RAG sebagai Teknik Prompting
+#### RAG sebagai Teknik Perintah
 
-**Apa itu?**
+**Apa itu??**
 
-- Sebagai teknik prompting, RAG melibatkan penyusunan kueri atau prompt tertentu untuk memandu pengambilan informasi yang relevan dari korpus atau basis data yang besar. Informasi ini kemudian digunakan untuk menghasilkan respons atau tindakan.
+- Sebagai teknik perintah, RAG melibatkan penyusunan kueri atau perintah khusus untuk memandu pengambilan informasi yang relevan dari korpus atau basis data berukuran besar. Informasi ini kemudian digunakan untuk menghasilkan respons atau tindakan.
 
 **Cara kerjanya:**
 
-1. **Menyusun Prompt**: Buat prompt atau kueri yang tersusun dengan baik berdasarkan tugas yang sedang dikerjakan atau masukan pengguna.
-2. **Mengambil Informasi**: Gunakan prompt untuk mencari data yang relevan dari basis pengetahuan atau kumpulan data yang sudah ada.
-3. **Menghasilkan Respons**: Gabungkan informasi yang diambil dengan model AI generatif untuk menghasilkan respons yang komprehensif dan koheren.
+1. **Menyusun Perintah**: Buat perintah atau kueri yang terstruktur dengan baik berdasarkan tugas yang sedang dikerjakan atau masukan pengguna.
+2. **Mengambil Informasi**: Gunakan perintah untuk mencari data yang relevan dari basis pengetahuan atau kumpulan data yang sudah ada.
+3. **Menghasilkan Respons**: Gabungkan informasi yang diambil dengan model AI generatif untuk menghasilkan respons yang menyeluruh dan koheren.
 
 **Contoh pada Agen Perjalanan**:
 
-- Masukan Pengguna: "Saya ingin mengunjungi museum di Paris."
-- Prompt: "Temukan museum terbaik di Paris."
-- Informasi yang Diambil: Detail tentang Louvre Museum, Musée d'Orsay, dan lain-lain.
-- Respons yang Dihasilkan: "Berikut beberapa museum terbaik di Paris: Louvre Museum, Musée d'Orsay, dan Centre Pompidou."
+- Masukan pengguna: "Saya ingin mengunjungi museum di Paris."
+- Perintah: "Temukan museum terbaik di Paris."
+- Informasi yang diambil: Detail tentang Museum Louvre, Musée d'Orsay, dan sebagainya.
+- Respons yang dihasilkan: "Berikut beberapa museum terbaik di Paris: Museum Louvre, Musée d'Orsay, dan Centre Pompidou."
 
 #### RAG sebagai Alat
 
-**Apa itu?**
+**Apa itu??**
 
-- Sebagai alat, RAG merupakan sistem terintegrasi yang mengotomatiskan proses pengambilan dan pembuatan, sehingga pengembang lebih mudah menerapkan fungsionalitas AI yang kompleks tanpa harus menyusun prompt secara manual untuk setiap kueri.
+- Sebagai alat, RAG adalah sistem terintegrasi yang mengotomatiskan proses pengambilan dan pembuatan, sehingga pengembang lebih mudah menerapkan fungsionalitas AI yang kompleks tanpa harus menyusun perintah secara manual untuk setiap kueri.
 
 **Cara kerjanya:**
 
-1. **Integrasi**: Sematkan RAG di dalam arsitektur agen AI, sehingga agen dapat menangani tugas pengambilan dan pembuatan secara otomatis.
-2. **Otomatisasi**: Alat ini mengelola seluruh proses, mulai dari menerima masukan pengguna hingga menghasilkan respons akhir, tanpa memerlukan prompt khusus untuk setiap langkah.
-3. **Efisiensi**: Meningkatkan kinerja agen dengan menyederhanakan proses pengambilan dan pembuatan, sehingga respons dapat diberikan lebih cepat dan lebih akurat.
+1. **Integrasi**: Sematkan RAG dalam arsitektur agen AI agar agen dapat menangani tugas pengambilan dan pembuatan secara otomatis.
+2. **Otomatisasi**: Alat ini mengelola seluruh proses, mulai dari menerima masukan pengguna hingga menghasilkan respons akhir, tanpa memerlukan perintah eksplisit untuk setiap langkah.
+3. **Efisiensi**: Meningkatkan kinerja agen dengan menyederhanakan proses pengambilan dan pembuatan, sehingga respons dapat diberikan lebih cepat dan akurat.
 
 **Contoh pada Agen Perjalanan**:
 
-- Masukan Pengguna: "Saya ingin mengunjungi museum di Paris."
+- Masukan pengguna: "Saya ingin mengunjungi museum di Paris."
 - Alat RAG: Secara otomatis mengambil informasi tentang museum dan menghasilkan respons.
-- Respons yang Dihasilkan: "Berikut beberapa museum terbaik di Paris: Louvre Museum, Musée d'Orsay, dan Centre Pompidou."
+- Respons yang dihasilkan: "Berikut beberapa museum terbaik di Paris: Museum Louvre, Musée d'Orsay, dan Centre Pompidou."
 
 ### Perbandingan
 
-| Aspek                 | Teknik Prompting                                        | Alat                                                  |
+| Aspek                 | Teknik Perintah                                        | Alat                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Manual vs Otomatis**| Penyusunan prompt secara manual untuk setiap kueri.               | Proses otomatis untuk pengambilan dan pembuatan.       |
-| **Kontrol**            | Memberikan kontrol lebih besar atas proses pengambilan.             | Menyederhanakan dan mengotomatiskan pengambilan dan pembuatan.|
-| **Fleksibilitas**        | Memungkinkan prompt khusus sesuai kebutuhan tertentu.      | Lebih efisien untuk penerapan berskala besar.       |
-| **Kompleksitas**         | Memerlukan penyusunan dan penyempurnaan prompt.                  | Lebih mudah diintegrasikan ke dalam arsitektur agen AI. |
+| **Manual vs. Otomatis**| Penyusunan perintah secara manual untuk setiap kueri.               | Proses otomatis untuk pengambilan dan pembuatan.       |
+| **Kontrol**            | Memberikan lebih banyak kendali atas proses pengambilan.             | Menyederhanakan dan mengotomatiskan pengambilan dan pembuatan.|
+| **Fleksibilitas**        | Memungkinkan perintah khusus yang disesuaikan dengan kebutuhan tertentu.      | Lebih efisien untuk penerapan berskala besar.       |
+| **Kompleksitas**         | Perlu menyusun dan menyempurnakan perintah.                  | Lebih mudah diintegrasikan ke dalam arsitektur agen AI. |
 
 ### Contoh Praktis
 
-**Contoh Teknik Prompting:**
+**Contoh Teknik Perintah:**
 
 ```python
 def search_museums_in_paris():
@@ -720,7 +720,7 @@ print("Top Museums in Paris:", museums)
 
 ### Mengevaluasi Relevansi
 
-Mengevaluasi relevansi merupakan aspek penting dari kinerja agen AI. Hal ini memastikan bahwa informasi yang diambil dan dihasilkan oleh agen sesuai, akurat, dan berguna bagi pengguna. Mari kita bahas cara mengevaluasi relevansi pada agen AI, termasuk contoh praktis dan tekniknya.
+Mengevaluasi relevansi merupakan aspek penting dari kinerja agen AI. Evaluasi ini memastikan bahwa informasi yang diambil dan dihasilkan oleh agen sesuai, akurat, dan berguna bagi pengguna. Mari kita bahas cara mengevaluasi relevansi pada agen AI, termasuk contoh dan teknik praktis.
 
 #### Konsep Utama dalam Mengevaluasi Relevansi
 
@@ -730,11 +730,11 @@ Mengevaluasi relevansi merupakan aspek penting dari kinerja agen AI. Hal ini mem
 
 2. **Akurasi**:
    - Informasi yang diberikan oleh agen harus benar secara faktual dan terkini.
-   - Contoh: Merekomendasikan restoran yang sedang buka dan memiliki ulasan bagus, bukan pilihan yang informasinya sudah usang atau sudah tutup.
+   - Contoh: Merekomendasikan restoran yang saat ini buka dan memiliki ulasan bagus, bukan pilihan yang informasinya sudah usang atau restorannya sudah tutup.
 
 3. **Maksud Pengguna**:
-   - Agen harus menyimpulkan maksud pengguna di balik kueri untuk memberikan informasi yang paling relevan.
-   - Contoh: Jika pengguna meminta "hotel dengan harga terjangkau", agen harus memprioritaskan pilihan yang terjangkau.
+   - Agen harus menyimpulkan maksud pengguna di balik kueri agar dapat memberikan informasi yang paling relevan.
+   - Contoh: Jika pengguna meminta "hotel dengan harga terjangkau", agen harus memprioritaskan pilihan yang murah.
 
 4. **Siklus Umpan Balik**:
    - Mengumpulkan dan menganalisis umpan balik pengguna secara berkelanjutan membantu agen menyempurnakan proses evaluasi relevansinya.
@@ -743,7 +743,7 @@ Mengevaluasi relevansi merupakan aspek penting dari kinerja agen AI. Hal ini mem
 #### Teknik Praktis untuk Mengevaluasi Relevansi
 
 1. **Pemberian Skor Relevansi**:
-   - Berikan skor relevansi pada setiap item yang diambil berdasarkan seberapa baik kecocokannya dengan kueri dan preferensi pengguna.
+   - Berikan skor relevansi kepada setiap item yang diambil berdasarkan seberapa cocok item tersebut dengan kueri dan preferensi pengguna.
    - Contoh:
 
      ```python
@@ -758,8 +758,8 @@ Mengevaluasi relevansi merupakan aspek penting dari kinerja agen AI. Hal ini mem
          return score
      ```
 
-2. **Pemfilteran dan Pemeringkatan**:
-   - Saring item yang tidak relevan dan urutkan item yang tersisa berdasarkan skor relevansinya.
+2. **Penyaringan dan Pemeringkatan**:
+   - Singkirkan item yang tidak relevan dan urutkan item yang tersisa berdasarkan skor relevansinya.
    - Contoh:
 
      ```python
@@ -780,7 +780,7 @@ Mengevaluasi relevansi merupakan aspek penting dari kinerja agen AI. Hal ini mem
      ```
 
 4. **Integrasi Umpan Balik Pengguna**:
-   - Kumpulkan umpan balik pengguna tentang rekomendasi yang diberikan dan gunakan untuk menyesuaikan evaluasi relevansi di masa mendatang.
+   - Kumpulkan umpan balik pengguna tentang rekomendasi yang diberikan dan gunakan untuk menyesuaikan evaluasi relevansi berikutnya.
    - Contoh:
 
      ```python
@@ -856,30 +856,30 @@ updated_items = travel_agent.adjust_based_on_feedback(feedback, itinerary['hotel
 print("Updated Itinerary with Feedback:", updated_items)
 ```
 
-### Pencarian berdasarkan Maksud
+### Pencarian Berdasarkan Maksud
 
-Pencarian berdasarkan maksud melibatkan pemahaman dan penafsiran tujuan atau sasaran mendasar di balik kueri pengguna untuk mengambil dan menghasilkan informasi yang paling relevan dan berguna. Pendekatan ini tidak sekadar mencocokkan kata kunci, tetapi berfokus pada pemahaman kebutuhan dan konteks pengguna yang sebenarnya.
+Pencarian berdasarkan maksud melibatkan pemahaman dan penafsiran tujuan atau sasaran yang mendasari kueri pengguna untuk mengambil dan menghasilkan informasi yang paling relevan dan berguna. Pendekatan ini tidak sekadar mencocokkan kata kunci, tetapi berfokus pada pemahaman kebutuhan dan konteks pengguna yang sebenarnya.
 
-#### Konsep Utama dalam Pencarian berdasarkan Maksud
+#### Konsep Utama dalam Pencarian Berdasarkan Maksud
 
 1. **Memahami Maksud Pengguna**:
    - Maksud pengguna dapat dikelompokkan ke dalam tiga jenis utama: informasional, navigasional, dan transaksional.
      - **Maksud Informasional**: Pengguna mencari informasi tentang suatu topik (misalnya, "Apa museum terbaik di Paris?").
-     - **Maksud Navigasional**: Pengguna ingin menuju situs web atau halaman tertentu (misalnya, "situs web resmi Louvre Museum").
+     - **Maksud Navigasional**: Pengguna ingin membuka situs web atau halaman tertentu (misalnya, "situs web resmi Museum Louvre").
      - **Maksud Transaksional**: Pengguna ingin melakukan transaksi, seperti memesan penerbangan atau melakukan pembelian (misalnya, "Pesan penerbangan ke Paris").
 
 2. **Kesadaran Konteks**:
-   - Menganalisis konteks kueri pengguna membantu mengidentifikasi maksud mereka secara akurat. Ini mencakup mempertimbangkan interaksi sebelumnya, preferensi pengguna, dan detail spesifik dari kueri saat ini.
+   - Menganalisis konteks kueri pengguna membantu mengidentifikasi maksudnya secara akurat. Hal ini mencakup pertimbangan terhadap interaksi sebelumnya, preferensi pengguna, dan detail spesifik dari kueri saat ini.
 
 3. **Pemrosesan Bahasa Alami (NLP)**:
-   - Teknik NLP digunakan untuk memahami dan menafsirkan kueri dalam bahasa alami yang diberikan oleh pengguna. Ini mencakup tugas seperti pengenalan entitas, analisis sentimen, dan penguraian kueri.
+   - Teknik NLP digunakan untuk memahami dan menafsirkan kueri dalam bahasa alami yang diberikan pengguna. Ini mencakup tugas seperti pengenalan entitas, analisis sentimen, dan penguraian kueri.
 
 4. **Personalisasi**:
    - Personalisasi hasil pencarian berdasarkan riwayat, preferensi, dan umpan balik pengguna meningkatkan relevansi informasi yang diambil.
 
-#### Contoh Praktis: Pencarian berdasarkan Maksud pada Agen Perjalanan
+#### Contoh Praktis: Pencarian Berdasarkan Maksud pada Agen Perjalanan
 
-Mari kita gunakan Travel Agent sebagai contoh untuk melihat cara menerapkan pencarian berdasarkan maksud.
+Mari gunakan Travel Agent sebagai contoh untuk melihat bagaimana pencarian berdasarkan maksud dapat diterapkan.
 
 1. **Mengumpulkan Preferensi Pengguna**
 
@@ -904,7 +904,7 @@ Mari kita gunakan Travel Agent sebagai contoh untuk melihat cara menerapkan penc
            return "informational"
    ```
 
-3. **Kesadaran Konteks**
+3. **Kesadaran Kontekstual**
 
    ```python
    def analyze_context(query, user_history):
@@ -916,7 +916,7 @@ Mari kita gunakan Travel Agent sebagai contoh untuk melihat cara menerapkan penc
        return context
    ```
 
-4. **Mencari dan Mempersonalisasi Hasil**
+4. **Menelusuri dan Mempersonalisasi Hasil**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -969,19 +969,19 @@ Mari kita gunakan Travel Agent sebagai contoh untuk melihat cara menerapkan penc
 
 ---
 
-## 4. Menghasilkan Kode sebagai Alat
+## 4. Membuat Kode sebagai Alat
 
-Agen pembuat kode menggunakan model AI untuk menulis dan menjalankan kode, memecahkan masalah kompleks, serta mengotomatiskan tugas.
+Agen pembuat kode menggunakan model AI untuk menulis dan menjalankan kode, memecahkan masalah kompleks, dan mengotomatiskan tugas.
 
 ### Agen Pembuat Kode
 
-Agen pembuat kode menggunakan model AI generatif untuk menulis dan menjalankan kode. Agen ini dapat memecahkan masalah kompleks, mengotomatiskan tugas, dan memberikan wawasan berharga dengan menghasilkan serta menjalankan kode dalam berbagai bahasa pemrograman.
+Agen pembuat kode menggunakan model AI generatif untuk menulis dan menjalankan kode. Agen ini dapat memecahkan masalah kompleks, mengotomatiskan tugas, dan memberikan wawasan berharga dengan membuat dan menjalankan kode dalam berbagai bahasa pemrograman.
 
 #### Penerapan Praktis
 
-1. **Pembuatan Kode Otomatis**: Buat cuplikan kode untuk tugas tertentu, seperti analisis data, pengikisan web, atau pembelajaran mesin.
+1. **Pembuatan Kode Otomatis**: Buat cuplikan kode untuk tugas tertentu, seperti analisis data, web scraping, atau pembelajaran mesin.
 2. **SQL sebagai RAG**: Gunakan kueri SQL untuk mengambil dan memanipulasi data dari basis data.
-3. **Pemecahan Masalah**: Buat dan jalankan kode untuk memecahkan masalah tertentu, seperti mengoptimalkan algoritma atau menganalisis data.
+3. **Pemecahan Masalah**: Buat dan jalankan kode untuk memecahkan masalah tertentu, seperti mengoptimalkan algoritme atau menganalisis data.
 
 #### Contoh: Agen Pembuat Kode untuk Analisis Data
 
@@ -992,21 +992,21 @@ Bayangkan Anda sedang merancang agen pembuat kode. Berikut cara kerjanya:
    - Muat kumpulan data ke dalam alat analisis data.
    - Buat kueri SQL untuk memfilter dan mengagregasikan data.
    - Jalankan kueri dan ambil hasilnya.
-   - Gunakan hasilnya untuk membuat visualisasi dan mendapatkan wawasan.
+   - Gunakan hasilnya untuk membuat visualisasi dan memperoleh wawasan.
 3. **Sumber Daya yang Diperlukan**: Akses ke kumpulan data, alat analisis data, dan kemampuan SQL.
-4. **Pengalaman**: Gunakan hasil analisis sebelumnya untuk meningkatkan akurasi dan relevansi analisis mendatang.
+4. **Pengalaman**: Gunakan hasil analisis sebelumnya untuk meningkatkan keakuratan dan relevansi analisis mendatang.
 
 ### Contoh: Agen Pembuat Kode untuk Agen Perjalanan
 
-Dalam contoh ini, kita akan merancang agen pembuat kode, Agen Perjalanan, untuk membantu pengguna merencanakan perjalanan mereka dengan menghasilkan dan menjalankan kode. Agen ini dapat menangani tugas seperti mengambil pilihan perjalanan, memfilter hasil, dan menyusun rencana perjalanan menggunakan AI generatif.
+Dalam contoh ini, kita akan merancang agen pembuat kode, Travel Agent, untuk membantu pengguna merencanakan perjalanan dengan membuat dan menjalankan kode. Agen ini dapat menangani tugas seperti mengambil pilihan perjalanan, memfilter hasil, dan menyusun rencana perjalanan menggunakan AI generatif.
 
-#### Ikhtisar Agen Pembuat Kode
+#### Gambaran Umum Agen Pembuat Kode
 
-1. **Mengumpulkan Preferensi Pengguna**: Mengumpulkan masukan pengguna seperti tujuan, tanggal perjalanan, anggaran, dan minat.
+1. **Mengumpulkan Preferensi Pengguna**: Mengumpulkan masukan pengguna, seperti tujuan, tanggal perjalanan, anggaran, dan minat.
 2. **Membuat Kode untuk Mengambil Data**: Membuat cuplikan kode untuk mengambil data tentang penerbangan, hotel, dan tempat wisata.
-3. **Menjalankan Kode yang Dihasilkan**: Menjalankan kode yang dihasilkan untuk mengambil informasi waktu nyata.
+3. **Menjalankan Kode yang Dibuat**: Menjalankan kode yang dibuat untuk mengambil informasi waktu nyata.
 4. **Menyusun Rencana Perjalanan**: Menyusun data yang diambil menjadi rencana perjalanan yang dipersonalisasi.
-5. **Menyesuaikan Berdasarkan Umpan Balik**: Menerima umpan balik pengguna dan membuat ulang kode jika diperlukan untuk menyempurnakan hasil.
+5. **Menyesuaikan Berdasarkan Masukan**: Menerima masukan pengguna dan membuat ulang kode jika diperlukan untuk menyempurnakan hasil.
 
 #### Penerapan Langkah demi Langkah
 
@@ -1045,7 +1045,7 @@ Dalam contoh ini, kita akan merancang agen pembuat kode, Agen Perjalanan, untuk 
        return code
    ```
 
-3. **Menjalankan Kode yang Dihasilkan**
+3. **Menjalankan Kode yang Dibuat**
 
    ```python
    def execute_code(code):
@@ -1089,7 +1089,7 @@ Dalam contoh ini, kita akan merancang agen pembuat kode, Agen Perjalanan, untuk 
    print("Suggested Itinerary:", itinerary)
    ```
 
-5. **Menyesuaikan Berdasarkan Umpan Balik**
+5. **Menyesuaikan Berdasarkan Masukan**
 
    ```python
    def adjust_based_on_feedback(feedback, preferences):
@@ -1120,9 +1120,9 @@ Berdasarkan skema tabel, proses pembuatan kueri memang dapat ditingkatkan dengan
 
 Berikut contoh cara melakukannya:
 
-1. **Memahami Skema**: Sistem akan memahami skema tabel dan menggunakan informasi ini sebagai dasar pembuatan kueri.
-2. **Menyesuaikan Berdasarkan Umpan Balik**: Sistem akan menyesuaikan preferensi pengguna berdasarkan umpan balik dan menentukan bidang dalam skema yang perlu diperbarui.
-3. **Membuat dan Menjalankan Kueri**: Sistem akan membuat dan menjalankan kueri untuk mengambil data penerbangan dan hotel yang diperbarui berdasarkan preferensi baru.
+1. **Memahami Skema**: Sistem akan memahami skema tabel dan menggunakan informasi ini sebagai landasan untuk pembuatan kueri.
+2. **Menyesuaikan Berdasarkan Masukan**: Sistem akan menyesuaikan preferensi pengguna berdasarkan masukan dan menalar bidang mana dalam skema yang perlu diperbarui.
+3. **Membuat dan Menjalankan Kueri**: Sistem akan membuat dan menjalankan kueri untuk mengambil data penerbangan dan hotel terbaru berdasarkan preferensi baru.
 
 Berikut contoh kode Python yang diperbarui dan mencakup konsep-konsep ini:
 
@@ -1185,24 +1185,24 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Penjelasan - Pemesanan Berdasarkan Umpan Balik
+#### Penjelasan - Pemesanan Berdasarkan Masukan
 
-1. **Kesadaran Skema**: Kamus `schema` menentukan cara menyesuaikan preferensi berdasarkan umpan balik. Kamus ini mencakup bidang seperti `favorites` dan `avoid`, beserta penyesuaian terkait.
-2. **Menyesuaikan Preferensi (metode `adjust_based_on_feedback`)**: Metode ini menyesuaikan preferensi berdasarkan umpan balik pengguna dan skema.
-3. **Penyesuaian Berbasis Lingkungan (metode `adjust_based_on_environment`)**: Metode ini menyesuaikan penyesuaian berdasarkan skema dan umpan balik.
-4. **Membuat dan Menjalankan Kueri**: Sistem membuat kode untuk mengambil data penerbangan dan hotel yang diperbarui berdasarkan preferensi yang telah disesuaikan, lalu menyimulasikan eksekusi kueri tersebut.
-5. **Menyusun Rencana Perjalanan**: Sistem membuat rencana perjalanan yang diperbarui berdasarkan data penerbangan, hotel, dan tempat wisata yang baru.
+1. **Kesadaran Skema**: Kamus `schema` menentukan cara penyesuaian preferensi berdasarkan masukan. Kamus ini mencakup bidang seperti `favorites` dan `avoid`, beserta penyesuaian yang sesuai.
+2. **Menyesuaikan Preferensi (`adjust_based_on_feedback` metode)**: Metode ini menyesuaikan preferensi berdasarkan masukan pengguna dan skema.
+3. **Penyesuaian Berbasis Lingkungan (`adjust_based_on_environment` metode)**: Metode ini menyesuaikan penyesuaian berdasarkan skema dan masukan.
+4. **Membuat dan Menjalankan Kueri**: Sistem membuat kode untuk mengambil data penerbangan dan hotel terbaru berdasarkan preferensi yang telah disesuaikan, lalu menyimulasikan pelaksanaan kueri tersebut.
+5. **Menyusun Rencana Perjalanan**: Sistem membuat rencana perjalanan terbaru berdasarkan data penerbangan, hotel, dan tempat wisata yang baru.
 
-Dengan membuat sistem yang sadar lingkungan dan melakukan penalaran berdasarkan skema, sistem dapat menghasilkan kueri yang lebih akurat dan relevan, sehingga menghasilkan rekomendasi perjalanan yang lebih baik dan pengalaman pengguna yang lebih personal.
+Dengan membuat sistem sadar lingkungan dan bernalar berdasarkan skema, sistem dapat menghasilkan kueri yang lebih akurat dan relevan, sehingga rekomendasi perjalanan menjadi lebih baik dan pengalaman pengguna lebih personal.
 
-### Menggunakan SQL sebagai Teknik Retrieval-Augmented Generation (RAG)
+### Menggunakan SQL sebagai Teknik Retrieval-Augmented Generation (RAG) Teknik
 
-SQL (Structured Query Language) adalah alat yang andal untuk berinteraksi dengan basis data. Jika digunakan sebagai bagian dari pendekatan Retrieval-Augmented Generation (RAG), SQL dapat mengambil data yang relevan dari basis data untuk memberikan informasi dan menghasilkan respons atau tindakan pada agen AI. Mari kita bahas cara menggunakan SQL sebagai teknik RAG dalam konteks Agen Perjalanan.
+SQL (Structured Query Language) adalah alat yang ampuh untuk berinteraksi dengan basis data. Jika digunakan sebagai bagian dari pendekatan Retrieval-Augmented Generation (RAG) SQL dapat mengambil data yang relevan dari basis data untuk menjadi dasar pembuatan respons atau tindakan oleh agen AI. Mari kita lihat bagaimana SQL dapat digunakan sebagai teknik RAG dalam konteks Travel Agent.
 
 #### Konsep Utama
 
 1. **Interaksi dengan Basis Data**:
-   - SQL digunakan untuk mengueri basis data, mengambil informasi yang relevan, dan memanipulasi data.
+   - SQL digunakan untuk membuat kueri ke basis data, mengambil informasi yang relevan, dan memanipulasi data.
    - Contoh: Mengambil detail penerbangan, informasi hotel, dan tempat wisata dari basis data perjalanan.
 
 2. **Integrasi dengan RAG**:
@@ -1227,11 +1227,11 @@ Agen analisis data:
    - Muat kumpulan data.
    - Buat kueri SQL untuk memfilter data.
    - Jalankan kueri dan ambil hasilnya.
-   - Buat visualisasi dan dapatkan wawasan.
+   - Buat visualisasi dan temukan wawasan.
 3. **Sumber Daya**: Akses ke kumpulan data, kemampuan SQL.
 4. **Pengalaman**: Gunakan hasil sebelumnya untuk meningkatkan analisis mendatang.
 
-#### Contoh Praktis: Menggunakan SQL di Agen Perjalanan
+#### Contoh Praktis: Menggunakan SQL di Travel Agent
 
 1. **Mengumpulkan Preferensi Pengguna**
 
@@ -1321,19 +1321,19 @@ Agen analisis data:
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Dengan memanfaatkan SQL sebagai bagian dari teknik Retrieval-Augmented Generation (RAG), agen AI seperti Agen Perjalanan dapat mengambil dan menggunakan data relevan secara dinamis untuk memberikan rekomendasi yang akurat dan dipersonalisasi.
+Dengan memanfaatkan SQL sebagai bagian dari teknik Retrieval-Augmented Generation (RAG) agen AI seperti Travel Agent dapat mengambil dan menggunakan data relevan secara dinamis untuk memberikan rekomendasi yang akurat dan dipersonalisasi.
 
 ### Contoh Metakognisi
 
-Untuk mendemonstrasikan penerapan metakognisi, mari kita buat agen sederhana yang *merefleksikan proses pengambilan keputusannya* saat memecahkan masalah. Dalam contoh ini, kita akan membangun sistem tempat agen mencoba mengoptimalkan pilihan hotel, lalu mengevaluasi penalarannya sendiri dan menyesuaikan strateginya saat melakukan kesalahan atau membuat pilihan yang kurang optimal.
+Untuk mendemonstrasikan penerapan metakognisi, mari kita buat agen sederhana yang *merefleksikan proses pengambilan keputusannya* saat memecahkan masalah. Dalam contoh ini, kita akan membangun sistem yang agennya berupaya mengoptimalkan pilihan hotel, lalu mengevaluasi penalarannya sendiri dan menyesuaikan strateginya saat membuat kesalahan atau pilihan yang kurang optimal.
 
-Kita akan menyimulasikan ini menggunakan contoh dasar, di mana agen memilih hotel berdasarkan kombinasi harga dan kualitas, tetapi akan "merefleksikan" keputusannya dan menyesuaikan pilihan sebagaimana mestinya.
+Kita akan menyimulasikannya dengan contoh sederhana, di mana agen memilih hotel berdasarkan kombinasi harga dan kualitas, tetapi kemudian "merefleksikan" keputusannya dan menyesuaikan diri.
 
-#### Cara ini menggambarkan metakognisi:
+#### Cara contoh ini menggambarkan metakognisi:
 
-1. **Keputusan Awal**: Agen akan memilih hotel termurah, tanpa memahami dampaknya terhadap kualitas.
-2. **Refleksi dan Evaluasi**: Setelah pilihan awal, agen akan memeriksa apakah hotel tersebut merupakan pilihan yang "buruk" berdasarkan umpan balik pengguna. Jika agen mendapati bahwa kualitas hotel terlalu rendah, agen akan merefleksikan penalarannya.
-3. **Menyesuaikan Strategi**: Agen menyesuaikan strateginya berdasarkan refleksi, beralih dari "termurah" ke "kualitas_tertinggi", sehingga meningkatkan proses pengambilan keputusannya pada iterasi berikutnya.
+1. **Keputusan Awal**: Agen akan memilih hotel termurah tanpa memahami dampak kualitasnya.
+2. **Refleksi dan Evaluasi**: Setelah pilihan awal dibuat, agen akan memeriksa apakah hotel tersebut merupakan pilihan "buruk" berdasarkan masukan pengguna. Jika kualitas hotel dinilai terlalu rendah, agen akan merefleksikan penalarannya.
+3. **Menyesuaikan Strategi**: Agen menyesuaikan strateginya berdasarkan refleksi, beralih dari "termurah" ke "highest_quality", sehingga meningkatkan proses pengambilan keputusannya pada iterasi mendatang.
 
 Berikut contohnya:
 
@@ -1411,21 +1411,21 @@ adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
-#### Kemampuan Metakognitif Agen
+#### Kemampuan Metakognisi Agen
 
-Intinya, agen memiliki kemampuan untuk:
+Hal utama di sini adalah kemampuan agen untuk:
 - Mengevaluasi pilihan dan proses pengambilan keputusannya sebelumnya.
 - Menyesuaikan strateginya berdasarkan refleksi tersebut, yaitu metakognisi dalam tindakan.
 
-Ini adalah bentuk metakognisi sederhana, di mana sistem mampu menyesuaikan proses penalarannya berdasarkan umpan balik internal.
+Ini adalah bentuk metakognisi sederhana, ketika sistem mampu menyesuaikan proses penalarannya berdasarkan masukan internal.
 
 ### Kesimpulan
 
-Metakognisi adalah alat ampuh yang dapat meningkatkan kemampuan agen AI secara signifikan. Dengan menerapkan proses metakognitif, Anda dapat merancang agen yang lebih cerdas, adaptif, dan efisien. Gunakan sumber daya tambahan untuk mendalami dunia metakognisi yang menarik dalam agen AI.
+Metakognisi adalah alat ampuh yang dapat meningkatkan kemampuan agen AI secara signifikan. Dengan menerapkan proses metakognitif, Anda dapat merancang agen yang lebih cerdas, adaptif, dan efisien. Gunakan sumber daya tambahan untuk menjelajahi lebih jauh dunia metakognisi yang menarik dalam agen AI.
 
 ### Punya Pertanyaan Lain tentang Pola Desain Metakognisi?
 
-Bergabunglah dengan [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pembelajar lain, mengikuti jam konsultasi, dan mendapatkan jawaban atas pertanyaan Anda tentang Agen AI.
+Bergabunglah dengan [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pelajar lain, mengikuti sesi konsultasi, dan mendapatkan jawaban atas pertanyaan Anda tentang Agen AI.
 
 ## Pelajaran Sebelumnya
 

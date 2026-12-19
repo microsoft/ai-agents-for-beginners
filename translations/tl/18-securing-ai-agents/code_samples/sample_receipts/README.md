@@ -1,25 +1,25 @@
-# Mga Halimbawang Resibo na Fixtures
+# Mga Halimbawang Fixture ng Resibo
 
-Apat na pre-generated na mga file ng resibo para sa inspeksyon nang hindi na kailangang patakbuhin ang notebook.
+Apat na paunang binuong file ng resibo para masuri nang hindi pinapatakbo ang notebook.
 
 | File | Ano ito |
 |---|---|
-| `01_valid_receipt.json` | Isang balidong naka-sign na resibo para sa isang `lookup_flights` na tawag sa tool. Nagbabalik ang beripikasyon ng True. |
-| `02_tampered_receipt.json` | Parehong resibo ngunit may isang field na binago pagkatapos ng pag-sign. Nagbabalik ang beripikasyon ng False. |
-| `03_chain_three_receipts.json` | Isang chain ng tatlong balidong resibo (search, hold, book) na may `previous_receipt_hash` na nag-uugnay sa bawat isa sa naunang resibo. |
-| `04_resigned_receipt.json` | Parehong resibo na inalamang binago at pagkatapos ay muling nilagdaan ng isang atake, na may pampublikong susi ng umaatake na naka-embed. Nabeberipika laban sa susi na nasa loob nito. Nabibigo laban sa susi ng issuer. |
+| `01_valid_receipt.json` | Isang wastong nilagdaang resibo para sa isang `lookup_flights` tawag sa tool. Nagbabalik ng True ang beripikasyon. |
+| `02_tampered_receipt.json` | Ang parehong resibo na may isang binagong field pagkatapos lagdaan. Nagbabalik ng False ang beripikasyon. |
+| `03_chain_three_receipts.json` | Isang hanay ng tatlong wastong resibo (search, hold, book) na may `previous_receipt_hash` bawat isa ay naka-link sa nauna rito. |
+| `04_resigned_receipt.json` | Ang parehong resibo na pinakialaman at muling nilagdaan ng isang attacker, na may nakapaloob na sarili nitong pampublikong key. Nagiging beripikado gamit ang key na nasa loob nito. Nabibigo naman gamit ang key ng nag-isyu. |
 
-Nilalagdaan ng mga fixtures ang canonical JCS bytes ng payload nang direkta gamit ang Ed25519.
-Ginagamit pa rin ang SHA-256 para sa mga content digest at mga koneksyon sa chain ng resibo, hindi bilang
-dagdag na pre-hash bago ang pag-sign.
+Direktang nilalagdaan ng mga fixture ang canonical JCS bytes ng payload gamit ang Ed25519.
+Patuloy na ginagamit ang SHA-256 para sa mga digest ng nilalaman at mga link sa hanay ng mga resibo, hindi bilang
+karagdagang paunang pagha-hash bago lagdaan.
 
-## Pagbeberipika sa mga Halimbawa
+## Pagberipika sa mga sample
 
 Sa `18-signed-receipts.ipynb`, patakbuhin muna ang Setup at Sections 1 hanggang 3.
-Tinukoy sa Section 3 ang `verify_chain`; Hindi sapat ang Sections 1 at 2 lamang.
-Pagkatapos ay patakbuhin ang sumusunod na block sa isang bagong cell, na ang working directory ng notebook
-ay nakatakda sa `18-securing-ai-agents/code_samples`. Ang mga path ng fixture sa ibaba ay relative
-sa direktoryong iyon.
+Tinutukoy ng Section 3 ang `verify_chain`; hindi sapat ang Sections 1 at 2 lamang.
+Pagkatapos, patakbuhin ang sumusunod na block sa bagong cell, nang nakatakda ang gumaganang direktoryo ng notebook
+sa `18-securing-ai-agents/code_samples`. Kaugnay ng direktoryong iyon ang mga path ng fixture sa ibaba
+.
 
 ```python
 import json
@@ -53,55 +53,55 @@ print(f"Forged, checked against issuer key:  "
 
 ### Pagsusuri sa halimbawa nang walang Jupyter
 
-Mula sa root ng repository, i-install ang mga dependency ng aralin at patakbuhin:
+Mula sa ugat ng repository, i-install ang mga dependency ng aralin at patakbuhin ang:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Pinapatakbo ng mga pagsusulit na ito ang mga halimbawa ng Python sa notebook at ang eksaktong README block
-sa itaas. Sinusuri rin nila na tinatanggihan ng mga
-verifier ang mga na-tamper at mga hindi naka-pin na mga susi. Nilalaktawan ng mga pagsusulit ang setup cell na `%pip` ng notebook dahil ang mga dependency
-ay na-install nang hiwalay. Hindi nila binabago ang notebook o mga fixtures.
+Isinasagawa ng mga test na ito ang mga halimbawa ng Python sa notebook at ang eksaktong block mula sa README
+sa itaas. Sinusuri rin ng mga ito na tinatanggihan ng mga verifier ang mga pinakialamang file at mga hindi naka-pin na key. Nilalaktawan ng mga test ang
+cell ng setup ng notebook dahil `%pip` hiwalay na ini-install ang mga dependency. Hindi binabago ng mga ito ang notebook o mga fixture.
+Hindi binabago ng mga ito ang notebook o mga fixture.
 
-## Paano ito na-generate
+## Paano ginawa ang mga ito
 
-Ginagamit ng mga fixtures ang parehong code path tulad ng notebook, na may isang fixed na signing key
-at mga fixed na timestamp para sa byte-reproducibility. Para mag-regenerate:
+Ginagamit ng mga fixture ang kaparehong landas ng code gaya ng notebook, gamit ang isang nakapirming signing key
+at mga nakapirming timestamp para maging reproduktibo ang mga byte. Para muling buuin:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Ang script ay nasa `generate_fixtures.py` sa direktoryong ito.)
+(Nasa `generate_fixtures.py` ang script sa direktoryong ito.)
 
-Ang `../test_signed_receipts.py` ay awtomatikong sinusuri ang lahat ng ito: pinapatakbo nito ang
-code ng notebook, binibeberipika ang apat na fixtures na ito gamit ang
-`verify_receipt` at `verify_chain` ng notebook, at kinukumpirma na ang muling pag-generate ng
-mga fixtures ay nagbibigay ng magkaparehong bytes. Mula sa `code_samples`:
+`../test_signed_receipts.py` awtomatikong sinusuri ang lahat ng ito: pinapatakbo nito ang
+code ng notebook, bini-verify ang apat na fixture na ito gamit ang
+`verify_receipt` at `verify_chain`, at kinukumpirmang magkapareho ang mga byte kapag muling binuo ang
+mga fixture. Mula sa `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Ano ang natututuhan ng mga estudyante mula sa pag-inspeksyon ng raw JSON
+## Mga natututuhan ng mga estudyante sa pagsisiyasat sa hilaw na JSON
 
-Ang pagbabasa ng raw na format ng resibo ay nagpapalawak ng intuwisyon na hindi palaging naibibigay ng mga cell sa notebook.
-Madalas mapansin ng mga estudyante na nagmamadaling tingnan ang JSON:
+Nagbibigay ng pagkaunawa ang pagbasa sa hilaw na format ng resibo na hindi palaging naibibigay ng mga cell sa notebook
+. Madalas mapansin ng mga estudyanteng mabilis sumilip sa JSON ang mga sumusunod:
 
-1. Ang pirma ay isang opaque na base64url na string, ngunit ang bawat ibang field ay plain
-   at nababasang JSON. Hindi ini-encrypt ng pirma ang nilalaman; pinatutunayan nito ito.
-2. Ang `public_key` ay naka-embed sa resibo, na ginagawa ang file na
-   self-contained ngunit hindi ito ang sinusuri ng auditor. Ihambing ang
-   `02_tampered_receipt.json` sa `04_resigned_receipt.json`: pareho itong
-   binago pagkatapos papanigan, ngunit ang pangalawa ay muling nilagdaan gamit ang sariling
-   susi ng umaatake, kaya ito ay nabeberipika laban sa susi na daladala nito. Ang naka-embed na susi
-   ay nagsasabi sa iyo na ang file ay internally consistent. Ang susi na nakuha
-   mula sa ibang lugar lang ang nagsasabi kung sino ang nag-isyu nito.
-3. Ang pagbabago ng isang karakter sa kahit anong field sa labas ng `signature`, pagkatapos
-   muling paghahambing ng file na ito gamit ang `02_tampered_receipt.json`, ay ginagawa ang
-   mekanismo sa antas ng byte na mas konkreto.
+1. Malabong basahin na base64url string ang lagda, pero karaniwang nababasang JSON ang lahat ng iba pang field.
+   Hindi ini-encrypt ng lagda ang nilalaman; pinatutunayan nito ang pagiging tunay nito.
+2. Ang `public_key` ay nakapaloob sa resibo, kaya kumpleto na sa sarili nito ang file
+   ngunit hindi ito ang ginagamit ng auditor sa pag-verify. Ihambing ang
+   `02_tampered_receipt.json` sa `04_resigned_receipt.json`: parehong binago ang mga ito pagkatapos lagdaan, pero muling nilagdaan ang pangalawa gamit ang sariling key ng attacker, kaya nagiging beripikado ito gamit ang key na taglay nito.
+   kaya nagiging beripikado ito gamit ang key na taglay nito.
+   Ipinapakita ng nakapaloob na key na panloob na magkakatugma ang file.
+   Ang key lamang na nakuha
+   sa ibang pinagmulan ang makapagsasabi kung sino ang nag-isyu nito.
+3. Ang pagbabago sa iisang character ng anumang field sa labas ng `signature`, pagkatapos ay
+   muling paghahambing sa file na ito sa `02_tampered_receipt.json`, ginagawang kongkreto ang
+   mekanismo sa antas ng byte.
 
 ---
 

@@ -1,55 +1,55 @@
 [![Corak Reka Bentuk Perancangan](../../../translated_images/ms/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Klik imej di atas untuk menonton video pelajaran ini)_
+> _(Klik imej di atas untuk melihat video pelajaran ini)_
 
 # Reka Bentuk Perancangan
 
 ## Pengenalan
 
-Pelajaran ini akan membincangkan
+Pelajaran ini akan merangkumi
 
-* Menentukan matlamat keseluruhan yang jelas dan memecahkan tugas yang kompleks kepada tugas yang boleh diurus.
-* Memanfaatkan output berstruktur untuk respons yang lebih boleh dipercayai dan boleh dibaca mesin.
+* Menentukan matlamat keseluruhan yang jelas dan memecahkan tugas kompleks kepada tugas yang boleh diurus.
+* Memanfaatkan output berstruktur untuk mendapatkan respons yang lebih andal dan boleh dibaca mesin.
 * Menggunakan pendekatan dipacu peristiwa untuk mengendalikan tugas dinamik dan input yang tidak dijangka.
 
 ## Matlamat Pembelajaran
 
-Selepas melengkapkan pelajaran ini, anda akan memahami:
+Selepas melengkapkan pelajaran ini, anda akan memahami cara untuk:
 
-* Mengenal pasti dan menetapkan matlamat keseluruhan untuk ejen AI, bagi memastikan ejen mengetahui dengan jelas perkara yang perlu dicapai.
-* Menguraikan tugas yang kompleks kepada subtugas yang boleh diurus dan menyusunnya mengikut urutan yang logik.
-* Melengkapkan ejen dengan alatan yang sesuai (cth., alatan carian atau alatan analitis data), menentukan masa dan cara alatan itu digunakan, serta mengendalikan situasi tidak dijangka yang timbul.
-* Menilai hasil subtugas, mengukur prestasi dan mengulangi tindakan untuk menambah baik output akhir.
+* Mengenal pasti dan menetapkan matlamat keseluruhan bagi ejen AI, dengan memastikan ejen mengetahui dengan jelas perkara yang perlu dicapai.
+* Menguraikan tugas kompleks kepada subtugas yang boleh diurus dan menyusunnya mengikut urutan yang logik.
+* Melengkapi ejen dengan alat yang sesuai (cth., alat carian atau alat analisis data), menentukan masa dan cara alat tersebut digunakan serta mengendalikan situasi tidak dijangka yang timbul.
+* Menilai hasil subtugas, mengukur prestasi dan mengulangi tindakan untuk meningkatkan output akhir.
 
 ## Menentukan Matlamat Keseluruhan dan Memecahkan Tugas
 
 ![Menentukan Matlamat dan Tugas](../../../translated_images/ms/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Kebanyakan tugas dunia sebenar terlalu kompleks untuk diselesaikan dalam satu langkah. Ejen AI memerlukan objektif yang ringkas untuk memandu perancangan dan tindakannya. Sebagai contoh, pertimbangkan matlamat berikut:
+Kebanyakan tugas dunia sebenar terlalu kompleks untuk diselesaikan dalam satu langkah. Ejen AI memerlukan objektif ringkas untuk membimbing perancangan dan tindakannya. Sebagai contoh, pertimbangkan matlamat ini:
 
     "Generate a 3-day travel itinerary."
 
-Walaupun mudah dinyatakan, matlamat ini masih perlu diperincikan. Semakin jelas matlamatnya, semakin baik ejen (dan mana-mana kolaborator manusia) dapat menumpukan perhatian untuk mencapai hasil yang tepat, seperti menghasilkan jadual perjalanan yang menyeluruh dengan pilihan penerbangan, cadangan hotel dan saranan aktiviti.
+Walaupun mudah dinyatakan, matlamat ini masih perlu diperincikan. Semakin jelas matlamat tersebut, semakin baik ejen (dan mana-mana rakan usaha sama manusia) dapat menumpukan perhatian untuk mencapai hasil yang tepat, seperti menghasilkan jadual perjalanan menyeluruh dengan pilihan penerbangan, cadangan hotel dan saranan aktiviti.
 
 ### Penguraian Tugas
 
 Tugas yang besar atau rumit menjadi lebih mudah diurus apabila dipecahkan kepada subtugas yang lebih kecil dan berorientasikan matlamat.
-Bagi contoh jadual perjalanan, anda boleh menguraikan matlamat kepada:
+Bagi contoh jadual perjalanan tadi, anda boleh menguraikan matlamat tersebut kepada:
 
 * Tempahan Penerbangan
 * Tempahan Hotel
-* Sewa Kereta
+* Sewaan Kereta
 * Pemperibadian
 
-Setiap subtugas kemudiannya boleh dikendalikan oleh ejen atau proses khusus. Satu ejen mungkin pakar dalam mencari tawaran penerbangan terbaik, manakala ejen lain menumpukan perhatian pada tempahan hotel, dan sebagainya. Ejen penyelaras atau “hiliran” kemudiannya boleh menggabungkan hasil ini menjadi satu jadual perjalanan yang padu untuk pengguna akhir.
+Setiap subtugas kemudiannya boleh dikendalikan oleh ejen atau proses khusus. Satu ejen mungkin mengkhusus dalam mencari tawaran penerbangan terbaik, manakala ejen lain menumpukan pada tempahan hotel, dan sebagainya. Ejen penyelaras atau ejen “hiliran” kemudiannya boleh menggabungkan hasil ini menjadi satu jadual perjalanan yang padu untuk pengguna akhir.
 
-Pendekatan modular ini juga membolehkan penambahbaikan secara berperingkat. Contohnya, anda boleh menambah ejen khusus untuk Cadangan Makanan atau Saranan Aktiviti Tempatan dan memperhalus jadual perjalanan dari semasa ke semasa.
+Pendekatan modular ini juga membolehkan penambahbaikan secara berperingkat. Contohnya, anda boleh menambah ejen khusus untuk Cadangan Makanan atau Saranan Aktiviti Tempatan, kemudian memperbaik jadual perjalanan dari semasa ke semasa.
 
 ### Output berstruktur
 
-Model Bahasa Besar (LLM) boleh menjana output berstruktur (cth. JSON) yang lebih mudah dihuraikan dan diproses oleh ejen atau perkhidmatan hiliran. Hal ini amat berguna dalam konteks berbilang ejen, yang membolehkan kita melaksanakan tugas ini selepas menerima output perancangan.
+Model Bahasa Besar (LLM) boleh menjana output berstruktur (cth., JSON) yang lebih mudah dihuraikan dan diproses oleh ejen atau perkhidmatan hiliran. Hal ini amat berguna dalam konteks berbilang ejen, yang membolehkan kita melaksanakan tugas ini selepas menerima output perancangan.
 
-Coretan Python berikut menunjukkan ejen perancangan ringkas yang menguraikan matlamat kepada subtugas dan menjana pelan berstruktur:
+Petikan Python berikut menunjukkan ejen perancangan ringkas yang menguraikan matlamat kepada subtugas dan menjana pelan berstruktur:
 
 ```python
 from pydantic import BaseModel
@@ -113,14 +113,14 @@ pprint(json.loads(response_content))
 
 ### Ejen Perancangan dengan Orkestrasi Berbilang Ejen
 
-Dalam contoh ini, Ejen Penghala Semantik menerima permintaan pengguna (cth., "Saya perlukan pelan hotel untuk perjalanan saya.").
+Dalam contoh ini, Ejen Penghala Semantik menerima permintaan pengguna (cth., "Saya perlukan rancangan hotel untuk perjalanan saya.").
 
 Perancang kemudiannya:
 
-* Menerima Pelan Hotel: Perancang mengambil mesej pengguna dan, berdasarkan gesaan sistem (termasuk butiran ejen yang tersedia), menjana pelan perjalanan berstruktur.
-* Menyenaraikan Ejen dan Alatannya: Pendaftaran ejen menyimpan senarai ejen (cth., untuk penerbangan, hotel, sewa kereta dan aktiviti) berserta fungsi atau alatan yang ditawarkan.
-* Menghalakan Pelan kepada Ejen yang Berkenaan: Bergantung pada bilangan subtugas, perancang sama ada menghantar mesej terus kepada ejen khusus (untuk senario satu tugas) atau menyelaraskan melalui pengurus sembang kumpulan bagi kerjasama berbilang ejen.
-* Merumuskan Hasil: Akhir sekali, perancang merumuskan pelan yang dijana agar lebih jelas.
+* Menerima Rancangan Hotel: Perancang mengambil mesej pengguna dan, berdasarkan gesaan sistem (yang merangkumi butiran ejen yang tersedia), menjana pelan perjalanan berstruktur.
+* Menyenaraikan Ejen dan Alatnya: Daftar ejen menyimpan senarai ejen (cth., untuk penerbangan, hotel, sewaan kereta dan aktiviti) serta fungsi atau alat yang ditawarkan oleh ejen tersebut.
+* Menghalakan Pelan kepada Ejen yang Berkenaan: Bergantung pada bilangan subtugas, perancang sama ada menghantar mesej terus kepada ejen khusus (bagi senario satu tugas) atau menyelaras melalui pengurus sembang berkumpulan untuk kerjasama berbilang ejen.
+* Merumuskan Hasil: Akhir sekali, perancang merumuskan pelan yang dijana supaya lebih jelas.
 Contoh kod Python berikut menggambarkan langkah-langkah ini:
 
 ```python
@@ -189,7 +189,7 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-Berikut ialah output daripada kod sebelumnya dan anda boleh menggunakan output berstruktur ini untuk menghalakan kepada `assigned_agent` serta merumuskan pelan perjalanan kepada pengguna akhir.
+Berikut ialah output daripada kod sebelumnya, yang kemudiannya boleh anda gunakan untuk menghalakan `assigned_agent` dan merumuskan pelan perjalanan kepada pengguna akhir.
 
 ```json
 {
@@ -224,11 +224,11 @@ Lengkapkan [persediaan buku nota Foundry](../00-course-setup/README.md#verify-yo
 
 ### Perancangan Berulang
 
-Sesetengah tugas memerlukan proses berulang-alik atau perancangan semula, apabila hasil satu subtugas mempengaruhi tugas seterusnya. Contohnya, jika ejen menemui format data yang tidak dijangka semasa menempah penerbangan, ejen mungkin perlu menyesuaikan strateginya sebelum meneruskan tempahan hotel.
+Sesetengah tugas memerlukan proses ulang-alik atau perancangan semula, apabila hasil satu subtugas mempengaruhi subtugas seterusnya. Contohnya, jika ejen menemui format data yang tidak dijangka semasa menempah penerbangan, ejen mungkin perlu menyesuaikan strateginya sebelum meneruskan tempahan hotel.
 
-Selain itu, maklum balas pengguna (cth. seseorang memutuskan bahawa mereka lebih suka penerbangan yang lebih awal) boleh mencetuskan perancangan semula separa. Pendekatan dinamik dan berulang ini memastikan penyelesaian akhir selaras dengan kekangan dunia sebenar dan keutamaan pengguna yang berubah-ubah.
+Selain itu, maklum balas pengguna (cth., seseorang memutuskan bahawa dia lebih suka penerbangan yang lebih awal) boleh mencetuskan perancangan semula separa. Pendekatan dinamik dan berulang ini memastikan penyelesaian akhir selaras dengan kekangan dunia sebenar serta pilihan pengguna yang berubah-ubah.
 
-cth. kod contoh
+cth., kod contoh
 
 ```python
 import os
@@ -256,19 +256,19 @@ response = client.create_response(
 # .. re-plan and send the tasks to respective agents
 ```
 
-Untuk perancangan yang lebih menyeluruh, lihat <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">catatan blog</a> Magnetic One tentang penyelesaian tugas yang kompleks.
+Untuk perancangan yang lebih menyeluruh, lihat <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">catatan blog</a> tentang penyelesaian tugas kompleks.
 
 ## Ringkasan
 
-Dalam artikel ini, kita telah melihat contoh cara mencipta perancang yang boleh memilih ejen yang tersedia dan ditakrifkan secara dinamik. Output Perancang menguraikan tugas dan menetapkan ejen supaya tugas tersebut dapat dilaksanakan. Ejen diandaikan mempunyai akses kepada fungsi/alat yang diperlukan untuk melaksanakan tugas. Selain ejen, anda boleh menyertakan corak lain seperti refleksi, peringkas dan sembang giliran demi giliran untuk penyesuaian lanjut.
+Dalam artikel ini, kita telah melihat contoh cara mencipta perancang yang boleh memilih secara dinamik ejen tersedia yang ditakrifkan. Output Perancang menguraikan tugas dan menetapkan ejen supaya tugas tersebut dapat dilaksanakan. Ejen-ejen dianggap mempunyai akses kepada fungsi/dan alat yang diperlukan untuk melaksanakan tugas. Selain ejen, anda boleh menyertakan corak lain seperti refleksi, peringkas dan sembang giliran demi giliran untuk penyesuaian lanjut.
 
 ## Sumber Tambahan
 
-Magentic One - Sistem berbilang ejen serba guna untuk menyelesaikan tugas kompleks dan telah mencapai hasil yang mengagumkan dalam pelbagai penanda aras agenik yang mencabar. Rujukan: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Dalam pelaksanaan ini, pengorkestra mencipta pelan khusus untuk tugas dan menyerahkan tugas tersebut kepada ejen yang tersedia. Selain perancangan, pengorkestra turut menggunakan mekanisme penjejakan untuk memantau kemajuan tugas dan merancang semula apabila perlu.
+Magentic One - Sistem berbilang ejen serba guna untuk menyelesaikan tugas kompleks yang telah mencapai keputusan mengagumkan dalam berbilang penanda aras ejen yang mencabar. Rujukan: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Dalam pelaksanaan ini, orkestrator mencipta pelan khusus tugas dan mewakilkan tugas tersebut kepada ejen yang tersedia. Selain perancangan, orkestrator juga menggunakan mekanisme penjejakan untuk memantau kemajuan tugas dan merancang semula apabila diperlukan.
 
-### Ada Soalan Lain tentang Corak Reka Bentuk Perancangan?
+### Ada Lagi Soalan tentang Corak Reka Bentuk Perancangan?
 
-Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu pelajar lain, menghadiri sesi waktu pejabat dan mendapatkan jawapan kepada soalan anda tentang Ejen AI.
+Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu pelajar lain, menghadiri sesi waktu pejabat dan mendapatkan jawapan bagi soalan anda tentang Ejen AI.
 
 ## Pelajaran Sebelumnya
 

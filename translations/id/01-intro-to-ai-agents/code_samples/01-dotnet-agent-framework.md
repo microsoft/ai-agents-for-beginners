@@ -7,7 +7,7 @@ Contoh ini menunjukkan cara membangun agen perencanaan perjalanan cerdas menggun
 ### Kemampuan Utama:
 
 - 🎲 **Pemilihan Destinasi Acak**: Menggunakan alat khusus untuk memilih tempat liburan
-- 🗺️ **Perencanaan Perjalanan Cerdas**: Membuat rencana perjalanan terperinci dari hari ke hari
+- 🗺️ **Perencanaan Perjalanan Cerdas**: Membuat rencana perjalanan terperinci untuk setiap hari
 - 🔄 **Streaming Real-Time**: Mendukung respons langsung maupun streaming
 - 🛠️ **Integrasi Alat Kustom**: Menunjukkan cara memperluas kemampuan agen
 
@@ -23,7 +23,7 @@ Contoh ini menunjukkan cara membangun agen perencanaan perjalanan cerdas menggun
 ### Komponen Utama
 
 1. **AIAgent**: Orkestrator agen utama yang menangani alur percakapan
-2. **Alat Kustom**: Fungsi `GetRandomDestination()` yang tersedia bagi agen
+2. **Alat Kustom**: `GetRandomDestination()` fungsi yang tersedia bagi agen
 3. **Klien Responses**: Antarmuka percakapan berbasis Microsoft Foundry Responses
 4. **Dukungan Streaming**: Kemampuan menghasilkan respons secara real-time
 
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 Memulai
 
-Agen dalam sampel ini berjalan dalam proses. Agen memanggil Responses API proyek untuk inferensi model; agen tersebut bukan versi agen yang terdaftar di Foundry. Paket SDK yang dipatok menandai beberapa jenis Responses dan alat sebagai eksperimental; contoh-contoh ini secara eksplisit mengaktifkan diagnostik tersebut.
+Agen dalam contoh ini berjalan dalam proses. Agen tersebut memanggil Responses API proyek untuk inferensi model; agen tersebut bukan versi agen yang terdaftar di Foundry. Paket SDK yang dikunci versinya menandai beberapa tipe Responses dan alat sebagai eksperimental; contoh-contoh ini secara eksplisit mengaktifkan diagnostik tersebut.
 
 ### Prasyarat
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) atau yang lebih baru
-- [Langganan Azure](https://azure.microsoft.com/free/) dengan proyek Microsoft Foundry dan deployment model yang mendukung Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — masuk dengan `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) atau lebih baru
+- Sebuah [langganan Azure](https://azure.microsoft.com/free/) dengan proyek Microsoft Foundry dan deployment model yang mendukung Responses
+- Gunakan [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — masuk menggunakan `az login`
 
 ### Variabel Lingkungan yang Diperlukan
 
@@ -66,7 +66,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Contoh Kode
+### Kode Contoh
 
 Untuk menjalankan contoh kode,
 
@@ -84,10 +84,10 @@ dotnet run ./01-dotnet-agent-framework.cs
 
 Lihat [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) untuk kode lengkapnya.
 
-## 🎓 Intisari Utama
+## 🎓 Poin Utama
 
-1. **Arsitektur Agen**: Microsoft Agent Framework menyediakan pendekatan yang rapi dan aman terhadap tipe untuk membangun agen AI di .NET
-2. **Integrasi Alat**: Fungsi yang diberi dekorasi dengan atribut `[Description]` tersedia sebagai alat bagi agen
+1. **Arsitektur Agen**: Microsoft Agent Framework menyediakan pendekatan yang jelas dan aman tipe untuk membangun agen AI di .NET
+2. **Integrasi Alat**: Fungsi yang didekorasi dengan `[Description]` atribut tersedia sebagai alat bagi agen
 3. **Pengelolaan Konfigurasi**: Variabel lingkungan dan penanganan kredensial yang aman mengikuti praktik terbaik .NET
 4. **Microsoft Foundry Responses API**: Agen menggunakan Microsoft Foundry Responses API melalui SDK Azure.AI.Projects
 
