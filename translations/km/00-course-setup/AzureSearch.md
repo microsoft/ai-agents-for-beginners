@@ -1,53 +1,53 @@
-# មគ្គុទ្ទេសក៍រៀបចំ Foundry IQ (Azure AI Search)
+# Foundry IQ (Azure AI Search) មគ្គុទ្ទេសក៍រៀបចំ
 
-មគ្គុទ្ទេសក៍នេះកំណត់រចនាសម្ព័ន្ធសេវាកម្ម និងសន្ទស្សន៍ Azure AI Search សម្រាប់ឧទាហរណ៍ស្វែងរកផ្ទាល់របស់វគ្គសិក្សា។ ឈ្មោះផលិតផលបច្ចុប្បន្នគឺ **Foundry IQ (Azure AI Search)**។ ការភ្ជាប់សន្ទស្សន៍ជាឧបករណ៍ភ្នាក់ងារ Foundry ដែលគ្រប់គ្រង គឺជាការរួមបញ្ចូលផ្សេងដោយឡែកមួយ។ សូមមើល [មគ្គុទ្ទេសក៍ឧបករណ៍ Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)។
+មគ្គុទ្ទេសក៍នេះកំណត់រចនាសម្ព័ន្ធសេវាកម្ម និងសន្ទស្សន៍ Azure AI Search សម្រាប់ឧទាហរណ៍ស្វែងរកដោយផ្ទាល់របស់វគ្គសិក្សា។ ឈ្មោះផលិតផលបច្ចុប្បន្នគឺ **Foundry IQ (Azure AI Search)**. ការតភ្ជាប់សន្ទស្សន៍ជាឧបករណ៍គ្រប់គ្រងរបស់ភ្នាក់ងារ Foundry គឺជាការរួមបញ្ចូលដាច់ដោយឡែក សូមមើល [មគ្គុទ្ទេសក៍ឧបករណ៍ Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## តម្រូវការជាមុន
 
 មុនពេលចាប់ផ្តើម សូមប្រាកដថាអ្នកមានដូចខាងក្រោម៖
 
-- ការជាវ Azure។ ប្រសិនបើអ្នកមិនមានការជាវ Azure ទេ អ្នកអាចបង្កើតគណនីឥតគិតថ្លៃនៅ [គណនី Azure ឥតគិតថ្លៃ](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691)។
+- ការជាវ Azure។ ប្រសិនបើអ្នកមិនមានការជាវ Azure ទេ អ្នកអាចបង្កើតគណនីឥតគិតថ្លៃនៅ [គណនី Azure ឥតគិតថ្លៃ](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## ជំហានទី 1៖ បង្កើតគណនី Azure Storage
+## ជំហានទី ១៖ បង្កើតគណនី Azure Storage
 
-1. អនុវត្តតាមការណែនាំនេះ [បង្កើតគណនី Azure storage](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) ដើម្បីបង្កើតគណនី Azure Storage ថ្មី។
-   **ចំណាំ**៖ ត្រូវប្រាកដថាប្រភេទគណនី Storage គឺ Standard General Purpose V2។
+1. អនុវត្តតាមការណែនាំនេះ [បង្កើតគណនី Azure Storage](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal)ដើម្បីបង្កើតគណនី Azure Storage ថ្មី។
+   **ចំណាំ**: សូមប្រាកដថាប្រភេទគណនី Storage គឺ Standard General Purpose V2។
 
-## ជំហានទី 2៖ បង្កើតសេវា Foundry IQ (Azure AI Search)
+## ជំហានទី ២៖ បង្កើត (Azure AI Search) សេវាកម្ម
 
-1. ចូលគណនីនៅ [វិបផតថល Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691)។
-2. នៅក្នុងផ្ទាំងរុករកខាងឆ្វេង ចុច **បង្កើតធនធាន**។
+1. ចូលទៅកាន់ [វិបផតថល Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. ក្នុងផ្ទាំងរុករកនៅខាងឆ្វេង ចុច **បង្កើតធនធាន**.
 3. ក្នុងប្រអប់ស្វែងរក វាយ "Azure AI Search" ហើយជ្រើសរើស **Azure AI Search** ពីបញ្ជីលទ្ធផល។
-4. ចុចប៊ូតុង **បង្កើត**។
-5. នៅក្នុងផ្ទាំង **មូលដ្ឋាន** សូមផ្តល់ព័ត៌មានដូចខាងក្រោម៖
-   - **ការជាវ**៖ ជ្រើសរើសការជាវ Azure របស់អ្នក។
-   - **ក្រុមធនធាន**៖ បង្កើតក្រុមធនធានថ្មី ឬជ្រើសរើសក្រុមដែលមានស្រាប់។
-   - **ឈ្មោះធនធាន**៖ បញ្ចូលឈ្មោះតែមួយគត់សម្រាប់សេវាស្វែងរករបស់អ្នក។
-   - **តំបន់**៖ ជ្រើសរើសតំបន់ដែលនៅជិតអ្នកប្រើប្រាស់របស់អ្នកបំផុត។
-   - **កម្រិតតម្លៃ**៖ ជ្រើសរើសកម្រិតតម្លៃដែលសមស្របនឹងតម្រូវការរបស់អ្នក។ អ្នកអាចចាប់ផ្តើមដោយកម្រិតឥតគិតថ្លៃសម្រាប់ការសាកល្បង។
-6. ចុច **ពិនិត្យ + បង្កើត**។
-7. ពិនិត្យការកំណត់ រួចចុច **បង្កើត** ដើម្បីបង្កើតសេវាស្វែងរក។
+4. ចុចប៊ូតុង **បង្កើត** ។
+5. ក្នុងផ្ទាំង **មូលដ្ឋាន** ផ្តល់ព័ត៌មានដូចខាងក្រោម៖
+   - **ការជាវ**: ជ្រើសរើសការជាវ Azure របស់អ្នក។
+   - **ក្រុមធនធាន**: បង្កើតក្រុមធនធានថ្មី ឬជ្រើសរើសក្រុមដែលមានស្រាប់។
+   - **ឈ្មោះធនធាន**: បញ្ចូលឈ្មោះតែមួយគត់សម្រាប់សេវាកម្មស្វែងរករបស់អ្នក។
+   - **តំបន់**: ជ្រើសរើសតំបន់ដែលនៅជិតអ្នកប្រើប្រាស់របស់អ្នកបំផុត។
+   - **កម្រិតតម្លៃ**: ជ្រើសរើសកម្រិតតម្លៃដែលសមស្របនឹងតម្រូវការរបស់អ្នក។ អ្នកអាចចាប់ផ្តើមជាមួយកម្រិតឥតគិតថ្លៃសម្រាប់ការសាកល្បង។
+6. ចុច **ពិនិត្យឡើងវិញ + បង្កើត**.
+7. ពិនិត្យការកំណត់ ហើយចុច **បង្កើត** ដើម្បីបង្កើតសេវាកម្មស្វែងរក។
 
-## ជំហានទី 3៖ ចាប់ផ្តើមជាមួយ Foundry IQ (Azure AI Search)
+## ជំហានទី ៣៖ ចាប់ផ្តើមប្រើ (Azure AI Search)
 
-1. នៅពេលការដាក់ពង្រាយបានបញ្ចប់ សូមចូលទៅកាន់សេវាស្វែងរករបស់អ្នកក្នុងវិបផតថល Azure។
-2. នៅក្នុងផ្ទាំងទិដ្ឋភាពទូទៅនៃសេវាស្វែងរក សូមចម្លង URL។ វាគួរតែមើលទៅដូចជា `https://<service-name>.search.windows.net`។
-3. **(ណែនាំ)** បើកការចូលប្រើដោយមិនប្រើសោជាមួយ Microsoft Entra ID (RBAC) ដូចបង្ហាញក្នុងជំហានទី 4 ខាងក្រោម — មិនចាំបាច់ប្រើសោទេ។ គំរូក្នុងមគ្គុទ្ទេសក៍នេះបង្កើត/ធ្វើបច្ចុប្បន្នភាពសន្ទស្សន៍ និងផ្ទុកឯកសារឡើង ដែលតម្រូវឱ្យមានតួនាទី **Search Service Contributor** និង **Search Index Data Contributor** (ឬ បើប្រើការផ្ទៀងផ្ទាត់ដោយសោ គឺ **សោអ្នកគ្រប់គ្រងចម្បង** — មិនមែនសោសំណួរទេ)។ ប្រសិនបើអ្នកមិនអាចប្រើ RBAC បានទេ ទើបបើកផ្ទាំង **ការកំណត់ > សោ** ហើយចម្លង **សោអ្នកគ្រប់គ្រងចម្បង**។
-4. អនុវត្តតាមជំហាននៅក្នុងទំព័រ [មគ្គុទ្ទេសក៍ចាប់ផ្តើមរហ័ស](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) ដើម្បីបង្កើតសន្ទស្សន៍ ផ្ទុកទិន្នន័យ និងធ្វើការស្វែងរក។
+1. នៅពេលការដាក់ពង្រាយបានបញ្ចប់ សូមចូលទៅកាន់សេវាកម្មស្វែងរករបស់អ្នកនៅក្នុងវិបផតថល Azure។
+2. ក្នុងផ្ទាំងទិដ្ឋភាពទូទៅនៃសេវាកម្មស្វែងរក សូមចម្លង URL។ វាគួរតែមានទម្រង់ដូច `https://<service-name>.search.windows.net`.
+3. **(ណែនាំ)** បើកការចូលប្រើដោយមិនប្រើសោ តាមរយៈ Microsoft Entra ID (RBAC) ដូចដែលបានបង្ហាញនៅជំហានទី ៤ ខាងក្រោម — មិនចាំបាច់ប្រើសោទេ។ គំរូក្នុងមគ្គុទ្ទេសក៍នេះបង្កើត/ធ្វើបច្ចុប្បន្នភាពសន្ទស្សន៍ និងផ្ទុកឯកសារឡើង ដែលតម្រូវឱ្យមានតួនាទី **Search Service Contributor** និង **Search Index Data Contributor** ឬ បើប្រើការផ្ទៀងផ្ទាត់តាមសោ តួនាទី (ឬ ក្នុងករណីការផ្ទៀងផ្ទាត់តាមសោ គឺ **សោអ្នកគ្រប់គ្រងចម្បង** — មិនមែនសោសំណួរទេ)។ ប្រសិនបើអ្នកមិនអាចប្រើ RBAC បានទេ សូមបើកផ្ទាំង **ការកំណត់ > សោ** ហើយចម្លង **សោអ្នកគ្រប់គ្រងចម្បង**.
+4. អនុវត្តតាមជំហាននៅក្នុង [មគ្គុទ្ទេសក៍ចាប់ផ្តើមរហ័ស](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) ដើម្បីបង្កើតសន្ទស្សន៍ ផ្ទុកទិន្នន័យឡើង និងធ្វើការស្វែងរក។
 
-## ជំហានទី 4៖ ប្រើឧបករណ៍ Azure AI Search
+## ជំហានទី ៤៖ ប្រើឧបករណ៍ Azure AI Search
 
-Azure AI Search រួមបញ្ចូលជាមួយឧបករណ៍ផ្សេងៗ ដើម្បីបង្កើនសមត្ថភាពស្វែងរករបស់អ្នក។ អ្នកអាចប្រើ Azure CLI, Python SDK, .NET SDK និងឧបករណ៍ផ្សេងទៀតសម្រាប់ការកំណត់រចនាសម្ព័ន្ធ និងប្រតិបត្តិការកម្រិតខ្ពស់។
+Azure AI Search អាចរួមបញ្ចូលជាមួយឧបករណ៍ផ្សេងៗ ដើម្បីពង្រឹងសមត្ថភាពស្វែងរករបស់អ្នក។ អ្នកអាចប្រើ Azure CLI, Python SDK, .NET SDK និងឧបករណ៍ផ្សេងទៀតសម្រាប់ការកំណត់រចនាសម្ព័ន្ធ និងប្រតិបត្តិការកម្រិតខ្ពស់។
 
-### ការប្រើ Azure CLI
+### ប្រើ Azure CLI
 
-1. ដំឡើង Azure CLI ដោយអនុវត្តតាមការណែនាំនៅ [ដំឡើង Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691)។
-2. ចូលគណនី Azure CLI ដោយប្រើពាក្យបញ្ជា៖
+1. ដំឡើង Azure CLI ដោយអនុវត្តតាមការណែនាំនៅ [ដំឡើង Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
+2. ចូល Azure CLI ដោយប្រើពាក្យបញ្ជា៖
 
    ```bash
    az login
    ```
-3. **(ណែនាំ) បើកការចូលប្រើដោយមិនប្រើសោជាមួយ Microsoft Entra ID (RBAC)：**
+3. **(ណែនាំ) បើកការចូលប្រើដោយមិនប្រើសោ តាមរយៈ Microsoft Entra ID (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Azure AI Search រួមបញ្ចូលជាមួយឧបករណ៍ផ�
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    នៅពេលបើក RBAC គំរូ Python និង .NET ខាងក្រោមផ្ទៀងផ្ទាត់ដោយប្រើ `DefaultAzureCredential` ដែលប្រើសម័យ `az login` របស់អ្នកនៅពេលអភិវឌ្ឍក្នុងម៉ាស៊ីនមូលដ្ឋាន — មិនចាំបាច់ប្រើសោអ្នកគ្រប់គ្រងទេ។ សូមមើល [ភ្ជាប់ទៅ Azure AI Search ដោយប្រើតួនាទី](https://learn.microsoft.com/azure/search/search-security-rbac)។
+    នៅពេលបើក RBAC ឧទាហរណ៍ Python និង .NET SDK ខាងក្រោមផ្ទៀងផ្ទាត់អត្តសញ្ញាណដោយប្រើ `DefaultAzureCredential`ដែលប្រើ `az login` សម័យរបស់អ្នកក្នុងអំឡុងពេលអភិវឌ្ឍក្នុងតំបន់ — មិនចាំបាច់ប្រើសោអ្នកគ្រប់គ្រងទេ។ សូមមើល [ភ្ជាប់ទៅ Azure AI Search ដោយប្រើតួនាទី](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(ជម្រើសបម្រុង) ការផ្ទៀងផ្ទាត់ដោយសោ** — ធ្វើដូចនេះតែក្នុងករណីដែលអ្នកមិនអាចប្រើ RBAC បាន ដោយរក្សាទុកសោអ្នកគ្រប់គ្រងផងដែរ៖
+4. **(ជម្រើសបម្រុង) ការផ្ទៀងផ្ទាត់តាមសោ** — ប្រើតែប្រសិនបើអ្នកមិនអាចប្រើ RBAC បានទេ ដោយរក្សាទុកសោអ្នកគ្រប់គ្រងផងដែរ៖
 
-#### រក្សាទុកទាំង endpoint និង API key សម្រាប់ធាតុ Azure AI Search ទៅក្នុងអថេរបរិស្ថាន។
+#### រក្សាទុកទាំងចំណុចបញ្ចប់ និងសោ API របស់សេវាកម្ម Azure AI Search ជាអថេរបរិស្ថាន។
 
    * **zsh / bash**
      ```bash
@@ -77,9 +77,9 @@ Azure AI Search រួមបញ្ចូលជាមួយឧបករណ៍ផ�
      $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
      ```
 
-### ការប្រើ Python SDK
+### ប្រើ Python SDK
 
-1. ដំឡើងបណ្ណាល័យម៉ាស៊ីនភ្ញៀវ Azure Cognitive Search និង Azure Identity សម្រាប់ Python៖
+1. ដំឡើងបណ្ណាល័យកម្មវិធីភ្ញៀវ Azure Cognitive Search និង Azure Identity សម្រាប់ Python៖
 
    ```bash
    pip install azure-search-documents azure-identity
@@ -124,7 +124,7 @@ Azure AI Search រួមបញ្ចូលជាមួយឧបករណ៍ផ�
     search_client.upload_documents(documents)
     ```
 
-### ការប្រើ .NET SDK
+### ប្រើ .NET SDK
 
 1. ជាមួយ .NET 10 SDK សូមដំណើរការពាក្យបញ្ជាខាងក្រោមដើម្បីបង្កើតសន្ទស្សន៍ និងផ្ទុកឯកសារឡើង៖
 
@@ -132,21 +132,21 @@ Azure AI Search រួមបញ្ចូលជាមួយឧបករណ៍ផ�
     dotnet run ./AzureSearch.cs
     ```
 
-    គំរូ .NET ប្រើ `DefaultAzureCredential` ដែលអាចប្រើការចូលគណនី Azure CLI របស់អ្នកពី `az login` នៅពេលអភិវឌ្ឍក្នុងម៉ាស៊ីនមូលដ្ឋាន។
+    គំរូ .NET ប្រើ `DefaultAzureCredential`ដែលអាចប្រើការចូល Azure CLI របស់អ្នកពី `az login` ក្នុងអំឡុងពេលអភិវឌ្ឍក្នុងតំបន់។
 
-2. សូមមើល [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) សម្រាប់កញ្ចប់ដែលបានកំណត់ជាក់លាក់ ស្គីមាសន្ទស្សន៍ ការផ្ទុកឯកសារឡើង និងការផ្ទៀងផ្ទាត់ដោយសោជាជម្រើស។
+2. សូមមើល [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) សម្រាប់កញ្ចប់ដែលបានកំណត់ជាក់លាក់ គ្រោងការណ៍សន្ទស្សន៍ ការផ្ទុកឯកសារឡើង និងការផ្ទៀងផ្ទាត់តាមសោជាជម្រើស។
 
-សម្រាប់ព័ត៌មានលម្អិតបន្ថែម សូមយោងទៅឯកសារដូចខាងក្រោម៖
+សម្រាប់ព័ត៌មានលម្អិតបន្ថែម សូមយោងទៅឯកសារខាងក្រោម៖
 
-- [បង្កើតសេវា Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
-- [ចាប់ផ្តើមជាមួយ Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [ឧបករណ៍ Foundry IQ (Azure AI Search) សម្រាប់ភ្នាក់ងារ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [បង្កើតសេវាកម្ម (Azure AI Search) Foundry IQ](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [ចាប់ផ្តើមប្រើ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Foundry IQ (Azure AI Search) ជាឧបករណ៍សម្រាប់ភ្នាក់ងារ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## សេចក្តីសន្និដ្ឋាន
 
-អ្នកបានរៀបចំ Azure AI Search ដោយជោគជ័យ ដោយប្រើវិបផតថល Azure និងឧបករណ៍រួមបញ្ចូល។ ឥឡូវនេះ អ្នកអាចស្វែងយល់អំពីលក្ខណៈពិសេស និងសមត្ថភាពកម្រិតខ្ពស់ផ្សេងទៀតរបស់ Azure AI Search ដើម្បីបង្កើនដំណោះស្រាយស្វែងរករបស់អ្នក។
+អ្នកបានដំឡើង Azure AI Search ដោយជោគជ័យតាមរយៈវិបផតថល Azure និងបានរួមបញ្ចូលឧបករណ៍រួចហើយ។ ឥឡូវនេះ អ្នកអាចស្វែងយល់អំពីលក្ខណៈពិសេស និងសមត្ថភាពកម្រិតខ្ពស់បន្ថែមទៀតរបស់ Azure AI Search ដើម្បីពង្រឹងដំណោះស្រាយស្វែងរករបស់អ្នក។
 
-សម្រាប់ជំនួយបន្ថែម សូមចូលទៅកាន់ [ឯកសារ Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/)។
+សម្រាប់ជំនួយបន្ថែម សូមចូលទៅកាន់ [Foundry IQ (Azure AI Search) ឯកសារ](https://learn.microsoft.com/azure/search/).
 
 ---
 
