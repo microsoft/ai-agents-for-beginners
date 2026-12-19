@@ -2,32 +2,32 @@
 name: azure-openai-to-responses
 license: MIT
 ---
-# Azure OpenAI Chat Completions कडून Responses API कडे Python अ‍ॅप्सचे स्थलांतर करा
+# Azure OpenAI Chat Completions वरून Responses API मध्ये Python अॅप्स स्थलांतरित करा
 
-> **अधिकृत मार्गदर्शन — नेमके पालन करा**
+> **अधिकृत मार्गदर्शन — तंतोतंत अनुसरण करा**
 >
-> हा कौशल्य Azure OpenAI Chat Completions वापरणारे Python कोडबेस Responses API या एकत्रित अनुप्रयोगाकडे स्थलांतरित करतो.
-> कृपया या सूचनांचे अचूक पालन करा.
-> पॅरामीटर मॅपिंगमध्ये अनिश्चितता करू नका किंवा API चे स्वरूप बनवू नका.
+> ही कौशल्य-मार्गदर्शिका Azure OpenAI Chat Completions वापरणाऱ्या Python कोडबेसचे
+> एकत्रित Responses API मध्ये स्थलांतर करते. या सूचनांचे तंतोतंत पालन करा.
+> पॅरामीटर मॅपिंगचा अंदाज लावू नका किंवा API चे आकार स्वतःहून तयार करू नका.
 
 ---
 
-## ट्रिगर्स
+## सक्रिय होण्याच्या अटी
 
-वापरकर्ता जेव्हा इच्छितो तेव्हा हा कौशल्य सक्रिय करा:
-- Azure OpenAI Chat Completions कडून Responses API कडे Python अ‍ॅप स्थलांतर करा
-- Azure OpenAI विरुद्ध नवीनतम API स्वरूपासाठी Python OpenAI SDK वापर सुधारित करा
-- GPT-5 किंवा नवीन मॉडेलसाठी Python कोड तयार करा ज्यांना Azure वर Responses API ची आवश्यकता आहे
-- `AzureOpenAI`/`AsyncAzureOpenAI` कडून मानक `OpenAI`/`AsyncOpenAI` क्लायंटकडे v1 एंडपॉइंटसह बदला
-- `AzureOpenAI` कन्स्ट्रक्टर्स किंवा `api_version` संबंधित डिप्रिकेटेड चेतावण्या दुरुस्त करा
+वापरकर्त्याची इच्छा असल्यास हे कौशल्य सक्रिय करा:
+- Python अॅप Azure OpenAI Chat Completions वरून Responses API मध्ये स्थलांतरित करणे
+- Azure OpenAI साठी Python OpenAI SDK वापर नवीनतम API रचनेवर अद्ययावत करणे
+- Azure वर Responses आवश्यक असलेल्या GPT-5 किंवा त्याहून नवीन मॉडेल्ससाठी Python कोड तयार करणे
+- यावरून स्विच करणे `AzureOpenAI`/`AsyncAzureOpenAI` मानक `OpenAI`/`AsyncOpenAI` v1 endpoint असलेल्या क्लायंटकडे
+- यांच्याशी संबंधित अवमूल्यनाच्या सूचना दुरुस्त करणे `AzureOpenAI` कन्स्ट्रक्टर किंवा `api_version`
 
 ---
 
-## ⚠️ मॉडेल सुसंगतता — प्रथम तपासा
+## ⚠️ मॉडेल सुसंगतता — आधी तपासा
 
-> **स्थलांतर करण्यापूर्वी, खात्री करा की तुमचा Azure OpenAI डिप्लॉयमेंट Responses API ला सपोर्ट करतो.**
+> **स्थलांतर करण्यापूर्वी, तुमचे Azure OpenAI डिप्लॉयमेंट Responses API ला समर्थन देते याची पडताळणी करा.**
 
-### 1. तुमच्या डिप्लॉयमेंटची स्मोक-टेस्ट करा (सर्वात जलद)
+### 1. तुमच्या डिप्लॉयमेंटची स्मोक चाचणी घ्या (सर्वात जलद)
 
 ```python
 import os
@@ -50,374 +50,373 @@ except Exception as e:
     print(f"❌ Deployment does NOT support Responses API: {e}")
 ```
 
-> **सूचना**: Azure OpenAI वर `max_output_tokens` किमान 16 आहे. 16 पेक्षा कमी मूल्ये 400 त्रुटी परत करतात. स्मोक टेस्टसाठी 50+ वापरा.
+> **टीप**: `max_output_tokens` यासाठी किमान **16 असणे आवश्यक आहे** Azure OpenAI वर. 16 पेक्षा कमी मूल्ये 400 त्रुटी देतात. स्मोक चाचण्यांसाठी 50+ वापरा.
 
-जर 404 परत आला तर डिप्लॉयमेंटच्या मॉडेलने अजून Responses सपोर्ट केलेले नाही — खालील संदर्भ तपासा किंवा समर्थित मॉडेलसह पुन्हा डिप्लॉय करा.
+यातून 404 मिळाल्यास, डिप्लॉयमेंटचे मॉडेल अद्याप Responses ला समर्थन देत नाही — खालील संदर्भ तपासा किंवा समर्थित मॉडेलसह पुन्हा डिप्लॉय करा.
 
-### 2. तुमच्या प्रदेशातील उपलब्ध मॉडेल तपासा (शिफारस केली जाते)
+### 2. तुमच्या प्रदेशात उपलब्ध मॉडेल्स तपासा (शिफारस केलेले)
 
-Responses API सपोर्टसह तुमच्या विशिष्ट प्रदेशात काय उपलब्ध आहे ते पाहण्यासाठी अंगभूत मॉडेल सुसंगतता साधन चालवा:
+तुमच्या विशिष्ट प्रदेशात Responses API समर्थनासह काय उपलब्ध आहे हे पाहण्यासाठी अंगभूत मॉडेल सुसंगतता साधन चालवा:
 
 ```bash
 python migrate.py models --subscription YOUR_SUB_ID --location YOUR_REGION
 ```
 
-हे Azure ARM ला थेट क्वेरी करते आणि सुसंगतता मॅट्रिक्स दाखवते — कोणते मॉडेल्स Responses, संरचित आउटपुट, टूल्स इ. सपोर्ट करतात. `--filter gpt-5.1,gpt-5.2` वापरून निकाल कमी करा किंवा स्क्रिप्टिंगसाठी `--json` वापरा.
+हे Azure ARM वरून थेट माहिती मिळवते आणि सुसंगतता मॅट्रिक्स दाखवते — कोणती मॉडेल्स Responses, संरचित आउटपुट, साधने इत्यादींना समर्थन देतात. परिणाम मर्यादित करण्यासाठी `--filter gpt-5.1,gpt-5.2` वापरा किंवा `--json` स्क्रिप्टिंगसाठी वापरा.
 
-### 3. पूर्ण मॉडेल सपोर्ट संदर्भ
+### 3. मॉडेल समर्थनाचा संपूर्ण संदर्भ
 
-- **थेट क्वेरी**: `python migrate.py models` (वरीलप्रमाणे — प्रदेश-विशिष्ट, सदैव अद्ययावत)
-- **उपलब्धता ब्राउझ करा**: [मॉडेल सारांश तक्ती आणि प्रदेश उपलब्धता](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
-- **क्विकस्टार्ट & मार्गदर्शन**: **https://aka.ms/openai/start**
+- **थेट क्वेरी**: `python migrate.py models` (वर पहा — प्रदेशानुसार विशिष्ट, नेहमी अद्ययावत)
+- **उपलब्धता पाहा**: [मॉडेल सारांश तक्ता आणि प्रदेशातील उपलब्धता](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
+- **द्रुत प्रारंभ आणि मार्गदर्शन**: **https://aka.ms/openai/start**
 
-### ⚠️ जुने मॉडेल मर्यादा
+### ⚠️ जुन्या मॉडेल्सच्या मर्यादा
 
-> **इशारा**: जुन्या मॉडेल्स (`gpt-4.1` पूर्वीचे) कदाचित Responses API चे सर्व फिचर पूर्णपणे समर्थित करू शकत नाहीत.
+> **इशारा**: जुनी मॉडेल्स (यापूर्वीची मॉडेल्स `gpt-4.1`) Responses API ची सर्व वैशिष्ट्ये पूर्णपणे समर्थित नसण्याची शक्यता आहे.
 >
-> जुन्या मॉडेल्ससह ओळखल्या गेलेल्या मर्यादा:
-> - **`reasoning` पॅरामीटर**: अनेक नॉन-रीझनिंग मॉडेल्सवर समर्थित नाही. मूळ कोडमध्ये असेल तरच `reasoning` स्थलांतर करा.
-> - **`seed` पॅरामीटर**: Responses API मध्ये अजिबात समर्थित नाही — सर्व विनंत्यांमधून काढा.
-> - **`text.format` द्वारे संरचित आउटपुट**: जुन्या मॉडेल्स कदाचित `strict: true` JSON स्कीमा विश्वसनीयपणे लागू करू शकत नाहीत.
-> - **टूल ऑर्केस्ट्रेशन**: GPT-5+ अंतर्गत रीझनिंगचा भाग म्हणून टूल कॉल्सचे नियोजन करते. जुन्या Responses मॉडेल्स चालतात पण सखोल समाकलन नसते.
-> - **तापमान मर्यादा**: `gpt-5` कडे स्थलांतर करताना तापमान टाळावे किंवा `1` वर सेट करावे. जुन्या मॉडेल्सवर अशी मर्यादा नाही.
+> जुन्या मॉडेल्सच्या ज्ञात मर्यादा:
+> - **`reasoning` पॅरामीटर**: अनेक non-reasoning मॉडेल्सवर समर्थित नाही. मूळ कोडमध्ये आधीपासून असल्यासच `reasoning` स्थलांतर करा.
+> - **`seed` पॅरामीटर**: Responses API मध्ये अजिबात समर्थित नाही — सर्व विनंत्यांमधून काढून टाका.
+> - **याद्वारे संरचित आउटपुट `text.format`**: जुन्या मॉडेल्सकडून `strict: true` JSON स्कीमा विश्वसनीयपणे लागू होतीलच याची खात्री नसते.
+> - **साधनांचे व्यवस्थापन**: GPT-5+ अंतर्गत तर्काचा भाग म्हणून साधन कॉल्सचे व्यवस्थापन करते. Responses वरील जुनी मॉडेल्सही काम करतात, परंतु त्यांच्यात हे सखोल एकत्रीकरण नसते.
+> - **Temperature मर्यादा**: यावर स्थलांतर करताना `gpt-5`, temperature वगळणे किंवा `1`वर सेट करणे आवश्यक आहे. जुन्या मॉडेल्सवर अशी मर्यादा नाही.
 
-### O-सीरीज रीझनिंग मॉडेल्स (o1, o3-mini, o3, o4-mini)
+### O-सिरीजची reasoning मॉडेल्स (o1, o3-mini, o3, o4-mini)
 
-O-सीरीज मॉडेल्सना विशेष पॅरामीटर मर्यादा असतात. जेव्हा o-सीरीज मॉडेल्ससाठी अ‍ॅप्स स्थलांतरित करत असाल:
+O-सिरीज मॉडेल्सवर पॅरामीटरसंबंधी विशेष मर्यादा आहेत. O-सिरीज मॉडेल्सना लक्ष्य करणारे अॅप्स स्थलांतरित करताना:
 
-- **`temperature`**: `1` असणे आवश्यक (किंवा वगळा). O-सीरीज मॉडेल्स इतर मूल्य स्वीकारत नाहीत.
-- **`max_completion_tokens` → `max_output_tokens`**: Azure-विशिष्ट `max_completion_tokens` वापरणारे अ‍ॅप्स `max_output_tokens` कडे स्विच करा. reasoning टोकन्समुळे मर्यादा जास्त ठेवा (4096+).
-- **`reasoning_effort`**: अ‍ॅपमध्ये `reasoning_effort` (low/medium/high) वापरले असेल तर ठेवा — Responses API o-सीरीज मॉडेल्ससाठी हे पॅरामीटर सपोर्ट करते.
-- **स्ट्रीमिंग वर्तन**: O-सीरीज मॉडेल्स रीझनिंग पूर्ण होईपर्यंत आउटपुट बफर करू शकतात आणि नंतर टेक्स्ट डेल्टा इव्हेंट्स पाठवतात. स्ट्रीमिंग चालू राहते, पण GPT मॉडेल्सच्या तुलनेत पहिला `response.output_text.delta` देरीने येऊ शकतो.
-- **`top_p`**: O-सीरीजवर समर्थित नाही — असल्यास काढा.
-- **टूल वापर**: O-सीरीज मॉडेल्स Responses API द्वारे GPT मॉडेल्ससारखे टूल्स सपोर्ट करतात, पण टूल कॉल ऑर्केस्ट्रेशन गुणवत्ता मॉडेलनुसार वेगळी आहे.
+- **`temperature`**: हे असणे आवश्यक आहे `1` (किंवा वगळलेले). O-सिरीज मॉडेल्स इतर मूल्ये स्वीकारत नाहीत.
+- **`max_completion_tokens` → `max_output_tokens`**: Azure-विशिष्ट `max_completion_tokens` याचा वापर करणाऱ्या अॅप्सनी त्याऐवजी `max_output_tokens`वापरले पाहिजे. उच्च मूल्ये सेट करा (4096+) कारण reasoning tokens मर्यादेत मोजले जातात.
+- **`reasoning_effort`**: अॅप वापरत असल्यास `reasoning_effort` (low/medium/high), ते तसेच ठेवा — Responses API O-सिरीज मॉडेल्ससाठी या पॅरामीटरला समर्थन देते.
+- **स्ट्रीमिंगचे वर्तन**: O-सिरीज मॉडेल्स मजकूर delta इव्हेंट्स देण्यापूर्वी reasoning पूर्ण होईपर्यंत आउटपुट बफर करू शकतात. स्ट्रीमिंग तरीही कार्य करते, परंतु पहिला `response.output_text.delta` GPT मॉडेल्सच्या तुलनेत अधिक विलंबाने येऊ शकतो.
+- **`top_p`**: O-सिरीजवर समर्थित नाही — असल्यास काढून टाका.
+- **साधनांचा वापर**: O-सिरीज मॉडेल्स Responses API द्वारे GPT मॉडेल्सप्रमाणेच साधनांना समर्थन देतात, परंतु साधन कॉल्सचे व्यवस्थापन मॉडेलनुसार बदलते.
 
-**क्रिया — सक्रिय मॉडेल सल्ला**: स्कॅन टप्प्यात अ‍ॅप कोणत्या मॉडेलसाठी टार्गेट करते ते तपासा (डिप्लॉयमेंट नावे, एन्व्ह वेरिएबल्स, कॉन्फिग). मॉडेल जर `gpt-4.1` पूर्वीचे असेल तर वापरकर्त्याला पुढील सूचना द्या:
-- स्थलांतर त्याच्या सध्याच्या मॉडेलवर बेसिक टेक्स्ट, चॅट, स्ट्रीमिंग, आणि टूल्ससाठी काम करेल.
-- नवीन मॉडेल्स (`gpt-5.1`, `gpt-5.2`) चांगले टूल ऑर्केस्ट्रेशन, संरचित आउटपुट अंमलबजावणी, रीझनिंग, आणि क्रॉस-रिजन उपलब्धता देतात.
-- त्यांना जेव्हा तयार वाटेल तेव्हा डिप्लॉयमेंट अपग्रेड करण्याचा विचार करावा — हे स्थलांतराला अडथळा ठरत नाही.
+**कृती — मॉडेलबद्दल आगाऊ सल्ला**: स्कॅन टप्प्यात, अॅप कोणते मॉडेल लक्ष्य करते ते तपासा (डिप्लॉयमेंटची नावे, env vars, कॉन्फिगरेशन). मॉडेल हे यापूर्वीचे असल्यास `gpt-4.1` (gpt-4.1+ नाही), वापरकर्त्याला आगाऊ सांगा:
+- सध्याच्या मॉडेलवर मूलभूत मजकूर, चॅट, स्ट्रीमिंग आणि साधनांसाठी स्थलांतर कार्य करेल.
+- नवीन मॉडेल्स (`gpt-5.1`, `gpt-5.2`) साधनांचे उत्तम व्यवस्थापन, संरचित आउटपुटची अंमलबजावणी, reasoning आणि विविध प्रदेशांतील उपलब्धता देतात.
+- तयार झाल्यावर त्यांनी आपले डिप्लॉयमेंट अपग्रेड करण्याचा विचार करावा — यामुळे स्थलांतर थांबत नाही.
 
-मॉडेल आवृत्तीवर आधारित स्थलांतर थांबवू किंवा नकार देऊ नका. हा सल्ला माहितीपर आहे.
+मॉडेलच्या आवृत्तीच्या आधारावर स्थलांतर रोखू नका किंवा नकार देऊ नका. हा सल्ला केवळ माहितीसाठी आहे.
 
-### GitHub मॉडेल्स Responses API ला सपोर्ट करत नाहीत
+### GitHub Models Responses API ला समर्थन देत नाही
 
-> **GitHub मॉडेल्स (`models.github.ai`, `models.inference.ai.azure.com`) Responses API ला सपोर्ट करत नाहीत.**
+> **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) Responses API ला समर्थन देत नाही.**
 
-जर कोडबेसमध्ये GitHub मॉडेल्सचा कोड पथ असेल (`base_url` जे `models.github.ai` किंवा `models.inference.ai.azure.com` कडे निर्देशित करतो), तर **स्थलांतर दरम्यान पूर्णपणे काढून टाका**. Responses API साठी Azure OpenAI, OpenAI, किंवा जुळणारा लोकल एंडपॉइंट (उदा. Ollama ज्याला Responses सपोर्ट आहे) आवश्यक आहे.
+कोडबेसमध्ये GitHub Models साठी कोडचा मार्ग असल्यास (याचा शोध घ्या `base_url` याकडे निर्देश करणारे `models.github.ai` किंवा `models.inference.ai.azure.com`), **ते पूर्णपणे काढून टाका** स्थलांतरादरम्यान. Responses API साठी Azure OpenAI, OpenAI किंवा सुसंगत स्थानिक endpoint आवश्यक आहे (उदा., Responses समर्थनासह Ollama).
 
-स्कॅन दरम्यान क्रिया:
-- कोणत्याही GitHub मॉडेल्स कोड पाथसाठी काढून टाकण्याचा धोकाही रहदारी करा.
+स्कॅनदरम्यानची कृती:
+- GitHub Models चे कोणतेही कोड मार्ग काढून टाकण्यासाठी चिन्हांकित करा.
 
 ---
 
 ## फ्रेमवर्क स्थलांतर
 
-बरेच अ‍ॅप्स OpenAI वर उच्च-स्तरीय फ्रेमवर्क वापरतात. जेव्हा हे स्थलांतर करता, तेव्हा फक्त OpenAI कॉल्स नव्हे तर फ्रेमवर्कची स्वतःची API बदलते.
+अनेक अॅप्स OpenAI च्या वर उच्च-स्तरीय फ्रेमवर्क वापरतात. अशा अॅप्सचे स्थलांतर करताना, केवळ अंतर्निहित OpenAI कॉल्सच नव्हे तर फ्रेमवर्कचे स्वतःचे API बदलते.
 
-### Microsoft एजंट फ्रेमवर्क (MAF)
+### Microsoft Agent Framework (MAF)
 
-**आपला MAF व्हर्जन प्रथम तपासा** — स्थलांतर MAF 1.0.0+ किंवा 1.0.0 पूर्वीच्या बीटा/RC वर अवलंबून आहे.
+**आधी तुमची MAF आवृत्ती तपासा** — तुम्ही MAF 1.0.0+ वर आहात की 1.0.0 पूर्वीच्या बीटा/rc. वर, यावर स्थलांतर अवलंबून आहे
 
 #### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-`OpenAIChatClient` **आधीच Responses API वापरतो** — स्थलांतर आवश्यक नाही. जर कोडबेस जुना `OpenAIChatCompletionClient` (जो `chat.completions.create` वापरतो) वापरत असेल, तर तो `OpenAIChatClient` ने बदला.
+`OpenAIChatClient` **आधीपासूनच Responses API वापरते** — स्थलांतराची गरज नाही. कोडबेसमध्ये जुने `OpenAIChatCompletionClient` (वापरले असल्यास, जे `chat.completions.create`)वापरते, ते याने बदला `OpenAIChatClient`.
 
-| पूर्वी | नंतर |
+| आधी | नंतर |
 |--------|-------|
 | `from agent_framework.openai import OpenAIChatCompletionClient` | `from agent_framework.openai import OpenAIChatClient` |
 | `OpenAIChatCompletionClient(...)` | `OpenAIChatClient(...)` |
 
-तुम्ही कोणता व्हर्जन वापरत आहात हे तपासण्यासाठी: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+तुमची आवृत्ती तपासण्यासाठी: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-#### MAF पूर्व-1.0.0 (बीटा/RC रिलीज)
+#### MAF 1.0.0 पूर्वीचे (बीटा/rc आवृत्त्या)
 
-पूर्व-1.0.0 MAF मध्ये, `OpenAIChatClient` Chat Completions वापरत होता. `agent-framework-openai>=1.0.0` मध्ये अपग्रेड करा जिथे `OpenAIChatClient` डिफॉल्टने Responses API वापरतो.
+MAF च्या 1.0.0 पूर्वीच्या आवृत्त्यांमध्ये, `OpenAIChatClient` Chat Completions वापरत होते. यावर अपग्रेड करा `agent-framework-openai>=1.0.0` जिथे `OpenAIChatClient` डिफॉल्टनुसार Responses API वापरते.
 
-दुसरे कोणतेही बदल आवश्यक नाही — `Agent` आणि टूल API समान रहातात.
+इतर बदलांची गरज नाही — `Agent` आणि साधनांचे API तसेच राहतात.
 
 ### LangChain (`langchain-openai`)
 
-`ChatOpenAI()` मध्ये `use_responses_api=True` जोडा. तसेच प्रतिसाद प्रवेश `.content` कडून `.text` कडे बदला.
+जोडा `use_responses_api=True` यामध्ये `ChatOpenAI()`. तसेच प्रतिसादाचा ॲक्सेस यावरून बदला `.content` यावर `.text`.
 
-| पूर्वी | नंतर |
+| आधी | नंतर |
 |--------|-------|
 | `ChatOpenAI(model=..., base_url=..., api_key=...)` | `ChatOpenAI(model=..., base_url=..., api_key=..., use_responses_api=True)` |
 | `result['messages'][-1].content` | `result['messages'][-1].text` |
 
-पूर्ण पूर्वी/नंतर कोड उदाहरणांसाठी, पहा [cheat-sheet.md](./references/cheat-sheet.md).
+पूर्ण आधीचे/आणि नंतरचे कोड उदाहरणांसाठी, पहा [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## फ्रंटेंड स्थलांतर मार्गदर्शन
+## फ्रंटएंड स्थलांतर मार्गदर्शन
 
-> **Responses API हे सर्व्हर-साइडचे बाब आहे.** तुमचा Python बॅकेंड स्थलांतर करा; फ्रंटेंडचा HTTP करार जवळजवळ बदलू नये जोपर्यंत तुमचा बॅकेंड एक लहान पास-थ्रू नसतो — त्या परिस्थितीत Responses विनंतीचे स्वरूप स्वीकारण्याचा विचार करा जेणेकरून भाषांतर थर टाळता येईल. जर फ्रंटेंड OpenAI ला थेट क्लायंट-साइड की सह कॉल करत असेल तर आधी ते कॉल बॅकेंडकडे हलवा.
+> **Responses API ही सर्व्हर-साइडची बाब आहे.** तुमचे Python बॅकएंड स्थलांतरित करा; बॅकएंड फक्त विनंती पुढे पाठवत नसेल तर फ्रंटएंडचा HTTP करार बदलू नये — अशा वेळी भाषांतराचा एक स्तर काढून टाकण्यासाठी Responses विनंतीची रचना स्वीकारण्याचा विचार करा. फ्रंटएंड क्लायंट-साइड की वापरून OpenAI ला थेट कॉल करत असल्यास, ते कॉल आधी बॅकएंडकडे हलवा.
 
-### `@microsoft/ai-chat-protocol` चे डिप्रिसेशन
+### `@microsoft/ai-chat-protocol` अवमूल्यित
 
-`@microsoft/ai-chat-protocol` एनपीएम पॅकेज डिप्रिकेटेड झाले आहे आणि ते [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream) ने बदला पाहिजे. फ्रंटेंडमध्ये आढळल्यास:
+हे `@microsoft/ai-chat-protocol` npm पॅकेज अवमूल्यित झाले आहे आणि त्याऐवजी [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream)वापरावे. फ्रंटएंडमध्ये ते आढळल्यास:
 
-1. CDN स्क्रिप्ट टॅग बदला:
+1. CDN script tag बदला:
    ```html
    <!-- Before -->
    <script src="https://cdn.jsdelivr.net/npm/@microsoft/ai-chat-protocol@.../dist/iife/index.js"></script>
    <!-- After -->
    <script src="https://cdn.jsdelivr.net/npm/ndjson-readablestream@1.0.7/dist/ndjson-readablestream.umd.js"></script>
    ```
-2. `AIChatProtocolClient` ची इंस्टेंशिएशन (`new ChatProtocol.AIChatProtocolClient("/chat")`) काढा.
-3. `client.getStreamedCompletion(messages)` ची जागा थेट `fetch()` कॉलने बॅकेंड स्ट्रीमिंग एंडपॉइंटला द्या.
-4. `for await (const response of result)` च्या जागी `for await (const chunk of readNDJSONStream(response.body))` वापरा.
-5. प्रॉपर्टी प्रवेश `response.delta.content` / `response.error` कडून `chunk.delta.content` / `chunk.error` कडे बदला.
+2. काढून टाका `AIChatProtocolClient` इन्स्टॅन्शिएशन (`new ChatProtocol.AIChatProtocolClient("/chat")`).
+3. बदला `client.getStreamedCompletion(messages)` थेट `fetch()` बॅकएंड स्ट्रीमिंग endpoint ला कॉल करून.
+4. बदला `for await (const response of result)` याने `for await (const chunk of readNDJSONStream(response.body))`.
+5. प्रॉपर्टीचा ॲक्सेस यावरून बदला `response.delta.content` / `response.error` यावर `chunk.delta.content` / `chunk.error`.
 
 ---
 
 ## उद्दिष्टे
 
-- Azure OpenAI विरुद्ध Chat Completions किंवा जुने Completions वापरणाऱ्या सर्व Python कॉल साइट्सची गणना करा.
-- Python कोडबेससाठी स्थलांतर योजना आणि अनुक्रमण प्रस्तावित करा.
-- Responses API कडे सुरक्षित, लहान बदलाव करा.
-- कॉलर्सना Responses आउटपुट स्कीमा वापरायला अपडेट करा; मागील सुसंगततेचे व्रॅपर वापरू नका.
-- चाचण्या/लिंट्स चालवा; स्थलांतरामुळे उद्भवलेल्या लहान ब्रेक सुधारित करा.
-- लहान, पुनरावलोकनयोग्य बदल संच तयार करा आणि डीफ्ससह अंतिम सारांश द्या (कमिट करू नका).
+- Azure OpenAI साठी Chat Completions किंवा जुने Completions वापरणाऱ्या सर्व Python कॉल साइट्सची यादी करा.
+- Python कोडबेससाठी स्थलांतर योजना आणि क्रम सुचवा.
+- Responses API वर स्विच करण्यासाठी सुरक्षित, कमीत कमी संपादने लागू करा.
+- Responses आउटपुट स्कीमा वापरण्यासाठी कॉलर अद्ययावत करा; बॅकवर्ड-कॉम्पॅटिबिलिटी रॅपर नकोत.
+- चाचण्या चालवा/लिंट तपासा; स्थलांतरामुळे उद्भवलेल्या किरकोळ समस्या दुरुस्त करा.
+- लहान, पुनरावलोकनास सोपे बदलांचे संच तयार करा आणि diff सह अंतिम सारांश द्या (कमिट करू नका).
 
 ---
 
-## संरक्षण नियम
+## सुरक्षा नियम
 
-- फक्त Git कार्यक्षेत्रातील फाइल्समध्ये बदल करा. कधीही बाहेर लिहू नका.
-- मागील सुसंगतता शिम्स ठेवल्या पाहिजेत नाहीत; कोड नवीन API स्वरूपात स्थलांतरित करा.
-- टॉम्बस्टोन/ट्रांझिशन टिप्पण्या वा बॅकअप फाइल्स सोडू नका.
-- जर आधी स्ट्रीमिंग वापरले गेले असेल तर ते जपणूक करा; नाहीतर नॉन-स्ट्रीमिंग वापरा.
-- परवानगी मोडमध्ये असाल तर कमांड किंवा नेटवर्क कॉल्स चालवण्यापूर्वी मान्यता घ्या.
-- `git add`/`git commit`/`git push` चालवू नका; फक्त कार्यरत ट्री संपादने तयार करा.
+- फक्त git workspace मधील फाइल्समध्ये बदल करा. त्याबाहेर कधीही लिहू नका.
+- बॅकवर्ड-कॉम्पॅटिबिलिटी शिम्स ठेवू नका; कोडचे स्थलांतर नवीन API रचनेवर करा.
+- कालबाह्य/संक्रमण टिप्पण्या किंवा बॅकअप फाइल्स ठेवू नका.
+- आधी स्ट्रीमिंग वापरले असल्यास त्याचा अर्थ कायम ठेवा; अन्यथा नॉन-स्ट्रीमिंग वापरा.
+- मंजुरी मोडमध्ये असल्यास, कमांड किंवा नेटवर्क कॉल चालवण्यापूर्वी मंजुरी मागा.
+- चालवू नका `git add`/`git commit`/`git push`; फक्त working-tree मधील संपादने करा.
 
 ---
 
-## पाऊल 0: Azure OpenAI क्लायंट स्थलांतर (आधीच गरजेचे)
+## पायरी 0: Azure OpenAI क्लायंट स्थलांतर (पूर्वअट)
 
-जर कोडबेस `AzureOpenAI` किंवा `AsyncAzureOpenAI` कन्स्ट्रक्टर्स वापरत असेल तर आधीच ते मानक `OpenAI` / `AsyncOpenAI` कन्स्ट्रक्टर्सकडे स्थलांतर करा. Azure-विशिष्ट कन्स्ट्रक्टर्स `openai>=1.108.1` मध्ये डिप्रिकेटेड आहेत.
+कोडबेसमध्ये `AzureOpenAI` किंवा `AsyncAzureOpenAI` कन्स्ट्रक्टर वापरले असल्यास, आधी मानक `OpenAI` / `AsyncOpenAI` कन्स्ट्रक्टरकडे स्थलांतर करा. Azure-विशिष्ट कन्स्ट्रक्टर अवमूल्यित आहेत `openai>=1.108.1`.
 
-### का v1 API मार्ग?
+### v1 API मार्ग का?
 
-नवीन `/openai/v1` एंडपॉइंट `AzureOpenAI()` च्या ऐवजी मानक `OpenAI()` क्लायंट वापरतो, `api_version` पॅरामीटरची आवश्यकता नाही, आणि OpenAI व Azure OpenAI दोन्हीवर समान कार्य करतो. त्याच क्लायंट कोडमुळे भविष्यातील आवृत्ती व्यवस्थापन आवश्यक नाही.
+नवीन `/openai/v1` endpoint मानक `OpenAI()` क्लायंट वापरतो, `AzureOpenAI()`ऐवजी; यासाठी `api_version` पॅरामीटरची गरज नाही आणि OpenAI तसेच Azure OpenAI या दोन्हींसाठी तो सारखाच कार्य करतो. समान क्लायंट कोड भविष्यासाठी सज्ज आहे — आवृत्ती व्यवस्थापनाची गरज नाही.
 
 ### मुख्य बदल
 
-| पूर्वी | नंतर |
+| आधी | नंतर |
 |--------|-------|
 | `AzureOpenAI` | `OpenAI` |
 | `AsyncAzureOpenAI` | `AsyncOpenAI` |
 | `azure_endpoint` | `base_url` |
 | `azure_ad_token_provider` | `api_key` |
-| `api_version=...` | पूर्णपणे काढा |
+| `api_version=...` | पूर्णपणे काढून टाका |
 
-### स्वच्छता तपासणी यादी
+### स्वच्छता तपासणीसूची
 
-- क्लायंट तयार करताना `api_version` आर्ग्युमेंट काढा.
-- `.env`, अ‍ॅप सेटिंग्ज, Bicep/इन्फ्रा फाइल्समधून `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` एन्व्ह वेरिएबल काढा.
-- `.env`, अ‍ॅप सेटिंग्ज, Bicep/इन्फ्रा आणि चाचणी फिक्स्चरमध्ये `AZURE_OPENAI_CLIENT_ID` चे नाव बदलून `AZURE_CLIENT_ID` करा (मानक Azure Identity SDK कन्व्हेन्शन).
-- `requirements.txt` किंवा `pyproject.toml` मध्ये `openai>=1.108.1` सुनिश्चित करा.
+- काढून टाका `api_version` क्लायंट तयार करताना दिलेला argument.
+- काढून टाका `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` यांमधील environment variables `.env`, app settings आणि Bicep/infra फाइल्स.
+- नाव बदला `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` मध्ये `.env`, app settings, Bicep/infra आणि चाचणी fixtures मध्ये (Azure Identity SDK ची मानक पद्धत).
+- याची खात्री करा `openai>=1.108.1` मध्ये `requirements.txt` किंवा `pyproject.toml`.
 
-### वातावरण वेरिएबल स्थलांतर
+### पर्यावरण व्हेरिएबलचे स्थलांतर
 
-| जुने एन्व्ह वेरिएबल | कृती | टीपा |
+| जुना env var | कृती | टिपा |
 |-------------|--------|-------|
-| `AZURE_OPENAI_VERSION` | **काढा** | v1 एंडपॉइंटसह `api_version` आवश्यक नाही |
-| `AZURE_OPENAI_API_VERSION` | **काढा** | वरच्याचप्रमाणे |
-| `AZURE_OPENAI_CLIENT_ID` | **नाव बदला** → `AZURE_CLIENT_ID` | `ManagedIdentityCredential(client_id=...)` साठी मानक Azure Identity SDK कन्व्हेन्शन |
-| `AZURE_OPENAI_ENDPOINT` | **ठेवा** | `base_url` तयार करण्यासाठी आवश्यक आहे |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **ठेवा** | `responses.create` मध्ये `model` पॅरामीटर म्हणून वापरले जाते |
-| `AZURE_OPENAI_API_KEY` | **ठेवा** | की-आधारित प्रमाणीकरणासाठी `api_key` म्हणून वापरले जाते |
+| `AZURE_OPENAI_VERSION` | **काढून टाका** | v1 endpoint सह `api_version` आवश्यक नाही |
+| `AZURE_OPENAI_API_VERSION` | **काढून टाका** | वरीलप्रमाणेच |
+| `AZURE_OPENAI_CLIENT_ID` | **नाव बदला** → `AZURE_CLIENT_ID` | यासाठीची Azure Identity SDK ची मानक पद्धत `ManagedIdentityCredential(client_id=...)` |
+| `AZURE_OPENAI_ENDPOINT` | **ठेवा** | तरीही आवश्यक आहे `base_url` तयार करण्यासाठी |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **ठेवा** | म्हणून वापरले जाते `model` पॅरामीटर म्हणून `responses.create` |
+| `AZURE_OPENAI_API_KEY` | **ठेवा** | म्हणून वापरले जाते `api_key` की-आधारित प्रमाणीकरणासाठी |
 
-क्लायंट सेटअप कोड उदाहरणांसाठी (सिंक, अ‍ॅसिंक, EntraID, API की, मल्टी-टेनंट), पहा [cheat-sheet.md](./references/cheat-sheet.md).
+क्लायंट सेटअपच्या कोड उदाहरणांसाठी (सिंक, असिंक, EntraID, API की, मल्टी-टेनंट), पहा [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## पाऊल 1: जुने कॉल साइट शोधा
+## पायरी 1: जुने कॉल साइट्स शोधा
 
-स्थलांतर आवश्यक असलेल्या सर्व कॉल साइट्स शोधण्यासाठी [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) स्क्रिप्ट चालवा:
+चालवा [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) स्थलांतर आवश्यक असलेल्या सर्व कॉल साइट्स शोधण्यासाठी स्क्रिप्ट:
 
 ```bash
 python skills/azure-openai-to-responses/scripts/detect_legacy.py .
 ```
 
-किंवा हे शोध स्वतः करा — प्रत्येक जुळणारा स्थलांतराचा उद्देश आहे:
+किंवा हे शोध स्वतः चालवा — प्रत्येक जुळणी स्थलांतराचे लक्ष्य आहे:
 
 ```bash
-# लेगसी API कॉल्स (पुन्हा लिहावे लागेल)
+# Legacy API calls (must rewrite)
 rg "chat\.completions\.create"
 rg "ChatCompletion\.create"
 rg "Completion\.create"
 
-# बंद केलेले Azure क्लायंट कंस्ट्रक्टर्स (बदला करावा लागेल)
+# Deprecated Azure client constructors (must replace)
 rg "AzureOpenAI\("
 rg "AsyncAzureOpenAI\("
 
-# प्रतिसादाचे स्वरूप उपलब्धीचे नमुने (अपडेट करणे आवश्यक आहे)
+# Response shape access patterns (must update)
 rg "choices\[0\]\.message\.content"
 rg "choices\[0\]\.delta\.content"
 rg "choices\[0\]\.message\.function_call"
 rg "choices\[0\]\.message\.tool_calls"
 
-# जुना नेस्टेड फॉर्मॅटमधील टूल डिफिनिशन्स (सोप्या स्वरूपात मदत करा)
+# Tool definitions in old nested format (must flatten)
 rg '"function":\s*{\s*"name"'
 rg "pydantic_function_tool"
 
-# जुना फॉर्मॅटमधील टूल निकाल (function_call_output मध्ये रूपांतर करावे)
+# Tool results in old format (must convert to function_call_output)
 rg '"role":\s*"tool"'
 rg '"tool_call_id"'
 
-# बंद केलेले पॅरामीटर्स (काढून टाकावे किंवा नाव बदलावे)
+# Deprecated parameters (must remove or rename)
 rg "response_format"
-rg "max_tokens\b"        # max_output_tokens असे नाव द्या
+rg "max_tokens\b"        # rename to max_output_tokens
 rg "['\"]seed['\"]"      # remove entirely
 
-# बंद केलेले env व्हेरिएबल्स (साफसफाई करा)
+# Deprecated env vars (clean up)
 rg "AZURE_OPENAI_API_VERSION|AZURE_OPENAI_VERSION"
-rg "AZURE_OPENAI_CLIENT_ID"  # AZURE_CLIENT_ID असावे
+rg "AZURE_OPENAI_CLIENT_ID"  # should be AZURE_CLIENT_ID
 
-# GitHub मॉडेल्स एंडपॉइंट्स (काढून टाका — Responses APIला समर्थित नाही)
+# GitHub Models endpoints (must remove — Responses API not supported)
 rg "models\.github\.ai|models\.inference\.ai\.azure"
 
-# फ्रेमवर्क-स्तरीय लेगसी नमुने (अपडेट करणे आवश्यक आहे)
-rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: OpenAIChatClient ने बदला करा
-rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: use_responses_api=True आवश्यक आहे
+# Framework-level legacy patterns (must update)
+rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: replace with OpenAIChatClient
+rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: needs use_responses_api=True
 
-# चाचणी पायाभूत सुविधा (अपडेट करणे आवश्यक आहे)
+# Test infrastructure (must update)
 rg "ChatCompletionChunk|AsyncCompletions\.create" tests/
 rg "_azure_ad_token_provider" tests/
 rg "prompt_filter_results|content_filter_results" tests/
 rg "choices\[0\]" tests/
 
-# कंटेंट फिल्टर त्रुटी बॉडी ऍक्सेस (अपडेट करा — रचना बदलली आहे)
+# Content filter error body access (must update — structure changed)
 rg 'innererror.*content_filter_result|error\.body\["innererror"\]'
-rg "content_filter_result\[" # जुना एकवचनी स्वरूप — आता content_filter_results (बहुवचनी) content_filters ऍरेमध्ये आहे
+rg "content_filter_result\[" # old singular form — now content_filter_results (plural) inside content_filters array
 
-# Chat Completions एंडपॉइंटसाठी रॉ HTTP कॉल्स (URL अपडेट करा)
+# Raw HTTP calls to Chat Completions endpoint (must update URL)
 rg "/openai/deployments/.*/chat/completions"
 rg "api-version="
 ```
 
-### नियम (ओळखा आणि पुन्हा लिहा)
+### अनुमानाधारित नियम (शोध आणि पुनर्लेखन)
 
 - **Chat Completions क्लायंट**: `client.chat.completions.create` → `client.responses.create(...)`.
-
 - **Azure क्लायंट कन्स्ट्रक्टर**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
-- **टूल्स**: फंक्शन-कॉलिंग टूल डिफिनिशन्सचे नेस्टेड फॉरमॅट (`{"type": "function", "function": {"name": ...}}`) मधून फ्लॅट Responses फॉरमॅट (`{"type": "function", "name": ...}`) येथे कन्व्हर्ट करा; `tool_choice` वापरा; टूल निकाल परत करा `{"type": "function_call_output", "call_id": ..., "output": ...}` आयटम्स (नाहीतर `{"role": "tool", ...}`).
-- **टूल राऊंड-ट्रिप्स**: जेव्हा मॉडेल फंक्शन कॉल परत करते, तेव्हा `response.output` आयटम संभाषणात जोडा (मॅन्युअल `{"role": "assistant", "tool_calls": [...]}` डिक्ट नाही), नंतर प्रत्येकी निकालासाठी `function_call_output` आयटम जोडा.
-- **फ्यु-शॉट टूल उदा.**: जर संभाषणामध्ये हार्डकोडेड टूल कॉल उदाहरणे असतील, तर त्यांना `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` आयटम्समध्ये रूपांतरित करा. IDs नेहमी `fc_` वर सुरू होणे आवश्यक आहे.
-- **`pydantic_function_tool()`**: हा हेल्पर अजूनही जुना नेस्टेड फॉरमॅट तयार करतो आणि `responses.create()` सोबत **सुसंगत नाही**. मॅन्युअल टूल डिफिनिशन्स किंवा फ्लॅटिंग wrapper वापरून बदल करा.
-- **मल्टी-टर्न**: अॅपमध्ये संभाषण इतिहास सांगा; मागील टर्न `input` आयटम्सद्वारे पास करा.
-- **फॉरमॅटिंग**: Chat च्या टॉप-लेव्हल `response_format` चा वापर टाळा, Responses मध्ये `text.format` वापरा. कॅनॉनिकल स्वरूप: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
-- **कंटेंट आयटम्स**: Chat मध्ये `content[].type: "text"` बदला Responses मध्ये `content[].type: "input_text"` असे, वापरकर्ता/सिस्टम टर्नसाठी.
-- **इमेज कंटेंट आयटम्स**: Chat मध्ये `content[].type: "image_url"` च्या जागी Responses मध्ये `content[].type: "input_image"` वापरा. `image_url` फील्ड एक नेस्टेड ऑब्जेक्ट `{"url": "..."}` मधून फ्लॅट स्ट्रिंगमध्ये बदलेल. पूर्व आणि नंतरच्या उदाहरणांसाठी चीट शीट बघा.
-- **रिजनिंग प्रयत्न**: **फक्त तेव्हाच `reasoning` माईग्रेट करा जे मूळ कोडमध्ये आधीपासून आहे**.
-- **कंटेंट फिल्टर त्रुटी हँडलिंग**: त्रुटीचा बॉडी स्ट्रक्चर बदलला आहे. Chat Completions मध्ये `error.body["innererror"]["content_filter_result"]` (एकवचन); Responses API मध्ये `error.body["content_filters"][0]["content_filter_results"]` (बहुवचन, अर्रेमध्ये). ज्या कोडने `innererror` ला ऍक्सेस केले आहे तो `KeyError` देते. नवीन पथ वापरा.
-- **रॉ HTTP कॉल्स**: जर अॅप थेट Azure OpenAI REST API कॉल करत असेल (`requests`, `httpx` इत्यादीद्वारे) `/openai/deployments/{name}/chat/completions?api-version=...`, तर ते `/openai/v1/responses` मध्ये पुनर्लेखन करा. रिक्वेस्ट बॉडी बदलते: `messages` → `input`, `max_output_tokens` जोडा आणि `store: false`, `api-version` क्वेरी पॅराम काढा. रिस्पॉन्स बॉडी बदलते: `choices[0].message.content` → `output[0].content[0].text` (टीप: `output_text` हे SDK चं एक सोयीचे प्रॉपर्टी असून ते थेट REST JSON मध्ये नसतं).
+- **साधने**: नेस्टेड स्वरूपातील function-calling साधनांच्या व्याख्या (`{"type": "function", "function": {"name": ...}}`) Responses च्या सपाट स्वरूपात रूपांतरित करा (`{"type": "function", "name": ...}`); वापरा `tool_choice`; साधनांचे परिणाम `{"type": "function_call_output", "call_id": ..., "output": ...}` आयटम म्हणून परत द्या (म्हणून नाही `{"role": "tool", ...}`).
+- **साधनांचे round-trip व्यवहार**: मॉडेल function calls परत करते तेव्हा, जोडा `response.output` संभाषणातील आयटम (मॅन्युअल `{"role": "assistant", "tool_calls": [...]}` dict), नंतर जोडा `function_call_output` प्रत्येक निकालासाठी आयटम.
+- **Few-shot साधन उदाहरणे**: संभाषणात हार्डकोड केलेली साधन-कॉल उदाहरणे असल्यास, त्यांचे रूपांतर करा `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` आयटममध्ये. IDs ची सुरुवात याने झाली पाहिजे `fc_`.
+- **`pydantic_function_tool()`**: हा helper अजूनही जुना nested format तयार करतो आणि तो **सुसंगत नाही** याच्याशी `responses.create()`. मॅन्युअल tool definitions किंवा flattening wrapper वापरून बदला.
+- **अनेक टर्न**: अॅपमध्ये संभाषणाचा इतिहास कायम ठेवा; मागील turns यांद्वारे पाठवा `input` आयटम.
+- **स्वरूपन**: Chat चे top-level `response_format` याने बदला `text.format` Responses मध्ये. प्रमाणित आकार: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
+- **Content items**: Chat `content[].type: "text"` Responses ने बदला `content[].type: "input_text"` वापरकर्ता/system turns साठी.
+- **Image content items**: Chat `content[].type: "image_url"` Responses ने बदला `content[].type: "input_image"`. `image_url` field बदलून nested object `{"url": "..."}` एक सपाट string होते. आधीची/नंतरची उदाहरणे cheat sheet मध्ये पहा.
+- **Reasoning effort**: **फक्त ते स्थलांतरित करा `reasoning` जर ते आधीपासून मूळ कोडमध्ये असेल**.
+- **Content filter त्रुटी हाताळणी**: त्रुटीच्या body ची रचना बदलली आहे. Chat Completions मध्ये वापरले होते `error.body["innererror"]["content_filter_result"]` (एकवचनी); Responses API मध्ये वापरले जाते `error.body["content_filters"][0]["content_filter_results"]` (अॅरेमधील अनेकवचनी). याचा प्रवेश करणारा कोड `innererror` त्रुटी देईल `KeyError`. नवीन path वापरण्यासाठी पुन्हा लिहा.
+- **Raw HTTP calls**: अॅप थेट Azure OpenAI REST API ला कॉल करत असल्यास (द्वारे `requests`, `httpx`, इत्यादी.) वापरून `/openai/deployments/{name}/chat/completions?api-version=...`, पुन्हा लिहून वापरा `/openai/v1/responses`. विनंतीचा body बदलतो: `messages` → `input`, जोडा `max_output_tokens` आणि `store: false`, काढा `api-version` query param. प्रतिसादाचा body बदलतो: `choices[0].message.content` → `output[0].content[0].text` (टीप: `output_text` ही SDK ची सोयीची property आहे; raw REST JSON मध्ये ती नसते).
 
 ---
 
-## स्टेप 2: माईग्रेशन लागू करा
+## पायरी 2: स्थलांतर लागू करा
 
-### माईग्रेशन नोट्स (Chat Completions → Responses)
+### स्थलांतराच्या नोंदी (Chat Completions → Responses)
 
-- **माईग्रेट का करायचे**: Responses हा टेक्स्ट, टूल्स आणि स्ट्रीमिंगसाठी एकत्रित API आहे; Chat Completions जुनाट आहे. GPT-5 सह Responses सर्वोत्तम कामगिरीसाठी आवश्यक आहे.
-- **HTTP**: Azure एंडपॉईंट `/openai/deployments/{name}/chat/completions` वरून `/openai/v1/responses` मध्ये बदलतो.
-- **फील्डस्**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` जसेचे तसे राहते.
-- **फॉरमॅटिंग**: `response_format` → `text.format` (योग्य ऑब्जेक्टसह).
-- **कंटेंट आयटम्स**: System/User टर्नसाठी Chat मध्ये `content[].type: "text"` बदला Responses मध्ये `content[].type: "input_text"`.
-- **इमेज कंटेंट आयटम्स**: Chat मध्ये `content[].type: "image_url"` बदला Responses मध्ये `content[].type: "input_image"`. `image_url` फील्ड `{"image_url": {"url": "..."}}` पासून `{"image_url": "..."}` (साधा स्ट्रिंग — HTTPS URL किंवा `data:image/...;base64,...` डेटा URI) मध्ये बदला.
+- **स्थलांतर का करावे**: Responses हा मजकूर, साधने आणि streaming साठी एकत्रित API आहे; Chat Completions जुना पर्याय आहे. GPT-5 सह सर्वोत्तम कामगिरीसाठी Responses आवश्यक आहे.
+- **HTTP**: Azure endpoint यावरून बदलतो `/openai/deployments/{name}/chat/completions` याकडे `/openai/v1/responses`.
+- **Fields**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` तसेच राहते.
+- **स्वरूपन**: `response_format` → `text.format` योग्य object सह
+- **Content items**: Chat `content[].type: "text"` Responses ने बदला `content[].type: "input_text"` system/आणि user turns साठी.
+- **Image content items**: Chat `content[].type: "image_url"` Responses ने बदला `content[].type: "input_image"`. याचे `image_url` field यावरून `{"image_url": {"url": "..."}}` यामध्ये सपाट करा `{"image_url": "..."}` (एक साधा string — HTTPS URL किंवा `data:image/...;base64,...` data URI).
 
 ### पॅरामीटर मॅपिंग संदर्भ
 
 | Chat Completions | Responses API |
 |-----------------|---------------|
 | `prompt` | `input` |
-| `messages` | `input` (आयटम्सची अ‍ॅरे) |
+| `messages` | `input` (आयटमचा अॅरे) |
 | `max_tokens` | `max_output_tokens` |
-| `response_format` | `text.format` (ऑब्जेक्ट) |
-| `temperature` | `temperature` (बदलेले नाही) |
-| `stop` | `stop` (बदलेले नाही) |
-| `frequency_penalty` | `frequency_penalty` (बदलेले नाही) |
-| `presence_penalty` | `presence_penalty` (बदलेले नाही) |
-| `tools` / function-calling | `tools` (बदलेले नाही) |
-| `seed` | **काढून टाका** (सपोर्टेड नाही) |
-| `store` | `store` (सेट करा `false`) |
+| `response_format` | `text.format` (object) |
+| `temperature` | `temperature` (बदल नाही) |
+| `stop` | `stop` (बदल नाही) |
+| `frequency_penalty` | `frequency_penalty` (बदल नाही) |
+| `presence_penalty` | `presence_penalty` (बदल नाही) |
+| `tools` / function-calling | `tools` (बदल नाही) |
+| `seed` | **काढून टाका** (समर्थित नाही) |
+| `store` | `store` (यावर सेट करा `false`) |
 | `content[].type: "text"` | `content[].type: "input_text"` |
 | `content[].type: "image_url"` | `content[].type: "input_image"` |
-| `"image_url": {"url": "..."}` | `"image_url": "..."` (फ्लॅट स्ट्रिंग) |
+| `"image_url": {"url": "..."}` | `"image_url": "..."` (सपाट string) |
 
-पूर्णपूर्व आणि नंतरच्या कोड उदाहरणांसाठी [cheat-sheet.md](./references/cheat-sheet.md) पहा.
+संपूर्ण आधीच्या/नंतरच्या कोड उदाहरणांसाठी, पहा [cheat-sheet.md](./references/cheat-sheet.md).
 
-टेस्ट इन्फ्रास्ट्रक्चर माईग्रेशनसाठी (मॉक्स, स्नॅपशॉट्स, अ‍ॅसर्शन) [test-migration.md](./references/test-migration.md) पहा.
+चाचणी इन्फ्रास्ट्रक्चर स्थलांतरासाठी (mocks, snapshots, assertions), पहा [test-migration.md](./references/test-migration.md).
 
-त्रुटी निराकरण आणि लेक्शीन्ससाठी [troubleshooting.md](./references/troubleshooting.md) पहा.
-
----
-
-## डेटा रिटेन्शन आणि स्थिती
-
-- सर्व Responses विनंत्यांवर `store: false` सेट करा.
-- मागील मेसेज ID किंवा सर्व्हर-संग्रहीत संदर्भावर अवलंबून राहू नका; स्थिती क्लायंट-व्यवस्थापित ठेवा आणि मेटाडेटा कमी करा.
+त्रुटी आणि संभाव्य अडचणींच्या निवारणासाठी, पहा [troubleshooting.md](./references/troubleshooting.md).
 
 ---
 
-## स्वीकार्यता निकष
+## डेटा राखून ठेवणे आणि स्थिती
 
-### कोड-स्तरीय गेट्स (सर्व पास व्हावेत)
-
-- [ ] `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` साठी माईग्रेट केलेल्या फाइल्समध्ये जुळणारे कोणतेही नसेल.
-- [ ] `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` साठी शून्य मॅचेस — सर्व कन्स्ट्रक्टर `OpenAI`/`AsyncOpenAI` वापरतात v1 एंडपॉईंटसह.
-- [ ] `rg "models\.github\.ai|models\.inference\.ai\.azure"` साठी शून्य मॅचेस — GitHub Models कोड काढलेले.
-- [ ] `rg "OpenAIChatCompletionClient"` साठी शून्य मॅचेस — MAF 1.0.0+ कोड `OpenAIChatClient` वापरतो (जो Responses API वापरतो). प्री-1.0.0 मध्ये `agent-framework-openai>=1.0.0` मध्ये अपग्रेड करा.
-- [ ] सर्व `ChatOpenAI(...)` कॉल्स मध्ये `use_responses_api=True` आहे.
-- [ ] `rg "choices\[0\]"` साठी शून्य मॅचेस — सर्व प्रतिसादासाठी ऍक्सेस `resp.output_text` किंवा Responses आउटपुट स्कीमा वापरते.
-- [ ] टॉप लेव्हलवर `response_format` नाही; सर्व स्ट्रक्चर्ड आउटपुट `text={"format": {...}}` वापरतो.
-- [ ] `openai>=1.108.1` आणि `azure-identity` `requirements.txt` किंवा `pyproject.toml` मध्ये; dependency पुन्हा इन्स्टॉल केलेली.
-- [ ] प्रत्येक `responses.create` कॉलवर `store=False` सेट केलेले.
-- [ ] क्लायंट कन्स्ट्रक्शनमध्ये `api_version` नाही; `AZURE_OPENAI_API_VERSION` एन्व्ह फाइल्स आणि इन्फ्रातून काढले आहे.
-
-### टेस्ट इन्फ्रास्ट्रक्चर गेट्स (सर्व पास व्हावेत)
-
-- [ ] `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/` साठी शून्य मॅचेस.
-- [ ] `rg "_azure_ad_token_provider" tests/` साठी शून्य मॅचेस — अ‍ॅसर्शन अपडेट केलेले आहेत `isinstance(client, AsyncOpenAI)` किंवा `base_url` तपासण्यासाठी.
-- [ ] `rg "prompt_filter_results|content_filter_results" tests/` साठी शून्य मॅचेस — Azure-विशिष्ट फिल्टर मॉक्स काढलेले.
-- [ ] मॉक फिक्स्चर्स `kwargs.get("input")` वापरतात, `kwargs.get("messages")` नाही.
-- [ ] स्नॅपशॉट / गोल्डन फाइल्स Responses स्ट्रीमिंग स्वरूपात अपडेट केल्या (कोणतीही `choices[0]`, `function_call`, `logprobs` नाहीत).
-- [ ] सर्व टेस्ट अपडेट्सनंतर `pytest` शून्य यश-अपयशांसह पास झाला.
-
-### वर्तणुकीचे निकष (मॅन्युअली किंवा टेस्ट हर्नेसद्वारे तपासा)
-
-- [ ] **मूलभूत पूर्णता**: नॉन-स्ट्रीमिंग `responses.create` रिक्त नसलेले `output_text` परत करते.
-- [ ] **स्ट्रीम समता**: मूळ कोडने स्ट्रीमिंग वापरले असल्यास, माईग्रेटेड कोड स्ट्रीम करतो आणि रिक्त नसलेल्या `response.output_text.delta` इव्हेंट्स यील्ड करतो.
-- [ ] **स्ट्रक्चर्ड आउटपुट**: `text.format` वापरता `json_schema` सह, `json.loads(resp.output_text)` यशस्वी होते आणि स्कीमाशी जुळते.
-- [ ] **टूल-कॉल लूप**: टूल्स वापरले असतील तर मॉडेल टूल कॉल्स करते, अॅप त्यांना अंमलात आणतो, आणि नंतरच्या विनंतीमध्ये अंतिम `output_text` परत येतो (अमर्यादित लूप नाही).
-- [ ] **असिंक्रोनस समता**: जर `AsyncAzureOpenAI` वापरले असेल, तर `AsyncOpenAI` समतुल्य `await` सह काम करते.
-- [ ] **त्रुटी दर**: माईग्रेशनपूर्वीच्या तुलनेत कोणतीही नवीन 400/401/404 त्रुटी नाहीत.
-
-### देयके
-
-- संपादित फाइल्सचा सारांश, पूर्व/नंतर लेगसी कॉल साइट्सची गणना, पुढील पावले.
-- बदल कार्यप्रवाहातील संपादने आहेत (कोणतेही कमिट नाहीत).
+- सेट करा `store: false` सर्व Responses विनंत्यांवर.
+- मागील message IDs किंवा सर्व्हरवर साठवलेल्या संदर्भावर अवलंबून राहू नका; स्थिती क्लायंटकडे व्यवस्थापित ठेवा आणि metadata कमीत कमी ठेवा.
 
 ---
 
-## SDK आवृत्ती आवश्यकता
+## स्वीकृती निकष
+
+### कोड-स्तरीय अटी (सर्व उत्तीर्ण झाले पाहिजेत)
+
+- [ ] यासाठी एकही जुळणारा परिणाम नाही `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` स्थलांतरित फाइल्समध्ये.
+- [ ] यासाठी एकही जुळणारा परिणाम नाही `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — सर्व constructors वापरतात `OpenAI`/`AsyncOpenAI` v1 endpoint सह.
+- [ ] यासाठी एकही जुळणारा परिणाम नाही `rg "models\.github\.ai|models\.inference\.ai\.azure"` — GitHub Models कोड मार्ग काढून टाकले आहेत.
+- [ ] यासाठी एकही जुळणारा परिणाम नाही `rg "OpenAIChatCompletionClient"` — MAF 1.0.0+ कोड वापरतो `OpenAIChatClient` (जो Responses API वापरतो). 1.0.0 पूर्वीच्या आवृत्तीत, यावर upgrade करा `agent-framework-openai>=1.0.0`.
+- [ ] सर्व `ChatOpenAI(...)` कॉलमध्ये हे समाविष्ट आहे `use_responses_api=True`.
+- [ ] यासाठी एकही जुळणारा परिणाम नाही `rg "choices\[0\]"` — सर्व प्रतिसाद प्रवेश वापरतात `resp.output_text` किंवा Responses output schema.
+- [ ] नाही `response_format` top level वर; सर्व structured output वापरते `text={"format": {...}}`.
+- [ ] `openai>=1.108.1` आणि `azure-identity` यामध्ये `requirements.txt` किंवा `pyproject.toml`; dependencies पुन्हा स्थापित केल्या आहेत.
+- [ ] `store=False` प्रत्येकावर सेट करा `responses.create` कॉल.
+- [ ] नाही `api_version` क्लायंट तयार करताना; `AZURE_OPENAI_API_VERSION` env files आणि infra मधून काढले आहे.
+
+### चाचणी इन्फ्रास्ट्रक्चरच्या अटी (सर्व उत्तीर्ण झाले पाहिजेत)
+
+- [ ] यासाठी एकही जुळणारा परिणाम नाही `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
+- [ ] यासाठी एकही जुळणारा परिणाम नाही `rg "_azure_ad_token_provider" tests/` — assertions अद्ययावत करून तपासतात `isinstance(client, AsyncOpenAI)` किंवा `base_url`.
+- [ ] यासाठी एकही जुळणारा परिणाम नाही `rg "prompt_filter_results|content_filter_results" tests/` — Azure-विशिष्ट filter mocks काढून टाकले आहेत.
+- [ ] Mock fixtures वापरतात `kwargs.get("input")` नाही `kwargs.get("messages")`.
+- [ ] Snapshot / golden files Responses streaming आकारानुसार अद्ययावत केल्या आहेत (नाही `choices[0]`, `function_call`, `logprobs`, इत्यादी.).
+- [ ] `pytest` सर्व चाचणी अद्ययावत केल्यानंतर शून्य अपयशांसह उत्तीर्ण होते.
+
+### वर्तनविषयक अटी (स्वतः तपासा किंवा test harness द्वारे पडताळा)
+
+- [ ] **मूलभूत completion**: streaming नसलेला `responses.create` रिकामा नसलेला प्रतिसाद देतो `output_text`.
+- [ ] **Stream समानता**: मूळ कोडमध्ये streaming वापरले असल्यास, स्थलांतरित कोड streaming करतो आणि `response.output_text.delta` रिकामे नसलेले deltas असलेल्या events देतो.
+- [ ] **Structured output**: वापरत असल्यास `text.format` यासह `json_schema`, `json.loads(resp.output_text)` यशस्वी होते आणि schema शी जुळते.
+- [ ] **Tool-call loop**: साधने वापरली असल्यास, मॉडेल tool calls देते, अॅप त्यांची अंमलबजावणी करते आणि पाठपुराव्याची विनंती अंतिम प्रतिसाद देते `output_text` (अनंत loop नाही).
+- [ ] **Async समानता**: जर `AsyncAzureOpenAI` वापरले असेल, तर `AsyncOpenAI` यासह समतुल्य काम करते `await`.
+- [ ] **त्रुटी दर**: नवीन 400 त्रुटी नाहीत/401/स्थलांतरापूर्वीच्या आधाररेषेच्या तुलनेत 404 त्रुटी.
+
+### डिलिव्हरेबल्स
+
+- सारांशात संपादित फाइल्स, जुन्या call sites ची आधीची/नंतरची संख्या आणि पुढील पायऱ्या समाविष्ट आहेत.
+- बदल फक्त working tree मधील संपादने आहेत (कोणतेही commits नाहीत).
+
+---
+
+## SDK आवृत्तीच्या आवश्यकता
 
 | पॅकेज | किमान आवृत्ती |
 |---------|----------------|
 | `openai` | `>=1.108.1` |
-| `azure-identity` | लेटेस्ट (EntraID ऑथसाठी) |
+| `azure-identity` | नवीनतम (EntraID प्रमाणीकरणासाठी) |
 
 ---
 
 ## संदर्भ
 
-- [चीट शीट — सर्व कोड स्निपेट्स](./references/cheat-sheet.md)
-- [टेस्ट माईग्रेशन — मॉक, स्नॅपशॉट्स, अ‍ॅसर्शन](./references/test-migration.md)
-- [त्रुटी निराकरण — त्रुटी, धोका तालिका, अडचणी](./references/troubleshooting.md)
-- [detect_legacy.py — स्वयंचलित स्कॅनर](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
-- [Azure OpenAI स्टार्टर किट](https://aka.ms/openai/start)
-- [Azure OpenAI Responses API डॉक्स](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
+- [Cheat Sheet — सर्व कोड snippets](./references/cheat-sheet.md)
+- [चाचणी स्थलांतर — mocks, snapshots, assertions](./references/test-migration.md)
+- [समस्यानिवारण — त्रुटी, जोखीम तक्ता, संभाव्य अडचणी](./references/troubleshooting.md)
+- [detect_legacy.py — स्वयंचलित scanner](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
+- [Azure OpenAI Starter Kit](https://aka.ms/openai/start)
+- [Azure OpenAI Responses API दस्तऐवज](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
 - [Azure OpenAI API आवृत्ती जीवनचक्र](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
 - [OpenAI Responses API संदर्भ](https://platform.openai.com/docs/api-reference/responses)
 

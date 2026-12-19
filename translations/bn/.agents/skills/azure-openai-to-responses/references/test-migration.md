@@ -1,12 +1,12 @@
-# টেস্ট অবকাঠামোর মাইগ্রেশন
+# টেস্ট অবকাঠামো স্থানান্তর
 
-যখন একটি কোডবেস Chat Completions থেকে Responses API তে মাইগ্রেট করা হয়, **টেস্টগুলি পূর্বানুমিত উপায়ে ভেঙে যায়**। এই রেফারেন্সে কী ঠিক করতে হবে তা আলোচনা করা হয়েছে।
+কোনো কোডবেস Chat Completions থেকে Responses API-তে স্থানান্তর করার সময়, **পরীক্ষাগুলো অনুমেয়ভাবেই ভেঙে যায়**. কী কী ঠিক করতে হবে, এই নির্দেশিকায় তা তুলে ধরা হয়েছে।
 
 ---
 
-## স্ট্রিমিং রেসপন্স (Python pytest) মক করা
+## স্ট্রিমিং রেসপন্স মক করা (Python pytest)
 
-### প্রধান মক ক্লাসসমূহ
+### মূল মক ক্লাস
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # স্পেস সংরক্ষণ করুন: প্রথম শব্দ ছাড়া সব শব্দের আগে স্পেস যোগ করুন
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### মেসেজ কন্টেন্ট দ্বারা মক রেসপন্স রাউটিং করা
+### মেসেজের বিষয়বস্তু অনুযায়ী মক রেসপন্স রাউট করা
 
-বাস্তব অ্যাপ্লিকেশনগুলো প্রম্পটের ভিত্তিতে বিভিন্ন উত্তর প্রদান করে। `input` দ্বারা রাউট করুন (না `messages`):
+বাস্তব অ্যাপগুলো প্রম্পট অনুযায়ী ভিন্ন উত্তর দেয়। রাউটিংয়ের জন্য `input` (নয়, বরং `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Responses API 'input' ব্যবহার করে 'messages' নয়
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,22 +54,22 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### মাঙ্কিপ্যাচ পথসমূহ
+### Monkeypatch পাথ
 
-| ক্লায়েন্ট টাইপ | মাঙ্কিপ্যাচ পথ |
+| ক্লায়েন্টের ধরন | Monkeypatch পাথ |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (sync) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (সিঙ্ক) | `openai.resources.responses.Responses.create` |
 
 > **আগে** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **পরে** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### পূর্ণ ফিক্সচার উদাহরণ
+### সম্পূর্ণ ফিক্সচার উদাহরণ
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... MockResponseEvent এবং AsyncResponseIterator ক্লাসগুলি এখানে ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,24 +83,24 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## ১। মক ফিক্সচার আপডেট করুন
+## ১. মক ফিক্সচার হালনাগাদ করুন
 
-`ChatCompletionChunk`-ভিত্তিক মকগুলিকে উপরের `MockResponseEvent` / `AsyncResponseIterator` প্যাটার্ন দিয়ে প্রতিস্থাপন করুন। মূল পরিবর্তনগুলি:
+প্রতিস্থাপন করুন `ChatCompletionChunk`-ভিত্তিক মকগুলোকে ওপরের `MockResponseEvent` / `AsyncResponseIterator` প্যাটার্ন দিয়ে। মূল পরিবর্তনগুলো হলো:
 
 | আগে (Chat Completions মক) | পরে (Responses মক) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` ইন চঙ্ক | `event.type == "response.completed"` |
-| Azure-নির্দিষ্ট `prompt_filter_results` চঙ্ক | সম্পূর্ণরূপে অপসারণ করুন |
-| Azure-নির্দিষ্ট `content_filter_results` প্রতি চয়েস | সম্পূর্ণরূপে অপসারণ করুন |
-| মকে `kwargs.get("messages")` | মকে `kwargs.get("input")` |
+| `finish_reason="stop"` চাঙ্কে | `event.type == "response.completed"` |
+| Azure-নির্দিষ্ট `prompt_filter_results` চাঙ্ক | সম্পূর্ণ সরিয়ে ফেলুন |
+| Azure-নির্দিষ্ট `content_filter_results` প্রতি চয়েসে | সম্পূর্ণ সরিয়ে ফেলুন |
+| `kwargs.get("messages")` মকে | `kwargs.get("input")` মকে |
 
 ---
 
-## ২। স্ন্যাপশট / গোল্ডেন ফাইল আপডেট করুন
+## ২. স্ন্যাপশট / গোল্ডেন ফাইল হালনাগাদ করুন
 
-যদি টেস্ট স্যুট স্ন্যাপশট টেস্টিং ব্যবহার করে (যেমন `pytest-snapshot`, syrupy, বা নিজস্ব JSONL স্ন্যাপশট), প্রত্যাশিত আউটপুটের গঠন পরিবর্তিত হয়:
+পরীক্ষার স্যুটে স্ন্যাপশট টেস্টিং ব্যবহার করা হলে (যেমন, `pytest-snapshot`, syrupy, অথবা হাতে তৈরি JSONL স্ন্যাপশট), প্রত্যাশিত আউটপুটের গঠন বদলে যায়:
 
 **আগে** (Chat Completions স্ট্রিমিং JSONL):
 ```jsonl
@@ -116,42 +116,42 @@ def mock_openai_responses(monkeypatch):
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-নতুন গঠন অত্যন্ত সরল — কোন `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, অথবা `content_filter_results` ক্ষেত্র নেই। সব স্ন্যাপশট ফাইল আপডেট করুন বা পুনরুজ্জীবিত করুন।
+নতুন গঠনটি অনেক বেশি সরল—এতে `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, বা `content_filter_results` ফিল্ড নেই। সব স্ন্যাপশট ফাইল হালনাগাদ করুন বা নতুন করে তৈরি করুন।
 
-> **টিপ**: মাইগ্রেশনের পরে স্বয়ংক্রিয় পুনর্গঠনের জন্য `--snapshot-update` (pytest-snapshot) অথবা `--update-snapshots` (syrupy) দিয়ে টেস্ট চালান।
+> **পরামর্শ**: টেস্ট চালান `--snapshot-update` (pytest-snapshot) অথবা `--update-snapshots` (syrupy) স্থানান্তরের পর স্বয়ংক্রিয়ভাবে নতুন স্ন্যাপশট তৈরি করতে।
 
 ---
 
-## ৩। টেস্ট আশ্বাসন আপডেট করুন
+## ৩. টেস্টের অ্যাসারশন হালনাগাদ করুন
 
-সাধারণ আশ্বাসন ভঙ্গ:
+অ্যাসারশনে সাধারণত যেসব সমস্যা দেখা দেয়:
 
-| পুরাতন আশ্বাসন | সমস্যা | নতুন আশ্বাসন |
+| পুরোনো অ্যাসারশন | সমস্যা | নতুন অ্যাসারশন |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` এ `_azure_ad_token_provider` attribute নেই | `isinstance(client, AsyncOpenAI)` এবং `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | `OpenAI`/`AsyncOpenAI` এ `api_version` নেই | সম্পূর্ণরূপে সরিয়ে দিন |
-| `isinstance(client, AsyncAzureOpenAI)` | ক্লায়েন্ট টাইপ বদলেছে | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` এতে নেই `_azure_ad_token_provider` অ্যাট্রিবিউট | `isinstance(client, AsyncOpenAI)` এবং `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | কোনো `api_version` এর ওপর `OpenAI`/`AsyncOpenAI` | সম্পূর্ণ সরিয়ে ফেলুন |
+| `isinstance(client, AsyncAzureOpenAI)` | ক্লায়েন্টের ধরন বদলেছে | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## ৪। টেস্ট ফিক্সচারে পরিবেশ ভেরিয়েবল আপডেট করুন
+## ৪. টেস্ট ফিক্সচারে পরিবেশ ভেরিয়েবল হালনাগাদ করুন
 
-টেস্টগুলো প্রায়শই `monkeypatch.setenv` এর মাধ্যমে env var সেট করে। এগুলো আপডেট করুন:
+টেস্টে প্রায়ই পরিবেশ ভেরিয়েবল সেট করা হয় `monkeypatch.setenv`। এগুলো হালনাগাদ করুন:
 
-| পুরাতন env var | নতুন env var | নোটস |
+| পুরোনো পরিবেশ ভেরিয়েবল | নতুন পরিবেশ ভেরিয়েবল | মন্তব্য |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | স্ট্যান্ডার্ড Azure Identity SDK রীতি |
-| `AZURE_OPENAI_VERSION` | অপসারণ করুন | কোন `api_version` দরকার নেই |
-| `AZURE_OPENAI_API_VERSION` | অপসারণ করুন | কোন `api_version` দরকার নেই |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | রাখুন (এখনো `base_url` এর জন্য দরকার) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | রাখুন (`model` প্যারামের জন্য ডিপ্লয়মেন্ট নাম) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Azure Identity SDK-এর প্রচলিত নিয়ম |
+| `AZURE_OPENAI_VERSION` | সরিয়ে ফেলুন | কোনো `api_version` প্রয়োজন নেই |
+| `AZURE_OPENAI_API_VERSION` | সরিয়ে ফেলুন | কোনো `api_version` প্রয়োজন নেই |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | রেখে দিন (এর জন্য এখনও প্রয়োজন `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | রেখে দিন (এর জন্য ডেপ্লয়মেন্টের নাম `model` প্যারামিটার) |
 
 ---
 
-## ৫। যে টেস্ট কোড মাইগ্রেশন প্রয়োজন তা অনুসন্ধান করুন
+## ৫. যেসব টেস্ট কোড স্থানান্তর করা দরকার, সেগুলো খুঁজুন
 
 ```bash
-# পরীক্ষার-নির্দিষ্ট ঐতিহ্যবাহী প্যাটার্নগুলি
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/
