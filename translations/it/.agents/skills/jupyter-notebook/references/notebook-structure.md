@@ -1,24 +1,24 @@
-# Struttura del notebook
+# Struttura dei notebook
 
-I notebook Jupyter sono documenti JSON con questa struttura ad alto livello:
+I notebook Jupyter sono documenti JSON con questa struttura generale:
 
 - `nbformat` e `nbformat_minor`
 - `metadata`
-- `cells` (una lista di celle markdown e di codice)
+- `cells` (un elenco di celle Markdown e di codice)
 
-Quando si modificano i file `.ipynb` programmaticamente:
+Quando modifichi `.ipynb` file a livello programmatico:
 
-- Conservare `nbformat` e `nbformat_minor` dal modello.
-- Tenere `cells` come elenco ordinato; non riordinare a meno che non sia intenzionale.
-- Per le celle di codice, impostare `execution_count` su `null` quando non è noto.
-- Per le celle di codice, impostare `outputs` su una lista vuota quando si crea lo scheletro.
-- Per le celle markdown, mantenere `cell_type="markdown"` e `metadata={}`.
+- Mantieni `nbformat` e `nbformat_minor` dal modello.
+- Mantieni `cells` come elenco ordinato; non riordinarlo, a meno che non sia intenzionale.
+- Per le celle di codice, imposta `execution_count` su `null` quando è sconosciuto.
+- Per le celle di codice, imposta `outputs` su un elenco vuoto durante la creazione della struttura.
+- Per le celle Markdown, mantieni `cell_type="markdown"` e `metadata={}`.
 
-È preferibile utilizzare gli scheletri forniti dai modelli inclusi o `new_notebook.py` (ad esempio, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) invece di scrivere manualmente il JSON grezzo del notebook.
+Preferisci creare la struttura a partire dai modelli inclusi oppure `new_notebook.py` (ad esempio, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) anziché scrivere manualmente il JSON grezzo del notebook.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Dichiarazione di non responsabilità:
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica basato su IA [Co-op Translator](https://github.com/Azure/co-op-translator). Pur impegnandoci per garantire l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale nella sua lingua d'origine deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

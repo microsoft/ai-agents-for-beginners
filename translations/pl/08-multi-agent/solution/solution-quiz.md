@@ -1,12 +1,12 @@
-# Odpowiedzi do sprawdzianu wiedzy
+# Odpowiedzi do testu wiedzy
 
 ## Pytanie 1
 
-**Odpowiedź: A2.** Wielu agentów jest przydatnych, gdy zadanie ma wyraźne specjalistyczne role, oddzielne narzędzia lub uprawnienia oraz jasne przekazania, które wymagają koordynacji. Prosty bot wsparcia zwykle może pozostać pojedynczym agentem. Duża liczba identycznych żądań jest przede wszystkim problemem skalowania i sama w sobie nie wymaga projektu wieloagentowego.
+**Odpowiedź: A2.** Wielu agentów przydaje się wtedy, gdy zadanie obejmuje odrębne role specjalistyczne, osobne narzędzia lub uprawnienia oraz jasno określone przekazania, które wymagają koordynacji. Prosty bot obsługi klienta zazwyczaj może pozostać pojedynczym agentem. Duża liczba identycznych zgłoszeń to przede wszystkim kwestia skalowania i sama w sobie nie wymaga architektury wieloagentowej.
 
 ## Pytanie 2
 
-**Odpowiedź: A1.** Pojedynczy agent jest zazwyczaj łatwiejszy do testowania, obserwacji i obsługi, gdy jedno zestaw instrukcji i narzędzi może poradzić sobie z zadaniem. Dostęp do kilku narzędzi nie wymaga automatycznie kilku agentów. Oddzielne role z różnymi uprawnieniami i wymaganiami audytu mogą uzasadniać projekt wieloagentowy.
+**Odpowiedź: A1.** Pojedynczy agent jest zazwyczaj łatwiejszy do testowania, monitorowania i obsługi, gdy zadanie można wykonać przy użyciu jednego zestawu instrukcji i narzędzi. Dostęp do kilku narzędzi nie oznacza automatycznie potrzeby użycia kilku agentów. Odrębne role z różnymi uprawnieniami i wymaganiami audytowymi mogą uzasadniać architekturę wieloagentową.
 
 ---
 

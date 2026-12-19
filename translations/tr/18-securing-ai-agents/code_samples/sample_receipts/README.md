@@ -1,25 +1,25 @@
-# Örnek Makbuz Sabitleri
+# Örnek Makbuz Dosyaları
 
-Not defterini çalıştırmadan inceleme için dört önceden oluşturulmuş makbuz dosyası.
+Not defterini çalıştırmadan incelemek için önceden oluşturulmuş dört makbuz dosyası.
 
-| Dosya | Nedir |
+| Dosya | Açıklama |
 |---|---|
-| `01_valid_receipt.json` | Bir `lookup_flights` araç çağrısı için geçerli, imzalanmış bir makbuz. Doğrulama True döner. |
-| `02_tampered_receipt.json` | İmzalandıktan sonra bir alanı değiştirilmiş aynı makbuz. Doğrulama False döner. |
-| `03_chain_three_receipts.json` | Üç geçerli makbuzdan oluşan bir zincir (arama, tutma, kitap), her biri öncekine bağlayan `previous_receipt_hash` ile. |
-| `04_resigned_receipt.json` | Aynı makbuz, bir saldırgan tarafından tahrif edilmiş ve sonra saldırganın kendi genel anahtarı gömülü şekilde yeniden imzalanmış. İçindeki anahtara karşı doğrulanır. Düzenleyenin anahtarına karşı başarısız olur. |
+| `01_valid_receipt.json` | Bir `lookup_flights` araç çağrısı için geçerli imzalı makbuz. Doğrulama True döndürür. |
+| `02_tampered_receipt.json` | İmzalandıktan sonra bir alanı değiştirilmiş aynı makbuz. Doğrulama False döndürür. |
+| `03_chain_three_receipts.json` | Üç geçerli makbuzdan oluşan bir zincir (arama, bekletme, rezervasyon) ile `previous_receipt_hash` her birini bir öncekine bağlar. |
+| `04_resigned_receipt.json` | Saldırgan tarafından değiştirilip yeniden imzalanmış ve saldırganın kendi açık anahtarı gömülmüş aynı makbuz. İçindeki anahtara göre doğrulanır. Makbuzu düzenleyenin anahtarına göre doğrulanamaz. |
 
-Örnekler, yükün kanonik JCS baytlarını doğrudan Ed25519 ile imzalar.
-SHA-256, içerik özetleri ve makbuz zinciri bağlantıları için kullanılmaya devam eder, imzalamadan önce ekstra bir ön özet olarak değil.
+Örnek dosyalar, yükün kanonik JCS baytlarını doğrudan Ed25519 ile imzalar.
+SHA-256, içerik özetleri ve makbuz zinciri bağlantıları için kullanılmaya devam eder; imzalamadan önce ek bir
+ön karma adımı olarak kullanılmaz.
 
+## Örnekleri doğrulama
 
-## Örneklerin doğrulanması
-
-`18-signed-receipts.ipynb` içinde önce Kurulum ve Bölümler 1'den 3'e kadar çalıştırın.
-Bölüm 3 `verify_chain` tanımlar; sadece Bölümler 1 ve 2 yeterli değildir.
-Ardından, dizüstü bilgisayarın çalışma diziniyle yeni bir hücrede aşağıdaki bloğu çalıştırın
-`18-securing-ai-agents/code_samples` olarak ayarlandı. Aşağıdaki test dosyası yolları görecelidir
-o dizine.
+Not defterinde `18-signed-receipts.ipynb`, önce Setup'ı ve 1'den 3'e kadar olan bölümleri çalıştırın.
+3. Bölüm, `verify_chain`tanımlar; yalnızca 1. ve 2. bölümler yeterli değildir.
+Ardından aşağıdaki bloğu, not defterinin çalışma dizinini
+olarak ayarlayarak yeni bir hücrede çalıştırın: `18-securing-ai-agents/code_samples`. Aşağıdaki örnek dosya yolları bu dizine
+görelidir.
 
 ```python
 import json
@@ -51,35 +51,35 @@ print(f"Forged, checked against issuer key:  "
       f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-### Jupyter olmadan örneği kontrol etme
+### Jupyter olmadan örneği denetleme
 
-Depo kökünden, ders bağımlılıklarını kurun ve çalıştırın:
+Depo kök dizininden ders bağımlılıklarını yükleyip şunu çalıştırın:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Bu testler, defterin Python örneklerini ve yukarıdaki tam README bloğunu çalıştırır.
-Ayrıca, doğrulayıcılar tarafından değiştirilmiş ve sabitlenmemiş anahtarların reddedildiğini kontrol eder.
-Testler, bağımlılıklar ayrı olarak kurulduğu için defterin `%pip` kurulum hücresini atlar.
-Defteri veya sabitleyicileri değiştirmezler.
+Bu testler, not defterindeki Python örneklerini ve yukarıdaki README bloğunun
+tamamını çalıştırır. Ayrıca, değiştirmenin ve sabitlenmemiş anahtarların
+doğrulayıcılar tarafından reddedildiğini de denetler. Testler, bağımlılıklar `%pip` ayrı olarak yüklendiğinden not defterinin kurulum hücresini atlar.
+Not defterini veya örnek dosyaları değiştirmezler.
 
 ## Bunlar nasıl oluşturuldu
 
-Test verileri, aynı imzalama anahtarı
-ve byte tekrar üretilebilirliği için sabit zaman damgaları ile defterle aynı kod yolunu kullanır. Yeniden oluşturmak için:
+Örnek dosyalar, bayt düzeyinde yeniden üretilebilirlik için sabit bir imzalama anahtarı
+ve sabit zaman damgaları kullanarak not defteriyle aynı kod yolunu izler. Yeniden oluşturmak için:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Betik bu dizindeki `generate_fixtures.py` içinde.)
+(Betik bu dizinde `generate_fixtures.py` bulunur.)
 
-`../test_signed_receipts.py` bunu otomatik olarak kontrol eder: çalıştırır
-defterin kodu, bu dört düzeneği defterin
-`verify_receipt` ve `verify_chain` ile doğrular ve düzeneği yeniden oluşturmanın
-aynı baytları verdiğini onaylar. `code_samples`'ten:
+`../test_signed_receipts.py` tüm bunları otomatik olarak denetler: not defterinin kodunu çalıştırır, bu dört örnek dosyayı not defterindeki
+ile doğrular
+`verify_receipt` ve `verify_chain`ile yeniden oluşturulan
+örnek dosyaların baytlarının birebir aynı olduğunu doğrular. Şu dizinden çalıştırın: `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
@@ -87,21 +87,21 @@ python -m unittest test_signed_receipts
 
 ## Öğrencilerin ham JSON'u inceleyerek öğrendikleri
 
-Ham makbuz formatını okumak, defterdeki hücrelerin her zaman sağlamadığı sezgiyi geliştirir.
-JSON'a göz atan öğrenciler genellikle şunları fark eder:
+Ham makbuz biçimini okumak, not defterindeki hücrelerin her zaman sağlayamadığı
+bir sezgi kazandırır. JSON'u hızlıca gözden geçiren öğrenciler genellikle şunları fark eder:
 
-1. İmza opak bir base64url dizesidir, ancak diğer tüm alanlar düz okunabilir JSON'dur.
-   İmza içeriği şifrelemez; ona bağlı olduğunu onaylar.
-2. `public_key` fişin içine gömülüdür, bu da dosyanın
-   kendi içinde tamamlayıcı olmasını sağlar ancak bir denetçinin doğruladığı şey bu değildir. Karşılaştırınız
-   `02_tampered_receipt.json` ile `04_resigned_receipt.json`: her ikisi de
-   imzalandıktan sonra değiştirilmiştir, ancak ikincisi saldırganın
-   kendi anahtarıyla tekrar imzalandığı için, yanındaki anahtara göre doğrulanır. Gömülü anahtar
-   dosyanın dahili olarak tutarlı olduğunu gösterir. Kimin verdiğini ise
-   sadece başka bir yerden elde edilen anahtar söyleyebilir.
-3. `signature` dışındaki herhangi bir alanın tek bir karakterini değiştirmek, sonra
-   bu dosyayı `02_tampered_receipt.json` ile karşılaştırmak,
-   bayt seviyesindeki mekanizmayı somutlaştırır.
+1. İmza, opak bir base64url dizesidir; diğer tüm alanlar ise okunabilir
+   düz JSON'dur. İmza içeriği şifrelemez; içeriğin doğruluğunu teyit eder.
+2. Makbuza `public_key` gömülüdür; bu, dosyayı
+   kendi kendine yeterli kılar ancak denetçinin doğrulama için kullandığı anahtar bu değildir. Şunu
+   `02_tampered_receipt.json` ile karşılaştırın `04_resigned_receipt.json`: ikisi de imzalandıktan sonra
+   değiştirildi, ancak ikincisi saldırganın
+   kendi anahtarıyla yeniden imzalandı; bu nedenle taşıdığı anahtara göre doğrulanır. Gömülü anahtar,
+   dosyanın kendi içinde tutarlı olduğunu gösterir. Dosyayı kimin düzenlediğini yalnızca
+   başka bir yerden edinilen bir anahtar gösterir.
+3. Şu alanın dışındaki herhangi bir alanda tek bir karakteri değiştirmek: `signature`, ardından
+   bu dosyayı `02_tampered_receipt.json`ile yeniden karşılaştırmak,
+   bayt düzeyindeki mekanizmayı somutlaştırır.
 
 ---
 

@@ -4,67 +4,67 @@
 
 Użyj Microsoft Agent Framework i wersjonowanego agenta Microsoft Foundry, aby odpowiedzieć na pytanie dotyczące ubezpieczenia podróżnego na podstawie dostarczonego `document.md`.
 
-- Prześlij dokument i poczekaj, aż zakończy się jego indeksowanie w magazynie wektorowym.
-- Udostępnij agentowi narzędzie File Search ograniczone do tego magazynu.
+- Prześlij dokument i zaczekaj, aż zakończy się jego indeksowanie w magazynie wektorowym.
+- Przypisz agentowi narzędzie File Search ograniczone do tego magazynu.
 - Poproś o odpowiedź z cytatami. Zadaj niezwiązane pytanie, aby sprawdzić, czy agent zastosuje się do instrukcji odmowy.
 - Po ćwiczeniu usuń przesłany plik, magazyn i wersję agenta.
 
-## 🎯 Architektura korporacyjnego RAG
+## 🎯 Architektura Enterprise RAG
 
-### Kluczowe komponenty korporacyjne
-- **Microsoft Foundry**: Zarządzana korporacyjna platforma AI z zabezpieczeniami i mechanizmami zgodności
-- **Wersjonowani agenci**: Deklaratywna definicja agenta Foundry wiąże File Search z magazynem wektorowym utworzonym na potrzeby tego uruchomienia
-- **Zarządzanie magazynem wektorowym**: Indeksowanie i pobieranie dokumentów klasy korporacyjnej
-- **Integracja tożsamości**: Uwierzytelnianie za pomocą Microsoft Entra ID i kontrola dostępu oparta na rolach
+### Kluczowe komponenty dla przedsiębiorstw
+- **Microsoft Foundry**: Zarządzana platforma AI dla przedsiębiorstw z zabezpieczeniami i mechanizmami zgodności
+- **Wersjonowani agenci**: Deklaratywna definicja agenta Foundry wiąże narzędzie File Search z magazynem wektorowym używanym w tym uruchomieniu
+- **Zarządzanie magazynem wektorowym**: Indeksowanie i pobieranie dokumentów na poziomie korporacyjnym
+- **Integracja tożsamości**: Uwierzytelnianie Microsoft Entra ID i kontrola dostępu oparta na rolach
 
-### Korzyści korporacyjne platformy .NET
-- **Bezpieczeństwo typów**: Walidacja operacji RAG i struktur danych w czasie kompilacji
+### Zalety .NET dla przedsiębiorstw
+- **Bezpieczeństwo typów**: Walidacja operacji RAG i struktur danych podczas kompilacji
 - **Wydajność asynchroniczna**: Nieblokujące przetwarzanie dokumentów i operacje wyszukiwania
 - **Zarządzanie pamięcią**: Efektywne wykorzystanie zasobów w przypadku dużych zbiorów dokumentów
-- **Wzorce integracji**: Natywna integracja z usługami Azure za pomocą wstrzykiwania zależności
+- **Wzorce integracji**: Natywna integracja z usługami Azure i wstrzykiwanie zależności
 
 ## 🏗️ Architektura techniczna
 
-### Korporacyjny potok RAG
+### Potok Enterprise RAG
 ```
 Upload document → Index in vector store → Bind store to agent version
 User question → Project Responses API → File Search → Grounded answer
 ```
 
 ### Kluczowe komponenty .NET
-- **Azure.AI.Projects**: Utwórz wersjonowanego agenta i pobierz klienty plików, magazynu wektorowego oraz Responses ograniczone do projektu.
+- **Azure.AI.Projects**: Utwórz wersjonowanego agenta i uzyskaj klientów dla plików, magazynu wektorowego i Responses w zakresie projektu.
 - **Azure.Identity**: Użyj `AzureCliCredential` po `az login`.
-- **Microsoft Agent Framework**: Dostosuj klienta Responses powiązanego z wersją do `AIAgent` i zadaj pytanie w `AgentSession`.
+- **Microsoft Agent Framework**: Dostosuj klienta Responses powiązanego z wersją do obiektu `AIAgent` i zadaj pytanie w obiekcie `AgentSession`.
 
-## 🔧 Funkcje i korzyści dla przedsiębiorstw
+## 🔧 Funkcje i zalety dla przedsiębiorstw
 
-Sekcje dotyczące bezpieczeństwa, skalowania i wdrażania opisują kwestie, które należy uwzględnić przy rozbudowie tego przykładu, a nie mechanizmy kontroli zaimplementowane w demonstracji.
+Sekcje dotyczące zabezpieczeń, skalowania i wdrażania opisują kwestie związane z rozszerzaniem tego przykładu, a nie mechanizmy zaimplementowane w demonstracji.
 
-### Bezpieczeństwo i zgodność
+### Zabezpieczenia i zgodność
 - **Integracja z Microsoft Entra ID**: Zarządzanie tożsamością i uwierzytelnianiem w przedsiębiorstwie
-- **Dostęp oparty na rolach**: Szczegółowe uprawnienia dostępu do dokumentów i wykonywania operacji
-- **Ochrona danych**: Szyfrowanie w spoczynku i podczas przesyłania w przypadku dokumentów poufnych
+- **Dostęp oparty na rolach**: Szczegółowe uprawnienia do dostępu do dokumentów i wykonywania operacji
+- **Ochrona danych**: Szyfrowanie w spoczynku i podczas przesyłania wrażliwych dokumentów
 - **Rejestrowanie audytowe**: Kompleksowe śledzenie aktywności na potrzeby wymogów zgodności
 
 ### Wydajność i skalowalność
 - **Pula połączeń**: Efektywne zarządzanie połączeniami z usługami Azure
 - **Przetwarzanie asynchroniczne**: Nieblokujące operacje w scenariuszach o dużej przepustowości
 - **Strategie buforowania**: Inteligentne buforowanie często używanych dokumentów
-- **Równoważenie obciążenia**: Rozproszone przetwarzanie na potrzeby wdrożeń na dużą skalę
+- **Równoważenie obciążenia**: Przetwarzanie rozproszone na potrzeby wdrożeń na dużą skalę
 
 ### Zarządzanie i monitorowanie
 - **Kontrole kondycji**: Wbudowane monitorowanie komponentów systemu RAG
-- **Metryki wydajności**: Szczegółowa analityka jakości wyszukiwania i czasu odpowiedzi
+- **Wskaźniki wydajności**: Szczegółowe analizy jakości wyszukiwania i czasu odpowiedzi
 - **Obsługa błędów**: Kompleksowe zarządzanie wyjątkami z zasadami ponawiania prób
-- **Zarządzanie konfiguracją**: Ustawienia specyficzne dla środowiska wraz z walidacją
+- **Zarządzanie konfiguracją**: Ustawienia zależne od środowiska wraz z walidacją
 
 ## ⚙️ Wymagania wstępne i konfiguracja
 
-Uruchom z poziomu `05-agentic-rag/code_samples`, aby `document.md` można było poprawnie rozpoznać. W notesie użyj jądra C# (.NET Interactive). Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie wyrażają zgodę na te diagnostyczne komunikaty.
+Uruchom z `05-agentic-rag/code_samples` aby `document.md` zostało rozwiązane. Użyj jądra C# (.NET Interactive) na potrzeby notesu. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; w przykładach jawnie włączono te diagnostyki.
 
 **Środowisko programistyczne:**
 - .NET 10 SDK lub nowszy
-- Visual Studio z obsługą .NET 10 lub VS Code z rozszerzeniem C#
+- Visual Studio z obsługą .NET 10 lub VS Code z C# rozszerzenie
 - Subskrypcja Azure z dostępem do Microsoft Foundry
 
 **Wymagane pakiety NuGet:**
@@ -76,45 +76,45 @@ Uruchom z poziomu `05-agentic-rag/code_samples`, aby `document.md` można było 
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Środowisko i uprawnienia:** Zaloguj się za pomocą `az login`. Twoja tożsamość wymaga roli **Foundry User** w projekcie, aby tworzyć wersje agenta i używać File Search. Postępuj zgodnie z instrukcjami w [Konfiguracja kursu](../../00-course-setup/README.md), aby sprawdzić dostęp do projektu. Ustaw te zmienne powłoki lub umieść je w nieśledzonym pliku `.env`:
+**Środowisko i uprawnienia:** Zaloguj się za pomocą `az login`. Twoja tożsamość musi mieć przypisaną rolę **Foundry User** w projekcie, aby tworzyć wersję agenta i korzystać z File Search. Postępuj zgodnie z instrukcjami [Konfiguracja kursu](../../00-course-setup/README.md) aby zweryfikować dostęp do projektu. Ustaw te zmienne powłoki lub umieść je w nieśledzonym pliku `.env`:
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-Wdrożenie musi obsługiwać Responses i File Search. Aplikacja przesyła tylko dostarczony `document.md`, czeka na indeksowanie, a następnie wysyła zapytanie do utworzonej przez siebie wersji. Podejmuje próbę usunięcia tej wersji, magazynu wektorowego i przesłanego pliku w `finally`. Jeśli działanie zostanie przerwane, sprawdź, czy w projekcie nie pozostały nieusunięte zasoby.
+Wdrożenie musi obsługiwać Responses i File Search. Aplikacja przesyła tylko dostarczony `document.md`, czeka na indeksowanie, a następnie wysyła zapytanie do utworzonej przez siebie wersji. Próbuje usunąć tę wersję, magazyn wektorowy i przesłany plik w `finally`. Jeśli uruchomienie zostanie przerwane, sprawdź, czy w projekcie nie pozostały żadne zasoby.
 
-## 📊 Wzorce korporacyjnego RAG
+## 📊 Wzorce Enterprise RAG
 
 ### Wzorce zarządzania dokumentami
 - **Przesyłanie zbiorcze**: Efektywne przetwarzanie dużych zbiorów dokumentów
 - **Aktualizacje przyrostowe**: Dodawanie i modyfikowanie dokumentów w czasie rzeczywistym
 - **Kontrola wersji**: Wersjonowanie dokumentów i śledzenie zmian
-- **Zarządzanie metadanymi**: Rozbudowane atrybuty dokumentów i taksonomia
+- **Zarządzanie metadanymi**: Rozbudowane atrybuty i taksonomia dokumentów
 
 ### Wzorce wyszukiwania i pobierania
 - **Wyszukiwanie hybrydowe**: Łączenie wyszukiwania semantycznego i słów kluczowych w celu uzyskania optymalnych wyników
-- **Wyszukiwanie fasetowe**: Filtrowanie i kategoryzacja według wielu wymiarów
-- **Dostrajanie trafności**: Niestandardowe algorytmy oceniania dostosowane do potrzeb konkretnej domeny
+- **Wyszukiwanie fasetowe**: Filtrowanie i kategoryzowanie według wielu wymiarów
+- **Dostrajanie trafności**: Niestandardowe algorytmy oceniania dostosowane do potrzeb danej dziedziny
 - **Ranking wyników**: Zaawansowane porządkowanie wyników z uwzględnieniem logiki biznesowej
 
-### Wzorce bezpieczeństwa
-- **Zabezpieczenia na poziomie dokumentu**: Szczegółowa kontrola dostępu dla poszczególnych dokumentów
-- **Klasyfikacja danych**: Automatyczne oznaczanie i ochrona danych wrażliwych
+### Wzorce zabezpieczeń
+- **Zabezpieczenia na poziomie dokumentu**: Szczegółowa kontrola dostępu do poszczególnych dokumentów
+- **Klasyfikacja danych**: Automatyczne etykietowanie i ochrona danych wrażliwych
 - **Ścieżki audytu**: Kompleksowe rejestrowanie wszystkich operacji RAG
-- **Ochrona prywatności**: Funkcje wykrywania i redagowania danych osobowych (PII)
+- **Ochrona prywatności**: Możliwości wykrywania i redagowania danych osobowych
 
-## 🔒 Funkcje bezpieczeństwa dla przedsiębiorstw
+## 🔒 Funkcje zabezpieczeń dla przedsiębiorstw
 
 ### Uwierzytelnianie i autoryzacja
-`AIProjectClient` używa tożsamości z Azure CLI. To przypisane role projektu, a nie instrukcje w poleceniu, określają, kto może tworzyć agentów lub odczytywać przesłane pliki.
+`AIProjectClient` korzysta z tożsamości Azure CLI. O tym, kto może tworzyć agentów i odczytywać przesłane pliki, decydują przypisania ról w projekcie, a nie instrukcje w monicie.
 
 ### Ochrona danych
-- **Szyfrowanie**: Kompleksowe szyfrowanie dokumentów i indeksów wyszukiwania
+- **Szyfrowanie**: Szyfrowanie dokumentów i indeksów wyszukiwania od początku do końca
 - **Kontrola dostępu**: Integracja z Microsoft Entra ID w celu zarządzania uprawnieniami użytkowników i grup
-- **Lokalizacja danych**: Kontrola geograficznego miejsca przechowywania danych na potrzeby zgodności
-- **Kopia zapasowa i odzyskiwanie**: Możliwości automatycznego tworzenia kopii zapasowych i odzyskiwania po awarii
+- **Lokalizacja danych**: Kontrola geograficznej lokalizacji danych na potrzeby zgodności
+- **Tworzenie kopii zapasowych i odzyskiwanie**: Automatyczne tworzenie kopii zapasowych i odzyskiwanie po awarii
 
 ## 📈 Optymalizacja wydajności
 
@@ -128,56 +128,56 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Zarządzanie pamięcią
-- **Przetwarzanie strumieniowe**: Obsługa dużych dokumentów bez problemów z pamięcią
-- **Pule zasobów**: Efektywne ponowne wykorzystywanie kosztownych zasobów
-- **Zbieranie nieużytków**: Zoptymalizowane wzorce alokacji pamięci
+- **Przetwarzanie strumieniowe**: Obsługuj duże dokumenty bez problemów z pamięcią
+- **Pula zasobów**: Efektywne ponowne wykorzystywanie kosztownych zasobów
+- **Odzyskiwanie pamięci**: Zoptymalizowane wzorce alokacji pamięci
 - **Zarządzanie połączeniami**: Prawidłowe zarządzanie cyklem życia połączeń z usługami Azure
 
 ### Strategie buforowania
-- **Buforowanie zapytań**: Buforowanie często wykonywanych wyszukiwań
-- **Buforowanie dokumentów**: Buforowanie w pamięci najczęściej używanych dokumentów
-- **Buforowanie indeksów**: Zoptymalizowane buforowanie indeksów wektorowych
+- **Buforowanie zapytań**: Buforuj często wykonywane wyszukiwania
+- **Buforowanie dokumentów**: Buforowanie w pamięci często używanych dokumentów
+- **Buforowanie indeksu**: Zoptymalizowane buforowanie indeksu wektorowego
 - **Buforowanie wyników**: Inteligentne buforowanie wygenerowanych odpowiedzi
 
-## 📊 Przypadki użycia RAG w przedsiębiorstwach
+## 📊 Przykłady zastosowań w przedsiębiorstwach
 
 ### Zarządzanie wiedzą
-- **Firmowa wiki**: Inteligentne wyszukiwanie w firmowych bazach wiedzy
-- **Zasady i procedury**: Zautomatyzowane wskazówki dotyczące zgodności i procedur
-- **Materiały szkoleniowe**: Inteligentne wsparcie nauki i rozwoju
-- **Bazy badawcze**: Systemy analizy publikacji naukowych i badawczych
+- **Wewnętrzna wiki firmy**: Inteligentne wyszukiwanie w firmowych bazach wiedzy
+- **Zasady i procedury**: Automatyczne wskazówki dotyczące zgodności i procedur
+- **Materiały szkoleniowe**: Inteligentne wsparcie w zakresie nauki i rozwoju
+- **Bazy danych badawczych**: Systemy analizy publikacji akademickich i naukowych
 
 ### Obsługa klienta
-- **Baza wiedzy pomocy technicznej**: Zautomatyzowane odpowiedzi obsługi klienta
-- **Dokumentacja produktu**: Inteligentne wyszukiwanie informacji o produktach
+- **Baza wiedzy pomocy technicznej**: Automatyczne odpowiedzi dla klientów
+- **Dokumentacja produktów**: Inteligentne wyszukiwanie informacji o produktach
 - **Przewodniki rozwiązywania problemów**: Kontekstowa pomoc w rozwiązywaniu problemów
-- **Systemy FAQ**: Dynamiczne generowanie często zadawanych pytań na podstawie zbiorów dokumentów
+- **Systemy FAQ**: Dynamiczne generowanie FAQ na podstawie zbiorów dokumentów
 
 ### Zgodność z przepisami
 - **Analiza dokumentów prawnych**: Inteligentna analiza umów i dokumentów prawnych
-- **Monitorowanie zgodności**: Zautomatyzowane sprawdzanie zgodności z przepisami
-- **Ocena ryzyka**: Oparta na dokumentach analiza ryzyka i raportowanie
+- **Monitorowanie zgodności**: Automatyczna weryfikacja zgodności z przepisami
+- **Ocena ryzyka**: Analiza i raportowanie ryzyka na podstawie dokumentów
 - **Wsparcie audytu**: Inteligentne wyszukiwanie dokumentów na potrzeby audytów
 
 ## 🚀 Wdrożenie produkcyjne
 
 ### Monitorowanie i obserwowalność
 - **Application Insights**: Szczegółowa telemetria i monitorowanie wydajności
-- **Metryki niestandardowe**: Śledzenie i alertowanie dotyczące wskaźników KPI właściwych dla firmy
-- **Śledzenie rozproszone**: Kompleksowe śledzenie żądań w różnych usługach
+- **Niestandardowe wskaźniki**: Śledzenie i alerty dotyczące wskaźników KPI specyficznych dla firmy
+- **Śledzenie rozproszone**: Śledzenie żądań od początku do końca w różnych usługach
 - **Pulpity kondycji**: Wizualizacja kondycji i wydajności systemu w czasie rzeczywistym
 
 ### Skalowalność i niezawodność
-- **Automatyczne skalowanie**: Automatyczne skalowanie na podstawie obciążenia i metryk wydajności
-- **Wysoka dostępność**: Wdrożenie w wielu regionach z możliwością przełączania awaryjnego
-- **Testy obciążeniowe**: Weryfikacja wydajności w warunkach obciążenia charakterystycznych dla przedsiębiorstwa
-- **Odzyskiwanie po awarii**: Zautomatyzowane procedury tworzenia kopii zapasowych i odzyskiwania
+- **Automatyczne skalowanie**: Automatyczne skalowanie na podstawie obciążenia i wskaźników wydajności
+- **Wysoka dostępność**: Wdrożenie wieloregionowe z możliwością przełączania awaryjnego
+- **Testowanie obciążeniowe**: Walidacja wydajności w warunkach obciążenia typowego dla przedsiębiorstwa
+- **Odzyskiwanie po awarii**: Automatyczne procedury tworzenia kopii zapasowych i odzyskiwania
 
-Gotowi tworzyć korporacyjne systemy RAG, które obsługują poufne dokumenty na dużą skalę? Zaprojektujmy inteligentne systemy wiedzy dla przedsiębiorstw! 🏢📖✨
+Gotowi na tworzenie systemów RAG klasy korporacyjnej, które obsługują wrażliwe dokumenty na dużą skalę? Zaprojektujmy inteligentne systemy wiedzy dla przedsiębiorstw! 🏢📖✨
 
 ## Implementacja kodu
 
-[Wersja notesu](./05-dotnet-agent-framework.ipynb) · [Aplikacja oparta na plikach](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
+[Wersja dla notesu](./05-dotnet-agent-framework.ipynb) · [Aplikacja oparta na plikach](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
 Aby uruchomić przykład:
 
@@ -189,7 +189,7 @@ chmod +x 05-dotnet-agent-framework.cs
 ./05-dotnet-agent-framework.cs
 ```
 
-Możesz też użyć bezpośrednio `dotnet run`:
+Możesz też użyć `dotnet run` bezpośrednio:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
@@ -197,11 +197,11 @@ dotnet run 05-dotnet-agent-framework.cs
 
 Kod demonstruje:
 
-1. **Instalowanie pakietów**: Instalowanie wymaganych pakietów NuGet dla Azure AI Agents
-2. **Konfiguracja środowiska**: Wczytywanie punktu końcowego Microsoft Foundry i ustawień modelu
+1. **Instalacja pakietów**: Instalowanie wymaganych pakietów NuGet dla Azure AI Agents
+2. **Konfiguracja środowiska**: Wczytywanie ustawień punktu końcowego i modelu Microsoft Foundry
 3. **Przesyłanie dokumentu**: Przesyłanie dokumentu do przetwarzania RAG
 4. **Tworzenie magazynu wektorowego**: Tworzenie magazynu wektorowego na potrzeby wyszukiwania semantycznego
-5. **Konfiguracja agenta**: Konfigurowanie agenta AI z funkcją wyszukiwania plików
+5. **Konfiguracja agenta**: Konfigurowanie agenta AI z funkcjami wyszukiwania plików
 6. **Wykonywanie zapytań**: Wykonywanie zapytań dotyczących przesłanego dokumentu
 
 ---

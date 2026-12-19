@@ -1,22 +1,22 @@
-# GitHub MCP Sunucusu Örneği
+# Github MCP Sunucusu Örneği
 
 ## Açıklama
 
 Bu demo, Microsoft Reactor tarafından düzenlenen AI Agents Hackathon için oluşturuldu.
 
-Bu araçlar, kullanıcının GitHub depolarına göre hackathon projeleri önermek için kullanılır.
+Bu araç, bir kullanıcının Github depolarına göre hackathon projeleri önermek için kullanılır.
 Bu işlem şu şekilde gerçekleştirilir:
 
-1. **GitHub Agent** - Depoları ve bu depolarla ilgili bilgileri almak için GitHub MCP Sunucusunu kullanır.
-2. **Hackathon Agent** - GitHub Agent'tan aldığı verileri kullanarak projelere, kullanıcının kullandığı dillere ve AI Agents hackathon'unun proje kategorilerine dayalı yaratıcı hackathon proje fikirleri üretir.
-3. **Events Agent** - Hackathon Agent'ın önerisine dayanarak etkinlik agent'ı, AI Agent Hackathon serisinden ilgili etkinlikleri önerir.
+1. **Github Ajanı** - Depoları ve bu depolarla ilgili bilgileri almak için Github MCP Sunucusu'nu kullanır.
+2. **Hackathon Ajanı** - Github Ajanı'ndan gelen verileri kullanarak kullanıcının projelerine, kullandığı dillere ve AI Agents hackathon proje kategorilerine göre yaratıcı hackathon proje fikirleri üretir.
+3. **Etkinlikler Ajanı** - Hackathon ajanının önerilerine dayanarak AI Agent Hackathon serisinden ilgili etkinlikleri önerir.
 ## Kodu çalıştırma 
 
 ### Bağımlılıkları yükleme
 
-Bu isteğe bağlı Chainlit arayüzü, Chainlit'in yerleşik MCP entegrasyonunu kullanır. Chainlit
-2.12.0 şu anda `mcp<2` gerektirirken kurstaki diğer MCP örnekleri
-MCP SDK 2.3.0 kullanır. Bu demoyu ayrı bir sanal ortamda tutun:
+Bu isteğe bağlı Chainlit kullanıcı arayüzü, Chainlit'in yerleşik MCP entegrasyonunu kullanır. Chainlit
+2.12.0 sürümü şu anda gerektiriyor `mcp<2`, kursun diğer MCP örnekleri ise şunu kullanıyor
+MCP SDK 2.3.0. Bu demoyu kendi sanal ortamında tutun:
 
 ```bash
 python -m venv .venv
@@ -27,9 +27,9 @@ python -m pip install -r requirements.txt
 
 ### Ortam Değişkenleri
 
-Bu demo, Microsoft Agent Framework, Azure OpenAI Service, GitHub MCP Sunucusu ve Azure AI Search kullanır.
+Bu demo Microsoft Agent Framework, Azure OpenAI Service, Github MCP Server ve Azure AI Search kullanır.
 
-Bu araçları kullanmak için uygun ortam değişkenlerini ayarladığınızdan emin olun:
+Bu araçları kullanmak için doğru ortam değişkenlerinin ayarlandığından emin olun:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -40,39 +40,39 @@ AZURE_SEARCH_API_KEY=""
 
 ## Chainlit Sunucusunu Çalıştırma
 
-MCP sunucusuna bağlanmak için bu demo, sohbet arayüzü olarak Chainlit kullanır. 
+MCP sunucusuna bağlanmak için bu demoda sohbet arayüzü olarak Chainlit kullanılır. 
 
-Sunucuyu çalıştırmak için terminalinizde aşağıdaki komutu kullanın:
+Sunucuyu çalıştırmak için terminalinizde şu komutu kullanın:
 
 ```bash
 chainlit run app.py -w
 ```
 
-Bu işlem, Chainlit sunucunuzu `localhost:8000` adresinde başlatmalı ve Azure AI Search dizininizi `event-descriptions.md` içeriğiyle doldurmalıdır. 
+Bu komut Chainlit sunucunuzu şu adreste başlatmalı `localhost:8000` ve Azure AI Search dizininizi şu içerikle doldurmalıdır `event-descriptions.md` içerik. 
 
 ## MCP Sunucusuna Bağlanma
 
-GitHub MCP Sunucusuna bağlanmak için sohbet kutusunun altındaki "fiş" simgesini seçin:
+Github MCP Sunucusu'na bağlanmak için "Mesajınızı buraya yazın.." sohbet kutusunun altındaki "fiş" simgesini seçin:
 
 ![MCP Bağlantısı](../../../../../translated_images/tr/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Buradan, GitHub MCP Sunucusuna bağlanma komutunu eklemek için "Bir MCP'ye bağlan"a tıklayabilirsiniz:
+Buradan, Github MCP Sunucusu'na bağlanma komutunu eklemek için "Bir MCP'ye bağlan" seçeneğine tıklayabilirsiniz:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-"[YOUR PERSONAL ACCESS TOKEN]" metnini gerçek Kişisel Erişim Belirtecinizle değiştirin. 
+"[YOUR PERSONAL ACCESS TOKEN]" ifadesini kendi Kişisel Erişim Belirtecinizle değiştirin. 
 
-Bağlandıktan sonra, bağlantının kurulduğunu doğrulamak için fiş simgesinin yanında (1) görmeniz gerekir. Görmüyorsanız, Chainlit sunucusunu `chainlit run app.py -w` ile yeniden başlatmayı deneyin.
+Bağlandıktan sonra (1) bağlantının kurulduğunu doğrulamak için fiş simgesinin yanında görmelisiniz. Görünmüyorsa chainlit sunucusunu şu komutla yeniden başlatmayı deneyin `chainlit run app.py -w`.
 
 ## Demoyu Kullanma 
 
-Hackathon projeleri öneren agent iş akışını başlatmak için şöyle bir mesaj yazabilirsiniz: 
+Hackathon projeleri önermek üzere ajan iş akışını başlatmak için şu türde bir mesaj yazabilirsiniz: 
 
-"GitHub kullanıcısı koreyspace için hackathon projeleri öner"
+"Github kullanıcısı koreyspace için hackathon projeleri öner"
 
-Router Agent isteğinizi analiz eder ve sorgunuzu yanıtlamak için hangi agent bileşiminin (GitHub, Hackathon ve Events) en uygun olduğunu belirler. Agent'lar, GitHub deposu analizi, proje fikirleri geliştirme ve ilgili teknoloji etkinliklerine dayalı kapsamlı öneriler sunmak için birlikte çalışır.
+Yönlendirici Ajan, isteğinizi analiz edecek ve hangi ajan kombinasyonunun (GitHub, Hackathon ve Etkinlikler) sorgunuzu yanıtlamak için en uygun olduğunu belirleyecektir. Ajanlar; GitHub deposu analizi, proje fikirleri geliştirme ve ilgili teknoloji etkinliklerine dayalı kapsamlı öneriler sunmak için birlikte çalışır.
 
 ---
 

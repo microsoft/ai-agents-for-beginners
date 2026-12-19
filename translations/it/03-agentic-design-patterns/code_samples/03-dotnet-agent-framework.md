@@ -1,26 +1,26 @@
-# 🎨 Pattern di progettazione agentica con Microsoft Foundry (Responses API) (.NET)
+# 🎨 Modelli di progettazione agentica con Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Obiettivi di apprendimento
 
-Questo esempio illustra pattern di progettazione di livello aziendale per creare agenti intelligenti usando Microsoft Agent Framework in .NET con l’integrazione di Microsoft Foundry (Responses API). Imparerai pattern professionali e approcci architetturali che rendono gli agenti pronti per la produzione, manutenibili e scalabili.
+Questo esempio illustra modelli di progettazione di livello aziendale per creare agenti intelligenti usando Microsoft Agent Framework in .NET con Microsoft Foundry (Responses API) . Imparerai modelli professionali e approcci architetturali che rendono gli agenti pronti per la produzione, manutenibili e scalabili.
 
-### Pattern di progettazione aziendali
+### Modelli di progettazione aziendale
 
-- 🏭 **Pattern Factory**: Creazione standardizzata di agenti con inserimento delle dipendenze
-- 🔧 **Pattern Builder**: Configurazione e impostazione fluide degli agenti
-- 🧵 **Pattern thread-safe**: Gestione simultanea delle conversazioni
-- 📋 **Pattern Repository**: Gestione organizzata di strumenti e funzionalità
+- 🏭 **Factory Pattern**: Creazione standardizzata di agenti con l'iniezione delle dipendenze
+- 🔧 **Builder Pattern**: Configurazione e impostazione fluide degli agenti
+- 🧵 **Modelli thread-safe**: Gestione simultanea delle conversazioni
+- 📋 **Repository Pattern**: Gestione organizzata di strumenti e funzionalità
 
 ## 🎯 Vantaggi architetturali specifici di .NET
 
 ### Funzionalità aziendali
 
-- **Tipizzazione forte**: Convalida in fase di compilazione e supporto IntelliSense
-- **Inserimento delle dipendenze**: Integrazione con il contenitore DI integrato
-- **Gestione della configurazione**: Pattern IConfiguration e Options
+- **Tipizzazione forte**: Convalida in fase di compilazione e supporto di IntelliSense
+- **Iniezione delle dipendenze**: Integrazione con il contenitore DI integrato
+- **Gestione della configurazione**: Modelli IConfiguration e Options
 - **Async/Await**: Supporto nativo per la programmazione asincrona
 
-### Pattern pronti per la produzione
+### Modelli pronti per la produzione
 
 - **Integrazione della registrazione**: Supporto per ILogger e la registrazione strutturata
 - **Controlli di integrità**: Monitoraggio e diagnostica integrati
@@ -31,12 +31,12 @@ Questo esempio illustra pattern di progettazione di livello aziendale per creare
 
 ### Componenti principali di .NET
 
-- **Microsoft.Extensions.AI**: Astrazioni unificate per i servizi IA
-- **Microsoft.Agents.AI**: Framework di orchestrazione degli agenti per le aziende
-- **Microsoft Foundry (Responses API)**: Pattern di client API ad alte prestazioni
-- **Sistema di configurazione**: appsettings.json e integrazione con l'ambiente
+- **Microsoft.Extensions.AI**: Astrazioni unificate per i servizi di IA
+- **Microsoft.Agents.AI**: Framework aziendale per l'orchestrazione degli agenti
+- **Microsoft Foundry (Responses API)**: Modelli di client API a prestazioni elevate
+- **Sistema di configurazione**: Integrazione con appsettings.json e l'ambiente
 
-### Implementazione dei pattern di progettazione
+### Implementazione dei modelli di progettazione
 
 ```mermaid
 graph LR
@@ -46,28 +46,28 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Pattern aziendali illustrati
+## 🏗️ Modelli aziendali illustrati
 
-### 1. **Pattern creazionali**
+### 1. **Modelli creazionali**
 
-- **Factory degli agenti**: Creazione centralizzata di agenti con configurazione coerente
-- **Pattern Builder**: API fluida per configurazioni complesse degli agenti
-- **Pattern Singleton**: Risorse condivise e gestione della configurazione
-- **Inserimento delle dipendenze**: Accoppiamento debole e testabilità
+- **Factory degli agenti**: Creazione centralizzata degli agenti con configurazione coerente
+- **Builder Pattern**: API fluida per configurazioni complesse degli agenti
+- **Singleton Pattern**: Risorse condivise e gestione della configurazione
+- **Iniezione delle dipendenze**: Accoppiamento debole e testabilità
 
-### 2. **Pattern comportamentali**
+### 2. **Modelli comportamentali**
 
-- **Pattern Strategy**: Strategie intercambiabili di esecuzione degli strumenti
-- **Pattern Command**: Operazioni degli agenti incapsulate con annullamento/ripristino
-- **Pattern Observer**: Gestione del ciclo di vita degli agenti basata su eventi
-- **Template Method**: Flussi di esecuzione degli agenti standardizzati
+- **Strategy Pattern**: Strategie intercambiabili per l'esecuzione degli strumenti
+- **Command Pattern**: Operazioni degli agenti incapsulate con annullamento/ripristino
+- **Observer Pattern**: Gestione del ciclo di vita degli agenti basata sugli eventi
+- **Template Method**: Flussi di lavoro standardizzati per l'esecuzione degli agenti
 
-### 3. **Pattern strutturali**
+### 3. **Modelli strutturali**
 
-- **Pattern Adapter**: Livello di integrazione di Microsoft Foundry (Responses API)
-- **Pattern Decorator**: Potenziamento delle funzionalità degli agenti
-- **Pattern Facade**: Interfacce semplificate per l'interazione con gli agenti
-- **Pattern Proxy**: Caricamento differito e memorizzazione nella cache per migliorare le prestazioni
+- **Adapter Pattern**: Microsoft Foundry (Responses API) livello di integrazione
+- **Decorator Pattern**: Potenziamento delle funzionalità degli agenti
+- **Facade Pattern**: Interfacce semplificate per l'interazione con gli agenti
+- **Proxy Pattern**: Caricamento differito e memorizzazione nella cache per migliorare le prestazioni
 
 ## 📚 Principi di progettazione .NET
 
@@ -75,15 +75,15 @@ graph LR
 
 - **Responsabilità singola**: Ogni componente ha uno scopo ben definito
 - **Aperto/Chiuso**: Estensibile senza modifiche
-- **Sostituzione di Liskov**: Implementazioni degli strumenti basate su interfacce
+- **Sostituzione di Liskov**: Implementazioni di strumenti basate su interfacce
 - **Segregazione delle interfacce**: Interfacce mirate e coese
 - **Inversione delle dipendenze**: Dipendere dalle astrazioni, non dalle implementazioni concrete
 
 ### Architettura pulita
 
-- **Livello di dominio**: Astrazioni fondamentali di agenti e strumenti
-- **Livello applicativo**: Orchestrazione e flussi di lavoro degli agenti
-- **Livello infrastrutturale**: Integrazione di Microsoft Foundry (Responses API) e servizi esterni
+- **Livello di dominio**: Astrazioni fondamentali per agenti e strumenti
+- **Livello applicativo**: Orchestrazione degli agenti e flussi di lavoro
+- **Livello infrastrutturale**: Microsoft Foundry (Responses API) integrazione e servizi esterni
 - **Livello di presentazione**: Interazione con l'utente e formattazione delle risposte
 
 ## 🔒 Considerazioni aziendali
@@ -91,43 +91,43 @@ graph LR
 ### Sicurezza
 
 - **Gestione delle credenziali**: Gestione sicura delle chiavi API con IConfiguration
-- **Convalida degli input**: Tipizzazione forte e convalida delle annotazioni dei dati
+- **Convalida dell'input**: Tipizzazione forte e convalida delle annotazioni dei dati
 - **Sanificazione dell'output**: Elaborazione e filtraggio sicuri delle risposte
 - **Registrazione di audit**: Tracciamento completo delle operazioni
 
 ### Prestazioni
 
-- **Pattern asincroni**: Operazioni di I/O non bloccanti
-- **Pooling delle connessioni**: Gestione efficiente del client HTTP
-- **Memorizzazione nella cache**: Memorizzazione delle risposte nella cache per prestazioni migliori
-- **Gestione delle risorse**: Pattern corretti di rilascio e pulizia
+- **Modelli asincroni**: Operazioni I/O non bloccanti
+- **Pooling delle connessioni**: Gestione efficiente dei client HTTP
+- **Memorizzazione nella cache**: Memorizzazione nella cache delle risposte per prestazioni migliori
+- **Gestione delle risorse**: Modelli corretti di rilascio e pulizia
 
 ### Scalabilità
 
-- **Sicurezza dei thread**: Supporto per l'esecuzione simultanea degli agenti
+- **Thread safety**: Supporto per l'esecuzione simultanea degli agenti
 - **Pooling delle risorse**: Utilizzo efficiente delle risorse
 - **Gestione del carico**: Limitazione della frequenza e gestione della contropressione
 - **Monitoraggio**: Metriche delle prestazioni e controlli di integrità
 
 ## 🚀 Distribuzione in produzione
 
-- **Gestione della configurazione**: Impostazioni specifiche per ambiente
+- **Gestione della configurazione**: Impostazioni specifiche per l'ambiente
 - **Strategia di registrazione**: Registrazione strutturata con ID di correlazione
 - **Gestione degli errori**: Gestione globale delle eccezioni con ripristino appropriato
 - **Monitoraggio**: Application Insights e contatori delle prestazioni
-- **Test**: Test unitari, test di integrazione e pattern di test di carico
+- **Test**: Modelli per test unitari, test di integrazione e test di carico
 
-Pronto a creare agenti intelligenti di livello aziendale con .NET? Progettiamo qualcosa di robusto! 🏢✨
+Pronto a creare agenti intelligenti di livello aziendale con .NET? Progettiamo un'architettura solida! 🏢✨
 
 ## 🚀 Per iniziare
 
-Gli agenti di questo esempio vengono eseguiti nel processo. Chiamano l'API Responses del progetto per l'inferenza del modello; non sono versioni di agenti registrate in Foundry. I pacchetti SDK bloccati contrassegnano alcuni tipi Responses e di strumenti come sperimentali; gli esempi acconsentono esplicitamente a tali diagnostiche.
+Gli agenti di questo esempio vengono eseguiti in-process. Chiamano la Responses API del progetto per l'inferenza del modello; non sono versioni di agenti registrate in Foundry. I pacchetti SDK fissati a una versione specifica contrassegnano alcuni tipi Responses e degli strumenti come sperimentali; gli esempi acconsentono esplicitamente a tali diagnostiche.
 
 ### Prerequisiti
 
 - [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) o versione successiva
-- Una [sottoscrizione Azure](https://azure.microsoft.com/free/) con un progetto Microsoft Foundry e una distribuzione di modelli compatibile con Responses
-- L'[interfaccia a riga di comando di Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — accedi con `az login`
+- Un [abbonamento Azure](https://azure.microsoft.com/free/) con un progetto Microsoft Foundry e una distribuzione di modello compatibile con Responses
+- L' [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — accedi con `az login`
 
 ### Variabili di ambiente obbligatorie
 
@@ -157,7 +157,7 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Oppure usando la CLI dotnet:
+Oppure usando la CLI di dotnet:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs

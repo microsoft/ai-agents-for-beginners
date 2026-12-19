@@ -1,38 +1,38 @@
-# 🎨 Agentowe wzorce projektowe z Microsoft Foundry (Responses API) (.NET)
+# 🎨 Wzorce projektowe agentów z Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Cele nauki
 
-Ten przykład przedstawia wzorce projektowe klasy korporacyjnej do tworzenia inteligentnych agentów przy użyciu Microsoft Agent Framework w .NET z integracją Microsoft Foundry (Responses API). Poznasz profesjonalne wzorce i podejścia architektoniczne, dzięki którym agenci są gotowi do wdrożenia produkcyjnego, łatwi w utrzymaniu i skalowalni.
+Ten przykład pokazuje wzorce projektowe klasy enterprise do tworzenia inteligentnych agentów za pomocą Microsoft Agent Framework w .NET z integracją (Responses API) . Nauczysz się profesjonalnych wzorców i podejść architektonicznych, dzięki którym agenci są gotowi do wdrożenia produkcyjnego, łatwi w utrzymaniu i skalowalni.
 
-### Korporacyjne wzorce projektowe
+### Wzorce projektowe dla przedsiębiorstw
 
-- 🏭 **Wzorzec fabryki**: Ustandaryzowane tworzenie agentów z wstrzykiwaniem zależności
+- 🏭 **Wzorzec fabryki**: Standaryzowane tworzenie agentów z użyciem wstrzykiwania zależności
 - 🔧 **Wzorzec budowniczego**: Płynna konfiguracja i konfigurowanie agentów
-- 🧵 **Wzorce bezpieczne wątkowo**: Współbieżne zarządzanie konwersacjami
-- 📋 **Wzorzec repozytorium**: Uporządkowane zarządzanie narzędziami i możliwościami
+- 🧵 **Wzorce bezpieczne dla wątków**: Współbieżne zarządzanie konwersacjami
+- 📋 **Wzorzec repozytorium**: Zorganizowane zarządzanie narzędziami i możliwościami
 
-## 🎯 Architektoniczne zalety .NET
+## 🎯 Korzyści architektoniczne specyficzne dla .NET
 
-### Funkcje korporacyjne
+### Funkcje dla przedsiębiorstw
 
 - **Silne typowanie**: Walidacja w czasie kompilacji i obsługa IntelliSense
-- **Wstrzykiwanie zależności**: Wbudowana integracja z kontenerem DI
+- **Wstrzykiwanie zależności**: Integracja z wbudowanym kontenerem DI
 - **Zarządzanie konfiguracją**: Wzorce IConfiguration i Options
-- **Async/Await**: Pełna obsługa programowania asynchronicznego
+- **Async/Await**: Wbudowana obsługa programowania asynchronicznego
 
 ### Wzorce gotowe do wdrożenia produkcyjnego
 
-- **Integracja logowania**: Obsługa ILogger i logowania strukturalnego
+- **Integracja rejestrowania**: Obsługa ILogger i rejestrowania strukturalnego
 - **Kontrole kondycji**: Wbudowane monitorowanie i diagnostyka
-- **Walidacja konfiguracji**: Silne typowanie z adnotacjami danych
-- **Obsługa błędów**: Ustrukturyzowane zarządzanie wyjątkami
+- **Walidacja konfiguracji**: Silne typowanie z użyciem adnotacji danych
+- **Obsługa błędów**: Strukturalne zarządzanie wyjątkami
 
 ## 🔧 Architektura techniczna
 
-### Podstawowe składniki .NET
+### Podstawowe komponenty .NET
 
 - **Microsoft.Extensions.AI**: Ujednolicone abstrakcje usług AI
-- **Microsoft.Agents.AI**: Korporacyjny framework orkiestracji agentów
+- **Microsoft.Agents.AI**: Struktura orkiestracji agentów dla przedsiębiorstw
 - **Microsoft Foundry (Responses API)**: Wzorce klienta API o wysokiej wydajności
 - **System konfiguracji**: Integracja z appsettings.json i środowiskiem
 
@@ -46,88 +46,88 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Przedstawione wzorce korporacyjne
+## 🏗️ Zaprezentowane wzorce dla przedsiębiorstw
 
 ### 1. **Wzorce kreacyjne**
 
 - **Fabryka agentów**: Scentralizowane tworzenie agentów ze spójną konfiguracją
 - **Wzorzec budowniczego**: Płynne API do złożonej konfiguracji agentów
-- **Wzorzec singletonu**: Współdzielone zasoby i zarządzanie konfiguracją
+- **Wzorzec Singleton**: Współdzielone zasoby i zarządzanie konfiguracją
 - **Wstrzykiwanie zależności**: Luźne powiązania i możliwość testowania
 
 ### 2. **Wzorce behawioralne**
 
 - **Wzorzec strategii**: Wymienne strategie wykonywania narzędzi
-- **Wzorzec polecenia**: Hermetyzowane operacje agentów z funkcjami cofania i ponawiania
-- **Wzorzec obserwatora**: Sterowanie cyklem życia agentów oparte na zdarzeniach
-- **Metoda szablonowa**: Ustandaryzowane przepływy pracy wykonywania agentów
+- **Wzorzec polecenia**: Hermetyzacja operacji agenta z obsługą cofania/ponawiania
+- **Wzorzec obserwatora**: Zarządzanie cyklem życia agenta oparte na zdarzeniach
+- **Metoda szablonowa**: Standaryzowane przepływy wykonywania agentów
 
 ### 3. **Wzorce strukturalne**
 
-- **Wzorzec adaptera**: Warstwa integracji z Microsoft Foundry (Responses API)
-- **Wzorzec dekoratora**: Rozszerzanie możliwości agentów
-- **Wzorzec fasady**: Uproszczone interfejsy interakcji z agentami
-- **Wzorzec proxy**: Leniwe ładowanie i buforowanie w celu zwiększenia wydajności
+- **Wzorzec adaptera**: Microsoft Foundry (Responses API) warstwa integracji
+- **Wzorzec dekoratora**: Rozszerzanie możliwości agenta
+- **Wzorzec fasady**: Uproszczone interfejsy interakcji z agentem
+- **Wzorzec proxy**: Leniwe ładowanie i buforowanie na potrzeby wydajności
 
-## 📚 Zasady projektowania w .NET
+## 📚 Zasady projektowe .NET
 
 ### Zasady SOLID
 
-- **Pojedyncza odpowiedzialność**: Każdy składnik ma jeden jasno określony cel
-- **Otwarte/zamknięte**: Możliwość rozszerzania bez modyfikacji
+- **Pojedyncza odpowiedzialność**: Każdy komponent ma jeden jasno określony cel
+- **Otwarte/Zamknięte**: Możliwość rozszerzania bez modyfikacji
 - **Podstawienie Liskov**: Implementacje narzędzi oparte na interfejsach
-- **Segregacja interfejsów**: Ukierunkowane, spójne interfejsy
+- **Segregacja interfejsów**: Wąskie, spójne interfejsy
 - **Odwrócenie zależności**: Zależność od abstrakcji, a nie konkretów
 
 ### Czysta architektura
 
 - **Warstwa domeny**: Podstawowe abstrakcje agentów i narzędzi
 - **Warstwa aplikacji**: Orkiestracja agentów i przepływy pracy
-- **Warstwa infrastruktury**: Integracja z Microsoft Foundry (Responses API) i usługami zewnętrznymi
+- **Warstwa infrastruktury**: Microsoft Foundry (Responses API) integracja i usługi zewnętrzne
 - **Warstwa prezentacji**: Interakcja z użytkownikiem i formatowanie odpowiedzi
 
-## 🔒 Zagadnienia korporacyjne
+## 🔒 Zagadnienia dla przedsiębiorstw
 
 ### Bezpieczeństwo
 
-- **Zarządzanie poświadczeniami**: Bezpieczna obsługa kluczy API za pomocą IConfiguration
-- **Walidacja danych wejściowych**: Silne typowanie i walidacja za pomocą adnotacji danych
-- **Oczyszczanie danych wyjściowych**: Bezpieczne przetwarzanie i filtrowanie odpowiedzi
+- **Zarządzanie poświadczeniami**: Bezpieczna obsługa klucza API za pomocą IConfiguration
+- **Walidacja danych wejściowych**: Silne typowanie i walidacja adnotacji danych
+- **Sanityzacja danych wyjściowych**: Bezpieczne przetwarzanie i filtrowanie odpowiedzi
 - **Rejestrowanie audytowe**: Kompleksowe śledzenie operacji
 
 ### Wydajność
 
-- **Wzorce asynchroniczne**: Nieblokujące operacje we/wy
+- **Wzorce asynchroniczne**: Nieblokujące I/O operacje
 - **Pula połączeń**: Efektywne zarządzanie klientami HTTP
 - **Buforowanie**: Buforowanie odpowiedzi w celu zwiększenia wydajności
 - **Zarządzanie zasobami**: Prawidłowe wzorce zwalniania i czyszczenia zasobów
 
 ### Skalowalność
 
-- **Bezpieczeństwo wątkowe**: Obsługa współbieżnego wykonywania agentów
+- **Bezpieczeństwo wątków**: Obsługa współbieżnego wykonywania agentów
 - **Pula zasobów**: Efektywne wykorzystanie zasobów
-- **Zarządzanie obciążeniem**: Ograniczanie szybkości i obsługa presji zwrotnej
+- **Zarządzanie obciążeniem**: Ograniczanie przepustowości i obsługa przeciążenia
 - **Monitorowanie**: Metryki wydajności i kontrole kondycji
 
-## 🚀 Wdrażanie produkcyjne
+## 🚀 Wdrożenie produkcyjne
 
 - **Zarządzanie konfiguracją**: Ustawienia specyficzne dla środowiska
-- **Strategia logowania**: Logowanie strukturalne z identyfikatorami korelacji
-- **Obsługa błędów**: Globalna obsługa wyjątków z odpowiednim odzyskiwaniem
+- **Strategia rejestrowania**: Rejestrowanie strukturalne z identyfikatorami korelacji
+- **Obsługa błędów**: Globalna obsługa wyjątków z prawidłowym odzyskiwaniem
 - **Monitorowanie**: Application Insights i liczniki wydajności
-- **Testowanie**: Testy jednostkowe, testy integracyjne i wzorce testowania obciążenia
+- **Testowanie**: Testy jednostkowe, integracyjne i wzorce testowania obciążeniowego
 
-Gotowi do tworzenia inteligentnych agentów klasy korporacyjnej w .NET? Zaprojektujmy coś solidnego! 🏢✨
+Gotowy, by tworzyć inteligentnych agentów klasy enterprise w .NET? Zaprojektujmy solidne rozwiązanie! 🏢✨
 
 ## 🚀 Pierwsze kroki
 
-Agenci w tym przykładzie działają w procesie. Wywołują interfejs Responses API projektu w celu wnioskowania modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie włączają te diagnostyczne komunikaty.
+Agenci w tym przykładzie działają w procesie. Korzystają z projektowego interfejsu Responses API do wnioskowania modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie włączają obsługę tych diagnostyk.
 
 ### Wymagania wstępne
 
-- [Zestaw SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) lub nowszy
-- [Subskrypcja Azure](https://azure.microsoft.com/free/) z projektem Microsoft Foundry i wdrożeniem modelu obsługującym Responses
-- [Interfejs wiersza polecenia Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — zaloguj się za pomocą `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) lub nowszy
+- Subskrypcja [Azure](https://azure.microsoft.com/free/) z projektem Microsoft Foundry i wdrożeniem modelu obsługującym Responses
+- Interfejs [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — zaloguj się za pomocą `az login`
 
 ### Wymagane zmienne środowiskowe
 
@@ -157,13 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Lub użyj interfejsu wiersza polecenia dotnet:
+Lub użyj interfejsu wiersza poleceń dotnet:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Pełny kod znajdziesz w pliku [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
+Zobacz [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) aby uzyskać pełny kod.
 
 ---
 

@@ -2,30 +2,30 @@
 
 ## 📋 Öğrenme Hedefleri
 
-Bu not defteri, Microsoft Foundry (Responses API) ile .NET'te Microsoft Agent Framework kullanarak kurumsal düzeyde araç tümleştirme kalıplarını gösterir. C#'ın güçlü tür sisteminden ve .NET'in kurumsal özelliklerinden yararlanarak birden fazla uzmanlaşmış araca sahip gelişmiş aracıları nasıl oluşturacağınızı öğreneceksiniz.
+Bu not defteri, Microsoft Foundry ile .NET'te Microsoft Agent Framework'ü kullanarak kurumsal düzeyde araç tümleştirme kalıplarını gösterir (Responses API). Birden çok özelleşmiş araca sahip gelişmiş aracıları nasıl oluşturacağınızı ve C#'nin güçlü tür denetiminden ve .NET'in kurumsal özelliklerinden nasıl yararlanacağınızı öğreneceksiniz.
 
-### Ustalaşacağınız Gelişmiş Araç Yetenekleri
+### Ustalaşacağınız Gelişmiş Araç Özellikleri
 
-- 🔧 **Çok Araçlı Mimari**: Birden fazla uzmanlaşmış yeteneğe sahip aracılar oluşturma
-- 🎯 **Tür Güvenli Araç Yürütme**: C#'ın derleme zamanı doğrulamasından yararlanma
+- 🔧 **Çoklu Araç Mimarisi**: Birden çok özelleşmiş yeteneğe sahip aracılar oluşturma
+- 🎯 **Tür Güvenli Araç Yürütme**: C#'nin derleme zamanı doğrulamasından yararlanma
 - 📊 **Kurumsal Araç Kalıpları**: Üretime hazır araç tasarımı ve hata işleme
-- 🔗 **Araç Bileşimi**: Karmaşık iş akışları için araçları birleştirme
+- 🔗 **Araç Bileşimi**: Karmaşık iş akışları için araçları bir araya getirme
 
-## 🎯 .NET Araç Mimarisinin Avantajları
+## 🎯 .NET Araç Mimarisi Avantajları
 
 ### Kurumsal Araç Özellikleri
 
-- **Derleme Zamanı Doğrulaması**: Güçlü tür sistemi, araç parametrelerinin doğruluğunu güvence altına alır
-- **Bağımlılık Ekleme**: Araç yönetimi için IoC kapsayıcısı tümleştirmesi
-- **Async/Await Kalıpları**: Uygun kaynak yönetimiyle engelleyici olmayan araç yürütme
-- **Yapılandırılmış Günlük Kaydı**: Araç yürütme izlemesi için yerleşik günlük kaydı tümleştirmesi
+- **Derleme Zamanı Doğrulaması**: Güçlü tür denetimi, araç parametrelerinin doğruluğunu sağlar
+- **Bağımlılık Enjeksiyonu**: Araç yönetimi için IoC kapsayıcısı tümleştirmesi
+- **Asenkron/Await Kalıpları**: Uygun kaynak yönetimiyle engellemesiz araç yürütme
+- **Yapılandırılmış Günlük Kaydı**: Araç yürütmesini izlemek için yerleşik günlük kaydı tümleştirmesi
 
 ### Üretime Hazır Kalıplar
 
 - **Özel Durum İşleme**: Türlendirilmiş özel durumlarla kapsamlı hata yönetimi
-- **Kaynak Yönetimi**: Uygun kaynakları serbest bırakma kalıpları ve bellek yönetimi
+- **Kaynak Yönetimi**: Uygun elden çıkarma kalıpları ve bellek yönetimi
 - **Performans İzleme**: Yerleşik ölçümler ve performans sayaçları
-- **Yapılandırma Yönetimi**: Doğrulamalı, tür güvenli yapılandırma
+- **Yapılandırma Yönetimi**: Doğrulama içeren tür güvenli yapılandırma
 
 ## 🔧 Teknik Mimari
 
@@ -33,7 +33,7 @@ Bu not defteri, Microsoft Foundry (Responses API) ile .NET'te Microsoft Agent Fr
 
 - **Microsoft.Extensions.AI**: Birleşik araç soyutlama katmanı
 - **Microsoft.Agents.AI**: Kurumsal düzeyde araç düzenleme
-- **Microsoft Foundry (Responses API)**: Bağlantı havuzlamasıyla yüksek performanslı API istemcisi
+- **Microsoft Foundry (Responses API)**: Bağlantı havuzu kullanan yüksek performanslı API istemcisi
 
 ### Araç Yürütme İşlem Hattı
 
@@ -54,7 +54,7 @@ graph LR
 
 ### 1. **Veri İşleme Araçları**
 
-- **Girdi Doğrulama**: Veri ek açıklamalarıyla güçlü tür sistemi
+- **Girdi Doğrulaması**: Veri ek açıklamalarıyla güçlü tür denetimi
 - **Dönüştürme İşlemleri**: Tür güvenli veri dönüştürme ve biçimlendirme
 - **İş Mantığı**: Etki alanına özgü hesaplama ve analiz araçları
 - **Çıktı Biçimlendirme**: Yapılandırılmış yanıt oluşturma
@@ -63,27 +63,27 @@ graph LR
 
 - **API Bağlayıcıları**: HttpClient ile RESTful hizmet tümleştirmesi
 - **Veritabanı Araçları**: Veri erişimi için Entity Framework tümleştirmesi
-- **Dosya İşlemleri**: Doğrulamayla güvenli dosya sistemi işlemleri
-- **Dış Hizmetler**: Üçüncü taraf hizmet tümleştirme kalıpları
+- **Dosya İşlemleri**: Doğrulama içeren güvenli dosya sistemi işlemleri
+- **Harici Hizmetler**: Üçüncü taraf hizmet tümleştirme kalıpları
 
 ### 3. **Yardımcı Araçlar**
 
-- **Metin İşleme**: Dize işleme ve biçimlendirme yardımcı programları
-- **Tarih/Saat İşlemleri**: Kültüre duyarlı tarih/saat hesaplamaları
+- **Metin İşleme**: Dize düzenleme ve biçimlendirme yardımcı programları
+- **Tarih/Saat İşlemleri**: Kültüre duyarlı tarih/ve saat hesaplamaları
 - **Matematik Araçları**: Hassas hesaplamalar ve istatistiksel işlemler
-- **Doğrulama Araçları**: İş kurallarını doğrulama ve verileri doğrulama
+- **Doğrulama Araçları**: İş kuralı doğrulaması ve veri denetimi
 
-.NET'te güçlü, tür güvenli araç yeteneklerine sahip kurumsal düzeyde aracılar oluşturmaya hazır mısınız? Profesyonel düzeyde çözümler tasarlayalım! 🏢⚡
+.NET'te güçlü, tür güvenli araç özelliklerine sahip kurumsal düzeyde aracılar oluşturmaya hazır mısınız? Profesyonel düzeyde çözümler tasarlayalım! 🏢⚡
 
-## 🚀 Başlangıç
+## 🚀 Başlarken
 
-Bu örnekteki aracılar süreç içinde çalışır. Model çıkarımı için projenin Responses API'sini çağırırlar; Foundry'de kayıtlı aracı sürümleri değildirler. Sabitlenmiş SDK paketleri, bazı Responses ve araç türlerini deneysel olarak işaretler; örnekler bu tanılamaları açıkça etkinleştirir.
+Bu örnekteki aracılar işlem içinde çalışır. Model çıkarımı için projenin Responses API'sini çağırırlar; Foundry'de kayıtlı aracı sürümleri değildirler. Sabitlenmiş SDK paketlerindeki bazı Responses ve araç türleri deneysel olarak işaretlenmiştir; örneklerde bu tanılamalar açıkça etkinleştirilir.
 
-### Ön Koşullar
+### Önkoşullar
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) veya üzeri
-- Microsoft Foundry projesi ve Responses destekli model dağıtımı içeren bir [Azure aboneliği](https://azure.microsoft.com/free/)
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ile oturum açın
+- Bir [Azure aboneliği](https://azure.microsoft.com/free/) Microsoft Foundry projesi ve Responses destekli model dağıtımı içeren
+- Azure CLI [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — şu komutla oturum açın: `az login`
 
 ### Gerekli Ortam Değişkenleri
 
@@ -119,7 +119,7 @@ Veya dotnet CLI'yi kullanarak:
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Kodun tamamı için [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) bölümüne bakın.
+Bkz. [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) tam kod.
 
 ---
 

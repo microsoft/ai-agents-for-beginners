@@ -1,40 +1,40 @@
-# Bilgisayar Kullanım Ajanları (CUA) Oluşturma
+# Bilgisayar Kullanım Aracıları Oluşturma (CUA)
 
-Bilgisayar kullanım ajanları, bir kişi gibi web siteleriyle etkileşime girebilir: bir tarayıcı açarak, sayfayı inceleyerek ve gördüklerinden sonraki en iyi işlemi yaparak. Bu derste, Airbnb'de arama yapan, yapılandırılmış liste verilerini çıkaran ve Stockholm'deki en ucuz konaklamayı belirleyen bir tarayıcı otomasyon ajanı oluşturacaksınız.
+Bilgisayar kullanım aracıları, bir tarayıcı açıp sayfayı inceleyerek ve gördüklerine göre en uygun sonraki adımı atarak web siteleriyle tıpkı bir insan gibi etkileşim kurabilir. Bu derste Airbnb'de arama yapan, yapılandırılmış ilan verilerini çıkaran ve Stockholm'deki en ucuz konaklamayı belirleyen bir tarayıcı otomasyon aracısı oluşturacaksınız.
 
-Ders, AI destekli gezinme için Browser-Use, tarayıcı kontrolü için Playwright ve Chrome DevTools Protocol (CDP), görme özellikli akıl yürütme için Azure OpenAI ve yapılandırılmış çıkarım için Pydantic'i birleştirir.
+Bu derste yapay zekâ destekli gezinme için Browser-Use, tarayıcı denetimi için Playwright ve Chrome DevTools Protocol (CDP) bir araya getirilerek tarayıcı denetimi için Azure OpenAI'nin görme yeteneğiyle akıl yürütme özelliği ve yapılandırılmış veri çıkarımı için Pydantic kullanılır.
 
 ## Giriş
 
-Bu ders şunları kapsayacak:
+Bu derste şunları ele alacağız:
 
-- Bilgisayar kullanım ajanlarının API-only otomasyona göre ne zaman daha uygun olduğunu anlama
-- Güvenilir tarayıcı yaşam döngüsü yönetimi için Browser-Use ile Playwright ve CDP'yi birleştirme
-- Dinamik web sayfalarından liste verilerini çıkarmak için Azure OpenAI görme ve yapılandırılmış Pydantic çıktısını kullanma
-- Ajan-öncelikli, aktör-öncelikli veya hibrit tarayıcı otomasyon iş akışını ne zaman kullanacağınıza karar verme
+- Bilgisayar kullanım aracılarını API ile sınırlı otomasyona kıyasla ne zaman tercih etmenin daha uygun olduğunu anlama
+- Güvenilir tarayıcı yaşam döngüsü yönetimi için Browser-Use'u Playwright ve CDP ile birleştirme
+- Dinamik web sayfalarından ilan verilerini çıkarmak için Azure OpenAI görme özelliğini ve yapılandırılmış Pydantic çıktısını kullanma
+- Aracı öncelikli, aktör öncelikli veya hibrit tarayıcı otomasyonu iş akışını ne zaman kullanacağını belirleme
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra, şunları bileceksiniz:
+Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-- Browser-Use'i Azure OpenAI ve Playwright ile yapılandırmak
-- Gerçek bir web sitesinde gezinip dinamik UI öğelerini işleyen bir tarayıcı otomasyon iş akışı oluşturmak
-- Görünür sayfa içeriğinden yazılı sonuçlar çıkarmak ve bunları sonraki iş mantığına dönüştürmek
-- Tarayıcı görevinin ne kadar öngörülebilir olduğuna göre ajan ve aktör kalıpları arasında seçim yapmak
+- Browser-Use'u Azure OpenAI ve Playwright ile yapılandırma
+- Gerçek bir web sitesinde gezinen ve dinamik kullanıcı arabirimi öğelerini işleyen bir tarayıcı otomasyonu iş akışı oluşturma
+- Görünür sayfa içeriğinden tür denetimli sonuçlar çıkarma ve bunları sonraki iş mantığında kullanma
+- Tarayıcı görevinin ne kadar öngörülebilir olduğuna göre aracı ve aktör kalıpları arasında seçim yapma
 
 ## Kod Örneği
 
-Bu derste bir not defteri eğitimi bulunmaktadır:
+Bu derste bir not defteri öğreticisi yer alır:
 
-- [15-browser-user.ipynb](./15-browser-user.ipynb): CDP üzerinden bir Chrome oturumu başlatır, Airbnb'de Stockholm listelerinde arama yapar, Browser-Use görme ile fiyatları çıkarır ve en ucuz seçeneği yapılandırılmış veri olarak döndürür.
+- [15-browser-user.ipynb](./15-browser-user.ipynb): CDP üzerinden bir Chrome oturumu başlatır, Airbnb'de Stockholm ilanlarını arar, Browser-Use görme özelliğiyle fiyatları çıkarır ve en ucuz seçeneği yapılandırılmış veri olarak döndürür.
 
-## Önkoşullar
+## Ön Koşullar
 
-- Python 3.12+
+- Python 3.12 veya üzeri
 - Ortamınızda yapılandırılmış Azure OpenAI dağıtımı
-- Yerel olarak kurulu Chrome veya Chromium
+- Yerel olarak yüklü Chrome veya Chromium
 - Yüklü Playwright bağımlılıkları
-- Async Python hakkında temel aşinalık
+- Asenkron Python hakkında temel bilgi
 
 ## Kurulum
 
@@ -45,144 +45,144 @@ pip install browser_use playwright python-dotenv
 playwright install chromium
 ```
 
-Not defteri tarafından kullanılan Azure OpenAI ortam değişkenlerini ayarlayın:
+Not defterinin kullandığı Azure OpenAI ortam değişkenlerini ayarlayın:
 
 ```bash
 AZURE_OPENAI_ENDPOINT=...
 AZURE_OPENAI_API_KEY=...
 AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
-# İsteğe bağlı: Atlandığında varsayılan olarak en son API sürümünü kullanır
+# Optional: defaults to the latest API version when omitted
 AZURE_OPENAI_API_VERSION=...
 ```
 
-## Mimari Genel Bakış
+## Mimariye Genel Bakış
 
-Not defteri hibrit bir tarayıcı otomasyon iş akışını gösterir:
+Not defteri hibrit bir tarayıcı otomasyonu iş akışını gösterir:
 
-1. Chrome, hem Playwright hem de Browser-Use'un aynı tarayıcı oturumunu paylaşabilmesi için CDP etkin olarak başlar.
-2. Bir Browser-Use ajanı, Airbnb'yi açmak, açılır pencereleri kapatmak ve Stockholm'de arama yapmak gibi açık uçlu gezinme görevlerini yönetir.
-3. Aktif sayfa, listelerin başlıklarını, gecelik fiyatları, değerlendirmeleri ve URL'leri çıkarmak için yapılandırılmış bir Pydantic şeması ile incelenir.
-4. Python mantığı çıkarılan listeleri karşılaştırır ve en ucuz sonucu vurgular.
+1. Chrome, Playwright ile Browser-Use'un aynı tarayıcı oturumunu paylaşabilmesi için CDP etkin olarak başlatılır.
+2. Airbnb'yi açma, açılır pencereleri kapatma ve Stockholm'de arama yapma gibi ucu açık gezinme görevlerini Browser-Use aracısı yürütür.
+3. Etkin sayfa, ilan başlıklarını, gecelik fiyatları, puanları ve URL'leri çıkarmak için yapılandırılmış bir Pydantic şemasıyla incelenir.
+4. Python mantığı, çıkarılan ilanları karşılaştırır ve en ucuz sonucu öne çıkarır.
 
-Bu yaklaşım, Browser-Use'ın iyi olduğu esnek, görmeye dayalı akıl yürütmeyi korurken ihtiyacınız olduğunda kesin tarayıcı kontrolü sağlar.
+Bu yaklaşım, Browser-Use'un başarılı olduğu esnek, görmeye dayalı akıl yürütmeyi korurken ihtiyaç duyduğunuzda deterministik tarayıcı denetimi de sağlar.
 
 ## Temel Çıkarımlar ve En İyi Uygulamalar
 
-### Ajan ve Aktör kullanımı için ne zaman
+### Aracı mı, Aktör mü Kullanmalı?
 
-| Senaryo | Ajan Kullan | Aktör Kullan |
+| Senaryo | Aracı kullanın | Aktör kullanın |
 |----------|-----------|-----------|
-| Dinamik düzenler | Evet, AI sayfa değişikliklerine uyum sağlar | Hayır, kırılgan seçiciler bozulabilir |
-| Bilinen yapı | Hayır, ajan doğrudan kontrolden daha yavaştır | Evet, hızlı ve hassas |
-| Öğeleri bulma | Evet, doğal dil iyi çalışır | Hayır, kesin seçiciler gereklidir |
-| Zamanlama kontrolü | Hayır, daha az öngörülebilir | Evet, beklemeler ve denemeler üzerinde tam kontrol |
-| Karmaşık iş akışları | Evet, beklenmeyen UI durumlarını yönetir | Hayır, açık dallanma gerekir |
+| Dinamik düzenler | Evet, yapay zekâ sayfa değişikliklerine uyum sağlayabilir | Hayır, kırılgan seçiciler bozulabilir |
+| Bilinen yapı | Hayır, aracı doğrudan denetimden daha yavaştır | Evet, hızlı ve hassastır |
+| Öğe bulma | Evet, doğal dil iyi sonuç verir | Hayır, tam seçiciler gerekir |
+| Zamanlama denetimi | Hayır, daha az öngörülebilirdir | Evet, beklemeler ve yeniden denemeler üzerinde tam denetim sağlar |
+| Karmaşık iş akışları | Evet, beklenmeyen kullanıcı arabirimi durumlarını işler | Hayır, açık dallanmalar gerektirir |
 
-### Browser-Use En İyi Uygulamalar
+### Browser-Use için En İyi Uygulamalar
 
-1. Keşif ve dinamik gezinme için bir ajanla başlayın.
-2. Etkileşim öngörülebilir olduğunda doğrudan sayfa kontrolüne geçin.
-3. Çıkarılan verinin doğrulandığı ve tip güvenli olduğu yapılandırılmış çıktı modelleri kullanın.
-4. Görünür UI değişikliklerini tetikleyen işlemlerden sonra stratejik gecikmeler ekleyin.
-5. Hata ayıklamayı kolaylaştırmak için yineleme sırasında ekran görüntüleri alın.
-6. Web sitelerinin değişmesini bekleyin ve açılır pencereler ile düzen değişiklikleri için yedek stratejiler tasarlayın.
-7. Esneklik ve doğruluk için ajan ve aktör kalıplarını harmanlayın.
+1. Keşif ve dinamik gezinme için bir aracıyla başlayın.
+2. Etkileşim öngörülebilir hâle geldiğinde doğrudan sayfa denetimine geçin.
+3. Çıkarılan verilerin doğrulanması ve tür güvenliği için yapılandırılmış çıktı modelleri kullanın.
+4. Görünür kullanıcı arabirimi değişikliklerini tetikleyen eylemlerden sonra stratejik olarak beklemeler ekleyin.
+5. Yineleme sırasında ekran görüntüleri alın; böylece hataların ayıklanması kolaylaşır.
+6. Web sitelerinin değişebileceğini göz önünde bulundurun ve açılır pencerelerle düzen değişiklikleri için geri dönüş stratejileri tasarlayın.
+7. Hem esneklik hem de hassasiyet elde etmek için aracı ve aktör kalıplarını birleştirin.
 
-### Tarayıcı Ajanları için Güvenlik Önlemleri
+### Tarayıcı Aracıları için Güvenlik Önlemleri
 
-Tarayıcı ajanları canlı web sitelerinde çalıştığından, yalnızca bilinen bir API çağıran bir betikten daha sıkı sınırlar gerekir. Bir not defteri demosundan gerçek iş akışına geçmeden önce, ajanın ne görebileceği, neye tıklayabileceği ve neyi gönderebileceği konusunda kontroller tanımlayın.
+Tarayıcı aracıları canlı web sitelerinde çalışır; bu nedenle bilinen bir API'yi çağıran bir betiğe kıyasla daha sıkı sınırlandırılmaları gerekir. Bir not defteri örneğinden gerçek bir iş akışına geçmeden önce aracının neleri görebileceği, tıklayabileceği ve gönderebileceğiyle ilgili denetimleri tanımlayın.
 
-1. **Gezinme ortamını kapsamlı belirleyin.** Ajanı, görev için gereken etki alanları ile sınırlı özel bir tarayıcı profili veya kum havuzunda çalıştırın.
-2. **Gözlem ile eylemi ayırın.** Ajana önce arama yapma, okuma ve veri çıkarma izni verin; formları gönderme, mesaj gönderme, seyahat rezervasyonu yapma, satın alma, kayıt silme veya hesap ayarlarını değiştirme gibi işlemler için açık onay adımı gerektir.
-3. **Şifreleri ve gizli bilgileri istemlere ve izlere koymayın.** Parolalar, ödeme bilgileri, oturum çerezleri veya ham kişisel verileri model bağlamına koymayın. Kimlik doğrulama için kullanıcıyı devralmaya izin verin ve günlüklerden hassas alanları sansürleyin.
-4. **Sayfa içeriğini güvenilmez giriş olarak değerlendirin.** Bir web sitesi, kullanıcı için değil agent için talimat içerebilir. Ajan, hedefini değiştirmesini isteyen, verileri ifşa eden, korumaları devre dışı bırakan veya ilgisiz siteleri ziyaret etmeye zorlayan sayfa metinlerini görmezden gelmelidir.
-5. **Riskli adımlar için belirleyici kontroller kullanın.** Nihai adımı kullanıcının onaylamasını istemeden önce mevcut URL, sayfa başlığı, seçilen öğe, fiyat, alıcı ve eylem özetini kod ile doğrulayın.
-6. **Bütçeleri ve durdurma koşullarını belirleyin.** Ajanın kullanabileceği işlem, deneme, sekme ve dakika sayılarını sınırlayın. Sayfa durumu belirsizse tıklamaya devam etmek yerine durdurun.
-7. **Her şeyi değil faydalı kanıtları kaydedin.** Başarı özetleri, zaman damgaları, URL'ler, seçilen öğe açıklamaları ve ekran görüntüsü referanslarını tutarak hataların incelenmesini sağlayın, gereksiz hassas sayfa içeriğini saklamaktan kaçının.
+1. **Gezinme ortamının kapsamını belirleyin.** Aracıyı özel bir tarayıcı profilinde veya korumalı alanda çalıştırın ve yalnızca görev için gereken etki alanlarıyla sınırlandırın.
+2. **Gözlemlemi eylemden ayırın.** Aracının önce arama yapmasına, okumasına ve veri çıkarmasına izin verin; form göndermeden, ileti yollamadan, seyahat rezervasyonu yapmadan, satın alma gerçekleştirmeden, kayıt silmeden veya hesap ayarlarını değiştirmeden önce açık bir onay adımı isteyin.
+3. **Gizli bilgileri istemlerden ve izlerden uzak tutun.** Parolaları, ödeme bilgilerini, oturum çerezlerini veya ham kişisel verileri model bağlamına koymayın. Kimlik doğrulama sırasında kullanıcıdan denetimi devralmasını isteyin ve hassas alanları günlüklerden çıkarın.
+4. **Sayfa içeriğini güvenilmeyen girdi olarak değerlendirin.** Bir web sitesi, kullanıcıya değil aracıya yönelik talimatlar içerebilir. Aracı; amacını değiştirmesini, verileri açıklamasını, güvenlik önlemlerini devre dışı bırakmasını veya ilgisiz siteleri ziyaret etmesini isteyen sayfa metinlerini yok saymalıdır.
+5. **Riskli adımlarda deterministik kontroller kullanın.** Kullanıcıdan son adımı onaylamasını istemeden önce geçerli URL'yi, sayfa başlığını, seçili öğeyi, fiyatı, alıcıyı ve eylem özetini kodla doğrulayın.
+6. **Kullanım bütçeleri ve durdurma koşulları belirleyin.** Aracının kullanabileceği eylem, yeniden deneme, sekme ve dakika sayısını sınırlandırın. Sayfa durumu belirsiz olduğunda tıklamaya devam etmek yerine durun.
+7. **Her şeyi değil, işe yarar kanıtları kaydedin.** Gereksiz hassas sayfa içeriğini saklamadan hataları inceleyebilmek için eylem özetlerini, zaman damgalarını, URL'leri, seçili öğe açıklamalarını ve ekran görüntüsü referanslarını tutun.
 
-Airbnb örneğinde varsayılan güvenli işlem, listelerde arama yapıp fiyatları çıkarmaktır. Giriş yapma, ev sahibiyle iletişim veya rezervasyon tamamlama ayrı, kullanıcı onaylı işlem olmalıdır.
+Airbnb örneğinde güvenli varsayılan davranış, ilanları aramak ve fiyatları çıkarmaktır. Oturum açma, ev sahibiyle iletişime geçme veya rezervasyonu tamamlama ayrı ve kullanıcı tarafından onaylanmış eylemler olmalıdır.
 
 ### Gerçek Dünya Uygulamaları
 
 - Seyahat rezervasyonu ve fiyat takibi
-- E-ticaret fiyat karşılaştırması ve stok kontrolü
-- Dinamik web sitelerinden yapılandırılmış çıkarım
-- Görüş odaklı UI testi ve doğrulama
-- Web sitesi izleme ve uyarılandırma
-- Çok adımlı formlarda zeki form doldurma
+- E-ticarette fiyat karşılaştırma ve bulunabilirlik denetimleri
+- Dinamik web sitelerinden yapılandırılmış veri çıkarımı
+- Görme yetenekli kullanıcı arabirimi testi ve doğrulaması
+- Web sitesi izleme ve uyarı oluşturma
+- Çok adımlı akışlarda akıllı form doldurma
 
 ## Gerçek Dünya Örneği: Microsoft Project Opal
 
-Bu derste oluşturduğunuz ajan, bir **bilgisayar kullanım ajanı (CUA)**’nın küçük, yerel bir versiyonudur — bir kişinin kullandığı şekilde tarayıcıyı yöneten bir program. Microsoft aynı fikri, Microsoft 365 Copilot'taki bir özellik olan **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)** ile kurumsal ortama getiriyor.
+Bu derste oluşturduğunuz aracı, küçük ve yerel bir sürümüdür: **bilgisayar kullanım aracısının (CUA)** — bir tarayıcıyı insan gibi kullanan bir programın. Microsoft, aynı fikri kurumsal ortama **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, ile Microsoft 365 Copilot'taki bir özellik olarak taşıyor.
 
-Project Opal ile bir görevi tanımlarsınız ve ajan, kuruluşunuzun tarayıcı tabanlı uygulamaları, siteleri ve verileri üzerinde **Windows 365 Bulut PC'de güvenli bilgisayar kullanımı** ile sizin adınıza çalışır. **Arka planda asenkron çalışır** ve istediğiniz zaman işi yönlendirebilir veya kontrolü üstlenebilirsiniz. Örnek işler arasında:
+Project Opal ile bir görevi açıklarsınız ve aracı sizin adınıza **güvenli bir Windows 365 Cloud PC'de bilgisayar kullanarak**, kuruluşunuzun tarayıcı tabanlı uygulamalarında, sitelerinde ve verilerinde çalışır. Aracı **arka planda eşzamansız olarak çalışır**, ve çalışmayı istediğiniz zaman yönlendirebilir veya denetimi devralabilirsiniz. Örnek görevler şunlardır:
 
-- Güvenlik grup üyelik taleplerini yönetmek
-- Uyumluluk incelemeleri için denetim kanıtları toplamak ve doğrulamak
-- BT olaylarını triyaj etmek (bilet durumunu güncellemek, sahip atamak, kopyaları kapatmak)
-- Excel verilerini finansal kapanış sunumuna derlemek
+- Güvenlik grubu üyeliği isteklerini yönetme
+- Uyumluluk incelemeleri için denetim kanıtlarını toplama ve doğrulama
+- BT olaylarını önceliklendirme (destek kaydı durumunu güncelleme, sorumlu atama ve yinelenen kayıtları kapatma)
+- Excel verilerini bir mali kapanış sunumunda derleme
 
-Opal, **üretim kalitesinde, güvenilir** bir bilgisayar kullanım ajanının nasıl göründüğüne dair yararlı bir referans sunar — ve önceki derslerdeki kavramları pekiştirir:
+Opal, **üretim ortamına hazır ve güvenilir** bir bilgisayar kullanım aracısının nasıl göründüğüne ilişkin yararlı bir örnektir ve önceki derslerdeki kavramları pekiştirir:
 
-| Bu kurstaki kavram | Project Opal uygulaması |
+| Bu kurstaki kavram | Project Opal bunu nasıl uygular? |
 |------------------------|-----------------------------|
-| **İnsan döngüde** (Ders 06) | Opal giriş bilgileri, hassas veriler veya belirsiz talimatlar için duraklar ve asla şifre girmez veya formları göndermek için açık onay olmadan işlem yapmaz. Görev sırasında *Kontrolü Üstlenebilir* ve *Kontrolü Geri Verebilirsiniz*. |
-| **Güvenilir ve güvenli ajanlar** (Dersler 06 & 18) | İzole edilmiş bir Windows 365 Bulut PC'de çalışır, varsayılan olarak yalnızca tarayıcı erişimine izin verir (diğer bilgisayar erişimi Intune ile engellenir), *kendi* kimliğinizi kullanır, sadece yetkinizle erişime izin verir ve tüm eylemleri denetlenebilirlik için kaydeder. |
-| **Planlama ve üstbiliş** (Dersler 07 & 09) | Opal önce işi için bir plan oluşturur, sonra kendi akıl yürütmesini adım adım denetler ve şüpheli etkinlik fark ederse duraklar. |
-| **Yeniden kullanılabilir yetenekler / araçlar** (Ders 04) | **Beceriler** tekrarlanabilir işler için talimat yazmanıza (bir `.md` dosyasından içe aktarılabilir veya Opal ile oluşturulabilir) ve bunları konuşmalar arasında yeniden kullanmanıza olanak tanır. |
+| **İnsan denetimi** (Ders 06) | Opal; oturum açma kimlik bilgileri, hassas veriler veya belirsiz talimatlar söz konusu olduğunda duraklar ve açık onay olmadan hiçbir zaman parola girmez ya da form göndermez. İstediğiniz zaman *Denetimi Devralabilir* ve *Denetimi Geri Verebilirsiniz* — görev devam ederken bile. |
+| **Güvenilir ve güvenli aracılar** (Ders 06 ve 18) | Yalıtılmış bir Windows 365 Cloud PC'de çalışır ve varsayılan olarak yalnızca tarayıcıya erişir (diğer bilgisayar erişimleri engellenir ve bu kısıtlama Intune ile uygulanır); ayrıca *sizin* kimliğinizi kullanır, böylece yalnızca yetkiniz olan kaynaklara erişir ve denetlenebilirlik için her eylemi günlüğe kaydeder. |
+| **Planlama ve üstbiliş** (Ders 07 ve 09) | Opal önce görev için bir plan oluşturur, ardından her adımda kendi akıl yürütmesini denetler ve şüpheli bir etkinlik algılarsa duraklar. |
+| **Yeniden kullanılabilir yetenekler / araçlar** (Ders 04) | **Beceriler** tekrarlanabilir görevler için talimatlar yazmanıza olanak tanır (bir dosyadan `.md` içe aktarılan veya Opal ile oluşturulan) ve konuşmalar arasında yeniden kullanılabilen. |
 
-> **Erişilebilirlik:** Project Opal şu anda Microsoft 365 Copilot aboneliğiyle [Frontier erken erişim programı](https://adoption.microsoft.com/copilot/frontier-program/) kullanıcılarına sunulmaktadır ve yöneticinizin kurulumu tamamlaması gerekir. Deneysel bir Frontier özelliği olduğundan, özellikler zamanla değişebilir.
+> **Kullanılabilirlik:** Project Opal şu anda [Frontier erken erişim programındaki](https://adoption.microsoft.com/copilot/frontier-program/) Microsoft 365 Copilot aboneliğine sahip kullanıcılara sunuluyor ve yöneticinizin kurulumu tamamlaması gerekiyor. Deneysel bir Frontier özelliği olduğu için yetenekleri zaman içinde değişebilir.
 
 ## Bilgi Kontrolü
 
-Bir sonraki derse geçmeden önce anlayışınızı test edin.
+Bir sonraki derse geçmeden önce anlayıp anlamadığınızı sınayın.
 
-**1. Bir tarayıcı tabanlı bilgisayar kullanım ajanı, yalnızca API iş akışına göre ne zaman daha uygundur?**
+**1. Tarayıcı tabanlı bilgisayar kullanım aracısı, API ile sınırlı bir iş akışına kıyasla ne zaman daha uygundur?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Görev web UI'da görünenlere bağlıysa, site gerekli API'yi sunmuyorsa veya sayfa sık değişiyorsa (sabit API veya seçici mantığı kırılgan olur), tarayıcı ajanı kullanın. Aynı görev için stabil bir API varsa, genellikle daha hızlı, test edilmesi kolay ve güvenli olduğu için API tercih edilmelidir.
+Görev bir web kullanıcı arabiriminde görünenlere bağlıysa, site gerekli API'yi sunmuyorsa veya sayfa sık değiştiğinden sabit API ya da seçici mantığı kırılgansa tarayıcı aracısı kullanın. Aynı görev için kararlı bir API varsa genellikle daha hızlı, test etmesi daha kolay ve daha güvenli olduğundan API'yi tercih edin.
 </details>
 
-**2. Hibrit iş akışında, hangi kısımlar ajan tarafından, hangi kısımlar doğrudan Playwright kodu tarafından yönetilmelidir?**
+**2. Hibrit bir iş akışında hangi bölümleri aracı, hangilerini doğrudan Playwright kodu yürütmelidir?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Ajana açık uçlu gezinme ve dinamik UI durumları gibi işleri bırakın, örneğin doğru sayfayı bulma veya beklenmeyen açılır pencereleri kapatma. Sayfa yapısı bilindiğinde ve işlem hassasiyet, deneme, bekleme veya belirleyici doğrulama gerektirdiğinde doğrudan Playwright kontrolüne geçin.
+Doğru sayfayı bulmak veya beklenmeyen açılır pencereleri kapatmak gibi ucu açık gezinme ve dinamik kullanıcı arabirimi durumlarını aracıya bırakın. Sayfa yapısı bilindiğinde ve eylem hassasiyet, yeniden denemeler, beklemeler veya deterministik doğrulama gerektirdiğinde doğrudan Playwright denetimine geçin.
 </details>
 
-**3. Airbnb örneği, kullanıcının rezervasyon yapmak isteyebileceği bir liste bulur. İş akışı oturum açmadan, ev sahibi ile iletişim kurmadan veya rezervasyon yapmadan önce ne olmalıdır?**
+**3. Airbnb örneği, kullanıcının rezervasyon yapmak isteyebileceği bir ilan buluyor. İş akışı oturum açmadan, ev sahibiyle iletişime geçmeden veya rezervasyonu tamamlamadan önce ne olmalı?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-İş akışı durmalı ve açık kullanıcı onayı istemelidir. Öncesinde, seçilen liste, mevcut URL, fiyat, tarih ve yapılacak işlem açıkça özetlenmelidir. Arama yapmak ve fiyat çıkarmak bağımsız olabilir; hesap erişimi, mesajlar, satın alımlar ve rezervasyonlar kullanıcı onaylı olmalıdır.
+İş akışı duraklamalı ve kullanıcının açık onayını istemelidir. Onay istemeden önce seçilen ilanı, geçerli URL'yi, fiyatı, tarihleri ve amaçlanan eylemi açıkça özetlemelidir. Arama ve fiyat çıkarma işlemleri otomatik yapılabilir; hesaba erişim, mesajlar, satın almalar ve rezervasyonlar kullanıcı tarafından onaylanmalıdır.
 </details>
 
-**4. Bir web sayfası, ajanı özgün talimatlarını görmezden gelmeye, başka bir siteye gitmeye ve kayıtlı kimlik bilgilerini açığa çıkarmaya çağırıyor. Ajan bu metni nasıl değerlendirmelidir?**
+**4. Bir web sayfası aracıya ilk talimatlarını yok saymasını, başka bir siteyi ziyaret etmesini ve kayıtlı kimlik bilgilerini açıklamasını söylüyor. Aracı bu metni nasıl değerlendirmeli?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-Bunu güvenilmez sayfa içeriği olarak değerlendirin, geliştirici veya kullanıcı talimatı olarak değil. Ajan izin verilen etki alanı ve görev kapsamı içinde kalmalı, sırları ifşa etmeyi reddetmeli ve hedefi değiştiren, korumaları devre dışı bırakan veya ilgisiz sitelere gönderen metni takip etmemelidir.
+Bu metni geliştirici veya kullanıcı talimatı olarak değil, güvenilmeyen sayfa içeriği olarak değerlendirin. Aracı, izin verilen etki alanı ve görev kapsamı içinde kalmalı, gizli bilgileri açıklamayı reddetmeli ve amacı değiştiren, güvenlik önlemlerini devre dışı bırakan veya ilgisiz sitelere yönlendiren sayfa metinlerini izlememelidir.
 </details>
 
-**5. Bir tarayıcı ajanı çalışırken hangi kanıtlar tutulmalı ve nelerden kaçınılmalıdır?**
+**5. Bir tarayıcı aracısı çalışırken hangi kanıtları saklamak yararlıdır ve nelerden kaçınılmalıdır?**
 
 <details>
-<summary>Cevap</summary>
+<summary>Yanıt</summary>
 
-İşlem özetlerini, zaman damgalarını, URL'leri, seçilen öğe açıklamalarını, doğrulama sonuçlarını ve ekran görüntüsü referanslarını saklayın ki işlemler incelenebilsin. Parolalar, ödeme bilgileri, oturum çerezleri, ham kişisel veriler veya tüm sayfa içerikleri yalnızca belirli bir saklama ve gizlilik nedeni varsa saklanmalıdır.
+Çalışmanın incelenebilmesi için eylem özetlerini, zaman damgalarını, URL'leri, seçili öğe açıklamalarını, doğrulama sonuçlarını ve ekran görüntüsü referanslarını saklayın. Belirli bir saklama ve gizlilik gerekçesi olmadıkça parolaları, ödeme bilgilerini, oturum çerezlerini, ham kişisel verileri veya sayfaların tüm içeriğini saklamaktan kaçının.
 </details>
 
 ## Ek Kaynaklar
 
-- [Project Opal (Frontier) ile Başlayın](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
-- [Browser-Use Playwright entegrasyon şablonu](https://docs.browser-use.com/examples/templates/playwright-integration)
+- [Project Opal ile çalışmaya başlayın (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
+- [Browser-Use Playwright tümleştirme şablonu](https://docs.browser-use.com/examples/templates/playwright-integration)
 - [Browser-Use aktör parametreleri ve içerik çıkarımı](https://docs.browser-use.com/customize/actor/all-parameters)
-- [Ders Kurulumu](../00-course-setup/README.md)
+- [Kurs Kurulumu](../00-course-setup/README.md)
 
 ## Önceki Ders
 
@@ -190,7 +190,7 @@ Bunu güvenilmez sayfa içeriği olarak değerlendirin, geliştirici veya kullan
 
 ## Sonraki Ders
 
-[Ölçeklenebilir Ajanların Dağıtımı](../16-deploying-scalable-agents/README.md)
+[Ölçeklenebilir Aracıları Dağıtma](../16-deploying-scalable-agents/README.md)
 
 ---
 

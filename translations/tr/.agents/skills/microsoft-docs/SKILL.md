@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: Azure, .NET, Agent Framework, Aspire, VS Code, GitHub ve daha fazlası
-  gibi Microsoft resmi belgelerinde kavramlar, eğitimler ve kod örnekleri arayın.
-  Varsayılan olarak Microsoft Learn MCP'yi kullanır, learn.microsoft.com dışındaki
-  içerikler için Context7 ve Aspire MCP'yi kullanır.
 ---
 # Microsoft Docs
 
-Microsoft teknoloji ekosistemi için araştırma becerisi. learn.microsoft.com ve bunun dışında bulunan dökümantasyonları kapsar (VS Code, GitHub, Aspire, Agent Framework depoları).
+Microsoft teknoloji ekosistemi için araştırma becerisi. learn.microsoft.com ve bunun dışında yer alan belgeleri kapsar (VS Code, GitHub, Aspire, Agent Framework depoları).
 
 ---
 
 ## Varsayılan: Microsoft Learn MCP
 
-**learn.microsoft.com üzerindeki her şey** için bu araçları kullanın — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows ve daha fazlası. Bu araç, Microsoft dökümantasyon sorgularının büyük çoğunluğu için birincil araçtır.
+Şunlar için bu araçları kullanın **learn.microsoft.com'daki her şey** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows ve daha fazlası. Microsoft belgeleriyle ilgili sorguların büyük çoğunluğu için birincil araçtır.
 
 | Araç | Amaç |
 |------|---------|
-| `microsoft_docs_search` | learn.microsoft.com içinde ara — kavramlar, rehberler, öğreticiler, yapılandırma |
-| `microsoft_code_sample_search` | Learn dökümanlarından çalışan kod parçacıkları bul. En iyi sonuçlar için `language` (`python`, `csharp`, vb.) kullan. |
-| `microsoft_docs_fetch` | Belirli bir URL'den tam sayfa içeriği al (arama alıntıları yeterli olmadığında) |
+| `microsoft_docs_search` | learn.microsoft.com'da arama yapın — kavramlar, kılavuzlar, öğreticiler, yapılandırma |
+| `microsoft_code_sample_search` | Learn belgelerindeki çalışan kod parçacıklarını bulun. Şunu iletin `language` (`python`, `csharp`, vb.) en iyi sonuçlar için |
+| `microsoft_docs_fetch` | Belirli bir URL'nin tam sayfa içeriğini alın (arama alıntıları yeterli olmadığında) |
 
-Arama sonrası, eksiksiz öğreticilere, tüm yapılandırma seçeneklerine ihtiyacınız olduğunda veya arama alıntıları kısaltıldığında `microsoft_docs_fetch` kullanın.
+Şunu kullanın `microsoft_docs_fetch` arama yaptıktan sonra tam öğreticilere, tüm yapılandırma seçeneklerine ihtiyaç duyduğunuzda veya arama alıntıları kesildiğinde.
 
 ---
 
-## İstisnalar: Diğer Araçlar Ne Zaman Kullanılır
+## İstisnalar: Diğer Araçları Ne Zaman Kullanmalı
 
-Aşağıdaki kategoriler **learn.microsoft.com dışındadır**. Bunun yerine belirtilen aracı kullanın.
+Aşağıdaki kategoriler **dışında yer alır** learn.microsoft.com. Bunun yerine belirtilen aracı kullanın.
 
-### Aspire — Aspire MCP Sunucusu (tercih edilen) veya Context7 kullanın
+### Aspire — Aspire MCP Server'ı kullanın (tercih edilen) veya Context7
 
-Aspire dokümanları **aspire.dev** sitesinde bulunur, Learn'de değil. En iyi araç Aspire CLI sürümünüze bağlıdır:
+Aspire belgeleri şurada yer alır: **aspire.dev**, Learn'de değil. En iyi araç, Aspire CLI sürümünüze bağlıdır:
 
-**CLI 13.2+** (önerilen) — Aspire MCP sunucusu dahili doküman arama araçlarını içerir:
+**CLI 13.2+** (önerilen) — Aspire MCP sunucusu yerleşik belge arama araçları içerir:
 
 | MCP Aracı | Açıklama |
 |----------|-------------|
-| `list_docs` | aspire.dev sitesindeki tüm mevcut dokümanları listeler |
+| `list_docs` | aspire.dev'deki tüm kullanılabilir belgeleri listeler |
 | `search_docs` | aspire.dev içeriğinde ağırlıklı sözcüksel arama yapar |
-| `get_doc` | Belirli bir belgeyi slug ile getirir |
+| `get_doc` | slug'a göre belirli bir belgeyi getirir |
 
-Bunlar Aspire CLI 13.2 ile gelir ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Güncellemek için: `aspire update --self --channel daily`.
+Bunlar Aspire CLI 13.2 ile birlikte gelir ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Güncellemek için: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP sunucusu entegrasyon araması sağlar (`list_integrations`, `get_integration_docs`) ama **doküman araması sağlamaz**. Bu durumda Context7 kullanın:
+**CLI 13.1** — MCP sunucusu entegrasyon araması sağlar (`list_integrations`, `get_integration_docs`) ancak **belge araması sağlamaz** Context7'ye başvurun:
 
-| Kütüphane ID | Kullanım Alanı |
+| Kitaplık Kimliği | Kullanım amacı |
 |---|---|
-| `/microsoft/aspire.dev` | Birincil — rehberler, entegrasyonlar, CLI referansı, dağıtım |
-| `/microsoft/aspire` | Çalışma zamanı kaynakları — API iç detayları, uygulama ayrıntıları |
+| `/microsoft/aspire.dev` | Birincil — kılavuzlar, entegrasyonlar, CLI başvurusu, dağıtım |
+| `/microsoft/aspire` | Çalışma zamanı kaynak kodu — API iç işleyişi, uygulama ayrıntıları |
 | `/communitytoolkit/aspire` | Topluluk entegrasyonları — Go, Java, Node.js, Ollama |
 
-### VS Code — Context7 kullanın
+### VS Code — Context7'yi kullanın
 
-VS Code dokümanları **code.visualstudio.com** sitesinde bulunur, Learn'de değil.
+VS Code belgeleri şurada yer alır: **code.visualstudio.com**, Learn'de değil.
 
-| Kütüphane ID | Kullanım Alanı |
+| Kitaplık Kimliği | Kullanım amacı |
 |---|---|
-| `/websites/code_visualstudio` | Kullanıcı dokümanları — ayarlar, özellikler, hata ayıklama, uzak geliştirme |
-| `/websites/code_visualstudio_api` | Uzantı API — webview'ler, TreeView'lar, komutlar, katkı noktaları |
+| `/websites/code_visualstudio` | Kullanıcı belgeleri — ayarlar, özellikler, hata ayıklama, uzak geliştirme |
+| `/websites/code_visualstudio_api` | Uzantı API'si — webview'ler, TreeView'lar, komutlar, katkı noktaları |
 
-### GitHub — Context7 kullanın
+### GitHub — Context7'yi kullanın
 
-GitHub dokümanları **docs.github.com** ve **cli.github.com** adreslerinde bulunur.
+GitHub belgeleri şurada yer alır: **docs.github.com** ve **cli.github.com**.
 
-| Kütüphane ID | Kullanım Alanı |
+| Kitaplık Kimliği | Kullanım amacı |
 |---|---|
 | `/websites/github_en` | Actions, API, depolar, güvenlik, yönetim, Copilot |
-| `/websites/cli_github` | GitHub CLI (`gh`) komutları ve bayrakları |
+| `/websites/cli_github` | GitHub CLI (`gh`) komutlar ve bayraklar |
 
-### Agent Framework — Learn MCP + Context7 kullanın
+### Agent Framework — Learn MCP + Context7'yi kullanın
 
-Agent Framework öğreticileri learn.microsoft.com üzerindedir (`microsoft_docs_search` kullanın), ancak **GitHub deposu** genellikle yayımlanan dokümanlardan daha güncel olan API düzeyinde detaylar içerir — özellikle DevUI REST API referansı, CLI seçenekleri ve .NET entegrasyonu.
+Agent Framework öğreticileri learn.microsoft.com'dadır (kullanın `microsoft_docs_search`), ancak **GitHub deposu** API düzeyinde, genellikle yayımlanmış belgelerden daha güncel olan ayrıntılara sahiptir — özellikle DevUI REST API başvurusu, CLI seçenekleri ve .NET entegrasyonu konusunda.
 
-| Kütüphane ID | Kullanım Alanı |
+| Kitaplık Kimliği | Kullanım amacı |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Öğreticiler — DevUI rehberleri, izleme, iş akışı düzenleme |
-| `/microsoft/agent-framework` | API detayları — DevUI REST uç noktaları, CLI bayrakları, kimlik doğrulama, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Öğreticiler — DevUI kılavuzları, izleme, iş akışı düzenleme |
+| `/microsoft/agent-framework` | API ayrıntıları — DevUI REST uç noktaları, CLI bayrakları, kimlik doğrulama, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI ipucu:** Öğretici rehberleri için Learn web sitesi kaynağını, ardından uç nokta şemaları, proxy konfigürasyonu, kimlik doğrulama jetonları gibi API düzeyinde detaylar için depo kaynağını sorgulayın.
+**DevUI ipucu:** Nasıl yapılır kılavuzları için Learn web sitesi kaynağını, ardından API düzeyindeki ayrıntılar için depo kaynağını sorgulayın (uç nokta şemaları, proxy yapılandırması, kimlik doğrulama belirteçleri).
 
 ---
 
 ## Context7 Kurulumu
 
-Herhangi bir Context7 sorgusu için öncelikle kütüphane ID'sini çözümleyin (oturum başına bir kez):
+Herhangi bir Context7 sorgusu için önce kitaplık kimliğini çözümleyin (oturum başına bir kez):
 
-1. Teknoloji adıyla `mcp_context7_resolve-library-id` çağırın
-2. Dönen kütüphane ID'si ve belirli bir sorguyla `mcp_context7_query-docs` çağırın
+1. Çağrı yapın `mcp_context7_resolve-library-id` teknoloji adıyla
+2. Çağrı yapın `mcp_context7_query-docs` döndürülen kitaplık kimliği ve belirli bir sorguyla
 
 ---
 
 ## Etkili Sorgular Yazma
 
-Spesifik olun — sürüm, niyet ve dili dahil edin:
+Belirgin olun — sürümü, amacı ve dili ekleyin:
 
 ```
 # ❌ Too broad
@@ -109,10 +105,10 @@ Spesifik olun — sürüm, niyet ve dili dahil edin:
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-Bağlam ekleyin:
-- İlgili olduğunda **Sürüm** (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Görev niyeti** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- Poliglot belgeler için **Dil** (`Python`, `TypeScript`, `C#`)
+Bağlamı ekleyin:
+- **Sürüm** ilgili olduğunda (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **Görev amacı** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Dil** çok dilli belgeler için (`Python`, `TypeScript`, `C#`)
 
 ---
 

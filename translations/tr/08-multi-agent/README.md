@@ -1,196 +1,196 @@
-[![Çoklu Ajan Tasarımı](../../../translated_images/tr/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
+[![Çok Etmenli Tasarım](../../../translated_images/tr/lesson-8-thumbnail.278a3e4a59137d62.webp)](https://youtu.be/V6HpE9hZEx0?si=A7K44uMCqgvLQVCa)
 
-> _(Bu dersin videosunu görüntülemek için yukarıdaki resme tıklayın)_
+> _(Bu dersin videosunu görüntülemek için yukarıdaki görsele tıklayın)_
 
-# Çoklu ajan tasarım kalıpları
+# Çok etmenli tasarım kalıpları
 
-Birden fazla ajan içeren bir proje üzerinde çalışmaya başlar başlamaz, çoklu ajan tasarım kalıbını göz önünde bulundurmanız gerekir. Ancak çoklu ajanlara ne zaman geçmeniz gerektiği ve avantajlarının neler olduğu hemen açık olmayabilir.
+Birden fazla etmen içeren bir proje üzerinde çalışmaya başladığınızda, çok etmenli tasarım kalıbını değerlendirmeniz gerekir. Ancak çok etmenli yapıya ne zaman geçmeniz gerektiği ve bunun avantajlarının neler olduğu hemen anlaşılmayabilir.
 
 ## Giriş
 
-[Çoklu ajan not defteri](./code_samples/08-python-agent-framework.ipynb), tüm ajanlar için tek bir Foundry dağıtımı kullanır. [Kurs kurulumunu](../00-course-setup/README.md#verify-your-setup) tamamlayın; bu not defteri için Bing bağlantısı gerekmez.
+Bu [çok etmenli not defteri](./code_samples/08-python-agent-framework.ipynb) tüm etmenler için tek bir Foundry dağıtımı kullanır. [kurs kurulumunu tamamlayın](../00-course-setup/README.md#verify-your-setup); bu not defteri için Bing bağlantısı gerekmez.
 
-Bu derste aşağıdaki soruları yanıtlamayı amaçlıyoruz:
+Bu derste şu soruları yanıtlamaya çalışacağız:
 
-- Çoklu ajanlar hangi senaryolarda kullanılabilir?
-- Birden fazla görevi yerine getiren tek bir ajan yerine çoklu ajanları kullanmanın avantajları nelerdir?
-- Çoklu ajan tasarım kalıbını uygulamanın yapı taşları nelerdir?
-- Birden fazla ajanın birbiriyle nasıl etkileşim kurduğunu nasıl görebiliriz?
+- Çok etmenli yapı hangi senaryolarda kullanılabilir?
+- Birden fazla görevi yerine getiren tek bir etmen yerine çok etmenli bir yapı kullanmanın avantajları nelerdir?
+- Çok etmenli tasarım kalıbını uygulamanın yapı taşları nelerdir?
+- Birden fazla etmenin birbiriyle nasıl etkileşim kurduğunu nasıl görebiliriz?
 
 ## Öğrenme Hedefleri
 
-Bu dersten sonra şunları yapabilmelisiniz:
+Bu dersin sonunda şunları yapabilmelisiniz:
 
-- Çoklu ajanların kullanılabileceği senaryoları belirlemek
-- Tek bir ajan yerine çoklu ajanlar kullanmanın avantajlarını kavramak.
-- Çoklu ajan tasarım kalıbını uygulamanın yapı taşlarını anlamak.
+- Çok etmenli yapının kullanılabileceği senaryoları belirlemek
+- Tek bir etmen yerine çok etmenli bir yapı kullanmanın avantajlarını fark etmek.
+- Çok etmenli tasarım kalıbını uygulamanın yapı taşlarını kavramak.
 
 Büyük resim nedir?
 
-*Çoklu ajanlar, birden fazla ajanın ortak bir hedefe ulaşmak için birlikte çalışmasını sağlayan bir tasarım kalıbıdır*.
+*Çok etmenli yapılar, ortak bir hedefe ulaşmak için birden fazla etmenin birlikte çalışmasını sağlayan bir tasarım kalıbıdır*.
 
-Bu kalıp; robotik, otonom sistemler ve dağıtık bilgi işlem de dahil olmak üzere çeşitli alanlarda yaygın olarak kullanılır.
+Bu kalıp; robotik, otonom sistemler ve dağıtık bilişim dâhil olmak üzere çeşitli alanlarda yaygın olarak kullanılır.
 
-## Çoklu Ajanların Kullanılabileceği Senaryolar
+## Çok Etmenli Yapının Kullanılabileceği Senaryolar
 
-Peki, çoklu ajanların kullanımı hangi senaryolarda uygundur? Yanıt şu: Birden fazla ajan kullanmanın yararlı olduğu birçok senaryo vardır; özellikle aşağıdaki durumlarda:
+Peki, çok etmenli yapıyı kullanmak hangi senaryolarda işe yarar? Birçok senaryoda birden fazla etmen kullanmak faydalıdır; özellikle şu durumlarda:
 
-- **Büyük iş yükleri**: Büyük iş yükleri daha küçük görevlere bölünebilir ve farklı ajanlara atanabilir. Böylece paralel işlem yapılması ve işlerin daha hızlı tamamlanması sağlanır. Büyük bir veri işleme görevi buna örnek verilebilir.
-- **Karmaşık görevler**: Büyük iş yükleri gibi karmaşık görevler de daha küçük alt görevlere ayrılabilir ve her biri görevin belirli bir alanında uzmanlaşmış farklı ajanlara atanabilir. Farklı ajanların navigasyonu, engel algılamayı ve diğer araçlarla iletişimi yönettiği otonom araçlar buna iyi bir örnektir.
-- **Çeşitli uzmanlıklar**: Farklı ajanlar çeşitli uzmanlıklara sahip olabilir ve bir görevin farklı yönlerini tek bir ajandan daha etkili şekilde ele alabilir. Sağlık hizmetleri buna iyi bir örnektir; ajanlar tanı süreçlerini, tedavi planlarını ve hasta takibini yönetebilir.
+- **Büyük iş yükleri**: Büyük iş yükleri daha küçük görevlere bölünüp farklı etmenlere atanabilir; böylece paralel işleme yapılabilir ve görevler daha hızlı tamamlanabilir. Büyük bir veri işleme görevi buna örnektir.
+- **Karmaşık görevler**: Büyük iş yüklerinde olduğu gibi karmaşık görevler de daha küçük alt görevlere bölünüp her biri görevin belirli bir yönünde uzmanlaşmış farklı etmenlere atanabilir. Farklı etmenlerin navigasyonu, engel algılamayı ve diğer araçlarla iletişimi yönettiği otonom araçlar buna iyi bir örnektir.
+- **Farklı uzmanlıklar**: Farklı etmenler, bir görevin çeşitli yönlerini tek bir etmenden daha etkili biçimde ele almalarını sağlayan farklı uzmanlıklara sahip olabilir. Sağlık hizmetlerinde etmenlerin teşhisleri, tedavi planlarını ve hasta takibini yönetmesi buna iyi bir örnektir.
 
-## Tek Bir Ajan Yerine Çoklu Ajanları Kullanmanın Avantajları
+## Tek Bir Etmen Yerine Çok Etmenli Yapı Kullanmanın Avantajları
 
-Tek ajanlı bir sistem basit görevlerde iyi çalışabilir, ancak daha karmaşık görevlerde birden fazla ajan kullanmak çeşitli avantajlar sağlayabilir:
+Tek etmenli bir sistem basit görevlerde iyi çalışabilir; ancak daha karmaşık görevlerde birden fazla etmen kullanmak çeşitli avantajlar sağlayabilir:
 
-- **Uzmanlaşma**: Her ajan belirli bir görev için uzmanlaşabilir. Tek bir ajanın uzmanlaşmamış olması, her şeyi yapabilen ancak karmaşık bir görevle karşılaştığında ne yapacağı konusunda kafası karışabilen bir ajana sahip olduğunuz anlamına gelir. Örneğin, en uygun olmadığı bir görevi yerine getirmeye kalkışabilir.
-- **Ölçeklenebilirlik**: Tek bir ajana aşırı yük bindirmek yerine daha fazla ajan ekleyerek sistemleri ölçeklendirmek daha kolaydır.
-- **Hata Toleransı**: Bir ajan başarısız olursa diğerleri çalışmaya devam edebilir ve sistemin güvenilirliğini sağlayabilir.
+- **Uzmanlaşma**: Her etmen belirli bir görevde uzmanlaşabilir. Tek bir etmenin uzmanlaşmamış olması, her şeyi yapabilen ancak karmaşık bir görevle karşılaştığında ne yapacağı konusunda kafası karışabilen bir etmeniniz olduğu anlamına gelir. Örneğin, kendisine en uygun olmayan bir görevi yerine getirmeye çalışabilir.
+- **Ölçeklenebilirlik**: Tek bir etmeni aşırı yüklemek yerine daha fazla etmen ekleyerek sistemleri ölçeklendirmek daha kolaydır.
+- **Hata toleransı**: Bir etmen başarısız olursa diğerleri çalışmaya devam edebilir ve böylece sistemin güvenilirliği sağlanır.
 
-Bir kullanıcı için seyahat rezervasyonu yapma örneğini ele alalım. Tek ajanlı bir sistemin, uçuş bulmaktan otel ve kiralık araç rezervasyonlarına kadar seyahat rezervasyonu sürecinin tüm yönlerini ele alması gerekir. Bunu tek bir ajanla gerçekleştirmek için ajanın tüm bu görevleri yerine getirecek araçlara sahip olması gerekir. Bu da bakımı ve ölçeklendirilmesi zor, karmaşık ve yekpare bir sisteme yol açabilir. Öte yandan, çoklu ajanlı bir sistemde uçuş bulma, otel rezervasyonu ve kiralık araç rezervasyonu konularında uzmanlaşmış farklı ajanlar bulunabilir. Bu, sistemi daha modüler, bakımı daha kolay ve ölçeklenebilir hale getirir.
+Bir kullanıcı için seyahat rezervasyonu yaptığımızı düşünelim. Tek etmenli bir sistemin uçuş bulmaktan otel ve kiralık araç rezervasyonu yapmaya kadar seyahat rezervasyonu sürecinin tüm yönlerini ele alması gerekir. Bunu tek bir etmenle gerçekleştirmek için etmenin tüm bu görevleri yerine getirecek araçlara sahip olması gerekir. Bu durum, bakımı ve ölçeklendirilmesi zor, karmaşık ve monolitik bir sisteme yol açabilir. Öte yandan çok etmenli bir sistemde farklı etmenler uçuş bulma, otel rezervasyonu yapma ve kiralık araç ayarlama konularında uzmanlaşabilir. Böylece sistem daha modüler, bakımı daha kolay ve ölçeklenebilir olur.
 
-Bunu, aile işletmesi olarak yürütülen bir seyahat acentesi ile franchise olarak işletilen bir seyahat acentesini karşılaştırmaya benzetebiliriz. Aile işletmesi olan acentede tek bir ajan seyahat rezervasyonu sürecinin tüm yönlerini ele alırken, franchise acentede farklı ajanlar bu sürecin farklı yönlerini ele alır.
+Bunu, aile işletmesi olarak yönetilen bir seyahat acentesiyle franchise olarak işletilen bir seyahat acentesini karşılaştırmaya benzetebiliriz. Aile işletmesinde tek bir etmen seyahat rezervasyonu sürecinin tüm yönlerini ele alırken, franchise acentesinde farklı etmenler sürecin farklı yönlerini ele alır.
 
-## Çoklu Ajan Tasarım Kalıbını Uygulamanın Yapı Taşları
+## Çok Etmenli Tasarım Kalıbını Uygulamanın Yapı Taşları
 
-Çoklu ajan tasarım kalıbını uygulamadan önce, bu kalıbı oluşturan yapı taşlarını anlamanız gerekir.
+Çok etmenli tasarım kalıbını uygulamadan önce, bu kalıbı oluşturan yapı taşlarını anlamanız gerekir.
 
-Bunu daha somut hale getirmek için yine bir kullanıcı adına seyahat rezervasyonu yapma örneğine bakalım. Bu durumda yapı taşları şunları içerir:
+Bunu somutlaştırmak için bir kullanıcıya seyahat rezervasyonu yapma örneğine yeniden bakalım. Bu durumda yapı taşları şunları içerir:
 
-- **Ajanlar Arası İletişim**: Uçuş bulma, otel rezervasyonu ve kiralık araç rezervasyonu yapan ajanların, kullanıcının tercihleri ve kısıtlamaları hakkında iletişim kurup bilgi paylaşması gerekir. Bu iletişimin protokollerine ve yöntemlerine karar vermeniz gerekir. Somut olarak bu, uçuş bulma ajanının uçuşla aynı tarihler için otel rezervasyonu yapılmasını sağlamak üzere otel rezervasyonu ajanıyla iletişim kurması gerektiği anlamına gelir. Dolayısıyla ajanların kullanıcının seyahat tarihleriyle ilgili bilgileri paylaşması gerekir; yani *hangi ajanların hangi bilgileri, nasıl paylaşacağına* karar vermeniz gerekir.
-- **Koordinasyon Mekanizmaları**: Kullanıcının tercih ve kısıtlamalarının karşılanmasını sağlamak için ajanların eylemlerini koordine etmesi gerekir. Kullanıcı tercihi havaalanına yakın bir otel istemesi olabilirken, kısıtlama kiralık araçların yalnızca havaalanında bulunabilmesi olabilir. Bu, kullanıcının tercih ve kısıtlamalarının karşılanmasını sağlamak için otel rezervasyonu ajanının kiralık araç rezervasyonu ajanıyla koordinasyon kurması gerektiği anlamına gelir. Dolayısıyla *ajanların eylemlerini nasıl koordine edeceğine* karar vermeniz gerekir.
-- **Ajan Mimarisi**: Ajanların karar vermek ve kullanıcıyla etkileşimlerinden öğrenmek için gereken iç yapıya sahip olması gerekir. Bu, uçuş bulma ajanının kullanıcıya hangi uçuşları önereceğine karar vermek için gereken iç yapıya sahip olması anlamına gelir. Dolayısıyla *ajanların nasıl karar verdiğine ve kullanıcıyla etkileşimlerinden nasıl öğrendiğine* karar vermeniz gerekir. Bir ajanın nasıl öğrendiğine ve geliştiğine örnek olarak, uçuş bulma ajanının kullanıcının geçmiş tercihlerini temel alarak uçuş önermek için bir makine öğrenmesi modeli kullanması verilebilir.
-- **Çoklu Ajan Etkileşimlerini Görünür Kılma**: Birden fazla ajanın birbiriyle nasıl etkileşim kurduğunu görebilmeniz gerekir. Bunun için ajan etkinliklerini ve etkileşimlerini izlemeye yönelik araç ve tekniklere ihtiyacınız vardır. Bunlar günlük kaydı ve izleme araçları, görselleştirme araçları ve performans ölçümleri olabilir.
-- **Çoklu Ajan Kalıpları**: Merkezi, merkezi olmayan ve hibrit mimariler gibi çoklu ajan sistemlerini uygulamak için farklı kalıplar vardır. Kullanım durumunuza en uygun kalıba karar vermeniz gerekir.
-- **Döngüde İnsan**: Çoğu durumda döngüde bir insan bulunur ve ajanlara ne zaman insan müdahalesi isteyeceklerini belirtmeniz gerekir. Örneğin, kullanıcı ajanların önermediği belirli bir oteli veya uçuşu isteyebilir ya da uçuş veya otel rezervasyonu yapılmadan önce onay verebilir.
+- **Etmenler Arası İletişim**: Uçuş bulma, otel rezervasyonu yapma ve kiralık araç ayarlama etmenlerinin kullanıcının tercihleri ve kısıtlamaları hakkındaki bilgileri paylaşması ve iletişim kurması gerekir. Bu iletişim için kullanılacak protokollere ve yöntemlere karar vermeniz gerekir. Somut olarak bu, otel rezervasyonu yapan etmenin, otelin uçuşla aynı tarihler için rezerve edildiğinden emin olmak üzere uçuş bulma etmeniyle iletişim kurması gerektiği anlamına gelir. Bu da etmenlerin kullanıcının seyahat tarihleri hakkındaki bilgileri paylaşması gerektiği anlamına gelir; yani şu konulara karar vermeniz gerekir: *hangi etmenlerin bilgileri paylaştığına ve bunları nasıl paylaştığına*.
+- **Koordinasyon Mekanizmaları**: Kullanıcının tercih ve kısıtlamalarının karşılandığından emin olmak için etmenlerin eylemlerini koordine etmesi gerekir. Kullanıcının tercihi havaalanına yakın bir otel istemesi olabilirken, kısıtlaması kiralık araçların yalnızca havaalanında bulunabilmesi olabilir. Bu, kullanıcının tercih ve kısıtlamalarının karşılandığından emin olmak için otel rezervasyonu yapan etmenin kiralık araç ayarlayan etmenle koordinasyon kurması gerektiği anlamına gelir. Dolayısıyla şu konuya karar vermeniz gerekir: *etmenlerin eylemlerini nasıl koordine ettiğine*.
+- **Etmen Mimarisi**: Etmenlerin karar vermek ve kullanıcıyla etkileşimlerinden öğrenmek için bir iç yapıya sahip olması gerekir. Bu, uçuş bulma etmeninin kullanıcıya hangi uçuşları önereceğine karar vermek için bir iç yapıya sahip olması gerektiği anlamına gelir. Dolayısıyla şu konuya karar vermeniz gerekir: *etmenlerin kararları nasıl verdiğine ve kullanıcıyla etkileşimlerinden nasıl öğrendiğine*. Bir etmenin nasıl öğrendiğine ve geliştiğine örnek olarak, uçuş bulma etmeninin kullanıcıya geçmiş tercihlerine göre uçuş önermek için bir makine öğrenmesi modeli kullanması verilebilir.
+- **Çok Etmenli Etkileşimleri Görüntüleme**: Birden fazla etmenin birbiriyle nasıl etkileşim kurduğunu görebilmeniz gerekir. Bunun için etmen etkinliklerini ve etkileşimlerini izlemeye yönelik araçlara ve tekniklere ihtiyacınız vardır. Bunlar günlük kaydı ve izleme araçları, görselleştirme araçları ve performans ölçümleri olabilir.
+- **Çok Etmenli Kalıplar**: Çok etmenli sistemleri uygulamak için merkezi, merkezi olmayan ve hibrit mimariler gibi farklı kalıplar vardır. Kullanım durumunuza en uygun kalıba karar vermeniz gerekir.
+- **Döngüde insan**: Çoğu durumda döngüde bir insan bulunur ve insan müdahalesi istemeleri gereken durumları etmenlere bildirmeniz gerekir. Örneğin, bir kullanıcı etmenlerin önermediği belirli bir otel veya uçuşu isteyebilir ya da uçuş veya otel rezervasyonu yapılmadan önce onay vermesi gerekebilir.
 
-## Çoklu Ajan Etkileşimlerini Görünür Kılma
+## Çok Etmenli Etkileşimleri Görüntüleme
 
-Birden fazla ajanın birbiriyle nasıl etkileşim kurduğunu görebilmeniz önemlidir. Bu görünürlük; hata ayıklama, optimizasyon ve genel sistem etkinliğinin sağlanması açısından kritik öneme sahiptir. Bunu başarmak için ajan etkinliklerini ve etkileşimlerini izlemeye yönelik araç ve tekniklere ihtiyacınız vardır. Bunlar günlük kaydı ve izleme araçları, görselleştirme araçları ve performans ölçümleri olabilir.
+Birden fazla etmenin birbiriyle nasıl etkileşim kurduğunu görebilmeniz önemlidir. Bu görünürlük, hata ayıklama, optimizasyon ve sistemin genel etkinliğini sağlamak için gereklidir. Bunu sağlamak için etmen etkinliklerini ve etkileşimlerini izlemeye yönelik araçlara ve tekniklere ihtiyacınız vardır. Bunlar günlük kaydı ve izleme araçları, görselleştirme araçları ve performans ölçümleri olabilir.
 
-Örneğin, kullanıcı için seyahat rezervasyonu yapılması durumunda her ajanın durumunu, kullanıcının tercih ve kısıtlamalarını ve ajanlar arasındaki etkileşimleri gösteren bir panonuz olabilir. Bu pano kullanıcının seyahat tarihlerini, uçuş ajanının önerdiği uçuşları, otel ajanının önerdiği otelleri ve kiralık araç ajanının önerdiği araçları gösterebilir. Böylece ajanların birbiriyle nasıl etkileşim kurduğunu ve kullanıcının tercih ve kısıtlamalarının karşılanıp karşılanmadığını net bir şekilde görebilirsiniz.
+Örneğin, bir kullanıcı için seyahat rezervasyonu yaparken her etmenin durumunu, kullanıcının tercih ve kısıtlamalarını ve etmenler arasındaki etkileşimleri gösteren bir panonuz olabilir. Bu pano kullanıcının seyahat tarihlerini, uçuş etmeninin önerdiği uçuşları, otel etmeninin önerdiği otelleri ve kiralık araç etmeninin önerdiği araçları gösterebilir. Böylece etmenlerin birbiriyle nasıl etkileşim kurduğunu ve kullanıcının tercih ve kısıtlamalarının karşılanıp karşılanmadığını net bir şekilde görebilirsiniz.
 
 Bu yönlerin her birine daha ayrıntılı bakalım.
 
-- **Günlük Kaydı ve İzleme Araçları**: Bir ajanın gerçekleştirdiği her eylemin günlüğe kaydedilmesini istersiniz. Bir günlük girdisi, eylemi gerçekleştiren ajan, gerçekleştirilen eylem, eylemin gerçekleştirildiği zaman ve eylemin sonucu hakkındaki bilgileri saklayabilir. Bu bilgiler daha sonra hata ayıklama, optimizasyon ve daha fazlası için kullanılabilir.
+- **Günlük Kaydı ve İzleme Araçları**: Bir etmenin gerçekleştirdiği her eylemin kaydının tutulmasını istersiniz. Bir günlük girdisi, eylemi gerçekleştiren etmen, gerçekleştirilen eylem, eylemin gerçekleştirildiği zaman ve sonucu hakkındaki bilgileri depolayabilir. Bu bilgiler daha sonra hata ayıklama, optimizasyon ve daha fazlası için kullanılabilir.
 
-- **Görselleştirme Araçları**: Görselleştirme araçları, ajanlar arasındaki etkileşimleri daha sezgisel bir şekilde görmenize yardımcı olabilir. Örneğin, ajanlar arasındaki bilgi akışını gösteren bir grafiğiniz olabilir. Bu, sistemdeki darboğazları, verimsizlikleri ve diğer sorunları belirlemenize yardımcı olabilir.
+- **Görselleştirme Araçları**: Görselleştirme araçları, etmenler arasındaki etkileşimleri daha sezgisel bir şekilde görmenize yardımcı olabilir. Örneğin, etmenler arasındaki bilgi akışını gösteren bir grafiğiniz olabilir. Bu, sistemdeki darboğazları, verimsizlikleri ve diğer sorunları belirlemenize yardımcı olabilir.
 
-- **Performans Ölçümleri**: Performans ölçümleri, çoklu ajan sisteminin etkinliğini izlemenize yardımcı olabilir. Örneğin, bir görevin tamamlanma süresini, birim zaman başına tamamlanan görev sayısını ve ajanların önerilerinin doğruluğunu izleyebilirsiniz. Bu bilgiler, iyileştirilmesi gereken alanları belirlemenize ve sistemi optimize etmenize yardımcı olabilir.
+- **Performans Ölçümleri**: Performans ölçümleri, çok etmenli sistemin etkinliğini takip etmenize yardımcı olabilir. Örneğin, bir görevin tamamlanma süresini, birim zamanda tamamlanan görev sayısını ve etmenlerin yaptığı önerilerin doğruluğunu takip edebilirsiniz. Bu bilgiler, iyileştirme alanlarını belirlemenize ve sistemi optimize etmenize yardımcı olabilir.
 
-## Çoklu Ajan Kalıpları
+## Çok Etmenli Kalıplar
 
-Çoklu ajan uygulamaları oluşturmak için kullanabileceğimiz somut kalıpları inceleyelim. Göz önünde bulundurmaya değer bazı ilginç kalıplar şunlardır:
+Çok etmenli uygulamalar oluşturmak için kullanabileceğimiz bazı somut kalıpları inceleyelim. Değerlendirmeye değer bazı ilginç kalıplar şunlardır:
 
 ### Grup sohbeti
 
-Bu kalıp, birden fazla ajanın birbiriyle iletişim kurabildiği bir grup sohbeti uygulaması oluşturmak istediğinizde kullanışlıdır. Bu kalıbın tipik kullanım alanları arasında ekip iş birliği, müşteri desteği ve sosyal ağlar bulunur.
+Bu kalıp, birden fazla etmenin birbiriyle iletişim kurabildiği bir grup sohbeti uygulaması oluşturmak istediğinizde kullanışlıdır. Bu kalıbın tipik kullanım alanları arasında ekip çalışması, müşteri desteği ve sosyal ağlar bulunur.
 
-Bu kalıpta her ajan, grup sohbetindeki bir kullanıcıyı temsil eder ve ajanlar arasında mesajlaşma protokolü kullanılarak mesaj alışverişi yapılır. Ajanlar grup sohbetine mesaj gönderebilir, grup sohbetinden mesaj alabilir ve diğer ajanların mesajlarına yanıt verebilir.
+Bu kalıpta her etmen grup sohbetindeki bir kullanıcıyı temsil eder ve etmenler arasında bir mesajlaşma protokolü kullanılarak mesaj alışverişi yapılır. Etmenler grup sohbetine mesaj gönderebilir, grup sohbetinden mesaj alabilir ve diğer etmenlerin mesajlarına yanıt verebilir.
 
-Bu kalıp, tüm mesajların merkezi bir sunucu üzerinden yönlendirildiği merkezi bir mimariyle veya mesajların doğrudan alınıp verildiği merkezi olmayan bir mimariyle uygulanabilir.
+Bu kalıp, tüm mesajların merkezi bir sunucu üzerinden yönlendirildiği merkezi bir mimariyle veya mesajların doğrudan alınıp gönderildiği merkezi olmayan bir mimariyle uygulanabilir.
 
 ![Grup sohbeti](../../../translated_images/tr/multi-agent-group-chat.ec10f4cde556babd.webp)
 
 ### Görev devri
 
-Bu kalıp, birden fazla ajanın görevleri birbirine devredebildiği bir uygulama oluşturmak istediğinizde kullanışlıdır.
+Bu kalıp, birden fazla etmenin görevleri birbirine devredebileceği bir uygulama oluşturmak istediğinizde kullanışlıdır.
 
 Bu kalıbın tipik kullanım alanları arasında müşteri desteği, görev yönetimi ve iş akışı otomasyonu bulunur.
 
-Bu kalıpta her ajan, bir iş akışındaki görevi veya adımı temsil eder ve ajanlar, önceden tanımlanmış kurallara göre görevleri diğer ajanlara devredebilir.
+Bu kalıpta her etmen bir görevi veya iş akışındaki bir adımı temsil eder ve etmenler, önceden tanımlanmış kurallara göre görevleri diğer etmenlere devredebilir.
 
 ![Görev devri](../../../translated_images/tr/multi-agent-hand-off.4c5fb00ba6f8750a.webp)
 
 ### İşbirlikçi filtreleme
 
-Bu kalıp, birden fazla ajanın kullanıcılara öneriler sunmak için iş birliği yapabildiği bir uygulama oluşturmak istediğinizde kullanışlıdır.
+Bu kalıp, birden fazla etmenin kullanıcılara öneriler sunmak için işbirliği yapabileceği bir uygulama oluşturmak istediğinizde kullanışlıdır.
 
-Birden fazla ajanın iş birliği yapmasının nedeni, her ajanın farklı bir uzmanlığa sahip olabilmesi ve öneri sürecine farklı şekillerde katkıda bulunabilmesidir.
+Birden fazla etmenin işbirliği yapmasının nedeni, her birinin farklı uzmanlıklara sahip olabilmesi ve öneri sürecine farklı şekillerde katkıda bulunabilmesidir.
 
-Borsada satın alınabilecek en iyi hisse senedi hakkında öneri isteyen bir kullanıcının olduğu bir örneği ele alalım.
+Bir kullanıcının borsada satın alabileceği en iyi hisse senedi için öneri istediği bir örneği ele alalım.
 
-- **Sektör uzmanı**:. Bir ajan belirli bir sektörde uzman olabilir.
-- **Teknik analiz**: Başka bir ajan teknik analiz uzmanı olabilir.
-- **Temel analiz**: Bir diğer ajan da temel analiz uzmanı olabilir. Bu ajanlar iş birliği yaparak kullanıcıya daha kapsamlı bir öneri sunabilir.
+- **Sektör uzmanı**:. Bir etmen belirli bir sektörde uzman olabilir.
+- **Teknik analiz**: Başka bir etmen teknik analiz konusunda uzman olabilir.
+- **Temel analiz**: bir başka etmen de temel analiz konusunda uzman olabilir. İşbirliği yaparak kullanıcıya daha kapsamlı bir öneri sunabilirler.
 
 ![Öneri](../../../translated_images/tr/multi-agent-filtering.d959cb129dc9f608.webp)
 
 ## Senaryo: Para iadesi süreci
 
-Bir müşterinin bir ürün için para iadesi almaya çalıştığı bir senaryoyu düşünün. Bu süreçte epeyce ajan yer alabilir; ancak bunları bu sürece özgü ajanlar ve diğer süreçlerde kullanılabilecek genel ajanlar olarak ikiye ayıralım.
+Bir müşterinin bir ürün için para iadesi almaya çalıştığı bir senaryoyu ele alalım. Bu sürece epeyce etmen dâhil olabilir; ancak etmenleri bu sürece özel olanlar ve başka süreçlerde de kullanılabilecek genel etmenler olarak ayıralım.
 
-**Para iadesi sürecine özgü ajanlar**:
+**Para iadesi sürecine özel etmenler**:
 
-Para iadesi sürecinde yer alabilecek bazı ajanlar şunlardır:
+Para iadesi sürecinde yer alabilecek bazı etmenler şunlardır:
 
-- **Müşteri ajanı**: Bu ajan müşteriyi temsil eder ve para iadesi sürecini başlatmaktan sorumludur.
-- **Satıcı ajanı**: Bu ajan satıcıyı temsil eder ve para iadesini işleme almaktan sorumludur.
-- **Ödeme ajanı**: Bu ajan ödeme sürecini temsil eder ve müşterinin ödemesini iade etmekten sorumludur.
-- **Çözüm ajanı**: Bu ajan çözüm sürecini temsil eder ve para iadesi sürecinde ortaya çıkan sorunları çözmekten sorumludur.
-- **Uyumluluk ajanı**: Bu ajan uyumluluk sürecini temsil eder ve para iadesi sürecinin düzenlemelere ve politikalara uygun olmasını sağlamaktan sorumludur.
+- **Müşteri etmeni**: Bu etmen müşteriyi temsil eder ve para iadesi sürecini başlatmaktan sorumludur.
+- **Satıcı etmeni**: Bu etmen satıcıyı temsil eder ve para iadesini işleme almaktan sorumludur.
+- **Ödeme etmeni**: Bu etmen ödeme sürecini temsil eder ve müşterinin ödemesini iade etmekten sorumludur.
+- **Çözüm etmeni**: Bu etmen çözüm sürecini temsil eder ve para iadesi sürecinde ortaya çıkan sorunları çözmekten sorumludur.
+- **Uyumluluk etmeni**: Bu etmen uyumluluk sürecini temsil eder ve para iadesi sürecinin düzenlemelere ve politikalara uygun olmasını sağlamaktan sorumludur.
 
-**Genel ajanlar**:
+**Genel etmenler**:
 
-Bu ajanlar işletmenizin diğer bölümleri tarafından kullanılabilir.
+Bu etmenler işletmenizin diğer bölümlerinde kullanılabilir.
 
-- **Gönderim ajanı**: Bu ajan gönderim sürecini temsil eder ve ürünü satıcıya geri göndermekten sorumludur. Bu ajan hem para iadesi sürecinde hem de örneğin satın alma yoluyla ürün gönderimi gibi genel gönderim işlemlerinde kullanılabilir.
-- **Geri bildirim ajanı**: Bu ajan geri bildirim sürecini temsil eder ve müşteriden geri bildirim toplamaktan sorumludur. Geri bildirim yalnızca para iadesi sürecinde değil, herhangi bir zamanda alınabilir.
-- **Üst makama iletme ajanı**: Bu ajan üst makama iletme sürecini temsil eder ve sorunları daha üst düzey bir desteğe iletmekten sorumludur. Bir sorunu üst makama iletmeniz gereken her süreçte bu tür bir ajanı kullanabilirsiniz.
-- **Bildirim ajanı**: Bu ajan bildirim sürecini temsil eder ve para iadesi sürecinin çeşitli aşamalarında müşteriye bildirim göndermekten sorumludur.
-- **Analiz ajanı**: Bu ajan analiz sürecini temsil eder ve para iadesi süreciyle ilgili verileri analiz etmekten sorumludur.
-- **Denetim ajanı**: Bu ajan denetim sürecini temsil eder ve para iadesi sürecinin doğru şekilde yürütüldüğünden emin olmak için süreci denetlemekten sorumludur.
-- **Raporlama ajanı**: Bu ajan raporlama sürecini temsil eder ve para iadesi süreciyle ilgili raporlar oluşturmaktan sorumludur.
-- **Bilgi ajanı**: Bu ajan bilgi sürecini temsil eder ve para iadesi süreciyle ilgili bilgilerin yer aldığı bir bilgi tabanını sürdürmekten sorumludur. Bu ajan hem para iadeleri hem de işletmenizin diğer bölümleri hakkında bilgi sahibi olabilir.
-- **Güvenlik ajanı**: Bu ajan güvenlik sürecini temsil eder ve para iadesi sürecinin güvenliğini sağlamaktan sorumludur.
-- **Kalite ajanı**: Bu ajan kalite sürecini temsil eder ve para iadesi sürecinin kalitesini sağlamaktan sorumludur.
+- **Kargo etmeni**: Bu etmen kargo sürecini temsil eder ve ürünü satıcıya geri göndermekten sorumludur. Örneğin, bu etmen hem para iadesi sürecinde hem de satın alınan bir ürünün genel gönderiminde kullanılabilir.
+- **Geri bildirim etmeni**: Bu etmen geri bildirim sürecini temsil eder ve müşteriden geri bildirim toplamaktan sorumludur. Geri bildirim yalnızca para iadesi sürecinde değil, herhangi bir zamanda alınabilir.
+- **Üst düzeye taşıma etmeni**: Bu etmen üst düzeye taşıma sürecini temsil eder ve sorunları daha üst düzey bir destek birimine iletmekten sorumludur. Bir sorunu üst düzeye taşımanız gereken her süreçte bu tür bir etmeni kullanabilirsiniz.
+- **Bildirim etmeni**: Bu etmen bildirim sürecini temsil eder ve para iadesi sürecinin çeşitli aşamalarında müşteriye bildirim göndermekten sorumludur.
+- **Analiz etmeni**: Bu etmen analiz sürecini temsil eder ve para iadesi süreciyle ilgili verileri analiz etmekten sorumludur.
+- **Denetim etmeni**: Bu etmen denetim sürecini temsil eder ve doğru şekilde yürütüldüğünden emin olmak için para iadesi sürecini denetlemekten sorumludur.
+- **Raporlama etmeni**: Bu etmen raporlama sürecini temsil eder ve para iadesi süreciyle ilgili raporlar oluşturmaktan sorumludur.
+- **Bilgi etmeni**: Bu etmen bilgi sürecini temsil eder ve para iadesi süreciyle ilgili bilgilerin yer aldığı bir bilgi tabanını güncel tutmaktan sorumludur. Bu etmen hem para iadeleri hem de işletmenizin diğer bölümleri hakkında bilgi sahibi olabilir.
+- **Güvenlik etmeni**: Bu etmen güvenlik sürecini temsil eder ve para iadesi sürecinin güvenliğini sağlamaktan sorumludur.
+- **Kalite etmeni**: Bu etmen kalite sürecini temsil eder ve para iadesi sürecinin kalitesini sağlamaktan sorumludur.
 
-Daha önce, hem para iadesi sürecine özgü hem de işletmenizin diğer bölümlerinde kullanılabilecek genel ajanlar olmak üzere epeyce ajan sıraladık. Umarız bu, çoklu ajan sisteminizde hangi ajanları kullanacağınıza nasıl karar verebileceğiniz konusunda size fikir vermiştir.
+Yukarıda hem para iadesi sürecine özel hem de işletmenizin diğer bölümlerinde kullanılabilecek genel etmenlerden epeyce söz ettik. Umarız bu, çok etmenli sisteminizde hangi etmenleri kullanacağınıza nasıl karar verebileceğiniz konusunda size fikir verir.
 
 ## Ödev
 
-Bir müşteri destek süreci için çoklu ajan sistemi tasarlayın. Sürece dahil olan ajanları, rollerini ve sorumluluklarını, ayrıca birbirleriyle nasıl etkileşim kurduklarını belirleyin. Hem müşteri destek sürecine özgü ajanları hem de işletmenizin diğer bölümlerinde kullanılabilecek genel ajanları göz önünde bulundurun.
+Bir müşteri destek süreci için çok etmenli bir sistem tasarlayın. Sürece dahil olan etmenleri, rollerini ve sorumluluklarını ve birbirleriyle nasıl etkileşim kurduklarını belirleyin. Hem müşteri destek sürecine özgü etmenleri hem de işinizin diğer alanlarında kullanılabilecek genel etmenleri göz önünde bulundurun.
 
-> Aşağıdaki çözümü okumadan önce biraz düşünün; düşündüğünüzden daha fazla ajana ihtiyacınız olabilir.
+> Aşağıdaki çözümü okumadan önce biraz düşünün; düşündüğünüzden daha fazla etmene ihtiyacınız olabilir.
 
-> İPUCU: Müşteri destek sürecinin farklı aşamalarını düşünün ve ayrıca herhangi bir sistem için gereken ajanları da göz önünde bulundurun.
+> İPUCU: Müşteri destek sürecinin farklı aşamalarını düşünün ve ayrıca herhangi bir sistem için gereken etmenleri de göz önünde bulundurun.
 
 ## Çözüm
 
 [Çözüm](./solution/solution.md)
 
-## Bilgi kontrolü
+## Bilgi kontrolleri
 
 ### Soru 1
 
-Hangi senaryo çoklu ajan sistemi için en uygun seçenektir?
+Hangi senaryo çok etmenli bir sistem için en uygun seçenektir?
 
-- [ ] A1: Bir destek botu, tek bir bilgi tabanını ve az sayıda aracı kullanarak sık sorulan soruları yanıtlar.
-- [ ] A2: Bir geri ödeme iş akışında ayrı dolandırıcılık, ödeme ve uyumluluk rolleri gerekir; her rolün kendine ait araçları vardır ve sonuçlarının koordine edilmesi gerekir.
+- [ ] A1: Bir destek botu, tek bir bilgi bankası ve az sayıda araç kullanarak sık sorulan soruları yanıtlar.
+- [ ] A2: Bir geri ödeme iş akışında, her biri kendi araçlarına sahip ayrı dolandırıcılık, ödeme ve uyumluluk rolleri gerekir ve sonuçlarının koordine edilmesi gerekir.
 - [ ] A3: Aynı basit sınıflandırma isteği saatte binlerce kez gelir.
 
 ### Soru 2
 
-Tek bir ajan genellikle hangi durumda daha iyi bir seçimdir?
+Tek bir etmen genellikle hangi durumda daha iyi bir seçimdir?
 
-- [ ] A1: Görev, uzmanlar arasında devir gerekmeksizin tek bir talimat ve araç kümesiyle yerine getirilebilir.
-- [ ] A2: Ajan birden fazla araca erişebilir.
-- [ ] A3: İş akışı, farklı izinlere ve bağımsız denetim izlerine sahip ayrı roller gerektirir.
+- [ ] A1: Görev, uzmanlar arasında devir yapılmasına gerek kalmadan tek bir talimat ve araç kümesiyle yerine getirilebilir.
+- [ ] A2: Etmenin birden fazla araca erişimi vardır.
+- [ ] A3: İş akışı, farklı izinlere ve bağımsız denetim kayıtlarına sahip ayrı roller gerektirir.
 
 [Çözüm testi](./solution/solution-quiz.md)
 
 ## Özet
 
-Bu derste, çoklu ajan tasarım kalıbını ele aldık; çoklu ajanların uygun olduğu senaryoları, tek bir ajan yerine çoklu ajan kullanmanın avantajlarını, çoklu ajan tasarım kalıbını uygulamanın yapı taşlarını ve birden fazla ajanın birbiriyle nasıl etkileşim kurduğunu görünür kılma yöntemlerini inceledik.
+Bu derste, çok etmenli tasarım örüntüsünü ele aldık; çok etmenli sistemlerin uygun olduğu senaryoları, tek bir etmen yerine çok etmenli sistemler kullanmanın avantajlarını, çok etmenli tasarım örüntüsünü uygulamanın yapı taşlarını ve birden fazla etmenin birbirleriyle nasıl etkileşim kurduğunu nasıl görünür kılabileceğinizi inceledik.
 
-### Çoklu Ajan Tasarım Kalıbı Hakkında Daha Fazla Sorunuz mu Var?
+### Çok Etmenli Tasarım Örüntüsü Hakkında Daha Fazla Sorunuz mu Var?
 
-Diğer katılımcılarla tanışmak, danışma saatlerine katılmak ve yapay zekâ ajanlarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) sunucusuna katılın.
+Diğer öğrencilerle tanışmak, danışma saatlerine katılmak ve yapay zekâ etmenleriyle ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord'a](https://discord.com/invite/ATgtXmAS5D) katılın.
 
 ## Ek kaynaklar
 
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework belgeleri</a>
-- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Ajan tabanlı tasarım kalıpları</a>
+- <a href="https://www.analyticsvidhya.com/blog/2024/10/agentic-design-patterns/" target="_blank">Etmen tabanlı tasarım örüntüleri</a>
 
 
 ## Önceki Ders
@@ -199,7 +199,7 @@ Diğer katılımcılarla tanışmak, danışma saatlerine katılmak ve yapay zek
 
 ## Sonraki Ders
 
-[Yapay Zekâ Ajanlarında Üstbiliş](../09-metacognition/README.md)
+[Yapay Zekâ Etmenlerinde Üstbiliş](../09-metacognition/README.md)
 
 ---
 

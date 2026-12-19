@@ -1,65 +1,65 @@
-# Microsoft Agent Framework İş Akışı ile Çoklu Aracılı Uygulamalar Oluşturma
+# Microsoft Agent Framework Workflow ile Çok Aracılı Uygulamalar Geliştirme
 
-Bu öğretici, Microsoft Agent Framework'ü kullanarak çoklu aracılı uygulamaları anlamanız ve oluşturmanız için size rehberlik edecektir. Çoklu aracılı sistemlerin temel kavramlarını inceleyecek, çerçevenin Workflow bileşeninin mimarisini ele alacak ve farklı iş akışı kalıpları için hem Python hem de .NET'te uygulamalı örnekleri gözden geçireceğiz.
+Bu eğitim, Microsoft Agent Framework kullanarak çok aracılı uygulamaları anlamanız ve geliştirmeniz için size rehberlik edecektir&#46; Çok aracılı sistemlerin temel kavramlarını inceleyecek, çerçevenin Workflow bileşeninin mimarisine yakından bakacak ve farklı iş akışı örüntüleri için hem Python hem de &#46;NET&#39;te pratik örnekleri ele alacağız&#46;
 
-### Koşullu iş akışı için Microsoft Foundry önkoşulları
+### Koşullu iş akışı için Microsoft Foundry ön koşulları
 
-Ders 8'deki koşullu iş akışı; Responses API'yi, yapılandırılmış çıktıyı ve örneğin yerleşik araçlarını destekleyen bir dağıtıma sahip Foundry projesi gerektirir. Ayrıca projeye bağlı, ücretli bir **Grounding with Bing Search** kaynağı da gerekir. Oturum açmış kimliğin projede **Foundry User** rolüne ve Bing bağlantısını kullanma iznine sahip olması gerekir. Bağlantıyı oluşturması veya değiştirmesi için **Foundry Project Manager** rolüne sahip bir proje yöneticisinden yardım isteyin. Azure'da oturum açma ve bağlantı kurulumu için [Kurs Kurulumu](../../../00-course-setup/README.md) yönergelerini izleyin.
+8&#46; Ders&#39;teki koşullu iş akışı, Responses API&#39;yi, yapılandırılmış çıktıyı ve örnekte yerleşik araçları destekleyen bir dağıtıma sahip Foundry projesi gerektirir&#46; Ayrıca projeye bağlı ücretli bir **Bing Search ile Temellendirme** kaynağı da gereklidir&#46; Oturum açmış kimliğin projede **Foundry Kullanıcısı** rolüne ve Bing bağlantısını kullanma iznine sahip olması gerekir&#46; Bağlantıyı oluşturması veya değiştirmesi için **Foundry Proje Yöneticisi** rolündeki bir proje yöneticisinden yardım isteyin&#46; Azure&#39;da oturum açma ve bağlantı kurulumu için [Kurs Kurulumu](../../../00-course-setup/README.md) adımlarını izleyin&#46;
 
-## 1\. Çoklu Aracılı Sistemleri Anlama
+## 1\. Çok Aracılı Sistemleri Anlama
 
-Bir yapay zekâ aracısı, standart bir Büyük Dil Modelinin (LLM) yeteneklerinin ötesine geçen bir sistemdir. Ortamını algılayabilir, karar verebilir ve belirli hedeflere ulaşmak için eylemlerde bulunabilir. Çoklu aracılı sistem, tek bir aracının tek başına ele almasının zor veya imkânsız olacağı bir sorunu çözmek için iş birliği yapan bu aracılardan birkaçını içerir.
+Yapay Zekâ Aracısı, standart bir Büyük Dil Modelinin (LLM)yeteneklerinin ötesine geçen bir sistemdir&#46; Belirli hedeflere ulaşmak için çevresini algılayabilir, kararlar alabilir ve eylemlerde bulunabilir&#46; Çok aracılı bir sistem, tek bir aracının tek başına çözmesinin zor veya imkânsız olduğu bir sorunu çözmek için iş birliği yapan bu türden birden çok aracı içerir&#46;
 
 ### Yaygın Uygulama Senaryoları
 
-  * **Karmaşık Problem Çözme**: Büyük bir görevi (ör. şirket genelinde bir etkinlik planlama), uzmanlaşmış aracıların üstlendiği daha küçük alt görevlere (ör. bütçe aracısı, lojistik aracısı, pazarlama aracısı) bölme.
-  * **Sanal Asistanlar**: Zamanlama, araştırma ve rezervasyon gibi görevleri diğer uzmanlaşmış aracılara devreden birincil bir asistan aracısı.
-  * **Otomatik İçerik Oluşturma**: Bir aracının içerik taslağı hazırladığı, başka bir aracının doğruluk ve üslup açısından gözden geçirdiği, üçüncü bir aracının ise yayımladığı iş akışı.
+  * **Karmaşık Problem Çözme**: Büyük bir görevi (ör&#46; şirket genelinde bir etkinlik planlama) uzmanlaşmış aracılar tarafından yürütülen daha küçük alt görevlere ayırma (ör&#46; bütçe aracısı, lojistik aracısı, pazarlama aracısı).
+  * **Sanal Asistanlar**: Zamanlama, araştırma ve rezervasyon gibi görevleri diğer uzmanlaşmış aracılara devreden birincil bir asistan aracısı&#46;
+  * **Otomatik İçerik Oluşturma**: Bir aracının içerik taslağı hazırladığı, diğerinin doğruluk ve üslup açısından incelediği, üçüncüsünün ise yayımladığı bir iş akışı&#46;
 
-### Çoklu Aracılı Kalıplar
+### Çok Aracılı Örüntüler
 
-Çoklu aracılı sistemler, etkileşim biçimlerini belirleyen birkaç farklı kalıpta düzenlenebilir:
+Çok aracılı sistemler, aracılar arasındaki etkileşimi belirleyen çeşitli örüntülerle düzenlenebilir&#58;
 
-  * **Sıralı**: Aracılar, montaj hattı gibi önceden tanımlanmış bir sırayla çalışır. Bir aracının çıktısı, sıradaki aracının girdisi olur.
-  * **Eşzamanlı**: Aracılar, bir görevin farklı bölümlerinde paralel çalışır ve sonuçları sonunda bir araya getirilir.
-  * **Koşullu**: İş akışı, bir aracının çıktısına bağlı olarak farklı yollar izler; bu, if-then-else ifadesine benzer.
+  * **Sıralı**: Aracılar, bir montaj hattı gibi önceden tanımlanmış bir sırayla çalışır&#46; Bir aracının çıktısı, sonraki aracının girdisi olur&#46;
+  * **Eşzamanlı**: Aracılar bir görevin farklı bölümleri üzerinde paralel çalışır ve sonuçları en sonunda birleştirilir&#46;
+  * **Koşullu**: İş akışı, bir aracının çıktısına bağlı olarak farklı yollar izler; bu, if&#45;then&#45;else ifadesine benzer&#46;
 
 ## 2\. Microsoft Agent Framework İş Akışı Mimarisi
 
-Agent Framework'ün iş akışı sistemi, birden fazla aracı arasındaki karmaşık etkileşimleri yönetmek için tasarlanmış gelişmiş bir düzenleme altyapısıdır. İşlemlerin "süper adımlar" adı verilen eşzamanlı adımlarda gerçekleştiği, [Pregel tarzı bir yürütme modelini](https://kowshik.github.io/JPregel/pregel_paper.pdf) kullanan grafik tabanlı bir mimari üzerine kurulmuştur.
+Agent Framework&#39;ün iş akışı sistemi, birden çok aracı arasındaki karmaşık etkileşimleri yönetmek için tasarlanmış gelişmiş bir düzenleme altyapısıdır&#46; Bu sistem, [Pregel tarzı yürütme modelini](https://kowshik.github.io/JPregel/pregel_paper.pdf)kullanan grafik tabanlı bir mimari üzerine kuruludur; işlemler &#34;süper adım&#34; adı verilen eşzamanlı adımlarda gerçekleşir&#46;
 
 ### Temel Bileşenler
 
-Mimari üç ana bölümden oluşur:
+Mimari üç ana bölümden oluşur&#58;
 
-1.  **Yürütücüler**: Bunlar temel işlem birimleridir. Örneklerimizde `Agent` bir yürütücü türüdür. Her yürütücünün birden fazla ileti işleyicisi olabilir; bu işleyiciler, alınan iletinin türüne göre otomatik olarak çağrılır.
-2.  **Kenarlar**: Bunlar iletilerin yürütücüler arasında izlediği yolu tanımlar. Kenarların koşulları olabilir ve bu da iş akışı grafiğinde bilgilerin dinamik olarak yönlendirilmesini sağlar.
-3.  **İş Akışı**: Bu bileşen tüm süreci düzenler; yürütücüleri, kenarları ve genel yürütme akışını yönetir. İletilerin doğru sırada işlenmesini sağlar ve gözlemlenebilirlik için olayları akış olarak sunar.
+1.  **Yürütücüler**: Bunlar temel işlem birimleridir&#46; Örneklerimizde bir `Agent` bir yürütücü türüdür&#46; Her yürütücünün, alınan mesajın türüne göre otomatik olarak çağrılan birden çok mesaj işleyicisi olabilir&#46;
+2.  **Kenarlar**: Bunlar, mesajların yürütücüler arasında izleyeceği yolu tanımlar&#46; Kenarlar koşullar içerebilir ve böylece iş akışı grafiğinde bilgilerin dinamik olarak yönlendirilmesine olanak tanır&#46;
+3.  **İş Akışı**: Bu bileşen tüm süreci düzenler; yürütücüleri, kenarları ve genel yürütme akışını yönetir&#46; Mesajların doğru sırayla işlenmesini sağlar ve gözlemlenebilirlik için olayları akış olarak sunar&#46;
 
 *İş akışı sisteminin temel bileşenlerini gösteren bir diyagram.*
 
-Bu yapı; sıralı zincirler, paralel işleme için fan-out/fan-in ve koşullu akışlar için switch-case mantığı gibi temel kalıpları kullanarak sağlam ve ölçeklenebilir uygulamalar oluşturmayı sağlar.
+Bu yapı, sıralı zincirler, dallanma/ve paralel işleme için dalları birleştirme ile koşullu akışlar için switch&#45;case mantığı gibi temel örüntüleri kullanarak sağlam ve ölçeklenebilir uygulamalar oluşturmayı sağlar&#46;
 
-## 3\. Uygulamalı Örnekler ve Kod Analizi
+## 3\. Pratik Örnekler ve Kod Analizi
 
-Şimdi, çerçeveyi kullanarak farklı iş akışı kalıplarının nasıl uygulanacağını inceleyelim. Her örnek için hem Python hem de .NET koduna bakacağız.
+Şimdi, çerçeveyi kullanarak farklı iş akışı örüntülerinin nasıl uygulanacağını inceleyelim&#46; Her örnek için hem Python hem de &#46;NET kodlarına bakacağız&#46;
 
-### Örnek 1: Temel Sıralı İş Akışı
+### Örnek 1&#58; Temel Sıralı İş Akışı
 
-Bu, bir aracının çıktısının doğrudan başka bir aracıya aktarıldığı en basit kalıptır. Senaryomuzda, seyahat önerisi sunan bir otel `FrontDesk` aracısı ve bu öneriyi gözden geçiren bir `Concierge` aracısı yer alır.
+Bu, bir aracının çıktısının doğrudan başka bir aracıya aktarıldığı en basit örüntüdür&#46; Senaryomuzda, seyahat önerisinde bulunan bir otel `FrontDesk` aracısı ve ardından bu öneriyi inceleyen bir `Concierge` aracısı yer alır&#46;
 
-*Temel FrontDesk -\> Concierge iş akışının diyagramı.*
+*Temel Resepsiyon Görevlisi &#45;\> Konsiyerj iş akışının diyagramı.*
 
-#### Senaryo Arka Planı
+#### Senaryo Hakkında
 
-Bir gezgin Paris'te bir öneri ister.
+Bir gezgin Paris için öneri ister&#46;
 
-1.  Kısa yanıtlar vermek üzere tasarlanan `FrontDesk` aracısı, Louvre Müzesi'ni ziyaret etmeyi önerir.
-2.  Özgün deneyimlere öncelik veren `Concierge` aracısı bu öneriyi alır. Öneriyi gözden geçirir ve daha yerel, turistlerin daha az rağbet ettiği bir alternatif sunarak geri bildirim verir.
+1.  Kısalık için tasarlanan `FrontDesk` aracısı, Louvre Müzesi&#39;ni ziyaret etmeyi önerir&#46;
+2.  Özgün deneyimlere öncelik veren `Concierge` aracısı bu öneriyi alır&#46; Öneriyi inceler ve daha yerel, turistlerin daha az tercih ettiği bir alternatif önererek geri bildirim verir&#46;
 
-#### Python Uygulaması Analizi
+#### Python Uygulamasının Analizi
 
-Python örneğinde önce her biri belirli yönergelere sahip iki aracıyı tanımlayıp oluşturuyoruz.
+Python örneğinde önce iki aracıyı tanımlar ve oluşturur, her birine özel yönergeler veririz&#46;
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -87,15 +87,19 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Ardından, grafiği oluşturmak için `WorkflowBuilder` kullanılır. Başlangıç noktası olarak `front_desk_agent` ayarlanır ve çıktısını `reviewer_agent` öğesine bağlamak için bir kenar oluşturulur.
+Ardından grafiği oluşturmak için `WorkflowBuilder` kullanılır&#46; `front_desk_agent` iş akışını başlatır ve yanıtını `reviewer_agent`aracısına aktarır&#46; İnceleme yapan aracının yanıtı iş akışının çıktısıdır&#46;
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
-Son olarak iş akışı, ilk kullanıcı istemiyle yürütülür.
+Son olarak iş akışı, ilk kullanıcı istemiyle yürütülür&#46;
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### .NET (C\#) Uygulaması Analizi
+#### .NET (C\#) Uygulamasının Analizi
 
-.NET uygulaması da çok benzer bir mantığı izler. Önce aracıların adları ve yönergeleri için sabitler tanımlanır.
+&#46;NET uygulamasında da benzer bir mantık izlenir&#46; Önce aracıların adları ve yönergeleri için sabitler tanımlanır&#46;
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-.NET aracıları, Microsoft Foundry projesinden model destekli bir Responses istemcisini paylaşır. `WorkflowBuilder`, ön büro önerisini gözden geçiren aracıya yönlendirir.
+&#46;NET aracıları, Microsoft Foundry projesinden alınan, model destekli bir Responses istemcisini paylaşır&#46; `WorkflowBuilder` resepsiyon görevlisinin önerisini inceleme aracısına yönlendirir&#46;
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -141,25 +145,25 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Ardından iş akışı, kullanıcının iletisiyle çalıştırılır ve sonuçlar akış olarak geri gönderilir.
+Ardından iş akışı kullanıcının mesajıyla çalıştırılır ve sonuçlar akış olarak geri gönderilir&#46;
 
-### Örnek 2: Çok Adımlı Sıralı İş Akışı
+### Örnek 2&#58; Çok Adımlı Sıralı İş Akışı
 
-Bu kalıp, temel sıralı iş akışına daha fazla aracı ekler. Birden fazla iyileştirme veya dönüştürme aşaması gerektiren süreçler için idealdir.
+Bu örüntü, temel sıralı iş akışına daha fazla aracı ekler&#46; Birden çok iyileştirme veya dönüştürme aşaması gerektiren süreçler için idealdir&#46;
 
-#### Senaryo Arka Planı
+#### Senaryo Hakkında
 
-Bir kullanıcı oturma odasının görselini verir ve mobilya fiyat teklifi ister.
+Bir kullanıcı, oturma odasının açıklamasına veya görseline dayanarak mobilya fiyat teklifi ister&#46;
 
-1.  **Sales-Agent**: Görseldeki mobilyaları belirler ve bir liste oluşturur.
-2.  **Price-Agent**: Ürün listesini alır ve bütçe, orta segment ve premium seçenekleri içeren ayrıntılı bir fiyat dökümü sunar.
-3.  **Quote-Agent**: Fiyatlandırılmış listeyi alır ve Markdown biçiminde resmi bir fiyat teklifi belgesine dönüştürür.
+1.  **Satış Aracısı**: Mobilya ürünlerini belirler ve bir liste oluşturur&#46;
+2.  **Fiyat Aracısı**: Ürün listesini alır ve bütçe, orta segment ve üst segment seçeneklerini içeren ayrıntılı bir fiyat dökümü sunar&#46;
+3.  **Teklif Aracısı**: Fiyatlandırılmış listeyi alır ve Markdown biçiminde resmî bir teklif belgesine dönüştürür&#46;
 
-*Sales -\> Price -\> Quote iş akışının diyagramı.*
+*Satış &#45;\> Fiyat &#45;\> Teklif iş akışının diyagramı.*
 
-#### Python Uygulaması Analizi
+#### Python Uygulamasının Analizi
 
-Her biri özel bir role sahip üç aracı tanımlanır. Bir zincir oluşturmak için `add_edge` kullanılarak iş akışı kurulur: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Her biri uzmanlaşmış bir role sahip üç aracı tanımlanır&#46; İş akışı, bir zincir oluşturmak için `add_edge` kullanılarak kurulur&#58; `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-Girdi, hem metni hem de görsel URI'sini içeren bir `ChatMessage` öğesidir. Çerçeve, son fiyat teklifi oluşturulana kadar her aracının çıktısını sıradaki aracıya aktarmayı yönetir.
+Girdi, odanın metin açıklamasıdır&#46; Her aracı yanıtını bir sonraki aracıya aktarır&#46; Teklif aracısının yanıtı iş akışının çıktısıdır&#46;
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### .NET (C\#) Uygulaması Analizi
+#### .NET (C\#) Uygulamasının Analizi
 
-.NET örneği Python sürümünü yansıtır. Üç aracı (`salesAgent`, `priceAgent`, `quoteAgent`) oluşturulur. `WorkflowBuilder` bunları sıralı biçimde birbirine bağlar.
+&#46;NET örneği, Python sürümünü yansıtır&#46; Üç aracı (`salesAgent`, `priceAgent`, `quoteAgent`) oluşturulur&#46; Bunları sıralı olarak `WorkflowBuilder` birbirine bağlar&#46;
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-Kullanıcının iletisi, hem görsel verisi (bayt olarak) hem de metin istemi kullanılarak oluşturulur. `InProcessExecution.RunStreamingAsync` yöntemi iş akışını başlatır ve son çıktı akıştan alınır.
+Kullanıcının mesajı hem görsel verisi (bayt olarak) hem de metin istemiyle oluşturulur&#46; İş akışını başlatan `InProcessExecution.RunStreamingAsync` yöntemidir; son çıktı akıştan alınır&#46;
 
-### Örnek 3: Eşzamanlı İş Akışı
+### Örnek 3&#58; Eşzamanlı İş Akışı
 
-Bu kalıp, zamandan tasarruf etmek için görevlerin aynı anda gerçekleştirilebildiği durumlarda kullanılır. Birden fazla aracıya "fan-out" yapılmasını ve sonuçları bir araya getirmek için "fan-in" uygulanmasını içerir.
+Bu örüntü, zamandan tasarruf etmek için görevlerin eşzamanlı yürütülebildiği durumlarda kullanılır&#46; Birden çok aracıya &#34;dağıtma&#34; ve sonuçları bir araya getirme adımlarını içerir&#46;
 
-#### Senaryo Arka Planı
+#### Senaryo Hakkında
 
-Bir kullanıcı Seattle'a bir gezi planlamak ister.
+Bir kullanıcı Seattle&#39;a seyahat planlamayı ister&#46;
 
-1.  **Dispatcher (Fan-Out)**: Kullanıcının isteği aynı anda iki aracıya gönderilir.
-2.  **Researcher-Agent**: Aralık ayında Seattle'a yapılacak bir gezi için gezilecek yerleri, hava durumunu ve önemli hususları araştırır.
-3.  **Plan-Agent**: Gün gün ayrıntılı bir gezi programını bağımsız olarak oluşturur.
-4.  **Aggregator (Fan-In)**: Hem araştırmacının hem de planlayıcının çıktıları toplanır ve nihai sonuç olarak birlikte sunulur.
+1.  **Dağıtıcı (Dallara Dağıtma)**: Kullanıcının isteği aynı anda iki aracıya gönderilir&#46;
+2.  **Araştırmacı Aracısı**: Aralık ayında Seattle&#39;a yapılacak bir seyahat için gezilecek yerleri, hava durumunu ve önemli noktaları araştırır&#46;
+3.  **Planlayıcı Aracısı**: Ayrıntılı, gün gün bir seyahat programı bağımsız olarak oluşturur&#46;
+4.  **Toplayıcı (Dalları Birleştirme)**: Hem araştırmacının hem de planlayıcının çıktıları toplanır ve nihai sonuç olarak birlikte sunulur&#46;
 
-*Researcher ve Planner eşzamanlı iş akışının diyagramı.*
+*Araştırmacı ve Planlayıcının eşzamanlı iş akışının diyagramı.*
 
-#### Python Uygulaması Analizi
+#### Python Uygulamasının Analizi
 
-Not defteri, aynı isteği her iki aracıya da göndermek için bir `InputDispatcher` yürütücüsü kullanır. `WorkflowBuilder` daha sonra bu iletiyi dallara ayırır ve her iki aracı da çıktı yürütücüsü olarak belirler:
+Not defteri bir `InputDispatcher` yürütücüsü kullanarak aynı isteği her iki aracıya da gönderir&#46; `WorkflowBuilder` daha sonra bu mesajı dallara dağıtır ve her iki aracı da çıktı yürütücüsü olarak belirler&#58;
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Her iki aracı da özgün isteği birbirinden bağımsız olarak alır. Planlayıcı, bu istekten bir gezi programı oluşturur; bu grafikte araştırmacının yanıtını kullanamaz. Her yanıtı kendi `event.executor_id` değeriyle etiketlemek için iş akışının çıktı olaylarını akış olarak alın; tamamlanma sırası değişebilir, bu nedenle yanıtların sırasına göre anlam çıkarmayın.
+Her iki aracı da özgün isteği birbirinden bağımsız olarak alır&#46; Planlayıcı bu istekten bir seyahat programı oluşturur; bu grafikte araştırmacının yanıtını kullanamaz&#46; Her yanıtı bir etiketle belirtmek için iş akışının çıktı olaylarını akış olarak işleyin&#58; `event.executor_id`yanıtların tamamlanma sırası değişebilir, bu nedenle yanıtların konumuna anlam yüklemeyin&#46;
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -256,7 +264,7 @@ async for event in workflow.run("Plan a trip to Seattle in December", stream=Tru
         print(f"{event.executor_id}: {event.data.text}")
 ```
 
-Planlayıcının araştırmacının bulgularını kullanması gerekiyorsa fan-out yerine sıralı bir kenar kullanın:
+Planlayıcının araştırma bulgularını kullanması gerekiyorsa dallara dağıtma yerine sıralı bir kenar kullanın&#58;
 
 ```python
 workflow = (
@@ -266,11 +274,11 @@ workflow = (
 )
 ```
 
-Sıralı grafik, planlayıcı çalışmadan önce araştırmacının çıktısını planlayıcıya aktarır. Bu kalıp için [sıralı iş akışı örneğine](#case-2-multi-step-sequential-workflow) bakın.
+Sıralı grafik, planlayıcı çalışmadan önce araştırmacının çıktısını planlayıcıya aktarır&#46; Bu örüntü için [sıralı iş akışı örneğine](#case-2-multi-step-sequential-workflow) bakın&#46;
 
-#### .NET (C\#) Uygulaması Analizi
+#### .NET (C\#) Uygulamasının Analizi
 
-.NET'te bu kalıbın daha açık biçimde tanımlanması gerekir. Fan-out ve fan-in mantığını yönetmek için özel yürütücüler (`ConcurrentStartExecutor` ve `ConcurrentAggregationExecutor`) oluşturulur.
+&#46;NET&#39;te bu örüntü daha açık bir tanım gerektirir&#46; Dallara dağıtma ve dalları birleştirme mantığını işlemek için özel yürütücüler (`ConcurrentStartExecutor` ve `ConcurrentAggregationExecutor`) oluşturulur&#46;
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-Ardından `WorkflowBuilder`, bu özel yürütücüler ve aracıları içeren grafiği oluşturmak için `AddFanOutEdge` ve `AddFanInBarrierEdge` kullanır.
+Ardından `WorkflowBuilder` özel yürütücüleri ve aracıları içeren grafiği oluşturmak için `AddFanOutEdge` ve `AddFanInBarrierEdge` kullanır&#46;
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -316,24 +324,24 @@ var workflow = new WorkflowBuilder(startExecutor)
             .Build();
 ```
 
-### Örnek 4: Koşullu İş Akışı
+### Örnek 4&#58; Koşullu İş Akışı
 
-Koşullu iş akışları, dallanma mantığını devreye sokarak sistemin ara sonuçlara göre farklı yollar izlemesini sağlar.
+Koşullu iş akışları dallanma mantığını devreye sokarak sistemin ara sonuçlara bağlı olarak farklı yollar izlemesini sağlar&#46;
 
-#### Senaryo Arka Planı
+#### Senaryo Hakkında
 
-Bu iş akışı, teknik bir öğreticinin oluşturulmasını ve yayımlanmasını otomatikleştirir.
+Bu iş akışı, teknik bir eğitimin oluşturulmasını ve yayımlanmasını otomatikleştirir&#46;
 
-1.  **Evangelist-Agent**: Verilen bir taslağa ve URL'lere göre öğreticinin taslağını yazar.
-2.  **ContentReviewer-Agent**: Taslağı gözden geçirir. Kelime sayısının 200'ü aşıp aşmadığını kontrol eder.
+1.  **Teknik Tanıtım Aracısı**: Verilen bir ana hat ve URL&#39;lere dayanarak eğitimin taslağını yazar&#46;
+2.  **İçerik İnceleme Aracısı**: Taslağı inceler&#46; Kelime sayısının 200 kelimeyi aşıp aşmadığını denetler&#46;
 3.  **Koşullu Dal**:
-      * **Onaylanırsa (`Yes`)**: İş akışı `Publisher-Agent` aşamasına ilerler.
-      * **Reddedilirse (`No`)**: İş akışı durur ve ret gerekçesini çıktı olarak verir.
-4.  **Publisher-Agent**: Taslak onaylanırsa bu aracı içeriği bir Markdown dosyasına kaydeder.
+      * **Onaylanırsa (`Yes`)**: İş akışı şu adıma geçer&#58; `Publisher-Agent`.
+      * **Reddedilirse (`No`)**: İş akışı durur ve ret gerekçesini çıktı olarak verir&#46;
+4.  **Yayımlama Aracısı**: Taslak onaylanırsa bu aracı içeriği bir Markdown dosyasına kaydeder&#46;
 
-#### Python Uygulaması Analizi
+#### Python Uygulamasının Analizi
 
-Bu örnekte koşullu mantığı uygulamak için `select_targets` adlı özel bir işlev kullanılır. Bu işlev `add_multi_selection_edge_group` öğesine aktarılır ve gözden geçiren aracının çıktısındaki `review_result` alanına göre iş akışını yönlendirir.
+Bu örnek, koşullu mantığı uygulamak için özel bir işlev olan `select_targets`kullanır&#46; Bu işlev `add_multi_selection_edge_group` öğesine aktarılır ve iş akışını `review_result` inceleme aracısının çıktısındaki alanına göre yönlendirir&#46;
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-`to_reviewer_result` gibi özel yürütücüler, aracıların JSON çıktısını ayrıştırıp seçim işlevinin inceleyebileceği güçlü türlenmiş nesnelere dönüştürmek için kullanılır.
+Şu türden özel yürütücüler&#58; `to_reviewer_result` aracıların JSON çıktısını ayrıştırmak ve seçim işlevinin inceleyebileceği güçlü türlere sahip nesnelere dönüştürmek için kullanılır&#46;
 
-#### .NET (C\#) Uygulaması Analizi
+#### .NET (C\#) Uygulamasının Analizi
 
-.NET'te taslak yazarı, projedeki Grounding with Bing Search bağlantısını kullanır. Gözden geçirenin yapılandırılmış yanıtı bir `ReviewResult` olur; türlenmiş kenar koşulları, Code Interpreter yayımlayıcısını veya revizyon bildirimini seçer.
+&#46;NET&#39;te taslak hazırlayan aracı, projenin Bing Search ile Temellendirme bağlantısını kullanır&#46; İnceleme aracısının yapılandırılmış yanıtı bir `ReviewResult`olur; türlenmiş kenar koşulları Kod Yorumlayıcısı yayımlayıcısını veya düzeltme bildirimini seçer&#46;
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Yalnızca `Yes`, `publishExecutor` öğesine ulaşır; `No` ise gerekçeyi ve taslağı revizyon için geri gönderir. Gözden geçirme yürütücüsü diğer tüm değerleri reddeder.
+Yalnızca `Yes` şu adıma ulaşır&#58; `publishExecutor`; `No` düzeltme için gerekçeyi ve taslağı geri gönderir&#46; İnceleme yürütücüsü diğer tüm değerleri reddeder&#46;
 
 ## Sonuç
 
-Microsoft Agent Framework İş Akışı, karmaşık çoklu aracılı sistemleri düzenlemek için sağlam ve esnek bir temel sunar. Geliştiriciler, grafik tabanlı mimarisinden ve temel bileşenlerinden yararlanarak hem Python hem de .NET'te gelişmiş iş akışları tasarlayıp uygulayabilir. Uygulamanız ister basit sıralı işleme, ister paralel yürütme, ister dinamik koşullu mantık gerektirsin; çerçeve, güçlü, ölçeklenebilir ve tür güvenli yapay zekâ destekli çözümler oluşturmak için gerekli araçları sunar.
+Microsoft Agent Framework Workflow, karmaşık çok aracılı sistemleri düzenlemek için sağlam ve esnek bir temel sunar&#46; Geliştiriciler, grafik tabanlı mimarisinden ve temel bileşenlerinden yararlanarak hem Python&#39;da hem de &#46;NET&#39;te gelişmiş iş akışları tasarlayıp uygulayabilir&#46; Uygulamanız ister basit sıralı işlemeyi, ister paralel yürütmeyi, ister dinamik koşullu mantığı gerektirsin, çerçeve güçlü, ölçeklenebilir ve tür güvenli yapay zekâ destekli çözümler oluşturmanız için gerekli araçları sağlar&#46;
 
 ---
 

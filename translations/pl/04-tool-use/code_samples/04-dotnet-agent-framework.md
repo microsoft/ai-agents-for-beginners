@@ -1,35 +1,35 @@
-# 🛠️ Zaawansowane użycie narzędzi w Microsoft Foundry (Responses API) (.NET)
+# 🛠️ Zaawansowane użycie narzędzi z Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Cele nauki
 
-Ten notes demonstruje wzorce integracji narzędzi klasy enterprise z użyciem Microsoft Agent Framework w .NET i Microsoft Foundry (Responses API). Nauczysz się tworzyć zaawansowanych agentów z wieloma wyspecjalizowanymi narzędziami, wykorzystując silne typowanie języka C# i funkcje .NET przeznaczone dla rozwiązań enterprise.
+Ten notes demonstruje wzorce integracji narzędzi klasy enterprise z użyciem Microsoft Agent Framework w .NET i Microsoft Foundry (Responses API). Nauczysz się tworzyć zaawansowanych agentów z wieloma wyspecjalizowanymi narzędziami, wykorzystując#silne typowanie języka C# i funkcje platformy .NET przeznaczone dla przedsiębiorstw.
 
-### Zaawansowane możliwości narzędzi, które opanujesz
+### Zaawansowane możliwości narzędzi, które poznasz
 
-- 🔧 **Architektura wielonarzędziowa**: Tworzenie agentów o wielu wyspecjalizowanych możliwościach
-- 🎯 **Bezpieczne typowo wykonywanie narzędzi**: Wykorzystanie walidacji podczas kompilacji w języku C#
-- 📊 **Wzorce narzędzi klasy enterprise**: Gotowe do wdrożenia narzędzia i obsługa błędów
-- 🔗 **Komponowanie narzędzi**: Łączenie narzędzi na potrzeby złożonych przepływów pracy
+- 🔧 **Architektura wielonarzędziowa**: Tworzenie agentów z wieloma wyspecjalizowanymi możliwościami
+- 🎯 **Bezpieczne typowanie wykonywania narzędzi**: Wykorzystanie języka C#z walidacją na etapie kompilacji
+- 📊 **Wzorce narzędzi dla przedsiębiorstw**: Projektowanie narzędzi gotowych do produkcji i obsługa błędów
+- 🔗 **Kompozycja narzędzi**: Łączenie narzędzi na potrzeby złożonych procesów biznesowych
 
 ## 🎯 Zalety architektury narzędzi .NET
 
-### Funkcje narzędzi klasy enterprise
+### Funkcje narzędzi dla przedsiębiorstw
 
-- **Walidacja podczas kompilacji**: Silne typowanie zapewnia poprawność parametrów narzędzi
+- **Walidacja na etapie kompilacji**: Silne typowanie zapewnia poprawność parametrów narzędzi
 - **Wstrzykiwanie zależności**: Integracja z kontenerem IoC na potrzeby zarządzania narzędziami
-- **Wzorce async/await**: Nieblokujące wykonywanie narzędzi z prawidłowym zarządzaniem zasobami
+- **Asynchroniczne/wzorce await**: Nieblokujące wykonywanie narzędzi z właściwym zarządzaniem zasobami
 - **Rejestrowanie strukturalne**: Wbudowana integracja rejestrowania na potrzeby monitorowania wykonywania narzędzi
 
-### Wzorce gotowe do wdrożenia produkcyjnego
+### Wzorce gotowe do produkcji
 
-- **Obsługa wyjątków**: Kompleksowe zarządzanie błędami z użyciem wyjątków określonych typami
-- **Zarządzanie zasobami**: Prawidłowe wzorce zwalniania zasobów i zarządzanie pamięcią
+- **Obsługa wyjątków**: Kompleksowe zarządzanie błędami z użyciem typowanych wyjątków
+- **Zarządzanie zasobami**: Właściwe wzorce zwalniania zasobów i zarządzanie pamięcią
 - **Monitorowanie wydajności**: Wbudowane metryki i liczniki wydajności
 - **Zarządzanie konfiguracją**: Bezpieczna typowo konfiguracja z walidacją
 
 ## 🔧 Architektura techniczna
 
-### Główne składniki narzędzi .NET
+### Podstawowe składniki narzędzi .NET
 
 - **Microsoft.Extensions.AI**: Ujednolicona warstwa abstrakcji narzędzi
 - **Microsoft.Agents.AI**: Orkiestracja narzędzi klasy enterprise
@@ -61,29 +61,29 @@ graph LR
 
 ### 2. **Narzędzia integracyjne** 
 
-- **Łączniki API**: Integracja z usługami REST przy użyciu HttpClient
-- **Narzędzia baz danych**: Integracja z Entity Framework na potrzeby dostępu do danych
+- **Konektory API**: Integracja z usługami RESTful za pomocą HttpClient
+- **Narzędzia bazodanowe**: Integracja z Entity Framework na potrzeby dostępu do danych
 - **Operacje na plikach**: Bezpieczne operacje na systemie plików z walidacją
 - **Usługi zewnętrzne**: Wzorce integracji z usługami innych firm
 
 ### 3. **Narzędzia pomocnicze**
 
 - **Przetwarzanie tekstu**: Narzędzia do manipulowania ciągami znaków i ich formatowania
-- **Operacje na datach i czasie**: Obliczenia daty i czasu uwzględniające ustawienia regionalne
+- **Data/operacje na czasie**: obliczenia dat uwzględniające ustawienia regionalne/i czasu
 - **Narzędzia matematyczne**: Precyzyjne obliczenia i operacje statystyczne
 - **Narzędzia walidacyjne**: Walidacja reguł biznesowych i weryfikacja danych
 
-Chcesz tworzyć agentów klasy enterprise z zaawansowanymi, bezpiecznymi typowo narzędziami w .NET? Zaprojektujmy profesjonalne rozwiązania! 🏢⚡
+Chcesz tworzyć w .NET agentów klasy enterprise z zaawansowanymi narzędziami o bezpiecznym typowaniu? Zaprojektujmy profesjonalne rozwiązania! 🏢⚡
 
 ## 🚀 Pierwsze kroki
 
-Agenty w tym przykładzie działają w procesie. Wywołują projektowe API Responses w celu wnioskowania modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; w przykładach jawnie włączono obsługę tych diagnostyk.
+Agenci w tym przykładzie działają w procesie. Wywołują projektowe API Responses w celu wnioskowania modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie włączają obsługę tych diagnostyk.
 
 ### Wymagania wstępne
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) lub nowszy
-- [Subskrypcja platformy Azure](https://azure.microsoft.com/free/) z projektem Microsoft Foundry i wdrożeniem modelu obsługującym Responses
-- [Interfejs wiersza poleceń platformy Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — zaloguj się za pomocą `az login`
+- [Zestaw SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) lub nowszy
+- Subskrypcja [Azure](https://azure.microsoft.com/free/) z projektem Microsoft Foundry i wdrożeniem modelu obsługującym Responses
+- Interfejs [wiersza poleceń Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — zaloguj się za pomocą `az login`
 
 ### Wymagane zmienne środowiskowe
 
@@ -113,13 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Lub przy użyciu interfejsu wiersza poleceń dotnet:
+Lub użyj interfejsu wiersza poleceń dotnet:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Zobacz [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs), aby zapoznać się z kompletnym kodem.
+Zobacz [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) pełny kod.
 
 ---
 

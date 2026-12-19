@@ -1,55 +1,55 @@
-[Obejrzyj wideo z lekcją: Zabezpieczanie agentów AI za pomocą podpisanych kryptograficznie potwierdzeń](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Obejrzyj nagranie lekcji: Zabezpieczanie agentów AI za pomocą podpisów kryptograficznych](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Wideo z lekcją i miniaturę doda zespół Microsoft ds. treści po scaleniu, zgodnie ze schematem lekcji 14 / 15.)_
+> _(Nagranie lekcji i miniaturę doda zespół ds. treści Microsoft po scaleniu, zgodnie z lekcją 14 / 15.)_
 
-# Zabezpieczanie agentów AI za pomocą podpisanych kryptograficznie potwierdzeń
+# Zabezpieczanie agentów AI za pomocą podpisów kryptograficznych
 
 ## Wprowadzenie
 
-Ta lekcja obejmuje:
+W tej lekcji omówimy:
 
-- Dlaczego ścieżki audytu agentów AI mają znaczenie z punktu widzenia zgodności, debugowania i zaufania.
-- Czym jest kryptograficzne potwierdzenie i czym różni się od niepodpisanego wpisu w dzienniku.
-- Jak wygenerować podpisane potwierdzenie wywołania narzędzia przez agenta w czystym Pythonie.
-- Jak zweryfikować potwierdzenie offline i wykryć manipulację.
-- Jak łączyć potwierdzenia w łańcuch, aby usunięcie lub zmiana kolejności któregoś z nich przerwały łańcuch.
-- Co potwierdzenia dowodzą, a czego jednoznacznie nie dowodzą.
+- Dlaczego ścieżki audytu agentów AI mają znaczenie dla zgodności, debugowania i zaufania.
+- Czym jest podpisane kryptograficznie potwierdzenie i czym różni się od niepodpisanego wpisu w dzienniku.
+- Jak utworzyć podpisane potwierdzenie wywołania narzędzia przez agenta w czystym Pythonie.
+- Jak zweryfikować potwierdzenie offline i wykryć manipulacje.
+- Jak łączyć potwierdzenia w łańcuch, tak aby usunięcie lub zmiana kolejności jednego z nich przerwała łańcuch.
+- Co potwierdzenia dowodzą, a czego wyraźnie nie dowodzą.
 
-## Cele nauki
+## Cele nauczania
 
 Po ukończeniu tej lekcji będziesz wiedzieć, jak:
 
-- Rozpoznać tryby awarii, które uzasadniają kryptograficzne potwierdzanie pochodzenia działań agenta.
-- Wygenerować potwierdzenie podpisane kluczem Ed25519 dla kanonicznego ładunku JSON.
-- Niezależnie zweryfikować potwierdzenie, używając wyłącznie klucza publicznego podpisującego.
-- Wykryć manipulację, ponownie weryfikując zmodyfikowane potwierdzenie.
-- Utworzyć sekwencję potwierdzeń połączonych haszami i wyjaśnić, dlaczego ten łańcuch ma znaczenie.
-- Rozpoznać granicę między tym, co potwierdzenia dowodzą (przypisanie, integralność, kolejność), a tym, czego nie dowodzą (poprawność działania, zasadność polityki).
+- Rozpoznawać tryby awarii, które uzasadniają kryptograficzne pochodzenie działań agenta.
+- Tworzyć podpisane kluczem Ed25519 potwierdzenie dla kanonicznego ładunku JSON.
+- Niezależnie weryfikować potwierdzenie, używając wyłącznie klucza publicznego podpisującego.
+- Wykrywać manipulacje przez ponowne uruchomienie weryfikacji zmodyfikowanego potwierdzenia.
+- Tworzyć sekwencję potwierdzeń połączonych skrótami i wyjaśniać, dlaczego ten łańcuch ma znaczenie.
+- Rozpoznawać granicę między tym, co potwierdzenia dowodzą (przypisania, integralności, kolejności) a tym, czego nie dowodzą (poprawności działania, zasadności polityki).
 
 ## Problem: ścieżka audytu agenta
 
-Wyobraź sobie, że wdrożono agenta AI dla Contoso Travel. Agent odczytuje prośby klientów, wywołuje interfejs API lotów, aby znaleźć dostępne opcje, i rezerwuje miejsca w imieniu klienta. W zeszłym kwartale agent obsłużył 50 000 rezerwacji.
+Wyobraź sobie, że wdrożono agenta AI dla Contoso Travel. Agent odczytuje prośby klientów, wywołuje API lotów, aby wyszukać dostępne połączenia, i rezerwuje miejsca w imieniu klientów. W ubiegłym kwartale agent obsłużył 50 000 rezerwacji.
 
-Dziś pojawia się audytor. Zadaje proste pytanie: „Pokażcie mi, co zrobił wasz agent”.
+Dziś przychodzi audytor. Zadaje proste pytanie: „Pokażcie mi, co zrobił wasz agent”.
 
-Przekazujesz mu pliki dzienników. Audytor patrzy na nie i zadaje trudniejsze pytanie: „Skąd mam wiedzieć, że te dzienniki nie zostały edytowane?”.
+Przekazujesz mu pliki dzienników. Audytor patrzy na nie i zadaje trudniejsze pytanie: „Skąd mam wiedzieć, że tych dzienników nie edytowano?”.
 
-Na tym polega problem ścieżki audytu. Większość wdrożeń agentów opiera się obecnie na:
+To problem ścieżki audytu. Większość wdrożeń agentów opiera się dziś na:
 
-- **Dziennikach aplikacji**: zapisywanych przez samego agenta, możliwych do edycji przez każdego, kto ma dostęp do systemu plików.
-- **Usługach rejestrowania w chmurze**: zabezpieczonych przed niezauważoną manipulacją na poziomie platformy, ale tylko wtedy, gdy audytor ufa operatorowi platformy.
-- **Dziennikach transakcji bazy danych**: dobrze sprawdzających się przy zmianach w bazie danych, ale nie przy dowolnych wywołaniach narzędzi.
+- **Dziennikach aplikacji**: zapisywanych przez samego agenta, które może edytować każdy mający dostęp do systemu plików.
+- **Usługach rejestrowania w chmurze**: zabezpieczających przed manipulacją na poziomie platformy, ale tylko wtedy, gdy audytor ufa operatorowi platformy.
+- **Dziennikach transakcji bazy danych**: dobrze nadających się do zmian w bazie danych, ale nie do dowolnych wywołań narzędzi.
 
-Żadne z tych rozwiązań nie odpowiada na pytanie audytora bez konieczności zaufania komuś (tobie, dostawcy chmury lub dostawcy bazy danych). Do użytku wewnętrznego takie zaufanie jest często akceptowalne. W przypadku obciążeń podlegających regulacjom (finanse, opieka zdrowotna, wszystko, co podlega unijnemu aktowi w sprawie sztucznej inteligencji) — nie.
+Żadne z tych rozwiązań nie odpowiada na pytanie audytora bez konieczności zaufania komuś (tobie, dostawcy chmury, dostawcy bazy danych). Do użytku wewnętrznego takie zaufanie jest często akceptowalne. W przypadku regulowanych obciążeń (finansów, opieki zdrowotnej i wszystkiego, co podlega unijnemu aktowi w sprawie AI)— już nie.
 
-Potwierdzenia kryptograficzne ograniczają ten problem, umożliwiając niezależną weryfikację
-podpisanego oświadczenia. Audytor nadal potrzebuje uzasadnienia spoza tego kanału, by zaufać kluczowi podpisującemu i
-komponentowi, który utworzył oświadczenie. Osadzony klucz dowodzi wewnętrznej spójności,
-a nie tożsamości wystawcy ani miejsca egzekwowania.
+Potwierdzenia kryptograficzne ograniczają ten problem, umożliwiając niezależną
+weryfikację podpisanej deklaracji. Audytor nadal potrzebuje niezależnego od kanału
+powodu, by ufać kluczowi podpisującemu i komponentowi, który utworzył deklarację. Wbudowany klucz dowodzi wewnętrznej spójności,
+a nie tożsamości wystawcy ani miejsca egzekwowania zasad.
 
-## Czym jest kryptograficzne potwierdzenie?
+## Czym jest potwierdzenie kryptograficzne?
 
-Potwierdzenie to obiekt JSON rejestrujący działanie agenta, podpisany podpisem cyfrowym.
+Potwierdzenie to obiekt JSON, który zapisuje, co zrobił agent, i jest podpisany podpisem cyfrowym.
 
 ```mermaid
 flowchart LR
@@ -86,23 +86,23 @@ Minimalne potwierdzenie wygląda tak:
 
 Kluczowe są trzy właściwości:
 
-1. **Podpis**. Potwierdzenie jest podpisywane przez bramę agenta przy użyciu klucza prywatnego Ed25519. Każdy, kto ma odpowiadający mu klucz publiczny, może zweryfikować podpis offline. Strona polegająca na tym potwierdzeniu musi przypiąć ten klucz lub pobrać go z zaufanego rejestru poza potwierdzeniem. Manipulacja dowolnym podpisanym polem unieważnia podpis.
+1. **Podpis**. Potwierdzenie jest podpisywane przez bramę agenta przy użyciu klucza prywatnego Ed25519. Każdy, kto ma odpowiadający mu klucz publiczny, może zweryfikować podpis offline. Strona weryfikująca musi przypiąć ten klucz lub pobrać go z zaufanego rejestru poza potwierdzeniem. Manipulacja dowolnym podpisanym polem unieważnia podpis.
 
-2. **Kodowanie kanoniczne**. Przed podpisaniem potwierdzenie jest serializowane przy użyciu schematu kanonikalizacji JSON (JCS, RFC 8785). Dzięki temu dwie implementacje tworzące to samo logiczne potwierdzenie generują identyczny ciąg bajtów. Bez kanonikalizacji różne serializatory JSON wygenerowałyby różne podpisy dla tej samej treści.
+2. **Kodowanie kanoniczne**. Przed podpisaniem potwierdzenie jest serializowane zgodnie ze schematem kanonikalizacji JSON (JCS, RFC 8785). Dzięki temu dwie implementacje tworzące to samo logiczne potwierdzenie generują identyczne bajty. Bez kanonikalizacji różne serializatory JSON tworzyłyby różne podpisy dla tej samej treści.
 
-3. **Łańcuchowanie haszami**. Pole `previous_receipt_hash` łączy każde potwierdzenie z poprzednim. Usunięcie lub zmiana kolejności potwierdzenia przerywa prezentowaną sekwencję. Wykrycie ucięcia lub zmiany kolejności przez podpisującego wymaga również przypiętego aktualnego końca łańcucha, niezależnie poświadczonego punktu kontrolnego albo uwierzytelnionego zobowiązania obejmującego zamknięty zbiór.
+3. **Łańcuchowanie skrótów**. Pole `previous_receipt_hash` łączy każde potwierdzenie z poprzednim. Usunięcie lub zmiana kolejności potwierdzenia przerywa przedstawioną sekwencję. Wykrycie obcięcia sekwencji lub zmiany dokonanej przez podpisującego wymaga również przypiętego bieżącego nagłówka łańcucha, niezależnie poświadczonego punktu kontrolnego albo uwierzytelnionego zobowiązania obejmującego zamknięty zbiór.
 
 Łącznie te właściwości zapewniają trzy gwarancje:
 
-- **Przypisanie do klucza**: ten klucz podpisał tę treść. Ustalenie tożsamości organizacji lub osoby wymaga zaufanego powiązania z kluczem.
-- **Integralność**: treść nie uległa zmianie od momentu podpisania.
-- **Kolejność w zweryfikowanej sekwencji**: to potwierdzenie jest połączone z tym poprzednikiem.
+- **Przypisanie do klucza**: ten klucz podpisał tę treść. Ustalenie tożsamości organizacyjnej lub ludzkiej wymaga zaufanego powiązania z kluczem.
+- **Integralność**: treść nie zmieniła się od chwili podpisania.
+- **Kolejność w zweryfikowanej sekwencji**: to potwierdzenie wskazuje poprzednie.
 
 ## Tworzenie potwierdzenia w Pythonie
 
-Do utworzenia potwierdzenia nie potrzebujesz specjalnej biblioteki. Primitives kryptograficzne są powszechnie dostępne, a logika wymaga zaledwie kilkudziesięciu wierszy Pythona.
+Do utworzenia potwierdzenia nie potrzebujesz specjalnej biblioteki. Prymitywy kryptograficzne są powszechnie dostępne, a logika zajmuje zaledwie kilkadziesiąt wierszy Pythona.
 
-Ćwiczenia praktyczne w `code_samples/18-signed-receipts.ipynb` przedstawiają cały przebieg. Kontrolowany źródłowo plik `code_samples/18-signed-receipts.execution-receipt.json` zapisuje dokładny skrót notatnika, środowisko Pythona, liczbę komórek i wyniki kontroli z ostatniego poprawnego wykonania, nie zmieniając zapisanych wyników lekcji. Wersja skrócona:
+Praktyczne ćwiczenia w `code_samples/18-signed-receipts.ipynb` pokazują cały proces. Kontrolowany w systemie kontroli wersji `code_samples/18-signed-receipts.execution-receipt.json` zapisuje dokładny skrót notatnika, środowisko Pythona, liczbę komórek i wyniki kontroli z ostatniego czystego uruchomienia, nie zmieniając zapisanych wyników lekcji. Oto skrót:
 
 ```python
 import json
@@ -206,22 +206,22 @@ def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
         return False
 ```
 
-Ta funkcja przyjmuje potwierdzenie i klucz publiczny wystawcy, a następnie zwraca `True`, jeśli podpis jest prawidłowy, a w przeciwnym razie `False`, również w przypadku nieprawidłowego wejścia. Nie wymaga wywołania sieciowego ani usługi weryfikacyjnej: gdy masz już klucz wystawcy, weryfikacja odbywa się całkowicie lokalnie i offline. Nadal potrzebujesz jednak tego klucza, uzyskanego z innego źródła niż samo potwierdzenie.
+Ta funkcja przyjmuje potwierdzenie i klucz publiczny wystawcy, a następnie zwraca `True` jeśli podpis jest prawidłowy, oraz `False` w przeciwnym razie, również wtedy, gdy dane wejściowe są nieprawidłowe. Bez połączenia sieciowego i bez usługi weryfikacyjnej: gdy masz już klucz wystawcy, weryfikacja odbywa się całkowicie lokalnie i offline. Nadal wymaga jednak tego klucza, uzyskanego z miejsca innego niż samo potwierdzenie.
 
-Aby zobaczyć wykrywanie manipulacji w praktyce, notatnik omawia:
+Aby zobaczyć wykrywanie manipulacji w praktyce, w notatniku przedstawiono następujące kroki:
 
 1. Utworzenie prawidłowego potwierdzenia i sprawdzenie, czy przechodzi weryfikację.
-2. Zmianę jednego bajtu pola `tool_args_hash`.
-3. Ponowne uruchomienie weryfikacji i zaobserwowanie, że się nie powiedzie.
-4. Ponowną manipulację, tym razem jednak z ponownym podpisaniem przy użyciu klucza wygenerowanego przez atakującego i osadzeniem tego klucza w potwierdzeniu.
+2. Zmiana jednego bajtu w polu `tool_args_hash` .
+3. Ponowne uruchomienie weryfikacji i sprawdzenie, że kończy się niepowodzeniem.
+4. Ponowna manipulacja, tym razem jednak z ponownym podpisaniem przy użyciu klucza wygenerowanego przez atakującego i umieszczeniem tego klucza w potwierdzeniu.
 
-Warto zatrzymać się przy kroku 4. To potwierdzenie jest wewnętrznie spójne: jego podpis jest prawidłowy dla jego treści i zawartego w nim klucza, więc przechodzi weryfikację przy użyciu klucza osadzonego w potwierdzeniu. Weryfikacja nie powiedzie się dopiero po sprawdzeniu przy użyciu prawdziwego klucza wystawcy. Kroki 2 i 3 wykrywają atakującego, który nie zadał sobie trudu ponownego podpisania; krok 4 wykrywa tego, który to zrobił.
+Warto zatrzymać się przy kroku 4. To potwierdzenie jest wewnętrznie spójne: jego podpis jest autentyczny w odniesieniu do jego treści i zawartego w nim klucza, więc przechodzi weryfikację przy użyciu tego klucza. Weryfikacja kończy się niepowodzeniem dopiero wtedy, gdy użyje się rzeczywistego klucza wystawcy. Kroki 2 i 3 wykrywają atakującego, który nie zadał sobie trudu, by ponownie podpisać potwierdzenie; krok 4 wykrywa tego, który to zrobił.
 
-To praktyczny pokaz tego, że potwierdzenia pozwalają wykryć manipulację: każda zmiana podpisanego pola powoduje, że podpis staje się nieprawidłowy, o ile weryfikujesz go przy użyciu klucza, którego atakujący nie dostarczył. Sam obiekt `signature` znajduje się poza podpisanymi bajtami, dlatego klucz używany do weryfikacji musi pochodzić z innego źródła niż samo potwierdzenie.
+To praktyczna demonstracja, że potwierdzenia pozwalają wykrywać manipulacje: każda zmiana podpisanego pola unieważnia podpis, o ile weryfikacja odbywa się przy użyciu klucza, którego atakujący nie dostarczył. Sam `signature` obiekt nie należy do podpisanych bajtów, dlatego klucz użyty do weryfikacji musi pochodzić z miejsca innego niż samo potwierdzenie.
 
 ## Łączenie potwierdzeń w łańcuch dla agentów wieloetapowych
 
-Pojedyncze podpisane potwierdzenie zabezpiecza jedno działanie. Łańcuch potwierdzeń zabezpiecza sekwencję.
+Pojedyncze podpisane potwierdzenie zabezpiecza jedno działanie. Łańcuch potwierdzeń zabezpiecza sekwencję działań.
 
 ```mermaid
 flowchart LR
@@ -233,204 +233,204 @@ flowchart LR
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Każde potwierdzenie zapisuje skrót poprzedniego potwierdzenia. Aby po cichu usunąć potwierdzenie 2, atakujący musiałby:
+Każde potwierdzenie zapisuje skrót poprzedniego. Aby po cichu usunąć potwierdzenie 2, atakujący musiałby:
 
-- Zmodyfikować pole `previous_receipt_hash` w potwierdzeniu 3 (co unieważnia podpis potwierdzenia 3), LUB
-- Sfałszować nowy podpis zmodyfikowanego potwierdzenia 3 (co wymaga klucza prywatnego agenta).
+- Zmodyfikować pole `previous_receipt_hash` potwierdzenia 3 (— co unieważniłoby podpis potwierdzenia 3), LUB
+- Podrobić nowy podpis zmodyfikowanego potwierdzenia 3 (— co wymagałoby klucza prywatnego agenta).
 
-Jeśli klucz prywatny znajduje się w sprzętowym sejfie na klucze, a weryfikatorzy sprawdzają każde potwierdzenie przy użyciu klucza publicznego wystawcy uzyskanego niezależnie (z opublikowanego zestawu JWK lub przypiętej wartości konfiguracyjnej), żaden z tych ataków nie jest możliwy bez wykrycia. Publikowanie klucza w każdym potwierdzeniu nie wystarczy: atakujący może ponownie podpisać je własnym kluczem i osadzić zamiast niego ten klucz; właśnie to pokazuje przykład `04_resigned_receipt.json`.
+Jeśli klucz prywatny znajduje się w sprzętowym sejfie kluczy, a weryfikatorzy sprawdzają każde potwierdzenie przy użyciu klucza publicznego wystawcy uzyskanego niezależnie (na przykład z opublikowanego JWK Set lub przypiętej wartości konfiguracji), żaden z tych ataków nie jest możliwy bez wykrycia. Samo opublikowanie klucza wewnątrz każdego potwierdzenia nie wystarczy: atakujący może ponownie podpisać potwierdzenie własnym kluczem i umieścić w nim ten klucz; to właśnie pokazuje zestaw testowy `04_resigned_receipt.json`.
 
-Notatnik omawia:
+W notatniku omówiono:
 
-1. Budowanie łańcucha z trzech potwierdzeń.
-2. Weryfikowanie, czy każde pole `previous_receipt_hash` potwierdzenia odpowiada rzeczywistemu skrótowi poprzedniego potwierdzenia.
-3. Manipulację jednym potwierdzeniem w środku i obserwowanie, jak łańcuch przerywa się dokładnie w tym miejscu.
+1. Tworzenie łańcucha trzech potwierdzeń.
+2. Sprawdzanie, czy `previous_receipt_hash` każdego potwierdzenia odpowiada rzeczywistemu skrótowi poprzedniego potwierdzenia.
+3. Manipulowanie jednym potwierdzeniem w środku łańcucha i obserwowanie, że łańcuch zostaje przerwany dokładnie w tym miejscu.
 
 W ten sposób tworzysz ścieżkę audytu, którą zewnętrzny audytor może zweryfikować przy użyciu
-własnych przypiętych kluczy wystawcy i punktów kontrolnych łańcucha, bez zaufania do twojego modyfikowalnego magazynu dzienników.
+własnych przypiętych kluczy wystawców i punktów kontrolnych łańcucha, bez zaufania do twojego zmiennego magazynu dzienników.
 
 ## Co potwierdzenia dowodzą (a czego nie dowodzą)
 
-To najważniejsza część tej lekcji. Potwierdzenia są przydatne, ale ich możliwości są ograniczone.
+To najważniejsza część tej lekcji. Potwierdzenia są skuteczne, ale ich możliwości mają swoje granice.
 
 **Potwierdzenia dowodzą trzech rzeczy:**
 
-1. **Przypisania**: określony klucz podpisał określony ładunek.
-2. **Integralności**: ładunek nie uległ zmianie od momentu podpisania.
-3. **Kolejności w przedstawionej, zweryfikowanej sekwencji**: to potwierdzenie jest połączone z tym poprzednikiem.
+1. **Przypisanie**: określony klucz podpisał określony ładunek.
+2. **Integralność**: ładunek nie zmienił się od chwili podpisania.
+3. **Kolejność w przedstawionej, zweryfikowanej sekwencji**: to potwierdzenie wskazuje poprzednie.
 
 **Potwierdzenia NIE dowodzą:**
 
-1. **Poprawności**: że działanie agenta było właściwe. Potwierdzenie może być podpisane dla błędnej odpowiedzi tak samo łatwo, jak dla poprawnej.
-2. **Zgodności z polityką**: że polityka, do której odwołuje się `policy_id`, została faktycznie sprawdzona ani że zezwoliłaby na to działanie, gdyby ją sprawdzono. Potwierdzenie rejestruje to, co zadeklarowano, a nie to, co wyegzekwowano.
-3. **Tożsamości wykraczającej poza klucz**: potwierdzenie mówi „ten klucz podpisał tę treść”. Nie mówi „ta osoba wyraziła na to zgodę”. Powiązanie klucza z osobą lub organizacją wymaga oddzielnej infrastruktury tożsamości (katalogu, rejestru kluczy publicznych itp.).
-4. **Prawdziwości danych wejściowych**: jeśli agent otrzyma zmanipulowany prompt i na jego podstawie podejmie działanie, potwierdzenie wiernie je zarejestruje. Potwierdzenia dotyczą etapu po walidacji danych wejściowych, a nie zastępują jej.
-5. **Wykonania ani skutku w świecie rzeczywistym**: potwierdzenie wystawione po wywołaniu rejestruje to, co — według deklaracji wystawcy — się wydarzyło. Dowiedzenie przyjęcia żądania lub uzgodnienie skutku zewnętrznego wymaga dowodów z rzeczywistego komponentu wykonującego lub granicy dostawcy.
-6. **Kompletności**: brak potwierdzenia może oznaczać, że działanie zostało zablokowane, pominięte, utracone albo nieobjęte rejestrowaniem. Brak staje się dowodem tylko w ramach uwierzytelnionego, zamkniętego zbioru.
-7. **Zaufanego czasu**: podpisany znacznik czasu dowodzi, że podpisujący umieścił tę wartość, a nie że była ona prawidłowa. Zaufany czas wymaga oddzielnego urzędu czasu lub poświadczonego punktu kontrolnego.
+1. **Poprawność**: że działanie agenta było właściwe. Potwierdzenie może być podpisane równie poprawnie dla błędnej odpowiedzi, jak dla prawidłowej.
+2. **Zgodność z polityką**: polityka, do której odwołuje się `policy_id` została rzeczywiście sprawdzona ani że zezwoliłaby na to działanie, gdyby ją sprawdzono. Potwierdzenie zapisuje deklarację, a nie to, co wyegzekwowano.
+3. **Tożsamość wykraczająca poza klucz**: potwierdzenie mówi: „ten klucz podpisał tę treść”. Nie mówi: „ten człowiek wyraził na to zgodę”. Powiązanie klucza z osobą lub organizacją wymaga odrębnej infrastruktury tożsamości (takiej jak katalog, rejestr kluczy publicznych itp.).
+4. **Prawdziwość danych wejściowych**: jeśli agent otrzyma zmanipulowany prompt i na jego podstawie zadziała, potwierdzenie wiernie zapisze to działanie. Potwierdzenia są tworzone po walidacji danych wejściowych i jej nie zastępują.
+5. **Wykonanie ani skutek w świecie rzeczywistym**: potwierdzenie utworzone po wywołaniu zapisuje deklarację wystawcy dotyczącą tego, co się wydarzyło. Udowodnienie przyjęcia działania lub uzgodnienie skutku zewnętrznego wymaga dowodów z rzeczywistego wykonawcy lub granicy dostawcy.
+6. **Kompletność**: brak potwierdzenia może oznaczać, że działanie zablokowano, pominięto, utracono lub nie objęto instrumentacją. Brak staje się dowodem wyłącznie w ramach uwierzytelnionego, zamkniętego zbioru.
+7. **Zaufany czas**: podpisany znacznik czasu dowodzi, że podpisujący podał tę wartość, a nie że była ona prawidłowa. Zaufany czas wymaga odrębnego urzędu czasu lub poświadczonego punktu kontrolnego.
 
-**Klucz zawarty w potwierdzeniu nie jest kluczem używanym do weryfikacji.** Wynika to z punktu 3 i jest to jedyne miejsce, w którym to rozróżnienie musi zmienić twój kod, a nie tylko sposób rozumienia. Pole `public_key` w powyższym przykładzie służy temu, by przykład był samowystarczalny. Weryfikator nigdy nie może mu ufać. Każdy może wziąć potwierdzenie, zmienić je, podpisać wygenerowanym przez siebie kluczem i osadzić ten klucz; taki wynik przejdzie weryfikację względem samego siebie. To właśnie pokazuje przykład `04_resigned_receipt.json` w `sample_receipts/` i dlatego funkcja `verify_receipt` powyżej przyjmuje klucz jako argument, zamiast odczytywać go z potwierdzenia. Uzyskaj klucz wystawcy niezależnie — z zestawu JWK w poniższej liście kontrolnej produkcyjnej lub z innego wcześniej przypiętego źródła zaufania — i weryfikuj za jego pomocą. Podpis sprawdzony kluczem dostarczonym w tej samej kopercie dowodzi jedynie wewnętrznej spójności koperty.
+**Klucz w potwierdzeniu nie jest kluczem używanym do weryfikacji.** Wynika to z punktu 3 i jest to kwestia, w której to rozróżnienie musi wpłynąć na kod, a nie tylko na sposób rozumienia. Pole `public_key` w powyższym przykładzie sprawia, że przykład jest samowystarczalny. Weryfikator nigdy nie może mu ufać. Każdy może wziąć potwierdzenie, zmienić je, podpisać kluczem, który sam wygenerował, i umieścić ten klucz w potwierdzeniu; taki wynik pomyślnie przejdzie weryfikację względem samego siebie. Zestaw testowy `04_resigned_receipt.json` w `sample_receipts/`pokazuje `verify_receipt` powyżej przyjmuje klucz jako argument zamiast odczytywać go z potwierdzenia. Uzyskaj klucz wystawcy niezależnie, z JWK Set w poniższej liście kontrolnej do wdrożenia produkcyjnego lub z innego wcześniej przypiętego źródła zaufania, i przeprowadź weryfikację przy jego użyciu. Podpis sprawdzony kluczem dostarczonym w tej samej kopercie dowodzi jedynie, że koperta jest wewnętrznie spójna.
 
-To rozróżnienie ma znaczenie z dwóch powodów:
+Ta granica ma znaczenie z dwóch powodów:
 
-- Wskazuje, do czego przydają się potwierdzenia: do zapewniania audytowalności zachowania agenta i możliwości wykrycia manipulacji, nawet ponad granicami organizacyjnymi.
-- Wskazuje, jakich dodatkowych warstw nadal potrzebujesz: walidacji danych wejściowych (lekcja 6), egzekwowania polityki (krótko omówionego poniżej) i infrastruktury tożsamości (poza zakresem tej lekcji).
+- Wskazuje, do czego przydają się potwierdzenia: umożliwiają audyt zachowania agenta i wykrywanie manipulacji, również między organizacjami.
+- Wskazuje, jakich dodatkowych warstw nadal potrzebujesz: walidacji danych wejściowych (lekcja 6), egzekwowania polityki (omówionego krótko poniżej)oraz infrastruktury tożsamości (wykraczającej poza zakres tej lekcji).
 
-Częstym błędem jest założenie, że „mamy potwierdzenia” oznacza „działamy zgodnie z zasadami”. Tak nie jest. Potwierdzenia są fundamentem. Nadzór to system, który budujesz na tym fundamencie.
+Częstym błędem jest założenie, że „mamy potwierdzenia” oznacza „podlegamy nadzorowi”. Tak nie jest. Potwierdzenia stanowią fundament. Nadzór to system, który budujesz na tym fundamencie.
 
 ## Powiązanie podpisu osoby zatwierdzającej z dokładnym działaniem
 
-Punkt 3 powyżej zasługuje na osobną sekcję: potwierdzenie działania mówi „ten klucz podpisał tę treść”, nigdy zaś „człowiek wyraził na to zgodę”. W przypadku działań wysokiego ryzyka (zwroty środków, usuwanie danych, przelewy bankowe) oddzielny podpis osoby zatwierdzającej może powiązać dokładnie określone działanie. Powiązanie tego klucza z człowiekiem i sprawdzanie obecności człowieka pozostają odrębnymi obowiązkami.
+Punkt 3 powyżej zasługuje na osobną sekcję: potwierdzenie działania mówi „ten klucz podpisał tę treść”, nigdy zaś „człowiek wyraził na to zgodę”. W przypadku działań wysokiego ryzyka (takich jak zwroty pieniędzy, usuwanie danych czy przelewy bankowe), osobny podpis osoby zatwierdzającej może powiązać zgodę z dokładnym działaniem. Powiązanie tego klucza z człowiekiem i sprawdzenie, czy człowiek był obecny, to odrębne obowiązki.
 
-Kolejny notatnik `code_samples/human-authorization-receipts.ipynb` dodaje drugi rodzaj potwierdzenia, `human.approval.v1`, o takim samym formacie koperty jak potwierdzenia z lekcji (typowany ładunek podpisany kluczem Ed25519 nad jego kanoniczną reprezentacją JCS, z obiektem `signature` poza podpisanymi bajtami). Klucz osoby zatwierdzającej podpisuje **pełne kanoniczne działanie i jego skrót**; klucz agenta podpisuje deklarację zawierającą **ten sam skrót działania** oraz `parent_approval_ref`, czyli `receipt_hash` zatwierdzenia, zgodnie z tą samą konwencją co `previous_receipt_hash` w zbudowanym powyżej łańcuchu. Jedno `verify_chain` weryfikuje oba artefakty przy użyciu **oddzielnych przypiętych rejestrów kluczy** (klucze osób zatwierdzających i klucze agentów), więc ścieżka kodu jest wspólna, ale uprawnienia nigdy się nie pokrywają.
+Dodatkowy notatnik `code_samples/human-authorization-receipts.ipynb` wprowadza drugi rodzaj potwierdzenia, `human.approval.v1`, o takim samym kształcie koperty jak potwierdzenia z lekcji (typowany ładunek podpisany kluczem Ed25519 na podstawie jego kanonicznych bajtów JCS, z obiektem `signature` poza podpisanymi bajtami). Klucz osoby zatwierdzającej podpisuje **pełne kanoniczne działanie i jego skrót**; , a klucz agenta podpisuje deklarację zawierającą **ten sam skrót działania** oraz `parent_approval_ref`, `receipt_hash` zatwierdzenia, według tej samej konwencji co `previous_receipt_hash` w utworzonym wcześniej łańcuchu. Jedna ścieżka `verify_chain` weryfikuje oba artefakty przy użyciu **oddzielnych przypiętych rejestrów kluczy** (klucze osób zatwierdzających i klucze agentów), więc ścieżka kodu jest wspólna, ale uprawnienia nigdy się nie mieszają.
 
-Ostrożnie sformułowana właściwość, którą to zapewnia: *przypięty klucz osoby zatwierdzającej podpisał dokładnie to
+Ostrożnie sformułowana gwarancja jest następująca: *przypięty klucz osoby zatwierdzającej podpisał dokładnie to
 działanie, a klucz agenta podpisał później oświadczenie zawierające ten sam skrót działania.*
-To przydatny dowód, ale sam w sobie nie dowodzi, że działanie zostało wykonane. Aby
-kontrolować wykonanie, dokładne zatwierdzenie musi też zostać zarezerwowane i wykorzystane tylko raz na
-rzeczywistej granicy komponentu wykonującego; nieznane wyniki dostawcy muszą pozostać nieznane, a nie być
-ślepo ponawiane. Testy odmów w notatniku sprawdzają warstwę łańcucha potwierdzeń:
+To przydatny dowód, ale samo w sobie nie dowodzi, że działanie zostało wykonane. Aby
+kontrolować wykonanie, dokładna zgoda musi być również zarezerwowana i wykorzystana jeden raz na
+granicy rzeczywistego wykonawcy; nieznane wyniki dostawcy muszą pozostać nieznane, zamiast być
+bezmyślnie ponawiane. Przykłady odmowy w notatniku testują warstwę łańcucha potwierdzeń:
 
-- manipulację, błędnie przypisanego pełnomocnika, sfałszowane klucze po obu stronach i nieprawidłowe dane wejściowe;
-- **nieaktualne uprawnienia**: podpis, który nadal przechodzi weryfikację, ale mimo to zostaje odrzucony, ponieważ zmieniła się wersja polityki, klucz osoby zatwierdzającej został usunięty z przypiętego rejestru lub zatwierdzenie wygasło przed podanym czasem weryfikacji;
-- **podmianę skrótu**: prawidłowo podpisane potwierdzenie działania wskazujące na *rzeczywiste* zatwierdzenie, które wiąże *inne* kanoniczne działanie.
+- manipulacje, ataki typu confused deputy, fałszywe klucze po obu stronach i nieprawidłowe dane wejściowe;
+- **nieaktualne uprawnienia**: podpis, który nadal przechodzi weryfikację, ale mimo to zostaje odrzucony, ponieważ zmieniła się wersja polityki, klucz osoby zatwierdzającej usunięto z przypiętego rejestru albo zgoda wygasła przed podanym czasem weryfikacji;
+- **podstawienie skrótu**: prawidłowo podpisane potwierdzenie działania wskazujące na *prawdziwe* potwierdzenie zgody, które wiąże się z *innym* działaniem kanonicznym.
 
-Każdy przypadek niepowodzenia powoduje odmowę z odrębnym uzasadnieniem, dzięki czemu audytor czytający odmowę może ustalić, czy uprawnienia straciły ważność, czy zmieniło się deklarowane działanie. Weryfikacja jest tylko do odczytu i można ją powtarzać: nie wykorzystuje zatwierdzenia ani nie wywołuje dostawcy. Oddzielny komponent wykonujący potrzebuje trwałej, atomowej ochrony przed ponownym odtwarzaniem oraz jawnych stanów powodzenia, niepowodzenia i niejednoznacznego wyniku. Potwierdzenie zgody człowieka to edukacyjna kompozycja zdefiniowana w tej lekcji, a nie typ potwierdzenia zdefiniowany przez `draft-farley-acta-signed-receipts`.
+Każda odmowa ma odrębny powód, więc audytor czytający odmowę może ustalić, czy uprawnienia się zdezaktualizowały, czy też zmieniło się deklarowane działanie. Weryfikacja jest tylko do odczytu i można ją powtarzać: nie wykorzystuje zgody ani nie wywołuje dostawcy. Osobny wykonawca wymaga trwałej, atomowej ochrony przed ponownym odtworzeniem oraz jawnego określania wyników: powodzenia, niepowodzenia i niepewności. Potwierdzenie zgody człowieka to edukacyjna kompozycja zdefiniowana w tej lekcji, a nie typ potwierdzenia określony przez `draft-farley-acta-signed-receipts`.
 
-## Materiały źródłowe do wdrożeń produkcyjnych
+## Materiały referencyjne do wdrożenia produkcyjnego
 
-Kod Python w tej lekcji jest celowo minimalistyczny, aby można było przeczytać każdą linię i dokładnie zrozumieć, co się dzieje. W środowisku produkcyjnym masz dwie możliwości:
+Kod Python w tej lekcji jest celowo minimalny, aby można było przeczytać każdy wiersz i dokładnie zrozumieć, co się dzieje. W środowisku produkcyjnym masz dwie możliwości:
 
-1. **Buduj bezpośrednio na prymitywach kryptograficznych.** 50 wierszy, które widziałeś powyżej, wystarcza w wielu zastosowaniach. PyNaCl (Ed25519) i pakiet `jcs` (kanoniczny JSON) to dobrze utrzymywane i poddane audytom biblioteki.
+1. **Oprzeć się bezpośrednio na prymitywach kryptograficznych.** Pokazane wyżej 50 wierszy wystarcza w wielu zastosowaniach. PyNaCl (Ed25519) oraz `jcs` pakiet (kanonicznego JSON-a) to dobrze utrzymywane i audytowane biblioteki.
 
-2. **Użyj produkcyjnej biblioteki do poświadczeń.** Kilka projektów open source implementuje ten sam wzorzec z dodatkowymi funkcjami (rotacja kluczy, weryfikacja wsadowa, dystrybucja JWK Set, integracja z silnikami zasad):
-   - Potok podpisywania korzysta z konwencji JCS i zakresu podpisu z niezależnego dokumentu roboczego IETF ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), wersja 02). Płaskie poświadczenie edukacyjne z tej lekcji różni się od obwiedni `{payload, signature}` opisanej w dokumencie i nie jest przedstawiane jako implementacja zgodna z nim. Dokument udostępnia wspólny zestaw testów zgodności ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) dla implementacji obsługujących jego format przewodowy.
-   - Microsoft Agent Governance Toolkit łączy poświadczenia z decyzjami dotyczącymi zasad opartymi na Cedar; przykład kompleksowego rozwiązania znajdziesz w samouczku 33 w tym repozytorium.
-   - Pakiety `protect-mcp` (npm) i `@veritasacta/verify` (npm) zapewniają opartą na Node implementację podpisywania poświadczeń i weryfikacji offline, przeznaczoną do opakowywania dowolnego serwera MCP w odporny na manipulacje ślad audytowy, w tym przepływ wstrzymania do współpodpisania, w którym wstrzymane działanie emituje poświadczenie zatwierdzenia powiązane z podsumowaniem działania (w przepływie na komputerze stacjonarnym zabezpieczone przez WebAuthn) — ten sam wzorzec poświadczeń zatwierdzenia, co w omówionym powyżej notatniku autoryzacji przez człowieka.
-   - Python SDK **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) zapewnia ten sam wzorzec podpisywania Ed25519 + JCS w Pythonie oraz integracje z LangChain i CrewAI, w tym opublikowane wektory testowe do walidacji krzyżowej i mapowanie zgodności wniesione przez [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
-   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** zapewnia uzupełniającą warstwę egzekwowania dokładnego działania: weryfikowalne offline poświadczenia zatwierdzenia, przypięty WebAuthn lub autorytet kworum, jednorazowe wykorzystanie na granicy wykonawcy oraz jawną ścieżkę nieokreślonego wyniku. Adaptery platformowe traktują poświadczenie jako niezbędny dowód, a nie dowód na to, że nastąpił skutek zewnętrzny.
+2. **Użyć produkcyjnej biblioteki do potwierdzeń.** Kilka projektów open source implementuje ten sam wzorzec z dodatkowymi funkcjami (rotacją kluczy, weryfikacją wsadową, dystrybucją JWK Set i integracją z silnikami polityk):
+   - Potok podpisywania wykorzystuje konwencje JCS i zakresu podpisu z niezależnego projektu dokumentu internetowego IETF ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), wersja 02). Płaskie, edukacyjne potwierdzenie z tej lekcji różni się od koperty opisanej w projekcie `{payload, signature}` i nie jest przedstawiane jako implementacja zgodna z tym dokumentem. Projekt udostępnia wspólny zestaw testów zgodności ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) dla implementacji obsługujących jego format przewodowy.
+   - Microsoft Agent Governance Toolkit łączy potwierdzenia z decyzjami polityk opartymi na Cedar; przykład kompleksowego zastosowania znajdziesz w samouczku 33 w tym repozytorium.
+   - Pakiety `protect-mcp` (npm) i `@veritasacta/verify` (npm) udostępniają implementację podpisywania potwierdzeń i weryfikacji offline opartą na Node, przeznaczoną do opakowywania dowolnego serwera MCP w odporny na manipulacje ślad audytowy, w tym przepływu oczekującego na współpodpisanie, w którym wstrzymana akcja emituje potwierdzenie zatwierdzenia powiązane z skrótem akcji (obsługiwane przez WebAuthn w przepływie na komputerze), ten sam wzorzec potwierdzenia zatwierdzenia co w omówionym wyżej notatniku dotyczącym autoryzacji przez człowieka.
+   - Pakiet **[nobulex](https://github.com/arian-gogani/nobulex)** SDK dla Pythona (`pip install nobulex`) udostępnia ten sam wzorzec podpisywania Ed25519 + JCS w Pythonie, wraz z integracjami LangChain i CrewAI, opublikowanymi wektorami testowymi do walidacji krzyżowej oraz mapowaniem zgodności wniesionym przez [PR OWASP #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[Protokół EMILIA](https://github.com/emiliaprotocol/emilia-protocol)** zapewnia uzupełniającą warstwę egzekwowania dokładnych akcji: weryfikowalne offline potwierdzenia zatwierdzenia, przypisane klucze WebAuthn lub uprawnienia kworum, jednorazowe wykorzystanie na granicy wykonawcy oraz jawną ścieżkę nieokreślonego wyniku. Adaptery dla frameworków traktują potwierdzenie jako niezbędny dowód, a nie dowód, że wystąpił efekt zewnętrzny.
 
-Decyzja między samodzielnym tworzeniem a użyciem biblioteki przypomina decyzję między napisaniem własnej biblioteki JWT a użyciem przetestowanej: obie opcje są uzasadnione; biblioteka oszczędza czas i zmniejsza zakres audytu; podejście od podstaw zmusza do zrozumienia każdego prymitywu. Ta lekcja uczy podejścia od podstaw, aby zapewnić fundament do obu możliwości.
+Wybór między samodzielnym opracowaniem a użyciem biblioteki przypomina decyzję między napisaniem własnej biblioteki JWT a użyciem przetestowanej: oba rozwiązania są rozsądne; biblioteka oszczędza czas i zmniejsza zakres audytu; podejście od podstaw zmusza do zrozumienia każdego prymitywu. Ta lekcja przedstawia podejście od podstaw, aby zapewnić podstawy do obu wyborów.
 
 ## Sprawdzenie wiedzy
 
-Sprawdź swoją wiedzę przed przejściem do ćwiczenia praktycznego.
+Sprawdź swoją wiedzę, zanim przejdziesz do ćwiczenia praktycznego.
 
-**1. Poświadczenie jest podpisane prywatnym kluczem Ed25519 agenta. Audytor ma tylko klucz publiczny. Czy audytor może zweryfikować poświadczenie offline?**
+**1. Potwierdzenie jest podpisane prywatnym kluczem Ed25519 agenta. Audytor ma tylko klucz publiczny. Czy audytor może zweryfikować potwierdzenie offline?**
 
 <details>
 <summary>Odpowiedź</summary>
 
 Tak, weryfikacja kryptograficzna wymaga jedynie klucza publicznego i podpisanych bajtów. Audytor
-musi jednak niezależnie od poświadczenia uzyskać zaakceptowany klucz publiczny i go przypiąć.
-Po ustanowieniu tej konfiguracji zaufania nie jest wymagane połączenie sieciowe.
+musi jednak niezależnie od potwierdzenia uzyskać i przypiąć zaakceptowany klucz publiczny.
+Po skonfigurowaniu zaufania nie jest wymagane połączenie sieciowe.
 </details>
 
-**2. Atakujący modyfikuje pole `policy_id` poświadczenia, aby twierdzić, że podlegało ono bardziej liberalnym zasadom. Podpis dotyczył oryginalnego ładunku. Co się stanie podczas weryfikacji?**
+**2. Atakujący modyfikuje pole `policy_id` potwierdzenia, aby twierdzić, że podlegało ono bardziej liberalnej polityce. Podpis został złożony nad oryginalnym ładunkiem. Co się stanie podczas weryfikacji?**
 
 <details>
 <summary>Odpowiedź</summary>
 
-Weryfikacja zakończy się niepowodzeniem. Podpis obliczono na podstawie kanonicznych bajtów oryginalnego ładunku; modyfikacja dowolnego pola ładunku zmienia te bajty, unieważniając podpis. Atakujący musiałby mieć klucz prywatny, aby utworzyć nowy, prawidłowy podpis, a go nie ma.
+Weryfikacja zakończy się niepowodzeniem. Podpis obliczono na podstawie kanonicznych bajtów oryginalnego ładunku; modyfikacja dowolnego pola ładunku zmienia te bajty, przez co podpis staje się nieprawidłowy. Atakujący musiałby mieć klucz prywatny, aby utworzyć nowy, prawidłowy podpis, ale go nie ma.
 </details>
 
-**3. Dlaczego poświadczenie zawiera `tool_args_hash` i `result_hash` zamiast surowych argumentów i wyniku?**
+**3. Dlaczego potwierdzenie zawiera `tool_args_hash` oraz `result_hash` zamiast surowych argumentów i wyniku?**
 
 <details>
 <summary>Odpowiedź</summary>
 
-Są dwa powody. Po pierwsze, poświadczenie może wymagać archiwizacji lub przesłania w środowiskach, w których ujawnienie surowej zawartości (danych osobowych, danych biznesowych) stanowi problem. Haszowanie sprawia, że poświadczenie jest małe, a zawartość pozostaje prywatna; audytor sprawdza, czy skrót jest zgodny z osobno przechowywaną kopią rzeczywistej zawartości. Po drugie, skróty mają stały rozmiar; rozmiar poświadczenia zawierającego skróty jest ograniczony, niezależnie od wielkości danych wejściowych i wyjściowych.
+Z dwóch powodów. Po pierwsze, potwierdzenie może wymagać archiwizacji lub przesłania w środowiskach, w których ujawnienie surowej treści (danych osobowych, danych biznesowych) stanowi problem. Haszowanie pozwala zachować niewielki rozmiar potwierdzenia i poufność treści; audytor sprawdza, czy skrót odpowiada osobno przechowywanej kopii rzeczywistej treści. Po drugie, skróty mają stały rozmiar; rozmiar potwierdzenia zawierającego skróty jest ograniczony niezależnie od wielkości danych wejściowych i wyjściowych.
 </details>
 
-**4. Pole `previous_receipt_hash` łączy każde poświadczenie z poprzednim. Jeśli atakujący po cichu usunie jedno poświadczenie ze środka łańcucha, co stanie się nieprawidłowe?**
+**4. Pole `previous_receipt_hash` łączy każde potwierdzenie z poprzedzającym je potwierdzeniem. Jeśli atakujący po cichu usunie jedno potwierdzenie ze środka łańcucha, co stanie się nieprawidłowe?**
 
 <details>
 <summary>Odpowiedź</summary>
 
-Każde poświadczenie utworzone po usuniętym. Ich pola `previous_receipt_hash` nie będą już zgodne z rzeczywistym łańcuchem (ponieważ poświadczenie, do którego się odwoływały, już nie istnieje albo łańcuch wskazuje teraz na innego poprzednika). Aby ukryć usunięcie, atakujący musiałby ponownie podpisać każde późniejsze poświadczenie, co wymaga prywatnego klucza wystawcy. Podpis z użyciem dowolnego innego klucza nie przejdzie weryfikacji z kluczem wystawcy.
+Każde potwierdzenie utworzone po usuniętym. Ich pola `previous_receipt_hash` nie będą już zgodne z rzeczywistym łańcuchem (ponieważ wskazane przez nie potwierdzenie już nie istnieje albo łańcuch wskazuje teraz innego poprzednika). Aby ukryć usunięcie, atakujący musiałby ponownie podpisać każde późniejsze potwierdzenie, co wymaga prywatnego klucza wystawcy. Podpis złożony innym kluczem nie przejdzie weryfikacji przy użyciu klucza wystawcy.
 </details>
 
-**5. Poświadczenie przechodzi weryfikację. Czy to dowodzi, że działanie agenta było prawidłowe, uzasadnione lub zgodne z zasadami?**
+**5. Potwierdzenie przechodzi weryfikację. Czy dowodzi to, że działanie agenta było prawidłowe, uzasadnione lub zgodne z polityką?**
 
 <details>
 <summary>Odpowiedź</summary>
 
-Nie. Przy przypiętym kluczu i kontekście łańcucha prawidłowe poświadczenie dowodzi przypisania podpisu,
-integralności zawartości oraz powiązania z przedstawionym poprzednikiem. NIE dowodzi, że
-działanie było prawidłowe lub zostało wykonane, że oceniono zasady, że znacznik czasu jest
-zaufany ani że zestaw rekordów jest kompletny. To najważniejsza granica tej lekcji.
+Nie. Przy przypiętym kluczu i kontekście łańcucha prawidłowe potwierdzenie dowodzi przypisania podpisu,
+integralności treści i powiązania z przedstawionym poprzednikiem. NIE dowodzi, że
+działanie było prawidłowe lub zostało wykonane, że oceniono politykę, że znacznik czasu jest
+zaufany ani że zbiór rekordów jest kompletny. To najważniejsza granica opisana w tej lekcji.
 </details>
 
 ## Ćwiczenie praktyczne
 
 Otwórz `code_samples/18-signed-receipts.ipynb` i wykonaj wszystkie cztery sekcje:
 
-1. **Sekcja 1**: Podpisz swoje pierwsze poświadczenie i zweryfikuj je.
-2. **Sekcja 2**: Zmanipuluj poświadczenie i sprawdź, czy weryfikacja się nie powiedzie.
-3. **Sekcja 3**: Utwórz łańcuch trzech poświadczeń i zweryfikuj jego integralność.
-4. **Sekcja 4**: Zastosuj ten wzorzec do agenta utworzonego za pomocą Microsoft Agent Framework: opakuj wywołanie narzędzia w podpisywanie poświadczenia, a następnie niezależnie zweryfikuj poświadczenie.
+1. **Sekcja 1**: Podpisz swoje pierwsze potwierdzenie i zweryfikuj je.
+2. **Sekcja 2**: Zmodyfikuj potwierdzenie i zobacz, że weryfikacja kończy się niepowodzeniem.
+3. **Sekcja 3**: Utwórz łańcuch z trzech potwierdzeń i zweryfikuj jego integralność.
+4. **Sekcja 4**: Zastosuj ten wzorzec do agenta utworzonego za pomocą Microsoft Agent Framework: opakuj wywołanie narzędzia w podpisywanie potwierdzenia, a następnie niezależnie zweryfikuj potwierdzenie.
 
-**Wyzwanie dodatkowe 1:** rozszerz schemat poświadczenia o dodatkowe pole wybrane przez siebie (na przykład identyfikator żądania do śledzenia), zaktualizuj kanoniczną logikę podpisywania, aby je uwzględnić, i potwierdź, że poświadczenie nadal przechodzi pełną serializację i weryfikację. Następnie zmodyfikuj pole po podpisaniu i potwierdź, że weryfikacja się nie powiedzie. Dzięki temu zrozumiesz, jak każdy bajt kanonicznego kodowania wpływa na podpis.
+**Dodatkowe wyzwanie 1:** rozszerz schemat potwierdzenia o dodatkowe, wybrane przez siebie pole (na przykład identyfikator żądania do śledzenia), zaktualizuj logikę podpisywania kanonicznego, aby uwzględniała to pole, i sprawdź, czy potwierdzenie nadal przechodzi weryfikację po ponownym odczytaniu. Następnie zmodyfikuj pole po podpisaniu i sprawdź, czy weryfikacja kończy się niepowodzeniem. Dzięki temu zrozumiesz, jak każdy bajt kanonicznego kodowania wpływa na podpis.
 
-**Wyzwanie dodatkowe 2:** oblicz skrót SHA-256 dla dwóch swoich poświadczeń (łącząc ich kanoniczne bajty w deterministycznej kolejności) i osadź wynikowy skrót jako nowe pole w trzecim poświadczeniu przed jego podpisaniem. Sprawdź, czy wszystkie trzy poświadczenia nadal przechodzą pełną serializację i weryfikację. Właśnie utworzyłeś jednostopniowy dowód zawarcia: każdy, kto ma trzecie poświadczenie, może dowieść, że dwa pierwsze istniały w chwili jego podpisania, bez ujawniania ich zawartości. To wzorzec stosowany na dużą skalę w poświadczeniach z selektywnym ujawnianiem (zobowiązania Merkle’a, RFC 6962).
+**Dodatkowe wyzwanie 2:** oblicz skróty SHA-256 dwóch swoich potwierdzeń (łącząc ich kanoniczne bajty w deterministycznej kolejności) i umieść wynikowy skrót jako nowe pole w trzecim potwierdzeniu przed jego podpisaniem. Sprawdź, czy wszystkie trzy potwierdzenia nadal przechodzą weryfikację po ponownym odczytaniu. Właśnie utworzyłeś jednostopniowy dowód przynależności: każdy, kto ma trzecie potwierdzenie, może udowodnić, że dwa pierwsze istniały w chwili jego podpisania, bez ujawniania ich treści. Tego wzorca używają na dużą skalę potwierdzenia z selektywnym ujawnianiem (zobowiązania Merkle’a, RFC 6962).
 
 ## Podsumowanie
 
-Poświadczenia kryptograficzne zapewniają agentom AI ślad audytowy, który jest:
+Potwierdzenia kryptograficzne zapewniają agentom AI ślad audytowy, który jest:
 
 - **Niezależnie weryfikowalny przy przypiętym zaufaniu**: strona dysponująca zaakceptowanymi kluczami publicznymi i podpisanymi bajtami może przeprowadzić weryfikację bez zależności od usługi.
 - **Odporny na manipulacje**: każda modyfikacja unieważnia podpis.
-- **Przenośny**: poświadczenie to niewielki plik JSON; można je archiwizować, przesyłać i weryfikować w dowolnym miejscu.
-- **Zgodny ze standardami**: oparty na Ed25519 (RFC 8032), JCS (RFC 8785) i SHA-256 — powszechnie używanych prymitywach.
+- **Przenośny**: potwierdzenie to niewielki plik JSON; można je archiwizować, przesyłać i weryfikować w dowolnym miejscu.
+- **Zgodny ze standardami**: oparty na Ed25519 (RFC 8032), JCS (RFC 8785)i SHA-256, czyli powszechnie stosowanych prymitywach.
 
-Nie zastępują walidacji danych wejściowych, egzekwowania zasad, dopuszczania przez wykonawcę,
-dowodów wyniku, mechanizmów kontroli kompletności ani infrastruktury tożsamości. Stanowią fundament
-dla tych warstw. W regulowanych przepływach pracy lub obejmujących wiele organizacji poświadczenia pozwalają
-niezależnie weryfikować konkretne oświadczenia wystawcy w oparciu o własną konfigurację zaufania audytora.
+Nie zastępują one walidacji danych wejściowych, egzekwowania polityk, dopuszczania przez wykonawcę,
+dowodów wyniku, mechanizmów kontroli kompletności ani infrastruktury tożsamości. Stanowią podstawę
+dla tych warstw. W regulowanych przepływach pracy lub przepływach obejmujących wiele organizacji potwierdzenia umożliwiają niezależne sprawdzenie konkretnych
+deklaracji wystawcy zgodnie z własną konfiguracją zaufania audytora.
 
-Najważniejszy wniosek: poświadczenia dowodzą, że określony klucz podpisał określoną
-zawartość. Przenoszony znacznik czasu jest oświadczeniem podpisującego, chyba że zostanie osobno potwierdzony przez zaufaną usługę czasu. Poświadczenie
-nie dowodzi, że jego zawartość była prawdziwa, że działanie zostało wykonane ani że
-zestaw rekordów jest kompletny. Zawsze pamiętaj o tych rozróżnieniach.
+Najważniejszy wniosek: potwierdzenia dowodzą, że określony klucz podpisał określoną
+treść. Dołączony znacznik czasu jest deklaracją podpisującego, chyba że został osobno poświadczony czasowo. Potwierdzenie
+nie dowodzi, że jego treść jest prawdziwa, że wykonano działanie ani że
+zbiór rekordów jest kompletny. Należy ściśle rozróżniać te kwestie.
 
 ## Lista kontrolna dla środowiska produkcyjnego
 
-Gdy będziesz gotowy, by przejść od tej lekcji do wdrażania agentów podpisujących poświadczenia w rzeczywistym środowisku:
+Gdy zechcesz przejść od tej lekcji do wdrażania agentów podpisujących potwierdzenia w rzeczywistym środowisku:
 
-- [ ] **Przenieś klucz podpisujący poza laptop deweloperski.** Użyj Azure Key Vault, AWS KMS lub sprzętowego modułu bezpieczeństwa. Klucz prywatny podpisujący poświadczenia nigdy nie może znajdować się w systemie kontroli wersji ani w postaci jawnego tekstu na komputerach aplikacyjnych.
-- [ ] **Ustanów zaufanie do klucza weryfikującego.** Opublikuj klucze za pośrednictwem JWK Set lub rejestru, a następnie skonfiguruj u stron ufających przypięcie zaakceptowanej tożsamości wystawcy, zestawu kluczy i zasad rotacji poza poszczególnymi poświadczeniami. Sam klucz umieszczony w treści nie jest kotwicą zaufania.
-- [ ] **Zakotwicz łańcuch zewnętrznie.** Okresowo zapisuj skrót głowy łańcucha w dzienniku przejrzystości (Sigstore Rekor, urząd znaczników czasu RFC 3161 lub drugi system wewnętrzny), aby strona zewnętrzna mogła potwierdzić: „ten łańcuch istniał w tym czasie”.
-- [ ] **Przechowuj poświadczenia w sposób niezmienny.** Pamięć obiektowa z dozwolonym wyłącznie dopisywaniem (Azure Storage z zasadami niezmienności, AWS S3 Object Lock) uniemożliwia osobie z wewnątrz firmy zmianę historii na poziomie pamięci masowej.
-- [ ] **Określ okres przechowywania.** Wiele systemów zgodności wymaga wieloletniego przechowywania. Zaplanuj wzrost liczby poświadczeń (każde ma około 500 bajtów; agent wykonujący 10 tys. wywołań dziennie generuje około 1,8 GB rocznie).
-- [ ] **Udokumentuj, czego poświadczenia nie obejmują.** Poświadczenia dowodzą przypisania, integralności i kolejności. Instrukcja operacyjna powinna wyraźnie wymieniać dodatkowe mechanizmy kontroli (walidację danych wejściowych, egzekwowanie zasad, ograniczanie liczby żądań, infrastrukturę tożsamości), które uzupełniają poświadczenia w przyjętym modelu zarządzania.
+- [ ] **Przenieś klucz podpisujący poza komputer deweloperski.** Użyj Azure Key Vault, AWS KMS lub sprzętowego modułu bezpieczeństwa. Prywatny klucz używany do podpisywania potwierdzeń nigdy nie może znajdować się w systemie kontroli wersji ani w postaci jawnej na maszynach aplikacyjnych.
+- [ ] **Skonfiguruj zaufanie do kluczy weryfikujących.** Publikuj klucze za pomocą JWK Set lub rejestru, a następnie niech strony polegające na tych kluczach przypinają zaakceptowaną tożsamość wystawcy, zestaw kluczy i politykę rotacji poza poszczególnymi potwierdzeniami. Sam klucz dołączony do potwierdzenia nie jest kotwicą zaufania.
+- [ ] **Zakotwicz łańcuch zewnętrznie.** Okresowo zapisuj skrót głowy łańcucha (w dzienniku przejrzystości) Sigstore Rekor, urzędzie znaczników czasu RFC 3161 lub drugim systemie wewnętrznym
+- [ ] **tak, aby strona zewnętrzna mogła potwierdzić: „ten łańcuch istniał w tym czasie”..** Przechowuj potwierdzenia w niezmienny sposób (Magazyn obiektów tylko do dopisywania) Azure Storage z zasadami niezmienności, AWS S3 Object Lock
+- [ ] **zapobiega przepisywaniu historii przez osobę z dostępem wewnętrznym na poziomie magazynu..** Określ zasady przechowywania (Wiele systemów zgodności wymaga przechowywania danych przez wiele lat. Zaplanuj wzrost liczby potwierdzeń ~każde potwierdzenie ma ~500 bajtów; agent wykonujący 10 tys. wywołań dziennie generuje).
+- [ ] **1,8 GB rocznie.** Udokumentuj, czego potwierdzenia nie obejmują (Potwierdzenia dowodzą przypisania, integralności i kolejności. Procedura operacyjna powinna jawnie wymieniać dodatkowe mechanizmy kontroli) walidacja danych wejściowych, egzekwowanie polityk, ograniczanie liczby żądań, infrastruktura tożsamości
 
-### Masz więcej pytań o zabezpieczanie agentów AI?
+### uzupełniające potwierdzenia w ramach podejścia do zarządzania.
 
-Dołącz do [serwera Microsoft Foundry na Discordzie](https://aka.ms/ai-agents/discord), aby poznać innych uczestników, wziąć udział w dyżurach konsultacyjnych i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+Masz więcej pytań o zabezpieczanie agentów AI? [Dołącz do](https://aka.ms/ai-agents/discord) serwera Microsoft Foundry na Discordzie
 
-## Co dalej po tej lekcji
+## aby spotkać innych uczących się, wziąć udział w konsultacjach i uzyskać odpowiedzi na pytania dotyczące agentów AI.
 
-Ta lekcja omawia podpisywanie pojedynczych poświadczeń i sekwencje połączone łańcuchem skrótów. Te same prymitywy można łączyć w kilka bardziej zaawansowanych wzorców, z którymi możesz się zetknąć w miarę dojrzewania przyjętego modelu zarządzania:
+Poza tą lekcją
 
-- **Selektywne ujawnianie.** Gdy pola poświadczenia są niezależnie uwierzytelnione (drzewo Merkle’a w stylu RFC 6962), można ujawnić wybrane pola konkretnym audytorom i dowieść, że pozostałe się nie zmieniły, nie ujawniając ich. Przydatne, gdy to samo poświadczenie musi spełniać wymagania zarówno kompleksowego audytu (który wymaga kompletności), jak i przepisów dotyczących minimalizacji danych, takich jak RODO (które wymagają, by audytor widział tylko to, co konieczne).
-- **Unieważnianie poświadczeń.** Jeśli klucz podpisujący zostanie naruszony, potrzebujesz sposobu na oznaczenie wszystkich poświadczeń podpisanych tym kluczem jako niezaufanych od określonego momentu. Standardowe wzorce: krótkotrwałe klucze podpisujące oraz opublikowana lista unieważnionych kluczy albo dziennik przejrzystości z wpisami o unieważnieniach.
-- **Poświadczenia dwustronne / z podzielonym podpisem.** Niektóre implementacje dzielą podpisywany ładunek na część przed wykonaniem (`authorization_*`) i po wykonaniu (`result_*`), podpisywane niezależnie. Jest to przydatne, gdy decyzję autoryzacyjną i zaobserwowany wynik tworzą różne podmioty lub powstają w różnym czasie. Ten wzorzec można dodatkowo zastosować do formatu poświadczenia omawianego w tej lekcji.
-- **Kompozycja ładunku.** Poświadczenie zabezpiecza dowolne bajty umieszczone w `result_hash`. Rzeczywiste ładunki są często bardziej rozbudowane niż wynik pojedynczego wywołania narzędzia: rozumowanie przed podjęciem decyzji (predykcja modelu, rozważane możliwości, dowody i ich kompletność, poziom ryzyka, łańcuch odpowiedzialności, wynik oceny) może w całości znaleźć się w ładunku, zabezpieczonym jednym poświadczeniem. Dzięki temu format poświadczenia pozostaje minimalistyczny, a schematy ładunku mogą ewoluować osobno dla każdej dziedziny.
-- **Zgodność między implementacjami.** Wiele niezależnych implementacji tego samego formatu poświadczenia (Python, TypeScript, Rust, Go) wzajemnie weryfikuje wyniki z użyciem wspólnych wektorów testowych. Jeśli tworzysz własną implementację, sprawdzenie jej względem opublikowanych wektorów potwierdza zgodność formatu przewodowego.
-- **Migracja postkwantowa.** Ed25519 jest dziś szeroko stosowany, ale nie jest odporny na ataki kwantowe. Sama etykieta `alg` nie oznacza migracji: profil musi określać kodowanie klucza ML-DSA, kanoniczne podpisywane bajty, weryfikację, zasady dla stron ufających, odporność na obniżenie poziomu zabezpieczeń i semantykę przejścia. Zanim zaczniesz deklarować zgodność, zaplanuj i przetestuj przejście z dwoma podpisami, korzystając ze wspólnych wektorów.
+- **Ta lekcja omawia podpisywanie pojedynczych potwierdzeń i sekwencje połączone skrótami. Te same prymitywy można łączyć w kilka bardziej zaawansowanych wzorców, które możesz napotkać wraz z rozwojem podejścia do zarządzania:.** Ujawnianie selektywne (Gdy pola potwierdzenia są niezależnie objęte zobowiązaniami za pomocą)drzewa Merkle’a w stylu RFC 6962 (, możesz ujawnić wybrane pola konkretnym audytorom i udowodnić, że pozostałe nie uległy zmianie, nie ujawniając ich. Przydatne, gdy to samo potwierdzenie musi spełniać wymogi zarówno kompleksowego audytu) wymagającego kompletności (jak i przepisów o minimalizacji danych, takich jak RODO).
+- **które wymagają, by audytor widział jak najmniej.** Unieważnianie potwierdzeń
+- **Jeśli klucz podpisujący zostanie naruszony, potrzebujesz sposobu oznaczenia wszystkich potwierdzeń podpisanych tym kluczem jako niezaufanych od określonego momentu. Standardowe wzorce: krótkotrwałe klucze podpisujące i opublikowana lista unieważnionych kluczy albo dziennik przejrzystości z wpisami o unieważnieniach. / Dwustronne.** potwierdzenia z podzielonym podpisem (`authorization_*`) Niektóre implementacje dzielą podpisany ładunek na część przed wykonaniem (`result_*`) i po wykonaniu
+- **z niezależnymi podpisami; przydaje się to, gdy decyzję autoryzacyjną i zaobserwowany wynik generują różni aktorzy lub powstają w różnym czasie. Ten wzorzec można dodatkowo łączyć z formatem potwierdzenia omawianym w tej lekcji..** Kompozycja ładunku `result_hash`Potwierdzenie zabezpiecza dowolne umieszczone w nim bajty (. Rzeczywiste ładunki często zawierają więcej niż tylko wynik pojedynczego wywołania narzędzia: rozumowanie przed podjęciem decyzji) predykcję modelu, rozważane opcje, dowody i ich kompletność, profil ryzyka, łańcuch odpowiedzialności, wynik kontroli
+- **można umieścić w ładunku i zabezpieczyć jednym potwierdzeniem. Dzięki temu format potwierdzenia pozostaje minimalny, a schematy ładunków mogą ewoluować w poszczególnych dziedzinach..** Zgodność między implementacjami (Wiele niezależnych implementacji tego samego formatu potwierdzeń) Python, TypeScript, Rust, Go
+- **może wzajemnie weryfikować wyniki na podstawie wspólnych wektorów testowych. Jeśli tworzysz własną implementację, sprawdzenie jej przy użyciu opublikowanych wektorów potwierdza zgodność formatu przewodowego..** Migracja postkwantowa `alg` Ed25519 jest dziś powszechnie stosowany, ale nie jest odporny na ataki kwantowe. Sama etykieta
 
-## Dodatkowe zasoby
+## nie oznacza migracji: profil musi określać kodowanie kluczy ML-DSA, kanoniczne podpisane bajty, weryfikację, politykę stron polegających na kluczach, odporność na obniżenie poziomu zabezpieczeń i semantykę przejścia. Zaplanuj i przetestuj przejście z podwójnym podpisem przy użyciu wspólnych wektorów przed zgłaszaniem zgodności.
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Dokument roboczy IETF: Podpisane poświadczenia decyzji dla kontroli dostępu między maszynami</a>
-- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Odpowiedzialna sztuczna inteligencja w Microsoft Foundry</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Algorytm podpisu cyfrowego na krzywych Edwardsa (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Schemat kanonikalizacji JSON (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Przejrzystość certyfikatów</a> (konstrukcja drzewa Merkle’a stosowana w poświadczeniach z selektywnym ujawnianiem)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, samouczek 33: Weryfikowalne offline poświadczenia decyzji</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Wektory testowe zgodności między implementacjami</a> dla formatu poświadczeń używanego w tej lekcji (Apache-2.0)
-- <a href="https://pynacl.readthedocs.io/" target="_blank">Dokumentacja PyNaCl</a> (Ed25519 w Pythonie)
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">Dodatkowe zasoby</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Projekt dokumentu internetowego IETF: Signed Decision Receipts for Machine-to-Machine Access Control</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">Responsible AI dla Microsoft Foundry (RFC 8032: algorytm podpisu cyfrowego oparty na krzywych Edwardsa)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">EdDSA (RFC 8785: schemat kanonikalizacji JSON)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">JCS</a> (RFC 6962: Certificate Transparency)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Konstrukcja drzewa Merkle’a używana przez potwierdzenia z selektywnym ujawnianiem</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Microsoft Agent Governance Toolkit, samouczek 33: weryfikowalne offline potwierdzenia decyzji</a> Wektory testowe zgodności między implementacjami (dla formatu potwierdzenia używanego w tej lekcji)
+- <a href="https://pynacl.readthedocs.io/" target="_blank">Apache-2.0</a> (Dokumentacja PyNaCl)
 
-## Poprzednia lekcja
+## Ed25519 w Pythonie
 
 [Tworzenie lokalnych agentów AI](../17-creating-local-ai-agents/README.md)
 

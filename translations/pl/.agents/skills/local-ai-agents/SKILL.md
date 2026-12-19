@@ -4,37 +4,37 @@ license: MIT
 ---
 # Tworzenie lokalnych agentów AI za pomocą Foundry Local i Qwen
 
-> Umiejętność towarzysząca do [Lekcji 17 – Tworzenie lokalnych agentów AI](../../../17-creating-local-ai-agents/README.md).
-> Używaj jej, aby pomóc uczącemu się zbudować agenta, który rozumuje, wywołuje narzędzia i wyszukuje
-> dokumentację całkowicie na własnym komputerze — bez inferencji w chmurze. Opieraj każdą
-> rekomendację na treści lekcji i wykonalnym notatniku.
+> Materiał uzupełniający do [Lekcji 17 – Tworzenie lokalnych agentów AI](../../../17-creating-local-ai-agents/README.md).
+> Wykorzystaj go, aby pomóc uczniowi zbudować agenta, który rozumuje, wywołuje narzędzia i przeszukuje
+> dokumentację całkowicie na własnym komputerze — bez wnioskowania w chmurze. Każde
+> zalecenie uzasadnij treścią lekcji i działającym notatnikiem.
 
-## Wyzwalacze
+## Kiedy używać
 
-Aktywuj tę umiejętność, gdy uczeń chce:
-- Uruchomić agenta **całkowicie na urządzeniu** z powodów prywatności, kosztów lub pracy offline.
-- Serwować model lokalnie za pomocą **Foundry Local** i łączyć się przez zgodny z OpenAI punkt końcowy.
-- Użyć modelu **Qwen do wywoływania funkcji**, aby obsługiwać niezawodne lokalne wywołania narzędzi.
-- Dodać **lokalny RAG** (Chroma) lub **lokalny serwer MCP**.
-- Zaprojektować **hybrydową** strategię trasowania lokalnego/chmury.
+Uaktywnij tę umiejętność, gdy uczeń chce:
+- Uruchamiać agenta **w całości na urządzeniu** ze względu na prywatność, koszty lub możliwość pracy offline.
+- Udostępniać model lokalnie za pomocą **Foundry Local** i łączyć się przez punkt końcowy zgodny z OpenAI.
+- Używać modelu **Qwen z obsługą wywoływania funkcji** do niezawodnego wywoływania lokalnych narzędzi.
+- Dodawać **lokalne RAG** (Chroma) lub **lokalny serwer MCP**.
+- Projektować **hybrydową** lokalną/strategię kierowania żądań do chmury.
 
-## Podstawowy model mentalny
+## Podstawowy model myślowy
 
-SLM wymienia szerokość na prywatność, koszty i działanie offline. Zwycięska
-strategia: **pozwól SLM-owi orkiestrację, a narzędziom wykonanie ciężkiej pracy.** Model
-nie musi *znać* bazy kodu — musi wiedzieć, kiedy wywołać
-`read_file` i `search_docs`. To gra na mocnych stronach SLM (ograniczone decyzje
-jak wybór narzędzia) i unika jego słabości (szeroka wiedza, długie rozumowanie wieloetapowe).
-
+SLM poświęca wszechstronność na rzecz prywatności, niższych kosztów i działania offline. Najlepsza
+strategia: **niech SLM koordynuje pracę, a ciężką pracę wykonują narzędzia.** Model
+nie musi *znać* bazy kodu — musi wiedzieć, kiedy wywoływać
+`read_file` oraz `search_docs`. To wykorzystuje mocną stronę SLM (ograniczone decyzje
+takie jak wybór narzędzia) i pozwala uniknąć jego słabości (czyli szerokiej wiedzy i długiego, wieloetapowego
+rozumowania).
 
 ## Dlaczego właśnie te elementy
 
-- **Foundry Local** udostępnia **zgodny z OpenAI punkt końcowy HTTP**, więc kod agenta chmurowego przenosi się przez zmianę tylko `base_url` (i użycie lokalnego placeholdera klucza API). Automatycznie wybiera też najlepszą wersję (CPU/GPU/NPU) dla maszyny.
-- Modele **Qwen** są trenowane do wywoływania funkcji i konsekwentnie generują poprawne wywołania narzędzi — to właśnie zmienia lokalny model *czatu* w lokalnego *agenta*.
-- **Chroma** działa w procesie i przechowuje wektory na dysku, więc cały pipeline RAG (osadzanie → przechowywanie → wyszukiwanie → rozumowanie) pozostaje lokalny.
-- **MCP** jest transportem, a nie usługą chmurową: serwer MCP może działać lokalnie przez `stdio`.
+- **Foundry Local** udostępnia **punkt końcowy HTTP zgodny z OpenAI**, dzięki czemu kod agenta chmurowego można przenieść, zmieniając jedynie `base_url` (i używając lokalnego zastępczego klucza API). Automatycznie wybiera też najlepszą wersję (CPU/GPU/NPU) dla danego komputera.
+- **Qwen** modele są trenowane pod kątem wywoływania funkcji i konsekwentnie generują poprawnie sformatowane wywołania narzędzi — właśnie to zmienia lokalny model *konwersacyjny* w lokalnego *agenta*.
+- **Chroma** działa w tym samym procesie i przechowuje wektory na dysku, więc cały potok RAG (osadzanie → przechowywanie → pobieranie → rozumowanie) pozostaje lokalny.
+- **MCP** to protokół komunikacyjny, a nie usługa chmurowa: serwer MCP może działać lokalnie przez `stdio`.
 
-## Podstawy konfiguracji
+## Niezbędne elementy konfiguracji
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +55,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-Realistyczne minimum to ~8 GB RAM; GPU/NPU pomaga, ale nie jest wymagane.
+~8 GB pamięci RAM to realistyczne minimum; karta/GPU lub NPU pomaga, ale nie jest wymagana.
 
 ## Kluczowe wzorce do odtworzenia
 
 Wskaż uczniowi notatnik
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Narzędzia w piaskownicy**: każde narzędzie plikowe rozwiązuje ścieżki i odrzuca wszystko poza jednym katalogiem projektu — nawet lokalnie narzędzie działa z uprawnieniami użytkownika.
-- **Pętla wywołań narzędzi**: rejestruj narzędzia w schemacie OpenAI tools, wykonuj lokalnie żądane narzędzia, podawaj wyniki z powrotem, powtarzaj aż do uzyskania ostatecznej odpowiedzi.
-- **Lokalny RAG**: zapisuj dokumenty do kolekcji Chroma; `search_docs` zwraca top-k fragmentów.
-- **Lokalny MCP**: łącz się z lokalnym serwerem przez `stdio`; ogranicz do katalogu projektu i weryfikuj wyniki.
+- **Narzędzia w piaskownicy**: każde narzędzie do obsługi plików rozwiązuje ścieżki i odrzuca wszystkie, które prowadzą poza jeden katalog główny projektu — nawet lokalnie narzędzie działa z uprawnieniami użytkownika.
+- **Pętla wywoływania narzędzi**: zarejestruj narzędzia za pomocą schematu tools OpenAI, wykonuj żądane narzędzia lokalnie, przekazuj wyniki z powrotem i powtarzaj, aż do uzyskania końcowej odpowiedzi.
+- **Lokalne RAG**: dodawaj dokumenty do kolekcji Chroma; `search_docs` zwraca fragmenty o najwyższym wyniku.
+- **Lokalne MCP**: łącz się z lokalnym serwerem przez `stdio`; ogranicz jego zakres do katalogu projektu i sprawdzaj jego wyniki.
 
-## Hybrydowe trasowanie (lokalne jako jeden z modeli)
+## Kierowanie hybrydowe (lokalny jako jeden z modeli)
 
 | Sytuacja | Gdzie działa |
 |-----------|---------------|
 | Dane wrażliwe / offline | Lokalny SLM |
-| Proste, ograniczone zadanie | Lokalny SLM (tani, szybki) |
-| Trudne wieloetapowe rozumowanie na danych niewrażliwych | Model w chmurze |
-| Awaria chmury | Lokalny SLM (łagodne pogorszenie) |
+| Proste, ściśle określone zadanie | Lokalny SLM (tani i szybki) |
+| Trudne, wieloetapowe rozumowanie na niewrażliwych danych | Model chmurowy |
+| Awaria chmury | Lokalny SLM (łagodne pogorszenie jakości działania) |
 
-To odzwierciedla pomysł trasowania modelu z Lekcji 16, z stacją roboczą jako jedną
-z tras. Preferuj projekty, które przełączają się na lokalne, aby agent
-pogarszał się w jakości, zamiast całkowicie zawieść.
+To odzwierciedla koncepcję kierowania żądań do modeli z Lekcji 16, przy czym jednym
+z możliwych kierunków jest komputer użytkownika. Preferuj rozwiązania, które przełączają się na tryb lokalny, aby agent działał gorzej pod względem
+jakości, zamiast całkowicie przestawać działać.
 
 ## Zabezpieczenia dla asystenta
 
-- Utrzymuj każdą operację plikową/narzędziową ograniczoną do katalogu projektu w piaskownicy.
-- Nie wysyłaj kodu ani danych do chmury, gdy celem ucznia jest prywatność/offline — zachowaj cały pipeline lokalny.
-- Ustal realistyczne oczekiwania co do jakości SLM; opieraj się na narzędziach i RAG zamiast na zapamiętanej wiedzy modelu.
-- Zauważ, że Lekcja 17 **nie ma** punktu końcowego Foundry Responses, więc test dymny chmury nie ma zastosowania — weryfikuj działanie przez lokalne uruchomienie notatnika.
+- Każdą operację/narzędzia do obsługi plików ogranicz do katalogu projektu objętego piaskownicą.
+- Nie wysyłaj kodu ani danych do chmury, jeśli deklarowanym celem ucznia jest prywatność/lub praca offline — cały potok ma działać lokalnie.
+- Realistycznie przedstawiaj jakość SLM; zamiast polegać na zapamiętanej wiedzy modelu, wykorzystuj narzędzia i RAG.
+- Zauważ, że Lekcja 17 nie ma **punktu końcowego** Foundry Responses, więc działanie testujące połączenie z chmurą nie ma zastosowania — weryfikuj działanie, uruchamiając notatnik lokalnie.
 
 ---
 

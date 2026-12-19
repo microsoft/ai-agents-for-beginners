@@ -1,53 +1,53 @@
 # Foundry IQ (Azure AI Search) Kurulum Kılavuzu
 
-Bu kılavuz, kursun doğrudan arama örnekleri için bir Azure AI Search hizmeti ve dizini yapılandırır. Güncel ürün adı **Foundry IQ (Azure AI Search)**'tür. Bir dizini yönetilen Foundry aracı aracı olarak bağlamak ayrı bir tümleştirmedir; [Foundry IQ aracı kılavuzuna](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search) bakın.
+Bu kılavuz, kursun doğrudan arama örnekleri için bir Azure AI Search hizmeti ve dizini yapılandırır. Ürünün güncel adı **Foundry IQ (Azure AI Search)**. Bir dizini yönetilen Foundry aracısı aracı olarak bağlamak ayrı bir tümleştirmedir; bunun için [Foundry IQ aracı kılavuzuna](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
-## Önkoşullar
+## Ön koşullar
 
 Başlamadan önce aşağıdakilere sahip olduğunuzdan emin olun:
 
-- Bir Azure aboneliği. Azure aboneliğiniz yoksa [Azure Ücretsiz Hesabı](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) üzerinden ücretsiz hesap oluşturabilirsiniz.
+- Bir Azure aboneliği. Azure aboneliğiniz yoksa şu adresten ücretsiz bir hesap oluşturabilirsiniz: [Azure Ücretsiz Hesabı](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## 1. Adım: Azure Depolama Hesabı oluşturma
+## 1. Adım: Azure Depolama Hesabı Oluşturma
 
-1. Yeni bir Azure Depolama Hesabı oluşturmak için [Azure depolama hesabı oluşturma](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) yönergelerini izleyin.
-   **NOT**: Depolama Hesabı türünün Standard General Purpose V2 olduğundan emin olun.
+1. Yeni bir Azure Depolama Hesabı oluşturmak için şu yönergeleri izleyin: [Azure depolama hesabı oluşturma](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal).
+   **NOT**: Depolama Hesabı türünün Standart Genel Amaçlı V2 olduğundan emin olun.
 
 ## 2. Adım: Foundry IQ (Azure AI Search) hizmeti oluşturma
 
-1. [Azure portalında](https://portal.azure.com/?wt.mc_id=studentamb_258691) oturum açın.
-2. Soldaki gezinme bölmesinde **Kaynak oluştur**'a tıklayın.
-3. Arama kutusuna "Azure AI Search" yazın ve sonuç listesinden **Azure AI Search**'ü seçin.
-4. **Oluştur** düğmesine tıklayın.
-5. **Temel Bilgiler** sekmesinde aşağıdaki bilgileri girin:
+1. Şu adreste oturum açın: [Azure portalı](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. Soldaki gezinme bölmesinde **Kaynak oluştur**.
+3. Arama kutusuna "Azure AI Search" yazın ve sonuçlar listesinden **Azure AI Search** öğesini seçin.
+4. Şuna tıklayın: **Oluştur** düğmesine.
+5. Temel Bilgiler **sekmesinde aşağıdaki bilgileri girin:** sekmesinde aşağıdaki bilgileri girin:
    - **Abonelik**: Azure aboneliğinizi seçin.
-   - **Kaynak grubu**: Yeni bir kaynak grubu oluşturun veya mevcut bir grubu seçin.
+   - **Kaynak grubu**: Yeni bir kaynak grubu oluşturun veya var olan bir grubu seçin.
    - **Kaynak adı**: Arama hizmetiniz için benzersiz bir ad girin.
    - **Bölge**: Kullanıcılarınıza en yakın bölgeyi seçin.
-   - **Fiyatlandırma katmanı**: Gereksinimlerinize uygun bir fiyatlandırma katmanı seçin. Test için Ücretsiz katmanla başlayabilirsiniz.
-6. **Gözden geçir + oluştur**'a tıklayın.
-7. Ayarları gözden geçirin ve arama hizmetini oluşturmak için **Oluştur**'a tıklayın.
+   - **Fiyatlandırma katmanı**: Gereksinimlerinize uygun bir fiyatlandırma katmanı seçin. Test için Ücretsiz katmanıyla başlayabilirsiniz.
+6. Şuna tıklayın: **Gözden geçir + oluştur**.
+7. Ayarları gözden geçirin ve **Oluştur** öğesine tıklayarak arama hizmetini oluşturun.
 
-## 3. Adım: Foundry IQ (Azure AI Search) ile çalışmaya başlama
+## 3. Adım: Foundry IQ'yu Kullanmayı Başlatma (Azure AI Search)
 
-1. Dağıtım tamamlandıktan sonra Azure portalında arama hizmetinize gidin.
-2. Arama hizmetine genel bakış bölmesinde URL'yi kopyalayın. Şuna benzer görünmelidir: `https://<service-name>.search.windows.net`.
-3. **(Önerilen)** Aşağıdaki 4. Adımda gösterildiği gibi Microsoft Entra ID (RBAC) ile anahtarsız erişimi etkinleştirin — anahtar gerekmez. Bu kılavuzdaki örnekler dizinleri oluşturur/günceller ve belgeleri yükler; bunlar için **Search Service Contributor** ve **Search Index Data Contributor** rolleri (veya anahtar tabanlı kimlik doğrulaması için **birincil yönetici anahtarı** — sorgu anahtarı değil) gerekir. Yalnızca RBAC kullanamıyorsanız **Ayarlar > Anahtarlar** bölmesini açın ve **birincil yönetici anahtarını** kopyalayın.
-4. Dizin oluşturmak, veri yüklemek ve arama yapmak için [Hızlı başlangıç kılavuzu](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) sayfasındaki adımları izleyin.
+1. Dağıtım tamamlandığında Azure portalında arama hizmetinize gidin.
+2. Arama hizmeti genel bakış bölmesinde URL'yi kopyalayın. Şuna benzer görünmelidir: `https://<service-name>.search.windows.net`.
+3. **(Önerilen)** Microsoft Entra ID ile anahtarsız erişimi etkinleştirin (RBAC) aşağıdaki 4. adımda gösterildiği gibi — anahtara gerek yok. Bu kılavuzdaki örnekler/dizinler oluşturur, dizinleri günceller ve belgeleri yükler; bunlar için **Arama Hizmeti Katkıda Bulunanı** ve **Arama Dizini Verileri Katkıda Bulunanı** rolleri gerekir (ya da anahtar tabanlı kimlik doğrulama için **birincil yönetici anahtarı** — sorgu anahtarı değil). Yalnızca RBAC kullanamıyorsanız **Ayarlar > Anahtarlar** bölmesini açın ve **birincil yönetici anahtarını**.
+4. Bir dizin oluşturmak, veri yüklemek ve arama yapmak için [Hızlı Başlangıç kılavuzu](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) sayfasındaki adımları izleyin.
 
-## 4. Adım: Azure AI Search araçlarını kullanma
+## 4. Adım: Azure AI Search Araçlarını Kullanma
 
 Azure AI Search, arama özelliklerinizi geliştirmek için çeşitli araçlarla tümleşir. Gelişmiş yapılandırmalar ve işlemler için Azure CLI, Python SDK, .NET SDK ve diğer araçları kullanabilirsiniz.
 
-### Azure CLI kullanımı
+### Azure CLI'yi Kullanma
 
-1. [Azure CLI'yi yükleme](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691) bölümündeki yönergeleri izleyerek Azure CLI'yi yükleyin.
-2. Aşağıdaki komutu kullanarak Azure CLI'de oturum açın:
+1. Şu adresteki yönergeleri izleyerek Azure CLI'yi yükleyin: [Azure CLI'yi yükleme](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
+2. Şu komutu kullanarak Azure CLI'de oturum açın:
 
    ```bash
    az login
    ```
-3. **(Önerilen) Microsoft Entra ID (RBAC) ile anahtarsız erişimi etkinleştirin:**
+3. **(Önerilen) Microsoft Entra ID ile anahtarsız erişimi etkinleştirin (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Azure AI Search, arama özelliklerinizi geliştirmek için çeşitli araçlarla 
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    RBAC etkinleştirildiğinde, aşağıdaki Python ve .NET SDK örnekleri `DefaultAzureCredential` ile kimlik doğrulaması yapar; bu, yerel geliştirme sırasında `az login` oturumunuzu kullanır — yönetici anahtarı gerekmez. Bkz. [Rolleri kullanarak Azure AI Search'e bağlanma](https://learn.microsoft.com/azure/search/search-security-rbac).
+    RBAC etkinleştirildiğinde aşağıdaki Python ve .NET SDK örnekleri kimlik doğrulamasını şu araçla yapar: `DefaultAzureCredential`, bu araç yerel geliştirme sırasında `az login` oturumunuzu kullanır — yönetici anahtarı gerekmez. Bkz. [Rolleri kullanarak Azure AI Search'e bağlanma](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Yedek seçenek) Anahtar tabanlı kimlik doğrulaması** — yalnızca RBAC kullanamıyorsanız yönetici anahtarını da saklayın:
+4. **(Yedek seçenek) Anahtar tabanlı kimlik doğrulama** — yalnızca RBAC kullanamıyorsanız yönetici anahtarını da saklayın:
 
-#### Azure AI Search örneğinin uç noktasını ve API anahtarını ortam değişkenlerinde saklama.
+#### Azure AI Search örneğinizin hem uç noktasını hem de API anahtarını ortam değişkenlerinde saklayın.
 
    * **zsh / bash**
      ```bash
@@ -77,7 +77,7 @@ Azure AI Search, arama özelliklerinizi geliştirmek için çeşitli araçlarla 
      $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
      ```
 
-### Python SDK kullanımı
+### Python SDK'yi Kullanma
 
 1. Azure Cognitive Search istemci kitaplığını ve Python için Azure Identity'yi yükleyin:
 
@@ -124,29 +124,29 @@ Azure AI Search, arama özelliklerinizi geliştirmek için çeşitli araçlarla 
     search_client.upload_documents(documents)
     ```
 
-### .NET SDK kullanımı
+### .NET SDK'yi Kullanma
 
-1. .NET 10 SDK ile dizin oluşturmak ve belgeleri yüklemek için aşağıdaki komutu çalıştırın:
+1. .NET 10 SDK ile dizin oluşturmak ve belgeleri yüklemek için şu komutu çalıştırın:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    .NET örneği `DefaultAzureCredential` kullanır; bu, yerel geliştirme sırasında `az login` üzerinden Azure CLI oturum açma bilgilerinizi kullanabilir.
+    .NET örneği şunu kullanır: `DefaultAzureCredential`, bu araç yerel geliştirme sırasında `az login` aracılığıyla Azure CLI oturum açmanızı kullanabilir.
 
-2. Sabitlenmiş paketler, dizin şeması, belge yükleme ve isteğe bağlı anahtar tabanlı kimlik doğrulaması için [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) dosyasına bakın.
+2. Bkz. [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) sabitlenmiş paketler, dizin şeması, belge yükleme ve isteğe bağlı anahtar tabanlı kimlik doğrulaması için.
 
 Daha ayrıntılı bilgi için aşağıdaki belgelere bakın:
 
 - [Foundry IQ (Azure AI Search) hizmeti oluşturma](https://learn.microsoft.com/azure/search/search-create-service-portal)
-- [Foundry IQ (Azure AI Search) ile çalışmaya başlama](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [Aracılar için Foundry IQ (Azure AI Search) aracı](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [Foundry IQ'yu kullanmaya başlama (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Foundry IQ (Azure AI Search) aracılar için aracı](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Sonuç
 
-Azure portalını ve tümleşik araçları kullanarak Azure AI Search'ü başarıyla kurdunuz. Arama çözümlerinizi geliştirmek için artık Azure AI Search'ün daha gelişmiş özelliklerini ve yeteneklerini keşfedebilirsiniz.
+Azure portalını kullanarak Azure AI Search'i başarıyla kurdunuz ve araçları tümleştirdiniz. Artık arama çözümlerinizi geliştirmek için Azure AI Search'in daha gelişmiş özelliklerini ve yeteneklerini keşfedebilirsiniz.
 
-Daha fazla yardım için [Foundry IQ (Azure AI Search) belgelerini](https://learn.microsoft.com/azure/search/) ziyaret edin.
+Daha fazla yardım için şu adresi ziyaret edin: [Foundry IQ (Azure AI Search) belgeleri](https://learn.microsoft.com/azure/search/).
 
 ---
 

@@ -1,14 +1,14 @@
 # Contoso seyahat sigortası poliçesi
 
-Bu kurgusal poliçe, kurs örneği için eğitim verisidir. Gerçek bir sigorta ürününü tanımlamaz.
+Bu kurgusal poliçe, kurs örneği için hazırlanmış eğitim verisidir. Gerçek bir sigorta ürününü tanımlamaz.
 
 ## Acil tıbbi masraflar
 
-Uygun acil tıbbi masraflar, yolcu başına 50.000 £'a kadar karşılanır. Kalem kalem döküm içeren makbuzları saklayın ve bunu yapmak güvenli olur olmaz destek ekibiyle iletişime geçin.
+Uygun acil tıbbi masraflar, yolcu başına 50.000 £'a kadar karşılanır. Kalem kalem belirtilmiş makbuzları saklayın ve güvenli olur olmaz yardım ekibiyle iletişime geçin.
 
 ## Seyahat iptali
 
-Listelenmiş, beklenmedik bir olay seyahati engellediğinde, iptal masrafları yolcu başına 2.000 £'a kadar karşılanır. Plan değişikliği veya bilinen bir olayın neden olduğu iptal karşılanmaz.
+Listelenen beklenmedik bir olayın seyahati engellemesi durumunda, yolcu başına 2.000 £'a kadar iptal masrafları karşılanır. Plan değişikliği veya bilinen bir olay nedeniyle yapılan iptal karşılanmaz.
 
 ## İstisnalar
 
@@ -16,7 +16,7 @@ Poliçe; rutin tıbbi bakımı, gözetimsiz bırakılan bagajı veya burada beli
 
 ## Örnek talep belgeleri
 
-Talep başvurunuzla birlikte teminat kapsamındaki olayın kanıtını, makbuzları ve seyahat belgelerini gönderin. Bu örnek gerçek bir poliçe numarası veya kişisel bilgi içermez.
+Bir talepte bulunurken teminat kapsamındaki olayı kanıtlayan belgeleri, makbuzları ve seyahat belgelerini sunun. Bu örnekte gerçek bir poliçe numarası veya kişisel bilgi bulunmamaktadır.
 
 ---
 

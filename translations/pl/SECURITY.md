@@ -1,40 +1,48 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.9 BLOCK -->
+
 # Bezpieczeństwo
 
-Microsoft traktuje bezpieczeństwo naszych produktów i usług programowych bardzo poważnie, co obejmuje wszystkie repozytoria kodu źródłowego zarządzane przez nasze organizacje na GitHub, w tym [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet) oraz [Xamarin](https://github.com/xamarin).
+Firma Microsoft poważnie traktuje bezpieczeństwo swoich produktów i usług, w tym całego kodu źródłowego w repozytoriach zarządzanych przez organizacje GitHub, takie jak [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet) i [Xamarin](https://github.com/xamarin).
 
-Jeśli uważasz, że znalazłeś lukę bezpieczeństwa w którymkolwiek z repozytoriów należących do Microsoft, która spełnia [definicję luki bezpieczeństwa Microsoft](https://aka.ms/security.md/definition), prosimy o zgłoszenie jej zgodnie z opisem poniżej.
+Jeśli uważasz, że w repozytorium należącym do firmy Microsoft wykryto lukę w zabezpieczeniach spełniającą [definicję luki w zabezpieczeniach firmy Microsoft](https://aka.ms/security.md/definition), zgłoś ją nam w opisany poniżej sposób.
 
-## Zgłaszanie problemów związanych z bezpieczeństwem
+## Zgłaszanie problemów z zabezpieczeniami
 
-**Prosimy nie zgłaszać luk bezpieczeństwa poprzez publiczne zgłoszenia na GitHub.**
+**Nie zgłaszaj luk w zabezpieczeniach za pośrednictwem publicznych zgłoszeń w serwisie GitHub.**
 
-Zamiast tego prosimy o zgłaszanie ich do Microsoft Security Response Center (MSRC) pod adresem [https://msrc.microsoft.com/create-report](https://aka.ms/security.md/msrc/create-report).
+Zamiast tego zgłoś je do Centrum reagowania na zagrożenia firmy Microsoft (MSRC) pod adresem [https://msrc.microsoft.com/create-report](https://aka.ms/security.md/msrc/create-report).
 
-Jeśli wolisz zgłosić problem bez logowania, wyślij wiadomość e-mail na adres [secure@microsoft.com](mailto:secure@microsoft.com). Jeśli to możliwe, zaszyfruj swoją wiadomość za pomocą naszego klucza PGP; możesz go pobrać ze strony [Microsoft Security Response Center PGP Key](https://aka.ms/security.md/msrc/pgp).
+Jeśli wolisz przesłać zgłoszenie bez logowania, wyślij wiadomość e-mail na adres [secure@microsoft.com](mailto:secure@microsoft.com). Jeśli to możliwe, zaszyfruj wiadomość naszym kluczem PGP; możesz go pobrać ze strony [ze stroną klucza PGP Centrum reagowania na zagrożenia firmy Microsoft](https://aka.ms/security.md/msrc/pgp).
 
-Powinieneś otrzymać odpowiedź w ciągu 24 godzin. Jeśli z jakiegoś powodu nie otrzymasz odpowiedzi, prosimy o ponowny kontakt mailowy, aby upewnić się, że otrzymaliśmy Twoją pierwotną wiadomość. Dodatkowe informacje znajdziesz na [microsoft.com/msrc](https://www.microsoft.com/msrc).
+Odpowiedź powinna nadejść w ciągu 24 godzin. Jeśli z jakiegoś powodu jej nie otrzymasz, wyślij wiadomość e-mail z przypomnieniem, aby upewnić się, że otrzymaliśmy Twoje zgłoszenie. Więcej informacji znajdziesz na stronie [microsoft.com/msrc](https://www.microsoft.com/msrc). 
 
-Prosimy o dołączenie poniższych informacji (w miarę możliwości), które pomogą nam lepiej zrozumieć charakter i zakres potencjalnego problemu:
+Podaj poniższe wymagane informacje (w możliwie największym zakresie) aby pomóc nam lepiej zrozumieć charakter i zakres potencjalnego problemu:
 
-* Rodzaj problemu (np. przepełnienie bufora, SQL injection, cross-site scripting itp.)
-* Pełne ścieżki plików źródłowych związanych z wystąpieniem problemu
-* Lokalizacja dotkniętego kodu źródłowego (tag/branch/commit lub bezpośredni URL)
-* Specjalna konfiguracja wymagana do odtworzenia problemu
-* Instrukcje krok po kroku, jak odtworzyć problem
-* Dowód koncepcji lub kod exploitujący (jeśli to możliwe)
-* Wpływ problemu, w tym sposób, w jaki atakujący mógłby go wykorzystać
+* Rodzaj problemu (np. przepełnienie bufora, wstrzyknięcie SQL, skrypty między witrynami itp.)
+* Pełne ścieżki do plik(ów) powiązanych z wystąpieniem problemu
+* Lokalizacja kodu źródłowego, którego dotyczy problem (tag/gałąź/zatwierdzenie lub bezpośredni adres URL)
+* Wszelkie specjalne ustawienia wymagane do odtworzenia problemu
+* Instrukcje odtworzenia problemu krok po kroku
+* Kod weryfikujący koncepcję lub kod wykorzystujący lukę (jeśli to możliwe)
+* Wpływ problemu, w tym sposób, w jaki osoba atakująca może go wykorzystać
 
 Te informacje pomogą nam szybciej przeanalizować Twoje zgłoszenie.
 
-Jeśli zgłaszasz problem w ramach programu bug bounty, bardziej szczegółowe raporty mogą przyczynić się do wyższej nagrody. Więcej informacji o naszych aktywnych programach znajdziesz na stronie [Microsoft Bug Bounty Program](https://aka.ms/security.md/msrc/bounty).
+Jeśli zgłaszasz problem w ramach programu nagród za błędy, bardziej kompletne zgłoszenia mogą przyczynić się do przyznania wyższej nagrody. Więcej informacji o naszych aktywnych programach znajdziesz na stronie [Program nagród za błędy firmy Microsoft](https://aka.ms/security.md/msrc/bounty) .
 
 ## Preferowane języki
 
-Preferujemy, aby cała komunikacja odbywała się w języku angielskim.
+Preferujemy komunikację w języku angielskim.
 
-## Polityka
+## Zasady
 
-Microsoft stosuje zasadę [Koordynowanego Ujawniania Luk Bezpieczeństwa](https://aka.ms/security.md/cvd).
+Firma Microsoft przestrzega zasady [skoordynowanego ujawniania informacji o lukach w zabezpieczeniach](https://aka.ms/security.md/cvd).
 
-**Zastrzeżenie**:  
-Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mimo że dążymy do jak największej dokładności, prosimy mieć na uwadze, że tłumaczenia automatyczne mogą zawierać błędy lub nieścisłości. Oryginalny dokument w języku źródłowym powinien być uznawany za źródło autorytatywne. W przypadku informacji o kluczowym znaczeniu zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

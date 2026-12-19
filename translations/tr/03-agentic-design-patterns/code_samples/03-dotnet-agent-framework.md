@@ -1,40 +1,40 @@
-# 🎨 Microsoft Foundry (Responses API) ile Ajan Tabanlı Tasarım Kalıpları (.NET)
+# 🎨 Microsoft Foundry ile Etmen Tabanlı Tasarım Kalıpları (Responses API) (.NET)
 
 ## 📋 Öğrenme Hedefleri
 
-Bu örnek, Microsoft Foundry (Responses API) entegrasyonuyla .NET'te Microsoft Agent Framework kullanarak akıllı ajanlar oluşturmaya yönelik kurumsal düzeyde tasarım kalıplarını gösterir. Ajanları üretime hazır, bakımı kolay ve ölçeklenebilir hâle getiren profesyonel kalıpları ve mimari yaklaşımları öğreneceksiniz.
+Bu örnek, Microsoft Foundry (Responses API) entegrasyonuyla .NET'te Microsoft Agent Framework kullanarak akıllı etmenler oluşturmak için kurumsal düzeyde tasarım kalıplarını gösterir. Etmenleri üretime hazır, bakımı kolay ve ölçeklenebilir kılan profesyonel kalıpları ve mimari yaklaşımları öğreneceksiniz.
 
 ### Kurumsal Tasarım Kalıpları
 
-- 🏭 **Factory Pattern**: Bağımlılık ekleme ile standartlaştırılmış ajan oluşturma
-- 🔧 **Builder Pattern**: Akıcı ajan yapılandırması ve kurulumu
-- 🧵 **Thread-Safe Patterns**: Eşzamanlı konuşma yönetimi
-- 📋 **Repository Pattern**: Düzenli araç ve yetenek yönetimi
+- 🏭 **Fabrika Kalıbı**: Bağımlılık enjeksiyonuyla standartlaştırılmış etmen oluşturma
+- 🔧 **Oluşturucu Kalıbı**: Akıcı etmen yapılandırması ve kurulumu
+- 🧵 **İş Parçacığı Güvenli Kalıplar**: Eşzamanlı konuşma yönetimi
+- 📋 **Depo Kalıbı**: Düzenli araç ve yetenek yönetimi
 
 ## 🎯 .NET'e Özgü Mimari Avantajlar
 
 ### Kurumsal Özellikler
 
-- **Strong Typing**: Derleme zamanında doğrulama ve IntelliSense desteği
-- **Dependency Injection**: Yerleşik DI kapsayıcısı entegrasyonu
-- **Configuration Management**: IConfiguration ve Options kalıpları
+- **Güçlü Türleme**: Derleme zamanı doğrulaması ve IntelliSense desteği
+- **Bağımlılık Enjeksiyonu**: Yerleşik DI kapsayıcısı tümleştirmesi
+- **Yapılandırma Yönetimi**: IConfiguration ve Options kalıpları
 - **Async/Await**: Birinci sınıf asenkron programlama desteği
 
 ### Üretime Hazır Kalıplar
 
-- **Logging Integration**: ILogger ve yapılandırılmış günlük kaydı desteği
-- **Health Checks**: Yerleşik izleme ve tanılama
-- **Configuration Validation**: Veri açıklamalarıyla güçlü tür denetimi
-- **Error Handling**: Yapılandırılmış özel durum yönetimi
+- **Günlük Kaydı Tümleştirmesi**: ILogger ve yapılandırılmış günlük kaydı desteği
+- **Durum Denetimleri**: Yerleşik izleme ve tanılama
+- **Yapılandırma Doğrulaması**: Veri ek açıklamalarıyla güçlü türleme
+- **Hata İşleme**: Yapılandırılmış özel durum yönetimi
 
 ## 🔧 Teknik Mimari
 
 ### Temel .NET Bileşenleri
 
 - **Microsoft.Extensions.AI**: Birleşik yapay zekâ hizmeti soyutlamaları
-- **Microsoft.Agents.AI**: Kurumsal ajan orkestrasyon çerçevesi
+- **Microsoft.Agents.AI**: Kurumsal etmen düzenleme çerçevesi
 - **Microsoft Foundry (Responses API)**: Yüksek performanslı API istemcisi kalıpları
-- **Configuration System**: appsettings.json ve ortam entegrasyonu
+- **Yapılandırma Sistemi**: appsettings.json ve ortam tümleştirmesi
 
 ### Tasarım Kalıbı Uygulaması
 
@@ -48,86 +48,86 @@ graph LR
 
 ## 🏗️ Gösterilen Kurumsal Kalıplar
 
-### 1. **Creational Patterns**
+### 1. **Oluşturma Kalıpları**
 
-- **Agent Factory**: Tutarlı yapılandırmayla merkezi ajan oluşturma
-- **Builder Pattern**: Karmaşık ajan yapılandırması için akıcı API
-- **Singleton Pattern**: Paylaşılan kaynaklar ve yapılandırma yönetimi
-- **Dependency Injection**: Gevşek bağlılık ve test edilebilirlik
+- **Etmen Fabrikası**: Tutarlı yapılandırmayla merkezi etmen oluşturma
+- **Oluşturucu Kalıbı**: Karmaşık etmen yapılandırması için akıcı API
+- **Singleton Kalıbı**: Paylaşılan kaynaklar ve yapılandırma yönetimi
+- **Bağımlılık Enjeksiyonu**: Gevşek bağlılık ve test edilebilirlik
 
-### 2. **Behavioral Patterns**
+### 2. **Davranışsal Kalıplar**
 
-- **Strategy Pattern**: Birbirinin yerine kullanılabilen araç yürütme stratejileri
-- **Command Pattern**: Geri alma/yineleme özelliğine sahip kapsüllenmiş ajan işlemleri
-- **Observer Pattern**: Olay odaklı ajan yaşam döngüsü yönetimi
-- **Template Method**: Standartlaştırılmış ajan yürütme iş akışları
+- **Strateji Kalıbı**: Birbirinin yerine kullanılabilen araç yürütme stratejileri
+- **Komut Kalıbı**: Geri alma desteğiyle kapsüllenmiş etmen işlemleri/yeniden yapma
+- **Gözlemci Kalıbı**: Olay odaklı etmen yaşam döngüsü yönetimi
+- **Şablon Yöntemi**: Standartlaştırılmış etmen yürütme iş akışları
 
-### 3. **Structural Patterns**
+### 3. **Yapısal Kalıplar**
 
-- **Adapter Pattern**: Microsoft Foundry (Responses API) entegrasyon katmanı
-- **Decorator Pattern**: Ajan yeteneklerini geliştirme
-- **Facade Pattern**: Basitleştirilmiş ajan etkileşim arabirimleri
-- **Proxy Pattern**: Performans için tembel yükleme ve önbelleğe alma
+- **Bağdaştırıcı Kalıbı**: Microsoft Foundry (Responses API) tümleştirme katmanı
+- **Dekoratör Kalıbı**: Etmen yeteneklerini geliştirme
+- **Cephe Kalıbı**: Basitleştirilmiş etmen etkileşim arayüzleri
+- **Vekil Kalıbı**: Performans için tembel yükleme ve önbelleğe alma
 
 ## 📚 .NET Tasarım İlkeleri
 
 ### SOLID İlkeleri
 
-- **Single Responsibility**: Her bileşenin tek ve açık bir amacı vardır
-- **Open/Closed**: Değişiklik yapmadan genişletilebilir
-- **Liskov Substitution**: Arabirim tabanlı araç uygulamaları
-- **Interface Segregation**: Odaklı, uyumlu arabirimler
-- **Dependency Inversion**: Somut uygulamalara değil, soyutlamalara bağımlı olun
+- **Tek Sorumluluk**: Her bileşenin açıkça tanımlanmış tek bir amacı vardır
+- **Açık/Kapalı**: Değişiklik yapmadan genişletilebilir
+- **Liskov Yerine Geçme**: Arayüz tabanlı araç uygulamaları
+- **Arayüz Ayrımı**: Odaklı, tutarlı arayüzler
+- **Bağımlılığın Tersine Çevrilmesi**: Somut sınıflara değil, soyutlamalara bağımlı olun
 
 ### Temiz Mimari
 
-- **Domain Layer**: Temel ajan ve araç soyutlamaları
-- **Application Layer**: Ajan orkestrasyonu ve iş akışları
-- **Infrastructure Layer**: Microsoft Foundry (Responses API) entegrasyonu ve harici hizmetler
-- **Presentation Layer**: Kullanıcı etkileşimi ve yanıt biçimlendirme
+- **Etki Alanı Katmanı**: Temel etmen ve araç soyutlamaları
+- **Uygulama Katmanı**: Etmen düzenleme ve iş akışları
+- **Altyapı Katmanı**: Microsoft Foundry (Responses API) tümleştirme ve harici hizmetler
+- **Sunum Katmanı**: Kullanıcı etkileşimi ve yanıt biçimlendirme
 
 ## 🔒 Kurumsal Hususlar
 
 ### Güvenlik
 
-- **Credential Management**: IConfiguration ile güvenli API anahtarı işleme
-- **Input Validation**: Güçlü tür denetimi ve veri açıklamalarıyla doğrulama
-- **Output Sanitization**: Güvenli yanıt işleme ve filtreleme
-- **Audit Logging**: Kapsamlı işlem izleme
+- **Kimlik Bilgisi Yönetimi**: IConfiguration ile güvenli API anahtarı işleme
+- **Girdi Doğrulama**: Güçlü türleme ve veri ek açıklaması doğrulaması
+- **Çıktı Temizleme**: Güvenli yanıt işleme ve filtreleme
+- **Denetim Günlüğü Kaydı**: Kapsamlı işlem takibi
 
 ### Performans
 
-- **Async Patterns**: Engellemeyen G/Ç işlemleri
-- **Connection Pooling**: Verimli HTTP istemcisi yönetimi
-- **Caching**: Performansı artırmak için yanıtları önbelleğe alma
-- **Resource Management**: Uygun kaynakları serbest bırakma ve temizleme kalıpları
+- **Async Kalıpları**: Engellemeyen I/O işlemleri
+- **Bağlantı Havuzu Oluşturma**: Verimli HTTP istemcisi yönetimi
+- **Önbelleğe Alma**: Performansı artırmak için yanıtları önbelleğe alma
+- **Kaynak Yönetimi**: Doğru atma ve temizleme kalıpları
 
 ### Ölçeklenebilirlik
 
-- **Thread Safety**: Eşzamanlı ajan yürütme desteği
-- **Resource Pooling**: Verimli kaynak kullanımı
-- **Load Management**: Hız sınırlama ve geri basınç yönetimi
-- **Monitoring**: Performans ölçümleri ve sistem durumu denetimleri
+- **İş Parçacığı Güvenliği**: Eşzamanlı etmen yürütme desteği
+- **Kaynak Havuzu Oluşturma**: Verimli kaynak kullanımı
+- **Yük Yönetimi**: Hız sınırlama ve geri basınç yönetimi
+- **İzleme**: Performans ölçümleri ve durum denetimleri
 
-## 🚀 Üretim Ortamına Dağıtım
+## 🚀 Üretim Dağıtımı
 
-- **Configuration Management**: Ortama özgü ayarlar
-- **Logging Strategy**: İlişkilendirme kimlikleriyle yapılandırılmış günlük kaydı
-- **Error Handling**: Uygun kurtarma mekanizmalarıyla genel özel durum yönetimi
-- **Monitoring**: Application Insights ve performans sayaçları
-- **Testing**: Birim testleri, tümleştirme testleri ve yük testi kalıpları
+- **Yapılandırma Yönetimi**: Ortama özgü ayarlar
+- **Günlük Kaydı Stratejisi**: Korelasyon kimlikleriyle yapılandırılmış günlük kaydı
+- **Hata İşleme**: Uygun kurtarma mekanizmasıyla genel özel durum işleme
+- **İzleme**: Application Insights ve performans sayaçları
+- **Test Etme**: Birim testleri, tümleştirme testleri ve yük testi kalıpları
 
-.NET ile kurumsal düzeyde akıllı ajanlar oluşturmaya hazır mısınız? Sağlam bir mimari kuralım! 🏢✨
+.NET ile kurumsal düzeyde akıllı etmenler oluşturmaya hazır mısınız? Sağlam bir mimari kuralım! 🏢✨
 
 ## 🚀 Başlarken
 
-Bu örnekteki ajanlar işlem içinde çalışır. Model çıkarımı için proje Responses API'sini çağırırlar; Foundry'de kayıtlı ajan sürümleri değildirler. Sabitlenmiş SDK paketleri, bazı Responses ve araç türlerini deneysel olarak işaretler; örnekler bu tanılamalara açıkça izin verir.
+Bu örnekteki etmenler işlem içinde çalışır. Model çıkarımı için projenin Responses API'sini çağırırlar; Foundry'de kayıtlı etmen sürümleri değildirler. Sabitlenmiş SDK paketlerindeki bazı Responses ve araç türleri deneysel olarak işaretlenmiştir; örneklerde bu tanılara açıkça izin verilir.
 
-### Önkoşullar
+### Ön Koşullar
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) veya üzeri
-- Microsoft Foundry projesi ve Responses destekli model dağıtımı içeren bir [Azure aboneliği](https://azure.microsoft.com/free/)
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` ile oturum açın
+- Bir [Azure aboneliği](https://azure.microsoft.com/free/) Microsoft Foundry projesi ve Responses destekleyen bir model dağıtımıyla
+- Azure [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — şu komutla oturum açın: `az login`
 
 ### Gerekli Ortam Değişkenleri
 
@@ -157,13 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Veya dotnet CLI'yi kullanarak:
+Ya da dotnet CLI kullanarak:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Kodun tamamı için [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) bölümüne bakın.
+Tam kod için [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) adresine bakın.
 
 ---
 

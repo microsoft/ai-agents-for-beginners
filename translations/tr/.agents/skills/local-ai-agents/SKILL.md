@@ -1,35 +1,53 @@
 ---
 name: local-ai-agents
 license: MIT
+description: 'Microsoft Foundry Local ve Qwen işlev çağırma modelleriyle tamamen geliştiricinin
+  iş istasyonunda çalışan, yerel öncelikli yapay zekâ ajanları oluşturun. Küçük Dil
+  Modellerini (SLM''ler), OpenAI uyumlu yerel uç noktayı, korumalı alanlarda çalışan
+  yerel araçları, Chroma ile yerel RAG''i, yerel MCP sunucularını, hibrit bulut/yerel
+  yönlendirmeyi ve gizlilik/maliyet/çevrimdışı çalışma arasındaki ödünleşimleri kapsar.
+  AI Agents for Beginners''ın 17. Dersini temel alır. ŞUNLAR İÇİN KULLANIN: bir ajanı
+  yerel olarak çalıştırma, çevrimdışı ajan, cihaz üzerinde ajan, Foundry Local, Qwen
+  işlev çağırma, yerel araç çağırma, yerel RAG, Chroma vektör veritabanı, yerel MCP
+  sunucusu, gizliliği koruyan ajan, hibrit yerel ve bulut ajanı, küçük dil modeli
+  ajanı, makinemde çalışan mühendislik asistanı. ŞUNLAR İÇİN KULLANMAYIN: ajanları
+  geniş ölçekte buluta dağıtma (deploying-scalable-agents / Lesson 16 kullanın), ilk
+  ajan konseptinizi oluşturma (Lesson 01), Foundry (bulut) tarafından barındırılan
+  ajanlar, GPU kümesi / sunucu tarafı çıkarım sağlama.'
 ---
-# Foundry Local ve Qwen ile Yerel AI Ajanları Oluşturma
+# Foundry Local ve Qwen ile Yerel Yapay Zekâ Ajanları Oluşturma
 
-> [Ders 17 – Yerel AI Ajanları Oluşturma](../../../17-creating-local-ai-agents/README.md) için yardımcı beceri.
-> Bir öğrenicinin tamamen kendi makinesinde düşünen, araçları çağıran ve
-> dokümantasyon araması yapan bir ajan oluşturmasına yardımcı olmak için kullanın — bulut çıkarımı olmadan. Her öneriyi ders içeriği ve çalıştırılabilir not defteri ile temel alın.
+> Şunun için yardımcı beceri: [Ders 17 – Yerel Yapay Zekâ Ajanları Oluşturma](../../../17-creating-local-ai-agents/README.md).
+> Bir öğrencinin yalnızca kendi makinesinde akıl yürüten, araçları çağıran ve belgelerde arama yapan bir ajan oluşturmasına yardımcı olmak için kullanın
+> — bulut çıkarımı yok. Her öneriyi ders içeriğine ve çalıştırılabilir not defterine dayandırın.
+> tamamen kendi makinesinde — bulut çıkarımı yok. Her öneriyi ders içeriğine ve çalıştırılabilir not defterine dayandırın.
 
+## Tetikleyiciler
 
+Bir öğrenci şunları yapmak istediğinde bu beceriyi etkinleştirin:
+- Bir ajanı **tamamen cihaz üzerinde** gizlilik, maliyet veya çevrimdışı kullanım nedenleriyle çalıştırmak.
+- Bir modeli yerel olarak **Foundry Local ile** sunmak ve OpenAI uyumlu uç nokta üzerinden bağlamak.
+- Güvenilir yerel araç çağrılarını yönlendirmek için bir **Qwen işlev çağırma** modeli kullanmak.
+- Bir **yerel RAG** (Chroma) veya bir **yerel MCP sunucusu**.
+- Bir **hibrit** yerel/bulut yönlendirme stratejisi tasarlamak.
 
+## Temel zihinsel model
 
-- Gizlilik, maliyet veya çevrimdışı nedenlerle ajanı **tamamen cihazda** çalıştırmak.
-- **Foundry Local** ile yerel bir modeli sunmak ve OpenAI uyumlu uç nokta üzerinden bağlanmak.
-- Güvenilir yerel araç çağrıları için **Qwen fonksiyon çağırma** modelini kullanmak.
-- **Yerel RAG** (Chroma) veya **yerel MCP sunucusu** eklemek.
-- **Hibrit** yerel/bulut yönlendirme stratejisi tasarlamak.
+Bir SLM, gizlilik, maliyet ve çevrimdışı çalışma karşılığında kapsamdan ödün verir. Kazandıran
+strateji: **bırakın SLM orkestrasyonu yapsın, ağır işleri araçlar üstlensin.** Modelin
+kod tabanını *bilmesi* gerekmez — ne zaman çağrı yapacağını bilmesi gerekir
+`read_file` ve `search_docs`. Bu yaklaşım, SLM'lerin güçlü olduğu yönlerden yararlanır (sınırları belirli kararlar
+örneğin araç seçimi) ve zayıf olduğu yönlerden uzak durur (geniş kapsamlı bilgi, uzun ve çok adımlı
+akıl yürütme).
 
+## Bu belirli bileşenler neden seçildi?
 
+- **Foundry Local** bir **OpenAI uyumlu HTTP uç noktası**, sunar; böylece bulut ajanı kodu yalnızca değiştirerek aktarılabilir `base_url` (ve yerel bir yer tutucu API anahtarı kullanarak). Ayrıca makine için en uygun derlemeyi otomatik seçer (CPU/GPU/NPU) .
+- **Qwen** modelleri işlev çağrısı için eğitilmiştir ve tutarlı biçimde düzgün biçimlendirilmiş araç çağrıları üretir — yerel bir *sohbet* modelini yerel bir *ajana*.
+- **Chroma** işlem içinde çalışır ve vektörleri diskte depolar; böylece tüm RAG işlem hattı (göm → depola → getir → akıl yürüt) yerel kalır.
+- **MCP** bir aktarım yöntemidir, bulut hizmeti değildir: bir MCP sunucusu yerel olarak şu protokol üzerinden çalışabilir: `stdio`.
 
-
-strateji: **SLM'yi düzenleyici olarak bırakın ve ağır işleri araçlara yaptırın.** Modelin kod tabanını *bilmesi* gerekmez — sadece `read_file` ve `search_docs`’i ne zaman çağıracağını bilmesi gerekir. Bu, bir SLM'nin güçlü yanına oynar (araç seçimi gibi sınırlı kararlar) ve zayıf yanından (geniş bilgi, uzun çok adımlı mantık) uzaklaşır.
-
-## Neden bu belirli parçalar
-
-- **Foundry Local**, **OpenAI uyumlu HTTP uç noktası** açar, böylece bulut ajan kodu yalnızca `base_url` değiştirerek (ve yerel geçici API anahtarı kullanarak) aktarılır. Ayrıca makine için en iyi derlemeyi (CPU/GPU/NPU) otomatik seçer.
-- **Qwen** modelleri fonksiyon çağırmaya yönelik eğitilmiş olup tutarlı ve düzgün biçimde araç çağrıları yapar — bu, yerel *sohbet* modelini yerel *ajan* haline getirir.
-
-- **MCP** bir taşıma protokolüdür, bulut hizmeti değil: bir MCP sunucusu `stdio` üzerinden yerelde çalışabilir.
-
-## Kurulum gereklilikleri
+## Kurulumun olmazsa olmazları
 
 ```bash
 foundry model run qwen2.5-7b
@@ -50,42 +68,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
+~8 GB RAM gerçekçi bir minimumdur; GPU/veya NPU yardımcı olur ama zorunlu değildir.
 
+## Yeniden uygulanacak temel kalıplar
 
-
-
-Öğrenciyi şu not defterine yönlendirin
+Öğrenciyi not defterine yönlendirin
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Kutu içi araçlar**: her dosya aracı yol çözümleyip tek bir proje kökünün dışındakileri reddeder — yerelde bile bir araç kullanıcının izinleriyle çalışır.
+- **Yalıtılmış ortamdaki araçlar**: her dosya aracı yolları çözümler ve tek bir proje kökünün dışındaki her şeyi reddeder — yerel kullanımda bile bir araç, kullanıcının izinleriyle çalışır.
+- **Araç çağırma döngüsü**: araçları OpenAI araç şemasıyla kaydedin, istenen araçları yerel olarak çalıştırın, sonuçları geri iletin ve nihai bir yanıt alıncaya kadar tekrarlayın.
+- **Yerel RAG**: belgeleri bir Chroma koleksiyonuna ekleyin; `search_docs` en üst sıradaki k parçayı döndürür.
+- **Yerel MCP**: yerel bir sunucuya şu protokol üzerinden bağlanın: `stdio`; kapsamı bir proje diziniyle sınırlayın ve çıktıları doğrulayın.
 
-- **Yerel RAG**: belgeleri bir Chroma koleksiyonuna ekle; `search_docs` en iyi k parçayı döndürür.
-- **Yerel MCP**: yerel bir sunucuya `stdio` üzerinden bağlan; bunu bir proje dizinine sınırla ve çıktıları doğrula.
+## Hibrit yönlendirme (modellerden biri olarak yerel)
 
-## Hibrit yönlendirme (yerel modellerden biri olarak)
-
-| Durum | Nerede çalışır |
+| Durum | Çalıştığı yer |
 |-----------|---------------|
+| Hassas veriler / çevrimdışı | Yerel SLM |
+| Basit, sınırları belirli görev | Yerel SLM (ucuz, hızlı) |
+| Hassas olmayan verilerde zor, çok adımlı akıl yürütme | Bulut modeli |
+| Bulut kesintisi | Yerel SLM (zarif bozulma) |
 
-| Basit, sınırlı görev | Yerel SLM (ucuz, hızlı) |
+Bu, Ders 16'daki model yönlendirme fikrini yansıtır; iş istasyonu da rotalardan
+biridir. Yerel çözüme geri dönen tasarımları tercih edin; böylece ajan tamamen başarısız olmak yerine
+kalite kaybıyla çalışmayı sürdürür.
 
-| Bulut kesintisi | Yerel SLM (kibar düşüş) |
+## Asistan için koruyucu önlemler
 
-Bu, Ders 16’dan model yönlendirme fikrini yansıtır, çalışma istasyonu bir rotadır. Ajanın tamamen başarısız olmak yerine kalitenin düşmesine izin veren yerel geri dönüşlü tasarımları tercih edin.
-
-## Asistan için koruma önlemleri
-
-
-- Öğrenicinin açıkça gizlilik/çevrimdışı hedefi varsa kod veya veri buluta göndermeyin — tüm hattı yerelde tutun.
-- SLM kalitesi için gerçekçi beklentiler belirleyin; modelin ezber bilgisinden çok araçlara ve RAG'a dayanın.
-- Ders 17’nin **Foundry Responses uç noktası yoktur**, dolayısıyla bulut duman testi geçerli değildir — doğrulamayı not defterini yerelde çalıştırarak yapın.
-
-## Asistan için koruyucu kurallar
-
-- Her dosya/araç işlemini izole edilmiş bir proje dizini içinde tutun.
-- Öğrencinin belirtilen hedefi gizlilik/çevrimdışı ise kodu veya veriyi buluta göndermeyin — tüm süreci yerel tutun.
-- SLM kalitesi için gerçekçi beklentiler belirleyin; modele ezberletilmiş bilgiden çok araçlara ve RAG'a güvenin.
-- Ders 17'nin **hiçbir** Foundry Yanıtları uç noktası olmadığını unutmayın, bu yüzden bulut duman testi işlemi geçerli değil — doğrulamayı not defterini yerel çalıştırarak yapın.
+- Her dosya/aracı işlemini yalıtılmış bir proje diziniyle sınırlayın.
+- Öğrencinin belirttiği hedef gizlilikse kodu veya verileri buluta göndermeyin;/çevrimdışı kullanım söz konusuysa işlem hattının tamamını yerel tutun.
+- SLM kalitesiyle ilgili gerçekçi beklentiler belirleyin; modelin ezberlediği bilgilere güvenmek yerine araçlardan ve RAG'den yararlanın.
+- Ders 17'de **bulunmadığını** unutmayın: Foundry Responses uç noktası yoktur; bu nedenle bulut duman testi eylemi geçerli değildir — not defterini yerel olarak çalıştırıp doğrulayın.
 
 ---
 
