@@ -2,19 +2,19 @@
 
 ## 📋 Lärandemål
 
-Den här anteckningsboken demonstrerar planerings- och designmönster på företagsnivå för att bygga intelligenta agenter med Microsoft Agent Framework i .NET och Microsoft Foundry (Responses API). Du får lära dig att skapa agenter som kan dela upp komplexa problem, planera lösningar med flera steg och utföra avancerade arbetsflöden med .NET:s företagsfunktioner.
+Den här anteckningsboken visar planerings- och designmönster i företagsklass för att bygga intelligenta agenter med Microsoft Agent Framework i .NET och Microsoft Foundry (Responses API). Du får lära dig att skapa agenter som kan dela upp komplexa problem, planera lösningar i flera steg och utföra avancerade arbetsflöden med .NET:s företagsfunktioner.
 
 ## ⚙️ Förutsättningar och konfiguration
 
-Agenterna i det här exemplet körs i processen. De anropar projektets Responses API för modellinferens; de är inte registrerade agentversioner i Foundry. De låsta SDK-paketen markerar vissa Responses- och verktygstyper som experimentella; exemplen väljer uttryckligen att aktivera dessa diagnostikmeddelanden.
+Agenterna i det här exemplet körs i processen. De anropar projektets Responses API för inferens med modellen; de är inte registrerade agentversioner i Foundry. De låsta SDK-paketen markerar vissa Responses- och verktygstyper som experimentella; exemplen väljer uttryckligen att aktivera dessa diagnostikmeddelanden.
 
 **Utvecklingsmiljö:**
 - .NET 10 SDK eller senare
-- Visual Studio med stöd för .NET 10 eller VS Code med C#-tillägget
-- En Azure-prenumeration med ett Microsoft Foundry-projekt och en modellimplementering som stöder Responses
-- Azure CLI — logga in med `az login`
+- Visual Studio med stöd för .NET 10 eller VS Code med C# tillägget
+- En Azure-prenumeration med ett Microsoft Foundry-projekt och en modelldistribution som stöder Responses
+- Azure CLI – logga in med `az login`
 
-**Obligatoriska beroenden:**
+**Nödvändiga beroenden:**
 ```xml
 <PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
 <PackageReference Include="Azure.Identity" Version="1.21.0" />
@@ -23,7 +23,7 @@ Agenterna i det här exemplet körs i processen. De anropar projektets Responses
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Miljökonfiguration (filen .env):**
+**Miljökonfiguration (.env-fil):**
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Köra koden
 
-Den här lektionen innehåller en implementation som en .NET Single File App. Så här kör du den:
+Den här lektionen innehåller en implementering som är en fristående .NET-fil. Så här kör du den:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -47,21 +47,21 @@ Eller använd kommandot dotnet run:
 dotnet run 07-dotnet-agent-framework.cs
 ```
 
-## Kodimplementation
+## Kodimplementering
 
-Den fullständiga implementationen finns i `07-dotnet-agent-framework.cs`, som demonstrerar:
+Den fullständiga implementeringen finns i `07-dotnet-agent-framework.cs`, där följande visas:
 
-- Inläsning av miljökonfiguration med DotNetEnv
-- Konfiguration av Microsoft Foundry-klienten och skapande av en AI-agent med `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
-- Definition av strukturerade datamodeller (Plan och TravelPlan) med JSON-serialisering
-- Skapande av en AI-agent med strukturerad utdata med JSON Schema
-- Körning av planeringsförfrågningar med typsäkra svar
+- Läsa in miljökonfiguration med DotNetEnv
+- Konfigurera Microsoft Foundry-klienten och skapa en AI-agent med hjälp av `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Definiera strukturerade datamodeller (Plan och TravelPlan) med JSON-serialisering
+- Skapa en AI-agent med strukturerad utdata med hjälp av JSON-schema
+- Utföra planeringsförfrågningar med typsäkra svar
 
-## Centrala begrepp
+## Viktiga begrepp
 
 ### Strukturerad planering med typsäkra modeller
 
-Agenten använder C#-klasser för att definiera strukturen för planeringsresultat:
+Agenten använder C# -klasser för att definiera strukturen för planeringsutdata:
 
 ```csharp
 public class Plan
@@ -83,7 +83,7 @@ public class TravelPlan
 }
 ```
 
-### JSON Schema för strukturerade utdata
+### JSON-schema för strukturerade utdata
 
 Agenten är konfigurerad att returnera svar som följer TravelPlan-schemat:
 
@@ -118,7 +118,7 @@ Planeraren får sina routningsinstruktioner via `ChatOptions.Instructions` och a
 
 ## Förväntat resultat
 
-När du kör agenten med en reseplaneringsförfrågan analyserar den förfrågan och genererar en strukturerad plan med lämpliga uppgiftstilldelningar till specialiserade agenter, formaterad som JSON enligt TravelPlan-schemat.
+När du kör agenten med en reseplaneringsförfrågan analyserar den förfrågan och genererar en strukturerad plan med lämpliga uppgiftsfördelningar till specialiserade agenter, formaterad som JSON som följer TravelPlan-schemat.
 
 ---
 

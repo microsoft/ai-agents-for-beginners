@@ -2,20 +2,20 @@
 
 ## Beskrivning
 
-Detta var en demo som skapades för AI Agents Hackathon, som arrangerades av Microsoft Reactor.
+Det här var en demo som skapades för AI Agents Hackathon, som anordnades via Microsoft Reactor.
 
-Verktygen används för att rekommendera hackathonprojekt baserade på en användares Github-lagringsplatser.
-Detta görs genom att:
+Verktyget används för att rekommendera hackathonprojekt baserat på användarens Github-repon.
+Detta görs på följande sätt:
 
-1. **Github-agent** - Använder Github MCP Server för att hämta lagringsplatser och information om dem.
-2. **Hackathon-agent** - Hämtar data från Github-agenten och kommer på kreativa idéer för hackathonprojekt baserade på projekten, språken som användaren använder och projektspåren för AI Agents Hackathon.
-3. **Evenemangsagent** - Baserat på hackathon-agentens förslag rekommenderar evenemangsagenten relevanta evenemang från AI Agent Hackathon-serien.
+1. **Github Agent** – Hämtar repon och information om dem med hjälp av Github MCP Server.
+2. **Hackathon Agent** – Hämtar data från Github Agent och tar fram kreativa idéer till hackathonprojekt baserat på projekten, de språk användaren använder och projektspåren för AI Agents Hackathon.
+3. **Events Agent** – Baserat på förslagen från hackathonagenten rekommenderar eventsagenten relevanta evenemang från AI Agent Hackathon-serien.
 ## Köra koden 
 
 ### Installera beroenden
 
 Det här valfria Chainlit-gränssnittet använder Chainlits inbyggda MCP-integrering. Chainlit
-2.12.0 kräver för närvarande `mcp<2`, medan kursens övriga MCP-exempel använder
+2.12.0 kräver för närvarande `mcp<2`, medan de andra MCP-exemplen i kursen använder
 MCP SDK 2.3.0. Kör den här demon i en egen virtuell miljö:
 
 ```bash
@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 
 Den här demon använder Microsoft Agent Framework, Azure OpenAI Service, Github MCP Server och Azure AI Search.
 
-Se till att du har angett rätt miljövariabler för att använda dessa verktyg:
+Se till att du har angett rätt miljövariabler för att använda de här verktygen:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -48,31 +48,31 @@ Kör följande kommando i terminalen för att starta servern:
 chainlit run app.py -w
 ```
 
-Detta bör starta Chainlit-servern på `localhost:8000` och även fylla ditt Azure AI Search-index med innehållet i `event-descriptions.md`. 
+Detta bör starta Chainlit-servern på `localhost:8000` och samtidigt fylla ditt Azure AI Search-index med `event-descriptions.md` innehållet. 
 
 ## Ansluta till MCP-servern
 
-För att ansluta till Github MCP Server väljer du ikonen med kontakten under chattrutan "Skriv ditt meddelande här..":
+Anslut till Github MCP Server genom att välja ikonen med en ”kontakt” under chattrutan ”Skriv ditt meddelande här..”:
 
-![Anslut till MCP](../../../../../translated_images/sv/mcp-chainlit-1.7ed66d648e3cfb28.webp)
+![MCP-anslutning](../../../../../translated_images/sv/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Därifrån kan du klicka på "Connect an MCP" för att lägga till kommandot som ansluter till Github MCP Server:
+Därefter kan du klicka på ”Connect an MCP” för att lägga till kommandot som ansluter till Github MCP Server:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Ersätt "[YOUR PERSONAL ACCESS TOKEN]" med din faktiska personliga åtkomsttoken. 
+Ersätt ”[YOUR PERSONAL ACCESS TOKEN]” med din faktiska personliga åtkomsttoken. 
 
-När du har anslutit bör du se en (1) bredvid kontaktikonen som bekräftelse på att anslutningen är aktiv. Om inte, försök att starta om Chainlit-servern med `chainlit run app.py -w`.
+När du har anslutit bör du se en (1) bredvid kontaktikonen som bekräftelse på att anslutningen är upprättad. Om inte kan du försöka starta om chainlit-servern med `chainlit run app.py -w`.
 
 ## Använda demon 
 
-För att starta agenternas arbetsflöde för att rekommendera hackathonprojekt kan du skriva ett meddelande som: 
+För att starta agentarbetsflödet som rekommenderar hackathonprojekt kan du skriva ett meddelande som: 
 
-"Rekommendera hackathonprojekt för Github-användaren koreyspace"
+”Rekommendera hackathonprojekt för Github-användaren koreyspace”
 
-Router-agenten analyserar din begäran och avgör vilken kombination av agenter (GitHub, Hackathon och Evenemang) som bäst kan hantera din fråga. Agenterna samarbetar för att ge omfattande rekommendationer baserade på analys av GitHub-lagringsplatser, projektidéer och relevanta teknikevenemang.
+Router Agent analyserar din förfrågan och avgör vilken kombination av agenter (GitHub, Hackathon och Events) som passar bäst för att hantera din fråga. Agenterna samarbetar för att ge utförliga rekommendationer baserade på analys av GitHub-repon, idéutveckling kring projekt och relevanta teknikrelaterade evenemang.
 
 ---
 

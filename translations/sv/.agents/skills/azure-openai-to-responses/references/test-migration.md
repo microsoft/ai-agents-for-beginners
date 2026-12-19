@@ -1,12 +1,12 @@
 # Migrering av testinfrastruktur
 
-När man migrerar en kodbas från Chat Completions till Responses API bryts **tester på förutsägbara sätt**. Denna referens täcker vad som behöver åtgärdas.
+När du migrerar en kodbas från Chat Completions till Responses API, **går tester sönder på förutsägbara sätt**. Den här referensen beskriver vad du behöver åtgärda.
 
 ---
 
-## Mocka strömmande svar (Python pytest)
+## Mockning av strömmade svar (Python pytest)
 
-### Kärnmockklasser
+### Centrala mockklasser
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Behåll mellanslag: lägg till ett mellanslag före alla ord utom det första
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Ranka mock-svar efter meddelandeinnehåll
+### Routa mock-svar utifrån meddelandeinnehåll
 
-Riktiga appar levererar olika svar beroende på prompten. Rankning efter `input` (inte `messages`):
+Riktiga appar ger olika svar beroende på prompten. Routa efter `input` (inte `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Responses API använder 'input' inte 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,9 +54,9 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### Monkeypatch-vägar
+### Monkeypatch-sökvägar
 
-| Klienttyp | Monkeypatch-väg |
+| Klienttyp | Monkeypatch-sökväg |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (synkron) | `openai.resources.responses.Responses.create` |
@@ -64,12 +64,12 @@ async def mock_acreate(*args, **kwargs):
 > **Före** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **Efter** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Komplett fixture-exempel
+### Fullständigt fixture-exempel
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... MockResponseEvent och AsyncResponseIterator klasser här ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. Uppdatera mock-fixturer
+## 1. Uppdatera mock-fixtures
 
-Ersätt `ChatCompletionChunk`-baserade mocks med mönstret `MockResponseEvent` / `AsyncResponseIterator` ovan. Viktiga ändringar:
+Ersätt `ChatCompletionChunk`-baserade mockar med `MockResponseEvent` / `AsyncResponseIterator` mönstret ovan. Viktiga ändringar:
 
-| Före (Chat Completions mock) | Efter (Responses mock) |
+| Före (Chat Completions-mock) | Efter (Responses-mock) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
 | `finish_reason="stop"` i chunk | `event.type == "response.completed"` |
-| Azure-specifik `prompt_filter_results`-chunk | Ta bort helt |
-| Azure-specifik `content_filter_results` per val | Ta bort helt |
-| `kwargs.get("messages")` i mock | `kwargs.get("input")` i mock |
+| Azure-specifika `prompt_filter_results` chunk | Ta bort helt |
+| Azure-specifika `content_filter_results` per val | Ta bort helt |
+| `kwargs.get("messages")` i mocken | `kwargs.get("input")` i mocken |
 
 ---
 
 ## 2. Uppdatera snapshot- / golden-filer
 
-Om testsviten använder snapshot-testning (t.ex. `pytest-snapshot`, syrupy, eller egenhändigt gjorda JSONL-snapshots) ändras den förväntade output-strukturen:
+Om testsviten använder snapshot-testning (t.ex. `pytest-snapshot`, syrupy eller handgjorda JSONL-snapshots), ändras den förväntade utdataformen:
 
-**Före** (Chat Completions strömmande JSONL):
+**Före** (JSONL för strömmande Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Efter** (Responses API strömmande JSONL):
+**Efter** (JSONL för strömmande Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Den nya formen är dramatiskt enklare — inga `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs` eller `content_filter_results`-fält. Uppdatera eller generera om alla snapshot-filer.
+Den nya formen är mycket enklare – inga `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, eller `content_filter_results` fält. Uppdatera eller generera om alla snapshot-filer.
 
-> **Tips**: Kör tester med `--snapshot-update` (pytest-snapshot) eller `--update-snapshots` (syrupy) efter migrering för att automatiskt uppdatera snapshots.
+> **Tips**: Kör tester med `--snapshot-update` (pytest-snapshot) eller `--update-snapshots` (syrupy) efter migreringen för att återskapa automatiskt.
 
 ---
 
 ## 3. Uppdatera testassertioner
 
-Vanliga orsaker till att assertioner bryts:
+Vanliga problem med assertioner:
 
 | Gammal assertion | Problem | Ny assertion |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` har inget `_azure_ad_token_provider`-attribut | `isinstance(client, AsyncOpenAI)` och `"/openai/v1/" in str(client.base_url)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` har inget `_azure_ad_token_provider` attribut | `isinstance(client, AsyncOpenAI)` och `"/openai/v1/" in str(client.base_url)` |
 | `client.api_version == "2024-..."` | Ingen `api_version` på `OpenAI`/`AsyncOpenAI` | Ta bort helt |
-| `isinstance(client, AsyncAzureOpenAI)` | Klienttyp ändrad | `isinstance(client, AsyncOpenAI)` |
+| `isinstance(client, AsyncAzureOpenAI)` | Klienttypen har ändrats | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Uppdatera miljövariabler i test-fixturer
+## 4. Uppdatera miljövariabler i test-fixtures
 
-Tester sätter ofta miljövariabler via `monkeypatch.setenv`. Uppdatera dessa:
+Tester anger ofta miljövariabler via `monkeypatch.setenv`. Uppdatera dessa:
 
-| Gammal env var | Ny env var | Noteringar |
+| Gammal miljövariabel | Ny miljövariabel | Anteckningar |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Standard Azure Identity SDK-konvention |
-| `AZURE_OPENAI_VERSION` | Ta bort | Ingen `api_version` behövs |
-| `AZURE_OPENAI_API_VERSION` | Ta bort | Ingen `api_version` behövs |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Behåll (behövs fortfarande för `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Behåll (deploymentsnamn för `model`-param) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Standardkonventionen för Azure Identity SDK |
+| `AZURE_OPENAI_VERSION` | Ta bort | Behövs `api_version` inte |
+| `AZURE_OPENAI_API_VERSION` | Ta bort | Behövs `api_version` inte |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Behåll (fortfarande behövs för `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Behåll (distributionsnamnet för `model` parametern) |
 
 ---
 
 ## 5. Sök efter testkod som behöver migreras
 
 ```bash
-# Test-specifika äldre mönster
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

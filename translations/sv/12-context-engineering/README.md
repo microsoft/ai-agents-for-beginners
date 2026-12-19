@@ -1,184 +1,183 @@
-# Kontektsengineering för AI-agenter
+# Kontextteknik för AI-agenter
 
-[![Kontektsengineering](../../../translated_images/sv/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
+[![Kontextteknik](../../../translated_images/sv/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
 
-> _(Klicka på bilden ovan för att se videon av denna lektion)_
+> _(Klicka på bilden ovan för att se videon till den här lektionen)_
 
-Att förstå komplexiteten i den applikation du bygger en AI-agent för är viktigt för att skapa en pålitlig sådan. Vi behöver bygga AI-agenter som effektivt hanterar information för att möta komplexa behov bortom promptengineering.
+Det är viktigt att förstå hur komplex applikationen är som du bygger en AI-agent för, om du vill skapa en tillförlitlig agent. Vi behöver bygga AI-agenter som effektivt hanterar information för att tillgodose komplexa behov som går utöver promptteknik.
 
-I denna lektion kommer vi att titta på vad kontektsengineering är och dess roll i att bygga AI-agenter.
+I den här lektionen går vi igenom vad kontextteknik är och vilken roll den spelar när man bygger AI-agenter.
 
 ## Introduktion
 
-Denna lektion kommer att täcka:
+I den här lektionen går vi igenom:
 
-• **Vad kontektsengineering är** och varför det skiljer sig från promptengineering.
+• **Vad kontextteknik är** och varför den skiljer sig från promptteknik.
 
-• **Strategier för effektiv kontektsengineering**, inklusive hur man skriver, väljer, komprimerar och isolerar information.
+• **Strategier för effektiv kontextteknik**, inklusive hur man skriver, väljer, komprimerar och isolerar information.
 
-• **Vanliga kontextfel** som kan spåra ur din AI-agent och hur man åtgärdar dem.
+• **Vanliga kontextfel** som kan få din AI-agent på avvägar och hur du åtgärdar dem.
 
-## Läromål
+## Lärandemål
 
-Efter att ha genomfört denna lektion kommer du att förstå hur du:
+När du har genomfört den här lektionen kommer du att förstå hur man:
 
-• **Definierar kontektsengineering** och skiljer det från promptengineering.
+• **Definierar kontextteknik** och skiljer den från promptteknik.
 
-• **Identifierar de viktigaste komponenterna av kontext** i applikationer för Large Language Models (LLM).
+• **Identifierar kontextens viktigaste beståndsdelar** i applikationer med stora språkmodeller (LLM) .
 
-• **Tillämpa strategier för att skriva, välja, komprimera och isolera kontext** för att förbättra agentens prestanda.
+• **Använder strategier för att skriva, välja, komprimera och isolera kontext** för att förbättra agentens prestanda.
 
-• **Känna igen vanliga kontextfel** såsom förgiftning, distraktion, förvirring och krockar, och implementera tekniker för att mildra dem.
+• **Känner igen vanliga kontextfel** som förgiftning, distraktion, förvirring och konflikt, och använder metoder för att motverka dem.
 
-## Vad är kontektsengineering?
+## Vad är kontextteknik?
 
-För AI-agenter är kontext det som styr planeringen för att AI-agenten ska utföra vissa handlingar. Kontektsengineering är praktiken att säkerställa att AI-agenten har rätt information för att slutföra nästa steg i uppgiften. Kontextfönstret är begränsat i storlek, så som agentbyggare måste vi skapa system och processer för att hantera tillägg, borttagning och kondensering av information i kontextfönstret.
+För AI-agenter är kontexten det som styr agentens planering och får den att utföra vissa åtgärder. Kontextteknik handlar om att se till att AI-agenten har rätt information för att genomföra nästa steg i uppgiften. Kontextfönstret har en begränsad storlek, så som agentutvecklare behöver vi bygga system och processer för att hantera hur information läggs till, tas bort och kondenseras i kontextfönstret.
 
-### Promptengineering vs kontektsengineering
+### Promptteknik jämfört med kontextteknik
 
-Promptengineering fokuserar på en enda uppsättning statiska instruktioner för att effektivt styra AI-agenter med ett regelverk. Kontektsengineering handlar om att hantera en dynamisk informationsuppsättning, inklusive den initiala prompten, för att säkerställa att AI-agenten har vad den behöver över tid. Huvudidén med kontektsengineering är att göra denna process upprepbar och pålitlig.
+Promptteknik fokuserar på en enda uppsättning statiska instruktioner som effektivt vägleder AI-agenter med en uppsättning regler. Kontextteknik handlar om att hantera en dynamisk mängd information, inklusive den ursprungliga prompten, för att säkerställa att AI-agenten har det den behöver över tid. Grundtanken med kontextteknik är att göra processen repeterbar och tillförlitlig.
 
 ### Typer av kontext
 
 [![Typer av kontext](../../../translated_images/sv/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
 
-Det är viktigt att komma ihåg att kontext inte är bara en sak. Informationen som AI-agenten behöver kan komma från olika källor och det är upp till oss att säkerställa att agenten har tillgång till dessa källor:
+Det är viktigt att komma ihåg att kontext inte bara är en sak. Informationen som AI-agenten behöver kan komma från många olika källor, och det är upp till oss att se till att agenten har tillgång till dem:
 
-De typer av kontext som en AI-agent kan behöva hantera inkluderar:
+De typer av kontext som en AI-agent kan behöva hantera är bland annat:
 
-• **Instruktioner:** Dessa är som agentens "regler" – prompts, systemmeddelanden, få-skott-exempel (som visar AI hur man gör något) och beskrivningar av verktyg den kan använda. Här kombineras fokus för promptengineering med kontektsengineering.
+• **Instruktioner:** Dessa fungerar ungefär som agentens ”regler” – promptar, systemmeddelanden, few-shot-exempel (som visar AI:n hur man gör något), och beskrivningar av verktyg som den kan använda. Här möts promptteknik och kontextteknik.
 
-• **Kunskap:** Detta omfattar fakta, information hämtad från databaser eller långtidsminnen som agenten samlat på sig. Detta inkluderar integration av ett Retrieval Augmented Generation (RAG)-system om en agent behöver tillgång till olika kunskapslager och databaser.
+• **Kunskap:** Detta omfattar fakta, information som hämtats från databaser och långtidsminnen som agenten har samlat på sig. Hit hör även integrering av Retrieval Augmented Generation-system (RAG) om agenten behöver åtkomst till olika kunskapslager och databaser.
 
-• **Verktyg:** Dessa är definitioner av externa funktioner, API:er och MCP-servrar som agenten kan anropa, samt den feedback (resultat) den får från att använda dem.
+• **Verktyg:** Det här är definitioner av externa funktioner, API:er och MCP-servrar som agenten kan anropa, tillsammans med återkopplingen och (resultaten) från användningen av dem.
 
-• **Konversationshistorik:** Den pågående dialogen med en användare. Med tiden blir dessa samtal längre och mer komplexa, vilket innebär att de tar upp plats i kontextfönstret.
+• **Samtalshistorik:** Den pågående dialogen med en användare. Med tiden blir samtalen längre och mer komplexa, vilket innebär att de tar upp utrymme i kontextfönstret.
 
-• **Användarpreferenser:** Information som lärs in om en användares tycken eller dislike över tid. Dessa kan lagras och anropas vid nyckelbeslut för att hjälpa användaren.
+• **Användarpreferenser:** Information om vad en användare gillar eller ogillar, som har lärts in över tid. Den kan lagras och användas vid viktiga beslut för att hjälpa användaren.
 
-## Strategier för effektiv kontektsengineering
+## Strategier för effektiv kontextteknik
 
 ### Planeringsstrategier
 
-[![Bästa praxis för kontektsengineering](../../../translated_images/sv/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
+[![Bästa praxis för kontextteknik](../../../translated_images/sv/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
 
-God kontektsengineering börjar med god planering. Här är ett tillvägagångssätt som hjälper dig att börja tänka på hur du kan tillämpa konceptet kontektsengineering:
+God kontextteknik börjar med god planering. Här är ett tillvägagångssätt som hjälper dig att börja fundera på hur du kan tillämpa kontextteknik:
 
-1. **Definiera tydliga resultat** - Resultatet av de uppgifter som AI-agenterna ska tilldelas bör definieras tydligt. Svara på frågan - "Hur kommer världen att se ut när AI-agenten är klar med sin uppgift?" Med andra ord, vilken förändring, information eller respons bör användaren ha efter interaktionen med AI-agenten.
-2. **Kartlägg kontexten** - När du väl definierat resultaten för AI-agenten behöver du svara på frågan "Vilken information behöver AI-agenten för att slutföra denna uppgift?". På så sätt kan du börja kartlägga kontexten för var den informationen kan hittas.
-3. **Skapa kontextpipelines** - Nu när du vet var informationen finns behöver du svara på frågan "Hur kommer agenten att få denna information?". Detta kan göras på flera sätt inklusive RAG, användning av MCP-servrar och andra verktyg.
+1. **Definiera tydliga resultat** – Resultaten av de uppgifter som AI-agenter ska tilldelas bör vara tydligt definierade. Besvara frågan: ”Hur kommer världen att se ut när AI-agenten har slutfört uppgiften?” Med andra ord: Vilken förändring, information eller vilket svar ska användaren ha efter att ha interagerat med AI-agenten?
+2. **Kartlägg kontexten** – När du har definierat AI-agentens resultat behöver du besvara frågan: ”Vilken information behöver AI-agenten för att slutföra uppgiften?” På så sätt kan du börja kartlägga var informationen finns.
+3. **Skapa kontextflöden** – Nu när du vet var informationen finns behöver du besvara frågan: ”Hur ska agenten hämta informationen?” Det kan göras på flera olika sätt, bland annat med RAG, MCP-servrar och andra verktyg.
 
 ### Praktiska strategier
 
-Planering är viktigt men när informationen börjar flöda in i vår agents kontextfönster behöver vi praktiska strategier för att hantera det:
+Planering är viktig, men när informationen väl börjar flöda in i agentens kontextfönster behöver vi praktiska strategier för att hantera den:
 
 #### Hantera kontext
 
-Medan viss information läggs till i kontextfönstret automatiskt handlar kontektsengineering om att ta en mer aktiv roll i denna information, vilket kan göras med några strategier:
+Viss information läggs till i kontextfönstret automatiskt, men kontextteknik handlar om att ta en mer aktiv roll i hanteringen av informationen. Det kan göras med några olika strategier:
 
- 1. **Agentens anteckningsfält**
- Detta möjliggör för en AI-agent att anteckna relevant information om pågående uppgifter och användarinteraktioner under en enskild session. Detta bör finnas utanför kontextfönstret i en fil eller runtime-objekt som agenten senare kan hämta under denna session om det behövs.
+ 1. **Agentens anteckningsyta**
+ Detta låter en AI-agent anteckna relevant information om de aktuella uppgifterna och användarinteraktionerna under en enskild session. Anteckningarna bör finnas utanför kontextfönstret, i en fil eller ett runtime-objekt som agenten kan hämta senare under sessionen vid behov.
 
  2. **Minnen**
- Anteckningsfälten är bra för att hantera information utanför kontextfönstret för en enskild session. Minnen möjliggör för agenter att lagra och hämta relevant information över flera sessioner. Detta kan inkludera sammanfattningar, användarpreferenser och feedback för framtida förbättringar.
+ Anteckningsytor passar bra för att hantera information utanför kontextfönstret under en enskild session. Minnen gör det möjligt för agenter att lagra och hämta relevant information mellan flera sessioner. Det kan till exempel vara sammanfattningar, användarpreferenser och återkoppling för framtida förbättringar.
 
- 3. **Komprimering av kontext**
-  När kontextfönstret växer och närmar sig sin gräns kan tekniker som summering och beskärning användas. Det innebär att man antingen behåller endast den mest relevanta informationen eller tar bort äldre meddelanden.
+ 3. **Komprimera kontext**
+  När kontextfönstret växer och närmar sig sin gräns kan man använda metoder som sammanfattning och nedkortning. Det innebär att man antingen behåller bara den mest relevanta informationen eller tar bort äldre meddelanden.
   
- 4. **Multi-agent system**
-  Att utveckla multi-agent system är en form av kontektsengineering eftersom varje agent har sitt eget kontextfönster. Hur den kontexten delas och överförs till olika agenter är en annan sak att planera när man bygger dessa system.
+ 4. **Multiagentsystem**
+  Att utveckla ett multiagentsystem är en form av kontextteknik, eftersom varje agent har ett eget kontextfönster. Hur kontexten delas och skickas vidare mellan olika agenter är ytterligare något att planera när man bygger sådana system.
   
- 5. **Sandbox-miljöer**
-  Om en agent behöver köra en kod eller bearbeta stora mängder information i ett dokument kan detta kräva många tokens för att bearbeta resultaten. Istället för att ha allt detta lagrat i kontextfönstret kan agenten använda en sandbox-miljö som kan köra denna kod och endast läsa resultaten och annan relevant information.
+ 5. **Sandlådemiljöer**
+  Om en agent behöver köra kod eller bearbeta stora mängder information i ett dokument kan det krävas många token för att bearbeta resultaten. I stället för att lagra allt detta i kontextfönstret kan agenten använda en sandlådemiljö som kan köra koden och bara läsa resultaten och annan relevant information.
   
- 6. **Runtime state-objekt**
-   Detta görs genom att skapa informationsbehållare för att hantera situationer när agenten behöver ha tillgång till viss information. För en komplex uppgift möjliggör detta att agenten lagrar resultaten för varje deluppgift steg för steg, vilket låter kontexten förbli kopplad endast till just den specifika deluppgiften.
+ 6. **Objekt för runtime-tillstånd**
+   Detta görs genom att skapa behållare för information, för situationer då agenten behöver åtkomst till viss information. Vid komplexa uppgifter kan agenten lagra resultaten från varje deluppgift steg för steg, så att kontexten förblir kopplad enbart till den specifika deluppgiften.
 
-#### Inspektera kontext
+#### Inspektera kontexten
 
-Efter att du tillämpat en av dessa strategier är det värt att kontrollera vad nästa modellanrop faktiskt mottog. En användbar felsökningsfråga är:
+När du har tillämpat någon av dessa strategier är det värt att kontrollera vad nästa modellanrop faktiskt tog emot. En användbar fråga vid felsökning är:
 
-> Laddade agenten för mycket kontext, fel kontext eller saknade den kontext den behövde?
+> Laddade agenten in för mycket kontext, fel kontext eller missade den kontext som behövdes?
 
-Du behöver inte logga råa prompts, verktygsutdata eller minnesinnehåll för att svara på den frågan. I produktion föredrar du små kontextinspektionsposter som fångar antal, id:n, hashar och policyrubriker:
+Du behöver inte logga råa promptar, verktygsutdata eller minnesinnehåll för att besvara frågan. I produktionsmiljöer bör du i stället använda små poster för kontextinspektion med antal, id:n, hashvärden och policyetiketter:
 
-- **Urval:** Spåra hur många potentiella delar, verktyg eller minnen som övervägdes, hur många som valdes ut och vilken regel eller poäng som orsakade att övriga filtrerades bort.
-- **Komprimering:** Registrera källområdet eller spår-id, sammanfattningsid, uppskattat antal tokens före och efter komprimering samt om det råa innehållet exkluderades från nästa anrop.
-- **Isolering:** Notera vilken deluppgift som kördes i en separat agent, session eller sandbox, vilken begränsad sammanfattning som returnerades och om stora verktygsresultat hölls utanför föräldragents kontext.
-- **Minne och RAG:** Spara hämtade dokument-id:n, minnes-id:n, poäng, valda id:n och redigeringsstatus istället för full text.
-- **Säkerhet och integritet:** Föredra hashar, id:n, tokenhinkar och policyrubriker framför känslig prompttext, verktygsargument, verktygsresultat eller användarminnesinnehåll.
+- **Urval:** Håll reda på hur många möjliga textstycken, verktyg eller minnen som övervägdes, hur många som valdes ut och vilken regel eller poäng som gjorde att de andra filtrerades bort.
+- **Komprimering:** Registrera källintervallet eller spårnings-id:t, sammanfattningens id, uppskattat antal token före och efter komprimeringen och om råinnehållet uteslöts från nästa anrop.
+- **Isolering:** Anteckna vilken deluppgift som kördes i en separat agent, session eller sandlåda, vilken avgränsad sammanfattning som returnerades och om stora verktygsutdata hölls utanför den överordnade agentens kontext.
+- **Minne och RAG:** Lagra id:n för hämtningsdokument och minnen, poäng, valda id:n och redigeringsstatus i stället för hela den hämtade texten.
+- **Säkerhet och integritet:** Använd helst hashvärden, id:n, tokenintervall och policyetiketter i stället för känslig prompttext, verktygsargument, verktygsresultat eller innehållet i användarminnen.
 
-Målet är inte att behålla mer kontext. Det är att lämna tillräckligt med bevis så att en utvecklare kan avgöra vilken kontextstrategi som kördes och om den ändrade nästa modellanrop på avsett sätt.
+Målet är inte att behålla mer kontext. Målet är att lämna tillräckliga belägg för att en utvecklare ska kunna se vilken kontextstrategi som användes och om den påverkade nästa modellanrop på avsett sätt.
 
-### Exempel på kontektsengineering
+### Exempel på kontextteknik
 
-Låt oss säga att vi vill att en AI-agent ska **"Boka en resa till Paris åt mig."**
+Låt oss säga att vi vill att en AI-agent ska **"Boka en resa åt mig till Paris."**
 
-• En enkel agent som bara använder promptengineering kan bara svara: **"Okej, när vill du åka till Paris?**". Den bearbetade bara din direkta fråga vid den tidpunkt användaren ställde den.
+• En enkel agent som bara använder promptteknik kanske bara svarar: **"Okej, när vill du åka till Paris?**". Den bearbetade bara din direkta fråga när användaren ställde den.
 
-• En agent som använder kontektsengineeringstrategierna som behandlats skulle göra mycket mer. Innan den ens svarar kan dess system:
+• En agent som använder de kontexttekniska strategier vi har gått igenom skulle göra mycket mer. Innan den ens svarar skulle systemet kanske:
 
-  ◦ **Kontrollera din kalender** för lediga datum (hämta realtidsdata).
+  ◦ **Kontrollera din kalender** för att hitta lediga datum (och hämta aktuell information).
 
- ◦ **Minnas tidigare resepreferenser** (från långtidsminnet) som ditt föredragna flygbolag, budget eller om du föredrar direktflyg.
+ ◦ **Komma ihåg tidigare resepreferenser** (från långtidsminnet) som ditt föredragna flygbolag, din budget eller om du föredrar direktflyg.
 
- ◦ **Identifiera tillgängliga verktyg** för flyg- och hotellbokning.
+ ◦ **Hitta tillgängliga verktyg** för att boka flyg och hotell.
 
-- Sedan kan ett exempel på svar vara: "Hej [Ditt namn]! Jag ser att du är ledig första veckan i oktober. Ska jag leta efter direktflyg till Paris med [föredraget flygbolag] inom din vanliga budget på [budget]?". Detta rikare, kontextmedvetna svar visar kraften i kontektsengineering.
+- Sedan skulle ett exempel på svar kunna vara: ”Hej [Your Name]! Jag ser att du är ledig första veckan i oktober. Ska jag leta efter direktflyg till Paris [Preferred Airline] inom din vanliga budget på [Budget]?” Det här mer innehållsrika och kontextmedvetna svaret visar kraften i kontextteknik.
 
 ## Vanliga kontextfel
 
-### Kontekstförgiftning
+### Kontextförgiftning
 
-**Vad det är:** När en hallucination (felaktig information genererad av LLM) eller ett fel kommer in i kontexten och refereras till upprepade gånger, vilket gör att agenten strävar efter omöjliga mål eller utvecklar nonsensstrategier.
+**Vad det är:** När en hallucination (felaktig information som genererats av LLM:en) eller ett fel förs in i kontexten och hänvisas till upprepade gånger, vilket får agenten att eftersträva omöjliga mål eller utveckla nonsensartade strategier.
 
-**Vad man ska göra:** Implementera **kontextvalidering** och **karantän**. Validera information innan den läggs till i långtidsminnet. Om potentiell förgiftning upptäcks, starta nya kontexttrådar för att förhindra att den dåliga informationen sprids.
+**Vad man kan göra:** Inför **validering av kontext** och **karantän**. Validera information innan den läggs till i långtidsminnet. Om en möjlig förgiftning upptäcks, starta nya kontexttrådar för att förhindra att den felaktiga informationen sprids.
 
-**Exempel på resebokning:** Din agent hallucinerar ett **direktflyg från en liten lokal flygplats till en avlägsen internationell stad** som faktiskt inte erbjuder internationella flyg. Denna icke-existerande flyginformation sparas i kontexten. Senare, när du ber agenten boka, fortsätter den att försöka hitta biljetter för denna omöjliga rutt, vilket leder till upprepade fel.
+**Exempel: resebokning:** Din agent hallucinerar fram ett **direktflyg från en liten lokal flygplats till en avlägsen internationell stad** som faktiskt inte erbjuder internationella flyg. Den här flygningen, som inte finns, sparas i kontexten. Senare, när du ber agenten att boka, fortsätter den att leta efter biljetter på den omöjliga rutten, vilket leder till upprepade fel.
 
-**Lösning:** Implementera ett steg som **validerar flygningarnas existens och rutter med ett realtids-API** _innan_ flyginformationen läggs till i agentens arbetskontext. Om valideringen misslyckas sätts den felaktiga informationen i "karantän" och används inte vidare.
+**Lösning:** Inför ett steg som **kontrollerar att flyget och rutten finns med hjälp av ett API med realtidsdata** _innan_ flyguppgiften läggs till i agentens arbetskontext. Om valideringen misslyckas sätts den felaktiga informationen i ”karantän” och används inte mer.
 
 ### Kontextdistraktion
 
-**Vad det är:** När kontexten blir så stor att modellen fokuserar för mycket på det ackumulerade historiken istället för att använda det den lärt sig under träning, vilket leder till repetitiva eller oanvändbara handlingar. Modeller kan börja göra misstag även innan kontextfönstret är fullt.
+**Vad det är:** När kontexten blir så stor att modellen fokuserar för mycket på den samlade historiken i stället för att använda det den lärt sig under träningen, vilket leder till upprepade eller ohjälpsamma åtgärder. Modeller kan börja göra misstag redan innan kontextfönstret är fullt.
 
-**Vad man ska göra:** Använd **kontextsummering**. Komprimera periodvis ackumulerad information till kortare sammanfattningar, behåll viktiga detaljer medan redundanta historik tas bort. Detta hjälper till att "återställa" fokus.
+**Vad man kan göra:** Använd **sammanfattning av kontext**. Komprimera regelbundet den samlade informationen till kortare sammanfattningar. Behåll viktiga detaljer och ta bort överflödig historik. Det hjälper till att ”återställa” fokus.
 
-**Exempel på resebokning:** Du har diskuterat olika drömresmål länge, inklusive en detaljerad berättelse om din backpackingresa för två år sedan. När du slutligen säger **"hitta mig ett billigt flyg för nästa månad,"** fastnar agenten i gamla, irrelevanta detaljer och fortsätter fråga om din backpackingutrustning eller tidigare resplaner, medan den ignorerar din aktuella begäran.
+**Exempel: resebokning:** Ni har länge diskuterat olika drömresmål, bland annat en detaljerad återberättelse av din ryggsäcksresa från två år sedan. När du till slut ber agenten att **"hitta ett billigt flyg åt mig för** **nästa månad****,"** fastnar agenten i de gamla, irrelevanta detaljerna och fortsätter att fråga om din packning eller tidigare resplaner, i stället för att ta hänsyn till din aktuella begäran.
 
-**Lösning:** Efter ett visst antal turer eller när kontexten blir för stor bör agenten **sammanfatta de senaste och mest relevanta delarna av samtalet** – med fokus på dina aktuella resdatum och resmål – och använda den kondenserade sammanfattningen för nästa LLM-anrop, samtidigt som mindre relevant historik slängs.
+**Lösning:** Efter ett visst antal turer eller när kontexten blir för stor bör agenten **sammanfatta de senaste och mest relevanta delarna av samtalet** – med fokus på dina aktuella resedatum och resmål – och använda den kondenserade sammanfattningen för nästa LLM-anrop, samtidigt som mindre relevant historisk chattinformation tas bort.
 
 ### Kontextförvirring
 
-**Vad det är:** När onödig kontext, ofta i form av för många tillgängliga verktyg, gör att modellen genererar dåliga svar eller anropar irrelevanta verktyg. Mindre modeller är särskilt utsatta för detta.
+**Vad det är:** När onödig kontext, ofta i form av för många tillgängliga verktyg, får modellen att generera dåliga svar eller anropa irrelevanta verktyg. Mindre modeller är särskilt benägna att drabbas av detta.
 
-**Vad man ska göra:** Implementera **verktygshantering** med hjälp av RAG-tekniker. Spara verktygsbeskrivningar i en vektordatabas och välj _endast_ de mest relevanta verktygen för varje specifik uppgift. Forskning visar att begränsa verktyg till färre än 30 är effektivt.
+**Vad man kan göra:** Inför **hantering av verktygsuppsättningen** med RAG-tekniker. Lagra verktygsbeskrivningar i en vektordatabas och välj ut _endast_ de mest relevanta verktygen för varje specifik uppgift. Forskning visar att antalet valda verktyg bör begränsas till färre än 30.
 
-**Exempel på resebokning:** Din agent har tillgång till dussintals verktyg: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations` osv. Du frågar, **"Vad är bästa sättet att ta sig runt i Paris?"** På grund av det stora antalet verktyg blir agenten förvirrad och försöker anropa `book_flight` _inom_ Paris, eller `rent_car` trots att du föredrar kollektivtrafik, eftersom verktygsbeskrivningarna kan överlappa eller modellen helt enkelt inte kan avgöra det bästa.
+**Exempel: resebokning:** Din agent har tillgång till dussintals verktyg: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, osv. Du frågar: **"Vad är det bästa sättet att ta sig runt i Paris?"** På grund av det stora antalet verktyg blir agenten förvirrad och försöker anropa `book_flight` _inom_ Paris, eller `rent_car` trots att du föredrar kollektivtrafik, eftersom verktygsbeskrivningarna kan överlappa eller så kan agenten helt enkelt inte avgöra vilket verktyg som är bäst.
 
-**Lösning:** Använd **RAG över verktygsbeskrivningarna**. När du frågar om att ta sig runt i Paris hämtar systemet dynamiskt _endast_ de mest relevanta verktygen som `rent_car` eller `public_transport_info` baserat på din fråga, och presenterar en fokuserad "loadout" av verktyg till LLM.
+**Lösning:** Använd **RAG för verktygsbeskrivningar**. När du frågar om hur man tar sig runt i Paris hämtar systemet dynamiskt _endast_ de mest relevanta verktygen, till exempel `rent_car` eller `public_transport_info` utifrån din fråga, och presenterar en fokuserad verktygsuppsättning för LLM:en.
 
-### Kontektskrock
+### Kontextkonflikt
 
-**Vad det är:** När motstridig information finns inom kontexten, vilket leder till inkonsekvent resonemang eller dåliga slutliga svar. Detta händer ofta när information kommer i omgångar och tidiga felaktiga antaganden kvarstår i kontexten.
+**Vad det är:** När kontexten innehåller motstridig information, vilket leder till inkonsekventa resonemang eller dåliga slutliga svar. Detta händer ofta när information tillkommer i omgångar och tidiga, felaktiga antaganden finns kvar i kontexten.
 
-**Vad man ska göra:** Använd **kontextbeskärning** och **avlastning**. Beskärning innebär att ta bort föråldrad eller motstridig information när nya detaljer anländer. Avlastning ger modellen en separat "anteckningsyta" för att bearbeta information utan att störa huvudkontexten.
+**Vad man kan göra:** Använd **rensning av kontext** och **avlastning**. Rensning innebär att inaktuell eller motstridig information tas bort när nya uppgifter tillkommer. Avlastning ger modellen en separat ”anteckningsyta” där den kan bearbeta information utan att belasta huvudkontexten.
 
+**Exempel på resebokning:** Inledningsvis säger du till din agent, **"Jag vill flyga i ekonomiklass."** Senare under samtalet ändrar du dig och säger, **"Förresten, på den här resan tar vi business class."** Om båda instruktionerna finns kvar i kontexten kan agenten få motstridiga sökresultat eller bli osäker på vilken preferens den ska prioritera.
 
-**Exempel på resebokning:** Du berättar initialt för din agent, **"Jag vill flyga ekonomiklass."** Senare i samtalet ändrar du dig och säger, **"Egentligen, för denna resa, låt oss ta business class."** Om båda instruktionerna finns kvar i kontexten kan agenten få motstridiga sökresultat eller bli förvirrad om vilken preferens som ska prioriteras.
+**Lösning:** Implementera **kontextgallring**. När en ny instruktion motsäger en gammal tas den äldre instruktionen bort eller åsidosätts uttryckligen i kontexten. Alternativt kan agenten använda ett **anteckningsblock** för att reda ut motstridiga preferenser innan den fattar ett beslut, så att endast den slutliga, konsekventa instruktionen styr dess handlingar.
 
-**Lösning:** Implementera **kontextbeskärning**. När en ny instruktion motsäger en gammal, tas den äldre instruktionen bort eller skrivs uttryckligen över i kontexten. Alternativt kan agenten använda en **anteckningsbok** för att förena motstridiga preferenser innan beslut fattas, vilket säkerställer att endast den slutliga, konsekventa instruktionen styr dess handlingar.
+## Har du fler frågor om kontextutformning?
 
-## Har du fler frågor om kontextteknik?
-
-Gå med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) för att träffa andra lärande, delta i kontorstid och få svar på dina AI Agents-frågor.
+Gå med i [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) för att träffa andra som lär sig, delta i öppna frågestunder och få svar på dina frågor om AI-agenter.
 ## Föregående lektion
 
-[Agentic Protocols](../11-agentic-protocols/README.md)
+[Agentiska protokoll](../11-agentic-protocols/README.md)
 
 ## Nästa lektion
 
-[Memory for AI Agents](../13-agent-memory/README.md)
+[Minne för AI-agenter](../13-agent-memory/README.md)
 
 ---
 

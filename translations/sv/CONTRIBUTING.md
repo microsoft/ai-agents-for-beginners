@@ -1,28 +1,28 @@
 # Bidra
 
-Detta projekt välkomnar bidrag och förslag. De flesta bidrag kräver att du godkänner ett bidragsavtal (CLA) där du intygar att du har rätt att, och faktiskt gör det, ge oss rättigheterna att använda ditt bidrag. För detaljer, besök <https://cla.opensource.microsoft.com>.
+Det här projektet välkomnar bidrag och förslag. För de flesta bidrag måste du godkänna ett licensavtal för bidragsgivare (CLA) där du intygar att du har rätt att bevilja oss, och faktiskt beviljar oss, rätten att använda ditt bidrag. Mer information finns på <https://cla.opensource.microsoft.com>.
 
-När du skickar in en pull-begäran kommer en CLA-bot automatiskt att avgöra om du behöver tillhandahålla ett CLA och märka pull-begäran på lämpligt sätt. Följ instruktionerna från boten. Du behöver bara göra detta en gång för alla repositories som använder Microsoft CLA.
+När du skickar in en pull request avgör en CLA-bot automatiskt om du behöver tillhandahålla ett CLA och markerar pull requesten därefter. Följ instruktionerna från boten. Du behöver bara göra detta en gång för alla kodarkiv som använder Microsoft CLA.
 
 ## Uppförandekod
 
-Detta projekt har antagit [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). För mer information, se [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) eller kontakta [opencode@microsoft.com](mailto:opencode@microsoft.com) med ytterligare frågor eller kommentarer.
+Det här projektet har antagit [Microsofts uppförandekod för öppen källkod](https://opensource.microsoft.com/codeofconduct/). Mer information finns i [vanliga frågor om uppförandekoden](https://opensource.microsoft.com/codeofconduct/faq/) eller kontakta [opencode@microsoft.com](mailto:opencode@microsoft.com) om du har fler frågor eller synpunkter.
 
-## Riktlinjer för pull-begäran
+## Riktlinjer för pull requests
 
-- Håll varje pull-begäran fokuserad på en logisk ändring.
-- Testa berörda anteckningsböcker och kodexempel innan du skickar in.
-- Uppdatera relevant lektionsdokumentation vid tillägg eller ändring av exempel.
-- Redigera endast engelska källinnehåll. Översättningar hanteras av den automatiserade översättningsarbetsflödet.
-- Begå inte inloggningsuppgifter, `.env`-filer, tillfälliga filer eller genererade utvecklingsartefakter.
+- Begränsa varje pull request till en logisk ändring.
+- Testa berörda anteckningsböcker och kodexempel innan du skickar in dem.
+- Uppdatera relevant lektionsdokumentation när du lägger till eller ändrar ett exempel.
+- Redigera endast engelskt källinnehåll. Översättningar hanteras av det automatiserade översättningsflödet.
+- Checka inte in autentiseringsuppgifter, `.env` filer, tillfälliga filer eller genererade utvecklingsartefakter.
 
-## Redaktionellt omfång och tredjepartsprodukter
+## Redaktionellt omfång och produkter från tredje part
 
-Denna kursplan fokuserar på Microsoft-teknologier och leverantörsneutrala öppna standarder. Bidrag bör tjäna ett klart utbildningssyfte och får inte primärt vara avsedda att introducera eller marknadsföra en tredjeparts kommersiell produkt, hostad tjänst, modellrouter, SDK, MCP-server eller annan leverantörsspecifik lösning.
+Den här läroplanen fokuserar på Microsoft-teknik och leverantörsneutrala, öppna standarder. Bidrag ska ha ett tydligt utbildningssyfte och får inte i första hand syfta till att introducera eller marknadsföra en kommersiell produkt från tredje part, en värdtjänst, en modellrouter, ett SDK, en MCP-server eller något annat leverantörsspecifikt erbjudande.
 
-Öppen källkod och tredjepartsberoenden kan nämnas när de är nödvändiga för att förklara en öppen standard eller interoperabilitetsscenario, presenteras neutralt och inte är centrerade kring en leverantörs produkt eller hostade slutpunkt. Om ditt föreslagna bidrag inkluderar en leverantörsspecifik produkt eller tjänst, öppna en issue och få godkännande från underhållaren innan du skickar en pull-begäran.
+Programvara med öppen källkod och beroenden från tredje part får nämnas när de behövs för att förklara en öppen standard eller ett interoperabilitetsscenario, presenteras neutralt och inte står i centrum för en leverantörs produkt eller värdbaserade slutpunkt. Om ditt föreslagna bidrag innehåller en leverantörsspecifik produkt eller tjänst ska du skapa ett ärende och få godkännande från en underhållsansvarig innan du skickar in en pull request.
 
-Bidragsgivare måste avslöja eventuell relevant anställning, ägande, sponsorering eller annan anknytning till en produkt eller tjänst som nämns i deras bidrag. Inkludera inte obekräftade påståenden om prissättning, prestanda, säkerhet, sekretess eller jämförelser. Körbara exempel får som standard inte sända inlärares data eller utföra offentliga åtgärder via en extern tredjepartstjänst.
+Bidragsgivare måste uppge eventuell relevant anställning, äganderätt, sponsring eller annan anknytning till en produkt eller tjänst som nämns i bidraget. Ta inte med obestyrkta påståenden om pris, prestanda, säkerhet, integritet eller jämförelser. Körbara exempel får inte som standard överföra elevdata eller utföra offentliga åtgärder via en extern tjänst från tredje part.
 
 ---
 

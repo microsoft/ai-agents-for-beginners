@@ -1,24 +1,24 @@
-# โครงสร้างสมุดบันทึก
+# โครงสร้างของโน้ตบุ๊ก
 
-Jupyter notebooks เป็นเอกสาร JSON ที่มีโครงสร้างระดับสูงดังนี้:
+โน้ตบุ๊ก Jupyter เป็นเอกสาร JSON ที่มีโครงสร้างระดับสูงดังนี้:
 
-- `nbformat` and `nbformat_minor`
+- `nbformat` และ `nbformat_minor`
 - `metadata`
-- `cells` (a list of markdown and code cells)
+- `cells` (รายการของเซลล์ Markdown และเซลล์โค้ด)
 
-When editing `.ipynb` files programmatically:
+เมื่อแก้ไข `.ipynb` ไฟล์ด้วยโปรแกรม:
 
-- Preserve `nbformat` and `nbformat_minor` from the template.
-- Keep `cells` as an ordered list; do not reorder unless intentional.
-- For code cells, set `execution_count` to `null` when unknown.
-- For code cells, set `outputs` to an empty list when scaffolding.
-- For markdown cells, keep `cell_type="markdown"` and `metadata={}`.
+- คง `nbformat` และ `nbformat_minor` จากเทมเพลตไว้
+- เก็บ `cells` ไว้เป็นรายการตามลำดับ อย่าจัดเรียงใหม่ เว้นแต่ตั้งใจ
+- สำหรับเซลล์โค้ด ให้กำหนด `execution_count` เป็น `null` เมื่อไม่ทราบค่า
+- สำหรับเซลล์โค้ด ให้กำหนด `outputs` เป็นรายการว่างเมื่อสร้างโครงตั้งต้น
+- สำหรับเซลล์ Markdown ให้คง `cell_type="markdown"` และ `metadata={}`.
 
-Prefer scaffolding from the bundled templates or `new_notebook.py` (for example, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) instead of hand-authoring raw notebook JSON.
+ควรสร้างโครงตั้งต้นจากเทมเพลตที่รวมมาให้ หรือ `new_notebook.py` (ตัวอย่างเช่น, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) แทนการเขียน JSON ของโน้ตบุ๊กดิบด้วยตนเอง
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-คำปฏิเสธความรับผิดชอบ:
-เอกสารฉบับนี้ถูกแปลโดยใช้บริการแปลด้วยปัญญาประดิษฐ์ Co-op Translator (https://github.com/Azure/co-op-translator) แม้เราจะพยายามให้การแปลมีความถูกต้อง โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้องได้ เอกสารต้นฉบับในภาษาต้นทางควรถือเป็นแหล่งข้อมูลหลักที่เชื่อถือได้ สำหรับข้อมูลสำคัญ แนะนำให้ใช้บริการแปลโดยนักแปลมืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่เกิดจากการใช้การแปลฉบับนี้
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->
