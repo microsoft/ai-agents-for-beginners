@@ -263,6 +263,14 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
+Each test case checks the one fact that makes the answer right, with a few accepted ways to write it:
+
+```python
+{"input": "How fast is standard shipping?", "expected": ["3-5", "3 to 5", "3 and 5", "three to five"]}
+```
+
+Leave out words that any on-topic answer repeats, such as "business days", because a wrong answer contains them too. The notebook also runs the gate on a known-bad agent to show that it gets blocked. Keyword matching can't see negation ("has not shipped" still contains "shipped"), so use an LLM-as-judge or a framework evaluator in production (see [Lesson 10](../10-ai-agents-production/README.md)).
+
 Read every line — the notebook keeps the primitives deliberately small so nothing is hidden behind a framework call.
 
 ## Validating a Deployed Agent with Smoke Tests
