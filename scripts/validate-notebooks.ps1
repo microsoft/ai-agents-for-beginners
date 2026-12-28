@@ -55,7 +55,7 @@
 
 .PARAMETER OutputDir
     Where executed copies, per-notebook logs, and results.json are written.
-    Default: $env:TEMP\aiab-nbval
+    Default: the system temporary directory, under 'aiab-nbval'.
 
 .EXAMPLE
     pwsh scripts/validate-notebooks.ps1 -List
@@ -78,7 +78,7 @@ param(
     [switch]$All,
     [int]$Retries = 2,
     [int]$RetryDelaySeconds = 20,
-    [string]$OutputDir = (Join-Path $env:TEMP 'aiab-nbval')
+    [string]$OutputDir = (Join-Path ([System.IO.Path]::GetTempPath()) 'aiab-nbval')
 )
 
 $ErrorActionPreference = 'Stop'
