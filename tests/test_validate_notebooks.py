@@ -22,6 +22,7 @@ class NotebookTrustTests(unittest.TestCase):
         self.runner = scripts / RUNNER.name
         shutil.copyfile(RUNNER, self.runner)
         self.calls = self.root / "interpreter-calls.jsonl"
+        self.cwd = self.root
         self.output = self.root / "output"
         self.marker = self.root / "notebook-executed"
         self.interpreter = self.root / "stub-python.ps1"
@@ -72,7 +73,7 @@ class NotebookTrustTests(unittest.TestCase):
                 "-OutputDir", str(self.output),
                 *arguments,
             ],
-            cwd=self.root,
+            cwd=self.cwd,
             env=self.env,
             capture_output=True,
             text=True,
@@ -151,6 +152,26 @@ class NotebookTrustTests(unittest.TestCase):
                 self.assertEqual(rows["Status"], "PASS")
                 self.assertFalse(self.marker.exists())
                 self.calls.unlink()
+
+    def test_relative_output_dir_is_resolved_from_the_calling_directory(self):
+        self.cwd = self.root / "caller"
+        self.cwd.mkdir()
+        self.output = Path("run output")
+        result = self.run_runner("-TrustSelectedNotebooks", "-Filter", "01-*")
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        output = self.cwd / self.output
+        row = json.loads((output / "results.json").read_text(encoding="utf-8-sig"))
+        self.assertTrue(Path(row["Log"]).is_file())
+        self.assertTrue(Path(row["Log"]).parent.samefile(output))
+        calls = [
+            json.loads(line)
+            for line in self.calls.read_text(encoding="utf-8-sig").splitlines()
+        ]
+        execution = next(call for call in calls if "--execute" in call)
+        target = Path(execution[execution.index("--output-dir") + 1])
+        self.assertTrue(target.is_absolute())
+        self.assertTrue(target.samefile(output))
 
     def test_deliberate_all_execution_includes_all_discovered_notebooks(self):
         result = self.run_runner("-All", "-TrustSelectedNotebooks")
