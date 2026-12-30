@@ -11,6 +11,26 @@ def message(method: str) -> JSONRPCMessage:
     return JSONRPCNotification(jsonrpc="2.0", method=method)
 
 
+class PrimingEventTests(unittest.IsolatedAsyncioTestCase):
+    async def test_priming_events_are_cursors_not_messages(self) -> None:
+        with PersistentEventStore(":memory:") as persistent:
+            for store in (SimpleEventStore(), persistent):
+                with self.subTest(store=type(store).__name__):
+                    # A reconnect can issue a new cursor before the first message.
+                    first = await store.store_event("stream-a", None)
+                    second = await store.store_event("stream-a", None)
+                    self.assertNotEqual(first, second)
+                    expected = message("notifications/progress")
+                    event_id = await store.store_event("stream-a", expected)
+
+                    for cursor in (first, second):
+                        callback = AsyncMock()
+                        with self.assertNoLogs("event_store", level="ERROR"):
+                            stream = await store.replay_events_after(cursor, callback)
+                        self.assertEqual(stream, "stream-a")
+                        callback.assert_awaited_once_with(EventMessage(expected, event_id))
+
+
 class SimpleEventStoreTests(unittest.IsolatedAsyncioTestCase):
     async def test_replay_is_limited_to_original_stream(self) -> None:
         store = SimpleEventStore()
