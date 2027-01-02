@@ -510,8 +510,8 @@
     "language_code": "mr"
   },
   "14-microsoft-agent-framework/README.md": {
-    "original_hash": "8092fc73ee318141aecf6a8ea3e2a893a9f1f2bd6757822b1c7e7318a72c6930",
-    "translation_date": "2026-12-19T05:40:17+00:00",
+    "original_hash": "ae2b4bd54c72eb7339fcb0fca6d3fbffafc7e6f2688814262c14427c755912d8",
+    "translation_date": "2027-01-02T08:46:19+00:00",
     "source_file": "14-microsoft-agent-framework/README.md",
     "language_code": "mr"
   },
@@ -522,8 +522,8 @@
     "language_code": "mr"
   },
   "14-microsoft-agent-framework/code-samples/14-conditional-workflow.ipynb": {
-    "original_hash": "3b92920ffe479e9de9e7f06a7bac0034e8d09168e45b861c0b695cf62f059b75",
-    "translation_date": "2026-12-19T04:13:29+00:00",
+    "original_hash": "26d141f1dc46d45e462c3b92d3e7a6a24fc9686b47a3b4b648816db802f3d012",
+    "translation_date": "2027-01-02T08:57:42+00:00",
     "source_file": "14-microsoft-agent-framework/code-samples/14-conditional-workflow.ipynb",
     "language_code": "mr"
   },
@@ -534,14 +534,14 @@
     "language_code": "mr"
   },
   "14-microsoft-agent-framework/code-samples/14-human-loop.ipynb": {
-    "original_hash": "025d329a6c39bae813b6ddd5073093edc33c7cf79efc5507d759a6c80a7d3df5",
-    "translation_date": "2026-12-19T04:12:17+00:00",
+    "original_hash": "b7a1ba2f67cc4f11338f42807ce20aa427c3ed158cb484017e10269294f4b341",
+    "translation_date": "2027-01-02T08:54:36+00:00",
     "source_file": "14-microsoft-agent-framework/code-samples/14-human-loop.ipynb",
     "language_code": "mr"
   },
   "14-microsoft-agent-framework/code-samples/14-middleware.ipynb": {
-    "original_hash": "063b8b268932df3fa92ded5d1504dcc0b5d7b60878509bdcbc1c898decf1050d",
-    "translation_date": "2026-12-19T04:16:03+00:00",
+    "original_hash": "0c170a32bd9cf3a2d28d0b850ad8aafafc8ab1e263014e597203f6b301739589",
+    "translation_date": "2027-01-02T09:00:42+00:00",
     "source_file": "14-microsoft-agent-framework/code-samples/14-middleware.ipynb",
     "language_code": "mr"
   },
