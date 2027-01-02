@@ -55,6 +55,7 @@
 
 .PARAMETER OutputDir
     Where executed copies, per-notebook logs, and results.json are written.
+    Relative paths are resolved from the directory where you invoke the script.
     Default: $env:TEMP\aiab-nbval
 
 .EXAMPLE
@@ -159,7 +160,7 @@ if (-not (Test-Path $envFile) -and -not $env:AZURE_AI_PROJECT_ENDPOINT) {
     Write-Warning "No .env at repo root and AZURE_AI_PROJECT_ENDPOINT is not set. Notebooks that call Azure will fail. See .env.example."
 }
 
-New-Item -ItemType Directory -Force -Path $OutputDir | Out-Null
+$OutputDir = (New-Item -ItemType Directory -Force -Path $OutputDir).FullName
 Push-Location $RepoRoot
 try {
     $rows = @()
