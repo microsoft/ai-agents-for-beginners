@@ -168,6 +168,8 @@ Let's say we want an AI agent to **"Book me a trip to Paris."**
 
 **Solution:** Implement **context pruning**. When a new instruction contradicts an old one, the older instruction is removed or explicitly overridden in the context. Alternatively, the agent can use a **scratchpad** to reconcile conflicting preferences before deciding, ensuring only the final, consistent instruction guides its actions.
 
+In the [chat history notebook](./code_samples/12-chat_summarization.ipynb), check which details the agent saves before it recommends Greek islands. Remove the budget from `scratchpad["preferences"]` and rerun just the last code cell. Compare the two inputs. If the agent mentions a price, how can you tell whether the traveler supplied it?
+
 ## Got More Questions About Context Engineering?
 
 Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet with other learners, attend office hours and get your AI Agents questions answered.
