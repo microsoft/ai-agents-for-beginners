@@ -131,7 +131,7 @@ Scaling an agent is different from scaling a stateless web API, because each req
 
 **Model routing.** Not every request needs your most capable (and most expensive) model. Route simple requests — intent classification, short factual answers — to a small, fast model, and reserve the large model for genuine reasoning. Foundry's **Model Router** can do this for you, or you can implement a lightweight classifier yourself. You will build the DIY version in the lab.
 
-**Response caching.** Many support queries are near-duplicates ("how do I reset my password?"). Cache answers to common questions and serve them without hitting the model at all. Even a modest cache hit rate meaningfully cuts cost and latency.
+**Response caching.** Many support queries are near-duplicates ("how do I reset my password?"). Cache answers to common questions and serve them without hitting the model at all. Even a modest cache hit rate meaningfully cuts cost and latency. If the prompt includes customer data, put the customer in the cache key, or one customer can get another customer's answer.
 
 **Concurrency and backpressure.** Model providers have rate limits. Bound your concurrency, use retries with exponential backoff, and fail gracefully (a queued "we're on it" response beats a 500).
 
@@ -230,8 +230,9 @@ The notebook is organised so each production concern is a self-contained, runnab
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
-    # 1. Serve from cache when we can.
-    cached = response_cache.get(normalize(query))
+    # 1. Serve from cache when we can. Answers can use customer memory, so the key includes the customer.
+    key = (customer_id, normalize(query))
+    cached = response_cache.get(key)
     if cached:
         return cached
 
@@ -245,7 +246,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
         response = await support_agent.run(query, model=model)
 
     # 4. Cache and return.
-    response_cache.set(normalize(query), response.text)
+    response_cache.set(key, response.text)
     return response.text
 ```
 
