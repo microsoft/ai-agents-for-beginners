@@ -261,7 +261,10 @@ Both agents receive the original request independently. The planner creates an i
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
     if event.type == "output":
-        print(f"{event.executor_id}: {event.data.text}")
+        # Each answer arrives in parts and then in full: print the full text.
+        for content in event.data.contents:
+            if content.type == "text" and content.merge_mode == "replace":
+                print(f"{event.executor_id}: {content.text}")
 ```
 
 If the planner must use the researcher's findings, use a sequential edge instead of fan-out:
