@@ -4,67 +4,67 @@
 
 ### မိတ်ဆက်
 
-ဤသင်ခန်းစာတွင် အောက်ပါတို့ကို လေ့လာမည်-
+ဤသင်ခန်းစာတွင် အောက်ပါတို့ကို လေ့လာပါမည်။
 
-- Microsoft Agent Framework ၏ အဓိကလုပ်ဆောင်ချက်များနှင့် တန်ဖိုးကို နားလည်ခြင်း  
+- Microsoft Agent Framework ကို နားလည်ခြင်း- အဓိကအင်္ဂါရပ်များနှင့် တန်ဖိုး  
 - Microsoft Agent Framework ၏ အဓိကသဘောတရားများကို လေ့လာခြင်း
 - အဆင့်မြင့် MAF ပုံစံများ- Workflows၊ Middleware နှင့် Memory
 
 ## သင်ယူမှုရည်မှန်းချက်များ
 
-ဤသင်ခန်းစာကို ပြီးဆုံးသောအခါ အောက်ပါတို့ကို လုပ်ဆောင်နိုင်မည်-
+ဤသင်ခန်းစာကို ပြီးဆုံးသောအခါ အောက်ပါတို့ကို လုပ်ဆောင်နိုင်ပါမည်။
 
-- Microsoft Agent Framework ကို အသုံးပြု၍ ထုတ်လုပ်ရေးအတွက် အသင့်ဖြစ်သော AI အေးဂျင့်များ တည်ဆောက်ခြင်း
-- သင်၏ Agentic အသုံးပြုမှုအခြေအနေများတွင် Microsoft Agent Framework ၏ အဓိကလုပ်ဆောင်ချက်များကို အသုံးချခြင်း
-- Workflows၊ Middleware နှင့် Observability အပါအဝင် အဆင့်မြင့်ပုံစံများကို အသုံးပြုခြင်း
+- Microsoft Agent Framework ကို အသုံးပြု၍ ထုတ်လုပ်မှုပတ်ဝန်းကျင်အတွက် အသင့်ဖြစ်သော AI Agent များ တည်ဆောက်ခြင်း
+- သင်၏ Agentic အသုံးပြုမှုကိစ္စများတွင် Microsoft Agent Framework ၏ အဓိကအင်္ဂါရပ်များကို အသုံးချခြင်း
+- Workflows၊ middleware နှင့် observability အပါအဝင် အဆင့်မြင့်ပုံစံများကို အသုံးပြုခြင်း
 
 ## ကုဒ်နမူနာများ 
 
-အတွက် ကုဒ်နမူနာများကို [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) ဤ repository ရှိ `xx-python-agent-framework` နှင့် `xx-dotnet-agent-framework` ဖိုင်များအောက်တွင် တွေ့နိုင်သည်။
+ကုဒ်နမူနာများကို [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) ဤ repository အတွင်းရှိ `xx-python-agent-framework` နှင့် `xx-dotnet-agent-framework` ဖိုင်များတွင် တွေ့နိုင်ပါသည်။
 
 ## Microsoft Agent Framework ကို နားလည်ခြင်း
 
 ![Framework မိတ်ဆက်](../../../translated_images/my/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) သည် AI အေးဂျင့်များ တည်ဆောက်ရန် Microsoft ၏ ပေါင်းစည်းထားသော framework ဖြစ်သည်။ ထုတ်လုပ်ရေးနှင့် သုတေသနပတ်ဝန်းကျင် နှစ်မျိုးစလုံးတွင် တွေ့ရသော ကျယ်ပြန့်သည့် agentic အသုံးပြုမှုအခြေအနေများကို ကိုင်တွယ်နိုင်ရန် လိုက်လျောညီထွေမှု ပေးစွမ်းပြီး၊ ဥပမာများမှာ-
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) သည် AI agent များ တည်ဆောက်ရန် Microsoft ၏ ပေါင်းစည်းထားသော framework ဖြစ်သည်။ ထုတ်လုပ်မှုပတ်ဝန်းကျင်နှင့် သုတေသနပတ်ဝန်းကျင်နှစ်မျိုးစလုံးတွင် တွေ့ရသော agent အသုံးပြုမှုကိစ္စ အမျိုးမျိုးကို ဖြေရှင်းနိုင်ရန် လိုက်လျောညီထွေရှိမှုကို ပေးစွမ်းပြီး၊ ၎င်းတို့တွင် အောက်ပါတို့ ပါဝင်သည်။
 
-- **အစဉ်လိုက် အေးဂျင့် စီမံညှိနှိုင်းမှု** အဆင့်ဆင့်လုပ်ဆောင်ရသော workflow များ လိုအပ်သည့် အခြေအနေများတွင်။
-- **တစ်ပြိုင်နက်တည်း စီမံညှိနှိုင်းမှု** အေးဂျင့်များက တစ်ချိန်တည်းတွင် လုပ်ငန်းများကို ပြီးမြောက်ရန် လိုအပ်သည့် အခြေအနေများတွင်။
-- **အုပ်စုချတ် စီမံညှိနှိုင်းမှု** အေးဂျင့်များက လုပ်ငန်းတစ်ခုတည်းအတွက် အတူတကွ ပူးပေါင်းလုပ်ဆောင်နိုင်သည့် အခြေအနေများတွင်။
-- **လွှဲပြောင်းပေးသည့် စီမံညှိနှိုင်းမှု** လုပ်ငန်းခွဲများ ပြီးစီးသည့်အခါ အေးဂျင့်များက လုပ်ငန်းကို အချင်းချင်း လွှဲပြောင်းပေးသည့် အခြေအနေများတွင်။
-- **Magnetic စီမံညှိနှိုင်းမှု** မန်နေဂျာအေးဂျင့်က လုပ်ငန်းစာရင်းတစ်ခုကို ဖန်တီး၊ ပြင်ဆင်ပြီး လုပ်ငန်းပြီးမြောက်ရန် အေးဂျင့်ခွဲများ၏ ညှိနှိုင်းမှုကို ကိုင်တွယ်သည့် အခြေအနေများတွင်။
+- **အစဉ်လိုက် Agent orchestration** အဆင့်လိုက် workflow များ လိုအပ်သည့် အခြေအနေများတွင်။
+- **တစ်ပြိုင်နက်တည်း orchestration** Agent များက အလုပ်များကို တစ်ချိန်တည်း ပြီးမြောက်ရန် လိုအပ်သည့် အခြေအနေများတွင်။
+- **အုပ်စုစကားဝိုင်း orchestration** Agent များက အလုပ်တစ်ခုတည်းတွင် အတူတကွ ပူးပေါင်းနိုင်သည့် အခြေအနေများတွင်။
+- **လွှဲပြောင်းပေးသည့် Orchestration** လုပ်ငန်းခွဲများ ပြီးဆုံးသည်နှင့် Agent များက တစ်ဦးထံမှ တစ်ဦးသို့ အလုပ်ကို လွှဲပြောင်းပေးသည့် အခြေအနေများတွင်။
+- **Magnetic Orchestration** မန်နေဂျာ agent တစ်ခုက အလုပ်စာရင်းကို ဖန်တီးပြင်ဆင်ပြီး အလုပ်ပြီးမြောက်စေရန် subagent များ၏ ညှိနှိုင်းဆောင်ရွက်မှုကို ကိုင်တွယ်သည့် အခြေအနေများတွင်။
 
-AI အေးဂျင့်များကို ထုတ်လုပ်ရေးပတ်ဝန်းကျင်တွင် အသုံးပြုနိုင်ရန် MAF တွင် အောက်ပါလုပ်ဆောင်ချက်များလည်း ပါဝင်သည်-
+AI Agent များကို ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် အသုံးပြုနိုင်ရန် MAF တွင် အောက်ပါအင်္ဂါရပ်များလည်း ပါဝင်သည်။
 
-- **စောင့်ကြည့်လေ့လာနိုင်မှု** OpenTelemetry ကို အသုံးပြုခြင်းဖြင့် AI အေးဂျင့်၏ လုပ်ဆောင်ချက်တိုင်း၊ tool ခေါ်ယူမှု၊ စီမံညှိနှိုင်းမှုအဆင့်များ၊ ဆင်ခြင်တွေးခေါ်မှုစီးဆင်းပုံများနှင့် Microsoft Foundry dashboard များမှတစ်ဆင့် စွမ်းဆောင်ရည်စောင့်ကြည့်ခြင်းတို့ကို ကြည့်ရှုနိုင်သည်။
-- **လုံခြုံရေး** အခန်းကဏ္ဍအခြေပြု ဝင်ရောက်ခွင့်၊ သီးသန့်ဒေတာကို ကိုင်တွယ်ခြင်းနှင့် တပ်ဆင်ပြီးသား အကြောင်းအရာဘေးကင်းရေးကဲ့သို့သော လုံခြုံရေးထိန်းချုပ်မှုများ ပါဝင်သည့် Microsoft Foundry တွင် အေးဂျင့်များကို တိုက်ရိုက်တင်ထားခြင်းဖြင့်။
-- **တည်တံ့နိုင်မှု** အေးဂျင့် thread များနှင့် workflow များကို ခေတ္တရပ်၊ ပြန်စတင်နိုင်ပြီး အမှားများမှ ပြန်လည်နာလန်ထူနိုင်သောကြောင့် ပိုမိုကြာရှည်သည့် လုပ်ငန်းစဉ်များကို လုပ်ဆောင်နိုင်သည်။
-- **ထိန်းချုပ်နိုင်မှု** လူသား၏ ခွင့်ပြုချက်လိုအပ်ကြောင်း လုပ်ငန်းများကို မှတ်သားထားနိုင်သည့် human-in-the-loop workflow များကို ပံ့ပိုးထားသည်။
+- **စောင့်ကြည့်လေ့လာနိုင်မှု** OpenTelemetry ကို အသုံးပြုခြင်းဖြင့် AI Agent ၏ လုပ်ဆောင်ချက်တိုင်း—tool ခေါ်ယူမှု၊ orchestration အဆင့်များ၊ reasoning လုပ်ငန်းစဉ်များနှင့် Microsoft Foundry dashboard များမှတစ်ဆင့် စွမ်းဆောင်ရည်စောင့်ကြည့်ခြင်းအပါအဝင်။
+- **လုံခြုံရေး** role-based access၊ သီးသန့်ဒေတာကို ကိုင်တွယ်မှုနှင့် ပါဝင်ပြီးသား အကြောင်းအရာလုံခြုံရေးတို့ကဲ့သို့ လုံခြုံရေးထိန်းချုပ်မှုများ ပါဝင်သည့် Microsoft Foundry တွင် agent များကို မူလအတိုင်း လက်ခံထားခြင်းဖြင့်။
+- **ခံနိုင်ရည်ရှိမှု** Agent thread များနှင့် workflow များကို ခေတ္တရပ်တန့်ခြင်း၊ ပြန်လည်စတင်ခြင်းနှင့် အမှားများမှ ပြန်လည်ရယူခြင်းတို့ ပြုလုပ်နိုင်သောကြောင့် ရေရှည်လုပ်ဆောင်ရသည့် လုပ်ငန်းစဉ်များကို ဆောင်ရွက်နိုင်သည်။
+- **ထိန်းချုပ်မှု** လူ၏ အတည်ပြုချက်လိုအပ်ကြောင်း အလုပ်များကို သတ်မှတ်မှတ်သားနိုင်သည့် human-in-the-loop workflow များကို ပံ့ပိုးထားသောကြောင့်။
 
-Microsoft Agent Framework သည် အောက်ပါနည်းလမ်းများဖြင့် အပြန်အလှန် လိုက်ဖက်လုပ်ဆောင်နိုင်မှုကိုလည်း အလေးထားသည်-
+Microsoft Agent Framework သည် အောက်ပါနည်းလမ်းများဖြင့် အပြန်အလှန်လုပ်ဆောင်နိုင်မှုကိုလည်း အလေးထားသည်။
 
-- **Cloud အမျိုးအစားမရွေး အသုံးပြုနိုင်ခြင်း** အေးဂျင့်များကို container များ၊ on-premises ပတ်ဝန်းကျင်နှင့် မတူညီသော cloud အများအပြားတွင် လုပ်ဆောင်နိုင်သည်။
-- **ပံ့ပိုးသူအမျိုးအစားမရွေး အသုံးပြုနိုင်ခြင်း** Azure OpenAI နှင့် OpenAI အပါအဝင် သင်နှစ်သက်ရာ SDK ဖြင့် အေးဂျင့်များကို ဖန်တီးနိုင်သည်။
-- **ဖွင့်လှစ်စံနှုန်းများကို ပေါင်းစပ်အသုံးပြုခြင်း** အေးဂျင့်များသည် Agent-to-Agent ကဲ့သို့သော protocol များကို အသုံးပြုနိုင်သည်(A2A) နှင့် Model Context Protocol (MCP) တို့ဖြင့် အခြားအေးဂျင့်များနှင့် tool များကို ရှာဖွေကာ အသုံးပြုနိုင်သည်။
-- **Plugin များနှင့် Connector များ** Microsoft Fabric၊ SharePoint၊ Pinecone နှင့် Qdrant ကဲ့သို့သော ဒေတာနှင့် memory ဝန်ဆောင်မှုများသို့ ချိတ်ဆက်နိုင်သည်။
+- **Cloud အမျိုးအစားမရွေး အသုံးပြုနိုင်ခြင်း** - Agent များသည် container များ၊ ကိုယ်ပိုင်စက်ရုံတွင်းစနစ်များနှင့် မတူညီသော cloud အများအပြားတွင် လုပ်ဆောင်နိုင်သည်။
+- **Provider အမျိုးအစားမရွေး အသုံးပြုနိုင်ခြင်း** - Azure OpenAI နှင့် OpenAI အပါအဝင် သင်နှစ်သက်ရာ SDK ဖြင့် Agent များကို ဖန်တီးနိုင်သည်။
+- **ဖွင့်လှစ်စံနှုန်းများကို ပေါင်းစပ်အသုံးပြုခြင်း** - Agent များသည် Agent-to-Agent ကဲ့သို့သော protocol များကို(A2A) နှင့် Model Context Protocol (MCP) တို့ကို အသုံးပြု၍ အခြား agent များနှင့် tool များကို ရှာဖွေပြီး အသုံးပြုနိုင်သည်။
+- **Plugin များနှင့် Connector များ** - Microsoft Fabric၊ SharePoint၊ Pinecone နှင့် Qdrant ကဲ့သို့သော ဒေတာနှင့် memory ဝန်ဆောင်မှုများသို့ ချိတ်ဆက်နိုင်သည်။
 
-Microsoft Agent Framework ၏ အဓိကသဘောတရားအချို့တွင် ဤလုပ်ဆောင်ချက်များကို မည်သို့အသုံးချထားသည်ကို ကြည့်ကြရအောင်။
+ဤအင်္ဂါရပ်များကို Microsoft Agent Framework ၏ အဓိကသဘောတရားအချို့တွင် မည်သို့အသုံးချထားသည်ကို ကြည့်ကြပါစို့။
 
-သင်၏ Microsoft Agent Framework ကုဒ်ကို စက်တွင်းတွင် လုပ်ဆောင်ပါ၊ Microsoft Foundry တွင် hosted agent အဖြစ် ဖြန့်ချိပါ၊ သို့မဟုတ် Foundry prompt agent တစ်ခုနှင့် ချိတ်ဆက်ပါ။ Prompt agent ကို အသုံးပြုခြင်းဆိုသည်မှာ Foundry က ထိုအေးဂျင့်၏ စီမံညှိနှိုင်းမှုကို လုပ်ဆောင်ပေးခြင်းဖြစ်သည်။ Hosted agent အဖြစ် ဖြန့်ချိခြင်းဆိုသည်မှာ သင်၏ကုဒ်က စီမံညှိနှိုင်းမှုကို တာဝန်ယူပြီး Foundry က hosting ကို စီမံပေးခြင်းဖြစ်သည်။ ကြည့်ရှုရန် [သင်ခန်းစာ 02 တွင် Microsoft အေးဂျင့်အမျိုးအစားများကို တစ်ချက်ကြည့်ရန်](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) သင်ရွေးချယ်သော framework ကို runtime နှင့် hosting ရွေးချယ်မှုများမှ ခွဲခြားသိမြင်နိုင်သည်။
+Microsoft Agent Framework ကုဒ်ကို စက်တွင်းတွင် လုပ်ဆောင်နိုင်သည်၊ Microsoft Foundry တွင် hosted agent အဖြစ် တင်ပို့နိုင်သည်၊ သို့မဟုတ် Foundry prompt agent နှင့် ချိတ်ဆက်နိုင်သည်။ Prompt agent ကို အသုံးပြုပါက Foundry က ထို agent ၏ orchestration ကို လုပ်ဆောင်ပေးသည်။ Hosted agent အဖြစ် တင်ပို့ပါက သင့်ကုဒ်က orchestration ကို ထိန်းချုပ်ပြီး Foundry က hosting ကို စီမံပေးသည်။ ပြန်လည်ကြည့်ရှုပါ။ [သင်ခန်းစာ 02 တွင် Microsoft agent အမျိုးအစားများကို တစ်ချက်ကြည့်ခြင်း](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) သို့ ကြည့်၍ framework ရွေးချယ်မှုကို runtime နှင့် hosting ရွေးချယ်မှုများမှ သီးခြားခွဲခြားပါ။
 
 ## Microsoft Agent Framework ၏ အဓိကသဘောတရားများ
 
-### အေးဂျင့်များ
+### Agent များ
 
 ![Agent Framework](../../../translated_images/my/agent-components.410a06daf87b4fef.webp)
 
-**အေးဂျင့်များ ဖန်တီးခြင်း**
+**Agent များကို ဖန်တီးခြင်း**
 
-အေးဂျင့်ဖန်တီးရန် inference ဝန်ဆောင်မှုကို သတ်မှတ်ခြင်း (LLM ပံ့ပိုးသူ)၊
-AI အေးဂျင့် လိုက်နာရမည့် ညွှန်ကြားချက်များနှင့် သတ်မှတ်ပေးထားသော `name`.
-သင်ခန်းစာအတွက် လိုအပ်သော dependency များကို ထည့်သွင်းပြီး Microsoft Foundry ပရောဂျက်ကို ပြင်ဆင်သတ်မှတ်ပါ
-ကို အသုံးပြု၍ [သင်ခန်းစာ ပြင်ဆင်သတ်မှတ်မှု လမ်းညွှန်](../00-course-setup/README.md) မလုပ်ဆောင်မီ
-ဤနမူနာများကို။
+Inference ဝန်ဆောင်မှုကို သတ်မှတ်ခြင်းဖြင့် Agent ကို ဖန်တီးသည်။ (LLM Provider)၊
+AI Agent လိုက်နာရမည့် ညွှန်ကြားချက်များနှင့် သတ်မှတ်ပေးထားသော `name`.
+သင်တန်းအတွက် လိုအပ်သော dependency များကို ထည့်သွင်းပြီး Microsoft Foundry ပရောဂျက်ကို ပြင်ဆင်သတ်မှတ်ပါ။
+ကို အသုံးပြု၍ [သင်တန်း စတင်သတ်မှတ်မှု လမ်းညွှန်](../00-course-setup/README.md) ကို လိုက်နာပြီး
+ဤဥပမာများကို မလုပ်ဆောင်မီ။
 
 ```python
 import os
@@ -86,18 +86,18 @@ agent = client.as_agent(
 )
 ```
 
-သီးခြား Azure OpenAI endpoint အတွက် [သင်ခန်းစာ 2 ၏ Azure OpenAI နမူနာ](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+သီးခြား Azure OpenAI endpoint အတွက် [သင်ခန်းစာ 2 Azure OpenAI နမူနာ](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
 
-Agent Framework တွင် OpenAI client နှစ်မျိုးလည်း ပါဝင်သည်။ ၎င်းတို့၏ ကွာခြားချက်မှာ ခေါ်ဆိုသည့်
-API ဖြစ်သည်-
+ကို ကြည့်ပါ။ Agent Framework တွင် OpenAI client နှစ်မျိုးလည်း ပါဝင်သည်။ ၎င်းတို့၏ ကွာခြားချက်မှာ ခေါ်ဆိုသည့်
+API ဖြစ်သည်။
 
-• **`OpenAIChatClient`**: ဤသင်ခန်းစာတွင် အေးဂျင့်များနှင့် tool များအတွက် အသုံးပြုသည့် ပိုမိုသစ်လွင်သော Responses API ကို အသုံးပြုသည်။
+• **`OpenAIChatClient`**: Responses API ကို အသုံးပြုသည်။ ဤသင်တန်းတွင် agent များနှင့် tool များအတွက် အသုံးပြုသည့် ပိုသစ်သော API ဖြစ်သည်။
 
-• **`OpenAIChatCompletionClient`**: ယခင်က အသုံးပြုခဲ့သော “စာတိုပို့၊ စာတိုပြန်ရ” ပုံစံ API ဖြစ်သည့် Chat Completions API ကို အသုံးပြုသည်။ ရှိပြီးသား app အများအပြားက ၎င်းကို ဆက်လက်အသုံးပြုနေဆဲဖြစ်သည်။
+• **`OpenAIChatCompletionClient`**: Chat Completions API ကို အသုံးပြုသည်။ “စာတိုများပို့ပြီး စာတစ်စောင်ပြန်လက်ခံခြင်း” ပုံစံရှိသည့်၊ ရှိပြီးသား app အများအပြားက ဆက်လက်အသုံးပြုနေသော API အဟောင်းဖြစ်သည်။
 
-ဤသင်ခန်းစာတွင် client နှစ်မျိုးစလုံးသည် Microsoft Foundry ရှိ model deployment တစ်ခုနှင့် ချိတ်ဆက်သည်။ သင်သည်
-၎င်းတို့ထံသို့ `azure_endpoint` နှင့် `credential`ကို ပေးပို့ပြီး၊ `AZURE_OPENAI_ENDPOINT` နှင့်
-`AZURE_OPENAI_DEPLOYMENT` တန်ဖိုးများကို [သင်ခန်းစာ ပြင်ဆင်သတ်မှတ်မှု လမ်းညွှန်](../00-course-setup/README.md):
+ဤသင်တန်းတွင် client နှစ်မျိုးစလုံးသည် Microsoft Foundry ရှိ model deployment တစ်ခုနှင့် ချိတ်ဆက်သည်။
+၎င်းတို့ထံ `azure_endpoint` နှင့် `credential`တို့ကို ပေးပို့ပါ။ `AZURE_OPENAI_ENDPOINT` နှင့်
+`AZURE_OPENAI_DEPLOYMENT` တို့၏ တန်ဖိုးများကို [သင်တန်း စတင်သတ်မှတ်မှု လမ်းညွှန်](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
@@ -114,13 +114,13 @@ chat_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-မည်သည့်တစ်ခုကို ရွေးရမည် မသေချာပါက `OpenAIChatClient`ကို ရွေးပါ။ `model` တန်ဖိုးသည်
-သင်၏ Foundry deployment ၏ အမည်ဖြစ်သဖြင့်၊ ၎င်းသည်
-[Foundry model အနားပေးမှု အချိန်ဇယား](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+ဘယ်တစ်ခုကို ရွေးရမည် မသေချာပါက `OpenAIChatClient`ကို ရွေးပါ။ `model` တန်ဖိုးသည်
+သင်၏ Foundry deployment ၏ အမည်ဖြစ်သောကြောင့်
+[Foundry model အနားယူမှု အချိန်ဇယား](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
 ကို လိုက်နာပြီး OpenAI ၏ အချိန်ဇယားကို မလိုက်နာပါ။
 
-OpenAI နှင့် ကိုက်ညီသော Chat Completions endpoint အတွက် ၎င်း၏ base URL နှင့် model ကို သတ်မှတ်ပါ။
-ဤ [MiniMax](https://platform.minimaxi.com/) နမူနာအတွက်လည်း လိုအပ်သည် `MINIMAX_API_KEY`.
+OpenAI နှင့် တွဲဖက်အသုံးပြုနိုင်သော Chat Completions endpoint အတွက် ၎င်း၏ base URL နှင့် model ကို သတ်မှတ်ပါ။
+ဤ [MiniMax](https://platform.minimaxi.com/) ဥပမာတွင်လည်း အောက်ပါတို့ လိုအပ်သည်။ `MINIMAX_API_KEY`.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -130,12 +130,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-A2A protocol ကို အသုံးပြုသည့် အဝေးမှအေးဂျင့်များအတွက် [သင်ခန်းစာ 11 ၏ A2A နမူနာ](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+A2A protocol ကို အသုံးပြုသည့် အဝေးရှိ agent များအတွက် [သင်ခန်းစာ 11 A2A နမူနာ](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
-**အေးဂျင့်များကို လုပ်ဆောင်ခြင်း**
+**Agent များကို လုပ်ဆောင်ခြင်း**
 
-ကို အသုံးပြုပါ `agent.run()` တုံ့ပြန်မှုအပြည့်အစုံ ရရှိရန်။ ရောက်လာသည့်အတိုင်း အပ်ဒိတ်များကို လက်ခံရန်
-အပေါ် ထပ်ခါတလဲလဲ လုပ်ဆောင်ပါ `agent.run(..., stream=True)`.
+တုံ့ပြန်မှုအပြည့်အစုံ ရယူရန် `agent.run()` ကို အသုံးပြုပါ။ ရောက်လာသည်နှင့် အပ်ဒိတ်များကို လက်ခံရယူရန်
+ကို ထပ်ခါတလဲလဲ လှည့်ပတ်လုပ်ဆောင်ပါ။ `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -148,13 +148,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-အေးဂျင့်လုပ်ဆောင်မှုတစ်ခုစီတွင် အောက်ပါကဲ့သို့သော ပါရာမီတာများကို ပြင်ဆင်ရန် ရွေးချယ်စရာများလည်း ရှိနိုင်သည်- `max_tokens` အေးဂျင့်က အသုံးပြုမည့် `tools` ထိုအေးဂျင့် ခေါ်ဆိုနိုင်သည့် `model` အေးဂျင့်အတွက် အသုံးပြုမည့်
+Agent လုပ်ဆောင်မှုတစ်ခုစီတွင် အောက်ပါကဲ့သို့သော ပါရာမီတာများကို စိတ်ကြိုက်ပြင်ဆင်နိုင်သည့် ရွေးချယ်စရာများလည်း ပါဝင်နိုင်သည်။ `max_tokens` Agent က အသုံးပြုသည့် `tools` ထို agent ခေါ်ဆိုနိုင်သည့် `model` နှင့် agent အတွက် အသုံးပြုသည့်
 
-အသုံးပြုသူ၏ လုပ်ငန်းကို ပြီးမြောက်စေရန် သတ်မှတ်ထားသော model သို့မဟုတ် tool များ လိုအပ်သည့် အခြေအနေများတွင် ၎င်းသည် အသုံးဝင်သည်။
+တို့ဖြစ်သည်။ အသုံးပြုသူ၏ အလုပ်ကို ပြီးမြောက်ရန် သတ်မှတ်ထားသော model သို့မဟုတ် tool များ လိုအပ်သည့်အခါ ဤအရာသည် အသုံးဝင်သည်။
 
 **Tool များ**
 
-အေးဂျင့်ကို သတ်မှတ်သည့်အခါတွင်လည်း tool များကို သတ်မှတ်နိုင်သည်-
+Agent ကို သတ်မှတ်သည့်အခါတွင်လည်း tool များကို သတ်မှတ်နိုင်သည်။
 
 ```python
 from typing import Annotated
@@ -178,17 +178,17 @@ agent_with_tools = client.as_agent(
 )
 ```
 
-အေးဂျင့်ကို လုပ်ဆောင်သည့်အခါတွင်လည်း သတ်မှတ်နိုင်သည်-
+Agent ကို လုပ်ဆောင်သည့်အခါတွင်လည်း သတ်မှတ်နိုင်သည်။
 
 ```python
 result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
 print(result.text)
 ```
 
-**အေးဂျင့်စက်ရှင်များ**
+**Agent Session များ**
 
-ကို အသုံးပြုပြီး `agent.create_session()` လုပ်ဆောင်မှုတိုင်းတွင် စက်ရှင်တစ်ခုတည်းကို ပေးပို့ကာ
-အလှည့်များတစ်လျှောက် စကားဝိုင်းအခြေအနေကို ထိန်းသိမ်းထားပါ။ စက်ရှင်မပါဘဲ လုပ်ဆောင်ပါက နောက်ပိုင်းလုပ်ဆောင်မှုနှင့် အကြောင်းအရာကို မျှဝေမည်မဟုတ်ပါ။
+ကို အသုံးပြုပြီး `agent.create_session()` လုပ်ဆောင်မှုတစ်ခုစီတွင် session တစ်ခုတည်းကို ဖြတ်သန်းပေးကာ
+အလှည့်အပြောင်းများတစ်လျှောက် စကားဝိုင်းအခြေအနေကို ထိန်းသိမ်းပါ။ Session မပါဘဲ လုပ်ဆောင်ပါက နောက်ပိုင်းလုပ်ဆောင်မှုနှင့် အကြောင်းအရာကို မျှဝေမည်မဟုတ်ပါ။
 ။
 
 ```python
@@ -198,7 +198,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-ထို့နောက် စက်ရှင်ကို အမှတ်စဉ်ပြောင်း၍ နောင်တွင် အသုံးပြုရန် သိမ်းဆည်းနိုင်သည်-
+ထို့နောက် session ကို နောင်အသုံးပြုရန် သိမ်းဆည်းနိုင်သည်။
 
 ```python
 from agent_framework import AgentSession
@@ -207,27 +207,32 @@ saved_session = session.to_dict()
 resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**အေးဂျင့် Middleware**
+**Agent Middleware**
 
-အေးဂျင့်များသည် အသုံးပြုသူ၏ လုပ်ငန်းများကို ပြီးမြောက်ရန် tool များနှင့် LLM များနှင့် အပြန်အလှန်လုပ်ဆောင်သည်။ အချို့အခြေအနေများတွင် ဤအပြန်အလှန်လုပ်ဆောင်မှုများအကြား လုပ်ဆောင်ချက်တစ်ခုကို လုပ်ဆောင်ရန် သို့မဟုတ် မှတ်တမ်းတင်ရန် လိုအပ်သည်။ အေးဂျင့် middleware က အောက်ပါနည်းလမ်းများဖြင့် ၎င်းကို လုပ်ဆောင်နိုင်စေသည်-
+Agent များသည် အသုံးပြုသူ၏ အလုပ်များကို ပြီးမြောက်ရန် tool များနှင့် LLM များနှင့် အပြန်အလှန်လုပ်ဆောင်သည်။ အချို့အခြေအနေများတွင် ဤအပြန်အလှန်လုပ်ဆောင်မှုကြားတွင် လုပ်ဆောင်မှုတစ်ခု လုပ်ဆောင်ရန် သို့မဟုတ် ခြေရာခံရန် လိုအပ်နိုင်သည်။ Agent middleware က အောက်ပါတို့မှတစ်ဆင့် ထိုသို့လုပ်ဆောင်နိုင်စေသည်။
 
 *Function Middleware*
 
-ဤ middleware သည် အေးဂျင့်နှင့် ၎င်းခေါ်ဆိုမည့် function/tool အကြားတွင် လုပ်ဆောင်ချက်တစ်ခုကို လုပ်ဆောင်နိုင်စေသည်။ ဥပမာအားဖြင့် function ခေါ်ဆိုမှုကို မှတ်တမ်းတင်လိုသည့်အခါ အသုံးပြုနိုင်သည်။
+ဤ middleware သည် agent နှင့် ၎င်းခေါ်ဆိုမည့် function/tool ကြားတွင် လုပ်ဆောင်ချက်တစ်ခုကို လုပ်ဆောင်ခွင့်ပေးသည်။ ဥပမာအားဖြင့် function ခေါ်ဆိုမှုကို မှတ်တမ်းတင်လိုသည့်အခါ ၎င်းကို အသုံးပြုနိုင်သည်။
 
-အောက်ပါကုဒ်တွင် `next` နောက် middleware ကို ခေါ်မည်၊ သို့မဟုတ် တကယ့် function ကို ခေါ်မည်ဆိုသည်ကို သတ်မှတ်ပေးသည်။
+အောက်ပါကုဒ်တွင် `next` နောက် middleware ကို ခေါ်မည်လား၊ သို့မဟုတ် တကယ့် function ကို ခေါ်မည်လားဆိုသည်ကို သတ်မှတ်သည်။
 
 ```python
+from collections.abc import Awaitable, Callable
+
+from agent_framework import FunctionInvocationContext
+
+
 async def logging_function_middleware(
     context: FunctionInvocationContext,
-    next: Callable[[FunctionInvocationContext], Awaitable[None]],
+    next: Callable[[], Awaitable[None]],
 ) -> None:
     """Function middleware that logs function execution."""
     # Pre-processing: Log before function execution
     print(f"[Function] Calling {context.function.name}")
 
     # Continue to next middleware or function execution
-    await next(context)
+    await next()
 
     # Post-processing: Log after function execution
     print(f"[Function] {context.function.name} completed")
@@ -235,53 +240,62 @@ async def logging_function_middleware(
 
 *Chat Middleware*
 
-ဤ middleware သည် အေးဂျင့်နှင့် LLM သို့ ပေးပို့သည့် တောင်းဆိုမှုများအကြား လုပ်ဆောင်ချက်တစ်ခုကို လုပ်ဆောင်ရန် သို့မဟုတ် မှတ်တမ်းတင်ရန် ခွင့်ပြုသည်။
+ဤ middleware သည် agent နှင့် LLM ထံသို့ ပေးပို့သည့် တောင်းဆိုမှုများကြားတွင် လုပ်ဆောင်ချက်တစ်ခု လုပ်ဆောင်ရန် သို့မဟုတ် မှတ်တမ်းတင်ရန် ခွင့်ပြုသည်။
 
-ဤအရာတွင် အရေးကြီးသော အချက်အလက်များ ပါဝင်သည်၊ ဥပမာ `messages` AI ဝန်ဆောင်မှုသို့ ပေးပို့နေသော
+ဤတွင် အရေးကြီးသော အချက်အလက်များဖြစ်သည့် `messages` AI ဝန်ဆောင်မှုသို့ ပေးပို့နေသော အချက်အလက်များ ပါဝင်သည်။
 
 ```python
+from collections.abc import Awaitable, Callable
+
+from agent_framework import ChatContext
+
+
 async def logging_chat_middleware(
     context: ChatContext,
-    next: Callable[[ChatContext], Awaitable[None]],
+    next: Callable[[], Awaitable[None]],
 ) -> None:
     """Chat middleware that logs AI interactions."""
     # Pre-processing: Log before AI call
     print(f"[Chat] Sending {len(context.messages)} messages to AI")
 
     # Continue to next middleware or AI service
-    await next(context)
+    await next()
 
-    # Post-processing: Log after AI response
-    print("[Chat] AI response received")
+    # Post-processing: Log when the AI call ends (a failed response also ends the call)
+    if context.stream:
+        # The caller reads the stream later, so log when it ends
+        context.stream_result_hooks.append(lambda _: print("[Chat] AI call finished"))
+    else:
+        print("[Chat] AI call finished")
 
 ```
 
-**အေးဂျင့် Memory**
+**Agent Memory**
 
-အပိုင်းတွင် [အေးဂျင့် Memory သင်ခန်းစာ](../13-agent-memory/README.md)memory က အရေးကြီးသည့်အကြောင်းရင်းကို သင်လေ့လာခဲ့သည်-
-၎င်းက အေးဂျင့်ကို သင်ပြောထားသည့်အရာများ မှတ်မိစေသောကြောင့် သင်ထပ်ခါထပ်ခါ ပြောစရာမလိုတော့ပါ။
-Microsoft Agent Framework တွင် memory အတွက် အခြေခံအစိတ်အပိုင်း သုံးခုရှိပြီး တစ်ခုစီသည်
-ယခင်တစ်ခုအပေါ် အခြေခံထားသည်။ သုံးခုလုံးကို တစ်ပြိုင်နက် အသုံးပြုရန် မလိုပါ။ စက်ရှင်များဖြင့် စတင်ပြီး
-သင့်အေးဂျင့် လိုအပ်လာသည့်အခါ အခြားအစိတ်အပိုင်းများကို ထည့်ပါ။
+တွင် [Agent Memory သင်ခန်းစာ](../13-agent-memory/README.md)ကို လေ့လာခဲ့ရာ memory သည် အရေးကြီးသည်။
+၎င်းသည် agent ကို သင်ပြောထားသည့်အရာများကို မှတ်မိစေပြီး ထပ်ခါတလဲလဲ ပြောစရာမလိုစေပါ။
+Microsoft Agent Framework တွင် memory အတွက် အခြေခံအစိတ်အပိုင်း သုံးမျိုးရှိပြီး တစ်ခုစီသည်
+ယခင်တစ်ခုအပေါ် အခြေခံတည်ဆောက်ထားသည်။ သုံးခုလုံးကို တစ်ပြိုင်နက်သုံးရန် မလိုပါ။ Session များမှ စတင်ပြီး
+သင့် agent လိုအပ်လာသောအခါ အခြားအစိတ်အပိုင်းများကို ထပ်ထည့်ပါ။
 
-*စက်ရှင်များဖြင့် ကာလတို memory*
+*Session များဖြင့် ရေတိုမှတ်ဉာဏ်*
 
-စကားဝိုင်းတစ်ခု၏ မှတ်တမ်းကို **စက်ရှင်** တစ်ခုက ထိန်းသိမ်းထားသည်။ သင်စကားပြောနေစဉ် အေးဂျင့်သုံးသည့် မှတ်စုစာအုပ်တစ်အုပ်လို စဉ်းစားကြည့်ပါ။
-အထက်ပါ အေးဂျင့်စက်ရှင်များ အပိုင်းတွင် စက်ရှင်များကို တွေ့ခဲ့ပြီးဖြစ်သည်-
+A **session** တစ်ခုသည် စကားဝိုင်းတစ်ခု၏ မှတ်တမ်းကို သိမ်းထားသည်။ Agent က
+စကားပြောနေစဉ် သိမ်းထားသည့် မှတ်စုစာအုပ်တစ်အုပ်လို စဉ်းစားပါ။ အထက်ပါ Agent Session များအပိုင်းတွင် session များကို လေ့လာခဲ့သည်။
 
 ```python
 session = agent.create_session()
 await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-ထပ်မံပြင်ဆင်သတ်မှတ်ရန် မလိုပါ။ Agent Framework သည် စက်ရှင်ထဲရှိ စာတိုများကို သင့်အတွက်
-တပ်ဆင်ပြီးသား **မှတ်တမ်းပံ့ပိုးသူ** (ဖြင့် သိမ်းဆည်းပေးသည်။ ၎င်းသည် စာတိုများကို တင်ယူပြီး သိမ်းဆည်းပေးသည့် အစိတ်အပိုင်းဖြစ်သည်။)
-အမည်မှာ `InMemoryHistoryProvider`ဖြစ်သည်။ ဤမှတ်စုစာအုပ်သည် သင့်ပရိုဂရမ် လုပ်ဆောင်နေသည့်အချိန်အထိသာ ရှိနေမည်။
+ထပ်ဆောင်းပြင်ဆင်မှု မလိုအပ်ပါ။ Agent Framework သည် session အတွင်းရှိ စာတိုများကို
+ပါဝင်ပြီးသား **မှတ်တမ်းပေးသူ** (စာတိုများကို ဖွင့်ယူပြီး သိမ်းဆည်းပေးသည့် အစိတ်အပိုင်း)
+ဟုခေါ်သော `InMemoryHistoryProvider`ကို အသုံးပြု၍ သင့်အတွက် ထိန်းသိမ်းပေးသည်။ ဤမှတ်စုစာအုပ်သည် သင့်ပရိုဂရမ် လုပ်ဆောင်နေသရွေ့သာ ရှိသည်။
 
-*စကားဝိုင်းတစ်ခုကို နောက်မှအသုံးပြုရန် သိမ်းဆည်းခြင်း*
+*စကားဝိုင်းကို နောင်အတွက် သိမ်းဆည်းခြင်း*
 
-သင့် app ပြန်လည်စတင်ပြီးနောက် စကားဝိုင်းကို ဆက်လုပ်ရန် စက်ရှင်ကို သိမ်းဆည်းပြီး ပြန်လည်တင်ယူပါ။
-`to_dict()` စက်ရှင်နှင့် ၎င်း၏မှတ်တမ်းအပါအဝင် အရာအားလုံးကို JSON အဖြစ် သိမ်းဆည်းနိုင်သည့် ရိုးရိုးဒေတာအဖြစ် ပြောင်းပေးသည်-
+App ကို ပြန်စတင်ပြီးနောက် စကားဝိုင်းကို ဆက်လက်လုပ်ဆောင်ရန် session ကို သိမ်းဆည်းပြီး ပြန်ဖွင့်ပါ။
+`to_dict()` session ကို ၎င်း၏ မှတ်တမ်းအပါအဝင် JSON အဖြစ် သိမ်းဆည်းနိုင်သော ရိုးရိုးဒေတာအဖြစ် ပြောင်းပေးသည်။
 
 ```python
 import json
@@ -300,21 +314,21 @@ response = await agent.run("Where am I going again?", session=restored_session)
 print(response.text)
 ```
 
-ပြန်လည်ရယူထားသော စက်ရှင်တွင် အရင်က
-စာတိုများ ကျန်ရှိနေသေးသောကြောင့် အေးဂျင့်က “Lisbon” ဟု ဖြေနိုင်သည်။ တကယ့် app တစ်ခုတွင် အများအားဖြင့် သိမ်းထားသော စက်ရှင်တစ်ခုစီကို အသုံးပြုသူတစ်ဦးစီအတွက် ဒေတာဘေ့စ်တွင် သိမ်းဆည်းမည်ဖြစ်ပြီး၊
-local ဖိုင်တွင် သိမ်းဆည်းမည်မဟုတ်ပါ။
+ပြန်လည်ရယူထားသော session တွင် ယခင်
+စာတိုများ ကျန်ရှိနေသေးသောကြောင့် agent သည် “Lisbon” ဟု ဖြေနိုင်သည်။ တကယ့် app တစ်ခုတွင် ပုံမှန်အားဖြင့် session တစ်ခုစီကို ဒေသတွင်းဖိုင်တွင် သိမ်းမည့်အစား
+ဒေတာဘေ့စ်တစ်ခုအတွင်း အသုံးပြုသူတစ်ဦးစီအတွက် သိမ်းဆည်းထားလေ့ရှိသည်။
 
-*Context provider များဖြင့် ရေရှည် memory*
+*Context provider များဖြင့် ရေရှည်မှတ်ဉာဏ်*
 
-တစ်ခါတစ်ရံ အေးဂျင့်တစ်ခုသည် စကားဝိုင်း *မတူညီသည့်* အကြားတွင် အချက်အလက်တစ်ခုကို မှတ်မိထားသင့်သည်၊ ဥပမာ
-ခရီးသွားတစ်ဦး၏ အနှစ်သက်ဆုံးထိုင်ခုံဖြစ်သည်။ **Context provider** က ၎င်းကို ကိုင်တွယ်ပေးသည်။ ၎င်းသည် အေးဂျင့်လုပ်ဆောင်မှုတိုင်းတွင် Agent Framework က ခေါ်ဆိုသည့်
-hook နှစ်ခုပါဝင်သော class အသေးစားတစ်ခုဖြစ်သည်-
+တစ်ခါတစ်ရံ agent တစ်ခုသည် *မတူညီသော* စကားဝိုင်းများတစ်လျှောက် အချက်အလက်တစ်ခုကို မှတ်မိထားသင့်သည်။ ဥပမာ
+ခရီးသွားတစ်ဦး၏ နှစ်သက်ရာထိုင်ခုံဖြစ်သည်။ **context provider** တစ်ခုက ၎င်းကို ကိုင်တွယ်ပေးသည်။ ၎င်းသည်
+Agent Framework က လုပ်ဆောင်မှုတိုင်းတွင် ခေါ်ဆိုသည့် hook နှစ်ခုပါသော class အသေးစားတစ်ခုဖြစ်သည်။
 
-• **`before_run`**: Model ကို မခေါ်မီ လုပ်ဆောင်သည်။ “ဤခရီးသွားသည် ပြတင်းပေါက်ဘက်ထိုင်ခုံကို နှစ်သက်သည်” ကဲ့သို့ အေးဂျင့် မှတ်မိထားသင့်သည့် အရာကို ထည့်ရန် အသုံးပြုပါ။
+• **`before_run`**: Model ကို မခေါ်မီ လုပ်ဆောင်သည်။ “ဤခရီးသွားသည် ပြတင်းပေါက်ဘက်ထိုင်ခုံကို နှစ်သက်သည်” ကဲ့သို့ agent မှတ်မိထားစေလိုသည့်အရာကို ထည့်ရန် အသုံးပြုပါ။
 
-• **`after_run`**: Model က ပြန်ဖြေပြီးနောက် လုပ်ဆောင်သည်။ သိမ်းဆည်းထားသင့်သည့် အချက်အလက်အသစ်များကို ရှာဖွေရန် အသုံးပြုပါ။
+• **`after_run`**: Model က ပြန်ဖြေပြီးနောက် လုပ်ဆောင်သည်။ သိမ်းဆည်းထားသင့်သော အချက်အလက်အသစ်များကို ရှာဖွေရန် အသုံးပြုပါ။
 
-နှစ်သက်မှုအမျိုးအစားတစ်ခုကို မှတ်မိထားသည့် provider အသေးစားတစ်ခုမှာ အောက်ပါအတိုင်းဖြစ်သည်-
+အကြိုက်တစ်မျိုးကို မှတ်မိနိုင်သည့် provider အသေးစားတစ်ခုကို ဤတွင် ဖော်ပြထားသည်။
 
 ```python
 from agent_framework import ContextProvider
@@ -342,8 +356,8 @@ class TravelPreferences(ContextProvider):
                 self.preferences.add("prefers a window seat")
 ```
 
-၎င်းကို အသုံးပြုရန် provider ကို `as_agent()` နှင့် သင်ဖန်တီးထားသည့် `client` တူညီသော
-ဤသင်ခန်းစာ၏အစတွင် ပေးခဲ့သည့်အရာနှင့်အတူ
+၎င်းကို အသုံးပြုရန် provider ကို `as_agent()` သင်ခန်းစာ၏ `client` အစတွင် ဖန်တီးခဲ့သော
+နှင့်အတူ
 
 ```python
 agent = client.as_agent(
@@ -359,20 +373,20 @@ response = await agent.run("Which seat should I choose?", session=agent.create_s
 print(response.text)
 ```
 
-ပေးပို့ပါ-
-ဒုတိယလုပ်ဆောင်မှုသည် စက်ရှင်အသစ်ဖြင့် စတင်သဖြင့် ပထမစကားဝိုင်းကို မမြင်နိုင်ပါ။ သို့သော် `before_run` သိမ်းဆည်းထားသော နှစ်သက်မှုကို
-ညွှန်ကြားချက်များထဲသို့ ထည့်ပေးထားသောကြောင့် အေးဂျင့်သည် ပြတင်းပေါက်ဘက်ထိုင်ခုံကို အကြံပြုနေဆဲဖြစ်သည်။ စက်ရှင်များလည်း ယခင်အတိုင်း ဆက်လက်အလုပ်လုပ်သည်- သင်ကိုယ်တိုင် မပေးထားပါက Agent Framework သည် ၎င်း၏
-တပ်ဆင်ပြီးသား မှတ်တမ်းပံ့ပိုးသူကို အလိုအလျောက် ထည့်ပေးသည်။
+ပေးပို့ပါ။ ဒုတိယအကြိမ် လုပ်ဆောင်မှုသည် session အသစ်တစ်ခုဖြင့် စတင်သောကြောင့် ပထမစကားဝိုင်းကို မမြင်နိုင်ပါ။ သို့သော်
+agent သည် ပြတင်းပေါက်ဘက်ထိုင်ခုံကို ဆက်လက်အကြံပြုနိုင်သည်။ အကြောင်းမှာ `before_run` က သိမ်းဆည်းထားသော အကြိုက်ကို
+၎င်း၏ ညွှန်ကြားချက်များထဲသို့ ထည့်သွင်းပေးသောကြောင့်ဖြစ်သည်။ Session များသည် ယခင်အတိုင်းပင် ဆက်လက်လုပ်ဆောင်သည်။ သင်ကိုယ်တိုင် မပေးထားလျှင် Agent Framework သည်
+ပါဝင်ပြီးသား မှတ်တမ်းပေးသူကို အလိုအလျောက် ထည့်သွင်းပေးသည်။
 
-ဤဥပမာတွင် အသုံးပြုသူအားလုံးအတွက် နှစ်သက်မှုများကို memory ထဲတွင် သိမ်းထားသည်။ သင်ယူရန်အတွက်တော့ အဆင်ပြေသည်။
-တကယ့် app တစ်ခုတွင် ၎င်းတို့ကို ဒေတာဘေ့စ်၌ အသုံးပြုသူတစ်ဦးစီအလိုက် သိမ်းဆည်းသင့်သည်။ အဆင်သင့်အသုံးပြုနိုင်သော memory ဝန်ဆောင်မှုများကိုလည်း အလားတူ ချိတ်ဆက်နိုင်သည်။ ဥပမာ၊ ရွေးချယ်နိုင်သော
-သည် `agent-framework-mem0` package (စာရေးသားချိန်တွင်
-ကြိုတင်ထုတ်ဝေမှုအဆင့်ဖြစ်သည်) ကို ပံ့ပိုးပေးသည် `Mem0ContextProvider`၊ ၎င်းသည် memory များကို
+ဤဥပမာတွင် အသုံးပြုသူအားလုံး၏ အကြိုက်များကို memory ထဲတွင် သိမ်းထားသည်။ သင်ယူလေ့လာရန်အတွက်တော့ အဆင်ပြေသည်။
+တကယ့် app တစ်ခုတွင် အသုံးပြုသူတစ်ဦးစီအလိုက် ဒေတာဘေ့စ်ထဲတွင် သိမ်းဆည်းမည်ဖြစ်သည်။ အသင့်သုံး memory ဝန်ဆောင်မှုများကိုလည်း အလားတူ ချိတ်ဆက်နိုင်သည်။ ဥပမာ၊ ရွေးချယ်အသုံးပြုနိုင်သော
+package `agent-framework-mem0` သည် (စာရေးချိန်တွင် ကြိုတင်ထုတ်ဝေမှုဖြစ်ပြီး
+ရေးသားချိန်၌) ကို ပံ့ပိုးပေးသည်။ ၎င်းသည် memory များကို `Mem0ContextProvider`တွင် သိမ်းဆည်းသည်။
 [Mem0](../13-agent-memory/README.md#mem0).
 
-**တွင် သိမ်းဆည်းသည်။**
+**Agent များကို စောင့်ကြည့်လေ့လာနိုင်မှု**
 
-ယုံကြည်စိတ်ချရပြီး ထိန်းသိမ်းပြုပြင်ရလွယ်ကူသော agentic စနစ်များ တည်ဆောက်ရန် Observability သည် အရေးကြီးသည်။ ပိုမိုကောင်းမွန်စွာ စောင့်ကြည့်လေ့လာနိုင်ရန် MAF သည် tracing နှင့် meter များ ပံ့ပိုးပေးဖို့ OpenTelemetry နှင့် ပေါင်းစပ်ထားသည်။
+ယုံကြည်စိတ်ချရပြီး ထိန်းသိမ်းပြုပြင်ရလွယ်ကူသော agentic စနစ်များ တည်ဆောက်ရာတွင် စောင့်ကြည့်လေ့လာနိုင်မှုသည် အရေးကြီးသည်။ ပိုမိုကောင်းမွန်စွာ စောင့်ကြည့်လေ့လာနိုင်ရန် MAF သည် tracing နှင့် meter များ ပံ့ပိုးပေးသည့် OpenTelemetry နှင့် ပေါင်းစပ်ထားသည်။
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -386,94 +400,93 @@ counter = meter.create_counter("my_custom_counter")
 counter.add(1, {"key": "value"})
 ```
 
-### Workflows
+### Workflow များ
 
-MAF တွင် လုပ်ငန်းတစ်ခု ပြီးမြောက်ရန် ကြိုတင်သတ်မှတ်ထားသော အဆင့်များပါဝင်သည့် workflow များရှိပြီး၊ ထိုအဆင့်များအတွင်း AI အေးဂျင့်များကို အစိတ်အပိုင်းများအဖြစ် ထည့်သွင်းနိုင်သည်။
+MAF တွင် အလုပ်တစ်ခုကို ပြီးမြောက်စေရန် ကြိုတင်သတ်မှတ်ထားသော အဆင့်များပါဝင်သည့် workflow များရှိပြီး၊ ထိုအဆင့်များတွင် AI agent များကို အစိတ်အပိုင်းများအဖြစ် ထည့်သွင်းထားသည်။
 
-Workflow များကို လုပ်ငန်းစဉ်စီးဆင်းမှုကို ပိုမိုကောင်းမွန်စွာ ထိန်းချုပ်ခွင့်ပေးသည့် အစိတ်အပိုင်းအမျိုးမျိုးဖြင့် ဖွဲ့စည်းထားသည်။ Workflow များသည် **အေးဂျင့်အများအပြား စီမံညှိနှိုင်းမှု** နှင့် **checkpointing** တို့ကိုလည်း ပံ့ပိုးပြီး workflow အခြေအနေများကို သိမ်းဆည်းနိုင်သည်။
+Workflow များကို လုပ်ဆောင်မှုစီးဆင်းမှုကို ပိုမိုကောင်းမွန်စွာ ထိန်းချုပ်နိုင်စေသည့် အစိတ်အပိုင်းအမျိုးမျိုးဖြင့် ဖွဲ့စည်းထားသည်။ Workflow များက အောက်ပါတို့ကိုလည်း လုပ်ဆောင်နိုင်စေသည်။ **multi-agent orchestration** နှင့် **checkpointing** တို့ကို အသုံးပြု၍ workflow အခြေအနေများကို သိမ်းဆည်းခြင်း။
 
-Workflow တစ်ခု၏ အဓိကအစိတ်အပိုင်းများမှာ-
+Workflow တစ်ခု၏ အဓိကအစိတ်အပိုင်းများမှာ အောက်ပါတို့ဖြစ်သည်။
 
 **Executor များ**
 
-Executor များသည် ထည့်သွင်းစာတိုကို လက်ခံပြီး သတ်မှတ်ပေးထားသော လုပ်ငန်းများကို ဆောင်ရွက်ကာ ထွက်ရှိစာတိုကို ထုတ်ပေးသည်။ ၎င်းသည် ပိုမိုကြီးမားသော လုပ်ငန်းကို ပြီးမြောက်စေရန် workflow ကို ရှေ့ဆက်စေသည်။ Executor များသည် AI အေးဂျင့် သို့မဟုတ် စိတ်ကြိုက် logic ဖြစ်နိုင်သည်။
+Executor များသည် အဝင်စာတိုများကို လက်ခံပြီး ၎င်းတို့အတွက် သတ်မှတ်ထားသော အလုပ်များကို လုပ်ဆောင်ကာ အထွက်စာတိုတစ်ခုကို ထုတ်ပေးသည်။ ၎င်းက ပိုမိုကြီးမားသော အလုပ်တစ်ခုကို ပြီးမြောက်ရန် workflow ကို ရှေ့ဆက်စေသည်။ Executor များသည် AI agent သို့မဟုတ် စိတ်ကြိုက် logic ဖြစ်နိုင်သည်။
 
 **Edge များ**
 
-Workflow တစ်ခုအတွင်း စာတိုများ စီးဆင်းမည့်ပုံကို သတ်မှတ်ရန် Edge များကို အသုံးပြုသည်။ ၎င်းတို့မှာ-
+Edge များကို workflow တစ်ခုအတွင်း စာတိုများ စီးဆင်းမည့်လမ်းကြောင်းကို သတ်မှတ်ရန် အသုံးပြုသည်။ ၎င်းတို့မှာ အောက်ပါအမျိုးအစားများ ဖြစ်နိုင်သည်။
 
-*တိုက်ရိုက် Edge များ* Executor များအကြား တစ်ခုမှတစ်ခုသို့ ရိုးရှင်းစွာ ချိတ်ဆက်မှုများ-
+*တိုက်ရိုက် Edge များ* - Executor များအကြား တစ်ခုမှတစ်ခုသို့ ရိုးရှင်းစွာ ချိတ်ဆက်မှုများ။
 
 ```python
 from agent_framework import WorkflowBuilder
 
-builder = WorkflowBuilder()
+builder = WorkflowBuilder(start_executor=source_executor)
 builder.add_edge(source_executor, target_executor)
-builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*အခြေအနေအလိုက် Edge များ* သတ်မှတ်ထားသော အခြေအနေတစ်ခု ပြည့်မီသည့်အခါ အသက်ဝင်သည်။ ဥပမာ ဟိုတယ်အခန်းများ မရနိုင်သည့်အခါ executor တစ်ခုက အခြားရွေးချယ်စရာများကို အကြံပြုနိုင်သည်။
+*အခြေအနေအလိုက် Edge များ* - သတ်မှတ်ထားသော အခြေအနေတစ်ခု ပြည့်မီပြီးနောက် အသက်ဝင်သည်။ ဥပမာ ဟိုတယ်အခန်းများ မရနိုင်သည့်အခါ executor တစ်ခုက အခြားရွေးချယ်စရာများကို အကြံပြုနိုင်သည်။
 
-*Switch-case Edge များ* သတ်မှတ်ထားသော အခြေအနေများအပေါ် မူတည်၍ စာတိုများကို မတူညီသော executor များထံ လမ်းကြောင်းပြောင်းပေးသည်။ ဥပမာ၊ ခရီးသွားဖောက်သည်တစ်ဦးတွင် ဦးစားပေးခွင့်ရှိပါက ၎င်းတို့၏လုပ်ငန်းများကို အခြား workflow တစ်ခုမှတစ်ဆင့် ကိုင်တွယ်နိုင်သည်။
+*Switch-case Edge များ* - သတ်မှတ်ထားသော အခြေအနေများအပေါ် မူတည်၍ စာတိုများကို မတူညီသော executor များထံ လမ်းကြောင်းခွဲပို့သည်။ ဥပမာ၊ ဦးစားပေးဝင်ရောက်ခွင့်ရှိသော ခရီးသွားဖောက်သည်တစ်ဦး၏ အလုပ်များကို အခြား workflow တစ်ခုမှတစ်ဆင့် ကိုင်တွယ်မည်ဆိုပါက။
 
-*Fan-out Edge များ* စာတိုတစ်ခုကို ပစ်မှတ်အများအပြားထံ ပေးပို့သည်။
+*Fan-out Edge များ* - စာတိုတစ်ခုကို ပစ်မှတ်အများအပြားထံ ပေးပို့သည်။
 
-*Fan-in Edge များ* မတူညီသော executor များထံမှ စာတိုအများအပြားကို စုဆောင်းပြီး ပစ်မှတ်တစ်ခုထံ ပေးပို့သည်။
+*Fan-in Edge များ* - မတူညီသော executor များထံမှ စာတိုအများအပြားကို စုစည်းပြီး ပစ်မှတ်တစ်ခုထံ ပေးပို့သည်။
 
-**ဖြစ်ရပ်များ**
+**Event များ**
 
-Workflow များကို ပိုမိုကောင်းမွန်စွာ စောင့်ကြည့်လေ့လာနိုင်ရန် MAF တွင် လုပ်ဆောင်မှုဆိုင်ရာ တပ်ဆင်ပြီးသား event များ ပါဝင်သည်၊ ဥပမာ-
+တစ်ခုစီရှိ `event.type` ကို စစ်ဆေးပြီး `WorkflowEvent` ဖြစ်ပျက်ခဲ့သည်ကို ကြည့်ပါ။
 
-- `WorkflowStartedEvent`  Workflow လုပ်ဆောင်မှု စတင်သည်
-- `WorkflowOutputEvent` Workflow က ရလဒ်တစ်ခု ထုတ်ပေးသည်
-- `WorkflowErrorEvent` Workflow တွင် အမှားတစ်ခု ဖြစ်ပေါ်သည်
-- `ExecutorInvokeEvent`  Executor က လုပ်ဆောင်မှု စတင်သည်
-- `ExecutorCompleteEvent`  Executor က လုပ်ဆောင်မှု ပြီးဆုံးသည်
-- `RequestInfoEvent` တောင်းဆိုမှုတစ်ခု ထုတ်ပေးသည်
+- `started` - Workflow လုပ်ဆောင်မှု စတင်သည်။
+- `output` - Workflow သည် အထွက်တစ်ခုကို ထုတ်ပေးသည်။ `event.data`
+- `failed` - Workflow သည် အမှားတစ်ခုဖြင့် ရပ်တန့်သည်။
+- `executor_invoked` - Executor တစ်ခုသည် လုပ်ဆောင်မှုကို စတင်သည်။
+- `executor_completed` - Executor တစ်ခုသည် လုပ်ဆောင်မှုကို ပြီးဆုံးသည်။
+- `request_info` - Executor တစ်ခုသည် အချက်အလက်ထည့်သွင်းရန် တောင်းဆိုသည်။ အဖြေကို ပေးပို့ရန် `event.request_id` ကို အသုံးပြုပါ။
 
 ## အဆင့်မြင့် MAF ပုံစံများ
 
-အထက်ပါအပိုင်းများတွင် Microsoft Agent Framework ၏ အဓိကသဘောတရားများကို ဖော်ပြခဲ့သည်။ ပိုမိုရှုပ်ထွေးသော အေးဂျင့်များကို တည်ဆောက်လာသည်နှင့်အမျှ အောက်ပါအဆင့်မြင့်ပုံစံများကို စဉ်းစားနိုင်သည်-
+အထက်ပါအပိုင်းများတွင် Microsoft Agent Framework ၏ အဓိကသဘောတရားများကို ဖော်ပြထားသည်။ ပိုမိုရှုပ်ထွေးသော agent များ တည်ဆောက်လာသည်နှင့်အမျှ အောက်ပါအဆင့်မြင့်ပုံစံများကို ထည့်သွင်းစဉ်းစားပါ။
 
-- **Middleware ပေါင်းစပ်အသုံးပြုခြင်း**: Middleware handler အများအပြားကို အစဉ်လိုက် ချိတ်ဆက်ပါ (မှတ်တမ်းတင်ခြင်း၊ အထောက်အထားစစ်ဆေးခြင်း၊ နှုန်းကန့်သတ်ခြင်း) အေးဂျင့်၏ အပြုအမူကို အသေးစိတ်ထိန်းချုပ်ရန် function နှင့် chat middleware ကို အသုံးပြုပါ။
-- **Workflow Checkpointing**: ကြာရှည်လုပ်ဆောင်ရသော အေးဂျင့်လုပ်ငန်းစဉ်များကို သိမ်းဆည်းပြီး ပြန်လည်စတင်ရန် workflow event များနှင့် serialization ကို အသုံးပြုပါ။
-- **Tool ကို အခြေအနေအလိုက် ရွေးချယ်ခြင်း**: မေးခွန်းတစ်ခုစီအတွက် သက်ဆိုင်ရာ tool များကိုသာ ပြသရန် tool ဖော်ပြချက်များပေါ်တွင် RAG ကို MAF ၏ tool မှတ်ပုံတင်ခြင်းနှင့် ပေါင်းစပ်ပါ။
-- **အေးဂျင့်အများအပြားအကြား လွှဲပြောင်းခြင်း**: အထူးပြုအေးဂျင့်များအကြား လုပ်ငန်းလွှဲပြောင်းမှုများကို စီမံညှိနှိုင်းရန် workflow edge များနှင့် အခြေအနေအလိုက် လမ်းကြောင်းသတ်မှတ်မှုကို အသုံးပြုပါ။
+- **Middleware များကို ပေါင်းစပ်ခြင်း**: Middleware handler အများအပြားကို ချိတ်ဆက်ပါ။ (မှတ်တမ်းတင်ခြင်း၊ အထောက်အထားစစ်ဆေးခြင်း၊ နှုန်းကန့်သတ်ခြင်း) တို့ကို function middleware နှင့် chat middleware တို့ဖြင့် အသုံးပြုပြီး agent ၏ အပြုအမူကို အသေးစိတ်ထိန်းချုပ်ပါ။
+- **Workflow Checkpointing**: ကြာရှည်လုပ်ဆောင်ရသည့် agent လုပ်ငန်းစဉ်များကို သိမ်းဆည်းပြီး ပြန်လည်စတင်ရန် workflow event များနှင့် serialization ကို အသုံးပြုပါ။
+- **Tool ကို အပြောင်းအလဲရှိစွာ ရွေးချယ်ခြင်း**: မေးမြန်းမှုတစ်ခုစီအတွက် သက်ဆိုင်ရာ tool များကိုသာ ဖော်ပြရန် tool ဖော်ပြချက်များအပေါ် RAG နှင့် MAF ၏ tool မှတ်ပုံတင်ခြင်းကို ပေါင်းစပ်ပါ။
+- **Agent အများအပြားအကြား လွှဲပြောင်းခြင်း**: အထူးပြု agent များအကြား လွှဲပြောင်းမှုများကို စီမံရန် workflow edge များနှင့် အခြေအနေအလိုက် လမ်းကြောင်းခွဲခြင်းကို အသုံးပြုပါ။
 
-## LangChain ကို Hosting လုပ်ခြင်း / Microsoft Foundry ပေါ်ရှိ LangGraph အေးဂျင့်များ
+## LangChain ကို Hosting လုပ်ခြင်း / Microsoft Foundry ပေါ်ရှိ LangGraph Agent များ
 
-Microsoft Agent Framework သည် **framework များအကြား အပြန်အလှန်အသုံးပြုနိုင်ပြီး** — MAF ဖြင့်ရေးသားထားသော agent များကိုသာ အသုံးပြုရမည်ဟု ကန့်သတ်မထားပါ။ သင့်တွင် **LangChain** သို့မဟုတ် **LangGraph**, ဖြင့် တည်ဆောက်ထားပြီးသား agent တစ်ခုရှိပါက ၎င်းကို **Microsoft Foundry hosted agent** အဖြစ် run လုပ်နိုင်သည်။ ထို့ကြောင့် Foundry က runtime၊ sessions၊ scaling၊ identity နှင့် protocol endpoints များကို သင့်အတွက် စီမံပေးနေစဉ် agent logic ကို LangGraph ထဲတွင်ပင် ဆက်ထားနိုင်သည်။
+Microsoft Agent Framework သည် **ဖရိမ်ဝေါ့ခ်များအကြား အပြန်အလှန်အသုံးပြုနိုင်သော** ဖြစ်သောကြောင့် MAF ဖြင့်ရေးသားထားသော agent များကိုသာ အသုံးပြုရန် ကန့်သတ်ထားခြင်းမရှိပါ။ သင့်တွင် **LangChain** သို့မဟုတ် **LangGraph**, ဖြင့် တည်ဆောက်ထားသော agent တစ်ခုရှိပြီးသားဆိုလျှင် ၎င်းကို **Microsoft Foundry တွင် လက်ခံဆောင်ရွက်ပေးသော agent** အဖြစ် လုပ်ဆောင်နိုင်ပါသည်။ ထိုအခါ သင့် agent ၏ logic ကို LangGraph တွင်ပင် ထားရှိနိုင်ပြီး runtime၊ session များ၊ scaling၊ identity နှင့် protocol endpoint များကို Foundry က သင့်အတွက် စီမံပေးမည်ဖြစ်သည်။
 
-ဤလုပ်ဆောင်ချက်ကို `langchain_azure_ai.agents.hosting` ပက်ကေ့ချ်ဖြင့် ပြုလုပ်ပြီး ၎င်းသည် Foundry hosted agents များ အသုံးပြုသည့် protocol များအတိုင်း compiled LangGraph graph ကို ဖော်ထုတ်ပေးသည်။
+ဤသို့ပြုလုပ်ရန် `langchain_azure_ai.agents.hosting` ပက်ကေ့ဂျ်ကို အသုံးပြုသည်။ ၎င်းက Foundry တွင် လက်ခံဆောင်ရွက်ပေးသော agent များ အသုံးပြုသည့် တူညီသော protocol များမှတစ်ဆင့် compiled LangGraph graph ကို ဖော်ထုတ်ပေးသည်။
 
-**၁။ hosting အတွက် လိုအပ်သော အပိုပက်ကေ့ချ်ကို ထည့်သွင်းပါ:**
+**၁။ hosting အပိုပစ္စည်းကို ထည့်သွင်းပါ:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-ဤ `hosting` အပိုပက်ကေ့ချ်သည် Foundry protocol libraries များကို ထည့်သွင်းပေးသည်- `azure-ai-agentserver-responses` (OpenAI နှင့် ကိုက်ညီသော `/responses` endpoint) နှင့် `azure-ai-agentserver-invocations` (အထွေထွေသုံး `/invocations` endpoint).
+ဤ `hosting` အပိုပစ္စည်းသည် Foundry protocol library များကို ထည့်သွင်းပေးသည်။ `azure-ai-agentserver-responses` (OpenAI နှင့် ကိုက်ညီသော `/responses` endpoint) နှင့် `azure-ai-agentserver-invocations` (ယေဘုယျသုံး `/invocations` endpoint).
 
-**၂။ hosting protocol တစ်ခုကို ရွေးချယ်ပါ:**
+**၂။ hosting protocol ကို ရွေးချယ်ပါ:**
 
-| Protocol | Host class | Endpoint | အသုံးပြုရန်အခြေအနေ |
+| Protocol | Host class | Endpoint | အသုံးပြုရန်အချိန် |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | OpenAI နှင့် ကိုက်ညီသော chat၊ streaming၊ response history နှင့် conversation threading ကို လိုအပ်သည့်အခါ — စကားပြော agent များအတွက် အကြံပြုထားသော မူလရွေးချယ်မှုဖြစ်သည်။ |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | စိတ်ကြိုက် JSON ပုံစံ၊ webhook ပုံစံ endpoint သို့မဟုတ် စကားပြောဆိုမှုမဟုတ်သော processing ကို လိုအပ်သည့်အခါ။ |
+| **Responses** | `ResponsesHostServer` | `/responses` | OpenAI နှင့် ကိုက်ညီသော chat၊ streaming၊ response history နှင့် conversation thread များကို လိုအပ်ပါက အသုံးပြုပါ — စကားပြောအခြေပြု agent များအတွက် အကြံပြုထားသော မူလရွေးချယ်မှုဖြစ်သည်။ |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | စိတ်ကြိုက် JSON ပုံစံ၊ webhook ပုံစံ endpoint သို့မဟုတ် စကားပြောခြင်းမဟုတ်သော လုပ်ဆောင်မှုများ လိုအပ်ပါက အသုံးပြုပါ။ |
 
-Foundry တွင် agent ပုံစံဖန်တီးမှုအတွက် အဓိက API သည် **Responses API ဖြစ်သောကြောင့် agent အများစုအတွက်**, ဖြင့် စတင်ပါ။ `ResponsesHostServer` ကို အသုံးပြုပါ။
+အကြောင်းမှာ **Responses API သည် Foundry တွင် agent ပုံစံဖွံ့ဖြိုးတည်ဆောက်မှုအတွက် အဓိက API ဖြစ်သောကြောင့်**, အများစုသော agent များအတွက် `ResponsesHostServer` ဖြင့် စတင်ပါ။
 
-**၃။ ပတ်ဝန်းကျင် ကိန်းရှင်များကို ပြင်ဆင်သတ်မှတ်ပါ** (`az login` အရင်ဆုံး `DefaultAzureCredential` စစ်မှန်ကြောင်း အတည်ပြုနိုင်ရန်):
+**၃။ ပတ်ဝန်းကျင်ပြောင်းလဲကိန်းများကို သတ်မှတ်ပါ** (`az login` ဦးစွာ `DefaultAzureCredential` အထောက်အထားစိစစ်မှု ပြုလုပ်နိုင်စေရန်):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-နောက်ပိုင်းတွင် agent ကို Foundry ရှိ hosted agent အဖြစ် run သောအခါ platform က `FOUNDRY_PROJECT_ENDPOINT` ကို အလိုအလျောက် ထည့်သွင်းပေးသည်။
+နောက်ပိုင်းတွင် agent သည် Foundry ရှိ လက်ခံဆောင်ရွက်ပေးသော agent အဖြစ် လုပ်ဆောင်သည့်အခါ platform က `FOUNDRY_PROJECT_ENDPOINT` ကို အလိုအလျောက် ထည့်သွင်းပေးသည်။
 
-**၄။ LangGraph agent ကို Responses protocol မှတစ်ဆင့် ဖော်ထုတ်ပါ:**
+**၄။ Responses protocol မှတစ်ဆင့် LangGraph agent ကို ဖော်ထုတ်ပါ:**
 
 ```python
 import os
@@ -513,30 +526,30 @@ if __name__ == "__main__":
     main()
 ```
 
-၎င်းကို ဒေသတွင်းတွင် run လုပ်ရန် `python main.py`ပြီးနောက် Responses request တစ်ခုကို `http://localhost:8088/responses`.
+၎င်းကို စက်တွင်းတွင် `python main.py`ဖြင့် လုပ်ဆောင်ပြီးနောက် `http://localhost:8088/responses`.
 
-**အဓိက လုပ်ဆောင်ပုံများ:**
+**သို့ Responses တောင်းဆိုချက်တစ်ခု ပေးပို့ပါ။:**
 
-- **Conversations**: Clients များသည် `previous_response_id` သို့မဟုတ် `conversation` ID ကို ပေးပို့ခြင်းဖြင့် conversation တစ်ခုကို ဆက်လက်လုပ်ဆောင်နိုင်သည်။ သင့် graph ကို LangGraph checkpointer ဖြင့် compile လုပ်ထားပါက Foundry သည် conversation state ကို checkpoint နှင့် ချိတ်ဆက်သတ်မှတ်သည် (ထုတ်လုပ်မှုပတ်ဝန်းကျင်တွင် အမြဲတမ်းသိမ်းဆည်းနိုင်သော checkpointer ကို အသုံးပြုပါ။ `MemorySaver` သည် ဒေသတွင်း စမ်းသပ်မှုအတွက် အဆင်ပြေသည်။).
-- **လုပ်ဆောင်မှုအတွင်း လူပါဝင်စစ်ဆေးခြင်း**: သင့် graph တွင် LangGraph `interrupt()`, `ResponsesHostServer` ကို အသုံးပြုပါက ဆိုင်းငံ့နေသော interrupt ကို Responses `function_call` / `mcp_approval_request` item အဖြစ် ဖော်ပြပေးပြီး client များသည် ကိုက်ညီသော `function_call_output` / `mcp_approval_response`.
-- **Foundry သို့ deploy လုပ်ခြင်း**: ဤဒေသတွင်း `ResponsesHostServer` ဥပမာသည် ၎င်းတစ်ခုတည်းဖြင့် Foundry deployment template မဟုတ်ပါ။ အမှန်တကယ် deploy လုပ်ရန် လက်ရှိ [hosted-agent quickstart](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)ကို လိုက်နာပြီး ၎င်း၏ LangChain/LangGraph လမ်းကြောင်းကို ရွေးကာ ထိန်းသိမ်းပြုပြင်ထားသော [Foundry hosted-agent sample](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)ကို အသုံးပြုပါ။ Deployment ပြုလုပ်ရန် **Foundry Project Manager** role နှင့် အခြား project ကြိုတင်လိုအပ်ချက်များ လိုအပ်သည်။ အရင်းအမြစ်များ မတည်ဆောက်မီ template ကို ပြန်လည်သုံးသပ်ပါ။
+- **Conversation များ**: Client များသည် `previous_response_id` သို့မဟုတ် `conversation` ID ကို ပေးပို့ခြင်းဖြင့် conversation တစ်ခုကို ဆက်လက်လုပ်ဆောင်နိုင်သည်။ သင့် graph ကို LangGraph checkpointer ဖြင့် compile လုပ်ထားပါက Foundry သည် conversation state ကို checkpoint နှင့် ချိတ်ဆက်ပေးသည်။ (ထုတ်လုပ်မှုလုပ်ငန်းများတွင် တည်မြဲသော checkpointer ကို အသုံးပြုပါ။ `MemorySaver` စက်တွင်း စမ်းသပ်မှုအတွက် သင့်လျော်သည်။).
+- **လုပ်ဆောင်နေစဉ် လူ၏ဝင်ရောက်စွက်ဖက်မှု**: သင့် graph တွင် LangGraph ကို အသုံးပြုထားပါက `interrupt()`, `ResponsesHostServer` ဆိုင်းငံ့နေသော interrupt ကို Responses `function_call` / `mcp_approval_request` item အဖြစ် ဖော်ပြပေးပြီး၊ client များသည် ကိုက်ညီသော `function_call_output` / `mcp_approval_response`.
+- **ဖြင့် ပြန်လည်စတင်နိုင်သည်။**: ဤစက်တွင်း `ResponsesHostServer` ဥပမာသည် တစ်ခုတည်းဖြင့် Foundry deployment template မဟုတ်ပါ။ အမှန်တကယ် deploy လုပ်ရန် လက်ရှိ [လက်ခံဆောင်ရွက်ပေးသော agent အမြန်စတင်လမ်းညွှန်](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)ကို လိုက်နာပါ၊ ၎င်း၏ LangChain/LangGraph လမ်းကြောင်းကို ရွေးချယ်ပြီး ထိန်းသိမ်းပြုပြင်ထားသော [Foundry hosted-agent နမူနာ](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)ကို အသုံးပြုပါ။ Deployment အတွက် **Foundry Project Manager** role နှင့် အခြား project ကြိုတင်လိုအပ်ချက်များ လိုအပ်သည်။ အရင်းအမြစ်များ မစီမံမီ template ကို ပြန်လည်သုံးသပ်ပါ။
 
-ဤဥပမာ၏ ဒေသတွင်းတွင် run လုပ်နိုင်သော ဗားရှင်းကို [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py)တွင် တွေ့နိုင်သည်။ Invocations protocol၊ စိတ်ကြိုက် request schema များနှင့် ပြဿနာဖြေရှင်းခြင်းတို့ ပါဝင်သော LangGraph hosting လမ်းညွှန်အပြည့်အစုံကို [LangGraph agent များကို Foundry hosted agents အဖြစ် host လုပ်ခြင်း](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+ဤဥပမာ၏ စက်တွင်းတွင် လုပ်ဆောင်နိုင်သော ဗားရှင်းကို [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py)တွင် ရရှိနိုင်သည်။ Invocations protocol၊ စိတ်ကြိုက်တောင်းဆိုမှုပုံစံများနှင့် ပြဿနာဖြေရှင်းခြင်းအပါအဝင် LangGraph hosting လမ်းညွှန်အပြည့်အစုံအတွက် [LangGraph agent များကို Foundry တွင် လက်ခံဆောင်ရွက်ပေးသော agent များအဖြစ် လက်ခံဆောင်ရွက်ပေးခြင်း](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## ကုဒ်နမူနာများ 
 
-Microsoft Agent Framework အတွက် ကုဒ်နမူနာများကို ဤ repository အတွင်းရှိ `xx-python-agent-framework` နှင့် `xx-dotnet-agent-framework` ဖိုင်များတွင် တွေ့နိုင်သည်။
+Microsoft Agent Framework အတွက် ကုဒ်နမူနာများကို ဤ repository အတွင်း `xx-python-agent-framework` နှင့် `xx-dotnet-agent-framework` ဖိုင်များတွင် တွေ့နိုင်သည်။
 
-## Microsoft Agent Framework နှင့်ပတ်သက်၍ မေးစရာများ ရှိသေးပါသလား။
+## Microsoft Agent Framework နှင့်ပတ်သက်၍ မေးခွန်းများ ထပ်မံရှိပါသလား။
 
-ပါဝင်ရန် [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) သို့ ဝင်ရောက်ပြီး အခြားလေ့လာသူများနှင့် တွေ့ဆုံပါ၊ office hours များကို တက်ရောက်ပါ၊ သင်၏ AI Agents ဆိုင်ရာ မေးခွန်းများအတွက် အဖြေများ ရယူပါ။
+အခြားသင်ယူသူများနှင့် တွေ့ဆုံရန်၊ office hour များတွင် ပါဝင်ရန်နှင့် သင်၏ AI Agent များဆိုင်ရာ မေးခွန်းများအတွက် အဖြေများရယူရန် [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) သို့ ဝင်ရောက်ပါ။
 ## ယခင်သင်ခန်းစာ
 
-[AI Agents အတွက် Memory](../13-agent-memory/README.md)
+[AI Agent များအတွက် Memory](../13-agent-memory/README.md)
 
 ## နောက်သင်ခန်းစာ
 
-[Computer Use Agents တည်ဆောက်ခြင်း (CUA)](../15-browser-use/README.md)
+[Computer Use Agent များ တည်ဆောက်ခြင်း (CUA)](../15-browser-use/README.md)
 
 ---
 
