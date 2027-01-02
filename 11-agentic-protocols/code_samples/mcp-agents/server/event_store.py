@@ -29,11 +29,13 @@ class SimpleEventStore(EventStore):
     """Simple in-memory event store for testing resumption functionality."""
 
     def __init__(self):
-        self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
+        self._events: list[tuple[StreamId, EventId, JSONRPCMessage | None]] = []
         self._event_id_counter = 0
         logger.info("SimpleEventStore initialized")
 
-    async def store_event(self, stream_id: StreamId, message: JSONRPCMessage) -> EventId:
+    async def store_event(
+        self, stream_id: StreamId, message: JSONRPCMessage | None
+    ) -> EventId:
         """Store an event and return its ID."""
         self._event_id_counter += 1
         event_id = str(self._event_id_counter)
@@ -63,10 +65,10 @@ class SimpleEventStore(EventStore):
             logger.warning(f"Event ID {last_event_id} not found")
             return None
 
-        # Replay events
+        # A priming event is a valid cursor but has no JSON-RPC message to replay.
         replayed_count = 0
         for event_stream_id, event_id, message in self._events[start_index:]:
-            if event_stream_id != stream_id:
+            if event_stream_id != stream_id or message is None:
                 continue
             await send_callback(EventMessage(message, event_id))
             replayed_count += 1
@@ -92,7 +94,8 @@ class PersistentEventStore(EventStore):
     
     def __init__(self, storage_path: str = "events.db") -> None:
         self.storage_path = storage_path
-        self._adapter = TypeAdapter(JSONRPCMessage)
+        # Store priming events as JSON null so their IDs remain valid cursors.
+        self._adapter = TypeAdapter(JSONRPCMessage | None)
 
         # Use check_same_thread=False to allow access from asyncio executor threads
         self._conn = sqlite3.connect(self.storage_path, check_same_thread=False)
@@ -124,7 +127,9 @@ class PersistentEventStore(EventStore):
             except Exception:
                 logger.exception("Failed to close SQLite cursor after table creation")
     
-    async def store_event(self, stream_id: StreamId, message: JSONRPCMessage) -> EventId:
+    async def store_event(
+        self, stream_id: StreamId, message: JSONRPCMessage | None
+    ) -> EventId:
         """Store an event and return its ID."""
         # Serialize message to JSON
         json_str = self._adapter.dump_json(message).decode('utf-8')
@@ -169,6 +174,9 @@ class PersistentEventStore(EventStore):
                 message = self._adapter.validate_json(message_json)
             except ValidationError as e:
                 logger.error(f"Failed to deserialize event {event_id}: {e}")
+                continue
+
+            if message is None:
                 continue
 
             # Delivery failures must reach the transport rather than being skipped.

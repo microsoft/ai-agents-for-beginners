@@ -273,16 +273,20 @@ The research tool in this sample is a protocol demo, not an AI researcher: it si
 
 The server passes an `EventStore` to `MCPServer.streamable_http_app` so the transport can replay stored events. `SimpleEventStore` is in-memory and only lasts for the server process lifetime. The SDK 2.x clients in this sample do not persist session IDs or resume after a client process restart.
 
+The SDK can open a stream with an empty *priming event*. Its ID lets the client reconnect before the first message arrives. Keep this ID in the store, but skip the empty event during replay. If a connection drops again before the client receives a new ID, it can still resume from the previous one.
+
 **Event Store Implementation (server holds session state):**
 
 ```python
 # From server/event_store.py - Simple in-memory event store
 class SimpleEventStore(EventStore):
     def __init__(self):
-        self._events: list[tuple[StreamId, EventId, JSONRPCMessage]] = []
+        self._events: list[tuple[StreamId, EventId, JSONRPCMessage | None]] = []
         self._event_id_counter = 0
 
-    async def store_event(self, stream_id: StreamId, message: JSONRPCMessage) -> EventId:
+    async def store_event(
+        self, stream_id: StreamId, message: JSONRPCMessage | None
+    ) -> EventId:
         """Store an event and return its ID."""
         self._event_id_counter += 1
         event_id = str(self._event_id_counter)
@@ -304,7 +308,7 @@ class SimpleEventStore(EventStore):
 
         # Replay only later events from the session's original stream.
         for event_stream_id, event_id, message in self._events[start_index:]:
-            if event_stream_id != stream_id:
+            if event_stream_id != stream_id or message is None:
                 continue
             await send_callback(EventMessage(message, event_id))
 
