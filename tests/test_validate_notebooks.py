@@ -60,16 +60,17 @@ class NotebookTrustTests(unittest.TestCase):
         }), encoding="utf-8")
         return path
 
-    def run_runner(self, *arguments):
+    def run_runner(self, *arguments, use_default_output=False):
         interpreter = [] if "-Python" in arguments else [
             "-Python", str(self.interpreter),
         ]
+        output = [] if use_default_output else ["-OutputDir", str(self.output)]
         return subprocess.run(
             [
                 PWSH, "-NoLogo", "-NoProfile", "-NonInteractive",
                 "-File", str(self.runner),
                 *interpreter,
-                "-OutputDir", str(self.output),
+                *output,
                 *arguments,
             ],
             cwd=self.root,
@@ -114,6 +115,14 @@ class NotebookTrustTests(unittest.TestCase):
                 self.assertFalse(self.calls.exists())
                 self.assertFalse(self.output.exists())
                 self.assertFalse(self.marker.exists())
+
+    def test_list_uses_default_output_setting_without_temp_variable(self):
+        self.env.pop("TEMP", None)
+        result = self.run_runner("-List", "-Filter", "01-*", use_default_output=True)
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+        self.assertIn(self.selected.name, result.stdout)
+        self.assertFalse(self.calls.exists(), "Listing must not start Python")
 
     def test_all_cannot_override_a_filter(self):
         for selection in (("-Filter", "01-*"), ("-Only", "reviewed")):
