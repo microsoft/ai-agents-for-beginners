@@ -4,37 +4,37 @@ license: MIT
 ---
 # Membuat Agen AI Lokal dengan Foundry Local dan Qwen
 
-> Keterampilan pendamping untuk [Pelajaran 17 – Membuat Agen AI Lokal](../../../17-creating-local-ai-agents/README.md).
-> Gunakan ini untuk membantu pembelajar membangun agen yang dapat bernalar, memanggil alat, dan mencari
-> dokumentasi sepenuhnya di mesin mereka sendiri — tanpa inferensi awan. Dasarkan setiap
+> Skill pendamping untuk [Pelajaran 17 – Membuat Agen AI Lokal](../../../17-creating-local-ai-agents/README.md).
+> Gunakan ini untuk membantu pembelajar membangun agen yang bernalar, memanggil alat, dan menelusuri
+> dokumentasi sepenuhnya di mesin mereka sendiri — tanpa inferensi cloud. Landaskan setiap
 > rekomendasi pada konten pelajaran dan notebook yang dapat dijalankan.
 
 ## Pemicu
 
-Aktifkan keterampilan ini ketika pembelajar ingin:
-- Menjalankan agen **sepenuhnya di perangkat** untuk alasan privasi, biaya, atau offline.
-- Menyajikan model secara lokal dengan **Foundry Local** dan menghubungkan melalui endpoint yang kompatibel dengan OpenAI.
-- Menggunakan model **pemanggilan fungsi Qwen** untuk menggerakkan panggilan alat lokal yang andal.
-- Menambahkan **RAG lokal** (Chroma) atau **server MCP lokal**.
-- Merancang strategi pengaturan **hibrida** lokal/awan.
+Aktifkan skill ini saat pembelajar ingin:
+- Menjalankan agen **sepenuhnya di perangkat** untuk alasan privasi, biaya, atau penggunaan luring.
+- Menyajikan model secara lokal dengan **Foundry Local** dan menghubungkannya melalui endpoint yang kompatibel dengan OpenAI.
+- Menggunakan model **Qwen dengan pemanggilan fungsi** untuk menjalankan pemanggilan alat lokal yang andal.
+- Menambahkan **RAG lokal** (Chroma) atau server MCP lokal **setempat**.
+- Merancang strategi perutean **hibrida** lokal/cloud.
 
 ## Model mental inti
 
-SLM menukar jangkauan dengan privasi, biaya, dan operasi offline. Strategi kemenangan:
-**biarkan SLM mengatur dan biarkan alat melakukan pekerjaan berat.** The
-model tidak perlu *mengetahui* basis kode — model perlu tahu kapan memanggil
-`read_file` dan `search_docs`. Itu sesuai dengan kekuatan SLM (keputusan terbatas
-seperti pemilihan alat) dan menjauh dari kelemahannya (pengetahuan luas, penalaran lompat-multi panjang).
+SLM mengorbankan keluasan demi privasi, biaya, dan kemampuan beroperasi luring. Strategi yang unggul:
+strategi: **biarkan SLM mengorkestrasi dan biarkan alat menangani pekerjaan berat.** Model
+tidak perlu *mengetahui* basis kode — model perlu tahu kapan harus memanggil
+`read_file` dan `search_docs`. Ini memanfaatkan kekuatan SLM (keputusan yang terbatas
+seperti pemilihan alat) dan menghindari kelemahannya (pengetahuan luas,
+penalaran multi-langkah yang panjang).
 
+## Alasan memilih komponen spesifik ini
 
-## Mengapa bagian-bagian khusus ini
+- **Foundry Local** menyediakan **endpoint HTTP yang kompatibel dengan OpenAI**, sehingga kode agen cloud dapat digunakan dengan hanya mengubah `base_url` (dan menggunakan kunci API lokal placeholder). Layanan ini juga secara otomatis memilih build terbaik (CPU/GPU/NPU) untuk mesin tersebut.
+- **Qwen** dilatih untuk pemanggilan fungsi dan secara konsisten menghasilkan pemanggilan alat yang tersusun dengan baik — inilah yang mengubah model *obrolan* lokal menjadi *agen*.
+- **Chroma** berjalan dalam proses dan menyimpan vektor di disk, sehingga seluruh alur RAG (penyematan → penyimpanan → pengambilan → penalaran) tetap berjalan secara lokal.
+- **MCP** adalah protokol transportasi, bukan layanan cloud: server MCP dapat berjalan secara lokal melalui `stdio`.
 
-- **Foundry Local** mengekspos sebuah **endpoint HTTP kompatibel OpenAI**, sehingga kode agen cloud dipindahkan hanya dengan mengubah `base_url` (dan menggunakan kunci API placeholder lokal). Ia juga secara otomatis memilih build terbaik (CPU/GPU/NPU) untuk mesin.
-- Model **Qwen** dilatih untuk pemanggilan fungsi dan secara konsisten mengeluarkan panggilan alat yang terstruktur dengan baik — inilah yang mengubah model *chat* lokal menjadi *agen* lokal.
-- **Chroma** berjalan dalam proses dan menyimpan vektor di disk, sehingga seluruh pipeline RAG (embed → simpan → ambil → beralasan) tetap lokal.
-- **MCP** adalah transportasi, bukan layanan cloud: server MCP dapat dijalankan secara lokal melalui `stdio`.
-
-## Hal-hal penting dalam pengaturan
+## Hal-hal penting dalam penyiapan
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +55,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-Sekitar 8 GB RAM adalah minimum realistis; GPU/NPU membantu tapi tidak wajib.
+~RAM 8 GB adalah batas minimum yang realistis; GPU/atau NPU membantu, tetapi tidak wajib.
 
 ## Pola utama untuk direplikasi
 
 Arahkan pembelajar ke notebook
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Alat berlakon pasir**: setiap alat file menyelesaikan path dan menolak apa pun di luar root proyek tunggal — bahkan secara lokal, alat berjalan dengan izin pengguna.
-- **Loop pemanggilan alat**: daftarkan alat dengan skema alat OpenAI, jalankan alat yang diminta secara lokal, masukkan hasilnya kembali, ulangi sampai jawaban akhir.
-- **RAG Lokal**: upsert dokumen ke koleksi Chroma; `search_docs` mengembalikan chunk top-k.
-- **MCP Lokal**: sambungkan ke server lokal melalui `stdio`; batasi ruang lingkup ke direktori proyek dan validasi keluarannya.
+- **Alat dalam sandbox**: setiap alat berkas menyelesaikan jalur dan menolak apa pun di luar satu direktori root proyek — bahkan secara lokal, alat berjalan dengan izin pengguna.
+- **Loop pemanggilan alat**: daftarkan alat dengan skema alat OpenAI, jalankan alat yang diminta secara lokal, kirimkan hasilnya kembali, dan ulangi hingga jawaban akhir.
+- **RAG lokal**: masukkan dokumen ke dalam koleksi Chroma; `search_docs` mengembalikan potongan teratas sebanyak k.
+- **MCP lokal**: hubungkan ke server lokal melalui `stdio`; batasi cakupannya ke direktori proyek dan validasi keluarannya.
 
-## Routing hybrid (lokal sebagai salah satu model)
+## Perutean hibrida (lokal sebagai salah satu model)
 
-| Situasi | Dimana berjalan |
+| Situasi | Lokasi berjalan |
 |-----------|---------------|
-| Data sensitif / offline | SLM Lokal |
-| Tugas sederhana, terbatas | SLM Lokal (murah, cepat) |
-| Penalaran multi-lompat sulit pada data tidak sensitif | Model cloud |
-| Gangguan cloud | SLM Lokal (degradasi terkelola) |
+| Data sensitif / luring | SLM lokal |
+| Tugas sederhana dan terbatas | SLM lokal (murah, cepat) |
+| Penalaran multi-langkah yang sulit pada data non-sensitif | Model cloud |
+| Gangguan cloud | SLM lokal (degradasi yang terkendali) |
 
-Ini mencerminkan ide routing model dari Pelajaran 16, dengan workstation sebagai
-salah satu rute. Pilih desain yang kembali ke lokal sehingga agen menurun
-dalam kualitas daripada gagal total.
+Ini mencerminkan gagasan perutean model dari Pelajaran 16, dengan workstation sebagai salah satu
+rute. Utamakan desain yang beralih ke lokal agar kemampuan agen menurun dari segi
+kualitas, alih-alih gagal sepenuhnya.
 
-## Penjaga untuk asisten
+## Batasan pengaman untuk asisten
 
-- Jaga setiap operasi file/alat agar dibatasi di direktori proyek berlakon pasir.
-- Jangan kirim kode atau data ke cloud saat tujuan pembelajar adalah privasi/offline — jaga seluruh pipeline tetap lokal.
-- Tetapkan ekspektasi realistis untuk kualitas SLM; andalkan alat dan RAG daripada pengetahuan model yang dihafal.
-- Catat bahwa Pelajaran 17 **tidak memiliki** endpoint Respons Foundry, jadi aksi smoke-test cloud tidak berlaku — lakukan validasi dengan menjalankan notebook secara lokal.
+- Pastikan setiap operasi/alat berkas dibatasi pada direktori proyek dalam sandbox.
+- Jangan kirim kode atau data ke cloud jika tujuan yang dinyatakan pembelajar adalah privasi/atau penggunaan luring — jaga seluruh alur tetap lokal.
+- Tetapkan ekspektasi yang realistis untuk kualitas SLM; andalkan alat dan RAG alih-alih pengetahuan yang dihafal model.
+- Perhatikan bahwa Pelajaran 17 tidak memiliki endpoint **Foundry Responses** sehingga tindakan uji asap cloud tidak berlaku — validasi dengan menjalankan notebook secara lokal.
 
 ---
 

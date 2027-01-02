@@ -1,85 +1,101 @@
 ---
 name: testing-course-samples
-description: जेव्हा Microsoft Foundry / Azure OpenAI च्या लाईव्ह कॉन्फिगरेशन विरुद्ध
-  कोर्सचा नोटबुक आणि कोड नमुने व्हॅलिडेट, टेस्ट, स्मोक-टेस्ट, किंवा चालवायचे असे विचारले
-  जाते तेव्हा वापरा. यात वातावरण सेटअप (.env, az login, पॅकेजेस), स्क्रिप्ट्स/validate-notebooks.ps1
-  रन्नर, PASS/FAIL निकालांचे अर्थ लावणे, आणि कोणत्या धड्यांना अतिरिक्त संसाधने (Azure
-  AI Search, GitHub MCP, Foundry Local, Playwright) आवश्यक आहेत याचा समावेश आहे.
 ---
-# कोर्स नमुन्यांची चाचणी करणे
+# अभ्यासक्रमाचे नमुने तपासणे
 
-धडा नोटबुक आणि कोड नमुने Microsoft Foundry / Azure OpenAI सेटअपवर प्रत्यक्ष चालतात याची पडताळणी करा.
-रेपो [`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) येथे एक रनर प्रदान करतो ज्यामुळे
-प्रत्येक Python नोटबुक हेडलेस पद्धतीने चालविला जातो आणि PASS/FAIL मॅट्रिक्स छापला जातो.
+धड्यांची नोटबुक्स आणि कोड नमुने थेट
+Microsoft Foundry / Azure OpenAI सेटअपवर चालतात याची पडताळणी करा. रेपोमध्ये यासाठी रनर उपलब्ध आहे
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) जो
+प्रत्येक Python नोटबुक हेडलेस पद्धतीने चालवतो आणि PASS/FAIL मॅट्रिक्स छापतो.
 
+## कधी वापरावे
+- "सर्व नोटबुक्स आणि / नमुने माझ्या Azure सदस्यत्वावर तपासा."
+- "पॅकेजेस अपग्रेड केल्यानंतर किंवा मॉडेल्स बदलल्यानंतर अभ्यासक्रमाची स्मोक टेस्ट करा."
+- "कोणते धडे थेट चालतात आणि / चालत नाहीत?"
 
-- "माझ्या Azure सदस्यत्वाद्वारे सर्व नोटबुक / नमुन्यांची पडताळणी करा."
-- "पॅकेजेस अपग्रेड केल्यानंतर किंवा मॉडेल बदलल्यानंतर कोर्सचे स्मोक-टेस्ट करा."
-- "कोणते धडे अजूनही प्रत्यक्ष चालतात / फेल होतात?"
+याचा **वापर** AI Smoke Test GitHub Action साठी करू नका (जी पडताळणी करते *तैनात केलेल्या*
+होस्ट केलेल्या एजंट्सची — पहा [`tests/README.md`](../../../tests/README.md)). हे कौशल्य
+नोटबुक्स स्थानिक पातळीवर चालवते.
 
+## पूर्वतयारी (आधी तपासा)
+Python सुरू करण्यापूर्वी किंवा अवलंबने स्थापित करण्यापूर्वी, रनर आणि तुम्ही चालवण्याची योजना असलेल्या प्रत्येक नोटबुकमधील
+सामग्री तपासा. निवड `-List` Python सुरू न करता पूर्वावलोकन करण्यासाठी वापरा
+पुनरावलोकन न केलेल्या PR शाखा किंवा छेडछाड केलेल्या क्लोन्स
+प्रमाणपत्रे उपलब्ध असलेल्या वातावरणात चालवू नका.
 
-कृपया AI Smoke Test GitHub कृतीसाठी (जी *प्रकाशित* असल्याची पडताळणी करते) हे वापरू नका
-होस्ट केलेले एजंट्स — पाहा [`tests/README.md`](../../../tests/README.md)). हा कौशल्य
-नोटबुक्स स्थानिकपणे चालवतो.
-
-## पूर्वअटी (प्रथम तपासा)
-1. **Python 3.12+** कोर्स डेप्ससह: `python -m pip install -r requirements.txt`
+1. **Python 3.12+** अभ्यासक्रमाच्या अवलंबनांसह: `python -m pip install -r requirements.txt`
    तसेच एक्झिक्युटर: `python -m pip install nbconvert ipykernel`.
-2. **`.env` रेपो रूटवर** ([`.env.example`](../../../../../.env.example) कडून कॉपी करा) कमीतकमी:
-   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry प्रोजेक्ट एन्डपॉइंट
+2. **`.env` रेपोच्या रूटमध्ये** (यावरून प्रत बनवा [`.env.example`](../../../../../.env.example)) किमान पुढील गोष्टींसह:
+   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry प्रोजेक्ट एंडपॉइंट
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — एक नॉन-डिप्रिकेटेड डिप्लॉयमेंट (उदा. `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — अप्रचलित नसलेली डिप्लॉयमेंट (उदा. `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) आणि `AZURE_OPENAI_DEPLOYMENT`
-     ज्यासाठी धडे Azure OpenAI थेट कॉल करतात (Lesson 06, 02-azure-openai, 14 handoff/human-loop).
-3. **`az login`** पूर्ण केलेले — नमुने `AzureCliCredential` (Entra ID, कीलेस) सह प्रमाणित करतात.
-4. मॉडेल डिप्लॉयमेंट अस्तित्वात आहे हे सत्यापित करा:
+     Azure OpenAI ला थेट कॉल करणाऱ्या धड्यांसाठी (Lesson 06, 02-azure-openai, 14 handoff/human-loop).
+3. **`az login`** पूर्ण — नमुने याचा वापर करून प्रमाणित होतात `AzureCliCredential` (Entra ID, कीलेस).
+4. मॉडेल डिप्लॉयमेंट अस्तित्वात आहे याची पडताळणी करा:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## वैधता चालविणे
+## पडताळणी चालवणे
 ```powershell
-# All Python notebooks (skips .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# A single lesson, with a longer per-cell timeout
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Just list what would run (no execution)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Explicit interpreter (if `python` is not on PATH, e.g. Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-स्क्रिप्ट कार्यान्वित केलेल्या प्रती, प्रति-नोटबुक लॉग्स, आणि `results.json` लिहिते
-`$env:TEMP\aiab-nbval` वर आणि अपयशांची संख्या सह बाहेर पडते.
+याशिवाय एक्झिक्युशन सुरक्षितपणे थांबते `-TrustSelectedNotebooks` आणि निवड
+(`-Filter`, `-Only`, किंवा `-All`). `-All` निवड फिल्टर्ससोबत वापरता येत नाही.
+फिल्टर्स हे सोयीचे निवड-पर्याय आहेत, सुरक्षा मर्यादा नाहीत; विस्तृत वाइल्डकार्ड्समुळे
+नव्याने जोडलेल्या नोटबुक्सचा समावेश होऊ शकतो. फक्त फाइलनावे नव्हे, तर निवडलेल्या सामग्रीचे पुनरावलोकन करा.
 
-तात्पुरते अपयशे (शेअर-सदस्यता HTTP 429 दर मर्यादा, कधी कधी
-`AzureCliCredential` टोकन हिच्काप (hiccup), किंवा टाइमआउट झाल्यास) आपोआप पुनःप्रयत्न केल्या जातात
-(`-Retries`, डीफॉल्ट 2, `-RetryDelaySeconds` बॅकऑफसह, डीफॉल्ट 20). जर एखादा
-मॉडेल डिप्लॉयमेंट नियमितपणे 429 त्रुटी देत असेल, तर सदस्यत्वाचा GlobalStandard
-TPM कोटा (`az cognitiveservices usage list -l <region>`) तपासा — एका
-डिप्लॉयमेंटची क्षमता वाढविल्याने उपयोग होत नाही जेव्हा *सदस्यत्वाचा* कोटा संपतो.
+विश्वासाची पुष्टी म्हणजे **सँडबॉक्स नाही**, स्वाक्षरी तपासणी नाही किंवा याची हमी नाही की
+नोटबुक सुरक्षित आहे. नोटबुकचा कोड तुमच्या वापरकर्ता विशेषाधिकारांसह चालतो आणि त्याला प्रवेश मिळू शकतो
+वाचता येणाऱ्या फाइल्सचा (यासह `.env`), वारशाने मिळालेले पर्यावरण चल, नेटवर्क
+संसाधने आणि उपलब्ध Azure प्रमाणपत्रे. ट्रॅक केलेली नोटबुक किंवा स्वच्छ Git ट्री
+विश्वासार्हता सिद्ध करत नाही. दुर्भावनापूर्ण बदल केलेला रनर स्वतःची सुरक्षा तपासणी काढून टाकू शकतो.
+विश्वासार्ह रनर वापरा आणि खरोखरच अविश्वासार्ह कोड तपासायचा किंवा चालवायचा असल्यास, प्रमाणपत्रे नसलेले आणि संवेदनशील माउंट्सपासून वेगळे केलेले
+स्वतंत्रपणे लागू केलेले विलगीकरण वापरा.
 
-## निकालांचे अर्थ लावणे
-- `PASS` — नोटबुक कोणतीही सेल त्रुटी न देता अखंड चालला.
-- `FAIL` — पहिला `*Error` / `*Exception` ओळ दाखवली जाते; पूर्ण
-  ट्रेसबॅकसाठी आउटपुट डायरेक्टरीतील जुळणारी `log_*.txt` उघडा.
-- एका नोटबुकची अपयशाची मर्यादा `-Timeout` (प्रति सेल) आहे, त्यामुळे अडकलेल्या
-  माणसाच्या हस्तक्षेपाच्या सेलला `StdinNotImplementedError` म्हणून ओळखले जाते, अडकण्याऐवजी.
+स्क्रिप्ट चालवलेल्या प्रती, प्रत्येक नोटबुकचे लॉग आणि `results.json` येथे लिहिते
+`$env:TEMP\aiab-nbval` आणि अपयशांच्या संख्येइतका एक्झिट कोड देते.
 
-## अतिरिक्त संसाधने आवश्यक असलेल्या धड्यांसाठी (त्यांशिवाय अपयशी होण्याची शक्यता)
+तात्पुरत्या अपयशांना (सामायिक-सदस्यत्वावरील HTTP 429 दर-मर्यादा, अधूनमधून येणारी
+`AzureCliCredential` टोकनची अडचण किंवा टाइमआउट) आपोआप पुन्हा प्रयत्न करून हाताळले जातात
+(`-Retries`, डीफॉल्ट 2 प्रयत्नांसह आणि `-RetryDelaySeconds` बॅकऑफ, डीफॉल्ट 20). एखादी
+मॉडेल डिप्लॉयमेंट वारंवार 429 त्रुटी देत असल्यास, सदस्यत्वाचा GlobalStandard
+TPM कोटा (`az cognitiveservices usage list -l <region>`) — तपासा. एका
+डिप्लॉयमेंटची क्षमता वाढवल्याने उपयोग होत नाही, जेव्हा *सदस्यत्वाचा* कोटा संपलेला असतो.
+
+## निकालांचा अर्थ लावणे
+- `PASS` — नोटबुक सुरुवातीपासून शेवटपर्यंत कोणत्याही सेलमधील त्रुटीशिवाय चालले.
+- `FAIL` — पहिली `*Error` / `*Exception` ओळ दाखवली आहे; संपूर्ण ट्रेसबॅकसाठी आउटपुट डायरेक्टरीमधील संबंधित
+  `log_*.txt` उघडा.
+- एका नोटबुकचे अपयश प्रत्येक सेलसाठी `-Timeout` (मर्यादित कालावधीने नियंत्रित केले जाते), त्यामुळे अडकलेला
+  human-in-the-loop सेल `StdinNotImplementedError` म्हणून दिसतो; तो अनिश्चित काळासाठी अडकत नाही.
+
+## अतिरिक्त संसाधने आवश्यक असलेले धडे (ती नसल्यास अपयशी होणे अपेक्षित)
 | धडा | अतिरिक्त आवश्यकता |
 |--------|-------------------|
-| 05 एजेन्टिक RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, की) — एक इन-मेमरी फॉलबॅक मार्ग आहे |
-| 11 MCP / GitHub | GitHub MCP सर्व्हर + PAT |
-| 13 मेमरी (cognee) | `cognee` मॉडेल पुरवठादारासह कॉन्फिगर केलेले |
-| 15 ब्राउझर-उपयोग | Playwright ब्राउझर इंस्टॉल केलेले (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 स्थानिक एजंट | Foundry स्थानिक रनटाइम + डाउनलोड केलेला Qwen मॉडेल (ऑन-डिव्हाइस, क्लाऊड नाही) |
-| `*-dotnet-*` नोटबुक्स | .NET इंटरएक्टिव्ह कर्नेल (डीफॉल्टनंतर वगळलेले; वापरा `-IncludeDotnet`) |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, की) — मेमरीमधील पर्यायी मार्ग उपलब्ध आहे |
+| 11 MCP / GitHub | GitHub MCP server + PAT |
+| 13 memory (cognee) | `cognee` मॉडेल प्रदात्यासह कॉन्फिगर केलेले |
+| 15 browser-use | Playwright ब्राउझर्स स्थापित केलेले (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Local रनटाइम + डाउनलोड केलेले Qwen मॉडेल (डिव्हाइसवरच, क्लाउडशिवाय) |
+| `*-dotnet-*` नोटबुक्स | .NET Interactive कर्नल (डीफॉल्टनुसार वगळलेले; वापरा `-IncludeDotnet`) |
 
-## अहवाल परत पाठवणे
-धड्यांच्या आधारे PASS/FAIL सारणीएकत्र करा. खरी रिग्रेशन (कोड/कॉन्फिग बग्स दुरुस्त करणे आवश्यक)
-पर्यावरणातील गॅप्स (Search/Foundry Local/PAT चा अभाव) यापासून वेगळे करा,
-आणि प्रत्येक खरी अपयशासाठी फेल झालेल्या `log_*.txt` ची नोंद करा.
+## अहवाल देणे
+धड्यानुसार गटबद्ध केलेला PASS/FAIL तक्ता तयार करा. खऱ्या रिग्रेशन्स वेगळ्या दाखवा
+(कोडमधील/दुरुस्त करायच्या कॉन्फिगरेशन त्रुटी) पर्यावरणातील कमतरतांपासून (Search नसणे/Foundry Local नसणे/PAT नसणे),
+आणि प्रत्येक खऱ्या अपयशासाठी अपयशी ठरलेले `log_*.txt` उद्धृत करा.
 
 ---
 

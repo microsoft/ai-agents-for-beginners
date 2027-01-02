@@ -1,64 +1,64 @@
 [![Cómo diseñar buenos agentes de IA](../../../translated_images/es/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(Haz clic en la imagen de arriba para ver el vídeo de esta lección)_
+> _(Haz clic en la imagen de arriba para ver el video de esta lección)_
 
 # Patrón de diseño de uso de herramientas
 
-Las herramientas son interesantes porque permiten que los agentes de IA tengan una gama más amplia de capacidades. En lugar de limitarse a un conjunto reducido de acciones, el agente puede realizar muchas más al añadirle una herramienta. En este capítulo examinaremos el patrón de diseño de uso de herramientas, que describe cómo los agentes de IA pueden utilizar herramientas específicas para alcanzar sus objetivos.
+Las herramientas son interesantes porque permiten que los agentes de IA tengan una gama más amplia de capacidades. En lugar de que el agente tenga un conjunto limitado de acciones que puede realizar, al añadir una herramienta puede realizar una amplia variedad de acciones. En este capítulo, veremos el patrón de diseño de uso de herramientas, que describe cómo los agentes de IA pueden usar herramientas específicas para alcanzar sus objetivos.
 
 ## Introducción
 
-En esta lección intentaremos responder a las siguientes preguntas:
+En esta lección, buscamos responder las siguientes preguntas:
 
 - ¿Qué es el patrón de diseño de uso de herramientas?
-- ¿A qué casos de uso se puede aplicar?
-- ¿Cuáles son los elementos/componentes necesarios para implementar el patrón de diseño?
-- ¿Qué consideraciones especiales hay que tener en cuenta al utilizar el patrón de diseño de uso de herramientas para crear agentes de IA confiables?
+- ¿En qué casos de uso se puede aplicar?
+- ¿Cuáles son los elementos/bloques fundamentales necesarios para implementar el patrón de diseño?
+- ¿Qué consideraciones especiales hay que tener en cuenta al usar el patrón de diseño de uso de herramientas para crear agentes de IA confiables?
 
 ## Objetivos de aprendizaje
 
 Al completar esta lección, podrás:
 
 - Definir el patrón de diseño de uso de herramientas y su propósito.
-- Identificar casos de uso en los que se puede aplicar el patrón de diseño de uso de herramientas.
+- Identificar los casos de uso en los que se puede aplicar el patrón de diseño de uso de herramientas.
 - Comprender los elementos clave necesarios para implementar el patrón de diseño.
-- Reconocer las consideraciones necesarias para garantizar la confiabilidad de los agentes de IA que utilizan este patrón de diseño.
+- Reconocer las consideraciones necesarias para garantizar la confiabilidad de los agentes de IA que usan este patrón de diseño.
 
 ## ¿Qué es el patrón de diseño de uso de herramientas?
 
-El **patrón de diseño de uso de herramientas** se centra en dar a los LLM la capacidad de interactuar con herramientas externas para alcanzar objetivos específicos. Las herramientas son código que un agente puede ejecutar para realizar acciones. Una herramienta puede ser una función sencilla, como una calculadora, o una llamada a la API de un servicio de terceros, como una consulta de cotizaciones bursátiles o del pronóstico del tiempo. En el contexto de los agentes de IA, las herramientas están diseñadas para que los agentes las ejecuten en respuesta a **llamadas a funciones generadas por el modelo**.
+El **patrón de diseño de uso de herramientas** se centra en dar a los LLM la capacidad de interactuar con herramientas externas para alcanzar objetivos específicos. Las herramientas son código que un agente puede ejecutar para realizar acciones. Una herramienta puede ser una función simple, como una calculadora, o una llamada a una API de un servicio de terceros, como una consulta del precio de las acciones o un pronóstico del tiempo. En el contexto de los agentes de IA, las herramientas están diseñadas para que los agentes las ejecuten en respuesta a **llamadas a funciones generadas por el modelo**.
 
-## ¿A qué casos de uso se puede aplicar?
+## ¿En qué casos de uso se puede aplicar?
 
-Los agentes de IA pueden aprovechar herramientas para completar tareas complejas, obtener información o tomar decisiones. El patrón de diseño de uso de herramientas se emplea a menudo en situaciones que requieren interacción dinámica con sistemas externos, como bases de datos, servicios web o intérpretes de código. Esta capacidad resulta útil para diversos casos de uso, entre ellos:
+Los agentes de IA pueden aprovechar las herramientas para completar tareas complejas, recuperar información o tomar decisiones. El patrón de diseño de uso de herramientas suele utilizarse en situaciones que requieren una interacción dinámica con sistemas externos, como bases de datos, servicios web o intérpretes de código. Esta capacidad resulta útil en diversos casos de uso, entre ellos:
 
-- **Obtención dinámica de información:** Los agentes pueden consultar API externas o bases de datos para obtener datos actualizados (por ejemplo, consultar una base de datos SQLite para analizar datos u obtener cotizaciones bursátiles o información meteorológica).
+- **Recuperación dinámica de información:** Los agentes pueden consultar API o bases de datos externas para obtener datos actualizados (por ejemplo, consultar una base de datos SQLite para analizar datos, obtener precios de acciones o información meteorológica).
 - **Ejecución e interpretación de código:** Los agentes pueden ejecutar código o scripts para resolver problemas matemáticos, generar informes o realizar simulaciones.
-- **Automatización de flujos de trabajo:** Automatización de flujos de trabajo repetitivos o de varios pasos mediante la integración de herramientas como programadores de tareas, servicios de correo electrónico o canalizaciones de datos.
-- **Atención al cliente:** Los agentes pueden interactuar con sistemas CRM, plataformas de gestión de incidencias o bases de conocimiento para resolver las consultas de los usuarios.
-- **Generación y edición de contenido:** Los agentes pueden aprovechar herramientas como correctores gramaticales, resumidores de texto o evaluadores de seguridad del contenido para ayudar en las tareas de creación de contenido.
+- **Automatización de flujos de trabajo:** Automatizar flujos de trabajo repetitivos o de varios pasos mediante la integración de herramientas como programadores de tareas, servicios de correo electrónico o canalizaciones de datos.
+- **Atención al cliente:** Los agentes pueden interactuar con sistemas CRM, plataformas de tickets o bases de conocimiento para resolver las consultas de los usuarios.
+- **Generación y edición de contenido:** Los agentes pueden aprovechar herramientas como correctores gramaticales, resumidores de texto o evaluadores de seguridad de contenido para ayudar con las tareas de creación de contenido.
 
-## ¿Cuáles son los elementos/componentes necesarios para implementar el patrón de diseño de uso de herramientas?
+## ¿Cuáles son los elementos/bloques fundamentales necesarios para implementar el patrón de diseño de uso de herramientas?
 
-Estos componentes permiten al agente de IA realizar una amplia variedad de tareas. Veamos los elementos clave necesarios para implementar el patrón de diseño de uso de herramientas:
+Estos bloques fundamentales permiten que el agente de IA realice una amplia variedad de tareas. Veamos los elementos clave necesarios para implementar el patrón de diseño de uso de herramientas:
 
-- **Esquemas de funciones/herramientas**: Definiciones detalladas de las herramientas disponibles, incluidos el nombre de la función, su propósito, los parámetros requeridos y los resultados esperados. Estos esquemas permiten al LLM comprender qué herramientas están disponibles y cómo construir solicitudes válidas.
+- **Esquemas de/funciones y herramientas**: Definiciones detalladas de las herramientas disponibles, incluidos el nombre de la función, su propósito, los parámetros obligatorios y los resultados esperados. Estos esquemas permiten que el LLM comprenda qué herramientas están disponibles y cómo construir solicitudes válidas.
 
-- **Lógica de ejecución de funciones**: Determina cómo y cuándo se invocan las herramientas según la intención del usuario y el contexto de la conversación. Puede incluir módulos de planificación, mecanismos de enrutamiento o flujos condicionales que determinan dinámicamente el uso de herramientas.
+- **Lógica de ejecución de funciones**: Determina cómo y cuándo se invocan las herramientas según la intención del usuario y el contexto de la conversación. Esto puede incluir módulos de planificación, mecanismos de enrutamiento o flujos condicionales que determinan dinámicamente el uso de las herramientas.
 
-- **Sistema de gestión de mensajes**: Componentes que gestionan el flujo de la conversación entre las entradas del usuario, las respuestas del LLM, las llamadas a herramientas y sus resultados.
+- **Sistema de gestión de mensajes**: Componentes que gestionan el flujo de la conversación entre las entradas del usuario, las respuestas del LLM, las llamadas a herramientas y los resultados de las herramientas.
 
-- **Framework de integración de herramientas**: Infraestructura que conecta el agente con diversas herramientas, ya sean funciones sencillas o servicios externos complejos.
+- **Marco de integración de herramientas**: Infraestructura que conecta el agente con diversas herramientas, ya sean funciones simples o servicios externos complejos.
 
-- **Gestión de errores y validación**: Mecanismos para gestionar fallos en la ejecución de herramientas, validar parámetros y gestionar respuestas inesperadas.
+- **Gestión de errores y validación**: Mecanismos para gestionar los fallos en la ejecución de herramientas, validar parámetros y manejar respuestas inesperadas.
 
-- **Gestión del estado**: Hace seguimiento del contexto de la conversación, las interacciones anteriores con herramientas y los datos persistentes para garantizar la coherencia en interacciones de varios turnos.
+- **Gestión del estado**: Realiza un seguimiento del contexto de la conversación, las interacciones previas con herramientas y los datos persistentes para garantizar la coherencia en interacciones de varios turnos.
 
-A continuación, examinemos con más detalle las llamadas a funciones/herramientas.
+A continuación, veamos las/llamadas a funciones y herramientas con más detalle.
  
-### Llamadas a funciones/herramientas
+### Llamadas a/funciones y herramientas
 
-La llamada a funciones es la principal forma de permitir que los modelos de lenguaje grandes (LLM) interactúen con herramientas. A menudo verás que «función» y «herramienta» se usan indistintamente porque las funciones (bloques de código reutilizable) son las herramientas que los agentes usan para realizar tareas. Para invocar el código de una función, un LLM debe comparar la solicitud del usuario con la descripción de la función. Para ello, se envía al LLM un esquema con las descripciones de todas las funciones disponibles. El LLM selecciona entonces la función más adecuada para la tarea y devuelve su nombre y argumentos. Se invoca la función seleccionada y su respuesta se envía de vuelta al LLM, que utiliza la información para responder a la solicitud del usuario.
+La llamada a funciones es la principal forma de permitir que los modelos de lenguaje grandes (LLM) interactúen con herramientas. A menudo verás que «función» y «herramienta» se usan indistintamente porque las «funciones» (bloques de código reutilizables) son las «herramientas» que los agentes usan para realizar tareas. Para invocar el código de una función, un LLM debe comparar la solicitud del usuario con la descripción de la función. Para ello, se envía al LLM un esquema que contiene las descripciones de todas las funciones disponibles. Luego, el LLM selecciona la función más adecuada para la tarea y devuelve su nombre y sus argumentos. Se invoca la función seleccionada y su respuesta se envía al LLM, que usa la información para responder a la solicitud del usuario.
 
 Para implementar llamadas a funciones en agentes, los desarrolladores necesitarán:
 
@@ -66,11 +66,11 @@ Para implementar llamadas a funciones en agentes, los desarrolladores necesitar�
 2. Un esquema que contenga las descripciones de las funciones
 3. El código de cada función descrita
 
-Usemos el ejemplo de obtener la hora actual en una ciudad para ilustrarlo:
+Veamos el ejemplo de cómo obtener la hora actual en una ciudad:
 
 1. **Inicializar un LLM que admita llamadas a funciones:**
 
-    No todos los modelos admiten llamadas a funciones, por lo que es importante comprobar que el LLM que utilizas sí las admita.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> admite llamadas a funciones. Podemos comenzar inicializando el cliente OpenAI para usar la **Responses API** (el punto de conexión estable `/openai/v1/` — no se necesita `api_version` para ello). 
+    No todos los modelos admiten llamadas a funciones, así que es importante comprobar que el LLM que estás usando sí las admita.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> admite llamadas a funciones. Podemos empezar inicializando el cliente de OpenAI para Azure OpenAI **Responses API** (el estable `/openai/v1/` punto de conexión, sin necesidad de `api_version` ningún). 
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -83,8 +83,8 @@ Usemos el ejemplo de obtener la hora actual en una ciudad para ilustrarlo:
 
 1. **Crear un esquema de función**:
 
-    A continuación, definiremos un esquema JSON que contenga el nombre de la función, una descripción de lo que hace y los nombres y descripciones de sus parámetros.
-    Después pasaremos este esquema al cliente creado anteriormente, junto con la solicitud del usuario para consultar la hora en San Francisco. Es importante señalar que lo que se devuelve es una **llamada a una herramienta** y **no** la respuesta final a la pregunta. Como se mencionó anteriormente, el LLM devuelve el nombre de la función que seleccionó para la tarea y los argumentos que se le pasarán.
+    A continuación, definiremos un esquema JSON que contenga el nombre de la función, una descripción de lo que hace y los nombres y las descripciones de sus parámetros.
+    Después, tomaremos este esquema y se lo pasaremos al cliente creado anteriormente, junto con la solicitud del usuario para encontrar la hora en San Francisco. Es importante tener en cuenta que se devuelve una **llamada a herramienta,** y **no** la respuesta final a la pregunta. Como se mencionó antes, el LLM devuelve el nombre de la función que seleccionó para la tarea y los argumentos que se le pasarán.
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -135,10 +135,10 @@ Usemos el ejemplo de obtener la hora actual en una ciudad para ilustrarlo:
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **El código de función necesario para realizar la tarea:**
+1. **El código de la función necesario para realizar la tarea:**
 
-    Ahora que el LLM ha elegido qué función debe ejecutarse, es necesario implementar y ejecutar el código que realiza la tarea.
-    Podemos implementar el código para obtener la hora actual en Python. También tendremos que escribir el código para extraer el nombre y los argumentos de response_message y obtener el resultado final.
+    Ahora que el LLM ha elegido qué función ejecutar, es necesario implementar y ejecutar el código que realiza la tarea.
+    Podemos implementar el código para obtener la hora actual en Python. También tendremos que escribir el código para extraer el nombre y los argumentos de response_message para obtener el resultado final.
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ Usemos el ejemplo de obtener la hora actual en una ciudad para ilustrarlo:
       The current time in San Francisco is 09:24 AM.
      ```
 
-Las llamadas a funciones son fundamentales para el diseño del uso de herramientas en la mayoría de los agentes, si no en todos; sin embargo, implementarlas desde cero puede resultar complicado.
-Como aprendimos en la [lección 2](../../../02-explore-agentic-frameworks) , los frameworks agénticos nos proporcionan componentes predefinidos para implementar el uso de herramientas.
+Las llamadas a funciones son el núcleo de la mayoría de los diseños de uso de herramientas en agentes, si no de todos; sin embargo, implementarlas desde cero a veces puede ser complicado.
+Como aprendimos en la [Lección 2](../../../02-explore-agentic-frameworks) los marcos de trabajo para agentes nos ofrecen bloques fundamentales ya creados para implementar el uso de herramientas.
  
-## Ejemplos de uso de herramientas con frameworks agénticos
+## Ejemplos de uso de herramientas con marcos de trabajo para agentes
 
-Estos son algunos ejemplos de cómo implementar el patrón de diseño de uso de herramientas con diferentes frameworks agénticos:
+Estos son algunos ejemplos de cómo implementar el patrón de diseño de uso de herramientas con distintos marcos de trabajo para agentes:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> es un framework de IA de código abierto para crear agentes de IA. Simplifica el uso de llamadas a funciones al permitirte definir herramientas como funciones de Python con el decorador `@tool` . El framework gestiona la comunicación de ida y vuelta entre el modelo y tu código. También proporciona acceso a herramientas predefinidas como File Search y Code Interpreter a través de `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> es un marco de trabajo de IA de código abierto para crear agentes de IA. Simplifica el proceso de uso de llamadas a funciones al permitirte definir herramientas como funciones de Python con el `@tool` decorador. El marco de trabajo gestiona la comunicación de ida y vuelta entre el modelo y tu código. También proporciona acceso a herramientas prediseñadas, como File Search y Code Interpreter, mediante `FoundryChatClient`.
 
-El siguiente diagrama ilustra el proceso de llamada a funciones con Microsoft Agent Framework:
+El siguiente diagrama ilustra el proceso de llamadas a funciones con Microsoft Agent Framework:
 
-![llamada a funciones](../../../translated_images/es/functioncalling-diagram.a84006fc287f6014.webp)
+![llamadas a funciones](../../../translated_images/es/functioncalling-diagram.a84006fc287f6014.webp)
 
-En Microsoft Agent Framework, las herramientas se definen como funciones decoradas. Podemos convertir la función `get_current_time` que vimos antes en una herramienta mediante el decorador `@tool` . El framework serializará automáticamente la función y sus parámetros, creando el esquema que se enviará al LLM.
+En Microsoft Agent Framework, las herramientas se definen como funciones decoradas. Podemos convertir la `get_current_time` función que vimos antes en una herramienta usando el `@tool` decorador. El marco de trabajo serializa automáticamente la función y sus parámetros, y crea el esquema que se envía al LLM.
 
 ```python
 import os
@@ -240,9 +240,9 @@ response = await agent.run("What time is it?")
 
 #### Herramientas de un servidor MCP
 
-Las herramientas no tienen por qué ser funciones de tu propio código. Un servidor que utiliza Model Context Protocol (MCP, tratado en la [lección 11](../11-agentic-protocols/README.md)) publica sus herramientas junto con sus esquemas, y el framework puede cargarlas del mismo modo que serializa una función decorada. `MCPStreamableHTTPTool` se conecta a uno de estos servidores a través de HTTP, lee los esquemas de las herramientas y se los ofrece al modelo junto con las herramientas locales.
+Las herramientas no tienen que ser funciones de tu propio código. Un servidor que implementa el Model Context Protocol (MCP, que se explica en la [Lección 11](../11-agentic-protocols/README.md)) publica sus herramientas junto con sus esquemas, y el marco de trabajo puede cargarlas del mismo modo que serializa una función decorada. `MCPStreamableHTTPTool` se conecta a un servidor de este tipo mediante HTTP, lee los esquemas de las herramientas y las ofrece al modelo junto con las herramientas locales.
 
-El siguiente ejemplo utiliza el servidor de búsqueda web alojado por <a href="https://keenable.ai" target="_blank">Keenable</a>. Se puede utilizar gratis sin cuenta ni clave de API (las solicitudes están limitadas por dirección IP), por lo que las únicas credenciales que necesitas son las de tu modelo. Como ocurre con cualquier herramienta remota, las consultas que escribe el modelo se envían a ese servidor.
+El siguiente ejemplo utiliza el servidor de búsqueda web alojado por <a href="https://keenable.ai" target="_blank">Keenable</a>. Su uso es gratuito y no requiere cuenta ni clave de API (las solicitudes tienen un límite de frecuencia por dirección IP), así que las únicas credenciales que necesitas son las de tu modelo. Como ocurre con cualquier herramienta remota, las consultas que redacta el modelo se envían a ese servidor.
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,17 +263,17 @@ async with web_search:
     print(response.text)
 ```
 
-El servidor publica dos herramientas, `search_web_pages` y `fetch_page_content`. Cuando una pregunta requiere información actualizada, el modelo llama a `search_web_pages`, recibe títulos, URL y fragmentos de texto, y redacta su respuesta a partir de ellos, siguiendo el mismo ciclo que en el ejemplo de `get_current_time` anterior.
+El servidor publica dos herramientas: `search_web_pages` y `fetch_page_content`. Cuando una pregunta requiere información actual, el modelo llama a `search_web_pages`, recibe títulos, URL y fragmentos de texto, y redacta su respuesta a partir de ellos; es el mismo ciclo que en el `get_current_time` ejemplo anterior.
   
 ### Microsoft Foundry Agent Service
 
-[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) es un servicio administrado, no un segundo framework de agentes. El lugar donde se ejecuta una herramienta importa: Foundry ejecuta herramientas alojadas como Code Interpreter, mientras que tu aplicación debe ejecutar una llamada a una función personalizada y devolver su resultado. Una conversación puede almacenar el historial entre turnos; la API clásica de thread/run no es necesaria.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) es un servicio administrado, no un segundo marco de trabajo para agentes. Es importante dónde se ejecuta una herramienta: Foundry ejecuta herramientas hospedadas, como Code Interpreter, mientras que tu aplicación debe ejecutar las llamadas a funciones personalizadas y devolver sus resultados. Una conversación puede almacenar el historial entre turnos; no se necesita la API clásica de/ejecución de subprocesos.
 
-Imagina a un analista de ventas de Contoso. Una función local podría obtener cifras de ventas autorizadas. Una herramienta alojada podría entonces analizar esas cifras sin ejecutar código generado por el modelo en la estación de trabajo del analista.
+Imagina a un analista de ventas de Contoso. Una función local podría recuperar cifras de ventas autorizadas. Después, una herramienta hospedada podría analizar esas cifras sin ejecutar código generado por el modelo en la estación de trabajo del analista.
 
-![Servicio agéntico en acción](../../../translated_images/es/agent-service-in-action.34fb465c9a84659e.webp)
+![El servicio para agentes en acción](../../../translated_images/es/agent-service-in-action.34fb465c9a84659e.webp)
 
-El siguiente ejemplo aísla el paso de análisis utilizando cifras sintéticas. Llama directamente a la Responses API del proyecto, sin crear un agente persistente. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) requiere un modelo y una región compatibles y puede generar un cargo independiente por el contenedor. **No** es necesario para el notebook de la lección.
+El siguiente ejemplo aísla el paso de análisis mediante cifras sintéticas. Llama directamente a la Responses API del proyecto, sin crear un agente persistente. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) requiere un modelo y una región compatibles, y puede generar un cargo adicional por el contenedor. No es **obligatorio** para el cuaderno de la lección.
 
 ```python
 import os
@@ -294,38 +294,38 @@ with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credentia
         print(response.output_text)
 ```
 
-## ¿Qué consideraciones especiales hay que tener en cuenta al utilizar el patrón de diseño de uso de herramientas para crear agentes de IA confiables?
+## ¿Qué consideraciones especiales hay que tener en cuenta al usar el patrón de diseño de uso de herramientas para crear agentes de IA confiables?
 
-Una preocupación habitual con el SQL generado dinámicamente por LLM es la seguridad, en particular el riesgo de inyección SQL o acciones maliciosas, como eliminar o alterar la base de datos. Aunque estas preocupaciones son válidas, pueden mitigarse eficazmente configurando correctamente los permisos de acceso a la base de datos. En la mayoría de las bases de datos, esto implica configurarlas como de solo lectura. Para servicios de bases de datos como PostgreSQL o Azure SQL, se debe asignar a la aplicación un rol de solo lectura (SELECT) .
+Una preocupación común respecto al SQL generado dinámicamente por los LLM es la seguridad, en particular el riesgo de inyección SQL o de acciones malintencionadas, como eliminar o alterar la base de datos. Aunque estas preocupaciones son válidas, pueden mitigarse eficazmente configurando correctamente los permisos de acceso a la base de datos. En la mayoría de las bases de datos, esto implica configurarla como de solo lectura. En servicios de bases de datos como PostgreSQL o Azure SQL, se debe asignar a la aplicación un rol (SELECT) de solo lectura.
 
-Ejecutar la aplicación en un entorno seguro refuerza aún más la protección. En entornos empresariales, los datos suelen extraerse y transformarse desde sistemas operativos a una base de datos o un almacén de datos de solo lectura con un esquema fácil de usar. Este enfoque garantiza que los datos estén protegidos y optimizados para el rendimiento y la accesibilidad, y que la aplicación tenga acceso restringido de solo lectura.
+Ejecutar la aplicación en un entorno seguro mejora aún más la protección. En entornos empresariales, los datos suelen extraerse y transformarse de los sistemas operativos a una base de datos de solo lectura o un almacén de datos con un esquema fácil de usar. Este enfoque garantiza que los datos estén protegidos y optimizados para el rendimiento y la accesibilidad, y que la aplicación tenga acceso restringido de solo lectura.
 
-## Ejemplos de código
+## Códigos de ejemplo
 
-Completa la [configuración del notebook de Foundry](../00-course-setup/README.md#verify-your-setup). El notebook de Python utiliza funciones de herramientas locales; no necesita un servidor de herramientas remoto ni una clave de API del modelo.
+Completa la configuración del [cuaderno de Foundry](../00-course-setup/README.md#verify-your-setup). El cuaderno de Python usa funciones de herramientas locales; no necesita un servidor de herramientas remoto ni una clave de API del modelo.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
 ## ¿Tienes más preguntas sobre los patrones de diseño de uso de herramientas?
 
-Únete al [Discord de Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para conocer a otros estudiantes, asistir a sesiones de consulta y obtener respuestas a tus preguntas sobre agentes de IA.
+Únete al [Discord de Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) para conocer a otros estudiantes, asistir a horas de consulta y obtener respuestas a tus preguntas sobre agentes de IA.
 
 ## Recursos adicionales
 
 - <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Taller de Azure AI Agents Service</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Taller multiagente de Contoso Creative Writer</a>
-- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Descripción general de Microsoft Agent Framework</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Taller multiagente Contoso Creative Writer</a>
+- <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Introducción a Microsoft Agent Framework</a>
 
-## Prueba básica de este agente (Opcional)
+## Prueba rápida de este agente (Opcional)
 
-Después de aprender a implementar agentes en la [lección 16](../16-deploying-scalable-agents/README.md), puedes realizar una prueba básica del `TravelToolAgent` (¿sigue llamando a sus herramientas y respondiendo?) de esta lección con [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Consulta [`tests/README.md`](../tests/README.md) para saber cómo ejecutarla.
+Después de aprender a implementar agentes en la [Lección 16](../16-deploying-scalable-agents/README.md), puedes hacer una prueba rápida de esta lección para comprobar `TravelToolAgent` (si sigue llamando a sus herramientas y respondiendo,) con [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Consulta [`tests/README.md`](../tests/README.md) cómo ejecutarlo.
 
 ## Lección anterior
 
-[Comprender los patrones de diseño agénticos](../03-agentic-design-patterns/README.md)
+[Comprender los patrones de diseño agéntico](../03-agentic-design-patterns/README.md)
 
-## Siguiente lección
+## Lección siguiente
 
 [RAG agéntico](../05-agentic-rag/README.md)
 

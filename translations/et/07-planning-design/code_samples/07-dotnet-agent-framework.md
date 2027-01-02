@@ -1,20 +1,20 @@
-# 🎯 Microsoft Foundry (Responses API) planeerimis- ja disainimustrid (.NET)
+# 🎯 Planeerimine ja kujundusmustrid Microsoft Foundrys (Responses API) (.NET)
 
 ## 📋 Õpieesmärgid
 
-Selles märkmikus tutvustatakse ettevõttekvaliteediga planeerimis- ja disainimustreid intelligentsete agentide loomiseks, kasutades .NET-is Microsoft Agent Frameworki ja Microsoft Foundryt (Responses API). Õpid looma agente, mis suudavad keerukaid probleeme osadeks jaotada, kavandada mitmeetapilisi lahendusi ning käivitada keerukaid töövooge .NET-i ettevõtetele mõeldud funktsioonide abil.
+See märkmik tutvustab ettevõttekasutuseks sobivaid planeerimis- ja kujundusmustreid intelligentsete agentide loomiseks Microsoft Agent Frameworki ja .NET-i abil Microsoft Foundrys (Responses API). Õpid looma agente, mis suudavad keerukaid probleeme osadeks jagada, kavandada mitmeetapilisi lahendusi ja käivitada keerukaid töövooge .NET-i ettevõttekasutuseks mõeldud funktsioonidega.
 
 ## ⚙️ Eeltingimused ja seadistamine
 
-Selle näite agendid töötavad protsessi sees. Mudeli järelduste tegemiseks kutsuvad nad projekti Responses API-t; need pole Foundrys registreeritud agendiversioonid. Lukustatud SDK paketid märgivad mõned Responses- ja tööriistatüübid eksperimentaalseteks; näidetes lubatakse nende diagnostika selgesõnaliselt.
+Selle näite agendid töötavad protsessi sees. Mudelite järelduste tegemiseks kasutavad nad projekti Responses API-t; need pole Foundrys registreeritud agendiversioonid. Kinnitatud SDK paketid märgivad mõned Responses- ja tööriistatüübid eksperimentaalseteks; näidetes lubatakse need diagnostikateated sõnaselgelt.
 
 **Arenduskeskkond:**
 - .NET 10 SDK või uuem
-- Visual Studio .NET 10 toega või VS Code koos C# laiendiga
-- Azure'i tellimus Microsoft Foundry projektiga ja Responsesi toega mudelijuurutusega
-- Azure CLI — logi sisse käsuga `az login`
+- Visual Studio .NET 10 toega või VS Code koos C# laiendusega
+- Azure'i tellimus Microsoft Foundry projekti ja Responses API-t toetava mudelijuurutusega
+- Azure CLI — logige sisse käsuga `az login`
 
-**Nõutavad sõltuvused:**
+**Vajalikud sõltuvused:**
 ```xml
 <PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
 <PackageReference Include="Azure.Identity" Version="1.21.0" />
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Koodi käivitamine
 
-See õppetund sisaldab .NET Single File Appi teostust. Selle käivitamiseks:
+See õppetund sisaldab .NET-i ühe failiga rakenduse teostust. Selle käivitamiseks tehke järgmist:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -41,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Või kasuta käsku dotnet run:
+Või kasutage käsku dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -49,11 +49,11 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Koodi teostus
 
-Täielik teostus on saadaval failis `07-dotnet-agent-framework.cs`, mis näitab järgmist:
+Täielik teostus on saadaval failis `07-dotnet-agent-framework.cs`, mis demonstreerib järgmist:
 
-- Keskkonna konfiguratsiooni laadimine DotNetEnv abil
+- Keskkonna konfiguratsiooni laadimine DotNetEnviga
 - Microsoft Foundry kliendi konfigureerimine ja tehisintellekti agendi loomine, kasutades `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
-- Struktureeritud andmemudelite (Plan ja TravelPlan) määratlemine JSON-i serialiseerimisega
+- Struktureeritud andmemudelite määratlemine (Plan ja TravelPlan) JSON-serialiseerimisega
 - Struktureeritud väljundiga tehisintellekti agendi loomine JSON-skeemi abil
 - Planeerimispäringute käivitamine tüübikindlate vastustega
 
@@ -61,7 +61,7 @@ Täielik teostus on saadaval failis `07-dotnet-agent-framework.cs`, mis näitab 
 
 ### Struktureeritud planeerimine tüübikindlate mudelitega
 
-Agent kasutab C# klasse planeerimisväljundite struktuuri määratlemiseks:
+Agent kasutab C# #-klasse, et määratleda planeerimisväljundi struktuuri:
 
 ```csharp
 public class Plan
@@ -107,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Planeerimisagendi juhised
 
-Planeerija saab marsruutimisjuhised `ChatOptions.Instructions` kaudu ja kasutab neid allpool loetletud agentidele alamülesannete määramiseks.
+Planeerija saab marsruutimisjuhised järgmise kaudu `ChatOptions.Instructions` ning kasutab neid allpool loetletud agentidele alamülesannete määramiseks.
 
 - FlightBooking: lendude broneerimiseks ja lennuinfo esitamiseks
 - HotelBooking: hotellide broneerimiseks ja hotellide kohta teabe esitamiseks
-- CarRental: autode broneerimiseks ja autorendi kohta teabe esitamiseks
+- CarRental: autode broneerimiseks ja autorendiinfo esitamiseks
 - ActivitiesBooking: tegevuste broneerimiseks ja tegevuste kohta teabe esitamiseks
 - DestinationInfo: sihtkohtade kohta teabe esitamiseks
 - DefaultAgent: üldiste päringute käsitlemiseks
 
-## Eeldatav väljund
+## Oodatav väljund
 
-Kui käivitad agendi reisi planeerimise päringuga, analüüsib see päringut ja koostab struktureeritud plaani, määrates ülesanded sobivatele spetsialiseerunud agentidele. Plaan vormindatakse JSON-ina, mis vastab TravelPlan-skeemile.
+Kui käivitate agendi reisiplaneerimise päringuga, analüüsib see päringut ja koostab struktureeritud plaani, määrates ülesanded sobivatele eriülesannetega agentidele ning vormindades selle TravelPlan-skeemile vastava JSON-ina.
 
 ---
 

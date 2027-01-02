@@ -2,93 +2,93 @@
 name: deploying-scalable-agents
 license: MIT
 ---
-# Kupeleka Ajenti Zinazoweza Kuongezeka Kwa Urahisi kwa kutumia Microsoft Foundry
+# Kusambaza Mawakala Wanaoweza Kupanuliwa kwa Microsoft Foundry
 
-> Ujuzi wa ziada kwa [Somo la 16 – Kupeleka Ajenti Zinazoweza Kuongezeka Kwa Urahisi](../../../16-deploying-scalable-agents/README.md).
-> Utumie kumsaidia mwanafunzi kuhamisha ajenti kutoka mfano wa awali hadi upelekaji wa
-> uzalishaji unaoweza kuongezeka kwa urahisi na unaoonekana. Egemeza kila pendekezo kwenye maudhui
-> ya somo na daftari linaloweza kuendeshwa; usibuni API za Foundry.
+> Ujuzi saidizi wa [Somo la 16 – Kusambaza Mawakala Wanaoweza Kupanuliwa](../../../16-deploying-scalable-agents/README.md).
+> Tumia kusaidia mwanafunzi kuhamisha wakala kutoka mfano wa awali hadi usambazaji unaoweza kupanuliwa na kuangaliwa
+> katika mazingira ya uzalishaji. Weka kila pendekezo kwenye maudhui ya somo na
+> daftari linaloweza kuendeshwa; usibuni API za Foundry.
 
 ## Vichochezi
 
 Washa ujuzi huu mwanafunzi anapotaka:
-- Kupeleka ajenti kwenye Microsoft Foundry kama **ajenti mwenyeji** na kuifanya iwe na matoleo/ione keki.
-- Kuchagua kati ya mifumo ya upelekaji ya **mwenyeji mteja, ajenti mwenyeji, na mtiririko wa kazi wa ajenti**.
-- Kuongeza **uelekezaji wa modeli**, **uhifadhi wa majibu kwenye akiba**, au **uendeshaji sambamba wenye mipaka** ili kudhibiti muda wa kusubiri na gharama.
-- Kuongeza **kizuizi cha tathmini** ili toleo baya la ajenti lisiweze kutolewa.
-- Kuongeza hatua ya **idhini ya binadamu kwenye mchakato** kwa vitendo vyenye hatari kubwa.
-- Kuweka kifuatiliaji cha **OpenTelemetry** kwenye ajenti kwa ajili ya uonekano katika uzalishaji.
-- **Kujaribu kwa haraka** ajenti iliyowekwa ili iwe kizuizi cha haraka baada ya upelekaji.
+- Kusambaza wakala kwenye Microsoft Foundry kama **wakala anayepangishwa** na kuuweka wenye matoleo/na unaoweza kuangaliwa.
+- Kuchagua kati ya **mifumo ya usambazaji inayopangishwa na mteja, wakala anayepangishwa, na mtiririko wa kazi wa wakala** .
+- Kuongeza **uelekezaji wa modeli**, **akiba ya majibu**, au **ulinganifu wa wakati mmoja wenye kikomo** ili kudhibiti ucheleweshaji na gharama.
+- Kuongeza **kizuizi cha tathmini** ili toleo baya la wakala lisiweze kusambazwa.
+- Kuongeza hatua ya **idhini ya binadamu katika mchakato** kwa vitendo vilivyo na hatari kubwa.
+- Kuweka vifaa vya ufuatiliaji kwa wakala kwa kutumia **ufuatiliaji wa OpenTelemetry** ili kuuwezesha uangalizi katika mazingira ya uzalishaji.
+- **Kufanya majaribio ya haraka** ya wakala aliyesambazwa kama kizuizi cha haraka baada ya usambazaji.
 
-## Mfano mkuu wa kufikiri
+## Mfano mkuu wa kiakili
 
-Ajenti ya uzalishaji kwa kiasi kikubwa ni kiunzi cha uendeshaji *kinachozunguka* modeli (~80%),
+Wakala wa uzalishaji kwa kiasi kikubwa ni mifupa ya kiutendaji *inayozunguka* modeli (~80%),
 si modeli yenyewe. Linganisha kila pendekezo na mojawapo ya masuala haya:
 
 | Suala | Mfano wa awali → Uzalishaji |
 |---------|------------------------|
-| Uenyeji | daftari → huduma mwenyeji yenye matoleo |
-| Utambulisho | yako `az login` → utambulisho unaosimamiwa + RBAC yenye wigo maalum |
-| Hali | katika kumbukumbu → hifadhi ya nje ya nyuzi/kumbukumbu |
-| Hitilafu | ufuatiliaji wa hitilafu → majaribio tena, njia mbadala, arifa |
-| Gharama | "senti chache" → inafuatiliwa, inaelekezwa, inawekwa kwenye akiba, inawekewa bajeti |
-| Ubora | kutazama tu → kizuizi cha tathmini kiotomatiki |
-| Uaminifu | unaidhinisha → sera + binadamu kwenye mchakato |
+| Upangishaji | daftari → huduma iliyopangishwa yenye matoleo |
+| Utambulisho | wako `az login` → utambulisho unaodhibitiwa + RBAC yenye wigo maalum |
+| Hali | kumbukumbu ya mazungumzo iliyo kwenye kumbukumbu ya muda mfupi → ya nje/hifadhi ya kumbukumbu |
+| Hitilafu | ufuatiliaji wa hitilafu → majaribio upya, njia mbadala, arifa |
+| Gharama | "senti chache" → hufuatiliwa, kuelekezwa, kuhifadhiwa akibani na kupangiwa bajeti |
+| Ubora | kukagua kwa macho → kizuizi cha tathmini ya kiotomatiki |
+| Uaminifu | unaidhinisha → sera + idhini ya binadamu katika mchakato |
 
-## Mifumo ya upelekaji (chagua mmoja, au changanya)
+## Mifumo ya usambazaji (chagua mmoja, au changanya)
 
-1. **Mwenyeji mteja** — mzunguko wa kufanya hoja huendeshwa katika mchakato wako. Udhibiti wa juu zaidi; unasimamia kuongeza uwezo na hali.
-2. **Ajenti mwenyeji (Foundry Agent Service)** — Foundry huandaa mzunguko, huhifadhi nyuzi, hutekeleza RBAC/usalama wa maudhui, na huonyesha ajenti kwenye tovuti ya usimamizi. Udhibiti mdogo, shughuli za uendeshaji chache zaidi.
-3. **Mtiririko wa kazi wa ajenti** — ajenti/zana nyingi huunganishwa kuwa grafu yenye matawi, nodi za idhini na vituo vya ukaguzi vinavyohifadhiwa.
+1. **Inapangishwa na mteja** — mzunguko wa hoja huendeshwa katika mchakato wako. Udhibiti wa juu zaidi; jukumu la kuongeza uwezo ni lako/pamoja na hali.
+2. **Wakala anayepangishwa (Huduma ya Wakala ya Foundry)** — Foundry hupangisha mzunguko, huhifadhi nyuzi za mazungumzo, hutekeleza RBAC/usalama wa maudhui, na huonyesha wakala kwenye tovuti ya usimamizi. Udhibiti mdogo, lakini kazi za kiutendaji ni chache zaidi.
+3. **Mtiririko wa kazi wa wakala** — mawakala wengi/na zana huunganishwa katika grafu yenye matawi, nodi za idhini, na vituo vya ukaguzi vinavyodumu.
 
-## Mzunguko wa maisha (mzunguko unaowezesha kutoa ajenti)
+## Mzunguko wa maisha (mzunguko unaosambaza wakala)
 
 `create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
-**Tathmini ya nje ya mtandao ni kizuizi, si jambo la kufikiria baadaye** — toleo halitolewi
-isipokuwa lipite kiwango kinachohitajika. Uonekano wa mtandaoni hurudisha hitilafu halisi
+**Tathmini ya nje ya mtandao ni kizuizi, si jambo la kufikiria baadaye** — toleo halisambazwi
+isipofikia kiwango kinachohitajika. Uangalizi wa mtandaoni hurudisha hitilafu halisi
 kwenye seti ya majaribio ya nje ya mtandao.
 
 ## Njia za kuongeza uwezo na kudhibiti gharama (kwa mpangilio wa kipaumbele)
 
 1. **Chagua ukubwa unaofaa wa modeli** — tumia modeli ndogo zaidi inayopita kizuizi cha tathmini.
-2. **Elekeza kulingana na uchangamano** — modeli ndogo/ya haraka kwa maombi rahisi, modeli kubwa kwa ufanyaji hoja halisi (ainishaji wa kujitengenezea au Foundry Model Router).
-3. **Weka akiba** — toa majibu kwa maombi yanayokaribiana sana bila kuita modeli.
-4. **Muundo usiotegemea hali + uendeshaji sambamba wenye mipaka** — hamishia hali kwenye hifadhi ya nje; jaribu tena kwa kuchelewesha kunakoongezeka.
+2. **Elekeza kulingana na utata** — modeli ndogo/na ya haraka kwa maombi rahisi, modeli kubwa kwa hoja halisi (Kichanganuzi cha DIY au Foundry Model Router).
+3. **Hifadhi akiba** — toa majibu ya maombi yanayofanana sana bila kuita modeli.
+4. **Muundo usiohifadhi hali + ulinganifu wa wakati mmoja wenye kikomo** — hamishia hali kwenye hifadhi ya nje; jaribu tena kwa kusubiri kwa muda unaoongezeka.
 
-## Miundo muhimu ya kunakili
+## Miundo muhimu ya kuiga
 
-Mwelekeze mwanafunzi kwenye hizi kutoka kwenye daftari
+Elekeza mwanafunzi kwenye vipengele hivi vya daftari
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Kishughulikiaji cha ombi**: hifadhi ya akiba → elekeza kulingana na uchangamano → sehemu ya ufuatiliaji → endesha → hifadhi ya akiba.
-- **Kizuizi cha tathmini**: pima seti ya majaribio ya nje ya mtandao; rudisha `pass_rate >= threshold` na peleka tu ikiwa ni kweli.
+- **Kidhibiti cha maombi**: hifadhi akibani → elekeza kulingana na utata → kipindi cha ufuatiliaji → endesha → hifadhi akibani.
+- **Kizuizi cha tathmini**: pima seti ya majaribio ya nje ya mtandao; rudisha `pass_rate >= threshold` na usambaze tu ikiwa thamani ni kweli.
 - **Idhini ya binadamu**: `@tool(approval_mode="always_require")` kwa vitendo kama vile kurejesha kiasi kikubwa cha fedha.
-- **Ufuatiliaji**: funga kila ombi ndani ya `tracer.start_as_current_span(...)` na weka sifa kama vile `routed.model`, `customer.id`.
+- **Ufuatiliaji**: funga kila ombi ndani ya `tracer.start_as_current_span(...)` na uweke sifa kama vile `routed.model`, `customer.id`.
 
-## Kujaribu ajenti iliyowekwa
+## Kujaribu wakala aliyesambazwa
 
-Baada ya upelekaji, hakikisha kwamba sehemu ya mwisho inajibu kweli (upelekaji wenye alama ya kijani bado unaweza
-kunyamaza). Tumia kitendo cha [Jaribio la Haraka la AI](https://github.com/marketplace/actions/ai-smoke-test)
-kupitia [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-pamoja na katalogi iliyo katika [`tests/`](../../../tests/README.md). Kioneshaji hutuma kila
-kidokezo kwa POST kwenda `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
-na hukagua maandishi ya jibu. Tumia **Foundry Agent Consumer** kwenye ajenti, au
-kwenye mradi kwa ajenti nyingi. Omba tokeni ya hadhira ya Foundry.
+Baada ya kusambaza, hakikisha sehemu ya mwisho inajibu kweli (usambazaji uliofaulu bado unaweza kuwa
+kimya). Tumia [Jaribio la Haraka la AI](https://github.com/marketplace/actions/ai-smoke-test)
+kitendo kupitia [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+pamoja na katalogi katika [`tests/`](../../../tests/README.md). Kiendeshaji hutuma kila
+kidokezo kwa `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+na hukagua maandishi ya jibu. Tumia **Mtumiaji wa Wakala wa Foundry** kwenye wakala, au
+kwenye mradi kwa mawakala wengi. Omba tokeni ya hadhira ya Foundry.
 
-Weka vizuizi kwa tabaka: **jaribio la haraka** (inafikiwa/inajibu, kila upelekaji) → **tathmini ya nje ya
-mtandao** (inatosha kutolewa, kabla ya kupandishwa daraja) → **tathmini ya mtandaoni** (inafanya
-kazi vipi kwenye matumizi halisi, mfululizo).
+Weka vizuizi kwa ngazi: **jaribio la haraka** (inafikiwa/inajibu, kila usambazaji) → **tathmini ya nje ya mtandao
+tathmini** (ina ubora wa kutosha kusambazwa, kabla ya kupandisha toleo) → **tathmini ya mtandaoni** (inaendeleaje
+katika matumizi halisi, mfululizo).
 
 ## Vidhibiti vya biashara
 
-- **RBAC**: ipa kila ajenti mwenyeji utambulisho unaosimamiwa wenye ruhusa za kiwango cha chini zaidi.
-- **MCP katika uzalishaji**: chukulia kila seva ya MCP kama mpaka usioaminika — bana toleo, punguza wigo wa utambulisho wake, thibitisha matokeo, punguza kiwango cha maombi, usifichue siri kamwe.
+- **RBAC**: ipe kila wakala anayepangishwa utambulisho unaodhibitiwa wenye ruhusa za kiwango cha chini zaidi.
+- **MCP katika uzalishaji**: chukulia kila seva ya MCP kama mpaka usioaminika — funga toleo, weka wigo wa utambulisho wake, thibitisha matokeo, weka kikomo cha kasi, na usifichue kamwe siri.
 
 ## Vizuizi vya msaidizi
 
-- Pendelea muundo sanifu wa `FoundryChatClient(...)` + `provider.as_agent(...)` unaotumika katika kozi nzima.
-- Usiahidi matokeo ya Azure ya moja kwa moja ambayo hujayathibitisha; pendekeza mtiririko wa kazi wa jaribio la haraka ili kuthibitisha upelekaji.
-- Unganisha ushauri kuhusu tathmini na gharama: tathmini huweka kiwango cha chini cha ubora, uelekezaji/uhifadhi wa akiba huweka gharama karibu na kiwango hicho.
+- Pendelea `FoundryChatClient(...)` + `provider.as_agent(...)` muundo sanifu unaotumiwa katika kozi nzima.
+- Usiahidi matokeo ya moja kwa moja ya Azure ambayo hujayathibitisha; pendekeza mtiririko wa kazi wa jaribio la haraka ili kuthibitisha usambazaji.
+- Hakikisha ushauri wa tathmini na gharama unaunganishwa: tathmini huweka kiwango cha chini cha ubora, huku uelekezaji/na uhifadhi akibani vikiweka gharama karibu na kiwango hicho.
 
 ---
 

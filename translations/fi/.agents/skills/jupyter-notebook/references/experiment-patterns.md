@@ -1,17 +1,17 @@
 # Kokeilumallit
 
-Käytä tätä rakennetta tutkimus- ja kokeelliseen työhön:
+Käytä tätä rakennetta tutkivaan ja kokeelliseen työhön:
 
 - Otsikko ja tavoite: esitä kysymys ja onnistumiskriteerit.
-- Asetus ja toistettavuus: tuo vain tarvitsemasi, aseta siemen varhain, ja pidä konfiguraatio yhdessä lyhyessä solussa.
-- Suunnitelma: listaa hypoteesit, sweepit ja mittarit ennen koodin suorittamista.
-- Minimaalinen perusta: aloita pienimmällä suoritettavalla esimerkillä ja varmista, että se toimii päästä päähän ennen kuin lisäät monimutkaisuutta.
-- Tulokset ja muistiinpanot: tiivistä havainnot markdownissa lähellä asiaankuuluvaa koodia ja kirjaa keskeiset mittarit pieneen sanakirjaan tai taulukon kaltaiseen rakenteeseen.
-- Seuraavat askeleet: päätä jatketaanko, muutetaanko suuntaa vai lopetetaanko, ja kirjaa jatkoideat lyhyinä luettelopisteinä.
+- Määritys ja toistettavuus: tuo mukaan vain tarvitsemasi, aseta satunnaissiemen varhain ja pidä asetukset yhdessä lyhyessä solussa.
+- Suunnitelma: luettele hypoteesit, parametrikokeilut ja mittarit ennen koodin suorittamista.
+- Minimaalinen perustaso: aloita pienimmästä suoritettavasta esimerkistä ja varmista, että se toimii alusta loppuun, ennen kuin lisäät monimutkaisuutta.
+- Tulokset ja muistiinpanot: tiivistä havainnot markdown-muodossa asiaankuuluvan koodin lähellä ja kirjaa keskeiset mittarit pieneen sanakirjaan tai taulukkomuotoiseen rakenteeseen.
+- Seuraavat vaiheet: päätä, jatkatko, vaihdatko suuntaa vai lopetatko, ja kirjaa jatkoideat lyhyinä luettelokohtina.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Vastuuvapauslauseke**:
-Tämä asiakirja on käännetty tekoälykäännöspalvelulla [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäisellä kielellä on pidettävä määräävänä lähteenä. Tärkeiden tietojen osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai virhetulkinnoista.
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

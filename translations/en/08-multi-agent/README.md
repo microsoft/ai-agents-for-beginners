@@ -151,7 +151,6 @@ There's quite a few agents listed previously both for the specific refund proces
 
 Design a multi-agent system for a customer support process. Identify the agents involved in the process, their roles and responsibilities, and how they interact with each other. Consider both agents specific to the customer support process and general agents that can be used in other parts of your business.
 
-
 > Have a think before you read the following solution, you may need more agents than you think.
 
 > TIP: Think about the different stages of the customer support process and also consider agents needed for any system.

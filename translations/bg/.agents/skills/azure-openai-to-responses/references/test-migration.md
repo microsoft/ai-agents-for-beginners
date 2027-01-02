@@ -1,12 +1,12 @@
-# Миграция на тестова инфраструктура
+# Миграция на тестовата инфраструктура
 
-При миграция на кодова база от Chat Completions към Responses API, **тестовете се чупят по предсказуеми начини**. Този референтен материал обяснява какво трябва да се поправи.
+При мигриране на кодова база от Chat Completions към Responses API, **тестовете се повреждат по предвидим начин**. Този справочник описва какво да коригирате.
 
 ---
 
-## Мокиране на стрийминг отговори (Python pytest)
+## Симулация на стрийминг отговори (Python pytest)
 
-### Основни мок класове
+### Основни mock класове
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Запази интервалите: добави интервал пред всички думи, освен първата
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Маршрутизиране на мок отговори според съдържанието на съобщението
+### Насочване на mock отговорите според съдържанието на съобщението
 
-Реалните приложения предоставят различни отговори според промпта. Маршрутизирайте по `input` (не по `messages`):
+Реалните приложения дават различни отговори в зависимост от подканата. Насочвайте според `input` (не `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # API за отговори използва 'input', не 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -69,7 +69,7 @@ async def mock_acreate(*args, **kwargs):
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... тук са класовете MockResponseEvent и AsyncResponseIterator ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. Обновете мок фикстурите
+## 1. Актуализирайте mock фикстурите
 
-Заменете моковете, базирани на `ChatCompletionChunk`, с горния модел `MockResponseEvent` / `AsyncResponseIterator`. Ключови промени:
+Заменете `ChatCompletionChunk`-базираните mock обекти с `MockResponseEvent` / `AsyncResponseIterator` модела по-горе. Основни промени:
 
-| Преди (mock за Chat Completions) | След (mock за Responses) |
+| Преди (Chat Completions mock) | След (Responses mock) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` в chunk | `event.type == "response.completed"` |
-| Azure-специфичен chunk `prompt_filter_results` | Изцяло премахнете |
-| Azure-специфичен `content_filter_results` за избор | Изцяло премахнете |
-| `kwargs.get("messages")` в mock | `kwargs.get("input")` в mock |
+| `finish_reason="stop"` във фрагмента | `event.type == "response.completed"` |
+| Специфичните за Azure `prompt_filter_results` фрагмент | Премахнете изцяло |
+| Специфичните за Azure `content_filter_results` за всеки избор | Премахнете изцяло |
+| `kwargs.get("messages")` в mock обекта | `kwargs.get("input")` в mock обекта |
 
 ---
 
-## 2. Обновете snapshot / golden файловете
+## 2. Актуализирайте snapshot / еталонните файлове
 
-Ако тестовият пакет използва snapshot тестване (напр. `pytest-snapshot`, syrupy или ръчно направени JSONL snapshots), очакваната форма на изхода се променя:
+Ако тестовият набор използва snapshot тестване (напр. `pytest-snapshot`, syrupy или ръчно създадени JSONL snapshot-и), очакваната структура на изхода се променя:
 
-**Преди** (Chat Completions стрийминг JSONL):
+**Преди** (Chat Completions JSONL за стрийминг):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**След** (Responses API стрийминг JSONL):
+**След** (Responses API JSONL за стрийминг):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Новата форма е значително по-проста — без полетата `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs` или `content_filter_results`. Обновете или регенерирайте всички snapshot файлове.
+Новата структура е значително по-проста — без `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`или `content_filter_results` полета. Актуализирайте или генерирайте отново всички snapshot файлове.
 
-> **Подсказка**: Стартирайте тестовете с `--snapshot-update` (pytest-snapshot) или `--update-snapshots` (syrupy) след миграцията за автоматично регенериране.
+> **Съвет**: Изпълнете тестовете с `--snapshot-update` (pytest-snapshot) или `--update-snapshots` (syrupy) след мигрирането, за да ги генерирате автоматично отново.
 
 ---
 
-## 3. Обновете тестовите асерции
+## 3. Актуализирайте проверките в тестовете
 
-Чести счупвания на асерции:
+Често срещани проблеми с проверките:
 
-| Стара асерция | Проблем | Нова асерция |
+| Стара проверка | Проблем | Нова проверка |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` няма атрибут `_azure_ad_token_provider` | `isinstance(client, AsyncOpenAI)` и `"/openai/v1/" в str(client.base_url)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` няма `_azure_ad_token_provider` атрибут | `isinstance(client, AsyncOpenAI)` и `"/openai/v1/" in str(client.base_url)` |
 | `client.api_version == "2024-..."` | Няма `api_version` в `OpenAI`/`AsyncOpenAI` | Премахнете изцяло |
-| `isinstance(client, AsyncAzureOpenAI)` | Типът клиент се е променил | `isinstance(client, AsyncOpenAI)` |
+| `isinstance(client, AsyncAzureOpenAI)` | Типът на клиента е променен | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Обновете променливите на околната среда в тестови фикстури
+## 4. Актуализирайте променливите на средата във фикстурите на тестовете
 
-Тестовете често задават env vars чрез `monkeypatch.setenv`. Обновете ги:
+Тестовете често задават променливи на средата чрез `monkeypatch.setenv`. Актуализирайте следните:
 
-| Стара env var | Нова env var | Бележки |
+| Стара променлива на средата | Нова променлива на средата | Бележки |
 |-------------|-------------|-------|
 | `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Стандартна конвенция на Azure Identity SDK |
-| `AZURE_OPENAI_VERSION` | Премахнете | Не е нужна `api_version` |
-| `AZURE_OPENAI_API_VERSION` | Премахнете | Не е нужна `api_version` |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Запазете (все още необходим за `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Запазете (име на деплоймънт за параметър `model`) |
+| `AZURE_OPENAI_VERSION` | Премахнете | Не `api_version` е необходима |
+| `AZURE_OPENAI_API_VERSION` | Премахнете | Не `api_version` е необходима |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Запазете (все още е необходима за `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Запазете (име на внедряване за параметъра `model` параметър) |
 
 ---
 
 ## 5. Потърсете тестов код, който трябва да бъде мигриран
 
 ```bash
-# Наследени шаблони, специфични за теста
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

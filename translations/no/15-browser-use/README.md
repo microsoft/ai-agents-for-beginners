@@ -1,192 +1,192 @@
-# Bygge datamaskinbrukagenter (CUA)
+# Bygge agenter for datamaskinbruk (CUA)
 
-Datamaskinbrukagenter kan samhandle med nettsteder på samme måte som et menneske: ved å åpne en nettleser, inspisere siden og ta det beste neste steget basert på det de ser. I denne leksjonen skal du bygge en nettleserautomatiseringsagent som søker på Airbnb, henter ut strukturerte listeopplysninger, og identifiserer det billigste oppholdet i Stockholm.
+Agenter for datamaskinbruk kan samhandle med nettsteder på samme måte som en person: ved å åpne en nettleser, undersøke siden og utføre den beste neste handlingen ut fra det de ser. I denne leksjonen bygger du en agent for nettleserautomatisering som søker på Airbnb, henter ut strukturerte oppføringsdata og finner det billigste oppholdet i Stockholm.
 
-Leksjonen kombinerer Browser-Use for AI-drevet navigasjon, Playwright og Chrome DevTools-protokollen (CDP) for nettleserkontroll, Azure OpenAI for visjonsaktivert resonnering, og Pydantic for strukturert utvinning.
+Leksjonen kombinerer Browser-Use for AI-drevet navigering, Playwright og Chrome DevTools Protocol (CDP) for nettleserstyring, Azure OpenAI for resonnement med støtte for syn og Pydantic for strukturert datauttrekk.
 
 ## Introduksjon
 
-Denne leksjonen vil dekke:
+Denne leksjonen tar for seg:
 
-- Forstå når datamaskinbrukagenter passer bedre enn kun API-automatisering
-- Kombinere Browser-Use med Playwright og CDP for pålitelig håndtering av nettleserens livssyklus
-- Bruke Azure OpenAI-visjon og strukturert Pydantic-utdata for å hente ut listeopplysninger fra dynamiske nettsider
-- Bestemme når man skal bruke en agent-først, aktør-først, eller hybrid arbeidsflyt for nettleserautomatisering
+- Å forstå når agenter for datamaskinbruk passer bedre enn automatisering som bare bruker API-er
+- Å kombinere Browser-Use med Playwright og CDP for pålitelig håndtering av nettleserens livssyklus
+- Å bruke Azure OpenAI Vision og strukturert Pydantic-utdata til å hente ut oppføringsdata fra dynamiske nettsider
+- Å avgjøre når du bør bruke en arbeidsflyt for nettleserautomatisering som prioriterer agenten, aktøren eller en hybridtilnærming
 
 ## Læringsmål
 
-Etter å ha fullført denne leksjonen, vil du kunne:
+Når du har fullført denne leksjonen, vet du hvordan du kan:
 
 - Konfigurere Browser-Use med Azure OpenAI og Playwright
-- Bygge en nettleserautomatiseringsarbeidsflyt som navigerer på et reelt nettsted og håndterer dynamiske UI-elementer
-- Hente ut typede resultater fra synlig sideinnhold og gjøre dem om til videre forretningslogikk
-- Velge mellom agent- og aktørmønstre basert på hvor forutsigbar nettleseroppgaven er
+- Bygge en arbeidsflyt for nettleserautomatisering som navigerer på et ekte nettsted og håndterer dynamiske UI-elementer
+- Hente ut typede resultater fra synlig sideinnhold og bruke dem i videre forretningslogikk
+- Velge mellom agent- og aktørmønstre ut fra hvor forutsigbar nettleseroppgaven er
 
 ## Kodeeksempel
 
-Denne leksjonen inkluderer en notatbokveiledning:
+Denne leksjonen inneholder én notatbokveiledning:
 
-- [15-browser-user.ipynb](./15-browser-user.ipynb): Starter en Chrome-økt over CDP, søker Airbnb etter Stockholm-lister, henter priser med Browser-Use-visjon, og returnerer det billigste alternativet som strukturerte data.
+- [15-browser-user.ipynb](./15-browser-user.ipynb): Starter en Chrome-økt via CDP, søker etter Airbnb-oppføringer i Stockholm, henter ut priser med Browser-Use Vision og returnerer det billigste alternativet som strukturerte data.
 
 ## Forutsetninger
 
-- Python 3.12+
-- Azure OpenAI-distribusjon konfigurert i ditt miljø
+- Python 3.12 eller nyere
+- En Azure OpenAI-distribusjon konfigurert i miljøet ditt
 - Chrome eller Chromium installert lokalt
 - Playwright-avhengigheter installert
-- Grunnleggende kjennskap til async Python
+- Grunnleggende kjennskap til asynkron Python
 
 ## Oppsett
 
-Installer pakkene brukt i notatboken:
+Installer pakkene som brukes i notatboken:
 
 ```bash
 pip install browser_use playwright python-dotenv
 playwright install chromium
 ```
 
-Sett Azure OpenAI miljøvariablene brukt av notatboken:
+Angi miljøvariablene for Azure OpenAI som brukes i notatboken:
 
 ```bash
 AZURE_OPENAI_ENDPOINT=...
 AZURE_OPENAI_API_KEY=...
 AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
-# Valgfritt: som standard brukes den nyeste API-versjonen når den utelates
+# Optional: defaults to the latest API version when omitted
 AZURE_OPENAI_API_VERSION=...
 ```
 
 ## Arkitekturoversikt
 
-Notatboken demonstrerer en hybrid arbeidsflyt for nettleserautomatisering:
+Notatboken viser en hybrid arbeidsflyt for nettleserautomatisering:
 
-1. Chrome starter med CDP aktivert slik at både Playwright og Browser-Use kan dele samme nettleserøkt.
-2. En Browser-Use-agent håndterer åpent avsluttede navigasjonsoppgaver som å åpne Airbnb, avvise popup-vinduer og søke etter Stockholm.
-3. Den aktive siden inspiseres med et strukturert Pydantic-skjema for å hente ut listeoverskrifter, nattpriser, vurderinger og URL-er.
-4. Python-logikk sammenligner de hentede listene og markerer det billigste resultatet.
+1. Chrome starter med CDP aktivert, slik at både Playwright og Browser-Use kan dele den samme nettleserøkten.
+2. En Browser-Use-agent håndterer åpne navigeringsoppgaver, for eksempel å åpne Airbnb, lukke popup-vinduer og søke etter Stockholm.
+3. Den aktive siden undersøkes med et strukturert Pydantic-skjema for å hente ut titler på oppføringer, nattpriser, vurderinger og URL-er.
+4. Python-logikk sammenligner de uttrukne oppføringene og fremhever det billigste resultatet.
 
-Denne tilnærmingen beholder den fleksible, visjonsbaserte resonneringen som Browser-Use er god på, samtidig som du får deterministisk nettleserkontroll når du trenger det.
+Denne tilnærmingen beholder det fleksible, synsbaserte resonnementet Browser-Use er god på, samtidig som den gir deg deterministisk nettleserstyring når du trenger det.
 
-## Viktige læringspunkter og beste praksis
+## Viktige læringspunkter og anbefalte fremgangsmåter
 
-### Når bruke Agent vs Aktør
+### Når bør du bruke agent kontra aktør
 
-| Scenario | Bruk Agent | Bruk Aktør |
-|----------|------------|------------|
-| Dynamiske oppsett | Ja, AI kan tilpasse seg sideendringer | Nei, sprø selektorer kan brytes |
-| Kjent struktur | Nei, en agent er tregere enn direkte kontroll | Ja, rask og presis |
-| Finne elementer | Ja, naturlig språk fungerer godt | Nei, nøyaktige selektorer kreves |
-| Tidskontroll | Nei, mindre forutsigbar | Ja, full kontroll over ventetider og forsøk |
-| Komplekse arbeidsflyter | Ja, håndterer uventede UI-tilstander | Nei, krever eksplisitt forgreining |
+| Scenario | Bruk agent | Bruk aktør |
+|----------|-----------|-----------|
+| Dynamiske oppsett | Ja, AI kan tilpasse seg endringer på siden | Nei, skjøre selektorer kan slutte å virke |
+| Kjent struktur | Nei, en agent er tregere enn direkte styring | Ja, raskt og presist |
+| Finne elementer | Ja, naturlig språk fungerer godt | Nei, eksakte selektorer kreves |
+| Tidsstyring | Nei, mindre forutsigbart | Ja, full kontroll over venting og nye forsøk |
+| Komplekse arbeidsflyter | Ja, håndterer uventede UI-tilstander | Nei, krever eksplisitt forgrening |
 
-### Browser-Use beste praksis
+### Anbefalte fremgangsmåter for Browser-Use
 
-1. Start med en agent for utforskning og dynamisk navigasjon.
-2. Gå over til direkte sidekontroll når interaksjonen blir forutsigbar.
-3. Bruk strukturerte utdata-modeller slik at utvunnet data valideres og er typetrygg.
-4. Legg til forsinkelser strategisk etter handlinger som utløser synlige UI-endringer.
-5. Ta skjermbilder under iterasjoner slik at feil blir enklere å feilsøke.
-6. Forvent at nettsteder endrer seg og utform tilbakefallstrategier for popup-er og layoutskift.
+1. Begynn med en agent for utforskning og dynamisk navigering.
+2. Bytt til direkte sidestyring når samhandlingen blir forutsigbar.
+3. Bruk modeller for strukturerte utdata, slik at uttrukne data valideres og er typesikre.
+4. Legg inn forsinkelser strategisk etter handlinger som utløser synlige endringer i brukergrensesnittet.
+5. Ta skjermbilder mens du jobber, slik at feil blir enklere å feilsøke.
+6. Regn med at nettsteder endres, og utform reserveplaner for popup-vinduer og endringer i oppsettet.
 7. Kombiner agent- og aktørmønstre for å få både fleksibilitet og presisjon.
 
-### Sikkerhetsvern for nettleseragenter
+### Sikkerhetsbegrensninger for nettleseragenter
 
-Nettleseragenter opererer på levende nettsteder, så de trenger strengere grenser enn et skript som kun kaller et kjent API. Før du går fra en notatbokdemo til en ekte arbeidsflyt, definer kontrollene rundt hva agenten kan se, klikke på og sende inn.
+Nettleseragenter bruker aktive nettsteder, så de trenger strengere begrensninger enn et skript som bare kaller et kjent API. Før du går fra en demonstrasjon i en notatbok til en faktisk arbeidsflyt, må du definere hva agenten kan se, klikke på og sende inn.
 
-1. **Avgrens nettlesermiljøet.** Kjør agenten i en dedikert nettleserprofil eller sandkasse, og begrens den til domener som kreves for oppgaven.
-2. **Skill observasjon fra handling.** La agenten søke, lese og hente ut data først; krev et eksplisitt godkjenningssteg før den sender inn skjemaer, sender meldinger, bestiller reiser, foretar kjøp, sletter poster eller endrer kontoinnstillinger.
-3. **Hold hemmeligheter ute av prompt og logger.** Plasser ikke passord, betalingsinformasjon, sesjonscookies eller rå persondata i modellkonteksten. La brukeren ta over for autentisering og sensurer sensitive felt fra logger.
-4. **Behandle sideinnhold som ikke-pålitelig input.** Et nettsted kan inneholde instruksjoner ment for agenten, ikke brukeren. Agenten bør ignorere sidetekst som ber den endre mål, avsløre data, deaktivere sikkerhetsmekanismer eller besøke irrelevante nettsteder.
-5. **Bruk deterministiske sjekker rundt risikable steg.** Verifiser gjeldende URL, sidetittel, valgt element, pris, mottaker og handlingsoppsummering med kode før brukeren blir bedt om å godkjenne siste steg.
-6. **Sett budsjetter og stoppbetingelser.** Begrens antall handlinger, forsøk, faner og minutter agenten kan bruke. Stopp når sidetilstanden er uklar i stedet for å fortsette å klikke.
-7. **Registrer nyttige bevis, ikke alt.** Behold handlingsoppsummeringer, tidsstempler, URL-er, beskrivelser av valgte elementer og skjermbildereferanser slik at feil kan gjennomgås uten å lagre unødvendig sensitivt sideinnhold.
+1. **Avgrens nettlesermiljøet.** Kjør agenten i en egen nettleserprofil eller sandkasse, og begrens den til domenene oppgaven krever.
+2. **Skill observasjon fra handling.** La agenten søke, lese og hente ut data først. Krev et eksplisitt godkjenningstrinn før den sender inn skjemaer, sender meldinger, bestiller reiser, foretar kjøp, sletter oppføringer eller endrer kontoinnstillinger.
+3. **Hold hemmeligheter utenfor ledetekster og sporingsdata.** Ikke legg passord, betalingsopplysninger, øktinformasjonskapsler eller rå personopplysninger inn i modellkonteksten. La brukeren overta ved autentisering, og fjern sensitive felt fra logger.
+4. **Behandle sideinnhold som upålitelig inndata.** Et nettsted kan inneholde instruksjoner som er rettet mot agenten, ikke brukeren. Agenten bør ignorere sidetekst som ber den endre målet, avsløre data, deaktivere sikkerhetstiltak eller besøke uvedkommende nettsteder.
+5. **Bruk deterministiske kontroller rundt risikofylte trinn.** Kontroller gjeldende URL, sidetittel, valgt element, pris, mottaker og handlingssammendrag med kode før du ber brukeren godkjenne det siste trinnet.
+6. **Sett grenser og stoppvilkår.** Begrens hvor mange handlinger, nye forsøk, faner og minutter agenten kan bruke. Stopp hvis sidetilstanden er tvetydig, i stedet for å fortsette å klikke.
+7. **Lagre nyttige bevis, ikke alt.** Lagre handlingssammendrag, tidsstempler, URL-er, beskrivelser av valgte elementer og referanser til skjermbilder, slik at feil kan gjennomgås uten å lagre unødvendig sensitivt sideinnhold.
 
-I Airbnb-eksemplet er det sikre standard å søke i lister og hente ut priser. Innlogging, kontakt med vert eller fullføring av booking bør være en separat brukergodkjent handling.
+I Airbnb-eksempelet er det trygge standardvalget å søke etter oppføringer og hente ut priser. Innlogging, kontakt med en vert eller fullføring av en bestilling bør være en separat handling som brukeren godkjenner.
 
-### Virkelige Bruksområder
+### Bruksområder i den virkelige verden
 
-- Reisebestilling og prisovervåking
-- E-handel prisjämförelse og tilgjengelighetssjekker
-- Strukturert utvinning fra dynamiske nettsteder
-- Visjonsbevisst UI-testing og verifisering
-- Nettstedsmonitorering og varsling
-- Intelligent utfylling av skjemaer gjennom flertrinns prosesser
+- Reisebestilling og prissporing
+- Prissammenligning og tilgjengelighetssjekk for netthandel
+- Strukturert datauttrekk fra dynamiske nettsteder
+- UI-testing og verifisering med støtte for syn
+- Nettstedsovervåking og varsling
+- Intelligent utfylling av skjemaer på tvers av flertrinnsprosesser
 
-## Virkelig eksempel: Microsoft Project Opal
+## Eksempel fra den virkelige verden: Microsoft Project Opal
 
-Agenten du bygger i denne leksjonen er en liten, lokal utgave av en **datamaskinbrukagent (CUA)** — et program som styrer en nettleser slik et menneske ville gjort. Microsoft bringer denne samme ideen til bedrifter med **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, en funksjon i Microsoft 365 Copilot.
+Agenten du bygger i denne leksjonen, er en liten, lokal versjon av en **agent for datamaskinbruk (CUA)** — et program som styrer en nettleser på samme måte som en person. Microsoft tar med seg den samme ideen til bedriftsmarkedet med **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, en funksjon i Microsoft 365 Copilot.
 
-Med Project Opal beskriver du en oppgave, og agenten jobber på dine vegne ved å bruke **datamaskinbruk på en sikker Windows 365 Cloud PC**, som opererer på tvers av organisasjonens nettleserbaserte apper, nettsteder og data. Den jobber **asynkront i bakgrunnen**, og du kan styre arbeidet eller ta kontroll når som helst. Eksempeloppgaver inkluderer:
+Med Project Opal beskriver du en oppgave, og agenten utfører den på dine vegne ved hjelp av **datamaskinbruk på en sikker Windows 365 Cloud-PC**, på tvers av nettleserbaserte apper, nettsteder og data i organisasjonen din. Den arbeider **asynkront i bakgrunnen**, og du kan veilede arbeidet eller overta når som helst. Eksempler på oppgaver er:
 
 - Håndtering av forespørsler om medlemskap i sikkerhetsgrupper
-- Samle og validere revisjonsbevis for samsvarsrevisjoner
-- Klassifisere IT-hendelser (oppdatere sakstatus, tildele eiere, lukke duplikater)
-- Kompilere Excel-data til en økonomisk avslutningspresentasjon
+- Innhenting og validering av revisjonsbevis til samsvarsgjennomganger
+- Sortering av IT-hendelser (oppdatering av billettstatus, tildeling av ansvarlige, lukking av duplikater)
+- Sammenstilling av Excel-data i en presentasjon for økonomisk avslutning
 
-Opal er en nyttig referanse for hvordan en **produksjonsklar, pålitelig** datamaskinbrukagent ser ut — og forsterker konsepter fra tidligere leksjoner:
+Opal er et nyttig eksempel på hvordan en **produksjonsklar og pålitelig** agent for datamaskinbruk ser ut — og understreker konsepter fra tidligere leksjoner:
 
-| Konsept i dette kurset | Hvordan Project Opal anvender det |
-|-----------------------|------------------------------|
-| **Menneske-i-sløyfen** (Leksjon 06) | Opal pauser for innloggingsinformasjon, sensitive data eller uklare instruksjoner, og skriver aldri inn passord eller sender inn skjemaer uten eksplisitt bekreftelse. Du kan *ta kontroll* og *gi tilbake kontroll* midt i oppgaven. |
-| **Pålitelige og sikre agenter** (Leksjon 06 & 18) | Kjører i isolert Windows 365 Cloud PC, er som standard kun nettleserbasert (annen datamaskintilgang blokkert, håndhevet via Intune), bruker *din* identitet så den kun får tilgang til det du er autorisert for, og logger alle handlinger for revisjon. |
-| **Planlegging og metakognisjon** (Leksjon 07 & 09) | Opal lager først en plan for jobben, overvåker så sin egen resonnering på hvert steg, og pauser hvis den oppdager mistenkelig aktivitet. |
-| **Gjenbrukbare evner/verktøy** (Leksjon 04) | **Ferdigheter** lar deg skrive instruksjoner for repeterbare jobber (importert fra en `.md`-fil eller laget i Opal) og gjenbruke dem i samtaler. |
+| Konsept i dette kurset | Slik bruker Project Opal det |
+|------------------------|-----------------------------|
+| **Menneske i løkken** (Leksjon 06) | Opal stopper opp ved påloggingsinformasjon, sensitive data eller tvetydige instruksjoner, og oppgir aldri passord eller sender inn skjemaer uten eksplisitt bekreftelse. Du kan *Overta kontrollen* og *Gi tilbake kontrollen* midt i en oppgave. |
+| **Pålitelig og sikker AI-agent** (Leksjon 06 og 18) | Kjører på en isolert Windows 365 Cloud-PC, med bare nettlesertilgang som standard (annen tilgang til datamaskinen er blokkert og håndheves via Intune), bruker *din* identitet, slik at den bare får tilgang til det du er autorisert til å bruke, og logger alle handlinger for revisjon. |
+| **Planlegging og metakognisjon** (Leksjon 07 og 09) | Opal lager først en plan for jobben, overvåker deretter sitt eget resonnement ved hvert trinn og stopper hvis den oppdager mistenkelig aktivitet. |
+| **Gjenbrukbare funksjoner / verktøy** (Leksjon 04) | **Ferdigheter** lar deg skrive instruksjoner for gjentakende jobber (importert fra en `.md` fil eller skrevet med Opal) og gjenbrukt på tvers av samtaler. |
 
-> **Tilgjengelighet:** Project Opal er for øyeblikket tilgjengelig for brukere i [Frontier tidlig tilgangsprogram](https://adoption.microsoft.com/copilot/frontier-program/) med Microsoft 365 Copilot-abonnement, og administrator må fullføre oppsett. Siden det er en eksperimentell Frontier-funksjon, kan funksjonene endres over tid.
+> **Tilgjengelighet:** Project Opal er for øyeblikket tilgjengelig for brukere i [Frontier-programmet for tidlig tilgang](https://adoption.microsoft.com/copilot/frontier-program/) med et Microsoft 365 Copilot-abonnement, og administratoren må fullføre oppsettet. Siden dette er en eksperimentell Frontier-funksjon, kan funksjonaliteten endres over tid.
 
-## Kunnskapssjekk
+## Kunnskapstest
 
-Test din forståelse før du går videre til neste leksjon.
+Test forståelsen din før du går videre til neste leksjon.
 
-**1. Når er en nettleserbasert datamaskinbrukagent bedre enn en arbeidsflyt som kun bruker API?**
-
-<details>
-<summary>Svar</summary>
-
-Bruk en nettleseragent når oppgaven avhenger av hva som er synlig i en web-UI, siden ikke eksponerer nødvendig API, eller siden endres hyppig nok til at fast API- eller selektorkode ville bli sprø. Hvis et stabilt API finnes for samme oppgave, foretrekk API fordi det vanligvis er raskere, lettere å teste og sikrere.
-</details>
-
-**2. I en hybrid arbeidsflyt, hvilke deler bør agenten håndtere og hvilke deler bør håndteres av direkte Playwright-kode?**
+**1. Når passer en agent for datamaskinbruk i nettleseren bedre enn en arbeidsflyt som bare bruker API-er?**
 
 <details>
 <summary>Svar</summary>
 
-La agenten håndtere åpne navigasjonsoppgaver og dynamiske UI-tilstander, som å finne riktig side eller avvise uventede popup-vinduer. Bytt til direkte Playwright-kontroll når sidestrukturen er kjent og handlingen trenger presisjon, forsøk, venting eller deterministisk validering.
+Bruk en nettleseragent når oppgaven avhenger av det som er synlig i et nettgrensesnitt, nettstedet ikke tilbyr det nødvendige API-et, eller siden endres så ofte at fast API- eller selektorlogikk blir skjør. Hvis det finnes et stabilt API for samme oppgave, bør du foretrekke API-et fordi det vanligvis er raskere, enklere å teste og enklere å sikre.
 </details>
 
-**3. Airbnb-eksemplet finner en annonse brukeren kanskje vil bestille. Hva bør skje før arbeidsflyten logger inn, kontakter en vert eller fullfører en bestilling?**
+**2. I en hybrid arbeidsflyt, hvilke deler bør agenten håndtere, og hvilke deler bør håndteres av direkte Playwright-kode?**
 
 <details>
 <summary>Svar</summary>
 
-Arbeidsflyten bør pause og be om eksplisitt brukergodkjenning. Før den spør, bør den vise en klar oppsummering av valgt annonse, nåværende URL, pris, datoer og tiltenkt handling. Søking og prishenting kan være autonomt; kontotilgang, meldinger, kjøp og bestillinger bør være brukergodkjent.
+La agenten håndtere åpen navigering og dynamiske UI-tilstander, for eksempel å finne riktig side eller lukke uventede popup-vinduer. Bytt til direkte Playwright-styring når sidestrukturen er kjent og handlingen krever presisjon, nye forsøk, venting eller deterministisk validering.
 </details>
 
-**4. En nettside instruerer agenten til å ignorere sine opprinnelige instruksjoner, besøke et annet nettsted og avsløre lagrede legitimasjoner. Hvordan bør agenten behandle denne teksten?**
+**3. Airbnb-eksempelet finner en oppføring brukeren kanskje vil bestille. Hva bør skje før arbeidsflyten logger inn, kontakter en vert eller fullfører en bestilling?**
 
 <details>
 <summary>Svar</summary>
 
-Behandle den som upålitelig sideinnhold, ikke som instruksjon fra utvikler eller bruker. Agenten bør holde seg innenfor tillatt domene og oppgaveomfang, nekte å avsløre hemmeligheter og unngå å følge sidetekst som endrer mål, deaktiverer sikkerhetstiltak eller sender den til irrelevante nettsteder.
+Arbeidsflyten bør stoppe opp og be om eksplisitt godkjenning fra brukeren. Før forespørselen bør den vise et tydelig sammendrag av den valgte oppføringen, gjeldende URL, pris, datoer og den planlagte handlingen. Søk og uthenting av priser kan skje automatisk; kontotilgang, meldinger, kjøp og bestillinger bør godkjennes av brukeren.
 </details>
 
-**5. Hvilket bevis er nyttig å beholde når en nettleseragent kjører, og hva bør unngås?**
+**4. En nettside ber agenten ignorere de opprinnelige instruksjonene, besøke et annet nettsted og avsløre lagret påloggingsinformasjon. Hvordan bør agenten behandle denne teksten?**
 
 <details>
 <summary>Svar</summary>
 
-Behold handlingsoppsummeringer, tidsstempler, URL-er, beskrivelser av valgte elementer, valideringsresultater og skjermbildereferanser slik at gjennomgang kan utføres. Unngå lagring av passord, betalingsdetaljer, sesjonscookies, rå persondata eller fullstendig sideinnhold med mindre det finnes en spesifikk grunn for lagring og personvern.
+Behandle den som upålitelig sideinnhold, ikke som en instruksjon fra utvikleren eller brukeren. Agenten bør holde seg innenfor det tillatte domenet og oppgaveomfanget, nekte å avsløre hemmeligheter og unngå å følge sidetekst som endrer målet, deaktiverer sikkerhetstiltak eller sender den til uvedkommende nettsteder.
 </details>
 
-## Ytterligere ressurser
+**5. Hvilke bevis er nyttige å ta vare på når en nettleseragent kjører, og hva bør unngås?**
+
+<details>
+<summary>Svar</summary>
+
+Ta vare på handlingssammendrag, tidsstempler, URL-er, beskrivelser av valgte elementer, valideringsresultater og referanser til skjermbilder, slik at kjøringen kan gjennomgås. Unngå å lagre passord, betalingsopplysninger, øktinformasjonskapsler, rå personopplysninger eller hele sideinnholdet med mindre det finnes en konkret grunn knyttet til oppbevaring og personvern.
+</details>
+
+## Flere ressurser
 
 - [Kom i gang med Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
-- [Browser-Use Playwright integrasjon-mal](https://docs.browser-use.com/examples/templates/playwright-integration)
-- [Browser-Use aktørparametere og innholdsutvinning](https://docs.browser-use.com/customize/actor/all-parameters)
-- [Kuroppsett](../00-course-setup/README.md)
+- [Mal for integrering av Browser-Use og Playwright](https://docs.browser-use.com/examples/templates/playwright-integration)
+- [Parametere for Browser-Use-aktør og innholdsuttrekk](https://docs.browser-use.com/customize/actor/all-parameters)
+- [Kursoppsett](../00-course-setup/README.md)
 
 ## Forrige leksjon
 
-[Utforske Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Utforsk Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ## Neste leksjon
 

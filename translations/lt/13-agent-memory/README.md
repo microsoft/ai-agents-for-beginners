@@ -1,175 +1,175 @@
-# Atmintis AI Agentams 
-[![Agentų atmintis](../../../translated_images/lt/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# Atmintis DI agentams 
+[![Agento atmintis](../../../translated_images/lt/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Kalbant apie unikalius AI Agentų kūrimo privalumus dažniausiai minimos dvi pagrindinės savybės: galimybė iškviesti įrankius užduotims atlikti ir gebėjimas tobulėti laikui bėgant. Atmintis yra saviugdos agento, kuris gali kurti geresnes patirtis mūsų vartotojams, pagrindas.
+Kalbant apie išskirtinius DI agentų kūrimo privalumus, dažniausiai aptariami du dalykai: gebėjimas iškviesti įrankius užduotims atlikti ir gebėjimas laikui bėgant tobulėti. Atmintis yra pagrindas kuriant savarankiškai tobulėjantį agentą, galintį užtikrinti geresnę naudotojų patirtį.
 
-Šiame pamokoje apžvelgsime, kas yra atmintis AI agentams, kaip ją valdyti ir kaip ją panaudoti mūsų programų naudai.
+Šioje pamokoje aptarsime, kas yra DI agentų atmintis, kaip ją valdyti ir naudoti programoms tobulinti.
 
 ## Įvadas
 
-Ši pamoka apims:
+Šioje pamokoje aptarsime:
 
-• **AI agentų atminties supratimą**: Kas yra atmintis ir kodėl ji svarbi agentams.
+• **DI agentų atminties supratimą**: Kas yra atmintis ir kodėl ji būtina agentams.
 
-• **Atminties įgyvendinimą ir saugojimą**: Praktinius metodus, kaip pridėti atminties funkcijas jūsų AI agentams, sutelkiant dėmesį į trumpalaikę ir ilgalaikę atmintį.
+• **Atminties įdiegimą ir saugojimą**: Praktinius būdus, kaip suteikti DI agentams atminties galimybių, daugiausia dėmesio skiriant trumpalaikei ir ilgalaikei atminčiai.
 
-• **Kaip padaryti AI agentus savitobulinančius**: Kaip atmintis leidžia agentams mokytis iš ankstesnių sąveikų ir tobulėti laikui bėgant.
+• **Savarankišką DI agentų tobulėjimą**: Kaip atmintis leidžia agentams mokytis iš ankstesnių sąveikų ir laikui bėgant tobulėti.
 
-## Galimi įgyvendinimai
+## Galimi įgyvendinimo būdai
 
-Ši pamoka apima du išsamius užrašų knygelių vadovus:
+Šioje pamokoje pateikiamos dvi išsamios praktinės užrašinės:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Atminties įgyvendinimas naudojant Mem0 ir Azure AI Search su Microsoft Agent Framework
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Įgyvendinama atmintis naudojant Mem0 ir Azure AI Search su Microsoft Agent Framework
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Įgyvendina struktūruotą atmintį naudojant Cognee, automatiškai kuriant žinių grafą, pagrįstą įterpimais, vizualizuojant grafą ir intelektualų paiešką
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Įgyvendinama struktūruota atmintis naudojant Cognee: automatiškai kuriamas įterpiniais pagrįstas žinių grafas, jis vizualizuojamas ir atliekama išmanioji paieška
 
 ## Mokymosi tikslai
 
-Baigę šią pamoką, žinosite, kaip:
+Baigę šią pamoką, mokėsite:
 
-• **Atskirti įvairius AI agentų atminties tipus**, įskaitant darbo, trumpalaikę ir ilgalaikę atmintį, taip pat specializuotas formas, tokias kaip persona ir epizodinė atmintis.
+• **Atskirti įvairius DI agentų atminties tipus**, įskaitant darbinę, trumpalaikę ir ilgalaikę atmintį, taip pat specializuotas atmainas, pavyzdžiui, asmens ir epizodinę atmintį.
 
-• **Įgyvendinti ir valdyti trumpalaikę bei ilgalaikę atmintį AI agentams** naudojant Microsoft Agent Framework, pasitelkiant įrankius kaip Mem0, Cognee, Whiteboard atmintį ir integruojant su Azure AI Search.
+• **Įdiegti ir valdyti trumpalaikę bei ilgalaikę DI agentų atmintį** naudojant Microsoft Agent Framework ir tokius įrankius kaip Mem0, Cognee bei Whiteboard atmintis, taip pat integruojant Azure AI Search.
 
-• **Suprasti savitobulinančių AI agentų principus** ir kaip patikimos atminties valdymo sistemos prisideda prie nuolatinio mokymosi ir prisitaikymo.
+• **Suprasti savarankiškai tobulėjančių DI agentų principus** ir tai, kaip patikimos atminties valdymo sistemos prisideda prie nuolatinio mokymosi ir prisitaikymo.
 
-## AI agentų atminties supratimas
+## DI agentų atminties supratimas
 
-Iš esmės **atmintis AI agentams reiškia mechanizmus, leidžiančius jiems išlaikyti ir prisiminti informaciją**. Ši informacija gali būti specifinės ištraukos apie pokalbį, vartotojo pageidavimus, ankstesnius veiksmus ar net išmoktus modelius.
+Iš esmės, **DI agentų atmintis – tai mechanizmai, leidžiantys jiems išsaugoti ir prisiminti informaciją**. Tai gali būti konkreti pokalbio informacija, naudotojo nuostatos, ankstesni veiksmai ar net išmokti dėsningumai.
 
-Be atminties, AI programos dažnai yra bevalstės, t. y. kiekviena sąveika prasideda nuo nulio. Tai sukelia pasikartojančią ir erzinančią vartotojo patirtį, kur agentas „pamiršta“ ankstesnį kontekstą arba pageidavimus.
+Neturėdamos atminties, DI programos dažnai yra be būsenos, todėl kiekviena sąveika prasideda nuo nulio. Dėl to naudotojo patirtis tampa pasikartojanti ir varginanti: agentas „pamiršta“ ankstesnį kontekstą ar nuostatas.
 
-### Kodėl atmintis yra svarbi?
+### Kodėl atmintis svarbi?
 
-Agento intelektas glaudžiai susijęs su jo gebėjimu prisiminti ir panaudoti ankstesnę informaciją. Atmintis leidžia agentams būti:
+agento intelektas labai priklauso nuo gebėjimo prisiminti ir panaudoti ankstesnę informaciją. Atmintis leidžia agentams būti:
 
-• **Reflektuojančiais**: Mokantis iš ankstesnių veiksmų ir rezultatų.
+• **Reflektyviems**: Mokytis iš ankstesnių veiksmų ir jų rezultatų.
 
-• **Interaktyviais**: Išlaikyti kontekstą vykstančio pokalbio metu.
+• **Interaktyviems**: Išlaikyti vykstančio pokalbio kontekstą.
 
-• **Proaktyviais ir reaktyviais**: Numatyti poreikius arba tinkamai reaguoti remiantis istorine informacija.
+• **Proaktyviems ir reaktyviems**: Numatyti poreikius arba tinkamai reaguoti remiantis ankstesniais duomenimis.
 
-• **Autonomiškais**: Veikti savarankiškiau remiantis saugoma informacija.
+• **Autonomiškiems**: Veikti savarankiškiau, remiantis išsaugotomis žiniomis.
 
-Atminties įgyvendinimo tikslas – padaryti agentus **patikimesniais ir pajėgesniais**.
+Atminties diegimo tikslas – padaryti agentus **patikimesnius ir pajėgesnius**.
 
 ### Atminties tipai
 
-#### Darbo atmintis
+#### Darbinė atmintis
 
-Galvokite apie tai kaip apie užrašų lapą, kurį agentas naudoja vienos einamos užduoties ar minties proceso metu. Ji laiko būtiną informaciją, reikalingą kitam žingsniui apskaičiuoti.
+Įsivaizduokite ją kaip juodraštį, kurį agentas naudoja atlikdamas vieną užduotį ar vykdydamas vieną minčių eigą. Joje laikoma tiesiogiai kitam žingsniui atlikti reikalinga informacija.
 
-AI agentams darbo atmintis dažnai kaupia svarbiausią informaciją iš pokalbio, net jei visas pokalbio istorijos ilgis yra ilgas arba sutrumpintas. Jos dėmesys sutelktas į pagrindinių elementų išgavimą, tokių kaip reikalavimai, pasiūlymai, sprendimai ir veiksmai.
+DI agentų darbinėje atmintyje dažnai išsaugoma aktualiausia pokalbio informacija, net jei visa pokalbio istorija yra ilga arba sutrumpinta. Daugiausia dėmesio skiriama esminiams elementams, pavyzdžiui, reikalavimams, pasiūlymams, sprendimams ir veiksmams.
 
-**Darbo atminties pavyzdys**
+**Darbinės atminties pavyzdys**
 
-Kelionių užsakymo agentui darbo atmintis gali užfiksuoti dabartinį vartotojo užklausą, pavyzdžiui, „Noriu užsakyti kelionę į Paryžių“. Šis konkretus reikalavimas saugomas agente esamame kontekste, kad nukreiptų dabartinę sąveiką.
+Kelionių užsakymo agente darbinėje atmintyje gali būti išsaugotas dabartinis naudotojo prašymas, pavyzdžiui: „Noriu užsisakyti kelionę į Paryžių.“ Šis konkretus reikalavimas laikomas agento tiesioginiame kontekste ir padeda jam tęsti dabartinę sąveiką.
 
 #### Trumpalaikė atmintis
 
-Šis atminties tipas saugo informaciją viso vieno pokalbio ar sesijos metu. Tai dabartinio pokalbio kontekstas, leidžiantis agentui prisiminti ankstesnius dialogo posūkius.
+Šio tipo atmintyje informacija išsaugoma vieno pokalbio ar seanso metu. Tai dabartinio pokalbio kontekstas, leidžiantis agentui remtis ankstesniais dialogo pasisakymais.
 
-[Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK pavyzdžiuose tai atitinka `AgentSession`, sukurtą su `agent.create_session()`. Sesija yra karkaso įmontuota trumpalaikė atmintis: ji laiko pokalbio kontekstą, kol ta pati sesija naudojama, bet šis kontekstas nesaugomas, kai sesija baigiasi arba programa paleidžiama iš naujo. Naudokite ilgalaikę atmintį faktams ir pageidavimams, kurių reikia išlaikyti per kelias sesijas, paprastai per duomenų bazę, vektorinį indeksą arba kitą nuolatinę saugyklą.
+Ši [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK pavyzdžiuose atitinka `AgentSession`, sukurtą naudojant `agent.create_session()`. Seansas yra sistemoje integruota trumpalaikė atmintis: pakartotinai naudojant tą patį seansą, pokalbio kontekstas išlieka pasiekiamas, tačiau pasibaigus seansui arba iš naujo paleidus programą šis kontekstas neišsaugomas. Faktams ir nuostatoms, kurios turi išlikti tarp seansų, naudokite ilgalaikę atmintį, paprastai pagrįstą duomenų baze, vektorine rodykle ar kita nuolatine saugykla.
 
 **Trumpalaikės atminties pavyzdys**
 
-Jei vartotojas klausia: „Kiek kainuotų skrydis į Paryžių?“ ir vėliau klausia „O kaip dėl apgyvendinimo ten?“, trumpalaikė atmintis užtikrina, kad agentas supranta, kad „ten“ reiškia „Paryžių“ tame pačiame pokalbyje.
+Jei naudotojas paklausia: „Kiek kainuotų skrydis į Paryžių?“, o tada pratęsia: „O kaip dėl nakvynės ten?“, trumpalaikė atmintis leidžia agentui suprasti, kad „ten“ reiškia „Paryžiuje“, nes tai tas pats pokalbis.
 
 #### Ilgalaikė atmintis
 
-Tai informacija, kuri išlieka per kelis pokalbius ar sesijas. Ji leidžia agentams prisiminti vartotojo pageidavimus, istorines sąveikas arba bendrą žinių bagažą ilgesnį laiką. Tai svarbu personalizacijai.
+Tai informacija, kuri išlieka per kelis pokalbius ar seansus. Ji leidžia agentams ilgą laiką prisiminti naudotojų nuostatas, ankstesnes sąveikas ar bendrąsias žinias. Tai svarbu personalizavimui.
 
 **Ilgalaikės atminties pavyzdys**
 
-Ilgalaikė atmintis gali saugoti, kad „Benas mėgsta slidinėjimą ir lauko veiklas, mėgsta kavą su kalnų vaizdu ir nori vengti pažangių slidinėjimo trasų dėl ankstesnės traumos“. Ši informacija, išmokta iš ankstesnių sąveikų, veikia rekomendacijas būsimose kelionių planavimo sesijose, darant jas labai personalizuotas.
+Ilgalaikėje atmintyje gali būti išsaugota, kad „Benui patinka slidinėti ir užsiimti veikla lauke, jis mėgsta kavą su vaizdu į kalnus ir dėl ankstesnės traumos nori vengti sudėtingų slidinėjimo trasų“. Ši iš ankstesnių sąveikų gauta informacija turi įtakos rekomendacijoms per vėlesnius kelionių planavimo seansus, todėl jos būna itin suasmenintos.
 
-#### Personos atmintis
+#### Asmens atmintis
 
-Šis specializuotas atminties tipas padeda agentui sukurti nuoseklią „asmenybę“ arba „personą“. Tai leidžia agentui prisiminti detales apie save ar savo numatytą vaidmenį, darant sąveikas sklandesnes ir tikslingesnes.
+Šis specializuotas atminties tipas padeda agentui susikurti nuoseklią „asmenybę“ arba „vaidmenį“. Jis leidžia agentui prisiminti informaciją apie save ar jam skirtą vaidmenį, todėl sąveika tampa sklandesnė ir tikslingesnė.
 
-**Personos atminties pavyzdys**
-Jei kelionių agentas suprogramuotas būti „ekspertu slidinėjimo planuotoju“, personos atmintis gali sustiprinti šį vaidmenį, lemiančią atsakymus, kurie atitinka eksperto toną ir žinias.
+**Asmens atminties pavyzdys**
+Jei kelionių agentas sukurtas kaip „slidinėjimo ekspertas planuotojas“, asmens atmintis gali sustiprinti šį vaidmenį ir padėti jam atsakyti eksperto tonu bei remiantis eksperto žiniomis.
 
-#### Darbo eigos/Epizodinė atmintis
+#### Darbo eiga/Epizodinė atmintis
 
-Ši atmintis saugo agento žingsnių seką sudėtingos užduoties metu, įskaitant sėkmes ir nesėkmes. Tai tarsi prisiminimas apie konkrečius „epizodus“ ar praeities patirtis, iš kurių mokomasi.
+Šioje atmintyje saugoma veiksmų, kuriuos agentas atlieka vykdydamas sudėtingą užduotį, seka, įskaitant sėkmes ir nesėkmes. Tai tarsi konkrečių „epizodų“ ar ankstesnės patirties prisiminimas, kad iš jų būtų galima pasimokyti.
 
 **Epizodinės atminties pavyzdys**
 
-Jei agentas bandė užsakyti konkretų skrydį, bet tai nepavyko dėl neprieinamumo, epizodinė atmintis gali užfiksuoti šią nesėkmę, leidžianti agentui bandyti kitus skrydžius ar labiau informuotai pranešti naudotojui apie problemą kito bandymo metu.
+Jei agentui nepavyko užsakyti konkretaus skrydžio, nes jame nebebuvo vietų, epizodinėje atmintyje galima užfiksuoti šią nesėkmę. Kitą kartą agentas galėtų pasiūlyti alternatyvius skrydžius arba geriau informuoti naudotoją apie problemą.
 
-#### Objektų (Entity) atmintis
+#### Esinių atmintis
 
-Tai apima specifinių objektų (pvz., žmonių, vietų ar daiktų) ir įvykių ištraukimą bei įsimintį iš pokalbių. Leidžia agentui kurti struktūruotą supratimą apie svarbiausias aptartas temas.
+Tai apima konkrečių esinių išskyrimą ir įsiminimą (pavyzdžiui, žmonių, vietų ar daiktų,) taip pat pokalbiuose aptartų įvykių. Taip agentas susidaro struktūruotą supratimą apie svarbiausius aptartus elementus.
 
-**Objektų atminties pavyzdys**
+**Esinių atminties pavyzdys**
 
-Iš pokalbio apie praeitą kelionę agentas gali išgauti „Paryžių“, „Eifelio bokštą“ ir „vakarienę Le Chat Noir restorane“ kaip objektus. Ateityje agentas galėtų prisiminti „Le Chat Noir“ ir pasiūlyti padaryti naują rezervaciją ten.
+Iš pokalbio apie ankstesnę kelionę agentas gali išskirti esinius „Paryžius“, „Eifelio bokštas“ ir „vakarienė restorane „Le Chat Noir““. Vėliau agentas gali prisiminti „Le Chat Noir“ ir pasiūlyti iš naujo užsakyti ten staliuką.
 
-#### Struktūrizuotas RAG (Retrieval Augmented Generation)
+#### Struktūruota RAG (Papildytoji generacija, paremta paieška)
 
-Nors RAG yra platesnė technika, "Struktūrizuotas RAG" išskiriamas kaip galinga atminties technologija. Ji ištraukia tankią, struktūruotą informaciją iš įvairių šaltinių (pokalbių, el. laiškų, paveikslėlių) ir naudoja ją tikslumui, atkūrimui ir greičiui gerinti atsakymuose. Skirtingai nuo klasikinio RAG, kuris remiasi tik semantiniu panašumu, Struktūrizuotas RAG dirba su informacijos struktūra.
+Nors RAG yra platesnio pobūdžio metodas, „Struktūruota RAG“ išskiriama kaip galinga atminties technologija. Ji iš įvairių šaltinių ištraukia išsamią struktūruotą informaciją (pokalbius, el. laiškus, vaizdus) ir naudoja ją atsakymų tikslumui, išsamumui bei greičiui pagerinti. Skirtingai nuo klasikinės RAG, kuri remiasi vien semantiniu panašumu, struktūruota RAG išnaudoja vidinę informacijos struktūrą.
 
-**Struktūrizuoto RAG pavyzdys**
+**Struktūruotos RAG pavyzdys**
 
-Vietoje vien tik raktinių žodžių sutapimo, Struktūrizuotas RAG galėtų ištirti skrydžio duomenis (tikslą, datą, laiką, oro linijas) iš el. laiško ir saugoti juos struktūrizuotu formatu. Tai leidžia tikslinius užklausimus, pvz., „Kokį skrydį į Paryžių užsakiau antradienį?“
+Užuot tik ieškojusi raktinių žodžių atitikmenų, struktūruota RAG galėtų iš el. laiško išanalizuoti skrydžio duomenis (kelionės tikslą, datą, laiką, oro linijų bendrovę) ir išsaugoti juos struktūruotu būdu. Taip galima tiksliai paklausti: „Kokį skrydį į Paryžių užsisakiau antradienį?“
 
-## Atminties įgyvendinimas ir saugojimas
+## Atminties įdiegimas ir saugojimas
 
-Atminties įgyvendinimas AI agentams apima sistemingą procesą – **atminties valdymą**, kuris apima informacijos generavimą, saugojimą, paiešką, integravimą, atnaujinimą ir netgi „pamiršimą“ (arba ištrynimą). Paieška yra ypač svarbus aspektas.
+DI agentų atminties įdiegimas apima nuoseklų procesą, kurį sudaro **atminties valdymas**, įskaitant informacijos generavimą, saugojimą, gavimą, integravimą, atnaujinimą ir net „pamiršimą“ (arba ištrynimą) Informacijos gavimas yra ypač svarbus šio proceso aspektas.
 
 ### Specializuoti atminties įrankiai
 
 #### Mem0
 
-Vienas iš būdų saugoti ir valdyti agentų atmintį yra naudoti specializuotus įrankius, kaip Mem0. Mem0 veikia kaip nuolatinės atminties sluoksnis, leidžiantis agentams prisiminti svarbias sąveikas, saugoti vartotojo pageidavimus ir faktinį kontekstą, ir mokytis iš sėkmių bei nesėkmių laikui bėgant. Idėja yra, kad bevalstės agentūros virsta būsenos turinčiomis.
+Vienas iš būdų saugoti ir valdyti agento atmintį – naudoti specializuotus įrankius, pavyzdžiui, Mem0. Mem0 veikia kaip nuolatinės atminties sluoksnis: jis leidžia agentams prisiminti aktualias sąveikas, išsaugoti naudotojų nuostatas ir faktinį kontekstą, taip pat ilgainiui mokytis iš sėkmių ir nesėkmių. Taip agentai be būsenos paverčiami agentais su būsena.
 
-Tai veikia per **dviejų etapų atminties procesą: išgavimą ir atnaujinimą**. Pirma, agentui pridėtos žinutės siunčiamos Mem0 paslaugai, kuri naudoja Didelį kalbos modelį (LLM) pokalbio istorijai santraukai ir naujų atmintinių išgavimui. Vėliau, LLM vedamas atnaujinimo etapas nusprendžia, ar pridėti, modifikuoti ar ištrinti šias atmintis, saugodamas jas hibridinėje duomenų saugykloje, galinčioje apimti vektorinę, grafų ir raktų-reikšmių duomenų bazes. Ši sistema palaiko įvairius atminties tipus ir gali įtraukti grafų atmintį valdyti santykiams tarp objektų.
+Tai veikia naudojant **dviejų etapų atminties procesą: ištraukimą ir atnaujinimą**. Pirmiausia agento gijoje esantys pranešimai siunčiami Mem0 tarnybai, kuri naudoja didelį kalbos modelį (DKM) pokalbio istorijai apibendrinti ir naujiems prisiminimams išgauti. Tada DKM valdomame atnaujinimo etape nusprendžiama, ar šiuos prisiminimus pridėti, keisti, ar ištrinti. Jie saugomi mišrioje duomenų saugykloje, kurioje gali būti vektorinės, grafinės ir raktų bei reikšmių duomenų bazės. Sistema taip pat palaiko įvairius atminties tipus ir gali naudoti grafo atmintį esinių ryšiams valdyti.
 
 #### Cognee
 
-Kitas galingas požiūris yra naudoti **Cognee**, atvirojo kodo semantinę atmintį AI agentams, kuri paverčia struktūruotus ir nestruktūruotus duomenis į užklausomis pasiekiamus žinių grafus, pagrįstus įterpimais. Cognee teikia **dvipusę saugyklos architektūrą**, derindama vektorinę panašumo paiešką su grafų santykiais, leidžiančią agentams suprasti ne tik panašumas informacijos, bet ir kaip sąvokos susijusios.
+Kitas galingas būdas – naudoti **Cognee**, atvirojo kodo semantinę DI agentų atmintį, kuri struktūruotus ir nestruktūruotus duomenis paverčia įterpiniais pagrįstais, pagal užklausas pasiekiamais žinių grafais. Cognee naudoja **dviejų saugyklų architektūrą** kurioje vektorių panašumo paieška derinama su grafo ryšiais. Taip agentai gali suprasti ne tik tai, kokia informacija panaši, bet ir kaip sąvokos susijusios tarpusavyje.
 
-Ji pasižymi **hibridine paieška**, kuri sujungia vektorinius panašumus, grafų struktūrą ir LLM sprendimą – nuo žalių fragmentų paieškos iki klausimų atsakymo, žinant grafą. Sistema palaiko **gyvą atmintį**, kuri vystosi ir auga, tuo pačiu lieka užklausomis pasiekiama kaip vienas susietas grafas, palaikydama trumpalaikį sesijos kontekstą ir ilgalaikę nuolatinę atmintį.
+Ji ypač gerai tinka **mišriajai paieškai** kurioje derinamas vektorių panašumas, grafo struktūra ir DKM samprotavimas – nuo neapdorotų teksto dalių paieškos iki klausimų ir atsakymų, atsižvelgiant į grafą. Sistema palaiko **nuolat kintančią atmintį** kuri vystosi ir plečiasi, tačiau išlieka pasiekiama kaip vienas susietas grafas, palaikantis tiek trumpalaikį seanso kontekstą, tiek ilgalaikę nuolatinę atmintį.
 
-Cognee užrašų knygelės vadovas ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) demonstruoja, kaip kurti vieningą atminties sluoksnį, su praktiniais pavyzdžiais, kaip priimti įvairius duomenų šaltinius, vizualizuoti žinių grafą ir užduoti klausimus naudojant skirtingas paieškos strategijas, pritaikytas specifiniams agentų poreikiams.
+Cognee praktinės užrašinės vadovėlyje ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) parodoma, kaip sukurti šį vientisą atminties sluoksnį. Pateikiami praktiniai pavyzdžiai, kaip įtraukti įvairius duomenų šaltinius, vizualizuoti žinių grafą ir vykdyti paiešką naudojant skirtingas strategijas, pritaikytas konkretiems agentų poreikiams.
 
-### Atminties saugojimas su RAG
+### Atminties saugojimas naudojant RAG
 
-Be specializuotų atminties įrankių kaip Mem0, galima naudoti patikimas paieškos paslaugas, tokias kaip **Azure AI Search, kaip pagrindinę atminties saugojimo ir atgaivinimo sistemą**, ypač struktūrizuotam RAG.
+Be specializuotų atminties įrankių, tokių kaip Mem0, galite naudoti patikimas paieškos paslaugas, pavyzdžiui, **Azure AI Search kaip atminties saugojimo ir gavimo posistemę**, ypač struktūruotai RAG.
 
-Tai leidžia paremti agentų atsakymus jūsų pačių duomenimis, užtikrinant daug tinkamesnius ir tikslesnius atsakymus. Azure AI Search gali būti panaudotas saugoti vartotojo kelionių atminties, produktų katalogus ar bet kokias kitas srities žinias.
+Taip agento atsakymus galite pagrįsti savo duomenimis ir užtikrinti, kad jie būtų aktualesni bei tikslesni. Azure AI Search galima naudoti konkrečiam naudotojui skirtoms kelionių atmintims, produktų katalogams ar bet kokioms kitoms konkrečios srities žinioms saugoti.
 
-Azure AI Search palaiko galimybes, tokias kaip **Struktūrizuotas RAG**, kuris išsiskiria gebėjimu išgauti ir atgaivinti tankią, struktūruotą informaciją iš didelių duomenų rinkinių kaip pokalbių istorijos, el. laiškai ar net paveikslėliai. Tai suteikia „žmogišką tikslumą ir atkūrimą“ palyginus su tradiciniais teksto fragmentų ir įterpimų metodais.
+Azure AI Search palaiko tokias galimybes kaip **struktūruota RAG**, kuri puikiai tinka išsamiai struktūruotai informacijai iš didelių duomenų rinkinių, pavyzdžiui, pokalbių istorijų, el. laiškų ar net vaizdų, išgauti ir rasti. Palyginti su tradiciniais teksto skaidymo į dalis ir įterpinių metodais, tai užtikrina „antžmogišką tikslumą ir išsamumą“.
 
-## Kaip padaryti AI agentus savitobulinančiais
+## Savarankiškas DI agentų tobulėjimas
 
-Bendras savitobulinančių agentų modelis apima **„žinių agento“** įvedimą. Šis atskiras agentas stebi pagrindinį vartotojo ir pirminio agente pokalbį. Jo vaidmuo yra:
+Dažnas savarankiškai tobulėjančių agentų kūrimo būdas – įtraukti **"žinių agentą"**. Šis atskiras agentas stebi pagrindinį naudotojo ir pagrindinio agento pokalbį. Jo paskirtis:
 
-1. **Nustatyti vertingą informaciją**: Nustatyti, ar bet kuri pokalbio dalis verta būti išsaugota kaip bendros žinios arba specifinis vartotojo pageidavimas.
+1. **Nustatyti vertingą informaciją**: Nuspręsti, ar kurią nors pokalbio dalį verta išsaugoti kaip bendrąsias žinias arba konkrečią naudotojo nuostatą.
 
-2. **Ištraukti ir santraukinti**: Išskirti esminį mokymąsi ar pageidavimą iš pokalbio.
+2. **Ištraukti ir apibendrinti**: Iš pokalbio išskirti esminę pamoką arba nuostatą.
 
-3. **Saugojimas žinių bazėje**: Išsaugoti šią informaciją dažnai vektorinėje duomenų bazėje, kad ją būtų galima atkurti vėliau.
+3. **Išsaugoti žinių bazėje**: Išsaugoti išgautą informaciją, dažnai vektorių duomenų bazėje, kad vėliau ją būtų galima rasti.
 
-4. **Papildyti būsimus užklausimus**: Kai vartotojas inicijuoja naują užklausą, žinių agentas suranda susijusią saugomą informaciją ir priduria ją prie vartotojo prašymo, suteikdamas pagrindinį kontekstą pirminiam agentui (panašiai kaip RAG).
+4. **Papildyti būsimas užklausas**: Kai naudotojas pateikia naują užklausą, žinių agentas suranda aktualią išsaugotą informaciją ir prideda ją prie naudotojo raginimo, taip pateikdamas pagrindiniam agentui svarbų kontekstą (panašiai kaip RAG atveju).
 
-### Atminties optimizacijos
+### Atminties optimizavimas
 
-• **Vėlinimo valdymas**: Siekiant išvengti vartotojo sąveikos sulėtėjimo, iš pradžių galima naudoti pigesnį, greitesnį modelį, kad greitai patikrintų, ar informacija verta saugojimo ar paieškos, o sudėtingesnį išgavimą/paiešką įjungti tik prireikus.
+• **Delsos valdymas**: Kad naudotojo sąveika nesulėtėtų, iš pradžių galima naudoti pigesnį ir greitesnį modelį, kuris greitai patikrintų, ar informaciją verta saugoti arba rasti; sudėtingesnį ištraukimo/ir gavimo procesą vykdyti tik tada, kai jo reikia.
 
-• **Žinių bazės priežiūra**: Augančiai žinių bazei mažiau naudojama informacija gali būti perkeliama į „šaltąją saugyklą“ siekiant valdyti kaštus.
+• **Žinių bazės priežiūra**: Augant žinių bazei, rečiau naudojamą informaciją galima perkelti į „šaltąją saugyklą“ ir taip valdyti išlaidas.
 
 ## Turite daugiau klausimų apie agentų atmintį?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) susitikti su kitais besimokančiais, dalyvauti konsultacijose ir gauti atsakymus į savo AI agentų klausimus.
+Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ir susipažinkite su kitais besimokančiaisiais, dalyvaukite konsultacijose bei gaukite atsakymus į klausimus apie DI agentus.
 ## Ankstesnė pamoka
 
-[AI agentų konteksto inžinerija](../12-context-engineering/README.md)
+[DI agentų konteksto inžinerija](../12-context-engineering/README.md)
 
-## Kitoji pamoka
+## Kita pamoka
 
-[Microsoft Agent Framework tyrinėjimas](../14-microsoft-agent-framework/README.md)
+[Microsoft Agent Framework apžvalga](../14-microsoft-agent-framework/README.md)
 
 ---
 

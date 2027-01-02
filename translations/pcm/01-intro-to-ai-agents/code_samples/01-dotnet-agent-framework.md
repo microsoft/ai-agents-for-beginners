@@ -1,31 +1,31 @@
-# 🌍 AI Travel Agent wit Microsoft Agent Framework (.NET)
+# 🌍 AI Travel Agent wey use Microsoft Agent Framework (.NET)
 
 ## 📋 Scenario Overview
 
-Dis example dey show how to build smart travel planning agent wey dey use Microsoft Agent Framework for .NET. Di agent fit automatically create personal day-trip plans for random places around di world.
+Dis example show how to build smart travel-planning agent wey dey use Microsoft Agent Framework for .NET. The agent fit automatically create personalized day-trip plans for random destinations around the world.
 
-### Main Things Wey E Fit Do:
+### Wetin E Fit Do:
 
-- 🎲 **Choose Random Place**: E dey use custom tool to choose holiday places
-- 🗺️ **Smart Trip Planning**: E dey create detailed plans for each day
-- 🔄 **Real-time Streaming**: E support both quick and streaming responses
-- 🛠️ **Custom Tool Integration**: E dey show how to add more abilities to agent
+- 🎲 **Choose Random Destination**: E dey use custom tool to pick holiday spots
+- 🗺️ **Plan Trip Intelligently**: E dey create detailed itinerary for each day
+- 🔄 **Stream Responses Live**: E support both instant and streaming responses
+- 🛠️ **Connect Custom Tools**: E show how to add more abilities to the agent
 
 ## 🔧 Technical Architecture
 
 ### Main Technologies
 
-- **Microsoft Agent Framework**: Di latest .NET implementation for AI agent development
-- **Microsoft Foundry (Responses API)**: E dey use Microsoft Foundry Responses API for model inference
-- **Azure Identity**: Secure sign-in through `AzureCliCredential` (`az login`)
-- **Secure Configuration**: Environment-based endpoint management
+- **Microsoft Agent Framework**: The latest .NET implementation for developing AI agents
+- **Microsoft Foundry (Responses API)**: E dey use Microsoft Foundry Responses API to run model inference
+- **Azure Identity**: Sign in securely through `AzureCliCredential` (`az login`)
+- **Secure Configuration**: Manage endpoints based on environment
 
 ### Main Components
 
-1. **AIAgent**: Di main agent orchestrator wey dey handle conversation flow
-2. **Custom Tools**: `GetRandomDestination()` function wey agent fit use
+1. **AIAgent**: The main agent coordinator wey dey manage how conversation flow
+2. **Custom Tools**: `GetRandomDestination()` function wey the agent fit use
 3. **Responses Client**: Conversation interface wey dey use Microsoft Foundry Responses
-4. **Streaming Support**: E fit generate responses in real time
+4. **Streaming Support**: Ability to generate responses live
 
 ### Integration Pattern
 
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 How to Start
 
-Di agents for dis sample dey run inside di process. Dem dey call di project Responses API for model inference; dem no be registered agent versions for Foundry. Di SDK packages wey dem pin dey mark some Responses and tool types as experimental; di examples dey opt in to those diagnostics directly.
+The agents for dis sample dey run inside the process. Dem dey call the project Responses API to run model inference; dem no be registered agent versions for Foundry. The SDK packages wey get pinned versions mark some Responses and tool types as experimental; the examples explicitly opt in to those diagnostics.
 
-### Wetin You Need
+### Wetin You Need First
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or higher
-- One [Azure subscription](https://azure.microsoft.com/free/) wey get Microsoft Foundry project and model deployment wey fit use Responses
-- Di [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in with `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or newer
+- An [Azure subscription](https://azure.microsoft.com/free/) wey get Microsoft Foundry project and Responses-capable model deployment
+- The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in with `az login`
 
 ### Environment Variables Wey You Need
 
@@ -68,7 +68,7 @@ az login
 
 ### Sample Code
 
-To run di code example,
+To run the code example,
 
 ```bash
 # zsh/bash
@@ -76,20 +76,20 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Or use di dotnet CLI:
+Or use the dotnet CLI:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-See [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) to see di complete code.
+See [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) to see the complete code.
 
-## 🎓 Main Lessons
+## 🎓 Main Things to Remember
 
 1. **Agent Architecture**: Microsoft Agent Framework dey provide clean, type-safe way to build AI agents for .NET
-2. **Tool Integration**: Functions wey get `[Description]` attributes dey become tools wey agent fit use
+2. **Tool Integration**: Functions wey dem decorate with `[Description]` attributes go become tools wey the agent fit use
 3. **Configuration Management**: Environment variables and secure credential handling dey follow .NET best practices
-4. **Microsoft Foundry Responses API**: Di agent dey use Microsoft Foundry Responses API through Azure.AI.Projects SDK
+4. **Microsoft Foundry Responses API**: The agent dey use Microsoft Foundry Responses API through the Azure.AI.Projects SDK
 
 ## 🔗 More Resources
 

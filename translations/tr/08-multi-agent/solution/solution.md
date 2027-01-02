@@ -1,21 +1,25 @@
-**Müşteri destek süreci için özel ajanlar**:
+**Müşteri destek sürecine özgü ajanlar**:
 
-- **Customer agent**: Bu ajan müşteriyi temsil eder ve destek sürecini başlatmaktan sorumludur.
-- **Support agent**: Bu ajan destek sürecini temsil eder ve müşteriye yardım sağlamaktan sorumludur.
-- **Escalation agent**: Bu ajan yükseltme sürecini temsil eder ve sorunları daha üst düzey bir desteğe iletmekten sorumludur.
-- **Resolution agent**: Bu ajan çözüm sürecini temsil eder ve destek süreci sırasında ortaya çıkan sorunları çözmekten sorumludur.
-- **Feedback agent**: Bu ajan geri bildirim sürecini temsil eder ve müşteriden geri bildirim toplamaktan sorumludur.
-- **Notification agent**: Bu ajan bildirim sürecini temsil eder ve destek sürecinin çeşitli aşamalarında müşteriye bildirim göndermekten sorumludur.
-- **Analytics agent**: Bu ajan analiz sürecini temsil eder ve destek süreciyle ilgili verileri analiz etmekten sorumludur.
-- **Audit agent**: Bu ajan denetim sürecini temsil eder ve destek sürecinin doğru şekilde yürütüldüğünü denetlemekten sorumludur.
-- **Reporting agent**: Bu ajan raporlama sürecini temsil eder ve destek süreciyle ilgili raporlar hazırlamaktan sorumludur.
-- **Knowledge agent**: Bu ajan bilgi sürecini temsil eder ve destek süreciyle ilgili bilgi tabanını güncel tutmaktan sorumludur.
-- **Security agent**: Bu ajan güvenlik sürecini temsil eder ve destek sürecinin güvenliğini sağlamaktan sorumludur.
-- **Quality agent**: Bu ajan kalite sürecini temsil eder ve destek sürecinin kalitesini sağlamaktan sorumludur.
-- **Compliance agent**: Bu ajan uyumluluk sürecini temsil eder ve destek sürecinin düzenlemelere ve politikalara uygunluğunu sağlamaktan sorumludur.
-- **Training agent**: Bu ajan eğitim sürecini temsil eder ve destek ajanlarını müşterilere nasıl yardımcı olacakları konusunda eğitmekten sorumludur.
+- **Müşteri ajanı**: Bu ajan müşteriyi temsil eder ve destek sürecini başlatmaktan sorumludur.
+- **Destek ajanı**: Bu ajan destek sürecini temsil eder ve müşteriye yardım sağlamaktan sorumludur.
+- **Üst düzeye aktarma ajanı**: Bu ajan üst düzeye aktarma sürecini temsil eder ve sorunları daha üst düzey bir destek birimine aktarmaktan sorumludur.
+- **Çözüm ajanı**: Bu ajan çözüm sürecini temsil eder ve destek sürecinde ortaya çıkan sorunları çözmekten sorumludur.
+- **Geri bildirim ajanı**: Bu ajan geri bildirim sürecini temsil eder ve müşteriden geri bildirim toplamaktan sorumludur.
+- **Bildirim ajanı**: Bu ajan bildirim sürecini temsil eder ve destek sürecinin çeşitli aşamalarında müşteriye bildirim göndermekten sorumludur.
+- **Analitik ajanı**: Bu ajan analiz sürecini temsil eder ve destek süreciyle ilgili verileri analiz etmekten sorumludur.
+- **Denetim ajanı**: Bu ajan denetim sürecini temsil eder ve doğru şekilde yürütüldüğünden emin olmak için destek sürecini denetlemekten sorumludur.
+- **Raporlama ajanı**: Bu ajan raporlama sürecini temsil eder ve destek süreciyle ilgili raporlar oluşturmaktan sorumludur.
+- **Bilgi ajanı**: Bu ajan bilgi sürecini temsil eder ve destek süreciyle ilgili bilgilerin yer aldığı bir bilgi tabanını güncel tutmaktan sorumludur.
+- **Güvenlik ajanı**: Bu ajan güvenlik sürecini temsil eder ve destek sürecinin güvenliğini sağlamaktan sorumludur.
+- **Kalite ajanı**: Bu ajan kalite sürecini temsil eder ve destek sürecinin kalitesini sağlamaktan sorumludur.
+- **Uyumluluk ajanı**: Bu ajan uyumluluk sürecini temsil eder ve destek sürecinin düzenlemelere ve politikalara uygun olmasını sağlamaktan sorumludur.
+- **Eğitim ajanı**: Bu ajan eğitim sürecini temsil eder ve destek ajanlarına müşterilere nasıl yardımcı olacaklarını öğretmekten sorumludur.
 
-Bunlar birkaç ajan, beklediğinizden daha fazla mı yoksa daha az mı oldu?
+Birkaç ajan var; bu, beklediğinizden fazla mıydı, az mıydı?
 
-**Feragatname**:  
-Bu belge, AI çeviri servisi [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu oluşabilecek yanlış anlamalar veya yorum hatalarından sorumlu değiliz.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

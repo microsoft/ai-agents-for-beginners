@@ -2,20 +2,20 @@
 
 ## 📋 Tujuan Pembelajaran
 
-Contoh ini mengeksplorasi konsep-konsep dasar Microsoft Agent Framework melalui implementasi agen dasar di .NET. Anda akan mempelajari pola-pola inti agen cerdas dan memahami cara kerja agen cerdas di balik layar menggunakan C# dan ekosistem .NET.
+Contoh ini menjelajahi konsep dasar Microsoft Agent Framework melalui implementasi agen sederhana di .NET. Anda akan mempelajari pola-pola inti agen dan memahami cara kerja agen cerdas di balik layar menggunakan C# dan ekosistem .NET.
 
 ### Hal yang Akan Anda Temukan
 
 - 🏗️ **Arsitektur Agen**: Memahami struktur dasar agen AI di .NET
-- 🛠️ **Integrasi Alat**: Cara agen menggunakan fungsi eksternal untuk memperluas kemampuan  
+- 🛠️ **Integrasi Alat**: Cara agen menggunakan fungsi eksternal untuk memperluas kemampuannya  
 - 💬 **Alur Percakapan**: Mengelola percakapan multi-giliran dan konteks dengan manajemen sesi
-- 🔧 **Pola Konfigurasi**: Praktik terbaik untuk penyiapan dan pengelolaan agen di .NET
+- 🔧 **Pola Konfigurasi**: Praktik terbaik untuk menyiapkan dan mengelola agen di .NET
 
 ## 🎯 Konsep Utama yang Dibahas
 
-### Prinsip Kerangka Kerja Agen Cerdas
+### Prinsip Kerangka Kerja Agen
 
-- **Otonomi**: Cara agen membuat keputusan secara mandiri menggunakan abstraksi AI .NET
+- **Otonomi**: Cara agen mengambil keputusan secara mandiri menggunakan abstraksi AI .NET
 - **Reaktivitas**: Merespons perubahan lingkungan dan masukan pengguna
 - **Proaktivitas**: Mengambil inisiatif berdasarkan tujuan dan konteks
 - **Kemampuan Sosial**: Berinteraksi melalui bahasa alami dengan sesi agen
@@ -23,7 +23,7 @@ Contoh ini mengeksplorasi konsep-konsep dasar Microsoft Agent Framework melalui 
 ### Komponen Teknis
 
 - **AIAgent**: Orkestrasi agen inti dan pengelolaan percakapan (.NET)
-- **Fungsi Alat**: Memperluas kemampuan agen dengan metode dan atribut C#
+- **Fungsi Alat**: Memperluas kemampuan agen dengan C# metode dan atribut
 - **Integrasi Microsoft Foundry**: Memanfaatkan model bahasa melalui Responses API Microsoft Foundry
 - **Konfigurasi Aman**: Pengelolaan endpoint berbasis lingkungan
 
@@ -32,37 +32,37 @@ Contoh ini mengeksplorasi konsep-konsep dasar Microsoft Agent Framework melalui 
 ### Teknologi Inti
 
 - Microsoft Agent Framework (.NET)
-- Integrasi Microsoft Foundry (Responses API)
+- Microsoft Foundry (Responses API) integrasi
 - Pola klien Azure.AI.Projects
 - Konfigurasi berbasis lingkungan dari lingkungan proses
 
 ### Kemampuan Agen
 
 - Pemahaman dan pembuatan bahasa alami
-- Pemanggilan fungsi dan penggunaan alat dengan atribut C#
-- Respons yang peka konteks dengan sesi percakapan
+- Pemanggilan fungsi dan penggunaan alat dengan C# atribut
+- Respons yang sadar konteks dengan sesi percakapan
 - Arsitektur yang dapat diperluas dengan pola injeksi dependensi
 
 ## 📚 Perbandingan Kerangka Kerja
 
-Contoh ini menunjukkan pendekatan Microsoft Agent Framework dibandingkan dengan kerangka kerja agen cerdas lainnya:
+Contoh ini menunjukkan pendekatan Microsoft Agent Framework dibandingkan dengan kerangka kerja agen lainnya:
 
 | Fitur | Microsoft Agent Framework | Kerangka Kerja Lain |
 |---------|-------------------------|------------------|
-| **Integrasi** | Ekosistem Microsoft bawaan | Kompatibilitas beragam |
-| **Kesederhanaan** | API yang bersih dan intuitif | Penyiapan sering kali rumit |
+| **Integrasi** | Ekosistem Microsoft asli | Kompatibilitas beragam |
+| **Kesederhanaan** | API yang rapi dan intuitif | Penyiapan sering kali rumit |
 | **Ekstensibilitas** | Integrasi alat yang mudah | Bergantung pada kerangka kerja |
-| **Siap untuk Perusahaan** | Dibuat untuk produksi | Bervariasi menurut kerangka kerja |
+| **Siap untuk Perusahaan** | Dibuat untuk penggunaan produksi | Bervariasi menurut kerangka kerja |
 
 ## 🚀 Memulai
 
-Agen dalam sampel ini berjalan dalam proses. Agen tersebut memanggil Responses API proyek untuk inferensi model; agen tersebut bukan versi agen terdaftar di Foundry. Paket SDK yang versinya dikunci menandai beberapa tipe Responses dan alat sebagai eksperimental; contoh-contoh ini secara eksplisit ikut serta dalam diagnostik tersebut.
+Agen dalam sampel ini berjalan dalam proses. Agen tersebut memanggil Responses API proyek untuk inferensi model; agen tersebut bukan versi agen terdaftar di Foundry. Paket SDK yang dipatok menandai beberapa tipe Responses dan alat sebagai eksperimental; contoh-contoh ini secara eksplisit mengaktifkan diagnostik tersebut.
 
 ### Prasyarat
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) atau yang lebih baru
-- [Langganan Azure](https://azure.microsoft.com/free/) dengan proyek Microsoft Foundry dan deployment model yang mendukung Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — masuk dengan `az login`
+- Langganan [Azure](https://azure.microsoft.com/free/) dengan proyek Microsoft Foundry dan deployment model yang mendukung Responses
+- Azure [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — masuk dengan `az login`
 
 ### Variabel Lingkungan yang Diperlukan
 
@@ -82,7 +82,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Kode Sampel
+### Kode Contoh
 
 Untuk menjalankan contoh kode,
 
@@ -98,12 +98,12 @@ Atau menggunakan dotnet CLI:
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-Lihat [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) untuk kode lengkapnya.
+Lihat [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) untuk kode selengkapnya.
 
-## 🎓 Poin Utama
+## 🎓 Poin Penting
 
-1. **Arsitektur Agen**: Microsoft Agent Framework menyediakan pendekatan yang bersih dan aman dari segi tipe untuk membangun agen AI di .NET
-2. **Integrasi Alat**: Fungsi yang diberi dekorasi atribut `[Description]` tersedia sebagai alat bagi agen
+1. **Arsitektur Agen**: Microsoft Agent Framework menyediakan pendekatan yang rapi dan aman dari segi tipe untuk membangun agen AI di .NET
+2. **Integrasi Alat**: Fungsi yang diberi dekorator `[Description]` atribut tersedia sebagai alat untuk agen
 3. **Konteks Percakapan**: Manajemen sesi memungkinkan percakapan multi-giliran dengan kesadaran konteks penuh
 4. **Manajemen Konfigurasi**: Variabel lingkungan dan penanganan kredensial yang aman mengikuti praktik terbaik .NET
 5. **Microsoft Foundry Responses API**: Agen menggunakan Microsoft Foundry Responses API melalui SDK Azure.AI.Projects
@@ -113,7 +113,7 @@ Lihat [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks
 - [Dokumentasi Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
 - [SDK Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Aplikasi Satu File .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

@@ -1,80 +1,101 @@
 ---
 name: testing-course-samples
 ---
-# पाठ्यक्रम नमुनाहरू परीक्षण गर्दै
+# कोर्सका नमुनाहरू परीक्षण गर्दै
 
-सिकियौं कि पाठ नोटबुकहरू र कोड नमूनाहरू लाइभ
-Microsoft Foundry / Azure OpenAI सेटअपमा चल्छन् कि छैनन्। रेपोले एक रनर पठाउँछ
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) जुन
-हरेक Python नोटबुकलाई हेडलेस रूपमा चलाउँछ र PASS/FAIL म्याट्रिक्स प्रिन्ट गर्छ।
+पाठका नोटबुकहरू र कोड नमुनाहरू सक्रिय
+Microsoft Foundry / Azure OpenAI सेटअपमा चल्छन् कि भनी प्रमाणीकरण गर्नुहोस्। यस रिपोजिटरीमा यस्तो रनर उपलब्ध छ
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) जसले
+हरेक Python नोटबुकलाई बिना देखिने अन्तरक्रिया चलाउँछ र PASS/FAIL म्याट्रिक्स छाप्छ।
 
-## कहिलेकाहीं प्रयोग गर्ने
-- "मेरो Azure सदस्यतामा सबै नोटबुक / नमूनाहरू प्रमाणित गर्न।"
-- "प्याकेजहरू अपडेट गरेपछि वा मोडेलहरू परिवर्तन गरेपछि पाठ्यक्रमलाई स्मोक-टेस्ट गर्न।"
-- "कुन पाठहरू लाइभमा अझै पास / फेल छन्?"
+## कहिले प्रयोग गर्ने
+- “सबै नोटबुकहरू प्रमाणीकरण गर्नुहोस् / मेरो Azure सदस्यताविरुद्ध नमुनाहरू।”
+- “प्याकेजहरू अपग्रेड गरेपछि वा मोडेलहरू परिवर्तन गरेपछि कोर्सको द्रुत परीक्षण गर्नुहोस्।”
+- “कुन पाठहरू अझै पास हुन्छन् / वा लाइभ वातावरणमा असफल हुन्छन्?”
 
-AI स्मोक टेस्ट GitHub Action (जसले *डिप्लोय* गरिएका
-होस्ट एजेन्टहरू प्रमाणित गर्छ — हेर्नुहोस् [`tests/README.md`](../../../tests/README.md)) मा यसलाई प्रयोग नगर्नुहोस्। यो कौशलले
+यो **प्रयोग नगर्नुहोस्** AI Smoke Test GitHub Action का लागि (जसले प्रमाणीकरण गर्छ *डिप्लोय गरिएका*
+होस्ट गरिएका एजेन्टहरू — हेर्नुहोस् [`tests/README.md`](../../../tests/README.md))। यो सीपले
 नोटबुकहरू स्थानीय रूपमा चलाउँछ।
 
-## पूर्वापेक्षाहरू (पहिले जाँच्न)
-1. **Python 3.12+** संग पाठ्यक्रम निर्भरताहरू: `python -m pip install -r requirements.txt`
-   र एक्जीक्युटर: `python -m pip install nbconvert ipykernel`।
-2. **रेपो मूलमा `.env` फाइल** (कोपी गर्नुहोस् [`.env.example`](../../../../../.env.example) बाट) कम्तीमा:
-   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry परियोजना अन्त बिंदु
+## पूर्वापेक्षाहरू (पहिले जाँच गर्नुहोस्)
+Python सुरु गर्न वा निर्भरताहरू स्थापना गर्नुअघि, रनर र तपाईंले चलाउने योजना बनाएका हरेक नोटबुकको
+सामग्री समीक्षा गर्नुहोस्। चयनको पूर्वावलोकन गर्न `-List` प्रयोग गर्नुहोस्
+Python सुरु नगरीकन। प्रमाणहरू भएको वातावरणमा समीक्षा नगरिएका PR शाखाहरू वा छेडछाड गरिएका क्लोनहरू नचलाउनुहोस्
+।
+
+1. **Python 3.12+** कोर्सका निर्भरतासहित: `python -m pip install -r requirements.txt`
+   र एक्जिक्युटर: `python -m pip install nbconvert ipykernel`.
+2. **`.env` रिपोजिटरीको मूल डाइरेक्टरीमा** (बाट प्रतिलिपि गर्नुहोस् [`.env.example`](../../../../../.env.example)) कम्तीमा यी कुरासहित:
+   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry प्रोजेक्टको endpoint
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — गैर-पुरानो गरिएको डिप्लोयमेन्ट (जस्तै `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — अप्रचलित नभएको डिप्लोयमेन्ट (जस्तै `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) र `AZURE_OPENAI_DEPLOYMENT`
-     जसले Azure OpenAI प्रत्यक्ष कल गर्ने पाठहरूको लागि (पाठ 06, 02-azure-openai, 14 handoff/human-loop)।
-3. **`az login`** पूरा भएको — नमूनाहरू `AzureCliCredential` (Entra ID, बिना कुञ्जी) द्वारा प्रमाणीकरण गर्छन्।
-4. मोडेल डिप्लोयमेन्ट अस्तित्वमा छ कि छैन जाँच्नुहोस्:
-   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`।
+     Azure OpenAI लाई सिधै कल गर्ने पाठहरूका लागि (पाठ 06, 02-azure-openai, 14 handoff/मानव-लूप).
+3. **`az login`** पूरा भयो — नमुनाहरूले प्रमाणीकरणका लागि `AzureCliCredential` (Entra ID, keyless).
+4. मोडेल डिप्लोयमेन्ट उपलब्ध छ कि भनी जाँच गर्नुहोस्:
+   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## प्रमाणिकरण चलाउने
+## प्रमाणीकरण चलाउँदै
 ```powershell
-# सबै पाइथन नोटबुकहरू (.NET, .venv, साइट-प्याकेजहरू, अनुवादहरू, सीप सम्पत्तिहरू छोडिन्छ)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# एकल पाठ, लामो प्रति-सेल टाइमआउट सहित
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# के मात्र चल्नेछ सूचीबद्ध गर्नुहोस् (कुनै कार्यान्वयन छैन)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# स्पस्ट व्याख्याता (यदि `python` PATH मा छैन भने, जस्तै Windows Store उपनाम)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-स्क्रिप्टले चलाइएका प्रतिलिपिहरू, प्रति-नोटबुक लगहरू, र `results.json` लाई
-`$env:TEMP\aiab-nbval` मा लेख्छ र असफलताहरूको सङ्ख्याबाट बाहिर निस्कन्छ।
+यसविना कार्यान्वयन अघि बढ्दैन `-TrustSelectedNotebooks` र चयन
+(`-Filter`, `-Only`, वा `-All`). `-All` चयन फिल्टरहरूसँग संयोजन गर्न सकिँदैन।
+फिल्टरहरू छनोटलाई सहज बनाउने माध्यम हुन्, सुरक्षा सीमा होइनन्; व्यापक वाइल्डकार्डहरूले
+नयाँ थपिएका नोटबुकहरू पनि समेट्न सक्छन्। फाइलनाम मात्र होइन, चयन गरिएका सामग्री समीक्षा गर्नुहोस्।
 
-अस्थायी असफलताहरू (शेयर गरिएको सदस्यतामा HTTP 429 दर सीमा, कहिलेकाहीं
-`AzureCliCredential` टोकनमा समस्या, वा टाइमआउट) स्वतः पुन: प्रयास गरिन्छ
-(`-Retries`, डिफ़ल्ट 2, `-RetryDelaySeconds` पछाडि अफ समय, डिफ़ल्ट 20)। यदि
-कुनै मोडेल डिप्लोयमेन्ट नियमित रूपमा 429 देखाउँछ भने, सदस्यताको GlobalStandard
-TPM कोटा जाँच गर्नुहोस् (`az cognitiveservices usage list -l <region>`) — एक मात्र
-डिप्लोयमेन्ट क्षमतामा वृद्धि गर्दा सहयोग हुँदैन जब *सदस्यता* कोटा समाप्त हुन्छ।
+विश्वासको स्वीकृति **स्यान्डबक्स होइन**, हस्ताक्षर जाँच वा यस कुराको प्रत्याभूति होइन कि
+नोटबुक सुरक्षित छ। नोटबुकको कोड तपाईंको प्रयोगकर्ता विशेषाधिकारमा चल्छ र पहुँच गर्न सक्छ
+पढ्न मिल्ने फाइलहरू (सहित `.env`), वंशानुगत वातावरणीय चरहरू, नेटवर्क
+स्रोतहरू र उपलब्ध Azure प्रमाणहरू। ट्र्याक गरिएको नोटबुक वा सफा Git ट्रीले
+विश्वास स्थापित गर्दैन। दुर्भावनापूर्ण रूपमा परिमार्जित रनरले आफ्नै सुरक्षा रोक हटाउन सक्छ।
+विश्वसनीय रनर प्रयोग गर्नुहोस् र साँच्चिकै अविश्वसनीय कोड जाँच्न वा चलाउनुपरेमा प्रमाण वा
+संवेदनशील माउन्टहरू नभएको, छुट्टै लागू गरिएको आइसोलेसन प्रयोग गर्नुहोस्।
 
-## नतिजा व्याख्या गर्दै
-- `PASS` — नोटबुकले कुनै कोष्ठक त्रुटि बिना अन्त्यसम्म चल्यो।
-- `FAIL` — पहिलो `*Error` / `*Exception` लाइन देखाइन्छ; सम्पूर्ण ट्रेसब्याकका लागि एउटै
-  `log_*.txt` फाइल आउटपुट निर्देशिकामा खोल्नुहोस्।
-- एकल नोटबुकको असफलता `-Timeout` (प्रति कोष्ठक) द्वारा सीमित हुन्छ, त्यसैले एक अड्केको
-  मानवीय इन-द-लूप कोष्ठक `StdinNotImplementedError` देखाउँछ, हटेर अड्केको होइन।
+स्क्रिप्टले चलाइएका प्रतिलिपिहरू, प्रत्येक नोटबुकका लगहरू र `results.json` मा लेख्छ
+`$env:TEMP\aiab-nbval` र असफलताहरूको संख्यालाई exit code का रूपमा फर्काउँछ।
 
-## पाठहरू जसलाई अतिरिक्त स्रोतहरू चाहिन्छ (उनीहरू बिना असफल हुने अपेक्षा)
-| पाठ | अतिरिक्त आवश्यकताहरू |
+अस्थायी असफलताहरू (साझा सदस्यतामा HTTP 429 दर-सीमा, कहिलेकाहीँ हुने
+`AzureCliCredential` टोकनसम्बन्धी समस्या वा समयसीमा समाप्ति) स्वतः पुनः प्रयास गरिन्छ
+(`-Retries`, पूर्वनिर्धारित रूपमा 2 पटक, `-RetryDelaySeconds` पुनः प्रयासबीचको पर्खाइ, पूर्वनिर्धारित रूपमा 20)। यदि कुनै
+मोडेल डिप्लोयमेन्टमा बारम्बार 429 त्रुटि आउँछ भने, सदस्यताको GlobalStandard
+TPM कोटा (`az cognitiveservices usage list -l <region>`) — एउटा मात्र
+डिप्लोयमेन्टको क्षमता बढाउँदा सदस्यताको *सदस्यता* कोटा सकिएको अवस्थामा मद्दत हुँदैन।
+
+## नतिजाहरूको व्याख्या
+- `PASS` — नोटबुक सुरुदेखि अन्त्यसम्म कुनै सेल त्रुटिविना चल्यो।
+- `FAIL` — पहिलो `*Error` / `*Exception` लाइन देखाइएको छ; पूरा ट्रेसब्याकका लागि आउटपुट डाइरेक्टरीमा रहेको मिल्दो
+  `log_*.txt` खोल्नुहोस्।
+- एउटै नोटबुकको असफलता प्रत्येक सेलका लागि `-Timeout` (निर्धारित समयसीमाभित्र सीमित हुन्छ)त्यसैले अड्किएको
+  मानव-लूप सेललाई `StdinNotImplementedError` का रूपमा देखाइन्छ, र कार्यान्वयन अनिश्चित समयसम्म अड्किँदैन।
+
+## थप स्रोतसाधन चाहिने पाठहरू (ती स्रोतसाधनविना असफल हुने अपेक्षा गरिन्छ)
+| पाठ | थप आवश्यकता |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, कुञ्जी) — मेमोरीमा फ्यालब्याक मार्ग छ |
+| 05 एजेन्टिक RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, कुञ्जी) — मेमोरीमा आधारित वैकल्पिक मार्ग छ |
 | 11 MCP / GitHub | GitHub MCP सर्भर + PAT |
-| 13 memory (cognee) | `cognee` मोडेल प्रदायकको साथ कन्फिगर गरिएको |
-| 15 browser-use | Playwright ब्राउजर स्थापना गरिएको (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry Local runtime + डाउनलोड गरिएको Qwen मोडेल (डिभाइसमा, कुनै क्लाउड छैन) |
-| `*-dotnet-*` नोटबुकहरू | .NET Interactive कर्नेल (पूर्वनिर्धारित रूपमा बाहिर; प्रयोग गर्नुहोस् `-IncludeDotnet`) |
+| 13 मेमोरी (cognee) | `cognee` मोडेल प्रदायकसहित कन्फिगर गरिएको |
+| 15 ब्राउजर-प्रयोग | Playwright ब्राउजरहरू स्थापना गरिएका (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 स्थानीय एजेन्ट | Foundry Local रनटाइम + डाउनलोड गरिएको Qwen मोडेल (डिभाइसमा चल्ने, क्लाउड आवश्यक नपर्ने) |
+| `*-dotnet-*` नोटबुकहरू | .NET Interactive कर्नेल (पूर्वनिर्धारित रूपमा समावेश हुँदैन; प्रयोग गर्नुहोस् `-IncludeDotnet`) |
 
-## प्रतिवेदन फर्काउने
-पाठद्वारा समूह गरिएको PASS/FAIL तालिका सारांश गर्नुहोस्। वास्तविक
-रिग्रेसनहरू (कोड/कन्फिग गल्तीहरू सुधार्ने) लाई वातावरणका खाली ठाउँहरू (अभावित Search/Foundry Local/PAT) बाट छुट्याउनुहोस्,
-र प्रत्येक वास्तविक असफलताका लागि असफल `log_*.txt` लाई उद्धृत गर्नुहोस्।
+## नतिजा रिपोर्ट गर्ने
+पाठअनुसार समूहबद्ध PASS/FAIL तालिकाका रूपमा सारांश दिनुहोस्। वास्तविक रिग्रेसनहरूलाई
+(कोड/वा समाधान गर्नुपर्ने कन्फिगरेसन त्रुटिहरूबाट) वातावरणीय स्रोतको अभावबाट अलग राख्नुहोस् (Search/Foundry Local/PAT),
+नभएका अवस्थाहरू छुट्टै उल्लेख गर्नुहोस् र प्रत्येक वास्तविक असफलताका लागि असफल भएको `log_*.txt` उद्धृत गर्नुहोस्।
 
 ---
 

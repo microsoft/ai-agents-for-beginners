@@ -1,42 +1,42 @@
-# 🎨 Padrões de Design Agentic com Microsoft Foundry (Responses API) (.NET)
+# 🎨 Padrões de design agêntico com Microsoft Foundry (Responses API) (.NET)
 
-## 📋 Objetivos de Aprendizagem
+## 📋 Objetivos de aprendizagem
 
-Este exemplo demonstra padrões de design de nível empresarial para criar agentes inteligentes usando o Microsoft Agent Framework em .NET com integração ao Microsoft Foundry (Responses API). Você aprenderá padrões profissionais e abordagens arquitetônicas que tornam os agentes prontos para produção, fáceis de manter e escaláveis.
+Este exemplo demonstra padrões de design de nível empresarial para criar agentes inteligentes usando o Microsoft Agent Framework no .NET com a integração do Microsoft Foundry (Responses API) . Você aprenderá padrões profissionais e abordagens arquiteturais que tornam os agentes prontos para produção, fáceis de manter e escaláveis.
 
-### Padrões de Design Empresarial
+### Padrões de design empresariais
 
 - 🏭 **Padrão Factory**: Criação padronizada de agentes com injeção de dependência
-- 🔧 **Padrão Builder**: Configuração e preparação de agentes com API fluente
-- 🧵 **Padrões thread-safe**: Gerenciamento de conversas simultâneas
+- 🔧 **Padrão Builder**: Configuração e preparação fluentes de agentes
+- 🧵 **Padrões thread-safe**: Gerenciamento simultâneo de conversas
 - 📋 **Padrão Repository**: Gerenciamento organizado de ferramentas e recursos
 
-## 🎯 Benefícios Arquitetônicos Específicos do .NET
+## 🎯 Benefícios arquiteturais específicos do .NET
 
-### Recursos Empresariais
+### Recursos empresariais
 
-- **Tipagem Forte**: Validação em tempo de compilação e suporte ao IntelliSense
-- **Injeção de Dependência**: Integração com contêiner de DI integrado
-- **Gerenciamento de Configuração**: Padrões IConfiguration e Options
+- **Tipagem forte**: Validação em tempo de compilação e suporte ao IntelliSense
+- **Injeção de dependência**: Integração com contêiner de DI integrado
+- **Gerenciamento de configuração**: Padrões IConfiguration e Options
 - **Async/Await**: Suporte de primeira classe à programação assíncrona
 
-### Padrões Prontos para Produção
+### Padrões prontos para produção
 
-- **Integração de Logs**: Suporte a ILogger e logs estruturados
-- **Verificações de Integridade**: Monitoramento e diagnóstico integrados
-- **Validação de Configuração**: Tipagem forte com anotações de dados
-- **Tratamento de Erros**: Gerenciamento estruturado de exceções
+- **Integração de logs**: Suporte a ILogger e logs estruturados
+- **Verificações de integridade**: Monitoramento e diagnóstico integrados
+- **Validação de configuração**: Tipagem forte com anotações de dados
+- **Tratamento de erros**: Gerenciamento estruturado de exceções
 
-## 🔧 Arquitetura Técnica
+## 🔧 Arquitetura técnica
 
-### Componentes Principais do .NET
+### Componentes principais do .NET
 
 - **Microsoft.Extensions.AI**: Abstrações unificadas de serviços de IA
 - **Microsoft.Agents.AI**: Framework empresarial de orquestração de agentes
 - **Microsoft Foundry (Responses API)**: Padrões de cliente de API de alto desempenho
-- **Sistema de Configuração**: Integração com appsettings.json e o ambiente
+- **Sistema de configuração**: Integração com appsettings.json e o ambiente
 
-### Implementação de Padrões de Design
+### Implementação de padrões de design
 
 ```mermaid
 graph LR
@@ -46,90 +46,90 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Padrões Empresariais Demonstrados
+## 🏗️ Padrões empresariais demonstrados
 
-### 1. **Padrões Criacionais**
+### 1. **Padrões de criação**
 
-- **Fábrica de Agentes**: Criação centralizada de agentes com configuração consistente
+- **Factory de agentes**: Criação centralizada de agentes com configuração consistente
 - **Padrão Builder**: API fluente para configuração complexa de agentes
 - **Padrão Singleton**: Recursos compartilhados e gerenciamento de configuração
-- **Injeção de Dependência**: Baixo acoplamento e testabilidade
+- **Injeção de dependência**: Baixo acoplamento e testabilidade
 
-### 2. **Padrões Comportamentais**
+### 2. **Padrões comportamentais**
 
 - **Padrão Strategy**: Estratégias intercambiáveis de execução de ferramentas
 - **Padrão Command**: Operações de agente encapsuladas com desfazer/refazer
 - **Padrão Observer**: Gerenciamento do ciclo de vida do agente orientado a eventos
-- **Template Method**: Fluxos de execução padronizados para agentes
+- **Template Method**: Fluxos de execução de agentes padronizados
 
-### 3. **Padrões Estruturais**
+### 3. **Padrões estruturais**
 
-- **Padrão Adapter**: Camada de integração do Microsoft Foundry (Responses API)
+- **Padrão Adapter**: Microsoft Foundry (Responses API) camada de integração
 - **Padrão Decorator**: Aprimoramento dos recursos do agente
 - **Padrão Facade**: Interfaces simplificadas de interação com agentes
-- **Padrão Proxy**: Carregamento tardio e cache para melhorar o desempenho
+- **Padrão Proxy**: Carregamento lento e cache para melhorar o desempenho
 
-## 📚 Princípios de Design do .NET
+## 📚 Princípios de design do .NET
 
 ### Princípios SOLID
 
-- **Responsabilidade Única**: Cada componente tem um propósito claro
+- **Responsabilidade única**: Cada componente tem uma finalidade clara
 - **Aberto/Fechado**: Extensível sem modificações
 - **Substituição de Liskov**: Implementações de ferramentas baseadas em interfaces
-- **Segregação de Interfaces**: Interfaces focadas e coesas
-- **Inversão de Dependência**: Dependa de abstrações, não de implementações concretas
+- **Segregação de interfaces**: Interfaces específicas e coesas
+- **Inversão de dependência**: Dependa de abstrações, não de implementações concretas
 
-### Arquitetura Limpa
+### Arquitetura limpa
 
-- **Camada de Domínio**: Abstrações centrais de agentes e ferramentas
-- **Camada de Aplicação**: Orquestração de agentes e fluxos de trabalho
-- **Camada de Infraestrutura**: Integração com o Microsoft Foundry (Responses API) e serviços externos
-- **Camada de Apresentação**: Interação com o usuário e formatação de respostas
+- **Camada de domínio**: Abstrações principais de agentes e ferramentas
+- **Camada de aplicação**: Orquestração de agentes e fluxos de trabalho
+- **Camada de infraestrutura**: Microsoft Foundry (Responses API) integração e serviços externos
+- **Camada de apresentação**: Interação com o usuário e formatação de respostas
 
-## 🔒 Considerações Empresariais
+## 🔒 Considerações empresariais
 
 ### Segurança
 
-- **Gerenciamento de Credenciais**: Tratamento seguro de chaves de API com IConfiguration
-- **Validação de Entrada**: Tipagem forte e validação com anotações de dados
-- **Sanitização de Saída**: Processamento e filtragem seguros de respostas
-- **Logs de Auditoria**: Rastreamento abrangente de operações
+- **Gerenciamento de credenciais**: Tratamento seguro de chaves de API com IConfiguration
+- **Validação de entrada**: Tipagem forte e validação de anotações de dados
+- **Sanitização de saída**: Processamento e filtragem seguros de respostas
+- **Logs de auditoria**: Rastreamento abrangente de operações
 
 ### Desempenho
 
-- **Padrões Assíncronos**: Operações de E/S não bloqueantes
-- **Pool de Conexões**: Gerenciamento eficiente de clientes HTTP
+- **Padrões assíncronos**: Operações de E/S sem bloqueio
+- **Pool de conexões**: Gerenciamento eficiente de clientes HTTP
 - **Cache**: Cache de respostas para melhorar o desempenho
-- **Gerenciamento de Recursos**: Padrões adequados de liberação e limpeza
+- **Gerenciamento de recursos**: Padrões adequados de descarte e limpeza
 
 ### Escalabilidade
 
-- **Segurança de Threads**: Suporte à execução simultânea de agentes
-- **Pool de Recursos**: Utilização eficiente de recursos
-- **Gerenciamento de Carga**: Limitação de taxa e tratamento de contrapressão
+- **Segurança de threads**: Suporte à execução simultânea de agentes
+- **Pool de recursos**: Utilização eficiente de recursos
+- **Gerenciamento de carga**: Limitação de taxa e gerenciamento de contrapressão
 - **Monitoramento**: Métricas de desempenho e verificações de integridade
 
-## 🚀 Implantação em Produção
+## 🚀 Implantação em produção
 
-- **Gerenciamento de Configuração**: Configurações específicas para cada ambiente
-- **Estratégia de Logs**: Logs estruturados com IDs de correlação
-- **Tratamento de Erros**: Tratamento global de exceções com recuperação adequada
+- **Gerenciamento de configuração**: Configurações específicas do ambiente
+- **Estratégia de logs**: Logs estruturados com IDs de correlação
+- **Tratamento de erros**: Tratamento global de exceções com recuperação adequada
 - **Monitoramento**: Application Insights e contadores de desempenho
-- **Testes**: Testes unitários, testes de integração e padrões de teste de carga
+- **Testes**: Padrões de testes unitários, testes de integração e testes de carga
 
-Pronto para criar agentes inteligentes de nível empresarial com .NET? Vamos projetar algo robusto! 🏢✨
+Pronto para criar agentes inteligentes de nível empresarial com .NET? Vamos projetar uma solução robusta! 🏢✨
 
 ## 🚀 Introdução
 
-Os agentes deste exemplo são executados no processo. Eles chamam a API Responses do projeto para inferência de modelos; não são versões de agentes registradas no Foundry. Os pacotes do SDK fixados marcam alguns tipos de Responses e ferramentas como experimentais; os exemplos habilitam explicitamente esses diagnósticos.
+Os agentes deste exemplo são executados no processo. Eles chamam a Responses API do projeto para inferência de modelos; não são versões de agentes registradas no Foundry. Os pacotes do SDK fixados marcam alguns tipos de Responses e de ferramentas como experimentais; os exemplos optam explicitamente por esses diagnósticos.
 
 ### Pré-requisitos
 
-- [SDK do .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) ou superior
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ou superior
 - Uma [assinatura do Azure](https://azure.microsoft.com/free/) com um projeto do Microsoft Foundry e uma implantação de modelo compatível com Responses
-- A [CLI do Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — entre com `az login`
+- A [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — entre com `az login`
 
-### Variáveis de Ambiente Obrigatórias
+### Variáveis de ambiente obrigatórias
 
 ```bash
 # zsh/bash
@@ -147,7 +147,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Código de Exemplo
+### Código de exemplo
 
 Para executar o exemplo de código,
 

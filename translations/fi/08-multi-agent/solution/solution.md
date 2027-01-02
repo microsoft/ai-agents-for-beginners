@@ -1,21 +1,25 @@
 **Asiakastukiprosessiin liittyvät agentit**:
 
-- **Customer agent**: Tämä agentti edustaa asiakasta ja vastaa tukiprosessin käynnistämisestä.
-- **Support agent**: Tämä agentti edustaa tukiprosessia ja vastaa asiakkaan avustamisesta.
-- **Escalation agent**: Tämä agentti edustaa eskalointiprosessia ja vastaa ongelmien siirtämisestä korkeammalle tukitasolle.
-- **Resolution agent**: Tämä agentti edustaa ratkaisuprosessia ja vastaa tukiprosessin aikana ilmenneiden ongelmien ratkaisemisesta.
-- **Feedback agent**: Tämä agentti edustaa palautteenantoprosessia ja vastaa asiakkaalta kerättävän palautteen käsittelystä.
-- **Notification agent**: Tämä agentti edustaa ilmoitusprosessia ja vastaa asiakkaalle eri tukiprosessin vaiheissa lähetettävistä ilmoituksista.
-- **Analytics agent**: Tämä agentti edustaa analytiikkaprosessia ja vastaa tukiprosessiin liittyvän datan analysoinnista.
-- **Audit agent**: Tämä agentti edustaa auditointiprosessia ja vastaa tukiprosessin tarkastamisesta sen oikeellisuuden varmistamiseksi.
-- **Reporting agent**: Tämä agentti edustaa raportointiprosessia ja vastaa tukiprosessista laadittavien raporttien tuottamisesta.
-- **Knowledge agent**: Tämä agentti edustaa tietoprosessia ja vastaa tukiprosessiin liittyvän tietopohjan ylläpidosta.
-- **Security agent**: Tämä agentti edustaa turvallisuusprosessia ja vastaa tukiprosessin turvallisuuden varmistamisesta.
-- **Quality agent**: Tämä agentti edustaa laatuprosessia ja vastaa tukiprosessin laadun varmistamisesta.
-- **Compliance agent**: Tämä agentti edustaa vaatimustenmukaisuusprosessia ja vastaa siitä, että tukiprosessi noudattaa säädöksiä ja ohjeistuksia.
-- **Training agent**: Tämä agentti edustaa koulutusprosessia ja vastaa tukihenkilöstön kouluttamisesta asiakaspalveluun.
+- **Asiakasagentti**: Tämä agentti edustaa asiakasta ja vastaa tukiprosessin käynnistämisestä.
+- **Tukiagentti**: Tämä agentti edustaa tukiprosessia ja vastaa asiakkaan avustamisesta.
+- **Eskalointiagentti**: Tämä agentti edustaa eskalointiprosessia ja vastaa ongelmien eskaloinnista korkeamman tason tukeen.
+- **Ratkaisuagentti**: Tämä agentti edustaa ratkaisuprosessia ja vastaa tukiprosessin aikana ilmenevien ongelmien ratkaisemisesta.
+- **Palautteen keräävä agentti**: Tämä agentti edustaa palautteenkeruuprosessia ja vastaa palautteen keräämisestä asiakkaalta.
+- **Ilmoitusagentti**: Tämä agentti edustaa ilmoitusprosessia ja vastaa ilmoitusten lähettämisestä asiakkaalle tukiprosessin eri vaiheissa.
+- **Analytiikka-agentti**: Tämä agentti edustaa analytiikkaprosessia ja vastaa tukiprosessiin liittyvien tietojen analysoinnista.
+- **Auditointiagentti**: Tämä agentti edustaa auditointiprosessia ja vastaa tukiprosessin auditoinnista sen varmistamiseksi, että se toteutetaan oikein.
+- **Raportointiagentti**: Tämä agentti edustaa raportointiprosessia ja vastaa tukiprosessia koskevien raporttien laatimisesta.
+- **Tietämysagentti**: Tämä agentti edustaa tietämyksenhallintaprosessia ja vastaa tukiprosessiin liittyvän tietämyskannan ylläpitämisestä.
+- **Tietoturva-agentti**: Tämä agentti edustaa tietoturvaprosessia ja vastaa tukiprosessin tietoturvan varmistamisesta.
+- **Laatuagentti**: Tämä agentti edustaa laadunhallintaprosessia ja vastaa tukiprosessin laadun varmistamisesta.
+- **Vaatimustenmukaisuusagentti**: Tämä agentti edustaa vaatimustenmukaisuusprosessia ja vastaa siitä, että tukiprosessi noudattaa määräyksiä ja käytäntöjä.
+- **Koulutusagentti**: Tämä agentti edustaa koulutusprosessia ja vastaa tukiagenttien kouluttamisesta asiakkaiden avustamiseen.
 
-Tässä oli muutama agentti – oliko se enemmän vai vähemmän kuin odotit?
+Siinä oli muutama agentti. Oliko niitä odotuksiasi enemmän vai vähemmän?
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattikäännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäiskielellä tulee pitää virallisena lähteenä. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

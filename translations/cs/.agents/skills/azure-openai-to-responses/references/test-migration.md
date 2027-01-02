@@ -1,12 +1,12 @@
 # Migrace testovací infrastruktury
 
-Při migraci kódu z Chat Completions na Responses API **testy selhávají předvídatelnými způsoby**. Tento referenční dokument popisuje, co je potřeba opravit.
+Při migraci kódové základny z Chat Completions na Responses API, **se testy předvídatelně rozbíjejí**. Tento přehled uvádí, co je třeba opravit.
 
 ---
 
 ## Mockování streamovaných odpovědí (Python pytest)
 
-### Základní mock třídy
+### Základní třídy mocků
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Zachovat mezery: přidat mezeru před všechna slova kromě prvního
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Přesměrování mock odpovědí podle obsahu zprávy
+### Směrování mockovaných odpovědí podle obsahu zprávy
 
-Skutečné aplikace poskytují různé odpovědi na základě promptu. Přesměrujte podle `input` (nikoli `messages`):
+Skutečné aplikace poskytují různé odpovědi podle zadání. Směrujte podle `input` (nikoli `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # API odpovědí používá 'input' nikoli 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,22 +54,22 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### Cesty pro monkeypatch
+### Cesty monkeypatch
 
-| Typ klienta | Cesta pro monkeypatch |
-|-------------|----------------------|
+| Typ klienta | Cesta monkeypatch |
+|-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (sync) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (synchronní) | `openai.resources.responses.Responses.create` |
 
-> **Předtím** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
-> **Poté** (Responses): `openai.resources.responses.AsyncResponses.create`
+> **Před** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
+> **Po** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Kompletní příklad fixture
+### Úplný příklad fixture
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... Třídy MockResponseEvent a AsyncResponseIterator zde ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -85,73 +85,73 @@ def mock_openai_responses(monkeypatch):
 
 ## 1. Aktualizujte mock fixture
 
-Nahraďte mocky založené na `ChatCompletionChunk` vzorem `MockResponseEvent` / `AsyncResponseIterator` výše. Klíčové změny:
+Nahraďte mocky založené na `ChatCompletionChunk`strukturou `MockResponseEvent` / `AsyncResponseIterator` uvedenou výše. Klíčové změny:
 
-| Předtím (mock Chat Completions) | Poté (mock Responses) |
+| Před (Mock Chat Completions) | Po (Mock Responses) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
 | `finish_reason="stop"` v chunku | `event.type == "response.completed"` |
-| Azure-specifický chunk `prompt_filter_results` | Odstranit úplně |
-| Azure-specifický `content_filter_results` na každou volbu | Odstranit úplně |
+| specifické pro Azure `prompt_filter_results` chunku | Úplně odstranit |
+| specifické pro Azure `content_filter_results` na volbu | Úplně odstranit |
 | `kwargs.get("messages")` v mocku | `kwargs.get("input")` v mocku |
 
 ---
 
-## 2. Aktualizujte snapshot / golden soubory
+## 2. Aktualizujte snapshoty / a golden soubory
 
-Pokud testovací sada používá snapshot testování (např. `pytest-snapshot`, syrupy nebo ručně vytvořené JSONL snapshoty), očekávaný tvar výstupu se mění:
+Pokud testovací sada používá snapshot testing (např. `pytest-snapshot`, syrupy nebo ručně vytvořené snapshoty JSONL), očekávaný tvar výstupu se změní:
 
-**Předtím** (Chat Completions streamované JSONL):
+**Před** (Streamované JSONL Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Poté** (Responses API streamované JSONL):
+**Po** (Streamované JSONL Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Nový tvar je výrazně jednodušší — žádná pole `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs` ani `content_filter_results`. Aktualizujte nebo znovu vygenerujte všechny snapshot soubory.
+Nový tvar je výrazně jednodušší — žádné `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, ani `content_filter_results` pole. Aktualizujte nebo znovu vygenerujte všechny soubory snapshotů.
 
-> **Tip**: Po migraci spusťte testy s `--snapshot-update` (pytest-snapshot) nebo `--update-snapshots` (syrupy) pro automatickou obnovu.
+> **Tip**: Spusťte testy pomocí `--snapshot-update` (pytest-snapshot) nebo `--update-snapshots` (syrupy) po migraci, aby se automaticky znovu vygenerovaly.
 
 ---
 
-## 3. Aktualizujte asserty testů
+## 3. Aktualizujte testovací aserce
 
-Časté problémy s asserty:
+Běžné problémy s nefunkčními asercemi:
 
-| Starý assert | Problém | Nový assert |
+| Stará aserce | Problém | Nová aserce |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` nemá atribut `_azure_ad_token_provider` | `isinstance(client, AsyncOpenAI)` a `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | Žádné `api_version` na `OpenAI`/`AsyncOpenAI` | Odstranit úplně |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` nemá žádný `_azure_ad_token_provider` atribut | `isinstance(client, AsyncOpenAI)` a `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | Žádné `api_version` na `OpenAI`/`AsyncOpenAI` | Úplně odstranit |
 | `isinstance(client, AsyncAzureOpenAI)` | Typ klienta se změnil | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Aktualizujte proměnné prostředí ve fixturech
+## 4. Aktualizujte proměnné prostředí v testovacích fixturech
 
-Testy často nastavují proměnné prostředí přes `monkeypatch.setenv`. Aktualizujte je takto:
+Testy často nastavují proměnné prostředí pomocí `monkeypatch.setenv`. Aktualizujte tyto:
 
-| Stará proměnná | Nová proměnná | Poznámky |
+| Stará proměnná prostředí | Nová proměnná prostředí | Poznámky |
 |-------------|-------------|-------|
 | `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Standardní konvence Azure Identity SDK |
-| `AZURE_OPENAI_VERSION` | Odstranit | Není potřeba `api_version` |
-| `AZURE_OPENAI_API_VERSION` | Odstranit | Není potřeba `api_version` |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Zachovat (stále potřeba pro `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Zachovat (název nasazení pro parametr `model`) |
+| `AZURE_OPENAI_VERSION` | Odebrat | Žádné `api_version` není potřeba |
+| `AZURE_OPENAI_API_VERSION` | Odebrat | Žádné `api_version` není potřeba |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Ponechat (stále potřebné pro `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Ponechat (název nasazení pro `model` parametr) |
 
 ---
 
-## 5. Vyhledejte testovací kód, který je potřeba migrovat
+## 5. Vyhledejte testovací kód, který je třeba migrovat
 
 ```bash
-# Test-specifické zastaralé vzory
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

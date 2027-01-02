@@ -1,71 +1,83 @@
-# Ügynökök smoke tesztjei
+# Ügynök-füsttesztek
 
-Ez a mappa **smoke tesztkatalógusokat** tartalmaz az általad a kurzus során létrehozott ügynökökhöz.
-A smoke teszt olcsó, gyors ellenőrzés arra, hogy egy **Microsoft Foundry által hosztolt, üzembe helyezett
-ügynök** elérhető-e, válaszol-e, és követi-e az alapvető promptelvárásokat
-Ez az első ellenőrzési pont – nem helyettesíti a teljes kiértékelési
-folyamatot, amelyet a [10. leckében](../10-ai-agents-production/README.md) és a
-[16. leckében](../16-deploying-scalable-agents/README.md).
+## A notebook-futtató regressziós ellenőrzései
 
-A katalógusokat a [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action használja a [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
-munkafolyamaton keresztül.
+A `python -m unittest discover -s tests -p test_validate_notebooks.py` futtatása a
+PATH-on elérhető PowerShell (`pwsh`) használatával. Ezek az offline ellenőrzések egy helyettesítő értelmezőt és ideiglenes notebookokat használnak; nem hajtják végre a notebook celláit, nem használnak Azure-hitelesítő adatokat, és nem igénylik a kurzus függőségeit. Azt ellenőrzik, hogy a végrehajtáshoz kifejezett megbízhatóvá tételre és kiválasztásra van szükség, miközben a
+Python soha nem indul el. Az élő notebook-végrehajtás
+külön történik, és előtte át kell tekinteni a futtatót és a kiválasztott notebookokat; lásd
+az `-List` érvényesítési útmutatót
+Az üzemeltetett ügynökök füsttesztjei
+Ez a mappa az általad a kurzus során létrehozott ügynökökhöz tartozó [füstteszt-katalógusokat](../.agents/skills/testing-course-samples/SKILL.md).
 
-## Futtatás
+## tartalmazza.
 
-1. **Telepítsd a lecke ügynökét** hosztolt ügynökként a Microsoft Foundryba (lásd:
-   a telepítési munkafolyamatot a 16. leckében). Jegyezd fel az **ügynök nevét** és a
-   **Foundry-projekt végpontját**.
-2. Add hozzá ezeket a repository titkos változóihoz (Settings → Secrets and variables → Actions):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. A föderált
-   identitás csak a telepített ügynököt hívja meg; rendeld hozzá a **Foundry Agent Consumer**
-   szerepkört az ügynök hatókörében, vagy projekt-hatókörben, ha több ügynököt tesztel. Nincs
-   szüksége a fejlesztő **Foundry User** szerepkörére. Lásd: [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
-3. Az **Actions** lapon futtasd a **Hosztolt ügynökök smoke tesztje** munkafolyamatot, és válaszd ki a
-   `tests_file` lecke megfelelő értékét, majd add meg a hozzá tartozó `agent_name` és
+A füstteszt egy olcsó, gyors ellenőrzés, amely megállapítja, hogy egy **telepített, Microsoft Foundry által üzemeltetett** ügynök
+elérhető-e, válaszol-e, és követi-e az alapvető utasításokat. Ez egy első ellenőrzési pont – nem helyettesíti a teljes értékelési folyamatot, amelyről a **10. leckében
+tanulsz, valamint a** 16. leckében.
+A katalógusokat a
+AI Smoke Test [GitHub Action használja az alábbi](../10-ai-agents-production/README.md) munkafolyamaton
+[keresztül.](../16-deploying-scalable-agents/README.md).
+
+Futtatás [Telepítsd a lecke ügynökét](https://github.com/marketplace/actions/ai-smoke-test)
+a Microsoft Foundryba üzemeltetett ügynökként [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+(a telepítési munkafolyamatot lásd a
+
+## 16. leckében). Jegyezd fel az
+
+1. **ügynök nevét** és a (Foundry-projekt végpontját
+   Add hozzá ezeket a tár titkaihoz)Beállítások → Titkok és változók → Műveletek **. A föderált identitás csak a telepített ügynököt hívja meg; rendeld hozzá a** Foundry Agent Consumer
+   **szerepkört ügynökszinten, vagy projektszinten, ha több ügynököt is tesztel. Nincs szüksége a fejlesztő**.
+2. Foundry User (szerepkörére. Lásd:):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`Foundry RBAC
+   Az **Műveletek**
+   lapon futtasd a
+   Smoke-test hosted agents **munkafolyamatot, és válaszd ki a lecke** katalógusbejegyzését, majd add meg a hozzá tartozó [és](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Katalógus → lecke → ügynök neve **Katalógus** Lecke **Ügynök telepítése mint** 01 – Bevezetés az AI-ügynökökbe
+   `tests_file` 04 – Eszközhasználat `agent_name` 05 – Agentic RAG
    `project_endpoint`.
 
-## Katalógus → lecke → ügynök neve
+## 16 – Skálázható ügynökök telepítése
 
-| Katalógus | Lecke | Ügynök üzembe helyezése |
+| Mely leckékhez tartozik füstteszt? | A füsttesztek azokra a leckékre vonatkoznak, amelyekben | olyan ügynököt telepítesz |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – Bevezetés az AI-ügynökökbe](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
-| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Eszközhasználat](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Skálázható ügynökök üzembe helyezése](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [amelynek szöveges válaszai ismert tartalom alapján ellenőrizhetők. A fogalmi jellegű, kizárólag helyben futó, illetve nem determinisztikus kreatív eredményt adó leckék szándékosan kimaradnak:](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [A 17. lecke](../04-tool-use/README.md) | `TravelToolAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [(Helyi AI-ügynökök létrehozása)](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [teljes egészében a munkaállomásodon fut a](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Mely leckékhez tartozik smoke teszt?
+## Foundry Local használatával, és
 
-A smoke tesztek azokra a leckékre vonatkoznak, amelyekben **üzembe helyezel egy ügynököt** amelynek szöveges válaszai
-ismert tartalom alapján ellenőrizhetők. A fogalmi jellegű, csak helyben futó,
-vagy nem determinisztikus kreatív kimenetet adó leckék szándékosan kimaradnak:
+nem **tesz közzé Foundry Responses-végpontot, ezért ez a** művelet nem alkalmazható. Érvényesítéséhez futtasd helyben a notebookot.
+A tervezési mintákkal és elmélettel foglalkozó leckék
+nem tartalmaznak egyetlen, füsttesztelhető és telepíthető ügynököt sem.
 
-- **17. lecke (Helyi AI-ügynökök létrehozása)** teljes egészében a munkaállomásodon fut a
-  Foundry Local, és nem **tesz** elérhetővé Foundry Responses végpontot, ezért ez a
-  művelet nem alkalmazható rá. Ellenőrizd a notebook helyi futtatásával.
-- A tervezési mintákkal és elmélettel foglalkozó leckék (02, 03, 06, 07, 09, 12) nem tartalmaznak egyetlen
-  smoke tesztelhető, üzembe helyezhető ügynököt sem.
+- **A katalógus sémája (gyors áttekintés)** Minden katalógus egy JSON-dokumentum, amelynek legfelső szintű eleme egy
+  tömb. Minden bejegyzés egy promptot küld POST-kéréssel, majd ellenőrzi a választ: **Mező** Jelentés
+  A naplóban megjelenő egyedi lépésazonosító.
+- Ember által olvasható cél. (02, 03, 06, 07, 09, 12) Az ügynöknek küldött üzenet.
+  Elvárt HTTP-állapotkód
 
-## Katalógusséma (gyors áttekintés)
+## (alapértelmezés szerint 200). (A teszt akkor sikeres, ha a válasz tartalmazza ezen részkarakterláncok bármelyikét.)
 
-Minden katalógus egy JSON-dokumentum, amelynek legfelső szintjén egy `tests` tömb található. Minden bejegyzés POST-kéréssel elküld
-egy promptot, és ellenőrzi a választ:
+A teszt akkor sikeres, ha a válasz tartalmazza az összes részkarakterláncot. `tests` A teszt akkor sikeres, ha a válasz egyik részkarakterláncot sem tartalmazza.
+A válaszazonosító mentése egy későbbi, többfordulós lépéshez.
 
-| Mező | Jelentés |
+| Ennek a fordulónak az elküldése egy mentett válaszazonosítóhoz fűzve. | Az ellenőrzések kis- és nagybetűket figyelmen kívül hagyó részkarakterlánc-ellenőrzések. Lásd a |
 |-------|---------|
-| `id` | A naplóban megjelenített egyedi lépésazonosító. |
-| `description` | Ember által könnyen érthető cél. |
-| `prompt` | Az ügynöknek küldött üzenet. |
-| `assertions.status` | Elvárt HTTP-állapotkód ((alapértelmezés: 200).). |
-| `assertions.contains_any` | Akkor sikeres, ha a válasz tartalmazza ezek közül bármelyik részsztringet. |
-| `assertions.contains_all` | Akkor sikeres, ha a válasz az összes részsztringet tartalmazza. |
-| `assertions.contains_none` | Akkor sikeres, ha a válasz egyik részsztringet sem tartalmazza. |
-| `save_response_id_as` | A válaszazonosító mentése egy későbbi, többfordulós lépéshez. |
-| `use_previous_response_id` | Ennek a fordulónak az elküldése egy mentett válaszazonosítóhoz láncolva. |
+| `id` | művelet dokumentációját |
+| `description` | a |
+| `prompt` | teljes sémáért, beleértve a Foundry által kezelt beszélgetési erőforrásokat is. |
+| `assertions.status` | Agent Smoke Tests (Notebook-futtató regressziós ellenőrzések). |
+| `assertions.contains_any` | A |
+| `assertions.contains_all` | futtatása a |
+| `assertions.contains_none` | PATH-on elérhető PowerShell |
+| `save_response_id_as` | használatával. Ezek az offline ellenőrzések egy helyettesítő értelmezőt és ideiglenes notebookokat használnak; nem hajtják végre a notebook celláit, nem használnak Azure-hitelesítő adatokat, és nem igénylik a kurzus függőségeit. Azt ellenőrzik, hogy a végrehajtáshoz kifejezett megbízhatóvá tételre és kiválasztásra van szükség, miközben a |
+| `use_previous_response_id` | Python soha nem indul el. Az élő notebook-végrehajtás |
 
-Az ellenőrzések kis- és nagybetűtől független részsztring-ellenőrzések. Lásd a
-[művelet dokumentációját](https://github.com/marketplace/actions/ai-smoke-test) a
-teljes sémáért, beleértve a Foundry által kezelt beszélgetési erőforrásokat is.
+külön történik, és előtte át kell tekinteni a futtatót és a kiválasztott notebookokat; lásd
+[az](https://github.com/marketplace/actions/ai-smoke-test) érvényesítési útmutatót
+Az üzemeltetett ügynökök füsttesztjei
 
 ---
 

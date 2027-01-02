@@ -1,12 +1,12 @@
-# சோதனை வளமை மைக்ரேஷன்
+# சோதனை உள்கட்டமைப்பு இடமாற்றம்
 
-Chat Completions இருந்து Responses APIக்கு கோட்பாகையை மயக்கும்போது, **சோதனைகள் கணிப்பிடத்தக்க வகையில் உடைமைகள் ஏற்படுகின்றன**. சரி செய்வது என்ன என்பதைக் காண இதுவே குறிப்பு.
+ஒரு codebase-ஐ Chat Completions-இலிருந்து Responses API-க்கு இடமாற்றும்போது, **சோதனைகள் கணிக்கக்கூடிய வகையில் தோல்வியடையும்**. எதைச் சரிசெய்ய வேண்டும் என்பதை இந்தக் குறிப்பு விளக்குகிறது.
 
 ---
 
-## ஸ்ட்ரீமிங் பதில்களை மோக் செய்வது (Python pytest)
+## ஸ்ட்ரீமிங் பதில்களைப் போலியாக்குதல் (Python pytest)
 
-### முக்கிய மோக் வகுப்புகள்
+### முக்கிய mock வகுப்புகள்
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # வெற்று இடங்களை ஒழுங்குசெய்: முதல் வார்த்தையைத் தவிர அனைத்து வார்த்தைகளின் முன் இடம் சேர்க்கவும்
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### செய்தி உள்ளடக்கத்தின் அடிப்படையில் மோக் பதில்களை வழிமாற்றுதல்
+### செய்தி உள்ளடக்கத்தின் அடிப்படையில் mock பதில்களை வழிமாற்றுதல்
 
-உண்மையான செயலிகள், கேள்விக்கட்டுப்பாட்டின் அடிப்படையில் வேறு பதில்களை வழங்குகின்றன. `input` (செய்திகள் அல்ல) மூலம் வழிமாற்றுக:
+உண்மையான பயன்பாடுகள் prompt-ஐப் பொறுத்து வெவ்வேறு பதில்களை வழங்கும். இதன் அடிப்படையில் வழிமாற்றுங்கள் `input` (அல்ல `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # பதில்கள் API 'messages' இல்லை 'input' ஐ பயன்படுத்துகிறது
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,22 +54,22 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### மான்கிப்பேச்சு பாதைகள்
+### Monkeypatch பாதைகள்
 
-| கிளையன்ட் வகை | மான்கிப்பேச்சு பாதை |
+| கிளையன்ட் வகை | Monkeypatch பாதை |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (sync) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (ஒத்திசைவு) | `openai.resources.responses.Responses.create` |
 
-> **முன்னர்** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
+> **முன்பு** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **பிறகு** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### முழு கட்டமைப்பு உதாரணம்
+### முழு fixture எடுத்துக்காட்டு
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... இங்கு MockResponseEvent மற்றும் AsyncResponseIterator வகுப்புகள் ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,26 +83,26 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. மோக் கட்டமைப்புகளை புதுப்பிக்கவும்
+## 1. mock fixture-களைப் புதுப்பிக்கவும்
 
-`ChatCompletionChunk` அடிப்படையிலான மோக்குகளை மேலுள்ள `MockResponseEvent` / `AsyncResponseIterator` மாதிரிக்கு மாற்றவும். முக்கிய மாற்றங்கள்:
+இதற்குப் பதிலாக `ChatCompletionChunk`-அடிப்படையிலான mock-களை மேலே உள்ள `MockResponseEvent` / `AsyncResponseIterator` வடிவத்தைப் பயன்படுத்தவும். முக்கிய மாற்றங்கள்:
 
-| முன்னர் (Chat Completions மோக்) | பிறகு (Responses மோக்) |
+| முன்பு (Chat Completions mock) | பிறகு (Responses mock) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| தொகுதியில் `finish_reason="stop"` | `event.type == "response.completed"` |
-| Azure-சிறப்பான `prompt_filter_results` தொகுதி | முழுமையாக அகற்றவும் |
-| Azure-சிறப்பான `content_filter_results` தேர்வுக்கு | முழுமையாக அகற்றவும் |
-| மோக்கில் `kwargs.get("messages")` | மோக்கில் `kwargs.get("input")` |
+| `finish_reason="stop"` துண்டில் | `event.type == "response.completed"` |
+| Azure-க்கே உரிய `prompt_filter_results` துண்டு | முற்றிலும் நீக்கவும் |
+| Azure-க்கே உரிய `content_filter_results` ஒவ்வொரு தேர்வுக்கும் | முற்றிலும் நீக்கவும் |
+| `kwargs.get("messages")` mock-இல் | `kwargs.get("input")` mock-இல் |
 
 ---
 
-## 2. ஸ்நாப்ஷாட் / கோல்டன் கோப்புகளை புதுப்பிக்கவும்
+## 2. snapshot / golden கோப்புகளைப் புதுப்பிக்கவும்
 
-சோதனை தொகுதி ஸ்நாப்ஷாட் சோதனையை பயன்படுத்தினால் (எ.கா., `pytest-snapshot`, syrupy, அல்லது கைமுறையாக உருவாக்கிய JSONL ஸ்நாப்ஷாட்கள்), எதிர்பார்க்கப்படும் வெளியீட்டின் வடிவம் மாறும்:
+சோதனைத் தொகுப்பு snapshot சோதனையைப் பயன்படுத்தினால் (எ.கா., `pytest-snapshot`, syrupy அல்லது கைமுறையாக உருவாக்கிய JSONL snapshot-கள்), எதிர்பார்க்கப்படும் வெளியீட்டு வடிவம் மாறுகிறது:
 
-**முன்னர்** (Chat Completions ஸ்ட்ரீமிங் JSONL):
+**முன்பு** (Chat Completions ஸ்ட்ரீமிங் JSONL):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
@@ -116,42 +116,42 @@ def mock_openai_responses(monkeypatch):
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-புதிய வடிவம் மிகவும் எளிமையாகியுள்ளது — `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, அல்லது `content_filter_results` என்ற புலங்கள் எல்லாம் இல்லை. அனைத்து ஸ்நாப்ஷாட் கோப்புகளையும் புதுப்பிக்க அல்லது மறுவிதமாக உருவாக்கவும்.
+புதிய வடிவம் மிகவும் எளிமையானது — இதில் `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`அல்லது `content_filter_results` புலங்கள் எதுவும் இல்லை. அனைத்து snapshot கோப்புகளையும் புதுப்பிக்கவும் அல்லது மீண்டும் உருவாக்கவும்.
 
-> **டிப்**: மைக்ரேஷன் செய்த பிறகு சோதனைகளை `--snapshot-update` (pytest-snapshot) அல்லது `--update-snapshots` (syrupy) உடன் இயக்கி ஸ்நாப்ஷாட்டுகளை தானாக புதுப்பிக்கவும்.
+> **குறிப்பு**: சோதனைகளை இயக்கவும்: `--snapshot-update` (pytest-snapshot) அல்லது `--update-snapshots` (syrupy) இடமாற்றிய பிறகு தானாக மீண்டும் உருவாக்க.
 
 ---
 
-## 3. சோதனை உறுதிப்பாடுகளை புதுப்பிக்கவும்
+## 3. சோதனை உறுதிப்படுத்தல்களைப் புதுப்பிக்கவும்
 
-பொதுவான உறுதிப்பாட்டு உடைமைகள்:
+பொதுவாக உறுதிப்படுத்தல்கள் தோல்வியடையும் விதங்கள்:
 
-| பழைய உறுதிப்பாடு | பிரச்சனை | புதிய உறுதிப்பாடு |
+| பழைய உறுதிப்படுத்தல் | சிக்கல் | புதிய உறுதிப்படுத்தல் |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI`க்கு `_azure_ad_token_provider` பண்பாடு இல்லை | `isinstance(client, AsyncOpenAI)` மற்றும் `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | `OpenAI`/`AsyncOpenAI`க்கு `api_version` இல்லை | முழுமையாக அகற்று |
-| `isinstance(client, AsyncAzureOpenAI)` | கிளையன்ட் வகை மாறியுள்ளது | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` இல்லை `_azure_ad_token_provider` பண்புக்கூறு | `isinstance(client, AsyncOpenAI)` மற்றும் `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | இல்லை `api_version` இல் `OpenAI`/`AsyncOpenAI` | முற்றிலும் நீக்கவும் |
+| `isinstance(client, AsyncAzureOpenAI)` | கிளையன்ட் வகை மாறிவிட்டது | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. சோதனை கட்டமைப்புகளில் சுற்றுச்சூழல் மாறிலிகளை புதுப்பிக்கவும்
+## 4. சோதனை fixture-களில் சூழல் மாறிகளைப் புதுப்பிக்கவும்
 
-சோதனைகள் பெரும்பாலும் `monkeypatch.setenv` மூலம் env மாறிலிகளை அமைக்கும். இதைப் புதுப்பிக்கவும்:
+சோதனைகள் பெரும்பாலும் சூழல் மாறிகளை இதன் மூலம் அமைக்கும் `monkeypatch.setenv`. இவற்றைப் புதுப்பிக்கவும்:
 
-| பழைய env மாறி | புதிய env மாறி | குறிப்பு |
+| பழைய சூழல் மாறி | புதிய சூழல் மாறி | குறிப்புகள் |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | பொதுவான Azure அடையாள SDK நடைமுறை |
-| `AZURE_OPENAI_VERSION` | அகற்று | `api_version` தேவையில்லை |
-| `AZURE_OPENAI_API_VERSION` | அகற்று | `api_version` தேவையில்லை |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | தொடர்ந்து வைத்திரு (`base_url`க்காக அவசியம்) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | தொடர்ந்து வைத்திரு (`model` பாராம்க் பெயருக்காக) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Azure Identity SDK-இன் வழக்கமான நடைமுறை |
+| `AZURE_OPENAI_VERSION` | நீக்கவும் | இல்லை `api_version` தேவை |
+| `AZURE_OPENAI_API_VERSION` | நீக்கவும் | இல்லை `api_version` தேவை |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | வைத்திருக்கவும் (இதற்கு இன்னும் தேவை `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | வைத்திருக்கவும் (இதற்கான deployment பெயர் `model` அளவுரு) |
 
 ---
 
-## 5. மைக்ரேஷன் தேவைப்படும் சோதனை குறியீட்டைக் கண்டுபிடிக்கவும்
+## 5. இடமாற்றம் தேவைப்படும் சோதனைக் குறியீட்டைத் தேடுங்கள்
 
 ```bash
-# சோதனை-பிரத்தியேக பழைய படிகள்
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

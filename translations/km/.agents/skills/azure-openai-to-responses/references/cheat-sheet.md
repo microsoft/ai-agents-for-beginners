@@ -1,6 +1,6 @@
-# តារាង Cheat Sheet សម្រាប់ Responses API (Python + Azure OpenAI)
+# សន្លឹកជំនួយ Responses API (Python + Azure OpenAI)
 
-> ខ្សែស្រឡាយទាំងអស់ខាងក្រោម គិតថា `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` និង `client` បាន初始化រួចហើយ (សូមមើលការតំឡើង client)។
+> កូដឧទាហរណ៍ខាងក្រោមទាំងអស់សន្មតថា `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` និង `client` ត្រូវបានចាប់ផ្តើមរួចហើយ (សូមមើលការរៀបចំ client).
 
 ## សំណើមូលដ្ឋាន
 ```python
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## ការតំឡើង Client — EntraID (ណែនាំ)
+## ការរៀបចំ Client — EntraID (បានណែនាំ)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## ការតំឡើង Client — API key
+## ការរៀបចំ Client — API key
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## ការតំឡើង Async Client — EntraID
+## ការរៀបចំ Async client — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## ការតំឡើង Async Client — EntraID ជាមួយ tenant ច្បាស់លាស់ (multi-tenant)
+## ការរៀបចំ Async client — EntraID ជាមួយ tenant ដែលបានកំណត់ជាក់លាក់ (ច្រើន tenant)
 
-នៅពេលធនធាន Azure OpenAI នៅក្នុង **tenant ប្លែក** ពី default tenant​ អ្នកត្រូវផ្ទេរទៅ `tenant_id` ដោយច្បាស់ដល់ credential។ នេះគឺជារឿងធម្មតាក្នុងសេណារីយ៉ូ dev/test ដែល tenant ផ្ទះរបស់អ្នកអភិវឌ្ឍន៍ខុសពី tenant របស់ធនធាន។
+នៅពេល resource របស់ Azure OpenAI ស្ថិតនៅក្នុង **tenant ផ្សេង** ពី tenant លំនាំដើម សូមផ្ដល់ `tenant_id` ជាក់លាក់ទៅកាន់ credential។ វាជារឿងធម្មតាក្នុងសេណារីយ៉ូ dev/និង test ដែល tenant ដើមរបស់អ្នកអភិវឌ្ឍន៍ខុសពី tenant របស់ resource។
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential សម្រាប់ផលិតកម្ម (Azure Container Apps, App Service, ល។)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # គោលសម្គាល់គ្រប់គ្រងដែលបានផ្ដល់ឱ្យអ្នកប្រើប្រាស់
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential សម្រាប់ dev ក្នុងតំបន់មូលដ្ឋាន — tenant_id ដែលច្បាស់លាស់គឺសំខាន់
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# ស៊េរី: ព្យាយាម managed identity មុនសឹង, បន្តទៅ azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## ការផ្លាស់ប្តូរ Async client — មុន/ក្រោយ
+## ការផ្លាស់ប្ដូរ Async client — មុន/ក្រោយ
 
-មុន (ចាស់ទាស់):
+មុន (លែងប្រើហើយ):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -114,7 +114,7 @@ resp = await client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-បន្ទាប់:
+ក្រោយ៖
 ```python
 from openai import AsyncOpenAI
 
@@ -134,7 +134,7 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## ការផ្លាស់ប្តូរ sync ពេញលេញ — មុន/ក្រោយ
+## ការផ្លាស់ប្ដូរ Full sync — មុន/ក្រោយ
 
 មុន (ចាស់ — Azure OpenAI Chat Completions):
 ```python
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-បន្ទាប់ (Responses API — ចំណុចចុង Azure OpenAI v1):
+ក្រោយ (Responses API — Azure OpenAI v1 endpoint):
 ```python
 from openai import OpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## ការចាក់បញ្ចាំង (sync)
+## ការផ្សាយជាបន្តបន្ទាប់ (សមកាលកម្ម)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # បន្ទាត់ថ្មីនៅចប់
+        print()  # newline at end
 ```
 
-## ការចាក់បញ្ចាំង (async)
+## ការផ្សាយជាបន្តបន្ទាប់ (អសមកាលកម្ម)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## ការចាក់បញ្ចាំងកម្មវិធីបណ្តាញ — រូបរាងពី backend ទៅ frontend
+## ការផ្សាយទិន្នន័យក្នុង Web app — ទម្រង់ពី backend ទៅ frontend
 
-នៅពេលផ្លាស់ប្តូរកម្មវិធីបណ្ដាញដែលចាក់បញ្ចាំង SSE/JSONL ទៅផ្នែកមុខ (frontend), **ទ្រង់ទ្រាយ serialization backend** នឹងផ្លាស់ប្តូរ។ គូសការបញ្ចេញរបស់ backend ថ្មីដើម្បីរក្សាបែបផែនចូលប្រើរបស់ frontend ដូចដដែល ដូច្នេះ frontend មិនត្រូវការផ្លាស់ប្តូរទេ។
+នៅពេលផ្លាស់ប្ដូរ web app ដែលផ្សាយ SSE/JSONL ទៅ frontend នោះ **ទម្រង់ serialization របស់ backend** នឹងផ្លាស់ប្ដូរ។ រៀបចំលទ្ធផលថ្មីរបស់ backend ដើម្បីរក្សាលំនាំចូលប្រើដែល frontend មានស្រាប់ ដូច្នេះ frontend មិនចាំបាច់កែប្រែទេ។
 
-**មុន** — បណ្តាញ Chat Completions backend មានទំនង serialize ជាធម្មតាច្រក `choices[0]` របស់ `chunk` កាលណាលេខ:
+**មុន** — ជាទូទៅ backend របស់ Chat Completions បាន serialize chunk នីមួយៗជា `choices[0]` dict៖
 ```python
-# ចាស់: បញ្ជីជម្រើសពេញលេញដែលបានសម្គាល់ជារបារៀងលំដាប់ដោយប្លង់នីមួយៗ
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Frontend អាន: `response.delta.content` (ផ្លូវជ្រៅក្នុងវត្ថុ choice)។
+ការអានរបស់ Frontend៖ `response.delta.content` (ផ្លូវចូលប្រើជ្រៅក្នុង object របស់ choice).
 
-**បន្ទាប់** — Responses API backend បញ្ចេញរូបរាងតិចតួចរក្សាប្រភេទផ្លូវចូលដូចគ្នានៅ frontend:
+**ក្រោយ** — backend របស់ Responses API បញ្ចេញទម្រង់សាមញ្ញបំផុតដែលរក្សាផ្លូវចូលប្រើដដែលរបស់ frontend៖
 ```python
-# ថ្មី: ផ្ទុកតែអ្វីដែលផ្នែកមុខតែប៉ុណ្ណោះ
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Frontend កំពុងអាន `response.delta.content` ដូចមុន — **មិនចាំបាច់មានការផ្លាស់ប្តូរផ្នែកមុខ**។
+Frontend នៅតែអាន `response.delta.content` — **មិនចាំបាច់កែប្រែ frontend ទេ**.
 
-> **ដំណឹងសំខាន់**: ទំរង់ការចាក់បញ្ចាំង Responses API (`event.type` + `event.delta`) ខុសពី Chat Completions (`chunk.choices[0].delta.content`) ជាលក្ខណៈមូលដ្ឋាន។ ប៉ុន្តែកិច្ចព្រមព្រៀងពី backend ទៅ frontend គឺជារបស់អ្នកត្រូវកំណត់។ គូសកែទ្រង់ទ្រាយ backend ដើម្បីផ្គូផ្គងនឹងចំណាំដែល frontend ចង់បានរួច។
+> **ចំណុចសំខាន់**: ទម្រង់ផ្សាយបន្តរបស់ Responses API (`event.type` + `event.delta`) ខុសគ្នាជាមូលដ្ឋានពី Chat Completions (`chunk.choices[0].delta.content`). ប៉ុន្តែកិច្ចសន្យារវាង backend និង frontend គឺជាអ្វីដែលអ្នកកំណត់បាន។ រៀបចំលទ្ធផល backend ឱ្យត្រូវនឹងអ្វីដែល frontend រំពឹងទុកស្រាប់។
 
-## ដំណើរការកម្មវិធីចាក់បញ្ចាំង
+## លំដាប់ព្រឹត្តិការណ៍នៃការផ្សាយបន្ត
 
-នៅពេល `stream: true`, API នឹងបញ្ចេញព្រឹត្តិការណ៍តាមលំដាប់ដូចខាងក្រោម៖
-1. `response.created` – វត្ថុ response ត្រូវបាន初始化
-2. `response.in_progress` – ការបង្កើតបានចាប់ផ្តើម
-3. `response.output_item.added` – ទំនិញចេញបានបង្កើត
-4. `response.content_part.added` – ផ្នែកមាតិកា បានចាប់ផ្តើម
-5. `response.output_text.delta` – តួអក្សរច្រើន (ច្រើន, មួយៗមាន `delta: string`)
-6. `response.output_text.done` – ការបញ្ចូលអក្សរបញ្ចប់
-7. `response.content_part.done` – ផ្នែកមាតិកាបញ្ចប់
-8. `response.output_item.done` – ទំនិញចេញបានបញ្ចប់
-9. `response.completed` – ការឆ្លើយតបពេញលេញបានបញ្ចប់
+នៅពេល `stream: true`API បញ្ចេញព្រឹត្តិការណ៍តាមលំដាប់នេះ៖
+1. `response.created` – ចាប់ផ្ដើម object របស់ response
+2. `response.in_progress` – ចាប់ផ្ដើមការបង្កើត
+3. `response.output_item.added` – បង្កើត output item
+4. `response.content_part.added` – ចាប់ផ្ដើម content part
+5. `response.output_text.delta` – ផ្នែកអត្ថបទ (មានច្រើន ហើយមួយៗមាន `delta: string`)
+6. `response.output_text.done` – បញ្ចប់ការបង្កើតអត្ថបទ
+7. `response.content_part.done` – បញ្ចប់ content part
+8. `response.output_item.done` – បញ្ចប់ output item
+9. `response.completed` – បញ្ចប់ response ទាំងមូល
 
-សម្រាប់ការចាក់បញ្ចាំងអក្សរជាមូលដ្ឋាន, គ្រាន់តែដោះស្រាយ `response.output_text.delta` (សម្រាប់តួអក្សរ) និង `response.completed` (សម្រាប់បញ្ចប់) เท่านั้น។
+សម្រាប់ការផ្សាយអត្ថបទមូលដ្ឋាន សូមដោះស្រាយតែ `response.output_text.delta` (សម្រាប់ផ្នែកអត្ថបទ) និង `response.completed` (សម្រាប់ការបញ្ចប់).
 
-## ការដោះស្រាយកំហុសចាក់បញ្ចាំងក្នុងកម្មវិធីបណ្តាញ
+## ការដោះស្រាយកំហុសនៃការផ្សាយបន្តក្នុង web app
 
-នៅពេលចាក់បញ្ចាំងក្នុងកម្មវិធីបណ្ដាញ, អ្នកគួរច្របាច់ iteration async ក្នុង `try/except` ហើយបញ្ចេញកំហុសជាចំណុច JSON ដើម្បីបញ្ជាក់អោយ frontend បង្ហាញបានយ៉ាងរលូន (ឧ. របាំងកំណត់ល្បឿន, បរាជ័យផ្តាច់ពេល):
+នៅពេលផ្សាយបន្តក្នុង web app សូមរុំព័ទ្ធការធ្វើ iteration អសមកាលកម្មដោយ `try/except` ហើយបញ្ជូនកំហុសជាទម្រង់ JSON ដើម្បីឱ្យ frontend អាចបង្ហាញវាបានសមរម្យ (ឧ. ការកំណត់អត្រា កំហុសបណ្ដោះអាសន្ន):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **ហេតុអ្វីនេះគឺសំខាន់**: Azure OpenAI ឆ្លើយតប `429 Too Many Requests` នៅពេលរបាំងល្បឿន។ បើគ្មាន `try/except`, ការឆ្លើយតបចាក់បញ្ចាំងនឹងស្ងាត់ស្ងៀមបាត់បង់។ មានវា frontend នឹងទទួលបាន `{"error": "Too Many Requests"}` ហើយអាចបង្ហាញស្នើសុំ retry បាន។
+> **ហេតុអ្វីបានជាវាសំខាន់**: Azure OpenAI ត្រឡប់ `429 Too Many Requests` នៅពេលមានការកំណត់អត្រា។ បើគ្មាន `try/except`ទេ response ដែលកំពុងផ្សាយនឹងឈប់ដោយស្ងាត់ៗ។ បើមានវា frontend នឹងទទួលបាន `{"error": "Too Many Requests"}` ហើយអាចបង្ហាញសំណើឱ្យសាកល្បងម្ដងទៀត។
 
-## ប្រភេទព្រឹត្តិការណ៍ចាក់បញ្ចាំង (Python SDK)
+## ប្រភេទព្រឹត្តិការណ៍នៃការផ្សាយបន្ត (Python SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
-## ទ្រង់ទ្រាយសន្ទនារ
+## ទម្រង់សន្ទនា
 ```python
-# អេភ៊ីអាយឆ្លើយតបទ្រទ្រង់ទន់នៃការប្រាស្រ័យទាក់ទងតាមរយៈអារេធ្វើចូល
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,9 +293,9 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## ការដោះស្រាយកំហុសជាមួយ content filter
+## ការដោះស្រាយកំហុសតម្រងមាតិកា
 
-រចនាសម្ព័ន្ធ error body ផ្លាស់ប្តូរពី Chat Completions ទៅ Responses API។
+រចនាសម្ព័ន្ធតួកំហុសបានផ្លាស់ប្ដូរពី Chat Completions ទៅ Responses API។
 
 មុន (Chat Completions):
 ```python
@@ -305,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-បន្ទាប់ (Responses API):
+ក្រោយ (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -313,12 +313,12 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-ផ្ទាំងខុសគ្នា៖
-- `innererror` wrapper បាន **ផុតទៅហើយ** — ព័ត៌មានលម្អិតនៃ content filter មាននៅកំពូល `error.body`។
-- `content_filter_result` (ឯកតា) → `content_filters` (ជាអារេ plural) មាន `content_filter_results` (plural) ក្នុងចំណោមមួយមួយ entry។
-- Entry នីមួយៗក្នុង `content_filters` រួមបញ្ចូល `blocked`, `source_type`, និង `content_filter_results` ដែលមានព័ត៌មានច្បាស់លាស់តាមប្រភេទ (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`)។
+ភាពខុសគ្នាសំខាន់ៗ៖
+- `innererror` wrapper ត្រូវបាន **ដកចេញ** — ព័ត៌មានលម្អិតអំពីតម្រងមាតិកាឥឡូវនេះស្ថិតនៅកម្រិតកំពូលនៃ `error.body`.
+- `content_filter_result` (ឯកវចនៈ) → `content_filters` (អារេច្រើន) ដែលមាន `content_filter_results` (ច្រើន) នៅក្នុងធាតុនីមួយៗ។
+- ធាតុនីមួយៗក្នុង `content_filters` រួមមាន `blocked`, `source_type`និង `content_filter_results` ជាមួយព័ត៌មានលម្អិតតាមប្រភេទនីមួយៗ (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-ទ្រង់ទ្រាយ error body content filter ពេញលេញ Responses API៖
+ទម្រង់ពេញលេញនៃតួកំហុសតម្រងមាតិកា Responses API៖
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ except openai.APIError as error:
 }
 ```
 
-## ការផ្លាស់ប្តូរប្រើ HTTP ទន្លេ (requests/httpx)
+## ការផ្លាស់ប្ដូរ HTTP ផ្ទាល់ (requests/httpx)
 
-ប្រសិនបើកម្មវិធីហៅ Azure OpenAI REST ដោយផ្ទាល់ មិនប្រើ SDK:
+ប្រសិនបើកម្មវិធីហៅ Azure OpenAI REST ដោយផ្ទាល់ ជំនួសឱ្យការប្រើ SDK៖
 
 មុន (Chat Completions):
 ```python
@@ -357,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-បន្ទាប់ (Responses API):
+ក្រោយ (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **ចំណាំ**: `output_text` គឺជាគុណលក្ខណៈងាយស្រួលមួយនៅលើ Python SDK របស់ `Response` ។ JSON REST ប្រាក់{raw} មិនមានវាល `output_text` លើកំពូលទេ — អក្សរនៅក្នុង `output[0].content[0].text`។
+> **ចំណាំ**: `output_text` ជា property ងាយស្រួលប្រើរបស់ object `Response` របស់ Python SDK។ response JSON ពី REST ផ្ទាល់មិនមាន field កម្រិតកំពូល `output_text` ទេ — អត្ថបទស្ថិតនៅក្នុង `output[0].content[0].text`.
 
-## សន្ទនា multi-turn
+## សន្ទនាច្រើនវេន
 ```python
-# បង្កើតការសន្ទនាមួយជាមួយ Responses API
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# បន្ថែមចម្លើយរបស់ជំនួយករទៅក្នុងការសន្ទនា
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# បន្តការសន្ទនា
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-ទ្រង់ទ្រាយ multi-turn ប្រភេទ content (ច្បាស់លាស់ `input_text`/`output_text`):
+សន្ទនាច្រើនវេនតាមប្រភេទមាតិកា (ជាក់លាក់ `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Multi-turn តាមរយៈ `previous_response_id` (ជាជម្រើស)
+### សន្ទនាច្រើនវេនតាមរយៈ `previous_response_id` (ជម្រើសផ្សេង)
 
-ជំនួសមិនបានគ្រប់គ្រង arrays សន្ទនារបស់អ្នកដោយផ្ទាល់, អ្នកអាចភ្ជាប់ responses ជាសំណុំផ្នែក
-server-side ដោយប្រើ `previous_response_id`។ API នឹងរក្សារាល់ response ហើយ
-ដាក់បញ្ចូលជាមុនរាល់ពន្លឺពីមុន។
+ជំនួសឱ្យការគ្រប់គ្រងអារេសន្ទនាដោយខ្លួនឯង អ្នកអាចភ្ជាប់ response បន្តគ្នា
+នៅផ្នែក server ដោយប្រើ `previous_response_id`. API រក្សាទុក response នីមួយៗ ហើយ
+បញ្ចូលវេនមុនៗដោយស្វ័យប្រវត្តិ។
 
 ```python
-# មុខងារដំបូង
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# មុខងារបន្ត — គ្រាន់តែផ្ញើសារ​​អ្នកប្រើថ្មី + លេខសម្គាល់ចម្លើយមុន
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**ពេលណាគួរប្រើលក្ខណៈណា:**
+**តើគួរប្រើមួយណា:**
 
-| វិធីសាស្រ្ត | អត្ថប្រយោជន៍ | គុណវិបត្តិ |
+| វិធីសាស្ត្រ | គុណសម្បត្តិ | គុណវិបត្តិ |
 |---|---|---|
-| `input` array (ដៃគូរ) | គ្រប់គ្រងពេញលេញលើប្រវត្តិ; អាចកាត់ចំណុច/សង្ខេប; មិនចាំបាច់រក្សាទុក server-side (`store=False`) | មានកូដច្រើន; អ្នកគ្រប់គ្រង array ដោយផ្ទាល់ |
-| `previous_response_id` | កូដសាមញ្ញ; ភ្ជាប់ស្វ័យប្រវត្តិ | ត្រូវការ `store=True` (លំនាំដើម); សន្ទនាត្រូវបានរក្សា server-side; មិនអាចផ្លាស់ប្តូរប្រវត្តិរវាងពន្លឺបាន |
+| `input` អារេ (ដោយដៃ) | គ្រប់គ្រងប្រវត្តិបានពេញលេញ; អាចកាត់បន្ថយ/ឬសង្ខេបបាន; មិនត្រូវការការផ្ទុកនៅផ្នែក server (`store=False`) | ត្រូវសរសេរកូដច្រើនជាង; អ្នកគ្រប់គ្រងអារេដោយខ្លួនឯង |
+| `previous_response_id` | កូដសាមញ្ញជាង; ភ្ជាប់បន្តដោយស្វ័យប្រវត្តិ | ទាមទារ `store=True` (លំនាំដើម); សន្ទនាត្រូវបានរក្សាទុកនៅផ្នែក server; មិនអាចកែប្រែប្រវត្តិរវាងវេនបាន |
 
-> **កំណត់សម្គាល់ការផ្លាស់ប្តូរ:** កម្មវិធី Chat Completions ប្រេីសហា្រាប់ដំបូងគ្រប់គ្រងសំណុំសារ ដូចនេះការបំលែងទៅ `input` array ជារបៀបផ្ទាល់ខ្លួន 1:1 ។ ប្រើ `previous_response_id` សម្រាប់កូដថ្មីឬពេលអ្នកមិនចាំបាច់កែប្រែប្រវត្តិសន្ទនា។
+> **ចំណាំអំពីការផ្លាស់ប្ដូរ:** កម្មវិធី Chat Completions ភាគច្រើនគ្រប់គ្រងអារេសាររបស់ខ្លួនរួចហើយ ដូច្នេះការបម្លែងទៅជា `input` អារេ គឺជាការផ្លាស់ប្ដូរដោយផ្ទាល់បែប 1:1 ជាង។ ប្រើ `previous_response_id` សម្រាប់កូដថ្មី ឬនៅពេលដែលអ្នកមិនចាំបាច់កែច្នៃប្រវត្តិសន្ទនា។
 
-## ម៉ូដែល reasoning របស់ O-series (o1, o3-mini, o3, o4-mini)
+## ម៉ូដែលហេតុផលស៊េរី O (o1, o3-mini, o3, o4-mini)
 
-ម៉ូដែល O-series មានការ​កំណត់​តម្លៃ​ប៉ារ៉ាម៉ែត្រ​វិសេស​នៅពេល​ផ្លាស់ប្តូរ​ទៅ Responses API។
+ម៉ូដែលស៊េរី O មានកម្រិតកំណត់ប៉ារ៉ាម៉ែត្រពិសេស នៅពេលផ្លាស់ប្ដូរទៅ Responses API។
 
-### ការតភ្ជាប់ប៉ារ៉ាម៉ែត្រ​សម្រាប់ o-series
+### ការផ្គូផ្គងប៉ារ៉ាម៉ែត្រសម្រាប់ស៊េរី O
 
-| Chat Completions (o-series) | Responses API | កំណត់សម្គាល់ |
+| Chat Completions (ស៊េរី O) | Responses API | ចំណាំ |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | កំណត់ខ្ពស់ (4096+) — reasoning tokens គិតរួមក្នុងដែនកំណត់ |
-| `reasoning_effort` | `reasoning.effort` | រក្សាទុកដូចផ្ទាល់ ប្រសិនបើមាន (ទាប/មធ្យម/ខ្ពស់) |
-| `temperature` | លុបចោល ឬកំណត់ជា `1` | O-series ទទួលយកតែ `1` តែប៉ុណ្ណោះ |
-| `top_p` | លុបចោល | មិនគាំទ្រ o-series |
-| `seed` | លុបចោល | មិនគាំទ្រ Responses API |
+| `max_completion_tokens` | `max_output_tokens` | កំណត់តម្លៃខ្ពស់ (4096+) — token ហេតុផលត្រូវបានរាប់ក្នុងដែនកំណត់ |
+| `reasoning_effort` | `reasoning.effort` | ទុកដដែល ប្រសិនបើមាន (ទាប/មធ្យម/ខ្ពស់) |
+| `temperature` | ដកចេញ ឬកំណត់ជា `1` | ស៊េរី O ទទួលយកតែ `1` |
+| `top_p` | ដកចេញ | មិនគាំទ្រលើស៊េរី O |
+| `seed` | ដកចេញ | មិនគាំទ្រក្នុង Responses API |
 
-### O-series មុន/ក្រោយ
+### ស៊េរី O មុន/ក្រោយ
 
-មុន (Chat Completions ជាមួយ o-series):
+មុន (Chat Completions ជាមួយស៊េរី O):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -471,7 +471,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-បន្ទាប់ (Responses API):
+ក្រោយ (Responses API):
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **ចំណាំ**: ម៉ូដែល O-series អាចបិទបាំងទ្រង់ទ្រាយចេញនូវ output ខណៈពេល reasoning មុននឹងបញ្ចេញ text deltas។ ការចាក់បញ្ចាំងនៅតែដំណើរការបន្តតែព្រឹត្តិការណ៍ `response.output_text.delta` ពីលើកទីមួយអាចមកយឺតជាងម៉ូដែល GPT។
+> **ចំណាំ**: ម៉ូដែលស៊េរី O អាចស្តុកលទ្ធផលទុកក្នុងអំឡុងពេលធ្វើហេតុផល មុនពេលបញ្ចេញ text delta។ ការផ្សាយបន្តនៅតែដំណើរការ ប៉ុន្តែ `response.output_text.delta` ព្រឹត្តិការណ៍អាចមកដល់យឺតជាងម៉ូដែល GPT។
 
-## ការចូលប្រើ reasoning tokens
+## ការចូលប្រើ token ហេតុផល
 ```python
-# ម៉ូឌែលហេតុផលប្រើហេតុផលខាងក្នុង — អ្នកអាចមើលឃើញចំនួនតួអក្សរហេតុផលដែលបានប្រើ
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **សំខាន់**: ប្រើ `max_output_tokens=1000` (មិនមែន 50–200) ដើម្បីគិតទៅលើដំណើរការហ្នឹង reasoning សម្រាប់ម៉ូដែល reasoning។ ម៉ូដែលប្រើ tokens reasoning ខ្នាតខាងក្នុង មុនបង្កើត output ចុងក្រោយ។
+> **សំខាន់**: ប្រើ `max_output_tokens=1000` (មិនមែន 50–200 ទេ) ដើម្បីគិតគូរពីដំណើរការធ្វើហេតុផលខាងក្នុងរបស់ម៉ូដែលហេតុផល។ ម៉ូដែលប្រើ token ហេតុផលនៅខាងក្នុង មុនបង្កើតលទ្ធផលចុងក្រោយ។
 
-## ចេញផ្សាយរចនាសម្ព័ន្ធ — JSON Schema
+## លទ្ធផលមានរចនាសម្ព័ន្ធ — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -527,30 +527,30 @@ data = json.loads(resp.output_text)
 print(data["answer"])
 ```
 
-## ការប្រើប្រាស់ឧបករណ៍
+## ការប្រើឧបករណ៍
 
-- កំណត់មុខងារ​នៅក្នុង `tools` ជាទ្រង់ទ្រាយ Responses API **ស្រួលៗ** — `name`, `description`, និង `parameters` នៅកំពូល (មិនបន្ទាប់ក្រោម `function`)។
-- ប្រសិនបើម៉ូដែលស្នើសុំហៅឧបករណ៍ អនុវត្តន៍នៅក្នុងកម្មវិធីរបស់អ្នក ហើយបញ្ចូលលទ្ធផលឧបករណ៍នៅក្នុងសំណើបន្ទាប់ជារបស់ `function_call_output` នៅក្នុង `input`។
-- រក្សាទុក schema តិចតួចតែប៉ុណ្ណោះ និងធ្វើ validate inputs មុនការអនុវត្ត។
-- នៅពេលប្រើ `strict: true`, គ្រប់លក្ខណៈត្រូវរាយបញ្ជីក្នុង `required` ហើយ `additionalProperties: false` ត្រូវបានកំណត់ជាវេទិកា។
+- កំណត់មុខងារក្នុង `tools` ដោយប្រើទម្រង់ **Responses API រាបស្មើ** — `name`, `description`ហើយ `parameters` នៅកម្រិតកំពូល (មិនមែនដាក់ក្នុង `function`).
+- នៅពេលម៉ូដែលស្នើឱ្យហៅឧបករណ៍ សូមប្រតិបត្តិវាក្នុងកម្មវិធីរបស់អ្នក ហើយបញ្ចូលលទ្ធផលឧបករណ៍ក្នុងសំណើបន្ទាប់ជា `function_call_output` item នៅក្នុង `input`.
+- រក្សា schema ឱ្យតូចបំផុត; ផ្ទៀងផ្ទាត់ធាតុបញ្ចូលមុនពេលប្រតិបត្តិ។
+- នៅពេលប្រើ `strict: true`លក្ខណៈសម្បត្តិទាំងអស់ត្រូវតែមានក្នុង `required` ហើយ `additionalProperties: false` ជាកាតព្វកិច្ច។
 
-> **⚠️ `pydantic_function_tool()` មិនសមớm**: ជំនួយ `openai.pydantic_function_tool()` នៅតែបង្កើតរចនាសម្ព័ន្ធ nested ចាស់ Chat Completions (`{"type": "function", "function": {"name": ...}}`) មិនត្រូវប្រើជាមួយ `responses.create()`។ សរសេររចនាសម្ព័ន្ធឧបករណ៍ដោយដៃ ឬធ្វើ wrapper ដើម្បីសម្រួល output។
+> **⚠️ `pydantic_function_tool()` មិនឆបគ្នា**: ឧបករណ៍ `openai.pydantic_function_tool()` helper នៅតែបង្កើតទម្រង់ចាស់ដែលដាក់ជាន់គ្នារបស់ Chat Completions (`{"type": "function", "function": {"name": ...}}`). កុំប្រើវាជាមួយ `responses.create()`។ កំណត់ tool schema ដោយដៃ ឬសរសេរ wrapper ដើម្បីបម្លែងលទ្ធផលឱ្យរាបស្មើ។
 
-### ទ្រង់ទ្រាយកំណត់ឧបករណ៍
+### ទម្រង់កំណត់និយមន័យឧបករណ៍
 
-Responses API ប្រើទ្រង់ទ្រាយឧបករណ៍ **ស្រួលៗ** — `name`, `description`, `parameters` ជាគ្រាប់ចម្បង (មិនបន្ទាប់ក្រោម `function`)។
+Responses API ប្រើទម្រង់ឧបករណ៍ **រាបស្មើ** — `name`, `description`, `parameters` ជាសោនៅកម្រិតកំពូល (មិនមែនដាក់ជាន់គ្នាក្នុង `function`).
 
-**មុន (Chat Completions — nested):**
+**មុន (Chat Completions — ដាក់ជាន់គ្នា):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**បន្ទាប់ (Responses API — ស្រួលៗ):**
+**ក្រោយ (Responses API — រាបស្មើ):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
 
-ឧទាហរណ៍ពេញលេញ:
+ឧទាហរណ៍ពេញលេញ៖
 ```python
 tools = [
     {
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-ជាមួយ `strict: true` (គ្រប់គ្រង schema):
+ជាមួយ `strict: true` (ការបង្ខំឱ្យប្រើ schema):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # គ្រប់លក្ខណៈត្រូវតែបញ្ជាក់
-            "additionalProperties": False,   # ត្រូវការសម្រាប់របៀបតឹងរ៉ឹង
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### វិធីហៅឧបករណ៍ round-trip (អនុវត្តន៍ និងត្រឡប់លទ្ធផល)
+### វដ្តទៅមកនៃការហៅឧបករណ៍ (ប្រតិបត្តិ ហើយត្រឡប់លទ្ធផល)
 
-នៅពេលម៉ូដែលស្នើសុំហៅឧបករណ៍ ប្រើ `response.output` items + `function_call_output` — **មិន** ប្រើរចនាសម្ព័ន្ធ Chat Completions `role: assistant` + `role: tool`។
+នៅពេលម៉ូដែលស្នើសុំការហៅឧបករណ៍ សូមប្រើ `response.output` items + `function_call_output` — **មិនមែន** លំនាំរបស់ Chat Completions `role: assistant` + `role: tool` ទេ។
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # បន្ថែមធាតុ function_call របស់ម៉ូដែលទៅក្នុងការសន្ទនា
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # ប្រតិបត្តិមុខងារ ឧបករណ៍មួយៗ ហើយបន្ថែមលទ្ធផល
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # ទទួលបានចម្លើយចុងក្រោយជាមួយនឹងលទ្ធផលឧបករណ៍
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### ឧទាហរណ៍ហៅឧបករណ៍ few-shot
+### ឧទាហរណ៍ few-shot នៃការហៅឧបករណ៍
 
-នៅពេលផ្តល់ឧទាហរណ៍ few-shot នៃការហៅឧបករណ៍ក្នុង `input`, ប្រើ `function_call` និង `function_call_output` items។ ម៉ាស៊ីនត្រូវចាប់ផ្តើមជាមួយ `fc_`។
+នៅពេលផ្ដល់ឧទាហរណ៍ few-shot នៃការហៅឧបករណ៍ក្នុង `input`សូមប្រើ `function_call` និង `function_call_output` items។ ID ត្រូវចាប់ផ្ដើមដោយ `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# ឧទាហរណ៍ស្វែងរកវេបសាយដែលបង្កើតជាមូលដ្ឋាន
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -674,7 +674,7 @@ print(resp.output_text)
 
 ## ការបញ្ចូលរូបភាព
 
-ធាតុខ្លឹមសាររូបភាពផ្លាស់ប្តូរប្រភេទពី `image_url` ទៅជា `input_image`, ហើយ URL ផ្លាស់ពីវត្ថុ nested ទៅខ្សែអក្សរស្រួល។
+ធាតុមាតិការូបភាពប្ដូរប្រភេទពី `image_url` ទៅជា `input_image`ហើយ URL ប្ដូរពី object ដែលដាក់ជាន់គ្នាទៅជាខ្សែអក្សររាបស្មើ។
 
 ### ការបញ្ចូលរូបភាព — មុន (Chat Completions)
 ```python
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### ការបញ្ចូលរូបភាព — បន្ទាប់ (Responses API, URL)
+### ការបញ្ចូលរូបភាព — ក្រោយ (Responses API, URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### ការបញ្ចូលរូបភាព — បន្ទាប់ (Responses API, base64)
+### ការបញ្ចូលរូបភាព — ក្រោយ (Responses API, base64)
 ```python
 import base64
 
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **ការផ្លាស់ប្តូរសំខាន់ៗ**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (វត្ថុ nested) → `"image_url": "..."` (ខ្សែអក្សរស្រួលស្រួលៗ — អាចជារៀង HTTPS URL ឬ `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`។
+> **ការផ្លាស់ប្ដូរសំខាន់ៗ**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (object ដែលដាក់ជាន់គ្នា) → `"image_url": "..."` (ខ្សែអក្សររាបស្មើ — ជា URL HTTPS ឬ `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
 
-## ការផ្លាស់ប្តូរ Microsoft Agent Framework (MAF)
+## Microsoft Agent Framework (MAF) ការផ្លាស់ប្ដូរ
 
-**ពិនិត្យកំណែ MAF របស់អ្នកជាមុន** — ការផ្លាស់ប្តូរនេះអាស្រ័យលើថាតើអ្នកកំពុងប្រើ MAF 1.0.0+ ឬកំណត់ត្រាបា/កំណែសម្រួលមុន1.0.0។
+**ពិនិត្យកំណែ MAF របស់អ្នកជាមុន** — ការផ្លាស់ប្ដូរអាស្រ័យលើថាតើអ្នកប្រើ MAF 1.0.0+ ឬ beta មុន 1.0.0/ឬ rc។
 
 ដើម្បីពិនិត្យ៖ `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-នៅក្នុង MAF 1.0.0+ `OpenAIChatClient` **បានប្រើ Responses API រួចហើយ** — មិនចាំបាច់ផ្លាស់ប្តូរ។
+ក្នុង MAF 1.0.0+ `OpenAIChatClient` **ប្រើ Responses API រួចហើយ** — មិនចាំបាច់ផ្លាស់ប្ដូរទេ។
 
-ប្រសិនបើកូដប្រើ `OpenAIChatCompletionClient` ចាស់ (ដែលប្រើ `chat.completions.create`) ប្តូរជា `OpenAIChatClient`:
+ប្រសិនបើ codebase ប្រើ `OpenAIChatCompletionClient` (ចាស់ ដែលប្រើ `chat.completions.create`)នោះ សូមជំនួសវាដោយ `OpenAIChatClient`:
 
 មុន៖
 ```python
@@ -778,7 +778,7 @@ client = OpenAIChatCompletionClient(
 )
 ```
 
-បន្ទាប់៖
+ក្រោយ៖
 ```python
 from agent_framework.openai import OpenAIChatClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -793,17 +793,17 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF មុន1.0.0 (កំណត់ត្រាបា/rc)
+### MAF មុន 1.0.0 (beta/និង rc releases)
 
-នៅក្នុង MAF មុន1.0.0, `OpenAIChatClient` ប្រើ Chat Completions។ ធ្វើឲ្យថ្មីជា `agent-framework-openai>=1.0.0` ដែល `OpenAIChatClient` ប្រើ Responses API ដោយលំនាំដើម។
+ក្នុង MAF មុន 1.0.0 `OpenAIChatClient` ប្រើ Chat Completions។ ធ្វើបច្ចុប្បន្នភាពទៅ `agent-framework-openai>=1.0.0` ដែល `OpenAIChatClient` ប្រើ Responses API តាមលំនាំដើម។
 
-> **ចំណាំ**: `Agent`, `MCPStreamableHTTPTool`, និង API MAF ផ្សេងទៀត មិនបានផ្លាស់ប្តូរ — មានតែការនាំចូល class និងការបង្កើត client ទេ។
+> **ចំណាំ**: ចំណុច `Agent`, `MCPStreamableHTTPTool`និង API ផ្សេងទៀតរបស់ MAF នៅដដែល — មានតែការនាំចូល និងការបង្កើត instance របស់ client class ប៉ុណ្ណោះដែលផ្លាស់ប្ដូរ។
 
-## ការផ្លាស់ប្តូរ LangChain (`langchain-openai`)
+## LangChain (`langchain-openai`) ការផ្លាស់ប្ដូរ
 
-បន្ថែម `use_responses_api=True` ទៅ `ChatOpenAI()`។ ផ្លាស់ប្តូរផ្លូវចូលមាតិកាសារពី `.content` ទៅ `.text` ផងដែរ។
+បន្ថែម `use_responses_api=True` ទៅ `ChatOpenAI()`។ ក៏ធ្វើបច្ចុប្បន្នភាពការចូលប្រើមាតិកាសារពី `.content` ទៅជា `.text`.
 
-មុន:
+មុន៖
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -819,12 +819,12 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... ការហៅភ្នាក់ងារ ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
 
-បន្ទាប់:
+ក្រោយ៖
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... ការអញ្ជើញភ្នាក់ងារ ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **ការផ្លាស់ប្តូរសំខាន់ៗ**: (1) `use_responses_api=True` ក្នុង constructor, (2) `.content` → `.text` លើសារឆ្លើយតប។
+> **ការផ្លាស់ប្ដូរសំខាន់ៗ**: (1) `use_responses_api=True` ក្នុង constructor, (2) `.content` → `.text` លើសារឆ្លើយតប។
 
 ---
 

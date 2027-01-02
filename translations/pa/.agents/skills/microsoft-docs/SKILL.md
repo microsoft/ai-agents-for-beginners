@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: ਅਧਿਕਾਰਿਕ Microsoft ਦਸਤਾਵੇਜ਼ੀਕਰਨ ਨੂੰ ਪੁੱਛਤਾਛ ਕਰੋ ਤਾਂ ਕਿ Azure, .NET, Agent
-  Framework, Aspire, VS Code, GitHub, ਅਤੇ ਹੋਰ ਵਿੱਚ ਧਾਰਣਾਵਾਂ, ਟਿਊਟੋਰਿਅਲ ਅਤੇ ਕੋਡ ਉਦਾਹਰਨਾਂ
-  ਲੱਭ ਸਕੋ। ਡਿਫੌਲਟ ਵਜੋਂ Microsoft Learn MCP ਵਰਤਦਾ ਹੈ, ਜਦਕਿ ਇਸ ਤੋਂ ਬਾਹਰ ਰਹਿਣ ਵਾਲੇ ਸਮੱਗਰੀ
-  ਲਈ Context7 ਅਤੇ Aspire MCP ਦੀ ਵਰਤੋਂ ਕਰਦਾ ਹੈ।
 ---
-# Microsoft ਦਸਤਾਵੇਜ਼
+# Microsoft Docs
 
-Microsoft ਤਕਨਾਲੋਜੀ ਪਰਿਆਵਰਨ ਲਈ ਸਰਗਰਮੀ ਹੁਨਰ। learn.microsoft.com ਅਤੇ ਇਸ ਤੋਂ ਬਾਹਰ ਮੌਜੂਦ ਦਸਤਾਵੇਜ਼ (VS ਕੋਡ, GitHub, Aspire, Agent Framework ਰਿਪੋਜ਼) ਨੂੰ ਕਵਰ ਕਰਦਾ ਹੈ।
+Microsoft ਤਕਨਾਲੋਜੀ ਇਕੋਸਿਸਟਮ ਲਈ ਖੋਜ ਹੁਨਰ। learn.microsoft.com ਅਤੇ ਇਸ ਤੋਂ ਬਾਹਰ ਮੌਜੂਦ ਦਸਤਾਵੇਜ਼ਾਂ ਨੂੰ ਕਵਰ ਕਰਦਾ ਹੈ (VS Code, GitHub, Aspire, Agent Framework ਰਿਪੋਜ਼).
 
 ---
 
-## ਡਿਫੌਲਟ: Microsoft Learn MCP
+## ਮੂਲ ਰੂਪ ਵਿੱਚ: Microsoft Learn MCP
 
-ਇਨ੍ਹਾਂ ਟੂਲਜ਼ ਨੂੰ **learn.microsoft.com ਉੱਤੇ ਸਭ ਕੁਝ ਲਈ** ਵਰਤੋਂ ਕਰੋ — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows, ਅਤੇ ਹੋਰ। ਇਹ ਮਾਇਕ੍ਰੋਸਾਫਟ ਦਸਤਾਵੇਜ਼ ਪ੍ਰਸ਼ਨਾਂ ਦੀ ਬਹੁਤ ਜ਼ਿਆਦਾ ਸਾਂਝ ਲਈ ਮੁੱਖ ਟੂਲ ਹੈ।
+ਇਹ ਟੂਲ ਵਰਤੋ **learn.microsoft.com ਉੱਤੇ ਮੌਜੂਦ ਹਰ ਚੀਜ਼ ਲਈ** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows ਅਤੇ ਹੋਰ ਬਹੁਤ ਕੁਝ। Microsoft ਦਸਤਾਵੇਜ਼ਾਂ ਬਾਰੇ ਜ਼ਿਆਦਾਤਰ ਸਵਾਲਾਂ ਲਈ ਇਹ ਮੁੱਖ ਟੂਲ ਹੈ।
 
-| ਟੂਲ | ਮਕਸਦ |
+| ਟੂਲ | ਉਦੇਸ਼ |
 |------|---------|
-| `microsoft_docs_search` | learn.microsoft.com ਤਲਾਸ਼ ਕਰੋ — ਧਾਰਨਾ, ਗਾਈਡ, ਟਿਊਟੋਰਿਯਲ, ਸੰਰਚਨਾ |
-| `microsoft_code_sample_search` | Learn ਦਸਤਾਵੇਜ਼ਾਂ ਵਿਚੋਂ ਕੰਮ ਕਰਨ ਵਾਲੇ ਕੋਡ ਸਨਿੱਪੇਟ ਲੱਭੋ। ਵਧੀਆ ਨਤੀਜੇ ਲਈ `language` (`python`, `csharp`, ਆਦਿ) ਪਾਸ ਕਰੋ |
-| `microsoft_docs_fetch` | ਇੱਕ ਖ਼ਾਸ URL ਤੋਂ ਪੂਰਾ ਪੰਨਾ ਸਮੱਗਰੀ ਪ੍ਰਾਪਤ ਕਰੋ (ਜਦੋਂ ਤਲਾਸ਼ ਨੰੂ ਛੋਟੇ ਅੰਸ਼ ਹੀ ਮਿਲਦੇ ਹਨ) |
+| `microsoft_docs_search` | learn.microsoft.com ਉੱਤੇ ਖੋਜ ਕਰੋ — ਧਾਰਨਾਵਾਂ, ਗਾਈਡਾਂ, ਟਿਊਟੋਰਿਅਲ ਅਤੇ ਸੰਰਚਨਾ |
+| `microsoft_code_sample_search` | Learn ਦਸਤਾਵੇਜ਼ਾਂ ਵਿੱਚੋਂ ਕੰਮ ਕਰਨ ਵਾਲੇ ਕੋਡ ਸਨਿੱਪਟ ਲੱਭੋ। ਇਹ ਦਿਓ `language` (`python`, `csharp`, ਆਦਿ) ਬਿਹਤਰ ਨਤੀਜਿਆਂ ਲਈ |
+| `microsoft_docs_fetch` | ਕਿਸੇ ਖਾਸ URL ਤੋਂ ਪੰਨੇ ਦੀ ਪੂਰੀ ਸਮੱਗਰੀ ਪ੍ਰਾਪਤ ਕਰੋ (ਜਦੋਂ ਖੋਜ ਦੇ ਅੰਸ਼ ਕਾਫ਼ੀ ਨਾ ਹੋਣ) |
 
-ਜਦੋਂ ਤੁਹਾਨੂੰ ਪੂਰੇ ਟਿਊਟੋਰਿਯਲ, ਸਾਰੀ ਸੰਰਚਨਾ ਵਿਕਲਪਾਂ ਦੀ ਲੋੜ ਹੋਵੇ ਜਾਂ ਜਦੋਂ ਤਲਾਸ਼ ਅੰਸ਼ ਕੱਟੇ ਜਾਣ, ਤਾਂ ਤਲਾਸ਼ ਤੋਂ ਬਾਅਦ `microsoft_docs_fetch` ਵਰਤੋਂ।
+ਵਰਤੋ `microsoft_docs_fetch` ਖੋਜ ਤੋਂ ਬਾਅਦ, ਜਦੋਂ ਤੁਹਾਨੂੰ ਪੂਰੇ ਟਿਊਟੋਰਿਅਲ, ਸੰਰਚਨਾ ਦੇ ਸਾਰੇ ਵਿਕਲਪ ਚਾਹੀਦੇ ਹੋਣ ਜਾਂ ਖੋਜ ਦੇ ਅੰਸ਼ ਕੱਟੇ ਹੋਏ ਹੋਣ।
 
 ---
 
-## ਛੂਟ: ਕਿਹੜੇ ਸਮੇਂ ਹੋਰ ਟੂਲ ਵਰਤਣੇ
+## ਅਪਵਾਦ: ਹੋਰ ਟੂਲ ਕਦੋਂ ਵਰਤਣੇ ਹਨ
 
-ਹੇਠ ਲਿਖੀਆਂ ਸ਼੍ਰੇਣੀਆਂ **learn.microsoft.com ਤੋਂ ਬਾਹਰ** ਹਨ। ਇਨ੍ਹਾਂ ਲਈ ਦਿੱਤੇ ਟੂਲ ਦੀ ਵਰਤੋਂ ਕਰੋ।
+ਹੇਠ ਲਿਖੀਆਂ ਸ਼੍ਰੇਣੀਆਂ **ਤੋਂ ਬਾਹਰ** learn.microsoft.com ਉੱਤੇ ਮੌਜੂਦ ਹਨ। ਇਸ ਦੀ ਬਜਾਏ ਦੱਸਿਆ ਗਿਆ ਟੂਲ ਵਰਤੋ।
 
-### Aspire — Aspire MCP ਸਰਵਰ (ਪਸੰਦੀਦਾ) ਜਾਂ Context7 ਵਰਤੋ
+### Aspire — Aspire MCP Server ਵਰਤੋ (ਤਰਜੀਹੀ) ਜਾਂ Context7
 
-Aspire ਦਸਤਾਵੇਜ਼ **aspire.dev** 'ਤੇ ਹਨ, Learn ਉੱਤੇ ਨਹੀਂ। ਸਭ ਤੋਂ ਵਧੀਆ ਟੂਲ ਤੁਹਾਡੇ Aspire CLI ਵਰਜਨ 'ਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ:
+Aspire ਦਸਤਾਵੇਜ਼ ਇੱਥੇ ਹਨ **aspire.dev**, Learn ਉੱਤੇ ਨਹੀਂ। ਸਭ ਤੋਂ ਵਧੀਆ ਟੂਲ ਤੁਹਾਡੇ Aspire CLI ਵਰਜਨ ਉੱਤੇ ਨਿਰਭਰ ਕਰਦਾ ਹੈ:
 
-**CLI 13.2+** (ਸੁਝਾਅਕਾਰ) — Aspire MCP ਸਰਵਰ ਵਿੱਚ ਬਿਲਟ-ਇਨ ਦਸਤਾਵੇਜ਼ ਤਲਾਸ਼ ਟੂਲ ਸ਼ਾਮਲ ਹਨ:
+**CLI 13.2+** (ਸਿਫ਼ਾਰਸ਼ੀ) — Aspire MCP ਸਰਵਰ ਵਿੱਚ ਦਸਤਾਵੇਜ਼ ਖੋਜਣ ਲਈ ਬਿਲਟ-ਇਨ ਟੂਲ ਹਨ:
 
 | MCP ਟੂਲ | ਵੇਰਵਾ |
 |----------|-------------|
-| `list_docs` | aspire.dev ਤੋਂ ਸਾਰਾ ਦਸਤਾਵੇਜ਼ ਦਿਖਾਉਂਦਾ ਹੈ |
-| `search_docs` | aspire.dev ਸਮੱਗਰੀ ‘ਤੇ ਵਜ਼ਨੀ ਲੈਕਸੀਕਲ ਤਲਾਸ਼ |
-| `get_doc` | ਕਿਸੇ ਖ਼ਾਸ ਦਸਤਾਵੇਜ਼ ਨੂੰ ਸਲੱਗ ਦੁਆਰਾ ਲਿਆਉਂਦਾ ਹੈ |
+| `list_docs` | aspire.dev ਤੋਂ ਸਾਰੇ ਉਪਲਬਧ ਦਸਤਾਵੇਜ਼ਾਂ ਦੀ ਸੂਚੀ ਦਿੰਦਾ ਹੈ |
+| `search_docs` | aspire.dev ਦੀ ਸਮੱਗਰੀ ਵਿੱਚ ਭਾਰਿਤ ਸ਼ਬਦਾਵਲੀ ਖੋਜ |
+| `get_doc` | ਸਲੱਗ ਦੇ ਆਧਾਰ ਉੱਤੇ ਕੋਈ ਖਾਸ ਦਸਤਾਵੇਜ਼ ਪ੍ਰਾਪਤ ਕਰਦਾ ਹੈ |
 
-ਇਹ Aspire CLI 13.2 ਵਿੱਚ ਆਉਂਦੇ ਹਨ ([PR #14028](https://github.com/microsoft/aspire/pull/14028))। ਅਪਡੇਟ ਕਰਨ ਲਈ: `aspire update --self --channel daily`।
+ਇਹ Aspire CLI 13.2 ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). ਅੱਪਡੇਟ ਕਰਨ ਲਈ: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP ਸਰਵਰ ਇੰਟੀਗ੍ਰੇਸ਼ਨ ਲੁੱਕਅੱਪ (`list_integrations`, `get_integration_docs`) ਦਿੰਦਾ ਹੈ ਪਰ ਦਸਤਾਵੇਜ਼ ਤਲਾਸ਼ ਨਹੀ। ਇਸ ਲਈ Context7 ਤੇ ਵਾਪਸ ਜਾਓ:
+**CLI 13.1** — MCP ਸਰਵਰ ਏਕੀਕਰਨ ਲੱਭਣ ਦੀ ਸਹੂਲਤ ਦਿੰਦਾ ਹੈ (`list_integrations`, `get_integration_docs`) ਪਰ **ਨਹੀਂ** ਦਸਤਾਵੇਜ਼ ਖੋਜ ਦੀ। Context7 ਨੂੰ ਵਿਕਲਪ ਵਜੋਂ ਵਰਤੋ:
 
-| ਲਾਇਬ੍ਰੇਰੀ ID | ਇਸ ਲਈ ਵਰਤੋਂ ਕਰੋ |
+| ਲਾਇਬ੍ਰੇਰੀ ID | ਇਸ ਲਈ ਵਰਤੋ |
 |---|---|
-| `/microsoft/aspire.dev` | ਮੁੱਖ —ਗਾਈਡ, ਇੰਟੀਗ੍ਰੇਸ਼ਨ, CLI ਰੈਫਰੈਂਸ, ਡਿਪਲੋਇਮੈਂਟ |
-| `/microsoft/aspire` | ਰਨਟਾਈਮ ਸਰੋਤ — API ਅੰਦਰੂਨੀ ਵੇਰਵਾ, ਅਮਲ ਦਰਜਾ |
-| `/communitytoolkit/aspire` | ਕਮਿਉਨਿਟੀ ਇੰਟੀਗ੍ਰੇਸ਼ਨ — Go, Java, Node.js, Ollama |
+| `/microsoft/aspire.dev` | ਮੁੱਖ — ਗਾਈਡਾਂ, ਏਕੀਕਰਨ, CLI ਹਵਾਲਾ, ਤੈਨਾਤੀ |
+| `/microsoft/aspire` | ਰਨਟਾਈਮ ਸਰੋਤ — API ਦੇ ਅੰਦਰੂਨੀ ਵੇਰਵੇ, ਲਾਗੂਕਰਨ ਦੇ ਵੇਰਵੇ |
+| `/communitytoolkit/aspire` | ਕਮਿਊਨਿਟੀ ਏਕੀਕਰਨ — Go, Java, Node.js, Ollama |
 
-### VS ਕੋਡ — Context7 ਵਰਤੋਂ
+### VS Code — Context7 ਵਰਤੋ
 
-VS ਕੋਡ ਦਸਤਾਵੇਜ਼ **code.visualstudio.com** 'ਤੇ ਹਨ, Learn 'ਤੇ ਨਹੀਂ।
+VS Code ਦਸਤਾਵੇਜ਼ ਇੱਥੇ ਹਨ **code.visualstudio.com**, Learn ਉੱਤੇ ਨਹੀਂ।
 
-| ਲਾਇਬ੍ਰੇਰੀ ID | ਇਸ ਲਈ ਵਰਤੋਂ ਕਰੋ |
+| ਲਾਇਬ੍ਰੇਰੀ ID | ਇਸ ਲਈ ਵਰਤੋ |
 |---|---|
-| `/websites/code_visualstudio` | ਯੂਜ਼ਰ ਦਸਤਾਵੇਜ਼ — ਸੈਟਿੰਗ, ਫੀਚਰ, ਡੀਬੱਗਿੰਗ, ਰਿਮੋਟ ਡੈਵ |
-| `/websites/code_visualstudio_api` | ਐਕਸਟੈਂਸ਼ਨ API — ਵੈਬਵਿਊ, ਟ੍ਰੀਵਿਊ, ਕਮਾਂਡ, ਯੋਗਦਾਨ ਪੁਆਇੰਟ |
+| `/websites/code_visualstudio` | ਵਰਤੋਂਕਾਰ ਦਸਤਾਵੇਜ਼ — ਸੈਟਿੰਗਾਂ, ਵਿਸ਼ੇਸ਼ਤਾਵਾਂ, ਡੀਬੱਗਿੰਗ, ਰਿਮੋਟ ਡਿਵੈਲਪਮੈਂਟ |
+| `/websites/code_visualstudio_api` | ਐਕਸਟੈਂਸ਼ਨ API — ਵੈੱਬਵਿਊ, TreeViews, ਕਮਾਂਡਾਂ, ਯੋਗਦਾਨ ਦੇ ਬਿੰਦੂ |
 
-### GitHub — Context7 ਵਰਤੋਂ
+### GitHub — Context7 ਵਰਤੋ
 
-GitHub ਦਸਤਾਵੇਜ਼ **docs.github.com** ਅਤੇ **cli.github.com** ਉੱਤੇ ਹਨ।
+GitHub ਦਸਤਾਵੇਜ਼ ਇੱਥੇ ਹਨ **docs.github.com** ਅਤੇ **cli.github.com**.
 
-| ਲਾਇਬ੍ਰੇਰੀ ID | ਇਸ ਲਈ ਵਰਤੋਂ ਕਰੋ |
+| ਲਾਇਬ੍ਰੇਰੀ ID | ਇਸ ਲਈ ਵਰਤੋ |
 |---|---|
-| `/websites/github_en` | ਐਕਸ਼ਨ, API, ਰਿਪੋ, ਸੁਰੱਖਿਆ, ਐਡਮਿਨ, Copilot |
-| `/websites/cli_github` | GitHub CLI (`gh`) ਕਮਾਂਡ ਅਤੇ ਫਲੈਗ |
+| `/websites/github_en` | Actions, API, ਰਿਪੋਜ਼, ਸੁਰੱਖਿਆ, ਪ੍ਰਸ਼ਾਸਨ, Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) ਕਮਾਂਡਾਂ ਅਤੇ ਫਲੈਗ |
 
-### Agent Framework — Learn MCP + Context7 ਵਰਤੋਂ
+### Agent Framework — Learn MCP + Context7 ਵਰਤੋ
 
-Agent Framework ਟਿਊਟੋਰਿਯਲ learn.microsoft.com ਉੱਤੇ ਹਨ (`microsoft_docs_search` ਵਰਤੋਂ ਕਰੋ), ਪਰ **GitHub ਰਿਪੋ** ਵਿੱਚ API-ਸਤਰ ਦੇ ਵੇਰਵਿਆਂ ਹਨ ਜੋ ਅਕਸਰ ਪ੍ਰਕਾਸ਼ਿਤ ਦਸਤਾਵੇਜ਼ਾਂ ਤੋਂ ਅੱਗੇ ਹੁੰਦੇ ਹਨ — ਖ਼ਾਸ ਕਰਕੇ DevUI REST API ਸੰਦਰਭ, CLI ਵਿਕਲਪ, ਅਤੇ .NET ਇੰਟੀਗ੍ਰੇਸ਼ਨ।
+Agent Framework ਟਿਊਟੋਰਿਅਲ learn.microsoft.com ਉੱਤੇ ਹਨ (ਵਰਤੋ `microsoft_docs_search`), ਪਰ **GitHub ਰਿਪੋ** ਵਿੱਚ API-ਪੱਧਰ ਦੇ ਵੇਰਵੇ ਹਨ ਜੋ ਅਕਸਰ ਪ੍ਰਕਾਸ਼ਿਤ ਦਸਤਾਵੇਜ਼ਾਂ ਨਾਲੋਂ ਵਧੇਰੇ ਨਵੇਂ ਹੁੰਦੇ ਹਨ — ਖ਼ਾਸ ਕਰਕੇ DevUI REST API ਹਵਾਲਾ, CLI ਵਿਕਲਪ ਅਤੇ .NET ਏਕੀਕਰਨ।
 
-| ਲਾਇਬ੍ਰੇਰੀ ID | ਇਸ ਲਈ ਵਰਤੋਂ ਕਰੋ |
+| ਲਾਇਬ੍ਰੇਰੀ ID | ਇਸ ਲਈ ਵਰਤੋ |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | ਟਿਊਟੋਰਿਯਲ — DevUI ਗਾਈਡ, ਟਰੇਸਿੰਗ, ਵਰਕਫਲੋ ਆਰਕੈसਟਰੈਸ਼ਨ |
-| `/microsoft/agent-framework` | API ਵੇਰਵਾ — DevUI REST ਐਂਡਪੌਇੰਟ, CLI ਫਲੈਗ, ਪ੍ਰਮਾਣਿਕਤਾ, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | ਟਿਊਟੋਰਿਅਲ — DevUI ਗਾਈਡਾਂ, ਟ੍ਰੇਸਿੰਗ, ਵਰਕਫ਼ਲੋ ਆਰਕੈਸਟ੍ਰੇਸ਼ਨ |
+| `/microsoft/agent-framework` | API ਵੇਰਵੇ — DevUI REST ਐਂਡਪੁਆਇੰਟ, CLI ਫਲੈਗ, ਪ੍ਰਮਾਣੀਕਰਨ, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI ਸੁਝਾਅ:** Learn ਵੈਬਸਾਈਟ ਸਰੋਤ ਤੋਂ ਕਿਵੇਂ-ਕਰਣਾ ਗਾਈਡ ਲਈ ਪੁੱਛਗਿੱਛ ਕਰੋ, ਫਿਰ API-ਸਤਰ ਦੇ ਵਿਸ਼ੇਸ਼ਤਾ (ਐਂਡਪੌਇੰਟ ਸਕੀਮਾ, ਪ੍ਰਾਕਸੀ ਸੰਰਚਨਾ, ਪ੍ਰਮਾਣਿਕਤਾ ਟੋਕਨ) ਲਈ ਰਿਪੋ ਸਰੋਤ ਨੂੰ ਵੇਖੋ।
+**DevUI ਸੁਝਾਅ:** ਕਿਵੇਂ ਕਰਨਾ ਹੈ ਵਾਲੀਆਂ ਗਾਈਡਾਂ ਲਈ Learn ਵੈੱਬਸਾਈਟ ਸਰੋਤ ਅਤੇ ਫਿਰ API-ਪੱਧਰ ਦੀਆਂ ਖ਼ਾਸ ਜਾਣਕਾਰੀਆਂ ਲਈ ਰਿਪੋ ਸਰੋਤ ਪੁੱਛੋ (ਐਂਡਪੁਆਇੰਟ ਸਕੀਮਾ, ਪ੍ਰੌਕਸੀ ਸੰਰਚਨਾ, ਪ੍ਰਮਾਣੀਕਰਨ ਟੋਕਨ).
 
 ---
 
-## Context7 ਸੈੱਟਅਪ
+## Context7 ਸੈੱਟਅੱਪ
 
-ਕਿਸੇ ਵੀ Context7 ਪੁੱਛਗਿੱਛ ਲਈ, ਪਹਿਲਾਂ ਲਾਇਬ੍ਰੇਰੀ ID ਨਿਰਧਾਰਿਤ ਕਰੋ (ਹਰ ਸੈਸ਼ਨ ਵਿੱਚ ਇੱਕ ਵਾਰੀ):
+Context7 ਦੀ ਕਿਸੇ ਵੀ ਪੁੱਛਗਿੱਛ ਲਈ, ਪਹਿਲਾਂ ਲਾਇਬ੍ਰੇਰੀ ID ਲੱਭੋ (ਹਰ ਸੈਸ਼ਨ ਵਿੱਚ ਇੱਕ ਵਾਰ):
 
-1. `mcp_context7_resolve-library-id` ਨੂੰ ਟੈਕਨਾਲੋਜੀ ਨਾਮ ਦੇ ਕੇ ਕਾਲ ਕਰੋ
-2. ਪਰਤਾਇਆ ਲਾਇਬ੍ਰੇਰੀ ID ਅਤੇ ਖ਼ਾਸ ਪੁੱਛਗਿੱਛ ਨਾਲ `mcp_context7_query-docs` ਕਾਲ ਕਰੋ
+1. ਚਲਾਓ `mcp_context7_resolve-library-id` ਤਕਨਾਲੋਜੀ ਦੇ ਨਾਮ ਨਾਲ
+2. ਚਲਾਓ `mcp_context7_query-docs` ਵਾਪਸ ਮਿਲੀ ਲਾਇਬ੍ਰੇਰੀ ID ਅਤੇ ਖਾਸ ਪੁੱਛਗਿੱਛ ਨਾਲ
 
 ---
 
 ## ਪ੍ਰਭਾਵਸ਼ਾਲੀ ਪੁੱਛਗਿੱਛਾਂ ਲਿਖਣਾ
 
-ਵਿਸ਼ੇਸ਼ ਬਣੋ — ਵਰਜਨ, ਨੀਤੀ, ਅਤੇ ਭਾਸ਼ਾ ਸ਼ਾਮਲ ਕਰੋ:
+ਖਾਸ ਜਾਣਕਾਰੀ ਦਿਓ — ਵਰਜਨ, ਮਕਸਦ ਅਤੇ ਭਾਸ਼ਾ ਸ਼ਾਮਲ ਕਰੋ:
 
 ```
 # ❌ Too broad
@@ -110,9 +106,9 @@ Agent Framework ਟਿਊਟੋਰਿਯਲ learn.microsoft.com ਉੱਤੇ ਹ
 ```
 
 ਸੰਦਰਭ ਸ਼ਾਮਲ ਕਰੋ:
-- ਲੋੜ ਮੁਤਾਬਕ **ਵਰਜਨ** (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **ਕੰਮ ਦੀ ਨੀਤੀ** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- ਪੌਲੀਗਲੌਟ ਦਸਤਾਵੇਜ਼ ਲਈ **ਭਾਸ਼ਾ** (`Python`, `TypeScript`, `C#`)
+- **ਵਰਜਨ** ਜਿੱਥੇ ਲਾਗੂ ਹੋਵੇ (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **ਕੰਮ ਦਾ ਮਕਸਦ** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **ਭਾਸ਼ਾ** ਬਹੁ-ਭਾਸ਼ਾਈ ਦਸਤਾਵੇਜ਼ਾਂ ਲਈ (`Python`, `TypeScript`, `C#`)
 
 ---
 

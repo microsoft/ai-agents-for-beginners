@@ -1,25 +1,25 @@
-# AI-agenter for begyndere - et kursus
+# AI-agenter for begyndere – et kursus
 
 ![AI-agenter for begyndere](../../translated_images/da/repo-thumbnailv3.917487e234b90100.webp)
 
-## Et kursus, der lærer dig alt, hvad du behøver for at komme i gang med at bygge AI-agenter
+## Et kursus, der lærer dig alt, hvad du skal vide for at begynde at bygge AI-agenter
 
 [![GitHub-licens](https://img.shields.io/github/license/microsoft/ai-agents-for-beginners.svg)](https://github.com/microsoft/ai-agents-for-beginners/blob/master/LICENSE?WT.mc_id=academic-105485-koreyst)
 [![GitHub-bidragydere](https://img.shields.io/github/contributors/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/graphs/contributors/?WT.mc_id=academic-105485-koreyst)
 [![GitHub-problemer](https://img.shields.io/github/issues/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/issues/?WT.mc_id=academic-105485-koreyst)
-[![GitHub-pull-anmodninger](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
-[![Pull-anmodninger er velkomne](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
+[![GitHub-pullanmodninger](https://img.shields.io/github/issues-pr/microsoft/ai-agents-for-beginners.svg)](https://GitHub.com/microsoft/ai-agents-for-beginners/pulls/?WT.mc_id=academic-105485-koreyst)
+[![Pullanmodninger er velkomne](https://img.shields.io/badge/PRs-welcome-brightgreen.svg?style=flat-square)](http://makeapullrequest.com?WT.mc_id=academic-105485-koreyst)
 
 ### 🌐 Understøttelse af flere sprog
 
 #### Oversættelser vedligeholdes med [Co-op Translator](https://github.com/Azure/co-op-translator)
 
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE START -->
-[Arabisk](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarsk](../bg/README.md) | [Burmesisk (Myanmar)](../my/README.md) | [Kinesisk (forenklet)](../zh-CN/README.md) | [Kinesisk (traditionelt, Hongkong)](../zh-HK/README.md) | [Kinesisk (traditionelt, Macau)](../zh-MO/README.md) | [Kinesisk (traditionelt, Taiwan)](../zh-TW/README.md) | [Kroatisk](../hr/README.md) | [Tjekkisk](../cs/README.md) | [Dansk](./README.md) | [Hollandsk](../nl/README.md) | [Estisk](../et/README.md) | [Finsk](../fi/README.md) | [Fransk](../fr/README.md) | [Tysk](../de/README.md) | [Græsk](../el/README.md) | [Hebraisk](../he/README.md) | [Hindi](../hi/README.md) | [Ungarsk](../hu/README.md) | [Indonesisk](../id/README.md) | [Italiensk](../it/README.md) | [Japansk](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreansk](../ko/README.md) | [Litauisk](../lt/README.md) | [Malajisk](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalesisk](../ne/README.md) | [Nigeriansk pidgin](../pcm/README.md) | [Norsk](../no/README.md) | [Persisk (farsi)](../fa/README.md) | [Polsk](../pl/README.md) | [Portugisisk (Brasilien)](../pt-BR/README.md) | [Portugisisk (Portugal)](../pt-PT/README.md) | [Punjabi (gurmukhi)](../pa/README.md) | [Rumænsk](../ro/README.md) | [Russisk](../ru/README.md) | [Serbisk (kyrillisk)](../sr/README.md) | [Slovakisk](../sk/README.md) | [Slovensk](../sl/README.md) | [Spansk](../es/README.md) | [Swahili](../sw/README.md) | [Svensk](../sv/README.md) | [Tagalog (filippinsk)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Tyrkisk](../tr/README.md) | [Ukrainsk](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamesisk](../vi/README.md)
+[Arabisk](../ar/README.md) | [Bengali](../bn/README.md) | [Bulgarsk](../bg/README.md) | [Burmesisk (Myanmar)](../my/README.md) | [Kinesisk (Forenklet)](../zh-CN/README.md) | [Kinesisk (Traditionelt, Hongkong)](../zh-HK/README.md) | [Kinesisk (Traditionelt, Macau)](../zh-MO/README.md) | [Kinesisk (Traditionelt, Taiwan)](../zh-TW/README.md) | [Kroatisk](../hr/README.md) | [Tjekkisk](../cs/README.md) | [Dansk](./README.md) | [Hollandsk](../nl/README.md) | [Estisk](../et/README.md) | [Finsk](../fi/README.md) | [Fransk](../fr/README.md) | [Tysk](../de/README.md) | [Græsk](../el/README.md) | [Hebraisk](../he/README.md) | [Hindi](../hi/README.md) | [Ungarsk](../hu/README.md) | [Indonesisk](../id/README.md) | [Italiensk](../it/README.md) | [Japansk](../ja/README.md) | [Kannada](../kn/README.md) | [Khmer](../km/README.md) | [Koreansk](../ko/README.md) | [Litauisk](../lt/README.md) | [Malajisk](../ms/README.md) | [Malayalam](../ml/README.md) | [Marathi](../mr/README.md) | [Nepalesisk](../ne/README.md) | [Nigeriansk pidgin](../pcm/README.md) | [Norsk](../no/README.md) | [Persisk (Farsi)](../fa/README.md) | [Polsk](../pl/README.md) | [Portugisisk (Brasilien)](../pt-BR/README.md) | [Portugisisk (Portugal)](../pt-PT/README.md) | [Punjabi (Gurmukhi)](../pa/README.md) | [Rumænsk](../ro/README.md) | [Russisk](../ru/README.md) | [Serbisk (Kyrillisk)](../sr/README.md) | [Slovakisk](../sk/README.md) | [Slovensk](../sl/README.md) | [Spansk](../es/README.md) | [Swahili](../sw/README.md) | [Svensk](../sv/README.md) | [Tagalog (Filippinsk)](../tl/README.md) | [Tamil](../ta/README.md) | [Telugu](../te/README.md) | [Thai](../th/README.md) | [Tyrkisk](../tr/README.md) | [Ukrainsk](../uk/README.md) | [Urdu](../ur/README.md) | [Vietnamesisk](../vi/README.md)
 
-> **Foretrækker du at klone lokalt?**
+> **Foretrækker du at klone lokalt??**
 >
-> Dette arkiv indeholder oversættelser til mere end 50 sprog, hvilket øger downloadstørrelsen betydeligt. Hvis du vil klone uden oversættelser, skal du bruge sparse checkout:
+> Dette repository indeholder oversættelser til mere end 50 sprog, hvilket øger downloadstørrelsen betydeligt. Hvis du vil klone uden oversættelser, skal du bruge sparse checkout:
 >
 > **Bash / macOS / Linux:**
 > ```bash
@@ -35,10 +35,10 @@
 > git sparse-checkout set --no-cone "/*" "!translations" "!translated_images"
 > ```
 >
-> Så får du alt, hvad du behøver for at gennemføre kurset, med en meget hurtigere download.
+> Dette giver dig alt, hvad du skal bruge for at gennemføre kurset, med en meget hurtigere download.
 <!-- CO-OP TRANSLATOR LANGUAGES TABLE END -->
 
-**Se [Co-op Translators understøttede sprog](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md) for flere sprogmuligheder.**
+**Se [de sprog, som Co-op Translator understøtter](https://github.com/Azure/co-op-translator/blob/main/docs/supported-languages.md).**
 
 [![GitHub-overvågere](https://img.shields.io/github/watchers/microsoft/ai-agents-for-beginners.svg?style=social&label=Watch)](https://GitHub.com/microsoft/ai-agents-for-beginners/watchers/?WT.mc_id=academic-105485-koreyst)
 [![GitHub-forks](https://img.shields.io/github/forks/microsoft/ai-agents-for-beginners.svg?style=social&label=Fork)](https://GitHub.com/microsoft/ai-agents-for-beginners/network/?WT.mc_id=academic-105485-koreyst)
@@ -49,15 +49,15 @@
 
 ## 🌱 Kom godt i gang
 
-Dette kursus indeholder lektioner, der dækker det grundlæggende i at bygge AI-agenter. Hver lektion behandler sit eget emne, så begynd, hvor du har lyst!
+Dette kursus indeholder lektioner, der dækker det grundlæggende i at bygge AI-agenter. Hver lektion har sit eget emne, så begynd, hvor du har lyst!
 
 Kurset understøtter flere sprog. Gå til vores [tilgængelige sprog her](#-multi-language-support). 
 
-Hvis du ønsker en foreslået læringssti og repetitionsspørgsmål til hver lektion, kan du se [Studievejledningen](./STUDY_GUIDE.md).
+Hvis du ønsker en anbefalet læringssti og gennemgangsspørgsmål til hver lektion, kan du se [Studievejledning](./STUDY_GUIDE.md).
 
-Hvis det er første gang, du bygger med generative AI-modeller, kan du se vores kursus [Generativ AI for begyndere](https://aka.ms/genai-beginners), som indeholder 21 lektioner om at bygge med GenAI.
+Hvis det er første gang, du bygger med generative AI-modeller, kan du se vores kursus [Generativ AI for begyndere](https://aka.ms/genai-beginners) med 21 lektioner om at bygge med GenAI.
 
-Glem ikke at [stjernemarkere (🌟) dette arkiv](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) og [oprette en fork af dette arkiv](https://github.com/microsoft/ai-agents-for-beginners/fork) for at køre koden.
+Husk at [give dette repository en stjerne (🌟) repoet](https://docs.github.com/en/get-started/exploring-projects-on-github/saving-repositories-with-stars?WT.mc_id=academic-105485-koreyst) og [forke dette repository](https://github.com/microsoft/ai-agents-for-beginners/fork) for at køre koden.
 
 ### Mød andre kursister, og få svar på dine spørgsmål
 
@@ -65,60 +65,60 @@ Hvis du går i stå eller har spørgsmål om at bygge AI-agenter, kan du deltage
 
 ### Det skal du bruge 
 
-Hver lektion i dette kursus indeholder kodeeksempler, som findes i mappen code_samples. Du kan [oprette en fork af dette arkiv](https://github.com/microsoft/ai-agents-for-beginners/fork) for at lave din egen kopi.  
+Hver lektion i dette kursus indeholder kodeeksempler, som du finder i mappen code_samples . Du kan [forke dette repository](https://github.com/microsoft/ai-agents-for-beginners/fork) for at oprette din egen kopi.  
 
-De primære Python-notebooks kører Microsoft Agent Framework-agenter i din Jupyter-kerne og kalder Responses API'et i et Microsoft Foundry-projekt. Når du kører en notebook, udruller du ikke en agent. Senere lektioner handler om administrerede prompt-agenter og om at udrulle din egen kode som en hostet agent.
+De vigtigste Python-notebooks kører Microsoft Agent Framework-agenter i din Jupyter-kerne og kalder Responses API'et i et Microsoft Foundry-projekt. Når du kører en notebook, udrulles der ikke en agent. Senere lektioner gennemgår administrerede prompt-agenter og udrulning af din egen kode som en hostet agent.
 
-- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — der kræves et Azure-abonnement til skytjenesteeksemplerne. Du kan bruge en personlig Microsoft-konto; en arbejds- eller skolekonto og en ny lejer er ikke påkrævet. Se [Kursusopsætning](./00-course-setup/README.md) for oplysninger om logon og projektadgang.
+- [Microsoft Foundry](https://aka.ms/ai-agents-beginners/ai-foundry) — der kræves et Azure-abonnement til cloud-eksemplerne. Du kan bruge en personlig Microsoft-konto; en arbejds- eller skolekonto og en ny tenant er ikke påkrævet. Se [Kursusopsætning](./00-course-setup/README.md) for oplysninger om logon og projektadgang.
 
-Dette kursus bruger følgende AI-agentrammer og -tjenester fra Microsoft:
+Dette kursus bruger følgende AI-agentframeworks og -tjenester fra Microsoft:
 
 - [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/agent-framework/overview/)
 - [Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview)
 
-Nogle kodeeksempler understøtter også alternative OpenAI-kompatible udbydere såsom [MiniMax](https://platform.minimaxi.com/), som tilbyder modeller med stor kontekst (op til 204K tokens). Se [Kursusopsætning](./00-course-setup/README.md) for konfigurationsoplysninger.
+Nogle kodeeksempler understøtter også alternative OpenAI-kompatible udbydere som [MiniMax](https://platform.minimaxi.com/), der tilbyder modeller med stor kontekst (på op til 204K tokens). Se [Kursusopsætning](./00-course-setup/README.md) for oplysninger om konfiguration.
 
 Du kan få flere oplysninger om, hvordan du kører koden til dette kursus, ved at gå til [Kursusopsætning](./00-course-setup/README.md).
 
 ## 🙏 Vil du hjælpe?
 
-Har du forslag eller fundet stavefejl eller fejl i koden? [Opret et issue](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) eller [opret en pull-anmodning](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
+Har du forslag eller fundet stavefejl eller fejl i koden? [Opret et problem](https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst) eller [opret en pullanmodning](https://github.com/microsoft/ai-agents-for-beginners/pulls?WT.mc_id=academic-105485-koreyst)
 
 
 
 ## 📂 Hver lektion indeholder
 
-- En skriftlig lektion i dens README med en video, hvis den er tilgængelig
-- Python- og/eller .NET-kodeeksempler; de fleste Python-eksempler til skyen bruger Microsoft Agent Framework med Microsoft Foundry
-- Links til ekstra ressourcer, så du kan fortsætte med at lære
+- En skriftlig lektion i dens README, eventuelt med en video
+- Python- og/eller .NET-kodeeksempler; de fleste Python-cloud-eksempler bruger Microsoft Agent Framework med Microsoft Foundry
+- Links til yderligere ressourcer, så du kan fortsætte din læring
 
 
 ## 🗃️ Lektioner
 
-| **Lektion**                                   | **Tekst og kode**                                    | **Video**                                                  | **Ekstra læring**                                                                     |
+| **Lektion**                                   | **Tekst og kode**                                    | **Video**                                                  | **Yderligere læring**                                                                     |
 |----------------------------------------------|----------------------------------------------------|------------------------------------------------------------|----------------------------------------------------------------------------------------|
-| Introduktion til AI-agenter og brugsscenarier for agenter       | [Link](./01-intro-to-ai-agents/README.md)          | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Udforskning af agentiske AI-rammer              | [Link](./02-explore-agentic-frameworks/README.md)  | [Video](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Forståelse af agentiske designmønstre for AI     | [Link](./03-agentic-design-patterns/README.md)     | [Video](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Designmønsteret værktøjsbrug                      | [Link](./04-tool-use/README.md)                    | [Video](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Agentisk RAG                                  | [Link](./05-agentic-rag/README.md)                 | [Video](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Bygning af pålidelige AI-agenter               | [Link](./06-building-trustworthy-agents/README.md) | [Video](https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK ) | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Designmønsteret planlægning                      | [Link](./07-planning-design/README.md)             | [Video](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Designmønsteret multi-agent                   | [Link](./08-multi-agent/README.md)                 | [Video](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Designmønsteret metakognition                 | [Link](./09-metacognition/README.md)               | [Video](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Introduktion til AI-agenter og anvendelsesområder for agenter       | [Link](./01-intro-to-ai-agents/README.md)          | [Video](https://youtu.be/3zgm60bXmQk?si=z8QygFvYQv-9WtO1)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Udforskning af agentbaserede AI-frameworks              | [Link](./02-explore-agentic-frameworks/README.md)  | [Video](https://youtu.be/ODwF-EZo_O8?si=Vawth4hzVaHv-u0H)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Forståelse af designmønstre for agentbaseret AI     | [Link](./03-agentic-design-patterns/README.md)     | [Video](https://youtu.be/m9lM8qqoOEA?si=BIzHwzstTPL8o9GF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Designmønster for værktøjsbrug                      | [Link](./04-tool-use/README.md)                    | [Video](https://youtu.be/vieRiPRx-gI?si=2z6O2Xu2cu_Jz46N)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Agentbaseret RAG                                  | [Link](./05-agentic-rag/README.md)                 | [Video](https://youtu.be/WcjAARvdL7I?si=gKPWsQpKiIlDH9A3)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Opbygning af pålidelige AI-agenter               | [Link](./06-building-trustworthy-agents/README.md) | [Video](https://youtu.be/iZKkMEGBCUQ?si=jZjpiMnGFOE9L8OK ) | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Planlægningsdesignmønster                      | [Link](./07-planning-design/README.md)             | [Video](https://youtu.be/kPfJ2BrBCMY?si=6SC_iv_E5-mzucnC)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Designmønster for flere agenter                   | [Link](./08-multi-agent/README.md)                 | [Video](https://youtu.be/V6HpE9hZEx0?si=rMgDhEu7wXo2uo6g)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Metakognitivt designmønster                 | [Link](./09-metacognition/README.md)               | [Video](https://youtu.be/His9R6gw6Ec?si=8gck6vvdSNCt6OcF)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 | AI-agenter i produktion                      | [Link](./10-ai-agents-production/README.md)        | [Video](https://youtu.be/l4TP6IyJxmQ?si=31dnhexRo6yLRJDl)  | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Brug af agentiske protokoller (MCP, A2A og NLWeb) | [Link](./11-agentic-protocols/README.md)           | [Video](https://youtu.be/X-Dh9R3Opn8)                                 | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Kontekstudvikling til AI-agenter            | [Link](./12-context-engineering/README.md)         | [Video](https://youtu.be/F5zqRV7gEag)                                 | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
-| Håndtering af agentisk hukommelse                      | [Link](./13-agent-memory/README.md)     |      [Video](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
+| Brug af agentbaserede protokoller (MCP, A2A og NLWeb) | [Link](./11-agentic-protocols/README.md)           | [Video](https://youtu.be/X-Dh9R3Opn8)                                 | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Kontekstarbejde for AI-agenter            | [Link](./12-context-engineering/README.md)         | [Video](https://youtu.be/F5zqRV7gEag)                                 | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
+| Håndtering af agentbaseret hukommelse                      | [Link](./13-agent-memory/README.md)     |      [Video](https://youtu.be/QrYbHesIxpw?si=vZkVwKrQ4ieCcIPx)                                                      |                                                                                        |
 | Udforskning af Microsoft Agent Framework                         | [Link](./14-microsoft-agent-framework/README.md)                            |                                                            |                                                                                        |
-| Bygning af agenter til computerbrug (CUA)           | [Link](./15-browser-use/README.md)     |                                                            | [Link](https://docs.browser-use.com/examples/templates/playwright-integration)         |
+| Opbygning af agenter, der kan bruge computeren (CUA)           | [Link](./15-browser-use/README.md)     |                                                            | [Link](https://docs.browser-use.com/examples/templates/playwright-integration)         |
 | Udrulning af skalerbare agenter                    | [Link](./16-deploying-scalable-agents/README.md) |                                                    | [Link](https://learn.microsoft.com/azure/foundry/agents/overview)                      |
 | Oprettelse af lokale AI-agenter                     | [Link](./17-creating-local-ai-agents/README.md)  |                                                    | [Link](https://learn.microsoft.com/azure/foundry-local/get-started)                   |
 | Sikring af AI-agenter                           | [Link](./18-securing-ai-agents/README.md)  |                                                            | [Link](https://aka.ms/ai-agents-beginners/collection?WT.mc_id=academic-105485-koreyst) |
 
 ## 🎒 Andre kurser
 
-Vores team udgiver andre kurser! Se:
+Vores team udarbejder andre kurser! Se:
 
 <!-- CO-OP TRANSLATOR OTHER COURSES START -->
 ### LangChain
@@ -127,7 +127,7 @@ Vores team udgiver andre kurser! Se:
 [![LangChain for begyndere](https://img.shields.io/badge/LangChain%20for%20Beginners-22C55E?style=for-the-badge&labelColor=E5E7EB&color=0553D6)](https://github.com/microsoft/langchain-for-beginners?WT.mc_id=m365-94501-dwahlin)
 ---
 
-### Azure / Edge / MCP / agenter
+### Azure / Edge / MCP / Agenter
 [![AZD for begyndere](https://img.shields.io/badge/AZD%20for%20Beginners-0078D4?style=for-the-badge&labelColor=E5E7EB&color=0078D4)](https://github.com/microsoft/AZD-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Edge AI for begyndere](https://img.shields.io/badge/Edge%20AI%20for%20Beginners-00B8E4?style=for-the-badge&labelColor=E5E7EB&color=00B8E4)](https://github.com/microsoft/edgeai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![MCP for begyndere](https://img.shields.io/badge/MCP%20for%20Beginners-009688?style=for-the-badge&labelColor=E5E7EB&color=009688)](https://github.com/microsoft/mcp-for-beginners?WT.mc_id=academic-105485-koreyst)
@@ -135,7 +135,7 @@ Vores team udgiver andre kurser! Se:
 
 ---
  
-### Serie om generativ AI
+### Generativ AI-serien
 [![Generativ AI for begyndere](https://img.shields.io/badge/Generative%20AI%20for%20Beginners-8B5CF6?style=for-the-badge&labelColor=E5E7EB&color=8B5CF6)](https://github.com/microsoft/generative-ai-for-beginners?WT.mc_id=academic-105485-koreyst)
 [![Generativ AI (.NET)](https://img.shields.io/badge/Generative%20AI%20(.NET)-9333EA?style=for-the-badge&labelColor=E5E7EB&color=9333EA)](https://github.com/microsoft/Generative-AI-for-beginners-dotnet?WT.mc_id=academic-105485-koreyst)
 [![Generativ AI (Java)](https://img.shields.io/badge/Generative%20AI%20(Java)-C084FC?style=for-the-badge&labelColor=E5E7EB&color=C084FC)](https://github.com/microsoft/generative-ai-for-beginners-java?WT.mc_id=academic-105485-koreyst)
@@ -166,36 +166,36 @@ Tak til [Shivam Goyal](https://www.linkedin.com/in/shivam2003/) for at bidrage m
 
 ## Bidrag
 
-Dette projekt byder på bidrag og forslag.  De fleste bidrag kræver, at du accepterer en
-Contributor License Agreement (CLA), der erklærer, at du har ret til, og faktisk giver os
+Dette projekt byder velkommen til bidrag og forslag. De fleste bidrag kræver, at du accepterer en
+Contributor License Agreement (CLA) der erklærer, at du har ret til og rent faktisk giver os
 rettighederne til at bruge dit bidrag. Du kan finde flere oplysninger på <https://cla.opensource.microsoft.com>.
 
-Når du indsender en pull request, afgør en CLA-bot automatisk, om du skal indsende
-en CLA, og markerer PR'en på passende vis (f.eks. med en statuskontrol eller en kommentar). Følg blot instruktionerne
-fra botten. Du behøver kun at gøre dette én gang på tværs af alle repositorier, der bruger vores CLA.
+Når du sender en pull request, afgør en CLA-bot automatisk, om du skal indsende
+en CLA og mærker PR'en på passende vis (f.eks. statuskontrol, kommentar). Følg blot instruktionerne
+fra botten. Du skal kun gøre dette én gang på tværs af alle repositorier, der bruger vores CLA.
 
 Dette projekt har tilsluttet sig [Microsofts adfærdskodeks for open source](https://opensource.microsoft.com/codeofconduct/).
 Du kan finde flere oplysninger i [ofte stillede spørgsmål om adfærdskodeksen](https://opensource.microsoft.com/codeofconduct/faq/) eller
-kontakte [opencode@microsoft.com](mailto:opencode@microsoft.com), hvis du har yderligere spørgsmål eller kommentarer.
+kontakte [opencode@microsoft.com](mailto:opencode@microsoft.com) med yderligere spørgsmål eller kommentarer.
 
 ## Varemærker
 
 Dette projekt kan indeholde varemærker eller logoer for projekter, produkter eller tjenester. Autoriseret brug af Microsofts
 varemærker eller logoer er underlagt og skal overholde
 [Microsofts retningslinjer for varemærker og brand](https://www.microsoft.com/legal/intellectualproperty/trademarks/usage/general).
-Brug af Microsofts varemærker eller logoer i ændrede versioner af dette projekt må ikke skabe forvirring eller antyde, at Microsoft sponsorerer projektet.
-Enhver brug af tredjeparts varemærker eller logoer er underlagt de pågældende tredjeparters politikker.
+Brug af Microsofts varemærker eller logoer i ændrede versioner af dette projekt må ikke skabe forvirring eller antyde, at Microsoft står bag projektet.
+Al brug af tredjeparts varemærker eller logoer er underlagt de pågældende tredjeparters politikker.
 
 ## Få hjælp
 
 
-Hvis du går i stå eller har spørgsmål om at bygge AI-apps, kan du deltage her:
+Hvis du går i stå eller har spørgsmål om at bygge AI-apps, kan du deltage i:
 
 [![Microsoft Foundry Discord](https://img.shields.io/badge/Discord-Azure_AI_Foundry_Community_Discord-blue?style=for-the-badge&logo=discord&color=5865f2&logoColor=fff)](https://aka.ms/foundry/discord)
 
 Hvis du har feedback om produktet eller støder på fejl under udviklingen, kan du besøge:
 
-[![Microsoft Foundry-udviklerforum](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
+[![Microsoft Foundry Developer Forum](https://img.shields.io/badge/GitHub-Azure_AI_Foundry_Developer_Forum-blue?style=for-the-badge&logo=github&color=000000&logoColor=fff)](https://aka.ms/foundry/forum)
 
 ---
 

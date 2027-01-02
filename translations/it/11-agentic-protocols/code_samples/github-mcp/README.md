@@ -2,21 +2,21 @@
 
 ## Descrizione
 
-Questa demo è stata creata per l'AI Agents Hackathon organizzato da Microsoft Reactor.
+Questa demo è stata creata per l'hackathon AI Agents ospitato da Microsoft Reactor.
 
-Gli strumenti vengono utilizzati per consigliare progetti per hackathon in base ai repository Github dell'utente.
-Questo avviene tramite:
+Lo strumento viene usato per consigliare progetti per l'hackathon sulla base dei repository Github di un utente.
+Questo avviene così:
 
-1. **Agente Github** - Utilizza il server MCP di Github per recuperare i repository e le relative informazioni.
-2. **Agente Hackathon** - Utilizza i dati dell'agente Github per ideare progetti creativi per hackathon, basati sui progetti, sui linguaggi utilizzati dall'utente e sui percorsi tematici dell'AI Agents Hackathon.
-3. **Agente Eventi** - In base ai suggerimenti dell'agente Hackathon, l'agente Eventi consiglia eventi pertinenti della serie AI Agent Hackathon.
+1. **Agente Github** - Usa il server MCP di Github per recuperare i repository e le relative informazioni.
+2. **Agente Hackathon** - Prende i dati dall'agente Github e propone idee creative per progetti per l'hackathon, basandosi sui progetti, sui linguaggi usati dall'utente e sui temi dell'hackathon AI Agents.
+3. **Agente Eventi** - In base ai suggerimenti dell'agente Hackathon, l'agente Eventi consiglierà eventi pertinenti della serie AI Agent Hackathon.
 ## Esecuzione del codice 
 
 ### Installazione delle dipendenze
 
-Questa interfaccia utente Chainlit opzionale utilizza l'integrazione MCP integrata di Chainlit. Chainlit
-2.12.0 attualmente richiede `mcp<2`, mentre gli altri esempi MCP del corso utilizzano
-MCP SDK 2.3.0. Mantieni questa demo nel suo ambiente virtuale:
+Questa interfaccia utente Chainlit opzionale usa l'integrazione MCP integrata di Chainlit. Chainlit
+2.12.0 attualmente richiede `mcp<2`, mentre gli altri esempi MCP del corso usano
+l'SDK MCP 2.3.0. Esegui questa demo nel suo ambiente virtuale dedicato:
 
 ```bash
 python -m venv .venv
@@ -25,11 +25,11 @@ python -m venv .venv
 python -m pip install -r requirements.txt
 ```
 
-### Variabili d'ambiente
+### Variabili di ambiente
 
-Questa demo utilizza Microsoft Agent Framework, Azure OpenAI Service, il server MCP di Github e Azure AI Search.
+Questa demo usa Microsoft Agent Framework, Azure OpenAI Service, il server MCP di Github e Azure AI Search.
 
-Assicurati di aver impostato le variabili d'ambiente corrette per utilizzare questi strumenti:
+Assicurati di aver impostato le variabili di ambiente corrette per usare questi strumenti:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -40,7 +40,7 @@ AZURE_SEARCH_API_KEY=""
 
 ## Esecuzione del server Chainlit
 
-Per connettersi al server MCP, questa demo utilizza Chainlit come interfaccia di chat. 
+Per connettersi al server MCP, questa demo usa Chainlit come interfaccia di chat. 
 
 Per avviare il server, esegui il seguente comando nel terminale:
 
@@ -48,31 +48,31 @@ Per avviare il server, esegui il seguente comando nel terminale:
 chainlit run app.py -w
 ```
 
-Questo dovrebbe avviare il server Chainlit su `localhost:8000` e popolare l'indice Azure AI Search con il contenuto `event-descriptions.md`. 
+Questo dovrebbe avviare il server Chainlit su `localhost:8000` e anche popolare l'indice di Azure AI Search con il `event-descriptions.md` contenuto. 
 
 ## Connessione al server MCP
 
-Per connetterti al server MCP di Github, seleziona l'icona «spina» sotto la casella di chat «Scrivi qui il tuo messaggio..»:
+Per connetterti al server MCP di Github, seleziona l'icona della «spina» sotto la casella di chat «Scrivi qui il tuo messaggio..»:
 
 ![Connessione MCP](../../../../../translated_images/it/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Da qui puoi fare clic su «Connetti un MCP» per aggiungere il comando di connessione al server MCP di Github:
+Da lì, puoi fare clic su «Connetti un MCP» per aggiungere il comando di connessione al server MCP di Github:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Sostituisci "[YOUR PERSONAL ACCESS TOKEN]" con il tuo token di accesso personale effettivo. 
+Sostituisci «[YOUR PERSONAL ACCESS TOKEN]» con il tuo token di accesso personale. 
 
-Dopo la connessione, dovresti vedere un (1) accanto all'icona della spina, a conferma che la connessione è attiva. In caso contrario, prova a riavviare il server Chainlit con `chainlit run app.py -w`.
+Dopo la connessione, dovresti vedere un (1) accanto all'icona della spina per confermare che la connessione è attiva. In caso contrario, prova a riavviare il server chainlit con `chainlit run app.py -w`.
 
-## Utilizzo della demo 
+## Uso della demo 
 
-Per avviare il flusso di lavoro degli agenti che consigliano progetti per hackathon, puoi scrivere un messaggio come: 
+Per avviare il flusso di lavoro dell'agente che consiglia progetti per l'hackathon, puoi scrivere un messaggio come: 
 
-"Consiglia progetti per hackathon per l'utente Github koreyspace"
+«Consiglia progetti per l'hackathon per l'utente Github koreyspace»
 
-L'agente Router analizzerà la tua richiesta e determinerà quale combinazione di agenti (GitHub, Hackathon ed Eventi) è più adatta a gestire la tua richiesta. Gli agenti collaborano per fornire consigli completi basati sull'analisi dei repository GitHub, sull'ideazione di progetti e su eventi tecnologici pertinenti.
+L'agente Router analizzerà la tua richiesta e determinerà quale combinazione di agenti (GitHub, Hackathon ed Eventi) è più adatta a gestire la tua richiesta. Gli agenti collaborano per fornire consigli completi basati sull'analisi dei repository GitHub, sulla generazione di idee per progetti e su eventi tecnologici pertinenti.
 
 ---
 

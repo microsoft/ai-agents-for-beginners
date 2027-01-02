@@ -1,72 +1,72 @@
-[![Yapay Zekâ Aracısı Çerçevelerini Keşfetme](../../../translated_images/tr/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![Yapay Zekâ Ajanı Çerçevelerini Keşfetme](../../../translated_images/tr/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
 > _(Bu dersin videosunu izlemek için yukarıdaki görsele tıklayın)_
 
-# Yapay Zekâ Aracısı Çerçevelerini Keşfedin
+# Yapay Zekâ Ajanı Çerçevelerini Keşfedin
 
-Yapay zekâ aracısı çerçeveleri, yapay zekâ aracılarını oluşturmayı, dağıtmayı ve yönetmeyi basitleştirmek için tasarlanmış yazılım platformlarıdır. Bu çerçeveler, karmaşık yapay zekâ sistemlerinin geliştirilmesini kolaylaştıran önceden oluşturulmuş bileşenler, soyutlamalar ve araçlar sunar.
+Yapay zekâ ajanı çerçeveleri, yapay zekâ ajanlarının oluşturulmasını, dağıtılmasını ve yönetilmesini kolaylaştırmak için tasarlanmış yazılım platformlarıdır. Bu çerçeveler, geliştiricilere karmaşık yapay zekâ sistemlerinin geliştirilmesini kolaylaştıran önceden oluşturulmuş bileşenler, soyutlamalar ve araçlar sunar.
 
-Bu çerçeveler, yapay zekâ aracısı geliştirmedeki yaygın zorluklara standart yaklaşımlar sunarak geliştiricilerin uygulamalarının benzersiz yönlerine odaklanmalarına yardımcı olur. Yapay zekâ sistemleri oluştururken ölçeklenebilirliği, erişilebilirliği ve verimliliği artırırlar.
+Bu çerçeveler, yapay zekâ ajanı geliştirmedeki yaygın zorluklara standart yaklaşımlar sunarak geliştiricilerin uygulamalarının kendine özgü yönlerine odaklanmasına yardımcı olur. Yapay zekâ sistemleri oluştururken ölçeklenebilirliği, erişilebilirliği ve verimliliği artırırlar.
 
 ## Giriş 
 
-Bu derste şunlar ele alınacaktır:
+Bu derste ele alınacak konular:
 
-- Yapay zekâ aracısı çerçeveleri nedir ve geliştiricilerin neler yapmasını sağlar?
-- Ekipler, aracıların özelliklerini hızla prototiplemek, yinelemek ve geliştirmek için bunları nasıl kullanabilir?
-- Microsoft tarafından oluşturulan çerçeveler ve araçlar arasındaki farklar nelerdir (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> ve <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
+- Yapay zekâ ajanı çerçeveleri nedir ve geliştiricilerin neler yapmasını sağlar?
+- Ekipler bunları kullanarak ajanlarının yeteneklerini nasıl hızla prototipleyebilir, yineleyebilir ve geliştirebilir?
+- Microsoft tarafından oluşturulan çerçeveler ile araçlar arasındaki farklar nelerdir? (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> ve <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
 - Mevcut Azure ekosistemi araçlarımı doğrudan tümleştirebilir miyim, yoksa bağımsız çözümlere mi ihtiyacım var?
 - Microsoft Foundry Agent Service nedir ve bana nasıl yardımcı olur?
-- Hangi Microsoft aracı türleri ihtiyaçlarınıza uygun ve Microsoft Copilot düzeneği (önizleme) çalışma zamanını nasıl değiştiriyor?
+- Hangi Microsoft ajan türleri ihtiyaçlarınıza uygundur ve Microsoft Copilot altyapısının (önizleme sürümü) çalışma zamanını nasıl değiştirir?
 
 ## Öğrenme hedefleri
 
-Bu dersin hedefleri, şunları anlamanıza yardımcı olmaktır:
+Bu dersin hedefleri, aşağıdakileri anlamanıza yardımcı olmaktır:
 
-- Yapay zekâ geliştirmede yapay zekâ aracısı çerçevelerinin rolü.
-- Akıllı aracılar oluşturmak için yapay zekâ aracısı çerçevelerinden nasıl yararlanılacağı.
-- Yapay zekâ aracısı çerçevelerinin sağladığı temel özellikler.
+- Yapay zekâ geliştirmede yapay zekâ ajanı çerçevelerinin rolü.
+- Akıllı ajanlar oluşturmak için yapay zekâ ajanı çerçevelerinden nasıl yararlanılacağı.
+- Yapay zekâ ajanı çerçevelerinin sağladığı temel yetenekler.
 - Microsoft Agent Framework ile Microsoft Foundry Agent Service arasındaki farklar.
-- Düzenleme ve çalışma zamanının kime ait olduğuna göre Microsoft aracı türlerinin nasıl seçileceği ve aracı türünün Microsoft Copilot düzeneğinden (önizleme) nasıl ayırt edileceği.
+- Orkestrasyonun ve çalışma zamanının kime ait olduğuna göre Microsoft ajan türlerinin nasıl seçileceği ve bir ajan türünün Microsoft Copilot altyapısından nasıl ayırt edileceği (önizleme sürümü).
 
-## Yapay zekâ aracısı çerçeveleri nedir ve geliştiricilerin neler yapmasını sağlar?
+## Yapay zekâ ajanı çerçeveleri nedir ve geliştiricilerin neler yapmasını sağlar?
 
-Geleneksel yapay zekâ çerçeveleri, yapay zekâyı uygulamalarınıza tümleştirmenize ve bu uygulamaları aşağıdaki yollarla iyileştirmenize yardımcı olabilir:
+Geleneksel yapay zekâ çerçeveleri, yapay zekâyı uygulamalarınıza tümleştirmenize ve uygulamalarınızı şu şekillerde daha iyi hâle getirmenize yardımcı olabilir:
 
-- **Kişiselleştirme**: Yapay zekâ, kişiselleştirilmiş öneriler, içerik ve deneyimler sunmak için kullanıcı davranışlarını ve tercihlerini analiz edebilir.
-Örnek: Netflix gibi yayın hizmetleri, kullanıcı etkileşimini ve memnuniyetini artırarak izleme geçmişine göre film ve programlar önermek için yapay zekâ kullanır.
-- **Otomasyon ve Verimlilik**: Yapay zekâ, tekrarlanan görevleri otomatikleştirebilir, iş akışlarını kolaylaştırabilir ve operasyonel verimliliği artırabilir.
-Örnek: Müşteri hizmetleri uygulamaları, yaygın soruları yanıtlamak için yapay zekâ destekli sohbet botları kullanır; bu da yanıt sürelerini kısaltır ve insan temsilcilerin daha karmaşık sorunlarla ilgilenmesini sağlar.
-- **Gelişmiş Kullanıcı Deneyimi**: Yapay zekâ; ses tanıma, doğal dil işleme ve tahmine dayalı metin gibi akıllı özellikler sunarak genel kullanıcı deneyimini iyileştirebilir.
-Örnek: Siri ve Google Assistant gibi sanal asistanlar, sesli komutları anlamak ve yanıtlamak için yapay zekâ kullanarak kullanıcıların cihazlarıyla etkileşim kurmasını kolaylaştırır.
+- **Kişiselleştirme**: Yapay zekâ; kişiselleştirilmiş öneriler, içerikler ve deneyimler sunmak için kullanıcı davranışlarını ve tercihlerini analiz edebilir.
+Örnek: Netflix gibi yayın hizmetleri, izleme geçmişine göre film ve dizi önererek kullanıcı etkileşimini ve memnuniyetini artırmak için yapay zekâ kullanır.
+- **Otomasyon ve Verimlilik**: Yapay zekâ yinelenen görevleri otomatikleştirebilir, iş akışlarını kolaylaştırabilir ve operasyonel verimliliği artırabilir.
+Örnek: Müşteri hizmetleri uygulamaları, yaygın soruları yanıtlamak için yapay zekâ destekli sohbet robotlarından yararlanır; böylece yanıt süreleri kısalır ve insan temsilciler daha karmaşık konulara odaklanabilir.
+- **Gelişmiş Kullanıcı Deneyimi**: Yapay zekâ; ses tanıma, doğal dil işleme ve tahmine dayalı metin gibi akıllı özellikler sunarak genel kullanıcı deneyimini geliştirebilir.
+Örnek: Siri ve Google Assistant gibi sanal asistanlar, sesli komutları anlayıp yanıtlamak için yapay zekâ kullanır; böylece kullanıcıların cihazlarıyla etkileşim kurması kolaylaşır.
 
-### Bunların hepsi kulağa harika geliyor, öyle değil mi? Peki neden yapay zekâ aracısı çerçevesine ihtiyacımız var?
+### Bunların hepsi kulağa harika geliyor, değil mi? Peki neden yapay zekâ ajanı çerçevesine ihtiyacımız var?
 
-Yapay zekâ aracısı çerçeveleri, yapay zekâ çerçevelerinden daha fazlasını temsil eder. Belirli hedeflere ulaşmak için kullanıcılarla, diğer aracılarla ve ortamla etkileşim kurabilen akıllı aracılar oluşturmayı sağlarlar. Bu aracılar özerk davranışlar sergileyebilir, kararlar alabilir ve değişen koşullara uyum sağlayabilir. Yapay zekâ aracısı çerçevelerinin sağladığı bazı temel özelliklere göz atalım:
+Yapay zekâ ajanı çerçeveleri, yapay zekâ çerçevelerinden daha fazlasını sunar. Belirli hedeflere ulaşmak için kullanıcılarla, diğer ajanlarla ve ortamla etkileşim kurabilen akıllı ajanların oluşturulmasını sağlamak üzere tasarlanmışlardır. Bu ajanlar özerk davranabilir, kararlar alabilir ve değişen koşullara uyum sağlayabilir. Yapay zekâ ajanı çerçevelerinin sağladığı bazı temel yeteneklere bakalım:
 
-- **Aracı İş Birliği ve Koordinasyonu**: Karmaşık görevleri çözmek üzere birlikte çalışabilen, iletişim kurabilen ve koordinasyon sağlayabilen birden çok yapay zekâ aracısı oluşturmayı sağlar.
-- **Görev Otomasyonu ve Yönetimi**: Aracılar arasında çok adımlı iş akışlarını otomatikleştirme, görev devri ve dinamik görev yönetimi için mekanizmalar sağlar.
-- **Bağlamsal Anlama ve Uyarlama**: Aracılara bağlamı anlama, değişen ortamlara uyum sağlama ve gerçek zamanlı bilgilere dayanarak karar verme yeteneği kazandırır.
+- **Ajan İş Birliği ve Eşgüdümü**: Karmaşık görevleri çözmek için birlikte çalışabilen, iletişim kurabilen ve eşgüdüm sağlayabilen birden fazla yapay zekâ ajanı oluşturulmasını sağlar.
+- **Görev Otomasyonu ve Yönetimi**: Ajanlar arasında çok adımlı iş akışlarını otomatikleştirme, görev devretme ve dinamik görev yönetimi mekanizmaları sunar.
+- **Bağlamsal Anlayış ve Uyarlama**: Ajanlara bağlamı anlama, değişen ortamlara uyum sağlama ve gerçek zamanlı bilgilere dayanarak karar verme yeteneği kazandırır.
 
-Özetle aracılar, daha fazlasını yapmanızı, otomasyonu bir üst düzeye taşımanızı ve ortamlarından öğrenip ortama uyum sağlayabilen daha akıllı sistemler oluşturmanızı sağlar.
+Özetle ajanlar, daha fazlasını yapmanıza ve otomasyonu bir üst seviyeye taşımanıza olanak tanır; ortamlarına uyum sağlayıp onlardan öğrenebilen daha akıllı sistemler oluşturmanıza yardımcı olur.
 
-## Aracının özelliklerini hızla prototipleme, yineleme ve geliştirme
+## Ajanın yetenekleri nasıl hızla prototiplenebilir, yinelenebilir ve geliştirilebilir?
 
-Bu alan hızla gelişiyor, ancak modüler bileşenler, iş birliğine dayalı araçlar ve gerçek zamanlı öğrenme gibi birçok yapay zekâ aracısı çerçevesinde ortak olan ve hızla prototip oluşturup yineleme yapmanıza yardımcı olabilecek bazı özellikler var. Bunları daha yakından inceleyelim:
+Bu alan hızla gelişiyor; ancak modüler bileşenler, iş birliğine dayalı araçlar ve gerçek zamanlı öğrenme gibi, çoğu yapay zekâ ajanı çerçevesinde ortak olan ve hızla prototip oluşturup yineleme yapmanıza yardımcı olabilecek bazı özellikler var. Bunları inceleyelim:
 
-- **Modüler Bileşenler Kullanın**: Yapay zekâ SDK'ları; yapay zekâ ve bellek bağlayıcıları, doğal dil veya kod eklentileriyle işlev çağırma, istem şablonları ve daha fazlası gibi önceden oluşturulmuş bileşenler sunar.
-- **İş Birliğine Dayalı Araçlardan Yararlanın**: Aracıları belirli roller ve görevlerle tasarlayarak iş birliğine dayalı iş akışlarını test etmelerini ve iyileştirmelerini sağlayın.
-- **Gerçek Zamanlı Öğrenme**: Aracıların etkileşimlerden öğrenmesini ve davranışlarını dinamik olarak ayarlamasını sağlayan geri bildirim döngüleri uygulayın.
+- **Modüler Bileşenlerden Yararlanın**: Yapay zekâ SDK'ları; yapay zekâ ve bellek bağlayıcıları, doğal dil veya kod eklentileri kullanarak işlev çağırma, istem şablonları ve daha fazlası gibi önceden oluşturulmuş bileşenler sunar.
+- **İş Birliğine Dayalı Araçlardan Yararlanın**: Ajanları belirli roller ve görevlerle tasarlayarak iş birliğine dayalı iş akışlarını test etmelerini ve iyileştirmelerini sağlayın.
+- **Gerçek Zamanlı Öğrenme**: Ajanların etkileşimlerden öğrenip davranışlarını dinamik olarak ayarladığı geri bildirim döngüleri uygulayın.
 
-### Modüler Bileşenler Kullanın
+### Modüler Bileşenlerden Yararlanın
 
-Microsoft Agent Framework gibi SDK'lar yapay zekâ bağlayıcıları, araç tanımları ve aracı yönetimi gibi önceden oluşturulmuş bileşenler sunar.
+Microsoft Agent Framework gibi SDK'lar, yapay zekâ bağlayıcıları, araç tanımları ve ajan yönetimi gibi önceden oluşturulmuş bileşenler sunar.
 
-**Ekipler bunları nasıl kullanabilir**: Ekipler, sıfırdan başlamadan işlevsel bir prototip oluşturmak için bu bileşenleri hızla bir araya getirebilir; böylece hızlı denemeler ve yinelemeler yapabilir.
+**Ekipler bunları nasıl kullanabilir?**: Ekipler bu bileşenleri bir araya getirerek sıfırdan başlamadan işlevsel bir prototip oluşturabilir; böylece hızlı deneyler yapıp yineleme olanağı elde eder.
 
-**Uygulamada nasıl çalışır**: Bu bileşenleri sıfırdan oluşturmanız gerekmeden kullanıcı girdisinden bilgi çıkarmak için önceden oluşturulmuş bir ayrıştırıcı, verileri depolayıp almak için bir bellek modülü ve kullanıcılarla etkileşim kurmak için bir istem oluşturucu kullanabilirsiniz.
+**Uygulamada nasıl çalışır?**: Bu bileşenleri sıfırdan oluşturmanız gerekmeden kullanıcı girdilerinden bilgi çıkarmak için önceden oluşturulmuş bir ayrıştırıcı, verileri depolayıp almak için bir bellek modülü ve kullanıcılarla etkileşim kurmak için bir istem oluşturucu kullanabilirsiniz.
 
-**Örnek kod**. Modelin araç çağırma yoluyla kullanıcı girdisine yanıt vermesini sağlamak için Microsoft Agent Framework'ü `FoundryChatClient` ile nasıl kullanabileceğinize ilişkin bir örneğe bakalım:
+**Örnek kod**. Modelin kullanıcı girdilerine araç çağrıları kullanarak yanıt vermesini sağlamak için Microsoft Agent Framework'ün `FoundryChatClient` ile nasıl kullanılabileceğine ilişkin bir örneğe bakalım:
 
 ``` python
 # Microsoft Agent Framework Python Example
@@ -107,15 +107,15 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Bu örnekte görebileceğiniz gibi, uçuş rezervasyonu isteğinin kalkış noktası, varış noktası ve tarih gibi temel bilgilerini kullanıcı girdisinden çıkarmak için önceden oluşturulmuş bir ayrıştırıcıdan yararlanabilirsiniz. Bu modüler yaklaşım, üst düzey mantığa odaklanmanıza olanak tanır.
+Bu örnekte, uçuş rezervasyonu isteğinin kalkış yeri, varış yeri ve tarih gibi temel bilgilerini kullanıcı girdilerinden çıkarmak için önceden oluşturulmuş bir ayrıştırıcıdan nasıl yararlanabileceğinizi görebilirsiniz. Bu modüler yaklaşım, üst düzey mantığa odaklanmanıza olanak tanır.
 
 ### İş Birliğine Dayalı Araçlardan Yararlanın
 
-Microsoft Agent Framework gibi çerçeveler birlikte çalışabilen birden çok aracının oluşturulmasını kolaylaştırır.
+Microsoft Agent Framework gibi çerçeveler, birlikte çalışabilen birden fazla ajanın oluşturulmasını kolaylaştırır.
 
-**Ekipler bunları nasıl kullanabilir**: Ekipler, aracıları belirli roller ve görevlerle tasarlayarak iş birliğine dayalı iş akışlarını test edip iyileştirebilir ve genel sistem verimliliğini artırabilir.
+**Ekipler bunları nasıl kullanabilir?**: Ekipler, iş birliğine dayalı iş akışlarını test edip iyileştirmek ve sistemin genel verimliliğini artırmak için belirli rollere ve görevlere sahip ajanlar tasarlayabilir.
 
-**Uygulamada nasıl çalışır**: Veri alma, analiz veya karar verme gibi her birinin uzmanlaşmış bir işlevi olduğu bir aracı ekibi oluşturabilirsiniz. Bu aracılar, kullanıcı sorgusunu yanıtlama veya bir görevi tamamlama gibi ortak bir hedefe ulaşmak için iletişim kurabilir ve bilgi paylaşabilir.
+**Uygulamada nasıl çalışır?**: Her ajanın veri alma, analiz veya karar verme gibi uzmanlaşmış bir işlevi olduğu bir ajan ekibi oluşturabilirsiniz. Bu ajanlar; kullanıcı sorgularını yanıtlama veya bir görevi tamamlama gibi ortak bir hedefe ulaşmak için iletişim kurabilir ve bilgi paylaşabilir.
 
 **Örnek kod (Microsoft Agent Framework)**:
 
@@ -152,34 +152,34 @@ analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result
 print(analysis_result)
 ```
 
-Önceki kodda gördüğünüz gibi, verileri analiz etmek için birlikte çalışan birden çok aracıyı içeren bir görev oluşturabilirsiniz. Her aracı belirli bir işlevi yerine getirir ve istenen sonuca ulaşmak için aracılar koordine edilerek görev yürütülür. Uzmanlaşmış rollere sahip özel aracılar oluşturarak görev verimliliğini ve performansını artırabilirsiniz.
+Önceki kodda, verileri analiz etmek için birden fazla ajanın birlikte çalışmasını içeren bir görevin nasıl oluşturulabileceğini görüyorsunuz. Her ajan belirli bir işlevi yerine getirir ve istenen sonuca ulaşmak için ajanların eşgüdümü sağlanarak görev yürütülür. Uzmanlaşmış rollere sahip özel ajanlar oluşturarak görev verimliliğini ve performansını artırabilirsiniz.
 
 ### Gerçek Zamanlı Öğrenme
 
-Gelişmiş çerçeveler, bağlamı gerçek zamanlı olarak anlama ve uyarlama özellikleri sunar.
+Gelişmiş çerçeveler, bağlamı gerçek zamanlı olarak anlama ve uyarlama yetenekleri sunar.
 
-**Ekipler bunları nasıl kullanabilir**: Ekipler, aracıların etkileşimlerden öğrenmesini ve davranışlarını dinamik olarak ayarlamasını sağlayan geri bildirim döngüleri uygulayarak özelliklerin sürekli olarak iyileştirilmesini ve geliştirilmesini sağlayabilir.
+**Ekipler bunları nasıl kullanabilir?**: Ekipler, ajanların etkileşimlerden öğrenip davranışlarını dinamik olarak ayarladığı geri bildirim döngüleri uygulayabilir; bu da yeteneklerin sürekli geliştirilmesini ve iyileştirilmesini sağlar.
 
-**Uygulamada nasıl çalışır**: Aracılar bilgi tabanlarını güncellemek, karar verme algoritmalarını ayarlamak ve zaman içinde performanslarını iyileştirmek için kullanıcı geri bildirimlerini, ortam verilerini ve görev sonuçlarını analiz edebilir. Bu yinelemeli öğrenme süreci, aracıların değişen koşullara ve kullanıcı tercihlerine uyum sağlamasını sağlayarak genel sistem etkinliğini artırır.
+**Uygulamada nasıl çalışır?**: Ajanlar, bilgi tabanlarını güncellemek, karar verme algoritmalarını ayarlamak ve zaman içinde performanslarını artırmak için kullanıcı geri bildirimlerini, çevresel verileri ve görev sonuçlarını analiz edebilir. Bu yinelemeli öğrenme süreci, ajanların değişen koşullara ve kullanıcı tercihlerine uyum sağlamasına olanak tanıyarak sistemin genel etkinliğini artırır.
 
 ## Microsoft Agent Framework ile Microsoft Foundry Agent Service arasındaki farklar nelerdir?
 
-Bu yaklaşımları karşılaştırmanın birçok yolu var; ancak tasarımları, özellikleri ve hedef kullanım senaryoları bakımından bazı temel farklara göz atalım:
+Bu yaklaşımları karşılaştırmanın birçok yolu var; ancak tasarımları, yetenekleri ve hedef kullanım senaryoları açısından bazı temel farklara bakalım:
 
 ## Microsoft Agent Framework (MAF)
 
-Microsoft Agent Framework, aracıları ve çok aracılı iş akışlarını oluşturmaya yönelik SDK'lar sunar. `FoundryChatClient`, uygulamanızı bir Foundry projesindeki model dağıtımına bağlar; Foundry tarafından yönetilen bir aracı oluşturmaz veya yayımlamaz. Kod ve araçlar çağıran işlemde çalışır ve Azure kimliği, anahtarsız erişim sağlar.
+Microsoft Agent Framework, ajanlar ve çoklu ajan iş akışları oluşturmak için SDK'lar sunar. `FoundryChatClient` uygulamanızı bir Foundry projesindeki model dağıtımına bağlar; Foundry tarafından yönetilen bir ajan oluşturmaz veya yayımlamaz. Kod ve araçlar çağrıyı yapan süreçte çalışır, Azure kimliği ise anahtarsız erişim sağlar.
 
-**Kullanım Senaryoları**: Araç kullanımı, çok adımlı iş akışları ve kurumsal tümleştirme senaryoları içeren, üretime hazır yapay zekâ aracıları oluşturma.
+**Kullanım Senaryoları**: Araç kullanımı, çok adımlı iş akışları ve kurumsal tümleştirme senaryoları içeren, üretime hazır yapay zekâ ajanları oluşturma.
 
 Microsoft Agent Framework'ün bazı önemli temel kavramları şunlardır:
 
-- **Aracılar**. `FoundryChatClient` model istemcisidir. `provider.as_agent()` çağrısı, uygulamanızda ad, yönergeler ve araçlarla yapılandırılmış bir Agent Framework aracısı oluşturur. Aracı şunları yapabilir:
-  - Foundry projenizdeki bir model dağıtımını kullanarak **kullanıcı iletilerini işleme** ve yanıtlar oluşturma.
-  - Konuşma bağlamına göre otomatik olarak **araçları çağırma**.
-  - Uygulamanız aynı ileti dizisini yeniden kullandığında **konuşmayı sürdürme**.
+- **Ajanlar**. `FoundryChatClient` model istemcisidir. Çağrıldığında `provider.as_agent()` uygulamanızda ad, yönergeler ve araçlarla yapılandırılmış bir Agent Framework ajanı oluşturur. Ajan şunları yapabilir:
+  - **Kullanıcı mesajlarını işleme** ve Foundry projenizdeki bir model dağıtımını kullanarak yanıtlar oluşturma.
+  - **Araçları çağırma** konuşma bağlamına göre otomatik olarak.
+  - **Bir konuşmayı sürdürme** uygulamanız aynı iş parçacığını yeniden kullandığında.
 
-Aşağıda bir aracının nasıl oluşturulacağını gösteren bir kod parçacığı yer alıyor:
+  Ajan oluşturmayı gösteren bir kod parçacığı aşağıda verilmiştir:
 
     ```python
     import os
@@ -204,7 +204,7 @@ Aşağıda bir aracının nasıl oluşturulacağını gösteren bir kod parçac�
     print(follow_up.text)
     ```
 
-- **Araçlar**. Çerçeve, aracının otomatik olarak çağırabileceği araçları Python işlevleri olarak tanımlamayı destekler. Araçlar, aracı oluşturulurken kaydedilir:
+- **Araçlar**. Çerçeve, ajanın otomatik olarak çağırabileceği araçların Python işlevleri olarak tanımlanmasını destekler. Ajan oluşturulurken araçlar kaydedilir:
 
     ```python
     def get_weather(location: str) -> str:
@@ -218,7 +218,7 @@ Aşağıda bir aracının nasıl oluşturulacağını gösteren bir kod parçac�
     )
     ```
 
-- **Çok Aracılı Koordinasyon**. Farklı uzmanlıklara sahip birden çok aracı oluşturabilir ve çalışmalarını koordine edebilirsiniz:
+- **Çoklu Ajan Eşgüdümü**. Farklı uzmanlıklara sahip birden fazla ajan oluşturabilir ve çalışmalarını eşgüdüm sağlayarak yürütebilirsiniz:
 
     ```python
     planner = provider.as_agent(
@@ -236,19 +236,19 @@ Aşağıda bir aracının nasıl oluşturulacağını gösteren bir kod parçac�
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Azure Kimlik Tümleştirmesi**. Çerçeve, API anahtarlarını doğrudan yönetme gereksinimini ortadan kaldırarak güvenli, anahtarsız kimlik doğrulaması için `AzureCliCredential` (veya `DefaultAzureCredential`) kullanır.
+- **Azure Kimlik Tümleştirmesi**. Çerçeve, güvenli ve anahtarsız kimlik doğrulama için `AzureCliCredential` (veya `DefaultAzureCredential`) kullanır; böylece API anahtarlarını doğrudan yönetme gereği ortadan kalkar.
 
 ## Microsoft Foundry Agent Service
 
-Microsoft Foundry Agent Service (eski adıyla Azure AI Agent Service), aracıları oluşturmak, dağıtmak ve ölçeklendirmek için yönetilen bir platformdur. Microsoft Foundry'den desteklenen modelleri ve araçları kullanarak istem aracılarını, ses tabanlı istem aracılarını ve barındırılan aracıları destekler.
+Microsoft Foundry Agent Service (önceden Azure AI Agent Service olarak bilinen) ajanlar oluşturmak, dağıtmak ve ölçeklendirmek için yönetilen bir platformdur. Microsoft Foundry'deki desteklenen modelleri ve araçları kullanarak istem ajanlarını, ses tabanlı istem ajanlarını ve barındırılan ajanları destekler.
 
-Foundry kimlik, ölçeklendirme ve gözlemlenebilirlik özellikleri sağlar. Seçtiğiniz aracı türü, Foundry'nin düzenlemeyi yönetip yönetmeyeceğini veya kendi aracı kodunuzu çalıştırıp çalıştırmayacağını belirler.
+Foundry kimlik, ölçeklendirme ve gözlemlenebilirlik sağlar. Ajan türü seçiminiz, orkestrasyonu Foundry'nin mi yöneteceğini yoksa kendi ajan kodunuzu mu çalıştıracağınızı belirler.
 
-Ana Python not defteri aracıyı çekirdeğinizde çalıştırır ve projedeki Responses API'ye istek gönderir. Bunun yerine aracı Foundry'de çalıştırmak için yönetilen bir istem aracısı oluşturun veya çerçeve kodunuzu barındırılan bir aracı olarak dağıtın.
+Ana Python not defteri ajanı kendi çekirdeğinizde çalıştırır ve projenin Responses API'sine istek gönderir. Bunun yerine ajanı Foundry'de çalıştırmak için yönetilen bir istem ajanı oluşturun veya çerçeve kodunuzu barındırılan bir ajan olarak dağıtın.
 
-### Yönetilen bir istem aracısı oluşturma
+### Yönetilen istem ajanı oluşturma
 
-`provider.as_agent()`'dan farklı olarak `project.agents.create_version()` projenizde sürümlenmiş bir tanım kaydeder. Bu örnek, [Kurs Kurulumu](../00-course-setup/README.md) bölümündeki yapılandırmayı kullanır. Menü asistanına aynı konuşma içinde iki soru sorar, ardından oluşturduğu konuşmayı ve sürümü kaldırır.
+aksine, `provider.as_agent()`, `project.agents.create_version()` projenizde sürümlendirilmiş bir tanım kaydeder. Bu örnek, [Kurs Kurulumu](../00-course-setup/README.md)bölümündeki yapılandırmayı kullanır. Bir menü asistanına aynı konuşmada iki soru sorar, ardından oluşturduğu konuşmayı ve sürümü siler.
 
 ```python
 import os
@@ -286,196 +286,196 @@ with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credentia
         project.agents.delete(agent_name=agent.name)
 ```
 
-### Microsoft Copilot düzeneğiyle istem aracısı oluşturma (önizleme)
+### Microsoft Copilot altyapısıyla bir istem ajanı oluşturma (önizleme sürümü)
 
-Düzenek, başka bir aracı türü değil, **yeni bir istem aracısı** için isteğe bağlı bir çalışma zamanıdır. [Düzeneği oluşturma ve çağırma örneğini](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py), [Kurs Kurulumu](../00-course-setup/README.md) bölümünü tamamladıktan sonra depo kök dizininden çalıştırın. `.env` içindeki proje uç noktasını ve model dağıtımını kullanır, benzersiz bir ad taşıyan istem aracısı oluşturur, aracı kapsamlı bir Responses istemcisi üzerinden çağırır ve ardından konuşmayı ve aracıyı siler.
+Altyapı, bir **yeni istem ajanı**, için isteğe bağlı bir çalışma zamanıdır; başka bir ajan türü değildir. Depo kök dizininde [altyapıyı oluşturma ve çağırma örneğini](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) tamamladıktan sonra [Kurs Kurulumu](../00-course-setup/README.md)komutunu çalıştırın. Altyapı, `.env`içindeki proje uç noktasını ve model dağıtımını kullanır; benzersiz bir adlandırılmış istem ajanı oluşturur, onu ajana özgü bir Responses istemcisi üzerinden çağırır, ardından konuşmayı ve ajanı siler.
 
-Örnek, düzenekten yalıtılmış çalışma alanında kurgusal bir seyahat programı oluşturmasını ve okumasını ister. Yerleşik çalışma alanı araçları varsayılan olarak etkindir; ancak model ve araç kullanılabilirliği proje bölgesine ve hizmet ilkesine bağlıdır. Projede **Foundry User** rolü bulunmalı ve model, düzeneği destekleyen bir bölgede akıl yürütme ve araç çağırmayı desteklemelidir. Önizleme özellikleri değişebilir ve Microsoft, üretim ortamında Foundry düzeneği önizlemesinin kullanılmasını önermez. Düzenek, açıkça belirtilmiş bir konuşma ve aracı kapsamlı uç nokta gerektirir; bunu proje düzeyindeki Responses uç noktasıyla veya `previous_response_id` ile değiştirmeyin.
+Örnek, altyapıdan yalıtılmış çalışma alanında kurgusal bir gezi planı oluşturmasını ve okumasını ister. Yerleşik çalışma alanı araçları varsayılan olarak etkin olsa da model ve araç kullanılabilirliği projenin bölgesine ve hizmet ilkesine bağlıdır. Projede **Foundry User**, rolü gerekir ve modelin, altyapıyı destekleyen bir bölgede akıl yürütme ve araç çağırma özelliklerini desteklemesi gerekir. Önizleme özellikleri değişebilir ve Microsoft, Foundry altyapısının önizleme sürümünü üretimde kullanmanızı önermez. Altyapı için açık bir konuşma ve ajana özgü uç nokta gerekir; bunu proje düzeyindeki Responses uç noktasıyla veya `previous_response_id`.
 
-### Barındırılan aracı dağıtma
+### Barındırılan ajan dağıtma
 
-Barındırılan aracı, çerçeve kodunuzu Foundry'de çalıştırır. Yukarıdaki istem aracısı örneğinden farklı olarak bu yol, uygulama kodunu paketleyip dağıtır ve **Foundry Project Manager** rolünün yanı sıra uyumlu bir proje/model ve Application Insights gibi barındırılan aracı önkoşullarını gerektirir. Güncel uçtan uca oluşturma, dağıtma, çağırma ve temizleme iş akışı için [barındırılan aracı hızlı başlangıç kılavuzunu](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ve [Microsoft Agent Framework Responses örneğini](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) izleyin.
+barındırılan bir ajan çerçeve kodunuzu Foundry'de çalıştırır. Yukarıdaki istem ajanı örneğinden farklı olarak bu yol, uygulama kodunu paketleyip dağıtır ve **Foundry Project Manager** rolüne, uyumlu bir proje/modeline ve Application Insights gibi barındırılan ajan önkoşullarına ihtiyaç duyar. Güncel uçtan uca oluşturma, dağıtma, çağırma ve temizleme iş akışı için [barındırılan ajan hızlı başlangıç kılavuzunu](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ve ilgili [Microsoft Agent Framework Responses örneğini](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) izleyin.
 
-Mevcut [Ders 14 LangGraph Responses ana bilgisayarı](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py), çerçeve kodunun Responses protokolünü yerel olarak nasıl sunabileceğini gösterir; tek başına bir Foundry dağıtımı değildir. Üretim dağıtım desenleri için [Ders 16](../16-deploying-scalable-agents/README.md) bölümüne bakın.
+Mevcut [14. Ders LangGraph Responses ana bilgisayarı](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) çerçeve kodunun Responses protokolünü yerel olarak nasıl sunabileceğini gösterir; tek başına bir Foundry dağıtımı değildir. Bkz. [16. Ders](../16-deploying-scalable-agents/README.md) üretim dağıtım kalıpları için.
 
 ### Temel kavramlar
 
-- **Aracı sürümü**: Foundry'de depolanan model, yönergeler ve araçlar. Aracıya adıyla başvurmak, hizmetin her turda bu tanımı kullanmasını sağlar.
-- **Konuşma**: Her iki çağrının da paylaştığı hizmet tarafındaki geçmiş. Kimliğini yeniden kullanmak, menü asistanının “o” ifadesinin neye karşılık geldiğini anlamasını sağlar.
-- **Yanıt**: Metin ve araç çağrıları içerebilen tek bir turun sonucu. Metin yanıtı için `output_text` değerini okuyun.
+- **Ajan sürümü**: Foundry'de depolanan model, yönergeler ve araçlar. Ajanı adına göre başvurmak, hizmetin her turda bu tanımı kullanmasını sağlar.
+- **Konuşma**: her iki çağrı tarafından paylaşılan, hizmet tarafındaki geçmiş. Kimliğini yeniden kullanmak, menü asistanının “onun” neyi ifade ettiğini anlamasını sağlar.
+- **Yanıt**: metin ve araç çağrıları içerebilen tek bir turun sonucu. Metin yanıtı için `output_text` öğesini okuyun.
 
-Hizmet yaşam döngüsü ve diğer dillerdeki örnekler için [Microsoft Foundry istem aracısı hızlı başlangıç kılavuzuna](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) bakın.
+Hizmet yaşam döngüsü ve diğer dillerdeki örnekler için [Microsoft Foundry istem ajanı hızlı başlangıç kılavuzuna](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) bakın.
 
-**Kullanım Senaryoları**: Microsoft Foundry Agent Service, güvenli, ölçeklenebilir ve esnek yapay zekâ aracısı dağıtımı gerektiren kurumsal uygulamalar için tasarlanmıştır.
+**Kullanım Senaryoları**: Microsoft Foundry Agent Service, güvenli, ölçeklenebilir ve esnek yapay zekâ ajanı dağıtımı gerektiren kurumsal uygulamalar için tasarlanmıştır.
 
 ## Bu yaklaşımlar arasındaki fark nedir?
  
-Aralarında örtüşme var gibi görünüyor; ancak tasarımları, özellikleri ve hedef kullanım senaryoları bakımından bazı temel farklar bulunuyor:
+Aralarında örtüşme var gibi görünüyor; ancak tasarımları, yetenekleri ve hedef kullanım senaryoları bakımından bazı temel farklar bulunuyor:
  
-- **Microsoft Agent Framework (MAF)**: Yapay zekâ aracıları oluşturmak için üretime hazır bir SDK'dır. Araç çağırma, konuşma yönetimi ve Azure kimlik tümleştirmesi özelliklerine sahip aracılar oluşturmak için kolaylaştırılmış bir API sunar.
-- **Microsoft Foundry Agent Service**: Microsoft Foundry'deki aracılara yönelik bir platform ve dağıtım hizmetidir. Azure OpenAI, Azure AI Search, Bing Search ve kod yürütme gibi hizmetlerle yerleşik bağlantı sunar.
+- **Microsoft Agent Framework (MAF)**: Yapay zekâ ajanları oluşturmak için üretime hazır bir SDK'dır. Araç çağırma, konuşma yönetimi ve Azure kimlik tümleştirmesi özelliklerine sahip ajanları oluşturmak için kolaylaştırılmış bir API sunar.
+- **Microsoft Foundry Agent Service**: Microsoft Foundry'de ajanlara yönelik bir platform ve dağıtım hizmetidir. Azure OpenAI, Azure AI Search, Bing Search ve kod yürütme gibi hizmetlere yerleşik bağlantı sunar.
  
-Hâlâ hangisini seçeceğinizden emin değil misiniz?
+Hangisini seçeceğinizden hâlâ emin değil misiniz?
 
 ### Kullanım Senaryoları
  
-Bazı yaygın kullanım senaryolarına göz atarak size yardımcı olup olamayacağımızı görelim:
+Bazı yaygın kullanım senaryolarını inceleyerek size yardımcı olabilir miyiz, görelim:
  
-> S: Üretim ortamına yönelik yapay zekâ aracısı uygulamaları geliştiriyorum ve hızla başlamak istiyorum
+> S: Üretim ortamında kullanılacak yapay zekâ ajanı uygulamaları geliştiriyorum ve hızlıca başlamak istiyorum
 >
 
->C: Microsoft Agent Framework harika bir seçenektir. `FoundryChatClient` aracılığıyla, yalnızca birkaç satır kodla araçlara ve yönergelere sahip aracılar tanımlamanızı sağlayan basit, Python tarzı bir API sunar.
+>C: Microsoft Agent Framework harika bir seçimdir. Şu aracılığıyla basit, Python'a özgü bir API sunar: `FoundryChatClient` bu sayede yalnızca birkaç satır kodla araçlara ve yönergelere sahip ajanlar tanımlayabilirsiniz.
 
 >S: Search ve kod yürütme gibi Azure tümleştirmeleriyle kurumsal düzeyde dağıtıma ihtiyacım var
 >
-> A: Microsoft Foundry Agent Service en uygun seçenektir. Birden fazla model, Azure AI Search, Bing Search ve Azure Functions için yerleşik özellikler sağlayan bir platform hizmetidir. Foundry Portal'da aracılarını oluşturmayı ve geniş ölçekte dağıtmayı kolaylaştırır.
+> Y: Microsoft Foundry Agent Service en uygun seçenektir. Birden fazla model, Azure AI Search, Bing Search ve Azure Functions için yerleşik özellikler sunan bir platform hizmetidir. Foundry Portal'da aracılarını kolayca oluşturup geniş ölçekte dağıtmanı sağlar.
  
-> Q: Hâlâ kafam karıştı, bana sadece bir seçenek söyle
+> S: Hâlâ kafam karıştı, bana tek bir seçenek söyle
 >
-> A: Ajanlarınızı oluşturmak için Microsoft Agent Framework ile başlayın, ardından üretimde dağıtıp ölçeklendirmeniz gerektiğinde Microsoft Foundry Agent Service'i kullanın. Bu yaklaşım, kurumsal dağıtıma giden açık bir yola sahip olurken ajan mantığınız üzerinde hızlı yinelemeler yapmanızı sağlar.
+> Y: Aracılarını oluşturmak için Microsoft Agent Framework ile başla, ardından üretimde dağıtıp ölçeklendirmen gerektiğinde Microsoft Foundry Agent Service'i kullan. Bu yaklaşım, kurumsal dağıtıma giden açık bir yol sunarken aracı mantığın üzerinde hızlıca yineleme yapmanı sağlar.
  
 Temel farkları bir tabloda özetleyelim:
 
 | Framework | Odak | Temel Kavramlar | Kullanım Alanları |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | Araç çağırma özellikli yalınlaştırılmış ajan SDK'sı | Ajanlar, Araçlar, Azure Identity | Yapay zekâ ajanları oluşturma, araç kullanımı, çok adımlı iş akışları |
-| Microsoft Foundry Agent Service | Esnek modeller, kurumsal güvenlik, Kod üretimi, Araç çağırma | Modülerlik, İş Birliği, Süreç Düzenleme | Güvenli, ölçeklenebilir ve esnek yapay zekâ ajanı dağıtımı |
+| Microsoft Agent Framework | Araç çağırma özellikli, kolaylaştırılmış aracı SDK'sı | Aracılar, Araçlar, Azure Identity | Yapay zekâ aracıları oluşturma, araç kullanımı, çok adımlı iş akışları |
+| Microsoft Foundry Agent Service | Esnek modeller, kurumsal güvenlik, kod oluşturma, araç çağırma | Modülerlik, İş Birliği, Süreç Düzenleme | Güvenli, ölçeklenebilir ve esnek yapay zekâ aracı dağıtımı |
 
-## Microsoft ajan türlerine genel bakış
+## Microsoft aracı türlerine genel bakış
 
-Microsoft, ajanları platforma göre sınıflandırır; bu nedenle aynı sözcük farklı seçenekleri ifade edebilir. Şu soruyla başlayın: **düzenlemeyi ve çalışma zamanını kim yönetiyor — Microsoft mu, siz mi?** Düzenleme, sırada ne olacağına karar vermek demektir: bir model çağırmak, bir araç kullanmak ya da işi devretmek. Çalışma zamanı, bu adımları yürüten ortamdır.
+Microsoft, aracıları platforma göre sınıflandırır; bu nedenle aynı sözcük farklı seçenekleri ifade edebilir. Şu soruyla başla: **düzenlemeyi ve çalışma zamanını kim yönetiyor — Microsoft mu, sen mi?** Düzenleme, sırada ne olacağına karar vermek demektir: model çağırmak, araç kullanmak veya işi devretmek. Çalışma zamanı ise bu adımları yürüten ortamdır.
 
-Bu soruyu, Ders 01'deki davranış temelli ajan türlerinden ayrı tutun. Hedef odaklı bir seyahat asistanı birkaç farklı Microsoft platformunu kullanabilir. Burada, hedefini değiştirmiyor, onu nasıl oluşturup çalıştıracağınızı seçiyorsunuz. Önce ajanın yürütme sürecinin ne kadarını yönetmeniz gerektiğine karar verin, sonra platform seçeneklerini karşılaştırın.
+Bu soruyu, Ders 01'deki davranış temelli aracı türlerinden ayrı tut. Hedef odaklı bir seyahat asistanı, birkaç farklı Microsoft platformunu kullanabilir. Burada amacını değiştirmiyor, onu nasıl oluşturup çalıştıracağını seçiyorsun. Önce aracının yürütülmesinin ne kadarını yönetmen gerektiğine karar ver, ardından platform seçeneklerini karşılaştır.
 
 ### Microsoft 365 Copilot
 
-Kullanıcılarınız Microsoft 365 Copilot'ta çalışıyorsa, Copilot'ın kendi altyapısını genişletmekle kendi altyapısına sahip bir ajanı bağlamak arasında seçim yapın. Her iki yaklaşım da ajanı insanların çalıştığı yere taşıyabilir; önemli fark, modellerini ve düzenlemesini kimin kontrol ettiğidir.
+Kullanıcıların Microsoft 365 Copilot'ta çalışıyorsa Copilot'ın kendi altyapısını genişletmekle kendi altyapısına sahip bir aracı bağlamak arasında seçim yap. Her iki yaklaşım da aracıyı insanların çalıştığı yere taşıyabilir; temel fark, modellerini ve düzenlemesini kimin denetlediğidir.
 
-| Tür | Nedir? | Kim çalıştırır? | Şununla oluşturun |
+| Tür | Nedir | Kim çalıştırır | Şunlarla oluşturulur |
 | --- | --- | --- | --- |
-| Bildirimsel ajan | Copilot'ın düzenleyicisine ve modellerine talimatlarınızı, bilginizi ve eylemlerinizi ekler. Microsoft 365 güvenlik, uyumluluk ve Sorumlu Yapay Zekâ gereksinimlerini devralır. | Altyapıyı Microsoft 365'te Microsoft çalıştırır. Ek ajan barındırma gerekmez. | Agent Builder veya Copilot Studio; desteklenen profesyonel kod senaryoları için güncel öneri Work IQ Dev Tools'tur. |
-| Özel altyapı ajanı | Karmaşık, özerk veya ajanlar arası senaryolar için modelleri, düzenlemeyi, bilgiyi ve becerileri seçmenizi sağlar. | Seçtiğiniz altyapı, Copilot'ın yerleşik düzenlemesinin dışında çalışır. Özel çözümlerin Microsoft 365 dışında barındırılması gerekir; Copilot Studio yönetilen bir seçenek sunar. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+| Bildirim temelli aracı | Copilot'ın düzenleyicisine ve modellerine kendi talimatlarını, bilgini ve eylemlerini ekler. Microsoft 365 güvenlik, uyumluluk ve Sorumlu Yapay Zekâ gereksinimlerini devralır. | Altyapıyı Microsoft 365'te Microsoft çalıştırır. Ek aracı barındırma gerekmez. | Agent Builder veya Copilot Studio; desteklenen profesyonel kodlama senaryolarında güncel öneri Work IQ Dev Tools'tur. |
+| Özel altyapılı aracı | Karmaşık, özerk veya aracıdan aracıya senaryolar için modelleri, düzenlemeyi, bilgiyi ve becerileri seçmeni sağlar. | Seçtiğin altyapı, Copilot'ın yerleşik düzenlemesinin dışında çalışır. Özel çözümler Microsoft 365 dışında barındırılmalıdır; Copilot Studio ise yönetilen bir seçenek sunar. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
 
-Yalnızca ajanın göründüğü uygulamaya göre seçim yapmayın. Teams veya Outlook deneyimi, otomatik olarak bildirimsel ajan anlamına gelmez. Bu deneyimin arkasında kendi modellerinize ve düzenlemenize ihtiyacınız varsa, bunun yerine özel altyapı ajanını değerlendirin. Özel altyapı kullandığınızda, çözümünüzün güvenlik, uyumluluk ve Sorumlu Yapay Zekâ gereksinimlerini karşıladığından emin olmak da sizin sorumluluğunuzdadır.
+Yalnızca aracının göründüğü uygulamaya göre seçim yapma. Teams veya Outlook deneyimi, aracının bildirim temelli olduğu anlamına gelmez. Bu deneyimin arkasında kendi modellerine ve düzenlemene ihtiyacın varsa bunun yerine özel altyapılı bir aracı düşün. Özel altyapılı bir aracıyla çözümünün güvenlik, uyumluluk ve Sorumlu Yapay Zekâ gereksinimlerini karşılamasını sağlamak da senin sorumluluğundadır.
 
 ### Microsoft Foundry Agent Service
 
-Azure'da Foundry Agent Service, yapılandırma ile kod arasında benzer bir seçim sunar. İhtiyacınızı talimatlar, bir model ve araçlar tanımlıyorsa bir istem ajanı seçin. Uygulamanızın framework ve düzenleme sağlaması gerekiyorsa barındırılan ajanı seçin.
+Azure'da Foundry Agent Service, yapılandırma ile kod arasında benzer bir seçim sunar. İhtiyacını talimatlar, bir model ve araçlar karşılıyorsa istem aracısını seç. Uygulamanın framework'ü ve düzenlemeyi sağlaması gerekiyorsa barındırılan aracıyı seç.
 
-| Tür | Nedir? | Kim çalıştırır? | Şu durumda seçin |
+| Tür | Nedir | Kim çalıştırır | Şu durumda seç |
 | --- | --- | --- | --- |
-| İstem ajanı | Responses API aracılığıyla çağrılan, modelin, talimatların ve araçların sürümlenmiş bir yapılandırması. | Düzenlemeyi ve çalışma zamanını Foundry çalıştırır. | Düzenleme kodunu dağıtmadan en hızlı yolu istiyorsanız. |
-| Microsoft Copilot harness'ı ile istem ajanı (önizleme) | İsteğe bağlı, yönetilen bir harness çalışma zamanına sahip aynı istem ajanı türü. | Harness'ı ve yalıtılmış çalışma alanını Foundry çalıştırır. | Desteklenen çok adımlı dosya, araç veya beceri işlerine ihtiyacınız varsa ve önizleme sınırlamalarını kabul ediyorsanız. |
-| Ses tabanlı istem ajanı | Voice Live aracılığıyla bağlanan gerçek zamanlı bir ses ajanı. | Ses düzenlemesini Foundry yönetir. | Ses düzenlemesini barındırmadan sözlü etkileşimlere ihtiyacınız varsa. |
-| Barındırılan ajan | Microsoft Agent Framework veya LangGraph gibi kodunuz ve framework'ünüz bir kapsayıcıda çalışır. | Ajan mantığının sahibi sizsiniz; Foundry uç noktayı, kimliği, ölçeklendirmeyi ve gözlemlenebilirliği sağlar. | Kendi framework'ünüze, durumunuza, ara katman yazılımınıza veya çoklu ajan düzenlemenize ihtiyacınız varsa. Bu, kurstaki Agent Framework kodunun dağıtım yoludur. |
+| İstem aracısı | Responses API üzerinden çağrılan, modelin, talimatların ve araçların sürümlenmiş yapılandırması. | Düzenlemeyi ve çalışma zamanını Foundry yürütür. | Düzenleme kodu dağıtmadan en hızlı yolu istiyorsun. |
+| Microsoft Copilot altyapısını kullanan istem aracısı (önizleme) | İsteğe bağlı yönetilen altyapı çalışma zamanına sahip aynı istem aracısı türü. | Altyapıyı ve yalıtılmış çalışma alanını Foundry yürütür. | Desteklenen çok adımlı dosya, araç veya beceri çalışmalarına ihtiyacın var ve önizleme sınırlamalarını kabul ediyorsun. |
+| Ses tabanlı istem aracısı | Voice Live üzerinden bağlanan gerçek zamanlı ses aracısı. | Ses düzenlemesini Foundry yönetir. | Ses düzenlemesini barındırmadan sözlü etkileşimlere ihtiyacın var. |
+| Barındırılan aracı | Microsoft Agent Framework veya LangGraph gibi kodun ve framework'ün bir kapsayıcıda çalışır. | Aracı mantığının sahibi sensin; Foundry uç noktayı, kimliği, ölçeklendirmeyi ve gözlemlenebilirliği sağlar. | Kendi framework'üne, durumuna, ara katman yazılımına veya çok aracılı düzenlemeye ihtiyacın var. Bu, kurstaki Agent Framework kodunun dağıtım yoludur. |
 
-Foundry'yi çağırmak için kayıtlı bir ajan gerekmez. Uygulamanız her istekte modeli, talimatları ve araçları sağlıyorsa Responses API'yi doğrudan çağırın. Bu seçeneği kayıtlı bir istem ajanından ayrı tutun: ajan tanımı sürümlenmiş bir Foundry ajan kaynağında değil, uygulamanızda bulunur.
+Foundry'yi çağırmak, kaydedilmiş bir aracı gerektirmez. Uygulaman her istekte modeli, talimatları ve araçları sağlıyorsa Responses API'yi doğrudan çağır. Bu seçeneği kaydedilmiş bir istem aracısından ayrı tut: aracı tanımı, sürümlenmiş bir Foundry aracı kaynağında değil, uygulamanda bulunur.
 
 > [!NOTE]
-> Foundry bildirimsel iş akışları (önizleme) 1 Aralık 2026'da kullanımdan kaldırıldı. Bunun yerine Microsoft Agent Framework ile kod tabanlı düzenlemeyi kullanın. Bu kullanımdan kaldırma, barındırılan ajanlardaki kod tabanlı düzenlemeyi etkilemez. [İş akışı geçiş kılavuzuna](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code) bakın.
+> Foundry bildirim temelli iş akışları (önizleme) 1 Aralık 2026'da kullanımdan kaldırıldı. Bunun yerine Microsoft Agent Framework ile kod tabanlı düzenleme kullan. Bu kullanımdan kaldırma, barındırılan aracılardaki kod tabanlı düzenlemeyi etkilemez. Bkz. [iş akışlarını geçirme kılavuzu](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
 
-### Microsoft Copilot harness'ı — yeni bir ajan türü değil, bir çalışma zamanı
+### Microsoft Copilot altyapısı — yeni bir aracı türü değil, bir çalışma zamanı
 
-Harness, ajan döngüsünü çalıştıran ve modelin etrafında yer alan altyapıdır. **Microsoft Copilot harness'ı (önizleme)** çalışma zamanında sonraki adıma karar verir, araçları çağırır, becerileri uygular, dosyalarla korumalı alanda çalışır ve görevleri alt ajanlara devreder. Bu döngüyü ve korumalı alanı Microsoft çalıştırır; siz bilgiyi, becerileri ve araçları sağlarsınız.
+Altyapı, aracı döngüsünü yürüten model çevresindeki motordur. **Microsoft Copilot altyapısı (önizleme)** çalışma zamanında sonraki adıma karar verir, araçları çağırır, becerileri uygular, korumalı alandaki dosyalarla çalışır ve görevleri alt aracılara devreder. Bu döngüyü ve korumalı alanı Microsoft çalıştırır; bilgiyi, becerileri ve araçları sen sağlarsın.
 
-**Foundry'de (genel önizleme)**, 28 Ekim 2026'da duyurulan harness, istem ajanları için isteğe bağlı bir çalışma zamanıdır. Kaynağınız bir istem ajanı olarak kalır ve onu yine Responses API aracılığıyla çağırırsınız. Bu çalışma zamanını seçmek ajanın barındırılan bir ajana dönüşmesine neden olmaz.
+**Foundry'de (genel önizlemede)**, 28 Ekim 2026'da duyurulan altyapı, istem aracılar için isteğe bağlı bir çalışma zamanıdır. Kaynağın istem aracısı olarak kalır ve onu yine Responses API üzerinden çağırırsın. Bu çalışma zamanını seçmek aracını barındırılan aracıya dönüştürmez.
 
-`SKILL.md` ile klasörler halinde paketlenmiş yeniden kullanılabilir becerilerin yanı sıra yerleşik dosya sistemi, kabuk, web'den veri çekme ve alt ajan araçları ile desteklenen MCP araçlarını ekler. Her konuşma için ayrı bir korumalı alan çalışma alanı oluşturulur. Bu fikri [Ders 12'deki bağlam mühendisliğiyle](../12-context-engineering/README.md) ilişkilendirin: beceriler, ajana çalışmaları için yeniden kullanılabilir prosedürler ve destekleyici bağlam sağlar.
+Yerleşik dosya sistemi, kabuk, web'den veri alma ve alt aracı araçlarının yanı sıra desteklenen MCP araçlarını ve klasörler halinde paketlenmiş, yeniden kullanılabilir becerileri ekler `SKILL.md`. Her konuşmaya ayrı bir korumalı çalışma alanı ayrılır. Bu fikri [Ders 12'deki bağlam mühendisliğiyle](../12-context-engineering/README.md)ilişkilendir: beceriler, aracıya çalışması için yeniden kullanılabilir yordamlar ve destekleyici bağlam sağlar.
 
-**Copilot Studio'da (önizleme)** harness, standart harness'a bir alternatiftir. Açık konuşma konuları yazmak yerine ajanı doğal dille tanımlayın. Beceriler istem araçlarının, kancalar konuların yerini alır ve kod yorumlayıcı yerleşik olarak sunulur. Bellek (önizleme), önceki etkileşimlerden bağlam ekler; temel bellek kavramları için [Ders 13'e](../13-agent-memory/README.md) bakın. Bu ajanları oluşturmak, test etmek, değerlendirmek ve kullanmak, kullanıma dayalı faturalandırma yoluyla Copilot Credits tüketebilir.
+**Copilot Studio'da (önizlemede)**, altyapı, standart altyapının bir alternatifidir. Açık konuşma konuları yazmak yerine aracıyı doğal dille tanımlarsın. İstem araçlarının yerini beceriler, konuların yerini kancalar alır ve kod yorumlayıcı yerleşik olarak sunulur. Bellek (önizlemedeki) özelliği önceki etkileşimlerden bağlam ekler; temel bellek kavramları için [Ders 13'e](../13-agent-memory/README.md) bak. Bu aracıları oluşturmak, test etmek, değerlendirmek ve kullanmak, kullanıma dayalı faturalandırma üzerinden Copilot Kredisi tüketebilir.
 
-Seçmeden önce önizleme sınırlarını kontrol edin. Foundry'de harness'ı yalnızca ajanı oluştururken seçebilirsiniz; mevcut bir ajanı değiştiremezsiniz ve kendi modelinizi getirme desteklenmez. Copilot Studio'da da oluşturma sırasında seçim yaparsınız; ancak güncel belgeler, standart harness kullanan bir ajandan harness destekli ajan oluşturmayı destekler; geriye aktarım desteklenmez. İki platformun geçiş seçeneklerinin aynı olduğunu varsaymayın. Microsoft, Foundry harness önizlemesinin üretim iş yüklerinde kullanılmasını önermez.
+Seçmeden önce önizleme sınırlarını kontrol et. Foundry'de altyapıyı yalnızca aracıyı oluştururken seçebilirsin; mevcut bir aracıya geçiş yapamazsın ve kendi modelini getirme desteklenmez. Copilot Studio'da da oluşturma sırasında seçim yaparsın; ancak mevcut belgeler, standart altyapılı bir aracıdan altyapı destekli bir aracı oluşturmaya izin veriyor; ters yönde geçiş desteklenmiyor. İki platformun geçiş seçeneklerinin aynı olduğunu varsayma. Microsoft, Foundry altyapısı önizlemesinin üretim iş yüklerinde kullanılmasını önermiyor.
 
 ### Hangisini seçmeliyim?
 
-> Q: Ajanım Teams veya Outlook'ta yer alıyor ve her şeyi Microsoft'un çalıştırmasını istiyorum.
+> S: Aracım Teams veya Outlook'ta yer alıyor ve her şeyi Microsoft'un çalıştırmasını istiyorum.
 >
-> A: Microsoft 365 Copilot'ın altyapısını kullanan bir bildirimsel ajan seçin.
+> Y: Microsoft 365 Copilot'ın altyapısını kullanan bildirim temelli bir aracı seç.
 
-> Q: Azure'da yönetilen en hızlı ajanı istiyorum.
+> S: Azure'da hızlıca yönetilen bir aracı istiyorum.
 >
-> A: Foundry istem ajanıyla başlayın.
+> Y: Foundry istem aracısıyla başla.
 
-> Q: İstem ajanımın çok adımlı dosya, araç ve beceri çalışmalarına ihtiyacı var ve önizleme benim için uygun.
+> S: İstem aracımın çok adımlı dosya, araç ve beceri çalışmalarına ihtiyacı var ve önizleme sürümü benim için uygun.
 >
-> A: Microsoft Copilot harness'ına sahip bir istem ajanını (önizleme) değerlendirin.
+> Y: Microsoft Copilot altyapısını kullanan bir istem aracısını değerlendir (önizleme).
 
-> Q: Kendi framework'üme, durumuma, ara katman yazılımıma veya çoklu ajan düzenlememe ihtiyacım var.
+> S: Kendi framework'üme, duruma, ara katman yazılımına veya çok aracılı düzenlemeye ihtiyacım var.
 >
-> A: Foundry barındırılan ajanını seçin.
+> Y: Foundry'de barındırılan bir aracı seç.
 
-> Q: Kendi modellerime ve düzenlememe ihtiyacım var, ancak kullanıcılar ajanla Microsoft 365 Copilot'ta etkileşime geçiyor.
+> S: Kendi modellerime ve düzenlememe ihtiyacım var, ancak kullanıcılar aracıyla Microsoft 365 Copilot'ta etkileşim kuruyor.
 >
-> A: Özel altyapı ajanı seçin.
+> Y: Özel altyapılı bir aracı seç.
 
-Genel kural: **Microsoft'un beyni çalıştırmasını mı istiyorsunuz? Bildirimsel veya istem ajanı. Beyni kendiniz mi yönetmeniz gerekiyor? Özel altyapı veya barındırılan ajan.** Burada "beyin", yalnızca model seçimini değil, düzenlemeyi ifade eder.
+Genel kural: **Beyni Microsoft'un çalıştırmasını mı istiyorsun? Bildirim temelli veya istem aracısı. Beyni senin yönetmen mi gerekiyor? Özel altyapılı veya barındırılan aracı.** Burada "beyin", yalnızca model seçimini değil, düzenlemeyi ifade eder.
 
-### Bilgi kontrolü
+### Bilgini ölç
 
-**1. Microsoft Copilot harness'ı yeni bir ajan türü müdür?**
+**1. Microsoft Copilot altyapısı yeni bir aracı türü müdür?**
 
 <details>
 <summary>Yanıt</summary>
 
-Hayır. Bu bir çalışma zamanı seçeneğidir; Foundry istem ajanı, istem ajanı olarak kalır.
+Hayır. Bu bir çalışma zamanı seçeneğidir; Foundry istem aracısı, istem aracısı olarak kalır.
 </details>
 
-**2. Hangi Foundry ajan türü Microsoft Agent Framework kodunu dağıtır?**
+**2. Hangi Foundry aracı türü Microsoft Agent Framework kodunu dağıtır?**
 
 <details>
 <summary>Yanıt</summary>
 
-Barındırılan ajan.
+Barındırılan aracı.
 </details>
 
-**3. Hangi Microsoft 365 ajan türü Copilot'ın kendi düzenleyicisini kullanır?**
+**3. Hangi Microsoft 365 aracı türü Copilot'ın kendi düzenleyicisini kullanır?**
 
 <details>
 <summary>Yanıt</summary>
 
-Bildirimsel ajan.
+Bildirim temelli aracı.
 </details>
 
 ## Mevcut Azure ekosistemi araçlarımı doğrudan tümleştirebilir miyim, yoksa bağımsız çözümlere mi ihtiyacım var?
 
-Yanıt evet; mevcut Azure ekosistemi araçlarınızı özellikle Microsoft Foundry Agent Service ile doğrudan tümleştirebilirsiniz, çünkü bu hizmet diğer Azure hizmetleriyle sorunsuz çalışacak şekilde oluşturulmuştur. Örneğin Bing, Azure AI Search ve Azure Functions'ı tümleştirebilirsiniz. Microsoft Foundry ile de derin tümleştirme sunulur.
+Yanıt evet; mevcut Azure ekosistemi araçlarını, özellikle diğer Azure hizmetleriyle sorunsuz çalışacak şekilde tasarlanan Microsoft Foundry Agent Service ile doğrudan tümleştirebilirsin. Örneğin Bing'i, Azure AI Search'ü ve Azure Functions'ı tümleştirebilirsin. Microsoft Foundry ile de derin tümleştirme vardır.
 
-Microsoft Agent Framework ayrıca `FoundryChatClient` ve Azure kimliği aracılığıyla Azure hizmetleriyle tümleştirilir; böylece Azure hizmetlerini doğrudan ajan araçlarınızdan çağırabilirsiniz.
+Microsoft Agent Framework, Azure hizmetleriyle şu yollar üzerinden de tümleşir: `FoundryChatClient` ve Azure kimliği; böylece Azure hizmetlerini doğrudan aracı araçlarından çağırabilirsin.
 
 ## Örnek Kodlar
 
-Foundry not defteri için [kurs kurulumunu ve oturum açma denetimlerini](../00-course-setup/README.md#verify-your-setup) tamamlayın. Ayrı Azure OpenAI not defteri bir modeli doğrudan çağırır; burada başarılı bir çalıştırma, Foundry projenize erişiminiz olduğunu doğrulamaz.
+Foundry not defteri için şunları tamamla: [kurs kurulumu ve oturum açma kontrolleri](../00-course-setup/README.md#verify-your-setup). Ayrı Azure OpenAI not defteri doğrudan bir modeli çağırır; burada başarılı bir çalıştırma, Foundry projenize erişimi doğrulamaz.
 
-- Portal alıştırması: [Microsoft Foundry'de ajan oluşturma](./azure-ai-foundry-agent-creation.md)
+- Portal alıştırması: [Microsoft Foundry'de aracı oluştur](./azure-ai-foundry-agent-creation.md)
 - Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
-- Python: [Copilot harness'ı ile Foundry istem ajanı oluşturma ve çağırma (önizleme)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
-- Python: [Barındırılan bir Agent Framework ajanı dağıtma](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
+- Python: [Copilot altyapısıyla Foundry istem aracısı oluştur ve çağır (önizleme)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python: [Barındırılan Agent Framework aracısı dağıt](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
 - Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
-## Yapay Zekâ Ajanı Framework'leri Hakkında Daha Fazla Sorunuz mu Var?
+## Yapay Zekâ Aracı Framework'leri Hakkında Daha Fazla Sorunuz mu Var?
 
-Diğer öğrencilerle tanışmak, danışma saatlerine katılmak ve yapay zekâ ajanlarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) sunucusuna katılın.
+Şuraya katıl: [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) diğer öğrencilerle tanışmak, danışma saatlerine katılmak ve yapay zekâ aracılarıyla ilgili sorularının yanıtlarını almak için.
 
 ## Kaynaklar
 
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework'e genel bakış</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Microsoft 365 Copilot bildirimsel ve özel altyapı ajanlarını karşılaştırma</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Microsoft 365 Copilot bildirim temelli ve özel altyapılı aracıları karşılaştırma</a>
 - <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service'e genel bakış</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Microsoft Foundry'de istem ajanları</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Barındırılan ajan dağıtma</a>
-- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Microsoft Agent Framework barındırılan ajan örneği</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">İstem ajanlarıyla Microsoft Copilot harness'ını kullanma (önizleme)</a>
-- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Foundry'de Microsoft Copilot harness duyurusu (28 Ekim 2026)</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Copilot Studio'da Microsoft Copilot harness'ı (önizleme)</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Microsoft Foundry'de istem aracıları</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Barındırılan aracı dağıtma</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Microsoft Agent Framework barındırılan aracı örneği</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">İstem aracılarıyla Microsoft Copilot altyapısını kullanma (önizleme)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Foundry'de Microsoft Copilot altyapısı duyurusu (28 Ekim 2026)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Copilot Studio'da Microsoft Copilot altyapısı (önizleme)</a>
 
 ## Önceki Ders
 
-[Yapay Zekâ Ajanlarına ve Ajan Kullanım Senaryolarına Giriş](../01-intro-to-ai-agents/README.md)
+[Yapay Zekâ Aracılarına ve Aracı Kullanım Alanlarına Giriş](../01-intro-to-ai-agents/README.md)
 
 ## Sonraki Ders
 
-[Ajantik Tasarım Örüntülerini Anlama](../03-agentic-design-patterns/README.md)
+[Aracı Tabanlı Tasarım Örüntülerini Anlama](../03-agentic-design-patterns/README.md)
 
 ---
 

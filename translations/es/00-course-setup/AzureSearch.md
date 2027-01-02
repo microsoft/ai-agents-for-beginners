@@ -1,43 +1,43 @@
-# Guía de configuración de Foundry IQ (Azure AI Search)
+# Foundry IQ (Azure AI Search) Guía de configuración
 
-Esta guía configura un servicio y un índice de Azure AI Search para los ejemplos de búsqueda directa del curso. El nombre actual del producto es **Foundry IQ (Azure AI Search)**. Conectar un índice como herramienta administrada de un agente de Foundry es una integración independiente; consulta la [guía de la herramienta Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
+Esta guía configura un servicio y un índice de Azure AI Search para los ejemplos de búsqueda directa del curso. El nombre actual del producto es **Foundry IQ (Azure AI Search)**. Conectar un índice como herramienta administrada de agente de Foundry es una integración independiente; consulta la [guía de herramientas de Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Requisitos previos
 
-Antes de comenzar, asegúrate de tener lo siguiente:
+Antes de empezar, asegúrate de contar con lo siguiente:
 
 - Una suscripción de Azure. Si no tienes una suscripción de Azure, puedes crear una cuenta gratuita en [Cuenta gratuita de Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
 ## Paso 1: Crear una cuenta de Azure Storage
 
-1. Sigue estas instrucciones, [Crear una cuenta de Azure Storage](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), para crear una cuenta nueva de Azure Storage.
-   **NOTA**: Asegúrate de que el tipo de cuenta de Storage sea Standard General Purpose V2.
+1. Sigue estas instrucciones: [Crear una cuenta de almacenamiento de Azure](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal)para crear una nueva cuenta de Azure Storage.
+   **NOTA**: Asegúrate de que el tipo de cuenta de Storage sea «Standard General Purpose V2».
 
-## Paso 2: Crear un servicio de Foundry IQ (Azure AI Search)
+## Paso 2: Crear un servicio de Foundry IQ (Azure AI Search) servicio
 
 1. Inicia sesión en el [portal de Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
 2. En el panel de navegación de la izquierda, haz clic en **Crear un recurso**.
-3. En el cuadro de búsqueda, escribe "Azure AI Search" y selecciona **Azure AI Search** en la lista de resultados.
-4. Haz clic en el botón **Crear**.
-5. En la pestaña **Conceptos básicos**, proporciona la siguiente información:
+3. En el cuadro de búsqueda, escribe «Azure AI Search» y selecciona **Azure AI Search** en la lista de resultados.
+4. Haz clic en el botón **Crear** .
+5. En la pestaña **Conceptos básicos** , proporciona la siguiente información:
    - **Suscripción**: Selecciona tu suscripción de Azure.
    - **Grupo de recursos**: Crea un grupo de recursos nuevo o selecciona uno existente.
    - **Nombre del recurso**: Escribe un nombre único para el servicio de búsqueda.
    - **Región**: Selecciona la región más cercana a tus usuarios.
-   - **Nivel de precios**: Elige un nivel de precios que se adapte a tus necesidades. Puedes empezar con el nivel Gratis para realizar pruebas.
+   - **Plan de tarifa**: Elige un plan de tarifa que se ajuste a tus requisitos. Puedes empezar con el plan Gratis para realizar pruebas.
 6. Haz clic en **Revisar y crear**.
 7. Revisa la configuración y haz clic en **Crear** para crear el servicio de búsqueda.
 
-## Paso 3: Comenzar a usar Foundry IQ (Azure AI Search)
+## Paso 3: Empezar a usar Foundry IQ (Azure AI Search)
 
-1. Una vez completada la implementación, ve a tu servicio de búsqueda en el portal de Azure.
-2. En el panel de información general del servicio de búsqueda, copia la URL. Debería tener un aspecto como `https://<service-name>.search.windows.net`.
-3. **(Recomendado)** Habilita el acceso sin claves con Microsoft Entra ID (RBAC), como se muestra en el paso 4 a continuación; no se necesita ninguna clave. Los ejemplos de esta guía crean o actualizan índices y cargan documentos, lo que requiere los roles **Colaborador del servicio de búsqueda** y **Colaborador de datos del índice de búsqueda** (o, para la autenticación basada en claves, la **clave de administración principal**, no la clave de consulta). Solo si no puedes usar RBAC, abre el panel **Configuración > Claves** y copia la **clave de administración principal**.
-4. Sigue los pasos de la página de la [Guía de inicio rápido](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) para crear un índice, cargar datos y realizar una búsqueda.
+1. Cuando se complete la implementación, ve al servicio de búsqueda en el portal de Azure.
+2. En el panel de información general del servicio de búsqueda, copia la URL. Debe tener un aspecto similar a `https://<service-name>.search.windows.net`.
+3. **(Recomendado)** Habilita el acceso sin claves con Microsoft Entra ID (RBAC) como se muestra en el paso 4 a continuación; no se necesita ninguna clave. Los ejemplos de esta guía crean/y actualizan índices, y cargan documentos, lo que requiere los roles **Search Service Contributor** y **Search Index Data Contributor** o, para la autenticación basada en claves, el rol (o, para la autenticación basada en claves, la **clave de administrador principal** —no la clave de consulta). Si no puedes usar RBAC, abre el panel **Configuración > Claves** y copia la **clave de administrador principal**.
+4. Sigue los pasos de la página [Guía de inicio rápido](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) para crear un índice, cargar datos y realizar una búsqueda.
 
-## Paso 4: Usar las herramientas de Azure AI Search
+## Paso 4: Usar herramientas de Azure AI Search
 
-Azure AI Search se integra con varias herramientas para mejorar las funcionalidades de búsqueda. Puedes usar Azure CLI, el SDK de Python, el SDK de .NET y otras herramientas para configuraciones y operaciones avanzadas.
+Azure AI Search se integra con diversas herramientas para mejorar tus capacidades de búsqueda. Puedes usar Azure CLI, el SDK de Python, el SDK de .NET y otras herramientas para realizar configuraciones y operaciones avanzadas.
 
 ### Usar Azure CLI
 
@@ -57,11 +57,11 @@ Azure AI Search se integra con varias herramientas para mejorar las funcionalida
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    Con RBAC habilitado, los ejemplos del SDK de Python y de .NET que aparecen a continuación se autentican con `DefaultAzureCredential`, que usa tu sesión de `az login` durante el desarrollo local; no se necesita ninguna clave de administración. Consulta [Conectarse a Azure AI Search mediante roles](https://learn.microsoft.com/azure/search/search-security-rbac).
+    Con RBAC habilitado, los ejemplos de los SDK de Python y .NET que aparecen a continuación se autentican con `DefaultAzureCredential`, que utiliza tu `az login` sesión durante el desarrollo local, sin necesidad de una clave de administrador. Consulta [Conectarse a Azure AI Search mediante roles](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Alternativa) Autenticación basada en claves** — solo si no puedes usar RBAC, guarda también la clave de administración:
+4. **(Alternativa) Autenticación basada en claves** —solo si no puedes usar RBAC, almacena también la clave de administrador:
 
-#### Guarda el punto de conexión y la clave de API del servicio de Azure AI Search en variables de entorno.
+#### Almacena el punto de conexión y la clave de API de la instancia de Azure AI Search en variables de entorno.
 
    * **zsh / bash**
      ```bash
@@ -138,15 +138,15 @@ Azure AI Search se integra con varias herramientas para mejorar las funcionalida
 
 Para obtener información más detallada, consulta la siguiente documentación:
 
-- [Crear un servicio de Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
-- [Comenzar a usar Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [Herramienta Foundry IQ (Azure AI Search) para agentes](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [Crear un servicio de Foundry IQ (Azure AI Search) servicio](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Empezar a usar Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Foundry IQ (Azure AI Search) herramienta para agentes](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Conclusión
 
-Has configurado correctamente Azure AI Search mediante el portal de Azure y herramientas integradas. Ahora puedes explorar características y funcionalidades más avanzadas de Azure AI Search para mejorar tus soluciones de búsqueda.
+Has configurado correctamente Azure AI Search mediante el portal de Azure y has integrado herramientas. Ahora puedes explorar otras características y funcionalidades avanzadas de Azure AI Search para mejorar tus soluciones de búsqueda.
 
-Para obtener más ayuda, visita la [documentación de Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
+Para obtener más ayuda, visita la [documentación de Foundry IQ (Azure AI Search) documentación](https://learn.microsoft.com/azure/search/).
 
 ---
 

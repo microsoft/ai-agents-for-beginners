@@ -1,25 +1,25 @@
-# دليل إعداد Foundry IQ (Azure AI Search)
+# Foundry IQ (Azure AI Search) دليل الإعداد
 
-يضبط هذا الدليل خدمة Azure AI Search وفهرسًا لأمثلة البحث المباشر في الدورة التدريبية. اسم المنتج الحالي هو **Foundry IQ (Azure AI Search)**. يُعد توصيل فهرس كأداة مُدارة لوكيل Foundry تكاملًا منفصلًا؛ راجع [دليل أداة Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
+يضبط هذا الدليل خدمة Azure AI Search وفهرسًا لأمثلة البحث المباشر في الدورة. والاسم الحالي للمنتج هو **Foundry IQ (Azure AI Search)**. إن ربط فهرس كأداة مُدارة لوكيل Foundry تكامل منفصل؛ راجع [دليل أداة Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## المتطلبات الأساسية
 
 قبل البدء، تأكد من توفر ما يلي:
 
-- اشتراك Azure. إذا لم يكن لديك اشتراك Azure، يمكنك إنشاء حساب مجاني من [حساب Azure مجاني](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- اشتراك Azure. إذا لم يكن لديك اشتراك Azure، يمكنك إنشاء حساب مجاني من خلال [حساب Azure مجاني](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
 ## الخطوة 1: إنشاء حساب تخزين Azure
 
 1. اتبع هذه التعليمات، [إنشاء حساب تخزين Azure](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal)، لإنشاء حساب تخزين Azure جديد.
    **ملاحظة**: تأكد من أن نوع حساب التخزين هو Standard General Purpose V2.
 
-## الخطوة 2: إنشاء خدمة Foundry IQ (Azure AI Search)
+## الخطوة 2: إنشاء خدمة (Azure AI Search) من Foundry IQ
 
 1. سجّل الدخول إلى [مدخل Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
 2. في جزء التنقل الأيسر، انقر فوق **إنشاء مورد**.
-3. في مربع البحث، اكتب "Azure AI Search" وحدد **Azure AI Search** من قائمة النتائج.
-4. انقر فوق الزر **إنشاء**.
-5. في علامة التبويب **الأساسيات**، أدخل المعلومات التالية:
+3. في مربع البحث، اكتب «Azure AI Search» وحدد **Azure AI Search** من قائمة النتائج.
+4. انقر فوق الزر **إنشاء** .
+5. في علامة التبويب **الأساسيات** ، أدخل المعلومات التالية:
    - **الاشتراك**: حدد اشتراك Azure الخاص بك.
    - **مجموعة الموارد**: أنشئ مجموعة موارد جديدة أو حدد مجموعة موجودة.
    - **اسم المورد**: أدخل اسمًا فريدًا لخدمة البحث.
@@ -28,16 +28,16 @@
 6. انقر فوق **مراجعة + إنشاء**.
 7. راجع الإعدادات وانقر فوق **إنشاء** لإنشاء خدمة البحث.
 
-## الخطوة 3: بدء استخدام Foundry IQ (Azure AI Search)
+## الخطوة 3: بدء استخدام (Azure AI Search)
 
 1. بعد اكتمال النشر، انتقل إلى خدمة البحث في مدخل Azure.
-2. في جزء نظرة عامة على خدمة البحث، انسخ عنوان URL. ومن المفترض أن يكون بالشكل `https://<service-name>.search.windows.net`.
-3. **(موصى به)** فعّل الوصول دون مفاتيح باستخدام Microsoft Entra ID (RBAC) كما هو موضح في الخطوة 4 أدناه — فلا حاجة إلى مفتاح. تنشئ العينات الواردة في هذا الدليل الفهارس وتحدّثها، كما تحمّل المستندات، الأمر الذي يتطلب دورَي **مساهم خدمة البحث** و**مساهم بيانات فهرس البحث** (أو، للمصادقة المستندة إلى المفاتيح، **مفتاح المسؤول الأساسي** — وليس مفتاح الاستعلام). إذا تعذر عليك استخدام RBAC فقط، فافتح جزء **الإعدادات > المفاتيح** وانسخ **مفتاح المسؤول الأساسي**.
-4. اتبع الخطوات الواردة في صفحة [دليل البدء السريع](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) لإنشاء فهرس وتحميل البيانات وإجراء عملية بحث.
+2. في جزء نظرة عامة على خدمة البحث، انسخ عنوان URL. ويُفترض أن يبدو على النحو التالي `https://<service-name>.search.windows.net`.
+3. **(موصى به)** فعّل الوصول دون مفاتيح باستخدام Microsoft Entra ID (عبر RBAC) كما هو موضح في الخطوة 4 أدناه — دون الحاجة إلى مفتاح. تنشئ الأمثلة الواردة في هذا الدليل/الفهارس وتحدّثها وتحمل المستندات، وهذا يتطلب أدوار **Search Service Contributor** و **Search Index Data Contributor** ، (أو، للمصادقة باستخدام مفتاح، **مفتاح المسؤول الأساسي** — وليس مفتاح الاستعلام). وإذا تعذر عليك استخدام RBAC فقط، فافتح جزء **الإعدادات > المفاتيح** وانسخ **مفتاح المسؤول الأساسي**.
+4. اتبع الخطوات الواردة في صفحة [دليل البدء السريع](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) لإنشاء فهرس وتحميل البيانات وإجراء بحث.
 
 ## الخطوة 4: استخدام أدوات Azure AI Search
 
-يتكامل Azure AI Search مع أدوات مختلفة لتحسين إمكانات البحث لديك. يمكنك استخدام Azure CLI وPython SDK و.NET SDK وأدوات أخرى لإجراء عمليات وتهيئات متقدمة.
+يتكامل Azure AI Search مع أدوات متنوعة لتحسين إمكانات البحث لديك. يمكنك استخدام Azure CLI وPython SDK و.NET SDK وغيرها من الأدوات لإجراء تكوينات وعمليات متقدمة.
 
 ### استخدام Azure CLI
 
@@ -47,7 +47,7 @@
    ```bash
    az login
    ```
-3. **(موصى به) فعّل الوصول دون مفاتيح باستخدام Microsoft Entra ID (RBAC):**
+3. **(موصى به) فعّل الوصول دون مفاتيح باستخدام Microsoft Entra ID (عبر RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    عند تفعيل RBAC، تصادق عينات Python و.NET أدناه باستخدام `DefaultAzureCredential`، الذي يستخدم جلسة `az login` الخاصة بك أثناء التطوير المحلي — دون الحاجة إلى مفتاح مسؤول. راجع [الاتصال بـ Azure AI Search باستخدام الأدوار](https://learn.microsoft.com/azure/search/search-security-rbac).
+    عند تفعيل RBAC، تستخدم أمثلة Python و.NET الواردة أدناه للمصادقة `DefaultAzureCredential`، الذي يستخدم `az login` جلسة العمل أثناء التطوير المحلي — دون الحاجة إلى مفتاح مسؤول. راجع [الاتصال بـ Azure AI Search باستخدام الأدوار](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(بديل احتياطي) المصادقة المستندة إلى المفاتيح** — خزّن مفتاح المسؤول أيضًا فقط إذا تعذر عليك استخدام RBAC:
+4. **(بديل) المصادقة باستخدام مفتاح** — لا تستخدم هذا إلا إذا تعذر عليك استخدام RBAC، واحفظ مفتاح المسؤول أيضًا:
 
-#### تخزين كل من نقطة النهاية ومفتاح API لمثيل Azure AI Search في متغيرات البيئة.
+#### احفظ كلًا من نقطة النهاية ومفتاح API الخاصين بمثيل Azure AI Search في متغيرات البيئة.
 
    * **zsh / bash**
      ```bash
@@ -85,7 +85,7 @@
    pip install azure-search-documents azure-identity
    ```
 
-2. استخدم تعليمات Python البرمجية التالية لإنشاء فهرس وتحميل المستندات:
+2. استخدم شيفرة Python التالية لإنشاء فهرس وتحميل المستندات:
 
     ```python
     import os
@@ -126,27 +126,27 @@
 
 ### استخدام .NET SDK
 
-1. باستخدام .NET 10 SDK، نفّذ الأمر التالي لإنشاء فهرس وتحميل المستندات:
+1. باستخدام .NET 10 SDK، شغّل الأمر التالي لإنشاء فهرس وتحميل المستندات:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    تستخدم عينة .NET العنصر `DefaultAzureCredential`، الذي يمكنه استخدام تسجيل الدخول إلى Azure CLI من `az login` أثناء التطوير المحلي.
+    يستخدم نموذج .NET `DefaultAzureCredential`، ويمكنه استخدام تسجيل دخولك إلى Azure CLI من `az login` أثناء التطوير المحلي.
 
-2. راجع [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) للاطلاع على الحزم المثبتة والإصدار المحدد ومخطط الفهرس وتحميل المستندات والمصادقة الاختيارية المستندة إلى المفاتيح.
+2. راجع [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) للاطّلاع على الحزم المحددة ومخطط الفهرس وتحميل المستندات والمصادقة الاختيارية باستخدام مفتاح.
 
 لمزيد من المعلومات التفصيلية، راجع الوثائق التالية:
 
-- [إنشاء خدمة Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
-- [بدء استخدام Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [أداة Foundry IQ (Azure AI Search) للوكلاء](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [إنشاء خدمة (Azure AI Search) من Foundry IQ](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [بدء استخدام (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [أداة (Azure AI Search) من Foundry IQ للوكلاء](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## الخلاصة
 
 لقد أعددت Azure AI Search بنجاح باستخدام مدخل Azure ودمجت الأدوات. يمكنك الآن استكشاف المزيد من الميزات والإمكانات المتقدمة في Azure AI Search لتحسين حلول البحث لديك.
 
-للحصول على مزيد من المساعدة، تفضّل بزيارة [وثائق Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
+للحصول على مزيد من المساعدة، تفضل بزيارة [وثائق (Azure AI Search) من Foundry IQ](https://learn.microsoft.com/azure/search/).
 
 ---
 

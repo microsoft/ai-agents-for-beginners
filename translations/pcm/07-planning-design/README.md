@@ -1,6 +1,6 @@
 [![Planning Design Pattern](../../../translated_images/pcm/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Click di image wey dey top to watch video of dis lesson)_
+> _(Click di image wey dey up to watch video of dis lesson)_
 
 # Planning Design
 
@@ -8,46 +8,46 @@
 
 Dis lesson go cover
 
-* How to define one clear overall goal and break complex task into tasks wey you fit manage.
-* How to use structured output so responses go more reliable and machines fit read am.
-* How to use event-driven approach to handle tasks wey fit change and inputs wey no expect.
+* How to define one clear overall goal and break complex work into smaller tasks wey easy to manage.
+* How to use structured output to get responses wey reliable pass and machines fit read.
+* How to use event-driven approach to handle tasks wey dey change and inputs wey you no expect.
 
 ## Learning Goals
 
-After you finish dis lesson, you go understand:
+After you don finish dis lesson, you go understand how to:
 
-* How to identify and set overall goal for AI agent, so e go clearly know wetin e need achieve.
-* How to break complex task into smaller tasks wey you fit manage and arrange dem in logical order.
-* How to give agents the correct tools (e.g., search tools or data analytics tools), decide when and how dem go use am, and handle unexpected situations wey fit happen.
-* How to assess wetin subtasks achieve, measure performance, and repeat actions to improve the final output.
+* Identify and set one overall goal for AI agent, make sure e know clearly wetin e need to achieve.
+* Break complex work into smaller subtasks wey easy to manage, then arrange dem for logical order.
+* Give agents the correct tools (for example, search tools or data analytics tools), decide when and how dem go use dem, and handle unexpected situations wey come up.
+* Check wetin each subtask produce, measure performance, and repeat actions to improve the final result.
 
-## How to Define the Overall Goal and Break Down a Task
+## Defining the Overall Goal and Breaking Down a Task
 
-![How to Define Goals and Tasks](../../../translated_images/pcm/defining-goals-tasks.d70439e19e37c47a.webp)
+![Defining Goals and Tasks](../../../translated_images/pcm/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Most tasks for real life too complex to handle in one step. AI agent need one short objective to guide e planning and actions. For example, think about dis goal:
+Most tasks for real life too complex to handle for one step. AI agent need short, clear objective to guide how e plan and act. For example, consider dis goal:
 
     "Generate a 3-day travel itinerary."
 
-Even though e simple to state, e still need more work to make am clear. The clearer the goal be, the better the agent (and any human wey dey work with am) fit focus on getting the right result, like creating complete travel plan with flight options, hotel recommendations, and activity suggestions.
+Even though e simple to state, e still need make am clearer. The clearer the goal, the better the agent (and any human wey dey work together with am) fit focus on getting the correct result, like creating complete travel plan with flight options, hotel recommendations, and activity suggestions.
 
-### How to Break Task Down
+### Task Decomposition
 
-Big or complex tasks dey easier to manage when you split dem into smaller subtasks wey focus on goals.
-For the travel plan example, you fit break the goal into:
+Big or complex tasks dey easier to manage when you divide dem into smaller subtasks wey get clear goals.
+For the travel itinerary example, you fit break the goal into:
 
 * Flight Booking
 * Hotel Booking
 * Car Rental
 * Personalization
 
-You fit then give each subtask to agents or processes wey specialize for am. One agent fit specialize for searching for the best flight deals, another one fit focus on hotel bookings, and so on. One agent wey dey coordinate or dey work “downstream” fit then join these results together into one complete travel plan for the end user.
+You fit give each subtask to agents or processes wey specialize for am. One agent fit specialize for finding the best flight deals, another fit focus on hotel bookings, and so on. One coordinating or “downstream” agent fit gather all these results into one complete itinerary for the end user.
 
-Dis modular approach also make am possible to add improvements bit by bit. For example, you fit add agents wey specialize for Food Recommendations or Local Activity Suggestions and improve the travel plan over time.
+Dis modular approach also make am possible to improve things small small. For example, you fit add agents wey specialize for Food Recommendations or Local Activity Suggestions, then improve the itinerary as time dey go.
 
 ### Structured output
 
-Large Language Models (LLMs) fit generate structured output (e.g. JSON) wey downstream agents or services fit read and process more easily. Dis dey especially useful when plenty agents dey involved, because we fit carry out these tasks after we receive the planning output.
+Large Language Models (LLMs) fit generate structured output (for example, JSON) wey downstream agents or services fit parse and process more easily. Dis dey especially useful when many agents dey work together, because we fit carry out these tasks after we receive the planning output.
 
 Dis Python code example show simple planning agent wey dey break one goal into subtasks and generate structured plan:
 
@@ -113,15 +113,15 @@ pprint(json.loads(response_content))
 
 ### Planning Agent with Multi-Agent Orchestration
 
-For dis example, one Semantic Router Agent receive request from user (e.g., "I need a hotel plan for my trip.").
+For dis example, Semantic Router Agent receive request from user (for example, “I need a hotel plan for my trip.”).
 
 The planner then:
 
-* E Receive the Hotel Plan: The planner take the user's message and, based on system prompt (wey include the details of available agents), generate structured travel plan.
-* E List Agents and Their Tools: The agent registry keep list of agents (e.g., for flight, hotel, car rental, and activities) together with the functions or tools wey dem offer.
-* E Route the Plan to the Agents Weh Need Am: Depending on the number of subtasks, the planner either send the message straight to one agent wey specialize for am (for single-task situations) or coordinate through group chat manager for agents to work together.
-* E Summarize the Result: At the end, the planner summarize the plan wey e generate so e go clear.
-Dis Python code example show these steps:
+* Receive the Hotel Plan: The planner collect the user message and, based on system prompt (wey include details about available agents), e generate structured travel plan.
+* List Agents and Their Tools: The agent registry get list of agents (for example, for flight, hotel, car rental, and activities) together with the functions or tools wey dem provide.
+* Send the Plan to the Correct Agents: Depending on how many subtasks dey, the planner either send the message directly to one agent wey specialize for am (for cases wey get only one task) or coordinate through group chat manager so multiple agents fit work together.
+* Summarize the Result: At the end, the planner summarize the plan wey e generate so e go clear.
+Dis Python code sample show these steps:
 
 ```python
 
@@ -189,7 +189,7 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-Wetin come next na the output from the code wey dey before. You fit then use dis structured output to route to `assigned_agent` and summarize the travel plan for the end user.
+Wetin follow na the output from the code wey come before, and you fit use dis structured output to send am to `assigned_agent` and summarize the travel plan for the end user.
 
 ```json
 {
@@ -220,15 +220,15 @@ Wetin come next na the output from the code wey dey before. You fit then use dis
 }
 ```
 
-Complete the [Foundry notebook setup](../00-course-setup/README.md#verify-your-setup), then run the [planning notebook](./code_samples/07-python-agent-framework.ipynb). Dem simulate the booking tools; you no need credentials for travel services.
+Finish the [Foundry notebook setup](../00-course-setup/README.md#verify-your-setup), then run the [planning notebook](./code_samples/07-python-agent-framework.ipynb). The booking tools na simulation; you no need credentials for any travel service.
 
 ### Iterative Planning
 
-Some tasks need back-and-forth or planning again, where wetin one subtask achieve fit affect the next one. For example, if the agent discover data format wey e no expect while e dey book flights, e fit need to change e strategy before e move to hotel bookings.
+Some tasks need back-and-forth or new planning, where wetin one subtask produce dey affect the next one. For example, if the agent discover data format wey e no expect while e dey book flights, e fit need change strategy before e move on to hotel bookings.
 
-As well, feedback from user (e.g. person decide say e prefer earlier flight) fit make the agent plan again for part of the task. Dis flexible approach, wey dey repeat planning, make sure say the final solution match real-life limits and the way user preferences dey change.
+Also, feedback from user (for example, person decide say e prefer earlier flight) fit make the agent plan only part of the work again. Dis flexible, step-by-step approach make sure say the final solution match real-life limits and the user preferences as dem dey change.
 
-e.g sample code
+e.g. sample code
 
 ```python
 import os
@@ -256,25 +256,25 @@ response = client.create_response(
 # .. re-plan and send the tasks to respective agents
 ```
 
-For more complete planning, check out Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogpost</a> to solve complex tasks.
+For more complete planning, go check Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blog post</a> for solving complex tasks.
 
 ## Summary
 
-For dis article, we don look one example of how we fit create planner wey fit choose available agents wey we define, as things dey change. The Planner output dey break tasks down and assign agents so dem fit carry dem out. We assume say the agents fit use the functions/tools wey dem need to do the task. Apart from the agents, you fit add other patterns like reflection, summarizer, and round robin chat to customize am more.
+For dis article, we don look at example of how we fit create planner wey fit choose available agents as e need. The Planner output break the tasks down and assign agents so dem fit carry dem out. We assume say the agents fit use the functions/and tools wey dem need to do the task. Apart from agents, you fit add other patterns like reflection, summarizer, and round robin chat to customize am more.
 
-## Extra Resources
+## Additional Resources
 
-Magentic One - Generalist multi-agent system wey dey solve complex tasks and don get impressive results for plenty challenging agentic benchmarks. Reference: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. For dis implementation, the orchestrator dey create plans for specific tasks and give these tasks to the agents wey dey available. Apart from planning, the orchestrator dey also use tracking method to monitor how the task dey progress and plan again as e need.
+Magentic One na generalist multi-agent system wey dey solve complex tasks, and e don get impressive results for plenty challenging agentic benchmarks. Reference: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. For dis implementation, the orchestrator dey create plans for specific tasks and give the tasks to available agents. Apart from planning, the orchestrator dey also track progress and plan again when e need to.
 
-### You Get More Questions about Planning Design Pattern?
+### You Get More Questions about the Planning Design Pattern?
 
-Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet other learners, join office hours and get answers to your AI Agents questions.
+Join the [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet other learners, join office hours, and get answers to your questions about AI Agents.
 
-## Lesson Wey Come Before
+## Previous Lesson
 
-[How to Build AI Agents People Fit Trust](../06-building-trustworthy-agents/README.md)
+[Building AI Agents We Fit Trust](../06-building-trustworthy-agents/README.md)
 
-## Lesson Wey Come Next
+## Next Lesson
 
 [Multi-Agent Design Pattern](../08-multi-agent/README.md)
 

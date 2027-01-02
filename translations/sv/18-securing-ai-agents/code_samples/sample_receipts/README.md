@@ -1,24 +1,24 @@
-# Exempelkvittofiler
+# Exempelfiler för kvitton
 
-Fyra förgenererade kvittofiler för inspektion utan att köra notebooken.
+Fyra förgenererade kvittofiler för granskning utan att köra notebooken.
 
 | Fil | Vad det är |
 |---|---|
-| `01_valid_receipt.json` | Ett giltigt signerat kvitto för ett `lookup_flights` verktygssamtal. Verifiering returnerar Sant. |
-| `02_tampered_receipt.json` | Samma kvitto med ett fält ändrat efter signering. Verifiering returnerar Falskt. |
-| `03_chain_three_receipts.json` | En kedja av tre giltiga kvitton (sök, håll, boka) med `previous_receipt_hash` som länkar varje till föregående. |
-| `04_resigned_receipt.json` | Samma kvitto manipulerat och sedan omsignerat av en angripare, med angriparens egen publika nyckel inbäddad. Verifierar mot den nyckel som finns inuti. Fungerar inte mot utfärdarens nyckel. |
+| `01_valid_receipt.json` | Ett giltigt signerat kvitto för ett `lookup_flights` verktygsanrop. Verifieringen returnerar True. |
+| `02_tampered_receipt.json` | Samma kvitto med ett fält ändrat efter signeringen. Verifieringen returnerar False. |
+| `03_chain_three_receipts.json` | En kedja med tre giltiga kvitton (sökning, reservation, bokning) med `previous_receipt_hash` var och en länkad till den föregående. |
+| `04_resigned_receipt.json` | Samma kvitto manipulerat och sedan omsignerat av en angripare, med angriparens egen publika nyckel inbäddad. Verifieras mot nyckeln i kvittot. Misslyckas mot utfärdarens nyckel. |
 
-Filerna signerar lasten som kanoniska JCS-bytes direkt med Ed25519.
-SHA-256 används fortfarande för innehålls-summer och kvittokedjelänkar, inte som en
-extra förhash innan signering.
+Exempelfilerna signerar nyttolastens kanoniska JCS-byte direkt med Ed25519.
+SHA-256 används fortfarande för innehållsdigestar och länkar i kvittokedjan, men inte som en
+extra förhashning före signering.
 
 ## Verifiera exemplen
 
-I `18-signed-receipts.ipynb`, kör Setup och Sektionerna 1 till 3 först.
-Sektion 3 definierar `verify_chain`; Sektion 1 och 2 räcker inte ensamma.
+I `18-signed-receipts.ipynb`, kör Setup och avsnitt 1 till 3 först.
+Avsnitt 3 definierar `verify_chain`; enbart avsnitt 1 och 2 räcker inte.
 Kör sedan följande block i en ny cell, med notebookens arbetskatalog
-satt till `18-securing-ai-agents/code_samples`. Filsökvägarna för exemplen är relativa
+inställd på `18-securing-ai-agents/code_samples`. Sökvägarna till exempelfilerna nedan är relativa
 till den katalogen.
 
 ```python
@@ -53,55 +53,55 @@ print(f"Forged, checked against issuer key:  "
 
 ### Kontrollera exemplet utan Jupyter
 
-Från repository-roten, installera lektionens beroenden och kör:
+Installera lektionsberoendena från repositoryts rotkatalog och kör:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Dessa tester kör notebookens Python-exempel och exakt README-block
-ovan. De kontrollerar också att manipulation och icke-fasta nycklar avvisas av
-verifierarna. Tester hoppar över notebookens `%pip` setup-cell eftersom beroenden
-installeras separat. De ändrar inte notebook eller filer.
+De här testerna kör notebookens Python-exempel och exakt README-blocket
+ovan. De kontrollerar också att verifierarna avvisar manipulerade kvitton och nycklar som inte är fastlåsta. Testerna hoppar över notebookens
+verifierare. Testerna hoppar över notebookens `%pip` setup-cell eftersom beroendena
+installeras separat. De ändrar inte notebooken eller exempelfilerna.
 
-## Hur dessa genererades
+## Så här genererades de
 
-Exemplen använder samma kodväg som notebooken, med en fast signeringsnyckel
-och fasta tidsstämplar för byte-reproducerbarhet. För att återskapa:
+Exempelfilerna använder samma kodväg som notebooken, med en fast signeringsnyckel
+och fasta tidsstämplar för reproducerbarhet på bytenivå. Så här genererar du dem på nytt:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Skriptet finns på `generate_fixtures.py` i denna katalog.)
+(Skriptet finns på `generate_fixtures.py` i den här katalogen.)
 
-`../test_signed_receipts.py` kontrollerar allt detta automatiskt: den kör
-notebookens kod, verifierar dessa fyra filer med notebookens
-`verify_receipt` och `verify_chain`, och bekräftar att återskapande av
-exemplen ger identiska bytes. Från `code_samples`:
+`../test_signed_receipts.py` kontrollerar allt detta automatiskt: det kör
+notebookens kod, verifierar de här fyra exempelfilerna med notebookens
+`verify_receipt` och `verify_chain`, och bekräftar att en ny generering av
+exempelfilerna ger identiska byte. Från `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Vad studenter lär sig av att inspektera rå JSON
+## Vad studenter lär sig av att granska rå JSON
 
-Att läsa rå kvittoformat bygger upp intuition som cellerna i notebooken
-inte alltid ger. Studenter som skummar JSON märker ofta:
+Att läsa kvittoformatet i rå form ger en intuition som cellerna i notebooken
+inte alltid förmedlar. Studenter som skummar JSON ser ofta följande:
 
-1. Signaturen är en ogenomskinlig base64url-sträng, men varje annat fält är vanlig
+1. Signaturen är en ogenomskinlig base64url-sträng, men alla andra fält är vanlig
    läsbar JSON. Signaturen krypterar inte innehållet; den intygar det.
-2. `public_key` är inbäddad i kvittot, vilket gör filen
-   självförsörjande men är inte vad en granskare verifierar mot. Jämför
+2. Den `public_key` är inbäddad i kvittot, vilket gör filen
+   självförsörjande, men det är inte den en revisor verifierar mot. Jämför
    `02_tampered_receipt.json` med `04_resigned_receipt.json`: båda ändrades
-   efter signering, men det andra signerades om med angriparens
-   egen nyckel, så den verifierar mot den nyckel den bär. Den inbäddade nyckeln
-   visar att filen är internt konsekvent. Endast en nyckel erhållen
-   någon annanstans visar vem som utfärdade den.
-3. Att ändra ett enda tecken i något fält utanför `signature`, sedan
-   jämföra denna fil med `02_tampered_receipt.json` gör
-   bytesnivåmekanismen konkret.
+   efter signeringen, men den andra signerades om med angriparens
+   egen nyckel, så den verifieras mot nyckeln den innehåller. Den inbäddade nyckeln
+   visar att filen är internt konsekvent. Endast en nyckel som hämtats
+   från en annan källa visar vem som utfärdade den.
+3. Att ändra ett enda tecken i något fält utanför `signature`, och sedan
+   jämföra den här filen på nytt med `02_tampered_receipt.json`, gör mekanismen på
+   bytenivå konkret.
 
 ---
 

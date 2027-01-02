@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: အသုံးပြုပါသည်။ အသုံးပြုသူက စမ်းသပ်မှုများ၊ ရှာဖွေမှုများ သို့မဟုတ် သင်ခန်းစာများအတွက်
-  Jupyter notebook (`.ipynb`) များကို ဖန်တီးရန်၊ အခြေခံဖွဲ့စည်းရန် သို့မဟုတ် တည်းဖြတ်ရန်
-  တောင်းဆိုသောအခါ အသုံးပြုပါ။ ပါထည့်ထားသော ပုံစံများကို ဦးစားပေးအသုံးပြု၍ သန့်ရှင်းစင်ကြယ်သော
-  စတင်အသုံးပြုနိုင်သော notebook တစ်ခုဖန်တီးရန် helper script `new_notebook.py` ကို
-  လည်ပတ်ပါ။
 ---
-# Jupyter Notebook Skill
+# Jupyter Notebook ကျွမ်းကျင်မှု
 
-သန့်ရှင်းပြီး ပြန်လည်ထုတ်လုပ်နိုင်သော Jupyter notebooks များကို ရိုးရှင်းသိသာစွာ ဖန်တီးပါ — အဓိက အလုပ်ဆောင်ပုံ နှစ်မျိုးအတွက်။
+အဓိကအသုံးပြုမှုပုံစံ နှစ်မျိုးအတွက် သန့်ရှင်းပြီး ပြန်လည်ထုတ်လုပ်နိုင်သော Jupyter Notebook များကို ဖန်တီးပါ။
 
-- ဖြေဆိုလေ့လာမှုများနှင့် စူးစမ်းသုံးသပ်မှုပုံစံများ
-- လေ့ကျင့်သင်ကြားရေးနှင့် သင်ခန်းစာအဆင့်လိုက် လမ်းညွှန်မှုများ
+- စမ်းသပ်မှုများနှင့် စူးစမ်းလေ့လာဆန်းစစ်မှုများ
+- သင်ခန်းစာများနှင့် သင်ကြားရေးကို ဦးတည်သော အဆင့်ဆင့်လမ်းညွှန်မှုများ
 
-တူညီသော ဖွဲ့စည်းပုံနှင့် JSON မှားယွင်းမှုနည်းစေရန် အထုပ်ထဲပါရှိသည့် template များနှင့် helper script ကို မျှော်လင့်၍ အသုံးပြုပါ။
+ဖွဲ့စည်းပုံတစ်သမတ်တည်းရှိစေပြီး JSON အမှားများ လျော့နည်းစေရန် ပါဝင်ပြီးသား တမ်းပလိတ်များနှင့် အကူအညီပေးသည့် script ကို ဦးစားပေးအသုံးပြုပါ။
 
-## When to use
-- Create a new `.ipynb` notebook from scratch.
-- Convert rough notes or scripts into a structured notebook.
-- Refactor an existing notebook to be more reproducible and skimmable.
-- Build experiments or tutorials that will be read or re-run by other people.
+## အသုံးပြုရမည့်အချိန်
+- အသစ်တစ်ခု `.ipynb` ကို အစမှစ၍ ဖန်တီးပါ။
+- ကြမ်းတမ်းသော မှတ်စုများ သို့မဟုတ် script များကို စနစ်တကျဖွဲ့စည်းထားသော notebook အဖြစ် ပြောင်းလဲပါ။
+- ရှိပြီးသား notebook တစ်ခုကို ပြန်လည်ဖွဲ့စည်းပြီး ပိုမိုပြန်လည်ထုတ်လုပ်နိုင်ကာ လျင်မြန်စွာဖတ်ရှုနိုင်အောင် ပြုလုပ်ပါ။
+- အခြားသူများ ဖတ်ရှုမည် သို့မဟုတ် ပြန်လည်လုပ်ဆောင်မည့် စမ်းသပ်မှုများ၊ သင်ခန်းစာများကို တည်ဆောက်ပါ။
 
-## Decision tree
-- If the request is exploratory, analytical, or hypothesis-driven, choose `experiment`.
-- If the request is instructional, step-by-step, or audience-specific, choose `tutorial`.
-- If editing an existing notebook, treat it as a refactor: preserve intent and improve structure.
+## ဆုံးဖြတ်ချက်ချရန် လမ်းကြောင်း
+- တောင်းဆိုချက်သည် စူးစမ်းလေ့လာမှု၊ ဆန်းစစ်မှု သို့မဟုတ် ယူဆချက်ကို အခြေခံပါက `experiment`.
+- တောင်းဆိုချက်သည် သင်ကြားပို့ချမှု၊ အဆင့်ဆင့်လုပ်ဆောင်မှု သို့မဟုတ် သတ်မှတ်ထားသော ပရိသတ်အတွက် ရည်ရွယ်ပါက `tutorial`.
+- ရှိပြီးသား notebook ကို ပြင်ဆင်ရာတွင် ပြန်လည်ဖွဲ့စည်းမှုအဖြစ် သဘောထားပါ။ ရည်ရွယ်ချက်ကို ထိန်းသိမ်းပြီး ဖွဲ့စည်းပုံကို ပိုမိုကောင်းမွန်အောင် ပြုလုပ်ပါ။
 
-## Skill path (set once)
+## ကျွမ်းကျင်မှုလမ်းကြောင်း (တစ်ကြိမ်သာ သတ်မှတ်ရန်)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+အသုံးပြုသူအတွက် သတ်မှတ်ထားသော skill များကို `$CODEX_HOME/skills` (မူလသတ်မှတ်ချက်မှာ `~/.codex/skills`).
 
-## Workflow
-1. Lock the intent.
-အလုပ်ရည်ရွယ်ချက်ကို သတ်မှတ်ပါ — notebook အမျိုးအစားကို `experiment` သို့မဟုတ် `tutorial` အဖြစ် မှတ်ထားပါ။ ရည်ရွယ်ချက်၊ ပရိသတ်နှင့် "ပြီးပြည့်စုံ" ဖြစ်ခြင်း၏အခြေအနေကို ဖမ်းယူပါ။
+## လုပ်ငန်းစဉ်
+1. ရည်ရွယ်ချက်ကို တိတိကျကျ သတ်မှတ်ပါ။
+notebook အမျိုးအစားကို ဖော်ထုတ်ပါ။ `experiment` သို့မဟုတ် `tutorial`.
+ရည်မှန်းချက်၊ ပရိသတ်နှင့် “ပြီးမြောက်သည်” ဟု သတ်မှတ်နိုင်မည့် အခြေအနေကို မှတ်တမ်းတင်ပါ။
 
-2. Scaffold from the template.
-helper script ကို အသုံးပြုပြီး raw notebook JSON ကို ကိုယ်တိုင်ရေးသားရခြင်းမှ ရှောင်ရှားပါ။
+2. တမ်းပလိတ်မှ စတင်တည်ဆောက်ပါ။
+Notebook JSON ကို ကိုယ်တိုင်ရေးသားရခြင်းမှ ရှောင်ရှားရန် အကူအညီပေးသည့် script ကို အသုံးပြုပါ။
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,53 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Fill the notebook with small, runnable steps.
-တစ်ခုချင်းစီသော code cell ကို စည်းရုံးထားသော တစ်ဆင့်တည်းသော အလုပ်အပိုင်းအဖြစ်ထားပါ။ ရည်ရွယ်ချက်နှင့် မျှော်လင့်ထားသောရလဒ်ကို ရှင်းလင်းဖော်ပြသည့် ဆောင်းပါးကဏ္ဍများကို ထည့်ပါ။ စိတ်မကောင်းစေသော အထွတ်အထိပ် ထွက်ရှိမှုများကို ရှောင်ရှား၍ လိုအပ်လျှင် ကိုယ်စားပြု အကျဉ်းချုပ်ကို အသုံးပြုပါ။
+3. Notebook ကို သေးငယ်ပြီး လုပ်ဆောင်နိုင်သော အဆင့်များဖြင့် ဖြည့်သွင်းပါ။
+ကုဒ်ဆဲလ်တစ်ခုစီကို အဆင့်တစ်ဆင့်တည်းအပေါ် အာရုံစိုက်ထားပါ။
+ရည်ရွယ်ချက်နှင့် မျှော်လင့်ထားသော ရလဒ်ကို ရှင်းပြသည့် Markdown ဆဲလ်တိုများ ထည့်ပါ။
+အကျဉ်းချုပ်တိုတစ်ခုဖြင့် လုံလောက်ပါက ကြီးမားပြီး ဆူညံသော output များကို ရှောင်ပါ။
 
-4. Apply the right pattern.
-experiments များအတွက် `references/experiment-patterns.md` ကိုလိုက်နာပါ။ tutorials များအတွက် `references/tutorial-patterns.md` ကိုလိုက်နာပါ။
+4. သင့်လျော်သော ပုံစံကို လိုက်နာပါ။
+စမ်းသပ်မှုများအတွက် `references/experiment-patterns.md`.
+သင်ခန်းစာများအတွက် `references/tutorial-patterns.md`.
 
-5. Edit safely when working with existing notebooks.
-Notebook ဖွဲ့စည်းပုံကို ထိန်းသိမ်းပါ။ အထက်မှ အောက်သို့ စဉ်ဆက်တန်းကို တိုးချဲ့ခြင်းကောင်းမွန်လာမလားဆိုသော် မဟုတ်ရင် cell များကို ပြောင်းရွှေ့ခြင်းမှ ရှောင်ကြဉ်ပါ။ ပြန်လည်ရေးသားခြင်းမပြုမီ သက်သာသော အပြောင်းအလဲများကို ဖော်ဆောင်ပါ။ raw JSON ကို တည်းဖြတ်ရမည့်အခါ `references/notebook-structure.md` ကို အရင်ကြည့်ပါ။
+5. ရှိပြီးသား notebook များကို ပြင်ဆင်ရာတွင် ဘေးကင်းစွာ လုပ်ဆောင်ပါ။
+Notebook ၏ ဖွဲ့စည်းပုံကို ထိန်းသိမ်းပါ။ အပေါ်မှအောက်သို့ ဖတ်ရှုသည့် အကြောင်းအရာအစီအစဉ် ပိုမိုကောင်းမွန်စေခြင်းမရှိပါက ဆဲလ်များကို ပြန်စီခြင်းမှ ရှောင်ပါ။
+အပြည့်အစုံ ပြန်ရေးခြင်းထက် လိုအပ်သည့်နေရာကိုသာ တိတိကျကျ ပြင်ဆင်ပါ။
+JSON အကြမ်းကို မဖြစ်မနေ ပြင်ဆင်ရပါက `references/notebook-structure.md` ကို အရင်စစ်ဆေးပါ။
 
-6. Validate the result.
-ပတ်ဝန်းကျင်သည် ခွင့်ပြုပါက notebook ကို အစမှ အဆုံးထိ အလုပ်လုပ်ကြည့်ပါ။ အရေးယူ၍ စမ်းသပ်ခြင်း မဖြစ်နိုင်ပါက ထိုအခြေအနေကို သေချာ ဖော်ပြပြီး ဒေသတွင်းတွင် မည်သို့ စစ်ဆေးရမည်ကို ဖော်ပြပါ။ `references/quality-checklist.md` ပါရှိသည့် နောက်ဆုံးစစ်ဆေးစာရင်းကို အသုံးပြုပါ။
+6. ရလဒ်ကို အတည်ပြုပါ။
+ပတ်ဝန်းကျင်က ခွင့်ပြုပါက notebook ကို အပေါ်မှအောက်သို့ အစဉ်လိုက် လုပ်ဆောင်ပါ။
+လုပ်ဆောင်၍ မရပါက ထိုအချက်ကို ရှင်းလင်းစွာ ပြောပြီး စက်တွင်းတွင် အတည်ပြုရန် နည်းလမ်းကို ဖော်ပြပါ။
+နောက်ဆုံးစစ်ဆေးမှုစာရင်းကို အသုံးပြုပါ။ `references/quality-checklist.md`.
 
-## Templates and helper script
-- Templates live in `assets/experiment-template.ipynb` and `assets/tutorial-template.ipynb`.
-- The helper script loads a template, updates the title cell, and writes a notebook.
+## တမ်းပလိတ်များနှင့် အကူအညီပေးသည့် script
+- တမ်းပလိတ်များကို `assets/experiment-template.ipynb` နှင့် `assets/tutorial-template.ipynb`.
+- အကူအညီပေးသည့် script သည် တမ်းပလိတ်တစ်ခုကို ဖွင့်ကာ ခေါင်းစဉ်ဆဲလ်ကို ပြင်ဆင်ပြီး notebook တစ်ခုကို ရေးသားထုတ်ပေးသည်။
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+Script လမ်းကြောင်း-
+- `$JUPYTER_NOTEBOOK_CLI` (ထည့်သွင်းထားသည့် မူလတန်ဖိုး- `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Temp and output conventions
-- Use `tmp/jupyter-notebook/` for intermediate files; delete when done.
-- Write final artifacts under `output/jupyter-notebook/` when working in this repo.
-- Use stable, descriptive filenames (for example, `ablation-temperature.ipynb`).
+## ယာယီဖိုင်များနှင့် output များအတွက် သတ်မှတ်ချက်များ
+- ကို အသုံးပြုပါ။ `tmp/jupyter-notebook/` ကြားခံဖိုင်များအတွက်၊ ပြီးသွားလျှင် ဖျက်ပါ။
+- နောက်ဆုံးရလဒ်ဖိုင်များကို `output/jupyter-notebook/` ဤ repository တွင် လုပ်ဆောင်နေချိန်တွင် ထိုနေရာအောက်၌ သိမ်းဆည်းပါ။
+- တည်ငြိမ်ပြီး ဖော်ပြချက်ရှင်းလင်းသော ဖိုင်အမည်များကို အသုံးပြုပါ။ (ဥပမာ၊ `ablation-temperature.ipynb`).
 
-## Dependencies (install only when needed)
-Prefer `uv` for dependency management.
+## မှီခိုမှုများ (လိုအပ်သည့်အခါမှသာ ထည့်သွင်းပါ။)
+ကို ဦးစားပေးပါ။ `uv` မှီခိုမှုများကို စီမံရန်။
 
-Optional Python packages for local notebook execution:
+စက်တွင်းတွင် notebook လုပ်ဆောင်ရန် ရွေးချယ်နိုင်သော Python package များ-
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+ပါဝင်ပြီးသား scaffold script သည် Python standard library ကိုသာ အသုံးပြုပြီး အပိုမှီခိုမှုများ မလိုအပ်ပါ။
 
-## Environment
-No required environment variables.
+## ပတ်ဝန်းကျင်
+မဖြစ်မနေလိုအပ်သော ပတ်ဝန်းကျင် variable များ မရှိပါ။
 
-## Reference map
-- `references/experiment-patterns.md`: experiment structure and heuristics.
-- `references/tutorial-patterns.md`: tutorial structure and teaching flow.
-- `references/notebook-structure.md`: notebook JSON shape and safe editing rules.
-- `references/quality-checklist.md`: final validation checklist.
+## ကိုးကားချက်များ
+- `references/experiment-patterns.md`: စမ်းသပ်မှုဖွဲ့စည်းပုံနှင့် လက်တွေ့နည်းလမ်းများ။
+- `references/tutorial-patterns.md`: သင်ခန်းစာဖွဲ့စည်းပုံနှင့် သင်ကြားမှုအစီအစဉ်။
+- `references/notebook-structure.md`: notebook JSON ဖွဲ့စည်းပုံနှင့် ဘေးကင်းစွာ ပြင်ဆင်ခြင်းဆိုင်ရာ စည်းမျဉ်းများ။
+- `references/quality-checklist.md`: နောက်ဆုံးအတည်ပြုစစ်ဆေးမှုစာရင်း။
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-သတိပေးချက်:
-ဤစာရွက်စာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှုဖြစ်သည့် [Co-op Translator](https://github.com/Azure/co-op-translator) ဖြင့် ဘာသာပြန်ထားခြင်း ဖြစ်ပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်စေရန် ကြိုးစားသော်လည်း အလိုအလျောက် ဘာသာပြန်မှုများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါရှိနိုင်ကြောင်း မွတ်သိထားပေးပါ။ မူလစာရွက်စာတမ်းကို မူလဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အရင်းအမြစ်အဖြစ် ဆင်ခြင်သင့်ပါသည်။ အရေးကြီးသော အချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူ့ဘာသာပြန်သူအား အတည်ပြု၍ ဘာသာပြန်စေခြင်းကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုပြီး ဖြစ်ပေါ်လာသော နားမလည်မှုများ သို့မဟုတ် မှားယွင်းသော အဓိပ္ပာယ်ဖော်ပြချက်များအတွက် ကျွန်ုပ်တို့သည် တာဝန်မယူပါ။
+**ပြောကြားချက်**
+ဤစာတမ်းကို AI ဘာသာပြန်ဝန်ဆောင်မှု [Co-op Translator](https://github.com/Azure/co-op-translator) အသုံးပြု၍ ဘာသာပြန်ထားပါသည်။ ကျွန်ုပ်တို့သည် တိကျမှန်ကန်မှုအတွက် ကြိုးပမ်းနေသော်လည်း၊ စက်ကိရိယာဘာသာပြန်ခြင်းများတွင် အမှားများ သို့မဟုတ် မှားယွင်းချက်များ ပါဝင်နိုင်ကြောင်း သတိပြုပါရန် လိုအပ်ပါသည်။ မူလစာတမ်းကို မူရင်းဘာသာဖြင့်သာ ယုံကြည်စိတ်ချရသော အချက်အလက်အဖြစ် သတ်မှတ်သင့်သည်။ အရေးကြီးသည့် သတင်းအချက်အလက်များအတွက် ပရော်ဖက်ရှင်နယ် လူသားဘာသာပြန်သူဝန်ဆောင်မှုကို အကြံပြုပါသည်။ ဤဘာသာပြန်ချက်ကို အသုံးပြုခြင်းမှ ဖြစ်ပေါ်လာသော နားလည်မှုကွာခြားမှုများ သို့မဟုတ် မမှန်ကန်သော အသုံးပြုမှုများအတွက် ကျွန်ုပ်တို့ တာဝန်မခံပါ။
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

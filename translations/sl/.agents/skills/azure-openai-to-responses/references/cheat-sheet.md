@@ -1,8 +1,8 @@
-# Vpogledi API za odzive (Python + Azure OpenAI)
+# Plonk listek za Responses API (Python + Azure OpenAI)
 
-> Vsi spodnji odlomki predvidevajo `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` in da je `client` že inicializiran (glej nastavitev klienta).
+> Vsi spodnji izseki predpostavljajo `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` in `client` je že inicializiran (glejte nastavitev odjemalca).
 
-## Osnovni zahtevek
+## Osnovna zahteva
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Nastavitev klienta — EntraID (priporočeno)
+## Nastavitev odjemalca — EntraID (priporočeno)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Nastavitev klienta — API ključ
+## Nastavitev odjemalca — ključ API-ja
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Asinhrona nastavitev klienta — EntraID
+## Nastavitev asinhronega odjemalca — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Asinhrona nastavitev klienta — EntraID z eksplicitnim najemnikom (več-najemniški)
+## Nastavitev asinhronega odjemalca — EntraID z izrecno določenim najemnikom (z več najemniki)
 
-Ko je Azure OpenAI vir v **drugem najemniku** kot privzetem, posredujte `tenant_id` eksplicitno v poverilnico. To je pogosto v scenarijih razvoja/testiranja, kjer je najemnik razvijalca drugačen od najemnika vira.
+Ko je vir Azure OpenAI v **drugem najemniku** kot privzetem, poverilnici posredujte `tenant_id` izrecno. To je pogosto v razvojnih/in testnih scenarijih, kjer se domači najemnik razvijalca razlikuje od najemnika vira.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential za produkcijo (Azure Container Apps, App Service itd.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # upravljana identiteta, dodeljena uporabniku
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential za lokalni razvoj — izrecni tenant_id je ključnega pomena
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Veriga: najprej poskusi z upravljano identiteto, nato pa uporabi azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Migracija asinhronega klienta — prej/pozneje
+## Selitev asinhronega odjemalca — prej/potem
 
-Pred tem (zastarelo):
+Prej (opuščeno):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -114,7 +114,7 @@ resp = await client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Po tem:
+Potem:
 ```python
 from openai import AsyncOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Popolna sinhrona migracija — prej/pozneje
+## Celovita sinhrona selitev — prej/potem
 
-Pred tem (legacy — Azure OpenAI Chat Completions):
+Prej (zastarelo — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Po tem (Responses API — Azure OpenAI v1 endpoint):
+Potem (Responses API — končna točka Azure OpenAI v1):
 ```python
 from openai import OpenAI
 import os
@@ -188,7 +188,7 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # nova vrstica na koncu
+        print()  # newline at end
 ```
 
 ## Pretakanje (asinhrono)
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Pretakanje spletne aplikacije — oblika backend-do-frontend
+## Pretakanje v spletni aplikaciji — oblika od zaledja do čelnega dela
 
-Pri migraciji spletne aplikacije, ki pretaka SSE/JSONL na frontend, se **format serijalizacije backend-a** spremeni. Oblikujte nov izhod backend-a tako, da ohranja obstoječe vzorce dostopa frontend-a, da frontend ne potrebuje sprememb.
+Pri selitvi spletne aplikacije, ki pretaka SSE/JSONL v čelni del, se **oblika serializacije zaledja** spremeni. Novo obliko izhoda zaledja zasnujte tako, da ohrani obstoječe načine dostopa čelnega dela, da spremembe na čelnem delu ne bodo potrebne.
 
-**Prej** — Backend Chat Completions je običajno serijaliziral `choices[0]` slovar posameznega kosa:
+**Prej** — zaledje Chat Completions je običajno serializiralo vsak kos kot `choices[0]` slovar:
 ```python
-# Staro: serializiran popoln slovar izbire na kos
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Frontend bere: `response.delta.content` (globoka pot v objekt izbire).
+Čelni del bere: `response.delta.content` (globoko pot v objektu izbire).
 
-**Po tem** — Backend Responses API pošlje minimalno obliko, ki ohranja isto pot dostopa frontalnega dela:
+**Potem** — zaledje Responses API oddaja minimalno obliko, ki ohranja isto pot dostopa čelnega dela:
 ```python
-# Novo: oddajaj samo tisto, kar frontend potrebuje
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Frontend še vedno bere `response.delta.content` — **spremembe frontend-a niso potrebne**.
+Čelni del še vedno bere `response.delta.content` — **spremembe čelnega dela niso potrebne**.
 
-> **Ključni vpogled**: Oblika pretakanja Responses API (`event.type` + `event.delta`) je temeljno drugačna od Chat Completions (`chunk.choices[0].delta.content`). Vendar pa je vaš dogovor backend-do-frontend tisti, ki ga definirate sami. Oblikujte izhod backend-a tako, da ustreza pričakovanjem frontend-a.
+> **Ključna ugotovitev**: oblika pretakanja Responses API (`event.type` + `event.delta`) se bistveno razlikuje od Chat Completions (`chunk.choices[0].delta.content`). Toda pogodbo med zaledjem in čelnim delom določite sami. Obliko izhoda zaledja prilagodite temu, kar čelni del že pričakuje.
 
-## Zaporedje dogodkov pretakanja
+## Zaporedje dogodkov pri pretakanju
 
-Ko je `stream: true`, API odda dogodke v tem vrstnem redu:
-1. `response.created` – inicializiran odzivni objekt
-2. `response.in_progress` – generiranje se je začelo
-3. `response.output_item.added` – ustvarjen izhodni element
-4. `response.content_part.added` – začel se je del vsebine
-5. `response.output_text.delta` – besedilni kosi (več, vsak ima `delta: string`)
-6. `response.output_text.done` – generiranje besedila končano
-7. `response.content_part.done` – del vsebine končan
-8. `response.output_item.done` – izhodni element končan
-9. `response.completed` – celoten odziv dokončan
+Ko `stream: true`, API oddaja dogodke v tem vrstnem redu:
+1. `response.created` – inicializiran je objekt odziva
+2. `response.in_progress` – generiranje se začne
+3. `response.output_item.added` – ustvarjen je izhodni element
+4. `response.content_part.added` – začne se del vsebine
+5. `response.output_text.delta` – besedilni odseki (več; vsak ima `delta: string`)
+6. `response.output_text.done` – generiranje besedila je končano
+7. `response.content_part.done` – del vsebine je končan
+8. `response.output_item.done` – izhodni element je končan
+9. `response.completed` – celoten odziv je dokončan
 
-Za osnovno pretakanje besedila obravnavajte samo `response.output_text.delta` (za besedilne kose) in `response.completed` (za zaključek).
+Za osnovno pretakanje besedila obravnavajte samo `response.output_text.delta` (za besedilne odseke) in `response.completed` (za zaključek).
 
-## Ravnanje z napakami pri pretakanju v spletnih aplikacijah
+## Obravnava napak pri pretakanju v spletnih aplikacijah
 
-Pri pretakanju v spletni aplikaciji obkrožite asinhrono iteracijo z `try/except` in oddajajte napake v JSON formatu, da jih frontend lahko prikazuje prijazno (npr. omejitve hitrosti, začasne napake):
+Pri pretakanju v spletni aplikaciji asinhrono iteracijo ovijte v `try/except` in napake posredujte kot JSON, da jih lahko čelni del ustrezno prikaže (npr. omejitve hitrosti, začasne napake):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Zakaj je to pomembno**: Azure OpenAI vrača `429 Too Many Requests` med omejevanjem hitrosti. Brez `try/except` pretakanje tiho ugasne. Z njim frontend prejme `{"error": "Too Many Requests"}` in lahko prikaže poziv za ponovni poskus.
+> **Zakaj je to pomembno**: Azure OpenAI vrne `429 Too Many Requests` pri omejevanju hitrosti. Brez `try/except`, se pretakanje odziva neopazno prekine. Z njim čelni del prejme `{"error": "Too Many Requests"}` in lahko prikaže poziv za ponovni poskus.
 
-## Vrste dogodkov pretakanja (Python SDK)
+## Vrste dogodkov pretakanja (SDK Python)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
 ## Oblika pogovora
 ```python
-# API za odzive podpira format pogovora preko vhodnega polja
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,11 +293,11 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## Ravnanje z napako filtrov vsebin
+## Obravnava napak vsebinskega filtra
 
-Struktura telesa napake se je spremenila od Chat Completions do Responses API.
+Struktura telesa napake se je spremenila pri prehodu s Chat Completions na Responses API.
 
-Pred tem (Chat Completions):
+Prej (Chat Completions):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -305,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Po tem (Responses API):
+Potem (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 Ključne razlike:
-- Ovitek `innererror` je **izgubljen** — podrobnosti filtra vsebine so sedaj na vrhnji ravni `error.body`.
-- `content_filter_result` (ednina) → `content_filters` (množina), ki vsebuje `content_filter_results` (množina) v vsakem vnosu.
-- Vsak vnos v `content_filters` vsebuje `blocked`, `source_type` ter `content_filter_results` s podrobnostmi po kategorijah (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` ovojni objekt je **odstranjen** — podrobnosti vsebinskega filtra so zdaj na najvišji ravni v `error.body`.
+- `content_filter_result` (ednina) → `content_filters` (množinsko polje) ki vsebuje `content_filter_results` (množinsko) znotraj vsakega vnosa.
+- Vsak vnos v `content_filters` vsebuje `blocked`, `source_type`, in `content_filter_results` podrobnosti za posamezno kategorijo (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Celotna oblika telesa napake filtrov vsebin Responses API:
+Celotna oblika telesa napake vsebinskega filtra Responses API:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,11 +341,11 @@ Celotna oblika telesa napake filtrov vsebin Responses API:
 }
 ```
 
-## Migracija surovega HTTP (requests/httpx)
+## Selitev neposrednih zahtev HTTP (requests/httpx)
 
-Če aplikacija kliče Azure OpenAI REST neposredno namesto uporabe SDK:
+Če aplikacija kliče REST API Azure OpenAI neposredno namesto uporabe SDK-ja:
 
-Pred tem (Chat Completions):
+Prej (Chat Completions):
 ```python
 endpoint = f"{azure_endpoint}/openai/deployments/{deployment}/chat/completions?api-version=2024-03-01-preview"
 data = {
@@ -357,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-Po tem (Responses API):
+Potem (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Opomba**: `output_text` je priročna lastnost Python SDK `Response` objekta. Surovi REST JSON odgovor nima vrhnjega polja `output_text` — besedilo je v `output[0].content[0].text`.
+> **Opomba**: `output_text` je priročna lastnost objekta `Response` v SDK-ju Python. Odgovor REST v obliki surovega JSON-a nima polja na najvišji ravni `output_text` — besedilo je v `output[0].content[0].text`.
 
-## Večkratni pogovor (multi-turn conversation)
+## Večizmenski pogovor
 ```python
-# Zgradi pogovor z Responses API
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Dodaj odgovor asistenta v pogovor
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Nadaljuj pogovor
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Večkratni pogovor z različnimi vsebinami (eksplicitno `input_text`/`output_text`):
+Večizmenski pogovor z določeno vrsto vsebine (izrecno `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Večkratno pogovarjanje preko `previous_response_id` (alternativa)
+### Večizmenski pogovor prek `previous_response_id` (alternativa)
 
-Namesto, da ročno upravljate niz pogovorov, lahko verižite odzive
-na strežniški strani z `previous_response_id`. API shrani vsak odgovor in
-samodejno preda prejšnje vrstice.
+Namesto da sami upravljate polje pogovora, lahko odzive povežete
+na strani strežnika z uporabo `previous_response_id`. API shrani vsak odziv in
+samodejno doda prejšnje izmenjave na začetek.
 
 ```python
-# Prvi potez
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Naslednji potezi — samo pošljite novo uporabniško sporočilo + ID prejšnjega odgovora
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Kdaj uporabiti kateri pristop:**
+**Katero možnost uporabiti:**
 
 | Pristop | Prednosti | Slabosti |
 |---|---|---|
-| `input` niz (ročno) | Popoln nadzor nad zgodovino; možno rezanje/povzemanje; brez potrebe po shranjevanju strežniško (`store=False`) | Več kode; sami upravljate niz |
-| `previous_response_id` | Enostavnejša koda; samodejno verižanje | Zahteva `store=True` (privzeto); pogovor je shranjen na strežniški strani; ne morete spreminjati zgodovine med zavoji |
+| `input` polje (ročno) | Popoln nadzor nad zgodovino; mogoče jo je skrajšati/ali povzeti; shranjevanje na strani strežnika ni potrebno (`store=False`) | Več kode; polje upravljate sami |
+| `previous_response_id` | Preprostejša koda; samodejno povezovanje | Zahteva `store=True` (privzeto); pogovor je shranjen na strani strežnika; zgodovine med izmenjavami ni mogoče spreminjati |
 
-> **Opomba o migraciji:** Večina Chat Completions aplikacij že upravlja svojo lastno polje sporočil, zato je pretvorba v `input` niz bolj neposredna migracija 1:1. Uporabite `previous_response_id` za novo kodo ali ko ni potrebe po manipulaciji s zgodovino pogovora.
+> **Opomba o selitvi:** Večina aplikacij Chat Completions že upravlja svoje polje sporočil, zato je pretvorba v `input` polje bolj neposredna selitev 1 : 1. Uporabite `previous_response_id` za novo kodo ali kadar vam ni treba spreminjati zgodovine pogovora.
 
-## Modeli serije O (o1, o3-mini, o3, o4-mini)
+## Modeli za sklepanje serije O (o1, o3-mini, o3, o4-mini)
 
-Modeli serije O imajo posebne omejitve parametrov pri migraciji na Responses API.
+Modeli serije O imajo pri selitvi na Responses API posebne omejitve parametrov.
 
 ### Preslikava parametrov za serijo O
 
 | Chat Completions (serija O) | Responses API | Opombe |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Nastavite visoko (4096+) — števec razmišljalskih tokenov se upošteva pri omejitvi |
-| `reasoning_effort` | `reasoning.effort` | Ohranite kot je, če je prisoten (nizka/srednja/visoka) |
-| `temperature` | Odstranite ali nastavite na `1` | Serija O sprejema le `1` |
-| `top_p` | Odstranite | Ni podprto za serijo O |
-| `seed` | Odstranite | Ni podprto v Responses API |
+| `max_completion_tokens` | `max_output_tokens` | Nastavite visoko vrednost (4096+) — žetoni za sklepanje se štejejo v omejitev |
+| `reasoning_effort` | `reasoning.effort` | Če je prisoten, ohranite nespremenjenega (nizka/srednja/visoka) |
+| `temperature` | Odstranite ali nastavite na `1` | Serija O sprejema samo `1` |
+| `top_p` | Odstranite | Ni podprto v seriji O |
+| `seed` | Odstranite | V Responses API ni podprto |
 
-### Serija O prej/po
+### Serija O prej/potem
 
-Pred tem (Chat Completions z serijo O):
+Prej (Chat Completions z modeli serije O):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -471,7 +471,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Po tem (Responses API):
+Potem (Responses API):
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Opomba**: Modeli serije O lahko med razmišljanjem zbirajo izhodne podatke, preden pošljejo tekstovne delte. Pretakanje še vedno deluje, a prvi dogodek `response.output_text.delta` lahko pride po daljši zakasnitvi kot pri GPT modelih.
+> **Opomba**: Modeli serije O lahko med sklepanjem medpomnijo izhod, preden oddajo besedilne delte. Pretakanje še vedno deluje, vendar lahko prvi `response.output_text.delta` dogodek prispe z večjo zakasnitvijo kot pri modelih GPT.
 
-## Dostop do razmišljalskih tokenov
+## Dostop do žetonov za sklepanje
 ```python
-# Modeli sklepanja uporabljajo notranje sklepanja — lahko vidite, koliko sklepanjskih žetonov je bilo uporabljenih
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,7 +499,7 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Pomembno**: Uporabite `max_output_tokens=1000` (ne 50–200), da upoštevate notranji proces razmišljanja modelov. Model interno uporablja razmišljalske tokene pred generiranjem končnega izhoda.
+> **Pomembno**: Uporabite `max_output_tokens=1000` (ne 50–200) da upoštevate notranji proces sklepanja modelov za sklepanje. Model pred ustvarjanjem končnega izhoda interno uporablja žetone za sklepanje.
 
 ## Strukturiran izhod — JSON Schema
 ```python
@@ -529,23 +529,23 @@ print(data["answer"])
 
 ## Uporaba orodij
 
-- Določite funkcije v `tools` z **ploskim formatom Responses API** — `name`, `description` in `parameters` na vrhnji ravni (ne gnezdeni pod `function`).
-- Ko model zahteva klic orodja, ga izvedite v vaši aplikaciji in vključite rezultat orodja v naslednji zahtevek kot `function_call_output` element v `input`.
-- Ohranjajte minimalne sheme; preverjajte vnose pred izvedbo.
-- Pri uporabi `strict: true` morajo biti vse lastnosti navedene v `required` in `additionalProperties: false` je obvezno.
+- Določite funkcije v `tools` z uporabo **ravne oblike Responses API** — `name`, `description`, in `parameters` na najvišji ravni (ne ugnezdene pod `function`).
+- Ko model zahteva klic orodja, ga izvedite v svoji aplikaciji in rezultat orodja vključite v naslednjo zahtevo kot `function_call_output` element znotraj `input`.
+- Sheme naj bodo čim preprostejše; pred izvedbo preverite veljavnost vhodnih podatkov.
+- Pri uporabi `strict: true`morajo biti vse lastnosti navedene v `required` in `additionalProperties: false` je obvezen.
 
-> **⚠️ `pydantic_function_tool()` ni združljiv**: Pomočnik `openai.pydantic_function_tool()` še vedno generira staro gnezdeno obliko Chat Completions (`{"type": "function", "function": {"name": ...}}`). Ne uporabljajte ga z `responses.create()`. Določite sheme orodij ročno ali napišite ovijalnik za sploščitev izhoda.
+> **⚠️ `pydantic_function_tool()` ni združljiv**: Pomožni program `openai.pydantic_function_tool()` še vedno ustvari staro ugnezdeno obliko Chat Completions (`{"type": "function", "function": {"name": ...}}`). Ne uporabljajte ga z `responses.create()`. Sheme orodij določite ročno ali napišite ovijalnik, ki izhod pretvori v ravno obliko.
 
-### Format definicije orodja
+### Oblika definicije orodja
 
-Responses API uporablja **ploski** format orodja — `name`, `description`, `parameters` so vrhnje tipke (ne gnezdene pod `function`).
+Responses API uporablja **ravno** obliko orodja — `name`, `description`, `parameters` so ključi na najvišji ravni (niso ugnezdeni pod `function`).
 
-**Prej (Chat Completions — gnezdeno):**
+**Prej (Chat Completions — ugnezdeno):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Po tem (Responses API — plosko):**
+**Potem (Responses API — ravno):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-Z `strict: true` (izvrševanje sheme):
+Z uporabo `strict: true` (uveljavljanja sheme):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Vse lastnosti MORAJO biti naštete
-            "additionalProperties": False,   # Zahtevano za strogi način
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Krožni klic orodja (izvedba in vračanje rezultatov)
+### Celoten krog klica orodja (izvedite in vrnite rezultate)
 
-Ko model zahteva klic orodja, uporabite `response.output` elemente + `function_call_output` — **ne** vzorec Chat Completions `role: assistant` + `role: tool`.
+Ko model zahteva klic orodja, uporabite `response.output` elemente + `function_call_output` — **ne pa** vzorec Chat Completions `role: assistant` + `role: tool` .
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Dodajte elemente function_call modela v pogovor
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Zaženite vsak pripomoček in dodajte rezultate
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Pridobite končni odgovor z rezultati pripomočkov
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Primeri klicev orodij z malo primeri
+### Primeri klicev orodij z nekaj primeri
 
-Ko podajate nekaj primerov klicev orodij v `input`, uporabite `function_call` in `function_call_output` elemente. ID-ji morajo začeti z `fc_`.
+Pri podajanju primerov klicev orodij z nekaj primeri v `input`uporabite `function_call` in `function_call_output` elemente. ID-ji se morajo začeti z `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Primer vgrajenega spletnega iskanja
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -672,9 +672,9 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Vnos slike
+## Vnos slik
 
-Elementi vsebine slike spremenijo tip iz `image_url` v `input_image`, URL pa iz gnezdenega objekta v plosko niz.
+Elementi slikovne vsebine spremenijo vrsto iz `image_url` v `input_image`, URL pa se spremeni iz ugnezdenega objekta v raven niz.
 
 ### Vnos slike — prej (Chat Completions)
 ```python
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### Vnos slike — po tem (Responses API, URL)
+### Vnos slike — potem (Responses API, URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### Vnos slike — po tem (Responses API, base64)
+### Vnos slike — potem (Responses API, base64)
 ```python
 import base64
 
@@ -749,21 +749,21 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Ključne spremembe**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (gnezden objekt) → `"image_url": "..."` (ploski niz — bodisi HTTPS URL ali `data:image/...;base64,...` podatkovni URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **Ključne spremembe**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (ugnezdeni objekt) → `"image_url": "..."` (raven niz — bodisi HTTPS URL bodisi `data:image/...;base64,...` podatkovni URI), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Migracija Microsoft Agent Framework (MAF)
+## Microsoft Agent Framework (MAF) selitev
 
-**Najprej preverite svojo različico MAF** — migracija je odvisna od tega, ali ste na MAF 1.0.0+ ali beta/rc pred 1.0.0.
+**Najprej preverite različico MAF** — selitev je odvisna od tega, ali uporabljate MAF 1.0.0+ ali beta različico pred 1.0.0/rc.
 
-Za preverjanje: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+Preverite tako: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-V MAF 1.0.0+ `OpenAIChatClient` **že uporablja Responses API** — migracija ni potrebna.
+V MAF 1.0.0+ `OpenAIChatClient` **že uporablja Responses API** — selitev ni potrebna.
 
-Če koda uporablja legacy `OpenAIChatCompletionClient` (ki uporablja `chat.completions.create`), ga zamenjajte z `OpenAIChatClient`:
+Če kodna zbirka uporablja zastareli `OpenAIChatCompletionClient` (ki uporablja `chat.completions.create`), ga zamenjajte z `OpenAIChatClient`:
 
-Pred tem:
+Prej:
 ```python
 from agent_framework.openai import OpenAIChatCompletionClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -778,7 +778,7 @@ client = OpenAIChatCompletionClient(
 )
 ```
 
-Po tem:
+Potem:
 ```python
 from agent_framework.openai import OpenAIChatClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -793,17 +793,17 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF pred 1.0.0 (beta/rc izdaje)
+### MAF pred 1.0.0 (beta/izdaje rc)
 
-Pred 1.0.0 MAF je `OpenAIChatClient` uporabljal Chat Completions. Nadgradite na `agent-framework-openai>=1.0.0`, kjer `OpenAIChatClient` privzeto uporablja Responses API.
+V različicah MAF pred 1.0.0 `OpenAIChatClient` je uporabljal Chat Completions. Nadgradite na `agent-framework-openai>=1.0.0` kjer `OpenAIChatClient` privzeto uporablja Responses API.
 
-> **Opomba**: API-ji `Agent`, `MCPStreamableHTTPTool` in ostali MAF ostajajo nespremenjeni — spremeni se samo uvoz in instanciacija razreda klienta.
+> **Opomba**: Razredi `Agent`, `MCPStreamableHTTPTool`in drugi API-ji MAF ostanejo nespremenjeni — spremeni se samo uvoz in instanciranje razreda odjemalca.
 
-## Migracija LangChain (`langchain-openai`)
+## LangChain (`langchain-openai`) selitev
 
 Dodajte `use_responses_api=True` v `ChatOpenAI()`. Prav tako posodobite dostop do vsebine sporočila iz `.content` v `.text`.
 
-Pred tem:
+Prej:
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -819,12 +819,12 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... klic agenta ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
 
-Po tem:
+Potem:
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... klic agenta ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Ključne spremembe**: (1) `use_responses_api=True` v konstruktorju, (2) `.content` → `.text` na odzivnih sporočilih.
+> **Ključne spremembe**: (1) `use_responses_api=True` v konstruktorju, (2) `.content` → `.text` v sporočilih odziva.
 
 ---
 

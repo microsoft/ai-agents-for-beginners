@@ -1,6 +1,6 @@
-# Yanıtlar API Hızlı Referans Tablosu (Python + Azure OpenAI)
+# Responses API Başvuru Rehberi (Python + Azure OpenAI)
 
-> Aşağıdaki tüm örnekler `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` varsaymakta ve `client` zaten başlatılmıştır (bkz. istemci kurulumu).
+> Aşağıdaki tüm kod parçacıkları şunların `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` ve `client` önceden başlatıldığını varsayar (istemci kurulumuna bakın).
 
 ## Temel istek
 ```python
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Asenkron istemci kurulumu — EntraID
+## Eşzamansız istemci kurulumu — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Açık kiracı ile asenkron istemci kurulumu — EntraID (çok kiracılı)
+## Açık tenant ile eşzamansız istemci kurulumu — EntraID (çok kiracılı)
 
-Azure OpenAI kaynağı varsayılandan **farklı bir kiracıdayken**, `tenant_id` kimlik bilgilerine açıkça geçilmelidir. Bu, geliştirici ev kiracısı kaynak kiracısından farklı olduğu geliştirici/test senaryolarında yaygındır.
+Azure OpenAI kaynağı varsayılandan **farklı bir kiracıdaysa** kimlik bilgisine açıkça iletin. Bu, geliştiricinin ana kiracısının kaynak kiracısından farklı olduğu geliştirme `tenant_id` senaryolarında yaygındır. Kimlik bilgisine açıkça iletin. Bu, geliştiricinin ana kiracısının kaynak kiracısından farklı olduğu geliştirme/test senaryolarında yaygındır.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# Üretim için ManagedIdentityCredential (Azure Container Apps, App Service, vb.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # kullanıcıya atanmış yönetilen kimlik
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# Yerel geliştirme için AzureDeveloperCliCredential — açıkça belirtilmiş tenant_id kritik önemdedir
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Zincir: önce yönetilen kimliği dene, başarısız olursa azd CLI'ya geçiş yap
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Asenkron istemci göçü — önce/sonra
+## Eşzamansız istemci geçişi — önce/sonra
 
-Önce (kullanımdan kaldırıldı):
+Önce (kullanımdan kaldırılmış):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Tam senkron göç — önce/sonra
+## Tam eşzamanlı geçiş — önce/sonra
 
-Önce (eski — Azure OpenAI Sohbet Tamamlamaları):
+Önce (eski — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Sonra (Yanıtlar API — Azure OpenAI v1 uç noktası):
+Sonra (Responses API — Azure OpenAI v1 uç noktası):
 ```python
 from openai import OpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Akış (senkron)
+## Akış (eşzamanlı)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # satır sonunda yeni satır
+        print()  # newline at end
 ```
 
-## Akış (asenkron)
+## Akış (eşzamansız)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Web uygulaması akışı — arka uçtan ön uca yapı
+## Web uygulamasında akış — arka uçtan ön uca veri biçimi
 
-SSE/JSONL akışını ön uca gönderen bir web uygulaması taşınırken, **arka uç serileştirme formatı** değişir. Yeni arka uç çıktısını, ön ucun mevcut erişim desenlerini koruyacak şekilde tasarlayın; böylece ön uçta değişiklik gerekmez.
+Bir web uygulamasını ön uca SSE/JSONL akışı sağlayacak şekilde geçirirken, **arka uç serileştirme biçimi** değişir. Ön ucun değişiklik gerektirmemesi için yeni arka uç çıktısını, ön ucun mevcut erişim kalıplarını koruyacak şekilde tasarlayın.
 
-**Önce** — Sohbet Tamamlamaları arka ucu genellikle her parçanın `choices[0]` sözlüğünü serileştirirdi:
+**Önce** — Chat Completions arka ucu genellikle her parçanın `choices[0]` sözlüğünü serileştirirdi:
 ```python
-# Eski: parça başına serileştirilmiş tam seçim sözlüğü
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Ön uç okuma: `response.delta.content` (choice nesnesinde derin bir yol).
+Ön uç okuması: `response.delta.content` (seçim nesnesindeki derin yol).
 
-**Sonra** — Yanıtlar API arka ucu aynı ön uç erişim yolunu korunacak minimal bir yapı yayınlar:
+**Sonra** — Responses API arka ucu, aynı ön uç erişim yolunu koruyan minimal bir biçim üretir:
 ```python
-# Yeni: sadece ön yüzün ihtiyacı olanı yayınla
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Ön uç hala `response.delta.content` okur — **ön uçta değişiklik gerekmez**.
+Ön uç hâlâ şunu okur `response.delta.content` — **ön uçta değişiklik gerekmez**.
 
-> **Ana çıkarım**: Yanıtlar API akış yapısı (`event.type` + `event.delta`) Sohbet Tamamlamaları (`chunk.choices[0].delta.content`) temelinden farklıdır. Ancak arka uçtan ön uca sözleşmeniz size aittir. Arka uç çıktısını, ön ucun zaten beklediği şekilde şekillendirin.
+> **Temel bilgi**: Responses API akış biçimi (`event.type` + `event.delta`) temelden farklıdır; Chat Completions biçimiyle aynı değildir (`chunk.choices[0].delta.content`). Ancak arka uçtan ön uca sözleşmeyi siz belirlersiniz. Arka uç çıktısını, ön ucun zaten beklediği biçime göre düzenleyin.
 
-## Akış olay dizisi
+## Akış olaylarının sırası
 
-`stream: true` olduğunda API bu sırayla olaylar gönderir:
+şu olduğunda `stream: true`, API olayları şu sırayla üretir:
 1. `response.created` – yanıt nesnesi başlatıldı
 2. `response.in_progress` – üretim başladı
 3. `response.output_item.added` – çıktı öğesi oluşturuldu
-4. `response.content_part.added` – içerik parçası başladı
-5. `response.output_text.delta` – metin parçacıkları (birden çok, her biri `delta: string` içerir)
+4. `response.content_part.added` – içerik bölümü başladı
+5. `response.output_text.delta` – metin parçaları (birden çok; her birinde `delta: string`)
 6. `response.output_text.done` – metin üretimi tamamlandı
-7. `response.content_part.done` – içerik parçası tamamlandı
+7. `response.content_part.done` – içerik bölümü tamamlandı
 8. `response.output_item.done` – çıktı öğesi tamamlandı
-9. `response.completed` – tam yanıt tamamlandı
+9. `response.completed` – yanıtın tamamı tamamlandı
 
-Temel metin akışı için, sadece `response.output_text.delta` (metin parçaları için) ve `response.completed` (tamamlama için) ele alınmalıdır.
+Temel metin akışı için yalnızca şunları işleyin: `response.output_text.delta` (metin parçaları için) ve `response.completed` (tamamlanma için).
 
-## Web uygulamalarında akış hata yönetimi
+## Web uygulamalarında akış hatalarının işlenmesi
 
-Akış yaparken, asenkron yinelemeyi `try/except` içine alın ve hataları JSON olarak iletin, böylece ön uç sakin bir şekilde gösterebilir (örneğin, hız limiti, geçici hatalar):
+Bir web uygulamasında akış sağlarken eşzamansız yinelemeyi şununla sarın: `try/except` ve hataları JSON olarak iletin; böylece ön uç bunları düzgün biçimde gösterebilir (ör. hız sınırı aşımları, geçici hatalar):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Neden önemli**: Azure OpenAI hız limitlerinde `429 Too Many Requests` döner. `try/except` olmadan, akış yanıtı sessizce sonlanır. `try/except` ile ön uç `{"error": "Too Many Requests"}` alır ve tekrar deneme uyarısı gösterebilir.
+> **Bunun önemi**: Azure OpenAI, hız sınırlaması sırasında `429 Too Many Requests` döndürür. Şu olmadan `try/except`, akış yanıtı sessizce sonlanır. Bununla ön uç `{"error": "Too Many Requests"}` alır ve yeniden deneme istemi gösterebilir.
 
-## Akış olay türleri (Python SDK)
+## Akış olay türleri (Python SDK'sı)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
-## Konuşma formatı
+## Konuşma biçimi
 ```python
-# Responses API, giriş dizisi aracılığıyla sohbet formatını destekler
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,11 +293,11 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## İçerik filtresi hata yönetimi
+## İçerik filtresi hatalarının işlenmesi
 
-Hata gövdesi yapısı Chat Tamamlamalarından Yanıtlar API'ye değişti.
+Hata gövdesinin yapısı, Chat Completions'tan Responses API'ye geçerken değişti.
 
-Önce (Chat Tamamlamalar):
+Önce (Chat Completions):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -305,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Sonra (Yanıtlar API):
+Sonra (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 Temel farklar:
-- `innererror` sarmalayıcısı **kaldırıldı** — içerik filtresi detayları artık `error.body` üst seviyesinde.
-- `content_filter_result` (tekil) → `content_filters` (çoğul dizi) ve her girdi içinde `content_filter_results` (çoğul).
-- `content_filters` içindeki her girdi `blocked`, `source_type` ve kategoriye göre ayrıntılar (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`) içeren `content_filter_results` içerir.
+- `innererror` sarmalayıcı **kaldırıldı** — içerik filtresi ayrıntıları artık en üst düzeyde `error.body`.
+- `content_filter_result` (tekil) → `content_filters` (çoğul dizi) içeren `content_filter_results` (çoğul) her girdinin içinde.
+- Her girdi `content_filters` şunları içerir `blocked`, `source_type`ve `content_filter_results` kategori başına ayrıntılarla birlikte (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Yanıtlar API içerik filtresi hata gövdesi tam şekli:
+Responses API içerik filtresi hata gövdesinin tam biçimi:
 ```json
 {
   "message": "The response was filtered...",
@@ -343,9 +343,9 @@ Yanıtlar API içerik filtresi hata gövdesi tam şekli:
 
 ## Ham HTTP geçişi (requests/httpx)
 
-Uygulama SDK yerine doğrudan Azure OpenAI REST çağırıyorsa:
+Uygulama SDK'yı kullanmak yerine Azure OpenAI REST API'sini doğrudan çağırıyorsa:
 
-Önce (Chat Tamamlamalar):
+Önce (Chat Completions):
 ```python
 endpoint = f"{azure_endpoint}/openai/deployments/{deployment}/chat/completions?api-version=2024-03-01-preview"
 data = {
@@ -357,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-Sonra (Yanıtlar API):
+Sonra (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Not**: `output_text`, Python SDK'sındaki `Response` nesnesinin kolaylık özelliğidir. Ham REST JSON yanıtı üst seviyede `output_text` alanı barındırmaz — metin `output[0].content[0].text` konumundadır.
+> **Not**: `output_text` Python SDK'sının `Response` nesnesindeki bir kolaylık özelliğidir. Ham REST JSON yanıtında üst düzey bir `output_text` alanı yoktur — metin şu konumdadır: `output[0].content[0].text`.
 
-## Çok aşamalı konuşma
+## Birden çok turlu konuşma
 ```python
-# Yanıtlar API'si ile bir konuşma oluşturun
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Asistanın yanıtını konuşmaya ekle
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Konuşmaya devam et
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Türlendirilmiş çok aşamalı (açık `input_text`/`output_text`):
+İçerik türü belirtilen, birden çok turlu konuşma (açık `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### `previous_response_id` ile çok aşamalı (alternatif)
+### kullanarak birden çok turlu konuşma `previous_response_id` (alternatif)
 
-Konuşma dizisini kendiniz yönetmek yerine, yanıtları
-sunucu tarafında `previous_response_id` kullanarak zincirleyebilirsiniz. API her yanıtı saklar ve
-önceki dönüşleri otomatik olarak başa ekler.
+Konuşma dizisini kendiniz yönetmek yerine yanıtları zincirleyebilirsiniz
+sunucu tarafında `previous_response_id`. API her yanıtı saklar ve
+önceki turları otomatik olarak başa ekler.
 
 ```python
-# İlk tur
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Sonraki turlar — sadece yeni kullanıcı mesajını + önceki yanıt kimliğini geçirin
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Ne zaman hangisi kullanılır:**
+**Hangisi ne zaman kullanılmalı:**
 
-| Yöntem | Artıları | Eksileri |
+| Yaklaşım | Artılar | Eksiler |
 |---|---|---|
-| `input` dizisi (manuel) | Geçmiş üzerinde tam kontrol; kırpma/özetleme yapılabilir; sunucu tarafı depolama gerekmez (`store=False`) | Daha fazla kod; diziyi siz yönetirsiniz |
-| `previous_response_id` | Daha basit kod; otomatik zincirleme | `store=True` (varsayılan) olmalı; konuşma sunucu tarafında saklanır; dönüşler arasında geçmiş düzenlenemez |
+| `input` dizi (elle) | Geçmiş üzerinde tam denetim; geçmişi kısaltabilir/özetleyebilirsiniz; sunucu tarafında depolama gerekmez (`store=False`) | Daha fazla kod; diziyi siz yönetirsiniz |
+| `previous_response_id` | Daha basit kod; otomatik zincirleme | Gerektirir `store=True` (varsayılan); konuşma sunucu tarafında saklanır; turlar arasında geçmiş değiştirilemez |
 
-> **Geçiş notu:** Çoğu Sohbet Tamamlamaları uygulaması kendi mesaj dizisini zaten yönetir, bu nedenle `input` dizisine geçiş daha doğrudan 1'e 1 dönüşümdür. Yeni kod veya geçmiş manipülasyonu gerekmediğinde `previous_response_id` kullanın.
+> **Geçiş notu:** Chat Completions kullanan uygulamaların çoğu kendi ileti dizisini zaten yönetir; bu nedenle `input` dizisine dönüştürmek, bire bir geçiş için daha doğrudan bir seçenektir. Yeni kod yazarken veya konuşma geçmişini düzenlemeniz gerekmiyorsa `previous_response_id` kullanın.
 
-## O-serisi akıl yürütme modelleri (o1, o3-mini, o3, o4-mini)
+## O serisi akıl yürütme modelleri (o1, o3-mini, o3, o4-mini)
 
-O-serisi modeller, Yanıtlar API'ye geçerken benzersiz parametre kısıtlamalarına sahiptir.
+O serisi modellerde, Responses API'ye geçiş sırasında dikkate alınması gereken benzersiz parametre kısıtlamaları vardır.
 
-### O-serisi parametre eşlemesi
+### O serisi için parametre eşlemesi
 
-| Sohbet Tamamlamaları (o-serisi) | Yanıtlar API | Notlar |
+| Chat Completions (O serisi) | Responses API | Notlar |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Yüksek ayarlayın (4096+) — akıl yürütme tokenları limite sayılır |
-| `reasoning_effort` | `reasoning.effort` | Mevcutsa olduğu gibi bırakın (düşük/orta/yüksek) |
-| `temperature` | Kaldırın veya `1` yapın | O-serisi sadece `1` kabul eder |
-| `top_p` | Kaldırın | O-serisinde desteklenmez |
-| `seed` | Kaldırın | Yanıtlar API'de desteklenmez |
+| `max_completion_tokens` | `max_output_tokens` | yüksek olarak ayarlayın (4096+) — akıl yürütme belirteçleri sınıra dahildir |
+| `reasoning_effort` | `reasoning.effort` | Varsa olduğu gibi bırakın (low/medium/high) |
+| `temperature` | Kaldırın veya şuna ayarlayın `1` | O serisi yalnızca şunu kabul eder `1` |
+| `top_p` | Kaldırın | O serisinde desteklenmiyor |
+| `seed` | Kaldırın | Responses API'de desteklenmiyor |
 
-### O-serisi önce/sonra
+### O serisi — önce/sonra
 
-Önce (O-serisi ile Sohbet Tamamlamaları):
+Önce (O serisiyle Chat Completions):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -471,7 +471,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Sonra (Yanıtlar API):
+Sonra (Responses API):
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Not**: O-serisi modeller, akıl yürütürken metin delta yayınlamadan önce çıktı tamponlayabilir. Akış yine de çalışır, ancak ilk `response.output_text.delta` olayı GPT modellerindekinden daha uzun gecikmeyle gelebilir.
+> **Not**: O serisi modeller, metin deltalarını göndermeden önce akıl yürütme sırasında çıktıyı arabelleğe alabilir. Akış yine çalışır, ancak ilk `response.output_text.delta` olay GPT modellerine kıyasla daha uzun bir gecikmeyle gelebilir.
 
-## Akıl yürütme tokenlarına erişim
+## Akıl yürütme belirteçlerine erişme
 ```python
-# Akıl yürütme modelleri dahili akıl yürütmeyi kullanır — kaç tane akıl yürütme belirteci kullanıldığını görebilirsiniz
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Önemli**: Akıl yürütme modellerinin içsel sürecini hesaba katmak için `max_output_tokens=1000` kullanın (50–200 değil). Model, son çıktıyı üretmeden önce dahili olarak akıl yürütme tokenları kullanır.
+> **Önemli**: şunu kullanın `max_output_tokens=1000` (50–200 değil) akıl yürütme modellerinin dahili akıl yürütme sürecini hesaba katmak için. Model, nihai çıktıyı oluşturmadan önce dahili olarak akıl yürütme belirteçlerini kullanır.
 
-## Yapılandırılmış çıktı — JSON Şeması
+## Yapılandırılmış çıktı — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -529,23 +529,23 @@ print(data["answer"])
 
 ## Araç kullanımı
 
-- `tools` içinde fonksiyonları **düz Yanıtlar API formatı** ile tanımlayın — `name`, `description` ve `parameters` üst seviyede olmalı (fonksiyon altında iç içe değil).
-- Model araç çağrısı istediğinde, uygulamanızda çalıştırın ve sonuçları sonraki istekte `input` içinde `function_call_output` öğesi olarak dahil edin.
+- İşlevleri şurada tanımlayın: `tools` ve **düz Responses API biçimini** — `name`, `description`, ayrıca `parameters` en üst düzeyde (şunun içine yerleştirmeyin: `function`).
+- Model bir aracı çağırmak istediğinde, uygulamanızda aracı çalıştırın ve araç sonucunu sonraki isteğe bir `function_call_output` öğesi olarak ekleyin `input`.
 - Şemaları minimal tutun; yürütmeden önce girdileri doğrulayın.
-- `strict: true` kullanılırken, tüm özellikler `required` içinde listelenmeli ve `additionalProperties: false` zorunludur.
+- kullanırken `strict: true`, tüm özellikler şurada listelenmelidir: `required` ve `additionalProperties: false` zorunludur.
 
-> **⚠️ `pydantic_function_tool()` uyumsuzdur**: `openai.pydantic_function_tool()` yardımcı fonksiyonu hâlâ eski Sohbet Tamamlamaları iç içe formatını (`{"type": "function", "function": {"name": ...}}`) üretir. Bunu `responses.create()` ile kullanmayın. Araç şemalarını manuel tanımlayın ya da çıktıyı düzleştirmek için bir sarıcı yazın.
+> **⚠️ `pydantic_function_tool()` uyumsuzdur**: yardımcı işlev `openai.pydantic_function_tool()` hâlâ eski, iç içe Chat Completions biçimini oluşturur (`{"type": "function", "function": {"name": ...}}`). Bunu `responses.create()`ile kullanmayın. Araç şemalarını elle tanımlayın veya çıktıyı düzleştirmek için bir sarmalayıcı yazın.
 
-### Araç tanım formatı
+### Araç tanımı biçimi
 
-Yanıtlar API **düz** bir araç formatı kullanır — `name`, `description`, `parameters` üst seviyede anahtarlardır (fonksiyonun altında değil).
+Responses API bir **düz** araç biçimi kullanır — `name`, `description`, `parameters` üst düzey anahtarlardır (şunun içine yerleştirilmez: `function`).
 
-**Önce (Sohbet Tamamlamaları — iç içe):**
+**Önce (Chat Completions — iç içe):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Sonra (Yanıtlar API — düz):**
+**Sonra (Responses API — düz):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-`strict: true` ile (şema uygulanması):
+Şununla `strict: true` (şema zorlaması):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Tüm özellikler listelenMELİDİR
-            "additionalProperties": False,   # Katı mod için gereklidir
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Araç çağrısı tam turu (çalıştır ve sonuçları geri döndür)
+### Araç çağrısı gidiş-dönüşü — sonuçları yürütme ve döndürme (sonuçları yürütme ve döndürme)
 
-Model araç çağrısı istediğinde, `response.output` öğeleri + `function_call_output` kullanın — Sohbet Tamamlamaları `role: assistant` + `role: tool` kalıbı **kullanmayın**.
+Model bir araç çağrısı istediğinde şunları kullanın: `response.output` öğeleri + `function_call_output` — **şunu değil:** Chat Completions `role: assistant` + `role: tool` kalıbını.
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Modelin function_call öğelerini sohbete ekle
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Her aracı çalıştır ve sonuçları ekle
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,7 +630,7 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Araç sonuçlarıyla nihai yanıtı al
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
@@ -639,7 +639,7 @@ if tool_calls:
 
 ### Az örnekli araç çağrısı örnekleri
 
-`input` içinde az örnekli araç çağrı örnekleri verirken `function_call` ve `function_call_output` öğelerini kullanın. Kimlikler `fc_` ile başlamalıdır.
+Araç çağrılarının az örnekli örneklerini sağlarken `input`, şunları kullanın: `function_call` ve `function_call_output` öğeleri. Kimlikler şu değerle başlamalıdır: `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Yerleşik web arama örneği
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -672,11 +672,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Görsel girişi
+## Görüntü girdisi
 
-Görsel içerik öğelerinin türü `image_url`'den `input_image`'e değişir ve URL iç içe nesneden düz bir stringe dönüşür.
+Görüntü içerik öğelerinin türü şundan `image_url` şuna `input_image`değişir ve URL, iç içe bir nesneden düz bir dizeye dönüşür.
 
-### Görsel girişi — önce (Sohbet Tamamlamaları)
+### Görüntü girdisi — önce (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### Görsel girişi — sonra (Yanıtlar API, URL)
+### Görüntü girdisi — sonra (Responses API, URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### Görsel girişi — sonra (Yanıtlar API, base64)
+### Görüntü girdisi — sonra (Responses API, base64)
 ```python
 import base64
 
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Ana değişiklikler**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (iç içe nesne) → `"image_url": "..."` (düz string — HTTPS URL veya `data:image/...;base64,...` veri URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **Temel değişiklikler**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (iç içe nesne) → `"image_url": "..."` (düz dize — HTTPS URL'si veya `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
 
 ## Microsoft Agent Framework (MAF) geçişi
 
-**Önce MAF sürümünüzü kontrol edin** — geçiş, MAF 1.0.0+ mu yoksa 1.0.0 öncesi beta/rc mi olduğuna bağlıdır.
+**Önce MAF sürümünüzü kontrol edin** — geçiş, MAF 1.0.0+ sürümünü mü yoksa 1.0.0 öncesi beta sürümünü mü kullandığınıza bağlıdır/rc.
 
 Kontrol etmek için: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-MAF 1.0.0+'da `OpenAIChatClient` **zaten Yanıtlar API'yi kullanıyor** — geçiş gerekmez.
+MAF 1.0.0+ sürümünde, `OpenAIChatClient` **zaten Responses API'yi kullanır** — geçiş gerekmez.
 
-Kod tabanı eski `OpenAIChatCompletionClient` (ki bu `chat.completions.create` kullanır) kullanıyorsa, `OpenAIChatClient` ile değiştirin:
+Kod tabanında eski `OpenAIChatCompletionClient` (kullanılıyorsa; bu `chat.completions.create`)kullanır, onu şununla değiştirin: `OpenAIChatClient`:
 
 Önce:
 ```python
@@ -795,13 +795,13 @@ client = OpenAIChatClient(
 
 ### MAF 1.0.0 öncesi (beta/rc sürümleri)
 
-1.0.0 öncesi MAF'da `OpenAIChatClient` Sohbet Tamamlamaları kullanıyordu. `agent-framework-openai>=1.0.0`'ye geçin; burada `OpenAIChatClient` varsayılan olarak Yanıtlar API'yi kullanır.
+MAF'ın 1.0.0 öncesi sürümlerinde, `OpenAIChatClient` Chat Completions kullanır. Şuna yükseltin: `agent-framework-openai>=1.0.0` burada `OpenAIChatClient` varsayılan olarak Responses API'yi kullanır.
 
-> **Not**: `Agent`, `MCPStreamableHTTPTool` ve diğer MAF API'leri değişmez — sadece istemci sınıfı içe aktarma ve örnekleme değişir.
+> **Not**: Şu `Agent`, `MCPStreamableHTTPTool`ve diğer MAF API'leri değişmeden kalır — yalnızca istemci sınıfının içe aktarımı ve örneği oluşturma şekli değişir.
 
 ## LangChain (`langchain-openai`) geçişi
 
-`ChatOpenAI()`'ya `use_responses_api=True` ekleyin. Ayrıca mesaj içerik erişimini `.content`'den `.text`'e güncelleyin.
+Şunu ekleyin: `use_responses_api=True` şuraya `ChatOpenAI()`. Ayrıca ileti içeriğine erişimi şundan `.content` şuna güncelleyin: `.text`.
 
 Önce:
 ```python
@@ -819,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... ajan çağrısı ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... ajan çağrısı ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Ana değişiklikler**: (1) Yapıcıda `use_responses_api=True`, (2) yanıt mesajlarında `.content` → `.text`.
+> **Temel değişiklikler**: (1) `use_responses_api=True` kurucuda, (2) `.content` → `.text` yanıt iletilerinde.
 
 ---
 

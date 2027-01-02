@@ -1,6 +1,6 @@
-# Responses API چیٹ شیٹ (Python + Azure OpenAI)
+# Responses API کی فوری رہنما شیٹ (Python + Azure OpenAI)
 
-> ذیل میں تمام کوڈ کے ٹکڑے فرض کرتے ہیں کہ `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` ہے اور `client` پہلے ہی initialize ہو چکا ہے (دیکھیں کلائنٹ سیٹ اپ)۔
+> ذیل کے تمام کوڈ کے نمونے فرض کرتے ہیں کہ `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` اور `client` پہلے ہی شروع کیا جا چکا ہے (کلائنٹ سیٹ اپ دیکھیں).
 
 ## بنیادی درخواست
 ```python
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## کلائنٹ سیٹ اپ — API کی
+## کلائنٹ سیٹ اپ — API key
 ```python
 import os
 from openai import OpenAI
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## غیر ہم وقت کلائنٹ سیٹ اپ — واضح ٹیننٹ کے ساتھ EntraID (کثیر ٹیننٹ)
+## واضح tenant کے ساتھ غیر ہم وقت کلائنٹ سیٹ اپ — EntraID (کثیر tenant)
 
-جب Azure OpenAI ریسورس **مختلف ٹیننٹ** میں ہو بہ نسبت ڈیفالٹ کے، تو `tenant_id` کو بطور کریڈینشل واضح طور پر دیں۔ یہ عام طور پر ڈویلپمنٹ/ٹیسٹ منظرناموں میں ہوتا ہے جہاں ڈویلپر کا ہوم ٹیننٹ ریسورس ٹیننٹ سے مختلف ہوتا ہے۔
+جب Azure OpenAI کا resource **مختلف tenant** میں ہو، تو credential کو واضح طور پر `tenant_id` دینا ہوگا۔ یہ dev/اور test کے ان حالات میں عام ہے جہاں ڈیولپر کا home tenant، resource tenant سے مختلف ہو۔
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# پروڈکشن کے لیے ManagedIdentityCredential (Azure Container Apps، App Service، وغیرہ)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # صارف کی طرف سے تفویض کردہ مینیجڈ شناخت
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# مقامی ترقی کے لیے AzureDeveloperCliCredential — واضح tenant_id بہت اہم ہے
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# چین: پہلے منیجڈ شناخت آزماییں، پھر azd CLI کی طرف رجوع کریں
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## غیر ہم وقت کلائنٹ مائیگریشن — پہلے/بعد
+## غیر ہم وقت کلائنٹ کی منتقلی — پہلے/بعد میں
 
-پہلے (پرانی):
+پہلے (متروک):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -114,7 +114,7 @@ resp = await client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-بعد:
+بعد میں:
 ```python
 from openai import AsyncOpenAI
 
@@ -134,7 +134,7 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## مکمل ہم وقت مائیگریشن — پہلے/بعد
+## مکمل ہم وقت منتقلی — پہلے/بعد میں
 
 پہلے (پرانا — Azure OpenAI Chat Completions):
 ```python
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-بعد (Responses API — Azure OpenAI v1 endpoint):
+بعد میں (Responses API — Azure OpenAI v1 endpoint):
 ```python
 from openai import OpenAI
 import os
@@ -188,7 +188,7 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # آخر میں نیا لائن
+        print()  # newline at end
 ```
 
 ## اسٹریمنگ (غیر ہم وقت)
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## ویب ایپ اسٹریمنگ — بیک اینڈ سے فرنٹ اینڈ کی صورت
+## ویب ایپ اسٹریمنگ — بیک اینڈ سے فرنٹ اینڈ تک کا ڈھانچا
 
-جب ایک ویب ایپ کو مائیگریٹ کریں جو SSE/JSONL اسٹریمنگ فرنٹ اینڈ کو کرتی ہے، **بیک اینڈ سیریلائزیشن فارمیٹ** تبدیل ہوتا ہے۔ نئے بیک اینڈ آؤٹ پٹ کو فرنٹ اینڈ کے موجودہ طریقوں کو برقرار رکھنے کے لیے ڈیزائن کریں تاکہ فرنٹ اینڈ میں کوئی تبدیلی نہ کرنی پڑے۔
+جب کسی ایسی ویب ایپ کی منتقلی کریں جو SSE/JSONL کو فرنٹ اینڈ تک بھیجتی ہو، تو **بیک اینڈ کی سیریلائزیشن کا فارمیٹ** بدل جاتا ہے۔ نیا بیک اینڈ آؤٹ پٹ اس طرح بنائیں کہ فرنٹ اینڈ کے موجودہ رسائی کے طریقے برقرار رہیں، تاکہ فرنٹ اینڈ میں کسی تبدیلی کی ضرورت نہ ہو۔
 
-**پہلے** — Chat Completions بیک اینڈ عام طور پر ہر چنک کے `choices[0]` ڈکشنری کو سیریلائز کرتا تھا:
+**پہلے** — Chat Completions کا بیک اینڈ عموماً ہر chunk کی `choices[0]` dict:
 ```python
-# پرانا: ہر چنک کے لیے مکمل انتخابی ڈکشنری کی ترتیب دی گئی شکل
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-فرنٹ اینڈ پڑھتا ہے: `response.delta.content` (choice آبجیکٹ کا گہرا راستہ)۔
+فرنٹ اینڈ پڑھتا تھا: `response.delta.content` (choice آبجیکٹ کے اندر گہرا راستہ).
 
-**بعد** — Responses API بیک اینڈ ایک حد سے کم شکل فراہم کرتا ہے جو فرنٹ اینڈ رسائی کے راستے کو برقرار رکھتا ہے:
+**بعد میں** — Responses API کا بیک اینڈ کم سے کم ایسا ڈھانچا بھیجتا ہے جو فرنٹ اینڈ کے اسی رسائی کے راستے کو برقرار رکھتا ہے:
 ```python
-# نیا: صرف وہی خارج کریں جس کی فرنٹ اینڈ کو ضرورت ہو
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-فرنٹ اینڈ اب بھی `response.delta.content` پڑھتا ہے — **فرنٹ اینڈ میں کوئی تبدیلی نہیں چاہیے**۔
+فرنٹ اینڈ اب بھی پڑھتا ہے `response.delta.content` — **فرنٹ اینڈ میں تبدیلی کی ضرورت نہیں**.
 
-> **اہم بات**: Responses API اسٹریمنگ شکل (`event.type` + `event.delta`) بنیادی طور پر Chat Completions (`chunk.choices[0].delta.content`) سے مختلف ہے۔ لیکن آپ کا بیک اینڈ سے فرنٹ اینڈ تک کا معاہدہ آپ خود طے کرتے ہیں۔ بیک اینڈ آؤٹ پٹ کو فرنٹ اینڈ کی توقعات کے مطابق شکل دیں۔
+> **اہم نکتہ**: Responses API کی اسٹریمنگ کی ساخت (`event.type` + `event.delta`) بنیادی طور پر Chat Completions سے مختلف ہے (`chunk.choices[0].delta.content`). لیکن بیک اینڈ سے فرنٹ اینڈ تک کا معاہدہ آپ خود طے کرتے ہیں۔ بیک اینڈ آؤٹ پٹ کی ساخت فرنٹ اینڈ کی موجودہ توقعات کے مطابق بنائیں۔
 
-## اسٹریمنگ ایونٹ کی ترتیب
+## اسٹریمنگ ایونٹس کی ترتیب
 
-جب `stream: true` ہو، API یہ ایونٹس درج ذیل ترتیب میں بھیجتا ہے:
-1. `response.created` – جواب آبجیکٹ initialized ہوا
-2. `response.in_progress` – جنریشن شروع ہوا
-3. `response.output_item.added` – آؤٹ پٹ آئٹم بنایا گیا
-4. `response.content_part.added` – مواد کا حصہ شروع ہوا
-5. `response.output_text.delta` – متن کے ٹکڑے (کئی، ہر ایک کے ساتھ `delta: string`)
-6. `response.output_text.done` – متن کی تیاری ختم ہوئی
-7. `response.content_part.done` – مواد کا حصہ مکمل ہوا
-8. `response.output_item.done` – آؤٹ پٹ آئٹم مکمل ہوا
-9. `response.completed` – مکمل جواب مکمل ہوا
+جب `stream: true`، API اس ترتیب سے ایونٹس بھیجتی ہے:
+1. `response.created` – response آبجیکٹ شروع ہوتا ہے
+2. `response.in_progress` – جنریشن شروع ہوتی ہے
+3. `response.output_item.added` – آؤٹ پٹ آئٹم بنایا جاتا ہے
+4. `response.content_part.added` – مواد کا حصہ شروع ہوتا ہے
+5. `response.output_text.delta` – متن کے ٹکڑے (متعدد، ہر ایک میں `delta: string`)
+6. `response.output_text.done` – متن کی جنریشن مکمل ہوتی ہے
+7. `response.content_part.done` – مواد کا حصہ مکمل ہوتا ہے
+8. `response.output_item.done` – آؤٹ پٹ آئٹم مکمل ہوتا ہے
+9. `response.completed` – مکمل response ختم ہوتا ہے
 
-بنیادی متن کی اسٹریمنگ کے لیے، صرف `response.output_text.delta` (متن کے ٹکڑے) اور `response.completed` (ختم) کو ہینڈل کریں۔
+بنیادی متن کی اسٹریمنگ کے لیے، صرف `response.output_text.delta` (متن کے ٹکڑوں کے لیے) اور `response.completed` (اختتام کے لیے).
 
-## ویب ایپس میں اسٹریمنگ ایرر ہینڈلنگ
+## ویب ایپس میں اسٹریمنگ کی خرابیوں کا انتظام
 
-جب ویب ایپ میں اسٹریمنگ ہو رہی ہو، غیر ہم وقت تکرار کو `try/except` میں لپیٹیں اور ایررز کو JSON کے طور پر جاری کریں تاکہ فرنٹ اینڈ انہیں مناسب طریقے سے دکھا سکے (مثلاً ریٹ لیمٹس، عبوری ناکامیاں):
+ویب ایپ میں اسٹریمنگ کرتے وقت، غیر ہم وقت تکرار کو `try/except` میں لپیٹیں اور خرابیوں کو JSON کے طور پر بھیجیں، تاکہ فرنٹ اینڈ انہیں مناسب طور پر دکھا سکے (مثلاً، شرح کی حدیں یا عارضی ناکامیاں):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **کیوں اہم ہے**: Azure OpenAI ریٹ لیمٹ ہونے پر `429 Too Many Requests` واپس کرتا ہے۔ بغیر `try/except` کے، اسٹریمنگ جواب خاموشی سے ختم ہو جاتا ہے۔ `try/except` کے ساتھ، فرنٹ اینڈ کو `{"error": "Too Many Requests"}` ملتا ہے اور وہ ریٹری پرامپٹ دکھا سکتا ہے۔
+> **یہ کیوں اہم ہے**: Azure OpenAI `429 Too Many Requests` شرح کی حد لگنے پر واپس کرتا ہے۔ اس کے بغیر `try/except`، اسٹریمنگ response خاموشی سے ختم ہو جاتا ہے۔ اس کے ساتھ، فرنٹ اینڈ کو `{"error": "Too Many Requests"}` موصول ہوتا ہے اور وہ دوبارہ کوشش کرنے کا اشارہ دکھا سکتا ہے۔
 
 ## اسٹریمنگ ایونٹ کی اقسام (Python SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
-## گفتگو کا فارمیٹ
+## گفتگو کی ساخت
 ```python
-# Responses API ان پٹ ارے کے ذریعے مکالمے کا فارمیٹ سپورٹ کرتا ہے
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,9 +293,9 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## مواد فلٹر ایرر ہینڈلنگ
+## مواد کے فلٹر کی خرابیوں کا انتظام
 
-ایرر باڈی کی ساخت Chat Completions سے Responses API میں بدل گئی ہے۔
+خرابی کے متن کی ساخت Chat Completions سے Responses API میں تبدیل ہو گئی۔
 
 پہلے (Chat Completions):
 ```python
@@ -305,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-بعد (Responses API):
+بعد میں (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -313,12 +313,12 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-اہم اختلافات:
-- `innererror` لفافہ **غائب** ہے — مواد فلٹر کی تفصیلات اب `error.body` کی سب سے اوپر سطح پر ہیں۔
-- `content_filter_result` (واحد) سے → `content_filters` (جمع آرے) جو ہر اندراج میں `content_filter_results` (جمع) رکھتا ہے۔
-- `content_filters` کے ہر اندراج میں `blocked`, `source_type`, اور `content_filter_results` شامل ہوتے ہیں جن میں ہر قسم کی تفصیلات (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`) ہوتی ہیں۔
+اہم فرق:
+- `innererror` wrapper **ختم ہو گیا ہے** — مواد کے فلٹر کی تفصیلات اب `error.body`.
+- `content_filter_result` (واحد) → `content_filters` (جمع ارے) میں موجود ہیں، جس میں `content_filter_results` (جمع) ہر اندراج کے اندر موجود ہے۔
+- ہر اندراج میں `content_filters` شامل ہے `blocked`, `source_type`، اور `content_filter_results` ہر زمرے کی تفصیلات کے ساتھ (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Responses API کا مکمل مواد فلٹر ایرر باڈی کا خاکہ:
+Responses API کے مواد کے فلٹر کی خرابی کے متن کی مکمل ساخت:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ Responses API کا مکمل مواد فلٹر ایرر باڈی کا خاکہ:
 }
 ```
 
-## را HTTP مائیگریشن (requests/httpx)
+## خام HTTP منتقلی (requests/httpx)
 
-اگر ایپ Azure OpenAI REST کو براہ راست کال کرتی ہے بجائے SDK کے:
+اگر ایپ SDK استعمال کرنے کے بجائے براہ راست Azure OpenAI REST کو کال کرتی ہے:
 
 پہلے (Chat Completions):
 ```python
@@ -357,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-بعد (Responses API):
+بعد میں (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **نوٹ**: `output_text` Python SDK کے `Response` آبجیکٹ کی سہولت کی پراپرٹی ہے۔ RAW REST JSON جواب میں `output_text` کی سطح پر فیلڈ نہیں ہوتی — متن `output[0].content[0].text` پر ہوتا ہے۔
+> **نوٹ**: `output_text` Python SDK کے `Response` آبجیکٹ کی ایک سہولت بخش پراپرٹی ہے۔ خام REST JSON response میں اعلیٰ سطح پر `output_text` فیلڈ نہیں ہوتی — متن `output[0].content[0].text`.
 
-## کثیر مرحلہ (Multi-turn) گفتگو
+## پر ہوتا ہے
 ```python
-# گفتگو Responses API کے ساتھ بنائیں
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# گفتگو میں معاون کا جواب شامل کریں
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# گفتگو جاری رکھیں
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-مواد کی نوعیت کے ساتھ کثیر مرحلہ (واضح `input_text` / `output_text`):
+مواد کی قسم کے ساتھ کثیر مرحلہ گفتگو (واضح `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### `previous_response_id` کے ذریعے کثیر مرحلہ (متبادل)
+### کے ذریعے کثیر مرحلہ گفتگو `previous_response_id` (متبادل)
 
-بجائے خود بات چیت کی فہرست کو سنبھالنے کے، آپ سرور سائڈ پر `previous_response_id` کا استعمال کرتے ہوئے جوابات کا سلسلہ بنا سکتے ہیں۔ API ہر جواب کو محفوظ کرتا ہے اور خودکار طور پر پچھلے ٹرنز کو پہلے شامل کرتا ہے۔
-
-
+گفتگو کے ارے کو خود سنبھالنے کے بجائے، آپ responses کو زنجیروار جوڑ سکتے ہیں
+سرور کی جانب `previous_response_id`استعمال کرتے ہوئے۔ API ہر response محفوظ کرتی ہے اور
+پچھلے مراحل کو خودکار طور پر ابتدا میں شامل کرتی ہے۔
 
 ```python
-# پہلا موڑ
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# اگلے موڑ — بس نیا صارف پیغام + پچھلے جواب کا شناختی نمبر بھیجیں
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**کب کونسا استعمال کریں:**
+**کون سا طریقہ کب استعمال کریں:**
 
-| طریقہ کار | فائدے | نقصانات |
+| طریقہ | فوائد | نقصانات |
 |---|---|---|
-| `input` آرے (دستی) | تاریخ پر مکمل کنٹرول؛ تراشنے/خلاصہ کرنے کی صلاحیت؛ سرور سائڈ اسٹوریج کی ضرورت نہیں (`store=False`) | مزید کوڈ؛ آپ آرے کو سنبھالتے ہیں |
-| `previous_response_id` | آسان کوڈ؛ خودکار سلسلہ بندی | `store=True` درکار ہے (ڈیفالٹ)؛ گفتگو سرور سائڈ محفوظ ہوتی ہے؛ ٹرنز کے درمیان تاریخ تبدیل نہیں کی جا سکتی |
+| `input` ارے (دستی) | تاریخ پر مکمل اختیار؛ اسے مختصر کر سکتے ہیں/یا خلاصہ بنا سکتے ہیں؛ سرور پر ذخیرہ کرنے کی ضرورت نہیں (`store=False`) | زیادہ کوڈ؛ ارے آپ کو خود سنبھالنا ہوگا |
+| `previous_response_id` | سادہ کوڈ؛ خودکار زنجیروار ربط | درکار ہے `store=True` (ڈیفالٹ)؛ گفتگو سرور پر محفوظ ہوتی ہے؛ مراحل کے درمیان تاریخ میں ترمیم نہیں کر سکتے |
 
-> **مائیگریشن کی اطلاع:** زیادہ تر Chat Completions ایپس پہلے ہی اپنی میسج آرے کو خود سنبھالتے ہیں، تو `input` آرے میں تبدیل ہونا زیادہ براہ راست 1:1 مائیگریشن ہے۔ نیا کوڈ یا جب آپ کو گفتگو کی تاریخ کو تبدیل کرنے کی ضرورت نہ ہو، تب `previous_response_id` استعمال کریں۔
+> **منتقلی کا نوٹ:** Chat Completions کی زیادہ تر ایپس پہلے ہی اپنے پیغامات کا ارے سنبھالتی ہیں، اس لیے `input` ارے میں تبدیل کرنا زیادہ براہ راست 1:1 منتقلی ہے۔ `previous_response_id` نئے کوڈ کے لیے یا جب گفتگو کی تاریخ میں ردوبدل کی ضرورت نہ ہو تو استعمال کریں۔
 
-## O-سیریز استدلال ماڈلز (o1, o3-mini, o3, o4-mini)
+## O-series استدلالی ماڈلز (o1, o3-mini, o3, o4-mini)
 
-O-سیریز ماڈلز کے پاس Responses API کی طرف مائیگریٹ کرتے وقت منفرد پیرا میٹر پابندیاں ہوتی ہیں۔
+Responses API پر منتقل ہوتے وقت O-series ماڈلز کے پیرامیٹرز پر منفرد پابندیاں ہوتی ہیں۔
 
-### O-سیریز کے لیے پیرا میٹر میپنگ
+### O-series کے لیے پیرامیٹرز کی مطابقت
 
-| Chat Completions (o-سیریز) | Responses API | نوٹس |
+| Chat Completions (O-series) | Responses API | نوٹس |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | زیادہ مقرر کریں (4096+) — استدلال ٹوکنز حد میں شمار ہوتے ہیں |
-| `reasoning_effort` | `reasoning.effort` | موجود ہو تو ویسا ہی رکھیں (low/medium/high) |
-| `temperature` | ہٹا دیں یا `1` پر سیٹ کریں | O-سیریز صرف `1` قبول کرتا ہے |
-| `top_p` | ہٹا دیں | O-سیریز میں سپورٹ نہیں ہے |
-| `seed` | ہٹا دیں | Responses API میں سپورٹ نہیں ہے |
+| `max_completion_tokens` | `max_output_tokens` | زیادہ مقرر کریں (4096+) — استدلالی ٹوکن حد میں شمار ہوتے ہیں |
+| `reasoning_effort` | `reasoning.effort` | موجود ہو تو جوں کا توں رکھیں (کم/درمیانہ/زیادہ) |
+| `temperature` | ہٹا دیں یا مقرر کریں `1` | صرف O-series قبول کرتا ہے `1` |
+| `top_p` | ہٹا دیں | O-series پر معاون نہیں |
+| `seed` | ہٹا دیں | Responses API میں معاون نہیں |
 
-### O-سیریز پہلے/بعد
+### O-series پہلے/بعد میں
 
-پہلے (Chat Completions کے ساتھ o-سیریز):
+پہلے (O-series کے ساتھ Chat Completions):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -471,7 +471,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-بعد (Responses API):
+بعد میں (Responses API):
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **نوٹ**: O-سیریز ماڈلز استدلال کے دوران متن ڈیلٹاز جاری کرنے سے پہلے آؤٹ پٹ بفر کر سکتے ہیں۔ اسٹریمنگ کام کرتی رہتی ہے مگر پہلی `response.output_text.delta` ایونٹ GPT ماڈلز کے مقابلے میں دیر سے آ سکتی ہے۔
+> **نوٹ**: O-series ماڈلز متن کے فرق والے حصے بھیجنے سے پہلے، استدلال کے دوران آؤٹ پٹ کو عارضی طور پر روک سکتے ہیں۔ اسٹریمنگ پھر بھی کام کرتی ہے، لیکن پہلا `response.output_text.delta` ایونٹ، GPT ماڈلز کے مقابلے میں زیادہ تاخیر سے آ سکتا ہے۔
 
-## استدلال ٹوکنز تک رسائی
+## استدلالی ٹوکن تک رسائی
 ```python
-# منطق کے ماڈلز داخلی منطق استعمال کرتے ہیں — آپ دیکھ سکتے ہیں کہ کتنے منطق کے ٹوکن استعمال ہوئے
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **اہم**: استدلال ماڈلز کے اندرونی استدلال کے عمل کو مدنظر رکھتے ہوئے `max_output_tokens=1000` (نہ کہ 50–200) استعمال کریں۔ ماڈل آخری آؤٹ پٹ بنانے سے پہلے داخلی طور پر استدلال ٹوکنز استعمال کرتا ہے۔
+> **اہم**: استعمال کریں `max_output_tokens=1000` (50–200 نہیں) تاکہ استدلالی ماڈلز کے اندرونی عمل کا حساب رکھا جا سکے۔ حتمی آؤٹ پٹ بنانے سے پہلے ماڈل اندرونی طور پر استدلالی ٹوکن استعمال کرتا ہے۔
 
-## منظم آؤٹ پٹ — JSON اسکیمہ
+## منظم آؤٹ پٹ — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -529,23 +529,23 @@ print(data["answer"])
 
 ## ٹول کا استعمال
 
-- `tools` میں فنکشنز کو **فلیٹ Responses API فارمیٹ** میں تعریف کریں — `name`, `description`, اور `parameters` سب ٹاپ لیول پر ہوں (نہ کہ `function` کے اندر)۔
-- جب ماڈل ٹول کال کرنے کو کہے، اسے اپنی ایپ میں execute کریں اور اگلی درخواست میں ٹول کے نتیجے کو `function_call_output` آئٹم کے طور پر `input` کے اندر شامل کریں۔
-- اسکیمے مختصر رکھیں؛ execution سے پہلے انپٹس کی تصدیق کریں۔
-- `strict: true` استعمال کرتے وقت، تمام پراپرٹیز `required` میں شامل ہونی چاہئیں اور `additionalProperties: false` لازمی ہے۔
+- فنکشنز کی تعریف کریں `tools` میں، **Responses API کے فلیٹ فارمیٹ** — `name`, `description`میں، اور `parameters` اعلیٰ سطح پر (کے اندر اندر نہیں `function`).
+- جب ماڈل کسی ٹول کو کال کرنے کا کہے، تو اپنی ایپ میں اسے چلائیں اور اگلی درخواست میں ٹول کا نتیجہ بطور `function_call_output` آئٹم شامل کریں `input`.
+- اسکیما سادہ رکھیں؛ عمل درآمد سے پہلے ان پٹس کی توثیق کریں۔
+- استعمال کرتے وقت `strict: true`تمام پراپرٹیز کو `required` میں درج کرنا ضروری ہے، اور `additionalProperties: false` لازمی ہے۔
 
-> **⚠️ `pydantic_function_tool()` مطابقت نہیں رکھتا**: `openai.pydantic_function_tool()` ابھی بھی پرانا Chat Completions نیسٹڈ فارمیٹ جنریٹ کرتا ہے (`{"type": "function", "function": {"name": ...}}`)۔ اسے `responses.create()` کے ساتھ استعمال نہ کریں۔ ٹول اسکیمے خود دستی طور پر تعریف کریں یا آؤٹ پٹ کو فلیٹ کرنے کے لیے ریپر لکھیں۔
+> **⚠️ `pydantic_function_tool()` مطابقت نہیں رکھتا**: یہ `openai.pydantic_function_tool()` مددگار اب بھی Chat Completions کا پرانا اندرونی فارمیٹ بناتا ہے (`{"type": "function", "function": {"name": ...}}`). اسے `responses.create()`کے ساتھ استعمال نہ کریں۔ ٹول کی اسکیمائیں دستی طور پر بنائیں یا آؤٹ پٹ کو فلیٹ کرنے کے لیے wrapper لکھیں۔
 
-### ٹول تعریف کا فارمیٹ
+### ٹول کی تعریف کا فارمیٹ
 
-Responses API ایک **فلیٹ** ٹول فارمیٹ استعمال کرتا ہے — `name`, `description`, `parameters` ٹاپ لیول کیز ہیں (نہ کہ `function` کے اندر)۔
+Responses API ایک **فلیٹ** ٹول فارمیٹ استعمال کرتی ہے — `name`, `description`, `parameters` اعلیٰ سطح کی کلیدیں ہیں (کے اندر نہیں `function`).
 
-**پہلے (Chat Completions — نیسٹڈ):**
+**پہلے (Chat Completions — اندرونی ساخت):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**بعد (Responses API — فلیٹ):**
+**بعد میں (Responses API — فلیٹ):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-`strict: true` (اسکیمہ نفاذ) کے ساتھ:
+کے ساتھ `strict: true` (اسکیما کا نفاذ):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # تمام خصوصیات کو فہرست میں شامل کرنا ضروری ہے
-            "additionalProperties": False,   # سخت موڈ کے لیے ضروری ہے
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### ٹول کال راؤنڈ ٹرپ (عمل درآمد اور نتائج واپس کرنا)
+### ٹول کال کا مکمل دور (نتائج چلائیں اور واپس کریں)
 
-جب ماڈل ٹول کال کی درخواست کرے، `response.output` آئٹمز + `function_call_output` استعمال کریں — **نہ کہ** Chat Completions کے `role: assistant` + `role: tool` پیٹرن۔
+جب ماڈل ٹول کال کی درخواست کرے، تو استعمال کریں `response.output` آئٹمز + `function_call_output` — **نہ کہ** Chat Completions کا `role: assistant` + `role: tool` طریقہ۔
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # ماڈل کے function_call آئٹمز کو گفتگو میں شامل کریں
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # ہر ٹول کو چلائیں اور نتائج شامل کریں
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # ٹول کے نتائج کے ساتھ آخری جواب حاصل کریں
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### چند مثالیں ٹول کال کی
+### چند مثالوں والی ٹول کال کی مثالیں
 
-جب `input` میں ٹول کالز کی چند مثالیں دیں، `function_call` اور `function_call_output` آئٹمز استعمال کریں۔ IDs کو `fc_` سے شروع ہونا چاہیے۔
+میں ٹول کالز کی چند مثالیں دیتے وقت `input`استعمال کریں `function_call` اور `function_call_output` آئٹمز۔ IDs کا آغاز اس سے ہونا چاہیے `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# سرکردہ ویب تلاش کی مثال
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -672,11 +672,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## تصویر انپٹ
+## تصویری ان پٹ
 
-تصویر کی مواد کی اشیاء کی قسم `image_url` سے بدل کر `input_image` ہو گئی ہے، اور URL nested object سے فلیٹ سٹرنگ میں تبدیل ہو گیا ہے۔
+تصویری مواد کے آئٹمز کی قسم `image_url` سے `input_image`میں بدلتی ہے، اور URL اندرونی آبجیکٹ کے بجائے ایک سادہ سٹرنگ بن جاتا ہے۔
 
-### تصویر انپٹ — پہلے (Chat Completions)
+### تصویری ان پٹ — پہلے (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### تصویر انپٹ — بعد (Responses API، URL)
+### تصویری ان پٹ — بعد میں (Responses API، URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### تصویر انپٹ — بعد (Responses API، base64)
+### تصویری ان پٹ — بعد میں (Responses API، base64)
 ```python
 import base64
 
@@ -749,21 +749,21 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **اہم تبدیلیاں**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (nested object) → `"image_url": "..."` (فلیٹ سٹرنگ — HTTPS URL یا `data:image/...;base64,...` ڈیٹا URI), (3) `"type": "text"` → `"type": "input_text"`۔
+> **اہم تبدیلیاں**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (اندرونی آبجیکٹ) → `"image_url": "..."` (سادہ سٹرنگ — یا HTTPS URL یا `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Microsoft Agent Framework (MAF) مائیگریشن
+## Microsoft Agent Framework (MAF) منتقلی
 
-**پہلے اپنی MAF ورژن چیک کریں** — مائیگریشن اس بات پر منحصر ہے کہ آپ MAF 1.0.0+ پر ہیں یا pre-1.0.0 بیٹا/RC پر۔
+**پہلے اپنا MAF ورژن دیکھیں** — منتقلی اس بات پر منحصر ہے کہ آپ MAF 1.0.0+ استعمال کر رہے ہیں یا 1.0.0 سے پہلے کا بیٹا/rc۔
 
-چیک کرنے کے لیے: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+جانچنے کے لیے: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-MAF 1.0.0+ میں، `OpenAIChatClient` **پہلے ہی Responses API استعمال کرتا ہے** — مائیگریشن کی ضرورت نہیں۔
+MAF 1.0.0+ میں، `OpenAIChatClient` **پہلے ہی Responses API استعمال کرتا ہے** — منتقلی کی ضرورت نہیں۔
 
-اگر کوڈبیس پرانا `OpenAIChatCompletionClient` استعمال کرتا ہے (جو `chat.completions.create` استعمال کرتا ہے)، اسے `OpenAIChatClient` سے بدلیں:
+اگر کوڈ بیس پرانا `OpenAIChatCompletionClient` (استعمال کرتا ہے، جو `chat.completions.create`)استعمال کرتا ہے `OpenAIChatClient`:
 
-پہلے:
+، تو اسے اس سے بدلیں
 ```python
 from agent_framework.openai import OpenAIChatCompletionClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -778,7 +778,7 @@ client = OpenAIChatCompletionClient(
 )
 ```
 
-بعد:
+پہلے:
 ```python
 from agent_framework.openai import OpenAIChatClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF pre-1.0.0 (بیٹا/RC ریلیزز)
+### بعد میں: (MAF، 1.0.0 سے پہلے/بیٹا)
 
-pre-1.0.0 MAF میں، `OpenAIChatClient` Chat Completions استعمال کرتا تھا۔ `agent-framework-openai>=1.0.0` پر اپ گریڈ کریں جہاں `OpenAIChatClient` ڈیفالٹ کے طور پر Responses API استعمال کرتا ہے۔
+rc ریلیزز `OpenAIChatClient` MAF کے 1.0.0 سے پہلے کے ورژن میں، `agent-framework-openai>=1.0.0` Chat Completions استعمال کرتا تھا۔ `OpenAIChatClient` پر اپ گریڈ کریں، جہاں
 
-> **نوٹ**: `Agent`, `MCPStreamableHTTPTool`, اور دیگر MAF APIs ویسے ہی رہتے ہیں — صرف کلائنٹ کلاس امپورٹ اور انسٹینشی ایشن بدلتی ہے۔
+> **پہلے سے Responses API استعمال کرتا ہے۔**: نوٹ `Agent`, `MCPStreamableHTTPTool`دیگر MAF APIs میں کوئی تبدیلی نہیں — صرف کلائنٹ کلاس کا import اور اسے شروع کرنے کا طریقہ بدلتا ہے۔
 
-## LangChain (`langchain-openai`) مائیگریشن
+## LangChain (`langchain-openai`) منتقلی
 
-`ChatOpenAI()` میں `use_responses_api=True` شامل کریں۔ نیز میسج کنٹینٹ رسائی `.content` سے `.text` میں تبدیل کریں۔
+شامل کریں `use_responses_api=True` کو `ChatOpenAI()`۔ پیغام کے مواد تک رسائی کو بھی `.content` سے بدل کر `.text`.
 
 پہلے:
 ```python
@@ -819,12 +819,12 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... ایجنٹ کی کال ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
 
-بعد:
+بعد میں:
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... ایجنٹ کی کال ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **اہم تبدیلیاں**: (1) کنسٹرکٹر میں `use_responses_api=True`، (2) میسج ریسپانسز میں `.content` → `.text`۔
+> **اہم تبدیلیاں**: (1) `use_responses_api=True` constructor میں، (2) `.content` → `.text` response پیغامات پر۔
 
 ---
 

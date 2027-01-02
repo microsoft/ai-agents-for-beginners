@@ -1,39 +1,39 @@
-# 🛠️ Uso avançado de ferramentas com Microsoft Foundry (Responses API) (.NET)
+# 🛠️ Uso avançado de ferramentas com o Microsoft Foundry (API Responses) (.NET)
 
 ## 📋 Objetivos de aprendizagem
 
-Este notebook demonstra padrões de integração de ferramentas de nível empresarial usando o Microsoft Agent Framework no .NET com Microsoft Foundry (Responses API). Você aprenderá a criar agentes sofisticados com várias ferramentas especializadas, aproveitando a tipagem forte do C# e os recursos empresariais do .NET.
+Este notebook demonstra padrões de integração de ferramentas de nível empresarial usando o Microsoft Agent Framework em .NET com o Microsoft Foundry (API Responses). Você aprenderá a criar agentes sofisticados com várias ferramentas especializadas, aproveitando C#com tipagem forte e os recursos empresariais do .NET.
 
 ### Recursos avançados de ferramentas que você dominará
 
-- 🔧 **Arquitetura de várias ferramentas**: criação de agentes com vários recursos especializados
-- 🎯 **Execução de ferramentas com segurança de tipos**: aproveitamento da validação em tempo de compilação do C#
-- 📊 **Padrões empresariais de ferramentas**: design de ferramentas pronto para produção e tratamento de erros
-- 🔗 **Composição de ferramentas**: combinação de ferramentas para fluxos de trabalho empresariais complexos
+- 🔧 **Arquitetura de múltiplas ferramentas**: Criação de agentes com várias capacidades especializadas
+- 🎯 **Execução de ferramentas com segurança de tipos**: Aproveitamento de C#para validação em tempo de compilação
+- 📊 **Padrões empresariais de ferramentas**: Design de ferramentas e tratamento de erros prontos para produção
+- 🔗 **Composição de ferramentas**: Combinação de ferramentas para fluxos de trabalho empresariais complexos
 
 ## 🎯 Benefícios da arquitetura de ferramentas do .NET
 
-### Recursos empresariais de ferramentas
+### Recursos de ferramentas empresariais
 
-- **Validação em tempo de compilação**: a tipagem forte garante a correção dos parâmetros das ferramentas
-- **Injeção de dependência**: integração com contêiner de IoC para gerenciamento de ferramentas
-- **Padrões Async/Await**: execução de ferramentas sem bloqueio com gerenciamento adequado de recursos
-- **Registro em log estruturado**: integração de registro em log incorporada para monitorar a execução das ferramentas
+- **Validação em tempo de compilação**: A tipagem forte garante a correção dos parâmetros das ferramentas
+- **Injeção de dependência**: Integração com contêiner IoC para gerenciamento de ferramentas
+- **Padrões assíncronos/Await**: Execução de ferramentas sem bloqueio, com gerenciamento adequado de recursos
+- **Registro estruturado em log**: Integração de registro em log incorporada para monitorar a execução de ferramentas
 
 ### Padrões prontos para produção
 
-- **Tratamento de exceções**: gerenciamento abrangente de erros com exceções tipadas
-- **Gerenciamento de recursos**: padrões adequados de descarte e gerenciamento de memória
-- **Monitoramento de desempenho**: métricas e contadores de desempenho incorporados
-- **Gerenciamento de configuração**: configuração com segurança de tipos e validação
+- **Tratamento de exceções**: Gerenciamento abrangente de erros com exceções tipadas
+- **Gerenciamento de recursos**: Padrões adequados de descarte e gerenciamento de memória
+- **Monitoramento de desempenho**: Métricas e contadores de desempenho incorporados
+- **Gerenciamento de configuração**: Configuração com segurança de tipos e validação
 
 ## 🔧 Arquitetura técnica
 
-### Componentes principais das ferramentas do .NET
+### Componentes principais de ferramentas do .NET
 
-- **Microsoft.Extensions.AI**: camada unificada de abstração de ferramentas
-- **Microsoft.Agents.AI**: orquestração de ferramentas de nível empresarial
-- **Microsoft Foundry (Responses API)**: cliente de API de alto desempenho com agrupamento de conexões
+- **Microsoft.Extensions.AI**: Camada unificada de abstração de ferramentas
+- **Microsoft.Agents.AI**: Orquestração de ferramentas de nível empresarial
+- **Microsoft Foundry (API Responses)**: Cliente de API de alto desempenho com pool de conexões
 
 ### Pipeline de execução de ferramentas
 
@@ -54,38 +54,38 @@ graph LR
 
 ### 1. **Ferramentas de processamento de dados**
 
-- **Validação de entrada**: tipagem forte com anotações de dados
-- **Operações de transformação**: conversão e formatação de dados com segurança de tipos
-- **Lógica de negócios**: ferramentas de cálculo e análise específicas do domínio
-- **Formatação de saída**: geração de respostas estruturadas
+- **Validação de entrada**: Tipagem forte com anotações de dados
+- **Operações de transformação**: Conversão e formatação de dados com segurança de tipos
+- **Lógica de negócios**: Ferramentas de cálculo e análise específicas do domínio
+- **Formatação de saída**: Geração de respostas estruturadas
 
 ### 2. **Ferramentas de integração** 
 
-- **Conectores de API**: integração com serviços RESTful usando HttpClient
-- **Ferramentas de banco de dados**: integração com Entity Framework para acesso a dados
-- **Operações com arquivos**: operações seguras no sistema de arquivos com validação
-- **Serviços externos**: padrões de integração com serviços de terceiros
+- **Conectores de API**: Integração com serviços RESTful usando HttpClient
+- **Ferramentas de banco de dados**: Integração com Entity Framework para acesso a dados
+- **Operações com arquivos**: Operações seguras no sistema de arquivos com validação
+- **Serviços externos**: Padrões de integração com serviços de terceiros
 
 ### 3. **Ferramentas utilitárias**
 
-- **Processamento de texto**: utilitários de manipulação e formatação de strings
-- **Operações de data/hora**: cálculos de data/hora que respeitam a cultura
-- **Ferramentas matemáticas**: cálculos de precisão e operações estatísticas
-- **Ferramentas de validação**: validação de regras de negócios e verificação de dados
+- **Processamento de texto**: Utilitários de manipulação e formatação de strings
+- **Data/Operações de hora**: Cálculos de data com reconhecimento de cultura/e hora
+- **Ferramentas matemáticas**: Cálculos de precisão e operações estatísticas
+- **Ferramentas de validação**: Validação de regras de negócios e verificação de dados
 
-Pronto para criar agentes de nível empresarial com recursos poderosos de ferramentas e segurança de tipos no .NET? Vamos arquitetar algumas soluções de nível profissional! 🏢⚡
+Pronto para criar agentes de nível empresarial com recursos poderosos de ferramentas com segurança de tipos em .NET? Vamos projetar soluções profissionais! 🏢⚡
 
 ## 🚀 Primeiros passos
 
-Os agentes deste exemplo são executados no processo. Eles chamam a API Responses do projeto para inferência do modelo; não são versões de agentes registradas no Foundry. Os pacotes do SDK fixados marcam alguns tipos de Responses e de ferramentas como experimentais; os exemplos optam explicitamente por esses diagnósticos.
+Os agentes deste exemplo são executados no processo. Eles chamam a API Responses do projeto para inferência do modelo; não são versões de agente registradas no Foundry. Os pacotes do SDK fixados em versões específicas marcam alguns tipos de Responses e de ferramentas como experimentais; os exemplos habilitam explicitamente os diagnósticos correspondentes.
 
 ### Pré-requisitos
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ou superior
-- Uma [assinatura do Azure](https://azure.microsoft.com/free/) com um projeto Microsoft Foundry e uma implantação de modelo compatível com Responses
-- A [CLI do Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — entre com `az login`
+- Uma [assinatura do Azure](https://azure.microsoft.com/free/) com um projeto do Microsoft Foundry e uma implantação de modelo compatível com Responses
+- A [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — entre com sua conta `az login`
 
-### Variáveis de ambiente necessárias
+### Variáveis de ambiente obrigatórias
 
 ```bash
 # zsh/bash

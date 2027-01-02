@@ -1,18 +1,18 @@
-# 🎯 Tervezés és tervezési minták a Microsoft Foundryval (Responses API) (.NET)
+# 🎯 Tervezés és tervezési minták a Microsoft Foundry használatával (Responses API) (.NET)
 
 ## 📋 Tanulási célok
 
-Ez a jegyzetfüzet bemutatja, hogyan hozhatók létre vállalati szintű tervezési és tervezésiminta-megoldások intelligens ügynökök készítéséhez a Microsoft Agent Framework és a .NET használatával, Microsoft Foundry-környezetben (Responses API). Megtanulhat olyan ügynököket létrehozni, amelyek képesek összetett problémákat részekre bontani, többlépéses megoldásokat megtervezni, és kifinomult munkafolyamatokat végrehajtani a .NET vállalati funkcióival.
+Ez a jegyzetfüzet bemutatja, hogyan hozhatók létre nagyvállalati szintű tervezési és megvalósítási minták intelligens ügynökök építéséhez a Microsoft Agent Framework használatával .NET-ben, Microsoft Foundryval (Responses API). Megtanulhatod, hogyan hozhatsz létre olyan ügynököket, amelyek összetett problémákat bontanak fel, több lépésből álló megoldásokat terveznek, és kifinomult munkafolyamatokat hajtanak végre a .NET nagyvállalati funkcióival.
 
 ## ⚙️ Előfeltételek és beállítás
 
-A mintában szereplő ügynökök a folyamaton belül futnak. A modellkövetkeztetéshez a projekt Responses API-ját hívják; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletinek jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikai jelzéseket.
+A mintában szereplő ügynökök folyamaton belül futnak. A modellkövetkeztetéshez a projekt Responses API-ját hívják meg; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérleti funkcióként jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikai jelzéseket.
 
 **Fejlesztői környezet:**
 - .NET 10 SDK vagy újabb
-- Visual Studio .NET 10-támogatással vagy VS Code C# bővítmény
+- Visual Studio .NET 10-támogatással vagy VS Code C# bővítménnyel
 - Azure-előfizetés Microsoft Foundry-projekttel és Responses-kompatibilis modelltelepítéssel
-- Az Azure CLI — jelentkezzen be a következővel: `az login`
+- Az Azure CLI — jelentkezz be a következővel: `az login`
 
 **Szükséges függőségek:**
 ```xml
@@ -41,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Vagy használja a dotnet run parancsot:
+Vagy használd a dotnet run parancsot:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Kódmegvalósítás
 
-A teljes megvalósítás itt található: `07-dotnet-agent-framework.cs`, amely a következőket mutatja be:
+A teljes megvalósítás itt érhető el: `07-dotnet-agent-framework.cs`, és bemutatja a következőket:
 
 - Környezeti konfiguráció betöltése a DotNetEnv használatával
 - A Microsoft Foundry-ügyfél konfigurálása és AI-ügynök létrehozása a következő használatával: `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Strukturált adatmodellek meghatározása (Plan és TravelPlan) JSON-szerializálással
-- Strukturált kimenetű AI-ügynök létrehozása JSON-séma használatával
+- AI-ügynök létrehozása strukturált kimenettel, JSON-séma használatával
 - Tervezési kérések végrehajtása típusbiztos válaszokkal
 
 ## Alapfogalmak
 
 ### Strukturált tervezés típusbiztos modellekkel
 
-Az ügynök a C# osztályokat használja a tervezési kimenetek szerkezetének meghatározására:
+Az ügynök a C# osztályokkal határozza meg a tervezési kimenetek szerkezetét:
 
 ```csharp
 public class Plan
@@ -85,7 +85,7 @@ public class TravelPlan
 
 ### JSON-séma strukturált kimenetekhez
 
-Az ügynök úgy van konfigurálva, hogy a TravelPlan sémának megfelelő válaszokat adjon vissza:
+Az ügynök úgy van konfigurálva, hogy a TravelPlan sémának megfelelő válaszokat adjon:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -105,20 +105,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### A tervezőügynök utasításai
+### A tervező ügynök utasításai
 
 A tervező az útválasztási utasításait a következőn keresztül kapja: `ChatOptions.Instructions` és ezek alapján osztja ki a részfeladatokat az alább felsorolt ügynököknek.
 
 - FlightBooking: Repülőjegyek foglalása és a repülőjáratokkal kapcsolatos információk megadása
 - HotelBooking: Szállodák foglalása és a szállodákkal kapcsolatos információk megadása
-- CarRental: Autók foglalása és az autóbérléssel kapcsolatos információk megadása
+- CarRental: Autók bérlése és az autóbérléssel kapcsolatos információk megadása
 - ActivitiesBooking: Programok foglalása és a programokkal kapcsolatos információk megadása
-- DestinationInfo: Információk nyújtása az úti célokról
+- DestinationInfo: Úti célokkal kapcsolatos információk megadása
 - DefaultAgent: Általános kérések kezelése
 
 ## Várható kimenet
 
-Ha az ügynököt egy utazástervezési kéréssel futtatja, elemzi a kérést, majd strukturált tervet készít, amely a feladatokat a megfelelő specializált ügynökökhöz rendeli, és a TravelPlan sémának megfelelő JSON-formátumban adja vissza.
+Ha utazástervezési kéréssel futtatod az ügynököt, az elemzi a kérést, majd strukturált tervet készít, amely a megfelelő feladatokat specializált ügynökökhöz rendeli, és JSON-formátumban, a TravelPlan sémának megfelelően jeleníti meg az eredményt.
 
 ---
 

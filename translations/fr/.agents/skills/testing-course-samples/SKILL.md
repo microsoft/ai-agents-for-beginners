@@ -1,80 +1,101 @@
 ---
 name: testing-course-samples
 ---
-# Test des exemples du cours
+# Tester les exemples du cours
 
-Valider que les notebooks de cours et les exemples de code s'exécutent avec une configuration Microsoft Foundry / Azure OpenAI en direct.  
-Le dépôt propose un script d'exécution dans  
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) qui  
-exécute chaque notebook Python en mode headless et affiche une matrice PASS/FAIL.  
+Validez que les notebooks de leçon et les exemples de code s’exécutent avec une configuration active de
+Microsoft Foundry / Azure OpenAI. Le dépôt fournit un exécuteur à
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) qui
+exécute chaque notebook Python sans interface et affiche une matrice de/RÉUSSITE/ÉCHEC.
 
-## Quand l'utiliser
-- « Valider tous les notebooks / exemples avec mon abonnement Azure. »
-- « Test rapide du cours après mise à jour des packages ou changement de modèles. »
-- « Quelles leçons passent encore / échouent en direct ? »
+## Quand l’utiliser
+- « Valider tous les notebooks / et les exemples avec mon abonnement Azure. »
+- « Tester rapidement le cours après une mise à niveau des packages ou un changement de modèles. »
+- « Quelles leçons réussissent / ou échouent en conditions réelles ? »
 
-Ne **pas** utiliser ceci pour l'action GitHub AI Smoke Test (qui valide les agents hébergés *déployés*  
-— voir [`tests/README.md`](../../../tests/README.md)). Cette compétence  
-exécute les notebooks localement.  
+N’utilisez **pas** pour l’action GitHub AI Smoke Test (qui valide les *agents déployés*
+hébergés — consultez [`tests/README.md`](../../../tests/README.md)). Cette compétence
+exécute les notebooks localement.
 
-## Prérequis (vérifier d'abord)
-1. **Python 3.12+** avec les dépendances du cours : `python -m pip install -r requirements.txt`  
-   plus l’exécuteur : `python -m pip install nbconvert ipykernel`.  
-2. **`.env` à la racine du dépôt** (copiez depuis [`.env.example`](../../../../../.env.example)) avec au minimum :  
-   - `AZURE_AI_PROJECT_ENDPOINT` — point de terminaison du projet Foundry  
-     (`https://<account>.services.ai.azure.com/api/projects/<project>`)  
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — un déploiement non obsolète (ex. `gpt-5-mini`)  
-   - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) et `AZURE_OPENAI_DEPLOYMENT`  
-     pour les leçons appelant directement Azure OpenAI (Leçon 06, 02-azure-openai, 14 handoff/human-loop).  
-3. **`az login`** effectué — les exemples s’authentifient avec `AzureCliCredential` (Entra ID, sans clé).  
-4. Vérifier que le déploiement du modèle existe :  
-   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.  
+## Prérequis (à vérifier d’abord)
+Avant de lancer Python ou d’installer des dépendances, examinez l’exécuteur et le
+contenu de chaque notebook que vous prévoyez d’exécuter. Utilisez `-List` pour prévisualiser la sélection
+sans lancer Python. N’exécutez pas de branches de PR non examinées ni de clones altérés
+dans un environnement contenant des identifiants.
 
-## Exécution de la validation
+1. **Python 3.12+** avec les dépendances du cours : `python -m pip install -r requirements.txt`
+   ainsi que l’exécuteur : `python -m pip install nbconvert ipykernel`.
+2. **`.env` à la racine du dépôt** (copiez depuis [`.env.example`](../../../../../.env.example)) avec au minimum :
+   - `AZURE_AI_PROJECT_ENDPOINT` — le point de terminaison du projet Foundry
+     (`https://<account>.services.ai.azure.com/api/projects/<project>`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — un déploiement qui n’est pas obsolète (par ex. `gpt-5-mini`)
+   - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) et `AZURE_OPENAI_DEPLOYMENT`
+     pour les leçons qui appellent directement Azure OpenAI (Leçon 06, 02-azure-openai, transfert 14 avec boucle humaine/terminés — les exemples s’authentifient avec).
+3. **`az login`** Entra ID, sans clé `AzureCliCredential` (Vérifiez que le déploiement du modèle existe :).
+4. Exécution de la validation
+   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
+
+## L’exécution échoue de manière fermée sans
 ```powershell
-# Tous les notebooks Python (ignore .NET, .venv, site-packages, traductions, ressources de compétences)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# Une seule leçon, avec un délai d'attente plus long par cellule
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Liste simplement ce qui serait exécuté (pas d'exécution)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Interpréteur explicite (si `python` n'est pas dans le PATH, par ex. alias du Windows Store)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-Le script écrit des copies exécutées, des logs par notebook, et un `results.json` dans  
-`$env:TEMP\aiab-nbval` et se termine avec le nombre d’échecs.  
+et sans sélection `-TrustSelectedNotebooks` ou
+(`-Filter`, `-Only`ne peut pas être combiné avec les filtres de sélection. `-All`). `-All` Les filtres sont des sélecteurs pratiques, pas des limites de sécurité ; les caractères génériques trop larges peuvent
+inclure des notebooks nouvellement ajoutés. Examinez le contenu sélectionné, pas seulement les noms de fichiers.
+La reconnaissance de confiance n’est
 
-Les échecs transitoires (limites de quota HTTP 429 partagés par abonnement, un hic occasionnel  
-du token `AzureCliCredential`, ou un timeout) sont retentés automatiquement  
-(`-Retries`, par défaut 2, avec un délai `-RetryDelaySeconds` en recul, par défaut 20). Si un  
-déploiement modèle donne fréquemment des 429, vérifier le quota TPM GlobalStandard de l’abonnement  
-(`az cognitiveservices usage list -l <region>`) — augmenter la capacité d’un unique  
-déploiement ne sert à rien si le quota *abonnement* est épuisé.  
+pas un bac à sable, **une vérification de signature ni une garantie que**, le code du notebook s’exécute avec vos privilèges utilisateur et peut accéder aux
+fichiers lisibles
+y compris (, les variables d’environnement héritées, les ressources réseau `.env`)et les identifiants Azure disponibles. Un notebook suivi dans Git ou un arbre Git propre
+ne garantit pas qu’il est digne de confiance. Un exécuteur modifié de manière malveillante peut supprimer son propre garde-fou.
+Utilisez un exécuteur de confiance et une isolation appliquée séparément, sans identifiants ni
+montages sensibles si vous devez inspecter ou exécuter du code réellement non fiable.
+Le script écrit des copies exécutées, des journaux par notebook et
 
-## Interprétation des résultats
-- `PASS` — le notebook a tourné de bout en bout sans erreur de cellule.  
-- `FAIL` — la première ligne `*Error` / `*Exception` est montrée ; ouvrez le  
-  fichier `log_*.txt` correspondant dans le répertoire de sortie pour la trace complète.  
-- L’échec d’un seul notebook est limité par `-Timeout` (par cellule), ainsi une cellule avec  
-  intervention humaine suspendue renvoie `StdinNotImplementedError` au lieu de rester bloquée.  
+dans `results.json` et se termine avec le nombre d’échecs.
+`$env:TEMP\aiab-nbval` Les défaillances passagères
 
-## Leçons nécessitant des ressources supplémentaires (échec attendu sans elles)
-| Leçon | Exigence supplémentaire |
+les limites de débit HTTP 429 sur un abonnement partagé, un (incident ponctuel de jeton ou un délai d’attente
+`AzureCliCredential` font l’objet de nouvelles tentatives automatiques) , 2 par défaut, avec un
+(`-Retries`délai exponentiel, de 20 par défaut `-RetryDelaySeconds` . Si un)déploiement de modèle génère régulièrement des erreurs 429, vérifiez le quota GlobalStandard
+de TPM
+— augmenter la capacité d’un seul (`az cognitiveservices usage list -l <region>`) déploiement n’aide pas lorsque le quota
+de l’abonnement *est épuisé.* Interprétation des résultats
+
+## — le notebook s’est exécuté de bout en bout sans erreur de cellule.
+- `PASS` — la première
+- `FAIL` ligne est affichée ; ouvrez le fichier correspondant `*Error` / `*Exception` dans le répertoire de sortie pour la trace complète.
+  `log_*.txt` L’échec d’un notebook est limité par
+- cellule `-Timeout` (, de sorte qu’une cellule bloquée)avec boucle humaine est signalée comme
+  au lieu de bloquer l’exécution. `StdinNotImplementedError` Leçons nécessitant des ressources supplémentaires
+
+## devant échouer en leur absence (Leçon)
+| Exigence supplémentaire | 05 RAG agentique |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, clé) — dispose d’un chemin de secours en mémoire |
-| 11 MCP / GitHub | Serveur MCP GitHub + PAT |
-| 13 mémoire (cognee) | `cognee` configuré avec un fournisseur de modèles |
-| 15 utilisation navigateur | Navigateurs Playwright installés (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 agent local | Runtime local Foundry + un modèle Qwen téléchargé (sur le périphérique, sans cloud) |
-| notebooks `*-dotnet-*` | Kernel .NET Interactive (exclu par défaut ; utiliser `-IncludeDotnet`) |
+| Azure AI Search | , clé (`AZURE_SEARCH_SERVICE_ENDPOINT`— dispose d’une solution de repli en mémoire) 11 MCP |
+| GitHub / serveur GitHub MCP + PAT | 13 mémoire |
+| cognee (configuré avec un fournisseur de modèles) | `cognee` 15 browser-use |
+| navigateurs Playwright installés | 17 agent local (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| environnement d’exécution Foundry Local + modèle Qwen téléchargé | sur l’appareil, sans cloud (notebooks) |
+| `*-dotnet-*` noyau .NET Interactive | exclus par défaut ; utilisez (Compte rendu `-IncludeDotnet`) |
 
-## Rapport de retour
-Résumer sous forme de tableau PASS/FAIL regroupé par leçon. Séparer les régressions réelles  
-(bugs de code/config à corriger) des lacunes d’environnement (recherche/Search manquante / Foundry Local / PAT),  
-et citer les `log_*.txt` en échec pour chaque vrai échec.  
+## Résumez dans un tableau RÉUSSITE/
+ÉCHEC regroupé par leçon. Distinguez les régressions réelles de/code
+(bugs de configuration à corriger/et des lacunes de l’environnement) Search manquant (Foundry Local/PAT/et indiquez le),
+qui a échoué `log_*.txt` pour chaque échec réel.
 
 ---
 

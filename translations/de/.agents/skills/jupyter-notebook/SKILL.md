@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: Verwenden Sie, wenn der Benutzer darum bittet, Jupyter-Notebooks (`.ipynb`)
-  für Experimente, Erkundungen oder Tutorials zu erstellen, aufzusetzen oder zu bearbeiten;
-  bevorzugen Sie die mitgelieferten Vorlagen und führen Sie das Hilfsskript `new_notebook.py`
-  aus, um ein sauberes Start-Notebook zu erzeugen.
 ---
-# Jupyter Notebook-Fähigkeit
+# Jupyter-Notebook-Skill
 
-Erstelle saubere, reproduzierbare Jupyter-Notebooks für zwei Hauptmodi:
+Erstelle saubere, reproduzierbare Jupyter-Notebooks für zwei Hauptanwendungsfälle:
 
-- Experimente und explorative Analyse
-- Tutorials und lehrorientierte Schritt-für-Schritt-Anleitungen
+- Experimente und explorative Analysen
+- Tutorials und an der Wissensvermittlung orientierte Anleitungen
 
-Bevorzuge die mitgelieferten Vorlagen und das Hilfsskript für eine konsistente Struktur und weniger JSON-Fehler.
+Verwende vorzugsweise die mitgelieferten Vorlagen und das Hilfsskript, um eine einheitliche Struktur zu erhalten und weniger JSON-Fehler zu machen.
 
 ## Wann verwenden
-- Erstelle ein neues `.ipynb`-Notebook von Grund auf.
-- Konvertiere grobe Notizen oder Skripte in ein strukturiertes Notebook.
-- Überarbeite ein vorhandenes Notebook, um es reproduzierbarer und übersichtlicher zu machen.
-- Baue Experimente oder Tutorials, die von anderen gelesen oder erneut ausgeführt werden.
+- Erstelle ein neues `.ipynb` Notizbuch von Grund auf.
+- Wandle grobe Notizen oder Skripte in ein strukturiertes Notizbuch um.
+- Überarbeite ein vorhandenes Notizbuch, damit es reproduzierbarer und leichter zu überfliegen ist.
+- Erstelle Experimente oder Tutorials, die andere lesen oder erneut ausführen werden.
 
 ## Entscheidungsbaum
-- Wenn die Anfrage explorativ, analytisch oder hypothesengetrieben ist, wähle `experiment`.
-- Wenn die Anfrage instruktiv, schrittweise oder zielgruppenspezifisch ist, wähle `tutorial`.
-- Wenn du ein bestehendes Notebook bearbeitest, behandle es als Refaktorierung: erhalte die Absicht und verbessere die Struktur.
+- Wenn die Anfrage explorativ, analytisch oder hypothesengeleitet ist, wähle `experiment`.
+- Wenn die Anfrage der Wissensvermittlung dient, schrittweise aufgebaut oder auf ein bestimmtes Publikum zugeschnitten ist, wähle `tutorial`.
+- Behandle die Bearbeitung eines vorhandenen Notizbuchs als Überarbeitung: Bewahre die Absicht und verbessere die Struktur.
 
-## Fähigkeitenpfad (einmal festlegen)
+## Skill-Pfad (einmalig festlegen)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+Benutzerbezogene Skills werden installiert unter `$CODEX_HOME/skills` (Standard: `~/.codex/skills`).
 
 ## Arbeitsablauf
-1. Absicht festlegen.
-Identifiziere die Notebook-Art: `experiment` oder `tutorial`.
-Erfasse das Ziel, die Zielgruppe und wie "fertig" aussieht.
+1. Lege die Absicht fest.
+Bestimme die Art des Notizbuchs: `experiment` oder `tutorial`.
+Halte das Ziel, das Publikum und fest, woran sich erkennen lässt, dass die Arbeit abgeschlossen ist.
 
-2. Gerüst aus der Vorlage erstellen.
-Verwende das Hilfsskript, um zu vermeiden, das rohe Notebook-JSON manuell zu erstellen.
+2. Erstelle ein Grundgerüst anhand der Vorlage.
+Verwende das Hilfsskript, damit du das rohe Notizbuch-JSON nicht von Hand erstellen musst.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Fülle das Notebook mit kleinen, ausführbaren Schritten.
-Halte jede Code-Zelle auf einen Schritt fokussiert.
-Füge kurze Markdown-Zellen hinzu, die Zweck und erwartetes Ergebnis erklären.
-Vermeide umfangreiche, unübersichtliche Ausgaben, wenn eine kurze Zusammenfassung ausreicht.
+3. Fülle das Notizbuch mit kleinen, ausführbaren Schritten.
+Beschränke jede Codezelle auf einen einzelnen Schritt.
+Füge kurze Markdown-Zellen hinzu, die Zweck und erwartetes Ergebnis erläutern.
+Vermeide große, unübersichtliche Ausgaben, wenn eine kurze Zusammenfassung ausreicht.
 
-4. Wende das richtige Muster an.
-Für Experimente folge `references/experiment-patterns.md`.
-Für Tutorials folge `references/tutorial-patterns.md`.
+4. Wende das passende Muster an.
+Orientiere dich bei Experimenten an `references/experiment-patterns.md`.
+Orientiere dich bei Tutorials an `references/tutorial-patterns.md`.
 
-5. Beim Bearbeiten bestehender Notebooks sicher vorgehen.
-Erhalte die Notebook-Struktur; vermeide das Umordnen von Zellen, es sei denn, es verbessert die von oben nach unten erzählte Reihenfolge.
-Bevorzuge gezielte Änderungen gegenüber kompletten Neuüberarbeitungen.
-Wenn du das rohe JSON bearbeiten musst, lies zuerst `references/notebook-structure.md`.
+5. Bearbeite vorhandene Notizbücher auf sichere Weise.
+Bewahre die Struktur des Notizbuchs; ordne Zellen nur dann neu an, wenn dadurch der Ablauf von oben nach unten verbessert wird.
+Bevorzuge gezielte Änderungen gegenüber vollständigen Neufassungen.
+Wenn du rohes JSON bearbeiten musst, prüfe zuerst `references/notebook-structure.md` zuerst.
 
-6. Ergebnis validieren.
-Führe das Notebook von oben nach unten aus, wenn die Umgebung es zulässt.
-Wenn die Ausführung nicht möglich ist, gib dies ausdrücklich an und beschreibe, wie lokal validiert werden kann.
-Verwende die Abschluss-Checkliste in `references/quality-checklist.md`.
+6. Validiere das Ergebnis.
+Führe das Notizbuch von oben nach unten aus, sofern die Umgebung dies zulässt.
+Wenn eine Ausführung nicht möglich ist, sage dies ausdrücklich und erläutere, wie die lokale Validierung erfolgen kann.
+Verwende die Checkliste für die abschließende Prüfung in `references/quality-checklist.md`.
 
 ## Vorlagen und Hilfsskript
-- Vorlagen befinden sich in `assets/experiment-template.ipynb` und `assets/tutorial-template.ipynb`.
-- Das Hilfsskript lädt eine Vorlage, aktualisiert die Titelzelle und schreibt ein Notebook.
+- Vorlagen befinden sich unter `assets/experiment-template.ipynb` und `assets/tutorial-template.ipynb`.
+- Das Hilfsskript lädt eine Vorlage, aktualisiert die Titelzelle und schreibt ein Notizbuch.
 
 Skriptpfad:
-- `$JUPYTER_NOTEBOOK_CLI` (standardmäßig installiert: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+- `$JUPYTER_NOTEBOOK_CLI` (installierter Standard: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Temp- und Ausgabe-Konventionen
-- Verwende `tmp/jupyter-notebook/` für Zwischenfiles; lösche sie nach Abschluss.
-- Schreibe finale Artefakte unter `output/jupyter-notebook/`, wenn du in diesem Repo arbeitest.
-- Verwende stabile, beschreibende Dateinamen (zum Beispiel `ablation-temperature.ipynb`).
+## Konventionen für temporäre Dateien und Ausgaben
+- Verwende `tmp/jupyter-notebook/` für Zwischendateien; lösche sie nach Abschluss.
+- Speichere endgültige Artefakte unter `output/jupyter-notebook/` wenn du in diesem Repository arbeitest.
+- Verwende stabile, aussagekräftige Dateinamen (zum Beispiel, `ablation-temperature.ipynb`).
 
 ## Abhängigkeiten (nur bei Bedarf installieren)
-Bevorzuge `uv` für das Abhängigkeitsmanagement.
+Verwende vorzugsweise `uv` für die Verwaltung von Abhängigkeiten.
 
-Optionale Python-Pakete für lokale Notebook-Ausführung:
+Optionale Python-Pakete für die lokale Ausführung von Notizbüchern:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-Das mitgelieferte Scaffold-Skript verwendet nur die Python-Standardbibliothek und benötigt keine zusätzlichen Abhängigkeiten.
+Das mitgelieferte Skript zum Erstellen des Grundgerüsts verwendet ausschließlich die Python-Standardbibliothek und erfordert keine zusätzlichen Abhängigkeiten.
 
 ## Umgebung
 Keine erforderlichen Umgebungsvariablen.
 
 ## Referenzübersicht
-- `references/experiment-patterns.md`: Aufbau von Experimenten und Heuristiken.
-- `references/tutorial-patterns.md`: Struktur von Tutorials und Lehrablauf.
-- `references/notebook-structure.md`: Form des Notebook-JSON und Regeln für sicheres Bearbeiten.
-- `references/quality-checklist.md`: Abschließende Validierungs-Checkliste.
+- `references/experiment-patterns.md`: Struktur und Heuristiken für Experimente.
+- `references/tutorial-patterns.md`: Struktur von Tutorials und didaktischer Ablauf.
+- `references/notebook-structure.md`: JSON-Form eines Notizbuchs und Regeln für sicheres Bearbeiten.
+- `references/quality-checklist.md`: Checkliste für die abschließende Validierung.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Haftungsausschluss:
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir um Genauigkeit bemüht sind, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Originalsprache ist als maßgebliche Quelle zu betrachten. Für wichtige Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Verwendung dieser Übersetzung ergeben.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

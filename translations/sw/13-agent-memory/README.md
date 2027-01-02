@@ -1,9 +1,9 @@
-# Kumbukumbu kwa Wakala za AI 
+# Kumbukumbu kwa Mawakala wa AI 
 [![Kumbukumbu ya Wakala](../../../translated_images/sw/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Wakati tunajadili faida za kipekee za kuundwa kwa Wakala wa AI, mambo mawili hasa hujadiliwa: uwezo wa kuitisha zana ili kukamilisha kazi na uwezo wa kuboresha kwa muda. Kumbukumbu iko kwenye msingi wa kuunda wakala anayejiboresha mwenyewe ambaye anaweza kuunda uzoefu bora kwa watumiaji wetu.
+Tunapozungumzia faida za kipekee za kuunda Mawakala wa AI, mambo mawili ndiyo hujadiliwa hasa: uwezo wa kutumia zana kukamilisha kazi na uwezo wa kuboresha utendaji kadiri muda unavyopita. Kumbukumbu ndiyo msingi wa kuunda wakala anayeweza kujiboresha na kuwatengenezea watumiaji wetu matumizi bora zaidi.
 
-Katika somo hili, tutaangalia ni nini kumbukumbu kwa Wakala za AI na jinsi tunavyoweza kuisimamia na kuitumia kwa manufaa ya programu zetu.
+Katika somo hili, tutaangalia kumbukumbu ni nini kwa Mawakala wa AI, na jinsi tunavyoweza kuisimamia na kuitumia kwa manufaa ya programu zetu.
 
 ## Utangulizi
 
@@ -11,161 +11,161 @@ Somo hili litashughulikia:
 
 • **Kuelewa Kumbukumbu ya Wakala wa AI**: Kumbukumbu ni nini na kwa nini ni muhimu kwa mawakala.
 
-• **Kutekeleza na Kuhifadhi Kumbukumbu**: Njia za vitendo za kuongeza uwezo wa kumbukumbu kwa mawakala wako wa AI, zikizingatia kumbukumbu ya muda mfupi na ya muda mrefu.
+• **Utekelezaji na Uhifadhi wa Kumbukumbu**: Mbinu za vitendo za kuongeza uwezo wa kumbukumbu kwa mawakala wako wa AI, kwa kuzingatia kumbukumbu ya muda mfupi na ya muda mrefu.
 
-• **Kufanya Wakala wa AI Kujiboresha**: Jinsi kumbukumbu inavyowawezesha mawakala kujifunza kutoka kwa mwingiliano wa zamani na kuboresha kwa muda.
+• **Kuwafanya Mawakala wa AI Wajiboreshe**: Jinsi kumbukumbu inavyowawezesha mawakala kujifunza kutokana na mawasiliano ya awali na kuboresha utendaji kadiri muda unavyopita.
 
-## Utekelezaji Upo
+## Utekelezaji Unaopatikana
 
-Somo hili linajumuisha sehemu mbili za mafunzo kamili za daftari:
+Somo hili linajumuisha mafunzo mawili ya kina ya daftari:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Hutekeleza kumbukumbu kwa kutumia Mem0 na Azure AI Search na Microsoft Agent Framework
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Hutekeleza kumbukumbu kwa kutumia Mem0 na Azure AI Search pamoja na Microsoft Agent Framework
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Hutekeleza kumbukumbu yenye muundo kwa kutumia Cognee, kujenga moja kwa moja grafu ya maarifa inayotegemea embeddings, kuonyesha grafu, na upataji wa akili
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Hutekeleza kumbukumbu iliyopangwa kwa kutumia Cognee, huunda kiotomatiki grafu ya maarifa inayotegemezwa na embeddings, huonyesha grafu na kuwezesha urejeshaji mahiri
 
 ## Malengo ya Kujifunza
 
-Baada ya kumaliza somo hili, utajua jinsi ya:
+Baada ya kukamilisha somo hili, utajua jinsi ya:
 
-• **Kutofautisha aina mbalimbali za kumbukumbu za wakala wa AI**, ikijumuisha kumbukumbu ya kazi, ya muda mfupi, na ya muda mrefu, pamoja na aina maalum kama kumbukumbu ya persona na ya matukio.
+• **Kutofautisha aina mbalimbali za kumbukumbu za wakala wa AI**, ikiwemo kumbukumbu ya kufanya kazi, ya muda mfupi na ya muda mrefu, pamoja na aina maalum kama kumbukumbu ya persona na ya matukio.
 
-• **Kutekeleza na kusimamia kumbukumbu ya muda mfupi na ya muda mrefu kwa mawakala wa AI** kwa kutumia Microsoft Agent Framework, ukiweka mbinu kama Mem0, Cognee, kumbukumbu za Whiteboard, na kuunganishwa na Azure AI Search.
+• **Kutekeleza na kusimamia kumbukumbu ya muda mfupi na ya muda mrefu kwa mawakala wa AI** kwa kutumia Microsoft Agent Framework, kwa kutumia zana kama Mem0, Cognee na Whiteboard memory, na kuiunganisha na Azure AI Search.
 
-• **Kuelewa misingi nyuma ya mawakala wa AI kujiboresha yenyewe** na jinsi mifumo imara ya usimamizi wa kumbukumbu inavyochangia kujifunza na kubadilika endelevu.
+• **Kuelewa kanuni za msingi za mawakala wa AI wanaojiboresha** na jinsi mifumo imara ya usimamizi wa kumbukumbu inavyochangia kujifunza na kuzoea hali mpya kila wakati.
 
 ## Kuelewa Kumbukumbu ya Wakala wa AI
 
-Kiini chake, **kumbukumbu kwa mawakala wa AI inahusu michakato inayowawezesha kuhifadhi na kukumbuka taarifa**. Taarifa hizi zinaweza kuwa maelezo maalum kuhusu mazungumzo, mapendeleo ya mtumiaji, matendo ya zamani, au hata mifumo iliyojifunza.
+Kimsingi, **kumbukumbu ya mawakala wa AI inarejelea mbinu zinazowawezesha kuhifadhi na kukumbuka taarifa**. Taarifa hizi zinaweza kuwa maelezo mahususi ya mazungumzo, mapendeleo ya mtumiaji, hatua za awali au hata mifumo iliyojifunzwa.
 
-Bila kumbukumbu, programu za AI mara nyingi haziwezi kuhifadhi hali, maana ya kila mwingiliano huanza kutoka awali kabisa. Hii husababisha uzoefu wa mtumiaji unaorudiwa na kuchosha ambapo wakala "anasahau" muktadha wa awali au mapendelea.
+Bila kumbukumbu, programu za AI mara nyingi hazihifadhi hali, kumaanisha kwamba kila mawasiliano huanza upya. Hali hii husababisha matumizi yanayojirudia na kukatisha tamaa, ambapo wakala “husahau” muktadha au mapendeleo ya awali.
 
-### Kumbukumbu ni Muhimu Kwa Nini?
+### Kwa Nini Kumbukumbu ni Muhimu?
 
-akili ya wakala imefungwa kwa undani na uwezo wake wa kukumbuka na kutumia taarifa za zamani. Kumbukumbu huwafanya mawakala kuwa:
+Akili ya wakala inahusiana kwa karibu na uwezo wake wa kukumbuka na kutumia taarifa za awali. Kumbukumbu huwawezesha mawakala kuwa:
 
-• **Kitekelezi**: Kujifunza kutoka kwa matendo na matokeo ya zamani.
+• **Wanaotafakari**: Hujifunza kutokana na hatua na matokeo ya awali.
 
-• **Mwingiliano**: Kudumisha muktadha katika mazungumzo yanayoendelea.
+• **Wenye mwingiliano**: Huhifadhi muktadha katika mazungumzo yanayoendelea.
 
-• **Kinachochukua Hatua na Kijibu**: Kutegemea mahitaji au kujibu ipasavyo kulingana na data ya zamani.
+• **Wanaochukua hatua mapema na kuitikia**: Hutabiri mahitaji au kujibu ipasavyo kwa kutegemea data ya awali.
 
-• **Huru**: Kufanya kazi kwa uhuru zaidi kwa kutumia maarifa yaliyohifadhiwa.
+• **Huru**: Hufanya kazi kwa kujitegemea zaidi kwa kutumia maarifa yaliyohifadhiwa.
 
-Lengo la kutekeleza kumbukumbu ni kufanya mawakala wawe zaidi **waaminifu na wenye uwezo**.
+Lengo la kutekeleza kumbukumbu ni kuwafanya mawakala wawe **wa kutegemewa na wenye uwezo**.
 
 ### Aina za Kumbukumbu
 
-#### Kumbukumbu ya Kazi
+#### Kumbukumbu ya Kufanya Kazi
 
-Fikiria hii kama kipande cha karatasi cha kuandika mawakala hutumia wakati wa kazi au mchakato wa kufikiria unaoendelea. Hushikilia taarifa za haraka zinazohitajika kwa hatua inayofuata.
+Fikiria hii kama karatasi ya rasimu ambayo wakala hutumia wakati wa kazi moja inayoendelea au mchakato mmoja wa kufikiri. Huhifadhi taarifa za papo hapo zinazohitajika ili kukokotoa hatua inayofuata.
 
-Kwa mawakala wa AI, kumbukumbu ya kazi mara nyingi huchukua taarifa muhimu zaidi kutoka kwenye mazungumzo, hata kama historia kamili ya gumzo ni ndefu au imekatika. Inazingatia kutoa vipengele muhimu kama mahitaji, mapendekezo, maamuzi, na vitendo.
+Kwa mawakala wa AI, kumbukumbu ya kufanya kazi mara nyingi huhifadhi taarifa muhimu zaidi kutoka kwenye mazungumzo, hata kama historia yote ya gumzo ni ndefu au imekatwa. Huzingatia kutoa vipengele muhimu kama vile mahitaji, mapendekezo, maamuzi na hatua.
 
-**Mfano wa Kumbukumbu ya Kazi**
+**Mfano wa Kumbukumbu ya Kufanya Kazi**
 
-Katika wakala wa kuhifadhi safari, kumbukumbu ya kazi inaweza kushikilia ombi la mtumiaji la sasa, kama "Nataka kuweka safari kwenda Paris". Mahitaji haya maalum hushikiliwa katika muktadha wa wakala wa sasa kuongoza mwingiliano huu.
+Katika wakala wa kuweka nafasi za safari, kumbukumbu ya kufanya kazi inaweza kuhifadhi ombi la sasa la mtumiaji, kama vile “Ninataka kuweka nafasi ya safari kwenda Paris”. Sharti hili mahususi huhifadhiwa katika muktadha wa papo hapo wa wakala ili kuongoza mawasiliano ya sasa.
 
 #### Kumbukumbu ya Muda Mfupi
 
-Aina hii ya kumbukumbu hushikilia taarifa kwa muda wa mazungumzo au kikao kimoja. Ni muktadha wa gumzo la sasa, kuruhusu wakala kurejelea zamu za awali katika mazungumzo.
+Aina hii ya kumbukumbu huhifadhi taarifa kwa muda wa mazungumzo au kipindi kimoja. Ni muktadha wa gumzo la sasa, unaomwezesha wakala kurejelea zamu zilizotangulia katika mazungumzo.
 
-Katika mfano wa [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) wa Python SDK, hii inahusiana na `AgentSession`, iliyotengenezwa na `agent.create_session()`. Kikao hiki ndicho kumbukumbu ya muda mfupi ya mfumo huu: hudumisha muktadha wa mazungumzo inapatikana wakati kikao kimoja kinapotumika tena, lakini muktadha huo hauhifadhiwi wakati kikao kinapoisha au programu inapozimwa na kuzimwa tena. Tumia kumbukumbu ya muda mrefu kwa ukweli na mapendeleo yanayohitajika kuishi kwa vikao vingi, kawaida kupitia hifadhidata, kiashirio wa vector, au duka jingine la kudumu.
+Katika [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) mifano ya Python SDK, hii inalingana na `AgentSession`, iliyoundwa kwa kutumia `agent.create_session()`. Kipindi ndicho kumbukumbu ya muda mfupi iliyojengewa ndani ya framework: huhifadhi muktadha wa mazungumzo ili upatikane kipindi hicho hicho kinapotumiwa tena, lakini muktadha huo hauhifadhiwi kipindi kinapoisha au programu inapoanzishwa upya. Tumia kumbukumbu ya muda mrefu kwa taarifa na mapendeleo yanayopaswa kubaki hata kati ya vipindi, kwa kawaida kupitia hifadhidata, faharasa ya vekta au hifadhi nyingine ya kudumu.
 
 **Mfano wa Kumbukumbu ya Muda Mfupi**
 
-Ikiwa mtumiaji atauliza, "Ndege ya kwenda Paris itagharimu kiasi gani?" na kisha aongeze na kuuliza "Na kuhusu malazi huko?", kumbukumbu ya muda mfupi huhakikisha wakala anajua "huko" linarejelea "Paris" ndani ya gumzo hilo hilo.
+Mtumiaji akiuliza, “Tiketi ya ndege kwenda Paris itagharimu kiasi gani?” kisha akauliza, “Na malazi huko je?”, kumbukumbu ya muda mfupi huhakikisha kwamba wakala anajua “huko” inamaanisha “Paris” ndani ya mazungumzo hayo hayo.
 
 #### Kumbukumbu ya Muda Mrefu
 
-Hii ni taarifa zinazodumu kwa vikao au mazungumzo mengi. Inaruhusu mawakala kukumbuka mapendeleo ya mtumiaji, mwingiliano wa kihistoria, au maarifa ya jumla kwa vipindi virefu. Hii ni muhimu kwa ubinafsishaji.
+Hizi ni taarifa zinazohifadhiwa katika mazungumzo au vipindi vingi. Huwezesha mawakala kukumbuka mapendeleo ya mtumiaji, mawasiliano ya awali au maarifa ya jumla kwa muda mrefu. Hili ni muhimu kwa ubinafsishaji.
 
 **Mfano wa Kumbukumbu ya Muda Mrefu**
 
-Kumbukumbu ya muda mrefu inaweza kuhifadhi kuwa "Ben anapenda skiing na shughuli za nje, anapenda kahawa akiwa na mtazamo wa mlima, na anataka kuepuka mwinuko wa ski wa hali ya juu kutokana na jeraha la zamani". Taarifa hii, iliyojifunza kutoka kwa mwingiliano wa awali, huathiri mapendekezo katika vikao vya kupanga safari vya baadaye, na kuifanya iwe binafsi sana.
+Kumbukumbu ya muda mrefu inaweza kuhifadhi kwamba “Ben anapenda kuteleza kwenye theluji na shughuli za nje, anapenda kahawa yenye mandhari ya milima, na anataka kuepuka miteremko migumu ya kuteleza kwenye theluji kutokana na jeraha la awali”. Taarifa hii, iliyojifunza kutokana na mawasiliano ya awali, huathiri mapendekezo katika vipindi vijavyo vya kupanga safari na kuyafanya yawe mahususi sana kwa mtumiaji.
 
 #### Kumbukumbu ya Persona
 
-Aina hii maalum ya kumbukumbu husaidia wakala kuendeleza "mwenendo wa mtu" au "persona" thabiti. Inamruhusu wakala kukumbuka maelezo kuhusu nafsi yake au jukumu lake linalokusudiwa, na kufanya mwingiliano kuwa wa mtiririko zaidi na wa umakini.
+Aina hii maalum ya kumbukumbu humsaidia wakala kukuza “utu” au “persona” thabiti. Humwezesha wakala kukumbuka maelezo kujihusu au kuhusu jukumu lake lililokusudiwa, na kufanya mawasiliano yawe rahisi na yenye mwelekeo zaidi.
 
 **Mfano wa Kumbukumbu ya Persona**
-Ikiwa wakala wa safari ameundwa kuwa "mpangaji mtaalamu wa skiing," kumbukumbu ya persona inaweza kuimarisha jukumu hili, kuathiri majibu yake kufanana na sauti na maarifa ya mtaalamu.
+Ikiwa wakala wa safari ameundwa kuwa “mtaalamu wa kupanga safari za kuteleza kwenye theluji”, kumbukumbu ya persona inaweza kuimarisha jukumu hili, na kuathiri majibu yake ili yalingane na sauti na maarifa ya mtaalamu.
 
-#### Kumbukumbu ya Mtiririko/Mitukio
+#### Mtiririko wa Kazi/Kumbukumbu ya Matukio
 
-Kumbukumbu hii huhifadhi mfuatano wa hatua ambazo wakala huchukua wakati wa kazi tata, ikiwa ni pamoja na mafanikio na kushindwa. Ni kama kukumbuka "vipindi" maalum au uzoefu wa zamani kujifunza kutoka kwao.
+Kumbukumbu hii huhifadhi mfuatano wa hatua ambazo wakala huchukua wakati wa kazi changamano, pamoja na mafanikio na kushindwa. Ni kama kukumbuka “matukio” au uzoefu mahususi wa awali ili kujifunza kutokana nayo.
 
-**Mfano wa Kumbukumbu ya Mitukio**
+**Mfano wa Kumbukumbu ya Matukio**
 
-Ikiwa wakala alijaribu kuweka tiketi ya ndege maalum lakini ikashindwa kwa sababu ya ukosefu wa upatikanaji, kumbukumbu ya mitukio inaweza kurekodi kushindwa hii, kuruhusu wakala kujaribu ndege mbadala au kumjulisha mtumiaji kuhusu tatizo kwa njia iliyo na taarifa zaidi wakati wa jaribio lijalo.
+Ikiwa wakala alijaribu kuweka nafasi ya safari fulani ya ndege lakini akashindwa kwa sababu nafasi hazikupatikana, kumbukumbu ya matukio inaweza kurekodi kushindwa huku. Hivyo, wakala anaweza kujaribu safari mbadala za ndege au kumweleza mtumiaji kuhusu tatizo hilo kwa ufahamu zaidi anapojaribu tena baadaye.
 
-#### Kumbukumbu ya Kitu
+#### Kumbukumbu ya Vitu Mahususi
 
-Hii inahusisha kutoa na kukumbuka vitu maalum (kama watu, maeneo, au vitu) na matukio kutoka kwa mazungumzo. Inamruhusu wakala kujenga uelewa wa muundo wa vipengele muhimu vilivyojadiliwa.
+Hii inahusisha kutoa na kukumbuka vitu mahususi (kama watu, maeneo au vitu) na matukio kutoka kwenye mazungumzo. Humwezesha wakala kujenga uelewa uliopangwa wa vipengele muhimu vilivyojadiliwa.
 
-**Mfano wa Kumbukumbu ya Kitu**
+**Mfano wa Kumbukumbu ya Vitu Mahususi**
 
-Kutoka kwa mazungumzo kuhusu safari ya zamani, wakala anaweza kutoa "Paris," "Mnara wa Eiffel," na "chakula cha jioni katika mgahawa wa Le Chat Noir" kama vitu. Katika mwingiliano wa baadaye, wakala anaweza kukumbuka "Le Chat Noir" na kutoa kuanzisha uhifadhi mpya huko.
+Kutokana na mazungumzo kuhusu safari ya awali, wakala anaweza kutoa “Paris”, “Mnara wa Eiffel” na “chakula cha jioni katika mkahawa wa Le Chat Noir” kama vitu mahususi. Katika mawasiliano yajayo, wakala anaweza kukumbuka “Le Chat Noir” na kujitolea kuweka nafasi mpya huko.
 
-#### RAG Yenye Muundo (Retrieval Augmented Generation)
+#### RAG Iliyopangwa (Uzalishaji Ulioongezewa kwa Urejeshaji)
 
-Ingawa RAG ni mbinu pana zaidi, "RAG Yenye Muundo" inazingatiwa kama teknolojia yenye nguvu ya kumbukumbu. Hutoa taarifa zilizo na muundo na zenye msongamano kutoka vyanzo mbalimbali (mazungumzo, barua pepe, picha) na kuzitumia kuboresha usahihi, upokeaji, na kasi ya majibu. Tofauti na RAG ya kawaida inayotegemea ufananishaji wa maana tu, RAG Yenye Muundo inafanya kazi na muundo wa taarifa ulio ndani yake.
+Ingawa RAG ni mbinu pana zaidi, “RAG Iliyopangwa” inasisitizwa kama teknolojia yenye nguvu ya kumbukumbu. Hutoa taarifa nyingi zilizopangwa kutoka vyanzo mbalimbali (mazungumzo, barua pepe, picha) na kuzitumia kuboresha usahihi, ukumbukaji na kasi ya majibu. Tofauti na RAG ya kawaida inayotegemea tu kufanana kwa maana, RAG Iliyopangwa hufanya kazi na muundo wa asili wa taarifa.
 
-**Mfano wa RAG Yenye Muundo**
+**Mfano wa RAG Iliyopangwa**
 
-Badala ya kulinganisha maneno tu, RAG Yenye Muundo inaweza kuchambua maelezo ya ndege (mahali pa kwenda, tarehe, muda, shirika la ndege) kutoka kwa barua pepe na kuiyahifadhi kwa njia yenye muundo. Hii inaruhusu maswali sahihi kama "Ndege gani niliyoipanga kwenda Paris siku ya Jumanne?"
+Badala ya kulinganisha tu maneno muhimu, RAG Iliyopangwa inaweza kuchanganua maelezo ya safari ya ndege (unakoenda, tarehe, saa, shirika la ndege) kutoka kwenye barua pepe na kuyahifadhi kwa njia iliyopangwa. Hii huwezesha kuuliza maswali sahihi kama “Niliweka nafasi ya safari gani ya ndege kwenda Paris siku ya Jumanne?”
 
-## Kutekeleza na Kuhifadhi Kumbukumbu
+## Utekelezaji na Uhifadhi wa Kumbukumbu
 
-Kutekeleza kumbukumbu kwa mawakala wa AI kunahusisha mchakato wa kimfumo wa **usimamizi wa kumbukumbu**, unaojumuisha kuzalisha, kuhifadhi, kupata, kuunganisha, kusasisha, na hata "kusahau" (au kufuta) taarifa. Upataji ni kipengele muhimu sana.
+Utekelezaji wa kumbukumbu kwa mawakala wa AI unahusisha mchakato wa kimfumo wa **usimamizi wa kumbukumbu**, unaohusisha kuzalisha, kuhifadhi, kurejesha, kuunganisha, kusasisha na hata “kusahau” (au kufuta) taarifa. Urejeshaji ni kipengele muhimu sana.
 
 ### Zana Maalum za Kumbukumbu
 
 #### Mem0
 
-Njia moja ya kuhifadhi na kusimamia kumbukumbu ya wakala ni kutumia zana maalum kama Mem0. Mem0 hufanya kazi kama safu ya kumbukumbu ya kudumu, ikiruhusu mawakala kukumbuka mwingiliano muhimu, kuhifadhi mapendeleo ya mtumiaji na muktadha wa ukweli, na kujifunza kutoka kwa mafanikio na kushindwa kwa muda. Wazo hapa ni kwamba mawakala wasio na hali wanageuka kuwa wenye hali.
+Njia moja ya kuhifadhi na kusimamia kumbukumbu ya wakala ni kutumia zana maalum kama Mem0. Mem0 hufanya kazi kama tabaka la kumbukumbu la kudumu, na kuwawezesha mawakala kukumbuka mawasiliano yanayohusika, kuhifadhi mapendeleo ya mtumiaji na muktadha wa ukweli, na kujifunza kutokana na mafanikio na kushindwa kadiri muda unavyopita. Wazo hapa ni kubadilisha mawakala wasiohifadhi hali kuwa mawakala wanaohifadhi hali.
 
-Hufanya kazi kupitia **mchakato wa hatua mbili wa kumbukumbu: uchimbaji na sasisho**. Kwanza, ujumbe unaoongezwa kwenye mfululizo wa wakala hutumwa kwa huduma ya Mem0, ambayo hutumia Mfano Mkubwa wa Lugha (LLM) kufupisha historia ya mazungumzo na kutoa kumbukumbu mpya. Baadaye, hatua ya sasisho inayoungwa mkono na LLM hutoa uamuzi ikiwa kuongeza, kubadilisha, au kufuta kumbukumbu hizi, zikihifadhiwa katika duka la data la mseto ambalo linaweza kujumuisha hifadhidata za vector, grafu, na key-value. Mfumo huu pia unaunga mkono aina mbalimbali za kumbukumbu na unaweza kuingiza kumbukumbu za grafu kwa usimamizi wa uhusiano kati ya vitu.
+Hufanya kazi kupitia **mchakato wa kumbukumbu wa awamu mbili: uchimbaji na usasishaji**. Kwanza, ujumbe unaoongezwa kwenye mazungumzo ya wakala hutumwa kwa huduma ya Mem0, inayotumia Modeli Kubwa ya Lugha (LLM) kufupisha historia ya mazungumzo na kutoa kumbukumbu mpya. Kisha, awamu ya usasishaji inayoendeshwa na LLM huamua kama kumbukumbu hizi ziongezwe, zibadilishwe au zifutwe, na kuzihifadhi katika hifadhi mseto ya data inayoweza kujumuisha hifadhidata za vekta, grafu na jozi za ufunguo-thamani. Mfumo huu pia unaunga mkono aina mbalimbali za kumbukumbu na unaweza kujumuisha kumbukumbu ya grafu kwa ajili ya kusimamia uhusiano kati ya vitu mahususi.
 
 #### Cognee
 
-Njia nyingine yenye nguvu ni kutumia **Cognee**, kumbukumbu ya semantiki ya wazi kwa mawakala wa AI inayobadilisha data zenye muundo na zisizo na muundo kuwa grafu za maarifa zinazoweza kuchunguzwa zinazotegemewa na embeddings. Cognee hutoa **miundo ya duka miwili** inayochanganya utafutaji wa ufananishaji wa vector na uhusiano wa grafu, ikiruhusu mawakala kuelewa si tu ni taarifa gani zimefanana, bali jinsi dhana zinavyohusiana.
+Mbinu nyingine yenye nguvu ni kutumia **Cognee**, kumbukumbu ya kisemantiki ya chanzo huria kwa mawakala wa AI, inayobadilisha data iliyopangwa na isiyopangwa kuwa grafu za maarifa zinazoweza kuulizwa maswali na zinazotegemezwa na embeddings. Cognee hutoa **usanifu wa hifadhi mbili** unaounganisha utafutaji wa kufanana kwa vekta na uhusiano wa grafu, na kuwawezesha mawakala kuelewa si tu ni taarifa zipi zinazofanana, bali pia jinsi dhana zinavyohusiana.
 
-Inatazama kwa ufanisi **upataji mseto** unaochanganya ufananishaji wa vector, muundo wa grafu, na mantiki ya LLM - kutoka kwenye kutafuta kipande cha taarifa hadi majibu yanayojua grafu. Mfumo huu huweka kumbukumbu "hai" inayobadilika na kukua huku ikibaki inaweza kuchunguzwa kama grafu moja iliyounganishwa, ikisaidia muktadha wa kikao cha muda mfupi na kumbukumbu ya kudumu ya muda mrefu.
+Inafanya vizuri katika **urejeshaji mseto** unaounganisha kufanana kwa vekta, muundo wa grafu na hoja za LLM — kuanzia kutafuta vipande ghafi hadi kujibu maswali kwa kuzingatia grafu. Mfumo huhifadhi **kumbukumbu hai** inayobadilika na kukua huku ikiendelea kuulizika kama grafu moja iliyounganishwa, na kuunga mkono muktadha wa kipindi wa muda mfupi pamoja na kumbukumbu endelevu ya muda mrefu.
 
-Mafunzo ya daftari ya Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) yanaonyesha jinsi ya kujenga safu hii moja ya kumbukumbu, pamoja na mifano ya vitendo ya kuingiza vyanzo mbalimbali vya data, kuona grafu ya maarifa, na kuuliza maswali kwa mikakati tofauti ya utafutaji iliyobinafsishwa kwa mahitaji maalum ya wakala.
+Mafunzo ya daftari ya Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) yanaonyesha jinsi ya kujenga tabaka hili la kumbukumbu lililounganishwa, yakitoa mifano ya vitendo ya kuingiza vyanzo mbalimbali vya data, kuonyesha grafu ya maarifa na kuuliza maswali kwa kutumia mikakati tofauti ya utafutaji iliyolengwa kulingana na mahitaji mahususi ya wakala.
 
 ### Kuhifadhi Kumbukumbu kwa RAG
 
-Zaidi ya zana maalum za kumbukumbu kama Mem0, unaweza kutumia huduma imara za utafutaji kama **Azure AI Search kama sehemu ya nyuma ya kuhifadhi na kupata kumbukumbu**, hasa kwa RAG Yenye Muundo.
+Mbali na zana maalum za kumbukumbu kama Mem0, unaweza kutumia huduma imara za utafutaji kama **Azure AI Search kama mfumo wa nyuma wa kuhifadhi na kurejesha kumbukumbu**, hasa kwa RAG Iliyopangwa.
 
-Hii inakuwezesha kuweka majibu ya wakala wako kwenye data yako mwenyewe, kuhakikisha majibu yanayofaa zaidi na sahihi zaidi. Azure AI Search inaweza kutumika kuhifadhi kumbukumbu za safari za mtumiaji, orodha za bidhaa, au maarifa mengine yoyote maalum ya eneo fulani.
+Hii hukuwezesha kutegemeza majibu ya wakala wako kwa data yako mwenyewe, na kuhakikisha kwamba majibu yanafaa zaidi na ni sahihi zaidi. Azure AI Search inaweza kutumika kuhifadhi kumbukumbu za safari mahususi za mtumiaji, katalogi za bidhaa au maarifa mengine yoyote mahususi ya eneo fulani.
 
-Azure AI Search inaunga mkono uwezo kama **RAG Yenye Muundo**, ambayo inajivunia kutoa na kupata taarifa zilizo na muundo na msongamano kutoka kwa data kubwa kama historia za mazungumzo, barua pepe, au hata picha. Hii hutoa "usahihi na upokeaji wa kiwango cha juu zaidi" ikilinganishwa na mbinu za kawaida za kugawanya maandishi na embeddings.
+Azure AI Search inaunga mkono uwezo kama vile **RAG Iliyopangwa**, ambayo hufaulu katika kutoa na kurejesha taarifa nyingi zilizopangwa kutoka kwenye seti kubwa za data kama historia za mazungumzo, barua pepe au hata picha. Hii hutoa “usahihi na uwezo wa kukumbuka unaozidi wa binadamu” ikilinganishwa na mbinu za kawaida za kugawa maandishi katika vipande na kutumia embeddings.
 
-## Kufanya Wakala wa AI Kujiboresha
+## Kuwafanya Mawakala wa AI Wajiboreshe
 
-Mchoro wa kawaida wa mawakala kujiboresha wenyewe unahusisha kuanzisha **"wakala wa maarifa"**. Wakala huyu tofauti hudhibiti mazungumzo kuu kati ya mtumiaji na wakala mkuu. Njia yake ni:
+Mbinu ya kawaida ya kuwafanya mawakala wajiboreshe inahusisha kuanzisha **"wakala wa maarifa"**. Wakala huyu tofauti huchunguza mazungumzo makuu kati ya mtumiaji na wakala mkuu. Jukumu lake ni:
 
-1. **Kutambua taarifa za thamani**: Kuamua kama sehemu yoyote ya mazungumzo ni muhimu kuhifadhiwa kama maarifa ya jumla au upendeleo wa mtumiaji maalum.
+1. **Kutambua taarifa zenye thamani**: Kuamua kama sehemu yoyote ya mazungumzo inafaa kuhifadhiwa kama maarifa ya jumla au mapendeleo mahususi ya mtumiaji.
 
-2. **Kutoa na kufupisha**: Kuchambua mafunzo muhimu au upendeleo kutoka kwa mazungumzo.
+2. **Kutoa na kufupisha**: Kufupisha funzo au upendeleo muhimu kutoka kwenye mazungumzo.
 
-3. **Kuhifadhi katika msingi wa maarifa**: Kuhifadhi taarifa hii iliyotolewa, mara nyingi katika hifadhidata ya vector, ili iweze kupatikana baadaye.
+3. **Kuhifadhi katika hifadhidata ya maarifa**: Kuhifadhi taarifa hii iliyotolewa, mara nyingi katika hifadhidata ya vekta, ili iweze kurejeshwa baadaye.
 
-4. **Kuongeza maswali ya baadaye**: Mtumiaji anapoanzisha swali jipya, wakala wa maarifa huchukua taarifa zilizo hifadhiwa na kuziambatanisha kwenye ombi la mtumiaji, kutoa muktadha muhimu kwa wakala mkuu (kama RAG).
+4. **Kuboresha hoja za baadaye**: Mtumiaji anapoanzisha hoja mpya, wakala wa maarifa hurejesha taarifa zilizohifadhiwa zinazohusika na kuziongeza kwenye kidokezo cha mtumiaji, hivyo kumpa wakala mkuu muktadha muhimu (sawa na RAG).
 
-### Ubunifu wa Kumbukumbu
+### Maboresho ya Kumbukumbu
 
-• **Usimamizi wa Wakati wa Mwitikio**: Ili kuepuka kuchelewesha mwingiliano wa mtumiaji, mfano rahisi na wa haraka unaweza kutumiwa awali kuangalia haraka kama taarifa ni muhimu kuhifadhiwa au kupatikana, na kisha kutumia mchakato mgumu wa uchimbaji/upataji tu inapobidi.
+• **Usimamizi wa Muda wa Majibu**: Ili kuepuka kupunguza kasi ya mawasiliano ya mtumiaji, modeli ya gharama nafuu na ya haraka zaidi inaweza kutumika mwanzoni ili kuangalia haraka kama taarifa inafaa kuhifadhiwa au kurejeshwa, na kisha tu kutumia uchimbaji changamano zaidi/au mchakato wa urejeshaji inapohitajika.
 
-• **Matengenezo ya Msingi wa Maarifa**: Kwa msingi unaoendelea kukua wa maarifa, taarifa zisizotumika mara kwa mara zinaweza kuhamishiwa "hifadhi baridi" ili kudhibiti gharama.
+• **Matengenezo ya Hifadhidata ya Maarifa**: Hifadhidata ya maarifa inapokua, taarifa zinazotumiwa mara chache zinaweza kuhamishwa hadi kwenye “hifadhi baridi” ili kudhibiti gharama.
 
 ## Una Maswali Zaidi Kuhusu Kumbukumbu ya Wakala?
 
-Jiunge na [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kukutana na waendeshaji wengine wa kujifunza, kuhudhuria saa za ofisi na kupata majibu ya maswali yako kuhusu Wakala wa AI.
+Jiunge na [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ili kukutana na wanafunzi wengine, kuhudhuria vipindi vya msaada na kupata majibu ya maswali yako kuhusu Mawakala wa AI.
 ## Somo Lililotangulia
 
-[Uhandisi wa Muktadha kwa Wakala wa AI](../12-context-engineering/README.md)
+[Uhandisi wa Muktadha kwa Mawakala wa AI](../12-context-engineering/README.md)
 
 ## Somo Linalofuata
 

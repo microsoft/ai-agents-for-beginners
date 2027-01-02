@@ -1,24 +1,24 @@
-# Archivos de recibo de ejemplo
+# Archivos de recibos de ejemplo
 
-Cuatro archivos de recibo pre-generados para inspección sin ejecutar el cuaderno.
+Cuatro archivos de recibos pre生成ados para inspeccionarlos sin ejecutar el cuaderno.
 
 | Archivo | Qué es |
 |---|---|
-| `01_valid_receipt.json` | Un recibo válido firmado para una llamada a la herramienta `lookup_flights`. La verificación devuelve True. |
-| `02_tampered_receipt.json` | El mismo recibo con un campo modificado después de firmar. La verificación devuelve False. |
-| `03_chain_three_receipts.json` | Una cadena de tres recibos válidos (búsqueda, retención, reserva) con `previous_receipt_hash` enlazando cada uno con el anterior. |
-| `04_resigned_receipt.json` | El mismo recibo manipulado y luego firmado de nuevo por un atacante, con la clave pública del atacante incrustada. Verifica contra la clave que contiene. Falla contra la clave del emisor. |
+| `01_valid_receipt.json` | Un recibo firmado válido para una llamada a `lookup_flights` la herramienta. La verificación devuelve True. |
+| `02_tampered_receipt.json` | El mismo recibo con un campo modificado después de firmarlo. La verificación devuelve False. |
+| `03_chain_three_receipts.json` | Una cadena de tres recibos válidos (búsqueda, retención, reserva) con `previous_receipt_hash` cada uno vinculado al anterior. |
+| `04_resigned_receipt.json` | El mismo recibo manipulado y luego vuelto a firmar por un atacante, con la clave pública del atacante incrustada. Se verifica con la clave incluida. Falla con la clave del emisor. |
 
-Los archivos firman los bytes canónicos JCS del contenido directamente con Ed25519.
-SHA-256 sigue usándose para los resúmenes de contenido y enlaces de la cadena de recibos, no como un 
-pre-hash extra antes de firmar.
+Los archivos de ejemplo firman directamente los bytes canónicos JCS de la carga útil con Ed25519.
+SHA-256 se sigue usando para los resúmenes de contenido y los vínculos de la cadena de recibos, pero no como un
+prehash adicional antes de firmar.
 
 ## Verificación de los ejemplos
 
-En `18-signed-receipts.ipynb`, ejecute primero Setup y las Secciones 1 a 3.
-La Sección 3 define `verify_chain`; las Secciones 1 y 2 por sí solas no son suficientes.
-Luego ejecute el siguiente bloque en una celda nueva, con el directorio de trabajo del cuaderno
-establecido en `18-securing-ai-agents/code_samples`. Las rutas de los archivos de ejemplo a continuación son relativas
+En `18-signed-receipts.ipynb`, ejecuta primero Setup y las secciones 1 a 3.
+La sección 3 define `verify_chain`; las secciones 1 y 2 por sí solas no bastan.
+Luego ejecuta el siguiente bloque en una celda nueva, con el directorio de trabajo del cuaderno
+configurado en `18-securing-ai-agents/code_samples`. Las rutas a los archivos de ejemplo que aparecen abajo son relativas
 a ese directorio.
 
 ```python
@@ -51,24 +51,24 @@ print(f"Forged, checked against issuer key:  "
       f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-### Comprobando el ejemplo sin Jupyter
+### Comprobar el ejemplo sin Jupyter
 
-Desde la raíz del repositorio, instale las dependencias de la lección y ejecute:
+Desde la raíz del repositorio, instala las dependencias de la lección y ejecuta:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Estas pruebas ejecutan los ejemplos en Python del cuaderno y el bloque exacto del README
-de arriba. También comprueban que se rechacen la manipulación y las claves no fijadas por
-los verificadores. Las pruebas omiten la celda de configuración `%pip` del cuaderno porque las dependencias
+Estas pruebas ejecutan los ejemplos de Python del cuaderno y el bloque exacto del README
+anterior. También comprueban que los verificadores rechacen la manipulación y las claves no fijadas. Las pruebas omiten la celda de
+configuración del `%pip` cuaderno porque las dependencias
 se instalan por separado. No modifican el cuaderno ni los archivos de ejemplo.
 
 ## Cómo se generaron
 
-Los archivos usan la misma ruta de código que el cuaderno, con una clave de firma fija
-y marcas de tiempo fijas para reproducibilidad byte a byte. Para regenerar:
+Los archivos de ejemplo usan la misma ruta de código que el cuaderno, con una única clave de firma fija
+y marcas de tiempo fijas para que los bytes sean reproducibles. Para regenerarlos:
 
 ```bash
 python3 generate_fixtures.py
@@ -76,32 +76,32 @@ python3 generate_fixtures.py
 
 (El script está en `generate_fixtures.py` en este directorio.)
 
-`../test_signed_receipts.py` verifica todo esto automáticamente: ejecuta el
-código del cuaderno, verifica estos cuatro archivos con el
-`verify_receipt` y `verify_chain` del cuaderno, y confirma que regenerar los
-archivos da bytes idénticos. Desde `code_samples`:
+`../test_signed_receipts.py` comprueba todo esto automáticamente: ejecuta el código del
+cuaderno, verifica estos cuatro archivos de ejemplo con
+`verify_receipt` y `verify_chain`, y confirma que al regenerar los
+archivos de ejemplo se obtienen bytes idénticos. Desde `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Lo que los estudiantes aprenden al inspeccionar JSON sin procesar
+## Qué aprenden los estudiantes al inspeccionar JSON sin procesar
 
-Leer el formato de recibo sin procesar construye una intuición que las celdas en el cuaderno
-no siempre proporcionan. Los estudiantes que hojean el JSON suelen notar:
+Leer el formato sin procesar del recibo ayuda a entender aspectos que las celdas del cuaderno
+no siempre muestran. Al echar un vistazo al JSON, los estudiantes suelen notar:
 
-1. La firma es una cadena opaca base64url, pero todos los demás campos son JSON legible
-   plano. La firma no encripta el contenido; lo certifica.
-2. El `public_key` está incrustado en el recibo, lo que hace que el archivo sea
-   autocontenido, pero no es contra lo que un auditor verifica. Compare
+1. La firma es una cadena opaca en base64url, pero todos los demás campos son JSON
+   legible. La firma no cifra el contenido; da fe de él.
+2. La `public_key` está incrustada en el recibo, lo que hace que el archivo sea
+   autocontenido, pero no es con lo que lo verifica un auditor. Compara
    `02_tampered_receipt.json` con `04_resigned_receipt.json`: ambos fueron
-   alterados después de firmar, pero el segundo fue firmado de nuevo con la clave
-   propia del atacante, por lo que verifica contra la clave que lleva. La clave incrustada
-   indica que el archivo es internamente consistente. Solo una clave obtenida
-   en otro lugar indica quién lo emitió.
-3. Modificar un solo carácter de cualquier campo fuera de `signature`, luego
-   volver a comparar este archivo con `02_tampered_receipt.json`, hace
-   concreto el mecanismo a nivel de bytes.
+   alterados después de firmarlos, pero el segundo se volvió a firmar con la
+   clave propia del atacante, así que se verifica con la clave que lleva. La clave incrustada
+   indica que el archivo es coherente internamente. Solo una clave obtenida
+   por otro medio te indica quién lo emitió.
+3. Modificar un solo carácter de cualquier campo fuera de `signature`, y luego
+   comparar de nuevo este archivo con `02_tampered_receipt.json`hace que el
+   mecanismo a nivel de bytes resulte tangible.
 
 ---
 

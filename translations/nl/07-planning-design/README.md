@@ -6,50 +6,50 @@
 
 ## Inleiding
 
-Deze les behandelt
+In deze les behandelen we
 
-* Een duidelijk overkoepelend doel definiëren en een complexe taak opdelen in beheersbare taken.
+* Een duidelijk overkoepelend doel definiëren en een complexe taak opsplitsen in behapbare taken.
 * Gestructureerde uitvoer benutten voor betrouwbaardere en machineleesbare antwoorden.
-* Een gebeurtenisgestuurde aanpak toepassen om dynamische taken en onverwachte invoer af te handelen.
+* Een gebeurtenisgestuurde aanpak toepassen voor dynamische taken en onverwachte invoer.
 
 ## Leerdoelen
 
-Na het voltooien van deze les weet je hoe je:
+Na afloop van deze les weet je hoe je:
 
-* Een overkoepelend doel voor een AI-agent identificeert en vaststelt, zodat deze duidelijk weet wat er moet worden bereikt.
-* Een complexe taak opsplitst in beheersbare deeltaken en deze in een logische volgorde organiseert.
-* Agents uitrust met de juiste hulpmiddelen (bijvoorbeeld zoekhulpmiddelen of hulpmiddelen voor gegevensanalyse), beslist wanneer en hoe deze worden gebruikt en onverwachte situaties afhandelt.
-* De resultaten van deeltaken evalueert, prestaties meet en acties herhaalt om de uiteindelijke uitvoer te verbeteren.
+* Een overkoepelend doel voor een AI-agent bepaalt en vaststelt, zodat deze duidelijk weet wat er moet worden bereikt.
+* Een complexe taak opsplitst in behapbare subtaken en deze in een logische volgorde organiseert.
+* Agents uitrust met de juiste hulpmiddelen (bijvoorbeeld zoekhulpmiddelen of hulpmiddelen voor data-analyse), bepaalt wanneer en hoe ze worden gebruikt en onverwachte situaties afhandelt.
+* De resultaten van subtaken evalueert, prestaties meet en acties herhaalt om de uiteindelijke uitvoer te verbeteren.
 
-## Het overkoepelende doel definiëren en een taak opdelen
+## Het overkoepelende doel definiëren en een taak opsplitsen
 
 ![Doelen en taken definiëren](../../../translated_images/nl/defining-goals-tasks.d70439e19e37c47a.webp)
 
-De meeste taken uit de praktijk zijn te complex om in één stap aan te pakken. Een AI-agent heeft een beknopt doel nodig om zijn planning en acties te sturen. Neem bijvoorbeeld het volgende doel:
+De meeste taken uit de praktijk zijn te complex om in één stap uit te voeren. Een AI-agent heeft een beknopt doel nodig om zijn planning en acties te sturen. Neem bijvoorbeeld het volgende doel:
 
     "Generate a 3-day travel itinerary."
 
-Hoewel dit eenvoudig te formuleren is, moet het nog verder worden uitgewerkt. Hoe duidelijker het doel, hoe beter de agent (en eventuele menselijke samenwerkingspartners) zich kan richten op het bereiken van het juiste resultaat, zoals het maken van een uitgebreid reisschema met vluchtopties, hotelaanbevelingen en suggesties voor activiteiten.
+Hoewel het eenvoudig is om dit doel te formuleren, moet het nog verder worden uitgewerkt. Hoe duidelijker het doel, hoe beter de agent (en eventuele menselijke samenwerkingspartners) zich kunnen richten op het behalen van het juiste resultaat, zoals een uitgebreide reisplanning met vluchtopties, hotelaanbevelingen en suggesties voor activiteiten.
 
-### Taakdecompositie
+### Een taak opsplitsen
 
-Grote of ingewikkelde taken worden beter beheersbaar wanneer ze worden opgesplitst in kleinere, doelgerichte deeltaken.
-Voor het voorbeeld van het reisschema kun je het doel opsplitsen in:
+Grote of ingewikkelde taken worden beter beheersbaar wanneer ze worden opgesplitst in kleinere, doelgerichte subtaken.
+Voor het voorbeeld van de reisplanning kun je het doel opsplitsen in:
 
 * Vlucht boeken
 * Hotel boeken
 * Auto huren
 * Personalisatie
 
-Elke deeltaak kan vervolgens worden uitgevoerd door gespecialiseerde agents of processen. Een agent kan zich bijvoorbeeld specialiseren in het zoeken naar de beste vliegticketdeals, een andere richt zich op hotelboekingen, enzovoort. Een coördinerende of 'downstream'-agent kan deze resultaten vervolgens samenvoegen tot één samenhangend reisschema voor de eindgebruiker.
+Elke subtaak kan vervolgens worden uitgevoerd door gespecialiseerde agents of processen. De ene agent kan zich bijvoorbeeld richten op het zoeken naar de beste vluchtdeals, terwijl een andere zich bezighoudt met hotelboekingen, enzovoort. Een coördinerende of ‘downstream’-agent kan deze resultaten vervolgens samenvoegen tot één samenhangende reisplanning voor de eindgebruiker.
 
-Deze modulaire aanpak maakt ook stapsgewijze verbeteringen mogelijk. Je kunt bijvoorbeeld gespecialiseerde agents voor restaurantaanbevelingen of suggesties voor lokale activiteiten toevoegen en het reisschema gaandeweg verfijnen.
+Deze modulaire aanpak maakt ook stapsgewijze verbeteringen mogelijk. Je kunt bijvoorbeeld gespecialiseerde agents toevoegen voor restaurantaanbevelingen of suggesties voor lokale activiteiten en de reisplanning geleidelijk verfijnen.
 
 ### Gestructureerde uitvoer
 
-Grote taalmodellen (LLM's) kunnen gestructureerde uitvoer (bijvoorbeeld JSON) genereren die voor downstream-agents of -services eenvoudiger te parseren en verwerken is. Dit is vooral handig in een context met meerdere agents, waarin we deze taken kunnen uitvoeren nadat de planningsuitvoer is ontvangen.
+Grote taalmodellen (LLM's) kunnen gestructureerde uitvoer genereren (bijvoorbeeld JSON) die downstream-agents of -services gemakkelijker kunnen parseren en verwerken. Dit is vooral nuttig in een context met meerdere agents, waarin we deze taken kunnen uitvoeren zodra de planningsuitvoer is ontvangen.
 
-Het volgende Python-codefragment laat zien hoe een eenvoudige planningsagent een doel opsplitst in deeltaken en een gestructureerd plan genereert:
+Het volgende Python-fragment laat zien hoe een eenvoudige planningsagent een doel opsplitst in subtaken en een gestructureerd plan genereert:
 
 ```python
 from pydantic import BaseModel
@@ -117,10 +117,10 @@ In dit voorbeeld ontvangt een Semantic Router Agent een gebruikersverzoek (bijvo
 
 De planner doet vervolgens het volgende:
 
-* Het hotelplan ontvangen: De planner neemt het bericht van de gebruiker en genereert op basis van een systeemprompt (met daarin informatie over beschikbare agents) een gestructureerd reisplan.
-* Agents en hun hulpmiddelen weergeven: Het agentregister bevat een lijst met agents (bijvoorbeeld voor vluchten, hotels, autoverhuur en activiteiten), samen met de functies of hulpmiddelen die ze aanbieden.
-* Het plan naar de betreffende agents doorsturen: Afhankelijk van het aantal deeltaken stuurt de planner het bericht rechtstreeks naar een gespecialiseerde agent (voor scenario's met één taak) of coördineert deze de samenwerking tussen meerdere agents via een groepschatbeheerder.
-* Het resultaat samenvatten: Tot slot vat de planner het gegenereerde plan samen om het duidelijk te maken.
+* Ontvangt het hotelplan: de planner neemt het bericht van de gebruiker en genereert op basis van een systeemprompt (met informatie over de beschikbare agents)een gestructureerd reisplan.
+* Geeft agents en hun hulpmiddelen weer: het agentregister bevat een lijst met agents (bijvoorbeeld voor vluchten, hotels, autoverhuur en activiteiten) en de functies of hulpmiddelen die ze aanbieden.
+* Stuurt het plan door naar de betreffende agents: afhankelijk van het aantal subtaken stuurt de planner het bericht rechtstreeks naar een gespecialiseerde agent (voor situaties met één taak) of coördineert hij de samenwerking tussen meerdere agents via een groepschatbeheerder.
+* Vat het resultaat samen: tot slot vat de planner het gegenereerde plan samen voor meer duidelijkheid.
 Het volgende Python-codevoorbeeld illustreert deze stappen:
 
 ```python
@@ -189,7 +189,7 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-Hieronder staat de uitvoer van de vorige code. Je kunt deze gestructureerde uitvoer vervolgens gebruiken om door te sturen naar `assigned_agent` en het reisplan voor de eindgebruiker samen te vatten.
+Hieronder staat de uitvoer van de vorige code. Je kunt deze gestructureerde uitvoer vervolgens gebruiken om door te sturen naar `assigned_agent` en de reisplanning samen te vatten voor de eindgebruiker.
 
 ```json
 {
@@ -220,15 +220,15 @@ Hieronder staat de uitvoer van de vorige code. Je kunt deze gestructureerde uitv
 }
 ```
 
-Voltooi de [installatie van de Foundry-notebook](../00-course-setup/README.md#verify-your-setup) en voer vervolgens de [planningsnotebook](./code_samples/07-python-agent-framework.ipynb) uit. De boekingstools zijn gesimuleerd; er zijn geen aanmeldgegevens van reisservices nodig.
+Voltooi de [configuratie van de Foundry-notebook](../00-course-setup/README.md#verify-your-setup), voer daarna de [planningsnotebook](./code_samples/07-python-agent-framework.ipynb)uit. De boekingshulpmiddelen zijn gesimuleerd; er zijn geen inloggegevens voor een reisservice nodig.
 
 ### Iteratieve planning
 
-Voor sommige taken is heen-en-weer communiceren of opnieuw plannen nodig, waarbij het resultaat van een deeltaak invloed heeft op de volgende. Als de agent bijvoorbeeld tijdens het boeken van vluchten een onverwacht gegevensformaat ontdekt, moet deze mogelijk zijn strategie aanpassen voordat hij verdergaat met het boeken van hotels.
+Voor sommige taken is heen-en-weer communiceren of opnieuw plannen nodig, waarbij het resultaat van de ene subtaak invloed heeft op de volgende. Als de agent bijvoorbeeld tijdens het boeken van vluchten een onverwacht gegevensformaat ontdekt, moet hij mogelijk zijn aanpak aanpassen voordat hij verdergaat met het boeken van hotels.
 
-Daarnaast kan feedback van de gebruiker (bijvoorbeeld wanneer iemand besluit dat hij liever een eerdere vlucht neemt) aanleiding geven tot een gedeeltelijke herplanning. Deze dynamische, iteratieve aanpak zorgt ervoor dat de uiteindelijke oplossing aansluit bij de beperkingen uit de praktijk en veranderende gebruikersvoorkeuren.
+Ook feedback van de gebruiker (bijvoorbeeld wanneer iemand besluit dat die liever een eerdere vlucht neemt) kan leiden tot een gedeeltelijke herplanning. Deze dynamische, iteratieve aanpak zorgt ervoor dat de uiteindelijke oplossing aansluit op beperkingen uit de praktijk en veranderende gebruikersvoorkeuren.
 
-bijv. voorbeeldcode
+bijvoorbeeld de voorbeeldcode
 
 ```python
 import os
@@ -256,19 +256,19 @@ response = client.create_response(
 # .. re-plan and send the tasks to respective agents
 ```
 
-Bekijk voor een uitgebreidere planning ook het <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogbericht</a> over Magnetic One voor het oplossen van complexe taken.
+Bekijk Magnetic One voor uitgebreidere planningsmogelijkheden <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogbericht</a> voor het oplossen van complexe taken.
 
 ## Samenvatting
 
-In dit artikel hebben we een voorbeeld bekeken van hoe we een planner kunnen maken die dynamisch de gedefinieerde beschikbare agents selecteert. De uitvoer van de planner splitst de taken op en wijst de agents toe, zodat ze kunnen worden uitgevoerd. We gaan ervan uit dat de agents toegang hebben tot de functies/hulpmiddelen die nodig zijn om de taak uit te voeren. Naast agents kun je ook andere patronen opnemen, zoals reflectie, samenvatten en round-robin-chat, om de configuratie verder aan te passen.
+In dit artikel hebben we een voorbeeld bekeken van hoe we een planner kunnen maken die dynamisch de beschikbare agents selecteert. De uitvoer van de planner splitst de taken op en wijst ze toe aan agents, zodat ze kunnen worden uitgevoerd. Er wordt van uitgegaan dat de agents toegang hebben tot de functies/hulpmiddelen die nodig zijn om de taak uit te voeren. Naast agents kun je ook andere patronen opnemen, zoals reflectie, samenvatten en round-robin-chat, om de oplossing verder aan te passen.
 
-## Aanvullende bronnen
+## Aanvullende informatie
 
-Magentic One - Een generalistisch systeem met meerdere agents voor het oplossen van complexe taken, dat indrukwekkende resultaten heeft behaald op meerdere uitdagende benchmarks voor AI-agenten. Referentie: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. In deze implementatie maakt de orkestrator taakspecifieke plannen en delegeert deze taken aan de beschikbare agents. Naast planning gebruikt de orkestrator ook een volgmechanisme om de voortgang van de taak te bewaken en indien nodig opnieuw te plannen.
+Magentic One is een veelzijdig systeem met meerdere agents voor het oplossen van complexe taken en heeft indrukwekkende resultaten behaald op verschillende uitdagende benchmarks voor agents. Referentie: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. In deze implementatie maakt de orkestrator taakspecifieke plannen en delegeert hij deze taken aan de beschikbare agents. Naast planning gebruikt de orkestrator ook een volgmechanisme om de voortgang van de taak te bewaken en waar nodig opnieuw te plannen.
 
-### Heb je nog vragen over het ontwerppatroon voor planning?
+### Heb je meer vragen over het ontwerppatroon voor planning?
 
-Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, spreekuren bij te wonen en antwoorden op je vragen over AI-agents te krijgen.
+Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan spreekuren en antwoord te krijgen op je vragen over AI-agents.
 
 ## Vorige les
 

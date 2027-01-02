@@ -1,31 +1,31 @@
-# 🛠️ Napredna upotreba alata uz Microsoft Foundry (Responses API) (.NET)
+# 🛠️ Napredna uporaba alata uz Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Ciljevi učenja
 
-Ova bilježnica prikazuje obrasce integracije alata na razini poduzeća pomoću okvira Microsoft Agent Framework u .NET-u s uslugom Microsoft Foundry (Responses API). Naučit ćete izgraditi sofisticirane agente s više specijaliziranih alata, koristeći snažnu tipizaciju jezika C# i značajke .NET-a za poduzeća.
+Ova bilježnica prikazuje obrasce integracije alata na razini poduzeća pomoću okvira Microsoft Agent Framework u sustavu .NET s platformom Microsoft Foundry (Responses API). Naučit ćete izraditi napredne agente s više specijaliziranih alata, koristeći C#snažno tipiziranje i poslovne značajke sustava .NET.
 
 ### Napredne mogućnosti alata koje ćete usvojiti
 
-- 🔧 **Arhitektura s više alata**: Izgradnja agenata s više specijaliziranih mogućnosti
-- 🎯 **Sigurno izvođenje alata uz provjeru tipova**: Korištenje provjere valjanosti tijekom prevođenja u jeziku C#
-- 📊 **Obrasci alata za poduzeća**: Dizajn alata spreman za produkciju i obrada pogrešaka
+- 🔧 **Arhitektura s više alata**: Izrada agenata s više specijaliziranih mogućnosti
+- 🎯 **Sigurno izvršavanje alata s obzirom na tipove**: Korištenje jezika C#provjera valjanosti tijekom kompilacije
+- 📊 **Obrasci alata za poduzeća**: Dizajn alata spreman za produkciju i rukovanje pogreškama
 - 🔗 **Sastavljanje alata**: Kombiniranje alata za složene poslovne tijekove rada
 
-## 🎯 Prednosti arhitekture alata u .NET-u
+## 🎯 Prednosti arhitekture alata za .NET
 
 ### Značajke alata za poduzeća
 
-- **Provjera valjanosti tijekom prevođenja**: Snažna tipizacija osigurava ispravnost parametara alata
-- **Ubrizgavanje ovisnosti**: Integracija s IoC spremnikom za upravljanje alatima
-- **Obrasci Async/Await**: Ne blokirajuće izvođenje alata uz pravilno upravljanje resursima
-- **Strukturirano zapisivanje**: Ugrađena integracija zapisivanja za nadzor izvođenja alata
+- **Provjera valjanosti tijekom kompilacije**: Snažno tipiziranje osigurava ispravnost parametara alata
+- **Ubrizgavanje ovisnosti**: Integracija spremnika IoC za upravljanje alatima
+- **Asinkroni/obrasci Await**: Neblokirajuće izvršavanje alata uz pravilno upravljanje resursima
+- **Strukturirano zapisivanje**: Ugrađena integracija zapisivanja za nadzor izvršavanja alata
 
 ### Obrasci spremni za produkciju
 
-- **Rukovanje iznimkama**: Sveobuhvatno upravljanje pogreškama pomoću tipiziranih iznimki
-- **Upravljanje resursima**: Pravilni obrasci oslobađanja resursa i upravljanje memorijom
-- **Nadzor performansi**: Ugrađene metrike i brojači performansi
-- **Upravljanje konfiguracijom**: Sigurna tipizacija konfiguracije uz provjeru valjanosti
+- **Rukovanje iznimkama**: Sveobuhvatno upravljanje pogreškama pomoću tipiziranih iznimaka
+- **Upravljanje resursima**: Ispravni obrasci oslobađanja resursa i upravljanje memorijom
+- **Nadzor performansi**: Ugrađena mjerna metrika i brojači performansi
+- **Upravljanje konfiguracijom**: Sigurna konfiguracija s obzirom na tipove, uz provjeru valjanosti
 
 ## 🔧 Tehnička arhitektura
 
@@ -33,9 +33,9 @@ Ova bilježnica prikazuje obrasce integracije alata na razini poduzeća pomoću 
 
 - **Microsoft.Extensions.AI**: Objedinjeni sloj apstrakcije alata
 - **Microsoft.Agents.AI**: Orkestracija alata na razini poduzeća
-- **Microsoft Foundry (Responses API)**: Visokoučinkoviti API klijent s udruživanjem veza
+- **Microsoft Foundry (Responses API)**: API klijent visokih performansi s udruživanjem veza
 
-### Cjevovod izvođenja alata
+### Cjevovod izvršavanja alata
 
 ```mermaid
 graph LR
@@ -54,36 +54,36 @@ graph LR
 
 ### 1. **Alati za obradu podataka**
 
-- **Provjera valjanosti ulaza**: Snažna tipizacija s anotacijama podataka
-- **Operacije transformacije**: Sigurna tipizacija pretvorbe i oblikovanja podataka
-- **Poslovna logika**: Alati za izračun i analizu specifični za domenu
+- **Provjera valjanosti unosa**: Snažno tipiziranje s anotacijama podataka
+- **Operacije transformacije**: Sigurna pretvorba i oblikovanje podataka s obzirom na tipove
+- **Poslovna logika**: Alati za izračune i analize specifične za domenu
 - **Oblikovanje izlaza**: Generiranje strukturiranih odgovora
 
 ### 2. **Alati za integraciju** 
 
-- **API poveznici**: Integracija s RESTful uslugama pomoću HttpClienta
-- **Alati za baze podataka**: Integracija s Entity Frameworkom za pristup podacima
+- **Poveznici za API-je**: Integracija s RESTful servisima pomoću HttpClienta
+- **Alati za baze podataka**: Integracija Entity Frameworka za pristup podacima
 - **Operacije s datotekama**: Sigurne operacije datotečnog sustava uz provjeru valjanosti
 - **Vanjske usluge**: Obrasci integracije usluga trećih strana
 
 ### 3. **Pomoćni alati**
 
-- **Obrada teksta**: Pomoćni alati za manipulaciju nizovima znakova i oblikovanje
-- **Operacije s datumom i vremenom**: Izračuni datuma i vremena prilagođeni kulturi
+- **Obrada teksta**: Pomoćne funkcije za obradu i oblikovanje nizova znakova
+- **Operacije s datumom/i vremenom**: izračuni datuma prilagođeni kulturi/i vremena
 - **Matematički alati**: Precizni izračuni i statističke operacije
 - **Alati za provjeru valjanosti**: Provjera valjanosti poslovnih pravila i verifikacija podataka
 
-Jeste li spremni izgraditi agente na razini poduzeća sa snažnim mogućnostima alata sigurne tipizacije u .NET-u? Osmislimo neka profesionalna rješenja! 🏢⚡
+Jeste li spremni izraditi agente za poduzeća s moćnim mogućnostima alata koji su sigurno tipizirani u sustavu .NET? Osmislimo profesionalna rješenja! 🏢⚡
 
 ## 🚀 Početak rada
 
-Agenti u ovom primjeru izvode se unutar procesa. Za zaključivanje modela pozivaju Responses API projekta; nisu registrirane verzije agenata u Foundryju. Neki tipovi za Responses i alate u prikvačenim paketima SDK-a označeni su kao eksperimentalni; primjeri izričito pristaju na te dijagnostičke poruke.
+Agenti u ovom primjeru izvode se unutar procesa. Za zaključivanje modela pozivaju Responses API projekta; nisu registrirane verzije agenata u platformi Foundry. Prikvačeni SDK paketi označavaju neke vrste Responses i alata kao eksperimentalne; u primjerima su dijagnostičke poruke za te vrste izričito omogućene.
 
 ### Preduvjeti
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ili noviji
-- [Pretplata na Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry i implementacijom modela kompatibilnom s Responses API-jem
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se pomoću `az login`
+- Pretplata na [Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry i implementacijom modela koja podržava Responses API
+- Sučelje [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se pomoću naredbe `az login`
 
 ### Obavezne varijable okruženja
 
@@ -119,7 +119,7 @@ Ili pomoću dotnet CLI-ja:
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Potpuni kod potražite u [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
+Pogledajte [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) za potpuni kod.
 
 ---
 

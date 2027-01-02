@@ -1,22 +1,22 @@
 # Contoso reisikindlustuse poliis
 
-See väljamõeldud poliis on kursuse näidismaterjal. See ei kirjelda päriselt pakutavat kindlustustoodet.
+See väljamõeldud poliis on kursuse näidismaterjal. See ei kirjelda päriselt olemasolevat kindlustustoodet.
 
 ## Erakorralised ravikulud
 
-Abikõlblikud erakorralised ravikulud kaetakse kuni 50 000 naelsterlingi ulatuses reisija kohta. Hoidke alles üksikasjalikud kviitungid ja võtke abimeeskonnaga ühendust niipea, kui seda on ohutu teha.
+Hüvitatavad erakorralised ravikulud kaetakse kuni 50 000 naelsterlingi ulatuses reisija kohta. Hoidke alles üksikasjalikud kviitungid ja võtke abimeeskonnaga ühendust niipea, kui see on ohutu.
 
 ## Reisi tühistamine
 
-Reisi tühistamine on kaetud kuni 2000 naelsterlingi ulatuses reisija kohta, kui loetelus nimetatud ootamatu sündmus takistab reisimist. Plaanide muutmine või teadaoleva sündmuse tõttu tühistamine ei ole kaetud.
+Reisi tühistamine on hüvitatav kuni 2000 naelsterlingi ulatuses reisija kohta, kui loetletud ootamatu sündmus takistab reisimist. Plaanide muutmist ega teadaoleva sündmuse tõttu tühistamist ei hüvitata.
 
 ## Välistused
 
 Poliis ei kata tavapärast arstiabi, järelevalveta jäetud pagasit ega siin nimetatud piirmäärasid ületavaid kulusid.
 
-## Näidisnõude dokumendid
+## Näited kahjudokumentidest
 
-Esitage nõudega koos tõend kaetud sündmuse kohta, kviitungid ja reisidokumendid. See näide ei sisalda päris poliisinumbrit ega isikuandmeid.
+Esitage koos kahjunõudega tõendid kindlustusjuhtumi kohta, kviitungid ja reisidokumendid. See näide ei sisalda päris poliisinumbrit ega isikuandmeid.
 
 ---
 

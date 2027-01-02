@@ -1,23 +1,23 @@
-# 🤝 Multiagentsystemer for virksomheter (.NET)
+# 🤝 Arbeidsflytsystemer med flere agenter for virksomheter (.NET)
 
 ## 📋 Læringsmål
 
-Denne notatboken demonstrerer hvordan du bygger avanserte multiagentsystemer på bedriftsnivå ved hjelp av Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du lærer å koordinere flere spesialiserte agenter som samarbeider gjennom strukturerte arbeidsflyter, og utnytter .NETs funksjoner for virksomheter til å lage produksjonsklare løsninger.
+Denne notatboken viser hvordan du bygger avanserte systemer med flere agenter for virksomheter ved hjelp av Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du lærer å koordinere flere spesialiserte agenter som samarbeider gjennom strukturerte arbeidsflyter, og utnytte .NET-funksjoner for virksomheter til produksjonsklare løsninger.
 
-**Funksjoner for multiagentsystemer for virksomheter som du skal bygge:**
-- 👥 **Agentsamarbeid**: Typesikker koordinering av agenter med validering ved kompilering
-- 🔄 **Arbeidsflytorkestrering**: Deklarativ definisjon av arbeidsflyt med .NETs asynkrone mønstre
+**Funksjoner for arbeidsflyter med flere agenter for virksomheter som du skal bygge:**
+- 👥 **Samarbeid mellom agenter**: Typesikker koordinering av agenter med validering ved kompilering
+- 🔄 **Orkestrering av arbeidsflyter**: Deklarativ definisjon av arbeidsflyter med .NETs asynkrone mønstre
 - 🎭 **Spesialisering av roller**: Sterkt typede agentpersonligheter og ekspertiseområder
-- 🏢 **Integrering for virksomheter**: Produksjonsklare mønstre med overvåking og feilbehandling
+- 🏢 **Integrasjon for virksomheter**: Produksjonsklare mønstre med overvåking og feilhåndtering
 
 ## ⚙️ Forutsetninger og oppsett
 
-Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De fastlåste SDK-pakkene markerer enkelte Responses- og verktøytyper som eksperimentelle; eksemplene aktiverer uttrykkelig disse diagnostikkmeldingene.
+Agentene i dette eksemplet kjører i prosessen. De bruker prosjektets Responses API til modellinferens; de er ikke registrerte agentversjoner i Foundry. De låste SDK-pakkene markerer noen Responses- og verktøytyper som eksperimentelle; eksemplene slår uttrykkelig på disse diagnostikkmeldingene.
 
 **Utviklingsmiljø:**
 - .NET 10 SDK eller nyere
-- Visual Studio med støtte for .NET 10 eller VS Code med C#-utvidelsen
-- Microsoft Foundry-prosjekt med en Responses-kompatibel modelldistribusjon; logg på med `az login`
+- Visual Studio med støtte for .NET 10 eller VS Code med C# utvidelse
+- Microsoft Foundry-prosjekt med en modelldistribusjon som støtter Responses; logg på med `az login`
 
 **Nødvendige NuGet-pakker:**
 ```xml
@@ -28,7 +28,7 @@ Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses 
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Miljøkonfigurasjon** (skallvariabler eller en fil som ikke spores av versjonskontroll, `.env`):
+**Miljøkonfigurasjon** (skallvariabler eller en fil som ikke spores `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -37,7 +37,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Kodeeksempel
 
-Den komplette, fungerende koden for denne leksjonen finnes i den tilhørende C#-filen: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Den komplette, fungerende koden for denne leksjonen er tilgjengelig i den tilhørende C# fil: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Slik kjører du eksemplet:
 
@@ -49,41 +49,41 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Eller ved hjelp av .NET CLI:
+Eller med .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Hva dette eksemplet demonstrerer
+## Hva dette eksemplet viser
 
-Dette systemet for arbeidsflyt med flere agenter oppretter en tjeneste for hotellanbefalinger med to spesialiserte agenter:
+Dette arbeidsflytsystemet med flere agenter oppretter en tjeneste som gir reiseanbefalinger for hotellopphold, med to spesialiserte agenter:
 
-1. **FrontDesk-agent**: En reiseagent som anbefaler aktiviteter og steder
-2. **Concierge-agent**: Gjennomgår anbefalinger for å sikre autentiske opplevelser uten typiske turistattraksjoner
+1. **FrontDesk-agenten**: En reiseagent som gir anbefalinger om aktiviteter og steder
+2. **Concierge-agenten**: Går gjennom anbefalingene for å sikre at opplevelsene er autentiske og ikke typiske turistfeller
 
 Agentene samarbeider i en arbeidsflyt der:
 - FrontDesk-agenten mottar den opprinnelige reiseforespørselen
-- Concierge-agenten gjennomgår og forbedrer anbefalingen
+- Concierge-agenten går gjennom anbefalingen og forbedrer den
 - Arbeidsflyten strømmer svar i sanntid
 
-## Nøkkelbegreper
+## Sentrale begreper
 
-### Agentkoordinering
-Eksemplet demonstrerer typesikker agentkoordinering ved hjelp av Microsoft Agent Framework, med validering ved kompilering.
+### Koordinering av agenter
+Eksemplet viser typesikker koordinering av agenter ved hjelp av Microsoft Agent Framework, med validering ved kompilering.
 
-### Arbeidsflytorkestrering
-Bruker en deklarativ definisjon av arbeidsflyt med .NETs asynkrone mønstre for å koble sammen flere agenter i en pipeline.
+### Orkestrering av arbeidsflyter
+Bruker deklarativ definisjon av arbeidsflyter med .NETs asynkrone mønstre for å koble flere agenter sammen i en kjede.
 
 ### Strømming av svar
-Implementerer strømming av agentsvar i sanntid ved hjelp av asynkrone enumerables og hendelsesdrevet arkitektur.
+Implementerer strømming av agentsvar i sanntid ved hjelp av asynkrone enumererbare samlinger og en hendelsesstyrt arkitektur.
 
-### Integrering for virksomheter
-Viser produksjonsklare mønstre, inkludert:
+### Integrasjon for virksomheter
+Viser produksjonsklare mønstre, blant annet:
 - Konfigurasjon med miljøvariabler
 - Sikker håndtering av legitimasjon
-- Feilbehandling
-- Asynkron hendelsesbehandling
+- Feilhåndtering
+- Asynkron behandling av hendelser
 
 ---
 

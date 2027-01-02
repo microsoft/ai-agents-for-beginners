@@ -1,33 +1,44 @@
 ---
 name: azure-openai-to-responses
 license: MIT
+description: 'Migrujte aplikácie v Pythone z Azure OpenAI Chat Completions na Responses
+  API. Zahŕňa migráciu klientov AzureOpenAI/AsyncAzureOpenAI na koncový bod v1, streamovanie,
+  nástroje, štruktúrovaný výstup, viacnásobné ťahy, autentifikáciu EntraID a kontroly
+  kompatibility modelov. Zamerané na Python a špecifické pre Azure OpenAI. POUŽITE
+  PRE: migráciu na Responses API, prechod z chat completions, openai responses, aktualizáciu
+  openai SDK, migráciu na Responses API, prechod z completions na responses, migráciu
+  gpt-5, migráciu azure openai v Pythone, prechod z chat completions na responses,
+  prechod z klienta AzureOpenAI na OpenAI, aktualizáciu azure openai v Pythone. NEPOUŽÍVAJTE
+  PRE: tvorbu nových aplikácií od začiatku (použite priamo Responses), migrácie v
+  Node/TypeScript/C#/Java/Go (táto zručnosť je určená iba pre Python), nastavenie
+  infraštruktúry Azure (použite azure-prepare), nasadzovanie modelov (použite microsoft-foundry).'
 ---
-# Migrácia Python aplikácií z Azure OpenAI Chat Completions na Responses API
+# Migrácia aplikácií Python z Azure OpenAI Chat Completions na Responses API
 
-> **AUTORITATÍVNE USMERNENIE — POSTUPUJTE PRESNE**
+> **ZÁVÄZNÉ POKYNY — DODRŽIAVAJTE PRESNE**
 >
-> Tento skill migruje Python kódy používajúce Azure OpenAI Chat Completions
-> na jednotné Responses API. Dodržiavajte tieto inštrukcie presne.
-> Neimprovizujte mapovanie parametrov ani nevymýšľajte nové tvary API.
+> Táto zručnosť migruje kódové základne Python, ktoré používajú Azure OpenAI Chat Completions,
+> na zjednotené Responses API. Tieto pokyny dodržiavajte presne.
+> Nevymýšľajte mapovania parametrov ani tvary API.
 
 ---
 
 ## Spúšťače
 
-Aktivujte tento skill, keď používateľ chce:
-- Migrovať Python aplikáciu z Azure OpenAI Chat Completions na Responses API
-- Aktualizovať použitie Python OpenAI SDK na najnovší tvar API proti Azure OpenAI
-- Pripraviť Python kód pre GPT-5 alebo novšie modely, ktoré vyžadujú Responses na Azure
-- Prejsť z `AzureOpenAI`/`AsyncAzureOpenAI` na štandardný `OpenAI`/`AsyncOpenAI` klient s v1 endpointom
-- Opraviť upozornenia na zastaranie týkajúce sa konštruktorov `AzureOpenAI` alebo `api_version`
+Aktivujte túto zručnosť, keď používateľ chce:
+- Migrovať aplikáciu Python z Chat Completions na Responses API
+- Aktualizovať používanie OpenAI SDK v Pythone na najnovší tvar API pre Azure OpenAI
+- Pripraviť kód Pythonu pre modely GPT-5 alebo novšie, ktoré v Azure vyžadujú Responses
+- Prejsť z `AzureOpenAI`/`AsyncAzureOpenAI` na štandardného klienta `OpenAI`/`AsyncOpenAI` s koncovým bodom v1
+- Opraviť upozornenia na zastaranie súvisiace s `AzureOpenAI` konštruktormi alebo `api_version`
 
 ---
 
-## ⚠️ Kompatibilita modelu — SKONTROLUJTE NAJVPRV
+## ⚠️ Kompatibilita modelov — NAJPRV OVERTE
 
-> **Pred migráciou overte, či vaše Azure OpenAI nasadenie podporuje Responses API.**
+> **Pred migráciou overte, či vaše nasadenie Azure OpenAI podporuje Responses API.**
 
-### 1. Rýchly test nasadenia (najrýchlejší)
+### 1. Otestujte nasadenie (najrýchlejšie)
 
 ```python
 import os
@@ -50,284 +61,283 @@ except Exception as e:
     print(f"❌ Deployment does NOT support Responses API: {e}")
 ```
 
-> **Poznámka**: `max_output_tokens` má na Azure OpenAI **minimálnu hodnotu 16**. Hodnoty pod 16 vrátia chybu 400. Pre rýchle testy použite hodnotu 50 a viac.
+> **Poznámka**: `max_output_tokens` má v Azure OpenAI **minimum 16** Hodnoty nižšie ako 16 vracajú chybu 400. Na dymové testy použite aspoň 50.
 
-Ak to vráti 404, model nasadenia ešte nepodporuje Responses — pozrite referenciu nižšie alebo znovu nasadte podporovaný model.
+Ak sa vráti chyba 404, model nasadenia zatiaľ nepodporuje Responses — pozrite si nižšie uvedený odkaz alebo ho znova nasaďte s podporovaným modelom.
 
-### 2. Skontrolujte dostupné modely vo vašom regióne (odporúčané)
+### 2. Skontrolujte dostupné modely vo svojom regióne (odporúčané)
 
-Spustite vstavaný nástroj pre kompatibilitu modelov, aby ste videli, čo je dostupné s podporou Responses API vo vašom regióne:
+Spustite vstavaný nástroj na kontrolu kompatibility modelov a zistite, ktoré modely s podporou Responses API sú dostupné vo vašom konkrétnom regióne:
 
 ```bash
 python migrate.py models --subscription YOUR_SUB_ID --location YOUR_REGION
 ```
 
-Táto požiadavka oslovuje Azure ARM v reálnom čase a zobrazí maticu kompatibility — ktoré modely podporujú Responses, štruktúrovaný výstup, nástroje atď. Použite `--filter gpt-5.1,gpt-5.2` pre zúženie výsledkov alebo `--json` pre skriptovanie.
+Tento nástroj naživo zisťuje údaje z Azure ARM a zobrazuje maticu kompatibility — ktoré modely podporujú Responses, štruktúrovaný výstup, nástroje a podobne. Použite `--filter gpt-5.1,gpt-5.2` na zúženie výsledkov alebo `--json` na skriptovanie.
 
-### 3. Kompletná referencia podpory modelov
+### 3. Úplný prehľad podpory modelov
 
-- **Live dotaz**: `python migrate.py models` (viď vyššie — špecifické pre región, vždy aktuálne)
-- **Prehliadanie dostupnosti**: [Prehľadová tabuľka modelov a dostupnosť v regiónoch](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
-- **Rýchly štart & usmernenia**: **https://aka.ms/openai/start**
+- **Živý dotaz**: `python migrate.py models` (pozri vyššie — špecifické pre región, vždy aktuálne)
+- **Prehľad dostupnosti**: [Súhrnná tabuľka modelov a dostupnosť v regiónoch](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
+- **Sprievodca rýchlym spustením a pokyny**: **https://aka.ms/openai/start**
 
 ### ⚠️ Obmedzenia starších modelov
 
-> **UPOZORNENIE**: Staršie modely (pred `gpt-4.1`) nemusia plne podporovať všetky funkcie Responses API.
+> **UPOZORNENIE**: Staršie modely (tie, ktoré predchádzajú verzii `gpt-4.1`) nemusia plne podporovať všetky funkcie Responses API.
 >
-> Známé obmedzenia u starších modelov:
-> - **parameter `reasoning`**: Nie je podporovaný na mnohých modeloch bez reasoning. Migrujte `reasoning` iba ak bol už prítomný v pôvodnom kóde.
-> - **parameter `seed`**: V Responses API vôbec nie je podporovaný — odstráňte zo všetkých požiadaviek.
-> - **Štruktúrovaný výstup pomocou `text.format`**: Staršie modely nemusia spoľahlivo vynucovať JSON schémy s `strict: true`.
-> - **Orchestrace nástrojov**: GPT-5+ orchestruje volania nástrojov ako súčasť vnútorného reasoning. Staršie modely na Responses stále fungujú, ale bez tejto hlbokej integrácie.
-> - **Obmedzenia teploty**: Pri migrácii na `gpt-5` musí byť teplota vynechaná alebo nastavená na `1`. Staršie modely takéto obmedzenie nemajú.
+> Známe obmedzenia starších modelov:
+> - **`reasoning` parameter**: Nie je podporovaný v mnohých modeloch bez uvažovania. Migrujte ho iba `reasoning` ak už bol prítomný v pôvodnom kóde.
+> - **`seed` parameter**: V Responses API sa vôbec nepodporuje — odstráňte ho zo všetkých požiadaviek.
+> - **Štruktúrovaný výstup cez `text.format`**: Staršie modely nemusia spoľahlivo dodržiavať `strict: true` schémy JSON.
+> - **Orchestrácia nástrojov**: Modely GPT-5+ orchestrujú volania nástrojov v rámci interného uvažovania. Staršie modely v Responses stále fungujú, ale nemajú túto hlbokú integráciu.
+> - **Obmedzenia teploty**: Pri migrácii na `gpt-5`treba parameter temperature vynechať alebo nastaviť na `1`. Staršie modely takéto obmedzenie nemajú.
 
-### O-series reasoning modely (o1, o3-mini, o3, o4-mini)
+### Modely radu O na uvažovanie (o1, o3-mini, o3, o4-mini)
 
-Modely O-series majú jedinečné parametrové obmedzenia. Pri migrácii aplikácií cieľujúcich O-series modely:
+Modely radu O majú jedinečné obmedzenia parametrov. Pri migrácii aplikácií, ktoré používajú modely radu O:
 
-- **`temperature`**: Musí byť `1` (alebo vynechané). O-series modely neprijímajú iné hodnoty.
-- **`max_completion_tokens` → `max_output_tokens`**: Aplikácie používajúce Azure špecifické `max_completion_tokens` musia prejsť na `max_output_tokens`. Nastavte vysoké hodnoty (4096+), lebo tokeny reasoning sa ráta k limitu.
-- **`reasoning_effort`**: Ak aplikácia využíva `reasoning_effort` (low/medium/high), zachovajte ho — Responses API tento parameter podporuje pre O-series modely.
-- **Streaming správanie**: O-series modely môžu bufferovať výstup až do ukončenia reasoning pred emitovaním textových delta udalostí. Streaming stále funguje, ale prvý `response.output_text.delta` môže prísť s väčším oneskorením než u GPT modelov.
-- **`top_p`**: Nie je podporované na O-series — odstráňte ak sa vyskytuje.
-- **Použitie nástrojov**: O-series modely podporujú nástroje cez Responses API rovnako ako GPT modely, ale kvalita orchestrace volaní nástrojov závisí od modelu.
+- **`temperature`**: Musí byť `1` (alebo sa musí vynechať). Modely radu O neprijímajú iné hodnoty.
+- **`max_completion_tokens` → `max_output_tokens`**: Aplikácie používajúce špecifický Azure parameter `max_completion_tokens` musia prejsť na `max_output_tokens`. Nastavte vysoké hodnoty (4096+) pretože tokeny uvažovania sa započítavajú do limitu.
+- **`reasoning_effort`**: Ak aplikácia používa `reasoning_effort` (nízku/strednú/vysokú), ponechajte ju — Responses API podporuje tento parameter pre modely radu O.
+- **Správanie streamovania**: Modely radu O môžu ukladať výstup do vyrovnávacej pamäte, kým sa nedokončí uvažovanie, a až potom emitovať udalosti textového delta. Streamovanie stále funguje, ale prvý `response.output_text.delta` môže prísť s väčším oneskorením než pri modeloch GPT.
+- **`top_p`**: V modeloch radu O sa nepodporuje — odstráňte ho, ak je prítomný.
+- **Používanie nástrojov**: Modely radu O podporujú nástroje cez Responses API rovnako ako modely GPT, ale kvalita orchestrácie volaní nástrojov sa líši podľa modelu.
 
-**Akcia — proaktívne upozornenie na model**: Počas fázy skenovania skontrolujte, na ktorý model appka cieli (mená deploymentov, env premenne, konfigurácia). Ak model predchádza `gpt-4.1` (nie gpt-4.1+), proaktívne upozornite používateľa:
-- Migrácia bude fungovať pre základný text, chat, streaming a nástroje na ich aktuálnom modeli.
-- Novšie modely (`gpt-5.1`, `gpt-5.2`) ponúkajú lepšiu orchestrace nástrojov, vynucovanie štruktúrovaného výstupu, reasoning a dostupnosť v rôznych regiónoch.
-- Mali by zvážiť upgrade nasadenia, keď budú pripravení — migráciu to neblokuje.
+**Postup — proaktívne upozornenie na model**: Počas fázy skenovania zistite, ktorý model aplikácia používa (názvy nasadení, premenné prostredia, konfigurácia). Ak je model starší než `gpt-4.1` (nie je gpt-4.1+), proaktívne informujte používateľa:
+- Migrácia bude fungovať pre základný text, chat, streamovanie a nástroje v súčasnom modeli.
+- Novšie modely (`gpt-5.1`, `gpt-5.2`) ponúkajú lepšiu orchestráciu nástrojov, vynucovanie štruktúrovaného výstupu, uvažovanie a dostupnosť naprieč regiónmi.
+- Keď budú pripravení, mali by zvážiť aktualizáciu nasadenia — migráciu to neblokuje.
 
-Neblokujte ani neodmietajte migráciu na základe verzie modelu. Upozornenie má informatívny charakter.
+Neblokujte migráciu ani ju neodmietajte na základe verzie modelu. Upozornenie má iba informatívny charakter.
 
-### GitHub Models NEpodporujú Responses API
+### GitHub Models NEPODPORUJE Responses API
 
-> **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) nepodporujú Responses API.**
+> **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) nepodporuje Responses API.**
 
-Ak má kódová báza cestu pre GitHub Models (hľadajte `base_url` ukazujúci na `models.github.ai` alebo `models.inference.ai.azure.com`), **odstráňte ju úplne** počas migrácie. Responses API vyžaduje Azure OpenAI, OpenAI alebo kompatibilný lokálny endpoint (napr. Ollama s podporou Responses).
+Ak kódová základňa obsahuje cestu pre GitHub Models (vyhľadajte `base_url` odkazujúce na `models.github.ai` alebo `models.inference.ai.azure.com`), **úplne ju odstráňte** počas migrácie. Responses API vyžaduje Azure OpenAI, OpenAI alebo kompatibilný lokálny koncový bod (napríklad Ollama s podporou Responses).
 
-Akcia počas skenu:
-- Označte všetky cesty kódu GitHub Models na odstránenie.
+Postup počas skenovania:
+- Označte všetky cesty pre GitHub Models na odstránenie.
 
 ---
 
-## Migrácia frameworku
+## Migrácia frameworkov
 
-Mnoho aplikácií používa vyššie úrovňové frameworky nad OpenAI. Pri ich migrácii sa mení API samotného frameworku — nie len podkladové OpenAI volania.
+Mnohé aplikácie používajú nadstavbové frameworky nad OpenAI. Pri ich migrácii sa mení vlastné API frameworku — nielen základné volania OpenAI.
 
 ### Microsoft Agent Framework (MAF)
 
-**Najskôr skontrolujte vašu verziu MAF** — migrácia závisí od toho, či máte MAF 1.0.0+ alebo predbežnú beta/rc verziu pred 1.0.0.
+**Najprv skontrolujte verziu MAF** — migrácia závisí od toho, či používate MAF 1.0.0+ alebo predbežnú verziu pred 1.0.0/rc.
 
 #### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-`OpenAIChatClient` **už používa Responses API** — migrácia nie je potrebná. Ak kód používa starý `OpenAIChatCompletionClient` (používajúci `chat.completions.create`), nahraďte ho `OpenAIChatClient`.
+`OpenAIChatClient` **už používa Responses API** — migrácia nie je potrebná. Ak kódová základňa používa zastaraný `OpenAIChatCompletionClient` (ktorý používa `chat.completions.create`), nahraďte ho týmto: `OpenAIChatClient`.
 
-| Predtým | Po migrácii |
+| Predtým | Potom |
 |--------|-------|
 | `from agent_framework.openai import OpenAIChatCompletionClient` | `from agent_framework.openai import OpenAIChatClient` |
 | `OpenAIChatCompletionClient(...)` | `OpenAIChatClient(...)` |
 
-Pre kontrolu verzie použite: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+Verziu skontrolujete takto: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-#### MAF pred 1.0.0 (beta/rc verzie)
+#### MAF pred verziou 1.0.0 (beta/vydania rc)
 
-V predbežných verziách MAF `OpenAIChatClient` používal Chat Completions. Upgradujte na `agent-framework-openai>=1.0.0`, kde `OpenAIChatClient` štandardne používa Responses API.
+V MAF pred verziou 1.0.0 sa `OpenAIChatClient` používal Chat Completions. Aktualizujte na `agent-framework-openai>=1.0.0` kde `OpenAIChatClient` štandardne používa Responses API.
 
-Iné zmeny nie sú potrebné — API `Agent` a nástrojov zostáva rovnaké.
+Ďalšie zmeny nie sú potrebné — `Agent` a API nástrojov zostávajú rovnaké.
 
 ### LangChain (`langchain-openai`)
 
-Pridajte `use_responses_api=True` k `ChatOpenAI()`. Tiež upravte prístup k odpovedi z `.content` na `.text`.
+Pridajte `use_responses_api=True` do `ChatOpenAI()`. Aktualizujte aj prístup k odpovedi z `.content` na `.text`.
 
-| Predtým | Po migrácii |
+| Predtým | Potom |
 |--------|-------|
 | `ChatOpenAI(model=..., base_url=..., api_key=...)` | `ChatOpenAI(model=..., base_url=..., api_key=..., use_responses_api=True)` |
 | `result['messages'][-1].content` | `result['messages'][-1].text` |
 
-Kompletné príklady kódov pred a po nájdete v [cheat-sheet.md](./references/cheat-sheet.md).
+Úplné príklady kódu pred zmenou/a po nej nájdete v súbore [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## Usmernenie pre migráciu frontendu
+## Pokyny na migráciu frontendu
 
-> **Responses API je záležitosť serverovej strany.** Migrujte back-end Pythonu; HTTP rozhranie frontendu by malo ostať nezmenené, pokiaľ váš backend nie je tenká priepustka — v tom prípade zvážte použitie tvaru Requests Responses API aby ste eliminovali vrstvu prekladu. Ak frontend volá OpenAI priamo s kľúčom klienta, presuňte tieto volania najskôr na backend.
+> **Responses API sa týka serverovej strany.** Migrujte svoj backend v Pythone; kontrakt HTTP frontendu by mal zostať nezmenený, pokiaľ váš backend nie je iba tenkou vrstvou preposielania — v takom prípade zvážte použitie tvaru požiadavky Responses, aby ste odstránili vrstvu prekladu. Ak frontend volá OpenAI priamo pomocou kľúča na strane klienta, najprv presuňte tieto volania do backendu.
 
-### Deprecácia `@microsoft/ai-chat-protocol`
+### `@microsoft/ai-chat-protocol` zastaranie
 
-Npm balíček `@microsoft/ai-chat-protocol` je zastaraný a mal by byť nahradený [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Ak ho nájdete vo fronte:
+Balík `@microsoft/ai-chat-protocol` npm je zastaraný a mal by sa nahradiť balíkom [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Ak naň narazíte vo frontende:
 
-1. Nahraďte CDN script tag:
+1. Nahraďte značku skriptu CDN:
    ```html
    <!-- Before -->
    <script src="https://cdn.jsdelivr.net/npm/@microsoft/ai-chat-protocol@.../dist/iife/index.js"></script>
    <!-- After -->
    <script src="https://cdn.jsdelivr.net/npm/ndjson-readablestream@1.0.7/dist/ndjson-readablestream.umd.js"></script>
    ```
-2. Odstráňte inštanciu `AIChatProtocolClient` (`new ChatProtocol.AIChatProtocolClient("/chat")`).
-3. Nahraďte `client.getStreamedCompletion(messages)` priamym volaním `fetch()` na backend streaming endpoint.
-4. Nahraďte `for await (const response of result)` s `for await (const chunk of readNDJSONStream(response.body))`.
-5. Aktualizujte prístup k vlastnostiam z `response.delta.content` / `response.error` na `chunk.delta.content` / `chunk.error`.
+2. Odstráňte vytváranie inštancie `AIChatProtocolClient` klienta (`new ChatProtocol.AIChatProtocolClient("/chat")`).
+3. Nahraďte `client.getStreamedCompletion(messages)` priamym `fetch()` volaním streamovacieho koncového bodu backendu.
+4. Nahraďte `for await (const response of result)` za `for await (const chunk of readNDJSONStream(response.body))`.
+5. Aktualizujte prístup k vlastnosti z `response.delta.content` / `response.error` na `chunk.delta.content` / `chunk.error`.
 
 ---
 
 ## Ciele
 
-- Vyhľadať všetky Python volania používajúce Chat Completions alebo staré Completions proti Azure OpenAI.
-- Navrhnúť plán migrácie a poradové usporiadanie pre Python kód.
-- Aplikovať bezpečné, minimálne úpravy pre prechod na Responses API.
-- Aktualizovať volajúce strany na používanie výstupnej schémy Responses; žiadne spätné kompatibilné obaly.
-- Spustiť testy/linty; opraviť triviálne chyby spôsobené migráciou.
-- Pripraviť malé, prehľadné zmeny a poskytnúť konečné zhrnutie s diffmi (nezapracovávať do verziovacieho systému).
+- Zistite všetky miesta volania v Pythone, ktoré používajú Chat Completions alebo zastarané Completions v Azure OpenAI.
+- Navrhnite plán migrácie a postupnosť krokov pre kódovú základňu Pythonu.
+- Vykonajte bezpečné a minimálne úpravy na prechod na Responses API.
+- Aktualizujte volajúcich, aby používali schému výstupu Responses; nevytvárajte obalové vrstvy na spätnú kompatibilitu.
+- Spustite testy/a kontroly lint; opravte drobné problémy spôsobené migráciou.
+- Pripravte malé, ľahko kontrolovateľné súbory zmien a záverečné zhrnutie s rozdielmi (nepotvrdzujte zmeny).
 
 ---
 
-## Bezpečnostné opatrenia
+## Bezpečnostné pravidlá
 
-- Upravujte iba súbory nachádzajúce sa vo vašom git workspace. Nikdy mimo.
-- Nemožno zachovávať spätné kompatibilné shimy; migrujte kód na nový tvar API.
-- Nezanechávajte komentáre prechodovej fázy alebo záložné súbory.
-- Zachovajte streaming správanie, ak bolo predtým použité; inak používajte ne-streaming.
-- Pri režime s požiadavkou schválenia žiadajte o potvrdenie pred spustením príkazov alebo sieťových volaní.
-- Nespúšťajte `git add`/`git commit`/`git push`; produkujte iba úpravy pracovného stromu.
+- Upravujte iba súbory v pracovnom priestore git. Nikdy nezapisujte mimo neho.
+- Neponechávajte obchádzky na zachovanie spätnej kompatibility; migrujte kód na nový tvar API.
+- Neponechávajte neaktívne/komentáre o prechode ani záložné súbory.
+- Ak sa predtým používalo streamovanie, zachovajte jeho správanie; inak použite nestreamovanú komunikáciu.
+- Ak je zapnutý režim schvaľovania, pred spustením príkazov alebo sieťových volaní požiadajte o schválenie.
+- Nespúšťajte `git add`/`git commit`/`git push`; upravujte iba pracovný strom.
 
 ---
 
-## Krok 0: Migrácia Azure OpenAI klienta (predpoklad)
+## Krok 0: Migrácia klienta Azure OpenAI (Predpoklad)
 
-Ak kód používa konštruktory `AzureOpenAI` alebo `AsyncAzureOpenAI`, najskôr migrujte na štandardné konštruktory `OpenAI` / `AsyncOpenAI`. Azure špecifické konštruktory sú zastarané v `openai>=1.108.1`.
+Ak kódová základňa používa `AzureOpenAI` alebo `AsyncAzureOpenAI` konštruktory, najprv prejdite na štandardné `OpenAI` / `AsyncOpenAI` konštruktory. Špecifické konštruktory Azure sú zastarané v `openai>=1.108.1`.
 
-### Prečo v1 API cesta?
+### Prečo cesta API v1?
 
-Nový endpoint `/openai/v1` používa štandardný klient `OpenAI()` namiesto `AzureOpenAI()`, nevyžaduje parameter `api_version` a funguje rovnako na OpenAI aj Azure OpenAI. Rovnaký klientovací kód je budúcnosti odolný — nie je potrebná žiadna správa verzií.
+Nový koncový bod `/openai/v1` používa štandardného klienta `OpenAI()` namiesto `AzureOpenAI()`, nevyžaduje parameter `api_version` a funguje rovnako v OpenAI aj Azure OpenAI. Rovnaký klientsky kód je pripravený aj na budúcnosť — netreba spravovať verzie.
 
 ### Kľúčové zmeny
 
-| Predtým | Po migrácii |
+| Predtým | Potom |
 |--------|-------|
 | `AzureOpenAI` | `OpenAI` |
 | `AsyncAzureOpenAI` | `AsyncOpenAI` |
 | `azure_endpoint` | `base_url` |
 | `azure_ad_token_provider` | `api_key` |
-| `api_version=...` | Odstrániť úplne |
+| `api_version=...` | Úplne odstrániť |
 
-### Kontrolný zoznam upratovania
+### Kontrolný zoznam čistenia
 
-- Odstráňte argument `api_version` z konštrukcie klienta.
-- Odstráňte environmentálne premenné `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` zo `.env`, nastavení app a Bicep/infra súborov.
-- Premenujte `AZURE_OPENAI_CLIENT_ID` na `AZURE_CLIENT_ID` v `.env`, nastaveniach app, Bicep/infra a testovacích fixtures (štandardná konvencia Azure Identity SDK).
-- Zabezpečte `openai>=1.108.1` v `requirements.txt` alebo `pyproject.toml`.
+- Odstráňte `api_version` argument z vytvárania klienta.
+- Odstráňte premenné prostredia `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` z `.env`, nastavení aplikácie a infraštruktúrnych súborov Bicep./súbory infraštruktúry.
+- Premenujte `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` v `.env`, nastaveniach aplikácie, infraštruktúre Bicep/a testovacích fixtúrach (štandardnou konvenciou Azure Identity SDK).
+- Skontrolujte, či `openai>=1.108.1` v `requirements.txt` alebo `pyproject.toml`.
 
-### Migrácia environmentálnych premenných
+### Migrácia premenných prostredia
 
-| Staré env var | Akcia | Poznámky |
+| Stará premenná prostredia | Akcia | Poznámky |
 |-------------|--------|-------|
-| `AZURE_OPENAI_VERSION` | **Odstrániť** | Pri v1 endpoint sa `api_version` nevyžaduje |
+| `AZURE_OPENAI_VERSION` | **Odstrániť** | Nie je `api_version` potrebné pri koncovom bode v1 |
 | `AZURE_OPENAI_API_VERSION` | **Odstrániť** | Rovnako ako vyššie |
 | `AZURE_OPENAI_CLIENT_ID` | **Premenovať** → `AZURE_CLIENT_ID` | Štandardná konvencia Azure Identity SDK pre `ManagedIdentityCredential(client_id=...)` |
-| `AZURE_OPENAI_ENDPOINT` | **Zachovať** | Stále potrebné pre konštrukciu `base_url` |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Zachovať** | Používa sa ako `model` parameter v `responses.create` |
-| `AZURE_OPENAI_API_KEY` | **Zachovať** | Používa sa ako `api_key` pre autentifikáciu kľúčom |
+| `AZURE_OPENAI_ENDPOINT` | **Ponechať** | Stále potrebné na vytvorenie `base_url` klienta |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Ponechať** | Používa sa ako parameter `model` v `responses.create` |
+| `AZURE_OPENAI_API_KEY` | **Ponechať** | Používa sa ako parameter `api_key` na autentifikáciu pomocou kľúča |
 
-Pre príklady nastavenia klienta (sync, async, EntraID, API kľúč, multi-tenant) pozrite [cheat-sheet.md](./references/cheat-sheet.md).
+Príklady nastavenia klienta (sync, async, EntraID, kľúč API, viac nájomníkov), pozrite si [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## Krok 1: Detekcia starých volaní
+## Krok 1: Zistenie miest volania zastaraného API
 
-Spustite skript [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) na nájdenie všetkých volaní, ktoré je potrebné migrovať:
+Spustite skript [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) na vyhľadanie všetkých miest volania, ktoré treba migrovať:
 
 ```bash
 python skills/azure-openai-to-responses/scripts/detect_legacy.py .
 ```
 
-Alebo spustite tieto vyhľadávania manuálne — každý nájdený zápas je cieľom migrácie:
+Alebo vyhľadajte tieto výrazy manuálne — každý výskyt je cieľom migrácie:
 
 ```bash
-# Volania zastaralého API (treba prepísať)
+# Legacy API calls (must rewrite)
 rg "chat\.completions\.create"
 rg "ChatCompletion\.create"
 rg "Completion\.create"
 
-# Zastaralé konštruktory Azure klientov (treba nahradiť)
+# Deprecated Azure client constructors (must replace)
 rg "AzureOpenAI\("
 rg "AsyncAzureOpenAI\("
 
-# Vzory prístupu k štruktúre odpovede (treba aktualizovať)
+# Response shape access patterns (must update)
 rg "choices\[0\]\.message\.content"
 rg "choices\[0\]\.delta\.content"
 rg "choices\[0\]\.message\.function_call"
 rg "choices\[0\]\.message\.tool_calls"
 
-# Definície nástrojov v starej vnorené forme (treba zjednotiť)
+# Tool definitions in old nested format (must flatten)
 rg '"function":\s*{\s*"name"'
 rg "pydantic_function_tool"
 
-# Výsledky nástrojov v starom formáte (treba previesť na function_call_output)
+# Tool results in old format (must convert to function_call_output)
 rg '"role":\s*"tool"'
 rg '"tool_call_id"'
 
-# Zastaralé parametre (treba odstrániť alebo premenovať)
+# Deprecated parameters (must remove or rename)
 rg "response_format"
-rg "max_tokens\b"        # premenovať na max_output_tokens
+rg "max_tokens\b"        # rename to max_output_tokens
 rg "['\"]seed['\"]"      # remove entirely
 
-# Zastaralé premenné prostredia (upratať)
+# Deprecated env vars (clean up)
 rg "AZURE_OPENAI_API_VERSION|AZURE_OPENAI_VERSION"
-rg "AZURE_OPENAI_CLIENT_ID"  # malo by byť AZURE_CLIENT_ID
+rg "AZURE_OPENAI_CLIENT_ID"  # should be AZURE_CLIENT_ID
 
-# GitHub Models endpointy (treba odstrániť — API odpovedí nie je podporované)
+# GitHub Models endpoints (must remove — Responses API not supported)
 rg "models\.github\.ai|models\.inference\.ai\.azure"
 
-# Vzory úrovne frameworku (treba aktualizovať)
-rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: nahradiť OpenAIChatClient
-rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: potrebuje use_responses_api=True
+# Framework-level legacy patterns (must update)
+rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: replace with OpenAIChatClient
+rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: needs use_responses_api=True
 
-# Testovacia infraštruktúra (treba aktualizovať)
+# Test infrastructure (must update)
 rg "ChatCompletionChunk|AsyncCompletions\.create" tests/
 rg "_azure_ad_token_provider" tests/
 rg "prompt_filter_results|content_filter_results" tests/
 rg "choices\[0\]" tests/
 
-# Prístup k telu chyby filtrov obsahu (treba aktualizovať — štruktúra sa zmenila)
+# Content filter error body access (must update — structure changed)
 rg 'innererror.*content_filter_result|error\.body\["innererror"\]'
-rg "content_filter_result\[" # stará jednotná forma — teraz content_filter_results (množné číslo) vo vnútri poľa content_filters
+rg "content_filter_result\[" # old singular form — now content_filter_results (plural) inside content_filters array
 
-# Surové HTTP volania na endpoint Chat Completions (treba aktualizovať URL)
+# Raw HTTP calls to Chat Completions endpoint (must update URL)
 rg "/openai/deployments/.*/chat/completions"
 rg "api-version="
 ```
 
-### Heuristiky (detekcia a prepísanie)
+### Heuristiky (zistenie a prepísanie)
 
-- **Chat Completions klient**: `client.chat.completions.create` → `client.responses.create(...)`.
-
-- **Konstruktory Azure klientov**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
-- **Nástroje**: konvertujte definície nástrojov na volanie funkcií z vnoreného formátu (`{"type": "function", "function": {"name": ...}}`) do plochého formátu Responses (`{"type": "function", "name": ...}`); používajte `tool_choice`; vracajte výsledky nástrojov ako položky `{"type": "function_call_output", "call_id": ..., "output": ...}` (nie `{"role": "tool", ...}`).
-- **Obojsmerné volania nástrojov**: keď model vracia volania funkcií, pridajte položky `response.output` do konverzácie (nie manuálny slovník `{"role": "assistant", "tool_calls": [...]}`), potom pridajte položky `function_call_output` pre každý výsledok.
-- **Príklady nástrojov s niekoľkými príkladmi**: ak konverzácia obsahuje hardcoded príklady volaní nástrojov, konvertujte ich na položky `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}`. ID musia začínať s `fc_`.
-- **`pydantic_function_tool()`**: tento pomocný nástroj stále generuje starý vnorený formát a **nie je kompatibilný** s `responses.create()`. Nahraďte manuálnymi definíciami nástrojov alebo wrapperom na zploštenie.
-- **Viacnásobné kolá**: uchovávajte históriu konverzácie v aplikácii; predchádzajúce kolá posielajte cez položky `input`.
-- **Formátovanie**: nahraďte vrcholový `response_format` v Chate za `text.format` v Responses. Kanonický tvar: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
-- **Položky obsahu**: nahraďte v Chate `content[].type: "text"` za v Responses `content[].type: "input_text"` pre užívateľské/systémové kolá.
-- **Položky obsahu obrázkov**: nahraďte v Chate `content[].type: "image_url"` za v Responses `content[].type: "input_image"`. Pole `image_url` sa mení z vnoreného objektu `{"url": "..."}` na plochý reťazec. Pozrite prehľadový list pre príklady pred/po.
-- **Úsilie o odôvodnenie**: **migrujte `reasoning` len ak už existuje v pôvodnom kóde**.
-- **Spracovanie chýb filtra obsahu**: štruktúra tela chyby sa zmenila. Chat Completions používal `error.body["innererror"]["content_filter_result"]` (jednotné číslo); Responses API používa `error.body["content_filters"][0]["content_filter_results"]` (množné, v poli). Kód pristupujúci k `innererror` vyvolá `KeyError`. Prepracujte na nový cestu.
-- **Priame HTTP volania**: ak aplikácia volá Azure OpenAI REST API priamo (cez `requests`, `httpx` atď.) pomocou `/openai/deployments/{name}/chat/completions?api-version=...`, prepíšte na `/openai/v1/responses`. Telo požiadavky sa mení: `messages` → `input`, pridajte `max_output_tokens` a `store: false`, odstráňte query parameter `api-version`. Telo odpovede sa mení: `choices[0].message.content` → `output[0].content[0].text` (poznámka: `output_text` je pohodlná vlastnosť SDK, nie je prítomná v surovom REST JSON).
+- **Klient Chat Completions**: `client.chat.completions.create` → `client.responses.create(...)`.
+- **Konštruktory klienta Azure**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
+- **Nástroje**: preveďte definície nástrojov volania funkcií z vnoreného formátu (`{"type": "function", "function": {"name": ...}}`) na plochý formát Responses (`{"type": "function", "name": ...}`); použite `tool_choice`; výsledky nástrojov vracajte ako položky `{"type": "function_call_output", "call_id": ..., "output": ...}` položky (nie `{"role": "tool", ...}`).
+- **Obojsmerné volania nástrojov**: keď model vráti volania funkcií, pripojte `response.output` položky ku konverzácii (nie manuálny `{"role": "assistant", "tool_calls": [...]}` slovník), potom pripojte `function_call_output` položky pre každý výsledok.
+- **Príklady volaní nástrojov few-shot**: ak konverzácia obsahuje natvrdo zakódované príklady volaní nástrojov, preveďte ich na `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` položky `fc_`.
+- **`pydantic_function_tool()`**: tento pomocník stále generuje starý vnorený formát a nie je **kompatibilný** s `responses.create()`. Nahraďte ho manuálnymi definíciami nástrojov alebo obalovou funkciou na sploštenie.
+- **Viacťahové konverzácie**: uchovávajte históriu konverzácie v aplikácii; predchádzajúce ťahy odovzdávajte cez `input` položky.
+- **Formátovanie**: nahraďte najvyššiu úroveň Chat `response_format` za `text.format` v Responses. Kanonický tvar: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
+- **Položky obsahu**: nahraďte Chat `content[].type: "text"` za Responses `content[].type: "input_text"` pre ťahy používateľa/a systému.
+- **Položky obrazového obsahu**: nahraďte Chat `content[].type: "image_url"` za Responses `content[].type: "input_image"`. Pole `image_url` sa mení z vnoreného objektu `{"url": "..."}` na plochý reťazec. V ťaháku nájdete príklady pred/a po zmene.
+- **Úsilie pri uvažovaní**: **migrujte iba `reasoning` ak sa už nachádza v pôvodnom kóde**.
+- **Spracovanie chýb filtra obsahu**: zmenila sa štruktúra tela chyby. Chat Completions používalo `error.body["innererror"]["content_filter_result"]` (jednotné číslo); Responses API používa `error.body["content_filters"][0]["content_filter_results"]` (množné číslo, vnútri poľa). Kód, ktorý pristupuje k `innererror` vyvolá chybu `KeyError`. Upravte ho tak, aby používal novú cestu.
+- **Priame volania HTTP**: ak aplikácia priamo volá REST API Azure OpenAI (cez `requests`, `httpx`a podobne,) pomocou `/openai/deployments/{name}/chat/completions?api-version=...`, upravte ho na `/openai/v1/responses`. Telo požiadavky sa zmení: `messages` → `input`, pridajte `max_output_tokens` a `store: false`, odstráňte `api-version` parameter dotazu. Zmení sa aj telo odpovede: `choices[0].message.content` → `output[0].content[0].text` (poznámka: `output_text` je pomocná vlastnosť SDK, ktorá sa nenachádza v surovom JSON-e REST).
 
 ---
 
-## Krok 2: Aplikujte migráciu
+## Krok 2: Použite migráciu
 
 ### Poznámky k migrácii (Chat Completions → Responses)
 
-- **Prečo migrovať**: Responses je jednotné API pre text, nástroje a streamovanie; Chat Completions je zastarané. S GPT-5 je Responses nutné pre najlepšie výkony.
-- **HTTP**: Azure endpoint sa prepína z `/openai/deployments/{name}/chat/completions` na `/openai/v1/responses`.
-- **Polia**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` zostáva rovnaké.
+- **Prečo migrovať**: Responses je zjednotené API pre text, nástroje a streamovanie; Chat Completions je zastarané. Pri GPT-5 je Responses nevyhnutné na dosiahnutie najlepšieho výkonu.
+- **HTTP**: Koncový bod Azure sa mení z `/openai/deployments/{name}/chat/completions` na `/openai/v1/responses`.
+- **Polia**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` zostáva nezmenené.
 - **Formátovanie**: `response_format` → `text.format` so správnym objektom.
-- **Položky obsahu**: Nahraďte v Chate `content[].type: "text"` za v Responses `content[].type: "input_text"` pre systémové/užívateľské kolá.
-- **Položky obsahu obrázkov**: Nahraďte v Chate `content[].type: "image_url"` za v Responses `content[].type: "input_image"`. Zplošťte pole `image_url` z `{"image_url": {"url": "..."}}` na `{"image_url": "..."}` (čistý reťazec — buď HTTPS URL alebo `data:image/...;base64,...` data URI).
+- **Položky obsahu**: Nahraďte Chat `content[].type: "text"` za Responses `content[].type: "input_text"` pre ťahy systému/a používateľa.
+- **Položky obrazového obsahu**: Nahraďte Chat `content[].type: "image_url"` za Responses `content[].type: "input_image"`. Sploštite pole `image_url` z `{"image_url": {"url": "..."}}` na `{"image_url": "..."}` (obyčajný reťazec — buď URL HTTPS, alebo `data:image/...;base64,...` URI údajov).
 
-### Referencia mapovania parametrov
+### Referenčná tabuľka mapovania parametrov
 
 | Chat Completions | Responses API |
 |-----------------|---------------|
@@ -340,64 +350,64 @@ rg "api-version="
 | `frequency_penalty` | `frequency_penalty` (nezmenené) |
 | `presence_penalty` | `presence_penalty` (nezmenené) |
 | `tools` / volanie funkcií | `tools` (nezmenené) |
-| `seed` | **Odstrániť** (není podporované) |
+| `seed` | **Odstrániť** (nepodporované) |
 | `store` | `store` (nastavené na `false`) |
 | `content[].type: "text"` | `content[].type: "input_text"` |
 | `content[].type: "image_url"` | `content[].type: "input_image"` |
 | `"image_url": {"url": "..."}` | `"image_url": "..."` (plochý reťazec) |
 
-Pre kompletné príklady kódu pred/po pozrite [cheat-sheet.md](./references/cheat-sheet.md).
+Úplné príklady kódu pred/a po zmene nájdete v súbore [cheat-sheet.md](./references/cheat-sheet.md).
 
-Pre migráciu testovacej infraštruktúry (mocks, snapshots, assertions) pozrite [test-migration.md](./references/test-migration.md).
+Informácie o migrácii testovacej infraštruktúry (mockov, snímok a kontrolných výrazov)nájdete v súbore [test-migration.md](./references/test-migration.md).
 
-Pre riešenie problémov a úskalia pozrite [troubleshooting.md](./references/troubleshooting.md).
-
----
-
-## Uchovávanie dát a stav
-
-- Nastavte `store: false` na všetkých požiadavkách Responses.
-- Nespoliehajte sa na predchádzajúce ID správ alebo serverom uložený kontext; stav udržiavajte klientsky a minimalizujte metadata.
+Informácie o riešení problémov, chybách a úskaliach nájdete v súbore [troubleshooting.md](./references/troubleshooting.md).
 
 ---
 
-## Akceptačné kritériá
+## Uchovávanie údajov a stav
 
-### Brány na úrovni kódu (všetky musia prejsť)
+- Nastavte `store: false` vo všetkých požiadavkách Responses.
+- Nespoliehajte sa na predchádzajúce ID správ ani kontext uložený na serveri; stav spravujte na strane klienta a minimalizujte metadáta.
 
-- [ ] Nulové zhody pre `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` v migrovaných súboroch.
-- [ ] Nulové zhody pre `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — všetky konstruktory používajú `OpenAI`/`AsyncOpenAI` s v1 endpointom.
-- [ ] Nulové zhody pre `rg "models\.github\.ai|models\.inference\.ai\.azure"` — odstránené cesty kódu GitHub modelov.
-- [ ] Nulové zhody pre `rg "OpenAIChatCompletionClient"` — kód MAF 1.0.0+ používa `OpenAIChatClient` (ktorý používa Responses API). V pred 1.0.0 upgradujte na `agent-framework-openai>=1.0.0`.
+---
+
+## Kritériá prijatia
+
+### Kontrolné podmienky na úrovni kódu (všetky musia byť splnené)
+
+- [ ] Žiadny výskyt `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` v migrovaných súboroch.
+- [ ] Žiadny výskyt `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — všetky konštruktory používajú `OpenAI`/`AsyncOpenAI` s koncovým bodom v1.
+- [ ] Žiadny výskyt `rg "models\.github\.ai|models\.inference\.ai\.azure"` — cesty kódu GitHub Models boli odstránené.
+- [ ] Žiadny výskyt `rg "OpenAIChatCompletionClient"` — kód MAF 1.0.0+ používa `OpenAIChatClient` (ktoré používa Responses API). Pri verzii pred 1.0.0 aktualizujte na `agent-framework-openai>=1.0.0`.
 - [ ] Všetky volania `ChatOpenAI(...)` obsahujú `use_responses_api=True`.
-- [ ] Nulové zhody pre `rg "choices\[0\]"` — všetky prístupy k odpovediam používajú `resp.output_text` alebo schému výstupu Responses.
-- [ ] Žiadne `response_format` na vrcholovej úrovni; všetok štruktúrovaný výstup používa `text={"format": {...}}`.
-- [ ] `openai>=1.108.1` a `azure-identity` v `requirements.txt` alebo `pyproject.toml`; závislosti znovu nainštalované.
-- [ ] `store=False` nastavené na každom volaní `responses.create`.
-- [ ] Žiadne `api_version` v konštrukcii klienta; `AZURE_OPENAI_API_VERSION` odstránený z env súborov a infraštruktúry.
+- [ ] Žiadny výskyt `rg "choices\[0\]"` — pri každej odpovedi sa používa `resp.output_text` alebo schéma výstupu Responses.
+- [ ] Žiadne `response_format` na najvyššej úrovni; všetok štruktúrovaný výstup používa `text={"format": {...}}`.
+- [ ] `openai>=1.108.1` a `azure-identity` v `requirements.txt` alebo `pyproject.toml`; závislosti boli preinštalované.
+- [ ] `store=False` nastavené pri každom `responses.create` volaní.
+- [ ] Žiadne `api_version` pri vytváraní klienta; odstránené zo súborov env a infraštruktúry. `AZURE_OPENAI_API_VERSION` odstránené zo súborov env a infraštruktúry.
 
-### Brány testovacej infraštruktúry (všetky musia prejsť)
+### Kontrolné podmienky testovacej infraštruktúry (všetky musia byť splnené)
 
-- [ ] Nulové zhody pre `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
-- [ ] Nulové zhody pre `rg "_azure_ad_token_provider" tests/` — assertion aktualizované na kontrolu `isinstance(client, AsyncOpenAI)` alebo `base_url`.
-- [ ] Nulové zhody pre `rg "prompt_filter_results|content_filter_results" tests/` — odstránené Azure-špecifické filtre mocky.
-- [ ] Mock fixtures používajú `kwargs.get("input")`, nie `kwargs.get("messages")`.
-- [ ] Snapshoty / golden súbory aktualizované na tvar Responses streamovania (bez `choices[0]`, `function_call`, `logprobs` atď.).
-- [ ] `pytest` prebehne bez zlyhaní po všetkých aktualizáciách testov.
+- [ ] Žiadny výskyt `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
+- [ ] Žiadny výskyt `rg "_azure_ad_token_provider" tests/` — kontrolné výrazy boli aktualizované tak, aby overovali `isinstance(client, AsyncOpenAI)` alebo `base_url`.
+- [ ] Žiadny výskyt `rg "prompt_filter_results|content_filter_results" tests/` — mocky filtrov špecifické pre Azure boli odstránené.
+- [ ] Mocky používajú `kwargs.get("input")` nie `kwargs.get("messages")`.
+- [ ] Snímky / zlaté súbory boli aktualizované na formát streamovania Responses (žiadne `choices[0]`, `function_call`, `logprobs`a podobne.).
+- [ ] `pytest` úspešne prejde bez zlyhaní po aktualizácii všetkých testov.
 
-### Brány správania (overiť manuálne alebo cez testovací harness)
+### Kontrolné podmienky správania (overte manuálne alebo pomocou testovacieho nástroja)
 
-- [ ] **Základné dokončenie**: ne-streamované `responses.create` vracia neprázdny `output_text`.
-- [ ] **Rovnosť streamu**: ak pôvodný kód používal streamovanie, migrovaný kód streamuje a vydáva udalosti `response.output_text.delta` s neprázdnymi deltas.
-- [ ] **Štruktúrovaný výstup**: ak sa používa `text.format` s `json_schema`, `json.loads(resp.output_text)` prejde a zodpovedá schéme.
-- [ ] **Smyčka volania nástrojov**: ak sa používajú nástroje, model vydáva volania nástrojov, aplikácia ich vykoná a následná požiadavka vracia finálny `output_text` (bez nekonečnej slučky).
-- [ ] **Asynchrónna rovnosť**: ak sa používal `AsyncAzureOpenAI`, ekvivalent `AsyncOpenAI` funguje s `await`.
-- [ ] **Miera chýb**: žiadne nové chyby 400/401/404 oproti baseline pred migráciou.
+- [ ] **Základné dokončenie**: nestreamované `responses.create` vráti neprázdny výsledok `output_text`.
+- [ ] **Rovnocennosť streamovania**: ak pôvodný kód používal streamovanie, migrovaný kód streamuje a poskytuje `response.output_text.delta` udalosti s neprázdnymi rozdielovými časťami.
+- [ ] **Štruktúrovaný výstup**: ak sa používa `text.format` s `json_schema`, `json.loads(resp.output_text)` úspešne prebehne a zodpovedá schéme.
+- [ ] **Cyklus volania nástrojov**: ak sa používajú nástroje, model vyvolá ich volania, aplikácia ich vykoná a následná požiadavka vráti konečný výsledok `output_text` (bez nekonečnej slučky).
+- [ ] **Rovnocennosť asynchrónneho spracovania**: ak sa používalo `AsyncAzureOpenAI` , ekvivalent funguje s `AsyncOpenAI` funguje ekvivalentne s `await`.
+- [ ] **Miera chýb**: žiadne nové chyby 400 ani/401/404 v porovnaní so základnou mierou pred migráciou.
 
 ### Výstupy
 
-- Súhrn zahŕňa upravené súbory, počet starých volaní pred/po a ďalšie kroky.
-- Zmeny sú iba vo working tree (žiadne commity).
+- Súhrn obsahuje upravené súbory, počty starých miest volaní pred/a po migrácii a ďalšie kroky.
+- Zmeny sa týkajú iba úprav v pracovnom strome (bez commitov).
 
 ---
 
@@ -406,20 +416,20 @@ Pre riešenie problémov a úskalia pozrite [troubleshooting.md](./references/tr
 | Balík | Minimálna verzia |
 |---------|----------------|
 | `openai` | `>=1.108.1` |
-| `azure-identity` | Najnovšia (pre EntraID autentifikáciu) |
+| `azure-identity` | Najnovšia verzia (na overovanie EntraID) |
 
 ---
 
 ## Referencie
 
-- [Cheat Sheet — všetky ukážky kódu](./references/cheat-sheet.md)
-- [Migrácia testov — mocky, snapshoty, assertions](./references/test-migration.md)
+- [Ťahák — všetky úryvky kódu](./references/cheat-sheet.md)
+- [Migrácia testov — mocky, snímky, kontrolné výrazy](./references/test-migration.md)
 - [Riešenie problémov — chyby, tabuľka rizík, úskalia](./references/troubleshooting.md)
 - [detect_legacy.py — automatický skener](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
 - [Azure OpenAI Starter Kit](https://aka.ms/openai/start)
-- [Azure OpenAI Responses API docs](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
-- [Lifecycle verzií Azure OpenAI API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
-- [Referenčný manuál OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses)
+- [Dokumentácia Azure OpenAI Responses API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
+- [Životný cyklus verzií rozhrania Azure OpenAI API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
+- [Referenčná dokumentácia OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses)
 
 ---
 

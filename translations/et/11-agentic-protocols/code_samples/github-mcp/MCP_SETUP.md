@@ -1,61 +1,61 @@
-# MCP Serveri integreerimise juhend
+# MCP-serveri integreerimise juhend
 
 ## Eeltingimused
-- Paigaldatud Node.js (versioon 14 või uuem)
-- npm paketihaldur
-- Python keskkond vajalike sõltuvustega
+- Node.js on installitud (versioon 14 või uuem)
+- npm-paketihaldur
+- Pythoni keskkond vajalike sõltuvustega
 
 ## Seadistamise sammud
 
-1. **Paigalda MCP Serveri pakett**
+1. **Installi MCP-serveri pakett**
    ```bash
    npm install -g @modelcontextprotocol/server-github
    ```
 
-2. **Käivita MCP Server**
+2. **Käivita MCP-server**
    ```bash
    npx @modelcontextprotocol/server-github
    ```
    Server peaks käivituma ja kuvama ühenduse URL-i.
 
 3. **Kontrolli ühendust**
-   - Otsi pistiku ikooni (🔌) oma Chainlit liideses
-   - Pistiku ikooni kõrval peaks ilmuma number (1), mis näitab edukat ühendust
-   - Konsoolis peaks olema näha: "GitHub plugin setup completed successfully" (koos täiendavate olekureaga)
+   - Otsi pistikuikooni (🔌) oma Chainliti liideses
+   - Ikooni (1) kõrvale peaks ilmuma number, mis näitab, et ühendus on loodud
+   - Konsoolis peaks olema teade: "GitHubi pistikprogrammi seadistamine õnnestus" (koos täiendavate olekuteadetega)
 
 ## Tõrkeotsing
 
 ### Levinud probleemid
 
-1. **Pordi konflikt**
+1. **Pordikonflikt**
    ```bash
    Error: listen EADDRINUSE: address already in use
    ```
-   Lahendus: Muuda porti, kasutades:
+   Lahendus: muuda porti käsuga:
    ```bash
    npx @modelcontextprotocol/server-github --port 3001
    ```
 
-2. **Autentimise probleemid**
+2. **Autentimisprobleemid**
    - Veendu, et GitHubi mandaadid on õigesti seadistatud
-   - Kontrolli, et .env fail sisaldab vajalikke tunnuseid
-   - Veendu, et GitHubi API-le on juurdepääs
+   - Kontrolli, kas .env-fail sisaldab vajalikke tokeneid
+   - Veendu, et GitHubi API-le pääseb ligi
 
-3. **Ühendus ebaõnnestus**
-   - Kontrolli, kas server töötab eeldataval pordil
+3. **Ühenduse loomine nurjus**
+   - Veendu, et server töötab eeldatud pordis
    - Kontrolli tulemüüri seadeid
-   - Veendu, et Python keskkonnas on vajalikud paketid olemas
+   - Veendu, et Pythoni keskkonnas on vajalikud paketid
 
 ## Ühenduse kontrollimine
 
-Teie MCP server on korralikult ühendatud, kui:
-1. Konsoolis kuvatakse "GitHub plugin setup completed successfully"
+MCP-server on õigesti ühendatud, kui:
+1. Konsoolis kuvatakse "GitHubi pistikprogrammi seadistamine õnnestus"
 2. Ühenduse logides kuvatakse "✓ MCP Connection Status: Active"
 3. GitHubi käsud töötavad vestlusliideses
 
 ## Keskkonnamuutujad
 
-Vajalikud teie .env failis:
+Nõutavad sinu .env-failis:
 ```
 GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
@@ -63,13 +63,15 @@ MCP_SERVER_PORT=3000  # Optional, default is 3000
 
 ## Ühenduse testimine
 
-Saada see testisõnum vestluses:
+Saada vestluses järgmine testsõnum:
 ```
 Show me the repositories for username: [GitHub Username]
 ```
-Edukas vastus kuvab repositooriumi informatsiooni.
+Eduka vastuse korral kuvatakse hoidla teave.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud, kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks lugeda autoriteetseks allikaks. Olulise teabe puhul on soovitatav kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valede tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

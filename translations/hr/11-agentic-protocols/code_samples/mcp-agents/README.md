@@ -1,48 +1,48 @@
-# Izgradnja sustava komunikacije agent-agent pomoću MCP-a
+# Izgradnja sustava komunikacije agent-agent uz MCP
 
-> Ovaj primjer koristi MCP Python SDK 2.3.0 za demonstraciju Streamable HTTP-a, ažuriranja napretka, traženja ljudskog unosa i pohrane događaja u memoriji. Ne pohranjuje sesije klijenata nakon ponovnog pokretanja procesa. Uzorkovanje koje pokreće poslužitelj ne koristi se; izravno povežite pružatelja modela kada poslužitelju treba sadržaj generiran modelom.
+> Ovaj primjer koristi MCP Python SDK 2.3.0 za demonstraciju Streamable HTTP-a, ažuriranja napretka, traženja ljudskog unosa i pohrane događaja u memoriji. Ne pohranjuje klijentske sesije nakon ponovnog pokretanja procesa. Uzorkovanje koje pokreće poslužitelj ne koristi se; izravno povežite pružatelja modela kada poslužitelju treba sadržaj generiran modelom.
 
-MCP omogućuje standardni način povezivanja domaćina s alatima i podacima. Ovaj se primjer usredotočuje na aktualne obrasce SDK-a za Streamable HTTP, obavijesti o napretku i traženje ljudskog unosa. Aktualne smjernice za integraciju s Agent Frameworkom potražite u [vodiču za migraciju na MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
+MCP pruža standardni način na koji se hostovi mogu povezati s alatima i podacima. Ovaj primjer usredotočen je na aktualne obrasce SDK-a za Streamable HTTP, obavijesti o napretku i traženje unosa. Za aktualne smjernice o integraciji s Agent Frameworkom pogledajte [vodič za migraciju MCP SDK-a 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-Samostalni klijent koristi `ClientSession` za izravnu demonstraciju povratnih poziva za napredak i traženje ljudskog unosa na razini protokola. To je odvojeno od ubrizgavanja sesije niske razine u alat MCP-a Agent Frameworka; za alate MCP-a kojima upravlja okvir koristite životni ciklus visoke razine `mcp.Client` opisan u vodiču za migraciju.
+Samostalni klijent koristi `ClientSession` za izravnu demonstraciju povratnih poziva za napredak i traženje unosa na razini protokola. To je odvojeno od ubrizgavanja sesije niske razine u alat MCP-a za Agent Framework; za alate MCP-a kojima upravlja framework koristite pristup visoke razine `mcp.Client` opisan u vodiču za migraciju.
 
-## Zabluda o agentima i alatima
+## Zabluda o/agentima i alatima
 
-Kako sve više razvojnih inženjera istražuje alate s agentskim ponašanjem (rade dulje vrijeme, možda im je potreban dodatni unos tijekom izvođenja itd.), česta je zabluda da MCP nije prikladan prvenstveno zato što su se rani primjeri njegova primititiva alata usredotočili na jednostavne obrasce zahtjev-odgovor.
+Kako sve više programera istražuje alate s agentskim ponašanjem (koji rade dulje vrijeme, mogu zahtijevati dodatne podatke tijekom izvođenja itd.), česta je zabluda da MCP nije prikladan, prvenstveno zato što su se rani primjeri njegova primitiva alata usredotočili na jednostavne obrasce zahtjeva i odgovora.
 
-Alati MCP-a mogu podržavati dugotrajno agentsko ponašanje kada domaćin i poslužitelj implementiraju relevantne značajke protokola:
+MCP alati mogu podržati dugotrajno agentsko ponašanje ako host i poslužitelj implementiraju odgovarajuće značajke protokola:
 
-- **Strujanje i djelomični rezultati**: ažuriranja napretka u stvarnom vremenu tijekom izvođenja
-- **Ponovna reprodukcija događaja**: poslužitelj može pružiti pohranu događaja za podržane tijekove ponovnog povezivanja; pohrana u ovom primjeru nalazi se u memoriji i nije trajna.
-- **Trajnost**: trajni resursi mogu čuvati stanje zadatka tijekom ponovnih pokretanja poslužitelja ako se pohranjuju na trajnom mediju.
-- **Višestruki krugovi**: traženje ljudskog unosa omogućuje poslužitelju da zatraži ljudski unos. Za sadržaj generiran modelom pozovite pružatelja izravno, umjesto da pokrećete nove integracije uzorkovanja koje pokreće poslužitelj.
+- **Strujanje i djelomični rezultati**: Ažuriranja napretka u stvarnom vremenu tijekom izvođenja
+- **Ponovna reprodukcija događaja**: Poslužitelj može omogućiti pohranu događaja za podržane scenarije ponovnog povezivanja; pohrana u ovom primjeru nalazi se u memoriji i nije trajna.
+- **Trajnost**: Trajni resursi mogu čuvati stanje zadatka nakon ponovnog pokretanja poslužitelja ako se koriste zajedno s trajnom pohranom.
+- **Interakcije u više koraka**: Traženjem unosa poslužitelj može zatražiti unos od čovjeka. Za sadržaj koji generira model pozovite pružatelja izravno umjesto pokretanja novih integracija uzorkovanja koje inicira poslužitelj.
 
-Te se značajke mogu kombinirati kako bi se omogućile složene agentske aplikacije i aplikacije s više agenata, sve implementirane na protokolu MCP.
+Te se značajke mogu kombinirati kako bi omogućile složene agentske aplikacije i aplikacije s više agenata, a sve se implementiraju na MCP protokolu.
 
-U svrhu ovog primjera, agentom ćemo nazivati „alat” dostupan na MCP poslužitelju. To podrazumijeva postojanje aplikacije domaćina koja implementira MCP klijent, uspostavlja sesiju s MCP poslužiteljem i može pozivati agenta.
+Radi lakšeg snalaženja, agenta ćemo definirati kao „alat” dostupan na MCP poslužitelju. To podrazumijeva postojanje aplikacije hosta koja implementira MCP klijent, uspostavlja sesiju s MCP poslužiteljem i može pozivati agenta.
 
 ## Što MCP alat čini „agentskim”?
 
-Prije nego što prijeđemo na implementaciju, utvrdimo koje su mogućnosti infrastrukture potrebne za podršku dugotrajnih agenata.
+Prije nego što prijeđemo na implementaciju, utvrdimo koje su mogućnosti infrastrukture potrebne za podršku dugotrajnim agentima.
 
-> Agenta ćemo definirati kao entitet koji može autonomno djelovati tijekom duljih razdoblja i obavljati složene zadatke koji mogu zahtijevati više interakcija ili prilagodbi na temelju povratnih informacija u stvarnom vremenu.
+> Agenta ćemo definirati kao entitet koji može autonomno djelovati dulje vrijeme i nositi se sa složenim zadacima koji mogu zahtijevati više interakcija ili prilagodbe na temelju povratnih informacija u stvarnom vremenu.
 
 ### 1. Strujanje i djelomični rezultati
 
-Tradicionalni obrasci zahtjev-odgovor nisu prikladni za dugotrajne zadatke. Agenti trebaju pružati:
+Tradicionalni obrasci zahtjeva i odgovora nisu prikladni za dugotrajne zadatke. Agenti trebaju omogućiti:
 
 - Ažuriranja napretka u stvarnom vremenu
-- Privremene rezultate
+- Međurezultate
 
-**Podrška MCP-a**: Obavijesti o ažuriranju resursa omogućuju strujanje djelomičnih rezultata, no to zahtijeva pažljivo osmišljavanje kako bi se izbjegli sukobi s modelom zahtjeva i odgovora 1:1 u JSON-RPC-u.
+**Podrška u MCP-u**: Obavijesti o ažuriranju resursa omogućuju strujanje djelomičnih rezultata, no to zahtijeva pažljivo osmišljavanje kako bi se izbjegli sukobi s modelom zahtjeva i/odgovora 1:1 u JSON-RPC-u.
 
-| Značajka                    | Slučaj upotrebe                                                                                                                                                                       | Podrška MCP-a                                                                                |
+| Značajka                    | Primjena                                                                                                                                                                       | Podrška u MCP-u                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Ažuriranja napretka u stvarnom vremenu | Korisnik zatraži zadatak migracije baze koda. Agent šalje napredak: „10 % – Analiza ovisnosti... 25 % – Pretvorba datoteka TypeScripta... 50 % – Ažuriranje uvoza...”          | ✅ Obavijesti o napretku                                                                  |
-| Djelomični rezultati            | Zadatak „Generiraj knjigu” šalje djelomične rezultate, npr. 1) pregled radnje, 2) popis poglavlja, 3) svako poglavlje nakon dovršetka. Domaćin može pregledati, otkazati ili preusmjeriti zadatak u bilo kojoj fazi. | ✅ Obavijesti se mogu „proširiti” tako da uključuju djelomične rezultate; pogledajte prijedloge u PR-ovima 383 i 776 |
+| Ažuriranja napretka u stvarnom vremenu | Korisnik zatraži migraciju baze koda. Agent struji napredak: „10 % – Analiza ovisnosti... 25 % – Pretvaranje datoteka TypeScript... 50 % – Ažuriranje uvoza...”          | ✅ Obavijesti o napretku                                                                  |
+| Djelomični rezultati            | Zadatak „Napiši knjigu” struji djelomične rezultate, npr. 1) skica fabule, 2) popis poglavlja, 3) svako poglavlje čim bude dovršeno. Host može pregledati, otkazati ili preusmjeriti zadatak u bilo kojoj fazi. | ✅ Obavijesti se mogu „proširiti” tako da uključuju djelomične rezultate; pogledajte prijedloge u PR-ovima 383 i 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 1:</strong> Ovaj dijagram prikazuje kako MCP agent šalje ažuriranja napretka i djelomične rezultate aplikaciji domaćina u stvarnom vremenu tijekom dugotrajnog zadatka, omogućujući korisniku praćenje izvođenja u stvarnom vremenu.
+<strong>Slika 1:</strong> Ovaj dijagram prikazuje kako MCP agent tijekom dugotrajnog zadatka struji ažuriranja napretka i djelomične rezultate aplikaciji hosta u stvarnom vremenu, omogućujući korisniku praćenje izvođenja.
 </div>
 
 ```mermaid
@@ -65,19 +65,19 @@ sequenceDiagram
 
 ### 2. Mogućnost nastavka
 
-Agenti moraju dobro podnositi prekide mrežne veze:
+Agenti se moraju moći dobro nositi s prekidima mrežne veze:
 
-- Ponovno povezivanje nakon prekida veze (klijenta)
-- Nastavak od mjesta na kojem su stali (ponovna dostava poruka)
+- Ponovno povezivanje nakon (klijentova) prekida veze
+- Nastavak od mjesta na kojem su stali (ponovna isporuka poruka)
 
-**Podrška MCP-a**: Streamable HTTP može ponovno reproducirati pohranjene događaje kada poslužitelj pruža pohranu događaja. `SimpleEventStore` u ovom repozitoriju nalazi se u memoriji pa se njezin sadržaj gubi kada se poslužitelj zaustavi. Primjeri klijenta za SDK 2.x ovdje obuhvaćaju aktivne veze; ne pohranjuju ID-jeve sesija klijenata niti nastavljaju rad klijentskog procesa nakon ponovnog pokretanja.
+**Podrška u MCP-u**: Streamable HTTP može ponovno reproducirati pohranjene događaje ako poslužitelj ima pohranu događaja. Ova je pohrana u ovom repozitoriju `SimpleEventStore` u memoriji, pa se njezin sadržaj gubi kada se poslužitelj zaustavi. Primjeri klijenta SDK-a 2.x ovdje obuhvaćaju aktivne veze; ne pohranjuju ID-jeve klijentskih sesija niti nastavljaju rad klijentskog procesa nakon ponovnog pokretanja.
 
-| Značajka      | Slučaj upotrebe                                                                                                                                                   | Podrška MCP-a                                                                |
+| Značajka      | Primjena                                                                                                                                                   | Podrška u MCP-u                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Ponovna reprodukcija događaja | Klijent se ponovno povezuje dok poslužitelj još radi i traži događaje nakon pohranjenog ID-a događaja. | ✅ Streamable HTTP može ponovno reproducirati događaje kada je konfigurirana pohrana događaja; ovaj primjer koristi pohranu u memoriji. |
+| Ponovna reprodukcija događaja | Klijent se ponovno povezuje dok poslužitelj još radi i traži događaje nastale nakon pohranjenog ID-a događaja. | ✅ Streamable HTTP može ponovno reproducirati događaje ako je konfigurirana pohrana događaja; ovaj primjer koristi pohranu u memoriji. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 2:</strong> Ovaj dijagram prikazuje obrazac ponovne reprodukcije događaja na strani poslužitelja. Pohrana u memoriji u ovom primjeru ne preživljava ponovno pokretanje poslužitelja, a klijent ne pohranjuje stanje sesije.
+<strong>Slika 2:</strong> Ovaj dijagram prikazuje obrazac ponovne reprodukcije događaja na strani poslužitelja. Pohrana u memoriji u ovom primjeru ne ostaje sačuvana nakon ponovnog pokretanja poslužitelja, a klijent ne pohranjuje stanje sesije.
 </div>
 
 ```mermaid
@@ -103,22 +103,22 @@ sequenceDiagram
 
 Dugotrajni agenti trebaju trajno stanje:
 
-- Rezultati se zadržavaju nakon ponovnog pokretanja poslužitelja
-- Status se može dohvatiti izvan tijeka rada
+- Rezultati ostaju sačuvani nakon ponovnog pokretanja poslužitelja
+- Status se može dohvatiti izvan osnovnog tijeka rada
 - Praćenje napretka kroz sesije
 
-**Podrška MCP-a**: MCP sada podržava vrstu povratne vrijednosti Resource link za pozive alata. Jedan mogući obrazac danas jest osmisliti alat koji stvara resurs i odmah vraća poveznicu na resurs. Alat može nastaviti obrađivati zadatak u pozadini i ažurirati resurs. Klijent zatim može odabrati ispitivanje stanja tog resursa radi dohvaćanja djelomičnih ili potpunih rezultata (ovisno o tome koja ažuriranja resursa pruža poslužitelj) ili se pretplatiti na resurs radi primanja obavijesti o ažuriranjima.
+**Podrška u MCP-u**: MCP sada podržava vrstu povratne vrijednosti poveznice na resurs za pozive alata. Jedan od mogućih obrazaca jest osmisliti alat koji stvara resurs i odmah vraća poveznicu na njega. Alat može nastaviti raditi na zadatku u pozadini i ažurirati resurs. Klijent zatim može odabrati povremeno provjeravanje stanja resursa kako bi dobio djelomične ili potpune rezultate (na temelju ažuriranja resursa koje poslužitelj pruža) ili se pretplatiti na resurs radi obavijesti o ažuriranjima.
 
-Jedno je ograničenje to što ispitivanje resursa ili pretplata na ažuriranja mogu trošiti resurse, što ima posljedice pri velikom opsegu. Postoji otvoreni prijedlog zajednice (uključujući #992) koji istražuje mogućnost uključivanja web-dojavnika ili okidača koje poslužitelj može pozvati kako bi obavijestio klijentsku aplikaciju/domaćina o ažuriranjima.
+Jedno je ograničenje to što povremeno provjeravanje resursa ili pretplata na ažuriranja mogu trošiti resurse, što ima posljedice pri velikom opsegu. Postoji otvoreni prijedlog zajednice (koji, među ostalim, #992) istražuje mogućnost uključivanja web-dojavnika ili okidača koje poslužitelj može pozvati kako bi obavijestio klijentsku/aplikaciju hosta o ažuriranjima.
 
-| Značajka    | Slučaj upotrebe                                                                                                                                        | Podrška MCP-a                                                        |
+| Značajka    | Primjena                                                                                                                                        | Podrška u MCP-u                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Trajnost | Poslužitelj se sruši tijekom zadatka migracije podataka. Rezultati i napredak zadržavaju se nakon ponovnog pokretanja; klijent može provjeriti status i nastaviti rad iz trajnog resursa. | ✅ Poveznice na resurse s trajnom pohranom i obavijestima o statusu |
+| Trajnost | Poslužitelj se sruši tijekom zadatka migracije podataka. Rezultati i napredak ostaju sačuvani nakon ponovnog pokretanja, a klijent može provjeriti status i nastaviti rad s trajnog resursa. | ✅ Poveznice na resurse s trajnom pohranom i obavijestima o statusu |
 
-Danas je uobičajen obrazac osmisliti alat koji stvara resurs i odmah vraća poveznicu na resurs. Alat može obrađivati zadatak u pozadini, slati obavijesti o resursu koje služe kao ažuriranja napretka ili uključuju djelomične rezultate te prema potrebi ažurirati sadržaj resursa.
+Danas je uobičajen obrazac osmisliti alat koji stvara resurs i odmah vraća poveznicu na njega. Alat može obrađivati zadatak u pozadini, slati obavijesti o resursu koje služe kao ažuriranja napretka ili sadrže djelomične rezultate te po potrebi ažurirati sadržaj resursa.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 3:</strong> Ovaj dijagram prikazuje kako MCP agenti koriste trajne resurse i obavijesti o statusu kako bi osigurali da dugotrajni zadaci prežive ponovna pokretanja poslužitelja, omogućujući klijentima da provjere napredak i dohvaćaju rezultate čak i nakon kvarova.
+<strong>Slika 3:</strong> Ovaj dijagram prikazuje kako MCP agenti koriste trajne resurse i obavijesti o statusu kako bi dugotrajni zadaci ostali sačuvani nakon ponovnog pokretanja poslužitelja, omogućujući klijentima provjeru napretka i dohvat rezultata čak i nakon kvara.
 </div>
 
 ```mermaid
@@ -143,22 +143,22 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 4. Interakcije u više krugova
+### 4. Interakcije u više koraka
 
 Agentima je često potreban dodatni unos tijekom izvođenja:
 
-- Ljudsko pojašnjenje ili odobrenje
+- Pojašnjenje ili odobrenje čovjeka
 - Pomoć umjetne inteligencije pri složenim odlukama
 - Dinamička prilagodba parametara
 
-**Podrška MCP-a**: Traženje ljudskog unosa omogućuje unos od čovjeka. Vodič za migraciju na Agent Framework obustavlja uvođenje novih integracija uzorkovanja MCP-a koje pokreće poslužitelj; izravno pozovite pružatelja modela s poslužitelja kada je potreban sadržaj generiran umjetnom inteligencijom.
+**Podrška u MCP-u**: Traženje unosa omogućuje unos od čovjeka. Vodič za migraciju Agent Frameworka zastarjelim proglašava nove integracije uzorkovanja MCP-a koje inicira poslužitelj; kada je potreban sadržaj generiran umjetnom inteligencijom, pozovite pružatelja modela izravno s poslužitelja.
 
-| Značajka                 | Slučaj upotrebe                                                                                                                                     | Podrška MCP-a                                           |
+| Značajka                 | Primjena                                                                                                                                     | Podrška u MCP-u                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Interakcije u više krugova | Agent za rezervaciju putovanja traži od korisnika potvrdu cijene prije dovršetka transakcije rezervacije. | ✅ Traženje ljudskog unosa |
+| Interakcije u više koraka | Agent za rezervaciju putovanja od korisnika traži potvrdu cijene prije dovršetka rezervacije. | ✅ Traženje unosa od čovjeka |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 4:</strong> Ovaj dijagram prikazuje kako MCP poslužitelj može zatražiti ljudski unos tijekom izvođenja; pozivi modela ostaju odgovornost aplikacije/pružatelja.
+<strong>Slika 4:</strong> Ovaj dijagram prikazuje kako MCP poslužitelj može zatražiti unos od čovjeka tijekom izvođenja; pozivi modela ostaju odgovornost/pružatelja aplikacije.
 </div>
 
 ```mermaid
@@ -181,22 +181,22 @@ sequenceDiagram
 
 ## Implementacija dugotrajnih agenata na MCP-u – pregled koda
 
-Ovaj primjer koristi MCP Python SDK 2.3.0 sa Streamable HTTP-om. Prikazuje obavijesti o napretku i traženje ljudskog unosa; poslužitelj uključuje i pohranu događaja u memoriji radi ilustracije ponovne reprodukcije događaja. Interaktivni klijent ne pohranjuje ID-jeve sesija niti nastavlja rad nakon ponovnog pokretanja procesa.
+Ovaj primjer koristi MCP Python SDK 2.3.0 sa Streamable HTTP-om. Prikazuje obavijesti o napretku i traženje unosa; poslužitelj uključuje i pohranu događaja u memoriji radi prikaza njihove ponovne reprodukcije. Interaktivni klijent ne pohranjuje ID-jeve sesija niti nastavlja rad nakon ponovnog pokretanja procesa.
 
 Konkretno, implementiramo poslužitelj s dva primarna agentska alata:
 
-- **Agent za putovanja** – simulira uslugu rezervacije putovanja s potvrdom cijene putem traženja ljudskog unosa
-- **Agent za istraživanje** – simulira tijek istraživanja i navodi da ne pretražuje izvore niti poziva model
+- **Agent za putovanja** - Simulira uslugu rezervacije putovanja uz potvrdu cijene putem traženja unosa
+- **Istraživački agent** - Simulira istraživački tijek rada i navodi da ne pretražuje izvore niti poziva model
 
-Oba alata prikazuju ažuriranja napretka. Alat za putovanja također traži ljudsku potvrdu putem traženja ljudskog unosa. Alat za istraživanje namjerno izbjegava uzorkovanje koje pokreće poslužitelj; produkcijski poslužitelji trebaju izravno pozivati svojeg pružatelja modela.
+Oba alata prikazuju ažuriranja napretka. Alat za putovanja traži i ljudsku potvrdu putem traženja unosa. Istraživački alat namjerno izbjegava uzorkovanje koje pokreće poslužitelj; produkcijski poslužitelji trebali bi izravno pozivati svojeg pružatelja modela.
 
 ### Ključni koncepti implementacije
 
-Sljedeći odjeljci prikazuju implementaciju agenta na strani poslužitelja i rukovanje na strani klijenta/domaćina za svaku mogućnost:
+Sljedeći odjeljci prikazuju implementaciju agenta na strani poslužitelja i obradu na strani hosta za svaku mogućnost:
 
 #### Strujanje i ažuriranja napretka – status zadatka u stvarnom vremenu
 
-Strujanje agentima omogućuje pružanje ažuriranja napretka u stvarnom vremenu tijekom dugotrajnih zadataka, čime se korisnici obavještavaju o statusu zadatka i privremenim rezultatima.
+Strujanje omogućuje agentima slanje ažuriranja napretka u stvarnom vremenu tijekom dugotrajnih zadataka, čime korisnici dobivaju informacije o statusu zadatka i međurezultatima.
 
 **Implementacija poslužitelja (agent šalje obavijesti o napretku):**
 
@@ -207,7 +207,7 @@ for i, step in enumerate(steps):
     await anyio.sleep(2)  # Simulate work
 ```
 
-**Implementacija klijenta (domaćin prima ažuriranja napretka):**
+**Implementacija klijenta (host prima ažuriranja napretka):**
 
 ```python
 async def progress_callback(progress, total, message):
@@ -219,9 +219,9 @@ result = await session.call_tool(
 )
 ```
 
-#### Traženje ljudskog unosa – traženje unosa od korisnika
+#### Traženje unosa – zahtjev za unos korisnika
 
-Traženje ljudskog unosa agentima omogućuje da zatraže unos od korisnika tijekom izvođenja. To je ključno za potvrde, pojašnjenja ili odobrenja tijekom dugotrajnih zadataka.
+Traženje unosa omogućuje agentima da zatraže unos korisnika tijekom izvođenja. To je ključno za potvrde, pojašnjenja ili odobrenja tijekom dugotrajnih zadataka.
 
 **Implementacija poslužitelja (agent traži potvrdu):**
 
@@ -240,7 +240,7 @@ elif elicit_result.action == "decline":
     booking_cancelled = True
 ```
 
-**Implementacija klijenta (domaćin pruža povratni poziv za traženje ljudskog unosa):**
+**Implementacija klijenta (host pruža povratni poziv za traženje unosa):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -267,11 +267,11 @@ async with ClientSession(
 
 #### Pozivi modela
 
-Alat za istraživanje u ovom primjeru demonstracija je protokola, a ne istraživač s umjetnom inteligencijom: simulira napredak i izričito navodi da nije pretraživao izvore niti pozivao model. Kada poslužitelju treba sadržaj generiran modelom, izravno pozovite konfiguriranog pružatelja. Aktualni vodič za migraciju na Agent Framework obustavlja uvođenje novih integracija uzorkovanja MCP-a koje pokreće poslužitelj.
+Istraživački alat u ovom primjeru služi za demonstraciju protokola, a ne kao istraživač umjetne inteligencije: simulira napredak i izričito navodi da nije pretraživao izvore niti pozivao model. Kada poslužitelju treba sadržaj generiran modelom, izravno pozovite konfiguriranog pružatelja. Aktualni vodič za migraciju Agent Frameworka zastarjelim proglašava nove integracije uzorkovanja MCP-a koje inicira poslužitelj.
 
-#### Ponovna reprodukcija događaja s pohranom događaja
+#### Ponovna reprodukcija događaja uz pohranu događaja
 
-Poslužitelj prosljeđuje `EventStore` funkciji `MCPServer.streamable_http_app` kako bi transport mogao ponovno reproducirati pohranjene događaje. `SimpleEventStore` nalazi se u memoriji i postoji samo dok traje proces poslužitelja. Klijenti SDK-a 2.x u ovom primjeru ne pohranjuju ID-jeve sesija niti nastavljaju rad nakon ponovnog pokretanja klijentskog procesa.
+Poslužitelj prosljeđuje `EventStore` kako bi `MCPServer.streamable_http_app` transport mogao ponovno reproducirati pohranjene događaje. `SimpleEventStore` nalazi se u memoriji i postoji samo dok je poslužiteljski proces aktivan. Klijenti SDK-a 2.x u ovom primjeru ne pohranjuju ID-jeve sesija niti nastavljaju rad nakon ponovnog pokretanja klijentskog procesa.
 
 **Implementacija pohrane događaja (poslužitelj čuva stanje sesije):**
 
@@ -324,12 +324,12 @@ event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-Aplikacija domaćina može se ponovno povezati i zatražiti ponovnu reprodukciju ako zadrži potrebno stanje transporta. Ovaj primjer namjerno ne implementira trajnu pohranu stanja na strani klijenta; produkcijske aplikacije trebaju upotrebljavati aktualni životni ciklus SDK-a i trajnu pohranu zadataka, a ne kopirati naslijeđeni obrazac s datotekom tokena.
+Aplikacija hosta može se ponovno povezati i zatražiti ponovnu reprodukciju ako zadrži potrebno stanje transporta. Ovaj primjer namjerno ne implementira pohranu stanja na strani klijenta; produkcijske aplikacije trebale bi koristiti aktualni životni ciklus SDK-a i trajnu pohranu zadataka umjesto kopiranja naslijeđenog obrasca s datotekama tokena.
 
 ### Organizacija koda
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Slika 5:</strong> Arhitektura sustava agenata temeljenog na MCP-u
+<strong>Slika 5:</strong> Arhitektura agentskog sustava temeljenog na MCP-u
 </div>
 
 ```mermaid
@@ -350,30 +350,30 @@ graph LR
 
 **Ključne datoteke:**
 
-- **`server/server.py`** – MCP poslužitelj s potvrdom putovanja, simuliranim istraživanjem, ažuriranjima napretka i neobaveznom pohranom događaja
-- **`client/client.py`** – Interaktivni MCP SDK 2.x klijent s aktualnim sučeljima Streamable HTTP, napretka i traženja ljudskog unosa
-- **`client/long_running_client.py`** – Demonstracija obavijesti o napretku bez interakcije
-- **`server/event_store.py`** – Implementacije pohrane događaja u memoriji i SQLiteu
+- **`server/server.py`** - MCP poslužitelj s potvrdom putovanja, simuliranim istraživanjem, ažuriranjima napretka i neobaveznom pohranom događaja
+- **`client/client.py`** - Interaktivni klijent MCP SDK-a 2.x s aktualnim API-jima za Streamable HTTP, napredak i traženje unosa
+- **`client/long_running_client.py`** - Neinteraktivni primjer obavijesti o napretku
+- **`server/event_store.py`** - Implementacije pohrane događaja u memoriji i SQLiteu
 
 ## Proširenje na komunikaciju više agenata putem MCP-a
 
-Gornju je implementaciju moguće proširiti na sustave s više agenata tako da se poboljšaju inteligencija i opseg aplikacije domaćina:
+Gornju implementaciju moguće je proširiti na sustave s više agenata povećanjem inteligencije i opsega aplikacije hosta:
 
-- **Inteligentna dekompozicija zadataka**: domaćin analizira složene korisničke zahtjeve i dijeli ih na podzadatke za različite specijalizirane agente
-- **Koordinacija više poslužitelja**: domaćin održava veze s više MCP poslužitelja, od kojih svaki izlaže različite mogućnosti agenata
-- **Upravljanje stanjem zadataka**: domaćin prati napredak više istodobnih zadataka agenata, upravlja ovisnostima i redoslijedom
-- **Otpornost i ponovni pokušaji**: domaćin upravlja kvarovima, implementira logiku ponovnih pokušaja i preusmjerava zadatke kada agenti postanu nedostupni
-- **Sinteza rezultata**: domaćin objedinjuje izlaze više agenata u smislene konačne rezultate
+- **Inteligentna dekompozicija zadataka**: Host analizira složene korisničke zahtjeve i rastavlja ih na podzadatke za različite specijalizirane agente
+- **Koordinacija više poslužitelja**: Host održava veze s više MCP poslužitelja, od kojih svaki izlaže različite mogućnosti agenata
+- **Upravljanje stanjem zadataka**: Host prati napredak više istodobnih agentskih zadataka te upravlja ovisnostima i redoslijedom
+- **Otpornost i ponovni pokušaji**: Host upravlja kvarovima, implementira logiku ponovnih pokušaja i preusmjerava zadatke kada agenti postanu nedostupni
+- **Sinteza rezultata**: Host objedinjuje rezultate više agenata u smislene konačne rezultate
 
-Domaćin se razvija od jednostavnog klijenta do inteligentnog orkestratora koji koordinira distribuirane mogućnosti agenata, a pritom zadržava iste temelje protokola MCP.
+Host se od jednostavnog klijenta razvija u inteligentnog orkestratora koji koordinira distribuirane mogućnosti agenata uz zadržavanje iste osnovne MCP platforme.
 
 ## Zaključak
 
-Alati MCP-a mogu izlagati napredak i tražiti unos od korisnika, a da pritom ne preuzimaju odgovornost domaćina za pružatelja modela. Stanje klijenta i poslužitelja držite jasno definiranim, a kada zadatak mora preživjeti ponovna pokretanja procesa, upotrebljavajte trajnu pohranu.
+MCP alati mogu izlagati napredak i zatražiti unos korisnika, a da pritom ne preuzimaju odgovornosti hosta u vezi s pružateljem modela. Jasno definirajte stanje klijenta i/poslužitelja te koristite trajnu pohranu kada zadatak mora preživjeti ponovno pokretanje procesa.
 
 ## Početak rada
 
-Spremni ste izgraditi vlastiti sustav agent-agent? Slijedite ove korake:
+Spremni ste izraditi vlastiti sustav agent-agent? Slijedite ove korake:
 
 ### 1. Pokrenite demonstraciju
 
@@ -387,13 +387,13 @@ python -m client.client --url http://127.0.0.1:8006/mcp
 
 **Dostupne naredbe u interaktivnom načinu rada:**
 
-- `travel_agent` – Rezervirajte putovanje uz potvrdu cijene putem traženja ljudskog unosa
-- `research_agent` – Simulirajte tijek istraživanja (ne pretražuju se izvori niti poziva model)
-- `list` – Prikažite sve dostupne alate
-- `help` – Prikažite detaljnu pomoć za naredbe
-- `quit` – Izađite iz klijenta
+- `travel_agent` - Rezervirajte putovanje uz potvrdu cijene putem traženja unosa
+- `research_agent` - Simulirajte istraživački tijek rada (ne pretražuju se izvori niti poziva model)
+- `list` - Prikažite sve dostupne alate
+- `help` - Prikažite detaljnu pomoć za naredbe
+- `quit` - Izađite iz klijenta
 
-Pokrenite kratku demonstraciju napretka u drugom terminalu pomoću naredbe:
+Pokrenite kratku demonstraciju napretka u drugom terminalu naredbom:
 
 ```bash
 python -m client.long_running_client --url http://127.0.0.1:8006/mcp
@@ -403,13 +403,13 @@ Pohrana događaja u memoriji gubi se kada se poslužitelj zaustavi. Ovaj primjer
 
 ### 2. Istražite i proširite
 
-- **Istražite primjere**: pogledajte ovaj [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
-- **Pridružite se zajednici**: sudjelujte u raspravama o MCP-u na GitHubu
-- **Eksperimentirajte**: počnite s jednostavnim alatom i dodajte obavijesti o napretku, traženje ljudskog unosa i koordinaciju više agenata
+- **Istražite primjere**: Pogledajte ovaj projekt [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
+- **Pridružite se zajednici**: Sudjelujte u raspravama o MCP-u na GitHubu
+- **Eksperimentirajte**: Započnite s jednostavnim alatom pa dodajte obavijesti o napretku, traženje unosa i koordinaciju više agenata
 
 Ovo pokazuje kako MCP omogućuje inteligentno ponašanje agenata uz očuvanje jednostavnosti temeljene na alatima.
 
-Sveukupno, specifikacija protokola MCP brzo se razvija; čitatelja se potiče da provjeri službenu web-stranicu dokumentacije za najnovija ažuriranja - https://modelcontextprotocol.io/introduction
+Općenito, specifikacija protokola MCP brzo se razvija; čitatelju se preporučuje da na službenoj web-stranici dokumentacije potraži najnovija ažuriranja - https://modelcontextprotocol.io/introduction
 
 ---
 

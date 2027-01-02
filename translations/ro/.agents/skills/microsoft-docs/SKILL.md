@@ -3,93 +3,93 @@ name: microsoft-docs
 ---
 # Microsoft Docs
 
-Competență de cercetare pentru ecosistemul tehnologic Microsoft. Acoperă learn.microsoft.com și documentația care există în afara acestuia (VS Code, GitHub, Aspire, repo-uri Agent Framework).
+Competențe de cercetare pentru ecosistemul de tehnologii Microsoft. Acoperă learn.microsoft.com și documentația găzduită în afara acestuia (VS Code, GitHub, depozitele Aspire și Agent Framework).
 
 ---
 
 ## Implicit: Microsoft Learn MCP
 
-Folosiți aceste instrumente pentru **tot ce este pe learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows și altele. Acesta este instrumentul principal pentru majoritatea interogărilor privind documentația Microsoft.
+Folosiți aceste instrumente pentru **tot ce se află pe learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows și altele. Acesta este instrumentul principal pentru marea majoritate a solicitărilor privind documentația Microsoft.
 
 | Instrument | Scop |
 |------|---------|
-| `microsoft_docs_search` | Căutare pe learn.microsoft.com — concepte, ghiduri, tutoriale, configurare |
-| `microsoft_code_sample_search` | Găsește fragmente de cod funcționale din documentația Learn. Transmite `language` (`python`, `csharp`, etc.) pentru cele mai bune rezultate |
-| `microsoft_docs_fetch` | Obține conținutul complet al paginii de la un URL specific (când fragmentele de căutare nu sunt suficiente) |
+| `microsoft_docs_search` | Căutați pe learn.microsoft.com — concepte, ghiduri, tutoriale, configurare |
+| `microsoft_code_sample_search` | Găsiți fragmente de cod funcționale din documentația Learn. Transmiteți `language` (`python`, `csharp`, etc.) pentru rezultate optime |
+| `microsoft_docs_fetch` | Obțineți conținutul complet al unei pagini de la un anumit URL (când fragmentele din rezultatele căutării nu sunt suficiente) |
 
-Utilizează `microsoft_docs_fetch` după căutare când ai nevoie de tutoriale complete, toate opțiunile de configurare sau când fragmentele de căutare sunt trunchiate.
+Folosiți `microsoft_docs_fetch` după căutare când aveți nevoie de tutoriale complete, de toate opțiunile de configurare sau când fragmentele din rezultatele căutării sunt trunchiate.
 
 ---
 
-## Excepții: Când să folosești alte instrumente
+## Excepții: când să folosiți alte instrumente
 
-Următoarele categorii există **în afara** learn.microsoft.com. Utilizează instrumentul specificat în schimb.
+Următoarele categorii se găsesc **în afara** learn.microsoft.com. Folosiți în schimb instrumentul specificat.
 
-### Aspire — Folosește Aspire MCP Server (preferat) sau Context7
+### Aspire — Folosiți Aspire MCP Server (recomandat) sau Context7
 
-Documentația Aspire se găsește pe **aspire.dev**, nu pe Learn. Cel mai bun instrument depinde de versiunea Aspire CLI pe care o ai:
+Documentația Aspire se găsește pe **aspire.dev**, nu pe Learn. Cel mai bun instrument depinde de versiunea CLI Aspire:
 
-**CLI 13.2+** (recomandat) — Serverul Aspire MCP include instrumente integrate de căutare în documentație:
+**CLI 13.2+** (recomandat) — Serverul MCP Aspire include instrumente de căutare în documentație:
 
 | Instrument MCP | Descriere |
 |----------|-------------|
-| `list_docs` | Listează toată documentația disponibilă de pe aspire.dev |
-| `search_docs` | Căutare lexical ponderată în conținutul aspire.dev |
-| `get_doc` | Recuperează un document specific prin slug |
+| `list_docs` | Listează toată documentația disponibilă pe aspire.dev |
+| `search_docs` | Căutare lexicală ponderată în conținutul aspire.dev |
+| `get_doc` | Preia un anumit document după slug |
 
 Acestea sunt incluse în Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Pentru actualizare: `aspire update --self --channel daily`.
 
-**CLI 13.1** — Serverul MCP oferă căutare în integrare (`list_integrations`, `get_integration_docs`) dar **nu** căutare în documentație. Folosește fallback pe Context7:
+**CLI 13.1** — Serverul MCP oferă căutarea integrărilor (`list_integrations`, `get_integration_docs`) dar **nu** căutarea în documentație. Folosiți Context7 ca alternativă:
 
-| ID bibliotecă | Utilizare pentru |
+| ID bibliotecă | Utilizare |
 |---|---|
-| `/microsoft/aspire.dev` | Primar — ghiduri, integrări, referință CLI, implementare |
-| `/microsoft/aspire` | Surse runtime — API intern, detalii implementare |
+| `/microsoft/aspire.dev` | Principal — ghiduri, integrări, referință CLI, implementare |
+| `/microsoft/aspire` | Codul sursă al runtime-ului — elemente interne ale API-ului, detalii de implementare |
 | `/communitytoolkit/aspire` | Integrări comunitare — Go, Java, Node.js, Ollama |
 
-### VS Code — Folosește Context7
+### VS Code — Folosiți Context7
 
 Documentația VS Code se găsește pe **code.visualstudio.com**, nu pe Learn.
 
-| ID bibliotecă | Utilizare pentru |
+| ID bibliotecă | Utilizare |
 |---|---|
-| `/websites/code_visualstudio` | Documentație utilizator — setări, funcționalități, debugging, dezvoltare remote |
-| `/websites/code_visualstudio_api` | API Extensie — webviews, TreeViews, comenzi, puncte de contribuție |
+| `/websites/code_visualstudio` | Documentația pentru utilizatori — setări, funcționalități, depanare, dezvoltare la distanță |
+| `/websites/code_visualstudio_api` | API-ul extensiilor — webviews, TreeViews, comenzi, puncte de extensie |
 
-### GitHub — Folosește Context7
+### GitHub — Folosiți Context7
 
-Documentația GitHub este pe **docs.github.com** și **cli.github.com**.
+Documentația GitHub se găsește pe **docs.github.com** și **cli.github.com**.
 
-| ID bibliotecă | Utilizare pentru |
+| ID bibliotecă | Utilizare |
 |---|---|
-| `/websites/github_en` | Actions, API, repo-uri, securitate, administrare, Copilot |
-| `/websites/cli_github` | Comenzi și opțiuni GitHub CLI (`gh`) |
+| `/websites/github_en` | Actions, API, depozite, securitate, administrare, Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) comenzi și opțiuni |
 
-### Agent Framework — Folosește Learn MCP + Context7
+### Agent Framework — Folosiți Learn MCP + Context7
 
-Tutorialele Agent Framework sunt pe learn.microsoft.com (folosește `microsoft_docs_search`), dar **repo-ul GitHub** conține detalii nivel API care de multe ori sunt mai noi decât documentația publicată — în special referințe DevUI REST API, opțiuni CLI și integrare .NET.
+Tutorialele Agent Framework sunt pe learn.microsoft.com (utilizați `microsoft_docs_search`), însă **depozitul GitHub** conține detalii la nivel de API, adesea mai actuale decât documentația publicată — în special referința API REST DevUI, opțiunile CLI și integrarea .NET.
 
-| ID bibliotecă | Utilizare pentru |
+| ID bibliotecă | Utilizare |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Tutoriale — ghiduri DevUI, tracing, orchestrare fluxuri de lucru |
-| `/microsoft/agent-framework` | Detalii API — endpoint-uri DevUI REST, flag-uri CLI, autentificare, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Tutoriale — ghiduri DevUI, urmărire, orchestrarea fluxurilor de lucru |
+| `/microsoft/agent-framework` | Detalii API — endpointuri REST DevUI, opțiuni CLI, autentificare, .NET `AddDevUI`/`MapDevUI` |
 
-**Sfat DevUI:** Consultă sursa site-ului Learn pentru ghiduri cum să faci, apoi sursa repo-ului pentru detalii la nivel API (scheme endpoint, configurare proxy, token-uri de autentificare).
+**Sfat DevUI:** Interogați sursa site-ului Learn pentru ghiduri practice, apoi sursa depozitului pentru detalii specifice la nivel de API (scheme de endpointuri, configurarea proxy-ului, tokenuri de autentificare).
 
 ---
 
-## Configurare Context7
+## Configurarea Context7
 
-Pentru orice interogare Context7, stabilește mai întâi ID-ul bibliotecii (o singură dată pe sesiune):
+Pentru orice interogare Context7, rezolvați mai întâi ID-ul bibliotecii (o singură dată pentru fiecare sesiune):
 
-1. Apelează `mcp_context7_resolve-library-id` cu numele tehnologiei
-2. Apelează `mcp_context7_query-docs` cu ID-ul bibliotecii returnat și o interogare specifică
+1. Apelați `mcp_context7_resolve-library-id` cu numele tehnologiei
+2. Apelați `mcp_context7_query-docs` cu ID-ul bibliotecii returnat și o interogare specifică
 
 ---
 
-## Scrierea interogărilor eficiente
+## Formularea unor interogări eficiente
 
-Fii specific — include versiunea, intenția și limbajul:
+Fiți specifici — includeți versiunea, intenția și limbajul:
 
 ```
 # ❌ Too broad
@@ -105,10 +105,10 @@ Fii specific — include versiunea, intenția și limbajul:
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-Include context:
+Includeți contextul:
 - **Versiune** când este relevantă (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
 - **Intenția sarcinii** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Limbaj** pentru documentație poliglot (`Python`, `TypeScript`, `C#`)
+- **Limbaj** pentru documentație multilingvă (`Python`, `TypeScript`, `C#`)
 
 ---
 

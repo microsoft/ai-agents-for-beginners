@@ -1,22 +1,22 @@
-# Github MCP サーバーの例
+# GitHub MCPサーバーの例
 
 ## 説明
 
-これは、Microsoft Reactor が開催した AI Agents Hackathon 向けに作成されたデモです。
+これは、Microsoft Reactorが主催したAI Agents Hackathon向けに作成されたデモです。
 
-このツールは、ユーザーの Github リポジトリに基づいてハッカソンのプロジェクトを推薦します。
-これは次のように行われます。
+このツールは、ユーザーのGitHubリポジトリに基づいてハッカソンのプロジェクトを提案します。
+これは次のように行います：
 
-1. **Github Agent** - Github MCP サーバーを使用して、リポジトリとその情報を取得します。
-2. **Hackathon Agent** - Github Agent からデータを受け取り、ユーザーのプロジェクトや使用言語、AI Agents ハッカソンのプロジェクトトラックに基づいて、独創的なハッカソンプロジェクトのアイデアを考案します。
-3. **Events Agent** - ハッカソンエージェントの提案に基づいて、イベントエージェントが AI Agent Hackathon シリーズから関連イベントを推薦します。
+1. **GitHubエージェント** - GitHub MCP Serverを使用して、リポジトリとそのリポジトリに関する情報を取得します。
+2. <strong>ハッカソンエージェント</strong> - GitHubエージェントのデータを受け取り、ユーザーが取り組んだプロジェクトや使用言語、AI Agents Hackathonのプロジェクトトラックに基づいて、創造的なハッカソンのアイデアを考案します。
+3. <strong>イベントエージェント</strong> - ハッカソンエージェントの提案に基づいて、イベントエージェントがAI Agent Hackathonシリーズの関連イベントを推薦します。
 ## コードの実行 
 
 ### 依存関係のインストール
 
-このオプションの Chainlit UI は、Chainlit に組み込まれた MCP 統合を使用します。Chainlit
-2.12.0 は現在 `mcp<2` を必要としますが、コースの他の MCP サンプルでは
-MCP SDK 2.3.0 を使用します。このデモは独自の仮想環境で実行してください。
+このオプションのChainlit UIでは、Chainlit組み込みのMCP統合を使用します。Chainlit
+2.12.0では現在、 `mcp<2`一方、コース内の他のMCPサンプルでは
+MCP SDK 2.3.0を使用します。このデモは専用の仮想環境で実行してください：
 
 ```bash
 python -m venv .venv
@@ -27,9 +27,9 @@ python -m pip install -r requirements.txt
 
 ### 環境変数
 
-このデモでは、Microsoft Agent Framework、Azure OpenAI Service、Github MCP Server、Azure AI Search を使用します。
+このデモでは、Microsoft Agent Framework、Azure OpenAI Service、GitHub MCP Server、Azure AI Searchを使用します。
 
-これらのツールを使用するために、適切な環境変数が設定されていることを確認してください。
+これらのツールを使用するために、適切な環境変数が設定されていることを確認してください：
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -38,41 +38,41 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
-## Chainlit サーバーの実行
+## Chainlitサーバーの実行
 
-MCP サーバーに接続するため、このデモではチャットインターフェイスとして Chainlit を使用します。 
+MCPサーバーに接続するため、このデモではチャットインターフェースとしてChainlitを使用します。 
 
-サーバーを実行するには、ターミナルで次のコマンドを使用します。
+サーバーを実行するには、ターミナルで次のコマンドを実行します：
 
 ```bash
 chainlit run app.py -w
 ```
 
-これにより、`localhost:8000` で Chainlit サーバーが起動し、Azure AI Search インデックスに `event-descriptions.md` のコンテンツが追加されます。 
+これによりChainlitサーバーが次の場所で起動し、 `localhost:8000` Azure AI Searchインデックスに次の内容が `event-descriptions.md` 登録されます。 
 
-## MCP サーバーへの接続
+## MCPサーバーへの接続
 
-Github MCP サーバーに接続するには、チャットボックスの「ここにメッセージを入力してください..」の下にある「プラグ」アイコンを選択します。
+GitHub MCP Serverに接続するには、チャットボックス「メッセージを入力してください..」の下にある「プラグ」アイコンを選択します：
 
-![MCP 接続](../../../../../translated_images/ja/mcp-chainlit-1.7ed66d648e3cfb28.webp)
+![MCP接続](../../../../../translated_images/ja/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-そこから「Connect an MCP」をクリックして、Github MCP サーバーに接続するコマンドを追加できます。
+次に、「Connect an MCP」をクリックして、GitHub MCP Serverに接続するコマンドを追加できます：
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-"[YOUR PERSONAL ACCESS TOKEN]" を実際の Personal Access Token に置き換えてください。 
+「[YOUR PERSONAL ACCESS TOKEN]」を実際のPersonal Access Tokenに置き換えてください。 
 
-接続後、プラグアイコンの横に (1) が表示され、接続されたことを確認できます。表示されない場合は、`chainlit run app.py -w` を使用して Chainlit サーバーを再起動してみてください。
+接続後、 (1) がプラグアイコンの横に表示され、接続が確認できます。表示されない場合は、次のコマンドでChainlitサーバーを再起動してみてください `chainlit run app.py -w`.
 
 ## デモの使用 
 
-ハッカソンプロジェクトを推薦するエージェントワークフローを開始するには、次のようなメッセージを入力します。 
+ハッカソンのプロジェクトを推薦するエージェントワークフローを開始するには、次のようなメッセージを入力します： 
 
-"Github ユーザー koreyspace 向けにハッカソンプロジェクトを推薦してください"
+「GitHubユーザーkoreyspace向けにハッカソンのプロジェクトを推薦してください」
 
-Router Agent はリクエストを分析し、問い合わせへの対応に最適なエージェント（GitHub、Hackathon、Events）の組み合わせを判断します。エージェントは連携して、GitHub リポジトリの分析、プロジェクトのアイデア創出、関連する技術イベントに基づく包括的な推薦を提供します。
+ルーターエージェントがリクエストを分析し、どのエージェントの組み合わせ（ (GitHub、ハッカソン、イベント) ）が問い合わせへの対応に最適かを判断します。エージェントは連携して、GitHubリポジトリの分析、プロジェクトのアイデア出し、関連する技術イベントに基づく包括的な提案を提供します。
 
 ---
 

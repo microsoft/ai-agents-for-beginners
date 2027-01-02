@@ -1,20 +1,20 @@
-# Stvaranje agenta u okruženju Microsoft Foundry
+# Stvorite agenta u okruženju Microsoft Foundry
 
-U ovoj ćete vježbi stvoriti agenta s promptom u projektu Microsoft Foundry i testirati ga pomoću izmišljenih informacija o letovima. Foundry pohranjuje verziju modela, upute i alate, a zatim pokreće ciklus agenta s promptom kada ga pozovete. Ova vježba ne povezuje se sa stvarnim zrakoplovnim prijevoznikom niti rezervira letove.
+U ovoj ćete vježbi stvoriti prompt-agenta u projektu okruženja Microsoft Foundry i testirati ga pomoću izmišljenih informacija o letovima. Foundry pohranjuje verziju modela, upute i alate, a zatim pokreće petlju prompt-agenta kada ga pozovete. Ova vježba ne povezuje se sa stvarnim zračnim prijevoznikom niti rezervira letove.
 
 ## Preduvjeti
 
-- Pretplata na Azure i projekt Microsoft Foundry s implementiranim modelom za čavrljanje.
-- Uloga **Foundry User** u projektu. Slijedite [Postavljanje tečaja](../00-course-setup/README.md) da biste se prijavili i provjerili pristup.
-- Implementacija modela dostupna u regiji vašeg projekta. Pozivi modela mogu uzrokovati troškove.
+- Pretplata na Azure i projekt okruženja Microsoft Foundry s implementiranim chat-modelom.
+- Uloga **Foundry User** u projektu. Slijedite [Postavljanje tečaja](../00-course-setup/README.md) kako biste se prijavili i provjerili pristup.
+- Implementirani model dostupan u regiji vašeg projekta. Pozivi modela mogu se naplaćivati.
 
-## Stvaranje agenta s promptom
+## Stvorite prompt-agenta
 
 1. Otvorite [Microsoft Foundry](https://ai.azure.com) i odaberite svoj projekt.
-2. Na početnoj stranici projekta, u odjeljku **Build an agent**, odaberite **Create an agent**.
-3. Unesite jedinstveni naziv agenta, na primjer `flight-assistant-demo`.
+2. Na početnoj stranici projekta, u odjeljku **Izrada agenta**, odaberite **Stvori agenta**.
+3. Unesite jedinstveni naziv agenta, primjerice `flight-assistant-demo`.
 4. Odaberite implementirani model.
-5. Dodajte upute, kao što su:
+5. Dodajte upute kao što su:
 
    ```text
    You are a helpful flight-information assistant for a fictional travel exercise.
@@ -24,41 +24,41 @@ U ovoj ćete vježbi stvoriti agenta s promptom u projektu Microsoft Foundry i t
    Fictional flight: Northstar 204, London to Paris, 10:30 departure.
    ```
 
-6. Odaberite **Create** da biste otvorili okruženje za testiranje agenta. Pregledajte i spremite definiciju agenta ako se to zatraži.
+6. Odaberite **Stvori** da biste otvorili testno okruženje agenta. Pregledajte i spremite definiciju agenta ako se to zatraži.
 
-## Testiranje razgovora s više poruka
+## Testirajte razgovor s više izmjena
 
 1. Pitajte: `What time does Northstar 204 depart?`
 2. Postavite dodatno pitanje: `Which cities does it connect?`
 3. Potvrdite da agent odgovara na temelju izmišljenih uputa i razumije dodatno pitanje u istom razgovoru.
 
-Agent nema podatke o letovima u stvarnom vremenu. Njegovi odgovori pokazuju kako se ponaša agent s promptom utemeljen na uputama; oni nisu informacije o putovanjima.
+Agent nema podatke o letovima u stvarnom vremenu. Njegovi odgovori pokazuju kako se ponaša prompt-agent koji se oslanja na upute; oni nisu informacije o putovanjima.
 
-## Isprobavanje pretpregleda Microsoft Copilot harness
+## Isprobajte pretpregled okruženja Microsoft Copilot harness
 
-Microsoft Copilot harness neobavezno je okruženje za izvođenje **novog agenta s promptom**, a ne zasebna vrsta agenta. Da biste ga isprobali na portalu, stvorite drugog agenta s promptom i tijekom stvaranja odaberite **Use the Microsoft Copilot harness**. U trenutačnom pretpregledu postojeći agent ne možete prebaciti na to okruženje za izvođenje.
+Microsoft Copilot harness neobavezno je okruženje za izvođenje za **novi prompt-agent**, a ne zasebna vrsta agenta. Da biste ga isprobali na portalu, stvorite još jedan prompt-agent i tijekom stvaranja odaberite **Koristi Microsoft Copilot harness** . U trenutačnom pretpregledu ne možete postojeći agent prebaciti na ovo okruženje za izvođenje.
 
-Projekt mora biti u podržanoj regiji i imati model koji podržava zaključivanje i pozivanje alata. Pretpregled prema zadanim postavkama omogućuje alate za izolirani radni prostor, u skladu s pravilima servisa i organizacije. Testirajte s izmišljenim podacima, provjerite ograničenja pretpregleda u [vodiču za Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) i nemojte koristiti ovaj pretpregled za produkcijska radna opterećenja.
+Projekt mora biti u podržanoj regiji i imati model koji podržava zaključivanje i pozivanje alata. Pretpregled prema zadanim postavkama omogućuje alate izoliranog radnog prostora, ovisno o pravilima servisa i organizacije. Testirajte s izmišljenim podacima, provjerite ograničenja pretpregleda u [vodiču za Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)i nemojte koristiti ovaj pretpregled za produkcijska radna opterećenja.
 
-Za upotrebu SDK-a pogledajte izvršivi [primjer prompt-agent harness](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). On stvara agenta s jedinstvenim nazivom, poziva ga putem krajnje točke Responses za određenog agenta te uklanja razgovor i agenta.
+Za pristup putem SDK-a pogledajte primjer koji se može pokrenuti: [primjer harness-a za prompt-agente](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Stvara agenta s jedinstvenim nazivom, poziva ga putem krajnje točke Responses ograničene na agenta te uklanja razgovor i agenta.
 
-## Odabir hostanog agenta kada vam je potreban vlastiti kod
+## Odaberite hostiranog agenta kada vam je potreban vlastiti kod
 
-Hostani agent koristi drukčiji put implementacije: vi isporučujete kod aplikacije i okvir, a Foundry pokreće dobivenu uslugu. Za implementaciju su potrebne dodatne dozvole za projekt i postavljanje usluge; definicija agenta s promptom ili samo lokalni `ResponsesHostServer` ne implementiraju kod.
+Hostirani agent predstavlja drukčiji način implementacije: vi isporučujete kod aplikacije i okvir, a Foundry pokreće dobivenu uslugu. Implementacija zahtijeva dodatne dozvole za projekt i postavljanje usluge; definicija prompt-agenta ili lokalni `ResponsesHostServer` sam po sebi ne implementira kod.
 
-Slijedite aktualni [vodič za brzi početak rada s hostanim agentom](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) i njegov [primjer Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). U njemu su opisane dozvole za projekt, preduvjeti za model i praćenje, implementacija, pozivanje i čišćenje. Razliku između lokalnih agenata okvira i implementiranih agenata potražite u [lekciji 16](../16-deploying-scalable-agents/README.md).
+Slijedite aktualni [kratki vodič za hostiranog agenta](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) i njegov [primjer Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). U njemu su opisani dozvole za projekt, preduvjeti za model i praćenje, implementacija, pozivanje i čišćenje. Razliku između lokalnih agenata okvira i implementiranih agenata potražite u [lekciji 16](../16-deploying-scalable-agents/README.md).
 
 ## Čišćenje
 
-Izbrišite samo oglednog agenta kojeg ste stvorili ako vam više nije potreban. Zajednički projekt i implementaciju modela ostavite ako ih koriste druge lekcije ili polaznici. Primjer SDK harness automatski uklanja verziju i razgovor koje je stvorio.
+Izbrišite samo demo-agenta koji ste stvorili ako vam više nije potreban. Zajednički projekt i implementirani model zadržite ako ih koriste druge lekcije ili polaznici. Primjer SDK harness-a automatski uklanja verziju i razgovor koje je stvorio.
 
 ## Dodatna literatura
 
-- [Stvaranje agenta s promptom](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
-- [Agenti s promptom u okruženju Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
-- [Upotreba Microsoft Copilot harness s agentima s promptom (pretpregled)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
-- [Implementacija hostanog agenta](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
-- [Kontrola pristupa utemeljena na ulogama u okruženju Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
+- [Stvaranje prompt-agenta](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Prompt-agenti u okruženju Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [Korištenje okruženja Microsoft Copilot harness s prompt-agentima (pretpregled)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Implementacija hostiranog agenta](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [Kontrola pristupa na temelju uloga u okruženju Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

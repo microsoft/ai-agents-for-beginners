@@ -1,30 +1,32 @@
-# TODO: Selle repositooriumi haldaja ei ole seda faili veel redigeerinud
+# TODO: Selle hoidla hooldaja pole seda faili veel muutnud
 
-**REPO OMANIK**: Kas soovite selle toote/projekti jaoks klienditeeninduse ja toe (CSS) tuge?
+**HOIDLA OMANIK**: Kas soovite klienditeeninduse ja toe (CSS) tuge sellele tootele/projektile?
 
-- **Ei CSS tuge:** Täitke see mall teabega, kuidas esitada probleeme ja saada abi.
-- **Jah CSS tugi:** Täitke sissejuhatav vorm aadressil [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS töötab koos teiega, et määrata kindlaks järgmised sammud.
-- **Pole kindel?** Täitke sissejuhatav vorm, nagu vastus oleks "Jah". CSS aitab teil otsustada.
+- **CSS-tugi puudub:** Täitke see mall teabega selle kohta, kuidas probleemidest teatada ja abi saada.
+- **CSS-tugi olemas:** Täitke vastuvõtuvorm aadressil [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS aitab teil/järgmisi samme kindlaks teha.
+- **Pole kindel?** Täitke vastuvõtuvorm nii, nagu vastus oleks „Jah“. CSS aitab teil otsustada.
 
-*Seejärel eemaldage see esimene pealkiri sellest SUPPORT.MD failist enne oma repositooriumi avaldamist.*
+*Seejärel eemaldage see esimene pealkiri sellest SUPPORT.MD-failist enne hoidla avaldamist.*
 
 ## Tugi
 
-## Kuidas esitada probleeme ja saada abi  
+## Kuidas probleemidest teatada ja abi saada  
 
-See projekt kasutab GitHub Issues'i vigade ja funktsioonitaotluste jälgimiseks. Palun otsige olemasolevaid
-probleeme enne uute probleemide esitamist, et vältida duplikaate. Uute probleemide korral esitage oma viga või
+See projekt kasutab vigade ja funktsioonitaotluste jälgimiseks GitHub Issuesi. Enne uute probleemide esitamist otsige olemasolevaid
+probleeme, et vältida duplikaate. Uute probleemide korral esitage veateade või
 funktsioonitaotlus uue probleemina.
 
-Abi ja küsimuste korral selle projekti kasutamise kohta palun **REPO HALDAJA: LISAGE JUHISED SIIN,
-KUIDAS SUHELDA REPO OMANIKE VÕI KOGUKONNAGA ABI SAAMISEKS. SEE VÕIB OLLA STACK OVERFLOW SILT VÕI MUU
-KANAL. KUS TE INIMESI AITATE?**.
+Selle projekti kasutamise kohta abi ja küsimuste korral palun **HOIDLA HOOLDAJA: LISAGE SIIA JUHISED
+SELLE KOHTA, KUIDAS HOIDLA OMANIKE VÕI KOGUKONNAGA ABI SAAMISEKS ÜHENDUST VÕTTA. SEE VÕIB OLLA STACK OVERFLOW’ SILDISTUS VÕI MUU
+KANAL. KUS AITATE INIMESI?**.
 
-## Microsofti tugipoliitika  
+## Microsofti toe eeskirjad  
 
-Selle **PROJEKTI või TOOTE** tugi on piiratud ülaltoodud ressurssidega.
+Selle tugi **PROJEKTI või TOOTE** piirdub eespool loetletud ressurssidega.
 
 ---
 
-**Lahtiütlus**:  
-See dokument on tõlgitud AI tõlketeenuse [Co-op Translator](https://github.com/Azure/co-op-translator) abil. Kuigi püüame tagada täpsust, palume arvestada, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Algne dokument selle algses keeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitame kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti tõlgenduste eest.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Lahtiütlus**:
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

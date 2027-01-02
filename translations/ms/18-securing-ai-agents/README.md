@@ -1,6 +1,6 @@
 [Tonton video pelajaran: Melindungi Ejen AI dengan Resit Kriptografi](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Video pelajaran dan lakaran kecil akan ditambahkan oleh pasukan kandungan Microsoft selepas penggabungan, mengikut corak pelajaran 14 / 15.)_
+> _(Video pelajaran dan imej kecil akan ditambahkan oleh pasukan kandungan Microsoft selepas penggabungan, mengikut / corak 15.)_
 
 # Melindungi Ejen AI dengan Resit Kriptografi
 
@@ -9,47 +9,47 @@
 Pelajaran ini akan merangkumi:
 
 - Sebab jejak audit untuk ejen AI penting bagi pematuhan, penyahpepijatan dan kepercayaan.
-- Maksud resit kriptografi dan perbezaannya daripada baris log yang tidak ditandatangani.
-- Cara menghasilkan resit bertandatangan untuk panggilan alat ejen dalam Python biasa.
+- Maksud resit kriptografi dan perbezaannya daripada baris log tanpa tandatangan.
+- Cara menghasilkan resit bertandatangan untuk panggilan alat ejen menggunakan Python biasa.
 - Cara mengesahkan resit di luar talian dan mengesan pengusikan.
-- Cara merantaikan resit supaya pemadaman atau penyusunan semula salah satu resit memutuskan rantaian.
+- Cara merantaikan resit supaya penghapusan atau penyusunan semula satu resit memutuskan rantaian.
 - Perkara yang dibuktikan oleh resit dan perkara yang secara jelas tidak dibuktikannya.
 
 ## Matlamat Pembelajaran
 
-Selepas melengkapkan pelajaran ini, anda akan tahu cara:
+Selepas menamatkan pelajaran ini, anda akan tahu cara untuk:
 
-- Mengenal pasti mod kegagalan yang mendorong penggunaan provenans kriptografi untuk tindakan ejen.
-- Menghasilkan resit yang ditandatangani Ed25519 pada muatan JSON kanonik.
+- Mengenal pasti mod kegagalan yang mendorong penggunaan asal-usul kriptografi bagi tindakan ejen.
+- Menghasilkan resit dengan tandatangan Ed25519 pada muatan JSON kanonik.
 - Mengesahkan resit secara bebas dengan hanya menggunakan kunci awam penandatangan.
 - Mengesan pengusikan dengan menjalankan semula pengesahan pada resit yang diubah suai.
-- Membina jujukan resit berantai hash dan menerangkan sebab rantaian itu penting.
-- Memahami batas antara perkara yang dibuktikan oleh resit (atribusi, integriti, tertib) dengan perkara yang tidak dibuktikannya (ketepatan tindakan, kemantapan dasar).
+- Membina jujukan resit berantaian cincangan dan menerangkan sebab rantaian itu penting.
+- Mengenali batas perkara yang dibuktikan oleh resit (atribusi, integriti, tertib) dan perkara yang tidak dibuktikannya (ketepatan tindakan, kemunasabahan dasar).
 
 ## Masalah: Jejak Audit Ejen Anda
 
 Bayangkan anda telah menggunakan ejen AI untuk Contoso Travel. Ejen itu membaca permintaan pelanggan, memanggil API penerbangan untuk mencari pilihan, dan menempah tempat duduk bagi pihak pelanggan. Suku tahun lalu, ejen itu memproses 50,000 tempahan.
 
-Hari ini seorang juruaudit tiba. Mereka bertanya soalan mudah: "Tunjukkan perkara yang dilakukan oleh ejen anda."
+Hari ini seorang juruaudit tiba. Mereka bertanya soalan mudah: "Tunjukkan apa yang dilakukan oleh ejen anda."
 
-Anda menyerahkan fail log anda. Juruaudit melihatnya lalu bertanya soalan yang lebih sukar: "Bagaimanakah saya tahu log ini tidak disunting?"
+Anda menyerahkan fail log anda. Juruaudit melihatnya lalu bertanya soalan yang lebih sukar: "Bagaimanakah saya tahu bahawa log ini tidak disunting?"
 
 Inilah masalah jejak audit. Kebanyakan penggunaan ejen hari ini bergantung pada:
 
-- **Log aplikasi**: ditulis oleh ejen itu sendiri, dan boleh disunting oleh sesiapa sahaja yang mempunyai akses sistem fail.
-- **Perkhidmatan pengelogan awan**: jelas daripada pengusikan pada peringkat platform, tetapi hanya jika juruaudit mempercayai pengendali platform.
-- **Log transaksi pangkalan data**: sesuai untuk perubahan pangkalan data tetapi bukan untuk panggilan alat sewenang-wenangnya.
+- **Log aplikasi**: yang ditulis oleh ejen itu sendiri dan boleh disunting oleh sesiapa sahaja yang mempunyai akses kepada sistem fail.
+- **Perkhidmatan pengelogan awan**: yang kalis usikan pada peringkat platform, tetapi hanya jika juruaudit mempercayai pengendali platform.
+- **Log transaksi pangkalan data**: yang sesuai untuk perubahan pangkalan data tetapi bukan untuk panggilan alat sewenang-wenangnya.
 
-Tiada satu pun daripada ini dapat menjawab soalan juruaudit tanpa menghendaki juruaudit mempercayai seseorang (anda, penyedia awan anda, vendor pangkalan data anda). Untuk kegunaan dalaman, kepercayaan itu selalunya boleh diterima. Untuk beban kerja terkawal selia (kewangan, penjagaan kesihatan, apa-apa sahaja yang tertakluk pada Akta AI EU), kepercayaan itu tidak boleh diterima.
+Tiada satu pun daripada ini dapat menjawab soalan juruaudit tanpa menghendaki juruaudit mempercayai seseorang (anda, penyedia awan anda, vendor pangkalan data anda). Untuk kegunaan dalaman, kepercayaan itu sering kali boleh diterima. Bagi beban kerja terkawal (kewangan, penjagaan kesihatan, apa-apa sahaja yang tertakluk pada Akta AI EU), kepercayaan itu tidak boleh diterima.
 
-Resit kriptografi mengecilkan masalah ini dengan menjadikan pernyataan bertandatangan boleh
-disahkan secara bebas. Juruaudit masih memerlukan sebab luar jalur untuk mempercayai kunci
-penandatanganan dan komponen yang menghasilkan pernyataan itu. Kunci yang disertakan membuktikan
-konsistensi kendiri, bukan identiti pengeluar atau lokasi penguatkuasaan.
+Resit kriptografi mengecilkan skop masalah ini dengan menjadikan pernyataan bertandatangan dapat disahkan secara bebas
+. Juruaudit masih memerlukan alasan di luar jalur untuk mempercayai kunci penandatanganan dan
+komponen yang menghasilkan pernyataan itu. Kunci terbenam membuktikan konsistensi kendiri,
+bukan identiti penerbit atau penempatan penguatkuasaan.
 
 ## Apakah Resit Kriptografi?
 
-Resit ialah objek JSON yang merekodkan perkara yang dilakukan oleh ejen, dan ditandatangani dengan tandatangan digital.
+Resit ialah objek JSON yang merekodkan tindakan yang dilakukan oleh ejen, ditandatangani dengan tandatangan digital.
 
 ```mermaid
 flowchart LR
@@ -84,25 +84,25 @@ Resit minimum kelihatan seperti ini:
 }
 ```
 
-Tiga sifat menjalankan peranan penting:
+Tiga sifat berikut menjalankan tugasnya:
 
-1. **Tandatangan**. Resit ditandatangani oleh gerbang ejen menggunakan kunci persendirian Ed25519. Sesiapa sahaja yang mempunyai kunci awam yang sepadan boleh mengesahkan tandatangan itu di luar talian. Pihak yang bergantung pada kunci itu mesti memakukan kunci tersebut atau mendapatkannya daripada daftar dipercayai di luar resit. Pengusikan pada mana-mana medan yang ditandatangani akan membatalkan tandatangan.
+1. **Tandatangan**. Resit ditandatangani oleh get laluan ejen menggunakan kunci persendirian Ed25519. Sesiapa sahaja yang mempunyai kunci awam yang sepadan boleh mengesahkan tandatangan itu di luar talian. Pihak yang bergantung pada tandatangan mesti menetapkan kunci itu secara jelas atau mendapatkannya daripada daftar dipercayai di luar resit. Pengusikan pada mana-mana medan bertandatangan akan membatalkan tandatangan.
 
-2. **Pengekodan kanonik**. Sebelum ditandatangani, resit disirikan menggunakan JSON Canonicalization Scheme (JCS, RFC 8785). Ini memastikan dua pelaksanaan yang menghasilkan resit logik yang sama akan menghasilkan output bait demi bait yang serupa. Tanpa pengkanonikan, pensiri JSON yang berbeza akan menghasilkan tandatangan yang berbeza untuk kandungan yang sama.
+2. **Pengekodan kanonik**. Sebelum ditandatangani, resit disirikan menggunakan Skema Pengkanonikan JSON (JCS, RFC 8785). Ini memastikan dua pelaksanaan yang menghasilkan resit logik yang sama akan menghasilkan output bait yang serupa. Tanpa pengkanonikan, penyiri JSON yang berlainan akan menghasilkan tandatangan berbeza untuk kandungan yang sama.
 
-3. **Perantaian hash**. Medan `previous_receipt_hash` memautkan setiap resit kepada resit sebelumnya. Pemadaman atau penyusunan semula resit akan memutuskan jujukan yang dikemukakan. Pengesanan pemotongan atau penulisan semula yang dikawal penandatangan juga memerlukan kepala rantaian semasa yang dipakukan, pusat pemeriksaan yang disaksikan secara bebas atau komitmen populasi tertutup yang disahkan.
+3. **Perantaian cincangan**. Medan `previous_receipt_hash` memautkan setiap resit kepada resit sebelumnya. Menghapus atau menyusun semula resit akan memutuskan jujukan yang dikemukakan. Pengesanan pemotongan atau penulisan semula yang dikawal penandatangan juga memerlukan kepala rantaian semasa yang ditetapkan secara jelas, titik semak yang disaksikan secara bebas atau komitmen populasi tertutup yang disahkan.
 
 Secara bersama, sifat-sifat ini memberikan tiga jaminan:
 
 - **Atribusi kepada kunci**: kunci ini menandatangani kandungan ini. Identiti organisasi atau manusia memerlukan pengikatan kunci yang dipercayai.
 - **Integriti**: kandungan tidak berubah sejak ditandatangani.
-- **Tertib dalam jujukan yang disahkan**: resit ini memautkan kepada resit sebelumnya.
+- **Tertib dalam jujukan yang disahkan**: resit ini memautkan kepada resit sebelumnya itu.
 
 ## Menghasilkan Resit dalam Python
 
-Anda tidak memerlukan pustaka khas untuk menghasilkan resit. Primitif kriptografi tersedia secara meluas dan logiknya hanya memerlukan beberapa puluh baris Python.
+Anda tidak memerlukan pustaka khas untuk menghasilkan resit. Primitif kriptografi tersedia secara meluas dan logiknya hanya beberapa puluh baris kod Python.
 
-Latihan amali dalam `code_samples/18-signed-receipts.ipynb` menerangkan keseluruhan aliran kerja. `code_samples/18-signed-receipts.execution-receipt.json` yang dikawal sumber merekodkan cincangan buku nota yang tepat, persekitaran Python, bilangan sel dan semakan daripada pelaksanaan bersih yang terkini tanpa mengubah output tersimpan pelajaran. Versi ringkasnya:
+Latihan amali dalam `code_samples/18-signed-receipts.ipynb` membimbing anda melalui keseluruhan aliran. Sumber terkawal versi `code_samples/18-signed-receipts.execution-receipt.json` merekodkan cincangan buku nota yang tepat, persekitaran Python, bilangan sel dan semakan daripada pelaksanaan bersih yang terkini tanpa mengubah output pelajaran yang disimpan. Ringkasan versinya:
 
 ```python
 import json
@@ -154,7 +154,7 @@ receipt = {
 }
 ```
 
-Itulah keseluruhan saluran pemeteraian. Latihan dalam buku nota menerangkan setiap langkah.
+Itulah keseluruhan saluran paip penandatanganan. Latihan dalam buku nota membimbing anda melalui setiap langkah.
 
 ## Mengesahkan Resit dan Mengesan Pengusikan
 
@@ -206,22 +206,22 @@ def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
         return False
 ```
 
-Fungsi ini mengambil resit dan kunci awam pengeluar, lalu mengembalikan `True` jika tandatangan itu sah dan `False` jika tidak, termasuk apabila input tidak terbentuk dengan betul. Tiada panggilan rangkaian dan tiada perkhidmatan pengesahan: setelah anda memiliki kunci pengeluar, pengesahan dilakukan sepenuhnya secara setempat dan di luar talian. Namun, fungsi ini tetap memerlukan kunci tersebut, yang diperoleh dari tempat selain resit itu sendiri.
+Fungsi ini menerima resit dan kunci awam penerbit, lalu memulangkan `True` jika tandatangan itu sah dan `False` jika tidak, termasuk apabila input tidak terbentuk dengan betul. Tiada panggilan rangkaian dan tiada perkhidmatan pengesahan: sebaik sahaja anda memegang kunci penerbit, pengesahan berlaku sepenuhnya secara setempat dan di luar talian. Namun, anda masih memerlukan kunci itu, yang diperoleh dari tempat lain dan bukannya daripada resit itu sendiri.
 
-Untuk melihat pengesanan pengusikan dalam tindakan, buku nota menerangkan:
+Untuk melihat pengesanan pengusikan dalam tindakan, buku nota membimbing anda melalui langkah berikut:
 
 1. Menghasilkan resit yang sah dan mengesahkan bahawa resit itu lulus pengesahan.
-2. Mengubah satu bait medan `tool_args_hash`.
+2. Mengubah suai satu bait medan `tool_args_hash` .
 3. Menjalankan semula pengesahan dan melihatnya gagal.
-4. Mengusik sekali lagi, tetapi kali ini menandatangani semula dengan kunci yang dijana oleh penyerang dan menyertakan kunci itu dalam resit.
+4. Mengusik sekali lagi, tetapi kali ini menandatangani semula dengan kunci yang dijana oleh penyerang dan membenamkan kunci itu dalam resit.
 
-Langkah 4 ialah langkah yang wajar direnungkan. Resit itu konsisten secara dalaman: tandatangannya sah untuk kandungannya dan kunci yang dibawanya, maka resit itu lulus pengesahan menggunakan kunci di dalamnya. Resit itu hanya gagal apabila disemak menggunakan kunci sebenar pengeluar. Langkah 2 dan 3 mengesan penyerang yang tidak menandatangani semula; langkah 4 mengesan penyerang yang berbuat demikian.
+Langkah 4 wajar direnungkan. Resit itu konsisten secara dalaman: tandatangannya tulen untuk kandungan dan kunci yang dibawanya, jadi ia lulus pengesahan terhadap kunci di dalamnya. Ia hanya gagal apabila diperiksa menggunakan kunci sebenar penerbit. Langkah 2 dan 3 mengesan penyerang yang tidak bersusah payah menandatangani semula; langkah 4 mengesan penyerang yang melakukannya.
 
-Inilah demonstrasi praktikal bahawa resit jelas daripada pengusikan: sebarang perubahan pada medan yang ditandatangani akan memutuskan tandatangan, dengan syarat anda mengesahkannya menggunakan kunci yang tidak dibekalkan oleh penyerang. Objek `signature` itu sendiri berada di luar bait yang ditandatangani, sebab itulah kunci yang anda gunakan untuk pengesahan mesti diperoleh dari tempat selain resit itu.
+Inilah demonstrasi praktikal bahawa resit kalis usikan: sebarang perubahan pada medan bertandatangan akan memutuskan tandatangan, dengan syarat anda mengesahkannya menggunakan kunci yang tidak dibekalkan oleh penyerang. Objek `signature` itu sendiri berada di luar bait bertandatangan, sebab itulah kunci yang anda gunakan untuk mengesahkan mesti diperoleh dari tempat lain dan bukannya daripada resit itu.
 
 ## Merantaikan Resit untuk Ejen Berbilang Langkah
 
-Satu resit bertandatangan melindungi satu tindakan. Rantaian resit melindungi satu jujukan.
+Satu resit bertandatangan melindungi satu tindakan. Rantaian resit melindungi satu jujukan tindakan.
 
 ```mermaid
 flowchart LR
@@ -233,191 +233,191 @@ flowchart LR
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Setiap resit merekodkan cincangan resit sebelumnya. Untuk memadamkan resit 2 secara senyap, penyerang perlu sama ada:
+Setiap resit merekodkan cincangan resit sebelumnya. Untuk menghapuskan resit 2 secara senyap, penyerang perlu melakukan salah satu perkara berikut:
 
-- Mengubah medan `previous_receipt_hash` bagi resit 3 (memutuskan tandatangan resit 3), ATAU
+- Mengubah suai medan `previous_receipt_hash` resit 3 (akan memutuskan tandatangan resit 3), ATAU
 - Memalsukan tandatangan baharu pada resit 3 yang diubah suai (memerlukan kunci persendirian ejen).
 
-Jika kunci persendirian berada dalam peti besi kunci perkakasan dan pengesah menyemak setiap resit menggunakan kunci awam pengeluar yang diperoleh secara bebas (JWK Set yang diterbitkan atau nilai konfigurasi yang dipakukan), kedua-dua serangan itu tidak dapat dilakukan tanpa dikesan. Menerbitkan kunci di dalam setiap resit tidak mencukupi: penyerang boleh menandatangani semula menggunakan kunci mereka sendiri dan menyertakan kunci itu, iaitu fixture `04_resigned_receipt.json`.
+Jika kunci persendirian berada dalam peti besi kunci perkakasan dan pengesah memeriksa setiap resit menggunakan kunci awam penerbit yang diperoleh secara bebas (Set JWK yang diterbitkan atau nilai konfigurasi yang ditetapkan secara jelas), kedua-dua serangan tidak dapat dilakukan tanpa dikesan. Menerbitkan kunci di dalam setiap resit tidak mencukupi: penyerang boleh menandatangani semula menggunakan kunci mereka sendiri dan membenamkan kunci itu, yang menjadikannya lekapan `04_resigned_receipt.json`.
 
-Buku nota menerangkan:
+Buku nota membimbing anda melalui langkah berikut:
 
 1. Membina rantaian tiga resit.
 2. Mengesahkan bahawa `previous_receipt_hash` setiap resit sepadan dengan cincangan sebenar resit sebelumnya.
-3. Mengusik satu resit di tengah-tengah dan melihat rantaian itu terputus tepat pada titik tersebut.
+3. Mengusik satu resit di tengah dan melihat rantaian terputus tepat pada titik itu.
 
-Beginilah caranya anda menghasilkan jejak audit yang boleh disahkan oleh juruaudit luaran
-menggunakan kunci pengeluar dan pusat pemeriksaan rantaian yang dipakukan olehnya sendiri, tanpa mempercayai stor log anda yang boleh diubah.
+Beginilah cara anda menghasilkan jejak audit yang boleh disahkan oleh juruaudit luar berdasarkan
+kunci penerbit dan titik semak rantaian yang ditetapkan secara jelas olehnya, tanpa mempercayai stor log anda yang boleh diubah.
 
 ## Perkara yang Dibuktikan oleh Resit (dan Perkara yang Tidak Dibuktikannya)
 
-Inilah bahagian paling penting dalam pelajaran ini. Resit amat berkuasa, tetapi kuasanya ada batasnya.
+Inilah bahagian paling penting dalam pelajaran ini. Resit berkuasa, tetapi kuasanya terbatas.
 
 **Resit membuktikan tiga perkara:**
 
 1. **Atribusi**: kunci tertentu menandatangani muatan tertentu.
 2. **Integriti**: muatan tidak berubah sejak ditandatangani.
-3. **Tertib dalam jujukan yang dikemukakan dan disahkan**: resit ini memautkan kepada resit sebelumnya.
+3. **Tertib dalam jujukan yang dikemukakan dan disahkan**: resit ini memautkan kepada resit sebelumnya itu.
 
 **Resit TIDAK membuktikan:**
 
-1. **Ketepatan**: bahawa tindakan ejen itu tindakan yang betul. Resit boleh ditandatangani untuk jawapan yang salah semudah untuk jawapan yang betul.
-2. **Pematuhan dasar**: bahawa dasar yang dirujuk dalam `policy_id` benar-benar dinilai, atau bahawa dasar itu akan membenarkan tindakan ini jika disemak. Resit merekodkan perkara yang didakwa, bukan perkara yang dikuatkuasakan.
-3. **Identiti di luar kunci**: resit menyatakan "kunci ini menandatangani kandungan ini." Resit tidak menyatakan "manusia ini membenarkannya." Menghubungkan kunci dengan seseorang atau organisasi memerlukan infrastruktur identiti yang berasingan (direktori, daftar kunci awam dan sebagainya).
-4. **Kesahihan input**: jika ejen menerima gesaan yang dimanipulasi lalu bertindak atasnya, resit merekodkan tindakan itu dengan tepat. Resit berada selepas pengesahan input dalam aliran kerja, bukannya pengganti kepada pengesahan input.
-5. **Pelaksanaan atau kesan dunia sebenar**: resit selepas panggilan merekodkan perkara yang didakwa telah berlaku oleh pengeluar. Pembuktian kemasukan atau penyelarasan kesan luaran memerlukan bukti daripada pelaksana sebenar atau sempadan penyedia.
-6. **Kesempurnaan**: ketiadaan resit boleh bermaksud tindakan disekat, digugurkan, hilang atau tidak dilengkapi instrumentasi. Ketiadaan hanya menjadi bukti dalam populasi tertutup yang disahkan.
-7. **Masa yang dipercayai**: cap masa bertandatangan membuktikan bahawa penandatangan menyertakan nilai itu, bukan bahawa nilai itu betul. Masa yang dipercayai memerlukan pihak berkuasa masa yang berasingan atau pusat pemeriksaan yang disaksikan.
+1. **Ketepatan**: bahawa tindakan ejen itu ialah tindakan yang betul. Resit boleh ditandatangani dengan sama mudah untuk jawapan yang salah mahupun yang betul.
+2. **Pematuhan dasar**: bahawa dasar yang dirujuk dalam `policy_id` benar-benar dinilai, atau bahawa dasar itu akan membenarkan tindakan ini jika diperiksa. Resit merekodkan perkara yang didakwa, bukan perkara yang dikuatkuasakan.
+3. **Identiti selain identiti kunci**: resit menyatakan "kunci ini menandatangani kandungan ini." Resit tidak menyatakan "manusia ini membenarkannya." Mengaitkan kunci dengan seseorang atau organisasi memerlukan infrastruktur identiti yang berasingan (seperti direktori, daftar kunci awam dan sebagainya.).
+4. **Kebenaran input**: jika ejen menerima gesaan yang dimanipulasi lalu bertindak berdasarkan gesaan itu, resit merekodkan tindakan tersebut dengan tepat. Resit berada di hiliran pengesahan input, bukannya penggantinya.
+5. **Pelaksanaan atau kesan dunia sebenar**: resit selepas panggilan merekodkan dakwaan penerbitnya tentang perkara yang berlaku. Membuktikan kemasukan atau menyelaraskan kesan luaran memerlukan bukti daripada pelaksana sebenar atau sempadan penyedia.
+6. **Kelengkapan**: ketiadaan resit boleh bermakna tindakan disekat, ditinggalkan, hilang atau tidak dilengkapi instrumentasi. Ketiadaan hanya menjadi bukti dalam populasi tertutup yang disahkan.
+7. **Masa yang dipercayai**: cap masa bertandatangan membuktikan penandatangan membawa nilai itu, bukan bahawa nilai itu betul. Masa yang dipercayai memerlukan pihak berkuasa masa berasingan atau titik semak yang disaksikan.
 
-**Kunci dalam resit bukan kunci yang anda gunakan untuk pengesahan.** Hal ini berpunca daripada perkara 3, dan inilah satu-satunya bahagian yang memerlukan anda mengubah kod, bukan pemahaman anda. `public_key` dalam contoh di atas disertakan supaya contoh itu lengkap dengan sendirinya. Pengesah tidak boleh mempercayainya sama sekali. Sesiapa sahaja boleh mengambil resit, mengubahnya, menandatanganinya dengan kunci yang dijana sendiri dan menyertakan kunci itu; hasilnya akan lulus pengesahan dengan sempurna apabila dibandingkan dengan dirinya sendiri. Itulah fixture `04_resigned_receipt.json` dalam `sample_receipts/`, dan sebab `verify_receipt` di atas mengambil kunci sebagai argumen dan bukannya membacanya daripada resit. Dapatkan kunci pengeluar secara bebas, daripada JWK Set dalam Senarai Semak Produksi di bawah atau daripada sauh lain yang anda pakukan lebih awal, lalu sahkannya menggunakan kunci itu. Tandatangan yang disemak menggunakan kunci yang tiba dalam sampul yang sama hanya membuktikan bahawa sampul itu konsisten secara dalaman.
+**Kunci dalam resit bukan kunci yang anda gunakan untuk mengesahkan.** Hal ini mengikuti perkara 3, dan inilah satu-satunya tempat yang memerlukan anda mengubah kod, bukan sekadar pemahaman. Medan `public_key` dalam contoh di atas disertakan supaya contoh itu lengkap dengan sendirinya. Pengesah tidak boleh sekali-kali mempercayainya. Sesiapa sahaja boleh mengambil resit, mengubahnya, menandatanganinya dengan kunci yang dijana sendiri dan membenamkan kunci itu; hasilnya akan lulus pengesahan terhadap dirinya sendiri. Itulah lekapan `04_resigned_receipt.json` dalam `sample_receipts/`, dan sebab itulah `verify_receipt` di atas menerima kunci sebagai argumen dan bukannya membacanya daripada resit. Dapatkan kunci penerbit secara bebas, daripada Set JWK dalam Senarai Semak Pengeluaran di bawah atau sauh lain yang anda tetapkan lebih awal, lalu sahkannya menggunakan kunci itu. Tandatangan yang diperiksa menggunakan kunci yang tiba dalam sampul yang sama hanya membuktikan bahawa sampul itu konsisten secara dalaman.
 
 Batas ini penting atas dua sebab:
 
-- Batas ini memberitahu anda kegunaan resit: menjadikan tingkah laku ejen boleh diaudit dan jelas daripada pengusikan, termasuk merentas sempadan organisasi.
-- Batas ini memberitahu anda lapisan tambahan yang masih diperlukan: pengesahan input (Pelajaran 6), penguatkuasaan dasar (dibincangkan secara ringkas di bawah) dan infrastruktur identiti (di luar skop pelajaran ini).
+- Ia menunjukkan kegunaan resit: menjadikan tingkah laku ejen boleh diaudit dan kalis usikan, termasuk merentasi sempadan organisasi.
+- Ia menunjukkan lapisan tambahan yang masih anda perlukan: pengesahan input (Pelajaran 6), penguatkuasaan dasar (yang dibincangkan secara ringkas di bawah), dan infrastruktur identiti (di luar skop pelajaran ini).
 
-Kesilapan lazim ialah menganggap bahawa "kami mempunyai resit" bermaksud "tadbir urus kami teratur." Tidak begitu. Resit ialah asas. Tadbir urus ialah sistem yang anda bina di atas asas itu.
+Kesilapan lazim ialah menganggap bahawa "kita mempunyai resit" bermaksud "kita ditadbir dengan baik." Tidak begitu. Resit ialah asas. Tadbir urus ialah sistem yang anda bina di atasnya.
 
 ## Mengikat Tandatangan Pelulus pada Tindakan yang Tepat
 
-Perkara 3 di atas wajar diberikan bahagian tersendiri: resit tindakan menyatakan "kunci ini menandatangani kandungan ini," bukannya "manusia membenarkan ini." Untuk tindakan berisiko tinggi (bayaran balik, pemadaman, pindahan wang), tandatangan pelulus yang berasingan boleh mengikat tindakan yang tepat. Menghubungkan kunci itu dengan manusia dan menyemak kehadiran manusia kekal sebagai tanggungjawab yang berasingan.
+Perkara 3 di atas wajar dibincangkan dalam bahagiannya sendiri: resit tindakan menyatakan "kunci ini menandatangani kandungan ini," bukannya "manusia membenarkan tindakan ini." Bagi tindakan berisiko tinggi (bayaran balik, pemadaman, pindahan kawat), tandatangan pelulus yang berasingan boleh mengikat tindakan yang tepat. Mengaitkan kunci itu dengan manusia dan memastikan kehadiran manusia kekal sebagai tanggungjawab yang berasingan.
 
-Buku nota susulan `code_samples/human-authorization-receipts.ipynb` menambah jenis resit kedua, `human.approval.v1`, dengan bentuk sampul yang sama seperti resit dalam pelajaran ini (muatan bertip yang ditandatangani Ed25519 pada bait JCS kanoniknya, dengan objek `signature` berada di luar bait yang ditandatangani). Kunci pelulus menandatangani **tindakan kanonik penuh dan cerapannya**; kunci ejen menandatangani tuntutan yang membawa **cerapan tindakan yang sama** serta `parent_approval_ref`, `receipt_hash` kelulusan, mengikut konvensyen yang sama seperti `previous_receipt_hash` dalam rantaian yang anda bina di atas. Satu `verify_chain` menelusuri kedua-dua artifak menggunakan **daftar kunci berasingan yang dipakukan** (kunci pelulus berbanding kunci ejen), jadi laluan kodnya dikongsi tetapi pihak berkuasanya tidak pernah sama.
+Buku nota susulan `code_samples/human-authorization-receipts.ipynb` menambah jenis resit kedua, `human.approval.v1`, dengan bentuk sampul yang sama seperti resit dalam pelajaran ini (muatan bertip yang ditandatangani Ed25519 melalui bait JCS kanoniknya, dengan objek `signature` di luar bait bertandatangan). Kunci pelulus menandatangani **tindakan kanonik penuh dan cerapannya**; kunci ejen menandatangani dakwaan yang membawa **cerapan tindakan yang sama** serta `parent_approval_ref`, iaitu `receipt_hash` kelulusan, mengikut konvensyen yang sama seperti `previous_receipt_hash` dalam rantaian yang anda bina di atas. Satu `verify_chain` mengesahkan kedua-dua artifak menggunakan **daftar kunci berasingan yang ditetapkan secara jelas** (kunci pelulus berbanding kunci ejen), maka laluan kod dikongsi tetapi pihak berkuasa tidak pernah disatukan.
 
-Sifat yang diperoleh, dinyatakan dengan teliti: *kunci pelulus yang dipakukan menandatangani tindakan
-yang tepat ini, kemudian kunci ejen menandatangani pernyataan yang membawa cerapan tindakan yang sama.*
-Itu bukti yang berguna, tetapi dengan sendirinya bukan bukti bahawa tindakan itu telah dilaksanakan. Untuk
-mengawal pelaksanaan, kelulusan yang tepat itu juga mesti dikhususkan dan digunakan sekali sahaja pada
+Sifat yang diperoleh, dinyatakan dengan teliti: *kunci pelulus yang ditetapkan secara jelas menandatangani tindakan
+yang tepat ini, dan kunci ejen kemudiannya menandatangani pernyataan yang membawa cerapan tindakan yang sama.*
+Itu ialah bukti yang berguna, tetapi dengan sendirinya bukan bukti bahawa tindakan itu dilaksanakan. Untuk
+mengawal pelaksanaan, kelulusan yang tepat juga mesti ditempah dan digunakan sekali sahaja pada
 sempadan pelaksana sebenar; hasil penyedia yang tidak diketahui mesti kekal tidak diketahui dan bukannya
-dicuba semula secara membuta tuli. Fixture penolakan dalam buku nota menguji lapisan rantaian resit:
+dicuba semula secara membuta tuli. Lekapan penolakan dalam buku nota menguji lapisan rantaian resit:
 
-- pengusikan, timbalan yang keliru, kunci palsu pada kedua-dua pihak dan input yang tidak terbentuk dengan betul;
-- **kuasa yang lapuk**: tandatangan yang masih lulus pengesahan tetapi tetap ditolak kerana versi dasar telah berubah, kunci pelulus telah dikeluarkan daripada daftar yang dipakukan, atau kelulusan telah luput sebelum masa pengesahan yang diberikan;
-- **penggantian cerapan**: resit tindakan yang ditandatangani dengan sah tetapi merujuk kepada kelulusan *sebenar* yang mengikat tindakan kanonik *berbeza*.
+- pengusikan, timbalan yang keliru, kunci palsu pada kedua-dua pihak dan input tidak terbentuk dengan betul;
+- **kuasa yang lapuk**: tandatangan yang masih lulus pengesahan tetapi tetap ditolak kerana versi dasar berubah, kunci pelulus telah dikeluarkan daripada daftar yang ditetapkan secara jelas, atau kelulusan tamat tempoh sebelum masa pengesahan yang diberikan;
+- **penggantian cerapan**: resit tindakan bertandatangan yang sah tetapi merujuk kepada *kelulusan* sah yang mengikat *tindakan kanonik yang* berbeza.
 
-Setiap kegagalan ditolak dengan sebab yang berbeza, supaya juruaudit yang membaca penolakan dapat mengetahui sama ada kuasa telah luput atau tindakan yang didakwa telah berubah. Pengesahan bersifat baca sahaja dan boleh diulang: ia tidak menggunakan kelulusan atau memanggil penyedia. Pelaksana yang berasingan memerlukan perlindungan ulangan yang berkekalan dan atomik serta hasil yang jelas bagi kejayaan, kegagalan dan keadaan tidak tentu. Resit kelulusan manusia ialah gubahan pendidikan yang ditakrifkan oleh pelajaran ini, bukannya jenis resit yang ditakrifkan oleh `draft-farley-acta-signed-receipts`.
+Setiap kegagalan ditolak dengan sebab yang berbeza, supaya juruaudit yang membaca penolakan dapat mengetahui sama ada kuasa telah lapuk atau tindakan yang didakwa telah berubah. Pengesahan bersifat baca sahaja dan boleh diulang: ia tidak menggunakan kelulusan atau memanggil penyedia. Pelaksana berasingan memerlukan perlindungan main semula yang tahan lama dan atomik serta hasil yang jelas bagi kejayaan, kegagalan dan ketakpastian. Resit kelulusan manusia ialah gubahan pendidikan yang ditakrifkan oleh pelajaran ini, bukannya jenis resit yang ditakrifkan oleh `draft-farley-acta-signed-receipts`.
 
-## Rujukan Produksi
+## Rujukan Pengeluaran
 
-Kod Python dalam pelajaran ini sengaja dibuat minimum supaya anda boleh membaca setiap baris dan memahami dengan tepat apa yang sedang berlaku. Dalam persekitaran produksi, anda mempunyai dua pilihan:
+Kod Python dalam pelajaran ini sengaja dibuat seminimum mungkin supaya anda boleh membaca setiap baris dan memahami dengan tepat apa yang sedang berlaku. Dalam pengeluaran, anda mempunyai dua pilihan:
 
-1. **Bina terus berasaskan primitif kriptografi.** 50 baris yang anda lihat di atas mencukupi untuk banyak kes penggunaan. PyNaCl (Ed25519) dan pakej `jcs` (JSON kanonik) ialah pustaka yang diselenggara dengan baik dan diaudit.
+1. **Bina terus berasaskan primitif kriptografi.** 50 baris yang anda lihat di atas mencukupi untuk banyak kes penggunaan. PyNaCl (Ed25519) dan `jcs` pakej (JSON kanonik) ialah pustaka yang diselenggara dengan baik dan diaudit.
 
-2. **Gunakan pustaka resit produksi.** Beberapa projek sumber terbuka melaksanakan corak yang sama dengan ciri tambahan (penggiliran kunci, pengesahan kelompok, pengedaran JWK Set, penyepaduan dengan enjin dasar):
-   - Aliran kerja penandatanganan menggunakan konvensyen JCS dan skop tandatangan dalam draf Internet IETF bebas ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), semakan 02). Resit pendidikan rata dalam pelajaran ini berbeza daripada sampul `{payload, signature}` dalam draf tersebut dan tidak dikemukakan sebagai pelaksanaan yang mematuhi piawaian. Draf itu menerbitkan suite pematuhan bersama ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) untuk pelaksanaan yang menyasarkan format wayarnya.
-   - Microsoft Agent Governance Toolkit menggabungkan resit dengan keputusan dasar berasaskan Cedar; lihat Tutorial 33 dalam repositori itu untuk contoh hujung ke hujung.
-   - Pakej `protect-mcp` (npm) dan `@veritasacta/verify` (npm) menyediakan pelaksanaan berasaskan Node bagi penandatanganan resit dan pengesahan luar talian, yang bertujuan untuk membalut mana-mana pelayan MCP dengan jejak audit yang jelas menunjukkan pengusikan, termasuk aliran tunggu untuk tandatangan bersama apabila tindakan yang dijeda mengeluarkan resit kelulusan yang terikat pada digest tindakan (disokong WebAuthn dalam aliran desktop), corak resit kelulusan yang sama seperti buku nota kebenaran manusia di atas.
-   - SDK Python **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) menyediakan corak penandatanganan Ed25519 + JCS yang sama dalam Python dengan penyepaduan LangChain dan CrewAI, termasuk vektor ujian pengesahan silang yang diterbitkan dan pemetaan pematuhan yang disumbangkan melalui [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
-   - **[Protokol EMILIA](https://github.com/emiliaprotocol/emilia-protocol)** menyediakan lapisan penguatkuasaan tindakan tepat yang saling melengkapi: resit kelulusan yang boleh disahkan di luar talian, kuasa WebAuthn atau kuorum yang dipinkan, penggunaan sekali sahaja pada sempadan pelaksana, dan laluan hasil tidak tentu yang jelas. Penyesuai rangkanya menganggap resit sebagai bukti yang diperlukan, bukannya bukti bahawa kesan luaran telah berlaku.
+2. **Gunakan pustaka resit untuk persekitaran pengeluaran.** Beberapa projek sumber terbuka melaksanakan corak yang sama dengan ciri tambahan (penggiliran kunci, pengesahan kelompok, pengedaran JWK Set, integrasi dengan enjin dasar):
+   - Aliran kerja tandatangan menggunakan konvensyen JCS dan skop tandatangan dalam draf Internet IETF bebas ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), semakan 02). Resit pendidikan rata dalam pelajaran ini berbeza daripada `{payload, signature}` sampul draf tersebut dan tidak dikemukakan sebagai pelaksanaan yang mematuhi spesifikasi. Draf itu menerbitkan suite pematuhan bersama ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) untuk pelaksanaan yang menyasarkan format wayarnya.
+   - Microsoft Agent Governance Toolkit menggabungkan resit dengan keputusan dasar berasaskan Cedar; lihat Tutorial 33 dalam repositori itu untuk contoh menyeluruh.
+   - Pakej `protect-mcp` (npm) dan `@veritasacta/verify` (npm) menyediakan pelaksanaan berasaskan Node bagi tandatangan resit dan pengesahan luar talian, yang bertujuan membungkus mana-mana pelayan MCP dengan jejak audit kalis gangguan, termasuk aliran pegangan untuk tandatangan bersama yang tindakan dijeda mengeluarkan resit kelulusan yang terikat pada digest tindakan (disokong WebAuthn dalam aliran desktop), corak resit kelulusan yang sama seperti dalam buku nota kebenaran manusia di atas.
+   - SDK Python **[nobulex](https://github.com/arian-gogani/nobulex)** SDK Python (`pip install nobulex`) menyediakan corak tandatangan Ed25519 + JCS yang sama dalam Python dengan integrasi LangChain dan CrewAI, termasuk vektor ujian pengesahan silang yang diterbitkan dan pemetaan pematuhan yang disumbangkan melalui [PR OWASP #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** menyediakan lapisan penguatkuasaan tindakan tepat yang saling melengkapi: resit kelulusan yang boleh disahkan luar talian, autoriti WebAuthn atau kuorum yang dipinkan, penggunaan sekali sahaja pada sempadan pelaksana, dan laluan hasil tidak tentu yang jelas. Penyesuai rangkanya menganggap resit sebagai bukti yang diperlukan, bukannya bukti bahawa kesan luaran telah berlaku.
 
-Keputusan antara membina sendiri dengan menggunakan pustaka mencerminkan keputusan antara menulis pustaka JWT sendiri dengan menggunakan pustaka yang telah diuji: kedua-duanya munasabah; pustaka menjimatkan masa dan mengurangkan skop audit; pendekatan dari awal memaksa anda memahami setiap primitif. Pelajaran ini mengajar pendekatan dari awal supaya anda mempunyai asas untuk kedua-dua pilihan.
+Keputusan sama ada hendak membina sendiri atau menggunakan pustaka mencerminkan keputusan antara menulis pustaka JWT sendiri dengan menggunakan pustaka yang telah diuji: kedua-duanya munasabah; pustaka menjimatkan masa dan mengurangkan skop audit; pendekatan dari awal memaksa anda memahami setiap primitif. Pelajaran ini mengajar pendekatan dari awal supaya anda mempunyai asas untuk kedua-dua pilihan.
 
-## Uji Pengetahuan
+## Ujian Pengetahuan
 
-Uji pemahaman anda sebelum beralih kepada latihan amali.
+Uji pemahaman anda sebelum beralih kepada latihan praktikal.
 
-**1. Resit ditandatangani dengan kunci Ed25519 peribadi ejen. Juruaudit hanya mempunyai kunci awam. Bolehkah juruaudit mengesahkan resit itu di luar talian?**
+**1. Resit ditandatangani dengan kunci Ed25519 peribadi ejen. Juruaudit hanya mempunyai kunci awam. Bolehkah juruaudit mengesahkan resit itu secara luar talian?**
 
 <details>
 <summary>Jawapan</summary>
 
 Ya, pengesahan kriptografi hanya memerlukan kunci awam dan bait yang ditandatangani. Juruaudit
-tetap perlu mendapatkan dan mempin kunci awam yang diterima secara berasingan daripada resit.
-Tiada panggilan rangkaian diperlukan selepas konfigurasi kepercayaan itu diwujudkan.
+masih perlu mendapatkan dan mempin kunci awam yang diterima secara berasingan daripada resit.
+Tiada panggilan rangkaian diperlukan selepas konfigurasi kepercayaan itu ditetapkan.
 </details>
 
-**2. Penyerang mengubah suai medan `policy_id` pada resit untuk mendakwa bahawa resit itu ditadbir oleh dasar yang lebih permisif. Tandatangan dibuat terhadap muatan asal. Apakah yang berlaku semasa pengesahan?**
+**2. Penyerang mengubah suai medan `policy_id` dalam resit untuk mendakwa bahawa resit itu dikawal oleh dasar yang lebih permisif. Tandatangan dibuat pada muatan asal. Apakah yang berlaku semasa pengesahan?**
 
 <details>
 <summary>Jawapan</summary>
 
-Pengesahan gagal. Tandatangan dikira berdasarkan bait kanonik muatan asal; pengubahsuaian mana-mana medan muatan akan mengubah bait tersebut, lalu menjadikan tandatangan tidak sah. Penyerang memerlukan kunci peribadi untuk menghasilkan tandatangan sah yang baharu, tetapi mereka tidak memilikinya.
+Pengesahan gagal. Tandatangan dikira berdasarkan bait kanonik muatan asal; pengubahsuaian pada mana-mana medan muatan akan mengubah bait tersebut, lalu menjadikan tandatangan tidak sah. Penyerang memerlukan kunci peribadi untuk menghasilkan tandatangan baharu yang sah, tetapi mereka tidak memilikinya.
 </details>
 
-**3. Mengapakah resit menyertakan `tool_args_hash` dan `result_hash` dan bukannya argumen dan hasil mentah?**
+**3. Mengapakah resit menyertakan `tool_args_hash` dan `result_hash` bukannya argumen dan hasil mentah?**
 
 <details>
 <summary>Jawapan</summary>
 
-Dua sebab. Pertama, resit mungkin perlu diarkibkan atau dihantar dalam persekitaran yang kebocoran kandungan mentah (PII, data perniagaan) menjadi masalah. Pencincangan menjadikan resit kecil dan kandungannya sulit; juruaudit mengesahkan bahawa cincangan sepadan dengan salinan kandungan sebenar yang disimpan secara berasingan. Kedua, cincangan mempunyai saiz tetap; saiz resit yang menggunakan cincangan adalah terhad tanpa mengira saiz input dan output.
+Dua sebab. Pertama, resit mungkin perlu diarkibkan atau dihantar dalam persekitaran yang mendedahkan kandungan mentah (PII, data perniagaan) menjadi masalah. Pencincangan menjadikan resit kecil dan kandungannya sulit; juruaudit mengesahkan bahawa cincangan sepadan dengan salinan kandungan sebenar yang disimpan secara berasingan. Kedua, cincangan mempunyai saiz tetap; saiz resit yang menggunakan cincangan dihadkan tanpa mengira saiz input dan output.
 </details>
 
-**4. Medan `previous_receipt_hash` memautkan setiap resit kepada resit sebelumnya. Jika penyerang memadam satu resit secara senyap dari tengah-tengah rantaian, apakah yang menjadi tidak sah?**
+**4. Medan `previous_receipt_hash` menghubungkan setiap resit dengan pendahulunya. Jika penyerang memadam secara senyap satu resit dari tengah-tengah rantaian, apakah yang menjadi tidak sah?**
 
 <details>
 <summary>Jawapan</summary>
 
-Setiap resit yang datang selepas resit yang dipadam itu. Medan `previous_receipt_hash` mereka tidak lagi sepadan dengan rantaian sebenar (kerana resit yang dirujuknya sudah tiada, atau rantaian itu kini menunjuk kepada resit sebelumnya yang lain). Untuk menyembunyikan pemadaman itu, penyerang perlu menandatangani semula setiap resit selepasnya, yang memerlukan kunci peribadi penerbit. Tandatangan semula dengan mana-mana kunci lain akan gagal apabila disemak menggunakan kunci penerbit.
+Setiap resit yang menyusul selepas resit yang dipadam. Medan `previous_receipt_hash` tidak lagi sepadan dengan rantaian sebenar (kerana resit yang dirujuknya sudah tiada, atau rantaian itu kini menunjuk kepada pendahulu yang berbeza). Untuk menyembunyikan pemadaman itu, penyerang perlu menandatangani semula setiap resit yang menyusul, yang memerlukan kunci peribadi penerbit. Tandatangan semula dengan mana-mana kunci lain akan gagal apabila disemak menggunakan kunci penerbit.
 </details>
 
-**5. Resit berjaya disahkan. Adakah ini membuktikan bahawa tindakan ejen itu betul, kukuh atau mematuhi dasar?**
+**5. Resit berjaya disahkan. Adakah ini membuktikan tindakan ejen itu betul, wajar atau mematuhi dasar?**
 
 <details>
 <summary>Jawapan</summary>
 
-Tidak. Di bawah konteks kunci dan rantaian yang dipinkan, resit yang sah membuktikan atribusi tandatangan,
-integriti kandungan, dan pautan kepada resit sebelumnya yang dikemukakan. Ia TIDAK membuktikan bahawa
-tindakan itu betul atau dilaksanakan, bahawa dasar telah dinilai, bahawa cap masa itu
-boleh dipercayai, atau bahawa set rekod itu lengkap. Inilah batas paling penting dalam pelajaran ini.
+Tidak. Dengan kunci yang dipinkan dan konteks rantaian, resit yang sah membuktikan atribusi tandatangan,
+integriti kandungan dan pautan kepada pendahulu yang dikemukakan. Resit itu TIDAK membuktikan bahawa
+tindakan itu betul atau telah dilaksanakan, bahawa dasar telah dinilai, bahawa cap masa itu
+dipercayai, atau bahawa set rekod itu lengkap. Inilah batasan paling penting dalam pelajaran ini.
 </details>
 
-## Latihan Amali
+## Latihan Praktikal
 
 Buka `code_samples/18-signed-receipts.ipynb` dan lengkapkan keempat-empat bahagian:
 
 1. **Bahagian 1**: Tandatangani resit pertama anda dan sahkannya.
-2. **Bahagian 2**: Usik resit itu dan perhatikan kegagalan pengesahan.
+2. **Bahagian 2**: Ubah resit dan perhatikan pengesahan gagal.
 3. **Bahagian 3**: Bina rantaian tiga resit dan sahkan integriti rantaian itu.
-4. **Bahagian 4**: Gunakan corak ini pada ejen yang dibina dengan Microsoft Agent Framework: balut panggilan alat dengan penandatanganan resit, kemudian sahkan resit itu secara berasingan.
+4. **Bahagian 4**: Gunakan corak ini pada ejen yang dibina dengan Microsoft Agent Framework: bungkus panggilan alat dengan tandatangan resit, kemudian sahkan resit itu secara berasingan.
 
-**Cabaran lanjutan 1:** lanjutkan skema resit dengan medan tambahan pilihan anda sendiri (contohnya, ID permintaan untuk penjejakan), kemas kini logik penandatanganan kanonik agar medan itu disertakan, dan sahkan bahawa resit masih boleh melalui proses pergi-balik pengesahan. Kemudian ubah suai medan itu selepas ditandatangani dan sahkan bahawa pengesahan gagal. Ini memaksa anda memahami bagaimana setiap bait pengekodan kanonik menyumbang kepada tandatangan.
+**Cabaran lanjutan 1:** luaskan skema resit dengan medan tambahan pilihan anda sendiri (contohnya, ID permintaan untuk penjejakan), kemas kini logik tandatangan kanonik supaya medan itu disertakan, dan sahkan bahawa resit masih boleh melalui pengesahan secara ulang-alik. Kemudian ubah medan itu selepas menandatangani dan sahkan bahawa pengesahan gagal. Ini memaksa anda memahami cara setiap bait pengekodan kanonik menyumbang kepada tandatangan.
 
-**Cabaran lanjutan 2:** cincang dua resit anda dengan SHA-256 (cantumkan bait kanoniknya dalam susunan deterministik) dan benamkan digest yang terhasil sebagai medan baharu pada resit ketiga sebelum menandatanganinya. Sahkan bahawa ketiga-tiga resit masih boleh melalui proses pergi-balik. Anda baru sahaja membina bukti pemasukan satu langkah: sesiapa sahaja yang memegang resit ketiga boleh membuktikan bahawa dua resit pertama wujud pada masa resit itu ditandatangani, tanpa perlu mendedahkan kandungannya. Inilah corak yang digunakan oleh resit pendedahan terpilih pada skala besar (komitmen Merkle, RFC 6962).
+**Cabaran lanjutan 2:** cincang dua resit anda bersama-sama menggunakan SHA-256 (cantumkan bait kanoniknya mengikut tertib yang deterministik) dan benamkan digest yang terhasil sebagai medan baharu pada resit ketiga sebelum menandatanganinya. Sahkan bahawa ketiga-tiga resit masih boleh melalui pengesahan secara ulang-alik. Anda baru sahaja membina bukti kemasukan satu langkah: sesiapa yang memegang resit ketiga boleh membuktikan bahawa dua resit pertama wujud pada masa resit itu ditandatangani, tanpa perlu mendedahkan kandungannya. Inilah corak yang digunakan oleh resit pendedahan terpilih pada skala besar (komitmen Merkle, RFC 6962).
 
 ## Kesimpulan
 
 Resit kriptografi memberikan jejak audit kepada ejen AI yang:
 
-- **Boleh disahkan secara bebas di bawah kepercayaan yang dipinkan**: pihak yang mempunyai kunci awam yang diterima dan bait yang ditandatangani boleh membuat pengesahan tanpa kebergantungan pada perkhidmatan.
-- **Jelas menunjukkan pengusikan**: sebarang pengubahsuaian membatalkan tandatangan.
+- **Boleh disahkan secara bebas di bawah kepercayaan yang dipinkan**: pihak yang mempunyai kunci awam yang diterima dan bait yang ditandatangani boleh mengesahkannya tanpa bergantung pada perkhidmatan.
+- **Kalis gangguan**: sebarang pengubahsuaian membatalkan tandatangan.
 - **Mudah alih**: resit ialah fail JSON kecil; ia boleh diarkibkan, dihantar dan disahkan di mana-mana sahaja.
-- **Sejajar dengan piawaian**: dibina berasaskan Ed25519 (RFC 8032), JCS (RFC 8785) dan SHA-256, iaitu primitif yang digunakan secara meluas.
+- **Selaras dengan piawaian**: dibina berasaskan Ed25519 (RFC 8032), JCS (RFC 8785)dan SHA-256, semuanya primitif yang digunakan secara meluas.
 
-Resit bukan pengganti bagi pengesahan input, penguatkuasaan dasar, kemasukan pelaksana,
+Resit bukan pengganti pengesahan input, penguatkuasaan dasar, kemasukan pelaksana,
 bukti hasil, kawalan kelengkapan atau infrastruktur identiti. Resit ialah asas
-bagi lapisan-lapisan tersebut. Dalam aliran kerja terkawal atau berbilang organisasi, resit menjadikan pernyataan khusus
-penerbit boleh disemak secara bebas berdasarkan konfigurasi kepercayaan milik juruaudit sendiri.
+untuk lapisan-lapisan tersebut. Dalam aliran kerja terkawal selia atau merentas organisasi, resit menjadikan pernyataan khusus
+penerbit boleh disemak secara bebas berdasarkan konfigurasi kepercayaan juruaudit sendiri.
 
 Perkara paling penting untuk diingati: resit membuktikan bahawa kunci tertentu menandatangani
 kandungan tertentu. Cap masa yang dibawa ialah pernyataan penandatangan melainkan disahkan masa secara berasingan. Resit
 tidak membuktikan bahawa kandungannya benar, bahawa tindakan telah dilaksanakan atau bahawa
-set rekod itu lengkap. Kekalkan perbezaan ini dengan jelas.
+set rekod itu lengkap. Fahami perbezaan ini dengan jelas.
 
-## Senarai Semak Produksi
+## Senarai Semak Pengeluaran
 
 Apabila anda bersedia untuk beralih daripada pelajaran ini kepada penggunaan ejen bertandatangan resit dalam persekitaran sebenar:
 
-- [ ] **Alihkan kunci penandatanganan daripada komputer riba pembangun.** Gunakan Azure Key Vault, AWS KMS atau modul keselamatan perkakasan. Kunci peribadi yang menandatangani resit anda tidak boleh disimpan dalam kawalan sumber atau dalam teks biasa pada mesin aplikasi.
-- [ ] **Wujudkan kepercayaan terhadap kunci pengesah.** Terbitkan kunci melalui JWK Set atau registri, kemudian pastikan pihak yang bergantung padanya mempin identiti penerbit, set kunci dan dasar penggiliran yang diterima di luar resit individu. Kunci sebaris sahaja bukan sauh kepercayaan.
-- [ ] **Sauhkan rantaian secara luaran.** Tulis cincangan kepala rantaian terkini secara berkala ke log ketelusan (Sigstore Rekor, pihak berkuasa cap masa RFC 3161 atau sistem dalaman kedua) supaya pihak luar boleh mengesahkan "rantaian ini wujud pada masa ini."
-- [ ] **Simpan resit secara kekal dan tidak boleh diubah.** Storan blob tambahan sahaja (Azure Storage dengan dasar ketidakbolehubahan, AWS S3 Object Lock) menghalang orang dalam daripada menulis semula sejarah pada lapisan storan.
-- [ ] **Tentukan tempoh penyimpanan.** Banyak rejim pematuhan memerlukan penyimpanan selama berbilang tahun. Rancang pertumbuhan resit (setiap resit bersaiz ~500 bait; ejen yang membuat 10K panggilan sehari menghasilkan ~1.8 GB setahun).
-- [ ] **Dokumentasikan perkara yang tidak diliputi oleh resit.** Resit membuktikan atribusi, integriti dan susunan. Buku panduan operasi anda perlu menyenaraikan dengan jelas kawalan tambahan (pengesahan input, penguatkuasaan dasar, pengehadan kadar, infrastruktur identiti) yang melengkapi resit dalam pendekatan tadbir urus anda.
+- [ ] **Alihkan kunci tandatangan daripada komputer riba pembangun.** Gunakan Azure Key Vault, AWS KMS atau modul keselamatan perkakasan. Kunci peribadi yang menandatangani resit anda tidak boleh disimpan dalam kawalan sumber atau dalam teks biasa pada mesin aplikasi.
+- [ ] **Wujudkan kepercayaan terhadap kunci pengesah.** Terbitkan kunci melalui JWK Set atau daftar, kemudian tetapkan oleh pihak yang bergantung padanya identiti penerbit, set kunci dan dasar penggiliran yang diterima di luar resit individu. Kunci sebaris sahaja bukan sauh kepercayaan.
+- [ ] **Sauhkan rantaian secara luaran.** Tulis cincangan kepala rantaian terkini ke log ketelusan secara berkala (Sigstore Rekor, autoriti cap masa RFC 3161 atau sistem dalaman kedua) supaya pihak luar boleh mengesahkan "rantaian ini wujud pada masa ini."
+- [ ] **Simpan resit secara tidak boleh ubah.** Storan blob tambah sahaja (Azure Storage dengan dasar tidak boleh ubah, AWS S3 Object Lock) menghalang orang dalam daripada menulis semula sejarah pada lapisan storan.
+- [ ] **Tentukan tempoh penyimpanan.** Banyak rejim pematuhan memerlukan penyimpanan selama beberapa tahun. Rancang pertumbuhan resit (setiap resit bersaiz ~500 bait; ejen yang membuat 10K panggilan sehari menghasilkan ~1.8 GB setahun).
+- [ ] **Dokumentasikan perkara yang tidak diliputi oleh resit.** Resit membuktikan atribusi, integriti dan tertib. Buku panduan operasi anda harus menyenaraikan dengan jelas kawalan tambahan yang (pengesahan input, penguatkuasaan dasar, pengehad kadar, infrastruktur identiti) dilaksanakan bersama resit dalam pendekatan tadbir urus anda.
 
-### Ada Lagi Soalan tentang Melindungi Ejen AI?
+### Ada Lagi Soalan tentang Mengamankan Ejen AI?
 
-Sertai [Discord Microsoft Foundry](https://aka.ms/ai-agents/discord) untuk berkenalan dengan pelajar lain, menghadiri sesi waktu pejabat dan mendapatkan jawapan kepada soalan anda tentang Ejen AI.
+Sertai [Discord Microsoft Foundry](https://aka.ms/ai-agents/discord) untuk berjumpa dengan pelajar lain, menghadiri waktu konsultasi dan mendapatkan jawapan kepada soalan anda tentang Ejen AI.
 
-## Melangkaui Pelajaran Ini
+## Di Luar Pelajaran Ini
 
-Pelajaran ini merangkumi penandatanganan resit tunggal dan jujukan berantai cincangan. Primitif yang sama boleh digabungkan menjadi beberapa corak yang lebih canggih, yang mungkin anda temui apabila pendekatan tadbir urus anda semakin matang:
+Pelajaran ini merangkumi tandatangan resit tunggal dan jujukan berantai cincangan. Primitif yang sama boleh digabungkan untuk membentuk beberapa corak lebih maju yang mungkin anda temui apabila pendekatan tadbir urus anda berkembang:
 
-- **Pendedahan terpilih.** Apabila medan resit dikomit secara berasingan (pepohon Merkle gaya RFC 6962), anda boleh mendedahkan medan tertentu kepada juruaudit tertentu dan membuktikan bahawa medan lain tidak berubah tanpa mendedahkannya. Berguna apabila resit yang sama perlu memenuhi audit menyeluruh (yang memerlukan kelengkapan) dan peraturan pengurangan data seperti GDPR (yang mahu juruaudit melihat sekadar yang perlu).
-- **Pembatalan resit.** Jika kunci penandatanganan dikompromi, anda memerlukan cara untuk menandakan semua resit yang ditandatangani oleh kunci itu sebagai tidak dipercayai mulai suatu masa tertentu. Corak standard: kunci penandatanganan berjangka pendek berserta senarai pembatalan yang diterbitkan, atau log ketelusan dengan entri pembatalan.
-- **Resit dua hala / tandatangan berasingan.** Sesetengah pelaksanaan membahagikan muatan bertandatangan kepada bahagian prapelaksanaan (`authorization_*`) dan pascapelaksanaan (`result_*`) dengan tandatangan berasingan, berguna apabila keputusan kebenaran dan hasil yang diperhatikan dihasilkan oleh pelaku yang berlainan atau pada masa yang berlainan. Ini boleh digabungkan secara tambahan di atas format resit yang diajar dalam pelajaran ini.
-- **Penggubahan muatan.** Resit mengedapkan apa sahaja bait yang anda letakkan dalam `result_hash`. Muatan dunia sebenar selalunya lebih kaya daripada hasil satu panggilan alat: penaakulan prakeputusan (ramalan model, pilihan yang dipertimbangkan, bukti dan kelengkapannya, pendekatan risiko, rantaian akauntabiliti, hasil gerbang) semuanya boleh diletakkan dalam muatan yang dimeterai oleh satu resit. Ini mengekalkan format resit yang minimum sambil membolehkan skema muatan berkembang mengikut domain.
-- **Pematuhan silang pelaksanaan.** Berbilang pelaksanaan bebas bagi format resit yang sama (Python, TypeScript, Rust, Go) mengesahkan satu sama lain menggunakan vektor ujian bersama. Jika anda membina pelaksanaan sendiri, pengesahan terhadap vektor yang diterbitkan mengesahkan keserasian wayar.
-- **Migrasi pascakuantum.** Ed25519 digunakan secara meluas hari ini tetapi tidak tahan kuantum. Label `alg` sahaja bukanlah migrasi: profil mesti mentakrifkan pengekodan kunci ML-DSA, bait bertandatangan kanonik, pengesahan, dasar pihak yang bergantung padanya, ketahanan terhadap penurunan taraf dan semantik peralihan. Rancang dan uji peralihan tandatangan berganda berdasarkan vektor bersama sebelum membuat tuntutan keserasian.
+- **Pendedahan terpilih.** Apabila medan resit dikomitkan secara berasingan (pepohon Merkle gaya RFC 6962), anda boleh mendedahkan medan tertentu kepada juruaudit tertentu dan membuktikan bahawa medan selebihnya tidak berubah tanpa mendedahkannya. Berguna apabila resit yang sama perlu memenuhi keperluan audit menyeluruh (yang menuntut kelengkapan) dan peraturan peminimuman data seperti GDPR (yang mahu juruaudit melihat sesedikit mungkin).
+- **Pembatalan resit.** Jika kunci tandatangan terjejas, anda memerlukan cara untuk menandakan semua resit yang ditandatangani dengan kunci itu sebagai tidak dipercayai mulai suatu masa tertentu. Corak standard: kunci tandatangan jangka pendek bersama senarai pembatalan yang diterbitkan, atau log ketelusan dengan entri pembatalan.
+- **Dua hala / resit tandatangan terpisah.** Sesetengah pelaksanaan membahagikan muatan yang ditandatangani kepada bahagian prapelaksanaan (`authorization_*`) dan pascapelaksanaan (`result_*`) dengan tandatangan berasingan; ini berguna apabila keputusan kebenaran dan hasil yang diperhatikan dihasilkan oleh pelaku berbeza atau pada masa yang berlainan. Corak ini boleh digabungkan secara tambahan di atas format resit yang diajar dalam pelajaran ini.
+- **Penggubahan muatan.** Resit mengunci apa sahaja bait yang anda masukkan `result_hash`. Muatan dunia sebenar selalunya lebih kaya daripada hasil satu panggilan alat: penaakulan prakeputusan (ramalan model, pilihan yang dipertimbangkan, bukti dan kelengkapannya, tahap risiko, rantaian akauntabiliti, hasil gerbang) semuanya boleh dimasukkan dalam muatan dan dikunci oleh satu resit. Ini memastikan format resit kekal minimum sambil membolehkan skema muatan berkembang mengikut bidang.
+- **Pematuhan silang pelaksanaan.** Pelbagai pelaksanaan bebas bagi format resit yang sama (Python, TypeScript, Rust, Go) saling mengesahkan menggunakan vektor ujian bersama. Jika anda membina pelaksanaan sendiri, pengesahan menggunakan vektor yang diterbitkan mengesahkan keserasian wayar.
+- **Migrasi pascakuantum.** Ed25519 digunakan secara meluas hari ini tetapi tidak tahan kuantum. Label `alg` sahaja bukanlah migrasi: profil mesti mentakrifkan pengekodan kunci ML-DSA, bait bertandatangan kanonik, pengesahan, dasar pihak yang bergantung padanya, ketahanan terhadap penurunan taraf dan semantik peralihan. Rancang dan uji peralihan tandatangan dwi berdasarkan vektor bersama sebelum membuat dakwaan keserasian.
 
 ## Sumber Tambahan
 
@@ -425,14 +425,14 @@ Pelajaran ini merangkumi penandatanganan resit tunggal dan jujukan berantai cinc
 - <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">AI Bertanggungjawab untuk Microsoft Foundry</a>
 - <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Algoritma Tandatangan Digital Lengkung Edwards (EdDSA)</a>
 - <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Skema Kanonisasi JSON (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Ketelusan Sijil</a> (pembinaan pepohon Merkle yang digunakan oleh resit pendedahan terpilih)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Resit Keputusan Boleh Disahkan di Luar Talian</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Ketelusan Sijil</a> (Pembinaan pepohon Merkle yang digunakan oleh resit pendedahan terpilih)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Resit Keputusan yang Boleh Disahkan Luar Talian</a>
 - <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Vektor ujian pematuhan silang pelaksanaan</a> untuk format resit yang digunakan dalam pelajaran ini (Apache-2.0)
 - <a href="https://pynacl.readthedocs.io/" target="_blank">Dokumentasi PyNaCl</a> (Ed25519 dalam Python)
 
 ## Pelajaran Sebelumnya
 
-[Mencipta Ejen AI Tempatan](../17-creating-local-ai-agents/README.md)
+[Mencipta Ejen AI Setempat](../17-creating-local-ai-agents/README.md)
 
 ---
 

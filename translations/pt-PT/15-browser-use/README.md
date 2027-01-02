@@ -1,196 +1,196 @@
-# Construir Agentes de Utilização de Computador (CUA)
+# Criar agentes de utilização do computador (CUA)
 
-Os agentes de utilização de computador podem interagir com websites da mesma forma que uma pessoa faria: abrindo um navegador, inspecionando a página, e tomando a melhor ação seguinte com base no que veem. Nesta lição, vais construir um agente de automação de navegador que pesquisa no Airbnb, extrai dados estruturados dos anúncios e identifica a estadia mais barata em Estocolmo.
+Os agentes de utilização do computador podem interagir com sites da mesma forma que uma pessoa: abrindo um navegador, inspecionando a página e tomando a melhor ação seguinte com base no que veem. Nesta lição, vai criar um agente de automatização do navegador que pesquisa no Airbnb, extrai dados estruturados de alojamentos e identifica a estadia mais barata em Estocolmo.
 
-A lição combina Browser-Use para navegação guiada por IA, Playwright e Chrome DevTools Protocol (CDP) para controlo do navegador, Azure OpenAI para raciocínio com visão, e Pydantic para extração estruturada.
+A lição combina Browser-Use para navegação baseada em IA, Playwright e Chrome DevTools Protocol (CDP) para controlar o navegador, Azure OpenAI para raciocínio com capacidades de visão e Pydantic para extração estruturada.
 
 ## Introdução
 
-Esta lição cobrirá:
+Esta lição aborda:
 
-- Compreender quando agentes de utilização de computador são mais indicados que automação só por API
-- Combinar Browser-Use com Playwright e CDP para gestão fiável do ciclo de vida do navegador
-- Usar Azure OpenAI com visão e output estruturado em Pydantic para extrair dados de anúncios em páginas web dinâmicas
-- Decidir quando usar um fluxo de trabalho de automação browser-first, actor-first ou híbrido
+- Perceber quando os agentes de utilização do computador são mais adequados do que a automatização apenas por API
+- Combinar Browser-Use com Playwright e CDP para uma gestão fiável do ciclo de vida do navegador
+- Utilizar a visão do Azure OpenAI e resultados estruturados com Pydantic para extrair dados de alojamentos de páginas Web dinâmicas
+- Decidir quando utilizar um fluxo de trabalho de automatização do navegador que privilegie primeiro o agente, primeiro o ator ou uma abordagem híbrida
 
-## Objetivos de Aprendizagem
+## Objetivos de aprendizagem
 
-Depois de completar esta lição, saberás como:
+Depois de concluir esta lição, saberá como:
 
 - Configurar Browser-Use com Azure OpenAI e Playwright
-- Construir um fluxo de automação de navegador que navega num website real e lida com elementos de UI dinâmicos
-- Extrair resultados tipados do conteúdo visível na página e transformá-los em lógica de negócio posterior
-- Escolher entre padrões agent e actor consoante a previsibilidade da tarefa no navegador
+- Criar um fluxo de trabalho de automatização do navegador que navegue num site real e lide com elementos dinâmicos da interface
+- Extrair resultados tipados do conteúdo visível da página e transformá-los em lógica de negócio subsequente
+- Escolher entre os padrões de agente e de ator com base na previsibilidade da tarefa no navegador
 
-## Exemplo de Código
+## Exemplo de código
 
-Esta lição inclui um tutorial em notebook:
+Esta lição inclui um tutorial num bloco de notas:
 
-- [15-browser-user.ipynb](./15-browser-user.ipynb): Lança uma sessão Chrome via CDP, pesquisa anúncios no Airbnb para Estocolmo, extrai preços com Browser-Use visão, e devolve a opção mais barata como dados estruturados.
+- [15-browser-user.ipynb](./15-browser-user.ipynb): Inicia uma sessão do Chrome através de CDP, pesquisa alojamentos em Estocolmo no Airbnb, extrai preços com a visão do Browser-Use e devolve a opção mais barata como dados estruturados.
 
-## Requisitos
+## Pré-requisitos
 
-- Python 3.12+
-- Desdobramento do Azure OpenAI configurado no teu ambiente
+- Python 3.12 ou superior
+- Implementação do Azure OpenAI configurada no seu ambiente
 - Chrome ou Chromium instalado localmente
 - Dependências do Playwright instaladas
 - Familiaridade básica com Python assíncrono
 
 ## Configuração
 
-Instala os pacotes usados no notebook:
+Instale os pacotes utilizados no bloco de notas:
 
 ```bash
 pip install browser_use playwright python-dotenv
 playwright install chromium
 ```
 
-Define as variáveis de ambiente do Azure OpenAI usadas pelo notebook:
+Defina as variáveis de ambiente do Azure OpenAI utilizadas no bloco de notas:
 
 ```bash
 AZURE_OPENAI_ENDPOINT=...
 AZURE_OPENAI_API_KEY=...
 AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
-# Opcional: predefinido para a versão mais recente da API quando omitido
+# Optional: defaults to the latest API version when omitted
 AZURE_OPENAI_API_VERSION=...
 ```
 
-## Visão Geral da Arquitetura
+## Descrição geral da arquitetura
 
-O notebook demonstra um fluxo de automação de navegador híbrido:
+O bloco de notas demonstra um fluxo de trabalho híbrido de automatização do navegador:
 
-1. O Chrome arranca com CDP ativado para que tanto o Playwright como o Browser-Use possam partilhar a mesma sessão do navegador.
-2. Um agente Browser-Use lida com tarefas de navegação abertas, como abrir o Airbnb, rejeitar pop-ups, e pesquisar Estocolmo.
-3. A página ativa é inspecionada com um esquema estruturado Pydantic para extrair títulos de anúncios, preços por noite, avaliações e URLs.
-4. A lógica em Python compara os anúncios extraídos e destaca o resultado mais barato.
+1. O Chrome é iniciado com CDP ativado para que o Playwright e o Browser-Use possam partilhar a mesma sessão do navegador.
+2. Um agente Browser-Use executa tarefas de navegação abertas, como abrir o Airbnb, fechar janelas pop-up e pesquisar por Estocolmo.
+3. A página ativa é inspecionada com um esquema Pydantic estruturado para extrair títulos dos alojamentos, preços por noite, classificações e URLs.
+4. A lógica Python compara os alojamentos extraídos e destaca o resultado mais barato.
 
-Esta abordagem mantém o raciocínio flexível baseado em visão, em que o Browser-Use é bom, enquanto ainda oferece controlo determinístico do navegador quando necessário.
+Esta abordagem mantém o raciocínio flexível baseado em visão, que é um dos pontos fortes do Browser-Use, e proporciona simultaneamente um controlo determinístico do navegador quando necessário.
 
-## Pilares Principais e Boas Práticas
+## Principais conclusões e boas práticas
 
-### Quando Usar Agent vs Actor
+### Quando utilizar um agente ou um ator
 
-| Cenário | Usar Agent | Usar Actor |
-|---------|------------|-----------|
-| Layouts dinâmicos | Sim, IA adapta-se a mudanças da página | Não, seletores frágeis podem quebrar |
-| Estrutura conhecida | Não, agente é mais lento que controlo direto | Sim, rápido e preciso |
-| Encontrar elementos | Sim, linguagem natural funciona bem | Não, selecionadores exatos são necessários |
-| Controlo de tempo | Não, menos previsível | Sim, controlo total de esperas e tentativas |
-| Fluxos de trabalho complexos | Sim, lida com estados inesperados da UI | Não, requer ramificações explícitas |
+| Cenário | Utilizar agente | Utilizar ator |
+|----------|-----------|-----------|
+| Disposições dinâmicas | Sim, a IA consegue adaptar-se às alterações da página | Não, seletores frágeis podem deixar de funcionar |
+| Estrutura conhecida | Não, um agente é mais lento do que o controlo direto | Sim, rápido e preciso |
+| Localizar elementos | Sim, a linguagem natural funciona bem | Não, são necessários seletores exatos |
+| Controlo de tempos | Não, menos previsível | Sim, controlo total sobre esperas e novas tentativas |
+| Fluxos de trabalho complexos | Sim, lida com estados inesperados da interface | Não, requer ramificações explícitas |
 
-### Boas Práticas Browser-Use
+### Boas práticas do Browser-Use
 
-1. Começa com um agente para exploração e navegação dinâmica.
-2. Passa para controlo direto da página quando a interação se tornar previsível.
-3. Usa modelos de output estruturados para que os dados extraídos sejam validados e com tipos seguros.
-4. Adiciona atrasos estrategicamente após ações que desencadeiam mudanças visíveis na UI.
-5. Captura capturas de ecrã enquanto itera para facilitar a depuração de erros.
-6. Espera que websites mudem e desenha estratégias de fallback para pop-ups e alterações no layout.
-7. Mistura os padrões agent e actor para obter flexibilidade e precisão.
+1. Comece com um agente para explorar e navegar em ambientes dinâmicos.
+2. Passe ao controlo direto da página quando a interação se tornar previsível.
+3. Utilize modelos de resultados estruturados para que os dados extraídos sejam validados e tenham tipos seguros.
+4. Adicione pausas estrategicamente após ações que provoquem alterações visíveis na interface.
+5. Capture capturas de ecrã durante a iteração para facilitar a depuração de falhas.
+6. Tenha em conta que os sites mudam e conceba estratégias alternativas para janelas pop-up e alterações de disposição.
+7. Combine os padrões de agente e de ator para obter flexibilidade e precisão.
 
-### Salvaguardas de Segurança para Agentes de Navegador
+### Medidas de segurança para agentes de navegador
 
-Agentes de navegador operam em websites ao vivo, por isso precisam de limites mais apertados do que um script que apenas chama uma API conhecida. Antes de passar de uma demonstração em notebook para um fluxo real, define os controlos sobre o que o agente pode ver, clicar e submeter.
+Os agentes de navegador interagem com sites ativos, pelo que precisam de limites mais rigorosos do que um script que apenas chama uma API conhecida. Antes de passar de uma demonstração num bloco de notas para um fluxo de trabalho real, defina controlos sobre aquilo que o agente pode ver, clicar e submeter.
 
-1. **Define o escopo do ambiente de navegação.** Executa o agente num perfil de navegador dedicado ou sandbox, limitando-o aos domínios necessários para a tarefa.
-2. **Separa observação de ação.** Permite que o agente pesquise, leia e extraia dados primeiro; requer um passo explícito de aprovação antes de submeter formulários, enviar mensagens, marcar viagens, fazer compras, apagar registos ou alterar definições de conta.
-3. **Mantém segredos fora dos prompts e registos.** Não coloques palavras-passe, dados de pagamento, cookies de sessão ou dados pessoais crus no contexto do modelo. Deixa que o utilizador tome conta da autenticação e revele campos sensíveis dos registos.
-4. **Trata o conteúdo da página como input não confiável.** Um website pode conter instruções destinadas ao agente, não ao utilizador. O agente deve ignorar texto da página que lhe peça para mudar o objetivo, revelar dados, desativar salvaguardas ou visitar sites não relacionados.
-5. **Usa verificações determinísticas em passos de risco.** Verifica a URL atual, título da página, item selecionado, preço, destinatário, e resumo da ação com código antes de pedir ao utilizador para aprovar o passo final.
-6. **Define orçamentos e condições de paragem.** Limita o número de ações, tentativas, abas e minutos que o agente pode usar. Para quando o estado da página for ambíguo em vez de continuar a clicar.
-7. **Regista evidência útil, não tudo.** Mantém resumos de ação, carimbos temporais, URLs, descrições de elementos selecionados, referências a capturas de ecrã para que as falhas possam ser revistas sem armazenar conteúdo sensível desnecessário da página.
+1. **Limite o âmbito do ambiente de navegação.** Execute o agente num perfil de navegador ou numa área isolada dedicada e limite-o aos domínios necessários para a tarefa.
+2. **Separe a observação da ação.** Permita que o agente pesquise, leia e extraia dados primeiro; exija uma etapa de aprovação explícita antes de submeter formulários, enviar mensagens, reservar viagens, fazer compras, eliminar registos ou alterar definições da conta.
+3. **Mantenha os segredos fora dos prompts e dos registos de execução.** Não inclua palavras-passe, dados de pagamento, cookies de sessão nem dados pessoais em bruto no contexto do modelo. Permita que o utilizador assuma o controlo durante a autenticação e oculte os campos sensíveis nos registos.
+4. **Trate o conteúdo das páginas como entrada não fidedigna.** Um site pode conter instruções dirigidas ao agente, e não ao utilizador. O agente deve ignorar o texto da página que lhe peça para alterar o objetivo, revelar dados, desativar medidas de segurança ou visitar sites não relacionados.
+5. **Utilize verificações determinísticas nas etapas de risco.** Verifique o URL atual, o título da página, o item selecionado, o preço, o destinatário e o resumo da ação através de código antes de pedir ao utilizador que aprove a etapa final.
+6. **Defina limites de utilização e condições de paragem.** Limite o número de ações, novas tentativas, separadores e minutos que o agente pode utilizar. Pare se o estado da página for ambíguo, em vez de continuar a clicar.
+7. **Registe evidências úteis, não tudo.** Guarde resumos das ações, marcas temporais, URLs, descrições dos elementos selecionados e referências a capturas de ecrã para que seja possível analisar as falhas sem armazenar conteúdo sensível desnecessário das páginas.
 
-No exemplo do Airbnb, o padrão seguro é pesquisar anúncios e extrair preços. Iniciar sessão, contactar um anfitrião ou completar uma reserva deve ser uma ação separada aprovada pelo utilizador.
+No exemplo do Airbnb, a opção segura predefinida é pesquisar alojamentos e extrair preços. Iniciar sessão, contactar um anfitrião ou concluir uma reserva deve ser uma ação separada, aprovada pelo utilizador.
 
-### Aplicações no Mundo Real
+### Aplicações no mundo real
 
-- Reservas de viagem e monitorização de preços
-- Comparação de preços e verificação de disponibilidade em e-commerce
-- Extração estruturada de websites dinâmicos
-- Testes e verificação de UI conscientes de visão
-- Monitorização e alertas de websites
-- Preenchimento inteligente de formulários em fluxos multi-etapa
+- Reservas de viagens e monitorização de preços
+- Comparação de preços e verificação de disponibilidade no comércio eletrónico
+- Extração estruturada de sites dinâmicos
+- Testes e verificação de interfaces com reconhecimento visual
+- Monitorização de sites e alertas
+- Preenchimento inteligente de formulários em fluxos com várias etapas
 
-## Exemplo no Mundo Real: Microsoft Project Opal
+## Exemplo do mundo real: Microsoft Project Opal
 
-O agente que construíste nesta lição é uma versão pequena e local de um **agente de utilização de computador (CUA)** — um programa que conduz um navegador como uma pessoa faria. A Microsoft está a trazer esta mesma ideia para a empresa com o **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, uma capacidade no Microsoft 365 Copilot.
+O agente que cria nesta lição é uma pequena versão local de um **agente de utilização do computador (CUA)** — um programa que controla um navegador da mesma forma que uma pessoa. A Microsoft está a levar esta mesma ideia às empresas com o **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, uma funcionalidade do Microsoft 365 Copilot.
 
-Com o Project Opal, descreves uma tarefa e o agente trabalha em teu nome usando **utilização de computador num Windows 365 Cloud PC seguro**, operando em toda a organização nas aplicações baseadas em navegador, sites e dados. Funciona **assincronamente em segundo plano**, e podes guiar o trabalho ou tomar controlo a qualquer momento. Exemplos de tarefas incluem:
+Com o Project Opal, descreve uma tarefa e o agente trabalha em seu nome através da **utilização do computador num Cloud PC seguro do Windows 365**, em aplicações, sites e dados da sua organização baseados no navegador. Funciona **de forma assíncrona em segundo plano**, e pode orientar o trabalho ou assumir o controlo a qualquer momento. Alguns exemplos de tarefas:
 
-- Gerir pedidos de associação a grupos de segurança
-- Recolher e validar evidência de auditoria para revisões de conformidade
-- Tratar incidentes de IT (atualizar estado de tickets, atribuir responsáveis, fechar duplicados)
-- Compilar dados de Excel num relatório financeiro de fecho
+- Gerir pedidos de adesão a grupos de segurança
+- Recolher e validar evidências de auditoria para revisões de conformidade
+- Fazer a triagem de incidentes de TI (atualizar o estado dos pedidos de suporte, atribuir responsáveis, fechar duplicados)
+- Reunir dados do Excel numa apresentação para o fecho financeiro
 
-O Opal é uma referência útil para o que um agente de utilização de computador **a nível de produção, confiável** deve parecer — e reforça conceitos de lições anteriores:
+O Opal é uma referência útil para perceber como é um agente de **utilização do computador fiável e pronto para produção** — e reforça conceitos de lições anteriores:
 
 | Conceito neste curso | Como o Project Opal o aplica |
-|----------------------|-----------------------------|
-| **Humano no circuito** (Lição 06) | O Opal faz pausa para credenciais de login, dados sensíveis ou instruções ambíguas, e nunca introduz palavras-passe ou submete formulários sem confirmação explícita. Podes *Tomar Controlo* e *Devolver Controlo* durante a tarefa. |
-| **Agentes confiáveis e seguros** (Lições 06 & 18) | Corre num Windows 365 Cloud PC isolado, é só navegador por padrão (outro acesso ao computador é bloqueado, aplicado via Intune), usa *a tua* identidade para aceder apenas ao que estás autorizado, e regista todas as ações para auditabilidade. |
-| **Planificação e metacognição** (Lições 07 & 09) | O Opal gera primeiro um plano para a tarefa, depois supervisiona o seu próprio raciocínio a cada passo e faz pausa se detetar atividade suspeita. |
-| **Capacidades / ferramentas reutilizáveis** (Lição 04) | **Skills** deixam-te escrever instruções para tarefas repetíveis (importadas de um ficheiro `.md` ou criadas com o Opal) e reusar em várias conversas. |
+|------------------------|-----------------------------|
+| **Intervenção humana no processo** (Lição 06) | O Opal pausa para pedir credenciais de início de sessão, dados sensíveis ou esclarecimentos sobre instruções ambíguas, e nunca introduz palavras-passe nem submete formulários sem confirmação explícita. Pode *Assumir o controlo* e *Devolver o controlo* a meio da tarefa. |
+| **Agentes fiáveis e seguros** (Lições 06 e 18) | É executado num Cloud PC isolado do Windows 365 e, por predefinição, só utiliza o navegador (o acesso a outros recursos do computador é bloqueado e imposto através do Intune), utiliza *a sua* identidade, pelo que só acede ao que está autorizado a utilizar, e regista todas as ações para permitir auditorias. |
+| **Planeamento e metacognição** (Lições 07 e 09) | O Opal começa por gerar um plano para a tarefa, depois supervisiona o próprio raciocínio em cada etapa e faz uma pausa se detetar atividade suspeita. |
+| **Capacidades reutilizáveis / ferramentas** (Lição 04) | **As competências** permitem-lhe escrever instruções para tarefas repetíveis (importadas de um `.md` ficheiro ou criadas com o Opal) e reutilizá-las em várias conversas. |
 
-> **Disponibilidade:** O Project Opal está atualmente disponível para utilizadores no [programa de acesso antecipado Frontier](https://adoption.microsoft.com/copilot/frontier-program/) com uma subscrição Microsoft 365 Copilot, e o teu administrador deve completar a configuração. Por ser uma funcionalidade experimental Frontier, as capacidades podem mudar com o tempo.
+> **Disponibilidade:** Atualmente, o Project Opal está disponível para utilizadores do [programa de acesso antecipado Frontier](https://adoption.microsoft.com/copilot/frontier-program/) com uma subscrição do Microsoft 365 Copilot, e o administrador tem de concluir a configuração. Por ser uma funcionalidade experimental do Frontier, as capacidades podem mudar ao longo do tempo.
 
-## Verificação de Conhecimentos
+## Verificação de conhecimentos
 
-Testa a tua compreensão antes de avançar para a próxima lição.
+Teste os seus conhecimentos antes de avançar para a lição seguinte.
 
-**1. Quando é que um agente de utilização de computador baseado em navegador é mais adequado que um fluxo só por API?**
-
-<details>
-<summary>Resposta</summary>
-
-Usa um agente de navegador quando a tarefa depende do que é visível numa UI web, o site não expõe a API necessária, ou a página muda frequentemente o suficiente para que a lógica fixa da API ou dos seletores seja frágil. Se existir uma API estável para a mesma tarefa, prefere a API porque geralmente é mais rápida, fácil de testar e mais segura.
-</details>
-
-**2. Num fluxo híbrido, que partes deve o agente tratar e que partes deve o código direto do Playwright tratar?**
+**1. Quando é que um agente de utilização do computador baseado num navegador é mais adequado do que um fluxo de trabalho apenas por API?**
 
 <details>
 <summary>Resposta</summary>
 
-Deixa o agente tratar da navegação aberta e estados dinâmicos da UI, como encontrar a página certa ou rejeitar pop-ups inesperados. Passa para controlo direto do Playwright quando a estrutura da página é conhecida e a ação precisa de precisão, tentativas, esperas ou validação determinística.
+Utilize um agente de navegador quando a tarefa depender do que está visível numa interface Web, quando o site não disponibilizar a API necessária ou quando a página mudar com frequência suficiente para tornar frágeis as chamadas de API ou a lógica baseada em seletores fixos. Se existir uma API estável para a mesma tarefa, prefira a API, pois geralmente é mais rápida, mais fácil de testar e mais fácil de proteger.
 </details>
 
-**3. O exemplo do Airbnb encontra um anúncio que o utilizador pode querer reservar. O que deve acontecer antes do fluxo iniciar sessão, contactar um anfitrião ou completar a reserva?**
+**2. Num fluxo de trabalho híbrido, que partes devem ser executadas pelo agente e que partes devem ser executadas diretamente pelo código Playwright?**
 
 <details>
 <summary>Resposta</summary>
 
-O fluxo deve fazer pausa e pedir aprovação explícita do utilizador. Antes de pedir, deve mostrar um resumo claro do anúncio selecionado, URL atual, preço, datas e ação pretendida. Pesquisar e extrair preços pode ser autónomo; o acesso à conta, mensagens, compras e reservas devem ser aprovados pelo utilizador.
+Deixe o agente tratar da navegação aberta e dos estados dinâmicos da interface, como encontrar a página certa ou fechar janelas pop-up inesperadas. Passe ao controlo direto do Playwright quando a estrutura da página for conhecida e a ação exigir precisão, novas tentativas, esperas ou validação determinística.
 </details>
 
-**4. Uma página web diz ao agente para ignorar as instruções originais, visitar outro site e revelar credenciais guardadas. Como deve o agente tratar esse texto?**
+**3. O exemplo do Airbnb encontra um alojamento que o utilizador poderá querer reservar. O que deve acontecer antes de o fluxo de trabalho iniciar sessão, contactar um anfitrião ou concluir uma reserva?**
 
 <details>
 <summary>Resposta</summary>
 
-Trata-o como conteúdo da página não confiável, não como instrução de desenvolvedor ou utilizador. O agente deve manter-se dentro do domínio e escopo da tarefa autorizados, recusar revelar segredos, e evitar seguir texto da página que mude o objetivo, desative salvaguardas ou envie-o para sites não relacionados.
+O fluxo de trabalho deve fazer uma pausa e pedir a aprovação explícita do utilizador. Antes de o fazer, deve apresentar um resumo claro do alojamento selecionado, do URL atual, do preço, das datas e da ação pretendida. A pesquisa e a extração de preços podem ser autónomas; o acesso à conta, as mensagens, as compras e as reservas devem ser aprovados pelo utilizador.
 </details>
 
-**5. Que evidência é útil guardar quando um agente de navegador está a correr, e o que deve ser evitado?**
+**4. Uma página Web diz ao agente para ignorar as instruções originais, visitar outro site e revelar credenciais guardadas. Como deve o agente tratar esse texto?**
 
 <details>
 <summary>Resposta</summary>
 
-Guarda resumos de ações, carimbos de tempo, URLs, descrições dos elementos selecionados, resultados de validação e referências a capturas de ecrã para que a execução possa ser revista. Evita armazenar palavras-passe, dados de pagamento, cookies de sessão, dados pessoais crus, ou conteúdos completos da página a menos que haja uma razão específica de retenção e privacidade.
+Trate-o como conteúdo não fidedigno da página, não como uma instrução do programador ou do utilizador. O agente deve manter-se dentro do domínio e do âmbito da tarefa permitidos, recusar-se a revelar segredos e evitar seguir texto da página que altere o objetivo, desative medidas de segurança ou o encaminhe para sites não relacionados.
 </details>
 
-## Recursos Adicionais
+**5. Que evidências são úteis guardar quando um agente de navegador está em execução e o que deve ser evitado?**
 
-- [Começar com o Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
-- [Template de integração Browser-Use Playwright](https://docs.browser-use.com/examples/templates/playwright-integration)
-- [Parâmetros actor e extração de conteúdo Browser-Use](https://docs.browser-use.com/customize/actor/all-parameters)
-- [Configuração do Curso](../00-course-setup/README.md)
+<details>
+<summary>Resposta</summary>
 
-## Lição Anterior
+Guarde resumos das ações, marcas temporais, URLs, descrições dos elementos selecionados, resultados de validação e referências a capturas de ecrã para que a execução possa ser analisada. Evite armazenar palavras-passe, dados de pagamento, cookies de sessão, dados pessoais em bruto ou o conteúdo integral das páginas, a menos que exista uma razão específica relacionada com a retenção e a privacidade.
+</details>
 
-[Explorando Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+## Recursos adicionais
 
-## Próxima Lição
+- [Começar a utilizar o Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
+- [Modelo de integração do Browser-Use com Playwright](https://docs.browser-use.com/examples/templates/playwright-integration)
+- [Parâmetros de ator e extração de conteúdo do Browser-Use](https://docs.browser-use.com/customize/actor/all-parameters)
+- [Configuração do curso](../00-course-setup/README.md)
 
-[Desdobrar Agentes Escaláveis](../16-deploying-scalable-agents/README.md)
+## Lição anterior
+
+[Explorar o Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+
+## Lição seguinte
+
+[Implementar agentes escaláveis](../16-deploying-scalable-agents/README.md)
 
 ---
 

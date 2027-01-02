@@ -1,24 +1,24 @@
-# नोटबुक संरचना
+# नोटबुक की संरचना
 
-Jupyter नोटबुक इस उच्च-स्तरीय रूपरेखा वाले JSON दस्तावेज़ होते हैं:
+Jupyter नोटबुक इस उच्च-स्तरीय संरचना वाले JSON दस्तावेज़ होते हैं:
 
-- `nbformat` and `nbformat_minor`
+- `nbformat` और `nbformat_minor`
 - `metadata`
-- `cells` (a list of markdown and code cells)
+- `cells` (मार्कडाउन और कोड सेल की एक सूची)
 
-When editing `.ipynb` files programmatically:
+प्रोग्रामेटिक रूप से `.ipynb` फ़ाइलों में संपादन करते समय:
 
-- टेम्पलेट से `nbformat` और `nbformat_minor` को संरक्षित रखें।
-- `cells` को एक क्रमबद्ध सूची के रूप में रखें; जब तक इरादा न हो, पुनःक्रमित न करें।
-- कोड सेल्स के लिए, अज्ञात होने पर `execution_count` को `null` पर सेट करें।
-- कोड सेल्स के लिए, स्कैफ़ोल्डिंग करते समय `outputs` को एक खाली सूची पर सेट करें।
-- मार्कडाउन सेल्स के लिए, `cell_type="markdown"` और `metadata={}` रखें।
+- टेम्पलेट से `nbformat` और `nbformat_minor` को सुरक्षित रखें।
+- को `cells` एक क्रमबद्ध सूची के रूप में रखें; जानबूझकर ऐसा न करना हो, तो क्रम न बदलें।
+- कोड सेल के लिए, `execution_count` को `null` अज्ञात होने पर सेट करें।
+- कोड सेल के लिए, `outputs` स्कैफ़ोल्डिंग करते समय एक खाली सूची पर सेट करें।
+- मार्कडाउन सेल के लिए, `cell_type="markdown"` को बनाए रखें `metadata={}`.
 
-Prefer scaffolding from the bundled templates or `new_notebook.py` (for example, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) instead of hand-authoring raw notebook JSON.
+बंडल किए गए टेम्पलेट से या `new_notebook.py` (उदाहरण के लिए, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) कच्चे नोटबुक JSON को हाथ से लिखने के बजाय इसका उपयोग करें।
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-अस्वीकरण:
-यह दस्तावेज़ AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके अनूदित किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान रखें कि स्वचालित अनुवादों में त्रुटियाँ या असंगतियाँ हो सकती हैं। मूल भाषा में उपलब्ध दस्तावेज़ को अधिकारिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
+**अस्वीकरण**:
+इस दस्तावेज़ का अनुवाद AI अनुवाद सेवा [Co-op Translator](https://github.com/Azure/co-op-translator) का उपयोग करके किया गया है। जबकि हम सटीकता के लिए प्रयास करते हैं, कृपया ध्यान दें कि स्वचालित अनुवादों में त्रुटियाँ या अशुद्धियाँ हो सकती हैं। मूल दस्तावेज़ अपनी मूल भाषा में ही प्रामाणिक स्रोत माना जाना चाहिए। महत्वपूर्ण जानकारी के लिए, पेशेवर मानव अनुवाद की सिफारिश की जाती है। इस अनुवाद के उपयोग से उत्पन्न किसी भी गलतफहमी या गलत व्याख्या के लिए हम उत्तरदायी नहीं हैं।
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

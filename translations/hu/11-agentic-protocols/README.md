@@ -1,191 +1,191 @@
-# Agentikus protokollok használata (MCP, A2A és NLWeb)
+# Ügynökalapú protokollok használata (MCP, A2A és NLWeb)
 
-[![Agentikus protokollok](../../../translated_images/hu/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Ügynökalapú protokollok](../../../translated_images/hu/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(A lecke videójának megtekintéséhez kattintson a fenti képre)_
+> _(Kattints a fenti képre a lecke videójának megtekintéséhez)_
 
-Ahogy egyre elterjedtebbé válik a mesterséges intelligencia által vezérelt ügynökök használata, úgy nő az igény az olyan protokollokra is, amelyek biztosítják a szabványosítást és a biztonságot, valamint támogatják a nyílt innovációt. Ebben a leckében 3, ezt az igényt kielégíteni kívánó protokollt mutatunk be: a Model Context Protocolt (MCP), az Agent to Agent (A2A) protokollt és a Natural Language Webet (NLWeb).
+A mesterségesintelligencia-ügynökök használatának terjedésével egyre nagyobb szükség van olyan protokollokra, amelyek biztosítják a szabványosítást és a biztonságot, valamint támogatják a nyílt innovációt. Ebben a leckében három, ezt az igényt kielégíteni kívánó protokollt mutatunk be: a Model Context Protocolt (MCP), az Agent-to-Agent protokollt (A2A) és a Natural Language Webet (NLWeb).
 
 ## Bevezetés
 
-Ebben a leckében a következőkről lesz szó:
+Ebben a leckében a következőket tekintjük át:
 
-• Hogyan teszi lehetővé az **MCP**, hogy a mesterséges intelligencia által vezérelt ügynökök külső eszközökhöz és adatokhoz férjenek hozzá a felhasználói feladatok elvégzéséhez.
+• Hogyan teszi lehetővé az **MCP** a mesterségesintelligencia-ügynökök számára a külső eszközökhöz és adatokhoz való hozzáférést a felhasználói feladatok elvégzéséhez.
 
-• Hogyan teszi lehetővé az **A2A** a különböző, mesterséges intelligencia által vezérelt ügynökök közötti kommunikációt és együttműködést.
+• Hogyan teszi lehetővé az **A2A** a különböző mesterségesintelligencia-ügynökök közötti kommunikációt és együttműködést.
 
-• Hogyan hoz létre az **NLWeb** természetes nyelvű felületeket bármely webhelyen, lehetővé téve, hogy a mesterséges intelligencia által vezérelt ügynökök felfedezzék és használják a tartalmat.
+• Hogyan biztosít az **NLWeb** természetes nyelvű felületeket bármely webhelyen, lehetővé téve a mesterségesintelligencia-ügynökök számára a tartalmak felfedezését és az azokkal való interakciót.
 
 ## Tanulási célok
 
-• **Azonosítsa** az MCP, az A2A és az NLWeb alapvető célját és előnyeit a mesterséges intelligencia által vezérelt ügynökök kontextusában.
+• **Azonosítsd** az MCP, az A2A és az NLWeb alapvető célját és előnyeit a mesterségesintelligencia-ügynökök kontextusában.
 
-• **Magyarázza el**, hogyan könnyíti meg az egyes protokollok az LLM-ek, az eszközök és más ügynökök közötti kommunikációt és interakciót.
+• **Magyarázd el,** hogyan segíti elő az egyes protokollok az LLM-ek, az eszközök és más ügynökök közötti kommunikációt és interakciót.
 
-• **Ismerje fel**, hogy az egyes protokollok milyen különböző szerepet töltenek be összetett, ügynökalapú rendszerek létrehozásában.
+• **Ismerd fel,** milyen különálló szerepet töltenek be az egyes protokollok összetett ügynökalapú rendszerek létrehozásában.
 
 ## Model Context Protocol
 
-A **Model Context Protocol (MCP)** egy nyílt szabvány, amely szabványos módot biztosít arra, hogy az alkalmazások kontextust és eszközöket tegyenek elérhetővé az LLM-ek számára. Ez egyfajta „univerzális adaptert” biztosít a különböző adatforrásokhoz és eszközökhöz, amelyekhez a mesterséges intelligencia által vezérelt ügynökök egységes módon csatlakozhatnak.
+A **Model Context Protocol (MCP)** egy nyílt szabvány, amely szabványos módot biztosít arra, hogy az alkalmazások kontextust és eszközöket tegyenek elérhetővé az LLM-ek számára. Ez egyfajta „univerzális adaptert” kínál a különböző adatforrásokhoz és eszközökhöz, amelyekhez a mesterségesintelligencia-ügynökök egységes módon csatlakozhatnak.
 
-Tekintsük át az MCP összetevőit, a közvetlen API-használattal szembeni előnyeit, valamint egy példát arra, hogyan használhatnak a mesterséges intelligencia által vezérelt ügynökök egy MCP-kiszolgálót.
+Nézzük meg az MCP összetevőit, a közvetlen API-használathoz képesti előnyeit, valamint egy példát arra, hogyan használhatnak a mesterségesintelligencia-ügynökök egy MCP-kiszolgálót.
 
 ### Az MCP alapvető összetevői
 
-Az MCP **kliens-kiszolgáló architektúrában** működik, alapvető összetevői pedig a következők:
+Az MCP **kliens-kiszolgáló architektúrával** működik, alapvető összetevői pedig a következők:
 
-• A **gazdagépek** olyan LLM-alkalmazások (például egy VSCode-hoz hasonló kódszerkesztő), amelyek elindítják a kapcsolatokat egy MCP-kiszolgálóval.
+• **Gazdák** az LLM-alkalmazások, (például egy kódszerkesztő, mint a VSCode,) amelyek kapcsolatot kezdeményeznek egy MCP-kiszolgálóval.
 
-• A **kliensek** a gazdaalkalmazáson belüli összetevők, amelyek egy-egy kapcsolatot tartanak fenn a kiszolgálókkal.
+• **Kliensek** a gazdaalkalmazáson belüli összetevők, amelyek egy-egy kapcsolatot tartanak fenn a kiszolgálókkal.
 
-• A **kiszolgálók** olyan könnyűsúlyú programok, amelyek meghatározott képességeket tesznek elérhetővé.
+• **Kiszolgálók** olyan könnyűsúlyú programok, amelyek meghatározott képességeket tesznek elérhetővé.
 
-A protokoll három alapvető primitívet is meghatároz, amelyek egy MCP-kiszolgáló képességeit jelentik:
+A protokoll három alapvető primitívet tartalmaz, amelyek az MCP-kiszolgáló képességeit jelentik:
 
-• **Eszközök**: Ezek különálló műveletek vagy függvények, amelyeket egy mesterséges intelligencia által vezérelt ügynök hívhat meg egy művelet elvégzéséhez. Egy időjárási szolgáltatás például elérhetővé teheti az „időjárás lekérése” eszközt, egy e-kereskedelmi kiszolgáló pedig a „termék megvásárlása” eszközt. Az MCP-kiszolgálók a képességeik listájában feltüntetik az egyes eszközök nevét, leírását, valamint bemeneti és kimeneti sémáját.
+• **Eszközök**: Ezek olyan elkülönült műveletek vagy függvények, amelyeket egy mesterségesintelligencia-ügynök meghívhat egy művelet végrehajtásához. Például egy időjárási szolgáltatás elérhetővé teheti a „get weather” eszközt, egy e-kereskedelmi kiszolgáló pedig a „purchase product” eszközt. Az MCP-kiszolgálók a képességeik felsorolásában közzéteszik az egyes eszközök nevét, leírását és bemeneti/és kimeneti sémáját.
 
-• **Erőforrások**: Ezek olyan csak olvasható adatelemek vagy dokumentumok, amelyeket egy MCP-kiszolgáló biztosíthat, és amelyeket a kliensek igény szerint lekérhetnek. Ilyenek például a fájlok tartalmai, az adatbázisrekordok vagy a naplófájlok. Az erőforrások lehetnek szövegesek (például kód vagy JSON), illetve binárisak (például képek vagy PDF-fájlok).
+• **Erőforrások**: Ezek olyan csak olvasható adatelemek vagy dokumentumok, amelyeket egy MCP-kiszolgáló biztosíthat, és amelyeket a kliensek igény szerint lekérhetnek. Ilyenek például a fájltartalmak, adatbázisrekordok vagy naplófájlok. Az erőforrások lehetnek szövegesek, (például kód vagy JSON,) illetve binárisak, (például képek vagy PDF-fájlok.).
 
-• **Promptok**: Ezek előre meghatározott sablonok, amelyek javasolt promptokat biztosítanak, és összetettebb munkafolyamatokat tesznek lehetővé.
+• **Promptok**: Ezek előre meghatározott sablonok, amelyek javasolt promptokat kínálnak, és összetettebb munkafolyamatokat tesznek lehetővé.
 
 ### Az MCP előnyei
 
-Az MCP jelentős előnyöket kínál a mesterséges intelligencia által vezérelt ügynökök számára:
+Az MCP jelentős előnyöket kínál a mesterségesintelligencia-ügynökök számára:
 
-• **Dinamikus eszközfelderítés**: Az ügynökök dinamikusan megkaphatják a kiszolgálón elérhető eszközök listáját, valamint azok leírását. Ez eltér a hagyományos API-któl, amelyek integrálásához gyakran statikus kódolás szükséges, így bármilyen API-módosítás kódfrissítést tesz szükségessé. Az MCP „egyszeri integrációt” kínál, ami nagyobb alkalmazkodóképességet biztosít.
+• **Dinamikus eszközfelderítés**: Az ügynökök dinamikusan megkaphatják a kiszolgálón elérhető eszközök listáját, valamint azok leírását. Ez eltér a hagyományos API-któl, amelyek integrálásához gyakran statikus kódolás szükséges, vagyis minden API-módosítás kódfrissítést igényel. Az MCP „egyszeri integrációt” kínál, ami nagyobb alkalmazkodóképességet biztosít.
 
-• **Együttműködés különböző LLM-ekkel**: Az MCP különböző LLM-ekkel működik, így rugalmasan válthatunk az alapmodellek között a jobb teljesítmény kiértékelése érdekében.
+• **Együttműködés különböző LLM-ekkel**: Az MCP különböző LLM-ekkel működik, így rugalmasan válthatunk az alapmodellek között, hogy kiértékeljük, melyik teljesít jobban.
 
-• **Szabványosított biztonság**: Az MCP szabványos hitelesítési módszert tartalmaz, ami javítja a méretezhetőséget további MCP-kiszolgálókhoz való hozzáférés hozzáadásakor. Ez egyszerűbb, mint a különböző hagyományos API-khoz tartozó eltérő kulcsok és hitelesítési típusok kezelése.
+• **Szabványosított biztonság**: Az MCP szabványos hitelesítési módszert tartalmaz, ami megkönnyíti a bővíthetőséget további MCP-kiszolgálók hozzáférésének hozzáadásakor. Ez egyszerűbb, mint a különböző hagyományos API-khoz tartozó kulcsok és hitelesítési típusok kezelése.
 
-### Példa az MCP használatára
+### MCP-példa
 
 ![MCP-diagram](../../../translated_images/hu/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Képzeljük el, hogy egy felhasználó egy MCP-alapú mesterségesintelligencia-asszisztenssel szeretne repülőjegyet foglalni.
+Képzeld el, hogy egy felhasználó egy MCP-alapú mesterségesintelligencia-asszisztens segítségével szeretne repülőjegyet foglalni.
 
 1. **Kapcsolódás**: A mesterségesintelligencia-asszisztens (az MCP-kliens) csatlakozik egy légitársaság által biztosított MCP-kiszolgálóhoz.
 
-2. **Eszközfelderítés**: A kliens megkérdezi a légitársaság MCP-kiszolgálójától: „Milyen eszközök állnak rendelkezésre?” A kiszolgáló olyan eszközöket sorol fel, mint a „járatok keresése” és a „járatok lefoglalása”.
+2. **Eszközfelderítés**: A kliens megkérdezi a légitársaság MCP-kiszolgálójától: „Milyen eszközök állnak rendelkezésre?” A kiszolgáló olyan eszközöket sorol fel, mint a „search flights” és a „book flights”.
 
-3. **Eszköz meghívása**: Ezután megkéri a mesterségesintelligencia-asszisztenst: „Keressen nekem egy járatot Portlandből Honoluluba.” Az asszisztens az LLM segítségével felismeri, hogy meg kell hívnia a „járatok keresése” eszközt, és átadja a vonatkozó paramétereket (indulási hely, úti cél) az MCP-kiszolgálónak.
+3. **Eszköz meghívása**: Ezután megkéred a mesterségesintelligencia-asszisztenst: „Keress egy repülőjáratot Portland és Honolulu között.” Az asszisztens az LLM segítségével felismeri, hogy meg kell hívnia a „search flights” eszközt, és átadja a megfelelő paramétereket: (kiindulási hely, úti cél,) az MCP-kiszolgálónak.
 
-4. **Végrehajtás és válasz**: Az MCP-kiszolgáló burkolóként működve ténylegesen meghívja a légitársaság belső foglalási API-ját. Ezután megkapja a járatinformációkat (például JSON-adatokat), és visszaküldi azokat a mesterségesintelligencia-asszisztensnek.
+4. **Végrehajtás és válasz**: Az MCP-kiszolgáló burkolóként működve végrehajtja a tényleges hívást a légitársaság belső foglalási API-jához. Ezután megkapja a járatinformációkat, (például JSON-adatokat,) és visszaküldi azokat a mesterségesintelligencia-asszisztensnek.
 
-5. **További interakció**: A mesterségesintelligencia-asszisztens megjeleníti a járatlehetőségeket. Miután kiválaszt egy járatot, az asszisztens meghívhatja ugyanazon MCP-kiszolgáló „járat lefoglalása” eszközét, és véglegesítheti a foglalást.
+5. **További interakció**: A mesterségesintelligencia-asszisztens megjeleníti a járatlehetőségeket. Miután kiválasztottál egy járatot, az asszisztens meghívhatja a „book flight” eszközt ugyanazon az MCP-kiszolgálón, ezzel befejezve a foglalást.
 
-## Agent-to-Agent Protocol (A2A)
+## Ügynökök közötti protokoll (A2A)
 
-Míg az MCP az LLM-ek és az eszközök összekapcsolására összpontosít, az **Agent-to-Agent (A2A) protokoll** ennél tovább megy, és lehetővé teszi a különböző, mesterséges intelligencia által vezérelt ügynökök közötti kommunikációt és együttműködést. Az A2A különböző szervezetek, környezetek és technológiai háttérrel rendelkező mesterségesintelligencia-ügynököket kapcsol össze egy közös feladat elvégzése érdekében.
+Míg az MCP az LLM-ek eszközökhöz való kapcsolódására összpontosít, az **ügynökök közötti (A2A) protokoll** egy lépéssel tovább megy, és lehetővé teszi a különböző mesterségesintelligencia-ügynökök közötti kommunikációt és együttműködést. Az A2A különböző szervezetek, környezetek és technológiai rendszerek mesterségesintelligencia-ügynökeit kapcsolja össze közös feladatok elvégzéséhez.
 
-Megvizsgáljuk az A2A összetevőit és előnyeit, valamint egy példán keresztül azt, hogyan alkalmazható az utazási alkalmazásunkban.
+Megvizsgáljuk az A2A összetevőit és előnyeit, valamint egy példát arra, hogyan alkalmazható az utazási alkalmazásunkban.
 
-Az [utazási ügynökhöz tartozó jegyzetfüzet](./code_samples/11-a2a-agent-framework.ipynb) egy Python-folyamatban továbbítja az üzeneteket az ügynökök között. A [kurzus szokásos beállításait](../00-course-setup/README.md) használja, nem pedig A2A-klienst vagy -kiszolgálót.
+A [travel-agent notebook](./code_samples/11-a2a-agent-framework.ipynb) üzeneteket továbbít az ügynökök között egyetlen Python-folyamaton belül. A [standard course setup](../00-course-setup/README.md)beállítást használja, nem pedig A2A-klienst vagy -kiszolgálót.
 
-Ha ehelyett egy távoli A2A-ügynökhöz szeretne csatlakozni, telepítse a [nem kötelező A2A-függőségeket](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) ugyanabba a környezetbe. A tároló gyökérkönyvtárából futtassa a következőt: `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Ez telepíti a Microsoft előzetes verziójú `agent-framework-a2a` adapterét és a kompatibilis `a2a-sdk` protokollkönyvtárat. Klienspéldáért tekintse meg a [Csatlakozás A2A-ügynökhöz](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) című leírást.
+Ha ehelyett egy távoli A2A-ügynökhöz szeretnél csatlakozni, telepítsd a [optional A2A requirements](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) csomagot ugyanabban a környezetben. A tárház gyökérkönyvtárából futtasd a következő parancsot: `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Ezzel települ a Microsoft előzetes verziójú `agent-framework-a2a` adaptere és a kompatibilis `a2a-sdk` protokollkönyvtár. Lásd: [Csatlakozás A2A-ügynökhöz](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) egy klienspéldáért.
 
 ### Az A2A alapvető összetevői
 
-Az A2A célja, hogy lehetővé tegye az ügynökök közötti kommunikációt és együttműködést a felhasználó egy részfeladatának elvégzéséhez. A protokoll minden összetevője hozzájárul ehhez:
+Az A2A célja, hogy lehetővé tegye az ügynökök közötti kommunikációt és az együttműködésüket egy felhasználói részfeladat elvégzéséhez. A protokoll minden összetevője ehhez járul hozzá:
 
 #### Ügynökkártya
 
-Ahogy egy MCP-kiszolgáló megosztja az eszközök listáját, az ügynökkártya a következőket tartalmazza:
-- Az ügynök neve .
-- Az általa elvégzett általános feladatok **leírása**.
-- A konkrét készségek **listája**, leírásokkal együtt, hogy más ügynökök (vagy akár emberi felhasználók) megértsék, mikor és miért érdemes meghívniuk az adott ügynököt.
-- Az ügynök **aktuális végpontjának URL-címe**
-- Az ügynök **verziója** és **képességei**, például az adatfolyamként továbbított válaszok és a leküldéses értesítések támogatása.
+Ahogyan egy MCP-kiszolgáló közzéteszi az eszközök listáját, az ügynökkártya is tartalmazza a következőket:
+- Az ügynök neve.
+- Az **általa elvégzett általános feladatok leírása,** amelyeket teljesít.
+- Az **adott készségek listája** leírásokkal, hogy más ügynökök, (vagy akár emberi felhasználók) megértsék, mikor és miért érdemes meghívniuk az adott ügynököt.
+- Az ügynök **aktuális végpont-URL-címe,** valamint az ügynök
+- verziója **és** képességei, **például a folyamatos válaszadás és a leküldéses értesítések.** Ügynökvégrehajtó
 
-#### Ügynökvégrehajtó
+#### Az ügynökvégrehajtó feladata, hogy
 
-Az ügynökvégrehajtó feladata, hogy **továbbítsa a felhasználó csevegésének kontextusát a távoli ügynöknek**; erre a távoli ügynöknek szüksége van a végrehajtandó feladat megértéséhez. Egy A2A-kiszolgálón az ügynök saját nagy nyelvi modelljét (LLM) használja a beérkező kérések elemzéséhez és a feladatok saját belső eszközeivel történő végrehajtásához.
+átadja a felhasználói beszélgetés kontextusát a távoli ügynöknek; **a távoli ügynöknek erre van szüksége a végrehajtandó feladat megértéséhez. Egy A2A-kiszolgálóban az ügynök a saját nagyméretű nyelvi modelljét**, LLM (használja) a beérkező kérések értelmezéséhez és a feladatok saját belső eszközeivel történő végrehajtásához.
 
 #### Munkatermék
 
-Miután a távoli ügynök elvégezte a kért feladatot, az eredmény munkatermékként jön létre. A munkatermék **tartalmazza az ügynök munkájának eredményét**, az **elvégzett feladat leírását**, valamint a protokollon keresztül továbbított **szöveges kontextust**. A munkatermék elküldése után a távoli ügynökkel való kapcsolat megszakad, amíg ismét szükség nem lesz rá.
+Miután egy távoli ügynök elvégezte a kért feladatot, a munkája eredménye munkatermékként jön létre. A munkatermék **tartalmazza az ügynök munkájának eredményét,**, a **végrehajtott feladat leírását,**, valamint a **szöveges kontextust,** amelyet a protokoll továbbít. A munkatermék elküldése után a kapcsolat a távoli ügynökkel megszakad, amíg újra szükség nem lesz rá.
 
 #### Eseménysor
 
-Ezt az összetevőt **frissítések kezelésére és üzenetek továbbítására** használják. Különösen fontos az éles környezetben működő, ügynökalapú rendszerek esetén annak megakadályozására, hogy az ügynökök közötti kapcsolat a feladat befejezése előtt megszakadjon, főként akkor, ha a feladatok elvégzése hosszabb időt vesz igénybe.
+Ez az összetevő a **frissítések kezelésére és az üzenetek továbbítására**. szolgál. Éles környezetben különösen fontos az ügynökalapú rendszerek esetében, hogy az ügynökök közötti kapcsolat ne szakadjon meg a feladat befejezése előtt, főleg ha a feladatok elvégzése hosszabb időt vehet igénybe.
 
 ### Az A2A előnyei
 
-• **Hatékonyabb együttműködés**: Lehetővé teszi a különböző gyártók és platformok ügynökei számára az interakciót, a kontextus megosztását és a közös munkát, elősegítve a hagyományosan elkülönült rendszerek közötti zökkenőmentes automatizálást.
+• **Fokozott együttműködés**: Lehetővé teszi a különböző gyártók és platformok ügynökei számára az interakciót, a kontextus megosztását és az együttműködést, így zökkenőmentes automatizálást biztosít a hagyományosan elszigetelt rendszerek között.
 
-• **Rugalmas modellválasztás**: Minden A2A-ügynök maga döntheti el, hogy melyik LLM-et használja a kérések kiszolgálásához, így ügynökönként optimalizált vagy finomhangolt modellek választhatók, ellentétben az egyetlen LLM-kapcsolattal egyes MCP-forgatókönyvekben.
+• **Rugalmas modellválasztás**: Minden A2A-ügynök maga döntheti el, melyik LLM-et használja a kérések kiszolgálására, így ügynökönként optimalizált vagy finomhangolt modellek alkalmazhatók, szemben az egyetlen LLM-kapcsolattal, amely egyes MCP-helyzetekben használatos.
 
-• **Beépített hitelesítés**: A hitelesítés közvetlenül az A2A-protokollba van integrálva, így megbízható biztonsági keretet biztosít az ügynökök közötti interakciókhoz.
+• **Beépített hitelesítés**: A hitelesítés közvetlenül az A2A-protokollba van integrálva, így robusztus biztonsági keretet biztosít az ügynökök közötti interakciókhoz.
 
-### Példa az A2A használatára
+### A2A-példa
 
 ![A2A-diagram](../../../translated_images/hu/A2A-Diagram.8666928d648acc26.webp)
 
 Bővítsük ki az utazásfoglalási példánkat, ezúttal az A2A használatával.
 
-1. **Felhasználói kérés a többügynökös rendszerhez**: A felhasználó kapcsolatba lép egy „Utazási ügynök” A2A-klienssel/ügynökkel, például a következőt mondva: „Kérem, foglaljon le egy teljes utazást Honoluluba a jövő hétre, repülőjeggyel, szállodával és bérautóval együtt”.
+1. **Felhasználói kérés több ügynök számára**: A felhasználó egy „Travel Agent” A2A-klienssel lép kapcsolatba,/például ezt mondva: „Kérlek, foglalj le egy teljes utazást Honoluluba a jövő hétre, repülőjegyekkel, szállodával és bérautóval együtt.”
 
-2. **Az utazási ügynök összehangolja a feladatot**: Az utazási ügynök megkapja ezt az összetett kérést. Az LLM-jével mérlegeli a feladatot, és megállapítja, hogy kapcsolatba kell lépnie más, specializált ügynökökkel.
+2. **Utazási ügynök általi koordinálás**: Az utazási ügynök megkapja ezt az összetett kérést. Az LLM-jével értelmezi a feladatot, és megállapítja, hogy más, specializált ügynökökkel kell együttműködnie.
 
-3. **Ügynökök közötti kommunikáció**: Az utazási ügynök ezután az A2A-protokoll segítségével csatlakozik az alárendelt ügynökökhöz, például a különböző vállalatok által létrehozott „Légitársasági ügynökhöz”, „Szállodai ügynökhöz” és „Autókölcsönző ügynökhöz”.
+3. **Ügynökök közötti kommunikáció**: Az utazási ügynök ezután az A2A-protokoll segítségével kapcsolódik az alárendelt ügynökökhöz, például egy „Airline Agenthez”, egy „Hotel Agenthez” és egy „Car Rental Agenthez”, amelyeket különböző vállalatok hoztak létre.
 
-4. **A feladat végrehajtásának delegálása**: Az utazási ügynök konkrét feladatokat küld ezeknek a specializált ügynököknek (például „Keressen járatokat Honoluluba”, „Foglaljon szállodát”, „Béreljen autót”). Mindegyik saját LLM-ekkel működő és saját eszközeit használó specializált ügynök (amelyek akár MCP-kiszolgálók is lehetnek) elvégzi a foglalás rá eső részét.
+4. **Delegált feladatvégrehajtás**: Az utazási ügynök konkrét feladatokat küld ezeknek a specializált ügynököknek, (például: „Keress repülőjáratokat Honoluluba”, „Foglalj szállodát”, „Bérelj autót”.)Ezek a saját LLM-jeiket futtató és saját eszközeiket használó specializált ügynökök (amelyek akár önálló MCP-kiszolgálók is lehetnek,)elvégzik a foglalás rájuk eső részét.
 
-5. **Összesített válasz**: Miután az összes alárendelt ügynök elvégezte a feladatát, az utazási ügynök összeállítja az eredményeket (járatadatok, szállodai visszaigazolás, autóbérlés), és átfogó, csevegés formájú választ küld vissza a felhasználónak.
+5. **Összesített válasz**: Miután az összes alárendelt ügynök elvégezte a feladatát, az utazási ügynök összeállítja az eredményeket: (a járat adatait, a szállodai visszaigazolást és az autóbérlés foglalását,) majd átfogó, csevegéshez hasonló választ küld a felhasználónak.
 
 ## Natural Language Web (NLWeb)
 
-A webhelyek régóta az elsődleges módját jelentik annak, hogy a felhasználók az interneten információkhoz és adatokhoz férjenek hozzá.
+A webhelyek már régóta az információk és adatok internetes elérésének elsődleges eszközei a felhasználók számára.
 
-Tekintsük át az NLWeb különböző összetevőit és előnyeit, valamint egy példán keresztül azt, hogyan működik az NLWeb az utazási alkalmazásunkban.
+Nézzük meg az NLWeb különböző összetevőit és előnyeit, valamint egy példán keresztül azt, hogyan működik az NLWeb az utazási alkalmazásunkban.
 
 ### Az NLWeb összetevői
 
-- **NLWeb-alkalmazás (alapszolgáltatási kód)**: A természetes nyelvű kérdéseket feldolgozó rendszer. A válaszok létrehozásához összekapcsolja a platform különböző részeit. Úgy is tekinthet rá, mint a webhely **természetes nyelvi funkcióit működtető motorra**.
+- **NLWeb-alkalmazás (Alapszolgáltatás kódja)**: A természetes nyelvű kérdéseket feldolgozó rendszer. Összekapcsolja a platform különböző részeit a válaszok létrehozásához. Úgy is gondolhatsz rá, mint a webhely **természetes nyelvi funkcióit működtető motorra,** amely ezeket biztosítja.
 
-- **NLWeb-protokoll**: Ez a webhellyel folytatott **természetes nyelvű interakció alapvető szabályrendszere**. JSON formátumban küld vissza válaszokat (gyakran a Schema.org használatával). Célja, hogy egyszerű alapot teremtsen az „AI-webhez”, ahogyan annak idején a HTML tette lehetővé a dokumentumok online megosztását.
+- **NLWeb-protokoll**: Ez a **természetes nyelvű interakció alapvető szabálykészlete,** amely a válaszokat JSON-formátumban küldi vissza, (gyakran a Schema.org használatával.)Célja, hogy egyszerű alapot biztosítson a „mesterségesintelligencia-alapú webhez”, ahogyan a HTML lehetővé tette a dokumentumok online megosztását.
 
-- **MCP-kiszolgáló (Model Context Protocol-végpont)**: Minden NLWeb-konfiguráció **MCP-kiszolgálóként** is működik. Ez azt jelenti, hogy **eszközöket (például egy „kérdezés” metódust) és adatokat** oszthat meg más mesterségesintelligencia-rendszerekkel. A gyakorlatban így a webhely tartalmát és képességeit a mesterséges intelligencia által vezérelt ügynökök is használhatják, és a webhely a tágabb „ügynökök ökoszisztémájának” részévé válhat.
+- **MCP-kiszolgáló (Model Context Protocol-végpont)**: Minden NLWeb-beállítás egyúttal **MCP-kiszolgálóként**. is működik. Ez azt jelenti, hogy **eszközöket (például egy „ask” metódust,) és adatokat** oszthat meg más mesterségesintelligencia-rendszerekkel. A gyakorlatban ez lehetővé teszi, hogy a mesterségesintelligencia-ügynökök használják a webhely tartalmát és képességeit, így a webhely a tágabb „ügynök-ökoszisztéma” részévé válhat.
 
-- **Beágyazási modellek**: Ezekkel a modellekkel **a webhely tartalma vektornak nevezett numerikus reprezentációkká alakítható** (beágyazások). Ezek a vektorok olyan módon ragadják meg a jelentést, hogy a számítógépek össze tudják hasonlítani és keresni tudnak közöttük. Egy speciális adatbázisban tárolják őket, a felhasználók pedig kiválaszthatják, melyik beágyazási modellt szeretnék használni.
+- **Beágyazási modellek**: Ezeket a modelleket arra használják, hogy **a webhely tartalmát vektoroknak nevezett numerikus reprezentációkká alakítsák.** (Ezeket beágyazásoknak nevezzük.)A vektorok olyan módon ragadják meg a jelentést, hogy a számítógépek össze tudják hasonlítani és keresni tudjanak bennük. Egy speciális adatbázisban tárolják őket, a felhasználók pedig kiválaszthatják, melyik beágyazási modellt szeretnék használni.
 
-- **Vektoradatbázis (lekérési mechanizmus)**: Ez az adatbázis **a webhely tartalmának beágyazásait tárolja**. Amikor valaki feltesz egy kérdést, az NLWeb ellenőrzi a vektoradatbázist, hogy gyorsan megtalálja a legrelevánsabb információkat. A rendszer hasonlóság szerint rangsorolt lehetséges válaszok gyors listáját adja vissza. Az NLWeb különböző vektortároló rendszerekkel működik, például a Qdranttal, a Snowflake-kel, a Milvusszal, az Azure AI Search-csel és az Elasticsearch-csel.
+- **Vektoradatbázis (Lekérdezési mechanizmus)**: Ez az adatbázis **tárolja a webhely tartalmának beágyazásait.**. Amikor valaki kérdést tesz fel, az NLWeb a vektoradatbázisban gyorsan megkeresi a leginkább releváns információkat. Hasonlóság szerint rangsorolva adja vissza a lehetséges válaszok listáját. Az NLWeb különböző vektortároló rendszerekkel működik, például a Qdranttal, a Snowflake-kel, a Milvusszal, az Azure AI Search-csel és az Elasticsearch-csel.
 
-### Példa az NLWeb használatára
+### NLWeb-példa
 
 ![NLWeb](../../../translated_images/hu/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Vegyük ismét az utazásfoglalási webhelyünket, ezúttal NLWeb-alapú működéssel.
+Gondoljunk ismét az utazásfoglaló webhelyünkre, ezúttal NLWeb-alapú változatban.
 
-1. **Adatok betöltése**: Az utazási webhely meglévő termékkatalógusait (például a járatok listáját, a szállodák leírásait és az utazási csomagokat) Schema.org használatával formázzák, vagy RSS-hírcsatornákon keresztül töltik be. Az NLWeb eszközei betöltik ezt a strukturált adatot, beágyazásokat hoznak létre, és helyi vagy távoli vektoradatbázisban tárolják őket.
+1. **Adatok betöltése**: Az utazási webhely meglévő termékkatalógusai, (például a járatlisták, a szállodaleírások és az utazási csomagok,) Schema.org-formátumban vannak megadva, vagy RSS-hírcsatornákból tölthetők be. Az NLWeb eszközei betöltik ezeket a strukturált adatokat, beágyazásokat hoznak létre, és helyi vagy távoli vektoradatbázisban tárolják őket.
 
-2. **Természetes nyelvű lekérdezés (ember)**: A felhasználó felkeresi a webhelyet, és ahelyett, hogy a menükben navigálna, a csevegőfelületen beírja: „Keressen nekem egy családbarát, medencével rendelkező szállodát Honoluluban a jövő hétre”.
+2. **Természetes nyelvű lekérdezés (Ember)**: A felhasználó felkeresi a webhelyet, és a menük böngészése helyett ezt írja be egy csevegőfelületre: „Keress nekem egy családbarát, medencével rendelkező szállodát Honoluluban a jövő hétre.”
 
-3. **NLWeb-feldolgozás**: Az NLWeb-alkalmazás megkapja ezt a lekérdezést. A megértéséhez továbbítja azt egy LLM-nek, és ezzel egyidejűleg releváns szállodai ajánlatokat keres a vektoradatbázisában.
+3. **NLWeb-feldolgozás**: Az NLWeb-alkalmazás fogadja ezt a lekérdezést. A megértéséhez továbbítja egy LLM-nek, miközben egyidejűleg releváns szállodákat keres a vektoradatbázisában.
 
-4. **Pontos találatok**: Az LLM segít értelmezni az adatbázisból kapott találatokat, azonosítani a „családbarát”, „medence” és „Honolulu” feltételek alapján legjobb egyezéseket, majd természetes nyelvű választ megfogalmazni. Fontos, hogy a válasz a webhely katalógusában ténylegesen szereplő szállodákra hivatkozik, így elkerülhetők a kitalált információk.
+4. **Pontos találatok**: Az LLM segít értelmezni az adatbázis keresési eredményeit, megtalálni a „családbarát”, „medence” és „Honolulu” feltételeknek leginkább megfelelő találatokat, majd természetes nyelvű választ formázni. Fontos, hogy a válasz a webhely katalógusában valóban szereplő szállodákra hivatkozik, így elkerüli a kitalált információkat.
 
-5. **Interakció a mesterséges intelligencia által vezérelt ügynökkel**: Mivel az NLWeb MCP-kiszolgálóként működik, egy külső, mesterséges intelligencia által vezérelt utazási ügynök is csatlakozhat a webhely NLWeb-példányához. Az ügynök ezután az `ask` MCP-metódussal közvetlenül lekérdezheti a webhelyet: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. Az NLWeb-példány feldolgozza a kérést, felhasználja az éttermi információkat tartalmazó adatbázisát (ha be van töltve), majd strukturált JSON-választ küld vissza.
+5. **Interakció mesterségesintelligencia-ügynökkel**: Mivel az NLWeb MCP-kiszolgálóként működik, egy külső mesterségesintelligencia-alapú utazási ügynök is csatlakozhat a webhely NLWeb-példányához. Az ügynök ezután használhatja a következő `ask` MCP-metódust a webhely közvetlen lekérdezéséhez: `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. Az NLWeb-példány feldolgozza ezt, felhasználva az éttermi információkat tartalmazó adatbázisát, (ha be vannak töltve,)és strukturált JSON-választ ad vissza.
 
-### További kérdései vannak az MCP-ről, az A2A-ról vagy az NLWebről?
+### További kérdéseid vannak az MCP-ről,/az A2A-ról/vagy az NLWebről?
 
-Csatlakozzon a [Microsoft Foundry Discord-szerveréhez](https://discord.com/invite/ATgtXmAS5D), hogy találkozzon más tanulókkal, részt vegyen fogadóórákon, és választ kapjon a mesterséges intelligencia által vezérelt ügynökökkel kapcsolatos kérdéseire.
+Csatlakozz a [Microsoft Foundry Discordhoz,](https://discord.com/invite/ATgtXmAS5D) hogy megismerkedj más tanulókkal, részt vegyél a fogadóórákon, és választ kapj a mesterségesintelligencia-ügynökökkel kapcsolatos kérdéseidre.
 
 ## Források
 
 - [MCP kezdőknek](https://aka.ms/mcp-for-beginners)  
 - [Agent Framework MCP-eszközök](https://learn.microsoft.com/agent-framework/agents/tools/local-mcp-tools?pivots=programming-language-python)
-- [Átállás az MCP SDK 2.x verziójára](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
-- [NLWeb-adattár](https://github.com/nlweb-ai/NLWeb)
+- [Migrálás az MCP SDK 2.x-re](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x)
+- [NLWeb-tárház](https://github.com/nlweb-ai/NLWeb)
 - [Microsoft Agent Framework](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python)
 
 ## Előző lecke
 
-[AI-ügynökök éles környezetben](../10-ai-agents-production/README.md)
+[MI-ügynökök éles környezetben](../10-ai-agents-production/README.md)
 
 ## Következő lecke
 
-[Kontextustervezés AI-ügynökökhöz](../12-context-engineering/README.md)
+[Kontextustervezés MI-ügynökök számára](../12-context-engineering/README.md)
 
 ---
 

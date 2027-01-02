@@ -1,164 +1,164 @@
-# AI Agents para sa mga Baguhan - Gabay sa Pag-aaral
+# Mga AI Agent para sa mga Nagsisimula - Gabay sa Pag-aaral
 
-Gamitin ang gabay na ito bilang praktikal na kasama habang tinatahak mo ang kurso. Hindi ito
-kapalit ng mga aralin. Tinutulungan ka nitong magpasya kung saan magsisimula, kung ano ang
-hahanapin sa bawat aralin, at kung paano pag-uugnayin ang mga ideya upang makabuo ng maliit na gumaganang
-demo ng agent.
+Gamitin ang gabay na ito bilang praktikal na katuwang habang pinag-aaralan mo ang kurso. Hindi ito
+nilalayong ipalit sa mga aralin. Tutulungan ka nitong magpasya kung saan magsisimula, ano ang
+hahanapin sa bawat aralin, at kung paano pag-uugnayin ang mga ideya para makabuo ng isang maliit na gumaganang demo ng agent
+demo.
 
-Kung ngayon ka pa lang nagsisimula, gawing simple muna:
+Kung ito ang unang pagpunta mo rito, magsimula sa simple:
 
-1. Basahin ang [Setup ng Kurso](./00-course-setup/README.md).
-2. Kumpletuhin ang Mga Aralin 01-06 nang sunod-sunod.
-3. Mag-isip ng isang maliit na ideya para sa demo habang nag-aaral ka.
-4. Pagkatapos ng bawat aralin, itanong: "Ano na ang kayang gawin ng agent ko na hindi nito kayang gawin
-   noon?"
+1. Basahin ang [Course Setup](./00-course-setup/README.md).
+2. Kumpletuhin ang Mga Aralin 01-06 ayon sa pagkakasunod-sunod.
+3. Isaisip ang isang maliit na ideya para sa demo habang nag-aaral ka.
+4. Pagkatapos ng bawat aralin, itanong: “Ano na ang kayang gawin ng agent ko ngayon na hindi nito nagagawa
+   noon?”
 
-## Isang Simpleng Demo na Isaisip
+## Isang Simpleng Demo na Dapat Isaisip
 
-Isang magandang paraan para matuto tungkol sa mga agent ang sundan ang isang ideya para sa demo sa buong kurso.
+Magandang paraan ng pag-aaral tungkol sa mga agent ang sundan ang isang ideya para sa demo sa buong kurso.
 
-Halimbawang demo: **isang agent na tumutulong sa kurso**.
+Halimbawa ng demo: **isang agent na katuwang sa kurso**.
 
 Itinanong ng user:
 
-> "Gusto kong matutunan kung paano gumagamit ng mga tool ang mga agent. Hanapin ang mga angkop na aralin, ibuod kung ano
-> ang dapat kong basahin muna, at bigyan ako ng isang maikling gawain para makapagsanay."
+> “Gusto kong matutunan kung paano gumagamit ng mga tool ang mga agent. Hanapin ang mga angkop na aralin, ibuod kung ano ang
+> dapat kong basahin muna, at bigyan ako ng maikling gawaing pagsasanay.”
 
-Makakasagot ang isang karaniwang chatbot batay sa alam na nito. Mas marami pang magagawa ang isang agent:
+Makakasagot ang karaniwang chatbot batay sa dati na nitong nalalaman. Mas marami pang magagawa ang isang agent:
 
-1. **Magbasa o maghanap sa mga file ng kurso** upang mahanap ang mga angkop na aralin.
-2. **Gumamit ng mga tool** upang kunin ang mga link sa aralin, halimbawa, o karagdagang materyal.
-3. **Magplano** ng maikling landas sa pag-aaral sa halip na magbigay ng isang mahabang sagot.
-4. **Gumamit ng konteksto** mula sa kasalukuyang pag-uusap upang manatiling nakatuon sa
-   layunin ng nag-aaral.
-5. **Tandaan ang mga kapaki-pakinabang na kagustuhan** kung sinusuportahan ng application ang memory.
-6. **Magpakita ng mga trace, citation, o log** upang maunawaan ng user ang nangyari.
-7. **Maglapat ng mga guardrail** bago gumawa ng mga mapanganib na aksyon o gumamit ng sensitibong data.
+1. **Magbasa o maghanap sa mga file ng kurso** para mahanap ang mga angkop na aralin.
+2. **Gumamit ng mga tool** para kumuha ng mga link sa aralin, halimbawa, o karagdagang materyal.
+3. **Magplano** ng maikling landas sa pag-aaral sa halip na magbigay ng iisang mahabang sagot.
+4. **Gumamit ng konteksto** mula sa kasalukuyang pag-uusap para manatiling nakatuon sa
+   layunin ng mag-aaral.
+5. **Tandaan ang mga kapaki-pakinabang na kagustuhan** kung sinusuportahan ng application ang memorya.
+6. **Ipakita ang mga trace, citation, o log** para maunawaan ng user kung ano ang nangyari.
+7. **Maglapat ng mga guardrail** bago magsagawa ng mga mapanganib na pagkilos o gumamit ng sensitibong data.
 
 Habang pinag-aaralan mo ang bawat aralin, balikan ang demo na ito at itanong: anong bagong kakayahan
-ang maidaragdag ng araling ito?
+ang maidudagdag ng araling ito?
 
-## Ang Layunin Mong Buuin
+## Ang Binubuo Mo
 
-Sa pagtatapos ng kurso, dapat ay kaya mo nang ipaliwanag at bumuo ng mga agent system
+Sa pagtatapos ng kurso, dapat kaya mong ipaliwanag at buuin ang mga agent system
 na pinagsasama ang mga bahaging ito:
 
 | Bahagi | Kahulugan sa payak na pananalita | Sa demo |
 |------|------------------------|-------------|
-| Model | Ang reasoning engine na nagbibigay-kahulugan sa kahilingan ng user | Nauunawaang gusto ng nag-aaral ng mga aralin tungkol sa paggamit ng tool |
-| Mga tool | Mga function, API, file, browser, o serbisyong magagamit ng agent | Naghahanap sa repo o kumukuha ng nilalaman ng aralin |
-| Kaalaman | Mga dokumento o data na pinagbabatayan ng sagot | Mga README file ng kurso at materyal ng aralin |
-| Konteksto | Impormasyong kasama sa susunod na model call | Ang layunin ng user at ang mga resulta ng tool |
-| Memory | Impormasyong naka-save para magamit sa ibang pagkakataon | Mas gusto ng nag-aaral ang mga praktikal na halimbawa sa Python |
-| Pagpaplano | Paghahati ng mas malaking layunin sa mas maliliit na hakbang | Maghanap ng mga aralin, ibuod ang mga ito, magmungkahi ng pagsasanay |
-| Orchestration | Pagpapadaloy ng trabaho sa mga tool, hakbang, o agent | Tumatawag ang isang planner sa search tool, pagkatapos ay sa summarizer |
-| Tiwala | Kaligtasan, seguridad, pagsusuri, at observability | Itinatala ang mga tool call at nagtatanong bago ang mga aksyong malaki ang epekto |
+| Modelo | Ang makinang nangangatuwiran na nagbibigay-kahulugan sa kahilingan ng user | Nauunawaan na gusto ng mag-aaral ng mga aralin tungkol sa paggamit ng tool |
+| Mga tool | Mga function, API, file, browser, o serbisyo na magagamit ng agent | Naghahanap sa repo o kumukuha ng nilalaman ng aralin |
+| Kaalaman | Mga dokumento o data na ginagamit bilang saligan ng sagot | Mga README file ng kurso at materyal ng aralin |
+| Konteksto | Impormasyong isinasama sa susunod na tawag sa modelo | Layunin ng user at mga resulta ng tool |
+| Memorya | Impormasyong sine-save para magamit sa hinaharap | Mas gusto ng mag-aaral ang mga praktikal na halimbawa sa Python |
+| Pagpaplano | Paghahati ng mas malaking layunin sa mas maliliit na hakbang | Hanapin ang mga aralin, ibuod ang mga ito, magmungkahi ng pagsasanay |
+| Orkestrasyon | Pagdidirekta ng gawain sa iba’t ibang tool, hakbang, o agent | Tumatawag ang isang planner sa search tool, saka sa summarizer |
+| Pagtitiwala | Kaligtasan, seguridad, pagsusuri, at pagiging naoobserbahan | Itinatala ang mga tawag sa tool at nagtatanong bago magsagawa ng mga pagkilos na may malaking epekto |
 
-## Mga Model, Provider, at Pag-sign in
+## Mga Modelo, Provider, at Pag-sign In
 
-Karamihan sa mga halimbawa ng Python sa cloud ay gumagamit ng **Microsoft Agent Framework (MAF)** kasama ang
-`FoundryChatClient` at isang model deployment sa isang **Microsoft Foundry** project.
-Tumatakbo ang code at mga tool ng agent sa iyong application o notebook kernel; ang pagtawag sa
-`as_agent()` ay hindi lumilikha ng naka-save na Foundry agent. Direktang tumatawag ang ilang aralin sa Azure
-OpenAI sa pamamagitan ng Responses API, habang lokal na tumatakbo ang Aralin 17 gamit ang
-Foundry Local. Sundin ang mga kinakailangan ng bawat aralin at ang [Setup ng Kurso](./00-course-setup/README.md).
+Karamihan sa mga halimbawa sa cloud gamit ang Python ay gumagamit ng **Microsoft Agent Framework (MAF)** kasama ng
+`FoundryChatClient` at isang deployment ng modelo sa isang proyektong **Microsoft Foundry** .
+Tumatakbo ang code at mga tool ng agent sa application mo o sa kernel ng notebook; ang pagtawag sa
+`as_agent()` ay hindi gumagawa ng naka-save na Foundry agent. Direktang tumatawag ang ilang aralin sa Azure
+OpenAI sa pamamagitan ng Responses API, samantalang lokal na tumatakbo ang Aralin 17 gamit ang
+Foundry Local. Sundin ang mga paunang kinakailangan ng bawat aralin at ang [Course Setup](./00-course-setup/README.md).
 
-Para sa Foundry, mag-sign in gamit ang `az login` sa parehong environment ng iyong Jupyter
-kernel. Sinusuportahan ang personal na Microsoft account na may Azure subscription;
-hindi mo kailangan ng work o school account o ng bagong tenant. Ang Foundry project
-ay dapat nasa napiling tenant at subscription, at kailangan ng naka-sign in na user
-ng role na **Foundry User** sa project (dating **Azure AI User**) o katumbas na mga pahintulot sa data plane
-nito. Ipinapaliwanag sa Setup ng Kurso ang pagpili ng tenant, opsyonal na
-`AZURE_TENANT_ID`, pagtatalaga ng role, at pag-verify ng setup.
+Para sa Foundry, mag-sign in gamit ang `az login` sa kaparehong environment ng Jupyter
+kernel mo. Sinusuportahan ang personal na Microsoft account na may Azure subscription;
+hindi mo kailangan ng account sa trabaho o paaralan o ng bagong tenant. Dapat nasa napiling tenant at subscription ang proyektong Foundry,
+at kailangan ng naka-sign in na user ang
+tungkuling **Foundry User** sa proyekto (na dating tinatawag na **Azure AI User**) o katumbas na mga pahintulot sa data plane
+sa proyekto. Ipinapaliwanag ng Course Setup ang pagpili ng tenant, opsyonal na
+`AZURE_TENANT_ID`pagtatalaga ng tungkulin, at pagtiyak sa setup.
 
-Naka-pin ang mga pangunahing SDK dependency ng kurso sa [`requirements.txt`](../../requirements.txt).
-May magkakahiwalay na kinakailangan ang ilang aralin. Halimbawa, ang workflow ng Aralin 11
-ay nagpapakita ng in-process na pakikipagtulungan at hindi nangangailangan ng A2A SDK; i-install
-ang hiwalay na naka-pin na [opsyonal na mga kinakailangan para sa A2A](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
-kapag kumokonekta lamang sa isang remote na A2A agent.
+Itinatakda ng kurso ang mga pangunahing dependency ng SDK sa [`requirements.txt`](../../requirements.txt).
+May magkakahiwalay na paunang kinakailangan ang ilang aralin. Halimbawa, ipinapakita ng workflow ng Aralin 11
+ang pagtutulungan sa loob ng proseso at hindi nito kailangan ang A2A SDK; i-install
+ang hiwalay na itinakdang [opsyonal na mga requirement ng A2A](../../11-agentic-protocols/code_samples/requirements-a2a.txt)
+kapag kumokonekta lamang sa remote na A2A agent.
 
-Pumili ng provider batay sa aralin at sa iyong environment:
+Pumili ng provider batay sa aralin at sa environment mo:
 
-- **Microsoft Foundry** — ang pangunahing cloud path para sa mga agent-framework notebook.
-- **Azure OpenAI** — direktang ginagamit ng mga partikular na sample; ang mga setting ng endpoint at deployment nito
-  ay hiwalay sa mga setting ng Foundry project.
-- **Foundry Local** — nagpapatakbo ng mga model sa device sa pamamagitan ng OpenAI-compatible na API,
-  nang walang cloud project. Tingnan ang [Setup ng Kurso](./00-course-setup/README.md).
-- **MiniMax** — isang opsyonal na OpenAI-compatible na provider para sa mga piling sample.
+- **Microsoft Foundry** — ang pangunahing landas sa cloud para sa mga notebook ng agent-framework.
+- **Azure OpenAI** — direktang ginagamit sa mga partikular na sample; hiwalay ang mga setting ng endpoint at deployment nito
+  sa mga setting ng proyektong Foundry.
+- **Foundry Local** — nagpapatakbo ng mga modelo sa device sa pamamagitan ng API na tugma sa OpenAI,
+  nang walang proyektong cloud. Tingnan ang [Course Setup](./00-course-setup/README.md).
+- **MiniMax** — opsyonal na provider na tugma sa OpenAI para sa mga piling sample.
 
 Hindi na gumagamit ang mga sample ng kurso ng GitHub Models, na itinigil noong Hulyo 2026 at
-hindi sumusuporta sa Responses API. Maaaring binabanggit pa rin sa mga lumang release note
+hindi sumusuporta sa Responses API. Maaari pa ring banggitin ng mga tala ng dating release
 ang paglipat.
 
-Upang ihambing ang **Foundry prompt agents**, **hosted agents**, at ang opsyonal na
-**Microsoft Copilot harness** runtime, magsimula sa [pangkalahatang-ideya ng mga uri ng agent
-sa Aralin 02](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
-Ang harness ay isang opsyon sa runtime para sa prompt agent, hindi isang hiwalay na uri ng agent;
-nananatili itong preview at hindi inirerekomenda para sa mga production workload.
+Para paghambingin ang **mga prompt agent ng Foundry**, **at mga naka-host na agent**, kasama ang opsyonal na
+**Microsoft Copilot harness** runtime, magsimula sa [pangkalahatang-ideya ng mga uri ng agent sa Aralin 02
+na ito](./02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance).
+Ang harness ay isang pagpipilian ng runtime para sa prompt agent, hindi hiwalay na uri ng agent;
+nasa preview pa ito at hindi inirerekomenda para sa mga production workload.
 
-## Piliin ang Iyong Landas sa Pag-aaral
+## Piliin ang Landas ng Pag-aaral Mo
 
-Maaari mong kunin ang buong kurso nang sunod-sunod, o pumili ng landas batay sa gusto mong
-buuin.
+Maaari mong kunin ang buong kurso ayon sa pagkakasunod-sunod, o lumaktaw sa isang landas batay sa gusto mong
+buoin.
 
-| Kung ang layunin mo ay... | Magsimula sa | Pagkatapos ay pag-aralan ang |
+| Kung layunin mong... | Magsimula sa | Pagkatapos ay pag-aralan ang |
 |-----------------------|------------|------------|
 | Maunawaan kung ano ang mga agent | 01, 02, 03 | 04, 05, 06 |
 | Bumuo ng agent na gumagamit ng mga tool | 04 | 05, 07, 14 |
 | Bumuo ng agent na nakabatay sa RAG | 05 | 04, 06, 12 |
-| Magdisenyo ng mga workflow na may maraming hakbang | 07 | 08, 09, 14 |
+| Magdisenyo ng mga workflow na maraming hakbang | 07 | 08, 09, 14 |
 | Maunawaan ang mga multi-agent system | 08 | 07, 09, 11 |
 | Ihanda ang mga agent para sa production | 06, 10 | 12, 13, 16, 18 |
-| Mag-deploy at mag-scale ng mga agent sa Foundry | 10, 16 | 06, 13, 18 |
-| Bumuo ng mga lokal na agent / agent na idinisenyo munang gumana offline | 17 | 04, 05, 11 |
-| Tuklasin ang mga protocol at browser automation | 11, 15 | 10, 18 |
+| Mag-deploy at magpalawak ng mga agent sa Foundry | 10, 16 | 06, 13, 18 |
+| Bumuo ng mga lokal at / gumagana kahit walang koneksyon na agent | 17 | 04, 05, 11 |
+| Siyasatin ang mga protocol at automation ng browser | 11, 15 | 10, 18 |
 
-Tip: kung bago ka sa mga agent, huwag laktawan ang Mga Aralin 01-06. Ibinibigay ng mga ito ang
-mga terminong kakailanganin mo sa natitirang bahagi ng kurso.
+Tip: kung bago ka sa mga agent, huwag laktawan ang Mga Aralin 01-06. Ibibigay ng mga ito ang
+bokabularyong kakailanganin mo sa natitirang bahagi ng kurso.
 
 ## Gabay sa Bawat Aralin
 
 | Aralin | Matututuhan mo | Subukan ito pagkatapos ng aralin |
 |--------|----------------|---------------------------|
-| [01 - Panimula sa AI Agents](./01-intro-to-ai-agents/README.md) | Kung ano ang pinagkaiba ng agent sa isang simpleng chatbot. | Ipaliwanag ang ideya mo para sa demo bilang isang agent, hindi lang isang chat app. |
-| [02 - Mga Agentic Framework](./02-explore-agentic-frameworks/README.md) | Kung paano nakakatulong ang mga framework sa mga model, tool, state, at workflow, at ang mga pagkakaiba ng mga uri ng Microsoft agent. | Piliin kung kailangan ng demo mo ng in-process agent, naka-save na prompt agent, preview harness runtime, o hosted agent. |
-| [03 - Mga Agentic Design Pattern](./03-agentic-design-patterns/README.md) | Mga karaniwang pattern para sa pagdidisenyo ng asal ng agent. | Ibalangkas ang paglalakbay ng user bago magsulat ng code. |
-| [04 - Paggamit ng Tool](./04-tool-use/README.md) | Kung paano tumatawag ang mga agent sa mga tool upang kumuha ng data o magsagawa ng aksyon. | Tukuyin ang isang tool na kakailanganin ng agent sa demo mo. |
-| [05 - Agentic RAG](./05-agentic-rag/README.md) | Kung paano ibinabatay ng retrieval ang mga sagot ng agent sa mga dokumento o data. | Pagpasyahan kung anong mapagkukunan ng kaalaman ang dapat hanapin sa demo mo. |
-| [06 - Mga Mapagkakatiwalaang Agent](./06-building-trustworthy-agents/README.md) | Kung paano magdagdag ng mga guardrail, pangangasiwa, at mas ligtas na pag-uugali. | Magdagdag ng isang tuntunin kung kailan dapat munang magtanong ang agent sa user. |
-| [07 - Disenyo ng Pagpaplano](./07-planning-design/README.md) | Kung paano hinahati ng mga agent ang mas malalaking layunin sa mas maliliit na hakbang. | Sumulat ng tatlong hakbang na plano para sa kahilingan sa demo mo. |
-| [08 - Multi-Agent na Disenyo](./08-multi-agent/README.md) | Kung paano pinag-uugnay ng mga sequential dependency at concurrent fan-out/fan-in workflow ang mga espesyal na agent. | Pagpasyahan kung makakapagtrabaho nang magkakahiwalay ang mga agent o kung kailangang matanggap ng isa ang output ng iba. |
-| [09 - Metacognition](./09-metacognition/README.md) | Kung paano masusuri at mapapabuti ng mga agent ang sarili nilang output. | Magdagdag ng huling sariling pagsusuri bago sumagot ang agent. |
-| [10 - AI Agents sa Production](./10-ai-agents-production/README.md) | Ano ang nagbabago kapag lumipat ang isang agent mula sa demo patungong production. | Ilista ang mga susubaybayan mo: kalidad, gastos, latency, at mga pagkabigo. |
-| [11 - Mga Agentic Protocol](./11-agentic-protocols/README.md) | Kung paano ikinokonekta ng MCP, A2A, at NLWeb ang mga agent sa mga tool, data, at iba pang agent. Ginagamit ng mga halimbawa ng MCP ang kasalukuyang 2.x Python SDK; in-process ang workflow ng notebook, at opsyonal ang mga dependency para sa remote A2A. | Tukuyin kung saan maaaring pasimplehin ng isang karaniwang protocol ang integrasyon, at ibukod ang lokal na pakikipagtulungan sa remote na komunikasyon sa A2A. |
-| [12 - Context Engineering](./12-context-engineering/README.md) | Kung paano pumili, magbawas, maghiwalay, at mamahala ng konteksto. | Pagpasyahan kung ano ang dapat isama sa prompt at kung ano ang dapat iwanan. |
-| [13 - Memory ng Agent](./13-agent-memory/README.md) | Kung paano makakapag-save ang mga agent ng kapaki-pakinabang na impormasyon sa iba't ibang interaksyon. | Pumili ng isang ligtas na kagustuhang maaaring tandaan ng demo mo. |
-| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Mga building block na partikular sa framework para sa mga agent at workflow, pati na ang pag-host ng mga LangChain/LangGraph agent sa Microsoft Foundry. | Iugnay ang mga hakbang ng demo mo sa mga konsepto ng framework. |
-| [15 - Mga Agent na Gumagamit ng Computer](./15-browser-use/README.md) | Kung paano nakikipag-ugnayan ang mga agent sa mga browser o UI, kasama ang mga halimbawa sa aktuwal na paggamit tulad ng Microsoft Project Opal. | Pumili ng isang browser task na dapat pa ring mangailangan ng kumpirmasyon ng user. |
-| [16 - Pag-deploy ng mga Scalable na Agent](./16-deploying-scalable-agents/README.md) | Kung paano dalhin ang isang agent mula sa prototype tungo sa isang scalable at observable na production deployment sa Microsoft Foundry (hosted agents, model routing, caching, evaluation gates, smoke tests). | Ilista ang mga aspeto ng production na kailangan pa ng demo mo: hosting, routing, gastos, at pagsusuri. |
-| [17 - Paglikha ng mga Lokal na AI Agent](./17-creating-local-ai-agents/README.md) | Kung paano bumuo ng mga local-first agent na ganap na tumatakbo sa iyong makina gamit ang Foundry Local at Qwen (mga lokal na tool, lokal na RAG, lokal na MCP). | Pagpasyahan kung aling mga bahagi ng demo mo ang dapat manatiling pribado at tumakbo nang lokal. |
-| [18 - Pag-secure ng mga AI Agent](./18-securing-ai-agents/README.md) | Kung paano gawing mas madaling i-audit ang mga aksyon ng agent at mas madaling matukoy ang anumang pakikialam sa mga ito. | Pagpasyahan kung aling mga aksyon sa demo mo ang dapat itala o bigyan ng resibo. |
+| [01 - Panimula sa mga AI Agent](./01-intro-to-ai-agents/README.md) | Ano ang pagkakaiba ng agent sa payak na chatbot. | Ipaliwanag ang ideya mo sa demo bilang isang agent, hindi lang chat app. |
+| [02 - Mga Agentic Framework](./02-explore-agentic-frameworks/README.md) | Paano nakatutulong ang mga framework sa mga modelo, tool, state, at workflow, pati na sa mga pagkakaiba ng mga uri ng Microsoft agent. | Piliin kung kailangan ng demo mo ang agent na tumatakbo sa loob ng proseso, naka-save na prompt agent, preview harness runtime, o naka-host na agent. |
+| [03 - Mga Pattern ng Disenyong Agentic](./03-agentic-design-patterns/README.md) | Mga karaniwang pattern sa pagdidisenyo ng gawi ng agent. | Iguhit ang daloy ng user bago magsulat ng code. |
+| [04 - Paggamit ng Tool](./04-tool-use/README.md) | Paano tumatawag ng mga tool ang mga agent para kumuha ng data o magsagawa ng pagkilos. | Tukuyin ang isang tool na kakailanganin ng demo agent mo. |
+| [05 - Agentic RAG](./05-agentic-rag/README.md) | Paano nagsisilbing batayan ng mga sagot ng agent ang mga dokumento o data na nakukuha sa retrieval. | Magpasya kung anong pinagmumulan ng kaalaman ang dapat hanapin ng demo mo. |
+| [06 - Mga Mapagkakatiwalaang Agent](./06-building-trustworthy-agents/README.md) | Paano magdagdag ng mga guardrail, pangangasiwa, at mas ligtas na gawi. | Magdagdag ng isang tuntunin kung kailan dapat munang magtanong sa user ang agent. |
+| [07 - Disenyo ng Pagpaplano](./07-planning-design/README.md) | Paano hinahati ng mga agent ang mas malalaking layunin sa mas maliliit na hakbang. | Sumulat ng planong may tatlong hakbang para sa kahilingan sa demo mo. |
+| [08 - Disenyo ng Multi-Agent](./08-multi-agent/README.md) | Paano pinag-uugnay ng mga workflow na sunod-sunod ang dependency at sabay-sabay na fan-out/at fan-in ang mga espesyalisadong agent. | Magpasya kung kaya ng mga agent na magtrabaho nang magkakahiwalay o kung kailangang matanggap ng isa ang output ng iba. |
+| [09 - Metacognition](./09-metacognition/README.md) | Paano masusuri at mapagbubuti ng mga agent ang sarili nilang output. | Magdagdag ng panghuling pagsusuri sa sarili bago sumagot ang agent. |
+| [10 - Mga AI Agent sa Production](./10-ai-agents-production/README.md) | Ano ang nagbabago kapag inililipat ang isang agent mula demo tungo sa production. | Ilista ang susubaybayan mo: kalidad, gastos, latency, mga pagkabigo. |
+| [11 - Mga Agentic Protocol](./11-agentic-protocols/README.md) | Paano pinag-uugnay ng MCP, A2A, at NLWeb ang mga agent sa mga tool, data, at iba pang agent. Ginagamit ng mga halimbawa sa MCP ang kasalukuyang 2.x Python SDK; nasa loob ng proseso ang workflow ng notebook, at opsyonal ang mga remote na dependency ng A2A. | Tukuyin kung saan mapapasimple ng karaniwang protocol ang integrasyon, at ihiwalay ang lokal na pagtutulungan sa remote na komunikasyon ng A2A. |
+| [12 - Pagdisenyo ng Konteksto](./12-context-engineering/README.md) | Paano pumili, magbawas, magbukod, at mamahala ng konteksto. | Magpasya kung ano ang dapat mapabilang sa prompt at kung ano ang dapat iwan dito. |
+| [13 - Memorya ng Agent](./13-agent-memory/README.md) | Paano makakapag-save ng kapaki-pakinabang na impormasyon ang mga agent sa iba’t ibang interaksiyon. | Pumili ng isang ligtas na kagustuhang maaaring tandaan ng demo mo. |
+| [14 - Microsoft Agent Framework](./14-microsoft-agent-framework/README.md) | Mga bahaging partikular sa framework para sa mga agent at workflow, pati pagho-host ng mga LangChain/at LangGraph agent sa Microsoft Foundry. | Iugnay ang mga hakbang ng demo mo sa mga konsepto ng framework. |
+| [15 - Mga Agent na Gumagamit ng Computer](./15-browser-use/README.md) | Paano nakikipag-ugnayan ang mga agent sa browser o UI, kabilang ang mga halimbawa sa totoong mundo gaya ng Microsoft Project Opal. | Pumili ng isang gawain sa browser na dapat pa ring mangailangan ng kumpirmasyon ng user. |
+| [16 - Pag-deploy ng mga Agent na Nasusukat](./16-deploying-scalable-agents/README.md) | Paano ilipat ang agent mula prototype tungo sa nasusukat at naoobserbahang production deployment sa Microsoft Foundry (mga naka-host na agent, pagruruta ng modelo, caching, mga gate ng pagsusuri, mga smoke test). | Ilista ang mga usaping pang-production na kailangan pang tugunan ng demo mo: pagho-host, pagruruta, gastos, pagsusuri. |
+| [17 - Paglikha ng mga Lokal na AI Agent](./17-creating-local-ai-agents/README.md) | Paano bumuo ng mga agent na inuuna ang lokal na pagpapatakbo at ganap na tumatakbo sa sarili mong makina gamit ang Foundry Local at Qwen (mga lokal na tool, lokal na RAG, lokal na MCP). | Magpasya kung aling mga bahagi ng demo mo ang dapat manatiling pribado at tumakbo nang lokal. |
+| [18 - Pag-secure sa mga AI Agent](./18-securing-ai-agents/README.md) | Paano gawing mas nasusuri at mas madaling matukoy ang pakikialam sa mga pagkilos ng agent. | Magpasya kung aling mga pagkilos sa demo mo ang dapat i-log o bigyan ng resibo. |
 
-## Pagpapatunay sa mga Na-deploy na Agent gamit ang Smoke Tests
+## Pagpapatunay sa mga Na-deploy na Agent Gamit ang mga Smoke Test
 
-Kapag nag-deploy ka ng agent (Aralin 16), ang isang **smoke test** ang pinakamurang unang
-pagsusuri kung talagang sumasagot ang deployment. May kasamang mga katalogong handa nang patakbuhin ang repo na ito
-sa ilalim ng [tests/](./tests/README.md) para sa mga agent na maaaring i-deploy sa Mga Aralin
-01, 04, 05, at 16, na nakakonekta sa
+Kapag nag-deploy ka ng agent (Aralin 16), ang **smoke test** ang pinakamurang unang
+pagsusuri kung talagang sumasagot ang deployment. May handa nang patakbuhin ang repo na
+mga catalog sa ilalim ng [tests/](./tests/README.md) para sa mga agent na maaaring i-deploy sa Mga Aralin
+01, 04, 05, at 16, na nakakabit sa
 [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub
 Action. Patakbuhin ang mga ito mula sa tab na **Actions** pagkatapos i-deploy ang agent ng aralin.
-Unang yugto ng pagsusuri ang mga smoke test — ang offline at online na pagsusuri (Mga Aralin 10 at 16)
-ang nagsasabi kung gaano *kahusay* ang agent.
+Unang salaan ang mga smoke test — ipinapakita ng offline at online na pagsusuri (sa Mga Aralin 10 at 16)
+kung gaano *kahusay* ang agent.
 
-## Mga Pangunahing Ideya sa mga Salitang Madaling Maunawaan ng Baguhan
+## Mahahalagang Ideya sa Payak na Pananalita
 
 ### Mga Tool
 
-Ang tool ay isang bagay na maaaring tawagin ng agent upang gumawa ng trabaho sa labas ng model. Ang isang mahusay na tool
-ay may malinaw na pangalan, tiyak na gawain, mga input na may tinukoy na uri, inaasahang output, at ligtas na paraan
-ng paghawak sa pagkabigo.
+Ang tool ay isang bagay na maaaring tawagin ng agent para gumawa ng gawaing nasa labas ng modelo. Ang mahusay na tool ay
+may malinaw na pangalan, tiyak na saklaw ng gawain, mga input na may uri, nahuhulaang output, at ligtas na paraan
+para mabigo.
 
-Para sa demo ng agent na tumutulong sa kurso, maaaring ganito ang isang tool:
+Para sa demo ng katuwang sa kurso, maaaring ganito ang isang tool:
 
 - `search_lessons(query)`
 - `read_lesson(path)`
@@ -167,65 +167,65 @@ Para sa demo ng agent na tumutulong sa kurso, maaaring ganito ang isang tool:
 ### RAG at Kaalaman
 
 Tinutulungan ng RAG ang agent na sumagot batay sa pinagmulang materyal sa halip na manghula. Sa
-kursong ito, ang materyal na iyon ay maaaring mga README ng aralin, code sample, o panlabas na
-resource na naka-link mula sa mga aralin.
+kursong ito, maaaring kabilang sa pinagmulang materyal ang mga README ng aralin, sample ng code, o mga panlabas na
+sanggunian na naka-link mula sa mga aralin.
 
-Gumamit ng RAG kapag ang sagot ay dapat nakabatay sa mga dokumento, data, o kasalukuyang
-mga file ng project.
+Gumamit ng RAG kapag kailangang ibatay ang sagot sa mga dokumento, data, o kasalukuyang
+file ng proyekto.
 
 ### Pagpaplano
 
-Kapaki-pakinabang ang pagpaplano kapag may higit sa isang hakbang ang kahilingan. Panatilihing maikli ang mga plano at
-sapat na nakikita upang masuri ng developer o user.
+Kapaki-pakinabang ang pagpaplano kapag higit sa isang hakbang ang kahilingan. Panatilihing maikli at
+sapat na nakikita ang mga plano para masuri ng developer o user.
 
-Para sa demo, maaaring ganito ang isang plano:
+Para sa demo, maaaring ganito ang plano:
 
 1. Maghanap ng mga araling may kaugnayan sa paggamit ng tool.
-2. Ibuod ang mga pinakaangkop na aralin.
-3. Magrekomenda ng isang gawain para sa pagsasanay.
+2. Ibuod ang mga pinakanauugnay na aralin.
+3. Magrekomenda ng isang gawaing pagsasanay.
 
 ### Konteksto
 
-Ang konteksto ay ang nakikita ng model sa kasalukuyan. Kapag masyadong kaunti ang konteksto, maaaring
-hindi mapansin ng agent ang mahahalagang detalye. Kapag masyadong marami naman, maaaring bumagal ang agent, tumaas ang gastos,
-o mas madali itong malito.
+Ang konteksto ang nakikita ng modelo sa kasalukuyan. Kapag kulang ang konteksto, maaaring hindi mapansin ng agent ang mahahalagang detalye.
+Kapag sobra naman ito, maaaring bumagal ang agent, tumaas ang gastos,
+o mas madaling malito.
 
-Ang mahusay na context engineering ay nangangahulugang pagpili ng tamang impormasyon para sa susunod na model
-call.
+Ang mahusay na pagdisenyo ng konteksto ay nangangahulugan ng pagpili ng tamang impormasyon para sa susunod na
+tawag sa modelo.
 
-### Memory
+### Memorya
 
-Ang memory ay impormasyong naka-save para sa ibang pagkakataon. Huwag i-save ang lahat. Mag-save lamang ng impormasyon
-kapag ito ay kapaki-pakinabang, ligtas, at madaling i-update o burahin.
+Ang memorya ay impormasyong sine-save para magamit sa hinaharap. Huwag i-save ang lahat. Mag-save lamang ng impormasyon
+kapag kapaki-pakinabang, ligtas, at madaling baguhin o burahin.
 
-Halimbawa, maaaring kapaki-pakinabang na tandaan na "mas gusto ng nag-aaral ang mga halimbawa sa Python".
-Karaniwang hindi dapat itinatanda ang sensitibong personal na datos.
+Halimbawa, maaaring kapaki-pakinabang na tandaan na “mas gusto ng mag-aaral ang mga halimbawa sa Python.”
+Karaniwang hindi kapaki-pakinabang ang pag-alala sa sensitibong personal na datos.
 
-### Pagsusuri at Pagmamasid
+### Pagsusuri at Observability
 
-Itinatanong ng pagsusuri: ginawa ba ng ahente ang nararapat?
+Itinatanong ng pagsusuri: ginawa ba ng ahente ang tamang bagay?
 
-Itinatanong ng pagmamasid: nakikita ba natin kung paano ito nangyari?
+Itinatanong ng observability: nakikita ba natin kung paano ito nangyari?
 
-Para sa mga ahenteng ginagamit sa produksyon, subaybayan ang mga tawag sa modelo, tawag sa mga tool, nakuhang konteksto,
-latency, gastos, mga pagkabigo, at puna ng mga user.
+Para sa mga ahenteng ginagamit sa produksyon, subaybayan ang mga tawag sa modelo, mga tawag sa tool, nakuhang konteksto,
+tagal ng pagtugon, gastos, mga pagkabigo, at feedback ng user.
 
-### Tiwala at Seguridad
+### Pagtitiwala at Seguridad
 
-Higit pa sa kapaki-pakinabang na prompt ang kailangan para maging mapagkakatiwalaan ang mga ahente. Gumamit ng mga tool na may pinakamababang kinakailangang pahintulot,
-pag-apruba ng tao para sa mga aksiyong may malaking epekto, pagtatago ng datos kung kinakailangan, at mga log o
+Higit pa sa kapaki-pakinabang na prompt ang kailangan para maging mapagkakatiwalaan ang mga ahente. Gumamit ng mga tool na may pinakamababang kinakailangang pribilehiyo,
+pag-apruba ng tao para sa mga aksiyong may malaking epekto, pagtatakip ng datos kung kinakailangan, at mga log o
 resibo para sa mga aksiyong kailangang ma-audit.
 
-## Isang 15-Minutong Rutina ng Pagrerepaso
+## Routine sa Pagsusuri sa Loob ng 15 Minuto
 
-Gamitin ang rutinang ito pagkatapos ng bawat aralin:
+Gamitin ang routine na ito pagkatapos ng bawat aralin:
 
 1. **Ibuod ang aralin sa isang pangungusap.**
-2. **Pangalanan ang bagong kakayahan ng ahente.** Halimbawa: paggamit ng tool, pagkuha ng impormasyon,
-   pagpaplano, memorya, pagmamasid, o seguridad.
-3. **Idagdag ito sa demo ng katulong sa kurso.** Ano ang nagbabago ngayon sa demo?
-4. **Tukuyin ang panganib.** Ano ang maaaring magkamali kung gagamitin sa maling paraan ang kakayahang ito?
-5. **Sumulat ng isang tanong para sa pagsusulit.** Paano mo susuriin kung mahusay kumilos ang ahente?
+2. **Tukuyin ang bagong kakayahan ng ahente.** Halimbawa: paggamit ng tool, retrieval,
+   pagpaplano, memorya, observability, o seguridad.
+3. **Idagdag ito sa demo ng course helper.** Ano ang nagbabago ngayon sa demo?
+4. **Tukuyin ang panganib.** Ano ang maaaring magkamali kung maaabuso ang kakayahang ito?
+5. **Sumulat ng isang tanong para sa pagsusuri.** Paano mo susuriin kung maayos ang pagkilos ng ahente?
 
 ## Mabilisang Pagsusuri sa Sarili
 
@@ -233,35 +233,35 @@ Bago magpatuloy, subukang sagutin ang mga tanong na ito:
 
 1. Ano ang kayang gawin ng isang ahente na hindi kayang gawin nang mag-isa ng karaniwang chatbot?
 2. Anong tool ang unang kakailanganin ng iyong ahente, at bakit?
-3. Anong pinagmumulan ng kaalaman ang dapat gawing batayan ng sagot ng ahente?
+3. Anong pinagmumulan ng kaalaman ang dapat pagbatayan ng sagot ng ahente?
 4. Anong konteksto ang dapat isama sa susunod na tawag sa modelo?
 5. Ano ang dapat tandaan ng ahente, at ano ang dapat nitong iwasang itago?
 6. Kailan dapat humingi ng pag-apruba ng tao ang ahente?
-7. Anong mga log, trace, o resibo ang makatutulong sa iyo na mag-debug o mag-audit sa ahente sa hinaharap?
+7. Anong mga log, trace, o resibo ang makatutulong sa pag-debug o pag-audit sa ahente sa hinaharap?
 
-## Iminungkahing Panghuling Ehersisyo
+## Iminungkahing Capstone Exercise
 
-Sa pagtatapos ng kurso, bumuo ng isang maliit na ahenteng tutulong sa mag-aaral na mag-navigate sa
+Sa pagtatapos ng kurso, bumuo ng isang maliit na ahenteng tutulong sa isang mag-aaral na maglibot sa
 repository na ito.
 
-Pinakamababang bersiyon:
+Pinakamababang bersyon:
 
-- Tanggapin ang isang paksa mula sa user.
-- Hanapin ang mga araling pinakanauugnay.
+- Tumanggap ng paksa mula sa user.
+- Hanapin ang mga araling pinakanauugnay dito.
 - Ibuod kung ano ang dapat basahin muna.
-- Magmungkahi ng isang praktikal na gawaing susubukan.
+- Magmungkahi ng isang gawaing praktikal.
 - Ipakita kung aling mga file ng aralin o link ang ginamit.
 
-Mas pinalawak na bersiyon:
+Pinalawak na bersyon:
 
 - Tandaan ang gustong programming language ng mag-aaral.
 - Gumamit ng simpleng plano bago sumagot.
 - Magdagdag ng hakbang ng pagsusuri sa sarili bago ang huling tugon.
-- Itala ang mga tawag sa tool at mga nakuhang pinagmulan.
-- Humingi ng kumpirmasyon bago magsagawa ng mga gawaing gumagamit ng browser o UI automation.
+- Itala ang mga tawag sa tool at mga nakuhang source.
+- Humingi ng kumpirmasyon bago magbukas ng mga gawain sa browser o UI automation.
 
 Nagbibigay ito sa iyo ng maliit ngunit makatotohanang paraan para magsanay sa paggamit ng mga tool, RAG, pagpaplano,
-konteksto, memorya, pagmamasid, at pagtitiwala sa iisang proyekto.
+konteksto, memorya, observability, at pagtitiwala sa iisang proyekto.
 
 ---
 

@@ -2,21 +2,21 @@
 
 ## ဖော်ပြချက်
 
-ဤသရုပ်ပြကို Microsoft Reactor မှ ကျင်းပသော AI Agents Hackathon အတွက် ဖန်တီးခဲ့သည်။
+Microsoft Reactor က ကျင်းပသည့် AI Agents Hackathon အတွက် ဖန်တီးထားသော သရုပ်ပြပရိုဂရမ်ဖြစ်သည်။
 
-ဤကိရိယာများကို အသုံးပြုသူ၏ Github repository များအပေါ် အခြေခံ၍ hackathon ပရောဂျက်များကို အကြံပြုရန် အသုံးပြုသည်။
-ဤသို့ လုပ်ဆောင်သည်-
+ဤကိရိယာသည် အသုံးပြုသူ၏ Github repository များအပေါ် အခြေခံ၍ hackathon ပရောဂျက်များကို အကြံပြုရန် အသုံးပြုသည်။
+ဤလုပ်ဆောင်ချက်ကို အောက်ပါအတိုင်း လုပ်ဆောင်သည်-
 
-1. **Github Agent** - repository များနှင့် ၎င်းတို့အကြောင်း အချက်အလက်များကို ရယူရန် Github MCP Server ကို အသုံးပြုသည်။
-2. **Hackathon Agent** - Github Agent ထံမှ ဒေတာများကို ရယူပြီး ပရောဂျက်များ၊ အသုံးပြုသူ အသုံးပြုသည့် ပရိုဂရမ်းမင်းဘာသာစကားများနှင့် AI Agents hackathon အတွက် ပရောဂျက်ခေါင်းစဉ်များအပေါ် အခြေခံ၍ ဖန်တီးမှုရှိသော hackathon ပရောဂျက် စိတ်ကူးများကို ဖော်ထုတ်သည်။
-3. **Events Agent** - hackathon agent ၏ အကြံပြုချက်အပေါ် အခြေခံ၍ AI Agent Hackathon စီးရီးမှ သက်ဆိုင်ရာ ပွဲများကို events agent က အကြံပြုမည်။
-## ကုဒ်ကို လုပ်ဆောင်ခြင်း
+1. **Github Agent** - Github MCP Server ကို အသုံးပြု၍ repository များနှင့် ၎င်းတို့အကြောင်း အချက်အလက်များကို ရယူသည်။
+2. **Hackathon Agent** - Github Agent မှ ရရှိသောဒေတာကို အသုံးပြုပြီး အသုံးပြုသူ၏ ပရောဂျက်များ၊ အသုံးပြုထားသော ဘာသာစကားများနှင့် AI Agents hackathon ၏ ပရောဂျက်လမ်းကြောင်းများအပေါ် အခြေခံ၍ ဖန်တီးမှုရှိသော hackathon ပရောဂျက်အကြံဉာဏ်များကို ထုတ်ပေးသည်။
+3. **Events Agent** - Hackathon Agent ၏ အကြံပြုချက်အပေါ် အခြေခံ၍ Events Agent သည် AI Agent Hackathon စီးရီးမှ သက်ဆိုင်ရာပွဲများကို အကြံပြုမည်။
+## ကုဒ်ကို လုပ်ဆောင်ခြင်း 
 
-### လိုအပ်သော dependency များကို ထည့်သွင်းခြင်း
+### လိုအပ်သော မှီခိုမှုများကို ထည့်သွင်းပါ
 
-ဤရွေးချယ်နိုင်သော Chainlit UI သည် Chainlit ၏ built-in MCP integration ကို အသုံးပြုသည်။ Chainlit
-2.12.0 တွင် လက်ရှိ `mcp<2` လိုအပ်သော်လည်း၊ သင်ခန်းစာရှိ အခြား MCP နမူနာများတွင်
-MCP SDK 2.3.0 ကို အသုံးပြုသည်။ ဤသရုပ်ပြကို သီးခြား virtual environment တွင် ထားပါ-
+ဤ Chainlit UI ရွေးချယ်နိုင်သောအပိုင်းသည် Chainlit ၏ built-in MCP ပေါင်းစပ်မှုကို အသုံးပြုသည်။ Chainlit
+2.12.0 တွင် လက်ရှိလိုအပ်သည်မှာ `mcp<2`ဖြစ်ပြီး၊ သင်ခန်းစာရှိ အခြား MCP နမူနာများတွင် အသုံးပြုထားသည်မှာ
+MCP SDK 2.3.0 ဖြစ်သည်။ ဤသရုပ်ပြပရိုဂရမ်ကို ၎င်း၏ကိုယ်ပိုင် virtual environment ထဲတွင် ထားပါ-
 
 ```bash
 python -m venv .venv
@@ -27,9 +27,9 @@ python -m pip install -r requirements.txt
 
 ### ပတ်ဝန်းကျင် ကိန်းရှင်များ
 
-ဤသရုပ်ပြတွင် Microsoft Agent Framework၊ Azure OpenAI Service၊ Github MCP Server နှင့် Azure AI Search ကို အသုံးပြုသည်။
+ဤသရုပ်ပြပရိုဂရမ်သည် Microsoft Agent Framework၊ Azure OpenAI Service၊ Github MCP Server နှင့် Azure AI Search တို့ကို အသုံးပြုသည်။
 
-ဤကိရိယာများကို အသုံးပြုနိုင်ရန် သင့်တွင် သင့်လျော်သော ပတ်ဝန်းကျင် ကိန်းရှင်များ သတ်မှတ်ထားကြောင်း သေချာပါစေ-
+ဤကိရိယာများကို အသုံးပြုရန် သင့်လျော်သော ပတ်ဝန်းကျင်ကိန်းရှင်များကို သတ်မှတ်ထားကြောင်း သေချာပါစေ-
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -40,39 +40,39 @@ AZURE_SEARCH_API_KEY=""
 
 ## Chainlit Server ကို လုပ်ဆောင်ခြင်း
 
-MCP server သို့ ချိတ်ဆက်ရန် ဤသရုပ်ပြတွင် Chainlit ကို chat interface အဖြစ် အသုံးပြုသည်။
+MCP server သို့ ချိတ်ဆက်ရန် ဤသရုပ်ပြပရိုဂရမ်သည် Chainlit ကို စကားပြောမျက်နှာပြင်အဖြစ် အသုံးပြုသည်။ 
 
-server ကို လုပ်ဆောင်ရန် သင့် terminal တွင် အောက်ပါ command ကို အသုံးပြုပါ-
+Server ကို လုပ်ဆောင်ရန် သင့် terminal တွင် အောက်ပါ command ကို အသုံးပြုပါ-
 
 ```bash
 chainlit run app.py -w
 ```
 
-၎င်းသည် သင်၏ Chainlit server ကို `localhost:8000` တွင် စတင်ပေးမည်ဖြစ်ပြီး သင်၏ Azure AI Search Index ကို `event-descriptions.md` အကြောင်းအရာဖြင့် ဖြည့်သွင်းပေးမည်ဖြစ်သည်။
+ဤအရာက သင့် Chainlit server ကို `localhost:8000` တွင် စတင်စေပြီး သင့် Azure AI Search Index ကို `event-descriptions.md` အကြောင်းအရာဖြင့် ဖြည့်သွင်းပေးမည်။ 
 
 ## MCP Server သို့ ချိတ်ဆက်ခြင်း
 
-Github MCP Server သို့ ချိတ်ဆက်ရန် chat box "Type your message here.." အောက်ရှိ "plug" icon ကို ရွေးပါ-
+Github MCP Server သို့ ချိတ်ဆက်ရန် “Type your message here..” စကားပြောဘောက်စ်အောက်ရှိ “plug” အိုင်ကွန်ကို ရွေးပါ-
 
 ![MCP ချိတ်ဆက်ရန်](../../../../../translated_images/my/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-ထို့နောက် Github MCP Server သို့ ချိတ်ဆက်ရန် command ကို ထည့်ရန် "Connect an MCP" ကို နှိပ်နိုင်သည်-
+ထို့နောက် “Connect an MCP” ကိုနှိပ်ပြီး Github MCP Server သို့ ချိတ်ဆက်ရန် command ကို ထည့်နိုင်သည်-
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-"[YOUR PERSONAL ACCESS TOKEN]" ကို သင်၏ အမှန်တကယ် Personal Access Token ဖြင့် အစားထိုးပါ။
+“[YOUR PERSONAL ACCESS TOKEN]” ကို သင့်ကိုယ်ပိုင် Personal Access Token ဖြင့် အစားထိုးပါ။ 
 
-ချိတ်ဆက်ပြီးနောက် ချိတ်ဆက်ထားကြောင်း အတည်ပြုရန် plug icon ဘေးတွင် (1) ကို တွေ့ရပါမည်။ မတွေ့ပါက `chainlit run app.py -w` ဖြင့် chainlit server ကို ပြန်လည်စတင်ကြည့်ပါ။
+ချိတ်ဆက်ပြီးနောက်၊ ပလပ်အိုင်ကွန်ဘေးတွင် (1) ချိတ်ဆက်ထားကြောင်း အတည်ပြုရန် တွေ့ရမည်။ မတွေ့ပါက chainlit server ကို အောက်ပါ command ဖြင့် ပြန်လည်စတင်ကြည့်ပါ `chainlit run app.py -w`.
 
-## သရုပ်ပြကို အသုံးပြုခြင်း
+## သရုပ်ပြပရိုဂရမ်ကို အသုံးပြုခြင်း 
 
-hackathon ပရောဂျက်များကို အကြံပြုသည့် agent workflow ကို စတင်ရန် အောက်ပါကဲ့သို့ မက်ဆေ့ချ်တစ်ခု ရိုက်ထည့်နိုင်သည်-
+Hackathon ပရောဂျက်များကို အကြံပြုသည့် agent workflow ကို စတင်ရန် အောက်ပါကဲ့သို့ မက်ဆေ့ချ်တစ်ခု ရိုက်ထည့်နိုင်သည်- 
 
-"Github အသုံးပြုသူ koreyspace အတွက် hackathon ပရောဂျက်များကို အကြံပြုပါ"
+“Github အသုံးပြုသူ koreyspace အတွက် hackathon ပရောဂျက်များကို အကြံပြုပါ”
 
-Router Agent သည် သင့်တောင်းဆိုချက်ကို ဆန်းစစ်ပြီး သင့်မေးမြန်းချက်ကို ကိုင်တွယ်ရန် မည်သည့် agent များ (GitHub၊ Hackathon နှင့် Events) ပေါင်းစပ်မှုက အသင့်တော်ဆုံးဖြစ်သည်ကို ဆုံးဖြတ်မည်။ GitHub repository ခွဲခြမ်းစိတ်ဖြာမှု၊ ပရောဂျက်စိတ်ကူး ဖော်ထုတ်မှုနှင့် သက်ဆိုင်ရာ နည်းပညာပွဲများအပေါ် အခြေခံ၍ ပြည့်စုံသော အကြံပြုချက်များ ပေးရန် agent များ အတူတကွ လုပ်ဆောင်သည်။
+Router Agent သည် သင့်တောင်းဆိုချက်ကို ဆန်းစစ်ပြီး မည်သည့် agent များကို ပေါင်းစပ်အသုံးပြုသင့်သည်ကို ဆုံးဖြတ်မည် (GitHub၊ Hackathon နှင့် Events) တို့အနက် သင့်မေးမြန်းချက်ကို ကိုင်တွယ်ရန် အသင့်လျော်ဆုံး agent များဖြစ်သည်။ GitHub repository ခွဲခြမ်းစိတ်ဖြာမှု၊ ပရောဂျက်အကြံဉာဏ်ထုတ်ခြင်းနှင့် သက်ဆိုင်ရာ နည်းပညာပွဲများအပေါ် အခြေခံ၍ ပြည့်စုံသော အကြံပြုချက်များပေးရန် agent များသည် အတူတကွ လုပ်ဆောင်ကြသည်။
 
 ---
 

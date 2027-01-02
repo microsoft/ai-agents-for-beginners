@@ -1,23 +1,23 @@
-# 🤝 Ettevõtte mitme agendiga töövoosüsteemid (.NET)
+# 🤝 Ettevõtte mitmeagendilised töövoosüsteemid (.NET)
 
 ## 📋 Õpieesmärgid
 
-See märkmik näitab, kuidas luua Microsoft Agent Frameworki abil .NET-is ja Microsoft Foundryga (Responses API) keerukaid ettevõttekasutuseks mõeldud mitme agendiga süsteeme. Õpid koordineerima mitut spetsialiseeritud agenti, kes töötavad koos struktureeritud töövoogude kaudu, kasutades tootmiskõlblike lahenduste loomiseks .NET-i ettevõttekasutuse funktsioone.
+See märkmik näitab, kuidas luua Microsoft Agent Frameworki abil .NET-is keerukaid ettevõttetasemel mitmeagendilisi süsteeme, kasutades Microsoft Foundry (Responses API-t). Õpid orkestreerima mitut koostööd tegevat spetsialiseeritud agenti struktureeritud töövoogude kaudu, kasutades .NET-i ettevõttele mõeldud funktsioone tootmisvalmis lahenduste loomiseks.
 
-**Ettevõttekasutuseks mõeldud mitme agendiga võimalused, mille lood:**
-- 👥 **Agentide koostöö**: tüübikindel agentide koordineerimine kompileerimisaegse valideerimisega
-- 🔄 **Töövoogude orkestreerimine**: töövoo deklaratiivne määratlemine .NET-i asünkroonsete mustrite abil
-- 🎭 **Rollide spetsialiseerimine**: tugevalt tipitud agentide isiksused ja valdkondlikud teadmised
-- 🏢 **Ettevõttesüsteemidega integreerimine**: tootmiskõlblikud mustrid monitooringu ja veakäsitlusega
+**Ettevõtte mitmeagendilised võimalused, mida loote:**
+- 👥 **Agentide koostöö**: Tüübikindel agentide koordineerimine kompileerimisaegse valideerimisega
+- 🔄 **Töövoo orkestreerimine**: Deklaratiivne töövoo määratlus .NET-i asünkroonsete mustritega
+- 🎭 **Rollide spetsialiseerumine**: Tugevalt tipitud agentide isiksused ja pädevusvaldkonnad
+- 🏢 **Ettevõtteintegratsioon**: Tootmisvalmis mustrid seire ja tõrketöötlusega
 
-## ⚙️ Eeltingimused ja seadistamine
+## ⚙️ Eeltingimused ja seadistus
 
-Selle näite agendid töötavad samas protsessis. Nad kutsuvad mudeli järelduste tegemiseks projekti Responses API-t; need ei ole Foundry registreeritud agentide versioonid. Lukustatud SDK paketid märgivad mõned Response'i ja tööriistade tüübid eksperimentaalseteks; näited lubavad nende diagnostikate kasutamise selgesõnaliselt.
+Selle näite agendid töötavad protsessi sees. Nad kasutavad mudeli järelduste tegemiseks projekti Responses API-t; need pole Foundrys registreeritud agendiversioonid. Lukustatud SDK-pakettides on mõned Responsesi ja tööriistatüübid märgitud eksperimentaalseks; näidetes nõustutakse nende diagnostikateadetega selgesõnaliselt.
 
 **Arenduskeskkond:**
 - .NET 10 SDK või uuem
-- Visual Studio .NET 10 toega või VS Code koos C#-laiendiga
-- Microsoft Foundry projekt Responses API-d toetava mudelijuurutusega; logi sisse käsuga `az login`
+- Visual Studio .NET 10 toega või VS Code koos C# laiendusega
+- Microsoft Foundry projekt Responsesi võimekusega mudelijuurutusega; logige sisse kasutades `az login`
 
 **Vajalikud NuGeti paketid:**
 ```xml
@@ -28,7 +28,7 @@ Selle näite agendid töötavad samas protsessis. Nad kutsuvad mudeli järeldust
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Keskkonna konfigureerimine** (shelli muutujate või jälgimata faili `.env` abil):
+**Keskkonna seadistus** (shelli muutujaid või jälgimata `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -37,9 +37,9 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Koodinäide
 
-Selle õppetunni täielik töötav kood on saadaval kaasasolevas C#-failis: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Selle õppetunni täielik töötav kood on saadaval kaasasolevas C# failis: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Näidise käivitamiseks:
+Näite käivitamiseks:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -49,40 +49,40 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Või .NET CLI abil:
+Või .NET CLI-d kasutades:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Mida see näidis demonstreerib
+## Mida see näide demonstreerib
 
-See mitme agendiga töövoosüsteem loob hotelli reisisoovituste teenuse kahe spetsialiseeritud agendiga:
+See mitmeagendiline töövoosüsteem loob hotelli reisisoovituste teenuse, milles on kaks spetsialiseeritud agenti:
 
-1. **Vastuvõtuagent**: reisiagent, kes soovitab tegevusi ja kohti
-2. **Konsjeržiagent**: vaatab soovitused üle, et tagada autentsed ja mitte turistidele suunatud elamused
+1. **Vastuvõtuagent**: Reisiagent, kes soovitab tegevusi ja külastuskohti
+2. **Konsjerži agent**: Vaatab soovitused üle, et tagada autentsed ja turistilõksudest vabad elamused
 
 Agendid teevad koostööd töövoos, kus:
 - Vastuvõtuagent saab esialgse reisisoovi
-- Konsjeržiagent vaatab soovituse üle ja täiustab seda
-- Töövoog edastab vastuseid reaalajas voogedastuse kaudu
+- Konsjerži agent vaatab soovituse üle ja täiustab seda
+- Töövoog edastab vastuseid reaalajas
 
 ## Põhimõisted
 
 ### Agentide koordineerimine
-Näidis demonstreerib tüübikindlat agentide koordineerimist Microsoft Agent Frameworki abil koos kompileerimisaegse valideerimisega.
+Näide demonstreerib tüübikindlat agentide koordineerimist Microsoft Agent Frameworki abil ja kompileerimisaegse valideerimisega.
 
-### Töövoogude orkestreerimine
-Kasutab deklaratiivset töövoo määratlemist .NET-i asünkroonsete mustrite abil, et ühendada mitu agenti töötlusahelaks.
+### Töövoo orkestreerimine
+Kasutab deklaratiivset töövoo määratlust koos .NET-i asünkroonsete mustritega, et ühendada mitu agenti konveieriks.
 
-### Voogedastusvastused
-Rakendab agentide vastuste reaalajas voogedastust asünkroonsete loendite ja sündmustepõhise arhitektuuri abil.
+### Vastuste voogedastus
+Rakendab agentide vastuste reaalajas voogedastust asünkroonsete loendatavate kogumite ja sündmustepõhise arhitektuuri abil.
 
-### Ettevõttesüsteemidega integreerimine
-Näitab tootmiskõlblikke mustreid, sealhulgas:
-- Keskkonnamuutujate konfigureerimine
-- Turvaline mandaatide haldamine
-- Veakäsitlus
+### Ettevõtteintegratsioon
+Näitab tootmisvalmis mustreid, sealhulgas:
+- Keskkonnamuutujate seadistamine
+- Turvaline identimisteabe haldamine
+- Tõrketöötlus
 - Asünkroonne sündmuste töötlemine
 
 ---

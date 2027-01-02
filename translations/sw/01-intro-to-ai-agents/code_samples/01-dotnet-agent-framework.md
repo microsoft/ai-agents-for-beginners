@@ -2,30 +2,30 @@
 
 ## 📋 Muhtasari wa Hali
 
-Mfano huu unaonyesha jinsi ya kuunda wakala mahiri wa kupanga safari kwa kutumia Microsoft Agent Framework ya .NET. Wakala anaweza kutengeneza kiotomatiki ratiba za safari za siku moja zilizobinafsishwa kwa maeneo ya kubahatisha kote ulimwenguni.
+Mfano huu unaonyesha jinsi ya kuunda wakala mahiri wa kupanga safari kwa kutumia Microsoft Agent Framework ya .NET. Wakala anaweza kutengeneza kiotomatiki ratiba za safari za siku moja zilizobinafsishwa kwa maeneo ya nasibu kote ulimwenguni.
 
 ### Uwezo Muhimu:
 
-- 🎲 **Uteuzi wa Mahali pa Kubahatisha**: Hutumia zana maalum kuchagua maeneo ya likizo
-- 🗺️ **Upangaji Mahiri wa Safari**: Hutengeneza ratiba za kina za kila siku
-- 🔄 **Utiririshaji wa Wakati Halisi**: Huwezesha majibu ya papo hapo na ya kutiririshwa
+- 🎲 **Uteuzi wa Nasibu wa Mahali**: Hutumia zana maalum kuchagua maeneo ya likizo
+- 🗺️ **Upangaji Mahiri wa Safari**: Huunda ratiba za kina za safari za kila siku
+- 🔄 **Utiririshaji wa Wakati Halisi**: Huauni majibu ya papo hapo na ya utiririshaji
 - 🛠️ **Muunganisho wa Zana Maalum**: Huonyesha jinsi ya kupanua uwezo wa wakala
 
-## 🔧 Usanifu wa Kiufundi
+## 🔧 Muundo wa Kiufundi
 
-### Teknolojia Kuu
+### Teknolojia Muhimu
 
 - **Microsoft Agent Framework**: Utekelezaji wa hivi karibuni wa .NET kwa ajili ya uundaji wa mawakala wa AI
-- **Microsoft Foundry (Responses API)**: Hutumia Microsoft Foundry Responses API kwa uelekezaji wa modeli
+- **Microsoft Foundry (API ya Responses)**: Hutumia API ya Responses ya Microsoft Foundry kwa ukisiaji wa modeli
 - **Azure Identity**: Kuingia kwa usalama kupitia `AzureCliCredential` (`az login`)
-- **Usanidi Salama**: Usimamizi wa sehemu za mwisho unaotegemea mazingira
+- **Usanidi Salama**: Usimamizi wa endpoint unaotegemea mazingira
 
 ### Vipengele Muhimu
 
-1. **AIAgent**: Msimamizi mkuu wa wakala anayeshughulikia mtiririko wa mazungumzo
-2. **Zana Maalum**: Kitendaji cha `GetRandomDestination()` kinachopatikana kwa wakala
+1. **AIAgent**: Mratibu mkuu wa wakala anayeshughulikia mtiririko wa mazungumzo
+2. **Zana Maalum**: `GetRandomDestination()` inayopatikana kwa wakala
 3. **Mteja wa Responses**: Kiolesura cha mazungumzo kinachotegemea Microsoft Foundry Responses
-4. **Usaidizi wa Utiririshaji**: Uwezo wa kutengeneza majibu katika wakati halisi
+4. **Usaidizi wa Utiririshaji**: Uwezo wa kutengeneza majibu kwa wakati halisi
 
 ### Muundo wa Muunganisho
 
@@ -38,15 +38,15 @@ graph LR
     D --> E
 ```
 
-## 🚀 Jinsi ya Kuanza
+## 🚀 Kuanza
 
-Mawakala katika sampuli hii huendeshwa ndani ya mchakato. Huita Responses API ya mradi ili kuelekeza modeli; hawajasajiliwa kama matoleo ya wakala katika Foundry. Vifurushi vya SDK vilivyobandikwa huashiria baadhi ya aina za Responses na zana kuwa za majaribio; mifano huwasha ukaguzi huo wa uchunguzi kwa uwazi.
+Mawakala katika sampuli hii huendeshwa ndani ya mchakato. Hutumia API ya Responses ya mradi kwa ukisiaji wa modeli; si matoleo ya mawakala yaliyosajiliwa katika Foundry. Vifurushi vya SDK vilivyowekwa alama ya toleo mahususi hutaja baadhi ya aina za Responses na zana kuwa za majaribio; mifano hii huwasha uchunguzi huo waziwazi.
 
 ### Mahitaji ya Awali
 
 - [SDK ya .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) au toleo la juu zaidi
-- [Usajili wa Azure](https://azure.microsoft.com/free/) wenye mradi wa Microsoft Foundry na uwekaji wa modeli unaoweza kutumia Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — ingia kwa kutumia `az login`
+- Usajili [wa Azure](https://azure.microsoft.com/free/) wenye mradi wa Microsoft Foundry na uwekaji wa modeli inayotumia Responses
+- Tumia [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — ingia kwa kutumia `az login`
 
 ### Vigeu vya Mazingira Vinavyohitajika
 
@@ -76,7 +76,7 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Au kwa kutumia dotnet CLI:
+Au tumia dotnet CLI:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
@@ -84,12 +84,12 @@ dotnet run ./01-dotnet-agent-framework.cs
 
 Tazama [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) kwa msimbo kamili.
 
-## 🎓 Mambo Muhimu ya Kukumbuka
+## 🎓 Mambo Muhimu ya Kujifunza
 
-1. **Usanifu wa Wakala**: Microsoft Agent Framework hutoa njia safi na salama kwa aina za data ya kuunda mawakala wa AI katika .NET
-2. **Muunganisho wa Zana**: Vitendaji vilivyowekewa sifa za `[Description]` huwa zana zinazopatikana kwa wakala
+1. **Muundo wa Wakala**: Microsoft Agent Framework hutoa njia safi na salama kwa aina za data ya kuunda mawakala wa AI katika .NET
+2. **Ujumuishaji wa Zana**: Vitendaji vilivyopambwa kwa sifa za `[Description]` hupatikana kama zana kwa wakala
 3. **Usimamizi wa Usanidi**: Vigeu vya mazingira na ushughulikiaji salama wa vitambulisho hufuata mbinu bora za .NET
-4. **Microsoft Foundry Responses API**: Wakala hutumia Microsoft Foundry Responses API kupitia Azure.AI.Projects SDK
+4. **API ya Responses ya Microsoft Foundry**: Wakala hutumia API ya Responses ya Microsoft Foundry kupitia SDK ya Azure.AI.Projects
 
 ## 🔗 Nyenzo za Ziada
 

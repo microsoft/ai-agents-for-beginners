@@ -2,32 +2,32 @@
 name: azure-openai-to-responses
 license: MIT
 ---
-# Prenos Python aplikacij iz Azure OpenAI Chat Completions na Responses API
+# Selitev aplikacij Python z Azure OpenAI Chat Completions na Responses API
 
-> **AVTORITETNA NAVODILA — UPOŠTEVAJTE Natančno**
+> **AVTORITATIVNA NAVODILA — NATANČNO JIH UPOŠTEVAJTE**
 >
-> Ta veščina prenese Python kode, ki uporabljajo Azure OpenAI Chat Completions
-> na enoten Responses API. Natančno upoštevajte ta navodila.
-> Ne improvizirajte z mapiranjem parametrov ali ne izmišljajte oblik API.
+> Ta veščina seli kodne zbirke Python, ki uporabljajo Azure OpenAI Chat Completions,
+> na poenoteni Responses API. Natančno upoštevajte ta navodila.
+> Ne improvizirajte pri preslikavah parametrov in si ne izmišljajte oblik API-ja.
 
 ---
 
 ## Sprožilci
 
-Aktivirajte to veščino, ko uporabnik želi:
-- Prenesti Python aplikacijo iz Azure OpenAI Chat Completions na Responses API
-- Nadgraditi uporabo Python OpenAI SDK na najnovejšo obliko API z Azure OpenAI
-- Pripraviti Python kodo za GPT-5 ali novejše modele, ki zahtevajo Responses na Azure
-- Preklopiti iz `AzureOpenAI`/`AsyncAzureOpenAI` na standardni `OpenAI`/`AsyncOpenAI` klient z v1 endpointom
-- Popraviti opozorila o zastarelosti, ki se nanašajo na konstruktorje `AzureOpenAI` ali `api_version`
+To veščino aktivirajte, kadar želi uporabnik:
+- Seliti aplikacijo Python z Azure OpenAI Chat Completions na Responses API
+- Nadgraditi uporabo OpenAI SDK v Pythonu na najnovejšo obliko API-ja za Azure OpenAI
+- Pripraviti kodo Python za modele GPT-5 ali novejše, ki v Azure zahtevajo Responses
+- Preklopiti z `AzureOpenAI`/`AsyncAzureOpenAI` na standardni `OpenAI`/`AsyncOpenAI` odjemalec s končno točko v1
+- Odpraviti opozorila o zastarelosti, povezana z `AzureOpenAI` konstruktorji ali `api_version`
 
 ---
 
-## ⚠️ Združljivost modelov — PREVERITE NAJPREJ
+## ⚠️ Združljivost modelov — NAJPREJ PREVERITE
 
-> **Pred prenosom preverite, ali vaša Azure OpenAI namestitev podpira Responses API.**
+> **Pred selitvijo preverite, ali vaša uvedba Azure OpenAI podpira Responses API.**
 
-### 1. Najhitrejši test namestitve (smoke-test)
+### 1. Preizkusite uvedbo (najhitrejša možnost)
 
 ```python
 import os
@@ -50,155 +50,155 @@ except Exception as e:
     print(f"❌ Deployment does NOT support Responses API: {e}")
 ```
 
-> **Opomba**: `max_output_tokens` ima **minimalno vrednost 16** na Azure OpenAI. Vrednosti pod 16 vrnejo napako 400. Za testiranje uporabite 50+.
+> **Opomba**: `max_output_tokens` ima najmanjšo vrednost **16** v Azure OpenAI. Vrednosti, manjše od 16, vrnejo napako 400. Za hitre preizkuse uporabite 50 ali več.
 
-Če to vrne 404, model namestitve še ne podpira Responses — glejte spodnjo referenco ali znova namestite z podprtim modelom.
+Če to vrne napako 404, model v uvedbi še ne podpira Responses — preverite spodnjo referenco ali znova uvedite podprti model.
 
-### 2. Preverite razpoložljive modele v vaši regiji (priporočeno)
+### 2. Preverite modele, ki so na voljo v vaši regiji (priporočeno)
 
-Zaženite vgrajeno orodje za združljivost modelov, da vidite, kateri modeli podpirajo Responses API v vaši regiji:
+Zaženite vgrajeno orodje za združljivost modelov in preverite, kateri modeli v vaši regiji podpirajo Responses API:
 
 ```bash
 python migrate.py models --subscription YOUR_SUB_ID --location YOUR_REGION
 ```
 
-To poizveduje Azure ARM v živo in prikaže matriko združljivosti — kateri modeli podpirajo Responses, strukturiran izhod, orodja itd. Uporabite `--filter gpt-5.1,gpt-5.2` za omejitev rezultatov ali `--json` za skriptiranje.
+Orodje sproti poizveduje Azure ARM in prikaže matriko združljivosti — kateri modeli podpirajo Responses, strukturirani izhod, orodja itd. Uporabite `--filter gpt-5.1,gpt-5.2` za zoženje rezultatov ali `--json` za skriptno uporabo.
 
-### 3. Polna referenca podpore modelov
+### 3. Popolna referenca za podporo modelov
 
-- **Poizvedba v živo**: `python migrate.py models` (glejte zgoraj — specifično za regijo, vedno posodobljeno)
-- **Poglejte razpoložljivost**: [Pregledna tabela modelov in razpoložljivost po regijah](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
-- **Hiter začetek & navodila**: **https://aka.ms/openai/start**
+- **Poizvedba v živo**: `python migrate.py models` (glejte zgoraj — odvisno od regije in vedno posodobljeno)
+- **Pregled razpoložljivosti**: [Zbirna tabela modelov in razpoložljivost po regijah](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
+- **Hitri začetek in navodila**: **https://aka.ms/openai/start**
 
 ### ⚠️ Omejitve starejših modelov
 
-> **OPOZORILO**: Starejši modeli (pred `gpt-4.1`) morda ne podpirajo vseh funkcij Responses API v celoti.
+> **OPOZORILO**: Starejši modeli (tisti, ki so starejši od `gpt-4.1`) morda ne podpirajo v celoti vseh funkcij Responses API.
 >
 > Znane omejitve starejših modelov:
-> - **Parameter `reasoning`**: Ni podprt na številnih modelih brez reasoning logike. Prenesite `reasoning` samo, če je bil že v izvorni kodi.
-> - **Parameter `seed`**: V Responses API sploh ni podprt — odstranite ga iz vseh zahtevkov.
-> - **Strukturiran izhod z `text.format`**: Starejši modeli morda ne upoštevajo zanesljivo JSON shem `strict: true`.
-> - **Orkestracija orodij**: GPT-5+ orkestrira klice orodij kot del notranjega reasoning-a. Starejši modeli pri Responses delujejo, vendar brez globoke integracije.
-> - **Omejitve temperature**: Pri prenosu na `gpt-5` mora biti temperatura izpuščena ali nastavljena na `1`. Starejši modeli te omejitve nimajo.
+> - **`reasoning` parameter**: Pri številnih modelih brez zmožnosti sklepanja ni podprt. Selite ga samo, `reasoning` če je bil že prisoten v izvirni kodi.
+> - **`seed` parameter**: V Responses API sploh ni podprt — odstranite ga iz vseh zahtev.
+> - **Strukturirani izhod prek `text.format`**: Starejši modeli morda ne bodo zanesljivo upoštevali `strict: true` shem JSON.
+> - **Orkestracija orodij**: GPT-5+ orkestrira klice orodij kot del notranjega sklepanja. Starejši modeli še vedno delujejo z Responses, vendar nimajo te poglobljene integracije.
+> - **Omejitve temperature**: Pri selitvi na `gpt-5`mora biti parameter temperature izpuščen ali nastavljen na `1`. Za starejše modele ta omejitev ne velja.
 
-### O-serija reasoning modeli (o1, o3-mini, o3, o4-mini)
+### Modeli za sklepanje serije O (o1, o3-mini, o3, o4-mini)
 
-O-serijski modeli imajo posebne omejitve parametrov. Pri prenosu aplikacij, ki ciljajo o-serijo:
+Modeli serije O imajo posebne omejitve parametrov. Pri selitvi aplikacij, ki uporabljajo modele serije O:
 
-- **`temperature`**: Mora biti `1` (ali izpuščena). O-serijski modeli ne sprejemajo drugih vrednosti.
-- **`max_completion_tokens` → `max_output_tokens`**: Aplikacije, ki uporabljajo Azure-specifični `max_completion_tokens`, morajo preklopiti na `max_output_tokens`. Nastavite visoke vrednosti (4096+), ker se reasoning tokeni štejejo proti omejitvi.
-- **`reasoning_effort`**: Če aplikacija uporablja `reasoning_effort` (low/medium/high), ohranite — Responses API podpira ta parameter za o-serijo.
-- **Streaming vedenje**: O-serijski modeli lahko zadržijo izhod do konca reasoning-a, preden sprostijo tekstovne delta dogodke. Streaming deluje, vendar lahko prvi `response.output_text.delta` prispe po daljšem zamiku kot pri GPT modelih.
-- **`top_p`**: Ni podprt na o-seriji — odstranite, če je prisoten.
-- **Uporaba orodij**: O-serijski modeli podpirajo orodja preko Responses API enako kot GPT modeli, ampak kakovost orkestracije klicev se razlikuje med modeli.
+- **`temperature`**: Mora biti `1` (ali izpuščen). Modeli serije O ne sprejemajo drugih vrednosti.
+- **`max_completion_tokens` → `max_output_tokens`**: Aplikacije, ki uporabljajo Azure-specifični parameter `max_completion_tokens` morajo preklopiti na `max_output_tokens`. Nastavite visoke vrednosti, (4096+) ker se žetoni za sklepanje vštevajo v omejitev.
+- **`reasoning_effort`**: Če aplikacija uporablja `reasoning_effort` (nizko/srednje/visoko), vrednost ohranite — Responses API podpira ta parameter za modele serije O.
+- **Obnašanje pretakanja**: Modeli serije O lahko med sklepanjem zadržijo izhod in ga oddajo šele po njegovem zaključku. Pretakanje še vedno deluje, vendar lahko prvi dogodek `response.output_text.delta` prispe z večjo zakasnitvijo kot pri modelih GPT.
+- **`top_p`**: Pri modelih serije O ni podprto — odstranite, če je prisotno.
+- **Uporaba orodij**: Modeli serije O podpirajo orodja prek Responses API enako kot modeli GPT, vendar se kakovost orkestracije klicev orodij razlikuje glede na model.
 
-**Dejanje — proaktivno svetovanje glede modela**: Med pregledom preverite, kateri model aplikacija cilja (imena namestitev, env vars, konfiguracija). Če je model starejši od `gpt-4.1` (ne gpt-4.1+), uporabnika proaktivno obvestite:
-- Prenos bo deloval za osnovni tekst, klepete, streaming in orodja na njihovem trenutnem modelu.
-- Novejši modeli (`gpt-5.1`, `gpt-5.2`) nudijo boljšo orkestracijo orodij, uveljavljanje strukturiranega izhoda, reasoning in razpoložljivost čez regije.
-- Naj razmislijo o nadgradnji namestitve, ko bodo pripravljeni — to ne ovira prenosa.
+**Ukrep — proaktivno obvestilo o modelu**: Med fazo pregleda preverite, kateri model uporablja aplikacija (imena uvedb, spremenljivke okolja, konfiguracija). Če je model starejši od `gpt-4.1` (ne gpt-4.1+), uporabnika proaktivno obvestite:
+- Selitev bo na trenutnem modelu delovala za osnovno besedilo, klepet, pretakanje in orodja.
+- Novejši modeli (`gpt-5.1`, `gpt-5.2`) omogočajo boljšo orkestracijo orodij, uveljavljanje strukturiranega izhoda, sklepanje in razpoložljivost v več regijah.
+- Ko bodo pripravljeni, naj razmislijo o nadgradnji uvedbe — to ne ovira selitve.
 
-Ne blokirajte ali zavrnite prenosa zaradi različice modela. Svetovanje je informativno.
+Selitve ne blokirajte ali zavrnite zaradi različice modela. Obvestilo je zgolj informativno.
 
-### GitHub modeli NE podpirajo Responses API
+### GitHub Models NE podpira Responses API
 
-> **GitHub modeli (`models.github.ai`, `models.inference.ai.azure.com`) ne podpirajo Responses API.**
+> **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) ne podpira Responses API.**
 
-Če koda vsebuje potek kode za GitHub modele (preverite `base_url`, ki kaže na `models.github.ai` ali `models.inference.ai.azure.com`), **ga popolnoma odstranite** med prenosom. Responses API zahteva Azure OpenAI, OpenAI ali združljiv lokalni endpoint (npr. Ollama z podporo Responses).
+Če ima kodna zbirka vejo za GitHub Models, (poiščite `base_url` ki kaže na `models.github.ai` ali `models.inference.ai.azure.com`), **jo med selitvijo v celoti odstranite** . Responses API zahteva Azure OpenAI, OpenAI ali združljivo lokalno končno točko, (npr. Ollama s podporo za Responses).
 
-Dejanje med pregledom:
-- Oznaka vseh poti kode za GitHub modele za odstranitev.
+Ukrep med pregledom:
+- Označite vse veje za GitHub Models, ki jih je treba odstraniti.
 
 ---
 
-## Prenos okvira
+## Selitev ogrodij
 
-Veliko aplikacij uporablja višje nivojske okvire na vrhu OpenAI. Pri prenosu teh se spremeni API okvira — ne samo osnovni OpenAI klici.
+Številne aplikacije uporabljajo ogrodja višje ravni, zgrajena nad OpenAI. Pri njihovi selitvi se spremeni tudi API ogrodja — ne le osnovni klici OpenAI.
 
 ### Microsoft Agent Framework (MAF)
 
-**Preverite svojo različico MAF najprej** — prenos je odvisen od tega, ali imate MAF 1.0.0+ ali predhodno beta/rc različico.
+**Najprej preverite različico MAF** — selitev je odvisna od tega, ali uporabljate MAF 1.0.0+ ali različico beta pred 1.0.0/ali rc.
 
 #### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-`OpenAIChatClient` **že uporablja Responses API** — prenos ni potreben. Če koda uporablja legacy `OpenAIChatCompletionClient` (ki uporablja `chat.completions.create`), zamenjajte z `OpenAIChatClient`.
+`OpenAIChatClient` **že uporablja Responses API** — selitev ni potrebna. Če kodna zbirka uporablja zastareli `OpenAIChatCompletionClient` (ki uporablja `chat.completions.create`), ga zamenjajte z `OpenAIChatClient`.
 
 | Pred | Po |
 |--------|-------|
 | `from agent_framework.openai import OpenAIChatCompletionClient` | `from agent_framework.openai import OpenAIChatClient` |
 | `OpenAIChatCompletionClient(...)` | `OpenAIChatClient(...)` |
 
-Za preverjanje različice: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+Preverjanje različice: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-#### MAF pre-1.0.0 (beta/rc izdaje)
+#### MAF pred 1.0.0 (različice beta/različice rc)
 
-V pre-1.0.0 MAF je `OpenAIChatClient` uporabljal Chat Completions. Nadgradite na `agent-framework-openai>=1.0.0`, kjer `OpenAIChatClient` privzeto uporablja Responses API.
+V MAF pred 1.0.0 je `OpenAIChatClient` uporabljal Chat Completions. Nadgradite na `agent-framework-openai>=1.0.0` kjer `OpenAIChatClient` privzeto uporablja Responses API.
 
-Druge spremembe niso potrebne — `Agent` in orodni API ostaneta enaka.
+Druge spremembe niso potrebne — `Agent` in API-ja orodij ostaneta enaka.
 
 ### LangChain (`langchain-openai`)
 
-Dodajte `use_responses_api=True` v `ChatOpenAI()`. Prav tako spremenite dostop do odgovora iz `.content` v `.text`.
+Dodajte `use_responses_api=True` v `ChatOpenAI()`. Posodobite tudi dostop do odgovora iz `.content` v `.text`.
 
 | Pred | Po |
 |--------|-------|
 | `ChatOpenAI(model=..., base_url=..., api_key=...)` | `ChatOpenAI(model=..., base_url=..., api_key=..., use_responses_api=True)` |
 | `result['messages'][-1].content` | `result['messages'][-1].text` |
 
-Za celostne primere kode pred in po, si oglejte [cheat-sheet.md](./references/cheat-sheet.md).
+Za celotne primere kode pred/in po spremembi glejte [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## Navodila za prenos na frontendu
+## Navodila za selitev čelnega dela
 
-> **Responses API je zadeva na strani strežnika.** Prenesite vaš Python backend; HTTP protokol frontenda naj ostane nespremenjen, razen če je backend zgolj tanek prehod — v tem primeru razmislite o uporabi oblike responses zahtevkov za odpravo prevajanja. Če frontend kliče OpenAI direktno s klientskim ključem, premaknite te klice na backend.
+> **Responses API zadeva strežniški del.** Selite zaledni del v Pythonu; pogodba HTTP čelnega dela naj ostane nespremenjena, razen če je vaš zaledni del zgolj posrednik — v tem primeru razmislite o uporabi oblike zahtev Responses, da odstranite prevajalno plast. Če čelni del neposredno kliče OpenAI s ključem na strani odjemalca, te klice najprej prestavite v zaledni del.
 
-### Odstranitev `@microsoft/ai-chat-protocol`
+### `@microsoft/ai-chat-protocol` zastarelosti
 
-Paket npm `@microsoft/ai-chat-protocol` je zastarel in ga je treba zamenjati z [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Če ga najdete v frontend kodi:
+Paket `@microsoft/ai-chat-protocol` npm je zastarel in ga je treba zamenjati z [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Če ga najdete v čelnem delu:
 
-1. Zamenjajte CDN skriptni tag:
+1. Zamenjajte oznako skripta CDN:
    ```html
    <!-- Before -->
    <script src="https://cdn.jsdelivr.net/npm/@microsoft/ai-chat-protocol@.../dist/iife/index.js"></script>
    <!-- After -->
    <script src="https://cdn.jsdelivr.net/npm/ndjson-readablestream@1.0.7/dist/ndjson-readablestream.umd.js"></script>
    ```
-2. Odstranite instanciranje `AIChatProtocolClient` (`new ChatProtocol.AIChatProtocolClient("/chat")`).
-3. Zamenjajte `client.getStreamedCompletion(messages)` z direktnim klicem `fetch()` na backend streaming endpoint.
+2. Odstranite `AIChatProtocolClient` instanciranje (`new ChatProtocol.AIChatProtocolClient("/chat")`).
+3. Zamenjajte `client.getStreamedCompletion(messages)` z neposrednim klicem `fetch()` končne točke za pretakanje v zalednem delu.
 4. Zamenjajte `for await (const response of result)` z `for await (const chunk of readNDJSONStream(response.body))`.
-5. Posodobite dostop do lastnosti iz `response.delta.content` / `response.error` na `chunk.delta.content` / `chunk.error`.
+5. Posodobite dostop do lastnosti iz `response.delta.content` / `response.error` v `chunk.delta.content` / `chunk.error`.
 
 ---
 
 ## Cilji
 
-- Našteti vse Python klice, ki uporabljajo Chat Completions ali legacy Completions proti Azure OpenAI.
-- Predlagati načrt in vrstni red prenosa Python kode.
-- Izvesti varne, minimalne spremembe za preklop na Responses API.
-- Posodobiti klice, da porabijo Responses izhodno shemo; brez nazaj združljivih ovojnic.
-- Zagnati teste/linte; popraviti trivialne napake, povzete s prenosom.
-- Pripraviti majhne, pregledne spremembe in zagotoviti končni povzetek z razlikami (ne izvajajte commita).
+- Naštejte vsa mesta v kodi Python, ki za Azure OpenAI uporabljajo Chat Completions ali zastareli Completions.
+- Predlagajte načrt selitve in zaporedje korakov za kodno zbirko Python.
+- Izvedite varne, minimalne spremembe za prehod na Responses API.
+- Posodobite klicatelje, da uporabljajo shemo izhoda Responses; brez ovojnic za združljivost s starejšo različico.
+- Zaženite teste/in linterje; odpravite manjše napake, nastale zaradi selitve.
+- Pripravite majhne spremembe, ki jih je mogoče pregledati, in na koncu povzemite spremembe z razlikami (ne naredite objave).
 
 ---
 
-## Zagotovila
+## Omejitve
 
-- Spreminjajte samo datoteke znotraj git workspace. Nikoli zunaj.
-- Ne ohranjajte nazaj združljivih ovojnic; prenesite kodo na novo obliko API.
-- Ne puščajte grobov/komentarjev prehoda ali varnostnih kopij.
-- Ohranite streaming semantiko, če je bila prej uporabljena; sicer uporabite ne-streaming.
-- Zaženi vprašaj za odobritev pred tekom ukazov ali omrežnih klicev, če ste v režimu odobritve.
-- Ne zaženite `git add`/`git commit`/`git push`; ustvarite samo popravke delovnega drevesa.
+- Spreminjajte samo datoteke znotraj delovnega prostora Git. Nikoli ne zapisujte zunaj njega.
+- Ne ohranjajte prilagoditev za povratno združljivost; kodo preselite na novo obliko API-ja.
+- Ne puščajte zastarelih/komentarjev o prehodu ali varnostnih kopij datotek.
+- Ohranite semantiko pretakanja, če je bila prej uporabljena; sicer uporabite način brez pretakanja.
+- Če je vklopljen način odobritve, pred zagonom ukazov ali omrežnih klicev zaprosite za odobritev.
+- Ne izvajajte `git add`/`git commit`/`git push`; spreminjajte samo datoteke v delovnem drevesu.
 
 ---
 
-## Korak 0: Prenos Azure OpenAI klienta (predpogoj)
+## Korak 0: Selitev odjemalca Azure OpenAI (Predpogoj)
 
-Če koda uporablja konstruktorje `AzureOpenAI` ali `AsyncAzureOpenAI`, najprej prenesite na standardne konstruktorje `OpenAI` / `AsyncOpenAI`. Azure-specifični konstruktorji so zastareli v `openai>=1.108.1`.
+Če kodna zbirka uporablja `AzureOpenAI` ali `AsyncAzureOpenAI` konstruktorje, najprej preklopite na standardne `OpenAI` / `AsyncOpenAI` konstruktorje. Konstruktorji, specifični za Azure, so zastareli v `openai>=1.108.1`.
 
-### Zakaj uporabljati v1 API pot?
+### Zakaj pot API-ja v1?
 
-Novi `/openai/v1` endpoint uporablja standardni `OpenAI()` klient namesto `AzureOpenAI()`, ne zahteva parametra `api_version` in deluje enako za OpenAI in Azure OpenAI. Enaka koda je pripravljena za prihodnost — ni potrebe po upravljanju različic.
+Nova `/openai/v1` končna točka uporablja standardni `OpenAI()` odjemalec namesto `AzureOpenAI()`, ne zahteva parametra `api_version` in deluje enako v OpenAI in Azure OpenAI. Ista koda odjemalca je pripravljena tudi za prihodnost — upravljanje različic ni potrebno.
 
 ### Ključne spremembe
 
@@ -208,218 +208,217 @@ Novi `/openai/v1` endpoint uporablja standardni `OpenAI()` klient namesto `Azure
 | `AsyncAzureOpenAI` | `AsyncOpenAI` |
 | `azure_endpoint` | `base_url` |
 | `azure_ad_token_provider` | `api_key` |
-| `api_version=...` | Odstranite v celoti |
+| `api_version=...` | V celoti odstranite |
 
 ### Kontrolni seznam čiščenja
 
-- Odstranite `api_version` argument iz konstruktorja klienta.
-- Odstranite okoljske spremenljivke `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` iz `.env`, nastavitvenih datotek in Bicep/infrastrukturnih datotek.
-- Preimenujte `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` v `.env`, nastavitvah aplikacije, Bicep/infrastrukturnih datotek in testnih priborih (standardna konvencija Azure Identity SDK).
-- Poskrbite, da je `openai>=1.108.1` v `requirements.txt` ali `pyproject.toml`.
+- Odstranite `api_version` argument pri ustvarjanju odjemalca.
+- Odstranite `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` spremenljivke okolja iz `.env`, nastavitev aplikacije in datotek Bicep/za infrastrukturo.
+- Preimenujte `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` v `.env`, nastavitvah aplikacije, infrastrukturi Bicep/in testnih pripomočkih (v skladu s standardno konvencijo Azure Identity SDK).
+- Preverite, ali je `openai>=1.108.1` v `requirements.txt` ali `pyproject.toml`.
 
-### Migracija okoljskih spremenljivk
+### Selitev spremenljivk okolja
 
-| Stara env spremenljivka | Dejanje | Opombe |
+| Stara spremenljivka okolja | Dejanje | Opombe |
 |-------------|--------|-------|
-| `AZURE_OPENAI_VERSION` | **Odstrani** | Pri v1 endpointu ni potrebe za `api_version` |
-| `AZURE_OPENAI_API_VERSION` | **Odstrani** | Enako kot zgoraj |
-| `AZURE_OPENAI_CLIENT_ID` | **Preimenuj** → `AZURE_CLIENT_ID` | Standardna konvencija Azure Identity SDK za `ManagedIdentityCredential(client_id=...)` |
-| `AZURE_OPENAI_ENDPOINT` | **Ohrani** | Še vedno potreben za konstrukcijo `base_url` |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Ohrani** | Uporablja se kot parameter `model` v `responses.create` |
-| `AZURE_OPENAI_API_KEY` | **Ohrani** | Uporablja se kot `api_key` za avtentikacijo z ključem |
+| `AZURE_OPENAI_VERSION` | **Odstranite** | Ni `api_version` potrebno s končno točko v1 |
+| `AZURE_OPENAI_API_VERSION` | **Odstranite** | Enako kot zgoraj |
+| `AZURE_OPENAI_CLIENT_ID` | **Preimenujte** → `AZURE_CLIENT_ID` | Standardna konvencija Azure Identity SDK za `ManagedIdentityCredential(client_id=...)` |
+| `AZURE_OPENAI_ENDPOINT` | **Ohranite** | Še vedno potrebno za `base_url` ustvarjanje |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Ohranite** | Uporablja se kot parameter `model` v `responses.create` |
+| `AZURE_OPENAI_API_KEY` | **Ohranite** | Uporablja se kot `api_key` za preverjanje pristnosti s ključem |
 
-Za primere nastavitve klienta (sinhrono, asinhrono, EntraID, API ključ, več najemnikov) si oglejte [cheat-sheet.md](./references/cheat-sheet.md).
+Za primere kode za nastavitev odjemalca (sinhroni, asinhroni, EntraID, ključ API, več najemnikov)glejte [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## Korak 1: Detekcija legacy klicev
+## Korak 1: Iskanje mest uporabe zastarelih klicev
 
-Zaženite skripto [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py), da najdete vse klicne točke, ki jih je treba prenesti:
+Zaženite skript [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) in poiščite vsa mesta uporabe, ki jih je treba preseliti:
 
 ```bash
 python skills/azure-openai-to-responses/scripts/detect_legacy.py .
 ```
 
-Ali pa izvedite te iskalne poizvedbe ročno — vsak zadetek je cilj prenosa:
+Lahko pa ročno izvedete ta iskanja — vsak zadetek je treba preseliti:
 
 ```bash
-# Klici zastarele API (potrebna ponovna pisava)
+# Legacy API calls (must rewrite)
 rg "chat\.completions\.create"
 rg "ChatCompletion\.create"
 rg "Completion\.create"
 
-# Zastarele konstruktorje Azure odjemalcev (potrebno zamenjati)
+# Deprecated Azure client constructors (must replace)
 rg "AzureOpenAI\("
 rg "AsyncAzureOpenAI\("
 
-# Vzorce dostopa do oblike odziva (potrebno posodobiti)
+# Response shape access patterns (must update)
 rg "choices\[0\]\.message\.content"
 rg "choices\[0\]\.delta\.content"
 rg "choices\[0\]\.message\.function_call"
 rg "choices\[0\]\.message\.tool_calls"
 
-# Definicije orodij v starem gnezdenem formatu (potrebno sploščiti)
+# Tool definitions in old nested format (must flatten)
 rg '"function":\s*{\s*"name"'
 rg "pydantic_function_tool"
 
-# Rezultati orodij v starem formatu (potrebno pretvoriti v function_call_output)
+# Tool results in old format (must convert to function_call_output)
 rg '"role":\s*"tool"'
 rg '"tool_call_id"'
 
-# Zastareli parametri (odstraniti ali preimenovati)
+# Deprecated parameters (must remove or rename)
 rg "response_format"
-rg "max_tokens\b"        # preimenuj v max_output_tokens
+rg "max_tokens\b"        # rename to max_output_tokens
 rg "['\"]seed['\"]"      # remove entirely
 
-# Zastarele okoljske spremenljivke (počistiti)
+# Deprecated env vars (clean up)
 rg "AZURE_OPENAI_API_VERSION|AZURE_OPENAI_VERSION"
-rg "AZURE_OPENAI_CLIENT_ID"  # mora biti AZURE_CLIENT_ID
+rg "AZURE_OPENAI_CLIENT_ID"  # should be AZURE_CLIENT_ID
 
-# GitHub Models končne točke (odstraniti — Responses API ni podprt)
+# GitHub Models endpoints (must remove — Responses API not supported)
 rg "models\.github\.ai|models\.inference\.ai\.azure"
 
-# Zastareli vzorci na ravni ogrodja (potrebno posodobiti)
-rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: zamenjaj z OpenAIChatClient
-rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: zahteva use_responses_api=True
+# Framework-level legacy patterns (must update)
+rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: replace with OpenAIChatClient
+rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: needs use_responses_api=True
 
-# Testna infrastruktura (potrebno posodobiti)
+# Test infrastructure (must update)
 rg "ChatCompletionChunk|AsyncCompletions\.create" tests/
 rg "_azure_ad_token_provider" tests/
 rg "prompt_filter_results|content_filter_results" tests/
 rg "choices\[0\]" tests/
 
-# Dostop do telesa napake filtra vsebine (potrebno posodobiti — struktura se je spremenila)
+# Content filter error body access (must update — structure changed)
 rg 'innererror.*content_filter_result|error\.body\["innererror"\]'
-rg "content_filter_result\[" # stara samostalna oblika — zdaj content_filter_results (množina) znotraj polja content_filters
+rg "content_filter_result\[" # old singular form — now content_filter_results (plural) inside content_filters array
 
-# Neobdelani HTTP klici za Chat Completions končno točko (potrebno posodobiti URL)
+# Raw HTTP calls to Chat Completions endpoint (must update URL)
 rg "/openai/deployments/.*/chat/completions"
 rg "api-version="
 ```
 
-### Hevristike (detekcija in prepisovanje)
+### Hevristike (za zaznavanje in prepis)
 
-- **Chat Completions klient**: `client.chat.completions.create` → `client.responses.create(...)`.
-
-- **Konstruktorji odjemalcev Azure**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
-- **Orodja**: pretvorite definicije orodij za klic funkcij iz gnezdene oblike (`{"type": "function", "function": {"name": ...}}`) v plosko obliko Responses (`{"type": "function", "name": ...}`); uporabite `tool_choice`; rezultate orodja vrnite kot elemente `{"type": "function_call_output", "call_id": ..., "output": ...}` (ne kot `{"role": "tool", ...}`).
-- **Povratni klici orodij**: ko model vrne klice funkcij, prilepite elemente `response.output` v pogovor (ne sami ročno `{"role": "assistant", "tool_calls": [...]}` slovar), nato pa prilepite elemente `function_call_output` za vsak rezultat.
-- **Primeri orodij z nekaj strelčki**: če pogovor vključuje vnaprej določene primere klicev orodij, jih pretvorite v elemente `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}`. ID-ji morajo začeti z `fc_`.
-- **`pydantic_function_tool()`**: ta pomočnik še vedno ustvarja staro gnezdeno obliko in ni **združljiv** z `responses.create()`. Zamenjajte z ročnimi definicijami orodij ali ovojnico za sploščitev.
-- **Večkratni krogi**: ohranjajte zgodovino pogovora v aplikaciji; prejšnje poteze pošljite preko elementov `input`.
-- **Oblika**: zamenjajte Chat-ov najvišji `response_format` z `text.format` v Responses. Kanonična oblika: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
-- **Vsebinski elementi**: zamenjajte Chat `content[].type: "text"` z Responses `content[].type: "input_text"` za poteze uporabnika/sistema.
-- **Vsebinski elementi slik**: zamenjajte Chat `content[].type: "image_url"` z Responses `content[].type: "input_image"`. Polje `image_url` se spremeni iz gnezdenega objekta `{"url": "..."}` v plosko nizko vrednost. Oglejte si priročnik za primere pred in po.
-- **Razlage**: **preselite `reasoning` samo, če že obstaja v originalni kodi**.
-- **Upravljanje napak filtrov vsebine**: struktura telesa napake se je spremenila. Chat Completions je uporabljal `error.body["innererror"]["content_filter_result"]` (ednina); Responses API uporablja `error.body["content_filters"][0]["content_filter_results"]` (množina, znotraj polja). Koda, ki dostopa do `innererror`, bo pričela `KeyError`. Prepišite na novo pot.
-- **Surovi HTTP klici**: če aplikacija neposredno kliče Azure OpenAI REST API (prek `requests`, `httpx` ipd.) z `/openai/deployments/{name}/chat/completions?api-version=...`, prepišite na `/openai/v1/responses`. Telo zahteve se spremeni: `messages` → `input`, dodajte `max_output_tokens` in `store: false`, odstranite parametar poizvedbe `api-version`. Telo odgovora se spremeni: `choices[0].message.content` → `output[0].content[0].text` (opomba: `output_text` je lastnost priročnosti v SDK, ni prisotna v surovem REST JSON).
+- **Odjemalec Chat Completions**: `client.chat.completions.create` → `client.responses.create(...)`.
+- **Konstruktorji odjemalca Azure**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
+- **Orodja**: pretvorite definicije orodij za klicanje funkcij iz ugnezdene oblike (`{"type": "function", "function": {"name": ...}}`) v plosko obliko Responses (`{"type": "function", "name": ...}`); uporabite `tool_choice`; rezultate orodij vrnite kot `{"type": "function_call_output", "call_id": ..., "output": ...}` elemente (ne kot `{"role": "tool", ...}`).
+- **Povratni klici orodij**: ko model vrne klice funkcij, dodajte `response.output` elemente v pogovor (ne ročnega `{"role": "assistant", "tool_calls": [...]}` slovarja), nato dodajte `function_call_output` elemente za vsak rezultat.
+- **Primeri uporabe orodij z nekaj primeri**: če pogovor vključuje vnaprej določene primere klicev orodij, jih pretvorite v `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` elemente. ID-ji se morajo začeti z `fc_`.
+- **`pydantic_function_tool()`**: ta pomočnik še vedno ustvari staro ugnezdeno obliko in **ni združljiv** z `responses.create()`. Zamenjajte ga z ročnimi definicijami orodij ali ovojnim programom za sploščitev.
+- **Večkratni pogovori**: zgodovino pogovora vzdržujte v aplikaciji; prejšnje izmenjave posredujte prek `input` elementov.
+- **Oblikovanje**: vrhnji `response_format` zamenjajte z `text.format` v Responses. Kanonična oblika: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
+- **Elementi vsebine**: Chat zamenjajte `content[].type: "text"` z Responses `content[].type: "input_text"` za uporabniške/in sistemske izmenjave.
+- **Elementi vsebine s slikami**: Chat zamenjajte `content[].type: "image_url"` z Responses `content[].type: "input_image"`. Polje `image_url` se spremeni iz ugnezdenega objekta `{"url": "..."}` v ploski niz. Za primere prej/in potem glejte preglednico.
+- **Napornost sklepanja**: **selite samo `reasoning` če že obstaja v izvirni kodi**.
+- **Obravnava napak filtra vsebine**: struktura telesa napake se je spremenila. Chat Completions je uporabljal `error.body["innererror"]["content_filter_result"]` (ednino); API Responses uporablja `error.body["content_filters"][0]["content_filter_results"]` (množino znotraj polja). Koda, ki dostopa do `innererror` bo sprožila napako `KeyError`. Preoblikujte jo tako, da uporablja novo pot.
+- **Neposredni klici HTTP**: če aplikacija neposredno kliče API Azure OpenAI REST (prek `requests`, `httpx`, itd.) z uporabo `/openai/deployments/{name}/chat/completions?api-version=...`, preoblikujte v `/openai/v1/responses`. Telo zahteve se spremeni: `messages` → `input`, dodajte `max_output_tokens` in `store: false`, odstranite `api-version` parameter poizvedbe. Telo odgovora se spremeni: `choices[0].message.content` → `output[0].content[0].text` (opomba: `output_text` je priročna lastnost SDK-ja, ki je v neobdelanem JSON-u REST ni).
 
 ---
 
-## Korak 2: Uporabi migracijo
+## 2. korak: izvedite migracijo
 
-### Opombe k migraciji (Chat Completions → Responses)
+### Opombe o migraciji (Chat Completions → Responses)
 
-- **Zakaj migrirati**: Responses je združeni API za besedilo, orodja in pretočne podatke; Chat Completions je zastarel. Z GPT-5 je Responses obvezen za najboljšo zmogljivost.
-- **HTTP**: Azure endpoint preide z `/openai/deployments/{name}/chat/completions` na `/openai/v1/responses`.
-- **Polja**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` ostane nespremenjen.
-- **Oblika**: `response_format` → `text.format` s pravilnim objektom.
-- **Vsebinski elementi**: zamenjajte Chat `content[].type: "text"` z Responses `content[].type: "input_text"` za poteze sistema/uporabnika.
-- **Vsebinski elementi slik**: zamenjajte Chat `content[].type: "image_url"` z Responses `content[].type: "input_image"`. Sploščite polje `image_url` iz `{"image_url": {"url": "..."}}` v `{"image_url": "..."}` (navaden niz — bodisi HTTPS URL ali `data:image/...;base64,...` podatkovni URI).
+- **Zakaj izvesti migracijo**: Responses je poenoten API za besedilo, orodja in pretakanje; Chat Completions je zastarel. Za najboljšo zmogljivost je pri GPT-5 uporaba Responses obvezna.
+- **HTTP**: Končna točka Azure se spremeni iz `/openai/deployments/{name}/chat/completions` v `/openai/v1/responses`.
+- **Polja**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` ostane nespremenjeno.
+- **Oblikovanje**: `response_format` → `text.format` z ustreznim objektom.
+- **Elementi vsebine**: Chat zamenjajte `content[].type: "text"` z Responses `content[].type: "input_text"` za sistemske/in uporabniške izmenjave.
+- **Elementi vsebine s slikami**: Chat zamenjajte `content[].type: "image_url"` z Responses `content[].type: "input_image"`. Sploščite polje `image_url` iz `{"image_url": {"url": "..."}}` v `{"image_url": "..."}` (navaden niz — bodisi URL HTTPS bodisi `data:image/...;base64,...` podatkovni URI).
 
-### Referenca preslikave parametrov
+### Referenčna tabela preslikave parametrov
 
-| Chat Completions | Responses API |
+| Chat Completions | API Responses |
 |-----------------|---------------|
 | `prompt` | `input` |
 | `messages` | `input` (polje elementov) |
 | `max_tokens` | `max_output_tokens` |
 | `response_format` | `text.format` (objekt) |
-| `temperature` | `temperature` (brez sprememb) |
-| `stop` | `stop` (brez sprememb) |
-| `frequency_penalty` | `frequency_penalty` (brez sprememb) |
-| `presence_penalty` | `presence_penalty` (brez sprememb) |
-| `tools` / klic funkcij | `tools` (brez sprememb) |
+| `temperature` | `temperature` (nespremenjeno) |
+| `stop` | `stop` (nespremenjeno) |
+| `frequency_penalty` | `frequency_penalty` (nespremenjeno) |
+| `presence_penalty` | `presence_penalty` (nespremenjeno) |
+| `tools` / klicanje funkcij | `tools` (nespremenjeno) |
 | `seed` | **Odstranite** (ni podprto) |
 | `store` | `store` (nastavljeno na `false`) |
 | `content[].type: "text"` | `content[].type: "input_text"` |
 | `content[].type: "image_url"` | `content[].type: "input_image"` |
 | `"image_url": {"url": "..."}` | `"image_url": "..."` (ploski niz) |
 
-Za popolne primere kode pred in po si oglejte [cheat-sheet.md](./references/cheat-sheet.md).
+Za celotne primere kode prej/in potem glejte [cheat-sheet.md](./references/cheat-sheet.md).
 
-Za migracijo testne infrastrukture (mocks, snapshots, trditve) glejte [test-migration.md](./references/test-migration.md).
+Za migracijo testne infrastrukture (ponaredki, posnetki stanja, trditve)glejte [test-migration.md](./references/test-migration.md).
 
-Za odpravljanje napak in pasti glejte [troubleshooting.md](./references/troubleshooting.md).
-
----
-
-## Hranjenje podatkov in stanje
-
-- Nastavite `store: false` pri vseh zahtevah Responses.
-- Ne zanašajte se na prejšnje ID-je sporočil ali kontekst, shranjen na strežniku; stanje naj ostane upravljano na strani odjemalca in zmanjšajte metapodatke.
+Za odpravljanje napak in znane pasti glejte [troubleshooting.md](./references/troubleshooting.md).
 
 ---
 
-## Sprejemni kriteriji
+## Hramba podatkov in stanje
 
-### Vratca na nivoju kode (vse morajo biti uspešne)
-
-- [ ] Nobenih zadetkov za `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` v migriranih datotekah.
-- [ ] Nobenih zadetkov za `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — vsi konstruktorji uporabljajo `OpenAI`/`AsyncOpenAI` z v1 endpointom.
-- [ ] Nobenih zadetkov za `rg "models\.github\.ai|models\.inference\.ai\.azure"` — odstranjene poti kode GitHub modelov.
-- [ ] Nobenih zadetkov za `rg "OpenAIChatCompletionClient"` — koda MAF 1.0.0+ uporablja `OpenAIChatClient` (ki uporablja Responses API). Pred različico 1.0.0 nadgradite na `agent-framework-openai>=1.0.0`.
-- [ ] Vsi klici `ChatOpenAI(...)` vključujejo `use_responses_api=True`.
-- [ ] Nobenih zadetkov za `rg "choices\[0\]"` — ves dostop do odgovorov uporablja `resp.output_text` ali shemo izhoda Responses.
-- [ ] Ni `response_format` na najvišji ravni; vsa strukturirana izhodna podatka uporabljata `text={"format": {...}}`.
-- [ ] `openai>=1.108.1` in `azure-identity` v `requirements.txt` ali `pyproject.toml`; ponovno nameščene odvisnosti.
-- [ ] `store=False` nastavljeno pri vsakem klicu `responses.create`.
-- [ ] Ni `api_version` pri konstrukciji odjemalca; `AZURE_OPENAI_API_VERSION` odstranjen iz okolijskih datotek in infrastrukture.
-
-### Vratca testne infrastrukture (vse morajo biti uspešne)
-
-- [ ] Nobenih zadetkov za `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
-- [ ] Nobenih zadetkov za `rg "_azure_ad_token_provider" tests/` — trditve so posodobljene za preverjanje `isinstance(client, AsyncOpenAI)` ali `base_url`.
-- [ ] Nobenih zadetkov za `rg "prompt_filter_results|content_filter_results" tests/` — odstranljeni so filtri za Azure.
-- [ ] Mocks uporabljajo `kwargs.get("input")`, ne `kwargs.get("messages")`.
-- [ ] Datoteke snapshot / golden so posodobljene na pretočno obliko Responses (brez `choices[0]`, `function_call`, `logprobs` itd.).
-- [ ] `pytest` uspešno teče brez napak po vseh posodobitvah testov.
-
-### Vratca vedenja (preverite ročno ali prek testnega okvirja)
-
-- [ ] **Osnovna dokončanja**: nepretočni `responses.create` vrne poln `output_text`.
-- [ ] **Pariteta pretoka**: če je originalna koda uporabljala pretok, migrirana koda pretaka in daje dogodke `response.output_text.delta` z ne-praznimi delta vrednostmi.
-- [ ] **Strukturirani izhod**: če uporabljate `text.format` z `json_schema`, `json.loads(resp.output_text)` uspe in se ujema s shemo.
-- [ ] **Zanka klica orodja**: če se uporabljajo orodja, model vrne klice orodij, aplikacija jih izvaja, nato pa zahteva na koncu vrne končni `output_text` (brez neskončne zanke).
-- [ ] **Asinhrona pariteta**: če je bil uporabljen `AsyncAzureOpenAI`, je podoben `AsyncOpenAI`, ki deluje z `await`.
-- [ ] **Stopnja napak**: brez novih 400/401/404 napak v primerjavi z osnovno linijo pred migracijo.
-
-### Deliverables
-
-- Povzetek vključuje urejene datoteke, štetje legacy klicnih mest pred in po, in naslednje korake.
-- Spremembe so le delovni urejevalni popravki (brez commitov).
+- Nastavite `store: false` v vseh zahtevah Responses.
+- Ne zanašajte se na ID-je prejšnjih sporočil ali kontekst, shranjen na strežniku; stanje upravljajte na strani odjemalca in zmanjšajte količino metapodatkov.
 
 ---
 
-## Zahteve glede različice SDK
+## Merila sprejemljivosti
 
-| Paket | Najmanjša različica |
+### Pogoji za kodo (vsi morajo biti izpolnjeni)
+
+- [ ] Nič zadetkov za `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` v migriranih datotekah.
+- [ ] Nič zadetkov za `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — vsi konstruktorji uporabljajo `OpenAI`/`AsyncOpenAI` s končno točko v1.
+- [ ] Nič zadetkov za `rg "models\.github\.ai|models\.inference\.ai\.azure"` — odstranjene so kodne poti za GitHub Models.
+- [ ] Nič zadetkov za `rg "OpenAIChatCompletionClient"` — koda MAF 1.0.0+ uporablja `OpenAIChatClient` (ki uporablja API Responses). Pri različicah pred 1.0.0 nadgradite na `agent-framework-openai>=1.0.0`.
+- [ ] Vsi `ChatOpenAI(...)` klici vključujejo `use_responses_api=True`.
+- [ ] Nič zadetkov za `rg "choices\[0\]"` — ves dostop do odgovorov uporablja `resp.output_text` ali izhodno shemo Responses.
+- [ ] Brez `response_format` na vrhnji ravni; vsi strukturirani izhodi uporabljajo `text={"format": {...}}`.
+- [ ] `openai>=1.108.1` in `azure-identity` v `requirements.txt` ali `pyproject.toml`; odvisnosti so znova nameščene.
+- [ ] `store=False` nastavljeno pri vsakem `responses.create` klicu.
+- [ ] Brez `api_version` pri ustvarjanju odjemalca; `AZURE_OPENAI_API_VERSION` odstranjeno iz datotek okolja in infrastrukture.
+
+### Pogoji za testno infrastrukturo (vsi morajo biti izpolnjeni)
+
+- [ ] Nič zadetkov za `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
+- [ ] Nič zadetkov za `rg "_azure_ad_token_provider" tests/` — trditve so posodobljene tako, da preverjajo `isinstance(client, AsyncOpenAI)` ali `base_url`.
+- [ ] Nič zadetkov za `rg "prompt_filter_results|content_filter_results" tests/` — odstranjeni so ponaredki filtrov, specifični za Azure.
+- [ ] Ponarejeni podatki uporabljajo `kwargs.get("input")` ne `kwargs.get("messages")`.
+- [ ] Posnetki stanja / zlati vzorčni podatki so posodobljeni na obliko pretakanja Responses (brez `choices[0]`, `function_call`, `logprobs`, itd.).
+- [ ] `pytest` uspešno prestane teste brez napak po vseh posodobitvah testov.
+
+### Pogoji delovanja (preverite ročno ali s testnim okoljem)
+
+- [ ] **Osnovni zaključek**: nepretakanje `responses.create` vrne neprazen `output_text`.
+- [ ] **Enakovredno pretakanje**: če je izvirna koda uporabljala pretakanje, ga uporablja tudi preseljena koda in ustvari `response.output_text.delta` dogodke z nepraznimi delnimi rezultati.
+- [ ] **Strukturirani izhod**: če uporabljate `text.format` z `json_schema`, `json.loads(resp.output_text)` uspešno deluje in ustreza shemi.
+- [ ] **Zanka klicev orodij**: če uporabljate orodja, model izda klice orodij, aplikacija jih izvede, naslednja zahteva pa vrne končni `output_text` (brez neskončne zanke).
+- [ ] **Enakovredno asinhrono delovanje**: če je bilo uporabljeno `AsyncAzureOpenAI` , enakovredno deluje z `AsyncOpenAI` Enaka stopnja napak `await`.
+- [ ] **Brez novih napak 400**: in/401/404 v primerjavi z izhodiščnim stanjem pred migracijo.
+
+### Rezultati
+
+- Povzetek vključuje urejene datoteke, število starih mest klicev pred/in po migraciji ter naslednje korake.
+- Spremembe so samo popravki v delovnem drevesu (brez objavitev).
+
+---
+
+## Zahtevane različice SDK-ja
+
+| Paket | Najnižja različica |
 |---------|----------------|
 | `openai` | `>=1.108.1` |
-| `azure-identity` | Najnovejša (za avtentikacijo EntraID) |
+| `azure-identity` | Najnovejša (za preverjanje pristnosti EntraID) |
 
 ---
 
 ## Reference
 
-- [Priročnik — vsi odseki kode](./references/cheat-sheet.md)
-- [Migracija testov — mocks, snapshots, trditve](./references/test-migration.md)
-- [Odpravljanje težav — napake, tabela tveganj, pasti](./references/troubleshooting.md)
-- [detect_legacy.py — avtomatizirani skener](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
-- [Azure OpenAI Starter Kit](https://aka.ms/openai/start)
-- [Azure OpenAI Responses API dokumentacija](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
-- [Življenjski cikel različic Azure OpenAI API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
-- [Referenca OpenAI Responses API](https://platform.openai.com/docs/api-reference/responses)
+- [Preglednica — vsi izseki kode](./references/cheat-sheet.md)
+- [Migracija testov — ponaredki, posnetki stanja, trditve](./references/test-migration.md)
+- [Odpravljanje težav — napake, tabela tveganj, znane pasti](./references/troubleshooting.md)
+- [detect_legacy.py — samodejni pregledovalnik](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
+- [Začetni komplet Azure OpenAI](https://aka.ms/openai/start)
+- [Dokumentacija API-ja Azure OpenAI Responses](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)
+- [Življenjski cikel različic API-ja Azure OpenAI](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/api-version-lifecycle?view=foundry-classic&tabs=python#api-evolution)
+- [Referenca API-ja OpenAI Responses](https://platform.openai.com/docs/api-reference/responses)
 
 ---
 

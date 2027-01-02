@@ -1,12 +1,12 @@
-# Migração da Infraestrutura de Testes
+# Migração da infraestrutura de testes
 
-Ao migrar uma base de código de Chat Completions para Responses API, **os testes quebram de maneiras previsíveis**. Esta referência cobre o que corrigir.
+Ao migrar uma base de código de Chat Completions para a Responses API, **os testes falham de maneiras previsíveis**. Esta referência aborda o que corrigir.
 
 ---
 
-## Mockando Respostas de Streaming (Python pytest)
+## Simulação de respostas em streaming (pytest para Python)
 
-### Classes principais de mock
+### Classes principais de simulação
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Preservar espaços em branco: adicionar espaço a todas as palavras, exceto a primeira
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Roteando respostas de mock pelo conteúdo da mensagem
+### Roteamento de respostas simuladas pelo conteúdo da mensagem
 
-Aplicativos reais fornecem respostas diferentes com base no prompt. Roteie pelo `input` (não por `messages`):
+Aplicações reais fornecem respostas diferentes dependendo do prompt. Faça o roteamento por `input` (não `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # A API de Respostas usa 'input' e não 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -56,10 +56,10 @@ async def mock_acreate(*args, **kwargs):
 
 ### Caminhos para monkeypatch
 
-| Tipo de Cliente | Caminho do Monkeypatch |
-|-----------------|-----------------------|
+| Tipo de cliente | Caminho para monkeypatch |
+|-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (sync) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (síncrono) | `openai.resources.responses.Responses.create` |
 
 > **Antes** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **Depois** (Responses): `openai.resources.responses.AsyncResponses.create`
@@ -69,7 +69,7 @@ async def mock_acreate(*args, **kwargs):
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... Classes MockResponseEvent e AsyncResponseIterator aqui ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. Atualize os mocks das fixtures
+## 1. Atualize as fixtures de simulação
 
-Substitua mocks baseados em `ChatCompletionChunk` pelo padrão `MockResponseEvent` / `AsyncResponseIterator` acima. Principais mudanças:
+Substitua `ChatCompletionChunk`baseadas em por `MockResponseEvent` / `AsyncResponseIterator` padrão acima. Principais mudanças:
 
-| Antes (mock Chat Completions) | Depois (mock Responses) |
+| Antes (Simulação de Chat Completions) | Depois (Simulação de Responses) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` no chunk | `event.type == "response.completed"` |
-| Chunk específico Azure `prompt_filter_results` | Remova completamente |
-| `content_filter_results` por escolha específico Azure | Remova completamente |
-| `kwargs.get("messages")` no mock | `kwargs.get("input")` no mock |
+| `finish_reason="stop"` no bloco | `event.type == "response.completed"` |
+| Específico do Azure `prompt_filter_results` bloco | Remova por completo |
+| Específico do Azure `content_filter_results` por escolha | Remova por completo |
+| `kwargs.get("messages")` na simulação | `kwargs.get("input")` na simulação |
 
 ---
 
-## 2. Atualize arquivos de snapshot / golden
+## 2. Atualize os arquivos / de referência
 
-Se a suíte de testes usa snapshot testing (por exemplo, `pytest-snapshot`, syrupy ou snapshots JSONL feitos à mão), a forma de saída esperada muda:
+Se o conjunto de testes usar testes com snapshots (por exemplo, `pytest-snapshot`, syrupy ou snapshots JSONL criados manualmente), o formato da saída esperada muda:
 
-**Antes** (streaming JSONL do Chat Completions):
+**Antes** (JSONL de streaming de Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Depois** (streaming JSONL do Responses API):
+**Depois** (JSONL de streaming da Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-A nova forma é dramaticamente mais simples — sem campos `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs` ou `content_filter_results`. Atualize ou regenere todos os arquivos de snapshot.
+O novo formato é muito mais simples — sem `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, nem `content_filter_results` campos. Atualize ou gere novamente todos os arquivos de snapshot.
 
-> **Dica**: Execute testes com `--snapshot-update` (pytest-snapshot) ou `--update-snapshots` (syrupy) após a migração para auto-regeneração.
-
----
-
-## 3. Atualize asserções dos testes
-
-Quebras comuns em asserções:
-
-| Asserção antiga | Problema | Nova asserção |
-|----------------|----------|--------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` não tem atributo `_azure_ad_token_provider` | `isinstance(client, AsyncOpenAI)` e `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | Não existe `api_version` em `OpenAI`/`AsyncOpenAI` | Remova completamente |
-| `isinstance(client, AsyncAzureOpenAI)` | Tipo de cliente mudou | `isinstance(client, AsyncOpenAI)` |
+> **Dica**: Execute os testes com `--snapshot-update` (pytest-snapshot) ou `--update-snapshots` (syrupy) após a migração para regenerá-los automaticamente.
 
 ---
 
-## 4. Atualize variáveis de ambiente nas fixtures de teste
+## 3. Atualize as verificações dos testes
 
-Testes frequentemente configuram variáveis de ambiente via `monkeypatch.setenv`. Atualize estas:
+Falhas comuns nas verificações:
 
-| Variável antiga | Variável nova | Notas |
-|----------------|--------------|--------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Convenção padrão do SDK Azure Identity |
-| `AZURE_OPENAI_VERSION` | Remover | Não é necessária `api_version` |
-| `AZURE_OPENAI_API_VERSION` | Remover | Não é necessária `api_version` |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Mantenha (ainda necessária para `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Mantenha (nome do deployment para o parâmetro `model`) |
+| Verificação antiga | Problema | Nova verificação |
+|--------------|---------|---------------|
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` não tem `_azure_ad_token_provider` atributo | `isinstance(client, AsyncOpenAI)` e `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | Nenhum `api_version` em `OpenAI`/`AsyncOpenAI` | Remova por completo |
+| `isinstance(client, AsyncAzureOpenAI)` | O tipo de cliente mudou | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 5. Procure por código de teste que precisa de migração
+## 4. Atualize as variáveis de ambiente nas fixtures de teste
+
+Os testes geralmente definem variáveis de ambiente usando `monkeypatch.setenv`. Atualize estas variáveis:
+
+| Variável de ambiente antiga | Nova variável de ambiente | Observações |
+|-------------|-------------|-------|
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Convenção padrão do SDK do Azure Identity |
+| `AZURE_OPENAI_VERSION` | Remova | Nenhum `api_version` necessário |
+| `AZURE_OPENAI_API_VERSION` | Remova | Nenhum `api_version` necessário |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Mantenha (ainda é necessário para `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Mantenha (nome da implantação para `model` parâmetro) |
+
+---
+
+## 5. Procure código de teste que precise de migração
 
 ```bash
-# Padrões legados específicos para teste
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

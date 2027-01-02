@@ -2,39 +2,39 @@
 
 ## 📋 Obiective de învățare
 
-Acest exemplu demonstrează modele de proiectare la nivel de întreprindere pentru crearea agenților inteligenți folosind Microsoft Agent Framework în .NET, cu integrare Microsoft Foundry (Responses API). Veți învăța modele profesionale și abordări arhitecturale care fac agenții pregătiți pentru producție, ușor de întreținut și scalabili.
+Acest exemplu demonstrează modele de proiectare de nivel enterprise pentru construirea de agenți inteligenți folosind Microsoft Agent Framework în .NET cu Microsoft Foundry (Responses API) Veți învăța modele profesionale și abordări arhitecturale care fac agenții pregătiți pentru producție, ușor de întreținut și scalabili.
 
-### Modele de proiectare pentru întreprinderi
+### Modele de proiectare enterprise
 
-- 🏭 **Model Fabrică**: Crearea standardizată a agenților cu injectarea dependențelor
-- 🔧 **Model Constructor**: Configurarea și configurarea fluentă a agenților
+- 🏭 **Modelul fabrică**: Crearea standardizată a agenților cu injecția dependențelor
+- 🔧 **Modelul Builder**: Configurarea fluentă a agenților
 - 🧵 **Modele sigure pentru fire de execuție**: Gestionarea concurentă a conversațiilor
-- 📋 **Model Depozit**: Gestionarea organizată a instrumentelor și capabilităților
+- 📋 **Modelul Repository**: Gestionarea organizată a instrumentelor și capabilităților
 
-## 🎯 Beneficiile arhitecturale specifice .NET
+## 🎯 Avantajele arhitecturale specifice .NET
 
-### Funcționalități pentru întreprinderi
+### Funcționalități enterprise
 
-- **Tipizare strictă**: Validare la momentul compilării și suport IntelliSense
-- **Injectarea dependențelor**: Integrare cu containerul DI încorporat
+- **Tipizare strictă**: Validare la compilare și suport IntelliSense
+- **Injecția dependențelor**: Integrare cu containerul DI încorporat
 - **Gestionarea configurației**: Modelele IConfiguration și Options
-- **Async/Await**: Suport de primă clasă pentru programarea asincronă
+- **Async/Await**: Suport de prim rang pentru programarea asincronă
 
 ### Modele pregătite pentru producție
 
 - **Integrarea jurnalizării**: Suport pentru ILogger și jurnalizare structurată
-- **Verificări de integritate**: Monitorizare și diagnosticare încorporate
+- **Verificări de stare**: Monitorizare și diagnosticare încorporate
 - **Validarea configurației**: Tipizare strictă cu adnotări de date
 - **Gestionarea erorilor**: Gestionarea structurată a excepțiilor
 
 ## 🔧 Arhitectura tehnică
 
-### Componente de bază .NET
+### Componente .NET de bază
 
 - **Microsoft.Extensions.AI**: Abstracții unificate pentru serviciile AI
-- **Microsoft.Agents.AI**: Cadru de orchestrare a agenților pentru întreprinderi
+- **Microsoft.Agents.AI**: Cadru enterprise de orchestrare a agenților
 - **Microsoft Foundry (Responses API)**: Modele de client API de înaltă performanță
-- **Sistemul de configurare**: Integrare cu appsettings.json și mediul
+- **Sistemul de configurare**: Integrare cu appsettings.json și mediul de execuție
 
 ### Implementarea modelelor de proiectare
 
@@ -46,88 +46,88 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Modele pentru întreprinderi demonstrate
+## 🏗️ Modele enterprise demonstrate
 
 ### 1. **Modele de creare**
 
-- **Fabrică de agenți**: Crearea centralizată a agenților cu o configurare consecventă
-- **Model Constructor**: API fluent pentru configurarea complexă a agenților
-- **Model Singleton**: Resurse partajate și gestionarea configurației
-- **Injectarea dependențelor**: Cuplare redusă și testabilitate
+- **Fabrică de agenți**: Creare centralizată a agenților, cu o configurare consecventă
+- **Modelul Builder**: API fluentă pentru configurarea complexă a agenților
+- **Modelul Singleton**: Resurse partajate și gestionarea configurației
+- **Injecția dependențelor**: Cuplare slabă și testabilitate
 
 ### 2. **Modele comportamentale**
 
-- **Model Strategie**: Strategii interschimbabile de executare a instrumentelor
-- **Model Comandă**: Operațiuni ale agenților încapsulate, cu anulare/refacere
-- **Model Observator**: Gestionarea ciclului de viață al agenților bazată pe evenimente
-- **Metodă șablon**: Fluxuri de lucru standardizate pentru executarea agenților
+- **Modelul Strategy**: Strategii interschimbabile de executare a instrumentelor
+- **Modelul Command**: Operațiuni ale agenților încapsulate, cu anulare/refacere
+- **Modelul Observer**: Gestionarea ciclului de viață al agenților bazată pe evenimente
+- **Metoda Template**: Fluxuri de lucru standardizate pentru executarea agenților
 
 ### 3. **Modele structurale**
 
-- **Model Adaptor**: Strat de integrare Microsoft Foundry (Responses API)
-- **Model Decorator**: Îmbunătățirea capabilităților agenților
-- **Model Fațadă**: Interfețe simplificate de interacțiune cu agenții
-- **Model Proxy**: Încărcare leneșă și memorare în cache pentru performanță
+- **Modelul Adapter**: Microsoft Foundry (Responses API) stratul de integrare
+- **Modelul Decorator**: Extinderea capabilităților agenților
+- **Modelul Facade**: Interfețe simplificate pentru interacțiunea cu agenții
+- **Modelul Proxy**: Încărcare leneșă și memorare în cache pentru performanță
 
 ## 📚 Principii de proiectare .NET
 
 ### Principiile SOLID
 
 - **Responsabilitate unică**: Fiecare componentă are un scop clar
-- **Deschis/închis**: Extensibil fără modificări
+- **Deschis/Închis**: Extensibil fără modificări
 - **Substituția Liskov**: Implementări ale instrumentelor bazate pe interfețe
-- **Segregarea interfețelor**: Interfețe axate și coerente
+- **Segregarea interfețelor**: Interfețe focalizate și coerente
 - **Inversarea dependențelor**: Depindeți de abstracții, nu de implementări concrete
 
 ### Arhitectură curată
 
 - **Stratul de domeniu**: Abstracții de bază pentru agenți și instrumente
-- **Stratul aplicației**: Orchestrarea agenților și fluxurile de lucru
-- **Stratul de infrastructură**: Integrarea Microsoft Foundry (Responses API) și servicii externe
+- **Stratul aplicației**: Orchestrarea agenților și fluxuri de lucru
+- **Stratul de infrastructură**: Microsoft Foundry (Responses API) integrarea și serviciile externe
 - **Stratul de prezentare**: Interacțiunea cu utilizatorul și formatarea răspunsurilor
 
-## 🔒 Aspecte de luat în considerare pentru întreprinderi
+## 🔒 Considerente enterprise
 
 ### Securitate
 
 - **Gestionarea acreditărilor**: Gestionarea securizată a cheilor API cu IConfiguration
 - **Validarea intrărilor**: Tipizare strictă și validare cu adnotări de date
-- **Igienizarea ieșirilor**: Procesarea și filtrarea securizată a răspunsurilor
-- **Jurnalizare de audit**: Urmărire cuprinzătoare a operațiunilor
+- **Igienizarea rezultatelor**: Procesarea și filtrarea securizată a răspunsurilor
+- **Jurnalizare de audit**: Urmărirea completă a operațiunilor
 
 ### Performanță
 
 - **Modele asincrone**: Operațiuni I/O neblocante
 - **Gruparea conexiunilor**: Gestionarea eficientă a clientului HTTP
-- **Memorare în cache**: Memorarea în cache a răspunsurilor pentru performanță îmbunătățită
-- **Gestionarea resurselor**: Tipare corecte de eliberare și curățare
+- **Memorare în cache**: Memorarea în cache a răspunsurilor pentru performanțe îmbunătățite
+- **Gestionarea resurselor**: Modele adecvate de eliberare și curățare a resurselor
 
 ### Scalabilitate
 
 - **Siguranța firelor de execuție**: Suport pentru executarea concurentă a agenților
 - **Gruparea resurselor**: Utilizarea eficientă a resurselor
 - **Gestionarea încărcării**: Limitarea ratei și gestionarea contrapresiunii
-- **Monitorizare**: Indicatori de performanță și verificări de integritate
+- **Monitorizare**: Indicatori de performanță și verificări de stare
 
-## 🚀 Implementarea în producție
+## 🚀 Implementare în producție
 
 - **Gestionarea configurației**: Setări specifice mediului
 - **Strategia de jurnalizare**: Jurnalizare structurată cu ID-uri de corelare
-- **Gestionarea erorilor**: Gestionarea globală a excepțiilor cu recuperare adecvată
+- **Gestionarea erorilor**: Gestionare globală a excepțiilor cu recuperare adecvată
 - **Monitorizare**: Application Insights și contoare de performanță
 - **Testare**: Teste unitare, teste de integrare și modele de testare a încărcării
 
-Sunteți gata să creați agenți inteligenți la nivel de întreprindere cu .NET? Haideți să proiectăm ceva robust! 🏢✨
+Sunteți gata să construiți agenți inteligenți de nivel enterprise cu .NET? Să proiectăm o arhitectură robustă! 🏢✨
 
 ## 🚀 Primii pași
 
-Agenții din acest exemplu rulează în proces. Ei apelează API-ul Responses al proiectului pentru inferența modelului; nu sunt versiuni de agenți înregistrate în Foundry. Pachetele SDK fixate marchează unele tipuri Responses și de instrumente ca fiind experimentale; exemplele acceptă explicit aceste diagnostice.
+Agenții din acest exemplu rulează în proces. Ei apelează Responses API al proiectului pentru inferența modelului; nu sunt versiuni de agent înregistrate în Foundry. Pachetele SDK fixate marchează unele tipuri Responses și de instrumente ca experimentale; exemplele acceptă explicit aceste diagnostice.
 
 ### Cerințe preliminare
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) sau o versiune ulterioară
 - Un [abonament Azure](https://azure.microsoft.com/free/) cu un proiect Microsoft Foundry și o implementare de model compatibilă cu Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — conectați-vă cu `az login`
+- Instrumentul [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — conectați-vă cu `az login`
 
 ### Variabile de mediu necesare
 

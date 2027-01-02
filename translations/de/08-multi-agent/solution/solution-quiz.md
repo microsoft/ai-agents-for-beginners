@@ -2,11 +2,11 @@
 
 ## Frage 1
 
-**Antwort: A2.** Mehrere Agenten sind nützlich, wenn eine Aufgabe unterschiedliche Spezialistenrollen, separate Werkzeuge oder Berechtigungen sowie klare Übergaben erfordert, die koordiniert werden müssen. Ein einfacher Support-Bot kann normalerweise als einzelner Agent bleiben. Ein hohes Volumen identischer Anfragen ist in erster Linie ein Skalierungsproblem und erfordert nicht automatisch ein Multi-Agenten-Design.
+**Antwort: A2.** Mehrere Agenten sind sinnvoll, wenn eine Aufgabe klar voneinander abgegrenzte Fachrollen, separate Tools oder Berechtigungen und eindeutige, koordinationsbedürftige Übergaben umfasst. Ein einfacher Support-Bot kann in der Regel ein einzelner Agent bleiben. Ein hohes Aufkommen identischer Anfragen ist in erster Linie eine Skalierungsfrage und erfordert für sich genommen kein Multi-Agenten-Design.
 
 ## Frage 2
 
-**Antwort: A1.** Ein einzelner Agent ist in der Regel leichter zu testen, zu beobachten und zu betreiben, wenn eine Anweisung und ein Werkzeugsatz die Aufgabe bewältigen können. Der Zugriff auf mehrere Werkzeuge erfordert nicht automatisch mehrere Agenten. Unterschiedliche Rollen mit verschiedenen Berechtigungen und Prüfungsanforderungen können ein Multi-Agenten-Design rechtfertigen.
+**Antwort: A1.** Ein einzelner Agent lässt sich in der Regel leichter testen, beobachten und betreiben, wenn ein Satz von Anweisungen und Tools für die Aufgabe ausreicht. Der Zugriff auf mehrere Tools erfordert nicht automatisch mehrere Agenten. Getrennte Rollen mit unterschiedlichen Berechtigungen und Audit-Anforderungen können ein Multi-Agenten-Design rechtfertigen.
 
 ---
 

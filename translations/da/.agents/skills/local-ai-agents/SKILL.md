@@ -2,39 +2,39 @@
 name: local-ai-agents
 license: MIT
 ---
-# Oprettelse af lokale AI-agenter med Foundry Local og Qwen
+# Opret lokale AI-agenter med Foundry Local og Qwen
 
-> Følgesvendfærdighed for [Lektion 17 – Oprettelse af lokale AI-agenter](../../../17-creating-local-ai-agents/README.md).
-> Brug det til at hjælpe en lærende med at bygge en agent, der resonerer, kalder værktøjer og søger
-> efter dokumentation helt på deres egen maskine — ingen cloud-inferens. Forankr hver eneste
-> anbefaling i lektionsindholdet og den eksekverbare notesbog.
+> Supplerende færdighed til [Lektion 17 – Oprettelse af lokale AI-agenter](../../../17-creating-local-ai-agents/README.md).
+> Brug den til at hjælpe en kursist med at bygge en agent, der ræsonnerer, kalder værktøjer og søger i
+> dokumentation udelukkende på sin egen maskine – uden inferens i skyen. Forankr alle
+> anbefalinger i lektionens indhold og den kørbare notebook.
 
 ## Udløsere
 
-Aktivér denne færdighed, når en lærende ønsker at:
-- Køre en agent **fuldt ud på enheden** for privatlivets fred, omkostnings- eller offline-grunde.
-- Servere en model lokalt med **Foundry Local** og forbinde via den OpenAI-kompatible endpoint.
-- Bruge en **Qwen-funktionskald** model til at styre pålidelige lokale værktøjskald.
+Aktivér denne færdighed, når en kursist vil:
+- Køre en agent **helt på enheden** af hensyn til privatliv, omkostninger eller offlinebrug.
+- Køre en model lokalt med **Foundry Local** og oprette forbindelse via det OpenAI-kompatible endpoint.
+- Bruge en **Qwen-model med funktionskald** til at udføre pålidelige værktøjskald lokalt.
 - Tilføje **lokal RAG** (Chroma) eller en **lokal MCP-server**.
-- Designe en **hybrid** lokal/cloud-routeringsstrategi.
+- Udforme en **hybrid** lokal/strategi for dirigering til skyen.
 
-## Kerne mental model
+## Grundlæggende mental model
 
-En SLM bytter bredde for privatliv, omkostninger og offline-drift. Den vindende
-strategi: **lad SLM orkestrere og lad værktøjerne udføre det tunge arbejde.** Modellen
-behøver ikke at *kende* kodebasen — den skal vide, hvornår den skal kalde
-`read_file` og `search_docs`. Det spiller på en SLMs styrke (afgrænsede beslutninger
-som værktøjsvalg) og væk fra dens svaghed (bred viden, lang flerstopsresonering).
+En SLM bytter bredde ud med privatliv, lave omkostninger og offlinefunktion. Den vindende
+strategi: **lad SLM'en orkestrere, og lad værktøjerne klare det tunge arbejde.** Modellen
+behøver ikke at *kende* kodebasen – den skal vide, hvornår den skal kalde
+`read_file` og `search_docs`. Det udnytter SLM'ens styrke (afgrænsede beslutninger
+som valg af værktøj) og undgår dens svaghed (bred viden og lange ræsonnementer med flere led
+ræsonnement).
 
+## Hvorfor netop disse komponenter
 
-## Hvorfor disse specifikke elementer
+- **Foundry Local** stiller et **OpenAI-kompatibelt HTTP-endpoint**, til rådighed, så kode til cloud-agenter kan overføres ved kun at ændre `base_url` (og bruge en lokal API-nøgle som pladsholder). Det vælger også automatisk det bedste build (CPU/GPU/NPU) til maskinen.
+- **Qwen** modeller er trænet til funktionskald og udsender konsekvent velformede værktøjskald – det er det, der gør en lokal *chat* model til en lokal *agent*.
+- **Chroma** kører i processen og gemmer vektorer på disken, så hele RAG-pipelinen (indlejring → lagring → hentning → ræsonnement) forbliver lokal.
+- **MCP** er en transportmekanisme, ikke en cloudtjeneste: En MCP-server kan køre lokalt via `stdio`.
 
-- **Foundry Local** eksponerer en **OpenAI-kompatibel HTTP-endpoint**, så cloud-agentkode overføres ved kun at ændre `base_url` (og bruge en lokal pladsholder API-nøgle). Den vælger også automatisk den bedste build (CPU/GPU/NPU) til maskinen.
-- **Qwen**-modeller er trænet til funktionskald og udsender konsekvent velformede værktøjskald — det er det, der forvandler en lokal *chat* model til en lokal *agent*.
-- **Chroma** kører i processen og gemmer vektorer på disk, så hele RAG-pipelinen (embed → store → retrieve → reason) holdes lokal.
-- **MCP** er et transportlag, ikke en cloud-tjeneste: en MCP-server kan køre lokalt over `stdio`.
-
-## Opsætningsessentials
+## Vigtige trin i opsætningen
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +55,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-Cirka 8 GB RAM er et realistisk minimum; en GPU/NPU hjælper, men er ikke påkrævet.
+~8 GB RAM er et realistisk minimum; en GPU eller/NPU hjælper, men er ikke påkrævet.
 
-## Vigtige mønstre at reproducere
+## Vigtige mønstre, der skal genskabes
 
-Peg den lærende hen på notesbogen
+Henvis kursisten til notebooken
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Indespærrede værktøjer**: hvert filværktøj løser stier og afviser alt uden for et enkelt projektrod — selv lokalt kører et værktøj med brugerens tilladelser.
-- **Værktøjskaldsløkke**: registrer værktøjer med OpenAI-værktøjsschema, udfør de anmodede værktøjer lokalt, returner resultater, gentag indtil endeligt svar.
-- **Lokal RAG**: indsæt dokumenter i en Chroma-samling; `search_docs` returnerer top-k bidder.
-- **Lokal MCP**: forbind til en lokal server over `stdio`; afgræns den til en projektmappe og valider dens output.
+- **Værktøjer i sandkasse**: alle filværktøjer opløser stier og afviser alt uden for en enkelt projektrod – selv lokalt kører et værktøj med brugerens tilladelser.
+- **Værktøjskaldsløkke**: registrér værktøjer med OpenAI-værktøjernes skema, udfør de ønskede værktøjer lokalt, send resultaterne tilbage, og gentag, indtil der foreligger et endeligt svar.
+- **Lokal RAG**: indsæt dokumenter i en Chroma-samling; `search_docs` returnerer de øverste k tekststykker.
+- **Lokal MCP**: opret forbindelse til en lokal server via `stdio`; begræns den til en projektmappe, og validér dens output.
 
-## Hybrid routing (lokal som en af modellerne)
+## Hybrid dirigering (lokal som en af modellerne)
 
-| Situation | Hvor det kører |
+| Situation | Hvor den kører |
 |-----------|---------------|
 | Følsomme data / offline | Lokal SLM |
-| Simpelt, afgrænset opgave | Lokal SLM (billig, hurtig) |
-| Svær flerstopsresonering på ikke-følsomme data | Cloud-model |
-| Cloud-nedbrud | Lokal SLM (graciøs degradering) |
+| Enkel, afgrænset opgave | Lokal SLM (billig, hurtig) |
+| Svært ræsonnement med flere led om ikke-følsomme data | Cloudmodel |
+| Nedbrud i skyen | Lokal SLM (graceful degradering) |
 
-Dette spejler model-routing-idéen fra Lektion 16, med arbejdsstationen som en af ruterne. Foretræk
-designs, der falder tilbage til lokal, så agenten degraderer i
-kvalitet frem for at fejle helt.
+Dette afspejler idéen om modeldirigering fra lektion 16, hvor arbejdsstationen er en
+af ruterne. Foretræk løsninger, der falder tilbage til lokalt, så agentens
+kvalitet forringes i stedet for, at den svigter helt.
 
-## Vejledende regler for assistenten
+## Sikkerhedsforanstaltninger for assistenten
 
-- Hold enhver fil-/værktøjsoperation afgrænset til en indespærret projektmappe.
-- Send ikke kode eller data til skyen, når den lærendes angivne mål er privatliv/offline — hold hele pipelinen lokal.
-- Sæt realistiske forventninger til SLM-kvalitet; støt dig til værktøjer og RAG frem for modellens memoriserede viden.
-- Bemærk, at Lektion 17 **ikke har** et Foundry Responses-endpoint, så cloud-røgsparkstest handlingen gælder ikke — valider ved at køre notesbogen lokalt.
+- Begræns alle fil-/værktøjshandlinger til en projektmappe i en sandkasse.
+- Send ikke kode eller data til skyen, når kursistens erklærede mål er privatliv og/offlinebrug – hold hele pipelinen lokal.
+- Afstem forventningerne til SLM-kvalitet; brug værktøjer og RAG frem for modellens indlærte viden.
+- Bemærk, at lektion 17 ikke har noget **Foundry Responses-endpoint,** så handlingen til cloud-smoketesten er ikke relevant – validér ved at køre notebooken lokalt.
 
 ---
 

@@ -2,75 +2,75 @@
 
 > _(Kliknite zgornjo sliko za ogled videoposnetka te lekcije)_
 
-# Vzorec zasnove uporabe orodij
+# Načrtovni vzorec uporabe orodij
 
-Orodja so zanimiva, ker agentom UI omogočajo širši nabor zmožnosti. Namesto da bi bil agent omejen na določena dejanja, lahko z dodajanjem orodja izvaja širok nabor dejanj. V tem poglavju si bomo ogledali vzorec zasnove uporabe orodij, ki opisuje, kako lahko agenti UI uporabljajo določena orodja za doseganje svojih ciljev.
+Orodja so zanimiva, ker agentom UI omogočajo širši nabor zmogljivosti. Namesto da bi agent lahko izvedel le omejen nabor dejanj, lahko z dodajanjem orodja zdaj izvede širok nabor dejanj. V tem poglavju si bomo ogledali načrtovni vzorec uporabe orodij, ki opisuje, kako lahko agenti UI uporabljajo določena orodja za doseganje svojih ciljev.
 
 ## Uvod
 
 V tej lekciji bomo odgovorili na naslednja vprašanja:
 
-- Kaj je vzorec zasnove uporabe orodij?
-- V katerih primerih uporabe ga lahko uporabimo?
-- Kateri elementi/gradniki so potrebni za izvedbo vzorca zasnove?
-- Na kaj moramo biti posebej pozorni pri uporabi vzorca zasnove uporabe orodij za razvoj zaupanja vrednih agentov UI?
+- Kaj je načrtovni vzorec uporabe orodij?
+- Za katere primere uporabe ga lahko uporabimo?
+- Kateri so elementi/gradniki, potrebni za uveljavitev načrtovnega vzorca?
+- Katere posebne vidike je treba upoštevati pri uporabi načrtovnega vzorca uporabe orodij za gradnjo zaupanja vrednih agentov UI?
 
-## Učni cilji
+## Cilji učenja
 
 Po zaključku te lekcije boste znali:
 
-- Opredeliti vzorec zasnove uporabe orodij in njegov namen.
-- Prepoznati primere, v katerih je mogoče uporabiti vzorec zasnove uporabe orodij.
-- Razumeti ključne elemente, potrebne za izvedbo vzorca zasnove.
-- Prepoznati dejavnike, ki zagotavljajo zanesljivost agentov UI, ki uporabljajo ta vzorec zasnove.
+- Opredeliti načrtovni vzorec uporabe orodij in njegov namen.
+- Prepoznati primere uporabe, pri katerih je načrtovni vzorec uporabe orodij primeren.
+- Razumeti ključne elemente, potrebne za uveljavitev načrtovnega vzorca.
+- Prepoznati vidike, ki zagotavljajo zaupanje v agente UI, ki uporabljajo ta načrtovni vzorec.
 
-## Kaj je vzorec zasnove uporabe orodij?
+## Kaj je načrtovni vzorec uporabe orodij?
 
-Vzorec **zasnove uporabe orodij** se osredotoča na to, da velikim jezikovnim modelom omogoči interakcijo z zunanjimi orodji za doseganje določenih ciljev. Orodja so koda, ki jo lahko agent izvede za opravljanje dejanj. Orodje je lahko preprosta funkcija, kot je kalkulator, ali klic API-ja storitve tretje osebe, kot sta poizvedba po cenah delnic ali vremenska napoved. V kontekstu agentov UI so orodja zasnovana tako, da jih agenti izvajajo kot odziv na **funkcijske klice, ki jih ustvari model**.
+Načrtovni vzorec **uporabe orodij** se osredotoča na to, da LLM-om omogoči interakcijo z zunanjimi orodji za doseganje določenih ciljev. Orodja so koda, ki jo lahko agent izvede za opravljanje dejanj. Orodje je lahko preprosta funkcija, na primer kalkulator, ali klic API-ja storitve drugega ponudnika, na primer za poizvedbo o ceni delnice ali vremenski napovedi. V okviru agentov UI so orodja zasnovana tako, da jih agenti izvedejo kot odziv na **klice funkcij, ki jih ustvari model**.
 
-## V katerih primerih uporabe ga lahko uporabimo?
+## Za katere primere uporabe ga lahko uporabimo?
 
-Agenti UI lahko uporabljajo orodja za izvajanje zahtevnih nalog, pridobivanje informacij ali sprejemanje odločitev. Vzorec zasnove uporabe orodij se pogosto uporablja v scenarijih, ki zahtevajo dinamično interakcijo z zunanjimi sistemi, kot so podatkovne zbirke, spletne storitve ali tolmači kode. Ta zmožnost je uporabna v številnih primerih, med drugim za:
+Agenti UI lahko uporabljajo orodja za izvajanje zapletenih opravil, pridobivanje informacij ali sprejemanje odločitev. Načrtovni vzorec uporabe orodij se pogosto uporablja v primerih, ki zahtevajo dinamično interakcijo z zunanjimi sistemi, kot so podatkovne zbirke, spletne storitve ali tolmači kode. Ta zmožnost je uporabna za številne različne primere uporabe, med drugim:
 
-- **Dinamično pridobivanje informacij:** Agenti lahko poizvedujejo po zunanjih API-jih ali podatkovnih zbirkah za pridobivanje aktualnih podatkov (npr. poizvedovanje po podatkovni zbirki SQLite za analizo podatkov, pridobivanje cen delnic ali vremenskih informacij).
-- **Izvajanje in interpretacija kode:** Agenti lahko izvajajo kodo ali skripte za reševanje matematičnih problemov, ustvarjanje poročil ali izvajanje simulacij.
-- **Avtomatizacija delovnih tokov:** Avtomatizacija ponavljajočih se ali večstopenjskih delovnih tokov z integracijo orodij, kot so razporejevalniki opravil, e-poštne storitve ali podatkovni cevovodi.
-- **Podpora strankam:** Agenti lahko sodelujejo s sistemi CRM, platformami za zahtevke ali zbirkami znanja za reševanje vprašanj uporabnikov.
-- **Ustvarjanje in urejanje vsebin:** Agenti lahko za pomoč pri ustvarjanju vsebin uporabljajo orodja, kot so preverjevalniki slovnice, orodja za povzemanje besedila ali ocenjevalniki varnosti vsebin.
+- **Dinamično pridobivanje informacij:** Agenti lahko poizvedujejo po zunanjih API-jih ali podatkovnih zbirkah in pridobivajo najnovejše podatke (npr. poizvedovanje po podatkovni zbirki SQLite za analizo podatkov, pridobivanje cen delnic ali vremenskih podatkov).
+- **Izvajanje in tolmačenje kode:** Agenti lahko izvajajo kodo ali skripte za reševanje matematičnih problemov, ustvarjanje poročil ali izvajanje simulacij.
+- **Avtomatizacija potekov dela:** Avtomatizacija ponavljajočih se ali večstopenjskih potekov dela z integracijo orodij, kot so razporejevalniki opravil, e-poštne storitve ali podatkovni cevovodi.
+- **Podpora strankam:** Agenti lahko sodelujejo s sistemi CRM, platformami za podporo ali zbirkami znanja, da rešujejo uporabniška vprašanja.
+- **Ustvarjanje in urejanje vsebine:** Agenti lahko pri ustvarjanju vsebine uporabljajo orodja, kot so preverjalniki slovnice, povzemalniki besedil ali orodja za ocenjevanje varnosti vsebine.
 
-## Kateri elementi/gradniki so potrebni za izvedbo vzorca zasnove uporabe orodij?
+## Kateri so elementi/gradniki, potrebni za uveljavitev načrtovnega vzorca uporabe orodij?
 
-Ti gradniki agentu UI omogočajo izvajanje širokega nabora nalog. Oglejmo si ključne elemente, potrebne za izvedbo vzorca zasnove uporabe orodij:
+Ti gradniki agentu UI omogočajo izvajanje širokega nabora opravil. Oglejmo si ključne elemente, potrebne za uveljavitev načrtovnega vzorca uporabe orodij:
 
-- **Sheme funkcij/orodij**: Podrobne opredelitve razpoložljivih orodij, vključno z imenom funkcije, namenom, zahtevanimi parametri in pričakovanimi izhodi. Te sheme velikemu jezikovnemu modelu omogočajo razumeti, katera orodja so na voljo in kako sestaviti veljavne zahteve.
+- **Sheme/funkcij/orodij**: Podrobne opredelitve razpoložljivih orodij, vključno z imenom funkcije, namenom, zahtevanimi parametri in pričakovanimi izhodi. Te sheme LLM-u omogočajo razumeti, katera orodja so na voljo in kako sestaviti veljavne zahteve.
 
-- **Logika izvajanja funkcij**: Določa, kako in kdaj se orodja kličejo glede na uporabnikov namen in kontekst pogovora. To lahko vključuje module za načrtovanje, mehanizme usmerjanja ali pogojne tokove, ki dinamično določajo uporabo orodij.
+- **Logika izvajanja funkcij**: Določa, kako in kdaj se orodja prikličejo glede na uporabnikov namen in kontekst pogovora. Vključuje lahko module za načrtovanje, mehanizme za usmerjanje ali pogojne poteke, ki dinamično določajo uporabo orodij.
 
-- **Sistem za obravnavo sporočil**: Komponente, ki upravljajo potek pogovora med uporabniškimi vnosi, odgovori velikega jezikovnega modela, klici orodij in njihovimi izhodi.
+- **Sistem za obravnavo sporočil**: Komponente, ki upravljajo potek pogovora med uporabniškimi vnosi, odgovori LLM-a, klici orodij in izhodi orodij.
 
-- **Ogrodje za integracijo orodij**: Infrastruktura, ki agenta povezuje z različnimi orodji, ne glede na to, ali gre za preproste funkcije ali kompleksne zunanje storitve.
+- **Ogrodje za integracijo orodij**: Infrastruktura, ki agenta povezuje z različnimi orodji, ne glede na to, ali gre za preproste funkcije ali zapletene zunanje storitve.
 
-- **Obravnava napak in preverjanje veljavnosti**: Mehanizmi za obravnavo napak pri izvajanju orodij, preverjanje veljavnosti parametrov in obravnavo nepričakovanih odgovorov.
+- **Obravnava napak in preverjanje veljavnosti**: Mehanizmi za obravnavo napak pri izvajanju orodij, preverjanje veljavnosti parametrov in upravljanje nepričakovanih odgovorov.
 
-- **Upravljanje stanja**: Spremlja kontekst pogovora, pretekle interakcije z orodji in trajne podatke, da zagotovi skladnost pri večzaporednih izmenjavah.
+- **Upravljanje stanja**: Spremlja kontekst pogovora, prejšnje interakcije z orodji in trajne podatke, da zagotovi doslednost v pogovorih z več izmenjavami.
 
-Nato si podrobneje oglejmo klicanje funkcij/orodij.
+Nato si podrobneje oglejmo/klicanje funkcij/orodij.
  
-### Klicanje funkcij/orodij
+### Klicanje/funkcij/orodij
 
-Klicanje funkcij je glavni način, s katerim velikim jezikovnim modelom (LLM) omogočamo interakcijo z orodji. Izraza »funkcija« in »orodje« se pogosto uporabljata izmenično, ker so »funkcije« (bloki kode za večkratno uporabo) »orodja«, ki jih agenti uporabljajo za izvajanje nalog. Da se lahko koda funkcije pokliče, mora LLM primerjati uporabnikovo zahtevo z opisom funkcije. V ta namen se modelu pošlje shema z opisi vseh razpoložljivih funkcij. LLM nato izbere najprimernejšo funkcijo za nalogo ter vrne njeno ime in argumente. Izbrana funkcija se pokliče, njen odgovor pa se pošlje nazaj modelu, ki te informacije uporabi za odgovor na uporabnikovo zahtevo.
+Klicanje funkcij je glavni način, s katerim velikim jezikovnim modelom omogočamo (LLM-om) interakcijo z orodji. Izraza »funkcija« in »orodje« se pogosto uporabljata izmenično, saj so »funkcije« (bloki kode za večkratno uporabo) »orodja«, ki jih agenti uporabljajo za izvajanje opravil. Da se koda funkcije izvede, mora LLM primerjati uporabnikovo zahtevo z opisom funkcije. Zato LLM-u pošljemo shemo z opisi vseh razpoložljivih funkcij. LLM nato izbere najprimernejšo funkcijo za opravilo ter vrne njeno ime in argumente. Izbrana funkcija se izvede, njen odgovor pa se pošlje nazaj LLM-u, ki te informacije uporabi za odgovor na uporabnikovo zahtevo.
 
-Razvijalci za izvedbo klicanja funkcij pri agentih potrebujejo:
+Za uveljavitev klicanja funkcij v agentih morajo razvijalci zagotoviti:
 
-1. Model LLM, ki podpira klicanje funkcij
-2. Shemo z opisi funkcij
-3. Kodo za vsako opisano funkcijo
+1. model LLM, ki podpira klicanje funkcij
+2. shemo z opisi funkcij
+3. kodo za vsako opisano funkcijo
 
 Za ponazoritev uporabimo primer pridobivanja trenutnega časa v mestu:
 
 1. **Inicializirajte LLM, ki podpira klicanje funkcij:**
 
-    Vsi modeli ne podpirajo klicanja funkcij, zato je pomembno preveriti, ali ga vaš LLM podpira.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> podpira klicanje funkcij. Začnemo lahko z inicializacijo odjemalca OpenAI za Azure OpenAI **Responses API** (stabilna končna točka `/openai/v1/` — brez potrebe po `api_version` za predogled). 
+    Vsi modeli ne podpirajo klicanja funkcij, zato je pomembno preveriti, ali ga podpira LLM, ki ga uporabljate.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> podpira klicanje funkcij. Začnemo lahko tako, da inicializiramo odjemalca OpenAI za Azure OpenAI **API Responses** (stabilno `/openai/v1/` končno točko — brez `api_version` potrebnega). 
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -83,8 +83,8 @@ Za ponazoritev uporabimo primer pridobivanja trenutnega časa v mestu:
 
 1. **Ustvarite shemo funkcije**:
 
-    Nato bomo opredelili shemo JSON, ki vsebuje ime funkcije, opis njenega delovanja ter imena in opise njenih parametrov.
-    To shemo bomo nato skupaj z uporabnikovo zahtevo za ugotavljanje časa v San Franciscu posredovali prej ustvarjenemu odjemalcu. Pomembno je opozoriti, da se vrne **klic orodja** in **ne** končni odgovor na vprašanje. Kot je bilo že omenjeno, LLM vrne ime funkcije, ki jo je izbral za nalogo, in argumente, ki ji bodo posredovani.
+    Nato bomo določili shemo JSON, ki vsebuje ime funkcije, opis njenega delovanja ter imena in opise njenih parametrov.
+    To shemo bomo nato skupaj z uporabnikovo zahtevo za iskanje časa v San Franciscu posredovali prej ustvarjenemu odjemalcu. Pomembno je vedeti, da je rezultat **klic orodja** in ne **končni** odgovor na vprašanje. Kot smo že omenili, LLM vrne ime funkcije, ki jo je izbral za opravilo, in argumente, ki ji bodo posredovani.
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -135,10 +135,10 @@ Za ponazoritev uporabimo primer pridobivanja trenutnega časa v mestu:
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Koda funkcije, potrebna za izvedbo naloge:**
+1. **Koda funkcije, potrebna za izvedbo opravila:**
 
-    Zdaj, ko je LLM izbral funkcijo, ki jo je treba zagnati, je treba implementirati in izvesti kodo za izvedbo naloge.
-    Kodo za pridobitev trenutnega časa lahko implementiramo v Pythonu. Za pridobitev končnega rezultata bomo morali napisati tudi kodo za izluščenje imena in argumentov iz response_message sporočila.
+    Ko LLM izbere funkcijo, ki jo je treba zagnati, je treba napisati in izvesti kodo za izvedbo opravila.
+    Kodo za pridobivanje trenutnega časa lahko napišemo v Pythonu. Napisati moramo tudi kodo za pridobivanje imena in argumentov iz response_message za pridobitev končnega rezultata.
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ Za ponazoritev uporabimo primer pridobivanja trenutnega časa v mestu:
       The current time in San Francisco is 09:24 AM.
      ```
 
-Klicanje funkcij je v središču večine, če ne vseh zasnov uporabe orodij pri agentih, vendar je lahko njegova izvedba od začetka včasih zahtevna.
-Kot smo spoznali v [2. lekciji](../../../02-explore-agentic-frameworks) nam agentska ogrodja zagotavljajo vnaprej pripravljene gradnike za implementacijo uporabe orodij.
+Klicanje funkcij je osrednji del večine, če ne kar vseh načrtovnih vzorcev uporabe orodij v agentih, vendar je lahko njegova uvedba od začetka zahtevna.
+Kot smo izvedeli v [2. lekciji](../../../02-explore-agentic-frameworks) nam ogrodja za agente ponujajo vnaprej pripravljene gradnike za uveljavitev uporabe orodij.
  
-## Primeri uporabe orodij z agentskimi ogrodji
+## Primeri uporabe orodij z ogrodji za agente
 
-Tukaj je nekaj primerov, kako lahko implementirate vzorec zasnove uporabe orodij z različnimi agentskimi ogrodji:
+Tukaj je nekaj primerov uveljavitve načrtovnega vzorca uporabe orodij z različnimi ogrodji za agente:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> je odprtokodno ogrodje UI za razvoj agentov UI. Postopek klicanja funkcij poenostavi tako, da omogoča opredelitev orodij kot funkcij Python z dekoratorjem `@tool` . Ogrodje skrbi za dvosmerno komunikacijo med modelom in vašo kodo. Omogoča tudi dostop do vnaprej pripravljenih orodij, kot sta File Search in Code Interpreter, prek `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> je odprtokodno ogrodje UI za gradnjo agentov UI. Poenostavi uporabo klicanja funkcij, saj omogoča opredelitev orodij kot funkcij Python z `@tool` dekoratorjem. Ogrodje upravlja izmenjavo sporočil med modelom in vašo kodo. Omogoča tudi dostop do vnaprej pripravljenih orodij, kot sta File Search in Code Interpreter, prek `FoundryChatClient`.
 
 Naslednji diagram prikazuje postopek klicanja funkcij z ogrodjem Microsoft Agent Framework:
 
 ![klicanje funkcij](../../../translated_images/sl/functioncalling-diagram.a84006fc287f6014.webp)
 
-V ogrodju Microsoft Agent Framework so orodja opredeljena kot funkcije z dekoratorji. Funkcijo `get_current_time` iz prejšnjega primera lahko pretvorimo v orodje z uporabo dekoratorja `@tool` . Ogrodje bo funkcijo in njene parametre samodejno serializiralo ter ustvarilo shemo, ki jo bo poslalo modelu LLM.
+V ogrodju Microsoft Agent Framework so orodja opredeljena kot funkcije z dekoratorji. Prejšnjo `get_current_time` funkcijo lahko pretvorimo v orodje z uporabo `@tool` dekoratorja. Ogrodje bo samodejno serializiralo funkcijo in njene parametre ter ustvarilo shemo, ki jo pošlje LLM-u.
 
 ```python
 import os
@@ -240,9 +240,9 @@ response = await agent.run("What time is it?")
 
 #### Orodja iz strežnika MCP
 
-Orodja niso nujno funkcije v vaši lastni kodi. Strežnik, ki uporablja Model Context Protocol (MCP, obravnavan v [11. lekciji](../11-agentic-protocols/README.md)) objavi svoja orodja skupaj z njihovimi shemami, ogrodje pa jih lahko naloži na enak način, kot serializira funkcijo z dekoratorjem. `MCPStreamableHTTPTool` se s takim strežnikom poveže prek HTTP, prebere sheme orodij in jih poleg lokalnih orodij ponudi modelu.
+Orodij ni treba opredeliti kot funkcije v lastni kodi. Strežnik, ki podpira protokol Model Context Protocol (MCP, predstavljen v [11. lekciji](../11-agentic-protocols/README.md)) objavi svoja orodja skupaj z njihovimi shemami, ogrodje pa jih lahko naloži enako kot serializira funkcijo z dekoratorjem. `MCPStreamableHTTPTool` se poveže s takim strežnikom prek HTTP-ja, prebere sheme orodij in jih skupaj z morebitnimi lokalnimi orodji ponudi modelu.
 
-Spodnji primer uporablja strežnik za spletno iskanje, ki ga gosti <a href="https://keenable.ai" target="_blank">Keenable</a>. Uporaba je brezplačna in ne zahteva računa ali ključa API (število zahtev je omejeno glede na IP), zato potrebujete le poverilnice za svoj model. Kot pri vsakem oddaljenem orodju se poizvedbe, ki jih ustvari model, pošljejo temu strežniku.
+Spodnji primer uporablja strežnik za spletno iskanje, ki ga gosti <a href="https://keenable.ai" target="_blank">Keenable</a>. Uporaba je brezplačna in ne zahteva računa ali ključa API (število zahtev je omejeno glede na naslov IP), zato potrebujete le poverilnice za svoj model. Tako kot pri vsakem oddaljenem orodju se poizvedbe, ki jih sestavi model, pošljejo temu strežniku.
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,17 +263,17 @@ async with web_search:
     print(response.text)
 ```
 
-Strežnik objavlja dve orodji, `search_web_pages` in `fetch_page_content`. Kadar vprašanje zahteva aktualne informacije, model pokliče `search_web_pages`, prejme naslove, URL-je in odlomke besedila ter na njihovi podlagi napiše odgovor. To je enak cikel kot v zgornjem primeru `get_current_time` .
+Strežnik objavi dve orodji, `search_web_pages` in `fetch_page_content`. Ko vprašanje zahteva najnovejše informacije, model pokliče `search_web_pages`, prejme naslove, URL-je in izseke besedila ter na njihovi podlagi sestavi odgovor; gre za enak cikel kot v `get_current_time` zgornjem primeru.
   
 ### Microsoft Foundry Agent Service
 
-[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) je upravljana storitev, ne pa drugo agentsko ogrodje. Pomembno je, kje se orodje izvaja: Foundry izvaja gostovana orodja, kot je Code Interpreter, medtem ko mora vaša aplikacija izvesti klic funkcije po meri in vrniti rezultat. Pogovor lahko hrani zgodovino med izmenjavami; klasični API thread/run ni potreben.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) je upravljana storitev, ne drugo ogrodje za agente. Pomembno je, kje se orodje izvaja: Foundry izvaja gostovana orodja, kot je Code Interpreter, medtem ko mora vaša aplikacija izvesti klic funkcije po meri in vrniti njegov rezultat. Pogovor lahko shrani zgodovino med posameznimi izmenjavami; klasični API/run za niti ni potreben.
 
-Predstavljajte si prodajnega analitika v podjetju Contoso. Lokalna funkcija bi lahko pridobila odobrene podatke o prodaji. Gostovano orodje bi jih nato lahko analiziralo, ne da bi se koda, ki jo ustvari model, izvajala na analitikovi delovni postaji.
+Predstavljajte si prodajnega analitika v podjetju Contoso. Lokalna funkcija bi lahko pridobila dovoljene podatke o prodaji. Gostovano orodje bi nato lahko analiziralo te podatke, ne da bi izvajalo kodo, ki jo ustvari model, na analitikovi delovni postaji.
 
-![Agentska storitev v akciji](../../../translated_images/sl/agent-service-in-action.34fb465c9a84659e.webp)
+![Storitev Agentic v praksi](../../../translated_images/sl/agent-service-in-action.34fb465c9a84659e.webp)
 
-Naslednji primer izolirano prikaže korak analize z uporabo sintetičnih podatkov. Neposredno kliče projektni Responses API, ne da bi ustvaril trajnega agenta. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) zahteva podprt model in regijo ter lahko povzroči dodaten strošek za vsebnik. Za zvezek te lekcije **ni** potreben.
+Naslednji primer uporablja sintetične podatke in prikazuje samo korak analize. Neposredno pokliče projektni API Responses, ne da bi ustvaril trajnega agenta. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) zahteva podprt model in regijo ter lahko povzroči dodatne stroške za vsebnik. Za to lekcijsko beležnico **ni** potreben.
 
 ```python
 import os
@@ -294,40 +294,40 @@ with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credentia
         print(response.output_text)
 ```
 
-## Na kaj moramo biti posebej pozorni pri uporabi vzorca zasnove uporabe orodij za razvoj zaupanja vrednih agentov UI?
+## Katere posebne vidike je treba upoštevati pri uporabi načrtovnega vzorca uporabe orodij za gradnjo zaupanja vrednih agentov UI?
 
-Pogost pomislek pri SQL, ki ga dinamično ustvarijo veliki jezikovni modeli, je varnost, zlasti tveganje vrivanja SQL ali zlonamernih dejanj, kot sta brisanje ali spreminjanje podatkovne zbirke. Ti pomisleki so upravičeni, vendar jih je mogoče učinkovito zmanjšati s pravilno nastavitvijo dovoljenj za dostop do podatkovne zbirke. Pri večini zbirk to pomeni nastavitev dostopa samo za branje. Pri storitvah podatkovnih zbirk, kot sta PostgreSQL ali Azure SQL, je treba aplikaciji dodeliti vlogo samo za branje (SELECT) .
+Pogosta skrb glede SQL-a, ki ga dinamično ustvarijo LLM-i, je varnost, zlasti tveganje vbrizgavanja SQL-a ali zlonamernih dejanj, kot sta brisanje ali spreminjanje podatkovne zbirke. Te skrbi so upravičene, vendar jih je mogoče učinkovito ublažiti s pravilno nastavitvijo dovoljenj za dostop do podatkovne zbirke. Pri večini podatkovnih zbirk to pomeni, da jo nastavite samo za branje. Pri storitvah podatkovnih zbirk, kot sta PostgreSQL ali Azure SQL, je treba aplikaciji dodeliti vlogo (SELECT) , ki omogoča samo branje.
 
-Izvajanje aplikacije v varnem okolju dodatno izboljša zaščito. V podjetniških okoljih se podatki običajno izluščijo in preoblikujejo iz operativnih sistemov v podatkovno zbirko samo za branje ali podatkovno skladišče z uporabniku prijazno shemo. Ta pristop zagotavlja, da so podatki varni in optimizirani za zmogljivost in dostopnost, aplikacija pa ima omejen dostop samo za branje.
+Zaščito še dodatno izboljša izvajanje aplikacije v varnem okolju. V podjetjih se podatki običajno pridobijo iz operativnih sistemov in pretvorijo v podatkovno zbirko ali podatkovno skladišče, ki omogoča samo branje in ima uporabniku prijazno shemo. Tako so podatki varni in optimizirani za zmogljivost ter dostopnost, aplikacija pa ima omejen dostop, ki omogoča samo branje.
 
-## Primeri kode
+## Vzorčne kode
 
-Dokončajte [nastavitev zvezka Foundry](../00-course-setup/README.md#verify-your-setup). Zvezek Python uporablja lokalne funkcije orodij; ne potrebuje oddaljenega strežnika orodij ali ključa API za model.
+Dokončajte [nastavitev beležnice Foundry](../00-course-setup/README.md#verify-your-setup). Beležnica Python uporablja lokalne funkcije orodij; ne potrebuje oddaljenega strežnika orodij ali ključa API za model.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## Imate še vprašanja o vzorcih zasnove uporabe orodij?
+## Imate še kakšno vprašanje o načrtovnih vzorcih uporabe orodij?
 
-Pridružite se skupnosti [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) , kjer lahko spoznate druge udeležence, se udeležite ur za vprašanja in dobite odgovore na vprašanja o agentih UI.
+Pridružite se strežniku [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ter spoznajte druge udeležence, udeležite se uradnih ur in dobite odgovore na vprašanja o agentih UI.
 
 ## Dodatni viri
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Delavnica Azure AI Agents Service</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Delavnica Contoso Creative Writer za več agentov</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Delavnica o storitvi Azure AI Agents</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Delavnica Contoso Creative Writer Multi-Agent</a>
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Pregled ogrodja Microsoft Agent Framework</a>
 
-## Osnovni preizkus tega agenta (Izbirno)
+## Preizkus delovanja tega agenta (Izbirno)
 
-Ko se v [16. lekciji](../16-deploying-scalable-agents/README.md)naučite nameščati agente, lahko opravite osnovni preizkus sredstva `TravelToolAgent` (ali še vedno kliče svoja orodja in odgovarja?) iz te lekcije z orodjem [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Glejte [`tests/README.md`](../tests/README.md) za navodila za zagon.
+Ko se naučite uvajati agente v [16. lekciji](../16-deploying-scalable-agents/README.md), lahko preizkusite delovanje agenta iz te lekcije in preverite, ali še vedno kliče svoja orodja in odgovarja, `TravelToolAgent` (ali še vedno kliče svoja orodja in odgovarja?) z [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Oglejte si [`tests/README.md`](../tests/README.md) navodila za zagon.
 
 ## Prejšnja lekcija
 
-[Razumevanje vzorcev agentske zasnove](../03-agentic-design-patterns/README.md)
+[Razumevanje načrtovnih vzorcev za agente](../03-agentic-design-patterns/README.md)
 
 ## Naslednja lekcija
 
-[Agentski RAG](../05-agentic-rag/README.md)
+[Agentic RAG](../05-agentic-rag/README.md)
 
 ---
 

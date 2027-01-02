@@ -1,29 +1,25 @@
 ---
 name: jupyter-notebook
-description: Użyj, gdy użytkownik prosi o utworzenie, przygotowanie szkieletu lub
-  edycję notatników Jupyter (`.ipynb`) do eksperymentów, eksploracji lub samouczków;
-  preferuj dołączone szablony i uruchom skrypt pomocniczy `new_notebook.py`, aby wygenerować
-  czysty notebook początkowy.
 ---
 # Umiejętność Jupyter Notebook
 
-Twórz czyste, odtwarzalne notatniki Jupyter dla dwóch głównych trybów:
+Twórz przejrzyste, odtwarzalne notebooki Jupyter w dwóch głównych trybach:
 
 - Eksperymenty i analiza eksploracyjna
-- Samouczki i przewodniki skoncentrowane na nauczaniu
+- Samouczki i instruktaże zorientowane na nauczanie
 
-Preferuj dołączone szablony i skrypt pomocniczy dla spójnej struktury i mniejszej liczby błędów JSON.
+Korzystaj z dołączonych szablonów i skryptu pomocniczego, aby zachować spójną strukturę i uniknąć błędów w JSON.
 
 ## Kiedy używać
-- Utwórz nowy notatnik `.ipynb` od podstaw.
-- Przekształć surowe notatki lub skrypty w uporządkowany notatnik.
-- Refaktoryzuj istniejący notatnik, aby był bardziej odtwarzalny i łatwiejszy do przeglądania.
-- Twórz eksperymenty lub samouczki, które będą czytane lub ponownie uruchamiane przez innych.
+- Utwórz nowy `.ipynb` notebook od podstaw.
+- Przekształć nieuporządkowane notatki lub skrypty w uporządkowany notebook.
+- Zrefaktoryzuj istniejący notebook, aby łatwiej było go odtworzyć i szybko przejrzeć.
+- Przygotuj eksperymenty lub samouczki, które będą czytać lub ponownie uruchamiać inne osoby.
 
 ## Drzewo decyzyjne
-- Jeśli prośba ma charakter eksploracyjny, analityczny lub oparty na hipotezie, wybierz `experiment`.
-- Jeśli prośba ma charakter instruktażowy, krok po kroku lub jest skierowana do konkretnej grupy odbiorców, wybierz `tutorial`.
-- Jeśli edytujesz istniejący notatnik, traktuj to jako refaktoryzację: zachowaj zamiar i udoskonal strukturę.
+- Jeśli zadanie ma charakter eksploracyjny, analityczny lub opiera się na hipotezach, wybierz `experiment`.
+- Jeśli zadanie ma charakter instruktażowy, przebiega krok po kroku lub jest dostosowane do konkretnej grupy odbiorców, wybierz `tutorial`.
+- Podczas edycji istniejącego notebooka potraktuj to jako refaktoryzację: zachowaj pierwotny zamysł i popraw strukturę.
 
 ## Ścieżka umiejętności (ustaw raz)
 
@@ -32,15 +28,15 @@ export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-Umiejętności na poziomie użytkownika instalują się w `$CODEX_HOME/skills` (domyślnie: `~/.codex/skills`).
+Umiejętności dostępne dla użytkownika są instalowane w `$CODEX_HOME/skills` (domyślnie: `~/.codex/skills`).
 
-## Przepływ pracy
-1. Ustal zamiar.
-Określ rodzaj notatnika: `experiment` lub `tutorial`.
-Określ cel, odbiorców i to, jak wygląda „zrobione”.
+## Przebieg pracy
+1. Określ cel.
+Ustal rodzaj notebooka: `experiment` lub `tutorial`.
+Określ cel, odbiorców i kryteria ukończenia.
 
-2. Rozpocznij od szablonu.
-Użyj skryptu pomocniczego, aby uniknąć ręcznego tworzenia surowego JSON notatnika.
+2. Utwórz szkielet na podstawie szablonu.
+Skorzystaj ze skryptu pomocniczego, aby uniknąć ręcznego tworzenia surowego JSON-a notebooka.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Wypełnij notatnik małymi, uruchamialnymi krokami.
-Utrzymuj każdą komórkę kodu skoncentrowaną na jednym kroku.
-Dodaj krótkie komórki Markdown, które wyjaśniają cel i oczekiwany rezultat.
-Unikaj dużych, hałaśliwych wyników, gdy wystarczy krótkie podsumowanie.
+3. Wypełnij notebook krótkimi, możliwymi do uruchomienia krokami.
+Każda komórka kodu powinna skupiać się na jednym kroku.
+Dodaj krótkie komórki Markdown objaśniające cel i oczekiwany wynik.
+Unikaj obszernych, mało czytelnych wyników, jeśli wystarczy krótkie podsumowanie.
 
 4. Zastosuj odpowiedni wzorzec.
-Dla eksperymentów przestrzegaj `references/experiment-patterns.md`.
-Dla samouczków przestrzegaj `references/tutorial-patterns.md`.
+W przypadku eksperymentów postępuj zgodnie z `references/experiment-patterns.md`.
+W przypadku samouczków postępuj zgodnie z `references/tutorial-patterns.md`.
 
-5. Edytuj bezpiecznie podczas pracy z istniejącymi notatnikami.
-Zachowaj strukturę notatnika; unikaj zmiany kolejności komórek, chyba że poprawia to opowieść od góry do dołu.
-Preferuj ukierunkowane poprawki zamiast pełnych przeróbek.
-Jeśli musisz edytować surowy JSON, najpierw przejrzyj `references/notebook-structure.md`.
+5. Bezpiecznie edytuj istniejące notebooki.
+Zachowaj strukturę notebooka; nie zmieniaj kolejności komórek, chyba że poprawi to narrację od początku do końca.
+Wybieraj ukierunkowane zmiany zamiast przepisywania całości.
+Jeśli musisz edytować surowy JSON, najpierw zapoznaj się z `references/notebook-structure.md` najpierw.
 
-6. Zweryfikuj wynik.
-Uruchom notatnik od początku do końca, gdy środowisko na to pozwala.
-Jeśli wykonanie nie jest możliwe, powiedz to wprost i opisz, jak zweryfikować lokalnie.
-Użyj listy kontrolnej końcowego przeglądu w `references/quality-checklist.md`.
+6. Sprawdź wynik.
+Jeśli środowisko na to pozwala, uruchom notebook od początku do końca.
+Jeśli uruchomienie nie jest możliwe, wyraźnie o tym napisz i wskaż, jak przeprowadzić lokalną weryfikację.
+Skorzystaj z końcowej listy kontrolnej w `references/quality-checklist.md`.
 
 ## Szablony i skrypt pomocniczy
 - Szablony znajdują się w `assets/experiment-template.ipynb` i `assets/tutorial-template.ipynb`.
-- Skrypt pomocniczy ładuje szablon, aktualizuje komórkę z tytułem i zapisuje notatnik.
+- Skrypt pomocniczy wczytuje szablon, aktualizuje komórkę tytułową i zapisuje notebook.
 
-Ścieżka skryptu:
-- `$JUPYTER_NOTEBOOK_CLI` (domyślnie zainstalowany: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+Ścieżka do skryptu:
+- `$JUPYTER_NOTEBOOK_CLI` (domyślnie instalowana lokalizacja: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Konwencje dla plików tymczasowych i wyników
-- Używaj `tmp/jupyter-notebook/` dla plików pośrednich; usuń po zakończeniu.
-- Zapisuj końcowe artefakty w `output/jupyter-notebook/` gdy pracujesz w tym repozytorium.
-- Używaj stabilnych, opisowych nazw plików (na przykład, `ablation-temperature.ipynb`).
+## Zasady dotyczące plików tymczasowych i wynikowych
+- Używaj `tmp/jupyter-notebook/` do plików pośrednich; po zakończeniu usuń je.
+- Zapisuj gotowe artefakty w `output/jupyter-notebook/` podczas pracy w tym repozytorium.
+- Używaj stabilnych, opisowych nazw plików (na przykład `ablation-temperature.ipynb`).
 
-## Zależności (instaluj tylko gdy potrzeba)
+## Zależności (instaluj tylko w razie potrzeby)
 Preferuj `uv` do zarządzania zależnościami.
 
-Opcjonalne pakiety Pythona do lokalnego uruchamiania notatników:
+Opcjonalne pakiety Pythona do lokalnego uruchamiania notebooków:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-Dołączony skrypt szablonowy używa tylko standardowej biblioteki Pythona i nie wymaga dodatkowych zależności.
+Dołączony skrypt tworzący szkielet korzysta wyłącznie ze standardowej biblioteki Pythona i nie wymaga dodatkowych zależności.
 
 ## Środowisko
-Brak wymaganych zmiennych środowiskowych.
+Nie są wymagane żadne zmienne środowiskowe.
 
-## Mapa odniesień
+## Mapa materiałów referencyjnych
 - `references/experiment-patterns.md`: struktura eksperymentu i heurystyki.
-- `references/tutorial-patterns.md`: struktura samouczku i przebieg nauczania.
-- `references/notebook-structure.md`: kształt JSON notatnika i zasady bezpiecznej edycji.
-- `references/quality-checklist.md`: lista kontrolna końcowej walidacji.
+- `references/tutorial-patterns.md`: struktura samouczka i przebieg nauczania.
+- `references/notebook-structure.md`: format JSON notebooka i zasady bezpiecznej edycji.
+- `references/quality-checklist.md`: końcowa lista kontrolna walidacji.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Zastrzeżenie:
-Niniejszy dokument został przetłumaczony przy użyciu usługi tłumaczeniowej AI Co-op Translator (https://github.com/Azure/co-op-translator). Chociaż dokładamy starań o poprawność, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w języku źródłowym powinien być traktowany jako dokument wiążący. W przypadku informacji krytycznych zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za ewentualne nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

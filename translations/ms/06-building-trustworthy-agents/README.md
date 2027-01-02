@@ -6,11 +6,11 @@
 
 ## Pengenalan
 
-Pelajaran ini akan merangkumi:
+Pelajaran ini akan membincangkan:
 
 - Cara membina dan menggunakan Ejen AI yang selamat dan berkesan
 - Pertimbangan keselamatan penting semasa membangunkan Ejen AI.
-- Cara mengekalkan privasi data dan pengguna semasa membangunkan Ejen AI.
+- Cara melindungi data dan privasi pengguna semasa membangunkan Ejen AI.
 
 ## Matlamat Pembelajaran
 
@@ -18,17 +18,17 @@ Selepas melengkapkan pelajaran ini, anda akan mengetahui cara untuk:
 
 - Mengenal pasti dan mengurangkan risiko semasa mencipta Ejen AI.
 - Melaksanakan langkah keselamatan untuk memastikan data dan akses diurus dengan sewajarnya.
-- Mencipta Ejen AI yang mengekalkan privasi data dan memberikan pengalaman pengguna yang berkualiti.
+- Mencipta Ejen AI yang melindungi privasi data dan memberikan pengalaman pengguna yang berkualiti.
 
 ## Keselamatan
 
-Mari kita lihat dahulu cara membina aplikasi agentik yang selamat. Keselamatan bermaksud ejen AI berfungsi seperti yang direka bentuk. Sebagai pembina aplikasi agentik, kita mempunyai kaedah dan alat untuk memaksimumkan keselamatan:
+Mari kita lihat dahulu cara membina aplikasi berasaskan ejen yang selamat. Keselamatan bermaksud ejen AI beroperasi seperti yang direka bentuk. Sebagai pembangun aplikasi berasaskan ejen, kita mempunyai kaedah dan alat untuk memaksimumkan keselamatan:
 
 ### Membina Rangka Kerja Mesej Sistem
 
-Jika anda pernah membina aplikasi AI menggunakan Model Bahasa Besar (LLM), anda pasti tahu betapa pentingnya mereka bentuk gesaan sistem atau mesej sistem yang mantap. Gesaan ini menetapkan peraturan meta, arahan dan garis panduan tentang cara LLM akan berinteraksi dengan pengguna dan data.
+Jika anda pernah membina aplikasi AI menggunakan Model Bahasa Besar (LLM), anda tahu betapa pentingnya mereka bentuk gesaan sistem atau mesej sistem yang mantap. Gesaan ini menetapkan peraturan meta, arahan dan garis panduan tentang cara LLM akan berinteraksi dengan pengguna dan data.
 
-Bagi Ejen AI, gesaan sistem adalah lebih penting kerana Ejen AI memerlukan arahan yang sangat khusus untuk menyelesaikan tugas yang telah kita reka untuk mereka.
+Bagi Ejen AI, gesaan sistem lebih penting lagi kerana Ejen AI memerlukan arahan yang sangat khusus untuk menyelesaikan tugasan yang telah kita reka untuk mereka.
 
 Untuk mencipta gesaan sistem yang boleh diskalakan, kita boleh menggunakan rangka kerja mesej sistem untuk membina satu atau lebih ejen dalam aplikasi kita:
 
@@ -36,7 +36,7 @@ Untuk mencipta gesaan sistem yang boleh diskalakan, kita boleh menggunakan rangk
 
 #### Langkah 1: Cipta Mesej Sistem Meta 
 
-Gesaan meta akan digunakan oleh LLM untuk menjana gesaan sistem bagi ejen yang kita cipta. Kita mereka bentuknya sebagai templat supaya kita boleh mencipta berbilang ejen dengan cekap jika perlu.
+Gesaan meta akan digunakan oleh LLM untuk menjana gesaan sistem bagi ejen yang kita cipta. Kita mereka bentuknya sebagai templat supaya kita dapat mencipta berbilang ejen dengan cekap jika perlu.
 
 Berikut ialah contoh mesej sistem meta yang akan kita berikan kepada LLM:
 
@@ -49,7 +49,7 @@ To create the system prompt, be descriptive as possible and provide a structure 
 
 #### Langkah 2: Cipta gesaan asas
 
-Langkah seterusnya ialah mencipta gesaan asas untuk menerangkan Ejen AI. Anda harus menyertakan peranan ejen, tugas yang akan diselesaikan oleh ejen dan apa-apa tanggungjawab lain bagi ejen itu.
+Langkah seterusnya ialah mencipta gesaan asas untuk menerangkan Ejen AI. Anda hendaklah menyertakan peranan ejen, tugasan yang akan dilaksanakan oleh ejen itu, serta tanggungjawab lain yang berkaitan.
 
 Berikut ialah contoh:
 
@@ -59,7 +59,7 @@ You are a travel agent for Contoso Travel that is great at booking flights for c
 
 #### Langkah 3: Berikan Mesej Sistem Asas kepada LLM
 
-Kini kita boleh mengoptimumkan mesej sistem ini dengan memberikan mesej sistem meta sebagai mesej sistem bersama-sama dengan mesej sistem asas kita.
+Kini kita boleh mengoptimumkan mesej sistem ini dengan memberikan mesej sistem meta sebagai mesej sistem, bersama-sama mesej sistem asas kita.
 
 Ini akan menghasilkan mesej sistem yang direka bentuk dengan lebih baik untuk membimbing ejen AI kita:
 
@@ -113,49 +113,49 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Langkah 4: Ulang dan Tingkatkan
+#### Langkah 4: Ulang dan Perbaik
 
-Nilai rangka kerja mesej sistem ini ialah keupayaannya untuk memudahkan penskalaan penciptaan mesej sistem bagi berbilang ejen, serta meningkatkan mesej sistem anda dari semasa ke semasa. Mesej sistem yang berfungsi dengan baik untuk keseluruhan kes penggunaan anda pada percubaan pertama adalah sesuatu yang jarang berlaku. Keupayaan untuk membuat pelarasan kecil dan penambahbaikan dengan mengubah mesej sistem asas dan menjalankannya melalui sistem akan membolehkan anda membandingkan dan menilai hasil.
+Kelebihan rangka kerja mesej sistem ini ialah ia memudahkan penskalaan penciptaan mesej sistem untuk berbilang ejen, di samping membolehkan anda memperbaik mesej sistem dari semasa ke semasa. Jarang sekali mesej sistem berfungsi dengan sempurna untuk keseluruhan kes penggunaan anda pada percubaan pertama. Keupayaan untuk membuat pelarasan kecil dan penambahbaikan dengan mengubah mesej sistem asas dan menjalankannya melalui sistem membolehkan anda membandingkan dan menilai hasilnya.
 
 ## Memahami Ancaman
 
-Untuk membina ejen AI yang boleh dipercayai, penting untuk memahami dan mengurangkan risiko serta ancaman terhadap ejen AI anda. Mari kita lihat beberapa ancaman berbeza terhadap ejen AI dan cara anda boleh merancang serta membuat persediaan yang lebih baik untuk menghadapinya.
+Untuk membina ejen AI yang boleh dipercayai, penting untuk memahami dan mengurangkan risiko serta ancaman terhadap ejen AI anda. Mari kita lihat beberapa daripada pelbagai ancaman terhadap ejen AI dan cara anda boleh merancang serta membuat persediaan dengan lebih baik untuk menghadapinya.
 
 ![Memahami Ancaman](../../../translated_images/ms/understanding-threats.89edeada8a97fc0f.webp)
 
-### Tugas dan Arahan
+### Tugasan dan Arahan
 
-**Penerangan:** Penyerang cuba mengubah arahan atau matlamat ejen AI melalui pemberian gesaan atau manipulasi input.
+**Penerangan:** Penyerang cuba mengubah arahan atau matlamat ejen AI melalui gesaan atau manipulasi input.
 
-**Pengurangan risiko**: Laksanakan pemeriksaan pengesahan dan penapis input untuk mengesan gesaan yang berpotensi berbahaya sebelum diproses oleh Ejen AI. Memandangkan serangan ini biasanya memerlukan interaksi kerap dengan Ejen, mengehadkan bilangan giliran dalam perbualan ialah satu lagi cara untuk mencegah jenis serangan ini.
+**Langkah Pengurangan Risiko**: Laksanakan semakan pengesahan dan penapis input untuk mengesan gesaan yang berpotensi berbahaya sebelum diproses oleh Ejen AI. Memandangkan serangan ini biasanya memerlukan interaksi yang kerap dengan Ejen, mengehadkan bilangan giliran dalam perbualan ialah satu lagi cara untuk mencegah jenis serangan ini.
 
 ### Akses kepada Sistem Kritikal
 
-**Penerangan**: Jika ejen AI mempunyai akses kepada sistem dan perkhidmatan yang menyimpan data sensitif, penyerang boleh menjejaskan komunikasi antara ejen dengan perkhidmatan tersebut. Serangan ini boleh berlaku secara langsung atau sebagai percubaan tidak langsung untuk mendapatkan maklumat tentang sistem tersebut melalui ejen.
+**Penerangan**: Jika ejen AI mempunyai akses kepada sistem dan perkhidmatan yang menyimpan data sensitif, penyerang boleh menjejaskan komunikasi antara ejen dengan perkhidmatan tersebut. Serangan ini boleh dilakukan secara langsung atau melalui cubaan tidak langsung untuk mendapatkan maklumat tentang sistem tersebut melalui ejen.
 
-**Pengurangan risiko**: Ejen AI hanya patut diberikan akses kepada sistem yang diperlukan bagi mencegah jenis serangan ini. Komunikasi antara ejen dengan sistem juga harus selamat. Melaksanakan pengesahan dan kawalan akses ialah satu lagi cara untuk melindungi maklumat ini.
+**Langkah Pengurangan Risiko**: Ejen AI seharusnya hanya diberikan akses kepada sistem apabila diperlukan, bagi mencegah jenis serangan ini. Komunikasi antara ejen dengan sistem juga hendaklah selamat. Melaksanakan pengesahan dan kawalan akses ialah satu lagi cara untuk melindungi maklumat ini.
 
-### Beban Berlebihan terhadap Sumber dan Perkhidmatan
+### Beban Berlebihan pada Sumber dan Perkhidmatan
 
-**Penerangan:** Ejen AI boleh mengakses pelbagai alat dan perkhidmatan untuk menyelesaikan tugas. Penyerang boleh menggunakan keupayaan ini untuk menyerang perkhidmatan tersebut dengan menghantar permintaan dalam jumlah yang tinggi melalui Ejen AI, yang boleh mengakibatkan kegagalan sistem atau kos yang tinggi.
+**Penerangan:** Ejen AI boleh mengakses pelbagai alat dan perkhidmatan untuk menyelesaikan tugasan. Penyerang boleh menyalahgunakan keupayaan ini untuk menyerang perkhidmatan tersebut dengan menghantar permintaan dalam jumlah yang besar melalui Ejen AI, yang mungkin mengakibatkan kegagalan sistem atau kos yang tinggi.
 
-**Pengurangan risiko:** Laksanakan dasar untuk mengehadkan bilangan permintaan yang boleh dibuat oleh ejen AI kepada sesuatu perkhidmatan. Mengehadkan bilangan giliran perbualan dan permintaan kepada ejen AI anda ialah satu lagi cara untuk mencegah jenis serangan ini.
+**Langkah Pengurangan Risiko:** Laksanakan dasar untuk mengehadkan bilangan permintaan yang boleh dibuat oleh ejen AI kepada sesuatu perkhidmatan. Mengehadkan bilangan giliran perbualan dan permintaan kepada ejen AI anda ialah satu lagi cara untuk mencegah jenis serangan ini.
 
-### Keracunan Pangkalan Pengetahuan
+### Peracunan Pangkalan Pengetahuan
 
-**Penerangan:** Jenis serangan ini tidak menyasarkan ejen AI secara langsung, sebaliknya menyasarkan pangkalan pengetahuan dan perkhidmatan lain yang akan digunakan oleh ejen AI. Serangan ini boleh melibatkan kerosakan pada data atau maklumat yang akan digunakan oleh ejen AI untuk menyelesaikan tugas, lalu menyebabkan respons yang berat sebelah atau tidak diingini kepada pengguna.
+**Penerangan:** Jenis serangan ini tidak menyasarkan ejen AI secara langsung, sebaliknya menyasarkan pangkalan pengetahuan dan perkhidmatan lain yang akan digunakan oleh ejen AI. Serangan ini boleh melibatkan kerosakan pada data atau maklumat yang akan digunakan oleh ejen AI untuk menyelesaikan tugasan, lalu menyebabkan respons kepada pengguna menjadi berat sebelah atau tidak disengajakan.
 
-**Pengurangan risiko:** Lakukan pengesahan berkala terhadap data yang akan digunakan oleh ejen AI dalam aliran kerjanya. Pastikan akses kepada data ini selamat dan hanya diubah oleh individu yang dipercayai untuk mengelakkan jenis serangan ini.
+**Langkah Pengurangan Risiko:** Lakukan pengesahan berkala terhadap data yang akan digunakan oleh ejen AI dalam aliran kerjanya. Pastikan akses kepada data ini selamat dan data hanya diubah oleh individu yang dipercayai untuk mengelakkan jenis serangan ini.
 
 ### Ralat Berantai
 
-**Penerangan:** Ejen AI mengakses pelbagai alat dan perkhidmatan untuk menyelesaikan tugas. Ralat yang disebabkan oleh penyerang boleh mengakibatkan kegagalan pada sistem lain yang disambungkan kepada ejen AI, menyebabkan serangan itu merebak dengan lebih meluas dan menjadi lebih sukar untuk diselesaikan.
+**Penerangan:** Ejen AI mengakses pelbagai alat dan perkhidmatan untuk menyelesaikan tugasan. Ralat yang berpunca daripada penyerang boleh menyebabkan kegagalan pada sistem lain yang disambungkan kepada ejen AI, lalu menjadikan serangan itu lebih meluas dan lebih sukar untuk dikenal pasti puncanya.
 
-**Pengurangan risiko**: Salah satu cara untuk mengelakkan perkara ini adalah dengan memastikan Ejen AI beroperasi dalam persekitaran yang terhad, seperti melaksanakan tugas dalam bekas Docker, untuk mencegah serangan sistem secara langsung. Mewujudkan mekanisme sandaran dan logik percubaan semula apabila sistem tertentu memberikan respons ralat ialah satu lagi cara untuk mencegah kegagalan sistem yang lebih besar.
+**Langkah Pengurangan Risiko**: Salah satu cara untuk mengelakkan perkara ini adalah dengan memastikan Ejen AI beroperasi dalam persekitaran yang terhad, seperti melaksanakan tugasan dalam bekas Docker, bagi mencegah serangan sistem secara langsung. Mewujudkan mekanisme sandaran dan logik percubaan semula apabila sistem tertentu memberikan respons ralat ialah satu lagi cara untuk mencegah kegagalan sistem yang lebih besar.
 
 ## Manusia dalam Gelung
 
-Satu lagi cara yang berkesan untuk membina sistem Ejen AI yang boleh dipercayai ialah dengan menggunakan pendekatan Manusia dalam Gelung. Pendekatan ini mewujudkan aliran yang membolehkan pengguna memberikan maklum balas kepada Ejen semasa proses berjalan. Pengguna pada asasnya bertindak sebagai ejen dalam sistem berbilang ejen dengan memberikan kelulusan atau menamatkan proses yang sedang berjalan.
+Satu lagi cara berkesan untuk membina sistem Ejen AI yang boleh dipercayai adalah dengan menggunakan pendekatan manusia dalam gelung. Pendekatan ini mewujudkan aliran yang membolehkan pengguna memberikan maklum balas kepada Ejen semasa proses dijalankan. Pengguna pada asasnya bertindak sebagai ejen dalam sistem berbilang ejen dengan memberikan kelulusan atau menghentikan proses yang sedang berjalan.
 
 ![Manusia dalam Gelung](../../../translated_images/ms/human-in-the-loop.5f0068a678f62f4f.webp)
 
@@ -190,7 +190,7 @@ else:
 
 ## Kesimpulan
 
-Membina ejen AI yang boleh dipercayai memerlukan reka bentuk yang teliti, langkah keselamatan yang mantap dan penambahbaikan berterusan. Dengan melaksanakan sistem gesaan meta yang berstruktur, memahami potensi ancaman dan menggunakan strategi pengurangan risiko, pembangun boleh mencipta ejen AI yang selamat dan berkesan. Selain itu, pendekatan manusia dalam gelung memastikan ejen AI kekal selaras dengan keperluan pengguna sambil meminimumkan risiko. Seiring dengan perkembangan AI, sikap proaktif terhadap keselamatan, privasi dan pertimbangan etika akan menjadi kunci untuk memupuk kepercayaan dan kebolehpercayaan dalam sistem yang dipacu AI.
+Membina ejen AI yang boleh dipercayai memerlukan reka bentuk yang teliti, langkah keselamatan yang mantap dan penambahbaikan berterusan. Dengan melaksanakan sistem gesaan meta berstruktur, memahami ancaman yang berpotensi dan menggunakan strategi pengurangan risiko, pembangun boleh mencipta ejen AI yang selamat dan berkesan. Selain itu, pendekatan manusia dalam gelung memastikan ejen AI kekal sejajar dengan keperluan pengguna sambil meminimumkan risiko. Seiring dengan perkembangan AI, sikap proaktif terhadap keselamatan, privasi dan pertimbangan etika akan menjadi kunci untuk memupuk kepercayaan dan kebolehpercayaan dalam sistem berasaskan AI.
 
 ## Contoh Kod
 
@@ -199,7 +199,7 @@ Membina ejen AI yang boleh dipercayai memerlukan reka bentuk yang teliti, langka
 
 ### Ada Lagi Soalan tentang Membina Ejen AI yang Boleh Dipercayai?
 
-Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu pelajar lain, menghadiri sesi waktu pejabat dan mendapatkan jawapan kepada soalan anda tentang Ejen AI.
+Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu pelajar lain, menyertai sesi waktu konsultasi dan mendapatkan jawapan kepada soalan anda tentang Ejen AI.
 
 ## Sumber Tambahan
 
@@ -210,7 +210,7 @@ Sertai [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk 
 
 ## Pelajaran Sebelumnya
 
-[RAG Agentik](../05-agentic-rag/README.md)
+[RAG Berasaskan Ejen](../05-agentic-rag/README.md)
 
 ## Pelajaran Seterusnya
 

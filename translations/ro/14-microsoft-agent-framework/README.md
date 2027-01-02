@@ -1,68 +1,68 @@
 # Explorarea Microsoft Agent Framework
 
-![Cadru pentru agenți](../../../translated_images/ro/lesson-14-thumbnail.90df0065b9d234ee.webp)
+![Agent Framework](../../../translated_images/ro/lesson-14-thumbnail.90df0065b9d234ee.webp)
 
 ### Introducere
 
-Această lecție va aborda:
+În această lecție vom aborda:
 
-- Înțelegerea Microsoft Agent Framework: caracteristici-cheie și valoare  
+- Înțelegerea Microsoft Agent Framework: caracteristici cheie și valoare  
 - Explorarea conceptelor-cheie din Microsoft Agent Framework
 - Modele MAF avansate: fluxuri de lucru, middleware și memorie
 
 ## Obiective de învățare
 
-După finalizarea acestei lecții, vei ști cum să:
+După finalizarea acestei lecții, veți ști cum să:
 
-- Construiești agenți AI pregătiți pentru producție folosind Microsoft Agent Framework
-- Aplici caracteristicile de bază ale Microsoft Agent Framework cazurilor tale de utilizare agentică
-- Folosești modele avansate, inclusiv fluxuri de lucru, middleware și observabilitate
+- Construiți agenți AI pregătiți pentru producție folosind Microsoft Agent Framework
+- Aplicați caracteristicile de bază ale Microsoft Agent Framework cazurilor de utilizare agentică
+- Utilizați modele avansate, inclusiv fluxuri de lucru, middleware și observabilitate
 
 ## Exemple de cod 
 
-Exemplele de cod pentru [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) se găsesc în acest depozit, în fișierele `xx-python-agent-framework` și `xx-dotnet-agent-framework`.
+Exemplele de cod pentru [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) se găsesc în acest depozit, în fișierele `xx-python-agent-framework` și `xx-dotnet-agent-framework` .
 
 ## Înțelegerea Microsoft Agent Framework
 
-![Introducere în framework](../../../translated_images/ro/framework-intro.077af16617cf130c.webp)
+![Introducere în Agent Framework](../../../translated_images/ro/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) este cadrul unificat al Microsoft pentru construirea agenților AI. Oferă flexibilitatea necesară pentru a aborda marea varietate de cazuri de utilizare agentică întâlnite atât în mediile de producție, cât și în cele de cercetare, inclusiv:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) este cadrul unificat Microsoft pentru construirea agenților AI. Oferă flexibilitatea necesară pentru a aborda o gamă largă de cazuri de utilizare agentică întâlnite atât în mediile de producție, cât și în cele de cercetare, inclusiv:
 
-- **Orchestrarea secvențială a agenților** în scenarii în care sunt necesare fluxuri de lucru pas cu pas.
-- **Orchestrarea concurentă** în scenarii în care agenții trebuie să finalizeze sarcini în același timp.
-- **Orchestrarea prin chat de grup** în scenarii în care agenții pot colabora la aceeași sarcină.
-- **Orchestrarea prin transfer** în scenarii în care agenții își transferă sarcina unii altora pe măsură ce subt sarcinile sunt finalizate.
-- **Orchestrarea magnetică** în scenarii în care un agent manager creează și modifică o listă de sarcini și coordonează subagenții pentru a finaliza sarcina.
+- **Orchestrarea secvențială a agenților** în scenarii care necesită fluxuri de lucru pas cu pas.
+- **Orchestrarea concurentă** în scenarii în care agenții trebuie să finalizeze sarcini simultan.
+- **Orchestrarea prin chat de grup** în scenarii în care agenții pot colabora la o sarcină.
+- **Orchestrarea prin transfer** în scenarii în care agenții își transferă sarcina unul altuia pe măsură ce subt sarcinile sunt finalizate.
+- **Orchestrarea magnetică** în scenarii în care un agent manager creează și modifică o listă de sarcini și coordonează subagenții pentru finalizarea acestora.
 
 Pentru a livra agenți AI în producție, MAF include și funcționalități pentru:
 
-- **Observabilitate** prin utilizarea OpenTelemetry, unde fiecare acțiune a agentului AI, inclusiv invocarea instrumentelor, pașii de orchestrare, fluxurile de raționament și monitorizarea performanței, este urmărită prin tablourile de bord Microsoft Foundry.
+- **Observabilitate** prin utilizarea OpenTelemetry, care permite monitorizarea fiecărei acțiuni a agentului AI, inclusiv invocarea instrumentelor, pașii de orchestrare, fluxurile de raționament și performanța prin tablourile de bord Microsoft Foundry.
 - **Securitate** prin găzduirea nativă a agenților în Microsoft Foundry, care include controale de securitate precum accesul bazat pe roluri, gestionarea datelor private și siguranța conținutului încorporată.
-- **Durabilitate**, deoarece firele de conversație și fluxurile de lucru ale agenților pot fi suspendate, reluate și recuperate în urma erorilor, ceea ce permite procese cu durată mai lungă.
-- **Control**, deoarece sunt acceptate fluxuri de lucru cu intervenție umană, în care sarcinile sunt marcate ca necesitând aprobarea unei persoane.
+- **Durabilitate** deoarece firele de conversație și fluxurile de lucru ale agenților pot fi întrerupte, reluate și recuperate după erori, ceea ce permite procese de durată mai lungă.
+- **Control** deoarece sunt acceptate fluxuri de lucru cu intervenție umană, în care sarcinile sunt marcate ca necesitând aprobarea unei persoane.
 
-Microsoft Agent Framework pune, de asemenea, accentul pe interoperabilitate prin:
+Microsoft Agent Framework pune accent și pe interoperabilitate prin:
 
-- **Independență față de cloud** - Agenții pot rula în containere, local și pe mai multe platforme cloud diferite.
-- **Independență față de furnizor** - Agenții pot fi creați prin SDK-ul preferat, inclusiv Azure OpenAI și OpenAI
+- **Independență față de cloud** - Agenții pot rula în containere, local și în mai multe medii cloud.
+- **Independență față de furnizor** - Agenții pot fi creați folosind SDK-ul preferat, inclusiv Azure OpenAI și OpenAI
 - **Integrarea standardelor deschise** - Agenții pot utiliza protocoale precum Agent-to-Agent(A2A) și Model Context Protocol (MCP) pentru a descoperi și utiliza alți agenți și instrumente.
 - **Pluginuri și conectori** - Se pot stabili conexiuni la servicii de date și memorie precum Microsoft Fabric, SharePoint, Pinecone și Qdrant.
 
-Să vedem cum se aplică aceste caracteristici unora dintre conceptele de bază ale Microsoft Agent Framework.
+Să vedem cum se aplică aceste caracteristici unora dintre conceptele de bază din Microsoft Agent Framework.
 
-Rulează local codul Microsoft Agent Framework, implementează-l în Microsoft Foundry ca agent găzduit sau conectează-l la un agent prompt Foundry. Folosirea unui agent prompt înseamnă că Foundry gestionează orchestrarea agentului respectiv; implementarea unui agent găzduit înseamnă că propriul cod gestionează orchestrarea, în timp ce Foundry se ocupă de găzduire. Consultă [Tipurile de agenți Microsoft, pe scurt, în Lecția 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) pentru a distinge alegerea frameworkului de opțiunile de runtime și găzduire.
+Rulați codul Microsoft Agent Framework local, implementați-l în Microsoft Foundry ca agent găzduit sau conectați-l la un agent de solicitări Foundry. Folosirea unui agent de solicitări înseamnă că Foundry gestionează orchestrarea agentului respectiv; implementarea unui agent găzduit înseamnă că propriul cod controlează orchestrarea, în timp ce Foundry se ocupă de găzduire. Consultați [Tipurile de agenți Microsoft pe scurt în Lecția 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) pentru a separa alegerea cadrului de alegerile privind mediul de execuție și găzduirea.
 
-## Conceptele-cheie din Microsoft Agent Framework
+## Concepte-cheie din Microsoft Agent Framework
 
 ### Agenți
 
-![Cadru pentru agenți](../../../translated_images/ro/agent-components.410a06daf87b4fef.webp)
+![Agent Framework](../../../translated_images/ro/agent-components.410a06daf87b4fef.webp)
 
 **Crearea agenților**
 
-Crearea agenților se face prin definirea serviciului de inferență (furnizorul LLM), a unui
-set de instrucțiuni pe care agentul AI trebuie să le urmeze și a unui `name` atribuit.
-Instalează dependențele cursului și configurează proiectul Microsoft Foundry
+Crearea agenților se realizează prin definirea serviciului de inferență (Furnizor LLM), a
+set de instrucțiuni pe care agentul AI trebuie să le urmeze și a unui `name`.
+Instalați dependențele cursului și configurați proiectul Microsoft Foundry
 folosind [ghidul de configurare a cursului](../00-course-setup/README.md) înainte de a rula
 aceste exemple.
 
@@ -86,23 +86,41 @@ agent = client.as_agent(
 )
 ```
 
-Pentru un punct final Azure OpenAI autonom, consultă [exemplul Azure OpenAI din Lecția 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-Dacă folosești și OpenAI, setează `OPENAI_API_KEY` în mediul tău. `OpenAIChatClient`
-folosește Responses API, iar `OpenAIChatCompletionClient` folosește Chat Completions API.
+Pentru un punct final Azure OpenAI independent, consultați [exemplul Azure OpenAI din Lecția 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+
+Agent Framework include și doi clienți OpenAI. Diferența dintre ei ține de
+API-ul pe care îl apelează:
+
+• **`OpenAIChatClient`**: Folosește Responses API, API-ul mai nou utilizat în acest curs pentru agenți și instrumente.
+
+• **`OpenAIChatCompletionClient`**: Folosește Chat Completions API, API-ul mai vechi de tipul „trimite mesaje, primește un răspuns”, folosit încă de multe aplicații existente.
+
+În acest curs, ambii clienți se conectează la o implementare de model din Microsoft Foundry. Le transmiteți
+valorile `azure_endpoint` și `credential`folosind `AZURE_OPENAI_ENDPOINT` și
+`AZURE_OPENAI_DEPLOYMENT` valorile din [ghidul de configurare a cursului](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-Pentru un punct final Chat Completions compatibil cu OpenAI, specifică URL-ul de bază și modelul.
-Acest exemplu [MiniMax](https://platform.minimaxi.com/) necesită și `MINIMAX_API_KEY`.
+Dacă nu sunteți sigur pe care să-l alegeți, alegeți `OpenAIChatClient`. Valoarea `model` este
+numele implementării dvs. Foundry, așa că respectă
+[programul de retragere a modelelor Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+și nu pe cel al OpenAI.
+
+Pentru un punct final Chat Completions compatibil cu OpenAI, specificați adresa URL de bază și modelul.
+Acest [MiniMax](https://platform.minimaxi.com/) exemplu necesită și `MINIMAX_API_KEY`.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -112,12 +130,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-Pentru agenți la distanță care folosesc protocolul A2A, consultă [exemplul A2A din Lecția 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+Pentru agenți la distanță care folosesc protocolul A2A, consultați [exemplul A2A din Lecția 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
 **Rularea agenților**
 
-Folosește `agent.run()` pentru un răspuns complet. Pentru a primi actualizările pe măsură ce sosesc,
-iterează peste `agent.run(..., stream=True)`.
+Utilizați `agent.run()` pentru un răspuns complet. Pentru a primi actualizări pe măsură ce sosesc,
+iterați prin `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -130,9 +148,9 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-Fiecare rulare a agentului poate avea și opțiuni pentru personalizarea parametrilor, precum `max_tokens` folosit de agent, `tools` pe care agentul îl poate apela și chiar `model` folosit pentru agent.
+Fiecare rulare a agentului poate avea și opțiuni pentru personalizarea unor parametri, precum `max_tokens` utilizat de agent, `tools` pe care agentul îl poate apela și chiar `model` propriu-zis utilizat de agent.
 
-Acest lucru este util în cazurile în care sunt necesare anumite modele sau instrumente pentru a îndeplini sarcina unui utilizator.
+Acest lucru este util în situațiile în care sunt necesare anumite modele sau instrumente pentru a finaliza sarcina unui utilizator.
 
 **Instrumente**
 
@@ -167,9 +185,9 @@ result = await agent.run("What's the best place to visit in Seattle?", tools=[ge
 print(result.text)
 ```
 
-**Sesiuni de agent**
+**Sesiunile agentului**
 
-Folosește `agent.create_session()` și transmite aceeași sesiune fiecărei rulări pentru a păstra
+Utilizați `agent.create_session()` și transmiteți aceeași sesiune fiecărei rulări pentru a păstra
 starea conversației între ture. O rulare fără sesiune nu partajează contextul
 cu o rulare ulterioară.
 
@@ -180,7 +198,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-Apoi poți serializa sesiunea pentru a o stoca în vederea utilizării ulterioare:
+Apoi puteți serializa sesiunea pentru a o stoca și reutiliza ulterior:
 
 ```python
 from agent_framework import AgentSession
@@ -191,11 +209,11 @@ resumed_session = AgentSession.from_dict(saved_session)
 
 **Middleware pentru agenți**
 
-Agenții interacționează cu instrumente și LLM-uri pentru a îndeplini sarcinile utilizatorilor. În anumite scenarii, dorim să executăm sau să urmărim acțiunile dintre aceste interacțiuni. Middleware-ul pentru agenți ne permite să facem acest lucru prin:
+Agenții interacționează cu instrumente și LLM-uri pentru a finaliza sarcinile utilizatorilor. În anumite scenarii, dorim să executăm acțiuni sau să urmărim aceste interacțiuni. Middleware-ul pentru agenți ne permite să facem acest lucru prin:
 
 *Middleware pentru funcții*
 
-Acest middleware ne permite să executăm o acțiune între agent și o funcție/instrument pe care acesta îl va apela. Un exemplu de utilizare ar fi atunci când dorești să înregistrezi apelul funcției.
+Acest middleware ne permite să executăm o acțiune între agent și funcția/instrument pe care îl va apela. De exemplu, îl puteți folosi pentru a înregistra apelurile funcției.
 
 În codul de mai jos, `next` definește dacă trebuie apelat următorul middleware sau funcția propriu-zisă.
 
@@ -217,9 +235,9 @@ async def logging_function_middleware(
 
 *Middleware pentru chat*
 
-Acest middleware ne permite să executăm sau să înregistrăm o acțiune între agent și solicitările trimise către LLM.
+Acest middleware ne permite să executăm sau să înregistrăm o acțiune între agent și solicitările adresate LLM-ului.
 
-Acesta conține informații importante, precum `messages` care sunt trimise serviciului AI.
+Acestea conțin informații importante, precum `messages` care sunt trimise serviciului AI.
 
 ```python
 async def logging_chat_middleware(
@@ -240,61 +258,121 @@ async def logging_chat_middleware(
 
 **Memoria agentului**
 
-După cum s-a discutat în lecția `Agentic Memory`, memoria este un element important care îi permite agentului să opereze în contexte diferite. MAF oferă mai multe tipuri de memorie:
+În lecția despre [Memoria agentului](../13-agent-memory/README.md), ați văzut de ce este importantă memoria:
+îi permite agentului să-și amintească ce i-ați spus, astfel încât să nu trebuiască să repetați informațiile.
+Microsoft Agent Framework vă oferă trei componente de bază pentru memorie, fiecare construindu-se
+pe cea anterioară. Nu aveți nevoie de toate trei deodată. Începeți cu sesiunile și
+adăugați celelalte atunci când agentul are nevoie de ele.
 
-*Stocare în memorie*
+*Memorie pe termen scurt cu sesiuni*
 
-Aceasta este memoria stocată în sesiuni pe durata execuției aplicației.
+O **sesiune** păstrează istoricul unei conversații. Gândiți-vă la ea ca la un carnețel pe care agentul
+îl păstrează în timp ce vorbiți. Ați întâlnit sesiunile în secțiunea Sesiunile agentului de mai sus:
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*Mesaje persistente*
+Nu este necesară nicio configurare suplimentară. Agent Framework păstrează mesajele în sesiune
+pentru dvs., folosind un furnizor de istoric **încorporat** (o componentă care încarcă și salvează mesajele)
+numit `InMemoryHistoryProvider`. Acest carnețel există doar cât timp rulează programul.
 
-Această memorie este folosită pentru stocarea istoricului conversațiilor între sesiuni diferite. Se definește folosind `chat_message_store_factory` :
+*Salvarea unei conversații pentru mai târziu*
+
+Pentru a continua o conversație după repornirea aplicației, salvați sesiunea și încărcați-o din nou.
+`to_dict()` transformă sesiunea, inclusiv istoricul acesteia, în date simple pe care le puteți stoca în format JSON:
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*Memorie dinamică*
+Agentul poate răspunde „Lisabona” deoarece sesiunea restaurată păstrează mesajele
+anterioare. Într-o aplicație reală, de obicei s-ar păstra câte o sesiune salvată pentru fiecare utilizator într-o bază de date,
+nu într-un fișier local.
 
-Această memorie este adăugată contextului înainte de rularea agenților. Aceste memorii pot fi stocate în servicii externe precum mem0:
+*Memorie pe termen lung cu furnizori de context*
+
+Uneori, un agent ar trebui să-și amintească un fapt dintr-o *altă* conversație, cum ar fi
+locul preferat al unui călător. Un **furnizor de context** se ocupă de acest lucru. Este o clasă mică, cu
+două metode de tip hook pe care Agent Framework le apelează la fiecare rulare:
+
+• **`before_run`**: Rulează înainte de apelarea modelului. Folosiți-l pentru a adăuga informațiile de care agentul ar trebui să-și amintească, precum „Acest călător preferă un loc la fereastră”.
+
+• **`after_run`**: Rulează după ce modelul răspunde. Folosiți-l pentru a identifica informațiile noi care merită păstrate.
+
+Iată un furnizor simplu care reține un anumit tip de preferință:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
 
-**Observabilitatea agentului**
+Pentru a-l utiliza, transmiteți furnizorul către `as_agent()` cu același `client` pe care l-ați creat la
+începutul acestei lecții:
 
-Observabilitatea este importantă pentru construirea unor sisteme agentice fiabile și ușor de întreținut. MAF se integrează cu OpenTelemetry pentru a oferi trase și valori de măsurare în vederea unei observabilități îmbunătățite.
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+A doua rulare începe o sesiune nouă, deci nu poate vedea prima conversație. Cu toate acestea,
+agentul recomandă în continuare un loc la fereastră, deoarece `before_run` preferința salvată a fost adăugată
+la instrucțiunile sale. Sesiunile funcționează în continuare ca înainte: Agent Framework adaugă automat furnizorul său
+de istoric încorporat, dacă nu furnizați unul propriu.
+
+Acest exemplu păstrează preferințele în memorie pentru toți utilizatorii, ceea ce este în regulă pentru învățare.
+Într-o aplicație reală, le-ați salva într-o bază de date, separat pentru fiecare utilizator. Serviciile de memorie gata de utilizare se integrează
+în același mod. De exemplu, pachetul opțional `agent-framework-mem0` oferă (o versiune preliminară
+la momentul redactării) și furnizează `Mem0ContextProvider`, care stochează amintirile în
+[Mem0](../13-agent-memory/README.md#mem0).
+
+**Observabilitatea agenților**
+
+Observabilitatea este importantă pentru construirea unor sisteme agentice fiabile și ușor de întreținut. MAF se integrează cu OpenTelemetry pentru a oferi urmăriri și indicatori, îmbunătățind observabilitatea.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -310,19 +388,19 @@ counter.add(1, {"key": "value"})
 
 ### Fluxuri de lucru
 
-MAF oferă fluxuri de lucru alcătuite din pași predefiniți pentru finalizarea unei sarcini și care includ agenți AI ca și componente în acești pași.
+MAF oferă fluxuri de lucru cu pași predefiniți pentru finalizarea unei sarcini, care includ agenți AI drept componente ale acestor pași.
 
-Fluxurile de lucru sunt alcătuite din componente diferite care permit un control mai bun al fluxului. Fluxurile de lucru permit, de asemenea, **orchestrarea cu mai mulți agenți** și **salvarea punctelor de control** pentru a păstra stările fluxului de lucru.
+Fluxurile de lucru sunt alcătuite din componente diferite, care permit un control mai bun al fluxului. Fluxurile de lucru permit și **orchestrarea mai multor agenți** și **salvarea punctelor de control** pentru a păstra starea fluxului de lucru.
 
 Componentele de bază ale unui flux de lucru sunt:
 
 **Executori**
 
-Executorii primesc mesaje de intrare, își îndeplinesc sarcinile atribuite și apoi produc un mesaj de ieșire. Astfel, fluxul de lucru avansează spre finalizarea sarcinii mai ample. Executorii pot fi agenți AI sau logică personalizată.
+Executorii primesc mesaje de intrare, îndeplinesc sarcinile atribuite și apoi produc un mesaj de ieșire. Astfel, fluxul de lucru avansează către finalizarea sarcinii generale. Executorii pot fi agenți AI sau logică personalizată.
 
 **Muchii**
 
-Muchiile sunt folosite pentru a defini fluxul mesajelor într-un flux de lucru. Acestea pot fi:
+Muchiile definesc fluxul mesajelor într-un flux de lucru. Acestea pot fi:
 
 *Muchii directe* - Conexiuni simple, unu-la-unu, între executori:
 
@@ -335,39 +413,39 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*Muchii condiționale* - Se activează după îndeplinirea unei anumite condiții. De exemplu, când camerele de hotel nu sunt disponibile, un executor poate sugera alte opțiuni.
+*Muchii condiționale* - Se activează atunci când este îndeplinită o anumită condiție. De exemplu, când camerele de hotel nu sunt disponibile, un executor poate sugera alte opțiuni.
 
-*Muchii switch-case* - Direcționează mesajele către executori diferiți, pe baza condițiilor definite. De exemplu, dacă un client care călătorește are acces prioritar, sarcinile acestuia vor fi gestionate printr-un alt flux de lucru.
+*Muchii de tip switch-case* - Direcționează mesajele către executori diferiți, în funcție de condițiile definite. De exemplu, dacă un client care călătorește are acces prioritar, sarcinile sale pot fi gestionate printr-un alt flux de lucru.
 
-*Muchii de difuzare* - Trimit un mesaj către mai multe destinații.
+*Muchii de tip fan-out* - Trimit un mesaj către mai multe destinații.
 
-*Muchii de colectare* - Colectează mai multe mesaje de la executori diferiți și le trimite către o singură destinație.
+*Muchii de tip fan-in* - Colectează mai multe mesaje de la executori diferiți și le trimite către o singură destinație.
 
 **Evenimente**
 
-Pentru a oferi o observabilitate mai bună a fluxurilor de lucru, MAF include evenimente de execuție integrate, precum:
+Pentru a oferi o observabilitate mai bună a fluxurilor de lucru, MAF include evenimente încorporate pentru execuție, inclusiv:
 
 - `WorkflowStartedEvent`  - Începe execuția fluxului de lucru
-- `WorkflowOutputEvent` - Fluxul de lucru produce o ieșire
+- `WorkflowOutputEvent` - Fluxul de lucru produce un rezultat
 - `WorkflowErrorEvent` - Fluxul de lucru întâmpină o eroare
 - `ExecutorInvokeEvent`  - Executorul începe procesarea
-- `ExecutorCompleteEvent`  -  Executorul termină procesarea
+- `ExecutorCompleteEvent`  - Executorul termină procesarea
 - `RequestInfoEvent` - Este emisă o solicitare
 
 ## Modele MAF avansate
 
-Secțiunile de mai sus prezintă conceptele-cheie din Microsoft Agent Framework. Pe măsură ce construiești agenți mai complecși, ia în considerare următoarele modele avansate:
+Secțiunile de mai sus prezintă conceptele-cheie din Microsoft Agent Framework. Pe măsură ce construiți agenți mai complecși, iată câteva modele avansate de luat în considerare:
 
-- **Compoziția middleware-ului**: Leagă mai mulți gestionari middleware (înregistrare în jurnal, autentificare, limitarea ratei) folosind middleware pentru funcții și chat, pentru un control granular asupra comportamentului agentului.
-- **Salvarea punctelor de control ale fluxului de lucru**: Folosește evenimentele și serializarea fluxului de lucru pentru a salva și relua procesele agentului cu durată lungă.
-- **Selectarea dinamică a instrumentelor**: Combină RAG pe baza descrierilor instrumentelor cu înregistrarea instrumentelor MAF, pentru a prezenta doar instrumentele relevante pentru fiecare interogare.
-- **Transfer între mai mulți agenți**: Folosește muchiile fluxului de lucru și rutarea condițională pentru a orchestra transferurile între agenți specializați.
+- **Compunerea middleware-ului**: Înlănțuiți mai mulți gestionari middleware (pentru înregistrare, autentificare și limitarea ratei) folosind middleware pentru funcții și chat, pentru un control detaliat asupra comportamentului agentului.
+- **Salvarea punctelor de control ale fluxului de lucru**: Utilizați evenimentele fluxului de lucru și serializarea pentru a salva și relua procesele agentului care rulează mult timp.
+- **Selectarea dinamică a instrumentelor**: Combinați RAG peste descrierile instrumentelor cu înregistrarea instrumentelor din MAF, pentru a prezenta numai instrumentele relevante pentru fiecare interogare.
+- **Transfer între mai mulți agenți**: Utilizați muchiile fluxului de lucru și rutarea condițională pentru a orchestra transferurile între agenți specializați.
 
-## Găzduirea agenților LangChain / LangGraph în Microsoft Foundry
+## Găzduirea agenților LangChain / și LangGraph în Microsoft Foundry
 
-Microsoft Agent Framework este **interoperabil cu alte frameworkuri** — nu ești limitat la agenții scriși cu MAF. Dacă ai deja un agent construit cu **LangChain** sau **LangGraph**, îl poți rula ca **agent găzduit în Microsoft Foundry**, astfel încât Foundry să gestioneze runtime-ul, sesiunile, scalarea, identitatea și punctele finale ale protocolului, în timp ce logica agentului rămâne în LangGraph.
+Microsoft Agent Framework este **interoperabil între frameworkuri** — nu ești limitat la agenți scriși cu MAF. Dacă ai deja un agent construit cu **LangChain** sau **LangGraph**, îl poți rula ca **agent găzduit în Microsoft Foundry** astfel încât Foundry să gestioneze mediul de execuție, sesiunile, scalarea, identitatea și endpointurile de protocol, în timp ce logica agentului tău rămâne în LangGraph.
 
-Acest lucru se realizează cu pachetul `langchain_azure_ai.agents.hosting`, care expune un graf LangGraph compilat prin aceleași protocoale folosite de agenții găzduiți în Foundry.
+Acest lucru se realizează cu pachetul `langchain_azure_ai.agents.hosting` , care expune un graf LangGraph compilat prin aceleași protocoale folosite de agenții găzduiți în Foundry.
 
 **1. Instalează extra-ul pentru găzduire:**
 
@@ -375,25 +453,25 @@ Acest lucru se realizează cu pachetul `langchain_azure_ai.agents.hosting`, care
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-Extra-ul `hosting` instalează bibliotecile de protocol Foundry: `azure-ai-agentserver-responses` (punctul final `/responses` compatibil cu OpenAI) și `azure-ai-agentserver-invocations` (punctul final generic `/invocations`).
+Extra-ul `hosting` instalează bibliotecile de protocol Foundry: `azure-ai-agentserver-responses` (endpointul compatibil cu OpenAI `/responses` și endpointul) generic `azure-ai-agentserver-invocations` (și `/invocations` generic).
 
 **2. Alege un protocol de găzduire:**
 
-| Protocol | Clasa gazdă | Punct final | Folosește-l când |
+| Protocol | Clasă gazdă | Endpoint | Utilizare |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | Dorești chat compatibil cu OpenAI, redare în flux, istoric al răspunsurilor și fire de conversație — opțiunea implicită recomandată pentru agenții conversaționali. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Ai nevoie de o structură JSON personalizată, de un punct final de tip webhook sau de procesare non-conversațională. |
+| **Responses** | `ResponsesHostServer` | `/responses` | Ai nevoie de chat compatibil cu OpenAI, streaming, istoricul răspunsurilor și organizarea conversațiilor în fire — opțiunea recomandată implicit pentru agenții conversaționali. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Ai nevoie de o structură JSON personalizată, de un endpoint de tip webhook sau de procesare non-conversațională. |
 
-Deoarece **Responses API este API-ul principal pentru dezvoltarea agenților în Foundry**, începe cu `ResponsesHostServer` pentru majoritatea agenților.
+Deoarece **API-ul Responses este API-ul principal pentru dezvoltarea agenților în Foundry**, începe cu `ResponsesHostServer` pentru majoritatea agenților.
 
-**3. Configurează variabilele de mediu** (`az login` prima, astfel încât `DefaultAzureCredential` să se poată autentifica):
+**3. Configurează variabilele de mediu** (`az login` mai întâi, astfel încât `DefaultAzureCredential` să se poată autentifica):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Când agentul va rula ulterior ca agent găzduit în Foundry, platforma va injecta automat `FOUNDRY_PROJECT_ENDPOINT`.
+Când agentul rulează ulterior ca agent găzduit în Foundry, platforma injectează `FOUNDRY_PROJECT_ENDPOINT` automat.
 
 **4. Expune un agent LangGraph prin protocolul Responses:**
 
@@ -437,24 +515,24 @@ if __name__ == "__main__":
 
 Rulează-l local cu `python main.py`, apoi trimite o solicitare Responses către `http://localhost:8088/responses`.
 
-**Comportamente-cheie:**
+**Comportamente cheie:**
 
-- **Conversații**: Clienții continuă o conversație furnizând `previous_response_id` sau un ID `conversation`. Dacă graful tău este compilat cu un checkpointer LangGraph, Foundry asociază starea conversației cu punctul de control (folosește în producție un checkpointer durabil; `MemorySaver` este potrivit pentru testarea locală).
-- **Intervenția umană**: Dacă graful tău folosește `interrupt()` din LangGraph, `ResponsesHostServer` expune întreruperea în așteptare ca element `function_call` / `mcp_approval_request` din Responses, iar clienții reiau cu un `function_call_output` / `mcp_approval_response` corespunzător.
-- **Implementarea în Foundry**: Acest exemplu local `ResponsesHostServer` nu este, în sine, un șablon de implementare în Foundry. Pentru o implementare reală, urmează [ghidul rapid actual pentru agenți găzduiți](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent), selectează calea LangChain/LangGraph și folosește [exemplul menținut pentru agenți găzduiți în Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Implementarea necesită rolul **Foundry Project Manager** și alte cerințe preliminare ale proiectului; consultă șablonul înainte de a crea resurse.
+- **Conversații**: Clienții continuă o conversație trimițând `previous_response_id` sau un `conversation` ID. Dacă graful tău este compilat cu un mecanism de verificare LangGraph, Foundry asociază starea conversației cu punctul de verificare (folosește în producție un mecanism de verificare durabil; `MemorySaver` este suficient pentru testarea locală).
+- **Intervenție umană**: Dacă graful tău folosește LangGraph `interrupt()`, `ResponsesHostServer` expune întreruperea în așteptare ca element Responses `function_call` / `mcp_approval_request` , iar clienții reiau execuția cu un element corespunzător `function_call_output` / `mcp_approval_response`.
+- **Implementează în Foundry**: Acest exemplu local `ResponsesHostServer` nu este, de unul singur, un șablon de implementare Foundry. Pentru o implementare efectivă, urmează ghidul actual [de pornire rapidă pentru agenți găzduiți](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent), selectează opțiunea LangChain/pentru LangGraph și folosește exemplul întreținut pentru [agenții găzduiți în Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Implementarea necesită rolul **Foundry Project Manager** și îndeplinirea unor cerințe suplimentare pentru proiect; consultă șablonul înainte de a crea resurse.
 
-O versiune locală executabilă a acestui exemplu se află în [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Pentru ghidul complet de găzduire LangGraph, inclusiv protocolul Invocations, schemele de solicitare personalizate și depanarea, consultați [Găzduirea agenților LangGraph ca agenți găzduiți Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+O versiune locală executabilă a acestui exemplu se află în [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Pentru tutorialul complet despre găzduirea LangGraph, inclusiv protocolul Invocations, schemele personalizate de solicitare și depanarea, consultă [Găzduiește agenți LangGraph ca agenți găzduiți în Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## Exemple de cod 
 
-Exemplele de cod pentru Microsoft Agent Framework pot fi găsite în acest depozit, în fișierele `xx-python-agent-framework` și `xx-dotnet-agent-framework`.
+Exemple de cod pentru Microsoft Agent Framework se găsesc în acest depozit, în `xx-python-agent-framework` și `xx-dotnet-agent-framework` fișiere.
 
-## Aveți mai multe întrebări despre Microsoft Agent Framework?
+## Mai ai întrebări despre Microsoft Agent Framework?
 
-Alăturați-vă [Discordului Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la ore de consultații și a primi răspunsuri la întrebările despre agenții AI.
+Alătură-te [Discordului Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pentru a întâlni alți cursanți, a participa la sesiuni de consultanță și a primi răspunsuri la întrebările tale despre agenții AI.
 ## Lecția anterioară
 
-[Memoria pentru agenții AI](../13-agent-memory/README.md)
+[Memoria agenților AI](../13-agent-memory/README.md)
 
 ## Lecția următoare
 

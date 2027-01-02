@@ -1,27 +1,27 @@
 [![Wzorzec projektowy planowania](../../../translated_images/pl/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Kliknij powyższy obraz, aby obejrzeć nagranie wideo z tej lekcji)_
+> _(Kliknij powyższy obraz, aby obejrzeć film z tej lekcji)_
 
 # Projektowanie planowania
 
 ## Wprowadzenie
 
-Ta lekcja obejmuje
+W tej lekcji omówimy
 
-* Określanie jasnego celu ogólnego i dzielenie złożonego zadania na możliwe do wykonania zadania.
-* Wykorzystywanie ustrukturyzowanych danych wyjściowych w celu uzyskania bardziej niezawodnych odpowiedzi, które są czytelne dla maszyn.
-* Stosowanie podejścia opartego na zdarzeniach do obsługi dynamicznych zadań i nieoczekiwanych danych wejściowych.
+* Określanie jasnego celu ogólnego i dzielenie złożonych zadań na łatwe do wykonania etapy.
+* Wykorzystywanie ustrukturyzowanych danych wyjściowych, aby uzyskiwać bardziej niezawodne odpowiedzi, które można odczytywać maszynowo.
+* Stosowanie podejścia sterowanego zdarzeniami do obsługi dynamicznych zadań i nieoczekiwanych danych wejściowych.
 
-## Cele edukacyjne
+## Cele nauki
 
-Po ukończeniu tej lekcji zrozumiesz:
+Po ukończeniu tej lekcji będziesz rozumieć, jak:
 
-* Jak określić i wyznaczyć cel ogólny dla agenta AI, aby jasno wiedział, co należy osiągnąć.
-* Jak rozłożyć złożone zadanie na możliwe do wykonania podzadania i uporządkować je w logicznej kolejności.
-* Jak wyposażyć agentów w odpowiednie narzędzia (np. narzędzia wyszukiwania lub analizy danych), zdecydować, kiedy i jak ich używać, oraz radzić sobie z nieoczekiwanymi sytuacjami.
-* Jak oceniać wyniki podzadań, mierzyć wydajność i iteracyjnie udoskonalać działania, aby poprawić wynik końcowy.
+* Określić i wyznaczyć cel ogólny dla agenta AI, aby jasno wiedział, co należy osiągnąć.
+* Podzielić złożone zadanie na łatwe do wykonania podzadania i uporządkować je w logicznej kolejności.
+* Wyposażać agentów w odpowiednie narzędzia (np. narzędzia wyszukiwania lub analizy danych), decydować, kiedy i jak ich używać, oraz radzić sobie z nieoczekiwanymi sytuacjami.
+* Oceniać wyniki podzadań, mierzyć skuteczność i iteracyjnie udoskonalać działania, aby poprawić wynik końcowy.
 
-## Określanie celu ogólnego i dzielenie zadania
+## Określanie celu ogólnego i dzielenie zadania na etapy
 
 ![Określanie celów i zadań](../../../translated_images/pl/defining-goals-tasks.d70439e19e37c47a.webp)
 
@@ -29,27 +29,27 @@ Większość zadań w rzeczywistym świecie jest zbyt złożona, by wykonać je 
 
     "Generate a 3-day travel itinerary."
 
-Choć łatwo go sformułować, nadal wymaga doprecyzowania. Im jaśniejszy cel, tym lepiej agent (i wszyscy współpracujący z nim ludzie) może skupić się na osiągnięciu właściwego rezultatu, na przykład stworzeniu kompleksowego planu podróży obejmującego opcje lotów, propozycje hoteli i sugestie atrakcji.
+Choć łatwo go sformułować, nadal wymaga doprecyzowania. Im jaśniejszy cel, tym lepiej agent (i wszyscy współpracujący ludzie) mogą skupić się na osiągnięciu właściwego rezultatu, takiego jak przygotowanie kompleksowego planu podróży z propozycjami lotów, hoteli i atrakcji.
 
 ### Dekompozycja zadań
 
-Duże lub skomplikowane zadania stają się łatwiejsze do wykonania, gdy podzieli się je na mniejsze podzadania ukierunkowane na cel.
-W przypadku przykładowego planu podróży cel można podzielić na:
+Duże lub skomplikowane zadania łatwiej wykonać po podzieleniu ich na mniejsze podzadania ukierunkowane na cel.
+W przypadku przykładowego planu podróży cel można podzielić na następujące zadania:
 
 * Rezerwacja lotu
 * Rezerwacja hotelu
 * Wynajem samochodu
 * Personalizacja
 
-Każde podzadanie można następnie powierzyć wyspecjalizowanym agentom lub procesom. Jeden agent może specjalizować się w wyszukiwaniu najlepszych ofert lotów, inny zajmować się rezerwacją hoteli i tak dalej. Agent koordynujący lub „nadrzędny” może następnie zebrać te wyniki w jeden spójny plan podróży dla użytkownika końcowego.
+Każde podzadanie mogą następnie wykonać wyspecjalizowani agenci lub procesy. Jeden agent może specjalizować się w wyszukiwaniu najlepszych ofert lotów, inny skupiać się na rezerwacji hoteli i tak dalej. Agent koordynujący, nazywany też agentem „nadrzędnym”, może następnie połączyć te wyniki w jeden spójny plan podróży dla użytkownika końcowego.
 
-Takie modułowe podejście umożliwia również stopniowe wprowadzanie ulepszeń. Można na przykład dodać wyspecjalizowanych agentów ds. rekomendacji kulinarnych lub lokalnych atrakcji i z czasem udoskonalać plan podróży.
+Takie modułowe podejście umożliwia również stopniowe udoskonalanie rozwiązania. Można na przykład dodać wyspecjalizowanych agentów do rekomendowania restauracji lub lokalnych atrakcji i z czasem ulepszać plan podróży.
 
 ### Ustrukturyzowane dane wyjściowe
 
-Duże modele językowe (LLM) mogą generować ustrukturyzowane dane wyjściowe (np. JSON), które agenci lub usługi dalszego przetwarzania mogą łatwiej analizować i przetwarzać. Jest to szczególnie przydatne w kontekście wielu agentów, ponieważ po otrzymaniu danych wyjściowych planowania można podjąć działania związane z tymi zadaniami.
+Duże modele językowe (LLM) mogą generować ustrukturyzowane dane wyjściowe (np. w formacie JSON) które łatwiej analizować i przetwarzać agentom lub usługom działającym na dalszych etapach. Jest to szczególnie przydatne w środowisku wieloagentowym, gdzie po otrzymaniu wyniku planowania można uruchomić te zadania.
 
-Poniższy fragment kodu w języku Python przedstawia prostego agenta planującego, który rozkłada cel na podzadania i generuje ustrukturyzowany plan:
+Poniższy fragment kodu w języku Python pokazuje prostego agenta planującego, który dzieli cel na podzadania i generuje ustrukturyzowany plan:
 
 ```python
 from pydantic import BaseModel
@@ -111,16 +111,16 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Agent planujący z orkiestracją wielu agentów
+### Agent planujący z orkiestracją wieloagentową
 
-W tym przykładzie agent Semantic Router otrzymuje prośbę użytkownika (np. „Potrzebuję planu dotyczącego hoteli na moją podróż”).
+W tym przykładzie agent Semantic Router otrzymuje prośbę użytkownika (np. „Potrzebuję planu zakwaterowania na podróż”.).
 
-Następnie agent planujący:
+Następnie planer:
 
-* Otrzymuje plan hotelowy: Agent planujący pobiera wiadomość użytkownika i na podstawie promptu systemowego (zawierającego informacje o dostępnych agentach) generuje ustrukturyzowany plan podróży.
-* Wyświetla listę agentów i ich narzędzi: Rejestr agentów zawiera listę agentów (np. do obsługi lotów, hoteli, wynajmu samochodów i atrakcji) wraz z oferowanymi przez nich funkcjami lub narzędziami.
-* Przekazuje plan odpowiednim agentom: Zależnie od liczby podzadań agent planujący wysyła wiadomość bezpośrednio do wyspecjalizowanego agenta (w przypadku pojedynczego zadania) lub koordynuje współpracę za pośrednictwem menedżera czatu grupowego (w przypadku współpracy wielu agentów).
-* Podsumowuje wynik: Na koniec agent planujący podsumowuje wygenerowany plan, aby był bardziej przejrzysty.
+* Otrzymuje plan zakwaterowania: planer pobiera wiadomość użytkownika i na podstawie promptu systemowego (zawierającego informacje o dostępnych agentach)generuje ustrukturyzowany plan podróży.
+* Wyszczególnia agentów i ich narzędzia: rejestr agentów zawiera listę agentów (np. agentów obsługujących loty, hotele, wynajem samochodów i atrakcje) oraz oferowane przez nich funkcje i narzędzia.
+* Przekazuje plan odpowiednim agentom: w zależności od liczby podzadań planer wysyła wiadomość bezpośrednio do wyspecjalizowanego agenta (w przypadku pojedynczego zadania) lub koordynuje działania za pośrednictwem menedżera czatu grupowego, aby umożliwić współpracę wielu agentów.
+* Podsumowuje wynik: na koniec planer podsumowuje wygenerowany plan, aby był bardziej przejrzysty.
 Poniższy przykładowy kod w języku Python ilustruje te kroki:
 
 ```python
@@ -189,7 +189,7 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-Poniżej znajduje się wynik działania poprzedniego kodu. Następnie możesz użyć tych ustrukturyzowanych danych wyjściowych, aby przekierować je do `assigned_agent` i podsumować plan podróży dla użytkownika końcowego.
+Poniżej znajduje się wynik działania poprzedniego kodu; następnie możesz użyć tych ustrukturyzowanych danych wyjściowych, aby przekazać je `assigned_agent` i podsumować plan podróży użytkownikowi końcowemu.
 
 ```json
 {
@@ -220,13 +220,13 @@ Poniżej znajduje się wynik działania poprzedniego kodu. Następnie możesz u�
 }
 ```
 
-Ukończ [konfigurację notesu Foundry](../00-course-setup/README.md#verify-your-setup), a następnie uruchom [notes planowania](./code_samples/07-python-agent-framework.ipynb). Narzędzia do rezerwacji są w nim symulowane; nie są potrzebne dane logowania do usług turystycznych.
+Ukończ [konfigurację notesu Foundry](../00-course-setup/README.md#verify-your-setup)a następnie uruchom [notes planowania](./code_samples/07-python-agent-framework.ipynb). Narzędzia do rezerwacji są symulowane; nie są potrzebne dane logowania do usług turystycznych.
 
 ### Planowanie iteracyjne
 
-Niektóre zadania wymagają wielokrotnej wymiany informacji lub ponownego planowania, gdy wynik jednego podzadania wpływa na następne. Jeśli na przykład agent odkryje nieoczekiwany format danych podczas rezerwacji lotów, może być konieczne dostosowanie jego strategii przed przejściem do rezerwacji hoteli.
+Niektóre zadania wymagają wymiany informacji lub ponownego planowania, ponieważ wynik jednego podzadania wpływa na następne. Na przykład, jeśli podczas rezerwacji lotów agent napotka nieoczekiwany format danych, być może będzie musiał zmienić strategię, zanim przejdzie do rezerwacji hoteli.
 
-Ponadto opinie użytkownika (np. decyzja człowieka, że woli wcześniejszy lot) mogą uruchomić częściowe ponowne planowanie. To dynamiczne, iteracyjne podejście gwarantuje, że ostateczne rozwiązanie będzie zgodne z rzeczywistymi ograniczeniami i zmieniającymi się preferencjami użytkownika.
+Ponadto opinie użytkownika (np. decyzja człowieka, że woli wcześniejszy lot) mogą spowodować częściowe ponowne zaplanowanie działań. To dynamiczne, iteracyjne podejście gwarantuje, że rozwiązanie końcowe uwzględnia rzeczywiste ograniczenia i zmieniające się preferencje użytkownika.
 
 np. przykładowy kod
 
@@ -256,27 +256,27 @@ response = client.create_response(
 # .. re-plan and send the tasks to respective agents
 ```
 
-Aby zapoznać się z bardziej kompleksowym planowaniem, sprawdź <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">wpis na blogu</a> o rozwiązaniu Magnetic One do realizacji złożonych zadań.
+Aby poznać bardziej kompleksowe planowanie, zajrzyj do <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">wpisu na blogu</a> o rozwiązywaniu złożonych zadań.
 
 ## Podsumowanie
 
-W tym artykule przyjrzeliśmy się przykładowi tworzenia agenta planującego, który może dynamicznie wybierać zdefiniowanych dostępnych agentów. Dane wyjściowe agenta planującego dzielą zadania na podzadania i przypisują je agentom, aby mogli je wykonać. Zakłada się, że agenci mają dostęp do funkcji/narzędzi wymaganych do wykonania zadania. Oprócz agentów można uwzględnić inne wzorce, takie jak refleksja, podsumowywanie i czat w trybie round-robin, aby jeszcze bardziej dostosować rozwiązanie.
+W tym artykule przedstawiliśmy przykład tworzenia planera, który może dynamicznie wybierać zdefiniowanych dostępnych agentów. Wynik działania planera obejmuje podział zadań i przypisanie agentów, którzy je wykonają. Zakłada się, że agenci mają dostęp do funkcji/i narzędzi potrzebnych do wykonania zadania. Oprócz agentów można uwzględnić inne wzorce, takie jak autorefleksja, podsumowywanie i czat w trybie round robin, aby dodatkowo dostosować rozwiązanie.
 
-## Dodatkowe zasoby
+## Dodatkowe materiały
 
-Magentic One — ogólny system wieloagentowy do rozwiązywania złożonych zadań, który osiągnął imponujące wyniki w wielu wymagających testach porównawczych dla agentów. Źródło: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. W tej implementacji orkiestrator tworzy plany dostosowane do konkretnych zadań i deleguje je dostępnym agentom. Oprócz planowania orkiestrator wykorzystuje również mechanizm śledzenia, aby monitorować postępy zadania i w razie potrzeby ponownie je zaplanować.
+Magentic One — uniwersalny system wieloagentowy do rozwiązywania złożonych zadań, który osiągnął imponujące wyniki w wielu wymagających testach porównawczych dla agentów. Źródło: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. W tej implementacji orkiestrator tworzy plany dostosowane do zadań i deleguje je dostępным agentom. Oprócz planowania orkiestrator korzysta również z mechanizmu śledzenia postępów zadania i w razie potrzeby ponownie je planuje.
 
-### Masz więcej pytań na temat wzorca projektowego planowania?
+### Masz więcej pytań o wzorzec projektowy planowania?
 
-Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), aby poznać innych uczących się, wziąć udział w konsultacjach i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) , aby poznać innych uczących się, wziąć udział w konsultacjach i uzyskać odpowiedzi na pytania dotyczące agentów AI.
 
 ## Poprzednia lekcja
 
-[Tworzenie godnych zaufania agentów AI](../06-building-trustworthy-agents/README.md)
+[Budowanie godnych zaufania agentów AI](../06-building-trustworthy-agents/README.md)
 
 ## Następna lekcja
 
-[Wzorzec projektowy wielu agentów](../08-multi-agent/README.md)
+[Wzorzec projektowy systemu wieloagentowego](../08-multi-agent/README.md)
 
 ---
 

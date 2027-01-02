@@ -1,55 +1,55 @@
-[![Planungs-Entwurfsmuster](../../../translated_images/de/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Planungsmuster](../../../translated_images/de/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
 > _(Klicken Sie auf das Bild oben, um das Video zu dieser Lektion anzusehen)_
 
-# Planungsentwurf
+# Planung
 
 ## Einführung
 
 In dieser Lektion geht es um
 
-* Ein klares Gesamtziel definieren und eine komplexe Aufgabe in überschaubare Teilaufgaben aufteilen.
-* Strukturierte Ausgaben für zuverlässigere und maschinenlesbare Antworten nutzen.
-* Einen ereignisgesteuerten Ansatz anwenden, um dynamische Aufgaben und unerwartete Eingaben zu bewältigen.
+* ein klares übergeordnetes Ziel zu definieren und eine komplexe Aufgabe in überschaubare Teilaufgaben zu zerlegen.
+* strukturierte Ausgaben für zuverlässigere und maschinenlesbare Antworten zu nutzen.
+* einen ereignisgesteuerten Ansatz anzuwenden, um dynamische Aufgaben und unerwartete Eingaben zu bewältigen.
 
 ## Lernziele
 
-Nach Abschluss dieser Lektion wissen Sie:
+Nach Abschluss dieser Lektion wissen Sie, wie Sie:
 
-* Ein Gesamtziel für einen KI-Agenten festlegen und sicherstellen, dass er klar versteht, was erreicht werden soll.
-* Eine komplexe Aufgabe in überschaubare Teilaufgaben zerlegen und in einer logischen Reihenfolge anordnen.
-* Agenten mit den passenden Tools (z. B. Suchtools oder Datenanalysetools) ausstatten, entscheiden, wann und wie sie eingesetzt werden, und mit unerwarteten Situationen umgehen.
-* Ergebnisse von Teilaufgaben bewerten, die Leistung messen und Aktionen wiederholen, um die endgültige Ausgabe zu verbessern.
+* ein übergeordnetes Ziel für einen KI-Agenten bestimmen und festlegen, damit klar ist, was erreicht werden soll.
+* eine komplexe Aufgabe in überschaubare Teilaufgaben zerlegen und diese in einer logischen Reihenfolge anordnen.
+* Agenten mit den passenden Tools ausstatten (z. B. Suchtools oder Datenanalysetools), entscheiden, wann und wie sie eingesetzt werden, und unerwartete Situationen bewältigen, die auftreten.
+* die Ergebnisse von Teilaufgaben bewerten, die Leistung messen und Maßnahmen wiederholen, um das endgültige Ergebnis zu verbessern.
 
-## Das Gesamtziel definieren und eine Aufgabe aufteilen
+## Das übergeordnete Ziel definieren und eine Aufgabe zerlegen
 
 ![Ziele und Aufgaben definieren](../../../translated_images/de/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Die meisten Aufgaben in der Praxis sind zu komplex, um sie in einem einzigen Schritt zu bewältigen. Ein KI-Agent benötigt ein prägnantes Ziel, an dem er seine Planung und Aktionen ausrichten kann. Betrachten Sie beispielsweise folgendes Ziel:
+Die meisten Aufgaben aus der Praxis sind zu komplex, um sie in einem einzigen Schritt zu bewältigen. Ein KI-Agent benötigt ein präzises Ziel, an dem er seine Planung und seine Handlungen ausrichten kann. Betrachten Sie beispielsweise das folgende Ziel:
 
     "Generate a 3-day travel itinerary."
 
-Auch wenn es einfach zu formulieren ist, muss es noch präzisiert werden. Je klarer das Ziel ist, desto besser können sich der Agent (und alle menschlichen Mitwirkenden) darauf konzentrieren, das richtige Ergebnis zu erreichen, etwa einen umfassenden Reiseplan mit Flugoptionen, Hotelempfehlungen und Vorschlägen für Aktivitäten zu erstellen.
+Auch wenn es einfach zu formulieren ist, muss es dennoch präzisiert werden. Je klarer das Ziel ist, desto besser kann der Agent (und alle menschlichen Mitwirkenden) sich darauf konzentrieren, das richtige Ergebnis zu erzielen, etwa eine umfassende Reiseroute mit Flugoptionen, Hotelempfehlungen und Vorschlägen für Aktivitäten zu erstellen.
 
 ### Aufgabenzerlegung
 
-Große oder komplexe Aufgaben lassen sich leichter bewältigen, wenn sie in kleinere, zielorientierte Teilaufgaben aufgeteilt werden.
-Beim Beispiel eines Reiseplans könnten Sie das Ziel in folgende Teilaufgaben zerlegen:
+Große oder komplexe Aufgaben lassen sich besser bewältigen, wenn sie in kleinere, zielorientierte Teilaufgaben zerlegt werden.
+Für das Beispiel mit der Reiseroute könnte das Ziel folgendermaßen zerlegt werden:
 
 * Flugbuchung
 * Hotelbuchung
 * Mietwagenbuchung
 * Personalisierung
 
-Jede Teilaufgabe kann dann von spezialisierten Agenten oder Prozessen übernommen werden. Ein Agent könnte sich darauf spezialisieren, die besten Flugangebote zu finden, ein anderer sich auf Hotelbuchungen konzentrieren und so weiter. Ein koordinierender oder „nachgelagerter“ Agent kann diese Ergebnisse anschließend zu einem zusammenhängenden Reiseplan für den Endnutzer zusammenführen.
+Anschließend können sich spezialisierte Agenten oder Prozesse um die einzelnen Teilaufgaben kümmern. Ein Agent könnte sich auf die Suche nach den besten Flugangeboten spezialisieren, ein anderer auf Hotelbuchungen und so weiter. Ein koordinierender oder „nachgelagerter“ Agent kann diese Ergebnisse dann zu einer stimmigen Reiseroute für den Endnutzer zusammenführen.
 
-Dieser modulare Ansatz ermöglicht auch schrittweise Erweiterungen. Sie könnten beispielsweise spezialisierte Agenten für Essensempfehlungen oder Vorschläge für lokale Aktivitäten hinzufügen und den Reiseplan im Laufe der Zeit verfeinern.
+Dieser modulare Ansatz ermöglicht auch schrittweise Verbesserungen. Sie könnten zum Beispiel spezialisierte Agenten für Empfehlungen zu Restaurants oder lokalen Aktivitäten hinzufügen und die Reiseroute nach und nach verfeinern.
 
 ### Strukturierte Ausgabe
 
-Große Sprachmodelle (LLMs) können strukturierte Ausgaben (z. B. JSON) generieren, die sich von nachgelagerten Agenten oder Diensten leichter analysieren und verarbeiten lassen. Dies ist besonders in einem Multi-Agenten-Kontext nützlich, in dem wir diese Aufgaben ausführen können, sobald die Planungsausgabe vorliegt.
+Large Language Models (LLMs) können strukturierte Ausgaben erzeugen (z. B. JSON) die sich von nachgelagerten Agenten oder Diensten leichter analysieren und verarbeiten lassen. Das ist besonders in einem Multi-Agenten-Kontext nützlich, in dem wir diese Aufgaben nach Erhalt der Planungsausgabe ausführen können.
 
-Das folgende Python-Codebeispiel zeigt einen einfachen Planungsagenten, der ein Ziel in Teilaufgaben zerlegt und einen strukturierten Plan erstellt:
+Das folgende Python-Codefragment zeigt einen einfachen Planungsagenten, der ein Ziel in Teilaufgaben zerlegt und einen strukturierten Plan erstellt:
 
 ```python
 from pydantic import BaseModel
@@ -113,14 +113,14 @@ pprint(json.loads(response_content))
 
 ### Planungsagent mit Multi-Agenten-Orchestrierung
 
-In diesem Beispiel erhält ein semantischer Router-Agent eine Benutzeranfrage (z. B. „Ich brauche einen Hotelplan für meine Reise.“).
+In diesem Beispiel erhält ein Semantic Router Agent eine Benutzeranfrage (z. B. „Ich benötige einen Hotelplan für meine Reise.“).
 
-Der Planer führt dann folgende Schritte aus:
+Der Planer geht dann wie folgt vor:
 
-* Empfängt den Hotelplan: Der Planer verarbeitet die Nachricht des Benutzers und erstellt auf Grundlage einer Systemaufforderung (einschließlich der verfügbaren Agentendetails) einen strukturierten Reiseplan.
-* Listet Agenten und ihre Tools auf: Das Agentenverzeichnis enthält eine Liste von Agenten (z. B. für Flüge, Hotels, Mietwagen und Aktivitäten) sowie die von ihnen angebotenen Funktionen oder Tools.
-* Leitet den Plan an die zuständigen Agenten weiter: Je nach Anzahl der Teilaufgaben sendet der Planer die Nachricht entweder direkt an einen spezialisierten Agenten (bei Szenarien mit einer einzelnen Aufgabe) oder koordiniert die Zusammenarbeit mehrerer Agenten über einen Gruppenchatmanager.
-* Fasst das Ergebnis zusammen: Abschließend fasst der Planer den erstellten Plan übersichtlich zusammen.
+* Hotelplan erstellen: Der Planer verarbeitet die Nachricht des Benutzers und erstellt auf Grundlage einer Systemaufforderung (einschließlich der verfügbaren Agentendetails)einen strukturierten Reiseplan.
+* Agenten und ihre Tools auflisten: Die Agentenregistrierung enthält eine Liste von Agenten (z. B. für Flüge, Hotels, Mietwagen und Aktivitäten) sowie die von ihnen angebotenen Funktionen oder Tools.
+* Den Plan an die zuständigen Agenten weiterleiten: Je nach Anzahl der Teilaufgaben sendet der Planer die Nachricht entweder direkt an einen spezialisierten Agenten (bei Szenarien mit einer einzelnen Aufgabe) oder koordiniert die Zusammenarbeit mehrerer Agenten über einen Gruppenchat-Manager.
+* Das Ergebnis zusammenfassen: Abschließend fasst der Planer den erstellten Plan übersichtlich zusammen.
 Das folgende Python-Codebeispiel veranschaulicht diese Schritte:
 
 ```python
@@ -189,7 +189,7 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-Als Nächstes folgt die Ausgabe des vorherigen Codes. Diese strukturierte Ausgabe können Sie dann verwenden, um sie an `assigned_agent` weiterzuleiten und den Reiseplan für den Endnutzer zusammenzufassen.
+Das folgende Ergebnis stammt aus dem vorherigen Code. Sie können diese strukturierte Ausgabe dann verwenden, um den Reiseplan weiterzuleiten an `assigned_agent` und ihn für den Endnutzer zusammenzufassen.
 
 ```json
 {
@@ -220,13 +220,13 @@ Als Nächstes folgt die Ausgabe des vorherigen Codes. Diese strukturierte Ausgab
 }
 ```
 
-Schließen Sie die [Einrichtung des Foundry-Notebooks](../00-course-setup/README.md#verify-your-setup) ab und führen Sie anschließend das [Planungsnotebook](./code_samples/07-python-agent-framework.ipynb) aus. Die Buchungstools sind simuliert; es sind keine Zugangsdaten für Reisedienste erforderlich.
+Führen Sie die [Einrichtung des Foundry-Notebooks](../00-course-setup/README.md#verify-your-setup)abgeschlossen aus und führen Sie dann das [Planungsnotebook](./code_samples/07-python-agent-framework.ipynb)aus. Die Buchungstools sind simuliert; Anmeldedaten für Reisedienste sind nicht erforderlich.
 
 ### Iterative Planung
 
-Bei manchen Aufgaben sind mehrere Schritte oder eine erneute Planung erforderlich, wobei das Ergebnis einer Teilaufgabe die nächste beeinflusst. Wenn der Agent beispielsweise bei einer Flugbuchung auf ein unerwartetes Datenformat stößt, muss er möglicherweise seine Strategie anpassen, bevor er mit den Hotelbuchungen fortfährt.
+Bei manchen Aufgaben sind mehrere Abstimmungen oder eine erneute Planung erforderlich, da das Ergebnis einer Teilaufgabe die nächste beeinflusst. Wenn der Agent beispielsweise bei einer Flugbuchung auf ein unerwartetes Datenformat stößt, muss er möglicherweise seine Strategie anpassen, bevor er mit der Hotelbuchung fortfährt.
 
-Auch Benutzerfeedback (z. B. wenn ein Mensch entscheidet, dass er einen früheren Flug bevorzugt) kann eine teilweise Neuplanung auslösen. Dieser dynamische, iterative Ansatz stellt sicher, dass die endgültige Lösung den realen Rahmenbedingungen und den sich ändernden Benutzerpräferenzen entspricht.
+Auch Benutzerfeedback (z. B. wenn ein Mensch entscheidet, dass ihm ein früherer Flug lieber ist) kann eine teilweise Neuplanung auslösen. Dieser dynamische, iterative Ansatz stellt sicher, dass die endgültige Lösung den realen Rahmenbedingungen und den sich ändernden Präferenzen der Benutzer entspricht.
 
 z. B. Beispielcode
 
@@ -256,17 +256,17 @@ response = client.create_response(
 # .. re-plan and send the tasks to respective agents
 ```
 
-Für eine umfassendere Planung besuchen Sie den <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogbeitrag</a> zu Magnetic One, der sich mit der Lösung komplexer Aufgaben befasst.
+Ausführlichere Informationen zur Planung finden Sie unter Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blogbeitrag</a> zur Bewältigung komplexer Aufgaben.
 
 ## Zusammenfassung
 
-In diesem Artikel haben wir uns ein Beispiel dafür angesehen, wie wir einen Planer erstellen können, der die verfügbaren Agenten dynamisch auswählen kann. Die Ausgabe des Planers zerlegt die Aufgaben und weist sie Agenten zu, damit sie ausgeführt werden können. Dabei wird vorausgesetzt, dass die Agenten Zugriff auf die Funktionen/Tools haben, die zur Ausführung der Aufgabe erforderlich sind. Zusätzlich zu den Agenten können Sie weitere Muster wie Reflexion, Zusammenfassung und Rundlauf-Chat einbinden, um die Lösung weiter anzupassen.
+In diesem Artikel haben wir anhand eines Beispiels betrachtet, wie wir einen Planer erstellen können, der dynamisch aus den verfügbaren definierten Agenten auswählt. Die Ausgabe des Planers zerlegt die Aufgaben und weist sie Agenten zu, damit diese ausgeführt werden können. Dabei wird vorausgesetzt, dass die Agenten Zugriff auf die Funktionen haben,/also die Tools, die zur Ausführung der Aufgabe erforderlich sind. Zusätzlich zu den Agenten können Sie weitere Muster wie Reflection, Summarizer und Round-Robin-Chat einbinden, um den Ablauf weiter anzupassen.
 
-## Zusätzliche Ressourcen
+## Weitere Ressourcen
 
-Magentic One – ein universelles Multi-Agenten-System zur Lösung komplexer Aufgaben, das bei mehreren anspruchsvollen Benchmarks für agentische Systeme beeindruckende Ergebnisse erzielt hat. Referenz: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Bei dieser Implementierung erstellt der Orchestrator aufgabenspezifische Pläne und delegiert die Aufgaben an die verfügbaren Agenten. Neben der Planung setzt der Orchestrator auch einen Verfolgungsmechanismus ein, um den Fortschritt der Aufgabe zu überwachen und bei Bedarf neue Pläne zu erstellen.
+Magentic One – ein vielseitiges Multi-Agenten-System zur Bewältigung komplexer Aufgaben, das bei mehreren anspruchsvollen Benchmarks für agentische Systeme beeindruckende Ergebnisse erzielt hat. Referenz: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Bei dieser Implementierung erstellt der Orchestrator aufgabenspezifische Pläne und delegiert die Aufgaben an die verfügbaren Agenten. Neben der Planung setzt der Orchestrator auch einen Tracking-Mechanismus ein, um den Fortschritt der Aufgabe zu überwachen und bei Bedarf neu zu planen.
 
-### Haben Sie weitere Fragen zum Planungs-Entwurfsmuster?
+### Haben Sie weitere Fragen zum Planungsmuster?
 
 Treten Sie dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) bei, um andere Lernende kennenzulernen, an Sprechstunden teilzunehmen und Antworten auf Ihre Fragen zu KI-Agenten zu erhalten.
 
@@ -276,7 +276,7 @@ Treten Sie dem [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D
 
 ## Nächste Lektion
 
-[Multi-Agenten-Entwurfsmuster](../08-multi-agent/README.md)
+[Multi-Agenten-Muster](../08-multi-agent/README.md)
 
 ---
 

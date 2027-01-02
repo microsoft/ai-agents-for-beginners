@@ -1,60 +1,60 @@
-# Context Engineering for AI Agents
+# Context Engineering fọ AI Agents
 
 [![Context Engineering](../../../translated_images/pcm/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
 
-> _(Click di image wey de above to watch video for dis lesson)_
+> _(Klik image wey dey up to watch video of dis lesson)_
 
-To sabi di complexity of di application wey you dey build AI agent for dey important to make correct one. We need build AI Agents wey go fit manage information well well to handle complex wahala pass just prompt engineering.
+E important make you sabi how complex di application wey you dey build AI agent for be, so you fit make am reliable. We need build AI Agents wey fit manage information well to handle complex needs wey pass prompt engineering.
 
-For dis lesson, we go look wetin context engineering be and how e take work for building AI agents.
+For dis lesson, we go look wetin context engineering be and how e dey help to build AI agents.
 
 ## Introduction
 
 Dis lesson go cover:
 
-• **Wet in be Context Engineering** and why e different from prompt engineering.
+• **Wetin Context Engineering be** and why e different from prompt engineering.
 
-• **Ways to do correct Context Engineering**, including how to write, select, compress, and separate information.
+• **Strategies for effective Context Engineering**, including how to write, select, compress, and isolate information.
 
-• **Common Context Wahala** wey fit spoil your AI agent and how to fix am.
+• **Common Context Failures** wey fit spoil your AI agent work and how to fix dem.
 
 ## Learning Goals
 
-After you finish dis lesson, you go sabi how to:
+After you finish dis lesson, you go sabi understand how to:
 
-• **Define context engineering** and sabi how e differ from prompt engineering.
+• **Define context engineering** and know how e different from prompt engineering.
 
-• **Identify main parts of context** for Large Language Model (LLM) applications.
+• **Identify the main parts of context** for Large Language Model (LLM) applications.
 
-• **Use strategies to write, select, compress, and separate context** to make agent work well.
+• **Use strategies to write, select, compress, and isolate context** to make agent performance better.
 
-• **Know common context wahala** like poisoning, distraction, confusion, and clash, and how to solve dem.
+• **Recognize common context failures** like poisoning, distraction, confusion, and clash, and use ways to reduce dem.
 
-## Wetin be Context Engineering?
+## Wetin Context Engineering Be?
 
-For AI Agents, context na wetin de control how AI Agent go plan to take action. Context Engineering na di work to make sure say AI Agent get correct information to complete di next step for di task. Di context window get limit size, so as agent builders we need make systems and ways to manage how to add, remove, and compress di information wey dey inside di context window.
+For AI Agents, context na wetin guide the planning wey make AI Agent take certain actions. Context Engineering na the practice of making sure say AI Agent get the correct information to complete di next step of di task. Context window get limit for size, so as agent builders, we need build systems and processes to manage how we add, remove, and reduce information inside the context window.
 
 ### Prompt Engineering vs Context Engineering
 
-Prompt engineering dey focus only on one set of static instructions to guide AI Agents with set of rules. Context engineering na how to manage changing information wey include di first prompt to make sure say AI Agent get wetin e need over time. Di main idea of context engineering na to make dis process fit run again and be trustworthy.
+Prompt engineering focus on one set of fixed instructions to guide AI Agents well with some rules. Context engineering na how to manage information wey dey change, including di first prompt, to make sure say AI Agent get wetin e need as time dey go. Di main idea for context engineering na to make dis process repeatable and reliable.
 
 ### Types of Context
 
 [![Types of Context](../../../translated_images/pcm/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
 
-E important to remember say context no be just one thing. Di information wey AI Agent need fit come from many different places and na our work to make sure agent fit access all these places:
+E important to remember say context no be just one thing. Information wey AI Agent need fit come from plenty different sources, and na our work to make sure say agent fit access dem:
 
-Di kinds of context AI agent fit need to manage include:
+Di types of context wey AI agent fit need to manage include:
 
-• **Instructions:** Dis dey like di agent "rules" – prompts, system messages, few-shot examples (wey show AI how to do something), and description of tools wey e fit use. Na here prompt engineering and context engineering meet.
+• **Instructions:** Dem be like di agent's "rules" – prompts, system messages, few-shot examples (wey show AI how to do something), and descriptions of tools wey e fit use. Na here prompt engineering and context engineering join together.
 
-• **Knowledge:** Dis cover facts, information wen dem collect from databases, or long-term memories wey agent don get. E fit also include using Retrieval Augmented Generation (RAG) system if agent need to access diff knowledge stores and databases.
+• **Knowledge:** Dis one cover facts, information wey dem retrieve from databases, or long-term memories wey agent don gather. E include joining a Retrieval Augmented Generation (RAG) system if agent need access to different knowledge stores and databases.
 
-• **Tools:** Dis na definitions of external functions, APIs and MCP Servers wey agent fit use, plus feedback (results) wey e dey get from dem.
+• **Tools:** Dis na definitions of external functions, APIs and MCP Servers wey agent fit call, together with feedback (results) wey e get from using dem.
 
-• **Conversation History:** Na ongoing talk wey dey happen with user. As time dey go, these talks go dey longer and more complex, and e mean say dem go take space for context window.
+• **Conversation History:** Di conversation wey dey continue with user. As time dey go, these conversations dey long and complex, so dem dey take space for context window.
 
-• **User Preferences:** Information wey dem learn about wetin user like or no like over time. Dem fit store dis kind info and use am when dem dey make important decisions to help user.
+• **User Preferences:** Information wey dem learn about wetin user like or no like as time dey go. Dem fit store am and use am when dem dey make important decisions to help user.
 
 ## Strategies for Effective Context Engineering
 
@@ -62,123 +62,122 @@ Di kinds of context AI agent fit need to manage include:
 
 [![Context Engineering Best Practices](../../../translated_images/pcm/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
 
-Good context engineering start with good planning. Here na one way wey go help you start to sabi how to apply context engineering:
+Good context engineering start with good planning. Na one way wey go help you start to think about how to use di idea of context engineering:
 
-1. **Define Clear Results** - Results of tasks wey AI Agents go do suppose dey clear. Answer di question - "How di world go be when AI Agent finish im task?" In other words, wetin change, information, or response user go get after dem interact with AI Agent.
-2. **Map the Context** - After you don define results for AI Agent, you go need answer di question "Wetin AI Agent need to know to complete dis task?". Dis na how you go start map di context of where di information dey.
-3. **Create Context Pipelines** - Now wey you sabi where di information dey, you for answer di question "How Agent go take get dis information?". Dis fit be done in different ways like RAG, using MCP servers, and other tools.
+1. **Define Clear Results** - Di results of di tasks wey dem go give AI Agents suppose clear. Answer di question - "How di world go be when AI Agent don finish di task?" In other words, wetin go change, wetin information or response user suppose get after e don interact with AI Agent.
+2. **Map di Context** - Once you don define di results of AI Agent, you need answer di question, "Wetin information AI Agent need to complete dis task?" Dis go help you start map where dem fit find di information for context.
+3. **Create Context Pipelines** - Now wey you sabi where di information dey, you need answer di question, "How Agent go get dis information?" You fit do am in plenty ways, including RAG, using MCP servers, and other tools.
 
 ### Practical Strategies
 
-Planning na correct but as information enter our agent context window, we need to get practical strategies to handle am:
+Planning important, but once information start to enter our agent's context window, we need practical strategies to manage am:
 
 #### Managing Context
 
-Even though some information go dey add to context window automatically, context engineering na to take active control for dis information using some strategies:
+Dem go add some information to context window automatically, but context engineering mean say we go take more active role to manage dis information. We fit do am with a few strategies:
 
  1. **Agent Scratchpad**
- Dis allow AI Agent to note down correct information about current tasks and user interactions during one session. E for dey outside di context window for file or runtime object wey agent fit later check for dis session if e need am.
+ Dis one make AI Agent fit write down important information about di current tasks and user interactions during one session. E suppose dey outside context window, inside a file or runtime object wey agent fit retrieve later during dis session if e need am.
 
  2. **Memories**
- Scratchpads good to manage information outside of context window for one session. Memories allow agents store and still get correct information across many sessions. This one fit cover summaries, user preferences, and feedback for better work later.
+ Scratchpads good for managing information outside context window for one session. Memories make agents fit store and retrieve important information across plenty sessions. Dis fit include summaries, user preferences and feedback to make things better in future.
 
  3. **Compressing Context**
-  When context window big and e near limit, you fit use methods like summarization and trimming. Dis fit mean keep only di important information or delete older messages.
+  Once context window don grow and dey near di limit, dem fit use techniques like summarization and trimming. Dis mean say dem fit keep only di most important information or remove old messages.
   
  4. **Multi-Agent Systems**
-  To develop multi-agent system na one way for context engineering because each agent get im own context window. How to share and pass context to different agents na another thing to plan for when you dey build these systems.
+  Developing multi-agent system na one form of context engineering because each agent get im own context window. How dem share dat context and pass am to different agents na another thing wey you need plan when you dey build these systems.
   
  5. **Sandbox Environments**
-  If agent need run some code or process large information for one document, dis fit take many tokens for process results. Instead of keep all inside context window, agent fit use sandbox environment to run dis code and only read results plus other important info.
+  If agent need run some code or process plenty information inside document, e fit take many tokens to process di results. Instead of storing all dis inside context window, agent fit use sandbox environment wey fit run di code and read only di results and other important information.
   
  6. **Runtime State Objects**
-   Dis na to create containers of information to handle situations when Agent need access to certain info. For complex task, dis go allow Agent store results of each small task step by step, make context dey connected only to that small task.
+   Dem dey do dis by creating containers for information to manage situations wey Agent need access to certain information. For complex task, dis go make Agent fit store di results of each subtask step by step, so context go stay connected only to dat particular subtask.
 
 #### Inspecting Context
 
-After you apply one of these strategies, e good to check wetin di next model call really receive. One useful debugging question be:
+After you use one of these strategies, e good to check wetin di next model call actually receive. One useful debugging question na:
 
-> Did the agent load too much context, wrong context, or miss context wey e need?
+> Agent load too much context, wrong context, or e miss context wey e need?
 
-You no need log raw prompts, tool outputs, or memory contents to answer dat question. For production, you should prefer small context inspection records wey capture counts, ids, hashes, and policy labels:
+You no need log raw prompts, tool outputs, or memory contents to answer dat question. For production, e better to use small context inspection records wey capture counts, ids, hashes, and policy labels:
 
-- **Selection:** Track how many candidate chunks, tools, or memories dem check, how many dem pick, and which rule or score make others to dey filter out.
-- **Compression:** Record source range or trace id, summary id, estimated token count before and after compression, and whether raw content bin comot from next call.
-- **Isolation:** Note which subtask run inside separate agent, session, or sandbox, which summary dem return, and if big tool output remain outside di main agent context.
-- **Memory and RAG:** Store retrieval document ids, memory ids, scores, selected ids and redaction status instead of the full retrieved text.
-- **Safety and privacy:** Prefer hashes, ids, token buckets, and policy labels above sensitive prompt text, tool arguments, tool results, or user memory bodies.
+- **Selection:** Track how many candidate chunks, tools, or memories dem consider, how many dem select, and which rule or score make dem filter out di others.
+- **Compression:** Record di source range or trace id, di summary id, estimated token count before and after compression, and whether dem exclude di raw content from di next call.
+- **Isolation:** Note which subtask run inside separate agent, session, or sandbox, wetin bounded summary e return, and whether large tool output remain outside di parent agent context.
+- **Memory and RAG:** Store retrieval document ids, memory ids, scores, selected ids, and redaction status instead of all di retrieved text.
+- **Safety and privacy:** Use hashes, ids, token buckets, and policy labels instead of sensitive prompt text, tool arguments, tool results, or user memory bodies.
 
-Di goal no be make you keep more context. Di goal na to leave enough proof wey developer fit tell which context strategy run and whether e change next model call as dem intend.
+Di goal no be to keep more context. Na to leave enough evidence wey go let developer know which context strategy run and whether e change di next model call the way dem intend.
 
 ### Example of Context Engineering
 
 Make we talk say we want AI agent to **"Book me a trip to Paris."**
 
-• Simple agent wey dey use only prompt engineering fit just reply: **"Okay, when you want go Paris?**". E go just process your direct question when user ask am.
+• Simple agent wey use only prompt engineering fit just answer: **"Okay, when you wan go Paris?**". E only process your direct question for di time wey user ask am.
 
-• Agent wey use context engineering strategies wey we talk about go do way more. Before e even respond, im system fit:
+• Agent wey use di context engineering strategies wey we don cover go do plenty more. Before e even answer, im system fit:
 
-  ◦ **Check your calendar** for free dates (carry real-time data).
+  ◦ **Check your calendar** for dates wey dey free (by retrieving real-time data).
 
- ◦ **Recall past travel preferences** (from long-term memory) like your preferred airline, budget, or if you like direct flights.
+ ◦ **Remember past travel preferences** (from long-term memory) like your preferred airline, budget, or whether you prefer direct flights.
 
- ◦ **Identify available tools** for flight and hotel booking.
+ ◦ **Find tools wey dey available** for booking flight and hotel.
 
-- Then, example response fit be like: "Hey [Your Name]! I see say you free the first week of October. Make I find direct flights to Paris on [Preferred Airline] inside your usual budget of [Budget]?". Dis correct context-aware response show di power of context engineering.
+- Den, example response fit be: "Hey [Your Name]! I see say you dey free di first week of October. Make I find direct flights to Paris for you [Preferred Airline] wey dey inside your normal budget of [Budget]?" Dis richer response wey sabi context show di power of context engineering.
 
-## Common Context Wahala
+## Common Context Failures
 
 ### Context Poisoning
 
-**Wet in be:** When hallucination (false info wey LLM produce) or error enter context and dem dey reference am plenty times, e fit make agent pursue impossible goals or do nonsense strategies.
+**Wetin e be:** When hallucination (false information wey LLM generate) or error enter context and dem keep referring to am, e fit make agent pursue impossible goals or develop nonsense strategies.
 
-**Wetin to do:** Use **context validation** and **quarantine**. Check info before you add to long-term memory. If you find say e fit be poisoning, start fresh context threads to stop bad info from spread.
+**Wetin to do:** Use **context validation** and **quarantine**. Check information before dem add am to long-term memory. If dem detect possible poisoning, start fresh context threads to stop di bad information from spreading.
 
-**Travel Booking Example:** Your agent dey hallucinate **direct flight from one small local airport to far international city** wey no get international flights. Dis fake flight detail dey saved for context. Later, when you ask agent to book, e go dey try find ticket for this impossible route, leading to repeated errors.
+**Travel Booking Example:** Your agent hallucinate say e get **direct flight from small local airport go faraway international city** wey no really get international flights. Dem save dis flight detail wey no exist inside context. Later, when you ask agent to book, e dey continue to try find tickets for dis impossible route, causing repeated errors.
 
-**Solution:** Make e get step wey **check if flight really dey and di routes with real-time API** _before_ e add flight detail to agent working context. If check fail, e place wrong info for "quarantine" and no use am again.
+**Solution:** Use one step wey **check whether flight and route dey real with real-time API** _before_ dem add di flight detail to agent's working context. If di check fail, dem "quarantine" di wrong information and no use am again.
 
 ### Context Distraction
 
-**Wet in be:** When context too big so model start focus too much on old history instead of wetin e learn during training, e lead to repetitive or useless actions. Models fit start make mistakes even before context window fill up.
+**Wetin e be:** When context don too big and model focus too much on all di history wey don gather instead of using wetin e learn during training, e fit cause repeated or unhelpful actions. Models fit start to make mistakes even before context window full.
 
-**Wetin to do:** Use **context summarization**. Regularly compress info to short summaries, keep important details but remove repeated history. Dis go help reset di focus.
+**Wetin to do:** Use **context summarization**. From time to time, compress all di information wey don gather into shorter summaries. Keep important details and remove history wey repeat. Dis one help to "reset" di focus.
 
-**Travel Booking Example:** You don dey talk plenty about dream travel places for long time, include detailed story about your backpacking trip from two years ago. When you finally ask to **"find me cheap flight for** **next month****,"** agent go confuse with old irrelevant details and e go keep dey ask about your backpacking things or old plans, forget your current request.
+**Travel Booking Example:** You don dey discuss different dream travel destinations for long time, including detailed story about your backpacking trip wey happen two years ago. When you finally ask am to **"find me a cheap flight for** **next month****,"** agent get stuck inside old, irrelevant details and keep asking about your backpacking gear or past itineraries, instead of handling your current request.
 
-**Solution:** After certain turns or when context big, agent suppose **make summary of recent and relevant parts of conversation** – focus on your current travel dates and where you want go – and use that short summary for next LLM call, discard less relevant old chat.
+**Solution:** After some number of turns, or when context don too big, agent suppose **summarize di latest and most relevant parts of di conversation** – focus on your current travel dates and destination – and use dat short summary for di next LLM call, while e discard less relevant old chat.
 
 ### Context Confusion
 
-**Wet in be:** When too much unnecessary context dey, mostly in form of plenty available tools, e fit make model respond bad or call wrong tools. Smaller models dey prone to dis most.
+**Wetin e be:** When unnecessary context, often because too many tools dey available, make model generate bad responses or call irrelevant tools. Smaller models dey especially prone to dis.
 
-**Wetin to do:** Use **tool loadout management** with RAG techniques. Store tool descriptions for vector database and pick _only_ most relevant tools for each task. Research show say make tools no pass 30.
+**Wetin to do:** Use **tool loadout management** with RAG techniques. Store tool descriptions inside vector database and select _only_ di tools wey matter pass for each particular task. Research show say e better to limit tool selections to fewer than 30.
 
-**Travel Booking Example:** Your agent get access to plenty tools: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, and others. You ask, **"How best I fit waka for Paris?"** Because of many tools, agent go confuse and fit try call `book_flight` _inside_ Paris, or `rent_car` even when you like public transport, because tool descriptions fit overlap or e no fit sabi which best.
+**Travel Booking Example:** Your agent fit access dozens of tools: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, and more. You ask, **"Wetin be di best way to move around Paris?"** Because tools plenty, agent get confused and try call `book_flight` _inside_ Paris, or `rent_car` even though you prefer public transport, because tool descriptions fit overlap or e simply no fit tell which one best.
 
-**Solution:** Use **RAG for tool descriptions**. When you ask about waka for Paris, system go dynamically bring _only_ most relevant tools like `rent_car` or `public_transport_info` based on your question, show focused "loadout" of tools to LLM.
+**Solution:** Use **RAG on tool descriptions**. When you ask about how to move around Paris, di system go dynamically retrieve _only_ di tools wey matter pass, like `rent_car` or `public_transport_info` based on your question, and show LLM one focused "loadout" of tools.
 
 ### Context Clash
 
-**Wet in be:** When conflicting info dey inside context, e fit cause inconsistent reasoning or bad final responses. Dis dey happen when info come in stages, and early wrong assumptions still dey for context.
+**Wetin e be:** When context get information wey dey contradict each other, e fit cause inconsistent reasoning or bad final responses. Dis one often happen when information dey come in stages, and wrong assumptions from di beginning remain inside context.
 
-**Wetin to do:** Use **context pruning** and **offloading**. Pruning mean remove old or conflicting info as new details come. Offloading mean give model separate "scratchpad" workspace to process info without full context get problem.
+**Wetin to do:** Use **context pruning** and **offloading**. Pruning mean removing old or conflicting information as new details dey come. Offloading give model separate "scratchpad" workspace to process information without making di main context too full.
 
+**Example of how to book travel:** You first tell your agent, **"I wan fly economy class."** Later for the conversation, you change your mind come talk say, **"Actually, for dis trip, make we fly business class."** If both instructions still dey for the context, the agent fit get search results wey dey conflict or confuse about which preference e suppose put first.
 
-**Travel Booking Example:** You first tell your agent, **"I want to fly economy class."** Later for di conversation, you change your mind and talk, **"Actually, for dis trip, make we go business class."** If both instructions still dey for di context, di agent fit get conflicting search results or e fit confuse about which preference to put for front.
+**How to solve am:** Use **context pruning**. When new instruction contradict old one, dem go remove the old instruction or clearly override am for the context. Another way, the agent fit use one **scratchpad** to make sense of preferences wey dey conflict before e decide, so na only the final, consistent instruction go guide wetin e do.
 
-**Solution:** Make you do **context pruning**. When new instruction dey contradict old one, di old instruction go comot or dem go override am well for di context. Another way be say di agent fit use **scratchpad** to fix conflicting preferences before e decide, to make sure only di final, correct instruction na im go guide im action.
+## You get more questions about Context Engineering?
 
-## You get More Questions About Context Engineering?
-
-Join di [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet other learners, attend office hours and make your AI Agents questions get correct answer.
-## Previous Lesson
+Join di [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) make you meet other learners, attend office hours, and get answers to your questions about AI Agents.
+## Lesson wey come before
 
 [Agentic Protocols](../11-agentic-protocols/README.md)
 
 ## Next Lesson
 
-[Memory for AI Agents](../13-agent-memory/README.md)
+[Memory wey AI Agents get](../13-agent-memory/README.md)
 
 ---
 

@@ -1,40 +1,48 @@
+<!-- BEGIN MICROSOFT SECURITY.MD V0.0.9 BLOCK -->
+
 # セキュリティ
 
-Microsoftは、当社のソフトウェア製品およびサービスのセキュリティを非常に重視しており、[Microsoft](https://github.com/Microsoft)、[Azure](https://github.com/Azure)、[DotNet](https://github.com/dotnet)、[AspNet](https://github.com/aspnet)、[Xamarin](https://github.com/xamarin)を含むGitHub組織で管理されているすべてのソースコードリポジトリも対象としています。
+Microsoft は、ソフトウェア製品およびサービスのセキュリティを重視しています。これには、次の組織を含む GitHub 組織を通じて管理されているすべてのソースコード リポジトリが含まれます。 [Microsoft](https://github.com/Microsoft), [Azure](https://github.com/Azure), [DotNet](https://github.com/dotnet), [AspNet](https://github.com/aspnet) および [Xamarin](https://github.com/xamarin).
 
-もし、[Microsoftのセキュリティ脆弱性の定義](https://aka.ms/security.md/definition)に該当するMicrosoft所有のリポジトリでセキュリティ脆弱性を発見された場合は、以下の方法でご報告ください。
+Microsoft が所有するリポジトリで、 [Microsoft の定義するセキュリティ脆弱性](https://aka.ms/security.md/definition)に該当する脆弱性を発見したと思われる場合は、以下の手順に従ってご報告ください。
 
 ## セキュリティ問題の報告
 
-**セキュリティ脆弱性を公開のGitHub Issuesで報告しないでください。**
+**セキュリティ脆弱性を GitHub の公開イシューで報告しないでください.**
 
-代わりに、Microsoft Security Response Center (MSRC) のウェブサイト [https://msrc.microsoft.com/create-report](https://aka.ms/security.md/msrc/create-report) からご報告ください。
+代わりに、Microsoft Security Response Center (MSRC) に [https://msrc.microsoft.com/create-report](https://aka.ms/security.md/msrc/create-report).
 
-ログインせずに報告したい場合は、[secure@microsoft.com](mailto:secure@microsoft.com) へメールをお送りください。可能であれば、当社のPGPキーでメッセージを暗号化してください。PGPキーは [Microsoft Security Response Center PGP Keyページ](https://aka.ms/security.md/msrc/pgp) からダウンロードできます。
+ログインせずに報告する場合は、次の宛先にメールを送信してください： [secure@microsoft.com](mailto:secure@microsoft.com)。可能であれば、PGP キーを使ってメッセージを暗号化してください。キーは次のページからダウンロードできます： [Microsoft Security Response Center の PGP キーページ](https://aka.ms/security.md/msrc/pgp).
 
-通常、24時間以内に返信いたします。もし何らかの理由で返信がない場合は、メールで再度ご連絡いただき、当初のメッセージが届いているかご確認ください。詳細は [microsoft.com/msrc](https://www.microsoft.com/msrc) にてご覧いただけます。
+24 時間以内に返信が届くはずです。何らかの理由で返信がない場合は、最初のメッセージが届いていることを確認するため、メールでお問い合わせください。詳細については、次をご覧ください： [microsoft.com/msrc](https://www.microsoft.com/msrc). 
 
-以下の情報をできるだけご提供いただくと、問題の性質や範囲をより正確に把握しやすくなります：
+以下に記載されている情報を、 (可能な範囲でできるだけ詳しく) お知らせください。問題の性質と範囲をより正確に把握するために役立ちます：
 
-* 問題の種類（例：バッファオーバーフロー、SQLインジェクション、クロスサイトスクリプティングなど）
-* 問題が発生しているソースファイルのフルパス
-* 影響を受けるソースコードの場所（タグ、ブランチ、コミット、または直接のURL）
+* 問題の種類 (例：バッファーオーバーフロー、SQL インジェクション、クロスサイトスクリプティングなど)
+* 問題の発現に関連するソースファイル(複数可) の完全なパス
+* 影響を受けるソースコードの場所 (タグ/ブランチ/コミットまたは直接 URL)
 * 問題を再現するために必要な特別な設定
 * 問題を再現するための手順
-* 証明概念やエクスプロイトコード（可能な場合）
-* 問題の影響範囲、攻撃者がどのように悪用できるか
+* 概念実証コードまたはエクスプロイトコード (可能であれば)
+* 攻撃者が問題をどのように悪用する可能性があるかを含む、問題の影響
 
-これらの情報は、報告内容の迅速な評価に役立ちます。
+これらの情報があると、報告をより迅速にトリアージできます。
 
-バグバウンティプログラムに報告される場合、より詳細な報告は報奨金の増額につながる可能性があります。詳細は当社の [Microsoft Bug Bounty Program](https://aka.ms/security.md/msrc/bounty) ページをご覧ください。
+バグ報奨金について報告する場合、より完全な報告は、より高額な報奨金につながる可能性があります。現在実施中のプログラムの詳細については、 [Microsoft Bug Bounty Program](https://aka.ms/security.md/msrc/bounty) ページをご覧ください。
 
-## 推奨言語
+## 優先言語
 
-すべてのやり取りは英語で行うことを推奨しています。
+すべてのやり取りは英語で行うことを推奨します。
 
 ## ポリシー
 
-Microsoftは[Coordinated Vulnerability Disclosure](https://aka.ms/security.md/cvd)の原則に従っています。
+Microsoft は、次の原則に従っています： [脆弱性の協調的な開示](https://aka.ms/security.md/cvd).
 
-**免責事項**：  
-本書類はAI翻訳サービス「[Co-op Translator](https://github.com/Azure/co-op-translator)」を使用して翻訳されました。正確性を期しておりますが、自動翻訳には誤りや不正確な部分が含まれる可能性があります。原文の言語によるオリジナル文書が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や誤訳についても、当方は責任を負いかねます。
+<!-- END MICROSOFT SECURITY.MD BLOCK -->
+
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**免責事項**：
+本書類は AI 翻訳サービス [Co-op Translator](https://github.com/Azure/co-op-translator) を使用して翻訳されています。正確性を期していますが、自動翻訳には誤りや不正確な部分が含まれる可能性があることをご承知おきください。原文の原語版が正式な情報源とみなされるべきです。重要な情報については、専門の人間による翻訳を推奨します。本翻訳の利用により生じたいかなる誤解や解釈違いについても、当方は責任を負いかねます。
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

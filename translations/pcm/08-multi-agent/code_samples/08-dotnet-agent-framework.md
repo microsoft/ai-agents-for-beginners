@@ -2,22 +2,22 @@
 
 ## 📋 Wetin You Go Learn
 
-Dis notebook dey show how to build sophisticated enterprise-grade multi-agent systems wit Microsoft Agent Framework for .NET and Microsoft Foundry (Responses API). You go learn how to coordinate plenty specialized agents wey dey work together through structured workflows, while you dey use .NET enterprise features to build solutions wey ready for production.
+Dis notebook go show you how to build sophisticated enterprise-grade multi-agent systems wit Microsoft Agent Framework for .NET and Microsoft Foundry (Responses API). You go learn how to coordinate plenty specialized agents wey dey work together through structured workflows, using .NET enterprise features to build solutions wey ready for production.
 
-**Enterprise Multi-Agent Skills Wey You Go Build:**
-- 👥 **Agent Collaboration**: Type-safe agent coordination wit compile-time validation
-- 🔄 **Workflow Orchestration**: Declarative workflow definition wit .NET async patterns
-- 🎭 **Role Specialization**: Strongly-typed agent personalities and expertise domains
-- 🏢 **Enterprise Integration**: Production-ready patterns wit monitoring and error handling
+**Enterprise Multi-Agent Capabilities Wey You Go Build:**
+- 👥 **Agent Collaboration**: Agent coordination wey get type safety and compile-time validation
+- 🔄 **Workflow Orchestration**: Declarative workflow definition wey use .NET async patterns
+- 🎭 **Role Specialization**: Agent personalities and areas of expertise wey get strong types
+- 🏢 **Enterprise Integration**: Patterns wey ready for production, with monitoring and error handling
 
-## ⚙️ Wetin You Need & Setup
+## ⚙️ Wetin You Need and Setup
 
-Di agents for dis sample dey run inside di process. Dem dey call di project Responses API to run model inference; dem no be agent versions wey dem register for Foundry. Di pinned SDK packages mark some Responses and tool types as experimental; di examples explicitly opt in to those diagnostics.
+Di agents for dis sample dey run inside di process. Dem dey call di project Responses API to make model inference; dem no be registered agent versions for Foundry. Di SDK packages wey dem pin mark some Responses and tool types as experimental; di examples explicitly opt in to those diagnostics.
 
 **Development Environment:**
 - .NET 10 SDK or higher
-- Visual Studio wey support .NET 10 or VS Code wit C# extension
-- Microsoft Foundry project wey get Responses-capable model deployment; sign in wit `az login`
+- Visual Studio wey support .NET 10 or VS Code wey get C# extension
+- Microsoft Foundry project wey get model deployment wey fit use Responses; sign in wit `az login`
 
 **NuGet Packages Wey You Need:**
 ```xml
@@ -28,7 +28,7 @@ Di agents for dis sample dey run inside di process. Dem dey call di project Resp
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Environment configuration** (shell variables or one untracked `.env`):
+**Environment configuration** (shell variables or an untracked `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -37,7 +37,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Code Sample
 
-You fit find di complete working code for dis lesson for di C# file wey dey come wit am: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Di complete working code for dis lesson dey inside di accompanying C# file: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 To run di sample:
 
@@ -57,26 +57,26 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Wetin Dis Sample Dey Show
 
-Dis multi-agent workflow system dey create hotel travel recommendation service wit two specialized agents:
+Dis multi-agent workflow system dey create hotel travel recommendation service wey get two specialized agents:
 
 1. **FrontDesk Agent**: Travel agent wey dey recommend activities and places
-2. **Concierge Agent**: Dey review recommendations to make sure say di experiences dey authentic and no be tourist traps
+2. **Concierge Agent**: E dey review recommendations to make sure say dem genuine and no be tourist-trap experiences
 
 Di agents dey work together for one workflow wey:
 - Di FrontDesk agent dey receive di first travel request
 - Di Concierge agent dey review and improve di recommendation
-- Di workflow dey send responses as dem dey happen
+- Di workflow dey stream responses as dem happen
 
-## Main Ideas
+## Main Concepts
 
 ### Agent Coordination
-Di sample dey show type-safe agent coordination wey dey use Microsoft Agent Framework wit compile-time validation.
+Dis sample dey show agent coordination wey get type safety, using Microsoft Agent Framework with compile-time validation.
 
 ### Workflow Orchestration
-E dey use declarative workflow definition wit .NET async patterns to connect plenty agents for one pipeline.
+E dey use declarative workflow definition with .NET async patterns to connect plenty agents for one pipeline.
 
 ### Streaming Responses
-E dey stream agent responses for real time wit async enumerables and event-driven architecture.
+E dey make agent responses stream in real time, using async enumerables and event-driven architecture.
 
 ### Enterprise Integration
 E dey show patterns wey ready for production, including:

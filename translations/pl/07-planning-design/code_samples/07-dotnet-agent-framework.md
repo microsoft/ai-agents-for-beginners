@@ -1,18 +1,18 @@
-# 🎯 Wzorce planowania i projektowania z Microsoft Foundry (Responses API) (.NET)
+# 🎯 Wzorce planowania i projektowania za pomocą Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Cele nauki
 
-Ten notatnik przedstawia wzorce planowania i projektowania klasy korporacyjnej, służące do tworzenia inteligentnych agentów przy użyciu Microsoft Agent Framework w .NET z Microsoft Foundry (Responses API). Nauczysz się tworzyć agentów, którzy potrafią rozkładać złożone problemy na części, planować rozwiązania wieloetapowe i realizować zaawansowane przepływy pracy z wykorzystaniem funkcji korporacyjnych .NET.
+Ten notes przedstawia wzorce planowania i projektowania klasy korporacyjnej, służące do tworzenia inteligentnych agentów za pomocą Microsoft Agent Framework w .NET z Microsoft Foundry (Responses API). Nauczysz się tworzyć agentów, którzy potrafią rozkładać złożone problemy na części, planować rozwiązania wieloetapowe i realizować zaawansowane przepływy pracy z wykorzystaniem funkcji korporacyjnych .NET.
 
 ## ⚙️ Wymagania wstępne i konfiguracja
 
-Agenci w tym przykładzie działają w ramach procesu. Wywołują projektowe Responses API w celu uzyskania wyników modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie włączają obsługę tych diagnostyk.
+Agenci w tym przykładzie działają w procesie. Wywołują projekt Responses API w celu wnioskowania modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie akceptują te ostrzeżenia diagnostyczne.
 
 **Środowisko programistyczne:**
 - .NET 10 SDK lub nowszy
-- Visual Studio z obsługą .NET 10 lub VS Code z rozszerzeniem C#
-- Subskrypcja platformy Azure z projektem Microsoft Foundry i wdrożeniem modelu obsługującym Responses
-- Interfejs wiersza polecenia platformy Azure — zaloguj się za pomocą `az login`
+- Visual Studio z obsługą .NET 10 lub VS Code z C# rozszerzeniem
+- Subskrypcja platformy Azure z projektem Microsoft Foundry i wdrożeniem modelu obsługującego Responses
+- Azure CLI — zaloguj się za pomocą `az login`
 
 **Wymagane zależności:**
 ```xml
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Uruchamianie kodu
 
-Ta lekcja zawiera implementację .NET Single File App. Aby ją uruchomić:
+Ta lekcja zawiera implementację aplikacji .NET Single File App. Aby ją uruchomić:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementacja kodu
 
-Pełna implementacja jest dostępna w `07-dotnet-agent-framework.cs` i przedstawia:
+Pełna implementacja jest dostępna w `07-dotnet-agent-framework.cs`, która demonstruje:
 
 - Wczytywanie konfiguracji środowiska za pomocą DotNetEnv
 - Konfigurowanie klienta Microsoft Foundry i tworzenie agenta AI za pomocą `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Definiowanie modeli danych o określonej strukturze (Plan i TravelPlan) z serializacją JSON
-- Tworzenie agenta AI z ustrukturyzowanym wynikiem przy użyciu schematu JSON
+- Tworzenie agenta AI z ustrukturyzowanym wyjściem przy użyciu schematu JSON
 - Wykonywanie żądań planowania z odpowiedziami bezpiecznymi pod względem typów
 
 ## Kluczowe pojęcia
 
-### Planowanie ze strukturalnie określonymi modelami typów
+### Ustrukturyzowane planowanie z modelami bezpiecznymi pod względem typów
 
-Agent używa klas C# do definiowania struktury wyników planowania:
+Agent używa języka C# klas do definiowania struktury wyników planowania:
 
 ```csharp
 public class Plan
@@ -107,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Instrukcje dla agenta planującego
 
-Planista otrzymuje instrukcje dotyczące kierowania zadań za pośrednictwem `ChatOptions.Instructions` i używa ich do przydzielania podzadań agentom wymienionym poniżej.
+Planista otrzymuje instrukcje dotyczące kierowania za pośrednictwem `ChatOptions.Instructions` i wykorzystuje je do przydzielania podzadań wymienionym poniżej agentom.
 
-- FlightBooking: rezerwowanie lotów i przekazywanie informacji o lotach
-- HotelBooking: rezerwowanie hoteli i przekazywanie informacji o hotelach
-- CarRental: rezerwowanie samochodów i przekazywanie informacji o wynajmie samochodów
-- ActivitiesBooking: rezerwowanie atrakcji i przekazywanie informacji o atrakcjach
-- DestinationInfo: przekazywanie informacji o miejscach docelowych
+- FlightBooking: rezerwowanie lotów i udzielanie informacji o lotach
+- HotelBooking: rezerwowanie hoteli i udzielanie informacji o hotelach
+- CarRental: rezerwowanie samochodów i udzielanie informacji o wynajmie samochodów
+- ActivitiesBooking: rezerwowanie atrakcji i udzielanie informacji o aktywnościach
+- DestinationInfo: udzielanie informacji o miejscach docelowych
 - DefaultAgent: obsługa ogólnych żądań
 
 ## Oczekiwany wynik
 
-Po uruchomieniu agenta z żądaniem zaplanowania podróży przeanalizuje on żądanie i wygeneruje ustrukturyzowany plan z odpowiednimi przydziałami zadań wyspecjalizowanym agentom, sformatowany jako JSON zgodny ze schematem TravelPlan.
+Po uruchomieniu agenta z prośbą o zaplanowanie podróży przeanalizuje on żądanie i wygeneruje ustrukturyzowany plan z odpowiednimi zadaniami przypisanymi wyspecjalizowanym agentom, sformatowany jako JSON zgodny ze schematem TravelPlan.
 
 ---
 

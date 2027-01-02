@@ -1,25 +1,25 @@
-# 🤝 Systèmes d'atelier multi-agents d'entreprise (.NET)
+# 🤝 Systèmes de workflow multi-agents pour les entreprises (.NET)
 
-## 📋 Objectifs d'apprentissage
+## 📋 Objectifs d’apprentissage
 
-Ce notebook montre comment créer des systèmes multi-agents sophistiqués de niveau entreprise à l’aide de Microsoft Agent Framework en .NET avec Microsoft Foundry (API Responses). Vous apprendrez à orchestrer plusieurs agents spécialisés qui collaborent au sein de workflows structurés, en tirant parti des fonctionnalités d’entreprise de .NET pour créer des solutions prêtes pour la production.
+Ce notebook montre comment créer des systèmes multi-agents sophistiqués de niveau entreprise à l’aide de Microsoft Agent Framework dans .NET avec Microsoft Foundry (Responses API). Vous apprendrez à orchestrer plusieurs agents spécialisés collaborant au sein de workflows structurés, en tirant parti des fonctionnalités d’entreprise de .NET pour créer des solutions prêtes pour la production.
 
-**Capacités multi-agents d'entreprise que vous allez construire :**
-- 👥 **Collaboration des agents** : Coordination d'agents typée avec validation à la compilation
-- 🔄 **Orchestration de workflows** : Définition déclarative de workflows avec les patterns async de .NET
-- 🎭 **Spécialisation des rôles** : Personnalités d'agents fortement typées et domaines d'expertise
-- 🏢 **Intégration entreprise** : Patterns prêts pour la production avec surveillance et gestion des erreurs
+**Fonctionnalités multi-agents d’entreprise que vous allez créer:**
+- 👥 **Collaboration entre agents**: Coordination des agents avec vérification des types à la compilation
+- 🔄 **Orchestration des workflows**: Définition déclarative des workflows avec les modèles asynchrones de .NET
+- 🎭 **Spécialisation des rôles**: Personnalités et domaines d’expertise des agents fortement typés
+- 🏢 **Intégration en entreprise**: Modèles prêts pour la production, avec surveillance et gestion des erreurs
 
 ## ⚙️ Prérequis et configuration
 
-Les agents de cet exemple s’exécutent dans le processus. Ils appellent l’API Responses du projet pour l’inférence du modèle ; ils ne sont pas des versions d’agents enregistrées dans Foundry. Les packages SDK épinglés marquent certains types Responses et d’outils comme expérimentaux ; les exemples activent explicitement ces diagnostics.
+Les agents de cet exemple s’exécutent en processus. Ils appellent l’API Responses du projet pour l’inférence du modèle ; il ne s’agit pas de versions d’agents enregistrées dans Foundry. Les packages SDK épinglés signalent certains types Responses et d’outils comme expérimentaux ; les exemples activent explicitement la prise en compte de ces diagnostics.
 
-**Environnement de développement :**
+**Environnement de développement:**
 - SDK .NET 10 ou version ultérieure
-- Visual Studio prenant en charge .NET 10 ou VS Code avec l’extension C#
+- Visual Studio prenant en charge .NET 10 ou VS Code avec C# extension
 - Projet Microsoft Foundry avec un déploiement de modèle compatible avec Responses ; connectez-vous avec `az login`
 
-**Packages NuGet requis :**
+**Packages NuGet requis:**
 ```xml
 <PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
 <PackageReference Include="Azure.Identity" Version="1.21.0" />
@@ -28,7 +28,7 @@ Les agents de cet exemple s’exécutent dans le processus. Ils appellent l’AP
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Configuration de l’environnement** (variables shell ou `.env` non suivi) :
+**Configuration de l’environnement** (variables d’environnement du shell ou un fichier non suivi `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -37,53 +37,53 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Exemple de code
 
-Le code complet fonctionnel pour cette leçon est disponible dans le fichier C# joint : [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Le code complet et fonctionnel de cette leçon est disponible dans le fichier C# fichier : [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Pour exécuter l'exemple :
+Pour exécuter l’exemple :
 
 ```bash
-# Rendre le fichier exécutable (Linux/macOS)
+# Make the file executable (Linux/macOS)
 chmod +x 08-dotnet-agent-framework.cs
 
-# Exécuter l'exemple
+# Run the sample
 ./08-dotnet-agent-framework.cs
 ```
 
-Ou en utilisant le CLI .NET :
+Ou avec l’interface en ligne de commande .NET :
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Ce que cet exemple démontre
+## Ce que montre cet exemple
 
-Ce système de workflow multi-agents crée un service de recommandation de voyages hôteliers avec deux agents spécialisés :
+Ce workflow multi-agents crée un service de recommandations de voyage et d’hôtels avec deux agents spécialisés :
 
-1. **Agent FrontDesk** : un agent de voyage qui fournit des recommandations d'activités et de lieux
-2. **Agent Concierge** : révise les recommandations pour garantir des expériences authentiques, non touristiques
+1. **Agent FrontDesk**: Un agent de voyage qui propose des activités et des lieux à découvrir
+2. **Agent Concierge**: Vérifie les recommandations pour garantir des expériences authentiques et loin des sentiers battus
 
-Les agents travaillent ensemble dans un workflow où :
-- L'agent FrontDesk reçoit la demande de voyage initiale
-- L'agent Concierge révise et affine la recommandation
+Les agents collaborent dans un workflow où :
+- L’agent FrontDesk reçoit la demande de voyage initiale
+- L’agent Concierge examine et affine la recommandation
 - Le workflow diffuse les réponses en temps réel
 
 ## Concepts clés
 
 ### Coordination des agents
-L'exemple montre une coordination d'agents typée utilisant Microsoft Agent Framework avec validation à la compilation.
+Cet exemple montre comment coordonner des agents de manière sûre du point de vue des types avec Microsoft Agent Framework et une vérification à la compilation.
 
-### Orchestration de workflows
-Utilise une définition déclarative de workflow avec les patterns async de .NET pour connecter plusieurs agents en pipeline.
+### Orchestration des workflows
+Utilise une définition déclarative des workflows et les modèles asynchrones de .NET pour relier plusieurs agents dans un pipeline.
 
-### Diffusion en continu des réponses
-Implémente la diffusion en temps réel des réponses des agents en utilisant des énumérables async et une architecture événementielle.
+### Réponses en continu
+Met en œuvre la diffusion en temps réel des réponses des agents à l’aide d’énumérables asynchrones et d’une architecture pilotée par les événements.
 
 ### Intégration en entreprise
-Montre des patterns prêts pour la production incluant :
-- Configuration via variables d'environnement
+Présente des modèles prêts pour la production, notamment :
+- Configuration par variables d’environnement
 - Gestion sécurisée des identifiants
 - Gestion des erreurs
-- Traitement asynchrone d'événements
+- Traitement asynchrone des événements
 
 ---
 

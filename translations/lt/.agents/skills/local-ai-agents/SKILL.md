@@ -1,40 +1,55 @@
 ---
 name: local-ai-agents
 license: MIT
+description: 'Kurkite vietiniu principu veikiančius DI agentus, kurie veikia tik kūrėjo
+  darbo stotyje su „Microsoft Foundry Local“ ir „Qwen“ modeliais, palaikančiais funkcijų
+  iškvietimą. Aprašomi maži kalbos modeliai (SLM), su „OpenAI“ suderinamas vietinis
+  galinis punktas, smėliadėžėje veikiantys vietiniai įrankiai, vietinis RAG su „Chroma“,
+  vietiniai MCP serveriai, hibridinis maršrutizavimas į debesiją ir vietoje, taip
+  pat privatumo, kainos ir veikimo neprisijungus kompromisai. Remiamasi 17-ąja „AI
+  Agents for Beginners“ pamoka. NAUDOKITE, KAI REIKIA: paleisti agentą vietoje, agento,
+  veikiančio neprisijungus, įrenginyje veikiančio agento, „Foundry Local“, „Qwen“
+  funkcijų iškvietimo, vietinio įrankių iškvietimo, vietinio RAG, „Chroma“ vektorinės
+  duomenų bazės, vietinio MCP serverio, privatumą užtikrinančio agento, hibridinio
+  vietinio ir debesijos agento, mažo kalbos modelio agento, inžinerijos asistento
+  mano kompiuteryje. NENAUDOKITE, KAI REIKIA: diegti agentus debesijoje dideliu mastu
+  (naudokite deploying-scalable-agents / 16-ąją pamoką), susipažinti su pagrindine
+  agento kūrimo koncepcija (01 pamoka), „Foundry“ (debesijoje) talpinamų agentų, GPU
+  klasterio / serverio pusės išvadų vykdymo infrastruktūros paruošimo.'
 ---
-# Vietinių AI agentų kūrimas naudojant Foundry Local ir Qwen
+# Vietinių DI agentų kūrimas naudojant „Foundry Local“ ir „Qwen“
 
-> Papildomas įgūdis [17 pamokai – Vietinių AI agentų kūrimas](../../../17-creating-local-ai-agents/README.md).
-> Naudokite jį, kad padėtumėte mokiniui sukurti agentą, kuris mąsto, kviečia įrankius ir ieško
-> dokumentacijos visiškai savo mašinoje — be debesijos spėjimo. Kiekvieną
-> rekomendaciją pagrįskite pamokos turiniu ir vykdomu užrašu.
+> Pagalbinis įgūdis, skirtas [17 pamoka – vietinių DI agentų kūrimas](../../../17-creating-local-ai-agents/README.md).
+> Naudokite jį, kad padėtumėte besimokančiajam sukurti agentą, kuris samprotauja, iškviečia įrankius ir ieško
+> dokumentacijoje vien savo kompiuteryje — be debesijos išvadų. Kiekvieną
+> rekomendaciją pagrįskite pamokos turiniu ir vykdomu bloknotu.
 
-## Trigeriai
+## Aktyvinimo sąlygos
 
-Aktyvinkite šį įgūdį, kai mokinys nori:
-- Vykdyti agentą **visiškai įrenginyje**, siekiant privatumo, kaštų ar neprisijungimo priežasčių.
-- Tiekti modelį lokaliai su **Foundry Local** ir prisijungti per su OpenAI suderinamą pabaigos tašką.
-- Naudoti **Qwen funkcijų kvietimo** modelį patikimam vietinių įrankių kvietimui.
-- Pridėti **vietinį RAG** (Chroma) arba **vietinį MCP serverį**.
-- Sukurti **hibridinę** vietinę/debesijos maršrutizacijos strategiją.
+Aktyvuokite šį įgūdį, kai besimokantysis nori:
+- Vykdyti agentą **visiškai įrenginyje** dėl privatumo, išlaidų ar galimybės dirbti neprisijungus.
+- Pateikti modelį vietoje naudojant **Foundry Local** ir prisijungti per su „OpenAI“ suderinamą galinį punktą.
+- Naudoti **„Qwen“ modelį, palaikantį funkcijų iškvietimą,** patikimiems vietiniams įrankių iškvietimams valdyti.
+- Pridėti **vietinį RAG** („Chroma“) arba **vietinį MCP serverį**.
+- Sukurti **hibridinę** vietinio ir/debesijos maršrutizavimo strategiją.
 
-## Pagrindinis mentalinis modelis
+## Pagrindinis principas
 
-SLM keičia aprėptį į naudą privatumo, kainos ir neprisijungimo veikimui. Laiminti
-strategija: **leisti SLM orkestruoti ir leisti įrankiams atlikti sunkų darbą.** The
-modelis *neturi žinoti* kodo bazės — jam reikia žinoti, kada iškviesti
-`read_file` ir `search_docs`. Tai atitinka SLM stiprybę (ribotus sprendimus
-, tokius kaip įrankių pasirinkimas) ir pašalina jo silpnybę (platus žinių spektras, ilgos daugiapakopės
-išvados).
+Mažasis kalbos modelis (SLM) dėl privatumo, kainos ir galimybės veikti neprisijungus nusileidžia platesnėmis galimybėmis. Geriausia
+strategija: **leiskite SLM koordinuoti darbą, o sunkų darbą patikėkite įrankiams.** Modeliui
+nereikia *išmanyti* kodo bazės — jam reikia žinoti, kada iškviesti
+`read_file` ir `search_docs`. Taip išnaudojamos SLM stiprybės: ribotos apimties sprendimai (ribotos apimties
+pavyzdžiui, įrankio pasirinkimas,) ir išvengiama jo silpnybių: (plačių žinių, ilgo kelių žingsnių
+samprotavimo.).
 
-## Kodėl būtent šios dalys
+## Kodėl pasirinktos būtent šios dalys
 
-- **Foundry Local** atveria **OpenAI suderinamą HTTP galinį tašką**, taigi debesų agento kodas tereikalauja pakeisti `base_url` (ir naudoti vietinį vietos užimtumo API raktą). Taip pat automatiškai pasirenka geriausią mašinos versiją (CPU/GPU/NPU).
-- **Qwen** modeliai yra treniruojami funkcijų iškvietimui ir nuosekliai generuoja gerai suformuotus įrankių kvietimus — būtent tai virtina vietinį *chat* modelį į vietinį *agentą*.
-- **Chroma** veikia proceso viduje ir saugo vektorius diske, todėl visas RAG procesas (įterpimas → saugojimas → paieška → išvados) lieka vietinis.
-- **MCP** yra transportas, o ne debesų paslauga: MCP serverį galima paleisti vietoje per `stdio`.
+- **Foundry Local** teikia **su „OpenAI“ suderinamą HTTP galinį punktą,**, todėl debesijos agento kodą galima perkelti pakeitus tik `base_url` (ir panaudojus vietinį fiktyvų API raktą). Be to, ji automatiškai parenka geriausią įrenginio (CPU/GPU/NPU) .
+- **„Qwen“** modeliai išmokyti iškviesti funkcijas ir nuosekliai pateikia tinkamai suformuotus įrankių iškvietimus — būtent tai vietinį *pokalbių* modelį paverčia vietiniu *agentu*.
+- **„Chroma“** veikia tame pačiame procese ir saugo vektorius diske, todėl visas RAG procesas (įterpti → išsaugoti → gauti → samprotauti) lieka vietinis.
+- **MCP** yra duomenų perdavimo protokolas, o ne debesijos paslauga: MCP serveris gali veikti vietoje per `stdio`.
 
-## Būtinos nustatymo sąlygos
+## Pagrindiniai sąrankos reikalavimai
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +70,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-Apie 8 GB RAM yra realus minimumas; GPU/NPU padeda, bet nėra būtinas.
+~8 GB RAM yra realistiškas minimumas; GPU arba/NPU padeda, bet nėra būtinas.
 
-## Pagrindinės modelio atkuriamos schemos
+## Svarbiausi šablonai, kuriuos reikia atkurti
 
-Nurodykite mokiniui užduočių knygutę
+Nukreipkite besimokantįjį į bloknotą
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Saugūs įrankiai**: kiekvienas failo įrankis tikrina kelius ir nepriima nieko, kas nėra viename projekto šakniniame kataloge — net vietoje įrankis veikia su naudotojo leidimais.
-- **Įrankių kvietimo ciklas**: registruokite įrankius pagal OpenAI įrankių schemą, vykdykite užklausimus vietoje, grąžinkite rezultatus, kartokite, kol gaunama galutinė atsakymas.
-- **Vietinis RAG**: įrašykite dokumentus į Chroma kolekciją; `search_docs` grąžina top-k dalių.
-- **Vietinis MCP**: prisijunkite prie vietinio serverio per `stdio`; apribokite prieigos sritį projekto katalogui ir patikrinkite jo išvestis.
+- **Izoliuoti įrankiai**: kiekvienas failų įrankis nustato kelią ir atmeta visus kelius, esančius už vieno projekto šakninio katalogo ribų — net ir vietoje įrankis veikia su naudotojo teisėmis.
+- **Įrankių iškvietimo ciklas**: užregistruokite įrankius pagal „OpenAI“ įrankių schemą, vykdykite prašomus įrankius vietoje, grąžinkite rezultatus ir kartokite, kol bus pateiktas galutinis atsakymas.
+- **Vietinis RAG**: įkelkite dokumentus į „Chroma“ kolekciją; `search_docs` grąžina k geriausiai atitinkančių fragmentų.
+- **Vietinis MCP**: prisijunkite prie vietinio serverio per `stdio`; apribokite prieigą vieno projekto katalogu ir patikrinkite jo rezultatus.
 
-## Hibridinis maršrutavimas (vietinis kaip viena iš modelių)
+## Hibridinis maršrutizavimas (vietinis modelis yra vienas iš modelių)
 
 | Situacija | Kur vykdoma |
 |-----------|---------------|
 | Jautrūs duomenys / neprisijungus | Vietinis SLM |
-| Paprasta, ribota užduotis | Vietinis SLM (pigus, greitas) |
-| Sudėtingas daugiapakopis mąstymas su ne jautriais duomenimis | Debesų modelis |
-| Debesų gedimas | Vietinis SLM (sklandus prastėjimas) |
+| Paprasta, ribotos apimties užduotis | Vietinis SLM (nebrangu, greita) |
+| Sudėtingas kelių žingsnių samprotavimas su nejautriais duomenimis | Debesijos modelis |
+| Debesijos paslaugos sutrikimas | Vietinis SLM (sklandus veikimo pablogėjimas) |
 
-Tai atspindi 16-os pamokos modelių maršrutavimo idėją, kur darbo stotis yra viena
-iš maršrutų. Pasirinkite kūrimo sprendimus, kurie nukreipia atgal į vietinį
-modelį, kad agentas blogėtų kokybės atžvilgiu, bet nesugestų visiškai.
+Tai atspindi 16 pamokoje aptartą modelių maršrutizavimo idėją, kai darbo stotis yra vienas
+iš maršrutų. Rinkitės sprendimus, kurie, sutrikus veikimui, pereina prie vietinio modelio, kad agento
+kokybė suprastėtų, o ne jis visai nustotų veikti.
 
-## Pagalbinės priemonės asistentui
+## Asistento apsaugos priemonės
 
-- Laikykite kiekvieną failų/įrankių operaciją apribotą į saugų projekto katalogą.
-- Nesisiųskite kodo ar duomenų į debesį, jei mokinio deklaruotas tikslas yra privatumas/neprisijungimas — išlaikykite visą procesą vietinį.
-- Nustatykite realistiškus lūkesčius dėl SLM kokybės; pasikliaukite įrankiais ir RAG, o ne modelio atmintimi.
-- Atminkite, kad 17-oje pamokoje nėra **Foundry Responses** galinio taško, taigi debesų bandomasis veiksmas netaikomas — patikrinkite paleidę užduočių knygutę vietoje.
+- Kiekvieną failų/įrankio veiksmą apribokite izoliuotu projekto katalogu.
+- Nesiųskite kodo ar duomenų į debesiją, jei besimokančiojo nurodytas tikslas yra privatumas ar darbas/neprisijungus — visas procesas turi vykti vietoje.
+- Nustatykite realistiškus lūkesčius dėl SLM kokybės; remkitės įrankiais ir RAG, o ne modelio įsimintomis žiniomis.
+- Atkreipkite dėmesį, kad 17 pamokoje nėra **jokio** „Foundry Responses“ galinio punkto, todėl debesijos patikros veiksmas netaikomas — patikrinkite vykdydami bloknotą vietoje.
 
 ---
 

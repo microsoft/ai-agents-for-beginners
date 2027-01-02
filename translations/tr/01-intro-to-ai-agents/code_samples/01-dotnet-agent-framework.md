@@ -1,33 +1,33 @@
-# 🌍 Microsoft Agent Framework ile Yapay Zekâ Seyahat Asistanı (.NET)
+# 🌍 Microsoft Agent Framework ile Yapay Zekâ Seyahat Ajanı (.NET)
 
 ## 📋 Senaryoya Genel Bakış
 
-Bu örnek, .NET için Microsoft Agent Framework'ü kullanarak akıllı bir seyahat planlama aracısının nasıl oluşturulacağını gösterir. Aracı, dünyanın dört bir yanındaki rastgele destinasyonlar için kişiselleştirilmiş günübirlik gezi programlarını otomatik olarak oluşturabilir.
+Bu örnek, .NET için Microsoft Agent Framework'ü kullanarak akıllı bir seyahat planlama ajanının nasıl oluşturulacağını gösterir. Ajan, dünyanın dört bir yanındaki rastgele destinasyonlar için kişiselleştirilmiş günübirlik gezi programlarını otomatik olarak oluşturabilir.
 
 ### Temel Yetenekler:
 
 - 🎲 **Rastgele Destinasyon Seçimi**: Tatil yerlerini seçmek için özel bir araç kullanır
 - 🗺️ **Akıllı Gezi Planlama**: Gün gün ayrıntılı gezi programları oluşturur
-- 🔄 **Gerçek Zamanlı Akış**: Hem anlık hem de akış yanıtlarını destekler
-- 🛠️ **Özel Araç Entegrasyonu**: Aracı yeteneklerinin nasıl genişletileceğini gösterir
+- 🔄 **Gerçek Zamanlı Akış**: Hem anında hem de akış yanıtlarını destekler
+- 🛠️ **Özel Araç Tümleştirmesi**: Ajanın yeteneklerinin nasıl genişletileceğini gösterir
 
 ## 🔧 Teknik Mimari
 
 ### Temel Teknolojiler
 
-- **Microsoft Agent Framework**: Yapay zekâ aracısı geliştirme için en yeni .NET uygulaması
+- **Microsoft Agent Framework**: Yapay zekâ ajanı geliştirme için en yeni .NET uygulaması
 - **Microsoft Foundry (Responses API)**: Model çıkarımı için Microsoft Foundry Responses API'yi kullanır
-- **Azure Identity**: ile güvenli oturum açma `AzureCliCredential` (`az login`)
+- **Azure Identity**: Güvenli oturum açma yöntemi: `AzureCliCredential` (`az login`)
 - **Güvenli Yapılandırma**: Ortam tabanlı uç nokta yönetimi
 
 ### Temel Bileşenler
 
-1. **AIAgent**: Konuşma akışını yöneten ana aracı düzenleyicisi
-2. **Özel Araçlar**: `GetRandomDestination()` aracı tarafından kullanılabilen function
-3. **Responses İstemcisi**: Microsoft Foundry Responses tabanlı konuşma arayüzü
-4. **Akış Desteği**: Gerçek zamanlı yanıt oluşturma yetenekleri
+1. **AIAgent**: Konuşma akışını yöneten ana ajan düzenleyicisi
+2. **Özel Araçlar**: `GetRandomDestination()` ajanın kullanımına sunulan function
+3. **Responses İstemcisi**: Microsoft Foundry Responses tabanlı konuşma arabirimi
+4. **Akış Desteği**: Gerçek zamanlı yanıt oluşturma özellikleri
 
-### Entegrasyon Deseni
+### Tümleştirme Deseni
 
 ```mermaid
 graph LR
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 Başlarken
 
-Bu örnekteki aracılar süreç içinde çalışır. Model çıkarımı için projenin Responses API'sini çağırırlar; Foundry'de kayıtlı aracı sürümleri değildirler. Sabitlenmiş SDK paketlerindeki bazı Responses ve araç türleri deneyseldir; örnekler bu tanılama iletilerini açıkça etkinleştirir.
+Bu örnekteki ajanlar işlem içinde çalışır. Model çıkarımı için projenin Responses API'sini çağırırlar; Foundry'de kayıtlı ajan sürümleri değildirler. Sabitlenmiş SDK paketlerindeki bazı Responses ve araç türleri deneyseldir; örnekler bu tanılamalara açıkça izin verir.
 
-### Ön Koşullar
+### Önkoşullar
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) veya üzeri
 - Bir [Azure aboneliği](https://azure.microsoft.com/free/) Microsoft Foundry projesi ve Responses destekleyen bir model dağıtımı içeren
-- Şu [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) ile oturum açın `az login`
+- Azure CLI [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — şu komutla oturum açın: `az login`
 
 ### Gerekli Ortam Değişkenleri
 
@@ -68,7 +68,7 @@ az login
 
 ### Örnek Kod
 
-Kod örneğini çalıştırmak için,
+Kod örneğini çalıştırmak için
 
 ```bash
 # zsh/bash
@@ -84,12 +84,12 @@ dotnet run ./01-dotnet-agent-framework.cs
 
 Tam kod için [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) dosyasına bakın.
 
-## 🎓 Temel Çıkarımlar
+## 🎓 Önemli Çıkarımlar
 
-1. **Aracı Mimarisi**: Microsoft Agent Framework, .NET'te yapay zekâ aracıları oluşturmak için temiz ve tür güvenli bir yaklaşım sunar
-2. **Araç Entegrasyonu**: ile işaretlenmiş işlevler `[Description]` aracı için kullanılabilir araçlara dönüşür
+1. **Ajan Mimarisi**: Microsoft Agent Framework, .NET'te yapay zekâ ajanları oluşturmak için temiz ve tür güvenli bir yaklaşım sunar
+2. **Araç Tümleştirmesi**: Şu özniteliklerle işaretlenmiş işlevler `[Description]` ajanın kullanabileceği araçlara dönüşür
 3. **Yapılandırma Yönetimi**: Ortam değişkenleri ve güvenli kimlik bilgisi yönetimi, .NET en iyi uygulamalarına uygundur
-4. **Microsoft Foundry Responses API**: Aracı, Azure.AI.Projects SDK aracılığıyla Microsoft Foundry Responses API'sini kullanır
+4. **Microsoft Foundry Responses API**: Ajan, Azure.AI.Projects SDK aracılığıyla Microsoft Foundry Responses API'sini kullanır
 
 ## 🔗 Ek Kaynaklar
 

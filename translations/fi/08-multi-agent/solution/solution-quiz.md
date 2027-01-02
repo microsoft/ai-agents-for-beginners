@@ -1,12 +1,12 @@
-# Tietotarkistuksen vastaukset
+# Tietotestin vastaukset
 
 ## Kysymys 1
 
-**Vastaus: A2.** Useita agenteja käytetään silloin, kun tehtävällä on selkeitä asiantuntijaroolituksia, erillisiä työkaluja tai käyttöoikeuksia ja selkeät tehtävänvaihdot, jotka vaativat koordinointia. Yksinkertainen tukibotti voi yleensä pysyä yksittäisenä agenttina. Suuri määrä identtisiä pyyntöjä on ensisijaisesti skaalauskysymys, eikä se itsessään vaadi monen agentin suunnittelua.
+**Vastaus: A2.** Useista agenteista on hyötyä, kun tehtävässä on selkeästi erillisiä asiantuntijarooleja, eri työkaluja tai käyttöoikeuksia sekä selkeitä koordinointia vaativia siirtymiä. Yksinkertainen tukibotti voi yleensä toimia yhden agentin varassa. Suuri määrä samanlaisia pyyntöjä on ensisijaisesti skaalaukseen liittyvä kysymys, eikä se yksinään edellytä moniagenttista rakennetta.
 
 ## Kysymys 2
 
-**Vastaus: A1.** Yksi agentti on yleensä helpompi testata, havainnoida ja käyttää, kun yksi ohje- ja työkalusetti voi hoitaa tehtävän. Useiden työkalujen käyttöoikeus ei automaattisesti vaadi useita agenteja. Erilliset roolit eri käyttöoikeuksilla ja auditointivaatimuksilla voivat oikeuttaa monen agentin suunnittelun.
+**Vastaus: A1.** Yksi agentti on yleensä helpompi testata, tarkkailla ja käyttää, kun tehtävästä voidaan huolehtia yhdellä ohjeiden ja työkalujen kokonaisuudella. Useiden työkalujen käyttömahdollisuus ei automaattisesti edellytä useita agentteja. Erilliset roolit, joilla on erilaiset käyttöoikeudet ja auditointivaatimukset, voivat puoltaa moniagenttista rakennetta.
 
 ---
 

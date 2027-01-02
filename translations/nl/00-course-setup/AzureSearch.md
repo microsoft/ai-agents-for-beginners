@@ -1,53 +1,53 @@
-# Installatiehandleiding voor Foundry IQ (Azure AI Search)
+# Foundry IQ (Azure AI Search) Installatiehandleiding
 
-In deze handleiding configureert u een Azure AI Search-service en -index voor de voorbeelden voor rechtstreeks zoeken in de cursus. De huidige productnaam is **Foundry IQ (Azure AI Search)**. Het verbinden van een index als een beheerd hulpprogramma voor Foundry-agents is een afzonderlijke integratie; zie de [handleiding voor het Foundry IQ-hulpprogramma](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
+Deze handleiding configureert een Azure AI Search-service en -index voor de voorbeelden van rechtstreeks zoeken in de cursus. De huidige productnaam is **Foundry IQ (Azure AI Search)**. Een index verbinden als een beheerd Foundry-agenthulpmiddel is een afzonderlijke integratie; zie de [handleiding voor Foundry IQ-hulpmiddelen](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Vereisten
 
-Zorg voordat u begint dat u het volgende hebt:
+Zorg voordat je begint dat je het volgende hebt:
 
-- Een Azure-abonnement. Als u geen Azure-abonnement hebt, kunt u een gratis account maken via [Gratis Azure-account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- Een Azure-abonnement. Als je geen Azure-abonnement hebt, kun je gratis een account maken via [Gratis Azure-account](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
 ## Stap 1: Een Azure Storage-account maken
 
-1. Volg deze instructie, [Een Azure Storage-account maken](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), om een nieuw Azure Storage-account te maken.
+1. Volg deze instructie: [Een Azure Storage-account maken](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal)om een nieuw Azure Storage-account te maken.
    **OPMERKING**: Zorg ervoor dat het type Storage-account Standard General Purpose V2 is.
 
-## Stap 2: Een Foundry IQ-service (Azure AI Search) maken
+## Stap 2: Een Foundry IQ (Azure AI Search) -service maken
 
-1. Meld u aan bij de [Azure-portal](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+1. Meld je aan bij de [Azure-portal](https://portal.azure.com/?wt.mc_id=studentamb_258691).
 2. Klik in het navigatievenster aan de linkerkant op **Een resource maken**.
-3. Typ 'Azure AI Search' in het zoekvak en selecteer **Azure AI Search** in de lijst met resultaten.
-4. Klik op de knop **Maken**.
+3. Typ in het zoekvak "Azure AI Search" en selecteer **Azure AI Search** in de lijst met resultaten.
+4. Klik op de knop **Maken** .
 5. Geef op het tabblad **Basisbeginselen** de volgende informatie op:
-   - **Abonnement**: Selecteer uw Azure-abonnement.
+   - **Abonnement**: Selecteer je Azure-abonnement.
    - **Resourcegroep**: Maak een nieuwe resourcegroep of selecteer een bestaande.
-   - **Resourcenaam**: Voer een unieke naam in voor uw zoekservice.
-   - **Regio**: Selecteer de regio die het dichtst bij uw gebruikers ligt.
-   - **Prijscategorie**: Kies een prijscategorie die aan uw vereisten voldoet. U kunt beginnen met de gratis categorie om te testen.
-6. Klik op **Controleren + maken**.
-7. Controleer de instellingen en klik op **Maken** om de zoekservice te maken.
+   - **Resourcenaam**: Voer een unieke naam in voor je Search-service.
+   - **Regio**: Selecteer de regio die het dichtst bij je gebruikers ligt.
+   - **Prijscategorie**: Kies een prijscategorie die aan je vereisten voldoet. Je kunt beginnen met de gratis categorie om te testen.
+6. Klik op **Controleren en maken**.
+7. Controleer de instellingen en klik op **Maken** om de Search-service te maken.
 
 ## Stap 3: Aan de slag met Foundry IQ (Azure AI Search)
 
-1. Zodra de implementatie is voltooid, navigeert u in de Azure-portal naar uw zoekservice.
-2. Kopieer de URL in het overzichtsvenster van de zoekservice. Deze ziet er ongeveer zo uit: `https://<service-name>.search.windows.net`.
-3. **(Aanbevolen)** Schakel sleutelvrije toegang met Microsoft Entra ID (RBAC) in, zoals hieronder wordt beschreven in stap 4 — een sleutel is niet nodig. De voorbeelden in deze handleiding maken indexen en werken deze bij en uploaden documenten. Hiervoor zijn de rollen **Search Service Contributor** en **Search Index Data Contributor** vereist (of, voor verificatie op basis van een sleutel, de **primaire beheerderssleutel** — niet de querysleutel). Alleen als u RBAC niet kunt gebruiken, opent u het deelvenster **Instellingen > Sleutels** en kopieert u de **primaire beheerderssleutel**.
-4. Volg de stappen op de pagina met de [Snelstartgids](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) om een index te maken, gegevens te uploaden en een zoekopdracht uit te voeren.
+1. Ga nadat de implementatie is voltooid naar je Search-service in de Azure-portal.
+2. Kopieer in het overzichtsvenster van de Search-service de URL. Deze ziet er als volgt uit: `https://<service-name>.search.windows.net`.
+3. **(Aanbevolen)** Schakel sleutelvrije toegang in met Microsoft Entra ID (RBAC) zoals hieronder wordt getoond in stap 4 — hiervoor is geen sleutel nodig. De voorbeelden in deze handleiding maken/indexen bij en uploaden documenten. Hiervoor zijn de rollen **Search Service Contributor** en **Search Index Data Contributor** vereist (of, voor verificatie met een sleutel, de **primaire beheerderssleutel** — niet de querysleutel). Als je RBAC niet kunt gebruiken, open je het deelvenster **Instellingen > Sleutels** en kopieer je de **primaire beheerderssleutel**.
+4. Volg de stappen op de pagina [Snelstartgids](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) om een index te maken, gegevens te uploaden en een zoekopdracht uit te voeren.
 
-## Stap 4: Hulpprogramma's voor Azure AI Search gebruiken
+## Stap 4: Azure AI Search-hulpmiddelen gebruiken
 
-Azure AI Search kan worden geïntegreerd met verschillende hulpprogramma's om uw zoekmogelijkheden uit te breiden. U kunt Azure CLI, de Python SDK, de .NET SDK en andere hulpprogramma's gebruiken voor geavanceerde configuraties en bewerkingen.
+Azure AI Search kan worden geïntegreerd met verschillende hulpmiddelen om je zoekmogelijkheden uit te breiden. Je kunt Azure CLI, Python SDK, .NET SDK en andere hulpmiddelen gebruiken voor geavanceerde configuraties en bewerkingen.
 
 ### Azure CLI gebruiken
 
-1. Installeer Azure CLI door de instructies te volgen op [Azure CLI installeren](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
-2. Meld u aan bij Azure CLI met de opdracht:
+1. Installeer Azure CLI volgens de instructies op [Azure CLI installeren](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
+2. Meld je aan bij Azure CLI met de opdracht:
 
    ```bash
    az login
    ```
-3. **(Aanbevolen) Sleutelvrije toegang met Microsoft Entra ID (RBAC) inschakelen:**
+3. **(Aanbevolen) Schakel sleutelvrije toegang in met Microsoft Entra ID (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Azure AI Search kan worden geïntegreerd met verschillende hulpprogramma's om uw
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    Als RBAC is ingeschakeld, verifiëren de onderstaande voorbeelden voor de Python- en .NET SDK met `DefaultAzureCredential`, dat tijdens de lokale ontwikkeling uw `az login`-sessie gebruikt — er is geen beheerderssleutel nodig. Zie [Verbinding maken met Azure AI Search met behulp van rollen](https://learn.microsoft.com/azure/search/search-security-rbac).
+    Als RBAC is ingeschakeld, verifiëren de Python- en .NET SDK-voorbeelden hieronder zich met `DefaultAzureCredential`, dat tijdens lokale ontwikkeling je `az login` -sessie gebruikt — een beheerderssleutel is niet nodig. Zie [Verbinding maken met Azure AI Search met rollen](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Alternatief) Verificatie op basis van een sleutel** — sla de beheerderssleutel ook op, maar alleen als u RBAC niet kunt gebruiken:
+4. **(Terugvaloptie) Verificatie met een sleutel** — sla de beheerderssleutel alleen op als je RBAC niet kunt gebruiken:
 
-#### Sla zowel het eindpunt als de API-sleutel voor de Azure AI Search-instantie op in omgevingsvariabelen.
+#### Sla zowel het eindpunt als de API-sleutel van de Azure AI Search-instantie op in omgevingsvariabelen.
 
    * **zsh / bash**
      ```bash
@@ -77,9 +77,9 @@ Azure AI Search kan worden geïntegreerd met verschillende hulpprogramma's om uw
      $env:AZURE_SEARCH_API_KEY = $(az search admin-key show -g <resource-group> --service-name <service-name> --query "primaryKey" -o tsv)
      ```
 
-### De Python SDK gebruiken
+### Python SDK gebruiken
 
-1. Installeer de Azure Cognitive Search-clientbibliotheek en Azure Identity voor Python:
+1. Installeer de clientbibliotheek Azure Cognitive Search en Azure Identity voor Python:
 
    ```bash
    pip install azure-search-documents azure-identity
@@ -124,7 +124,7 @@ Azure AI Search kan worden geïntegreerd met verschillende hulpprogramma's om uw
     search_client.upload_documents(documents)
     ```
 
-### De .NET SDK gebruiken
+### .NET SDK gebruiken
 
 1. Voer met de .NET 10 SDK de volgende opdracht uit om een index te maken en documenten te uploaden:
 
@@ -132,21 +132,21 @@ Azure AI Search kan worden geïntegreerd met verschillende hulpprogramma's om uw
     dotnet run ./AzureSearch.cs
     ```
 
-    Het .NET-voorbeeld gebruikt `DefaultAzureCredential`, dat tijdens lokale ontwikkeling uw Azure CLI-aanmelding vanuit `az login` kan gebruiken.
+    Het .NET-voorbeeld gebruikt `DefaultAzureCredential`, dat tijdens lokale ontwikkeling je Azure CLI-aanmelding kan gebruiken. `az login` tijdens lokale ontwikkeling.
 
-2. Zie [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) voor de vastgelegde pakketten, het indexschema, het uploaden van documenten en optionele verificatie op basis van een sleutel.
+2. Zie [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) voor de vastgezette pakketten, het indexschema, het uploaden van documenten en optionele verificatie met een sleutel.
 
 Raadpleeg de volgende documentatie voor meer gedetailleerde informatie:
 
-- [Een Foundry IQ-service (Azure AI Search) maken](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Een Foundry IQ (Azure AI Search) -service maken](https://learn.microsoft.com/azure/search/search-create-service-portal)
 - [Aan de slag met Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [Het Foundry IQ-hulpprogramma (Azure AI Search) voor agents](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [Foundry IQ (Azure AI Search) -hulpmiddel voor agents](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Conclusie
 
-U hebt Azure AI Search ingesteld met behulp van de Azure-portal en geïntegreerde hulpprogramma's. U kunt nu de geavanceerdere functies en mogelijkheden van Azure AI Search verkennen om uw zoekoplossingen te verbeteren.
+Je hebt Azure AI Search ingesteld via de Azure-portal en geïntegreerd met hulpmiddelen. Je kunt nu de geavanceerdere functies en mogelijkheden van Azure AI Search verkennen om je zoekoplossingen uit te breiden.
 
-Ga voor verdere ondersteuning naar de [documentatie over Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
+Ga voor verdere hulp naar de [Foundry IQ (Azure AI Search) documentatie](https://learn.microsoft.com/azure/search/).
 
 ---
 

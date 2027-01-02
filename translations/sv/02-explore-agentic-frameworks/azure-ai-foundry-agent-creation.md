@@ -1,6 +1,6 @@
 # Skapa en agent i Microsoft Foundry
 
-I den här övningen skapar du en promptagent i ett Microsoft Foundry-projekt och testar den med fiktiv flyginformation. Foundry lagrar en version av modellen, instruktioner och verktyg och kör sedan promptagentens loop när du anropar den. Den här övningen ansluter inte till ett riktigt flygbolag och bokar inga flygresor.
+I den här övningen skapar du en promptagent i ett Microsoft Foundry-projekt och testar den med fiktiv flyginformation. Foundry lagrar en version av modellen, instruktionerna och verktygen och kör sedan promptagentens loop när du anropar den. Övningen ansluter inte till ett verkligt flygbolag och bokar inga flygresor.
 
 ## Förutsättningar
 
@@ -10,11 +10,11 @@ I den här övningen skapar du en promptagent i ett Microsoft Foundry-projekt oc
 
 ## Skapa en promptagent
 
-1. Öppna [Microsoft Foundry](https://ai.azure.com) och välj ditt projekt.
-2. På projektets startsida väljer du **Create an agent** under **Build an agent**.
+1. Öppna [Microsoft Foundry](https://ai.azure.com) och välj projektet.
+2. På projektets startsida, under **Bygg en agent**, väljer du **Skapa en agent**.
 3. Ange ett unikt agentnamn, till exempel `flight-assistant-demo`.
 4. Välj en distribuerad modell.
-5. Lägg till instruktioner, till exempel:
+5. Lägg till instruktioner som:
 
    ```text
    You are a helpful flight-information assistant for a fictional travel exercise.
@@ -24,7 +24,7 @@ I den här övningen skapar du en promptagent i ett Microsoft Foundry-projekt oc
    Fictional flight: Northstar 204, London to Paris, 10:30 departure.
    ```
 
-6. Välj **Create** för att öppna agentens lekplats. Granska och spara agentdefinitionen om du uppmanas att göra det.
+6. Välj **Skapa** för att öppna agentens lekplats. Granska och spara agentdefinitionen om du uppmanas till det.
 
 ## Testa en konversation med flera turer
 
@@ -32,31 +32,31 @@ I den här övningen skapar du en promptagent i ett Microsoft Foundry-projekt oc
 2. Ställ en följdfråga: `Which cities does it connect?`
 3. Bekräfta att agenten svarar utifrån de fiktiva instruktionerna och förstår följdfrågan i samma konversation.
 
-Agenten har inga flygdata i realtid. Svaren visar hur en promptagent som styrs av instruktioner fungerar; de är inte reseinformation.
+Agenten har inga flygdata i realtid. Svaren visar hur en instruktionsbaserad promptagent fungerar; de är inte reseinformation.
 
-## Prova förhandsversionen av Microsoft Copilot harness
+## Prova förhandsversionen av Microsoft Copilot-harnessen
 
-Microsoft Copilot harness är en valfri körningsmiljö för en **ny promptagent**, inte en separat agenttyp. Om du vill prova den i portalen skapar du en till promptagent och väljer **Use the Microsoft Copilot harness** under skapandet. I den aktuella förhandsversionen går det inte att byta en befintlig agent till den här körningsmiljön.
+Microsoft Copilot-harnessen är en valfri runtime för en **ny promptagent**, inte en separat agenttyp. Om du vill prova den i portalen skapar du en till promptagent och väljer **Använd Microsoft Copilot-harnessen** när du skapar den. I den aktuella förhandsversionen kan du inte byta runtime för en befintlig agent.
 
-Projektet måste finnas i en region som stöds och ha en modell som stöder resonemang och verktygsanrop. Förhandsversionen aktiverar isolerade arbetsyteverktyg som standard, med förbehåll för tjänstens policy och organisationens policy. Testa med fiktiva data, kontrollera begränsningarna för förhandsversionen i [Copilot harness-guiden](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) och använd inte den här förhandsversionen för produktionsarbetsbelastningar.
+Projektet måste finnas i en region som stöds och ha en modell som stöder resonemang och verktygsanrop. Förhandsversionen aktiverar isolerade arbetsyteverktyg som standard, i enlighet med tjänstens och organisationens policyer. Testa med fiktiva data, läs om begränsningarna i förhandsversionen i [Copilot-harness-guiden](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)och använd inte den här förhandsversionen för produktionsarbetsbelastningar.
 
-Mer information om SDK-vägen finns i det körbara [prompt-agent-harness-exemplet](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Det skapar en agent med ett unikt namn, anropar den via en agentomfattad Responses-slutpunkt och tar bort konversationen och agenten.
+Om du väljer SDK-vägen kan du läsa det körbara [prompt-agent-harness-exemplet](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Det skapar en agent med ett unikt namn, anropar den via en agentomfattad Responses-slutpunkt och tar bort konversationen och agenten.
 
 ## Välj en värdbaserad agent när du behöver egen kod
 
-En värdbaserad agent är en annan distributionsväg: du tillhandahåller programkoden och ramverket, och Foundry kör den resulterande tjänsten. Distribution kräver ytterligare projektbehörigheter och tjänstkonfiguration; en promptagentdefinition eller en lokal `ResponsesHostServer` räcker inte i sig för att distribuera kod.
+En värdbaserad agent är en annan distributionsväg: du tillhandahåller programkoden och ramverket, och Foundry kör den resulterande tjänsten. Distributionen kräver ytterligare projektbehörigheter och tjänstkonfiguration; en promptagentdefinition eller en lokal `ResponsesHostServer` räcker inte i sig för att distribuera kod.
 
-Följ den aktuella [snabbstarten för värdbaserade agenter](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) och dess [exempel med Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Där beskrivs projektbehörigheter, förutsättningar för modeller och spårning, distribution, anrop och rensning. En jämförelse mellan lokala ramverksagenter och distribuerade agenter finns i [lektion 16](../16-deploying-scalable-agents/README.md).
+Följ den aktuella [snabbstarten för värdbaserade agenter](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) och dess [Microsoft Agent Framework Responses-exempel](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Den beskriver projektbehörigheter, förutsättningar för modell och spårning, distribution, anrop och rensning. Information om skillnaden mellan lokala ramverksagenter och distribuerade agenter finns i [Lektion 16](../16-deploying-scalable-agents/README.md).
 
 ## Rensa
 
-Ta bara bort demagenten som du skapade om du inte längre behöver den. Behåll det delade projektet och modelldistributionen om de används av andra lektioner eller deltagare. SDK-harness-exemplet tar automatiskt bort versionen och konversationen som det skapade.
+Ta bara bort demoagenten som du skapade om du inte längre behöver den. Behåll det delade projektet och modelldistributionen om de används av andra lektioner eller deltagare. SDK-harness-exemplet tar automatiskt bort den version och konversation som det skapade.
 
 ## Vidare läsning
 
 - [Skapa en promptagent](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
 - [Promptagenter i Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
-- [Använd Microsoft Copilot harness med promptagenter (förhandsversion)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Använd Microsoft Copilot-harnessen med promptagenter (förhandsversion)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
 - [Distribuera en värdbaserad agent](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
 - [Rollbaserad åtkomstkontroll i Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 

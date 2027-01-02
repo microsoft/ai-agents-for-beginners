@@ -1,44 +1,44 @@
-[![Güvenilir Yapay Zekâ Aracıları](../../../translated_images/tr/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Güvenilir Yapay Zekâ Ajanları](../../../translated_images/tr/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Bu dersin videosunu görüntülemek için yukarıdaki görsele tıklayın)_
+> _(Bu derse ait videoyu izlemek için yukarıdaki görsele tıklayın)_
 
-# Güvenilir Yapay Zekâ Aracıları Oluşturma
+# Güvenilir Yapay Zekâ Ajanları Oluşturma
 
 ## Giriş
 
-Bu derste şunlar ele alınacaktır:
+Bu derste şunları ele alacağız:
 
-- Güvenli ve etkili Yapay Zekâ Aracıları oluşturma ve dağıtma
-- Yapay Zekâ Aracıları geliştirirken dikkate alınması gereken önemli güvenlik noktaları.
-- Yapay Zekâ Aracıları geliştirirken verilerin ve kullanıcı gizliliğinin nasıl korunacağı.
+- Güvenli ve etkili Yapay Zekâ Ajanları oluşturma ve dağıtma
+- Yapay Zekâ Ajanları geliştirirken dikkate alınması gereken önemli güvenlik konuları.
+- Yapay Zekâ Ajanları geliştirirken verilerin ve kullanıcı gizliliğinin nasıl korunacağı.
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra şunları öğrenmiş olacaksınız:
+Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-- Yapay Zekâ Aracıları oluştururken riskleri belirleme ve azaltma.
+- Yapay Zekâ Ajanları oluştururken riskleri belirleme ve azaltma.
 - Verilerin ve erişimin uygun şekilde yönetilmesini sağlamak için güvenlik önlemleri uygulama.
-- Veri gizliliğini koruyan ve kaliteli bir kullanıcı deneyimi sunan Yapay Zekâ Aracıları oluşturma.
+- Veri gizliliğini koruyan ve kaliteli bir kullanıcı deneyimi sunan Yapay Zekâ Ajanları oluşturma.
 
 ## Güvenlik
 
-Öncelikle güvenli aracı tabanlı uygulamalar oluşturmaya bakalım. Güvenlik, yapay zekâ aracısının tasarlandığı şekilde çalışması demektir. Aracı tabanlı uygulamalar geliştiren kişiler olarak güvenliği en üst düzeye çıkarmak için yöntem ve araçlarımız vardır:
+Öncelikle güvenli ajan tabanlı uygulamalar oluşturmayı inceleyelim. Güvenlik, yapay zekâ ajanının tasarlandığı şekilde çalışması anlamına gelir. Ajan tabanlı uygulamalar geliştiren kişiler olarak güvenliği en üst düzeye çıkarmak için kullanabileceğimiz yöntem ve araçlar vardır:
 
 ### Sistem İletisi Çerçevesi Oluşturma
 
-Büyük Dil Modellerini (LLM'ler) kullanarak daha önce bir yapay zekâ uygulaması oluşturduysanız, sağlam bir sistem istemi veya sistem iletisi tasarlamanın önemini bilirsiniz. Bu istemler, LLM'nin kullanıcı ve verilerle nasıl etkileşim kuracağına ilişkin üst düzey kuralları, talimatları ve yönergeleri belirler.
+Daha önce Büyük Dil Modellerini kullanarak bir yapay zekâ uygulaması oluşturduysanız (LLM'ler), güçlü bir sistem istemi veya sistem iletisi tasarlamanın önemini bilirsiniz. Bu istemler, LLM'nin kullanıcı ve verilerle nasıl etkileşim kuracağına ilişkin meta kuralları, talimatları ve yönergeleri belirler.
 
-Yapay Zekâ Aracıları için sistem istemi daha da önemlidir; çünkü Yapay Zekâ Aracılarının, onlar için tasarladığımız görevleri tamamlayabilmeleri için son derece özel talimatlara ihtiyacı vardır.
+Yapay Zekâ Ajanları için sistem istemi daha da önemlidir; çünkü bu ajanların, kendileri için tasarladığımız görevleri tamamlamak üzere son derece belirli talimatlara ihtiyacı vardır.
 
-Ölçeklenebilir sistem istemleri oluşturmak için uygulamamızda bir veya daha fazla aracı oluşturmaya yönelik bir sistem iletisi çerçevesi kullanabiliriz:
+Ölçeklenebilir sistem istemleri oluşturmak için uygulamamızda bir veya daha fazla ajan oluşturmaya yönelik bir sistem ileti çerçevesi kullanabiliriz:
 
 ![Sistem İletisi Çerçevesi Oluşturma](../../../translated_images/tr/system-message-framework.3a97368c92d11d68.webp)
 
-#### Adım 1: Bir Üst Sistem İletisi Oluşturun 
+#### 1. Adım: Meta Sistem İletisi Oluşturma 
 
-Üst istem, oluşturduğumuz aracılar için sistem istemleri oluşturması amacıyla bir LLM tarafından kullanılacaktır. Gerektiğinde birden çok aracıyı verimli bir şekilde oluşturabilmek için bunu bir şablon olarak tasarlarız.
+Meta istem, oluşturduğumuz ajanlara yönelik sistem istemlerini üretmesi için bir LLM tarafından kullanılacaktır. Gerektiğinde birden fazla ajanı verimli biçimde oluşturabilmek için bunu bir şablon olarak tasarlarız.
 
-LLM'ye vereceğimiz bir üst sistem iletisi örneği:
+LLM'ye vereceğimiz meta sistem iletisine bir örnek:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Adım 2: Temel bir istem oluşturun
+#### 2. Adım: Temel bir istem oluşturma
 
-Sonraki adım, Yapay Zekâ Aracısını açıklayan temel bir istem oluşturmaktır. Aracının rolünü, tamamlayacağı görevleri ve diğer sorumluluklarını eklemelisiniz.
+Sonraki adım, Yapay Zekâ Ajanını tanımlayan temel bir istem oluşturmaktır. Ajanın rolünü, tamamlayacağı görevleri ve diğer sorumluluklarını eklemelisiniz.
 
 İşte bir örnek:
 
@@ -57,11 +57,11 @@ Sonraki adım, Yapay Zekâ Aracısını açıklayan temel bir istem oluşturmakt
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Adım 3: LLM'ye Temel Sistem İletisini Verin
+#### 3. Adım: LLM'ye Temel Sistem İletisi Sağlama
 
-Şimdi üst sistem iletisini sistem iletisi olarak ve temel sistem iletimizi sağlayarak bu sistem iletisini iyileştirebiliriz.
+Artık meta sistem iletisini sistem iletisi olarak, temel sistem iletimizi de girdi olarak sağlayarak bu sistem iletisini iyileştirebiliriz.
 
-Böylece Yapay Zekâ Aracılarımıza yol göstermeye daha uygun tasarlanmış bir sistem iletisi elde edilir:
+Böylece Yapay Zekâ Ajanlarımıza rehberlik etmek üzere daha iyi tasarlanmış bir sistem iletisi elde ederiz:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,53 +113,53 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Adım 4: Yineleyin ve İyileştirin
+#### 4. Adım: Yineleme ve İyileştirme
 
-Bu sistem iletisi çerçevesinin faydası, birden çok aracı için sistem iletileri oluşturmayı kolayca ölçeklendirebilmenin yanı sıra sistem iletilerinizi zaman içinde iyileştirebilmektir. Tüm kullanım durumunuz için ilk denemede işe yarayan bir sistem iletisine sahip olmanız pek olası değildir. Temel sistem iletisini değiştirerek küçük ayarlamalar ve iyileştirmeler yapabilmek ve bunu sistemden geçirerek çalıştırmak, sonuçları karşılaştırmanıza ve değerlendirmenize olanak tanır.
+Bu sistem ileti çerçevesi, birden fazla ajan için sistem iletileri oluşturmayı kolaylaştırıp ölçeklendirmenin yanı sıra sistem iletilerinizi zaman içinde iyileştirmenizi de sağlar. Tüm kullanım senaryonuz için ilk denemede işe yarayan bir sistem iletisine sahip olmanız nadirdir. Temel sistem iletisini değiştirerek küçük ayarlamalar ve iyileştirmeler yapabilmek ve bunu sistemden geçirerek sonuçları karşılaştırıp değerlendirebilmek önemlidir.
 
 ## Tehditleri Anlama
 
-Güvenilir Yapay Zekâ Aracıları oluşturmak için, yapay zekâ aracınıza yönelik riskleri ve tehditleri anlamak ve azaltmak önemlidir. Yapay Zekâ Aracılarına yönelik farklı tehditlerden yalnızca bazılarına ve bunlar için daha iyi nasıl plan yapıp hazırlık yapabileceğinize bakalım.
+Güvenilir Yapay Zekâ Ajanları oluşturmak için ajanınıza yönelik riskleri ve tehditleri anlamak ve azaltmak önemlidir. Yapay Zekâ Ajanlarına yönelik farklı tehditlerden yalnızca bazılarına ve bunlar için daha iyi nasıl plan yapıp hazırlık gerçekleştirebileceğinize bakalım.
 
 ![Tehditleri Anlama](../../../translated_images/tr/understanding-threats.89edeada8a97fc0f.webp)
 
 ### Görev ve Talimat
 
-**Açıklama:** Saldırganlar, istemler aracılığıyla veya girdileri manipüle ederek yapay zekâ aracısının talimatlarını ya da hedeflerini değiştirmeye çalışır.
+**Açıklama:** Saldırganlar, istemler aracılığıyla veya girdileri manipüle ederek Yapay Zekâ Ajanının talimatlarını ya da hedeflerini değiştirmeye çalışır.
 
-**Azaltma**: Yapay Zekâ Aracısı tarafından işlenmeden önce potansiyel olarak tehlikeli istemleri tespit etmek için doğrulama kontrolleri ve girdi filtreleri uygulayın. Bu saldırılar genellikle Aracıyla sık etkileşim gerektirdiğinden, bir konuşmadaki tur sayısını sınırlamak bu tür saldırıları önlemenin başka bir yoludur.
+**Azaltma**: Yapay Zekâ Ajanı tarafından işlenmeden önce potansiyel olarak tehlikeli istemleri tespit etmek için doğrulama kontrolleri ve girdi filtreleri uygulayın. Bu saldırılar genellikle Ajanla sık etkileşim gerektirdiğinden, bir konuşmadaki tur sayısını sınırlamak da bu tür saldırıları önlemenin bir yoludur.
 
 ### Kritik Sistemlere Erişim
 
-**Açıklama**: Bir yapay zekâ aracısı hassas verileri depolayan sistemlere ve hizmetlere erişebiliyorsa, saldırganlar aracı ile bu hizmetler arasındaki iletişimi tehlikeye atabilir. Bunlar doğrudan saldırılar olabileceği gibi aracı üzerinden bu sistemler hakkında bilgi edinmeye yönelik dolaylı girişimler de olabilir.
+**Açıklama**: Bir Yapay Zekâ Ajanı hassas verileri depolayan sistemlere ve hizmetlere erişebiliyorsa saldırganlar, ajan ile bu hizmetler arasındaki iletişimi tehlikeye atabilir. Bunlar doğrudan saldırılar olabileceği gibi ajan üzerinden bu sistemler hakkında bilgi edinmeye yönelik dolaylı girişimler de olabilir.
 
-**Azaltma**: Bu tür saldırıları önlemek için yapay zekâ aracılarına sistemlere yalnızca ihtiyaç duydukları ölçüde erişim izni verilmelidir. Aracı ile sistem arasındaki iletişim de güvenli olmalıdır. Kimlik doğrulama ve erişim denetimi uygulamak, bu bilgileri korumanın başka bir yoludur.
+**Azaltma**: Bu tür saldırıları önlemek için Yapay Zekâ Ajanları yalnızca ihtiyaç duydukları sistemlere erişebilmelidir. Ajan ile sistem arasındaki iletişim de güvenli olmalıdır. Kimlik doğrulama ve erişim denetimi uygulamak da bu bilgileri korumanın bir başka yoludur.
 
-### Kaynak ve Hizmetlerin Aşırı Yüklenmesi
+### Kaynakların ve Hizmetlerin Aşırı Yüklenmesi
 
-**Açıklama:** Yapay zekâ aracıları görevleri tamamlamak için çeşitli araçlara ve hizmetlere erişebilir. Saldırganlar, Yapay Zekâ Aracısı üzerinden çok sayıda istek göndererek bu hizmetlere saldırabilir; bu da sistem arızalarına veya yüksek maliyetlere yol açabilir.
+**Açıklama:** Yapay Zekâ Ajanları görevleri tamamlamak için farklı araç ve hizmetlere erişebilir. Saldırganlar, Yapay Zekâ Ajanı üzerinden çok sayıda istek göndererek bu hizmetlere saldırabilir; bu da sistem arızalarına veya yüksek maliyetlere yol açabilir.
 
-**Azaltma:** Bir yapay zekâ aracısının bir hizmete gönderebileceği istek sayısını sınırlayan ilkeler uygulayın. Konuşma turlarının ve yapay zekâ aracınıza gönderilen isteklerin sayısını sınırlamak da bu tür saldırıları önlemenin başka bir yoludur.
+**Azaltma:** Bir Yapay Zekâ Ajanının bir hizmete gönderebileceği istek sayısını sınırlayan ilkeler uygulayın. Bir Yapay Zekâ Ajanıyla yapılan konuşmalardaki tur ve istek sayısını sınırlamak da bu tür saldırıları önlemenin bir başka yoludur.
 
-### Bilgi Bankasının Zehirlenmesi
+### Bilgi Tabanının Zehirlenmesi
 
-**Açıklama:** Bu tür saldırılar yapay zekâ aracısını doğrudan değil, yapay zekâ aracısının kullanacağı bilgi bankasını ve diğer hizmetleri hedef alır. Bu saldırılar, yapay zekâ aracısının bir görevi tamamlamak için kullanacağı verileri veya bilgileri bozmayı içerebilir ve kullanıcıya önyargılı ya da istenmeyen yanıtlar verilmesine yol açabilir.
+**Açıklama:** Bu saldırı türü doğrudan Yapay Zekâ Ajanını değil, ajanın kullanacağı bilgi tabanını ve diğer hizmetleri hedef alır. Yapay Zekâ Ajanının bir görevi tamamlamak için kullanacağı verilerin veya bilgilerin bozulmasını içerebilir ve bunun sonucunda kullanıcıya taraflı ya da istenmeyen yanıtlar verilebilir.
 
-**Azaltma:** Yapay zekâ aracısının iş akışlarında kullanacağı verileri düzenli olarak doğrulayın. Bu tür saldırıları önlemek için bu verilere erişimin güvenli olduğundan ve yalnızca güvenilir kişiler tarafından değiştirildiğinden emin olun.
+**Azaltma:** Yapay Zekâ Ajanının iş akışlarında kullanacağı verileri düzenli olarak doğrulayın. Bu tür saldırıları önlemek için verilere erişimin güvenli olduğundan ve verilerin yalnızca güvenilir kişiler tarafından değiştirildiğinden emin olun.
 
 ### Zincirleme Hatalar
 
-**Açıklama:** Yapay zekâ aracıları görevleri tamamlamak için çeşitli araçlara ve hizmetlere erişir. Saldırganların neden olduğu hatalar, yapay zekâ aracısının bağlı olduğu diğer sistemlerde arızalara yol açabilir; bu da saldırının daha geniş alana yayılmasına ve sorun gidermenin zorlaşmasına neden olabilir.
+**Açıklama:** Yapay Zekâ Ajanları görevleri tamamlamak için çeşitli araç ve hizmetlere erişir. Saldırganların yol açtığı hatalar, Yapay Zekâ Ajanının bağlı olduğu diğer sistemlerin arızalanmasına neden olabilir; bu da saldırının daha geniş bir alana yayılmasına ve sorunun giderilmesinin zorlaşmasına yol açar.
 
-**Azaltma**: Bunu önlemenin bir yolu, Yapay Zekâ Aracısını Docker kapsayıcısında görevleri gerçekleştirmek gibi sınırlı bir ortamda çalıştırarak doğrudan sistem saldırılarını önlemektir. Belirli sistemler bir hatayla yanıt verdiğinde geri dönüş mekanizmaları ve yeniden deneme mantığı oluşturmak, daha büyük sistem arızalarını önlemenin başka bir yoludur.
+**Azaltma**: Bunu önlemenin bir yolu, Yapay Zekâ Ajanını doğrudan sistem saldırılarını önlemek amacıyla görevleri Docker kapsayıcısı gibi sınırlı bir ortamda gerçekleştirecek şekilde çalıştırmaktır. Belirli sistemler hata yanıtı verdiğinde yedek mekanizmalar ve yeniden deneme mantığı oluşturmak, daha büyük sistem arızalarını önlemenin bir başka yoludur.
 
-## İnsan Döngüde
+## Döngüde İnsan
 
-Güvenilir Yapay Zekâ Aracısı sistemleri oluşturmanın bir başka etkili yolu da insanı döngüye dahil etmektir. Bu, kullanıcıların çalışma sırasında Aracılara geri bildirim sağlayabildiği bir akış oluşturur. Kullanıcılar, çalışan süreci onaylayarak veya sonlandırarak çok aracılı bir sistemde esasen aracı görevi görür.
+Güvenilir Yapay Zekâ Ajanı sistemleri oluşturmanın bir başka etkili yolu da insanı döngüye dâhil etmektir. Bu yaklaşım, kullanıcıların çalıştırma sırasında Ajanlara geri bildirim verebildiği bir akış oluşturur. Kullanıcılar, çalışan sürece onay vererek veya süreci sonlandırarak çok ajanlı bir sistemdeki ajanlar gibi hareket eder.
 
-![İnsan Döngüde](../../../translated_images/tr/human-in-the-loop.5f0068a678f62f4f.webp)
+![Döngüde İnsan](../../../translated_images/tr/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Bu kavramın nasıl uygulandığını gösteren, Microsoft Agent Framework kullanan bir kod parçacığı:
+Bu kavramın nasıl uygulandığını göstermek için Microsoft Agent Framework'ü kullanan bir kod parçacığı:
 
 ```python
 import os
@@ -190,16 +190,16 @@ else:
 
 ## Sonuç
 
-Güvenilir Yapay Zekâ Aracıları oluşturmak; dikkatli tasarım, güçlü güvenlik önlemleri ve sürekli yineleme gerektirir. Yapılandırılmış üst istem sistemleri uygulayarak, olası tehditleri anlayarak ve azaltma stratejileri kullanarak geliştiriciler hem güvenli hem de etkili yapay zekâ aracıları oluşturabilir. Ayrıca, insanı döngüye dahil eden bir yaklaşım, riskleri en aza indirirken yapay zekâ aracılarının kullanıcı ihtiyaçlarıyla uyumlu kalmasını sağlar. Yapay zekâ gelişmeye devam ettikçe güvenlik, gizlilik ve etik hususlarda proaktif bir yaklaşım sürdürmek, yapay zekâ destekli sistemlere güven ve itimat kazandırmanın anahtarı olacaktır.
+Güvenilir Yapay Zekâ Ajanları oluşturmak; dikkatli tasarım, sağlam güvenlik önlemleri ve sürekli yineleme gerektirir. Yapılandırılmış meta istem sistemleri uygulayarak, olası tehditleri anlayarak ve azaltma stratejilerini hayata geçirerek geliştiriciler hem güvenli hem de etkili Yapay Zekâ Ajanları oluşturabilir. Ayrıca, insanı döngüye dâhil eden bir yaklaşım benimsemek, riskleri en aza indirirken Yapay Zekâ Ajanlarının kullanıcı ihtiyaçlarıyla uyumlu kalmasını sağlar. Yapay zekâ gelişmeye devam ederken güvenliği, gizliliği ve etik konuları proaktif biçimde ele almak, yapay zekâ destekli sistemlere duyulan güveni ve bu sistemlerin güvenilirliğini artırmanın temel unsurlarından olacaktır.
 
 ## Kod Örnekleri
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Üst istem-sistem iletisi çerçevesinin adım adım gösterimi.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Güvenilir aracılar için eylem öncesi onay kapıları, risk sınıflandırması ve denetim günlüğü kaydı.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Meta istem-sistem iletisi çerçevesinin adım adım gösterimi.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Güvenilir ajanlar için eylem öncesi onay eşikleri, risk sınıflandırması ve denetim günlükleri.
 
-### Güvenilir Yapay Zekâ Aracıları Oluşturma Hakkında Daha Fazla Sorunuz mu Var?
+### Güvenilir Yapay Zekâ Ajanları Oluşturma Hakkında Başka Sorularınız mı Var?
 
-Diğer öğrenenlerle tanışmak, çalışma saatlerine katılmak ve Yapay Zekâ Aracılarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) sunucusuna katılın.
+Katılın: [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) diğer öğrenenlerle tanışın, danışma saatlerine katılın ve Yapay Zekâ Ajanlarıyla ilgili sorularınıza yanıt alın.
 
 ## Ek Kaynaklar
 
@@ -210,7 +210,7 @@ Diğer öğrenenlerle tanışmak, çalışma saatlerine katılmak ve Yapay Zekâ
 
 ## Önceki Ders
 
-[Aracı Tabanlı RAG](../05-agentic-rag/README.md)
+[Ajan Tabanlı RAG](../05-agentic-rag/README.md)
 
 ## Sonraki Ders
 

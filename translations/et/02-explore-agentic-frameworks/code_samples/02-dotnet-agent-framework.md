@@ -1,31 +1,31 @@
-# 🔍 Microsoft Agent Frameworki uurimine – lihtagent (.NET)
+# 🔍 Microsoft Agent Frameworki uurimine – põhiagent (.NET)
 
 ## 📋 Õpieesmärgid
 
-Selles näites uuritakse Microsoft Agent Frameworki põhimõisteid lihtsa agendi .NET-i teostuse kaudu. Õpid tundma agentide põhimalle ja saad aru, kuidas intelligentsed agendid C#-i ja .NET-i ökosüsteemi abil kulisside taga töötavad.
+Selles näites uuritakse Microsoft Agent Frameworki põhikontseptsioone .NET-is lihtsa agendi abil. Õpid tundma agentide põhimustreid ja saad aru, kuidas intelligentsed agendid C# ja .NETi ökosüsteemi abil kulisside taga töötavad.
 
 ### Mida avastad
 
-- 🏗️ **Agendi arhitektuur**: tehisintellekti agentide põhistruktuuri mõistmine .NET-is
-- 🛠️ **Tööriistade integreerimine**: kuidas agendid kasutavad võimaluste laiendamiseks väliseid funktsioone  
-- 💬 **Vestluse kulg**: mitme vooruga vestluste ja konteksti haldamine seansihalduse abil
-- 🔧 **Konfigureerimismustrid**: agendi seadistamise ja haldamise head tavad .NET-is
+- 🏗️ **Agendi arhitektuur**: Tehisintellekti agentide põhistruktuuri mõistmine .NET-is
+- 🛠️ **Tööriistade integreerimine**: Kuidas agendid kasutavad võimaluste laiendamiseks väliseid funktsioone  
+- 💬 **Vestluse kulg**: Mitmevooruliste vestluste ja konteksti haldamine seansihalduse abil
+- 🔧 **Konfigureerimismustrid**: Agendi seadistamise ja haldamise head tavad .NET-is
 
 ## 🎯 Käsitletavad põhimõisted
 
-### Agentraamistiku põhimõtted
+### Agentse raamistiku põhimõtted
 
-- **Autonoomia**: kuidas agendid teevad .NET-i tehisintellekti abstraktsioonide abil iseseisvaid otsuseid
-- **Reaktiivsus**: reageerimine keskkonnamuutustele ja kasutajate sisendile
-- **Proaktiivsus**: algatuse võtmine eesmärkidest ja kontekstist lähtudes
-- **Sotsiaalne võimekus**: loomulikus keeles suhtlemine agendiseansside kaudu
+- **Autonoomia**: Kuidas agendid teevad .NET AI abstraktsioone kasutades iseseisvaid otsuseid
+- **Reaktiivsus**: Reageerimine keskkonnamuutustele ja kasutaja sisendile
+- **Proaktiivsus**: Initsiatiivi võtmine eesmärkide ja konteksti põhjal
+- **Sotsiaalne võimekus**: Suhtlemine loomulikus keeles agendiseansside kaudu
 
 ### Tehnilised komponendid
 
-- **AIAgent**: agendi põhiorganiseerimine ja vestluste haldamine (.NET)
-- **Tööriistafunktsioonid**: agendi võimaluste laiendamine C#-i meetodite ja atribuutidega
-- **Microsoft Foundry integratsioon**: keelemudelite kasutamine Microsoft Foundry Responses API kaudu
-- **Turvaline konfigureerimine**: lõpp-punktide haldamine keskkonnapõhiselt
+- **AIAgent**: Agendi keskne orkestreerimine ja vestluste haldamine (.NET)
+- **Tööriistafunktsioonid**: Agendi võimaluste laiendamine C# meetodite ja atribuutidega
+- **Microsoft Foundry integratsioon**: Keelemudelite kasutamine Microsoft Foundry Responses API kaudu
+- **Turvaline konfigureerimine**: Lõpp-punktide haldamine keskkonna alusel
 
 ## 🔧 Tehnoloogiapinu
 
@@ -33,36 +33,36 @@ Selles näites uuritakse Microsoft Agent Frameworki põhimõisteid lihtsa agendi
 
 - Microsoft Agent Framework (.NET)
 - Microsoft Foundry (Responses API) integratsioon
-- Azure.AI.Projects kliendimustrid
-- Protsessi keskkonnast lähtuv keskkonnapõhine konfigureerimine
+- Azure.AI.Projectsi kliendimustrid
+- Keskkonnapõhine konfigureerimine protsessi keskkonnast
 
 ### Agendi võimalused
 
 - Loomuliku keele mõistmine ja genereerimine
-- Funktsioonide kutsumine ja tööriistade kasutamine C#-i atribuutidega
-- Konteksti arvestavad vastused vestlusseansside abil
-- Laiendatav arhitektuur sõltuvuste sisestamise mustritega
+- Funktsioonide väljakutsumine ja tööriistade kasutamine C# atribuutidega
+- Vestlusseansside konteksti arvestavad vastused
+- Laiendatav arhitektuur sõltuvussüstimise mustrite abil
 
 ## 📚 Raamistike võrdlus
 
-See näide tutvustab Microsoft Agent Frameworki lähenemist võrreldes teiste agentraamistikega:
+See näide tutvustab Microsoft Agent Frameworki lähenemisviisi võrreldes teiste agentsete raamistikega:
 
-| Funktsioon | Microsoft Agent Framework | Teised raamistikud |
+| Funktsioon | Microsoft Agent Framework | Muud raamistikud |
 |---------|-------------------------|------------------|
-| **Integratsioon** | Microsofti ökosüsteemi loomulik osa | Ühilduvus varieerub |
+| **Integratsioon** | Microsofti ökosüsteemi natiivne tugi | Erinev ühilduvus |
 | **Lihtsus** | Selge ja intuitiivne API | Sageli keerukas seadistus |
-| **Laiendatavus** | Tööriistu on lihtne integreerida | Sõltub raamistikust |
+| **Laiendatavus** | Tööriistade lihtne integreerimine | Raamistikust sõltuv |
 | **Ettevõttekasutuseks valmis** | Loodud tootmiskeskkonna jaoks | Raamistikuti erinev |
 
 ## 🚀 Alustamine
 
-Selle näite agendid töötavad protsessi sees. Mudeli järelduste tegemiseks kutsuvad nad projekti Responses API-t; neid ei registreerita Foundrys agentide versioonidena. Fikseeritud SDK-paketid märgivad mõned Responsesi ja tööriistade tüübid eksperimentaalseteks; näited lubavad need diagnostikad selgesõnaliselt.
+Selle näite agendid töötavad protsessi sees. Mudeli järelduste tegemiseks kutsuvad nad välja projekti Responses API; neid pole Foundrys registreeritud agendiversioonidena. Kinnitatud SDK-paketid märgivad mõned Responses- ja tööriistatüübid eksperimentaalseteks; näidetes lubatakse need diagnostikateated selgesõnaliselt.
 
 ### Eeltingimused
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) või uuem
-- [Azure'i tellimus](https://azure.microsoft.com/free/), milles on Microsoft Foundry projekt ja Responsesi toetav mudelijuurutus
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logi sisse käsuga `az login`
+- Kehtiv [Azure’i tellimus](https://azure.microsoft.com/free/) Microsoft Foundry projektiga ja Responses API-d toetava mudeli juurutusega
+- Kasuta [Azure CLI-d](https://learn.microsoft.com/cli/azure/install-azure-cli) — logi sisse käsuga `az login`
 
 ### Nõutavad keskkonnamuutujad
 
@@ -98,22 +98,22 @@ Või dotnet CLI abil:
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-Täieliku koodi leiad failist [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs).
+Vaata [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) täielikku koodi.
 
 ## 🎓 Peamised järeldused
 
-1. **Agendi arhitektuur**: Microsoft Agent Framework pakub puhast ja tüübikindlat viisi tehisintellekti agentide loomiseks .NET-is
-2. **Tööriistade integreerimine**: atribuutidega `[Description]` märgistatud funktsioonid muutuvad agendile kättesaadavateks tööriistadeks
-3. **Vestluse kontekst**: seansihaldus võimaldab pidada mitme vooruga vestlusi, säilitades täieliku kontekstitaju
-4. **Konfiguratsiooni haldamine**: keskkonnamuutujad ja turvaline mandaatide käsitlemine järgivad .NET-i häid tavasid
-5. **Microsoft Foundry Responses API**: agent kasutab Microsoft Foundry Responses API-t Azure.AI.Projects SDK kaudu
+1. **Agendi arhitektuur**: Microsoft Agent Framework pakub puhast ja tüübikindlat lähenemisviisi tehisintellekti agentide loomiseks .NET-is
+2. **Tööriistade integreerimine**: Funktsioonid, millele on lisatud `[Description]` atribuudid, muutuvad agendile kättesaadavateks tööriistadeks
+3. **Vestluse kontekst**: Seansihaldus võimaldab pidada mitmevoorulisi vestlusi, arvestades täielikult konteksti
+4. **Konfigureerimise haldamine**: Keskkonnamuutujad ja mandaatide turvaline käsitlemine järgivad .NETi häid tavasid
+5. **Microsoft Foundry Responses API**: Agent kasutab Microsoft Foundry Responses API-t Azure.AI.Projects SDK kaudu
 
-## 🔗 Lisaressursid
+## 🔗 Lisateave
 
 - [Microsoft Agent Frameworki dokumentatsioon](https://learn.microsoft.com/agent-framework)
 - [Microsoft Foundry SDK-d](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET-i ühefaililised rakendused](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

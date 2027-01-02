@@ -6,64 +6,64 @@
 
 Bài học này sẽ đề cập đến:
 
-- Tìm hiểu Microsoft Agent Framework: Các tính năng và giá trị chính  
+- Tìm hiểu Microsoft Agent Framework: các tính năng và giá trị chính  
 - Khám phá các khái niệm chính của Microsoft Agent Framework
-- Các mẫu MAF nâng cao: Quy trình, middleware và bộ nhớ
+- Các mẫu MAF nâng cao: quy trình làm việc, middleware và bộ nhớ
 
 ## Mục tiêu học tập
 
 Sau khi hoàn thành bài học này, bạn sẽ biết cách:
 
-- Xây dựng các AI Agent sẵn sàng cho môi trường production bằng Microsoft Agent Framework
-- Áp dụng các tính năng cốt lõi của Microsoft Agent Framework cho các trường hợp sử dụng agentic của bạn
-- Sử dụng các mẫu nâng cao bao gồm quy trình, middleware và khả năng quan sát
+- Xây dựng các tác nhân AI sẵn sàng cho môi trường production bằng Microsoft Agent Framework
+- Áp dụng các tính năng cốt lõi của Microsoft Agent Framework cho các trường hợp sử dụng tác nhân của bạn
+- Sử dụng các mẫu nâng cao, bao gồm quy trình làm việc, middleware và khả năng quan sát
 
-## Mẫu mã
+## Mã mẫu 
 
-Bạn có thể tìm thấy các mẫu mã cho [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) trong kho lưu trữ này, trong các tệp `xx-python-agent-framework` và `xx-dotnet-agent-framework`.
+Có thể tìm thấy mã mẫu cho [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) trong kho lưu trữ này, tại các thư mục `xx-python-agent-framework` và `xx-dotnet-agent-framework` tệp.
 
 ## Tìm hiểu Microsoft Agent Framework
 
-![Framework Intro](../../../translated_images/vi/framework-intro.077af16617cf130c.webp)
+![Giới thiệu về Framework](../../../translated_images/vi/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) là framework hợp nhất của Microsoft để xây dựng các AI Agent. Framework này cung cấp tính linh hoạt để đáp ứng nhiều trường hợp sử dụng agentic trong cả môi trường production lẫn nghiên cứu, bao gồm:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) là framework hợp nhất của Microsoft để xây dựng các tác nhân AI. Framework này linh hoạt, đáp ứng nhiều trường hợp sử dụng tác nhân trong cả môi trường production lẫn nghiên cứu, bao gồm:
 
-- **Điều phối Agent tuần tự** trong các tình huống cần quy trình từng bước.
-- **Điều phối đồng thời** trong các tình huống cần các agent hoàn thành tác vụ cùng lúc.
-- **Điều phối trò chuyện nhóm** trong các tình huống các agent có thể cộng tác với nhau để thực hiện một tác vụ.
-- **Điều phối bàn giao** trong các tình huống các agent bàn giao tác vụ cho nhau khi hoàn thành các tác vụ con.
-- **Điều phối Magnetic** trong các tình huống một agent quản lý tạo và sửa đổi danh sách tác vụ, đồng thời điều phối các agent con để hoàn thành tác vụ.
+- **Điều phối tác nhân tuần tự** trong các tình huống cần quy trình làm việc từng bước.
+- **Điều phối đồng thời** trong các tình huống cần các tác nhân hoàn thành nhiệm vụ cùng lúc.
+- **Điều phối trò chuyện nhóm** trong các tình huống các tác nhân có thể cùng cộng tác thực hiện một nhiệm vụ.
+- **Điều phối bàn giao** trong các tình huống các tác nhân lần lượt bàn giao nhiệm vụ cho nhau khi hoàn thành các nhiệm vụ con.
+- **Điều phối linh hoạt** trong các tình huống một tác nhân quản lý tạo và sửa đổi danh sách nhiệm vụ, đồng thời điều phối các tác nhân con để hoàn thành nhiệm vụ.
 
-Để triển khai AI Agent trong môi trường production, MAF cũng có các tính năng:
+Để triển khai tác nhân AI trong môi trường production, MAF cũng cung cấp các tính năng:
 
-- **Khả năng quan sát** thông qua OpenTelemetry, cho phép theo dõi mọi hành động của AI Agent, bao gồm gọi công cụ, các bước điều phối, luồng suy luận và giám sát hiệu suất thông qua bảng điều khiển Microsoft Foundry.
-- **Bảo mật** bằng cách lưu trữ agent nguyên bản trên Microsoft Foundry, bao gồm các biện pháp kiểm soát bảo mật như quyền truy cập dựa trên vai trò, xử lý dữ liệu riêng tư và tính năng an toàn nội dung tích hợp.
-- **Độ bền** vì các luồng hội thoại và quy trình của Agent có thể tạm dừng, tiếp tục và khôi phục sau lỗi, cho phép các quy trình chạy lâu hơn.
-- **Kiểm soát** vì các quy trình có sự tham gia của con người được hỗ trợ, trong đó các tác vụ được đánh dấu là cần con người phê duyệt.
+- **Khả năng quan sát** thông qua OpenTelemetry, cho phép theo dõi mọi hoạt động của tác nhân AI, bao gồm gọi công cụ, các bước điều phối, luồng suy luận và giám sát hiệu năng qua bảng điều khiển Microsoft Foundry.
+- **Bảo mật** bằng cách lưu trữ tác nhân trực tiếp trên Microsoft Foundry, nền tảng có các biện pháp kiểm soát bảo mật như quyền truy cập dựa trên vai trò, xử lý dữ liệu riêng tư và tính năng an toàn nội dung tích hợp.
+- **Tính bền vững** vì các luồng tác nhân và quy trình làm việc có thể tạm dừng, tiếp tục và khôi phục sau lỗi, cho phép chạy các quy trình lâu hơn.
+- **Khả năng kiểm soát** vì các quy trình có người tham gia được hỗ trợ, trong đó nhiệm vụ có thể được đánh dấu là cần con người phê duyệt.
 
 Microsoft Agent Framework cũng chú trọng khả năng tương tác thông qua:
 
-- **Không phụ thuộc vào đám mây** - Agent có thể chạy trong container, tại chỗ và trên nhiều đám mây khác nhau.
-- **Không phụ thuộc vào nhà cung cấp** - Có thể tạo agent bằng SDK bạn ưu tiên, bao gồm Azure OpenAI và OpenAI
-- **Tích hợp các tiêu chuẩn mở** - Agent có thể sử dụng các giao thức như Agent-to-Agent(A2A) và Model Context Protocol (MCP) để khám phá và sử dụng các agent cũng như công cụ khác.
+- **Không phụ thuộc vào đám mây** - Tác nhân có thể chạy trong container, tại chỗ và trên nhiều đám mây khác nhau.
+- **Không phụ thuộc vào nhà cung cấp** - Có thể tạo tác nhân bằng SDK bạn ưu tiên, bao gồm Azure OpenAI và OpenAI
+- **Tích hợp các tiêu chuẩn mở** - Tác nhân có thể sử dụng các giao thức như Agent-to-Agent(A2A) và Model Context Protocol (MCP) để tìm và sử dụng các tác nhân cũng như công cụ khác.
 - **Plugin và bộ kết nối** - Có thể kết nối với các dịch vụ dữ liệu và bộ nhớ như Microsoft Fabric, SharePoint, Pinecone và Qdrant.
 
-Hãy cùng xem các tính năng này được áp dụng như thế nào vào một số khái niệm cốt lõi của Microsoft Agent Framework.
+Hãy cùng tìm hiểu cách áp dụng những tính năng này vào một số khái niệm cốt lõi của Microsoft Agent Framework.
 
-Chạy mã Microsoft Agent Framework của bạn cục bộ, triển khai mã lên Microsoft Foundry dưới dạng hosted agent hoặc kết nối mã với Foundry prompt agent. Sử dụng prompt agent nghĩa là Foundry chạy phần điều phối của agent đó; triển khai hosted agent nghĩa là mã của bạn đảm nhiệm phần điều phối, còn Foundry quản lý việc lưu trữ. Xem [các loại agent của Microsoft tổng quan trong Bài học 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) để phân biệt lựa chọn framework với lựa chọn môi trường chạy và lưu trữ.
+Chạy mã Microsoft Agent Framework cục bộ, triển khai mã lên Microsoft Foundry dưới dạng tác nhân được lưu trữ hoặc kết nối mã với tác nhân prompt của Foundry. Khi dùng tác nhân prompt, Foundry điều phối tác nhân đó; còn khi triển khai tác nhân được lưu trữ, mã của bạn đảm nhiệm việc điều phối trong khi Foundry quản lý việc lưu trữ. Hãy xem [Tổng quan các loại tác nhân Microsoft trong Bài học 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) để phân biệt lựa chọn framework với lựa chọn môi trường chạy và lưu trữ.
 
 ## Các khái niệm chính của Microsoft Agent Framework
 
-### Agent
+### Tác nhân
 
 ![Agent Framework](../../../translated_images/vi/agent-components.410a06daf87b4fef.webp)
 
-**Tạo Agent**
+**Tạo tác nhân**
 
-Việc tạo agent được thực hiện bằng cách xác định dịch vụ suy luận (nhà cung cấp LLM),
-một tập hợp hướng dẫn để AI Agent làm theo và một `name` được chỉ định.
+Việc tạo tác nhân được thực hiện bằng cách xác định dịch vụ suy luận (nhà cung cấp LLM), một
+tập hợp chỉ dẫn để tác nhân AI làm theo và một `name`.
 Cài đặt các phần phụ thuộc của khóa học và cấu hình dự án Microsoft Foundry
-bằng [hướng dẫn thiết lập khóa học](../00-course-setup/README.md) trước khi chạy
+theo [hướng dẫn thiết lập khóa học](../00-course-setup/README.md) trước khi chạy
 các ví dụ này.
 
 ```python
@@ -86,22 +86,40 @@ agent = client.as_agent(
 )
 ```
 
-Để sử dụng một điểm cuối Azure OpenAI độc lập, hãy xem [mẫu Azure OpenAI ở Bài học 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-Nếu bạn cũng sử dụng OpenAI, hãy đặt `OPENAI_API_KEY` trong môi trường của bạn. `OpenAIChatClient`
-sử dụng Responses API và `OpenAIChatCompletionClient` sử dụng Chat Completions API.
+Đối với một điểm cuối Azure OpenAI độc lập, hãy xem [mẫu Azure OpenAI ở Bài học 2](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+
+Agent Framework cũng có hai ứng dụng khách OpenAI. Điểm khác biệt giữa chúng là API
+mà chúng gọi:
+
+• **`OpenAIChatClient`**: Sử dụng Responses API, API mới hơn mà khóa học này dùng cho tác nhân và công cụ.
+
+• **`OpenAIChatCompletionClient`**: Sử dụng Chat Completions API, API cũ hơn theo kiểu “gửi tin nhắn, nhận lại tin nhắn”, hiện vẫn được nhiều ứng dụng dùng.
+
+Trong khóa học này, cả hai ứng dụng khách đều kết nối với một model deployment trong Microsoft Foundry. Bạn truyền cho
+chúng `azure_endpoint` và `credential`, bằng cách sử dụng các giá trị `AZURE_OPENAI_ENDPOINT` và
+`AZURE_OPENAI_DEPLOYMENT` trong [hướng dẫn thiết lập khóa học](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-Đối với điểm cuối Chat Completions tương thích với OpenAI, hãy chỉ định URL cơ sở và mô hình.
+Nếu chưa chắc nên chọn loại nào, hãy chọn `OpenAIChatClient`. Giá trị `model` là
+tên deployment Foundry của bạn, vì vậy nó tuân theo
+[lịch ngừng hỗ trợ model của Foundry](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+chứ không phải của OpenAI.
+
+Đối với điểm cuối Chat Completions tương thích với OpenAI, hãy chỉ định URL cơ sở và model.
 Ví dụ [MiniMax](https://platform.minimaxi.com/) này cũng yêu cầu `MINIMAX_API_KEY`.
 
 ```python
@@ -112,12 +130,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-Để sử dụng agent từ xa qua giao thức A2A, hãy xem [mẫu A2A ở Bài học 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+Đối với tác nhân từ xa sử dụng giao thức A2A, hãy xem [mẫu A2A ở Bài học 11](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
-**Chạy Agent**
+**Chạy tác nhân**
 
-Dùng `agent.run()` để nhận phản hồi đầy đủ. Để nhận các bản cập nhật khi chúng đến,
-hãy lặp qua `agent.run(..., stream=True)`.
+Dùng `agent.run()` để nhận phản hồi hoàn chỉnh. Để nhận các cập nhật ngay khi chúng đến, hãy
+lặp qua `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -130,13 +148,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-Mỗi lần chạy agent cũng có thể có các tùy chọn để tùy chỉnh tham số, chẳng hạn như `max_tokens` được agent sử dụng, `tools` mà agent có thể gọi, và thậm chí cả chính `model` được agent sử dụng.
+Mỗi lần chạy tác nhân cũng có thể có các tùy chọn để tùy chỉnh tham số, chẳng hạn như `max_tokens` được tác nhân sử dụng, `tools` tác nhân đó có thể gọi và thậm chí cả `model` được dùng cho chính tác nhân.
 
-Điều này hữu ích trong các trường hợp cần mô hình hoặc công cụ cụ thể để hoàn thành tác vụ của người dùng.
+Điều này hữu ích trong trường hợp cần các model hoặc công cụ cụ thể để hoàn thành nhiệm vụ của người dùng.
 
 **Công cụ**
 
-Có thể xác định công cụ khi định nghĩa agent:
+Có thể xác định công cụ khi định nghĩa tác nhân:
 
 ```python
 from typing import Annotated
@@ -160,16 +178,16 @@ agent_with_tools = client.as_agent(
 )
 ```
 
-và cả khi chạy agent:
+và cả khi chạy tác nhân:
 
 ```python
 result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
 print(result.text)
 ```
 
-**Phiên Agent**
+**Phiên tác nhân**
 
-Dùng `agent.create_session()` và truyền cùng một phiên vào mỗi lần chạy để duy trì
+Dùng `agent.create_session()` và truyền cùng một phiên cho mỗi lần chạy để duy trì
 trạng thái hội thoại qua các lượt. Lần chạy không có phiên sẽ không chia sẻ ngữ cảnh
 với lần chạy sau.
 
@@ -180,7 +198,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-Sau đó, bạn có thể tuần tự hóa phiên để lưu trữ và sử dụng sau:
+Sau đó, bạn có thể tuần tự hóa phiên để lưu lại dùng sau:
 
 ```python
 from agent_framework import AgentSession
@@ -189,15 +207,15 @@ saved_session = session.to_dict()
 resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**Middleware của Agent**
+**Middleware của tác nhân**
 
-Agent tương tác với công cụ và LLM để hoàn thành tác vụ của người dùng. Trong một số tình huống, chúng ta muốn thực thi hoặc theo dõi các hoạt động diễn ra giữa những tương tác này. Middleware của agent cho phép thực hiện điều đó thông qua:
+Tác nhân tương tác với công cụ và LLM để hoàn thành nhiệm vụ của người dùng. Trong một số tình huống, chúng ta muốn thực thi hoặc theo dõi các tương tác này. Middleware của tác nhân cho phép thực hiện việc đó thông qua:
 
-*Middleware của hàm*
+*Middleware hàm*
 
-Middleware này cho phép thực thi một hành động giữa agent và hàm/công cụ mà agent sẽ gọi. Ví dụ về trường hợp sử dụng là khi bạn muốn ghi nhật ký cho lệnh gọi hàm.
+Middleware này cho phép thực thi một hành động giữa tác nhân và một hàm/công cụ mà tác nhân sẽ gọi. Ví dụ, bạn có thể dùng tính năng này để ghi nhật ký lệnh gọi hàm.
 
-Trong mã bên dưới, `next` xác định liệu middleware tiếp theo hay hàm thực tế sẽ được gọi.
+Trong đoạn mã dưới đây, `next` xác định liệu có nên gọi middleware tiếp theo hay chính hàm đó.
 
 ```python
 async def logging_function_middleware(
@@ -215,11 +233,11 @@ async def logging_function_middleware(
     print(f"[Function] {context.function.name} completed")
 ```
 
-*Middleware chat*
+*Middleware trò chuyện*
 
-Middleware này cho phép thực thi hoặc ghi nhật ký một hành động giữa agent và các yêu cầu gửi đến LLM.
+Middleware này cho phép thực thi hoặc ghi nhật ký một hành động giữa tác nhân và các yêu cầu gửi đến LLM.
 
-Middleware này chứa thông tin quan trọng như `messages` được gửi đến dịch vụ AI.
+Phần này chứa thông tin quan trọng như `messages` được gửi đến dịch vụ AI.
 
 ```python
 async def logging_chat_middleware(
@@ -238,63 +256,123 @@ async def logging_chat_middleware(
 
 ```
 
-**Bộ nhớ Agent**
+**Bộ nhớ tác nhân**
 
-Như đã đề cập trong bài học `Agentic Memory`, bộ nhớ là yếu tố quan trọng giúp agent hoạt động trong các ngữ cảnh khác nhau. MAF cung cấp một số loại bộ nhớ:
+Trong [bài học về Bộ nhớ tác nhân](../13-agent-memory/README.md), bạn đã thấy vì sao bộ nhớ quan trọng:
+nó giúp tác nhân nhớ những gì bạn đã nói, để bạn không phải nhắc lại.
+Microsoft Agent Framework cung cấp ba khối xây dựng bộ nhớ, mỗi khối
+được xây dựng dựa trên khối trước đó. Bạn không cần dùng cả ba cùng lúc. Hãy bắt đầu với phiên rồi
+bổ sung các thành phần khác khi tác nhân cần.
 
-*Lưu trữ trong bộ nhớ*
+*Bộ nhớ ngắn hạn với phiên*
 
-Đây là bộ nhớ được lưu trong các phiên trong thời gian ứng dụng chạy.
+Một **phiên** lưu giữ lịch sử của một cuộc hội thoại. Hãy hình dung đó là cuốn sổ ghi chú mà tác nhân
+duy trì trong khi bạn trò chuyện. Bạn đã gặp các phiên trong phần Phiên tác nhân ở trên:
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*Thông điệp bền vững*
+Không cần thiết lập gì thêm. Agent Framework lưu các tin nhắn trong phiên cho
+bạn bằng một **nhà cung cấp lịch sử** (là thành phần tải và lưu tin nhắn)
+có tên `InMemoryHistoryProvider`. Cuốn sổ ghi chú này chỉ tồn tại trong lúc chương trình chạy.
 
-Bộ nhớ này được dùng để lưu lịch sử hội thoại qua các phiên khác nhau. Bộ nhớ được định nghĩa bằng `chat_message_store_factory` :
+*Lưu cuộc hội thoại để dùng sau*
+
+Để tiếp tục cuộc hội thoại sau khi ứng dụng khởi động lại, hãy lưu phiên rồi tải lại.
+`to_dict()` chuyển phiên, bao gồm cả lịch sử, thành dữ liệu thuần có thể lưu dưới dạng JSON:
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*Bộ nhớ động*
+Tác nhân có thể trả lời “Lisbon” vì phiên được khôi phục vẫn chứa các
+tin nhắn trước đó. Ứng dụng thực tế thường lưu một phiên cho mỗi người dùng trong cơ sở dữ liệu thay
+vì trong tệp cục bộ.
 
-Bộ nhớ này được thêm vào ngữ cảnh trước khi chạy agent. Những bộ nhớ này có thể được lưu trữ trong các dịch vụ bên ngoài như mem0:
+*Bộ nhớ dài hạn với nhà cung cấp ngữ cảnh*
+
+Đôi khi tác nhân cần nhớ một sự thật qua nhiều *cuộc* hội thoại, chẳng hạn như
+chỗ ngồi yêu thích của một du khách. Một **nhà cung cấp ngữ cảnh** đảm nhiệm việc này. Đây là một lớp nhỏ với
+hai hook mà Agent Framework gọi trong mỗi lần chạy:
+
+• **`before_run`**: Chạy trước khi gọi model. Dùng hook này để bổ sung những điều tác nhân cần nhớ, chẳng hạn “Du khách này thích ghế cạnh cửa sổ”.
+
+• **`after_run`**: Chạy sau khi model trả lời. Dùng hook này để phát hiện thông tin mới đáng lưu giữ.
+
+Dưới đây là một nhà cung cấp đơn giản ghi nhớ một loại sở thích:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
 
-**Khả năng quan sát Agent**
+Để dùng, hãy truyền nhà cung cấp vào `as_agent()` cùng với `client` mà bạn đã tạo ở
+đầu bài học này:
 
-Khả năng quan sát rất quan trọng để xây dựng các hệ thống agentic đáng tin cậy và dễ bảo trì. MAF tích hợp với OpenTelemetry để cung cấp tính năng truy vết và số liệu đo lường, giúp tăng khả năng quan sát.
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+Lần chạy thứ hai bắt đầu một phiên mới nên không thể xem cuộc hội thoại đầu tiên. Tuy vậy,
+tác nhân vẫn gợi ý ghế cạnh cửa sổ vì `before_run` đã thêm sở thích đã lưu
+vào chỉ dẫn của nó. Các phiên vẫn hoạt động như trước: Agent Framework tự động thêm nhà cung cấp lịch sử tích hợp
+trừ khi bạn cung cấp nhà cung cấp riêng.
+
+Ví dụ này lưu sở thích trong bộ nhớ cho mọi người dùng, phù hợp để học tập.
+Trong ứng dụng thực tế, bạn sẽ lưu sở thích riêng cho từng người dùng trong cơ sở dữ liệu. Các dịch vụ bộ nhớ có sẵn cũng tích hợp
+theo cách tương tự. Ví dụ, gói `agent-framework-mem0` tùy chọn (ở trạng thái phát hành trước
+tại thời điểm viết bài) cung cấp `Mem0ContextProvider`, lưu trữ ký ức trong
+[Mem0](../13-agent-memory/README.md#mem0).
+
+**Khả năng quan sát tác nhân**
+
+Khả năng quan sát rất quan trọng để xây dựng các hệ thống tác nhân đáng tin cậy và dễ bảo trì. MAF tích hợp với OpenTelemetry để cung cấp tracing và các chỉ số, giúp tăng khả năng quan sát.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -308,23 +386,23 @@ counter = meter.create_counter("my_custom_counter")
 counter.add(1, {"key": "value"})
 ```
 
-### Quy trình
+### Quy trình làm việc
 
-MAF cung cấp các quy trình gồm những bước được xác định trước để hoàn thành tác vụ và có AI Agent làm thành phần trong các bước đó.
+MAF cung cấp các quy trình làm việc gồm những bước được xác định trước để hoàn thành nhiệm vụ, trong đó tác nhân AI là thành phần của các bước đó.
 
-Quy trình được tạo thành từ nhiều thành phần khác nhau, giúp kiểm soát luồng tốt hơn. Quy trình cũng hỗ trợ **điều phối nhiều agent** và **checkpointing** để lưu trạng thái quy trình.
+Quy trình làm việc được tạo thành từ nhiều thành phần khác nhau giúp kiểm soát luồng tốt hơn. Quy trình làm việc cũng cho phép **điều phối nhiều tác nhân** và **tạo điểm kiểm tra** để lưu trạng thái quy trình làm việc.
 
-Các thành phần cốt lõi của quy trình là:
+Các thành phần cốt lõi của quy trình làm việc gồm:
 
-**Executor**
+**Bộ thực thi**
 
-Executor nhận thông điệp đầu vào, thực hiện các tác vụ được giao rồi tạo thông điệp đầu ra. Điều này giúp quy trình tiến tới hoàn thành tác vụ lớn hơn. Executor có thể là AI Agent hoặc logic tùy chỉnh.
+Bộ thực thi nhận thông điệp đầu vào, thực hiện nhiệm vụ được giao rồi tạo thông điệp đầu ra. Việc này đưa quy trình làm việc tiến tới hoàn thành nhiệm vụ lớn hơn. Bộ thực thi có thể là tác nhân AI hoặc logic tùy chỉnh.
 
 **Cạnh**
 
-Cạnh được dùng để xác định luồng thông điệp trong quy trình. Các loại cạnh bao gồm:
+Cạnh được dùng để xác định luồng thông điệp trong quy trình làm việc. Các loại cạnh gồm:
 
-*Cạnh trực tiếp* - Kết nối đơn giản một-một giữa các executor:
+*Cạnh trực tiếp* - Kết nối đơn giản một-một giữa các bộ thực thi:
 
 ```python
 from agent_framework import WorkflowBuilder
@@ -335,39 +413,39 @@ builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
-*Cạnh có điều kiện* - Được kích hoạt khi đáp ứng một điều kiện nhất định. Ví dụ, khi không còn phòng khách sạn, một executor có thể đề xuất các lựa chọn khác.
+*Cạnh có điều kiện* - Được kích hoạt khi thỏa mãn một điều kiện nhất định. Ví dụ, khi không còn phòng khách sạn, một bộ thực thi có thể đề xuất lựa chọn khác.
 
-*Cạnh switch-case* - Định tuyến thông điệp đến các executor khác nhau dựa trên những điều kiện đã xác định. Ví dụ: nếu khách hàng đi du lịch có quyền ưu tiên thì các tác vụ của họ sẽ được xử lý thông qua một quy trình khác.
+*Cạnh switch-case* - Định tuyến thông điệp đến các bộ thực thi khác nhau dựa trên điều kiện đã xác định. Ví dụ: nếu khách hàng đi du lịch có quyền ưu tiên, nhiệm vụ của họ sẽ được xử lý qua một quy trình làm việc khác.
 
 *Cạnh phân nhánh* - Gửi một thông điệp đến nhiều đích.
 
-*Cạnh hội tụ* - Thu thập nhiều thông điệp từ các executor khác nhau và gửi đến một đích.
+*Cạnh hợp nhất* - Thu thập nhiều thông điệp từ các bộ thực thi khác nhau rồi gửi đến một đích.
 
 **Sự kiện**
 
-Để tăng khả năng quan sát quy trình, MAF cung cấp các sự kiện tích hợp sẵn cho quá trình thực thi, bao gồm:
+Để tăng khả năng quan sát quy trình làm việc, MAF cung cấp các sự kiện thực thi tích hợp, bao gồm:
 
-- `WorkflowStartedEvent`  - Quá trình thực thi quy trình bắt đầu
-- `WorkflowOutputEvent` - Quy trình tạo ra đầu ra
-- `WorkflowErrorEvent` - Quy trình gặp lỗi
-- `ExecutorInvokeEvent`  - Executor bắt đầu xử lý
-- `ExecutorCompleteEvent`  -  Executor hoàn tất xử lý
-- `RequestInfoEvent` - Một yêu cầu được đưa ra
+- `WorkflowStartedEvent`  - Bắt đầu thực thi quy trình làm việc
+- `WorkflowOutputEvent` - Quy trình làm việc tạo đầu ra
+- `WorkflowErrorEvent` - Quy trình làm việc gặp lỗi
+- `ExecutorInvokeEvent`  - Bộ thực thi bắt đầu xử lý
+- `ExecutorCompleteEvent`  - Bộ thực thi hoàn tất xử lý
+- `RequestInfoEvent` - Một yêu cầu được phát đi
 
 ## Các mẫu MAF nâng cao
 
-Các phần trên trình bày những khái niệm chính của Microsoft Agent Framework. Khi xây dựng các agent phức tạp hơn, bạn có thể cân nhắc một số mẫu nâng cao sau:
+Các phần trên trình bày những khái niệm chính của Microsoft Agent Framework. Khi xây dựng tác nhân phức tạp hơn, bạn có thể cân nhắc các mẫu nâng cao sau:
 
-- **Kết hợp Middleware**: Kết nối nhiều trình xử lý middleware (ghi nhật ký, xác thực, giới hạn tốc độ) bằng middleware của hàm và chat để kiểm soát chi tiết hành vi của agent.
-- **Checkpointing quy trình**: Sử dụng sự kiện quy trình và tuần tự hóa để lưu và tiếp tục các tiến trình agent chạy lâu.
-- **Lựa chọn công cụ động**: Kết hợp RAG trên mô tả công cụ với tính năng đăng ký công cụ của MAF để chỉ hiển thị các công cụ phù hợp cho từng truy vấn.
-- **Bàn giao giữa nhiều Agent**: Sử dụng cạnh quy trình và định tuyến có điều kiện để điều phối việc bàn giao giữa các agent chuyên biệt.
+- **Kết hợp middleware**: Kết nối nhiều trình xử lý middleware thành chuỗi (ghi nhật ký, xác thực, giới hạn tốc độ) bằng middleware hàm và middleware trò chuyện để kiểm soát hành vi tác nhân một cách chi tiết.
+- **Tạo điểm kiểm tra cho quy trình làm việc**: Dùng sự kiện quy trình làm việc và tuần tự hóa để lưu và tiếp tục các quy trình tác nhân chạy lâu.
+- **Lựa chọn công cụ động**: Kết hợp RAG trên phần mô tả công cụ với tính năng đăng ký công cụ của MAF để chỉ hiển thị các công cụ phù hợp với từng truy vấn.
+- **Bàn giao giữa nhiều tác nhân**: Dùng cạnh quy trình làm việc và định tuyến có điều kiện để điều phối việc bàn giao giữa các tác nhân chuyên biệt.
 
-## Lưu trữ Agent LangChain / LangGraph trên Microsoft Foundry
+## Lưu trữ tác nhân LangChain / và LangGraph trên Microsoft Foundry
 
-Microsoft Agent Framework **tương tác được với các framework khác** — bạn không bị giới hạn ở các agent được viết bằng MAF. Nếu đã có agent được xây dựng bằng **LangChain** hoặc **LangGraph**, bạn có thể chạy agent đó dưới dạng **hosted agent của Microsoft Foundry** để Foundry quản lý môi trường chạy, phiên, khả năng mở rộng, danh tính và các điểm cuối giao thức, trong khi logic agent vẫn nằm trong LangGraph.
+Microsoft Agent Framework là **tương thích giữa các framework** — bạn không bị giới hạn ở các tác nhân được viết bằng MAF. Nếu bạn đã xây dựng một tác nhân bằng **LangChain** hoặc **LangGraph**, thì bạn có thể chạy tác nhân đó dưới dạng **tác nhân được lưu trữ trên Microsoft Foundry** để Foundry quản lý môi trường chạy, phiên, khả năng mở rộng, danh tính và các điểm cuối giao thức cho bạn, trong khi logic của tác nhân vẫn nằm trong LangGraph.
 
-Việc này được thực hiện bằng gói `langchain_azure_ai.agents.hosting`, cung cấp một đồ thị LangGraph đã biên dịch thông qua cùng các giao thức mà hosted agent của Foundry sử dụng.
+Việc này được thực hiện bằng gói `langchain_azure_ai.agents.hosting` , gói này cung cấp một đồ thị LangGraph đã biên dịch qua cùng các giao thức mà tác nhân được lưu trữ trên Foundry sử dụng.
 
 **1. Cài đặt phần bổ sung lưu trữ:**
 
@@ -375,16 +453,16 @@ Việc này được thực hiện bằng gói `langchain_azure_ai.agents.hostin
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-Phần bổ sung `hosting` cài đặt các thư viện giao thức Foundry: `azure-ai-agentserver-responses` (điểm cuối `/responses` tương thích với OpenAI) và `azure-ai-agentserver-invocations` (điểm cuối `/invocations` tổng quát).
+Phần `hosting` bổ sung này cài đặt các thư viện giao thức của Foundry: `azure-ai-agentserver-responses` (tương thích với OpenAI `/responses` điểm cuối) và `azure-ai-agentserver-invocations` (chung `/invocations` điểm cuối).
 
 **2. Chọn giao thức lưu trữ:**
 
-| Giao thức | Lớp host | Điểm cuối | Sử dụng khi |
+| Giao thức | Lớp máy chủ | Điểm cuối | Sử dụng khi |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | Bạn muốn có chat tương thích với OpenAI, truyền trực tuyến, lịch sử phản hồi và luồng hội thoại — lựa chọn mặc định được khuyến nghị cho các agent hội thoại. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Bạn cần cấu trúc JSON tùy chỉnh, điểm cuối kiểu webhook hoặc xử lý không theo hội thoại. |
+| **Responses** | `ResponsesHostServer` | `/responses` | Bạn muốn có tính năng trò chuyện tương thích với OpenAI, truyền phát, lịch sử phản hồi và phân luồng hội thoại — lựa chọn mặc định được khuyến nghị cho các tác nhân hội thoại. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Bạn cần cấu trúc JSON tùy chỉnh, điểm cuối kiểu webhook hoặc xử lý không mang tính hội thoại. |
 
-Vì **Responses API là API chính để phát triển agent trên Foundry**, hãy bắt đầu với `ResponsesHostServer` cho hầu hết agent.
+Vì **Responses API là API chính để phát triển tác nhân trên Foundry**, hãy bắt đầu với `ResponsesHostServer` cho hầu hết các tác nhân.
 
 **3. Cấu hình biến môi trường** (`az login` trước để `DefaultAzureCredential` có thể xác thực):
 
@@ -393,9 +471,9 @@ export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/pr
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Khi agent chạy dưới dạng hosted agent trên Foundry, nền tảng sẽ tự động đưa `FOUNDRY_PROJECT_ENDPOINT` vào.
+Khi tác nhân sau đó chạy dưới dạng tác nhân được lưu trữ trên Foundry, nền tảng sẽ tự động đưa vào `FOUNDRY_PROJECT_ENDPOINT` tự động.
 
-**4. Cung cấp agent LangGraph qua giao thức Responses:**
+**4. Đưa tác nhân LangGraph ra ngoài qua giao thức Responses:**
 
 ```python
 import os
@@ -439,26 +517,26 @@ Chạy cục bộ bằng `python main.py`, sau đó gửi yêu cầu Responses �
 
 **Các hành vi chính:**
 
-- **Hội thoại**: Client tiếp tục một hội thoại bằng cách truyền `previous_response_id` hoặc ID `conversation`. Nếu đồ thị của bạn được biên dịch với LangGraph checkpointer, Foundry sẽ liên kết trạng thái hội thoại với checkpoint (hãy dùng checkpointer bền vững trong môi trường production; `MemorySaver` phù hợp để kiểm thử cục bộ).
-- **Có sự tham gia của con người**: Nếu đồ thị của bạn sử dụng LangGraph `interrupt()`, `ResponsesHostServer` hiển thị interrupt đang chờ dưới dạng mục Responses `function_call` / `mcp_approval_request`, và client tiếp tục bằng `function_call_output` / `mcp_approval_response` tương ứng.
-- **Triển khai lên Foundry**: Ví dụ `ResponsesHostServer` cục bộ này tự nó không phải là mẫu triển khai Foundry. Để triển khai thực tế, hãy làm theo [hướng dẫn bắt đầu nhanh về hosted agent](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent) hiện hành, chọn lộ trình LangChain/LangGraph và sử dụng [mẫu hosted agent của Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) được duy trì. Việc triển khai yêu cầu vai trò **Foundry Project Manager** và các điều kiện tiên quyết bổ sung của dự án; hãy xem lại mẫu trước khi cấp phát tài nguyên.
+- **Hội thoại**: Các ứng dụng khách tiếp tục hội thoại bằng cách truyền `previous_response_id` hoặc một `conversation` ID. Nếu đồ thị của bạn được biên dịch với một trình kiểm tra điểm LangGraph, Foundry liên kết trạng thái hội thoại với điểm kiểm tra (hãy dùng trình kiểm tra điểm bền vững trong môi trường sản xuất; `MemorySaver` phù hợp để thử nghiệm cục bộ).
+- **Có sự tham gia của con người**: Nếu đồ thị của bạn sử dụng LangGraph `interrupt()`, `ResponsesHostServer` hiển thị gián đoạn đang chờ dưới dạng một mục `function_call` / `mcp_approval_request` và ứng dụng khách tiếp tục bằng một mục tương ứng `function_call_output` / `mcp_approval_response`.
+- **Triển khai lên Foundry**: Ví dụ cục bộ này `ResponsesHostServer` tự nó không phải là mẫu triển khai Foundry. Để triển khai thực tế, hãy làm theo [hướng dẫn bắt đầu nhanh về tác nhân được lưu trữ](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)lộ trình LangGraph và sử dụng mẫu/được duy trì [mẫu tác nhân được lưu trữ trên Foundry](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Việc triển khai yêu cầu vai trò **Foundry Project Manager** và các điều kiện tiên quyết khác của dự án; hãy xem lại mẫu trước khi cấp phát tài nguyên.
 
-Phiên bản có thể chạy cục bộ của ví dụ này nằm trong [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Để xem hướng dẫn đầy đủ về lưu trữ LangGraph, bao gồm giao thức Invocations, các lược đồ yêu cầu tùy chỉnh và cách khắc phục sự cố, hãy xem [Lưu trữ các tác tử LangGraph dưới dạng tác tử được lưu trữ trên Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
+Phiên bản có thể chạy cục bộ của ví dụ này nằm trong [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Để xem hướng dẫn đầy đủ về lưu trữ LangGraph, bao gồm giao thức Invocations, lược đồ yêu cầu tùy chỉnh và cách khắc phục sự cố, hãy xem [Lưu trữ tác nhân LangGraph dưới dạng tác nhân được lưu trữ trên Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
-## Mẫu mã
+## Mẫu mã 
 
-Bạn có thể tìm thấy các mẫu mã cho Microsoft Agent Framework trong kho lưu trữ này, bên dưới các tệp `xx-python-agent-framework` và `xx-dotnet-agent-framework`.
+Bạn có thể tìm thấy các mẫu mã dành cho Microsoft Agent Framework trong kho lưu trữ này, bên dưới `xx-python-agent-framework` và `xx-dotnet-agent-framework` tệp.
 
-## Bạn còn câu hỏi nào về Microsoft Agent Framework không?
+## Bạn còn câu hỏi nào khác về Microsoft Agent Framework không?
 
-Tham gia [Discord của Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những người học khác, tham dự giờ tư vấn và được giải đáp các câu hỏi về Tác tử AI.
+Tham gia [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) để gặp gỡ những người học khác, tham dự giờ tư vấn và được giải đáp các câu hỏi về tác nhân AI.
 ## Bài học trước
 
-[Bộ nhớ cho Tác tử AI](../13-agent-memory/README.md)
+[Bộ nhớ cho tác nhân AI](../13-agent-memory/README.md)
 
 ## Bài học tiếp theo
 
-[Xây dựng Tác tử sử dụng máy tính (CUA)](../15-browser-use/README.md)
+[Xây dựng tác nhân điều khiển máy tính (CUA)](../15-browser-use/README.md)
 
 ---
 

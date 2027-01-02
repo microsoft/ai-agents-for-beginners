@@ -1,65 +1,65 @@
 # Bygging av applikasjoner med flere agenter ved hjelp av Microsoft Agent Framework Workflow
 
-Denne veiledningen hjelper deg med å forstå og bygge applikasjoner med flere agenter ved hjelp av Microsoft Agent Framework. Vi utforsker kjernebegrepene i systemer med flere agenter, ser nærmere på arkitekturen til Workflow-komponenten i rammeverket og går gjennom praktiske eksempler i både Python og .NET for ulike arbeidsflytmønstre.
+Denne veiledningen viser deg hvordan du kan forstå og bygge applikasjoner med flere agenter ved hjelp av Microsoft Agent Framework. Vi utforsker de grunnleggende konseptene bak systemer med flere agenter, ser nærmere på arkitekturen til Workflow-komponenten i rammeverket og går gjennom praktiske eksempler i både Python og .NET for ulike arbeidsflytmønstre.
 
 ### Forutsetninger for Microsoft Foundry for den betingede arbeidsflyten
 
-Den betingede arbeidsflyten i leksjon 8 krever et Foundry-prosjekt med en distribusjon som støtter Responses API, strukturert utdata og de innebygde verktøyene i eksemplet. Den krever også en betalt **Grounding with Bing Search**-ressurs som er koblet til prosjektet. Den påloggede identiteten må ha **Foundry User** på prosjektet og tillatelse til å bruke Bing-tilkoblingen. Be en prosjektadministrator med rollen **Foundry Project Manager** om å opprette eller endre tilkoblingen. Følg [Kursoppsett](../../../00-course-setup/README.md) for å konfigurere Azure-pålogging og tilkoblingen.
+Den betingede arbeidsflyten i leksjon 8 krever et Foundry-prosjekt med en distribusjon som støtter Responses API, strukturert utdata og de innebygde verktøyene i eksemplet. Den krever også en betalt ressurs for **Grounding with Bing Search** som er koblet til prosjektet. Den påloggede identiteten må ha rollen **Foundry User** i prosjektet og tillatelse til å bruke Bing-tilkoblingen. Be en prosjektadministrator med rollen **Foundry Project Manager** om å opprette eller endre tilkoblingen. Følg [Kursoppsett](../../../00-course-setup/README.md) for pålogging til Azure og oppsett av tilkoblingen.
 
 ## 1\. Forstå systemer med flere agenter
 
-En AI-agent er et system som går utover funksjonene til en vanlig stor språkmodell (LLM). Den kan oppfatte omgivelsene sine, ta beslutninger og utføre handlinger for å nå bestemte mål. Et system med flere agenter omfatter flere slike agenter som samarbeider om å løse et problem som det ville være vanskelig eller umulig for én enkelt agent å håndtere alene.
+En AI-agent er et system som har flere funksjoner enn en standard stor språkmodell (LLM). Den kan oppfatte omgivelsene sine, ta beslutninger og utføre handlinger for å nå bestemte mål. Et system med flere agenter innebærer at flere slike agenter samarbeider om å løse et problem som ville vært vanskelig eller umulig for én enkelt agent å håndtere alene.
 
 ### Vanlige bruksscenarioer
 
-  * **Løsning av komplekse problemer**: Dele opp en stor oppgave (f.eks. planlegging av et bedriftsarrangement) i mindre deloppgaver som håndteres av spesialiserte agenter (f.eks. en budsjettagent, en logistikkagent og en markedsføringsagent).
-  * **Virtuelle assistenter**: En hovedassistentagent delegerer oppgaver som planlegging, research og bestilling til andre spesialiserte agenter.
-  * **Automatisert innholdsproduksjon**: En arbeidsflyt der én agent utarbeider innhold, en annen kontrollerer nøyaktighet og tone, og en tredje publiserer det.
+  * **Kompleks problemløsning**: Å dele opp en stor oppgave (f.eks. planlegging av et arrangement for hele selskapet) i mindre deloppgaver som håndteres av spesialiserte agenter (f.eks. en budsjettagent, en logistikkagent og en markedsføringsagent).
+  * **Virtuelle assistenter**: En hovedassistent delegerer oppgaver som planlegging, research og bestilling til andre spesialiserte agenter.
+  * **Automatisert innholdsproduksjon**: En arbeidsflyt der én agent lager et utkast, en annen kontrollerer nøyaktighet og tone, og en tredje publiserer det.
 
 ### Mønstre for flere agenter
 
-Systemer med flere agenter kan organiseres etter flere mønstre, som bestemmer hvordan agentene samhandler:
+Systemer med flere agenter kan organiseres etter flere mønstre som bestemmer hvordan agentene samhandler:
 
-  * **Sekvensielt**: Agentene arbeider i en forhåndsdefinert rekkefølge, som på et samlebånd. Utdataene fra én agent blir inndataene til den neste.
+  * **Sekvensielt**: Agentene arbeider i en forhåndsbestemt rekkefølge, som på et samlebånd. Utdataene fra én agent blir inndataene til den neste.
   * **Samtidig**: Agentene arbeider parallelt med ulike deler av en oppgave, og resultatene samles til slutt.
-  * **Betinget**: Arbeidsflyten følger ulike baner basert på utdataene fra en agent, på samme måte som en if-then-else-setning.
+  * **Betinget**: Arbeidsflyten følger ulike baner basert på utdataene fra en agent, omtrent som en if-then-else-setning.
 
 ## 2\. Arkitekturen til Microsoft Agent Framework Workflow
 
-Arbeidsflytsystemet i Agent Framework er en avansert orkestreringsmotor som er utviklet for å håndtere komplekse samhandlinger mellom flere agenter. Det bygger på en grafbasert arkitektur som bruker en [Pregel-lignende kjøremodell](https://kowshik.github.io/JPregel/pregel_paper.pdf), der behandlingen skjer i synkroniserte trinn kalt «supertrinn».
+Arbeidsflytsystemet i Agent Framework er en avansert orkestreringsmotor som er utviklet for å håndtere komplekse samspill mellom flere agenter. Det bygger på en grafbasert arkitektur som bruker en [kjøringsmodell i Pregel-stil](https://kowshik.github.io/JPregel/pregel_paper.pdf), der behandlingen skjer i synkroniserte trinn kalt «supersteps».
 
 ### Kjernekomponenter
 
 Arkitekturen består av tre hoveddeler:
 
-1.  **Eksekutører**: Dette er de grunnleggende behandlingsenhetene. I eksemplene våre er en `Agent` en type eksekutør. Hver eksekutør kan ha flere meldingsbehandlere som automatisk aktiveres basert på typen melding som mottas.
-2.  **Kanter**: Disse definerer banen meldingene følger mellom eksekutører. Kanter kan ha betingelser som gjør det mulig å rute informasjon dynamisk gjennom arbeidsflytgrafen.
-3.  **Arbeidsflyt**: Denne komponenten orkestrerer hele prosessen og håndterer eksekutørene, kantene og den overordnede kjøringsflyten. Den sørger for at meldinger behandles i riktig rekkefølge, og strømmer hendelser slik at det er mulig å observere prosessen.
+1.  **Eksekutorer**: Dette er de grunnleggende behandlingsenhetene. I eksemplene våre er en `Agent` en type eksekutor. Hver eksekutor kan ha flere meldingsbehandlere som aktiveres automatisk ut fra typen melding som mottas.
+2.  **Kanter**: Disse definerer banen meldingene følger mellom eksekutorene. Kanter kan ha betingelser, slik at informasjon kan rutes dynamisk gjennom arbeidsflytgrafen.
+3.  **Arbeidsflyt**: Denne komponenten orkestrerer hele prosessen og håndterer eksekutorene, kantene og den overordnede kjøringsflyten. Den sørger for at meldinger behandles i riktig rekkefølge, og strømmer hendelser for observasjon.
 
 *Et diagram som illustrerer kjernekomponentene i arbeidsflytsystemet.*
 
-Denne strukturen gjør det mulig å bygge robuste og skalerbare applikasjoner ved hjelp av grunnleggende mønstre som sekvensielle kjeder, fan-out/fan-in for parallell behandling og switch-case-logikk for betingede flyter.
+Denne strukturen gjør det mulig å bygge robuste og skalerbare applikasjoner med grunnleggende mønstre som sekvensielle kjeder, forgrening/og samling for parallell behandling, samt switch-case-logikk for betingede flyter.
 
 ## 3\. Praktiske eksempler og kodeanalyse
 
-La oss nå se på hvordan vi kan implementere ulike arbeidsflytmønstre ved hjelp av rammeverket. Vi ser på Python- og .NET-kode for hvert eksempel.
+La oss nå se på hvordan ulike arbeidsflytmønstre kan implementeres ved hjelp av rammeverket. Vi ser på Python- og .NET-kode for hvert eksempel.
 
-### Eksempel 1: Grunnleggende sekvensiell arbeidsflyt
+### Tilfelle 1: Grunnleggende sekvensiell arbeidsflyt
 
-Dette er det enkleste mønsteret, der utdataene fra én agent sendes direkte videre til en annen. I scenarioet vårt gir en hotellagent for `FrontDesk` en reiseanbefaling, som deretter vurderes av en `Concierge`-agent.
+Dette er det enkleste mønsteret, der utdataene fra én agent sendes direkte videre til en annen. Scenarioet vårt omfatter et hotell `FrontDesk` agent som gir en reiseanbefaling, som deretter vurderes av en `Concierge` agent.
 
-*Diagram over den grunnleggende FrontDesk -\> Concierge-arbeidsflyten.*
+*Diagram over den grunnleggende arbeidsflyten mellom FrontDesk og\> Concierge.*
 
 #### Bakgrunn for scenarioet
 
 En reisende ber om en anbefaling i Paris.
 
-1.  `FrontDesk`-agenten, som er laget for å være kortfattet, foreslår et besøk på Louvre-museet.
-2.  `Concierge`-agenten, som prioriterer autentiske opplevelser, mottar dette forslaget. Den vurderer anbefalingen og gir tilbakemelding med et forslag til et mer lokalt og mindre turistpreget alternativ.
+1.  Den `FrontDesk` agenten, som er laget for å være kortfattet, foreslår et besøk på Louvre-museet.
+2.  Den `Concierge` agenten, som prioriterer autentiske opplevelser, mottar dette forslaget. Den vurderer anbefalingen og gir tilbakemelding ved å foreslå et mer lokalt og mindre turistpreget alternativ.
 
-#### Analyse av Python-implementasjonen
+#### Analyse av Python-implementeringen
 
-I Python-eksemplet definerer og oppretter vi først de to agentene, hver med sine egne instruksjoner.
+I Python-eksemplet definerer og oppretter vi først de to agentene, hver med spesifikke instruksjoner.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -87,12 +87,16 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Deretter brukes `WorkflowBuilder` til å konstruere grafen. `front_desk_agent` angis som startpunkt, og det opprettes en kant som kobler utdataene derfra til `reviewer_agent`.
+Deretter brukes `WorkflowBuilder` til å konstruere grafen. Den `front_desk_agent` starter arbeidsflyten og sender svaret sitt videre til `reviewer_agent`. Svaret fra vurderingsagenten blir utdataene fra arbeidsflyten.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
 Til slutt kjøres arbeidsflyten med den første brukermeldingen.
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Analyse av .NET-implementasjonen (C\#)
+#### .NET (C\#) Implementeringsanalyse
 
-.NET-implementasjonen følger svært lik logikk. Først defineres konstanter for agentenes navn og instruksjoner.
+.NET-implementeringen følger en svært lignende logikk. Først defineres konstanter for agentenes navn og instruksjoner.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-.NET-agentene deler en Responses-klient med modelltilknytning fra Microsoft Foundry-prosjektet. `WorkflowBuilder` ruter anbefalingen fra resepsjonen til vurderingsagenten.
+.NET-agentene deler en Responses-klient som bruker en modell fra Microsoft Foundry-prosjektet. `WorkflowBuilder` sender anbefalingen fra resepsjonen videre til vurderingsagenten.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -143,21 +147,21 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
 
 Deretter kjøres arbeidsflyten med brukerens melding, og resultatene strømmes tilbake.
 
-### Eksempel 2: Sekvensiell arbeidsflyt med flere trinn
+### Tilfelle 2: Sekvensiell arbeidsflyt med flere trinn
 
-Dette mønsteret utvider den grunnleggende sekvensen med flere agenter. Det passer godt for prosesser som krever flere trinn med forbedring eller transformasjon.
+Dette mønsteret utvider den grunnleggende sekvensen med flere agenter. Det egner seg godt for prosesser som krever flere trinn med forbedring eller transformering.
 
 #### Bakgrunn for scenarioet
 
-En bruker sender inn et bilde av en stue og ber om et pristilbud på møbler.
+En bruker ber om et pristilbud på møbler basert på en beskrivelse eller et bilde av en stue.
 
-1.  **Sales-Agent**: Identifiserer møblene på bildet og lager en liste.
-2.  **Price-Agent**: Bruker listen over møbler og gir en detaljert prisoversikt med rimelige, mellomklasse- og premiumalternativer.
-3.  **Quote-Agent**: Mottar den prisberegnede listen og formaterer den som et formelt tilbudsdokument i Markdown.
+1.  **Salgsagent**: Identifiserer møblene og lager en liste.
+2.  **Prisagent**: Tar listen over møbler og gir en detaljert prisoversikt med budsjett-, mellomklasse- og premiumalternativer.
+3.  **Tilbudsagent**: Mottar den prisberegnede listen og formaterer den som et formelt tilbudsdokument i Markdown.
 
-*Diagram over Sales -\> Price -\> Quote-arbeidsflyten.*
+*Diagram over arbeidsflyten mellom Salg og\> Pris og\> tilbud.*
 
-#### Analyse av Python-implementasjonen
+#### Analyse av Python-implementeringen
 
 Tre agenter defineres, hver med en spesialisert rolle. Arbeidsflyten konstrueres ved hjelp av `add_edge` for å opprette en kjede: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-Inndataene er en `ChatMessage` som inneholder både tekst og bildets URI. Rammeverket sørger for at utdataene fra hver agent sendes videre til den neste i sekvensen, helt til det endelige tilbudet er generert.
+Inndataene er en tekstbeskrivelse av rommet. Hver agent sender svaret sitt videre til den neste. Svaret fra tilbudsagenten blir utdataene fra arbeidsflyten.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Analyse av .NET-implementasjonen (C\#)
+#### .NET (C\#) Implementeringsanalyse
 
-.NET-eksemplet gjenspeiler Python-versjonen. Tre agenter (`salesAgent`, `priceAgent`, `quoteAgent`) opprettes. `WorkflowBuilder` kobler dem sammen i sekvens.
+.NET-eksemplet gjenspeiler Python-versjonen. Tre agenter (`salesAgent`, `priceAgent`, `quoteAgent`) opprettes. Funksjonen `WorkflowBuilder` kobler dem sammen sekvensielt.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-Brukermeldingen konstrueres med både bildedataene (som byte) og tekstmeldingen. Metoden `InProcessExecution.RunStreamingAsync` starter arbeidsflyten, og de endelige utdataene hentes fra strømmen.
+Brukerens melding settes sammen med både bildedataene (som byte) og tekstmeldingen. Metoden `InProcessExecution.RunStreamingAsync` starter arbeidsflyten, og det endelige resultatet hentes fra strømmen.
 
-### Eksempel 3: Samtidig arbeidsflyt
+### Tilfelle 3: Samtidig arbeidsflyt
 
-Dette mønsteret brukes når oppgaver kan utføres samtidig for å spare tid. Det innebærer fan-out til flere agenter og fan-in for å samle resultatene.
+Dette mønsteret brukes når oppgaver kan utføres samtidig for å spare tid. Det innebærer en «fan-out» til flere agenter og en «fan-in» for å samle resultatene.
 
 #### Bakgrunn for scenarioet
 
-En bruker ber om hjelp til å planlegge en tur til Seattle.
+En bruker ber om hjelp til å planlegge en reise til Seattle.
 
-1.  **Distributør (Fan-Out)**: Brukerens forespørsel sendes til to agenter samtidig.
-2.  **Researcher-Agent**: Undersøker attraksjoner, vær og viktige hensyn for en tur til Seattle i desember.
-3.  **Plan-Agent**: Lager uavhengig av dette en detaljert reiserute dag for dag.
-4.  **Aggregator (Fan-In)**: Utdataene fra både researcheren og planleggeren samles inn og presenteres sammen som det endelige resultatet.
+1.  **Distributør (Fan-out)**: Brukerens forespørsel sendes til to agenter samtidig.
+2.  **Researcher-agent**: Undersøker attraksjoner, vær og viktige hensyn ved en reise til Seattle i desember.
+3.  **Planleggingsagent**: Lager uavhengig av den andre agenten en detaljert reiserute dag for dag.
+4.  **Aggregator (Fan-in)**: Resultatene fra både researcheren og planleggeren samles og presenteres sammen som det endelige resultatet.
 
-*Diagram over den samtidige arbeidsflyten med Researcher og Planner.*
+*Diagram over den samtidige arbeidsflyten med researcher og planlegger.*
 
-#### Analyse av Python-implementasjonen
+#### Analyse av Python-implementeringen
 
-Notatblokken bruker en `InputDispatcher`-eksekutør til å sende den samme forespørselen til begge agentene. `WorkflowBuilder` sender deretter meldingen til begge og angir begge agentene som utdataeksekutører:
+Notatboken bruker en `InputDispatcher` eksekutor til å sende den samme forespørselen til begge agentene. `WorkflowBuilder` videresender deretter meldingen til begge og angir dem som utdataeksekutorer:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Begge agentene mottar den opprinnelige forespørselen uavhengig av hverandre. Planleggeren lager en reiserute basert på forespørselen; den kan ikke bruke svaret fra researcheren i denne grafen. Strøm arbeidsflytens utdatahendelser for å merke hvert svar med dets `event.executor_id`; rekkefølgen på fullføringen kan variere, så ikke legg mening i svarenes plassering.
+Begge agentene mottar den opprinnelige forespørselen uavhengig av hverandre. Planleggeren lager en reiserute ut fra forespørselen, men kan ikke bruke svaret fra researcheren i denne grafen. Strøm arbeidsflytens udatahendelser for å merke hvert svar med dets `event.executor_id`; fullføringsrekkefølgen kan variere, så ikke legg betydning i svarenes plassering.
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -268,9 +276,9 @@ workflow = (
 
 Den sekvensielle grafen sender utdataene fra researcheren til planleggeren før planleggeren kjører. Se [eksemplet på sekvensiell arbeidsflyt](#case-2-multi-step-sequential-workflow) for dette mønsteret.
 
-#### Analyse av .NET-implementasjonen (C\#)
+#### .NET (C\#) Implementeringsanalyse
 
-I .NET krever dette mønsteret en mer eksplisitt definisjon. Det opprettes egendefinerte eksekutører (`ConcurrentStartExecutor` og `ConcurrentAggregationExecutor`) for å håndtere fan-out- og fan-in-logikken.
+I .NET krever dette mønsteret en mer eksplisitt definisjon. Egendefinerte eksekutorer (`ConcurrentStartExecutor` og `ConcurrentAggregationExecutor`) opprettes for å håndtere logikken for fan-out og fan-in.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-`WorkflowBuilder` bruker deretter `AddFanOutEdge` og `AddFanInBarrierEdge` til å konstruere grafen med disse egendefinerte eksekutørene og agentene.
+Deretter bruker `WorkflowBuilder` både `AddFanOutEdge` og `AddFanInBarrierEdge` til å konstruere grafen med disse egendefinerte eksekutorene og agentene.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -316,24 +324,24 @@ var workflow = new WorkflowBuilder(startExecutor)
             .Build();
 ```
 
-### Eksempel 4: Betinget arbeidsflyt
+### Tilfelle 4: Betinget arbeidsflyt
 
-Betingede arbeidsflyter introduserer forgreningslogikk, slik at systemet kan følge ulike baner basert på mellomresultater.
+Betingede arbeidsflyter innfører forgreningslogikk som gjør det mulig for systemet å følge ulike baner basert på mellomresultater.
 
 #### Bakgrunn for scenarioet
 
 Denne arbeidsflyten automatiserer oppretting og publisering av en teknisk veiledning.
 
-1.  **Evangelist-Agent**: Skriver et utkast til veiledningen basert på en gitt disposisjon og URL-er.
-2.  **ContentReviewer-Agent**: Vurderer utkastet. Den kontrollerer om ordantallet er over 200 ord.
+1.  **Formidlingsagent**: Skriver et utkast til veiledningen basert på en gitt disposisjon og nettadresser.
+2.  **Innholdsvurderingsagent**: Vurderer utkastet og kontrollerer om det inneholder mer enn 200 ord.
 3.  **Betinget forgrening**:
       * **Hvis godkjent (`Yes`)**: Arbeidsflyten fortsetter til `Publisher-Agent`.
-      * **Hvis avvist (`No`)**: Arbeidsflyten stopper og sender ut årsaken til avvisningen.
-4.  **Publisher-Agent**: Hvis utkastet godkjennes, lagrer denne agenten innholdet i en Markdown-fil.
+      * **Hvis avvist (`No`)**: Arbeidsflyten stopper og viser årsaken til avslaget.
+4.  **Publiseringsagent**: Hvis utkastet godkjennes, lagrer denne agenten innholdet i en Markdown-fil.
 
-#### Analyse av Python-implementasjonen
+#### Analyse av Python-implementeringen
 
-Dette eksemplet bruker en egendefinert funksjon, `select_targets`, til å implementere den betingede logikken. Funksjonen sendes til `add_multi_selection_edge_group` og styrer arbeidsflyten basert på `review_result`-feltet fra vurderingsagentens utdata.
+Dette eksemplet bruker en egendefinert funksjon, `select_targets`, til å implementere den betingede logikken. Denne funksjonen sendes til `add_multi_selection_edge_group` og styrer arbeidsflyten basert på `review_result` -feltet fra vurderingsagentens utdata.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Egendefinerte eksekutører som `to_reviewer_result` brukes til å analysere JSON-utdataene fra agentene og konvertere dem til sterkt typede objekter som utvalgsfunksjonen kan undersøke.
+Egendefinerte eksekutorer som `to_reviewer_result` brukes til å analysere JSON-utdataene fra agentene og konvertere dem til sterkt typede objekter som utvalgsfunksjonen kan undersøke.
 
-#### Analyse av .NET-implementasjonen (C\#)
+#### .NET (C\#) Implementeringsanalyse
 
-I .NET bruker utkastforfatteren en Grounding with Bing Search-tilkobling i prosjektet. Vurderingsagentens strukturerte svar blir til en `ReviewResult`; typede kantbetingelser velger enten Code Interpreter-publiseringsagenten eller meldingen om at innholdet må revideres.
+I .NET bruker utkastagenten en Grounding with Bing Search-tilkobling i prosjektet. Vurderingsagentens strukturerte svar blir en `ReviewResult`; typede kantbetingelser velger enten Code Interpreter-publiseringsagenten eller meldingen om at innholdet må revideres.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Bare `Yes` går videre til `publishExecutor`; `No` sender årsaken og utkastet tilbake for revidering. Vurderingseksekutøren avviser alle andre verdier.
+Bare `Yes` fører til at `publishExecutor`; `No` sender årsaken og utkastet tilbake for revidering. Vurderingseksekutoren avviser alle andre verdier.
 
 ## Konklusjon
 
-Microsoft Agent Framework Workflow gir et robust og fleksibelt grunnlag for å orkestrere komplekse systemer med flere agenter. Ved å utnytte den grafbaserte arkitekturen og kjernekomponentene kan utviklere utforme og implementere avanserte arbeidsflyter i både Python og .NET. Enten applikasjonen krever enkel sekvensiell behandling, parallell kjøring eller dynamisk betinget logikk, tilbyr rammeverket verktøyene som trengs for å bygge kraftige, skalerbare og typesikre KI-løsninger.
+Microsoft Agent Framework Workflow gir et robust og fleksibelt grunnlag for orkestrering av komplekse systemer med flere agenter. Ved å utnytte den grafbaserte arkitekturen og kjernekomponentene kan utviklere utforme og implementere avanserte arbeidsflyter i både Python og .NET. Enten applikasjonen din krever enkel sekvensiell behandling, parallell kjøring eller dynamisk betinget logikk, gir rammeverket deg verktøyene du trenger for å bygge kraftige, skalerbare og typesikre AI-løsninger.
 
 ---
 

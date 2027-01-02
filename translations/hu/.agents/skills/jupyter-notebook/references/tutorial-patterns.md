@@ -1,16 +1,16 @@
-# Oktatóanyag minták
+# Oktatóanyag-sablonok
 
-Használd ezt a struktúrát oktatáshoz és bemutatókhoz:
+Ezt a felépítést használd oktatóanyagokhoz és lépésről lépésre követhető útmutatókhoz:
 
-- Célközönség, előfeltételek és tanulási célok: mondd el, kinek szól, sorold fel, mit kell(ene) már tudniuk, és írd le, mit fognak tudni a végére.
-- Vázlat: adj egy rövid, számozott vázlatot, hogy az olvasók gyorsan átnézhessék.
-- Lépésről lépésre: párosíts egy rövid Markdown-magarázatot egy kicsi, önállóan futtatható kódcellával, valamint az eredmény rövid értelmezésével.
-- Feladatok: adj legalább egy gyakorlatot, amely megerősíti a kulcsfogalmat, és biztosíts egy válaszmintát a következő cellában.
-- Buktatók és kiterjesztések: emelj ki egy gyakori hibát és annak javítási módját, valamint javasolj egy opcionális bővítést a kíváncsi olvasók számára.
+- Célközönség, előfeltételek és tanulási célok: mondd el, kinek szól az anyag, sorold fel, mit kell már tudniuk az olvasóknak, és fogalmazd meg, mire lesznek képesek a végére.
+- Vázlat: adj egy rövid, számozott vázlatot, hogy az olvasók gyorsan áttekintsék a tartalmat.
+- Lépésről lépésre haladó folyamat: egészíts ki egy rövid Markdown-magyarázatot egy önállóan futtatható, rövid kódcella-példával, majd röviden értelmezd az eredményt.
+- Gyakorlatok: adj meg legalább egy, a kulcsfogalmat megerősítő gyakorlatot, és a következő cellában biztosíts egy válaszvázlatot.
+- Buktatók és továbbfejlesztési lehetőségek: említs meg egy gyakori hibát, és azt, hogyan lehet kijavítani, majd javasolj egy opcionális továbbfejlesztési lehetőséget a kíváncsi olvasóknak.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Felelősségkizárás:
-Ez a dokumentum a Co-op Translator (https://github.com/Azure/co-op-translator) nevű mesterséges intelligencia fordítószolgáltatással készült. Bár igyekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti, anyanyelvi dokumentum tekintendő az irányadó forrásnak. Kritikus jelentőségű információk esetén javasolt szakmai, emberi fordítást igénybe venni. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

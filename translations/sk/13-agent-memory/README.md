@@ -1,175 +1,175 @@
-# Pamäť pre AI agentov 
-[![Agent Memory](../../../translated_images/sk/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# Pamäť pre agentov AI 
+[![Pamäť agenta](../../../translated_images/sk/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Pri diskutovaní o jedinečných výhodách tvorby AI agentov sa najmä hovorí o dvoch veciach: schopnosti volať nástroje na dokončenie úloh a schopnosti zlepšovať sa v priebehu času. Pamäť je základom vytvárania samo-zlepšujúcich sa agentov, ktorí môžu vytvárať lepšie zážitky pre našich používateľov.
+Pri diskusii o jedinečných výhodách vytvárania agentov AI sa hovorí najmä o dvoch veciach: o schopnosti volať nástroje na plnenie úloh a o schopnosti časom sa zlepšovať. Pamäť je základom vytvárania sebazlepšujúceho sa agenta, ktorý môže našim používateľom poskytovať lepšie skúsenosti.
 
-V tejto lekcii sa pozrieme na to, čo je pamäť pre AI agentov a ako ju môžeme spravovať a využívať v prospech našich aplikácií.
+V tejto lekcii sa pozrieme na to, čo znamená pamäť pre agentov AI, ako ju spravovať a ako ju využiť v prospech našich aplikácií.
 
 ## Úvod
 
-Táto lekcia pokryje:
+V tejto lekcii sa budeme venovať týmto témam:
 
-• **Pochopenie pamäte AI agenta**: Čo je pamäť a prečo je pre agentov nevyhnutná.
+• **Porozumenie pamäti agentov AI**: Čo je pamäť a prečo je pre agentov nevyhnutná.
 
-• **Implementácia a ukladanie pamäte**: Praktické metódy pridávania pamäťových schopností vašim AI agentom, so zameraním na krátkodobú a dlhodobú pamäť.
+• **Implementácia a ukladanie pamäte**: Praktické metódy pridávania pamäťových schopností do agentov AI so zameraním na krátkodobú a dlhodobú pamäť.
 
-• **Zabezpečenie samo-zlepšovania AI agentov**: Ako pamäť umožňuje agentom učiť sa z minulých interakcií a zlepšovať sa v priebehu času.
+• **Vytváranie sebazlepšujúcich sa agentov AI**: Ako pamäť umožňuje agentom učiť sa z minulých interakcií a časom sa zlepšovať.
 
 ## Dostupné implementácie
 
-Táto lekcia obsahuje dva rozsiahle návodové zošity:
+Táto lekcia obsahuje dva podrobné návody v notebookoch:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implementuje pamäť pomocou Mem0 a Azure AI Search s Microsoft Agent Framework
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implementuje pamäť pomocou nástrojov Mem0 a Azure AI Search s Microsoft Agent Framework
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementuje štruktúrovanú pamäť pomocou Cognee, automaticky buduje znalostný graf podporený embeddingmi, vizualizuje graf a inteligentné vyhľadávanie
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementuje štruktúrovanú pamäť pomocou nástroja Cognee, automaticky vytvára znalostný graf podložený vektormi, vizualizuje graf a umožňuje inteligentné vyhľadávanie
 
-## Ciele učenia
+## Ciele vzdelávania
 
-Po dokončení tejto lekcie budete vedieť:
+Po absolvovaní tejto lekcie budete vedieť:
 
-• **Rozlíšiť rôzne typy pamäte AI agenta**, vrátane pracovnej, krátkodobej a dlhodobej pamäte, ako aj špecializovaných foriem ako persona a epizodická pamäť.
+• **Rozlišovať medzi rôznymi typmi pamäte agentov AI**, vrátane pracovnej, krátkodobej a dlhodobej pamäte, ako aj špecializovaných foriem, napríklad pamäte persony a epizodickej pamäte.
 
-• **Implementovať a spravovať krátkodobú a dlhodobú pamäť pre AI agentov** pomocou Microsoft Agent Framework, využívajúc nástroje ako Mem0, Cognee, Whiteboard memory a integráciu s Azure AI Search.
+• **Implementovať a spravovať krátkodobú a dlhodobú pamäť agentov AI** pomocou Microsoft Agent Framework, s využitím nástrojov ako Mem0, Cognee a Whiteboard memory a integrácie s Azure AI Search.
 
-• **Pochopiť princípy za samo-zlepšujúcimi sa AI agentmi** a ako robustné systémy správy pamäte prispievajú k nepretržitému učeniu sa a adaptácii.
+• **Porozumieť princípom sebazlepšujúcich sa agentov AI** a tomu, ako robustné systémy správy pamäte prispievajú k neustálemu učeniu a prispôsobovaniu.
 
-## Pochopenie pamäte AI agenta
+## Porozumenie pamäti agentov AI
 
-V jadre je **pamäť pre AI agentov mechanizmus, ktorý im umožňuje uchovávať a si vybavovať informácie**. Tieto informácie môžu byť konkrétne detaily o rozhovore, preferencie používateľa, minulé akcie alebo dokonca naučené vzory.
+V podstate **pamäť agentov AI označuje mechanizmy, ktoré im umožňujú uchovávať a vybavovať si informácie**. Môže ísť o konkrétne podrobnosti rozhovoru, preferencie používateľa, predchádzajúce činnosti alebo dokonca naučené vzorce.
 
-Bez pamäte sú AI aplikácie často bezstavové, čo znamená, že každá interakcia začína od nuly. To vedie k opakujúcemu sa a frustrujúcemu používateľskému zážitku, kde agent "zabúda" predchádzajúci kontext alebo preferencie.
+Bez pamäte sú aplikácie AI často bezstavové, čo znamená, že každá interakcia sa začína od začiatku. To vedie k opakujúcim sa a frustrujúcim používateľským skúsenostiam, pri ktorých agent „zabudne“ predchádzajúci kontext alebo preferencie.
 
 ### Prečo je pamäť dôležitá?
 
-inteligencia agenta je hlboko spojená so schopnosťou si vybaviť a využiť minulé informácie. Pamäť umožňuje agentom byť:
+Inteligencia agenta úzko súvisí s jeho schopnosťou vybavovať si a využívať minulé informácie. Pamäť umožňuje agentom byť:
 
-• **Reflexívni**: Učiť sa z minulých činností a výsledkov.
+• **Reflexívnymi**: Učia sa z minulých činností a ich výsledkov.
 
-• **Interaktívni**: Udržiavať kontext prebiehajúceho rozhovoru.
+• **Interaktívnymi**: Udržiavajú kontext počas prebiehajúceho rozhovoru.
 
-• **Proaktívni a reaktívni**: Predvídať potreby alebo primerane reagovať na základe historických dát.
+• **Proaktívnymi a reaktívnymi**: Predvídajú potreby alebo vhodne reagujú na základe historických údajov.
 
-• **Autonómni**: Fungovať viac nezávisle čerpaním z uložených znalostí.
+• **Autonómnymi**: Fungujú samostatnejšie vďaka využívaniu uložených znalostí.
 
-Cieľom implementácie pamäte je spraviť agentov **spoľahlivejšími a schopnejšími**.
+Cieľom implementácie pamäte je, aby agenti boli **spoľahlivejší a schopnejší**.
 
 ### Typy pamäte
 
 #### Pracovná pamäť
 
-Predstavte si ju ako kúsok papierovej plochy, ktorú agent používa počas jednej prebiehajúcej úlohy alebo procesu premýšľania. Uchováva okamžité informácie potrebné na výpočet ďalšieho kroku.
+Predstavte si ju ako kus pomocného papiera, ktorý agent používa počas jednej prebiehajúcej úlohy alebo myšlienkového procesu. Obsahuje okamžité informácie potrebné na výpočet ďalšieho kroku.
 
-Pre AI agentov pracovná pamäť často zachytáva najrelevantnejšie informácie z rozhovoru, aj keď je celá história konverzácie dlhá alebo orezaná. Zameriava sa na vyťahovanie kľúčových prvkov ako požiadavky, návrhy, rozhodnutia a akcie.
+V prípade agentov AI pracovná pamäť často zachytáva najdôležitejšie informácie z rozhovoru, aj keď je celá história chatu dlhá alebo skrátená. Zameriava sa na vyňatie kľúčových prvkov, ako sú požiadavky, návrhy, rozhodnutia a činnosti.
 
 **Príklad pracovnej pamäte**
 
-V cestovnej kancelárii by pracovná pamäť mohla zachytiť aktuálnu požiadavku používateľa, napríklad "Chcem si rezervovať výlet do Paríža". Táto konkrétna požiadavka je uchovávaná v bezprostrednom kontexte agenta, aby usmernila aktuálnu interakciu.
+V cestovnom rezervačnom agentovi môže pracovná pamäť zachytávať aktuálnu požiadavku používateľa, napríklad „Chcem si rezervovať cestu do Paríža“. Táto konkrétna požiadavka sa uchováva v bezprostrednom kontexte agenta, aby usmerňovala prebiehajúcu interakciu.
 
 #### Krátkodobá pamäť
 
-Tento typ pamäte uchováva informácie počas jednej konverzácie alebo relácie. Je to kontext aktuálneho rozhovoru, ktorý agentovi umožňuje odkazovať na predchádzajúce kolá dialógu.
+Tento typ pamäte uchováva informácie počas jedného rozhovoru alebo relácie. Ide o kontext aktuálneho chatu, vďaka ktorému sa agent môže odvolávať na predchádzajúce časti dialógu.
 
-V príkladoch Python SDK pre [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) sa toto mapuje na `AgentSession`, vytvorenú pomocou `agent.create_session()`. Relácia je vstavaná krátkodobá pamäť rámca: udržiava kontext konverzácie dostupný, pokiaľ sa tá istá relácia používa, ale tento kontext sa neuchováva po ukončení relácie alebo reštarte aplikácie. Pre fakty a preferencie, ktoré musia prežiť medzi reláciami, používajte dlhodobú pamäť, zvyčajne cez databázu, vektorový index alebo iné perzistentné úložisko.
+V ukážkach [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) pre súpravu SDK Python sa to mapuje na `AgentSession`, vytvorenú pomocou `agent.create_session()`. Relácia je vstavaná krátkodobá pamäť tohto frameworku: sprístupňuje kontext rozhovoru počas opätovného používania tej istej relácie, ale po jej skončení alebo reštarte aplikácie sa tento kontext neuchováva. Na fakty a preferencie, ktoré sa majú zachovať aj medzi reláciami, používajte dlhodobú pamäť, zvyčajne prostredníctvom databázy, vektorového indexu alebo iného trvalého úložiska.
 
 **Príklad krátkodobej pamäte**
 
-Ak sa používateľ opýta: "Koľko by stál let do Paríža?" a následne doplní: "A čo ubytovanie tam?", krátkodobá pamäť zabezpečí, že agent rozumie, že "tam" sa vzťahuje na "Paríž" v rámci tej istej konverzácie.
+Ak sa používateľ opýta: „Koľko by stál let do Paríža?“ a potom nadviaže otázkou „A čo ubytovanie tam?“, krátkodobá pamäť zabezpečí, že agent bude vedieť, že „tam“ označuje „Paríž“ v rámci toho istého rozhovoru.
 
 #### Dlhodobá pamäť
 
-Toto sú informácie, ktoré pretrvávajú naprieč viacerými konverzáciami alebo reláciami. Umožňuje agentom pamätať si preferencie používateľa, historické interakcie alebo všeobecné znalosti počas dlhého obdobia. To je dôležité pre personalizáciu.
+Ide o informácie, ktoré pretrvávajú počas viacerých rozhovorov alebo relácií. Agentom umožňujú dlhodobo si pamätať preferencie používateľa, predchádzajúce interakcie alebo všeobecné znalosti. Je to dôležité pre personalizáciu.
 
 **Príklad dlhodobej pamäte**
 
-Dlhodobá pamäť by mohla uchovávať informáciu, že "Ben má rád lyžovanie a outdoorové aktivity, obľubuje kávu s výhľadom na hory a chce sa vyhnúť zložitým lyžiarskym svahom kvôli bývalému zraneniu". Tieto informácie, naučené z predchádzajúcich interakcií, ovplyvňujú odporúčania v budúcich cestovných plánoch, čím ich robia vysoko personalizovanými.
+Dlhodobá pamäť môže uchovávať informáciu, že „Ben rád lyžuje a venuje sa outdoorovým aktivitám, má rád kávu s výhľadom na hory a pre zranenie z minulosti sa chce vyhnúť náročným lyžiarskym svahom“. Tieto informácie získané z predchádzajúcich interakcií ovplyvňujú odporúčania pri budúcom plánovaní ciest, vďaka čomu sú vysoko personalizované.
 
 #### Pamäť persony
 
-Tento špecializovaný typ pamäte pomáha agentovi vyvinúť konzistentnú "osobnosť" alebo "personu". Umožňuje agentovi pamätať si detaily o sebe alebo svojej zamýšľanej úlohe, čím sú interakcie plynulejšie a zamerané.
+Tento špecializovaný typ pamäte pomáha agentovi vytvoriť si konzistentnú „osobnosť“ alebo „personu“. Agent si vďaka nemu môže pamätať podrobnosti o sebe alebo o svojej zamýšľanej úlohe, čím sú interakcie plynulejšie a cielenejšie.
 
 **Príklad pamäte persony**
-Ak je cestovný agent navrhnutý ako "expert na plánovanie lyžovania", pamäť persony môže posilniť túto rolu a ovplyvniť jeho odpovede tak, aby boli v súlade s tónom a znalosťami odborníka.
+Ak je cestovný agent navrhnutý ako „expert na plánovanie lyžovačiek“, pamäť persony môže posilňovať túto úlohu a ovplyvňovať jeho odpovede tak, aby zodpovedali tónu a znalostiam odborníka.
 
-#### Pamäť pracovného postupu / epizódová pamäť
+#### Pracovná/epizodická pamäť
 
-Táto pamäť uchováva sekvenciu krokov, ktoré agent vykonáva počas zložitej úlohy, vrátane úspechov a neúspechov. Je to ako spomínanie na konkrétne "epizódy" alebo minulé skúsenosti, z ktorých sa môže učiť.
+Táto pamäť uchováva postupnosť krokov, ktoré agent vykoná pri riešení zložitej úlohy, vrátane úspechov a neúspechov. Je to ako pamätať si konkrétne „epizódy“ alebo minulé skúsenosti, z ktorých sa možno poučiť.
 
-**Príklad epizódovej pamäte**
+**Príklad epizodickej pamäte**
 
-Ak sa agent pokúsil rezervovať konkrétny let, ale zlyhal kvôli nedostupnosti, epizódová pamäť by túto chybu zaznamenala, čo agentovi umožní skúsiť alternatívne lety alebo informovať používateľa o probléme pri ďalšom pokuse informovanejšie.
+Ak sa agent pokúsil rezervovať konkrétny let, ale nepodarilo sa mu to pre nedostupnosť, epizodická pamäť môže tento neúspech zaznamenať. Pri ďalšom pokuse tak agent môže skúsiť alternatívne lety alebo používateľa o probléme informovať na základe lepších podkladov.
 
 #### Pamäť entít
 
-Táto pamäť zahŕňa extrahovanie a zapamätanie si konkrétnych entít (ako osoby, miesta alebo veci) a udalostí z rozhovorov. Umožňuje agentovi vytvoriť štruktúrované pochopenie kľúčových diskutovaných prvkov.
+Zahŕňa vyhľadávanie a zapamätávanie konkrétnych entít, (ako sú ľudia, miesta alebo veci,) a udalostí z rozhovorov. Agentovi umožňuje vytvárať štruktúrované porozumenie kľúčovým prvkom, o ktorých sa hovorilo.
 
 **Príklad pamäte entít**
 
-Z rozhovoru o minulej ceste by agent mohol extrahovať "Paríž", "Eiffelova veža" a "večera v reštaurácii Le Chat Noir" ako entity. Pri ďalšej interakcii by agent mohol spomenúť "Le Chat Noir" a ponúknuť novú rezerváciu tam.
+Z rozhovoru o minulej ceste môže agent vybrať ako entity „Paríž“, „Eiffelova veža“ a „večera v reštaurácii Le Chat Noir“. Pri budúcej interakcii si môže spomenúť na „Le Chat Noir“ a ponúknuť vytvorenie novej rezervácie.
 
-#### Štruktúrovaný RAG (Retrieval Augmented Generation)
+#### Štruktúrované RAG (generovanie rozšírené o vyhľadávanie)
 
-Kým RAG je širšia technika, "Štruktúrovaný RAG" je vyzdvihovaný ako silná pamäťová technológia. Extrahuje husté, štruktúrované informácie z rôznych zdrojov (rozhovory, e-maily, obrázky) a využíva ich na zvýšenie presnosti, vybavovania a rýchlosti odpovedí. Na rozdiel od klasického RAG, ktoré sa spolieha len na sémantickú podobnosť, Štruktúrovaný RAG pracuje s inherentnou štruktúrou informácií.
+Hoci je RAG širšia technika, „štruktúrované RAG“ sa uvádza ako výkonná technológia pamäte. Z rôznych zdrojov získava rozsiahle štruktúrované informácie, (ako sú rozhovory, e-maily a obrázky,) a využíva ich na zvýšenie presnosti, úplnosti vyhľadávania a rýchlosti odpovedí. Na rozdiel od klasického RAG, ktoré sa spolieha výlučne na sémantickú podobnosť, štruktúrované RAG pracuje s prirodzenou štruktúrou informácií.
 
 **Príklad štruktúrovaného RAG**
 
-Namiesto jednoduchého porovnávania kľúčových slov by Štruktúrovaný RAG mohol analyzovať údaje o lete (cieľ, dátum, čas, letecká spoločnosť) z e-mailu a ukladať ich štruktúrovane. To umožňuje presné dotazy ako "Ktorý let som si rezervoval do Paríža v utorok?"
+Namiesto jednoduchého porovnávania kľúčových slov môže štruktúrované RAG analyzovať podrobnosti o lete, (ako sú cieľová destinácia, dátum, čas a letecká spoločnosť,) z e-mailu a uložiť ich štruktúrovaným spôsobom. Vďaka tomu možno klásť presné otázky, napríklad „Aký let do Paríža som si rezervoval na utorok?“
 
 ## Implementácia a ukladanie pamäte
 
-Implementácia pamäte pre AI agentov zahŕňa systematický proces **správy pamäte**, ktorý zahŕňa generovanie, ukladanie, získavanie, integráciu, aktualizáciu a dokonca aj "zabúdanie" (alebo mazanie) informácií. Získavanie je obzvlášť kľúčový aspekt.
+Implementácia pamäte pre agentov AI zahŕňa systematický proces **správy pamäte,**, ktorý zahŕňa vytváranie, ukladanie, vyhľadávanie, integráciu, aktualizáciu a dokonca aj „zabúdanie“ (alebo odstraňovanie) informácií. Vyhľadávanie je mimoriadne dôležitou súčasťou.
 
-### Špecializované pamäťové nástroje
+### Špecializované nástroje pamäte
 
 #### Mem0
 
-Jedným zo spôsobov, ako ukladať a spravovať pamäť agenta, je používanie špecializovaných nástrojov ako Mem0. Mem0 funguje ako perzistentná vrstva pamäte, ktorá agentom umožňuje vybaviť si relevantné interakcie, uchovávať používateľské preferencie a faktický kontext a učiť sa z úspechov a neúspechov v priebehu času. Myšlienka je, že bezstavoví agenti sa stanú stavovými.
+Jedným zo spôsobov ukladania a správy pamäte agenta je používanie špecializovaných nástrojov, ako je Mem0. Mem0 funguje ako vrstva trvalej pamäte, ktorá agentom umožňuje vybavovať si relevantné interakcie, ukladať preferencie používateľov a faktický kontext a časom sa učiť z úspechov aj neúspechov. Zmyslom je premeniť bezstavových agentov na stavových.
 
-Funguje cez **dvojfázový pamäťový proces: extrakcia a aktualizácia**. Najprv sú správy pridané do vlákna agenta zasielané službe Mem0, ktorá využíva veľký jazykový model (LLM) na zhrnutie histórie konverzácie a extrahovanie nových spomienok. Následne fáza aktualizácie riadená LLM rozhoduje, či tieto spomienky pridať, upraviť alebo vymazať, pričom ich ukladá do hybridného úložiska dát, ktoré môže obsahovať vektorové, grafové a kľúčovo-hodnotové databázy. Tento systém tiež podporuje rôzne typy pamäte a môže začleňovať grafovú pamäť na správu vzťahov medzi entitami.
+Funguje prostredníctvom **dvojfázového procesu správy pamäte: extrakcie a aktualizácie**. Najprv sa správy pridané do vlákna agenta odošlú do služby Mem0, ktorá pomocou veľkého jazykového modelu (LLM) zhrnie históriu rozhovoru a vyberie nové spomienky. Následne fáza aktualizácie riadená modelom LLM určí, či sa majú tieto spomienky pridať, upraviť alebo odstrániť, a uloží ich do hybridného dátového úložiska, ktoré môže zahŕňať vektorové, grafové databázy a databázy kľúč-hodnota. Tento systém podporuje aj rôzne typy pamäte a môže využívať grafovú pamäť na správu vzťahov medzi entitami.
 
 #### Cognee
 
-Ďalším silným prístupom je použitie **Cognee**, open-source sémantickej pamäte pre AI agentov, ktorá transformuje štruktúrované a neštruktúrované údaje do dotazovateľných znalostných grafov podporovaných embeddingmi. Cognee poskytuje **dvojité úložisko** kombinujúce vyhľadávanie podľa vektorovej podobnosti s grafovými vzťahmi, čo agentom umožňuje chápať nielen to, ktoré informácie sú si podobné, ale aj ako sa koncepty navzájom vzťahujú.
+Ďalším účinným prístupom je použitie nástroja **Cognee,**, open-source sémantickej pamäte pre agentov AI, ktorá premieňa štruktúrované aj neštruktúrované údaje na prehľadávateľné znalostné grafy podložené vektormi. Cognee poskytuje **architektúru s dvoma úložiskami,** ktorá kombinuje vyhľadávanie podľa vektorovej podobnosti so vzťahmi v grafe a umožňuje agentom porozumieť nielen tomu, ktoré informácie sú podobné, ale aj tomu, ako spolu súvisia jednotlivé pojmy.
 
-Vyniká vo **hybridnom získavaní**, ktoré spája vektorovú podobnosť, grafovú štruktúru a LLM uvažovanie – od vyhľadávania v surových útržkoch po otázky s grafovým povedomím. Systém udržiava **živú pamäť**, ktorá sa vyvíja a rastie a zároveň zostáva dotazovateľná ako jeden prepojený graf, podporujúci kontext krátkodobej relácie aj dlhodobú perzistentnú pamäť.
+Vyniká v oblasti **hybridného vyhľadávania,** ktoré prepája vektorovú podobnosť, štruktúru grafu a uvažovanie LLM – od vyhľadávania nespracovaných častí textu až po zodpovedanie otázok s ohľadom na graf. Systém udržiava **priebežne sa rozvíjajúcu pamäť,** ktorá sa vyvíja a rozrastá, pričom zostáva prehľadávateľná ako jeden prepojený graf a podporuje krátkodobý kontext relácie aj dlhodobú trvalú pamäť.
 
-Návod v Cognee notebooku ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) demonštruje budovanie tejto jednotnej pamäťovej vrstvy, s praktickými príkladmi prijímania rôznych dátových zdrojov, vizualizácie znalostného grafu a dotazovania sa rôznymi stratégiami vyhľadávania prispôsobenými špecifickým potrebám agenta.
+Návod v notebooku Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) ukazuje, ako vytvoriť túto jednotnú vrstvu pamäte, a ponúka praktické príklady načítania rôznych zdrojov údajov, vizualizácie znalostného grafu a vyhľadávania pomocou rôznych stratégií prispôsobených konkrétnym potrebám agentov.
 
-### Ukladanie pamäte s RAG
+### Ukladanie pamäte pomocou RAG
 
-Okrem špecializovaných pamäťových nástrojov ako Mem0 môžete využiť robustné vyhľadávacie služby ako **Azure AI Search ako backend na ukladanie a získavanie pamätí**, najmä pre štruktúrovaný RAG.
+Okrem špecializovaných nástrojov pamäte, ako je Mem0, môžete využiť robustné vyhľadávacie služby, napríklad **Azure AI Search ako backend na ukladanie a vyhľadávanie spomienok,**, najmä pri štruktúrovanom RAG.
 
-Toto umožňuje zakotviť odpovede vášho agenta vo vlastných dátach, čím sa zabezpečia relevantnejšie a presnejšie odpovede. Azure AI Search sa môže použiť na ukladanie používateľsky špecifických cestovných pamätí, katalógov produktov alebo akýchkoľvek iných doménových znalostí.
+Vďaka tomu môžete odpovede agenta opierať o vlastné údaje a zabezpečiť ich vyššiu relevanciu a presnosť. Azure AI Search možno použiť na ukladanie používateľských spomienok na cesty, katalógov produktov alebo akýchkoľvek iných znalostí špecifických pre danú doménu.
 
-Azure AI Search podporuje schopnosti ako **Štruktúrovaný RAG**, ktorý exceluje v extrakcii a získavaní hustých, štruktúrovaných informácií z veľkých datasetov ako histórie konverzácií, e-mailov, alebo dokonca obrázkov. Poskytuje to "nadľudskú presnosť a vybavenie" v porovnaní s tradičnými prístupmi delenia textu a embeddingov.
+Azure AI Search podporuje funkcie, ako je **štruktúrované RAG,**, ktoré vyniká získavaním a vyhľadávaním rozsiahlych štruktúrovaných informácií z veľkých súborov údajov, ako sú história rozhovorov, e-maily alebo dokonca obrázky. V porovnaní s tradičnými prístupmi založenými na rozdeľovaní textu na časti a vytváraní vektorových reprezentácií poskytuje „nadľudskú presnosť a úplnosť vyhľadávania“.
 
-## Zabezpečenie samo-zlepšovania AI agentov
+## Vytváranie sebazlepšujúcich sa agentov AI
 
-Bežný vzorec pre samo-zlepšujúcich sa agentov zahŕňa zavedenie **"agenta znalostí"**. Tento samostatný agent sleduje hlavnú konverzáciu medzi používateľom a primárnym agentom. Jeho úlohou je:
+Bežný vzor pri vytváraní sebazlepšujúcich sa agentov zahŕňa zavedenie **"agenta znalostí"**. Tento samostatný agent sleduje hlavný rozhovor medzi používateľom a primárnym agentom. Jeho úlohou je:
 
-1. **Identifikovať cenné informácie**: Určiť, či časť rozhovoru stojí za uloženie ako všeobecné znalosti alebo špecifická preferencia používateľa.
+1. **Identifikovať cenné informácie**: Určiť, či sa nejaká časť rozhovoru oplatí uložiť ako všeobecnú znalosť alebo konkrétnu preferenciu používateľa.
 
-2. **Extrahovať a zhrnúť**: Odísť podstatné učenie alebo preferenciu z rozhovoru.
+2. **Extrahovať a zhrnúť**: Vystihnúť podstatu získaných poznatkov alebo preferencií z rozhovoru.
 
-3. **Uložiť do znalostnej bázy**: Persistovať tieto extrahované informácie, často vo vektorovej databáze, aby sa dali neskôr vyhľadať.
+3. **Uložiť do znalostnej bázy**: Uchovať získané informácie, často vo vektorovej databáze, aby sa dali neskôr vyhľadať.
 
-4. **Rozšíriť budúce dopyty**: Keď používateľ začne nový dopyt, agent znalostí vyhľadá relevantné uložené informácie a vloží ich do výzvy používateľa, poskytujúc kľúčový kontext primárnemu agentovi (podobne ako RAG).
+4. **Rozšíriť budúce otázky**: Keď používateľ zadá nový dopyt, agent znalostí vyhľadá relevantné uložené informácie a pripojí ich k používateľovej výzve, čím poskytne primárnemu agentovi dôležitý kontext (podobne ako pri RAG).
 
-### Optimalizácie pre pamäť
+### Optimalizácie pamäte
 
-• **Riadenie latencie**: Aby sa predišlo spomaleniu interakcií používateľa, najskôr sa môže použiť lacnejší, rýchlejší model na rýchlu kontrolu, či je informácia hodná uloženia alebo vyhľadania, a komplikovanejší proces extrakcie/získavania sa použije len v prípade potreby.
+• **Správa latencie**: Aby sa používateľské interakcie nespomaľovali, možno najprv použiť lacnejší a rýchlejší model na rýchle overenie, či sa informáciu oplatí uložiť alebo vyhľadať, a zložitejší proces extrakcie/a vyhľadávania spustiť iba vtedy, keď je to potrebné.
 
-• **Údržba znalostnej bázy**: Pre rastúcu znalostnú bázu môžu byť menej často používané informácie presunuté do "studeného úložiska" na zníženie nákladov.
+• **Údržba znalostnej bázy**: V prípade rozrastajúcej sa znalostnej bázy možno menej často používané informácie presunúť do „studeného úložiska“, aby sa riadili náklady.
 
-## Máte viac otázok o pamäti agentov?
+## Máte ďalšie otázky o pamäti agentov?
 
-Pridajte sa na [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), kde sa stretnete s ďalšími študentmi, zúčastníte sa konzultačných hodín a získate odpovede na vaše otázky o AI agentoch.
+Pridajte sa na [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) a stretnite sa s ďalšími študentmi, zúčastnite sa konzultačných hodín a získajte odpovede na svoje otázky o agentoch AI.
 ## Predchádzajúca lekcia
 
-[Context Engineering for AI Agents](../12-context-engineering/README.md)
+[Kontextové inžinierstvo pre agentov AI](../12-context-engineering/README.md)
 
-## Ďalšia lekcia
+## Nasledujúca lekcia
 
-[Exploring Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Objavovanie Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ---
 

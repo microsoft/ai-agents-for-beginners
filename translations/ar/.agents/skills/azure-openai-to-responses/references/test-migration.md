@@ -1,12 +1,12 @@
-# ترحيل بنية الاختبار التحتية
+# ترحيل البنية التحتية للاختبارات
 
-عند ترحيل قاعدة الشفرة من Chat Completions إلى Responses API، **تفشل الاختبارات بطرق متوقعة**. يغطي هذا المرجع ما يجب إصلاحه.
+عند ترحيل قاعدة برمجية من Chat Completions إلى Responses API، **تتعطل الاختبارات بطرق متوقعة**. يوضح هذا المرجع ما ينبغي إصلاحه.
 
 ---
 
-## تمثيل استجابات البث الوهمية (Python pytest)
+## محاكاة استجابات البث (Python pytest)
 
-### الفئات الوهمية الأساسية
+### فئات المحاكاة الأساسية
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # الاحتفاظ بالمسافات البيضاء: أضف مسافة قبل جميع الكلمات ما عدا الكلمة الأولى
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### توجيه الاستجابات الوهمية حسب محتوى الرسالة
+### توجيه استجابات المحاكاة حسب محتوى الرسالة
 
-تخدم التطبيقات الحقيقية إجابات مختلفة بناءً على الموجه. وجه حسب `input` (ليس `messages`):
+تقدّم التطبيقات الحقيقية إجابات مختلفة حسب المطالبة. وجّه الاستجابة حسب `input` (وليس `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # API الردود يستخدم 'input' وليس 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,22 +54,22 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### مسارات التغير المؤقت (Monkeypatch)
+### مسارات monkeypatch
 
-| نوع العميل | مسار التغير المؤقت (Monkeypatch) |
+| نوع العميل | مسار monkeypatch |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (تزامني) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (المتزامن) | `openai.resources.responses.Responses.create` |
 
 > **قبل** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **بعد** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### مثال كامل للترتيب الثابت (fixture)
+### مثال كامل على تجهيزات الاختبار
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... فئات MockResponseEvent و AsyncResponseIterator هنا ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. تحديث الترتيبات الوهمية (mock fixtures)
+## 1. تحديث تجهيزات المحاكاة
 
-استبدل الوهميات المعتمدة على `ChatCompletionChunk` بنمط `MockResponseEvent` / `AsyncResponseIterator` أعلاه. التغييرات الأساسية:
+استبدل المحاكاة القائمة على `ChatCompletionChunk`بنمط `MockResponseEvent` / `AsyncResponseIterator` المذكور أعلاه. التغييرات الأساسية:
 
-| قبل (وهمية Chat Completions) | بعد (وهمية Responses) |
+| قبل (محاكاة Chat Completions) | بعد (محاكاة Responses) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` في الشظية | `event.type == "response.completed"` |
-| شظية `prompt_filter_results` خاصة بـ Azure | إزالة كاملة |
-| `content_filter_results` خاصة بـ Azure لكل اختيار | إزالة كاملة |
-| `kwargs.get("messages")` في الوهميات | `kwargs.get("input")` في الوهميات |
+| `finish_reason="stop"` في كل مقطع | `event.type == "response.completed"` |
+| خاص بـ Azure `prompt_filter_results` مقطع | أزل بالكامل |
+| خاص بـ Azure `content_filter_results` لكل خيار | أزل بالكامل |
+| `kwargs.get("messages")` في المحاكاة | `kwargs.get("input")` في المحاكاة |
 
 ---
 
-## 2. تحديث ملفات اللقطات / الذهبية
+## 2. تحديث ملفات / اللقطات المرجعية
 
-إذا كان طقم الاختبار يستخدم اختبار اللقطات (مثل `pytest-snapshot`، syrupy، أو لقطات JSONL مخصصة)، يتغير شكل الإخراج المتوقع:
+إذا كانت مجموعة الاختبارات تستخدم اختبار اللقطات (مثلًا، `pytest-snapshot`أو syrupy أو لقطات JSONL مُعدّة يدويًا)، فسيتغير شكل المخرجات المتوقعة:
 
-**قبل** (بث JSONL لـ Chat Completions):
+**قبل** (JSONL لبث Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**بعد** (بث JSONL لـ Responses API):
+**بعد** (JSONL لبث Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-الشكل الجديد أبسط بشكل كبير — لا توجد حقول `function_call`، `refusal`، `role`، `tool_calls`، `index`، `logprobs`، أو `content_filter_results`. حدّث أو أعد توليد جميع ملفات اللقطات.
+البنية الجديدة أبسط بكثير — لا توجد `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`، أو `content_filter_results` حقول. حدّث جميع ملفات اللقطات أو أعد إنشاءها.
 
-> **نصيحة**: شغّل الاختبارات مع الخيار `--snapshot-update` (pytest-snapshot) أو `--update-snapshots` (syrupy) بعد الترحيل لإعادة التوليد تلقائيًا.
+> **نصيحة**: شغّل الاختبارات باستخدام `--snapshot-update` (pytest-snapshot) أو `--update-snapshots` (syrupy) بعد الترحيل لإعادة إنشائها تلقائيًا.
 
 ---
 
-## 3. تحديث تأكيدات الاختبار (assertions)
+## 3. تحديث تأكيدات الاختبارات
 
-أعطال التأكيد الشائعة:
+حالات إخفاق التأكيدات الشائعة:
 
-| تأكيد قديم | المشكلة | تأكيد جديد |
+| التأكيد القديم | المشكلة | التأكيد الجديد |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | لا يوجد الخاصية `_azure_ad_token_provider` في `AsyncOpenAI` | `isinstance(client, AsyncOpenAI)` و `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | لا توجد `api_version` على `OpenAI`/`AsyncOpenAI` | إزالة كاملة |
-| `isinstance(client, AsyncAzureOpenAI)` | تم تغيير نوع العميل | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` لا يحتوي على `_azure_ad_token_provider` السمة | `isinstance(client, AsyncOpenAI)` و `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | لا `api_version` على `OpenAI`/`AsyncOpenAI` | أزل بالكامل |
+| `isinstance(client, AsyncAzureOpenAI)` | تغيّر نوع العميل | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. تحديث متغيرات البيئة في ترتيب الاختبارات
+## 4. تحديث متغيرات البيئة في تجهيزات الاختبار
 
-غالبًا ما تضبط الاختبارات متغيرات البيئة عبر `monkeypatch.setenv`. قم بتحديثها كما يلي:
+غالبًا ما تعيّن الاختبارات متغيرات البيئة عبر `monkeypatch.setenv`. حدّث ما يلي:
 
-| متغير بيئة قديم | متغير بيئة جديد | ملاحظات |
+| متغير البيئة القديم | متغير البيئة الجديد | ملاحظات |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | اتفاقية معيارية لمكتبة Azure Identity SDK |
-| `AZURE_OPENAI_VERSION` | إزالة | لا حاجة لـ `api_version` |
-| `AZURE_OPENAI_API_VERSION` | إزالة | لا حاجة لـ `api_version` |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | استمر في الاستخدام (لا يزال مطلوبًا للـ `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | استمر في الاستخدام (اسم النشر لـ `model` المعامل) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | اصطلاح قياسي في Azure Identity SDK |
+| `AZURE_OPENAI_VERSION` | أزل | لا `api_version` يلزم |
+| `AZURE_OPENAI_API_VERSION` | أزل | لا `api_version` يلزم |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | أبقِ (ما يزال مطلوبًا لـ `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | أبقِ (اسم النشر لـ `model` المعامل) |
 
 ---
 
-## 5. ابحث عن كود الاختبار الذي يحتاج إلى الترحيل
+## 5. ابحث عن شيفرة الاختبارات التي تحتاج إلى ترحيل
 
 ```bash
-# أنماط قديمة خاصة بالاختبار
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

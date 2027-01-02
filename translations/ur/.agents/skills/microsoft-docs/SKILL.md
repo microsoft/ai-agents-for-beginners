@@ -1,93 +1,93 @@
 ---
 name: microsoft-docs
 ---
-# مائیکروسافٹ ڈاکس
+# Microsoft Docs
 
-مائیکروسافٹ ٹیکنالوجی ایکو سسٹم کے لیے تحقیقی مہارت۔ learn.microsoft.com اور اس سے باہر کی دستاویزات کو کور کرتا ہے (VS Code، GitHub، Aspire، Agent Framework ریپوز)۔
+Microsoft ٹیکنالوجی ایکو سسٹم کے لیے تحقیقی مہارت۔ learn.microsoft.com اور اس سے باہر موجود دستاویزات کا احاطہ کرتی ہے (VS Code، GitHub، Aspire، Agent Framework کے ریپوز).
 
 ---
 
-## ڈیفالٹ: مائیکروسافٹ لرن MCP
+## طے شدہ: Microsoft Learn MCP
 
-**learn.microsoft.com** پر ہر چیز کے لیے یہ ٹولز استعمال کریں — Azure، .NET، M365، Power Platform، Agent Framework، Semantic Kernel، ونڈوز، اور مزید۔ یہ زیادہ تر مائیکروسافٹ دستاویزات کی تلاش کے لیے بنیادی ٹول ہے۔
+ان ٹولز کو استعمال کریں **learn.microsoft.com پر موجود ہر چیز کے لیے** — Azure، .NET، M365، Power Platform، Agent Framework، Semantic Kernel، Windows، اور مزید۔ Microsoft دستاویزات سے متعلق زیادہ تر سوالات کے لیے یہی بنیادی ٹول ہے۔
 
 | ٹول | مقصد |
 |------|---------|
 | `microsoft_docs_search` | learn.microsoft.com پر تلاش کریں — تصورات، گائیڈز، ٹیوٹوریلز، کنفیگریشن |
-| `microsoft_code_sample_search` | لرن ڈاکس سے کام کرنے والے کوڈ سنپٹس تلاش کریں۔ بہترین نتائج کے لیے `language` (`python`, `csharp`، وغیرہ) پاس کریں |
-| `microsoft_docs_fetch` | مخصوص URL سے مکمل صفحہ کا مواد حاصل کریں (جب سرچ اقتباسات کافی نہ ہوں) |
+| `microsoft_code_sample_search` | Learn دستاویزات سے کام کرنے والے کوڈ کے نمونے تلاش کریں۔ بہترین نتائج کے لیے `language` (`python`, `csharp`، وغیرہ) شامل کریں |
+| `microsoft_docs_fetch` | کسی مخصوص URL سے صفحے کا مکمل مواد حاصل کریں (جب تلاش کے اقتباسات کافی نہ ہوں) |
 
-جب آپ کو مکمل ٹیوٹوریلز، تمام کنفیگریشن آپشنز کی ضرورت ہو یا سرچ اقتباسات کٹ چکے ہوں تو تلاش کے بعد `microsoft_docs_fetch` استعمال کریں۔
+استعمال کریں `microsoft_docs_fetch` تلاش کے بعد، جب آپ کو مکمل ٹیوٹوریلز، کنفیگریشن کے تمام اختیارات درکار ہوں، یا تلاش کے اقتباسات نامکمل ہوں۔
 
 ---
 
-## مستثنیات: کب دیگر ٹولز استعمال کریں
+## استثنا: دوسرے ٹولز کب استعمال کریں
 
-درج ذیل زمرے **learn.microsoft.com** سے **باہر** ہیں۔ ان کے بجائے مخصوص ٹول استعمال کریں۔
+درج ذیل زمرے **سے باہر** learn.microsoft.com پر موجود ہیں۔ اس کے بجائے مخصوص ٹول استعمال کریں۔
 
-### Aspire — Aspire MCP سرور (ترجیحی) یا Context7 استعمال کریں
+### Aspire — Aspire MCP Server استعمال کریں (ترجیحی) یا Context7
 
-Aspire ڈاکس **aspire.dev** پر ہیں، نہ کہ لرن پر۔ بہترین ٹول آپ کے Aspire CLI ورژن پر منحصر ہے:
+Aspire کی دستاویزات یہاں موجود ہیں: **aspire.dev**, Learn پر نہیں۔ بہترین ٹول کا انحصار آپ کے Aspire CLI ورژن پر ہے:
 
-**CLI 13.2+** (تجویز کردہ) — Aspire MCP سرور میں اندرونی ڈاکس تلاش کے ٹولز شامل ہیں:
+**CLI 13.2+** (تجویز کردہ) — Aspire MCP server میں دستاویزات تلاش کرنے کے بلٹ اِن ٹولز شامل ہیں:
 
-| MCP ٹول | وضاحت |
+| MCP ٹول | تفصیل |
 |----------|-------------|
-| `list_docs` | aspire.dev سے تمام دستیاب دستاویزات کی فہرست بناتا ہے |
-| `search_docs` | aspire.dev مواد پر وزنی لغوی تلاش |
-| `get_doc` | خاص دستاویز کو سلاج کے ذریعے حاصل کرتا ہے |
+| `list_docs` | aspire.dev پر دستیاب تمام دستاویزات کی فہرست دکھاتا ہے |
+| `search_docs` | aspire.dev کے مواد میں وزن دار لغوی تلاش |
+| `get_doc` | سلگ کے ذریعے مخصوص دستاویز حاصل کرتا ہے |
 
-یہ Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)) میں شامل ہیں۔ اپڈیٹ کرنے کے لیے: `aspire update --self --channel daily`۔
+یہ Aspire CLI 13.2 میں شامل ہیں ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). اپ ڈیٹ کرنے کے لیے: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP سرور انضمام کی تلاش فراہم کرتا ہے (`list_integrations`, `get_integration_docs`) لیکن **دочных تلاش نہیں**۔ Context7 استعمال کریں:
+**CLI 13.1** — MCP server انٹیگریشن تلاش فراہم کرتا ہے (`list_integrations`, `get_integration_docs`) لیکن **نہیں** دستاویزات کی تلاش۔ اس کے بجائے Context7 استعمال کریں:
 
-| لائبریری ID | استعمال کے لیے |
+| لائبریری ID | استعمال |
 |---|---|
-| `/microsoft/aspire.dev` | بنیادی — گائیڈز، انٹیگریشنز، CLI ریفرنس، تعیناتی |
-| `/microsoft/aspire` | رن ٹائم سورس — API اندرونی، نفاذ کی تفصیلات |
+| `/microsoft/aspire.dev` | بنیادی — گائیڈز، انٹیگریشنز، CLI حوالہ، تعیناتی |
+| `/microsoft/aspire` | رن ٹائم سورس — API کے اندرونی حصے، نفاذ کی تفصیلات |
 | `/communitytoolkit/aspire` | کمیونٹی انٹیگریشنز — Go، Java، Node.js، Ollama |
 
 ### VS Code — Context7 استعمال کریں
 
-VS Code ڈاکس **code.visualstudio.com** پر ہیں، نہ کہ لرن پر۔
+VS Code کی دستاویزات یہاں موجود ہیں: **code.visualstudio.com**, Learn پر نہیں۔
 
-| لائبریری ID | استعمال کے لیے |
+| لائبریری ID | استعمال |
 |---|---|
-| `/websites/code_visualstudio` | صارف ڈاکس — سیٹنگز، فیچرز، ڈیبگنگ، ریموٹ ڈیولپمنٹ |
-| `/websites/code_visualstudio_api` | ایکسٹینشن API — ویب ویوز، TreeViews، کمانڈز، کنٹری بیوشن پوائنٹس |
+| `/websites/code_visualstudio` | صارف کی دستاویزات — ترتیبات، خصوصیات، ڈیبگنگ، ریموٹ ڈیولپمنٹ |
+| `/websites/code_visualstudio_api` | ایکسٹینشن API — webviews، TreeViews، کمانڈز، تعاون کے مقامات |
 
 ### GitHub — Context7 استعمال کریں
 
-GitHub ڈاکس **docs.github.com** اور **cli.github.com** پر ہیں۔
+GitHub کی دستاویزات یہاں موجود ہیں: **docs.github.com** اور **cli.github.com**.
 
-| لائبریری ID | استعمال کے لیے |
+| لائبریری ID | استعمال |
 |---|---|
-| `/websites/github_en` | ایکشنز، API، ریپوز، سیکیورٹی، ایڈمن، کوپائلٹ |
+| `/websites/github_en` | Actions، API، ریپوز، سیکیورٹی، ایڈمن، Copilot |
 | `/websites/cli_github` | GitHub CLI (`gh`) کمانڈز اور فلیگز |
 
 ### Agent Framework — Learn MCP + Context7 استعمال کریں
 
-Agent Framework ٹیوٹوریلز learn.microsoft.com پر ہیں (`microsoft_docs_search` استعمال کریں)، لیکن **GitHub ریپو** میں API سطح کی تفصیل ہوتی ہے جو اکثر شائع شدہ ڈاکس سے آگے ہوتی ہے — خاص طور پر DevUI REST API ریفرنس، CLI آپشنز، اور .NET انٹیگریشن۔
+Agent Framework کے ٹیوٹوریلز learn.microsoft.com پر ہیں (استعمال کریں `microsoft_docs_search`)، لیکن **GitHub ریپو** میں API کی سطح کی ایسی تفصیلات موجود ہیں جو اکثر شائع شدہ دستاویزات سے زیادہ تازہ ہوتی ہیں—خصوصاً DevUI REST API کا حوالہ، CLI کے اختیارات، اور .NET انٹیگریشن۔
 
-| لائبریری ID | استعمال کے لیے |
+| لائبریری ID | استعمال |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | ٹیوٹوریلز — DevUI گائیڈز، ٹریسنگ، ورک فلو آرکسٹریشن |
-| `/microsoft/agent-framework` | API تفصیل — DevUI REST اینڈ پوائنٹس، CLI فلیگز، تصدیق، .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | ٹیوٹوریلز — DevUI گائیڈز، ٹریسنگ، ورک فلو آرکیسٹریشن |
+| `/microsoft/agent-framework` | API کی تفصیلات — DevUI REST اینڈپوائنٹس، CLI فلیگز، تصدیق، .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI ٹپ:** لرن ویب سائٹ سورس سے ہاؤ ٹو گائیڈز تلاش کریں، پھر API سطح کی تفصیلات (اینڈ پوائنٹ اسکیمز، پراکسی کنفیگ، آتھ ٹوکنز) کے لیے ریپو سورس دیکھیں۔
-
----
-
-## Context7 سیٹ اپ
-
-کسی بھی Context7 سوال کے لیے پہلے لائبریری ID حل کریں (ہر سیشن میں ایک بار):
-
-1. ٹیکنالوجی کا نام لے کر `mcp_context7_resolve-library-id` کال کریں
-2. واپس ملنے والی لائبریری ID اور مخصوص سوال کے ساتھ `mcp_context7_query-docs` کال کریں
+**DevUI ٹِپ:** طریقۂ کار کی گائیڈز کے لیے Learn ویب سائٹ کا سورس، پھر API کی سطح کی مخصوص تفصیلات کے لیے ریپو سورس تلاش کریں (اینڈپوائنٹ اسکیمے، پراکسی کنفیگ، تصدیقی ٹوکن).
 
 ---
 
-## موثر سوالات لکھنا
+## Context7 کی ترتیب
+
+Context7 کے کسی بھی سوال کے لیے، پہلے لائبریری ID حاصل کریں (ہر سیشن میں ایک بار):
+
+1. کال کریں `mcp_context7_resolve-library-id` ٹیکنالوجی کے نام کے ساتھ
+2. کال کریں `mcp_context7_query-docs` واپس ملنے والی لائبریری ID اور مخصوص سوال کے ساتھ
+
+---
+
+## مؤثر سوالات لکھنا
 
 واضح رہیں — ورژن، مقصد، اور زبان شامل کریں:
 
@@ -106,9 +106,9 @@ Agent Framework ٹیوٹوریلز learn.microsoft.com پر ہیں (`microsoft_d
 ```
 
 سیاق و سباق شامل کریں:
-- جب متعلقہ ہو **ورژن** (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **ٹاسک کا مقصد** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- کثیراللسانی ڈاکس کے لیے **زبان** (`Python`, `TypeScript`, `C#`)
+- **ورژن** جہاں متعلقہ ہو (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **کام کا مقصد** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **زبان** کثیراللسانی دستاویزات کے لیے (`Python`, `TypeScript`, `C#`)
 
 ---
 

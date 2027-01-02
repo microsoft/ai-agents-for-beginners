@@ -1,38 +1,38 @@
-# 🎨 Agentikus tervezési minták Microsoft Foundry-val (Responses API) (.NET)
+# 🎨 Agentalapú tervezési minták a Microsoft Foundryval (Responses API) (.NET)
 
 ## 📋 Tanulási célok
 
-Ez a példa nagyvállalati szintű tervezési mintákat mutat be intelligens ügynökök Microsoft Agent Framework használatával történő .NET-beli létrehozásához, Microsoft Foundry (Responses API) integrációval. Megismerheti azokat a professzionális mintákat és architekturális megközelítéseket, amelyek éles környezetre alkalmassá, karbantarthatóvá és skálázhatóvá teszik az ügynököket.
+Ez a példa bemutatja, hogyan használhatók vállalati szintű tervezési minták intelligens ügynökök létrehozásához a Microsoft Agent Framework .NET-verziójával és a Microsoft Foundry (Responses API) integrációjával. Megismerheted azokat a professzionális mintákat és architekturális megközelítéseket, amelyekkel az ügynökök éles környezetben használhatók, karbantarthatók és skálázhatók lesznek.
 
-### Nagyvállalati tervezési minták
+### Vállalati tervezési minták
 
-- 🏭 **Factory minta**: Ügynökök szabványosított létrehozása függőséginjektálással
-- 🔧 **Builder minta**: Ügynökök konfigurálása és beállítása gördülékeny API-val
-- 🧵 **Szálbiztos minták**: Párhuzamos beszélgetéskezelés
-- 📋 **Repository minta**: Eszközök és képességek rendszerezett kezelése
+- 🏭 **Gyár (Factory) minta**: Ügynökök szabványosított létrehozása függőséginjektálással
+- 🔧 **Építő (Builder) minta**: Ügynökök gördülékeny konfigurálása és beállítása
+- 🧵 **Szálbiztos minták**: Párhuzamos beszélgetések kezelése
+- 📋 **Adattár (Repository) minta**: Eszközök és képességek szervezett kezelése
 
-## 🎯 A .NET architektúra sajátos előnyei
+## 🎯 A .NET-specifikus architekturális előnyök
 
-### Nagyvállalati funkciók
+### Vállalati funkciók
 
 - **Erős típusosság**: Fordításkori ellenőrzés és IntelliSense-támogatás
-- **Függőséginjektálás**: Beépített DI-tároló integrációja
+- **Függőséginjektálás**: Beépített DI-konténerintegráció
 - **Konfigurációkezelés**: IConfiguration és Options minták
 - **Async/Await**: Elsőrangú támogatás az aszinkron programozáshoz
 
-### Éles környezetre kész minták
+### Éles használatra kész minták
 
-- **Naplózási integráció**: ILogger és strukturált naplózási támogatás
-- **Állapotellenőrzések**: Beépített felügyelet és diagnosztika
-- **Konfiguráció-ellenőrzés**: Erős típusosság adatkiegészítésekkel
+- **Naplózási integráció**: ILogger- és strukturált naplózási támogatás
+- **Állapotellenőrzések**: Beépített monitorozás és diagnosztika
+- **Konfiguráció érvényesítése**: Erős típusosság adatanotációkkal
 - **Hibakezelés**: Strukturált kivételkezelés
 
 ## 🔧 Műszaki architektúra
 
-### Alapvető .NET-összetevők
+### A .NET alapvető összetevői
 
-- **Microsoft.Extensions.AI**: Egységesített AI-szolgáltatási absztrakciók
-- **Microsoft.Agents.AI**: Nagyvállalati ügynökvezénylési keretrendszer
+- **Microsoft.Extensions.AI**: Egységes AI-szolgáltatási absztrakciók
+- **Microsoft.Agents.AI**: Vállalati ügynökvezénylési keretrendszer
 - **Microsoft Foundry (Responses API)**: Nagy teljesítményű API-kliensminták
 - **Konfigurációs rendszer**: appsettings.json és környezeti integráció
 
@@ -46,88 +46,88 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Bemutatott nagyvállalati minták
+## 🏗️ Bemutatott vállalati minták
 
 ### 1. **Létrehozási minták**
 
-- **Ügynökgyár**: Ügynökök központi létrehozása egységes konfigurációval
-- **Builder minta**: Gördülékeny API összetett ügynökkonfigurációhoz
+- **Ügynökgyár**: Ügynökök központosított létrehozása egységes konfigurációval
+- **Építő (Builder) minta**: Folyékony API összetett ügynökkonfigurációhoz
 - **Singleton minta**: Megosztott erőforrások és konfigurációkezelés
 - **Függőséginjektálás**: Laza csatolás és tesztelhetőség
 
 ### 2. **Viselkedési minták**
 
-- **Strategy minta**: Felcserélhető eszköz-végrehajtási stratégiák
-- **Command minta**: Visszavonási és ismétlési lehetőséggel ellátott, beágyazott ügynökműveletek
-- **Observer minta**: Eseményvezérelt ügynök-életcikluskezelés
-- **Template Method**: Szabványosított ügynök-végrehajtási munkafolyamatok
+- **Stratégia minta**: Felcserélhető eszköz-végrehajtási stratégiák
+- **Parancs minta**: Becsomagolt ügynökműveletek visszavonással/újra végrehajtással
+- **Megfigyelő minta**: Eseményvezérelt ügynök-életcikluskezelés
+- **Sablonmetódus**: Szabványosított ügynök-végrehajtási munkafolyamatok
 
 ### 3. **Strukturális minták**
 
 - **Adapter minta**: Microsoft Foundry (Responses API) integrációs réteg
-- **Decorator minta**: Az ügynök képességeinek bővítése
-- **Facade minta**: Egyszerűsített ügynökinterakciós felületek
-- **Proxy minta**: Lusta betöltés és gyorsítótárazás a teljesítményért
+- **Dekorátor minta**: Az ügynökképességek bővítése
+- **Homlokzat (Facade) minta**: Egyszerűsített ügynök-interfészek
+- **Proxy minta**: Lusta betöltés és gyorsítótárazás a teljesítmény érdekében
 
 ## 📚 .NET-tervezési alapelvek
 
 ### SOLID-alapelvek
 
-- **Egyszeres felelősség**: Minden összetevőnek egyetlen világos célja van
-- **Nyitott/zárt elv**: Módosítás nélkül bővíthető
+- **Egyszeres felelősség**: Minden összetevőnek egyértelmű célja van
+- **Nyitott/Zárt**: Módosítás nélkül bővíthető
 - **Liskov-helyettesítési elv**: Interfészalapú eszközmegvalósítások
-- **Interfészszétválasztás**: Célirányos, összetartó interfészek
-- **Függőségmegfordítás**: Absztrakcióktól, ne konkrét megvalósításoktól függjön
+- **Interfészszétválasztás**: Szűk fókuszú, összetartó interfészek
+- **Függőséginverzió**: Konkrét megvalósítások helyett absztrakcióktól függjön
 
 ### Tiszta architektúra
 
-- **Doménréteg**: Alapvető ügynök- és eszközabsztrakciók
-- **Alkalmazási réteg**: Ügynökvezénylés és munkafolyamatok
-- **Infrastruktúraréteg**: Microsoft Foundry (Responses API) integrációja és külső szolgáltatások
+- **Tartományréteg**: Alapvető ügynök- és eszközabsztrakciók
+- **Alkalmazásréteg**: Ügynökök vezénylése és munkafolyamatok
+- **Infrastruktúraréteg**: Microsoft Foundry (Responses API) integráció és külső szolgáltatások
 - **Megjelenítési réteg**: Felhasználói interakció és válaszformázás
 
-## 🔒 Nagyvállalati szempontok
+## 🔒 Vállalati szempontok
 
 ### Biztonság
 
 - **Hitelesítő adatok kezelése**: API-kulcsok biztonságos kezelése IConfiguration használatával
-- **Bemenet-ellenőrzés**: Erős típusosság és adatkiegészítés-alapú ellenőrzés
+- **Bemenet érvényesítése**: Erős típusosság és adatanotáció-alapú érvényesítés
 - **Kimenet tisztítása**: Biztonságos válaszfeldolgozás és -szűrés
-- **Auditnaplózás**: Átfogó műveletkövetés
+- **Naplózás auditálási célokra**: Műveletek átfogó nyomon követése
 
 ### Teljesítmény
 
-- **Aszinkron minták**: Nem blokkoló I/O-műveletek
+- **Async minták**: Nem blokkoló I/O műveletek
 - **Kapcsolatkészletezés**: Hatékony HTTP-klienskezelés
-- **Gyorsítótárazás**: Válaszok gyorsítótárazása a teljesítmény javításáért
+- **Gyorsítótárazás**: Válaszok gyorsítótárazása a teljesítmény javítása érdekében
 - **Erőforrás-kezelés**: Megfelelő felszabadítási és takarítási minták
 
 ### Skálázhatóság
 
 - **Szálbiztosság**: Párhuzamos ügynök-végrehajtás támogatása
 - **Erőforrás-készletezés**: Hatékony erőforrás-kihasználás
-- **Terheléskezelés**: Rátakorlátozás és visszanyomás kezelése
-- **Felügyelet**: Teljesítménymutatók és állapotellenőrzések
+- **Terheléskezelés**: Sebességkorlátozás és visszanyomás kezelése
+- **Monitorozás**: Teljesítménymetrikák és állapotellenőrzések
 
-## 🚀 Éles környezetbe helyezés
+## 🚀 Éles környezetbe telepítés
 
-- **Konfigurációkezelés**: Környezetspecifikus beállítások
+- **Konfigurációkezelés**: Környezetfüggő beállítások
 - **Naplózási stratégia**: Strukturált naplózás korrelációs azonosítókkal
 - **Hibakezelés**: Globális kivételkezelés megfelelő helyreállítással
-- **Felügyelet**: Application Insights és teljesítményszámlálók
+- **Monitorozás**: Application Insights és teljesítményszámlálók
 - **Tesztelés**: Egységtesztek, integrációs tesztek és terheléstesztelési minták
 
-Készen áll nagyvállalati szintű intelligens ügynökök létrehozására .NET-tel? Tervezzünk valami robusztusat! 🏢✨
+Készen állsz vállalati szintű intelligens ügynökök létrehozására .NET-tel? Tervezzünk valami robusztusat! 🏢✨
 
 ## 🚀 Első lépések
 
-A példában szereplő ügynökök a folyamaton belül futnak. Következtetéshez a projekt Responses API-ját hívják meg; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok bizonyos Responses- és eszköztípusokat kísérleti jellegűként jelölnek; a példák ezekhez a diagnosztikai jelzésekhez kifejezetten hozzájárulnak.
+A mintában szereplő ügynökök a folyamaton belül futnak. Modellkövetkeztetéshez a projekt Responses API-ját hívják; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletinek jelölnek; a példák kifejezetten engedélyezik az ezekhez kapcsolódó diagnosztikát.
 
 ### Előfeltételek
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) vagy újabb
-- Egy [Azure-előfizetés](https://azure.microsoft.com/free/), benne Microsoft Foundry-projekttel és Responses-kompatibilis modelltelepítéssel
-- Az [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — jelentkezzen be ezzel: `az login`
+- Egy [Azure-előfizetés](https://azure.microsoft.com/free/) Microsoft Foundry-projekttel és Responses-kompatibilis modelltelepítéssel
+- Az [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — jelentkezz be a következővel: `az login`
 
 ### Szükséges környezeti változók
 
@@ -149,7 +149,7 @@ az login
 
 ### Mintakód
 
-A kódpélda futtatásához,
+A kódpélda futtatásához
 
 ```bash
 # zsh/bash
@@ -163,7 +163,7 @@ Vagy a dotnet CLI használatával:
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-A teljes kódért lásd: [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
+Lásd [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) a teljes kódért.
 
 ---
 

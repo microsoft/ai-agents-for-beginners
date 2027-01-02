@@ -2,16 +2,16 @@
 
 Użyj tej struktury do pracy eksploracyjnej i eksperymentalnej:
 
-- Tytuł i cel: określ pytanie oraz kryteria sukcesu.
-- Konfiguracja i odtwarzalność: importuj tylko to, czego potrzebujesz, ustaw ziarno (seed) wcześnie i trzymaj konfigurację w jednej krótkiej komórce.
-- Plan: wypisz hipotezy, zakresy (sweeps) i metryki przed uruchomieniem kodu.
-- Minimalna baza: zacznij od najmniejszego przykładu, który można uruchomić, i potwierdź, że działa od początku do końca zanim dodasz złożoność.
-- Wyniki i notatki: podsumuj ustalenia w Markdown obok odpowiedniego kodu i zanotuj kluczowe metryki w małym słowniku lub strukturze przypominającej tabelę.
-- Kolejne kroki: zdecyduj, czy kontynuować, zmienić kierunek (pivot) lub przerwać, i zanotuj pomysły na dalsze działania jako krótkie punkty.
+- Tytuł i cel: określ pytanie i kryteria sukcesu.
+- Konfiguracja i odtwarzalność: importuj tylko to, czego potrzebujesz, ustaw ziarno na początku i umieść konfigurację w jednej krótkiej komórce.
+- Plan: przed uruchomieniem kodu wypisz hipotezy, zakresy przeszukiwania i metryki.
+- Minimalny punkt odniesienia: zacznij od najmniejszego działającego przykładu i upewnij się, że działa od początku do końca, zanim dodasz złożoność.
+- Wyniki i notatki: podsumuj wnioski w Markdown w pobliżu odpowiedniego kodu i zapisz kluczowe metryki w małym słowniku lub strukturze przypominającej tabelę.
+- Następne kroki: zdecyduj, czy kontynuować, zmienić kierunek, czy zakończyć, a pomysły na dalsze działania zapisz w postaci krótkich punktów.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Wyłączenie odpowiedzialności:
-Niniejszy dokument został przetłumaczony przy użyciu usługi tłumaczenia opartej na sztucznej inteligencji [Co-op Translator](https://github.com/Azure/co-op-translator). Chociaż dokładamy starań, aby tłumaczenie było jak najbardziej wierne, należy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub nieścisłości. Oryginalny dokument w języku źródłowym należy uznać za źródło wiążące. W przypadku informacji o krytycznym znaczeniu zaleca się skorzystanie z usług profesjonalnego, ludzkiego tłumacza. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z wykorzystania tego tłumaczenia.
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

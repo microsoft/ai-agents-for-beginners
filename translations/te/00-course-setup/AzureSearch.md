@@ -1,53 +1,53 @@
 # Foundry IQ (Azure AI Search) సెటప్ గైడ్
 
-ఈ గైడ్, కోర్సులోని ప్రత్యక్ష శోధన ఉదాహరణల కోసం Azure AI Search సేవను మరియు సూచికను కాన్ఫిగర్ చేస్తుంది. ప్రస్తుత ఉత్పత్తి పేరు **Foundry IQ (Azure AI Search)**. సూచికను నిర్వహిత Foundry ఏజెంట్ సాధనంగా కనెక్ట్ చేయడం వేరొక ఇంటిగ్రేషన్; [Foundry IQ సాధన గైడ్](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search) చూడండి.
+ఈ గైడ్ కోర్సులోని డైరెక్ట్-సెర్చ్ ఉదాహరణల కోసం Azure AI Search సేవను, ఇండెక్స్‌ను కాన్ఫిగర్ చేస్తుంది. ప్రస్తుత ఉత్పత్తి పేరు **Foundry IQ (Azure AI Search)**. ఇండెక్స్‌ను నిర్వహిత Foundry ఏజెంట్ సాధనంగా కనెక్ట్ చేయడం వేరొక అనుసంధానం; చూడండి [Foundry IQ సాధన మార్గదర్శి](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## ముందస్తు అవసరాలు
 
-ప్రారంభించడానికి ముందు, మీ వద్ద ఈ క్రిందివి ఉన్నాయని నిర్ధారించుకోండి:
+ప్రారంభించడానికి ముందు, మీ వద్ద ఇవి ఉన్నాయని నిర్ధారించుకోండి:
 
-- Azure సబ్‌స్క్రిప్షన్. మీకు Azure సబ్‌స్క్రిప్షన్ లేకపోతే, [Azure ఉచిత ఖాతా](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691)లో ఉచిత ఖాతాను సృష్టించవచ్చు.
+- ఒక Azure సబ్‌స్క్రిప్షన్. మీ వద్ద Azure సబ్‌స్క్రిప్షన్ లేకపోతే, ఇక్కడ ఉచిత ఖాతాను సృష్టించవచ్చు [Azure ఉచిత ఖాతా](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## దశ 1: Azure Storage Account సృష్టించండి
+## దశ 1: Azure Storage ఖాతాను సృష్టించండి
 
-1. కొత్త Azure Storage Account సృష్టించడానికి, ఈ సూచనలను అనుసరించండి: [Azure storage account సృష్టించండి](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal).
-   **గమనిక**: Storage Account రకం Standard General Purpose V2 అని నిర్ధారించుకోండి.
+1. కొత్త Azure Storage ఖాతాను సృష్టించడానికి, ఈ సూచనను అనుసరించండి, [Azure storage ఖాతాను సృష్టించండి](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal).
+   **గమనిక**: Storage ఖాతా రకం Standard General Purpose V2 అని నిర్ధారించుకోండి.
 
 ## దశ 2: Foundry IQ (Azure AI Search) సేవను సృష్టించండి
 
-1. [Azure పోర్టల్](https://portal.azure.com/?wt.mc_id=studentamb_258691)లో సైన్ ఇన్ చేయండి.
-2. ఎడమ వైపు నావిగేషన్ పేన్‌లో, **వనరును సృష్టించండి**పై క్లిక్ చేయండి.
-3. శోధన పెట్టెలో "Azure AI Search" అని టైప్ చేసి, ఫలితాల జాబితా నుండి **Azure AI Search** ఎంచుకోండి.
-4. **సృష్టించు** బటన్‌పై క్లిక్ చేయండి.
-5. **ప్రాథమికాలు** ట్యాబ్‌లో, కింది సమాచారాన్ని అందించండి:
+1. దీనిలోకి సైన్ ఇన్ చేయండి [Azure పోర్టల్](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. ఎడమవైపు నావిగేషన్ పేన్‌లో, క్లిక్ చేయండి **వనరును సృష్టించండి**.
+3. శోధన పెట్టెలో, "Azure AI Search" అని టైప్ చేసి, దీన్ని ఎంచుకోండి **Azure AI Search** ఫలితాల జాబితా నుంచి.
+4. క్లిక్ చేయండి **సృష్టించు** బటన్‌ను.
+5. లో **ప్రాథమికాలు** ట్యాబ్‌లో, ఈ సమాచారాన్ని అందించండి:
    - **సబ్‌స్క్రిప్షన్**: మీ Azure సబ్‌స్క్రిప్షన్‌ను ఎంచుకోండి.
-   - **వనరుల సమూహం**: కొత్త వనరుల సమూహాన్ని సృష్టించండి లేదా ఇప్పటికే ఉన్నదాన్ని ఎంచుకోండి.
-   - **వనరు పేరు**: మీ శోధన సేవకు ప్రత్యేకమైన పేరును నమోదు చేయండి.
-   - **ప్రాంతం**: మీ వినియోగదారులకు దగ్గరగా ఉన్న ప్రాంతాన్ని ఎంచుకోండి.
-   - **ధర శ్రేణి**: మీ అవసరాలకు సరిపోయే ధర శ్రేణిని ఎంచుకోండి. పరీక్ష కోసం ఉచిత శ్రేణితో ప్రారంభించవచ్చు.
-6. **సమీక్షించండి + సృష్టించండి**పై క్లిక్ చేయండి.
-7. సెట్టింగ్‌లను సమీక్షించి, శోధన సేవను సృష్టించడానికి **సృష్టించు**పై క్లిక్ చేయండి.
+   - **రిసోర్స్ గ్రూప్**: కొత్త రిసోర్స్ గ్రూప్‌ను సృష్టించండి లేదా ఇప్పటికే ఉన్నదాన్ని ఎంచుకోండి.
+   - **రిసోర్స్ పేరు**: మీ శోధన సేవ కోసం ప్రత్యేకమైన పేరును నమోదు చేయండి.
+   - **ప్రాంతం**: మీ వినియోగదారులకు దగ్గరలో ఉన్న ప్రాంతాన్ని ఎంచుకోండి.
+   - **ధరల శ్రేణి**: మీ అవసరాలకు సరిపోయే ధరల శ్రేణిని ఎంచుకోండి. పరీక్ష కోసం ఉచిత శ్రేణితో ప్రారంభించవచ్చు.
+6. క్లిక్ చేయండి **సమీక్షించి సృష్టించండి**.
+7. సెట్టింగ్‌లను సమీక్షించి, క్లిక్ చేయండి **సృష్టించు** శోధన సేవను సృష్టించడానికి.
 
-## Foundry IQ (Azure AI Search)తో ప్రారంభించండి
+## దశ 3: Foundry IQతో ప్రారంభించండి (Azure AI Search)
 
 1. డిప్లాయ్‌మెంట్ పూర్తయిన తర్వాత, Azure పోర్టల్‌లో మీ శోధన సేవకు వెళ్లండి.
-2. శోధన సేవ అవలోకనం పేన్‌లో, URLను కాపీ చేయండి. అది `https://<service-name>.search.windows.net`లా కనిపించాలి.
-3. **(సిఫార్సు చేయబడింది)** క్రింది దశ 4లో చూపిన విధంగా Microsoft Entra ID (RBAC)తో కీ-రహిత యాక్సెస్‌ను ప్రారంభించండి — కీ అవసరం లేదు. ఈ గైడ్‌లోని నమూనాలు సూచికలను సృష్టిస్తాయి/నవీకరిస్తాయి మరియు పత్రాలను అప్‌లోడ్ చేస్తాయి; వీటికి **Search Service Contributor** మరియు **Search Index Data Contributor** పాత్రలు అవసరం (లేదా, కీ-ఆధారిత ప్రామాణీకరణ కోసం, **ప్రాథమిక అడ్మిన్ కీ** — ప్రశ్న కీ కాదు). మీరు RBACను ఉపయోగించలేని పక్షంలో మాత్రమే, **సెట్టింగ్‌లు > కీలు** పేన్‌ను తెరిచి **ప్రాథమిక అడ్మిన్ కీ**ని కాపీ చేయండి.
-4. సూచికను సృష్టించడానికి, డేటాను అప్‌లోడ్ చేయడానికి, శోధన చేయడానికి [త్వరిత ప్రారంభ గైడ్](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) పేజీలోని దశలను అనుసరించండి.
+2. శోధన సేవ యొక్క అవలోకన పేన్‌లో, URLని కాపీ చేయండి. అది ఇలా కనిపించాలి `https://<service-name>.search.windows.net`.
+3. **(సిఫార్సు చేయబడింది)** Microsoft Entra IDతో కీ అవసరం లేని ప్రాప్యతను ప్రారంభించండి (RBAC) క్రింద దశ 4లో చూపిన విధంగా — కీ అవసరం లేదు. ఈ గైడ్‌లోని నమూనాలు సృష్టించి/ఇండెక్స్‌లను నవీకరించి, పత్రాలను అప్‌లోడ్ చేస్తాయి; వీటికి **Search Service Contributor** మరియు **Search Index Data Contributor** పాత్రలు అవసరం (లేదా, కీ-ఆధారిత ప్రామాణీకరణ కోసం, **ప్రాథమిక అడ్మిన్ కీ** — క్వెరీ కీ కాదు). RBACని ఉపయోగించలేని పరిస్థితిలో మాత్రమే, **సెట్టింగ్‌లు > కీలు** పేన్‌ను తెరిచి, కాపీ చేయండి **ప్రాథమిక అడ్మిన్ కీ**.
+4. లోని దశలను అనుసరించండి [త్వరితప్రారంభ మార్గదర్శి](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) పేజీని ఉపయోగించి ఇండెక్స్‌ను సృష్టించండి, డేటాను అప్‌లోడ్ చేయండి, శోధనను నిర్వహించండి.
 
-## Azure AI Search సాధనాలను ఉపయోగించండి
+## దశ 4: Azure AI Search సాధనాలను ఉపయోగించండి
 
-మీ శోధన సామర్థ్యాలను మెరుగుపరచడానికి Azure AI Search వివిధ సాధనాలతో ఇంటిగ్రేట్ అవుతుంది. అధునాతన కాన్ఫిగరేషన్‌లు మరియు కార్యకలాపాల కోసం మీరు Azure CLI, Python SDK, .NET SDK మరియు ఇతర సాధనాలను ఉపయోగించవచ్చు.
+మీ శోధన సామర్థ్యాలను మెరుగుపరచడానికి Azure AI Search వివిధ సాధనాలతో అనుసంధానమవుతుంది. అధునాతన కాన్ఫిగరేషన్‌లు, కార్యకలాపాల కోసం Azure CLI, Python SDK, .NET SDK మరియు ఇతర సాధనాలను ఉపయోగించవచ్చు.
 
 ### Azure CLIని ఉపయోగించడం
 
-1. [Azure CLIని ఇన్‌స్టాల్ చేయండి](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691)లోని సూచనలను అనుసరించి Azure CLIని ఇన్‌స్టాల్ చేయండి.
-2. ఈ ఆదేశాన్ని ఉపయోగించి Azure CLIలో సైన్ ఇన్ చేయండి:
+1. ఇక్కడి సూచనలను అనుసరించి Azure CLIని ఇన్‌స్టాల్ చేయండి [Azure CLIని ఇన్‌స్టాల్ చేయండి](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
+2. ఈ ఆదేశాన్ని ఉపయోగించి Azure CLIకి సైన్ ఇన్ చేయండి:
 
    ```bash
    az login
    ```
-3. **(సిఫార్సు చేయబడింది) Microsoft Entra ID (RBAC)తో కీ-రహిత యాక్సెస్‌ను ప్రారంభించండి:**
+3. **(సిఫార్సు చేయబడింది) Microsoft Entra IDతో కీ అవసరం లేని ప్రాప్యతను ప్రారంభించండి (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    RBAC ప్రారంభించబడినప్పుడు, దిగువ Python మరియు .NET SDK నమూనాలు `DefaultAzureCredential`తో ప్రామాణీకరణ చేస్తాయి; ఇది స్థానిక అభివృద్ధి సమయంలో మీ `az login` సెషన్‌ను ఉపయోగిస్తుంది — అడ్మిన్ కీ అవసరం లేదు. [పాత్రలను ఉపయోగించి Azure AI Searchకు కనెక్ట్ చేయండి](https://learn.microsoft.com/azure/search/search-security-rbac) చూడండి.
+    RBAC ప్రారంభించబడినప్పుడు, క్రింది Python, .NET SDK నమూనాలు ప్రామాణీకరణ కోసం ఉపయోగిస్తాయి `DefaultAzureCredential`, ఇది మీ `az login` స్థానిక అభివృద్ధి సమయంలో సెషన్‌ను ఉపయోగిస్తుంది — అడ్మిన్ కీ అవసరం లేదు. చూడండి [పాత్రలను ఉపయోగించి Azure AI Searchకు కనెక్ట్ చేయండి](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(ప్రత్యామ్నాయం) కీ-ఆధారిత ప్రామాణీకరణ** — మీరు RBACను ఉపయోగించలేని పక్షంలో మాత్రమే, అడ్మిన్ కీని కూడా నిల్వ చేయండి:
+4. **(ప్రత్యామ్నాయం) కీ-ఆధారిత ప్రామాణీకరణ** — RBACని ఉపయోగించలేని పరిస్థితిలో మాత్రమే, అడ్మిన్ కీని కూడా నిల్వ చేయండి:
 
-#### Azure AI Search ఉదాహరణ కోసం ఎండ్‌పాయింట్ మరియు API కీ రెండింటినీ ఎన్విరాన్‌మెంట్ వేరియబుల్స్‌లో నిల్వ చేయండి.
+#### Azure AI Search ఇన్‌స్టాన్స్ కోసం ఎండ్‌పాయింట్, API కీ రెండింటినీ ఎన్విరాన్‌మెంట్ వేరియబుల్స్‌లో నిల్వ చేయండి.
 
    * **zsh / bash**
      ```bash
@@ -79,13 +79,13 @@
 
 ### Python SDKని ఉపయోగించడం
 
-1. Python కోసం Azure Cognitive Search క్లయింట్ లైబ్రరీ మరియు Azure Identityని ఇన్‌స్టాల్ చేయండి:
+1. Python కోసం Azure Cognitive Search క్లయింట్ లైబ్రరీ, Azure Identityని ఇన్‌స్టాల్ చేయండి:
 
    ```bash
    pip install azure-search-documents azure-identity
    ```
 
-2. సూచికను సృష్టించి, పత్రాలను అప్‌లోడ్ చేయడానికి కింది Python కోడ్‌ను ఉపయోగించండి:
+2. ఇండెక్స్‌ను సృష్టించి, పత్రాలను అప్‌లోడ్ చేయడానికి క్రింది Python కోడ్‌ను ఉపయోగించండి:
 
     ```python
     import os
@@ -126,27 +126,27 @@
 
 ### .NET SDKని ఉపయోగించడం
 
-1. .NET 10 SDKతో, సూచికను సృష్టించి పత్రాలను అప్‌లోడ్ చేయడానికి కింది ఆదేశాన్ని అమలు చేయండి:
+1. .NET 10 SDKతో, ఇండెక్స్‌ను సృష్టించి పత్రాలను అప్‌లోడ్ చేయడానికి ఈ ఆదేశాన్ని అమలు చేయండి:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    .NET నమూనా `DefaultAzureCredential`ను ఉపయోగిస్తుంది; ఇది స్థానిక అభివృద్ధి సమయంలో `az login` నుండి మీ Azure CLI సైన్-ఇన్‌ను ఉపయోగించగలదు.
+    .NET నమూనా ఉపయోగించేది `DefaultAzureCredential`, ఇది మీ Azure CLI సైన్-ఇన్‌ను ఉపయోగించగలదు `az login` స్థానిక అభివృద్ధి సమయంలో.
 
-2. పిన్ చేసిన ప్యాకేజీలు, సూచిక స్కీమా, పత్రాల అప్‌లోడ్ మరియు ఐచ్ఛిక కీ-ఆధారిత ప్రామాణీకరణ కోసం [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) చూడండి.
+2. చూడండి [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) స్థిరపరచిన ప్యాకేజీలు, ఇండెక్స్ స్కీమా, పత్రాల అప్‌లోడ్, ఐచ్ఛిక కీ-ఆధారిత ప్రామాణీకరణ కోసం.
 
-మరింత వివరమైన సమాచారం కోసం, కింది డాక్యుమెంటేషన్‌ను చూడండి:
+మరింత వివరణాత్మక సమాచారం కోసం, క్రింది డాక్యుమెంటేషన్‌ను చూడండి:
 
-- [Foundry IQ (Azure AI Search) సేవను సృష్టించండి](https://learn.microsoft.com/azure/search/search-create-service-portal)
-- [Foundry IQ (Azure AI Search)తో ప్రారంభించండి](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [ఏజెంట్ల కోసం Foundry IQ (Azure AI Search) సాధనం](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [Foundry IQను సృష్టించండి (Azure AI Search) సేవ](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Foundry IQతో ప్రారంభించండి (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [Foundry IQ (Azure AI Search) ఏజెంట్ల కోసం సాధనం](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## ముగింపు
 
-మీరు Azure పోర్టల్ మరియు ఇంటిగ్రేటెడ్ సాధనాలను ఉపయోగించి Azure AI Searchను విజయవంతంగా సెటప్ చేశారు. మీ శోధన పరిష్కారాలను మెరుగుపరచడానికి ఇప్పుడు Azure AI Searchలోని మరింత అధునాతన ఫీచర్‌లు మరియు సామర్థ్యాలను అన్వేషించవచ్చు.
+Azure పోర్టల్‌ను ఉపయోగించి Azure AI Searchను విజయవంతంగా సెటప్ చేసి, సాధనాలను అనుసంధానించారు. మీ శోధన పరిష్కారాలను మెరుగుపరచడానికి, ఇప్పుడు Azure AI Search యొక్క మరింత అధునాతన ఫీచర్లు, సామర్థ్యాలను అన్వేషించవచ్చు.
 
-మరింత సహాయం కోసం, [Foundry IQ (Azure AI Search) డాక్యుమెంటేషన్](https://learn.microsoft.com/azure/search/)ను సందర్శించండి.
+మరింత సహాయం కోసం, సందర్శించండి [Foundry IQ (Azure AI Search) డాక్యుమెంటేషన్](https://learn.microsoft.com/azure/search/).
 
 ---
 

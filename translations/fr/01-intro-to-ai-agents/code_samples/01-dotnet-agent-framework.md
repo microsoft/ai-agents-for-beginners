@@ -1,31 +1,31 @@
 # 🌍 Agent de voyage IA avec Microsoft Agent Framework (.NET)
 
-## 📋 Aperçu du scénario
+## 📋 Présentation du scénario
 
-Cet exemple montre comment créer un agent intelligent de planification de voyages en utilisant le Microsoft Agent Framework pour .NET. L'agent peut générer automatiquement des itinéraires personnalisés pour des excursions d'une journée vers des destinations aléatoires dans le monde entier.
+Cet exemple montre comment créer un agent intelligent de planification de voyages à l’aide de Microsoft Agent Framework pour .NET. L’agent peut générer automatiquement des itinéraires personnalisés d’excursions à la journée vers des destinations aléatoires dans le monde entier.
 
 ### Fonctionnalités clés :
 
-- 🎲 **Sélection aléatoire de destination** : Utilise un outil personnalisé pour choisir des lieux de vacances
-- 🗺️ **Planification intelligente de voyage** : Crée des itinéraires détaillés jour par jour
-- 🔄 **Streaming en temps réel** : Prend en charge les réponses immédiates et en flux continu
-- 🛠️ **Intégration d'outils personnalisés** : Démontre comment étendre les capacités de l'agent
+- 🎲 **Sélection aléatoire de destinations**: Utilise un outil personnalisé pour choisir des lieux de vacances
+- 🗺️ **Planification intelligente de voyages**: Crée des itinéraires détaillés jour par jour
+- 🔄 **Diffusion en temps réel**: Prend en charge les réponses immédiates et en continu
+- 🛠️ **Intégration d’outils personnalisés**: Montre comment étendre les capacités de l’agent
 
 ## 🔧 Architecture technique
 
 ### Technologies principales
 
-- **Microsoft Agent Framework**: Dernière implémentation .NET pour le développement d’agents d’IA
-- **Microsoft Foundry (Responses API)**: Utilise l’API Responses de Microsoft Foundry pour l’inférence de modèles
-- **Azure Identity**: Authentification sécurisée via `AzureCliCredential` (`az login`)
+- **Microsoft Agent Framework**: Dernière implémentation .NET pour le développement d’agents IA
+- **Microsoft Foundry (API Responses)**: Utilise l’API Responses de Microsoft Foundry pour l’inférence du modèle
+- **Azure Identity**: Connexion sécurisée via `AzureCliCredential` (`az login`)
 - **Configuration sécurisée**: Gestion des points de terminaison basée sur l’environnement
 
 ### Composants clés
 
-1. **AIAgent** : L’orchestrateur principal d’agents qui gère le flux de conversation
-2. **Outils personnalisés** : Fonction `GetRandomDestination()` disponible pour l’agent
-3. **Client Responses** : Interface de conversation basée sur Microsoft Foundry Responses
-4. **Prise en charge du streaming** : Capacités de génération de réponses en temps réel
+1. **AIAgent**: L’orchestrateur principal de l’agent, qui gère le déroulement de la conversation
+2. **Outils personnalisés**: `GetRandomDestination()` fonction disponible pour l’agent
+3. **Client Responses**: Interface de conversation basée sur Microsoft Foundry Responses
+4. **Prise en charge de la diffusion en continu**: Capacités de génération de réponses en temps réel
 
 ### Modèle d’intégration
 
@@ -38,15 +38,15 @@ graph LR
     D --> E
 ```
 
-## 🚀 Démarrage
+## 🚀 Premiers pas
 
-Les agents de cet exemple s’exécutent dans le processus. Ils appellent l’API Responses du projet pour l’inférence du modèle ; ils ne sont pas enregistrés comme versions d’agents dans Foundry. Les packages SDK épinglés marquent certains types Responses et d’outils comme expérimentaux ; les exemples activent explicitement ces diagnostics.
+Les agents de cet exemple s’exécutent en processus. Ils appellent l’API Responses du projet pour l’inférence du modèle ; ils ne sont pas des versions d’agent inscrites dans Foundry. Les packages SDK épinglés signalent certains types Responses et d’outils comme expérimentaux ; les exemples activent explicitement ces diagnostics.
 
 ### Prérequis
 
-- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) ou version ultérieure
+- [Kit SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) ou version ultérieure
 - Un [abonnement Azure](https://azure.microsoft.com/free/) avec un projet Microsoft Foundry et un déploiement de modèle compatible avec Responses
-- L’[Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — connectez-vous avec `az login`
+- L’ [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — connectez-vous avec `az login`
 
 ### Variables d’environnement requises
 
@@ -76,20 +76,20 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Ou en utilisant la CLI dotnet :
+Ou à l’aide de l’interface CLI dotnet :
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Voir [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) pour le code complet.
+Consultez [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) pour obtenir le code complet.
 
 ## 🎓 Points clés à retenir
 
-1. **Architecture des agents** : Microsoft Agent Framework offre une approche claire et avec sécurité de types pour créer des agents IA dans .NET
-2. **Intégration des outils** : Les fonctions décorées avec des attributs `[Description]` deviennent des outils accessibles à l’agent
-3. **Gestion de la configuration** : Les variables d’environnement et la gestion sécurisée des identifiants respectent les bonnes pratiques .NET
-4. **API Responses de Microsoft Foundry** : L’agent utilise l’API Responses de Microsoft Foundry via le SDK Azure.AI.Projects
+1. **Architecture de l’agent**: Microsoft Agent Framework offre une approche claire et fortement typée pour créer des agents IA dans .NET
+2. **Intégration des outils**: Les fonctions décorées avec les attributs `[Description]` deviennent des outils disponibles pour l’agent
+3. **Gestion de la configuration**: Les variables d’environnement et la gestion sécurisée des informations d’identification respectent les bonnes pratiques .NET
+4. **API Responses de Microsoft Foundry**: L’agent utilise l’API Responses de Microsoft Foundry par l’intermédiaire du SDK Azure.AI.Projects
 
 ## 🔗 Ressources supplémentaires
 

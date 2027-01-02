@@ -165,8 +165,6 @@ dotnet run ./03-dotnet-agent-framework.cs
 
 See [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) for the complete code.
 
-
-
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->

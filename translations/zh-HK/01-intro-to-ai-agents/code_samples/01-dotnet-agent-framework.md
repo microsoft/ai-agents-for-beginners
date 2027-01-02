@@ -1,31 +1,31 @@
-# 🌍 使用 Microsoft Agent Framework 建立 AI 旅遊代理 (.NET)
+# 🌍 使用 Microsoft Agent Framework 建立 AI 旅遊代理程式 (.NET)
 
 ## 📋 情境概覽
 
-此範例示範如何使用 Microsoft Agent Framework for .NET，建立智能旅遊規劃代理。此代理可自動為全球各地的隨機目的地，制定個人化的一日遊行程。
+此範例示範如何使用 Microsoft Agent Framework for .NET 建立智能旅遊規劃代理程式。此代理程式可為世界各地的隨機目的地，自動產生個人化的一日遊行程。
 
 ### 主要功能：
 
 - 🎲 <strong>隨機選擇目的地</strong>: 使用自訂工具挑選度假地點
-- 🗺️ <strong>智能行程規劃</strong>: 制定詳細的逐日行程
+- 🗺️ <strong>智能行程規劃</strong>: 建立詳細的每日行程
 - 🔄 <strong>即時串流</strong>: 支援即時回應及串流回應
-- 🛠️ <strong>自訂工具整合</strong>: 示範如何擴展代理的功能
+- 🛠️ <strong>整合自訂工具</strong>: 示範如何擴展代理程式功能
 
 ## 🔧 技術架構
 
 ### 核心技術
 
-- **Microsoft Agent Framework**: 用於 AI 代理開發的最新 .NET 實作
-- **Microsoft Foundry (Responses API)**: 使用 Microsoft Foundry Responses API 執行模型推論
-- **Azure Identity**: 透過以下方式安全登入： `AzureCliCredential` (`az login`)
-- <strong>安全設定</strong>: 以環境為本的端點管理
+- **Microsoft Agent Framework**: 用於 AI 代理程式開發的最新 .NET 實作
+- **Microsoft Foundry (Responses API)**: 使用 Microsoft Foundry Responses API 進行模型推論
+- **Azure Identity**: 透過 `AzureCliCredential` (`az login`)
+- <strong>安全設定</strong>: 以環境為基礎的端點管理
 
 ### 主要元件
 
-1. **AIAgent**: 負責處理對話流程的主要代理協調器
-2. <strong>自訂工具</strong>: `GetRandomDestination()` 代理可使用的 function
-3. **Responses 用戶端**: 以 Microsoft Foundry Responses 為本的對話介面
-4. <strong>串流支援</strong>: 即時回應生成能力
+1. **AIAgent**: 負責處理對話流程的主要代理程式協調器
+2. <strong>自訂工具</strong>: `GetRandomDestination()` 代理程式可使用的 function
+3. **Responses 用戶端**: 以 Microsoft Foundry Responses 為基礎的對話介面
+4. <strong>串流支援</strong>: 即時產生回應的功能
 
 ### 整合模式
 
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 開始使用
 
-此範例中的代理會在處理程序內執行。它們會呼叫專案的 Responses API 進行模型推論；它們並非在 Foundry 中註冊的代理版本。固定版本的 SDK 套件將部分 Responses 和工具類型標示為實驗性功能；範例會明確啟用相關診斷。
+此範例中的代理程式會在處理程序內執行。它們會呼叫專案的 Responses API 進行模型推論；它們並非在 Foundry 中註冊的代理程式版本。已固定版本的 SDK 套件會將部分 Responses 和工具類型標示為實驗性功能；範例會明確選擇加入這些診斷。
 
 ### 先決條件
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 或以上版本
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 或更新版本
 - 一個 [Azure 訂用帳戶](https://azure.microsoft.com/free/) 內含 Microsoft Foundry 專案及支援 Responses 的模型部署
-- 透過 [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) 登入並使用 `az login`
+- 請使用 [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — 使用以下方式登入 `az login`
 
 ### 必要環境變數
 
@@ -82,21 +82,21 @@ chmod +x ./01-dotnet-agent-framework.cs
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-請參閱 [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) 以取得完整程式碼。
+請參閱 [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) 完整程式碼。
 
 ## 🎓 重點摘要
 
-1. <strong>代理架構</strong>: Microsoft Agent Framework 提供清晰且具型別安全的方式，讓你在 .NET 中建立 AI 代理
-2. <strong>工具整合</strong>: 加上 `[Description]` 屬性的函式會成為代理可使用的工具
-3. <strong>設定管理</strong>: 環境變數和安全認證處理遵循 .NET 最佳做法
-4. **Microsoft Foundry Responses API**: 代理透過 Azure.AI.Projects SDK 使用 Microsoft Foundry Responses API
+1. <strong>代理程式架構</strong>: Microsoft Agent Framework 為在 .NET 中建立 AI 代理程式提供簡潔且具型別安全性的方式
+2. <strong>工具整合</strong>: 以 `[Description]` 屬性裝飾的函式會成為代理程式可用的工具
+3. <strong>設定管理</strong>: 環境變數及安全憑證處理遵循 .NET 最佳做法
+4. **Microsoft Foundry Responses API**: 代理程式透過 Azure.AI.Projects SDK 使用 Microsoft Foundry Responses API
 
-## 🔗 延伸資源
+## 🔗 其他資源
 
 - [Microsoft Agent Framework 文件](https://learn.microsoft.com/agent-framework)
 - [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET 單檔應用程式](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET 單一檔案應用程式](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

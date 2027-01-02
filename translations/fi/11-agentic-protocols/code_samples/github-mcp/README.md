@@ -4,18 +4,18 @@
 
 Tämä demo luotiin Microsoft Reactorin järjestämässä AI Agents Hackathonissa.
 
-Työkaluja käytetään hackathon-projektien suosittelemiseen käyttäjän GitHub-repositorioiden perusteella.
-Tämä tapahtuu seuraavasti:
+Työkalua käytetään hackathon-projektien suosittelemiseen käyttäjän GitHub-repositorioiden perusteella.
+Tämä tehdään seuraavasti:
 
-1. **GitHub-agentti** - Käyttää GitHub MCP -palvelinta repositorioiden ja niitä koskevien tietojen noutamiseen.
-2. **Hackathon-agentti** - Saa tiedot GitHub-agentilta ja keksii luovia hackathon-projekti-ideoita käyttäjän projektien, käyttämien ohjelmointikielten ja AI Agents Hackathonin projektiraitojen perusteella.
+1. **GitHub-agentti** - Käyttää GitHub MCP -palvelinta repositorioiden ja niitä koskevien tietojen hakemiseen.
+2. **Hackathon-agentti** - Hyödyntää GitHub-agentin tietoja ja kehittää luovia hackathon-projekti-ideoita käyttäjän projektien, käyttämien ohjelmointikielten ja AI Agents Hackathonin projektiteemojen perusteella.
 3. **Tapahtuma-agentti** - Hackathon-agentin ehdotuksen perusteella tapahtuma-agentti suosittelee sopivia tapahtumia AI Agent Hackathon -sarjasta.
 ## Koodin suorittaminen 
 
-### Riippuvuuksien asentaminen
+### Asenna riippuvuudet
 
-Tämä valinnainen Chainlit-käyttöliittymä käyttää Chainlitin sisäänrakennettua MCP-integraatiota. Chainlit
-2.12.0 edellyttää tällä hetkellä `mcp<2`, kun taas kurssin muut MCP-esimerkit käyttävät
+Tässä valinnaisessa Chainlit-käyttöliittymässä käytetään Chainlitin sisäänrakennettua MCP-integraatiota. Chainlit
+2.12.0 edellyttää tällä hetkellä `mcp<2`, kun taas kurssin muissa MCP-esimerkeissä käytetään
 MCP SDK 2.3.0:aa. Pidä tämä demo omassa virtuaaliympäristössään:
 
 ```bash
@@ -27,9 +27,9 @@ python -m pip install -r requirements.txt
 
 ### Ympäristömuuttujat
 
-Tämä demo käyttää Microsoft Agent Frameworkia, Azure OpenAI Serviceä, GitHub MCP -palvelinta ja Azure AI Searchia.
+Tässä demossa käytetään Microsoft Agent Frameworkia, Azure OpenAI Serviceä, GitHub MCP -palvelinta ja Azure AI Searchia.
 
-Varmista, että olet määrittänyt oikeat ympäristömuuttujat näiden työkalujen käyttämistä varten:
+Varmista, että tarvittavat ympäristömuuttujat on asetettu näiden työkalujen käyttöä varten:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -38,41 +38,41 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
-## Chainlit-palvelimen suorittaminen
+## Chainlit-palvelimen käynnistäminen
 
-MCP-palvelimeen yhdistämistä varten tämä demo käyttää Chainlitiä keskustelukäyttöliittymänä. 
+MCP-palvelimeen yhdistämiseen tässä demossa käytetään Chainlitiä keskustelukäyttöliittymänä. 
 
-Suorita palvelin käyttämällä päätelaitteessa seuraavaa komentoa:
+Käynnistä palvelin suorittamalla terminaalissa seuraava komento:
 
 ```bash
 chainlit run app.py -w
 ```
 
-Tämän pitäisi käynnistää Chainlit-palvelin osoitteessa `localhost:8000` sekä täyttää Azure AI Search -indeksi sisällöllä `event-descriptions.md`. 
+Tämän pitäisi käynnistää Chainlit-palvelimesi osoitteessa `localhost:8000` ja lisäksi täyttää Azure AI Search -indeksisi seuraavalla `event-descriptions.md` sisällöllä. 
 
 ## Yhdistäminen MCP-palvelimeen
 
-Yhdistä GitHub MCP -palvelimeen valitsemalla keskusteluruudun "Kirjoita viestisi tähän.." -tekstin alla oleva "liitin"-kuvake:
+Yhdistä GitHub MCP -palvelimeen valitsemalla chat-ruudun ”Type your message here..” -kentän alapuolella oleva ”plug”-kuvake:
 
 ![MCP-yhteys](../../../../../translated_images/fi/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Voit sitten lisätä GitHub MCP -palvelimeen yhdistävän komennon napsauttamalla "Yhdistä MCP-palvelimeen":
+Sieltä voit lisätä GitHub MCP -palvelimeen yhdistävän komennon napsauttamalla ”Connect an MCP”:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Korvaa "[YOUR PERSONAL ACCESS TOKEN]" omalla henkilökohtaisella käyttöoikeustunnuksellasi. 
+Korvaa ”[YOUR PERSONAL ACCESS TOKEN]” omalla Personal Access Tokenillasi. 
 
-Yhdistämisen jälkeen liitinkuvakkeen vieressä pitäisi näkyä (1), mikä vahvistaa yhteyden muodostumisen. Jos näin ei ole, kokeile käynnistää Chainlit-palvelin uudelleen komennolla `chainlit run app.py -w`.
+Yhdistämisen jälkeen sinun pitäisi nähdä (1) pistokekuvakkeen vieressä vahvistuksena siitä, että yhteys on muodostettu. Ellei näin ole, kokeile käynnistää Chainlit-palvelin uudelleen komennolla `chainlit run app.py -w`.
 
 ## Demon käyttäminen 
 
-Voit käynnistää hackathon-projektien suositteluun tarkoitetun agenttityönkulun kirjoittamalla esimerkiksi seuraavan viestin: 
+Voit käynnistää hackathon-projekteja suosittelevan agenttityönkulun kirjoittamalla esimerkiksi: 
 
-"Suosittele hackathon-projekteja GitHub-käyttäjälle koreyspace"
+”Suosittele hackathon-projekteja GitHub-käyttäjälle koreyspace”
 
-Reititinagentti analysoi pyyntösi ja määrittää, mikä agenttien yhdistelmä (GitHub, Hackathon ja Tapahtumat) soveltuu parhaiten kyselyysi vastaamiseen. Agentit tekevät yhteistyötä tarjotakseen kattavia suosituksia GitHub-repositorioiden analyysin, projekti-ideoiden kehittelyn ja sopivien teknologiatapahtumien perusteella.
+Reititinagentti analysoi pyyntösi ja määrittää, mikä agenttien yhdistelmä (GitHub, Hackathon ja Events) soveltuu parhaiten kyselyysi vastaamiseen. Agentit työskentelevät yhdessä ja tarjoavat kattavia suosituksia GitHub-repositorioiden analyysin, projekti-ideoiden kehittelyn ja asiaankuuluvien teknologiatapahtumien perusteella.
 
 ---
 

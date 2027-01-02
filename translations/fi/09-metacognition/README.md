@@ -1,68 +1,68 @@
-[![Multiagenttien suunnittelu](../../../translated_images/fi/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Moniagenttisuunnittelu](../../../translated_images/fi/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
 > _(Katso tämän oppitunnin video napsauttamalla yllä olevaa kuvaa)_
 # Metakognitio tekoälyagenteissa
 
 ## Johdanto
 
-[Python-muistikirja](./code_samples/09-python-agent-framework.ipynb) suoritetaan Foundry-projektissa CLI-kirjautumisesi avulla. Noudata [kurssin käyttöönotto-ohjeita](../00-course-setup/README.md#verify-your-setup); alla erillisessä esimerkissä näkyvää API-avainta ei tarvita muistikirjaan.
+Tämä [Python-muistikirja](./code_samples/09-python-agent-framework.ipynb) toimii Foundry-projektissa CLI-kirjautumistasi käyttäen. Seuraa [kurssin määritysohjeita](../00-course-setup/README.md#verify-your-setup); alla erillisessä esimerkissä näytettyä API-avainta ei tarvita muistikirjassa.
 
-Tervetuloa oppitunnille, jossa käsitellään tekoälyagenttien metakognitiota! Tämä luku on suunniteltu aloittelijoille, joita kiinnostaa, miten tekoälyagentit voivat pohtia omia ajatteluprosessejaan. Oppitunnin lopussa ymmärrät keskeiset käsitteet ja osaat soveltaa metakognitiota tekoälyagenttien suunnittelussa käytännön esimerkkien avulla.
+Tervetuloa oppitunnille, joka käsittelee tekoälyagenttien metakognitiota! Tämä luku on tarkoitettu aloittelijoille, joita kiinnostaa, miten tekoälyagentit voivat pohtia omia ajatteluprosessejaan. Oppitunnin lopussa ymmärrät keskeiset käsitteet ja osaat soveltaa metakognitiota tekoälyagenttien suunnitteluun käytännön esimerkkien avulla.
 
 ## Oppimistavoitteet
 
 Tämän oppitunnin suoritettuasi osaat:
 
-1. Ymmärtää agenttien määritelmissä olevien päättelysilmukoiden vaikutukset.
-2. Käyttää suunnittelu- ja arviointitekniikoita itseään korjaavien agenttien tukena.
+1. Ymmärtää agenttien määrittelyssä käytettävien päättelysilmukoiden merkityksen.
+2. Käyttää suunnittelu- ja arviointitekniikoita itseään korjaavien agenttien tukemiseen.
 3. Luoda omia agentteja, jotka pystyvät käsittelemään koodia tehtävien suorittamiseksi.
 
-## Johdanto metakognitioon
+## Johdatus metakognitioon
 
-Metakognitiolla tarkoitetaan korkeamman tason kognitiivisia prosesseja, joihin kuuluu oman ajattelun ajatteleminen. Tekoälyagenteille tämä tarkoittaa kykyä arvioida ja mukauttaa toimintaansa itsetuntemuksen ja aiempien kokemusten perusteella. Metakognitio eli ”ajattelun ajatteleminen” on tärkeä käsite agenttipohjaisten tekoälyjärjestelmien kehittämisessä. Siihen kuuluu, että tekoälyjärjestelmät ovat tietoisia omista sisäisistä prosesseistaan ja pystyvät tarkkailemaan, säätelemään ja mukauttamaan käyttäytymistään sen mukaisesti. Tämä muistuttaa sitä, miten me luemme tilannetta tai tarkastelemme ongelmaa. Tällainen itsetuntemus voi auttaa tekoälyjärjestelmiä tekemään parempia päätöksiä, tunnistamaan virheitä ja parantamaan suorituskykyään ajan mittaan – ja kytkeytyy jälleen Turingin testiin ja keskusteluun siitä, aikooko tekoäly ottaa vallan.
+Metakognitiolla tarkoitetaan korkeamman tason kognitiivisia prosesseja, joihin kuuluu oman ajattelun pohtiminen. Tekoälyagenttien kohdalla tämä tarkoittaa kykyä arvioida ja mukauttaa toimintaansa itsetuntemuksen ja aiempien kokemusten perusteella. Metakognitio eli ”ajattelun ajatteleminen” on tärkeä käsite agenttisen tekoälyn järjestelmien kehittämisessä. Siihen kuuluu, että tekoälyjärjestelmät tiedostavat omat sisäiset prosessinsa ja pystyvät seuraamaan, säätelemään ja mukauttamaan toimintaansa sen mukaisesti. Näin toimimme myös itse, kun luemme tilannetta tai tarkastelemme ongelmaa. Tämä itsetuntemus voi auttaa tekoälyjärjestelmiä tekemään parempia päätöksiä, tunnistamaan virheitä ja parantamaan suorituskykyään ajan mittaan – ja kytkeytyy jälleen Turingin testiin ja keskusteluun siitä, aikooko tekoäly ottaa vallan.
 
-Agenttipohjaisten tekoälyjärjestelmien yhteydessä metakognitio voi auttaa vastaamaan useisiin haasteisiin, kuten:
+Agenttisen tekoälyn järjestelmien yhteydessä metakognitio voi auttaa ratkaisemaan useita haasteita, kuten:
 - Läpinäkyvyys: Varmistetaan, että tekoälyjärjestelmät pystyvät selittämään päättelynsä ja päätöksensä.
 - Päättely: Parannetaan tekoälyjärjestelmien kykyä yhdistellä tietoa ja tehdä perusteltuja päätöksiä.
-- Mukautuminen: Annetaan tekoälyjärjestelmille mahdollisuus sopeutua uusiin ympäristöihin ja muuttuviin olosuhteisiin.
-- Havaitseminen: Parannetaan tekoälyjärjestelmien tarkkuutta niiden tunnistaessa ja tulkitessa ympäristöstään saatavaa dataa.
+- Mukautuminen: Annetaan tekoälyjärjestelmille mahdollisuus mukautua uusiin ympäristöihin ja muuttuviin olosuhteisiin.
+- Havainnointi: Parannetaan tekoälyjärjestelmien tarkkuutta niiden tunnistaessa ja tulkitessa ympäristöstään saatavaa dataa.
 
 ### Mitä metakognitio on?
 
-Metakognitio eli ”ajattelun ajatteleminen” on korkeamman tason kognitiivinen prosessi, johon kuuluu oman kognitiivisen toiminnan tiedostaminen ja sääteleminen. Tekoälyn alalla metakognitio antaa agenteille valmiudet arvioida ja mukauttaa strategioitaan ja toimintaansa, mikä parantaa ongelmanratkaisu- ja päätöksentekokykyä. Kun ymmärrät metakognition, voit suunnitella tekoälyagentteja, jotka eivät ole ainoastaan älykkäämpiä vaan myös mukautuvampia ja tehokkaampia. Aidossa metakognitiossa tekoäly päättelisi nimenomaisesti omaa päättelyään.
+Metakognitio eli ”ajattelun ajatteleminen” on korkeamman tason kognitiivinen prosessi, johon kuuluu omien kognitiivisten prosessien tiedostaminen ja sääteleminen. Tekoälyn alalla metakognitio antaa agenteille valmiudet arvioida ja mukauttaa strategioitaan ja toimintaansa, mikä parantaa niiden ongelmanratkaisu- ja päätöksentekokykyä. Kun ymmärrät metakognitiota, voit suunnitella tekoälyagentteja, jotka ovat paitsi älykkäämpiä myös mukautuvampia ja tehokkaampia. Aidossa metakognitiossa tekoälyn voisi nähdä pohtivan nimenomaisesti omaa päättelyään.
 
-Esimerkki: ”Asetin halvemmat lennot etusijalle, koska… Saatan jättää suorat lennot huomioimatta, joten tarkistan asian uudelleen.”.
-Oman toiminnan seuraaminen: miten tai miksi agentti valitsi tietyn reitin.
-- Sen huomaaminen, että agentti teki virheitä, koska se tukeutui liikaa käyttäjän aiempiin mieltymyksiin, ja päätöksentekostrategian muuttaminen pelkän lopullisen suosituksen muuttamisen sijaan.
-- Sellaisten toimintamallien tunnistaminen kuin ”Aina kun käyttäjä sanoo, että ’liikaa väkeä’, minun ei pidä vain poistaa tiettyjä nähtävyyksiä, vaan myös pohtia, onko tapani valita ’suosituimmat nähtävyydet’ virheellinen, jos järjestän ne aina suosion perusteella.”
+Esimerkki: ”Asetin halvemmat lennot etusijalle, koska… Saatan jättää suorat lennot huomioimatta, joten tarkistan asian uudelleen.”
+Sen seuraaminen, miten tai miksi tietty reitti valittiin.
+- Sen huomaaminen, että virheitä syntyi, koska edellisen kerran käyttäjän mieltymyksiin luotettiin liikaa. Tämän perusteella agentti muuttaa päätöksentekostrategiaansa eikä vain lopullista suositusta.
+- Mallien tunnistaminen, esimerkiksi: ”Aina kun käyttäjä mainitsee, että jokin on ’liian ruuhkainen’, minun ei pitäisi vain poistaa tiettyjä nähtävyyksiä vaan myös huomata, että tapani valita ’suosituimmat nähtävyydet’ on virheellinen, jos järjestän ne aina suosion mukaan.”
 
 ### Metakognition merkitys tekoälyagenteissa
 
-Metakognitiolla on tärkeä rooli tekoälyagenttien suunnittelussa useista syistä:
+Metakognitiolla on tekoälyagenttien suunnittelussa keskeinen rooli useista syistä:
 
 ![Metakognition merkitys](../../../translated_images/fi/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Itsereflektio: Agentit voivat arvioida omaa suorituskykyään ja tunnistaa kehityskohteita.
-- Mukautuvuus: Agentit voivat muuttaa strategioitaan aiempien kokemusten ja muuttuvien ympäristöjen perusteella.
+- Itsereflektio: Agentit voivat arvioida omaa suorituskykyään ja tunnistaa parannuskohteita.
+- Mukautuvuus: Agentit voivat muuttaa strategioitaan aiempien kokemusten ja ympäristön muutosten perusteella.
 - Virheiden korjaaminen: Agentit voivat havaita ja korjata virheitä itsenäisesti, mikä johtaa tarkempiin tuloksiin.
 - Resurssienhallinta: Agentit voivat optimoida resurssien, kuten ajan ja laskentatehon, käyttöä suunnittelemalla ja arvioimalla toimintaansa.
 
 ## Tekoälyagentin osat
 
-Ennen metakognitiivisiin prosesseihin syventymistä on tärkeää ymmärtää tekoälyagentin perusosat. Tekoälyagentti koostuu tyypillisesti seuraavista osista:
+Ennen metakognitiivisiin prosesseihin syventymistä on tärkeää ymmärtää tekoälyagentin perusosat. Tekoälyagentti koostuu yleensä seuraavista:
 
-- Persoona: Agentin persoonallisuus ja ominaisuudet, jotka määrittävät sen vuorovaikutuksen käyttäjien kanssa.
-- Työkalut: Ominaisuudet ja toiminnot, joita agentti pystyy käyttämään.
-- Taidot: Agentin tiedot ja asiantuntemus.
+- Persoona: Agentin persoonallisuus ja ominaisuudet, jotka määrittävät, miten se on vuorovaikutuksessa käyttäjien kanssa.
+- Työkalut: Agentin kyvyt ja toiminnot.
+- Taido: Agentin hallitsema tieto ja asiantuntemus.
 
-Nämä osat muodostavat yhdessä ”asiantuntijayksikön”, joka pystyy suorittamaan tiettyjä tehtäviä.
+Nämä osat toimivat yhdessä ja muodostavat ”asiantuntijayksikön”, joka pystyy suorittamaan tiettyjä tehtäviä.
 
 **Esimerkki**:
-Kuvitellaan matkatoimistoagentti, joka ei ainoastaan suunnittele lomaasi, vaan myös muuttaa reittiään reaaliaikaisen datan ja aiempien asiakkaiden matkakokemusten perusteella.
+Ajatellaan matkailuagenttia, joka ei ainoastaan suunnittele lomaasi vaan myös muuttaa suunnitelmaansa reaaliaikaisen datan ja asiakkaiden aiempien matkakokemusten perusteella.
 
-### Esimerkki: Metakognitio matkatoimistopalvelussa
+### Esimerkki: Metakognitio matkailuagenttipalvelussa
 
-Kuvittele suunnittelevasi tekoälyllä toimivaa matkatoimistopalvelua. Tämä ”Travel Agent” -agentti auttaa käyttäjiä lomien suunnittelussa. Metakognition sisällyttämiseksi Travel Agentin on arvioitava ja mukautettava toimintaansa itsetuntemuksen ja aiempien kokemusten perusteella. Metakognitiota voisi hyödyntää esimerkiksi näin:
+Kuvittele suunnittelevasi tekoälyllä toimivaa matkailuagenttipalvelua. Tämä ”Travel Agent” auttaa käyttäjiä suunnittelemaan lomiaan. Metakognition hyödyntämiseksi Travel Agentin on arvioitava ja mukautettava toimintaansa itsetuntemuksen ja aiempien kokemusten perusteella. Metakognitiota voidaan hyödyntää esimerkiksi näin:
 
 #### Nykyinen tehtävä
 
@@ -70,28 +70,28 @@ Nykyisenä tehtävänä on auttaa käyttäjää suunnittelemaan matka Pariisiin.
 
 #### Tehtävän suorittamisen vaiheet
 
-1. **Käyttäjän mieltymysten selvittäminen**: Kysy käyttäjältä matkapäivistä, budjetista, kiinnostuksenkohteista (esim. museot, ruoka, ostokset) ja mahdollisista erityisvaatimuksista.
-2. **Tietojen hakeminen**: Etsi käyttäjän mieltymyksiä vastaavia lentoja, majoitusvaihtoehtoja, nähtävyyksiä ja ravintoloita.
-3. **Suositusten laatiminen**: Laadi henkilökohtainen matkasuunnitelma, joka sisältää lentotiedot, hotellivaraukset ja ehdotettuja aktiviteetteja.
-4. **Muutosten tekeminen palautteen perusteella**: Pyydä käyttäjältä palautetta suosituksista ja tee tarvittavat muutokset.
+1. **Käyttäjän mieltymysten selvittäminen**: Kysy käyttäjältä matkapäivistä, budjetista ja kiinnostuksen kohteista (kuten museoista, ruoasta ja ostoksista)sekä erityisvaatimuksista.
+2. **Tietojen hakeminen**: Etsi käyttäjän mieltymyksiä vastaavia lentoja, majoituksia, nähtävyyksiä ja ravintoloita.
+3. **Suositusten laatiminen**: Laadi henkilökohtainen matkasuunnitelma, joka sisältää lentotiedot, hotellivaraukset ja ehdotuksia aktiviteeteiksi.
+4. **Palautteen perusteella mukauttaminen**: Pyydä käyttäjältä palautetta suosituksista ja tee tarvittavat muutokset.
 
 #### Tarvittavat resurssit
 
-- Pääsy lento- ja hotellivaraustietokantoihin.
-- Tietoa Pariisin nähtävyyksistä ja ravintoloista.
+- Pääsy lentojen ja hotellien varauspalveluiden tietokantoihin.
+- Tiedot pariisilaisista nähtävyyksistä ja ravintoloista.
 - Aiemmista vuorovaikutustilanteista saatu käyttäjäpalaute.
 
 #### Kokemus ja itsereflektio
 
-Travel Agent arvioi metakognition avulla suorituskykyään ja oppii aiemmista kokemuksista. Esimerkiksi:
+Travel Agent hyödyntää metakognitiota suorituskykynsä arvioimiseen ja aiemmista kokemuksista oppimiseen. Esimerkiksi:
 
-1. **Käyttäjäpalautteen analysointi**: Travel Agent tarkastelee käyttäjäpalautetta selvittääkseen, mitkä suositukset otettiin hyvin vastaan ja mitkä eivät. Se muokkaa tulevia ehdotuksiaan palautteen perusteella.
-2. **Mukautuvuus**: Jos käyttäjä on aiemmin kertonut, ettei pidä ruuhkaisista paikoista, Travel Agent välttää jatkossa suosittujen matkailunähtävyyksien suosittelemista ruuhka-aikoina.
-3. **Virheiden korjaaminen**: Jos Travel Agent teki aiemmassa varauksessa virheen, kuten ehdotti hotellia, joka oli täyteen varattu, se oppii tarkistamaan saatavuuden huolellisemmin ennen suositusten antamista.
+1. **Käyttäjäpalautteen analysointi**: Travel Agent tarkastelee käyttäjäpalautetta selvittääkseen, mitkä suositukset saivat hyvän vastaanoton ja mitkä eivät. Se mukauttaa tulevia ehdotuksiaan tämän perusteella.
+2. **Mukautuvuus**: Jos käyttäjä on aiemmin kertonut välttelevänsä ruuhkaisia paikkoja, Travel Agent välttää jatkossa suosittelemasta suosittuja nähtävyyksiä ruuhka-aikoina.
+3. **Virheiden korjaaminen**: Jos Travel Agent teki aiemmassa varauksessa virheen, esimerkiksi suositteli hotellia, joka oli täyteen varattu, se oppii tarkistamaan saatavuuden huolellisemmin ennen suositusten tekemistä.
 
 #### Käytännön esimerkki kehittäjille
 
-Tässä on yksinkertaistettu esimerkki siitä, miltä Travel Agentin koodi voisi näyttää, kun siihen sisällytetään metakognitio:
+Tässä on yksinkertaistettu esimerkki siitä, miltä Travel Agentin koodi voisi näyttää, kun siihen lisätään metakognitiota:
 
 ```python
 class Travel_Agent:
@@ -134,20 +134,20 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-#### Miksi metakognitiolla on merkitystä
+#### Miksi metakognitio on tärkeää
 
-- **Itsereflektio**: Agentit voivat analysoida suorituskykyään ja tunnistaa kehityskohteita.
+- **Itsereflektio**: Agentit voivat analysoida suorituskykyään ja tunnistaa parannuskohteita.
 - **Mukautuvuus**: Agentit voivat muuttaa strategioitaan palautteen ja muuttuvien olosuhteiden perusteella.
 - **Virheiden korjaaminen**: Agentit voivat havaita ja korjata virheitä itsenäisesti.
 - **Resurssienhallinta**: Agentit voivat optimoida resurssien, kuten ajan ja laskentatehon, käyttöä.
 
-Sisällyttämällä metakognition Travel Agent voi tarjota henkilökohtaisempia ja tarkempia matkasuosituksia ja parantaa näin käyttäjäkokemusta kokonaisuudessaan.
+Metakognition avulla Travel Agent voi antaa yksilöllisempiä ja tarkempia matkasuosituksia ja parantaa näin käyttäjäkokemusta kokonaisuudessaan.
 
 ---
 
 ## 2. Suunnittelu agenteissa
 
-Suunnittelu on keskeinen osa tekoälyagentin toimintaa. Siinä hahmotellaan tavoitteen saavuttamiseksi tarvittavat vaiheet ottaen huomioon nykytilanne, resurssit ja mahdolliset esteet.
+Suunnittelu on olennainen osa tekoälyagentin toimintaa. Siinä hahmotellaan tavoitteen saavuttamiseen tarvittavat vaiheet ottaen huomioon nykytilanne, resurssit ja mahdolliset esteet.
 
 ### Suunnittelun osatekijät
 
@@ -162,44 +162,44 @@ Seuraavassa ovat vaiheet, jotka Travel Agentin on suoritettava auttaakseen käyt
 ### Travel Agentin vaiheet
 
 1. **Käyttäjän mieltymysten selvittäminen**
-   - Kysy käyttäjältä matkapäivistä, budjetista, kiinnostuksenkohteista ja mahdollisista erityisvaatimuksista.
-   - Esimerkkejä: ”Milloin aiot matkustaa?” ”Minkä suuruinen budjettisi on?” ”Mistä aktiviteeteista nautit lomalla?”
+   - Kysy käyttäjältä matkapäivistä, budjetista, kiinnostuksen kohteista ja erityisvaatimuksista.
+   - Esimerkkejä: ”Milloin aiot matkustaa?” ”Minkä suuruinen budjettisi on?” ”Mistä aktiviteeteista pidät lomalla?”
 
 2. **Tietojen hakeminen**
-   - Etsi käyttäjän mieltymysten perusteella sopivia matkavaihtoehtoja.
-   - **Lennot**: Etsi käyttäjän budjettiin ja toivottuihin matkapäiviin sopivia lentoja.
-   - **Majoitus**: Etsi käyttäjän sijaintia, hintaa ja mukavuuksia koskevia mieltymyksiä vastaavia hotelleja tai vuokra-asuntoja.
-   - **Nähtävyydet ja ravintolat**: Tunnista suosittuja nähtävyyksiä, aktiviteetteja ja ruokailupaikkoja, jotka vastaavat käyttäjän kiinnostuksenkohteita.
+   - Etsi käyttäjän mieltymysten mukaisia matkustusvaihtoehtoja.
+   - **Lennot**: Etsi saatavilla olevia lentoja käyttäjän budjetin ja toivottujen matkapäivien puitteissa.
+   - **Majoitus**: Etsi hotelleja tai vuokrakohteita, jotka vastaavat käyttäjän sijaintia, hintaa ja palveluita koskevia toiveita.
+   - **Nähtävyydet ja ravintolat**: Tunnista suosittuja nähtävyyksiä, aktiviteetteja ja ruokailuvaihtoehtoja, jotka vastaavat käyttäjän kiinnostuksen kohteita.
 
 3. **Suositusten laatiminen**
    - Kokoa haetut tiedot henkilökohtaiseksi matkasuunnitelmaksi.
-   - Anna tietoja, kuten lentovaihtoehtoja, hotellivarauksia ja ehdotettuja aktiviteetteja, ja räätälöi suositukset käyttäjän mieltymysten mukaan.
+   - Anna esimerkiksi lentovaihtoehtoja, hotellivarauksia ja ehdotuksia aktiviteeteiksi ja varmista, että suositukset vastaavat käyttäjän mieltymyksiä.
 
 4. **Matkasuunnitelman esittäminen käyttäjälle**
-   - Jaa ehdotettu matkasuunnitelma käyttäjän tarkasteltavaksi.
-   - Esimerkki: ”Tässä on ehdotus Pariisin-matkasi matkasuunnitelmaksi. Se sisältää lentotiedot, hotellivaraukset ja luettelon suositelluista aktiviteeteista ja ravintoloista. Kerro, mitä mieltä olet!”
+   - Jaa ehdotettu matkasuunnitelma käyttäjälle tarkistettavaksi.
+   - Esimerkki: ”Tässä on ehdotus matkasuunnitelmaksi Pariisin-matkallesi. Se sisältää lentotiedot, hotellivaraukset sekä luettelon suositelluista aktiviteeteista ja ravintoloista. Kerro, mitä mieltä olet!"
 
 5. **Palautteen kerääminen**
    - Pyydä käyttäjältä palautetta ehdotetusta matkasuunnitelmasta.
    - Esimerkkejä: ”Pidätkö lentovaihtoehdoista?” ”Sopiiko hotelli tarpeisiisi?” ”Haluaisitko lisätä tai poistaa joitakin aktiviteetteja?”
 
-6. **Muutosten tekeminen palautteen perusteella**
+6. **Palautteen perusteella mukauttaminen**
    - Muokkaa matkasuunnitelmaa käyttäjän palautteen perusteella.
-   - Muuta lentoja, majoitusta ja aktiviteetteja koskevia suosituksia tarvittaessa, jotta ne vastaavat paremmin käyttäjän mieltymyksiä.
+   - Tee tarvittavat muutokset lento-, majoitus- ja aktiviteettisuosituksiin, jotta ne vastaavat paremmin käyttäjän mieltymyksiä.
 
 7. **Lopullinen vahvistus**
    - Esitä päivitetty matkasuunnitelma käyttäjälle lopullista vahvistusta varten.
-   - Esimerkki: ”Tein muutokset palautteesi perusteella. Tässä on päivitetty matkasuunnitelma. Näyttääkö kaikki hyvältä?”
+   - Esimerkki: ”Tein palautteesi perusteella muutokset. Tässä on päivitetty matkasuunnitelma. Näyttääkö kaikki hyvältä?”
 
 8. **Varausten tekeminen ja vahvistaminen**
-   - Kun käyttäjä hyväksyy matkasuunnitelman, varaa lennot, majoitus ja mahdolliset ennalta suunnitellut aktiviteetit.
-   - Lähetä vahvistustiedot käyttäjälle.
+   - Kun käyttäjä hyväksyy matkasuunnitelman, varaa lennot, majoitus ja mahdolliset etukäteen suunnitellut aktiviteetit.
+   - Lähetä varausvahvistuksen tiedot käyttäjälle.
 
 9. **Jatkuvan tuen tarjoaminen**
-   - Auta käyttäjää mahdollisissa muutoksissa ja lisäpyynnöissä ennen matkaa ja matkan aikana.
-   - Esimerkki: ”Jos tarvitset matkasi aikana lisäapua, ota rohkeasti yhteyttä milloin tahansa!”
+   - Ole käyttäjän käytettävissä, jos tämä tarvitsee muutoksia tai muuta apua ennen matkaa tai sen aikana.
+   - Esimerkki: ”Jos tarvitset matkasi aikana lisäapua, ota minuun yhteyttä milloin tahansa!"
 
-### Esimerkkivuorovaikutus
+### Esimerkkikeskustelu
 
 ```python
 class Travel_Agent:
@@ -242,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Korjaava RAG-järjestelmä
 
-Aloitetaan ensin ymmärtämällä RAG-työkalun ja ennakoivan kontekstin lataamisen välinen ero.
+Aloitetaan tarkastelemalla RAG-työkalun ja ennakoivan kontekstin lataamisen eroa
 
 ![RAG ja kontekstin lataaminen](../../../translated_images/fi/rag-vs-context.9eae588520c00921.webp)
 
-### Haun tehostama generointi (RAG)
+### Hakuavusteinen tekstin generointi (RAG)
 
-RAG yhdistää hakujärjestelmän ja generatiivisen mallin. Kun käyttäjä esittää kyselyn, hakujärjestelmä hakee ulkoisesta lähteestä asiaankuuluvia asiakirjoja tai tietoja, joita käytetään generatiivisen mallin syötteen täydentämiseen. Näin malli voi tuottaa tarkempia ja asiayhteyteen paremmin sopivia vastauksia.
+RAG yhdistää hakujärjestelmän ja generatiivisen mallin. Kun käyttäjä tekee kyselyn, hakujärjestelmä hakee ulkoisesta lähteestä asiaankuuluvia asiakirjoja tai tietoja, joita käytetään generatiivisen mallin syötteen täydentämiseen. Tämä auttaa mallia tuottamaan tarkempia ja asiayhteyteen paremmin sopivia vastauksia.
 
-RAG-järjestelmässä agentti hakee asiaankuuluvia tietoja tietämyskannasta ja käyttää niitä sopivien vastausten tai toimintojen tuottamiseen.
+RAG-järjestelmässä agentti hakee tietämyskannasta olennaista tietoa ja käyttää sitä sopivien vastausten tai toimintojen tuottamiseen.
 
 ### Korjaavan RAG:n lähestymistapa
 
-Korjaavassa RAG-lähestymistavassa hyödynnetään RAG-tekniikoita virheiden korjaamiseen ja tekoälyagenttien tarkkuuden parantamiseen. Siihen kuuluu:
+Korjaavassa RAG-lähestymistavassa RAG-tekniikoita käytetään virheiden korjaamiseen ja tekoälyagenttien tarkkuuden parantamiseen. Tähän kuuluu:
 
-1. **Kehotustekniikka**: Käytetään tiettyjä kehotteita ohjaamaan agenttia asiaankuuluvien tietojen hakemisessa.
-2. **Työkalu**: Toteutetaan algoritmeja ja mekanismeja, joiden avulla agentti voi arvioida haettujen tietojen merkityksellisyyttä ja tuottaa tarkkoja vastauksia.
+1. **Kehotetekniikka**: Käytetään täsmällisiä kehotteita ohjaamaan agenttia olennaisen tiedon hakemisessa.
+2. **Työkalu**: Toteutetaan algoritmeja ja mekanismeja, joiden avulla agentti voi arvioida haetun tiedon olennaisuutta ja tuottaa tarkkoja vastauksia.
 3. **Arviointi**: Arvioidaan jatkuvasti agentin suorituskykyä ja tehdään muutoksia sen tarkkuuden ja tehokkuuden parantamiseksi.
 
-#### Esimerkki: Korjaava RAG hakutietoja etsivässä agentissa
+#### Esimerkki: Korjaava RAG hakuagentissa
 
-Tarkastellaan hakutietoja etsivää agenttia, joka hakee verkosta tietoja vastatakseen käyttäjien kysymyksiin. Korjaavaan RAG-lähestymistapaan voisi kuulua:
+Tarkastellaan hakuagenttia, joka hakee verkosta tietoa vastatakseen käyttäjien kysymyksiin. Korjaava RAG-lähestymistapa voisi sisältää seuraavaa:
 
-1. **Kehotustekniikka**: Muodostetaan hakukyselyjä käyttäjän syötteen perusteella.
-2. **Työkalu**: Käytetään luonnollisen kielen käsittelyn ja koneoppimisen algoritmeja hakutulosten järjestämiseen ja suodattamiseen.
-3. **Arviointi**: Analysoidaan käyttäjäpalautetta haetuissa tiedoissa olevien virheiden tunnistamiseksi ja korjaamiseksi.
+1. **Kehotetekniikka**: Muodostetaan hakukyselyjä käyttäjän syötteen perusteella.
+2. **Työkalu**: Järjestetään ja suodatetaan hakutuloksia luonnollisen kielen käsittelyn ja koneoppimisalgoritmien avulla.
+3. **Arviointi**: Analysoidaan käyttäjäpalautetta haetun tiedon epätarkkuuksien tunnistamiseksi ja korjaamiseksi.
 
 ### Korjaava RAG Travel Agentissa
 
-Korjaava RAG (haun tehostama generointi) parantaa tekoälyn kykyä hakea ja tuottaa tietoa sekä korjata mahdollisia epätarkkuuksia. Katsotaan, miten Travel Agent voi hyödyntää korjaavaa RAG-lähestymistapaa tarkempien ja osuvampien matkasuositusten tarjoamiseen.
+Korjaava RAG (Hakuavusteinen tekstin generointi) parantaa tekoälyn kykyä hakea ja tuottaa tietoa sekä korjata mahdolliset epätarkkuudet. Katsotaan, miten Travel Agent voi hyödyntää korjaavaa RAG-lähestymistapaa tarkempien ja olennaisempien matkasuositusten antamiseen.
 
 Tähän kuuluu:
 
-- **Kehotustekniikka:** Käytetään tiettyjä kehotteita ohjaamaan agenttia asiaankuuluvien tietojen hakemisessa.
-- **Työkalu:** Toteutetaan algoritmeja ja mekanismeja, joiden avulla agentti voi arvioida haettujen tietojen merkityksellisyyttä ja tuottaa tarkkoja vastauksia.
+- **Kehotetekniikka:** Käytetään täsmällisiä kehotteita ohjaamaan agenttia olennaisen tiedon hakemisessa.
+- **Työkalu:** Toteutetaan algoritmeja ja mekanismeja, joiden avulla agentti voi arvioida haetun tiedon olennaisuutta ja tuottaa tarkkoja vastauksia.
 - **Arviointi:** Arvioidaan jatkuvasti agentin suorituskykyä ja tehdään muutoksia sen tarkkuuden ja tehokkuuden parantamiseksi.
 
 #### Korjaavan RAG:n käyttöönoton vaiheet Travel Agentissa
 
-1. **Alustava vuorovaikutus käyttäjän kanssa**
-   - Travel Agent selvittää käyttäjän alustavat mieltymykset, kuten matkakohteen, matkapäivät, budjetin ja kiinnostuksenkohteet.
+1. **Ensimmäinen vuorovaikutus käyttäjän kanssa**
+   - Travel Agent selvittää käyttäjän alustavat mieltymykset, kuten matkakohteen, matkapäivät, budjetin ja kiinnostuksen kohteet.
    - Esimerkki:
 
      ```python
@@ -294,7 +294,7 @@ Tähän kuuluu:
      ```
 
 2. **Tietojen hakeminen**
-   - Travel Agent hakee käyttäjän mieltymysten perusteella tietoja lennoista, majoituksista, nähtävyyksistä ja ravintoloista.
+   - Travel Agent hakee käyttäjän mieltymysten perusteella tietoa lennoista, majoituksista, nähtävyyksistä ja ravintoloista.
    - Esimerkki:
 
      ```python
@@ -304,7 +304,7 @@ Tähän kuuluu:
      ```
 
 3. **Alustavien suositusten laatiminen**
-   - Travel Agent laatii henkilökohtaisen matkasuunnitelman haettujen tietojen perusteella.
+   - Travel Agent käyttää haettuja tietoja henkilökohtaisen matkasuunnitelman laatimiseen.
    - Esimerkki:
 
      ```python
@@ -324,7 +324,7 @@ Tähän kuuluu:
      ```
 
 5. **Korjaavan RAG:n prosessi**
-   - **Kehotustekniikka**: Travel Agent muodostaa uusia hakukyselyjä käyttäjäpalautteen perusteella.
+   - **Kehotetekniikka**: Travel Agent muodostaa uusia hakukyselyjä käyttäjäpalautteen perusteella.
      - Esimerkki:
 
        ```python
@@ -332,7 +332,7 @@ Tähän kuuluu:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Työkalu**: Travel Agent käyttää algoritmeja uusien hakutulosten järjestämiseen ja suodattamiseen sekä painottaa käyttäjäpalautteen mukaista merkityksellisyyttä.
+   - **Työkalu**: Travel Agent käyttää algoritmeja uusien hakutulosten järjestämiseen ja suodattamiseen ja painottaa käyttäjäpalautteen mukaista olennaisuutta.
      - Esimerkki:
 
        ```python
@@ -341,7 +341,7 @@ Tähän kuuluu:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Arviointi**: Travel Agent arvioi suositustensa merkityksellisyyttä ja tarkkuutta jatkuvasti analysoimalla käyttäjäpalautetta ja tekemällä tarvittavia muutoksia.
+   - **Arviointi**: Travel Agent arvioi jatkuvasti suositustensa olennaisuutta ja tarkkuutta analysoimalla käyttäjäpalautetta ja tekemällä tarvittavat muutokset.
      - Esimerkki:
 
        ```python
@@ -357,7 +357,7 @@ Tähän kuuluu:
 
 #### Käytännön esimerkki
 
-Tässä on yksinkertaistettu esimerkki Python-koodista, jossa Travel Agentissa hyödynnetään korjaavaa RAG-lähestymistapaa:
+Tässä on yksinkertaistettu Python-koodiesimerkki, jossa korjaavaa RAG-lähestymistapaa hyödynnetään Travel Agentissa:
 
 ```python
 class Travel_Agent:
@@ -401,11 +401,11 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Kontekstin ennakkolataus
+### Ennakoiva kontekstin lataaminen
 
-Kontekstin ennakkolatauksessa malliin ladataan kyselyä varten olennaista kontekstia tai taustatietoa ennen kyselyn käsittelyä. Näin malli saa tiedot käyttöönsä heti alusta alkaen ja voi tuottaa niiden pohjalta paremmin informoituja vastauksia ilman, että sen tarvitsee hakea prosessin aikana lisää tietoa.
+Ennakoivassa kontekstin lataamisessa malliin ladataan olennaista kontekstia tai taustatietoa ennen kyselyn käsittelyä. Näin malli saa nämä tiedot käyttöönsä heti alusta alkaen, mikä voi auttaa sitä tuottamaan paremmin perusteltuja vastauksia ilman, että sen tarvitsee hakea lisätietoja käsittelyn aikana.
 
-Tässä on yksinkertaistettu esimerkki siitä, miltä kontekstin ennakkolataus voisi näyttää Pythonilla toteutetussa matkatoimistosovelluksessa:
+Tässä on yksinkertaistettu esimerkki siitä, miltä ennakoiva kontekstin lataaminen voisi näyttää Pythonilla toteutetussa matkatoimistosovelluksessa:
 
 ```python
 class TravelAgent:
@@ -434,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Selitys
 
-1. **Alustus (`__init__`-metodi)**: `TravelAgent`-luokka lataa etukäteen sanakirjan, joka sisältää tietoja suosituista kohteista, kuten Pariisista, Tokiosta, New Yorkista ja Sydneystä. Sanakirjassa on kunkin kohteen tiedot, kuten maa, valuutta, kieli ja tärkeimmät nähtävyydet.
+1. **Alustus (`__init__` metodi)**: Luokka `TravelAgent` lataa valmiiksi sanakirjan, joka sisältää tietoja suosituista matkakohteista, kuten Pariisista, Tokiosta, New Yorkista ja Sydneystä. Sanakirja sisältää kunkin kohteen tiedot, kuten maan, valuutan, kielen ja tärkeimmät nähtävyydet.
 
-2. **Tietojen hakeminen (`get_destination_info`-metodi)**: Kun käyttäjä kysyy tietystä kohteesta, `get_destination_info`-metodi hakee olennaiset tiedot etukäteen ladatusta kontekstisanakirjasta.
+2. **Tietojen hakeminen (`get_destination_info` metodi)**: Kun käyttäjä kysyy tietystä matkakohteesta, `get_destination_info` metodi hakee olennaiset tiedot valmiiksi ladatusta kontekstisanakirjasta.
 
-Kun konteksti ladataan etukäteen, matkatoimistosovellus voi vastata nopeasti käyttäjien kyselyihin ilman, että sen tarvitsee hakea tietoja ulkoisesta lähteestä reaaliajassa. Tämä tekee sovelluksesta tehokkaamman ja nopeammin reagoivan.
+Kun konteksti ladataan valmiiksi, matkatoimistosovellus voi vastata käyttäjien kysymyksiin nopeasti ilman, että sen tarvitsee hakea näitä tietoja ulkoisesta lähteestä reaaliajassa. Tämä tehostaa sovellusta ja tekee siitä responsiivisemman.
 
-### Suunnitelman pohjustaminen tavoitteella ennen iteroimista
+### Suunnitelman pohjustaminen tavoitteella ennen iterointia
 
-Suunnitelman pohjustaminen tavoitteella tarkoittaa selkeän päämäärän tai tavoitellun lopputuloksen määrittämistä ennen aloittamista. Kun tavoite määritellään etukäteen, malli voi käyttää sitä ohjenuorana koko iteratiivisen prosessin ajan. Näin jokainen iteraatio vie lähemmäs haluttua lopputulosta, mikä tekee prosessista tehokkaamman ja tavoitteellisemman.
+Suunnitelman pohjustaminen tavoitteella tarkoittaa sitä, että työ aloitetaan mielessä selkeä päämäärä tai tavoiteltu lopputulos. Määrittämällä tavoitteen etukäteen malli voi käyttää sitä ohjenuorana koko iteratiivisen prosessin ajan. Näin jokainen iteraatio vie kohti haluttua lopputulosta, mikä tekee prosessista tehokkaamman ja tavoitteellisemman.
 
-Tässä on esimerkki siitä, miten matkatoimiston matkasuunnitelman voisi pohjustaa tavoitteella ennen iteroimista Pythonilla:
+Tässä on esimerkki siitä, miten Pythonilla toteutettu matkatoimisto voisi pohjustaa matkasuunnitelman tavoitteella ennen sen iteratiivista kehittämistä:
 
-### Käyttötapaus
+### Tilanne
 
-Matkatoimisto haluaa suunnitella asiakkaalle räätälöidyn loman. Tavoitteena on luoda matkasuunnitelma, joka maksimoi asiakkaan tyytyväisyyden tämän mieltymysten ja budjetin perusteella.
+Matkatoimisto haluaa suunnitella asiakkaalle yksilöllisen loman. Tavoitteena on luoda matkasuunnitelma, joka maksimoi asiakkaan tyytyväisyyden hänen mieltymystensä ja budjettinsa perusteella.
 
 ### Vaiheet
 
 1. Määritä asiakkaan mieltymykset ja budjetti.
 2. Pohjusta alustava suunnitelma näiden mieltymysten perusteella.
-3. Iteroi suunnitelmaa ja hio sitä asiakkaan tyytyväisyyden maksimoimiseksi.
+3. Tarkenna suunnitelmaa iteroimalla ja optimoi se asiakkaan tyytyväisyyden mukaan.
 
 #### Python-koodi
 
@@ -512,40 +512,40 @@ print("Refined Plan:", refined_plan)
 
 #### Koodin selitys
 
-1. **Alustus (`__init__`-metodi)**: `TravelAgent`-luokka alustetaan mahdollisten matkakohteiden luettelolla. Kullakin kohteella on ominaisuuksia, kuten nimi, hinta ja aktiviteetin tyyppi.
+1. **Alustus (`__init__` metodi)**: Luokka `TravelAgent` alustetaan mahdollisten matkakohteiden luettelolla. Kullakin kohteella on ominaisuuksia, kuten nimi, hinta ja aktiviteetin tyyppi.
 
-2. **Suunnitelman pohjustaminen (`bootstrap_plan`-metodi)**: Tämä metodi luo alustavan matkasuunnitelman asiakkaan mieltymysten ja budjetin perusteella. Se käy kohdeluettelon läpi ja lisää kohteet suunnitelmaan, jos ne vastaavat asiakkaan mieltymyksiä ja sopivat budjettiin.
+2. **Suunnitelman pohjustaminen (`bootstrap_plan` metodi)**: Tämä metodi luo alustavan matkasuunnitelman asiakkaan mieltymysten ja budjetin perusteella. Se käy läpi matkakohteiden luettelon ja lisää suunnitelmaan kohteet, jotka vastaavat asiakkaan mieltymyksiä ja sopivat budjettiin.
 
-3. **Mieltymysten vastaavuus (`match_preferences`-metodi)**: Tämä metodi tarkistaa, vastaako kohde asiakkaan mieltymyksiä.
+3. **Mieltymysten vastaavuuden tarkistaminen (`match_preferences` metodi)**: Tämä metodi tarkistaa, vastaako matkakohde asiakkaan mieltymyksiä.
 
-4. **Suunnitelman iteroiminen (`iterate_plan`-metodi)**: Tämä metodi hioo alustavaa suunnitelmaa yrittämällä korvata jokaisen suunnitelmassa olevan kohteen paremmin sopivalla vaihtoehdolla asiakkaan mieltymykset ja budjettirajoitukset huomioiden.
+4. **Suunnitelman iteroiminen (`iterate_plan` metodi)**: Tämä metodi tarkentaa alustavaa suunnitelmaa yrittämällä korvata suunnitelman jokaisen matkakohteen sopivammalla vaihtoehdolla asiakkaan mieltymysten ja budjettirajoitusten perusteella.
 
-5. **Kustannusten laskeminen (`calculate_cost`-metodi)**: Tämä metodi laskee nykyisen suunnitelman kokonaiskustannukset, mukaan lukien mahdollisen uuden kohteen.
+5. **Kustannusten laskeminen (`calculate_cost` metodi)**: Tämä metodi laskee nykyisen suunnitelman kokonaiskustannukset, mahdollinen uusi matkakohde mukaan lukien.
 
-#### Käyttöesimerkki
+#### Esimerkin käyttö
 
-- **Alustava suunnitelma**: Matkatoimisto luo alustavan suunnitelman asiakkaan nähtävyyksiä koskevien mieltymysten ja 2 000 dollarin budjetin perusteella.
-- **Hiottu suunnitelma**: Matkatoimisto iteroi suunnitelmaa ja optimoi sen asiakkaan mieltymysten ja budjetin mukaiseksi.
+- **Alustava suunnitelma**: Matkatoimisto luo alustavan suunnitelman asiakkaan nähtävyyksiin tutustumista koskevien mieltymysten ja $2000.
+- **Tarkennettu suunnitelma**: Matkatoimisto iteroi suunnitelmaa ja optimoi sen asiakkaan mieltymysten ja budjetin mukaan.
 
-Pohjustamalla suunnitelman selkeällä tavoitteella (esim. asiakkaan tyytyväisyyden maksimointi) ja hiomalla sitä iteroimalla matkatoimisto voi luoda asiakkaalle räätälöidyn ja optimoidun matkasuunnitelman. Näin varmistetaan, että matkasuunnitelma vastaa asiakkaan mieltymyksiä ja budjettia alusta alkaen ja paranee jokaisella iteraatiolla.
+Pohjustamalla suunnitelman selkeällä tavoitteella (esimerkiksi maksimoimalla asiakkaan tyytyväisyys) ja tarkentamalla sitä iteroimalla matkatoimisto voi luoda asiakkaalle yksilöllisen ja optimoidun matkasuunnitelman. Tällä lähestymistavalla varmistetaan, että matkasuunnitelma vastaa asiakkaan mieltymyksiä ja budjettia alusta alkaen ja paranee jokaisen iteraation myötä.
 
-### LLM:n hyödyntäminen uudelleenjärjestelyssä ja pisteytyksessä
+### LLM:n hyödyntäminen uudelleenjärjestämiseen ja pisteytykseen
 
-Suuria kielimalleja (LLM) voidaan käyttää uudelleenjärjestelyyn ja pisteytykseen arvioimalla haettujen dokumenttien tai luotujen vastausten relevanssia ja laatua. Näin se toimii:
+Suuria kielimalleja (LLM:iä) voidaan käyttää uudelleenjärjestämiseen ja pisteytykseen arvioimalla haettujen asiakirjojen tai tuotettujen vastausten relevanssia ja laatua. Näin se toimii:
 
-**Haku:** Alkuvaiheen hakuvaihe noutaa kyselyn perusteella joukon ehdokasdokumentteja tai -vastauksia.
+**Haku:** Alkuvaiheen haussa noudetaan kyselyn perusteella joukko ehdokasasiakirjoja tai -vastauksia.
 
-**Uudelleenjärjestely:** LLM arvioi ehdokkaat ja järjestää ne uudelleen niiden relevanssin ja laadun perusteella. Näin varmistetaan, että olennaisimmat ja laadukkaimmat tiedot esitetään ensin.
+**Uudelleenjärjestäminen:** LLM arvioi ehdokkaat ja järjestää ne uudelleen niiden relevanssin ja laadun perusteella. Näin varmistetaan, että olennaisimmat ja laadukkaimmat tiedot esitetään ensin.
 
-**Pisteytys:** LLM antaa kullekin ehdokkaalle pistemäärän, joka kuvastaa sen relevanssia ja laatua. Tämä auttaa valitsemaan käyttäjälle parhaan vastauksen tai dokumentin.
+**Pisteytys:** LLM antaa kullekin ehdokkaalle sen relevanssia ja laatua kuvaavan pistemäärän. Tämä auttaa valitsemaan käyttäjälle parhaan vastauksen tai asiakirjan.
 
-Hyödyntämällä LLM:iä uudelleenjärjestelyssä ja pisteytyksessä järjestelmä voi tarjota tarkempaa ja kontekstiin paremmin liittyvää tietoa, mikä parantaa käyttäjäkokemusta kokonaisuudessaan.
+Hyödyntämällä LLM:iä uudelleenjärjestämiseen ja pisteytykseen järjestelmä voi tarjota tarkempaa ja kontekstin kannalta olennaisempaa tietoa, mikä parantaa käyttäjäkokemusta kokonaisuudessaan.
 
-Tässä on esimerkki siitä, miten matkatoimisto voisi käyttää suurta kielimallia (LLM) matkakohteiden uudelleenjärjestelyyn ja pisteytykseen käyttäjän mieltymysten perusteella Pythonilla:
+Tässä on esimerkki siitä, miten matkatoimisto voisi käyttää suurta kielimallia (LLM:ää) matkakohteiden uudelleenjärjestämiseen ja pisteytykseen käyttäjän mieltymysten perusteella Pythonilla:
 
-#### Käyttötapaus – Matkustaminen mieltymysten perusteella
+#### Tilanne – matkustaminen mieltymysten perusteella
 
-Matkatoimisto haluaa suositella asiakkaalle parhaita matkakohteita tämän mieltymysten perusteella. LLM auttaa järjestämään kohteet uudelleen ja pisteyttämään ne, jotta esiin nostetaan olennaisimmat vaihtoehdot.
+Matkatoimisto haluaa suositella asiakkaalle parhaita matkakohteita hänen mieltymystensä perusteella. LLM auttaa järjestämään kohteet uudelleen ja pisteyttämään ne, jotta esille nousevat olennaisimmat vaihtoehdot.
 
 #### Vaiheet:
 
@@ -553,14 +553,14 @@ Matkatoimisto haluaa suositella asiakkaalle parhaita matkakohteita tämän mielt
 2. Hae luettelo mahdollisista matkakohteista.
 3. Järjestä kohteet uudelleen ja pisteytä ne LLM:n avulla käyttäjän mieltymysten perusteella.
 
-Näin voit päivittää edellistä esimerkkiä Azure OpenAI Services -palvelun käyttöä varten:
+Näin voit päivittää edellisen esimerkin Azure OpenAI Services -palvelun käyttöä varten:
 
 #### Vaatimukset
 
-1. Tarvitset Azure-tilauksen.
-2. Luo Azure OpenAI -resurssi ja hanki API-avaimesi.
+1. Sinulla on oltava Azure-tilaus.
+2. Luo Azure OpenAI -resurssi ja hanki sen API-avain.
 
-#### Python-koodiesimerkki
+#### Esimerkkikoodi Pythonilla
 
 ```python
 import requests
@@ -623,73 +623,73 @@ for rec in recommendations:
 
 #### Koodin selitys – Preference Booker
 
-1. **Alustus**: `TravelAgent`-luokka alustetaan mahdollisten matkakohteiden luettelolla. Kullakin kohteella on ominaisuuksia, kuten nimi ja kuvaus.
+1. **Alustus**: Luokka `TravelAgent` alustetaan mahdollisten matkakohteiden luettelolla. Kullakin kohteella on ominaisuuksia, kuten nimi ja kuvaus.
 
-2. **Suositusten hakeminen (`get_recommendations`-metodi)**: Tämä metodi luo Azure OpenAI -palvelulle kehotteen käyttäjän mieltymysten perusteella ja lähettää HTTP POST -pyynnön Azure OpenAI -rajapintaan saadakseen uudelleenjärjestetyt ja pisteytetyt kohteet.
+2. **Suositusten hakeminen (`get_recommendations` metodi)**: Tämä metodi muodostaa käyttäjän mieltymysten perusteella kehotteen Azure OpenAI -palvelulle ja lähettää HTTP POST -pyynnön Azure OpenAI API:lle saadakseen uudelleenjärjestetyt ja pisteytetyt matkakohteet.
 
-3. **Kehotteen luominen (`generate_prompt`-metodi)**: Tämä metodi muodostaa kehotteen Azure OpenAI -palvelulle. Kehotteeseen sisältyvät käyttäjän mieltymykset ja kohdeluettelo. Kehote ohjaa mallia järjestämään kohteet uudelleen ja pisteyttämään ne annettujen mieltymysten perusteella.
+3. **Kehotteen muodostaminen (`generate_prompt` metodi)**: Tämä metodi muodostaa Azure OpenAI -palvelulle kehotteen, joka sisältää käyttäjän mieltymykset ja matkakohteiden luettelon. Kehote ohjaa mallia järjestämään matkakohteet uudelleen ja pisteyttämään ne annettujen mieltymysten perusteella.
 
-4. **API-kutsu**: `requests`-kirjastoa käytetään HTTP POST -pyynnön lähettämiseen Azure OpenAI -rajapinnan päätepisteeseen. Vastaus sisältää uudelleenjärjestetyt ja pisteytetyt kohteet.
+4. **API-kutsu**: Tätä `requests` kirjastoa käytetään HTTP POST -pyynnön lähettämiseen Azure OpenAI API -päätepisteeseen. Vastauksessa ovat uudelleenjärjestetyt ja pisteytetyt matkakohteet.
 
-5. **Käyttöesimerkki**: Matkatoimisto kerää käyttäjän mieltymykset (esim. kiinnostus nähtävyyksiin ja monimuotoiseen kulttuuriin) ja käyttää Azure OpenAI -palvelua saadakseen uudelleenjärjestellyt ja pisteytetyt matkakohdesuositukset.
+5. **Esimerkin käyttö**: Matkatoimisto kerää käyttäjän mieltymykset (esimerkiksi kiinnostuksen nähtävyyksiin tutustumiseen ja monimuotoisiin kulttuureihin) ja käyttää Azure OpenAI -palvelua saadakseen uudelleenjärjestetyt ja pisteytetyt matkakohdesuositukset.
 
-Muista korvata `your_azure_openai_api_key` varsinaisella Azure OpenAI -API-avaimellasi ja `https://your-endpoint.com/...` Azure OpenAI -käyttöönoton varsinaisella päätepisteen URL-osoitteella.
+Muista korvata `your_azure_openai_api_key` omalla Azure OpenAI API -avaimellasi ja `https://your-endpoint.com/...` Azure OpenAI -käyttöönoton todellisella päätepisteen URL-osoitteella.
 
-Hyödyntämällä LLM:ää uudelleenjärjestelyssä ja pisteytyksessä matkatoimisto voi tarjota asiakkaille yksilöllisempiä ja olennaisempia matkasuosituksia ja parantaa näin heidän kokonaiskokemustaan.
+Hyödyntämällä LLM:ää uudelleenjärjestämiseen ja pisteytykseen matkatoimisto voi tarjota asiakkaille yksilöllisempiä ja olennaisempia matkasuosituksia, mikä parantaa heidän kokonaiskokemustaan.
 
-### RAG: kehotetekniikka vai työkalu
+### RAG: kehottamistekniikka vai työkalu
 
-Hakuun perustuvaa generointia (RAG) voidaan käyttää tekoälyagenttien kehityksessä sekä kehotetekniikkana että työkaluna. Näiden erojen ymmärtäminen auttaa hyödyntämään RAG:ia tehokkaammin projekteissasi.
+Hakuun täydennettyä generointia (RAG:ia) voidaan käyttää tekoälyagenttien kehityksessä sekä kehottamistekniikkana että työkaluna. Näiden kahden eron ymmärtäminen auttaa hyödyntämään RAG:ia tehokkaammin projekteissasi.
 
-#### RAG kehotetekniikkana
+#### RAG kehottamistekniikkana
 
-**Mitä se tarkoittaa?**
+**Mitä se on?**
 
-- Kehotetekniikkana RAG tarkoittaa täsmällisten kyselyjen tai kehotteiden laatimista, jotta suuresta tietokokoelmasta tai tietokannasta haetaan olennaista tietoa. Tätä tietoa käytetään sitten vastausten tai toimintojen tuottamiseen.
+- Kehottamistekniikkana RAG tarkoittaa sellaisten kyselyjen tai kehotteiden muotoilemista, jotka ohjaavat olennaisten tietojen hakemista suuresta tietovarannosta tai tietokannasta. Näitä tietoja käytetään sitten vastausten tai toimintojen tuottamiseen.
 
 **Miten se toimii:**
 
-1. **Kehotteiden laatiminen**: Luo hyvin jäsenneltyjä kehotteita tai kyselyjä käsillä olevan tehtävän tai käyttäjän syötteen perusteella.
-2. **Tietojen hakeminen**: Hae kehotteiden avulla olennaisia tietoja olemassa olevasta tietämyskannasta tai tietojoukosta.
-3. **Vastauksen luominen**: Yhdistä haetut tiedot generatiivisiin tekoälymalleihin kattavan ja johdonmukaisen vastauksen tuottamiseksi.
+1. **Kehotteiden muotoilu**: Luo tehtävän tai käyttäjän syötteen perusteella hyvin jäsenneltyjä kehotteita tai kyselyitä.
+2. **Tietojen hakeminen**: Etsi kehotteiden avulla olennaisia tietoja olemassa olevasta tietopohjasta tai aineistosta.
+3. **Vastauksen tuottaminen**: Yhdistä haetut tiedot generatiivisiin tekoälymalleihin kattavan ja johdonmukaisen vastauksen tuottamiseksi.
 
 **Esimerkki matkatoimistosta**:
 
-- Käyttäjän syöte: "Haluan käydä Pariisin museoissa."
+- Käyttäjän syöte: "Haluan käydä museoissa Pariisissa."
 - Kehote: "Etsi Pariisin parhaat museot."
-- Haetut tiedot: Tietoja Louvresta, Musée d'Orsaysta jne.
-- Luotu vastaus: "Tässä on joitakin Pariisin parhaista museoista: Louvre, Musée d'Orsay ja Centre Pompidou."
+- Haetut tiedot: tietoja Louvresta, Musée d'Orsaysta ja muista museoista.
+- Tuotettu vastaus: "Tässä on Pariisin parhaita museoita: Louvre, Musée d'Orsay ja Centre Pompidou."
 
 #### RAG työkaluna
 
-**Mitä se tarkoittaa?**
+**Mitä se on?**
 
-- Työkaluna RAG on integroitu järjestelmä, joka automatisoi haku- ja generointiprosessin. Sen ansiosta kehittäjien on helpompi toteuttaa monimutkaisia tekoälytoimintoja laatimatta manuaalisesti kehotteita jokaista kyselyä varten.
+- Työkaluna RAG on integroitu järjestelmä, joka automatisoi hakemisen ja generoinnin. Näin kehittäjien on helpompi toteuttaa monimutkaisia tekoälytoimintoja muotoilematta kehotteita manuaalisesti jokaista kyselyä varten.
 
 **Miten se toimii:**
 
-1. **Integrointi**: Upota RAG osaksi tekoälyagentin arkkitehtuuria, jolloin se hoitaa haku- ja generointitehtävät automaattisesti.
-2. **Automaatio**: Työkalu hallitsee koko prosessin käyttäjän syötteen vastaanottamisesta lopullisen vastauksen luomiseen ilman, että jokaiseen vaiheeseen tarvitaan erillisiä kehotteita.
-3. **Tehokkuus**: Parantaa agentin suorituskykyä tehostamalla haku- ja generointiprosessia, mikä mahdollistaa nopeammat ja tarkemmat vastaukset.
+1. **Integrointi**: Upota RAG tekoälyagentin arkkitehtuuriin, jolloin se hoitaa haku- ja generointitehtävät automaattisesti.
+2. **Automaatio**: Työkalu hallitsee koko prosessia käyttäjän syötteen vastaanottamisesta lopullisen vastauksen tuottamiseen ilman, että jokaiseen vaiheeseen tarvitaan erillisiä kehotteita.
+3. **Tehokkuus**: Parantaa agentin suorituskykyä sujuvoittamalla haku- ja generointiprosessia, mikä mahdollistaa nopeammat ja tarkemmat vastaukset.
 
 **Esimerkki matkatoimistosta**:
 
-- Käyttäjän syöte: "Haluan käydä Pariisin museoissa."
-- RAG-työkalu: Hakee automaattisesti tietoja museoista ja luo vastauksen.
-- Luotu vastaus: "Tässä on joitakin Pariisin parhaista museoista: Louvre, Musée d'Orsay ja Centre Pompidou."
+- Käyttäjän syöte: "Haluan käydä museoissa Pariisissa."
+- RAG-työkalu: hakee automaattisesti museotietoja ja tuottaa vastauksen.
+- Tuotettu vastaus: "Tässä on Pariisin parhaita museoita: Louvre, Musée d'Orsay ja Centre Pompidou."
 
 ### Vertailu
 
-| Osa-alue               | Kehotetekniikka                                            | Työkalu                                               |
+| Ominaisuus                 | Kehottamistekniikka                                        | Työkalu                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Manuaalinen vs. automaattinen**| Kehotteet laaditaan manuaalisesti kutakin kyselyä varten.               | Haku- ja generointiprosessi on automatisoitu.       |
-| **Hallinta**            | Tarjoaa enemmän hallintaa hakuprosessiin.             | Tehostaa ja automatisoi hakua ja generointia.|
-| **Joustavuus**        | Mahdollistaa tarpeisiin räätälöityjen kehotteiden laatimisen.      | Tehokkaampi suurissa toteutuksissa.       |
-| **Monimutkaisuus**         | Edellyttää kehotteiden laatimista ja hienosäätöä.                  | Helpompi integroida osaksi tekoälyagentin arkkitehtuuria. |
+| **Manuaalinen vs. automaattinen**| Kehotteet muotoillaan manuaalisesti jokaista kyselyä varten.               | Haku- ja generointiprosessi on automatisoitu.       |
+| **Hallinta**            | Tarjoaa enemmän hallintaa hakuprosessiin.             | Sujuvoittaa ja automatisoi hakua ja generointia.|
+| **Joustavuus**        | Mahdollistaa tarpeisiin mukautettujen kehotteiden luomisen.      | Tehokkaampi laajamittaisissa toteutuksissa.       |
+| **Monimutkaisuus**         | Edellyttää kehotteiden laatimista ja hienosäätöä.                  | Helpompi integroida tekoälyagentin arkkitehtuuriin. |
 
 ### Käytännön esimerkkejä
 
-**Kehotetekniikan esimerkki:**
+**Esimerkki kehottamistekniikasta:**
 
 ```python
 def search_museums_in_paris():
@@ -701,7 +701,7 @@ museums = search_museums_in_paris()
 print("Top Museums in Paris:", museums)
 ```
 
-**Työkaluesimerkki:**
+**Esimerkki työkalusta:**
 
 ```python
 class Travel_Agent:
@@ -720,30 +720,30 @@ print("Top Museums in Paris:", museums)
 
 ### Relevanssin arviointi
 
-Relevanssin arviointi on keskeinen osa tekoälyagentin suorituskykyä. Se varmistaa, että agentin hakemat ja luomat tiedot ovat käyttäjälle sopivia, täsmällisiä ja hyödyllisiä. Tarkastellaan, miten tekoälyagenttien relevanssia voidaan arvioida käytännön esimerkkien ja tekniikoiden avulla.
+Relevanssin arviointi on olennainen osa tekoälyagentin suorituskykyä. Sen avulla varmistetaan, että agentin hakemat ja tuottamat tiedot ovat käyttäjälle sopivia, tarkkoja ja hyödyllisiä. Tarkastellaan, miten relevanssia voidaan arvioida tekoälyagenteissa, ja tutustutaan käytännön esimerkkeihin ja tekniikoihin.
 
 #### Relevanssin arvioinnin keskeiset käsitteet
 
 1. **Kontekstin ymmärtäminen**:
-   - Agentin on ymmärrettävä käyttäjän kyselyn konteksti, jotta se voi hakea ja luoda olennaista tietoa.
-   - Esimerkki: Jos käyttäjä kysyy "Parhaat ravintolat Pariisissa", agentin tulee ottaa huomioon käyttäjän mieltymykset, kuten ruokalaji ja budjetti.
+   - Agentin on ymmärrettävä käyttäjän kyselyn konteksti, jotta se voi hakea ja tuottaa olennaisia tietoja.
+   - Esimerkki: Jos käyttäjä kysyy "Parhaat ravintolat Pariisissa", agentin tulisi ottaa huomioon käyttäjän mieltymykset, kuten ruokalaji ja budjetti.
 
-2. **Täsmällisyys**:
-   - Agentin antamien tietojen tulee olla tosiasioiltaan oikeita ja ajan tasalla.
-   - Esimerkki: Suositellaan parhaillaan avoinna olevia ja hyviä arvosteluja saaneita ravintoloita vanhentuneiden tai suljettujen vaihtoehtojen sijaan.
+2. **Tarkkuus**:
+   - Agentin tarjoamien tietojen tulee olla tosiasioiltaan oikeita ja ajan tasalla.
+   - Esimerkki: Suosittele tällä hetkellä avoinna olevia ravintoloita, joilla on hyvät arvostelut, vanhentuneiden tai suljettujen vaihtoehtojen sijaan.
 
 3. **Käyttäjän aikomus**:
-   - Agentin tulee päätellä kyselyn taustalla oleva käyttäjän aikomus, jotta se voi tarjota olennaisimmat tiedot.
-   - Esimerkki: Jos käyttäjä kysyy "edullisia hotelleja", agentin tulee asettaa etusijalle kohtuuhintaiset vaihtoehdot.
+   - Agentin tulisi päätellä käyttäjän kyselyn taustalla oleva aikomus, jotta se voi tarjota mahdollisimman olennaisia tietoja.
+   - Esimerkki: Jos käyttäjä kysyy "edullisia hotelleja", agentin tulisi painottaa kohtuuhintaisia vaihtoehtoja.
 
 4. **Palautesilmukka**:
-   - Käyttäjäpalautteen jatkuva kerääminen ja analysointi auttaa agenttia hiomaan relevanssin arviointiprosessiaan.
-   - Esimerkki: Käyttäjien aiemmista suosituksista antamien arvioiden ja palautteen hyödyntäminen tulevien vastausten parantamiseksi.
+   - Jatkuva käyttäjäpalautteen kerääminen ja analysointi auttaa agenttia kehittämään relevanssin arviointiprosessiaan.
+   - Esimerkki: Sisällytä käyttäjien aiemmista suosituksista antamat arviot ja palaute tulevien vastausten parantamiseksi.
 
 #### Käytännön tekniikoita relevanssin arviointiin
 
 1. **Relevanssipisteytys**:
-   - Anna kullekin haetulle kohteelle relevanssipisteet sen perusteella, kuinka hyvin se vastaa käyttäjän kyselyä ja mieltymyksiä.
+   - Anna kullekin haetulle kohteelle relevanssipistemäärä sen perusteella, kuinka hyvin se vastaa käyttäjän kyselyä ja mieltymyksiä.
    - Esimerkki:
 
      ```python
@@ -759,7 +759,7 @@ Relevanssin arviointi on keskeinen osa tekoälyagentin suorituskykyä. Se varmis
      ```
 
 2. **Suodatus ja järjestäminen**:
-   - Suodata epäolennaiset kohteet pois ja järjestä jäljelle jääneet niiden relevanssipisteiden mukaan.
+   - Suodata epäolennaiset kohteet pois ja järjestä loput relevanssipisteiden mukaan.
    - Esimerkki:
 
      ```python
@@ -780,7 +780,7 @@ Relevanssin arviointi on keskeinen osa tekoälyagentin suorituskykyä. Se varmis
      ```
 
 4. **Käyttäjäpalautteen integrointi**:
-   - Kerää käyttäjiltä palautetta annetuista suosituksista ja käytä sitä tulevien relevanssiarvioiden säätämiseen.
+   - Kerää käyttäjäpalautetta annetuista suosituksista ja käytä sitä tulevien relevanssiarviointien säätämiseen.
    - Esimerkki:
 
      ```python
@@ -858,28 +858,28 @@ print("Updated Itinerary with Feedback:", updated_items)
 
 ### Haku aikomuksen perusteella
 
-Aikomuksen perusteella tehtävässä haussa ymmärretään ja tulkitaan käyttäjän kyselyn taustalla oleva tarkoitus tai tavoite, jotta voidaan hakea ja luoda mahdollisimman olennaista ja hyödyllistä tietoa. Tämä lähestymistapa menee pelkkää avainsanojen vastaavuutta pidemmälle ja keskittyy käyttäjän todellisten tarpeiden ja kontekstin ymmärtämiseen.
+Aikomuksen perusteella tehtävässä haussa ymmärretään ja tulkitaan käyttäjän kyselyn taustalla oleva tarkoitus tai tavoite, jotta voidaan hakea ja tuottaa mahdollisimman olennaisia ja hyödyllisiä tietoja. Tässä lähestymistavassa mennään pelkkää avainsanojen täsmäämistä pidemmälle ja pyritään ymmärtämään käyttäjän todelliset tarpeet ja konteksti.
 
 #### Aikomuksen perusteella tehtävän haun keskeiset käsitteet
 
 1. **Käyttäjän aikomuksen ymmärtäminen**:
-   - Käyttäjän aikomus voidaan luokitella kolmeen päätyyppiin: tiedonhakuun, navigointiin ja asiointiin.
+   - Käyttäjän aikomukset voidaan jakaa kolmeen päätyyppiin: tiedonhakuun, navigointiin ja asiointiin.
      - **Tiedonhakuaikomus**: Käyttäjä etsii tietoa aiheesta (esim. "Mitkä ovat Pariisin parhaat museot?").
-     - **Navigointiaikomus**: Käyttäjä haluaa siirtyä tietylle verkkosivustolle tai sivulle (esim. "Louvren museon virallinen verkkosivusto").
-     - **Asiointiaikomus**: Käyttäjä aikoo tehdä jonkin toiminnon, kuten varata lennon tai ostaa jotakin (esim. "Varaa lento Pariisiin").
+     - **Navigointiaikomus**: Käyttäjä haluaa siirtyä tietylle verkkosivustolle tai sivulle (esim. "Louvren virallinen verkkosivusto").
+     - **Asiointiaikomus**: Käyttäjä haluaa tehdä jonkin toimen, kuten varata lennon tai tehdä ostoksen (esim. "Varaa lento Pariisiin").
 
 2. **Kontekstin ymmärtäminen**:
-   - Käyttäjän kyselyn kontekstin analysointi auttaa tunnistamaan hänen aikomuksensa tarkasti. Tässä otetaan huomioon aiemmat vuorovaikutukset, käyttäjän mieltymykset ja nykyisen kyselyn yksityiskohdat.
+   - Käyttäjän kyselyn kontekstin analysointi auttaa tunnistamaan aikomuksen tarkasti. Siinä otetaan huomioon aiemmat vuorovaikutustilanteet, käyttäjän mieltymykset ja nykyisen kyselyn yksityiskohdat.
 
 3. **Luonnollisen kielen käsittely (NLP)**:
-   - Käyttäjien luonnollisella kielellä esittämien kyselyjen ymmärtämiseen ja tulkitsemiseen käytetään NLP-tekniikoita. Näihin kuuluvat esimerkiksi entiteettien tunnistaminen, tunneanalyysi ja kyselyjen jäsentäminen.
+   - NLP-tekniikoita käytetään käyttäjien esittämien luonnollisen kielen kyselyiden ymmärtämiseen ja tulkitsemiseen. Tällaisia tehtäviä ovat esimerkiksi entiteettien tunnistaminen, tunneanalyysi ja kyselyn jäsentäminen.
 
 4. **Personointi**:
    - Hakutulosten personointi käyttäjän historian, mieltymysten ja palautteen perusteella parantaa haettujen tietojen relevanssia.
 
-#### Käytännön esimerkki: aikomuksen perusteella tehtävä haku Travel Agentissa
+#### Käytännön esimerkki: aikomuksen perusteella tehtävä haku matkatoimistossa
 
-Tarkastellaan Travel Agentia esimerkkinä siitä, miten aikomuksen perusteella tehtävä haku voidaan toteuttaa.
+Katsotaan Travel Agentia esimerkkinä siitä, miten aikomuksen perusteella tehtävä haku voidaan toteuttaa.
 
 1. **Käyttäjän mieltymysten kerääminen**
 
@@ -892,7 +892,7 @@ Tarkastellaan Travel Agentia esimerkkinä siitä, miten aikomuksen perusteella t
            self.user_preferences = preferences
    ```
 
-2. **Käyttäjän aikomuksen ymmärtäminen**
+2. **Käyttäjän tarkoituksen ymmärtäminen**
 
    ```python
    def identify_intent(query):
@@ -916,7 +916,7 @@ Tarkastellaan Travel Agentia esimerkkinä siitä, miten aikomuksen perusteella t
        return context
    ```
 
-4. **Tulosten hakeminen ja personointi**
+4. **Tulosten hakeminen ja mukauttaminen**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -952,7 +952,7 @@ Tarkastellaan Travel Agentia esimerkkinä siitä, miten aikomuksen perusteella t
        return personalized[:10]  # Return top 10 personalized results
    ```
 
-5. **Käyttöesimerkki**
+5. **Esimerkin käyttö**
 
    ```python
    travel_agent = Travel_Agent()
@@ -975,38 +975,38 @@ Koodia tuottavat agentit käyttävät tekoälymalleja koodin kirjoittamiseen ja 
 
 ### Koodia tuottavat agentit
 
-Koodia tuottavat agentit käyttävät generatiivisia tekoälymalleja koodin kirjoittamiseen ja suorittamiseen. Nämä agentit voivat ratkaista monimutkaisia ongelmia, automatisoida tehtäviä ja tarjota arvokkaita oivalluksia luomalla ja suorittamalla koodia eri ohjelmointikielillä.
+Koodia tuottavat agentit käyttävät generatiivisia tekoälymalleja koodin kirjoittamiseen ja suorittamiseen. Nämä agentit voivat ratkaista monimutkaisia ongelmia, automatisoida tehtäviä ja tarjota arvokkaita oivalluksia tuottamalla ja suorittamalla koodia eri ohjelmointikielillä.
 
 #### Käytännön sovellukset
 
-1. **Automaattinen koodin generointi**: Luo koodikatkelmia tiettyjä tehtäviä, kuten data-analyysia, verkkosivujen haravointia tai koneoppimista varten.
-2. **SQL RAG-tekniikkana**: Käytä SQL-kyselyitä tietojen hakemiseen tietokannoista ja niiden muokkaamiseen.
-3. **Ongelmanratkaisu**: Luo ja suorita koodia tiettyjen ongelmien, kuten algoritmien optimoinnin tai tietojen analysoinnin, ratkaisemiseksi.
+1. **Automaattinen koodin generointi**: Luo koodinpätkiä tiettyjä tehtäviä varten, kuten data-analyysiin, verkkosivujen tietojen poimintaan tai koneoppimiseen.
+2. **SQL RAG-tekniikkana**: Hae ja käsittele tietokantojen tietoja SQL-kyselyillä.
+3. **Ongelmanratkaisu**: Luo ja suorita koodia tiettyjen ongelmien ratkaisemiseksi, esimerkiksi algoritmien optimointiin tai tietojen analysointiin.
 
-#### Esimerkki: Data-analyysiin tarkoitettu koodia tuottava agentti
+#### Esimerkki: data-analyysiin tarkoitettu koodia tuottava agentti
 
 Kuvittele, että suunnittelet koodia tuottavaa agenttia. Se voisi toimia näin:
 
-1. **Tehtävä**: Analysoi tietojoukko trendien ja kaavojen tunnistamiseksi.
+1. **Tehtävä**: Analysoi tietojoukko trendien ja mallien tunnistamiseksi.
 2. **Vaiheet**:
    - Lataa tietojoukko data-analyysityökaluun.
-   - Luo SQL-kyselyitä tietojen suodattamiseen ja koostamiseen.
+   - Luo SQL-kyselyitä tietojen suodattamista ja koostamista varten.
    - Suorita kyselyt ja hae tulokset.
    - Luo tulosten avulla visualisointeja ja oivalluksia.
 3. **Tarvittavat resurssit**: Pääsy tietojoukkoon, data-analyysityökalut ja SQL-ominaisuudet.
-4. **Kokemus**: Hyödynnä aiempien analyysien tuloksia tulevien analyysien tarkkuuden ja osuvuuden parantamiseksi.
+4. **Kokemus**: Paranna tulevien analyysien tarkkuutta ja osuvuutta aiempien analyysitulosten avulla.
 
-### Esimerkki: Matkatoimistoagentti, joka tuottaa koodia
+### Esimerkki: koodia tuottava matka-agentti
 
-Tässä esimerkissä suunnittelemme koodia tuottavan Matkatoimistoagentin, joka auttaa käyttäjiä matkojen suunnittelussa luomalla ja suorittamalla koodia. Tämä agentti voi hoitaa tehtäviä, kuten matkavaihtoehtojen hakemista, tulosten suodattamista ja matkasuunnitelman kokoamista generatiivisen tekoälyn avulla.
+Tässä esimerkissä suunnittelemme koodia tuottavan agentin, matka-agentin, joka auttaa käyttäjiä matkojen suunnittelussa tuottamalla ja suorittamalla koodia. Agentti voi hoitaa esimerkiksi matkavaihtoehtojen hakemisen, tulosten suodattamisen ja matkasuunnitelman kokoamisen generatiivisen tekoälyn avulla.
 
-#### Yleiskatsaus koodia tuottavaan agenttiin
+#### Koodia tuottavan agentin yleiskatsaus
 
-1. **Käyttäjän mieltymysten kerääminen**: Kerää käyttäjän antamia tietoja, kuten kohteen, matkapäivät, budjetin ja kiinnostuksen kohteet.
-2. **Tiedonhakukoodin tuottaminen**: Luo koodikatkelmia lentoja, hotelleja ja nähtävyyksiä koskevien tietojen hakemiseen.
-3. **Luodun koodin suorittaminen**: Suorittaa luodun koodin reaaliaikaisten tietojen hakemiseksi.
-4. **Matkasuunnitelman luominen**: Kokoaa haetut tiedot yksilölliseksi matkasuunnitelmaksi.
-5. **Palautteen perusteella mukauttaminen**: Vastaanottaa käyttäjän palautetta ja luo tarvittaessa koodin uudelleen tulosten tarkentamiseksi.
+1. **Käyttäjän mieltymysten kerääminen**: Kerää käyttäjän antamia tietoja, kuten määränpään, matkapäivät, budjetin ja kiinnostuksenkohteet.
+2. **Tiedonhakukoodin tuottaminen**: Tuottaa koodinpätkiä lentoja, hotelleja ja nähtävyyksiä koskevien tietojen hakemiseen.
+3. **Tuotetun koodin suorittaminen**: Suorittaa tuotetun koodin reaaliaikaisten tietojen hakemiseksi.
+4. **Matkasuunnitelman laatiminen**: Kokoaa haetut tiedot yksilölliseksi matkasuunnitelmaksi.
+5. **Palautteen perusteella mukauttaminen**: Vastaanottaa käyttäjän palautetta ja tuottaa tarvittaessa koodin uudelleen tulosten tarkentamiseksi.
 
 #### Toteutus vaihe vaiheelta
 
@@ -1045,7 +1045,7 @@ Tässä esimerkissä suunnittelemme koodia tuottavan Matkatoimistoagentin, joka 
        return code
    ```
 
-3. **Luodun koodin suorittaminen**
+3. **Tuotetun koodin suorittaminen**
 
    ```python
    def execute_code(code):
@@ -1073,7 +1073,7 @@ Tässä esimerkissä suunnittelemme koodia tuottavan Matkatoimistoagentin, joka 
    print("Hotel Options:", hotels)
    ```
 
-4. **Matkasuunnitelman luominen**
+4. **Matkasuunnitelman laatiminen**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1116,12 +1116,12 @@ Tässä esimerkissä suunnittelemme koodia tuottavan Matkatoimistoagentin, joka 
 
 ### Ympäristön huomioimisen ja päättelyn hyödyntäminen
 
-Taulun skeemaan perustuva toiminta voi tosiaan tehostaa kyselyiden luontiprosessia hyödyntämällä ympäristön huomioimista ja päättelyä.
+Taulun skeeman perusteella kyselyiden generointia voidaan tehostaa hyödyntämällä ympäristön huomioimista ja päättelyä.
 
-Näin se voidaan tehdä:
+Tässä on esimerkki siitä, miten tämä voidaan tehdä:
 
-1. **Skeeman ymmärtäminen**: Järjestelmä ymmärtää taulun skeeman ja käyttää näitä tietoja kyselyiden luonnin perustana.
-2. **Palautteen perusteella mukauttaminen**: Järjestelmä mukauttaa käyttäjän mieltymyksiä palautteen perusteella ja päättelee, mitä skeeman kenttiä pitää päivittää.
+1. **Skeeman ymmärtäminen**: Järjestelmä ymmärtää taulun skeeman ja käyttää näitä tietoja kyselyiden generoinnin pohjana.
+2. **Palautteen perusteella mukauttaminen**: Järjestelmä mukauttaa käyttäjän mieltymyksiä palautteen perusteella ja päättelee, mitä skeeman kenttiä on päivitettävä.
 3. **Kyselyiden luominen ja suorittaminen**: Järjestelmä luo ja suorittaa kyselyitä päivitettyjen lento- ja hotellitietojen hakemiseksi uusien mieltymysten perusteella.
 
 Tässä on päivitetty Python-koodiesimerkki, jossa nämä käsitteet ovat mukana:
@@ -1185,38 +1185,38 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Selitys – palautteeseen perustuva varaaminen
+#### Selitys – palautteen perusteella tehtävä varaaminen
 
-1. **Skeeman huomioiminen**: `schema`-sanakirja määrittää, miten mieltymyksiä tulisi mukauttaa palautteen perusteella. Se sisältää kenttiä, kuten `favorites` ja `avoid`, sekä niitä vastaavat mukautukset.
-2. **Mieltymysten mukauttaminen (`adjust_based_on_feedback`-metodi)**: Tämä metodi mukauttaa mieltymyksiä käyttäjän palautteen ja skeeman perusteella.
-3. **Ympäristöön perustuvat mukautukset (`adjust_based_on_environment`-metodi)**: Tämä metodi mukauttaa muutoksia skeeman ja palautteen perusteella.
-4. **Kyselyiden luominen ja suorittaminen**: Järjestelmä luo koodia päivitettyjen lento- ja hotellitietojen hakemiseksi mukautettujen mieltymysten perusteella ja simuloi näiden kyselyiden suorittamista.
-5. **Matkasuunnitelman luominen**: Järjestelmä luo päivitetyn matkasuunnitelman uusien lento-, hotelli- ja nähtävyystietojen perusteella.
+1. **Skeeman huomioiminen**: Sanakirja `schema` määrittää, miten mieltymyksiä mukautetaan palautteen perusteella. Se sisältää kenttiä, kuten `favorites` ja `avoid`, sekä niihin liittyvät mukautukset.
+2. **Mieltymysten mukauttaminen (`adjust_based_on_feedback` metodi)**: Tämä metodi mukauttaa mieltymyksiä käyttäjän palautteen ja skeeman perusteella.
+3. **Ympäristöön perustuvat mukautukset (`adjust_based_on_environment` metodi)**: Tämä metodi mukauttaa muutokset skeeman ja palautteen perusteella.
+4. **Kyselyiden luominen ja suorittaminen**: Järjestelmä tuottaa koodia päivitettyjen lento- ja hotellitietojen hakemiseen mukautettujen mieltymysten perusteella ja simuloi kyselyiden suorittamista.
+5. **Matkasuunnitelman laatiminen**: Järjestelmä luo päivitetyn matkasuunnitelman uusien lento-, hotelli- ja nähtävyystietojen perusteella.
 
-Kun järjestelmä saadaan huomioimaan ympäristö ja päättelemään skeeman perusteella, se voi luoda tarkempia ja osuvampia kyselyitä, mikä johtaa parempiin matkasuosituksiin ja yksilöllisempään käyttökokemukseen.
+Kun järjestelmä huomioi ympäristön ja päättelee skeeman perusteella, se voi luoda tarkempia ja osuvampia kyselyitä. Tämä johtaa parempiin matkasuosituksiin ja yksilöllisempään käyttökokemukseen.
 
-### SQL:n käyttö hakuun täydennetyn generoinnin (RAG) tekniikkana
+### SQL:n käyttö hakuvahvisteisessa generoinnissa (RAG) tekniikkana
 
-SQL (Structured Query Language) on tehokas työkalu tietokantojen käsittelyyn. Kun SQL:ää käytetään osana hakuun täydennetyn generoinnin (RAG) lähestymistapaa, sillä voidaan hakea tietokannoista olennaisia tietoja, joiden avulla tekoälyagentit voivat tuottaa vastauksia tai toimintoja. Tutustutaan siihen, miten SQL:ää voidaan käyttää RAG-tekniikkana Matkatoimistoagentin yhteydessä.
+SQL (Structured Query Language) on tehokas työkalu tietokantojen käsittelyyn. Kun SQL:ää käytetään osana hakuvahvisteista generointia (RAG) -lähestymistapaa, sillä voidaan hakea tietokannoista olennaisia tietoja, joiden perusteella tekoälyagentit voivat muodostaa vastauksia tai toimia. Tutustutaan siihen, miten SQL:ää voidaan käyttää RAG-tekniikkana matka-agentin yhteydessä.
 
 #### Keskeiset käsitteet
 
 1. **Tietokannan käsittely**:
-   - SQL:ää käytetään tietokantojen kyselyihin, olennaisten tietojen hakemiseen ja tietojen muokkaamiseen.
-   - Esimerkki: Lentotietojen, hotellitietojen ja nähtävyyksien hakeminen matkatietokannasta.
+   - SQL:ää käytetään tietokantojen kyselyihin, olennaisten tietojen hakemiseen ja tietojen käsittelyyn.
+   - Esimerkki: lentotietojen, hotellitietojen ja nähtävyyksien hakeminen matkatietokannasta.
 
-2. **Integrointi RAG-menetelmään**:
-   - SQL-kyselyt luodaan käyttäjän syötteiden ja mieltymysten perusteella.
-   - Haettuja tietoja käytetään sitten yksilöllisten suositusten tai toimintojen luomiseen.
+2. **RAG-integraatio**:
+   - SQL-kyselyt muodostetaan käyttäjän syötteiden ja mieltymysten perusteella.
+   - Haettuja tietoja käytetään sitten yksilöllisten suositusten tai toimintojen tuottamiseen.
 
-3. **Dynaaminen kyselyiden luonti**:
+3. **Dynaaminen kyselyiden generointi**:
    - Tekoälyagentti luo dynaamisia SQL-kyselyitä kontekstin ja käyttäjän tarpeiden perusteella.
-   - Esimerkki: SQL-kyselyiden mukauttaminen tulosten suodattamiseksi budjetin, päivämäärien ja kiinnostuksen kohteiden perusteella.
+   - Esimerkki: SQL-kyselyiden mukauttaminen tulosten suodattamiseksi budjetin, päivämäärien ja kiinnostuksenkohteiden perusteella.
 
 #### Sovellukset
 
-- **Automaattinen koodin generointi**: Luo koodikatkelmia tiettyjä tehtäviä varten.
-- **SQL RAG-tekniikkana**: Käytä SQL-kyselyitä tietojen muokkaamiseen.
+- **Automaattinen koodin generointi**: Luo koodinpätkiä tiettyjä tehtäviä varten.
+- **SQL RAG-tekniikkana**: Käsittele tietoja SQL-kyselyillä.
 - **Ongelmanratkaisu**: Luo ja suorita koodia ongelmien ratkaisemiseksi.
 
 **Esimerkki**:
@@ -1225,13 +1225,13 @@ Data-analyysiagentti:
 1. **Tehtävä**: Analysoi tietojoukko trendien löytämiseksi.
 2. **Vaiheet**:
    - Lataa tietojoukko.
-   - Luo SQL-kyselyitä tietojen suodattamiseksi.
+   - Luo SQL-kyselyitä tietojen suodattamista varten.
    - Suorita kyselyt ja hae tulokset.
    - Luo visualisointeja ja oivalluksia.
 3. **Resurssit**: Pääsy tietojoukkoon ja SQL-ominaisuudet.
-4. **Kokemus**: Hyödynnä aiempia tuloksia tulevien analyysien parantamiseksi.
+4. **Kokemus**: Paranna tulevia analyysejä aiempien tulosten avulla.
 
-#### Käytännön esimerkki: SQL:n käyttö Matkatoimistoagentissa
+#### Käytännön esimerkki: SQL:n käyttö matka-agentissa
 
 1. **Käyttäjän mieltymysten kerääminen**
 
@@ -1270,7 +1270,7 @@ Data-analyysiagentti:
        return results
    ```
 
-4. **Suositusten luominen**
+4. **Suositusten laatiminen**
 
    ```python
    def generate_recommendations(preferences):
@@ -1321,19 +1321,19 @@ Data-analyysiagentti:
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Kun SQL:ää hyödynnetään osana hakuun täydennetyn generoinnin (RAG) tekniikkaa, Matkatoimistoagentin kaltaiset tekoälyagentit voivat hakea ja hyödyntää dynaamisesti olennaisia tietoja tarkkojen ja yksilöllisten suositusten tarjoamiseksi.
+Hyödyntämällä SQL:ää osana hakuvahvisteista generointia (RAG) -tekniikkana matka-agentin kaltaiset tekoälyagentit voivat hakea ja hyödyntää dynaamisesti olennaisia tietoja tarkkojen ja yksilöllisten suositusten antamiseksi.
 
 ### Esimerkki metakognitiosta
 
-Havainnollistetaan siis metakognition toteutusta luomalla yksinkertainen agentti, joka *arvioi päätöksentekoprosessiaan* ongelmaa ratkaistessaan. Tässä esimerkissä rakennamme järjestelmän, jossa agentti yrittää optimoida hotellin valintaa, mutta arvioi sitten omaa päättelyään ja mukauttaa strategiaansa tehdessään virheitä tai epäoptimaalisia valintoja.
+Metakognition toteutuksen havainnollistamiseksi luodaan yksinkertainen agentti, joka *arvioi päätöksentekoprosessiaan* ratkaistessaan ongelmaa. Tässä esimerkissä rakennamme järjestelmän, jossa agentti pyrkii valitsemaan parhaan hotellin mutta arvioi sitten omaa päättelyään ja mukauttaa strategiaansa tehdessään virheitä tai epäoptimaalisia valintoja.
 
-Simuloimme tätä yksinkertaisella esimerkillä, jossa agentti valitsee hotelleja hinnan ja laadun yhdistelmän perusteella, mutta ”pohtii” päätöksiään ja mukauttaa toimintaansa sen mukaisesti.
+Simuloimme tätä yksinkertaisella esimerkillä, jossa agentti valitsee hotellin hinnan ja laadun yhdistelmän perusteella mutta ”arvioi” päätöksiään ja mukauttaa toimintaansa sen mukaan.
 
-#### Miten tämä havainnollistaa metakognitiota:
+#### Näin metakognitio ilmenee:
 
 1. **Alkuperäinen päätös**: Agentti valitsee halvimman hotellin huomioimatta laadun vaikutusta.
-2. **Pohdinta ja arviointi**: Alkuperäisen valinnan jälkeen agentti tarkistaa käyttäjän palautteen avulla, oliko hotelli ”huono” valinta. Jos se huomaa hotellin laadun olleen liian heikko, se pohtii päättelyään.
-3. **Strategian mukauttaminen**: Agentti muuttaa strategiaansa pohdintansa perusteella ja vaihtaa ”halvimmasta” vaihtoehdosta ”korkeimpaan_laatuun”, mikä parantaa sen päätöksentekoprosessia tulevilla kierroksilla.
+2. **Pohdinta ja arviointi**: Alkuvalinnan jälkeen agentti tarkistaa käyttäjän palautteen perusteella, oliko hotelli ”huono” valinta. Jos se huomaa hotellin laadun olleen liian heikko, se arvioi uudelleen päättelyään.
+3. **Strategian mukauttaminen**: Agentti mukauttaa strategiaansa pohdintansa perusteella ja siirtyy valintaperusteesta ”halvin” perusteeseen ”highest_quality”, mikä parantaa sen päätöksentekoprosessia tulevilla kerroilla.
 
 Tässä on esimerkki:
 
@@ -1413,23 +1413,23 @@ print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendatio
 
 #### Agenttien metakognitiiviset kyvyt
 
-Tärkeintä tässä on agentin kyky:
-- Arvioida aiempia valintojaan ja päätöksentekoprosessiaan.
-- Mukauttaa strategiaansa tämän pohdinnan perusteella eli toteuttaa metakognitiota käytännössä.
+Keskeistä tässä on agentin kyky:
+- arvioida aiempia valintojaan ja päätöksentekoprosessiaan.
+- mukauttaa strategiaansa tämän pohdinnan perusteella eli käyttää metakognitiota käytännössä.
 
-Tämä on metakognition yksinkertainen muoto, jossa järjestelmä pystyy mukauttamaan päättelyprosessiaan sisäisen palautteen perusteella.
+Tämä on yksinkertainen metakognition muoto, jossa järjestelmä pystyy mukauttamaan päättelyprosessiaan sisäisen palautteen perusteella.
 
 ### Yhteenveto
 
-Metakognitio on tehokas työkalu, joka voi merkittävästi parantaa tekoälyagenttien kyvykkyyksiä. Kun mukaan sisällytetään metakognitiivisia prosesseja, voit suunnitella älykkäämpiä, mukautumiskykyisempiä ja tehokkaampia agentteja. Tutustu lisäresurssien avulla tekoälyagenttien metakognition kiehtovaan maailmaan.
+Metakognitio on tehokas työkalu, joka voi merkittävästi parantaa tekoälyagenttien kyvykkyyttä. Metakognitiivisten prosessien avulla voit suunnitella älykkäämpiä, mukautuvampia ja tehokkaampia agentteja. Tutustu lisäresurssien avulla tarkemmin tekoälyagenttien kiehtovaan metakognition maailmaan.
 
-### Lisää kysymyksiä metakognition suunnittelumallista?
+### Onko sinulla lisää kysymyksiä metakognition suunnittelumallista?
 
-Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D) tapaamaan muita oppijoita, osallistumaan vastaanottoaikoihin ja saamaan vastauksia tekoälyagentteja koskeviin kysymyksiisi.
+Liity [Microsoft Foundry Discord -palvelimelle](https://discord.com/invite/ATgtXmAS5D) tapaamaan muita oppijoita, osallistumaan vastaanottoaikoihin ja saamaan vastauksia tekoälyagentteja koskeviin kysymyksiisi.
 
 ## Edellinen oppitunti
 
-[Moniagenttijärjestelmien suunnittelumalli](../08-multi-agent/README.md)
+[Moniagenttien suunnittelumalli](../08-multi-agent/README.md)
 
 ## Seuraava oppitunti
 

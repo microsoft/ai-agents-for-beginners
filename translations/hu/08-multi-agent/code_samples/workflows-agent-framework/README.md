@@ -1,65 +1,65 @@
-# Többügynökös alkalmazások fejlesztése a Microsoft Agent Framework Workflow használatával
+# Többügynökös alkalmazások fejlesztése a Microsoft Agent Framework Workflow segítségével
 
-Ez az oktatóanyag végigvezeti Önt a többügynökös alkalmazások megértésén és létrehozásán a Microsoft Agent Framework használatával. Megismerjük a többügynökös rendszerek alapfogalmait, elmélyedünk a keretrendszer Workflow összetevőjének architektúrájában, és gyakorlati példákon keresztül bemutatjuk a különböző munkafolyamat-mintákat Pythonban és .NET-ben.
+Ez az oktatóanyag végigvezeti a többügynökös alkalmazások megértésén és fejlesztésén a Microsoft Agent Framework használatával. Megismerjük a többügynökös rendszerek alapfogalmait, elmélyedünk a keretrendszer Workflow összetevőjének architektúrájában, és gyakorlati példákon keresztül bemutatjuk a különböző munkafolyamat-mintákat Pythonban és .NET-ben.
 
 ### A feltételes munkafolyamat Microsoft Foundry-előfeltételei
 
-A 8. lecke feltételes munkafolyamatához olyan Foundry-projekt szükséges, amely a Responses API-t, a strukturált kimenetet és a példában beépített eszközöket támogató üzembe helyezéssel rendelkezik. Emellett a projekthez csatlakoztatott, fizetős **Grounding with Bing Search** erőforrásra is szükség van. A bejelentkezett identitásnak **Foundry User** szerepkörrel kell rendelkeznie a projekten, és engedéllyel kell rendelkeznie a Bing-kapcsolat használatához. A kapcsolat létrehozásához vagy módosításához kérje meg a **Foundry Project Manager** szerepkörrel rendelkező projektadminisztrátort. Az Azure-ba való bejelentkezéshez és a kapcsolat beállításához kövesse a [Course Setup](../../../00-course-setup/README.md) útmutatóját.
+A 8. leckében szereplő feltételes munkafolyamathoz olyan Foundry-projektre van szükség, amely rendelkezik a Responses API-t, a strukturált kimenetet és a példában beépített eszközöket támogató üzembe helyezéssel. Emellett szükség van egy fizetős **Grounding with Bing Search** erőforrás projekthez csatlakoztatva. A bejelentkezett identitásnak rendelkeznie kell a projektbeli **Foundry User** szerepkörrel és a Bing-kapcsolat használatára vonatkozó engedéllyel. A kapcsolat létrehozásához vagy módosításához kérj meg egy projektadminisztrátort, aki rendelkezik a **Foundry Project Manager** szerepkörrel. Az Azure-ba való bejelentkezéshez és a kapcsolat beállításához kövesd a [Kurzus beállítása](../../../00-course-setup/README.md) útmutatót.
 
 ## 1\. A többügynökös rendszerek megértése
 
-Egy MI-ügynök olyan rendszer, amely túlmutat a hagyományos nagy nyelvi modellek (LLM-ek) képességein. Képes érzékelni a környezetét, döntéseket hozni és cselekvéseket végrehajtani meghatározott célok elérése érdekében. A többügynökös rendszerben több ilyen ügynök működik együtt olyan probléma megoldásán, amelyet egyetlen ügynök egyedül nehezen vagy egyáltalán nem tudna kezelni.
+Az AI-ügynök olyan rendszer, amely túlmutat a hagyományos nagyméretű nyelvi modell (LLM)képességein. Érzékeli a környezetét, döntéseket hoz és műveleteket hajt végre konkrét célok elérése érdekében. A többügynökös rendszerben több ilyen ügynök működik együtt olyan probléma megoldásán, amelyet egyetlen ügynök nehezen vagy egyáltalán nem tudna önállóan kezelni.
 
-### Gyakori alkalmazási forgatókönyvek
+### Gyakori alkalmazási helyzetek
 
-  * **Összetett problémamegoldás**: Egy nagy feladat (például egy vállalati rendezvény megtervezése) kisebb részfeladatokra bontása, amelyeket specializált ügynökök kezelnek (például költségvetési, logisztikai és marketingügynök).
-  * **Virtuális asszisztensek**: Egy elsődleges asszisztensügynök olyan feladatokat delegál más specializált ügynököknek, mint az időpont-egyeztetés, a kutatás és a foglalás.
-  * **Automatizált tartalomkészítés**: Olyan munkafolyamat, amelyben az egyik ügynök megírja a tartalom első változatát, egy másik ellenőrzi annak pontosságát és hangvételét, egy harmadik pedig közzéteszi.
+  * **Összetett problémák megoldása**: Egy nagy feladat kisebb részekre bontása (például egy vállalati rendezvény megtervezése) amelyeket specializált ügynökök kezelnek (például egy költségvetési, egy logisztikai és egy marketingügynök).
+  * **Virtuális asszisztensek**: Egy elsődleges asszisztensügynök olyan feladatokat oszt ki más specializált ügynököknek, mint az időpont-egyeztetés, a kutatás és a foglalás.
+  * **Automatizált tartalomkészítés**: Olyan munkafolyamat, amelyben az egyik ügynök megírja a tartalmat, egy másik ellenőrzi annak pontosságát és hangvételét, egy harmadik pedig közzéteszi.
 
 ### Többügynökös minták
 
-A többügynökös rendszerek többféle mintába rendezhetők, amelyek meghatározzák, hogyan működnek együtt:
+A többügynökös rendszerek többféle mintába rendezhetők, amelyek meghatározzák az ügynökök közötti interakciót:
 
-  * **Szekvenciális**: Az ügynökök előre meghatározott sorrendben dolgoznak, mint egy futószalagon. Az egyik ügynök kimenete a következő bemenetévé válik.
-  * **Párhuzamos**: Az ügynökök egy feladat különböző részein dolgoznak párhuzamosan, az eredményeket pedig a végén összesítik.
+  * **Szekvenciális**: Az ügynökök előre meghatározott sorrendben dolgoznak, akár egy összeszerelő soron. Az egyik ügynök kimenete a következő bemenete lesz.
+  * **Párhuzamos**: Az ügynökök párhuzamosan dolgoznak egy feladat különböző részein, az eredményeket pedig a végén összesítik.
   * **Feltételes**: A munkafolyamat az ügynök kimenetétől függően különböző útvonalakat követ, hasonlóan egy if-then-else utasításhoz.
 
 ## 2\. A Microsoft Agent Framework Workflow architektúrája
 
-Az Agent Framework munkafolyamat-rendszere egy fejlett vezénylőmotor, amelyet több ügynök közötti összetett interakciók kezelésére terveztek. Gráfalapú architektúrára épül, amely a [Pregel-stílusú végrehajtási modellt](https://kowshik.github.io/JPregel/pregel_paper.pdf) használja. A feldolgozás szinkronizált, „szuperlépéseknek” nevezett lépésekben történik.
+Az Agent Framework munkafolyamat-rendszere olyan fejlett vezénylőmotor, amelyet több ügynök összetett interakcióinak kezelésére terveztek. Gráfalapú architektúrára épül, és egy [Pregel-stílusú végrehajtási modellt](https://kowshik.github.io/JPregel/pregel_paper.pdf)használ, amelyben a feldolgozás szinkronizált, „szuperlépéseknek” nevezett lépésekben történik.
 
 ### Alapvető összetevők
 
 Az architektúra három fő részből áll:
 
-1.  **Végrehajtók**: Ezek az alapvető feldolgozóegységek. Példáinkban egy `Agent` a végrehajtók egyik típusa. Minden végrehajtó több üzenetkezelővel is rendelkezhet, amelyeket a rendszer automatikusan meghív a kapott üzenet típusa alapján.
-2.  **Élek**: Ezek határozzák meg az üzenetek útvonalát a végrehajtók között. Az élekhez feltételek rendelhetők, így az információk dinamikusan irányíthatók a munkafolyamat gráfjában.
-3.  **Munkafolyamat**: Ez az összetevő vezényli a teljes folyamatot, kezelve a végrehajtókat, az éleket és a végrehajtás egészének menetét. Gondoskodik arról, hogy az üzenetek a megfelelő sorrendben kerüljenek feldolgozásra, és a megfigyelhetőség érdekében eseményeket továbbít.
+1.  **Végrehajtók**: Ezek az alapvető feldolgozóegységek. A példáinkban egy `Agent` a végrehajtók egyik típusa. Minden végrehajtóhoz több üzenetkezelő tartozhat, amelyek a fogadott üzenet típusa alapján automatikusan meghívódnak.
+2.  **Élek**: Ezek határozzák meg az üzenetek útvonalát a végrehajtók között. Az élekhez feltételek rendelhetők, így az információ dinamikusan irányítható a munkafolyamat gráfjában.
+3.  **Munkafolyamat**: Ez az összetevő vezényli a teljes folyamatot: kezeli a végrehajtókat, az éleket és a végrehajtás teljes folyamatát. Gondoskodik az üzenetek megfelelő sorrendű feldolgozásáról, és megfigyelhetőségi eseményeket továbbít.
 
-*A munkafolyamat-rendszer alapvető összetevőit bemutató ábra.*
+*A munkafolyamat-rendszer alapvető összetevőit szemléltető ábra.*
 
-Ez a struktúra lehetővé teszi robusztus és méretezhető alkalmazások létrehozását olyan alapvető minták használatával, mint a szekvenciális láncok, a párhuzamos feldolgozáshoz használt szétosztás és összegyűjtés, valamint a feltételes folyamatokhoz alkalmazott switch-case logika.
+Ez a struktúra lehetővé teszi robusztus és skálázható alkalmazások fejlesztését olyan alapvető mintákkal, mint a szekvenciális láncok, a fan-out/és a fan-in párhuzamos feldolgozáshoz, valamint a switch-case logika a feltételes folyamatokhoz.
 
 ## 3\. Gyakorlati példák és kódelemzés
 
-Most nézzük meg, hogyan valósíthatók meg különböző munkafolyamat-minták a keretrendszer használatával. Minden példánál Python- és .NET-kódot is megvizsgálunk.
+Most nézzük meg, hogyan valósíthatók meg különböző munkafolyamat-minták a keretrendszerrel. Minden példához Python- és .NET-kódot is áttekintünk.
 
 ### 1. eset: Alapvető szekvenciális munkafolyamat
 
-Ez a legegyszerűbb minta, amelyben az egyik ügynök kimenete közvetlenül egy másikhoz kerül. A forgatókönyvünkben egy szállodai `FrontDesk` ügynök utazási javaslatot tesz, amelyet aztán egy `Concierge` ügynök ellenőriz.
+Ez a legegyszerűbb minta: az egyik ügynök kimenete közvetlenül a másikhoz kerül. A példában egy szállodai `FrontDesk` ügynök utazási ajánlást készít, amelyet ezután egy `Concierge` ügynök értékel.
 
-*Az alapvető FrontDesk -\> Concierge munkafolyamat ábrája.*
+*Az alapvető FrontDesk –\> Concierge munkafolyamat ábrája.*
 
-#### A forgatókönyv háttere
+#### A helyzet háttere
 
 Egy utazó párizsi ajánlást kér.
 
-1.  A tömör válaszokra tervezett `FrontDesk` ügynök a Louvre Múzeum meglátogatását javasolja.
-2.  A hiteles élményeket előnyben részesítő `Concierge` ügynök megkapja ezt a javaslatot. Ellenőrzi az ajánlást, visszajelzést ad, és egy helyibb, kevésbé turistás alternatívát javasol.
+1.  A `FrontDesk` ügynök tömören fogalmaz, és a Louvre Múzeum meglátogatását javasolja.
+2.  A `Concierge` ügynök, amely a hiteles élményeket részesíti előnyben, megkapja ezt a javaslatot. Értékeli az ajánlást, majd egy helyibb, kevésbé turistás alternatívát javasol.
 
 #### A Python-megvalósítás elemzése
 
-A Python-példában először meghatározzuk és létrehozzuk a két ügynököt, mindegyikhez konkrét utasításokat rendelve.
+A Python-példában először definiáljuk és létrehozzuk a két ügynököt, mindkettőt saját utasításokkal.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -87,15 +87,19 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Ezután a gráf felépítéséhez a `WorkflowBuilder` elemet használjuk. A `front_desk_agent` lesz a kezdőpont, és egy él kapcsolja össze a kimenetét a `reviewer_agent` elemmel.
+Ezután a `WorkflowBuilder` segítségével hozzuk létre a gráfot. A `front_desk_agent` elindítja a munkafolyamatot, és továbbítja a válaszát a `reviewer_agent`részére. A munkafolyamat kimenete az értékelő válasza.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
-Végül a munkafolyamat a kezdeti felhasználói kéréssel indul.
+Végül a munkafolyamat a kezdeti felhasználói prompttal fut le.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### A .NET- (C\#-) megvalósítás elemzése
+#### .NET (C\#) megvalósításának elemzése
 
-A .NET-megvalósítás nagyon hasonló logikát követ. Először konstansokat definiálunk az ügynökök neveihez és utasításaihoz.
+.NET-ben a megvalósítás logikája nagyon hasonló. Először konstansokat definiálunk az ügynökök nevéhez és utasításaihoz.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-A .NET-ügynökök a Microsoft Foundry-projekt egy modellalapú Responses-kliensét használják közösen. A `WorkflowBuilder` a recepció ajánlását továbbítja az ellenőrzőnek.
+.NET-ben az ügynökök a Microsoft Foundry-projektből származó, modellalapú Responses-ügyfelet használják közösen. `WorkflowBuilder` a recepciós ajánlását az értékelőhöz irányítja.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -141,25 +145,25 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Ezután a munkafolyamat a felhasználó üzenetével fut le, az eredményeket pedig streamként továbbítja.
+Ezután a munkafolyamat a felhasználó üzenetével fut le, az eredményeket pedig adatfolyamként kapjuk vissza.
 
 ### 2. eset: Többlépéses szekvenciális munkafolyamat
 
-Ez a minta az alapvető sorrendet további ügynökökkel bővíti. Ideális olyan folyamatokhoz, amelyek több finomítási vagy átalakítási szakaszt igényelnek.
+Ez a minta több ügynökkel bővíti az alapvető szekvenciát. Ideális olyan folyamatokhoz, amelyek több finomítási vagy átalakítási szakaszt igényelnek.
 
-#### A forgatókönyv háttere
+#### A helyzet háttere
 
-Egy felhasználó elküldi a nappalija képét, és bútorajánlatot kér.
+Egy felhasználó nappalijának leírása vagy képe alapján kér árajánlatot bútorokra.
 
-1.  **Sales-Agent**: Azonosítja a képen látható bútorokat, és listát készít róluk.
-2.  **Price-Agent**: Átveszi a tételek listáját, és részletes árlebontást készít, költségkímélő, középkategóriás és prémium lehetőségekkel.
-3.  **Quote-Agent**: Megkapja az árazott listát, és hivatalos ajánlatdokumentummá formázza Markdownban.
+1.  **Sales-Agent**: Azonosítja a bútorokat, és listát készít róluk.
+2.  **Price-Agent**: Átveszi a tételek listáját, és részletes árlebontást ad, költségtakarékos, középkategóriás és prémium lehetőségekkel.
+3.  **Quote-Agent**: Átveszi az árazott listát, és Markdown-formátumú hivatalos árajánlattá alakítja.
 
-*A Sales -\> Price -\> Quote munkafolyamat ábrája.*
+*A Sales –\> Price –\> Quote munkafolyamat ábrája.*
 
 #### A Python-megvalósítás elemzése
 
-Három ügynököt definiálunk, mindegyiknek saját szakterületet rendelve. A munkafolyamatot a `add_edge` használatával állítjuk össze, láncot létrehozva: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Három ügynököt definiálunk, mindegyiket specializált szerepkörrel. A munkafolyamatot a `add_edge` használatával állítjuk össze lánccá: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-A bemenet egy `ChatMessage`, amely a szöveg mellett a kép URI-ját is tartalmazza. A keretrendszer továbbítja az egyes ügynökök kimenetét a következőnek a sorozatban, amíg el nem készül a végleges ajánlat.
+A bemenet a helyiség szöveges leírása. Minden ügynök továbbítja a válaszát a következőnek. A munkafolyamat kimenete az ajánlatkészítő ügynök válasza.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### A .NET- (C\#-) megvalósítás elemzése
+#### .NET (C\#) megvalósításának elemzése
 
-A .NET-példa a Python-változatot követi. Létrehozzuk a három ügynököt (`salesAgent`, `priceAgent`, `quoteAgent`). A `WorkflowBuilder` szekvenciálisan kapcsolja össze őket.
+.NET-es példa a Python-verziót követi. Három ügynököt (`salesAgent`, `priceAgent`, `quoteAgent`) hozunk létre. A `WorkflowBuilder` kapcsolja össze őket szekvenciálisan.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-A felhasználó üzenetét úgy állítjuk össze, hogy az képadatokat (bájttömbként) és szöveges kérést is tartalmazzon. A `InProcessExecution.RunStreamingAsync` metódus elindítja a munkafolyamatot, a végső kimenetet pedig a streamből nyerjük ki.
+A felhasználó üzenetét a képadatokkal együtt hozzuk létre (bájtként) és a szöveges prompttal. A `InProcessExecution.RunStreamingAsync` metódus indítja el a munkafolyamatot, a végső kimenetet pedig az adatfolyamból olvassuk ki.
 
 ### 3. eset: Párhuzamos munkafolyamat
 
-Ezt a mintát akkor használjuk, ha időmegtakarítás céljából a feladatok párhuzamosan is elvégezhetők. Több ügynökhöz történő „szétosztást”, majd az eredmények összesítéséhez „összegyűjtést” alkalmaz.
+Ezt a mintát akkor használjuk, ha a feladatok időmegtakarítás céljából egyidejűleg végezhetők el. Több ügynökhöz történő „fan-outot”, majd az eredmények összesítésére szolgáló „fan-int” alkalmaz.
 
-#### A forgatókönyv háttere
+#### A helyzet háttere
 
-Egy felhasználó Seattle-i utazás megtervezését kéri.
+Egy felhasználó Seattle-be tervez utazást.
 
-1.  **Diszpécser (szétosztás)**: A felhasználó kérését egyszerre két ügynöknek küldi el.
-2.  **Researcher-Agent**: Utánanéz Seattle látnivalóinak, időjárásának és a decemberi utazás szempontjából fontos tudnivalóknak.
-3.  **Plan-Agent**: Ettől függetlenül részletes, napokra lebontott útitervet készít.
-4.  **Összesítő (összegyűjtés)**: A kutató és az útiterv-készítő kimeneteit összegyűjti, és a végeredményként együtt jeleníti meg.
+1.  **Irányító (Fan-out)**: A felhasználó kérése egyszerre két ügynökhöz kerül.
+2.  **Researcher-Agent**: Seattle látnivalóiról, időjárásáról és a decemberi utazás fontos szempontjairól gyűjt információt.
+3.  **Plan-Agent**: Önállóan részletes, napokra lebontott útitervet készít.
+4.  **Összesítő (Fan-in)**: A kutató és az útvonaltervező kimenetét egyaránt összegyűjtjük, majd együtt jelenítjük meg végső eredményként.
 
-*A párhuzamos Researcher és Planner munkafolyamat ábrája.*
+*A párhuzamos kutatói és útvonaltervezői munkafolyamat ábrája.*
 
 #### A Python-megvalósítás elemzése
 
-A jegyzetfüzet egy `InputDispatcher` végrehajtót használ, hogy ugyanazt a kérést mindkét ügynöknek elküldje. A `WorkflowBuilder` ezután szétosztja az üzenetet, és mindkét ügynököt kimeneti végrehajtóként jelöli ki:
+A jegyzetfüzet egy `InputDispatcher` végrehajtót használ arra, hogy ugyanazt a kérést mindkét ügynöknek elküldje. `WorkflowBuilder` ezután szétosztja az üzenetet, és mindkét ügynököt kimeneti végrehajtóként jelöli meg:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Mindkét ügynök egymástól függetlenül kapja meg az eredeti kérést. Az útiterv-készítő ebből a kérésből állítja össze az útitervet; ebben a gráfban nem használhatja fel a kutató válaszát. Streamelje a munkafolyamat kimeneti eseményeit, hogy minden választ a hozzá tartozó `event.executor_id` alapján címkézzen; a befejezési sorrend változhat, ezért ne tulajdonítson jelentőséget a válaszok sorrendi pozíciójának.
+Mindkét ügynök egymástól függetlenül kapja meg az eredeti kérést. Az útvonaltervező ebből a kérésből készíti el az útitervet; ebben a gráfban nem használhatja fel a kutató válaszát. A munkafolyamat kimeneti eseményeit adatfolyamként dolgozd fel, és minden választ a saját `event.executor_id`értékével címkézz; a befejezés sorrendje változhat, ezért ne rendelj jelentést a válaszok pozíciójához.
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -256,7 +264,7 @@ async for event in workflow.run("Plan a trip to Seattle in December", stream=Tru
         print(f"{event.executor_id}: {event.data.text}")
 ```
 
-Ha az útiterv-készítőnek fel kell használnia a kutató eredményeit, a szétosztás helyett használjon szekvenciális élt:
+Ha az útvonaltervezőnek fel kell használnia a kutató eredményeit, fan-out helyett használj szekvenciális élt:
 
 ```python
 workflow = (
@@ -266,11 +274,11 @@ workflow = (
 )
 ```
 
-A szekvenciális gráf az útiterv-készítő futtatása előtt továbbítja neki a kutató kimenetét. A mintát lásd a [szekvenciális munkafolyamat példájában](#case-2-multi-step-sequential-workflow).
+A szekvenciális gráf továbbítja a kutató kimenetét az útvonaltervezőnek, mielőtt az utóbbi futna. A mintáért lásd a [szekvenciális munkafolyamat példáját](#case-2-multi-step-sequential-workflow) .
 
-#### A .NET- (C\#-) megvalósítás elemzése
+#### .NET (C\#) megvalósításának elemzése
 
-.NET-ben ez a minta részletesebb meghatározást igényel. Egyéni végrehajtókat (`ConcurrentStartExecutor` és `ConcurrentAggregationExecutor`) hozunk létre a szétosztási és összegyűjtési logika kezeléséhez.
+.NET-ben ez a minta kifejezettebb definíciót igényel. Egyéni végrehajtókat (`ConcurrentStartExecutor` és `ConcurrentAggregationExecutor`) hozunk létre a fan-out és fan-in logikájának kezelésére.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-A `WorkflowBuilder` ezután a `AddFanOutEdge` és a `AddFanInBarrierEdge` használatával állítja össze a gráfot ezekből az egyéni végrehajtókból és az ügynökökből.
+A `WorkflowBuilder` ezután a `AddFanOutEdge` és a `AddFanInBarrierEdge` segítségével építi fel a gráfot ezekkel az egyéni végrehajtókkal és az ügynökökkel.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -320,20 +328,20 @@ var workflow = new WorkflowBuilder(startExecutor)
 
 A feltételes munkafolyamatok elágazási logikát vezetnek be, így a rendszer a köztes eredményektől függően különböző útvonalakon haladhat tovább.
 
-#### A forgatókönyv háttere
+#### A helyzet háttere
 
-Ez a munkafolyamat egy technikai oktatóanyag létrehozását és közzétételét automatizálja.
+Ez a munkafolyamat automatizálja egy műszaki oktatóanyag elkészítését és közzétételét.
 
-1.  **Evangelist-Agent**: Egy adott vázlat és URL-ek alapján megírja az oktatóanyag első változatát.
-2.  **ContentReviewer-Agent**: Ellenőrzi a szöveget, többek között azt, hogy meghaladja-e a 200 szót.
+1.  **Evangelist-Agent**: Vázlat és URL-ek alapján megírja az oktatóanyag első változatát.
+2.  **ContentReviewer-Agent**: Ellenőrzi az első változatot. Megvizsgálja, hogy a szószám meghaladja-e a 200-at.
 3.  **Feltételes elágazás**:
-      * **Ha jóváhagyva (`Yes`)**: A munkafolyamat a `Publisher-Agent` elemhez lép tovább.
-      * **Ha elutasítva (`No`)**: A munkafolyamat leáll, és megjeleníti az elutasítás okát.
-4.  **Publisher-Agent**: Ha a vázlatot jóváhagyják, ez az ügynök Markdown-fájlba menti a tartalmat.
+      * **Jóváhagyás esetén (`Yes`)**: A munkafolyamat továbbhalad a `Publisher-Agent`.
+      * **Elutasítás esetén (`No`)**: A munkafolyamat leáll, és megadja az elutasítás indokát.
+4.  **Publisher-Agent**: Ha az első változatot jóváhagyták, ez az ügynök Markdown-fájlba menti a tartalmat.
 
 #### A Python-megvalósítás elemzése
 
-Ez a példa egy egyéni `select_targets` függvénnyel valósítja meg a feltételes logikát. Ezt a függvényt átadjuk a `add_multi_selection_edge_group` elemnek, amely az ellenőrző kimenetének `review_result` mezője alapján irányítja a munkafolyamatot.
+Ez a példa egy egyéni függvényt használ, `select_targets`amellyel megvalósítja a feltételes logikát. Ezt a függvényt átadja a `add_multi_selection_edge_group` részére, amely az értékelő kimenetének `review_result` mezője alapján irányítja a munkafolyamatot.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Az ügynökök JSON-kimenetének elemzésére, majd erősen típusos objektumokká alakítására, amelyeket a kiválasztási függvény vizsgálhat, olyan egyéni végrehajtókat használunk, mint a `to_reviewer_result`.
+Az olyan egyéni végrehajtókat, mint a `to_reviewer_result` arra használjuk, hogy feldolgozzák az ügynökök JSON-kimenetét, és erősen típusos objektumokká alakítsák, amelyeket a kiválasztó függvény megvizsgálhat.
 
-#### A .NET- (C\#-) megvalósítás elemzése
+#### .NET (C\#) megvalósításának elemzése
 
-.NET-ben a vázlatíró a projekt Grounding with Bing Search-kapcsolatát használja. Az ellenőrző strukturált válaszából `ReviewResult` lesz; a típusos élfeltételek választják ki a Code Interpretert használó közzétevőt vagy a javítási értesítést.
+.NET-ben a szövegíró a projekt Grounding with Bing Search-kapcsolatát használja. Az értékelő strukturált válaszából `ReviewResult`lesz; a típusos élfeltételek a Code Interpreter-alapú közzétevőt vagy a javítási értesítést választják ki.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Csak a `Yes` jut el a `publishExecutor` elemhez; a `No` visszaküldi az indoklást és a vázlatot javításra. Az ellenőrző végrehajtó minden más értéket elutasít.
+Csak a `Yes` jut el a `publishExecutor`; `No` küldi vissza az indokot és a piszkozatot javításra. Az értékelő végrehajtó minden más értéket elutasít.
 
 ## Összegzés
 
-A Microsoft Agent Framework Workflow robusztus és rugalmas alapot biztosít összetett, többügynökös rendszerek vezényléséhez. A gráfalapú architektúra és az alapvető összetevők kihasználásával a fejlesztők kifinomult munkafolyamatokat tervezhetnek és valósíthatnak meg Pythonban és .NET-ben egyaránt. Akár egyszerű szekvenciális feldolgozásra, párhuzamos végrehajtásra vagy dinamikus feltételes logikára van szüksége az alkalmazásának, a keretrendszer olyan eszközöket kínál, amelyekkel hatékony, méretezhető és típusbiztos MI-alapú megoldások hozhatók létre.
+A Microsoft Agent Framework Workflow robusztus és rugalmas alapot biztosít összetett, többügynökös rendszerek vezényléséhez. Gráfalapú architektúrája és alapvető összetevői segítségével a fejlesztők kifinomult munkafolyamatokat tervezhetnek és valósíthatnak meg Pythonban és .NET-ben egyaránt. Akár egyszerű szekvenciális feldolgozásra, párhuzamos végrehajtásra vagy dinamikus feltételes logikára van szüksége az alkalmazásnak, a keretrendszer eszközöket kínál hatékony, skálázható és típusbiztos, mesterséges intelligenciával működő megoldások fejlesztéséhez.
 
 ---
 

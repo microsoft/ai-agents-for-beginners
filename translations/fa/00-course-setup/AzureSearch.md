@@ -1,53 +1,53 @@
-# راهنمای راه‌اندازی Foundry IQ (Azure AI Search)
+# Foundry IQ (Azure AI Search) راهنمای راه‌اندازی
 
-این راهنما یک سرویس و نمایهٔ Azure AI Search را برای نمونه‌های جست‌وجوی مستقیم دوره پیکربندی می‌کند. نام فعلی محصول **Foundry IQ (Azure AI Search)** است. اتصال یک نمایه به‌عنوان ابزار مدیریت‌شدهٔ عامل Foundry، یکپارچه‌سازی جداگانه‌ای است؛ به [راهنمای ابزار Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search) مراجعه کنید.
+این راهنما یک سرویس و شاخص Azure AI Search را برای نمونه‌های جست‌وجوی مستقیم دوره پیکربندی می‌کند. نام فعلی محصول **Foundry IQ (Azure AI Search)**. اتصال یک شاخص به‌عنوان ابزار مدیریت‌شدهٔ عامل Foundry، یکپارچه‌سازی جداگانه‌ای است؛ به [راهنمای ابزار Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## پیش‌نیازها
 
-پیش از شروع، مطمئن شوید موارد زیر را دارید:
+پیش از شروع، مطمئن شوید موارد زیر را در اختیار دارید:
 
-- یک اشتراک Azure. اگر اشتراک Azure ندارید، می‌توانید در [حساب رایگان Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691) یک حساب رایگان ایجاد کنید.
+- اشتراک Azure. اگر اشتراک Azure ندارید، می‌توانید در [حساب رایگان Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
 ## مرحلهٔ ۱: ایجاد یک حساب ذخیره‌سازی Azure
 
-1. برای ایجاد یک حساب ذخیره‌سازی جدید Azure، دستورالعمل [ایجاد یک حساب ذخیره‌سازی Azure](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal) را دنبال کنید.
-   **توجه**: مطمئن شوید که نوع حساب ذخیره‌سازی Standard General Purpose V2 باشد.
+1. برای ایجاد یک حساب ذخیره‌سازی Azure جدید، این دستورالعمل را دنبال کنید: [ایجاد حساب ذخیره‌سازی Azure](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal).
+   **توجه**: مطمئن شوید نوع حساب ذخیره‌سازی Standard General Purpose V2 باشد.
 
-## مرحلهٔ ۲: ایجاد یک سرویس Foundry IQ (Azure AI Search)
+## مرحلهٔ ۲: ایجاد یک سرویس (Azure AI Search) با Foundry IQ
 
-1. به [درگاه Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691) وارد شوید.
-2. در پنل پیمایش سمت چپ، روی **ایجاد منبع** کلیک کنید.
+1. وارد [پورتال Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. در پنل پیمایش سمت چپ، روی **ایجاد منبع**.
 3. در کادر جست‌وجو، «Azure AI Search» را وارد کنید و از فهرست نتایج، **Azure AI Search** را انتخاب کنید.
 4. روی دکمهٔ **ایجاد** کلیک کنید.
-5. در زبانهٔ **مبانی**، اطلاعات زیر را وارد کنید:
+5. در زبانهٔ **مبانی** اطلاعات زیر را وارد کنید:
    - **اشتراک**: اشتراک Azure خود را انتخاب کنید.
    - **گروه منابع**: یک گروه منابع جدید ایجاد کنید یا گروهی موجود را انتخاب کنید.
    - **نام منبع**: یک نام منحصربه‌فرد برای سرویس جست‌وجوی خود وارد کنید.
    - **منطقه**: منطقه‌ای را انتخاب کنید که به کاربران شما نزدیک‌تر است.
-   - **ردهٔ قیمت‌گذاری**: ردهٔ قیمت‌گذاری متناسب با نیازهای خود را انتخاب کنید. برای آزمایش می‌توانید با ردهٔ رایگان شروع کنید.
-6. روی **بازبینی + ایجاد** کلیک کنید.
-7. تنظیمات را بازبینی کنید و برای ایجاد سرویس جست‌وجو روی **ایجاد** کلیک کنید.
+   - **ردهٔ قیمت‌گذاری**: ردهٔ قیمت‌گذاری متناسب با نیازهای خود را انتخاب کنید. برای آزمایش می‌توانید از ردهٔ رایگان شروع کنید.
+6. روی **بازبینی + ایجاد**.
+7. تنظیمات را بازبینی کنید و روی **ایجاد** کلیک کنید تا سرویس جست‌وجو ایجاد شود.
 
-## مرحلهٔ ۳: شروع به کار با Foundry IQ (Azure AI Search)
+## مرحلهٔ ۳: شروع به کار با (Azure AI Search)
 
-1. پس از تکمیل استقرار، در درگاه Azure به سرویس جست‌وجوی خود بروید.
-2. در پنل نمای کلی سرویس جست‌وجو، نشانی اینترنتی را کپی کنید. باید چیزی شبیه به `https://<service-name>.search.windows.net` باشد.
-3. **(پیشنهادی)** همان‌طور که در مرحلهٔ ۴ زیر نشان داده شده است، دسترسی بدون کلید را با Microsoft Entra ID (RBAC) فعال کنید — نیازی به کلید نیست. نمونه‌های این راهنما نمایه‌ها را ایجاد/به‌روزرسانی و اسناد را بارگذاری می‌کنند؛ این کارها به نقش‌های **Search Service Contributor** و **Search Index Data Contributor** نیاز دارند (یا برای احراز هویت مبتنی بر کلید، به **کلید اصلی مدیر** — نه کلید جست‌وجو). فقط اگر نمی‌توانید از RBAC استفاده کنید، پنل **تنظیمات > کلیدها** را باز کنید و **کلید اصلی مدیر** را کپی کنید.
-4. برای ایجاد نمایه، بارگذاری داده‌ها و انجام جست‌وجو، مراحل صفحهٔ [راهنمای شروع سریع](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) را دنبال کنید.
+1. پس از تکمیل استقرار، در پورتال Azure به سرویس جست‌وجوی خود بروید.
+2. در پنل نمای کلی سرویس جست‌وجو، نشانی اینترنتی را کپی کنید. قالب آن باید شبیه این باشد: `https://<service-name>.search.windows.net`.
+3. **(پیشنهاد می‌شود)** دسترسی بدون کلید را با Microsoft Entra ID فعال کنید (RBAC) همان‌طور که در مرحلهٔ ۴ در ادامه نشان داده شده است — نیازی به کلید نیست. نمونه‌های این راهنما شاخص‌ها را ایجاد/و به‌روزرسانی می‌کنند و اسناد را بارگذاری می‌کنند؛ این کارها به نقش‌های **Search Service Contributor** و **Search Index Data Contributor** نیاز دارند (یا برای احراز هویت مبتنی بر کلید، به **کلید اصلی مدیر** نیاز دارید — نه کلید پرس‌وجو). فقط اگر نمی‌توانید از RBAC استفاده کنید، پنل **تنظیمات > کلیدها** را باز کنید و **کلید اصلی مدیر**.
+4. مراحل صفحهٔ [راهنمای شروع سریع](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) را برای ایجاد شاخص، بارگذاری داده‌ها و اجرای جست‌وجو دنبال کنید.
 
 ## مرحلهٔ ۴: استفاده از ابزارهای Azure AI Search
 
-Azure AI Search با ابزارهای گوناگونی یکپارچه می‌شود تا قابلیت‌های جست‌وجوی شما را بهبود دهد. برای پیکربندی‌ها و عملیات پیشرفته می‌توانید از Azure CLI، ‏Python SDK، ‏.NET SDK و ابزارهای دیگر استفاده کنید.
+Azure AI Search با ابزارهای مختلفی یکپارچه می‌شود تا قابلیت‌های جست‌وجوی شما را افزایش دهد. برای پیکربندی‌ها و عملیات پیشرفته می‌توانید از Azure CLI، ‏Python SDK، ‏.NET SDK و ابزارهای دیگر استفاده کنید.
 
 ### استفاده از Azure CLI
 
-1. با دنبال‌کردن دستورالعمل‌های [نصب Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691)، ‏Azure CLI را نصب کنید.
-2. با استفاده از دستور زیر به Azure CLI وارد شوید:
+1. با دنبال کردن دستورالعمل‌های [نصب Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
+2. ، با استفاده از این فرمان به Azure CLI وارد شوید:
 
    ```bash
    az login
    ```
-3. **(پیشنهادی) دسترسی بدون کلید را با Microsoft Entra ID (RBAC) فعال کنید:**
+3. **(پیشنهاد می‌شود) دسترسی بدون کلید را با Microsoft Entra ID فعال کنید (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Azure AI Search با ابزارهای گوناگونی یکپارچه می‌ش�
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    با فعال‌بودن RBAC، نمونه‌های Python و .NET زیر با `DefaultAzureCredential` احراز هویت می‌شوند؛ این روش در زمان توسعهٔ محلی از نشست `az login` شما استفاده می‌کند و نیازی به کلید مدیر ندارد. به [اتصال به Azure AI Search با استفاده از نقش‌ها](https://learn.microsoft.com/azure/search/search-security-rbac) مراجعه کنید.
+    با فعال بودن RBAC، نمونه‌های Python و .NET در ادامه با استفاده از `DefaultAzureCredential`احراز هویت می‌کنند؛ این احراز هویت از `az login` نشست شما در حین توسعهٔ محلی استفاده می‌کند — نیازی به کلید مدیر نیست. به [اتصال به Azure AI Search با استفاده از نقش‌ها](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(جایگزین) احراز هویت مبتنی بر کلید** — فقط اگر نمی‌توانید از RBAC استفاده کنید، کلید مدیر را نیز ذخیره کنید:
+4. **(روش جایگزین) احراز هویت مبتنی بر کلید** — فقط اگر نمی‌توانید از RBAC استفاده کنید، کلید مدیر را نیز ذخیره کنید:
 
-#### ذخیرهٔ نقطهٔ پایانی و کلید API نمونهٔ Azure AI Search در متغیرهای محیطی.
+#### هر دو موردِ نقطهٔ پایانی و کلید API مربوط به نمونهٔ Azure AI Search را در متغیرهای محیطی ذخیره کنید.
 
    * **zsh / bash**
      ```bash
@@ -85,7 +85,7 @@ Azure AI Search با ابزارهای گوناگونی یکپارچه می‌ش�
    pip install azure-search-documents azure-identity
    ```
 
-2. از کد Python زیر برای ایجاد یک نمایه و بارگذاری اسناد استفاده کنید:
+2. برای ایجاد شاخص و بارگذاری اسناد، از کد Python زیر استفاده کنید:
 
     ```python
     import os
@@ -126,27 +126,27 @@ Azure AI Search با ابزارهای گوناگونی یکپارچه می‌ش�
 
 ### استفاده از .NET SDK
 
-1. با .NET 10 SDK، دستور زیر را برای ایجاد یک نمایه و بارگذاری اسناد اجرا کنید:
+1. با .NET 10 SDK، فرمان زیر را برای ایجاد شاخص و بارگذاری اسناد اجرا کنید:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    نمونهٔ .NET از `DefaultAzureCredential` استفاده می‌کند که هنگام توسعهٔ محلی می‌تواند از ورود شما به Azure CLI در `az login` استفاده کند.
+    نمونهٔ .NET از `DefaultAzureCredential`استفاده می‌کند که می‌تواند در حین توسعهٔ محلی از ورود شما به Azure CLI از طریق `az login` استفاده کند.
 
-2. برای مشاهدهٔ بسته‌های تثبیت‌شده، طرح‌وارهٔ نمایه، بارگذاری اسناد و احراز هویت اختیاری مبتنی بر کلید، به [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) مراجعه کنید.
+2. برای [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) و مشاهدهٔ بسته‌های تثبیت‌شده، شِمای شاخص، بارگذاری اسناد و احراز هویت اختیاری مبتنی بر کلید، مراجعه کنید.
 
 برای اطلاعات دقیق‌تر، به مستندات زیر مراجعه کنید:
 
-- [ایجاد یک سرویس Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
-- [شروع به کار با Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [ابزار Foundry IQ (Azure AI Search) برای عامل‌ها](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [ایجاد یک سرویس (Azure AI Search) با Foundry IQ](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [شروع به کار با (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
+- [ابزار (Azure AI Search) برای عامل‌ها](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
-## نتیجه‌گیری
+## جمع‌بندی
 
-شما با موفقیت Azure AI Search را با استفاده از درگاه Azure و ابزارهای یکپارچه راه‌اندازی کرده‌اید. اکنون می‌توانید قابلیت‌ها و ویژگی‌های پیشرفته‌تر Azure AI Search را بررسی کنید تا راهکارهای جست‌وجوی خود را بهبود دهید.
+با موفقیت Azure AI Search را از طریق پورتال Azure راه‌اندازی کرده و ابزارها را یکپارچه کرده‌اید. اکنون می‌توانید قابلیت‌ها و ویژگی‌های پیشرفته‌تر Azure AI Search را برای بهبود راهکارهای جست‌وجوی خود بررسی کنید.
 
-برای دریافت راهنمایی بیشتر، به [مستندات Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/) مراجعه کنید.
+برای دریافت راهنمایی بیشتر، به [Foundry IQ (Azure AI Search) مستندات](https://learn.microsoft.com/azure/search/).
 
 ---
 

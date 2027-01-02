@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: Használható, amikor a felhasználó Jupyter notebookok (`.ipynb`) létrehozását,
-  felépítését vagy szerkesztését kéri kísérletekhez, felfedezésekhez vagy oktatóanyagokhoz;
-  részesítse előnyben a csomagolt sablonokat, és futtassa a segédprogramot `new_notebook.py`,
-  hogy egy tiszta kezdő notebookot generáljon.
 ---
-# Jupyter Notebook készség
+# Jupyter Notebook-készség
 
-Hozzon létre tiszta, reprodukálható Jupyter notebookokat két fő módra:
+Készíts tiszta, reprodukálható Jupyter-notebookokat két fő célra:
 
-- Kísérletek és feltáró elemzés
-- Oktató és tanítás-centrikus bemutatók
+- Kísérletek és feltáró elemzések
+- Oktatóanyagok és tanítási célú útmutatók
 
-Használja előnyben a beépített sablonokat és a segédscriptet az egységes felépítéshez és kevesebb JSON-hiba érdekében.
+Az egységes felépítés és a kevesebb JSON-hiba érdekében részesítsd előnyben a mellékelt sablonokat és segédszkriptet.
 
-## Mikor használjuk
-- Hozzon létre egy új `.ipynb` jegyzetfüzetet a semmiből.
-- Konvertáljon durva jegyzeteket vagy szkripteket strukturált jegyzetfüzetté.
-- Refaktoráljon egy meglévő jegyzetfüzetet, hogy reprodukálhatóbb és könnyebben átfutható legyen.
-- Építsen kísérleteket vagy oktatóanyagokat, amelyeket mások el fognak olvasni vagy újra futtatni.
+## Mikor használd
+- Hozz létre egy új `.ipynb` jegyzetfüzetet a semmiből.
+- Alakítsd a vázlatos jegyzeteket vagy szkripteket strukturált jegyzetfüzetté.
+- Dolgozz át egy meglévő jegyzetfüzetet, hogy reprodukálhatóbb és könnyebben áttekinthető legyen.
+- Készíts olyan kísérleteket vagy oktatóanyagokat, amelyeket mások is elolvasnak vagy újra lefuttatnak.
 
 ## Döntési fa
-- Ha a kérés feltáró, elemző vagy hipotézis-vezérelt, válassza a `experiment` módot.
-- Ha a kérés oktató jellegű, lépésről-lépésre vagy konkrét közönségre szabott, válassza a `tutorial` módot.
-- Ha meglévő jegyzetfüzetet szerkeszt, kezelje refaktorálásként: tartsa meg a szándékot és javítsa a szerkezetet.
+- Ha a kérés feltáró, elemző vagy hipotézisvezérelt, válaszd a `experiment`.
+- Ha a kérés oktatási célú, lépésről lépésre haladó vagy egy adott közönségre szabott, válaszd a `tutorial`.
+- Meglévő jegyzetfüzet szerkesztésekor kezeld a feladatot átdolgozásként: őrizd meg a szándékot, és javítsd a felépítést.
 
-## Készségút (egyszer beállítandó)
+## Készség útvonala (egyszeri beállítás)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+A felhasználói szintű készségek ide kerülnek: `$CODEX_HOME/skills` (alapértelmezés szerint: `~/.codex/skills`).
 
 ## Munkafolyamat
-1. Zárja le a szándékot.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+1. Határozd meg a szándékot.
+Azonosítsd a jegyzetfüzet típusát: `experiment` vagy `tutorial`.
+Rögzítsd a célt, a közönséget, és azt, hogy mit jelent a feladat elkészülte.
 
-2. Készítse el a vázlatot a sablonból.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. Indulj ki a sablonból.
+Használd a segédszkriptet, hogy ne kelljen kézzel megírnod a nyers notebook-JSON-t.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Töltse fel a jegyzetfüzetet kis, futtatható lépésekkel.
-Keep each code cell focused on one step.
-Add short markdown cells that explain the purpose and expected result.
-Avoid large, noisy outputs when a short summary works.
+3. Töltsd meg a jegyzetfüzetet kis, futtatható lépésekkel.
+Minden kódcellában egyetlen lépésre összpontosíts.
+Rövid Markdown-cellákkal magyarázd el a célt és a várt eredményt.
+Kerüld a nagy, zajos kimeneteket, ha egy rövid összefoglaló is elegendő.
 
-4. Alkalmazza a megfelelő mintát.
-For experiments, follow `references/experiment-patterns.md`.
-For tutorials, follow `references/tutorial-patterns.md`.
+4. Alkalmazd a megfelelő mintát.
+Kísérleteknél kövesd ezt: `references/experiment-patterns.md`.
+Oktatóanyagoknál kövesd ezt: `references/tutorial-patterns.md`.
 
-5. Szerkesszen óvatosan, amikor meglévő jegyzetfüzetekkel dolgozik.
-Preserve the notebook structure; avoid reordering cells unless it improves the top-to-bottom story.
-Prefer targeted edits over full rewrites.
-If you must edit raw JSON, review `references/notebook-structure.md` first.
+5. Meglévő jegyzetfüzetek szerkesztésekor járj el biztonságosan.
+Őrizd meg a jegyzetfüzet felépítését; ne rendezd át a cellákat, kivéve, ha ez javítja a felülről lefelé haladó történetvezetést.
+A teljes átírás helyett részesítsd előnyben a célzott módosításokat.
+Ha nyers JSON-t kell szerkesztened, először nézd át ezt: `references/notebook-structure.md` először.
 
-6. Érvényesítse az eredményt.
-Run the notebook top-to-bottom when the environment allows.
-If execution is not possible, say so explicitly and call out how to validate locally.
-Use the final pass checklist in `references/quality-checklist.md`.
+6. Ellenőrizd az eredményt.
+Ha a környezet lehetővé teszi, futtasd végig a jegyzetfüzetet az elejétől a végéig.
+Ha a végrehajtás nem lehetséges, ezt mondd ki egyértelműen, és írd le, hogyan ellenőrizhető helyben.
+Használd az utolsó ellenőrzési listát itt: `references/quality-checklist.md`.
 
-## Sablonok és segédscript
-- Templates live in `assets/experiment-template.ipynb` and `assets/tutorial-template.ipynb`.
-- A segédscript betölt egy sablont, frissíti a cím cellát, és kiír egy jegyzetfüzetet.
+## Sablonok és segédszkript
+- A sablonok itt találhatók: `assets/experiment-template.ipynb` és `assets/tutorial-template.ipynb`.
+- A segédszkript betölt egy sablont, frissíti a címcellát, majd elmenti a jegyzetfüzetet.
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+Szkript útvonala:
+- `$JUPYTER_NOTEBOOK_CLI` (telepítéskor alapértelmezés szerint: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Ideiglenes és kimeneti konvenciók
-- Use `tmp/jupyter-notebook/` for intermediate files; delete when done.
-- Write final artifacts under `output/jupyter-notebook/` when working in this repo.
-- Use stable, descriptive filenames (for example, `ablation-temperature.ipynb`).
+## Ideiglenes és kimeneti fájlokra vonatkozó konvenciók
+- Használd ezt: `tmp/jupyter-notebook/` köztes fájlokhoz; ha végeztél, töröld őket.
+- A végleges fájlokat ide mentsd: `output/jupyter-notebook/` ha ebben a repóban dolgozol.
+- Használj stabil, leíró fájlneveket, (például: `ablation-temperature.ipynb`).
 
-## Függőségek (telepítse csak ha szükséges)
-Prefer `uv` for dependency management.
+## Függőségek (csak szükség esetén telepíts)
+Részesítsd előnyben ezt: `uv` a függőségek kezeléséhez.
 
-Optional Python packages for local notebook execution:
+Opcionális Python-csomagok a jegyzetfüzetek helyi futtatásához:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-A csomagolt vázoló script csak a Python standard könyvtárát használja, és nem igényel további függőségeket.
+A mellékelt vázlatkészítő szkript csak a Python standard könyvtárát használja, és nem igényel további függőségeket.
 
 ## Környezet
 Nincsenek kötelező környezeti változók.
 
-## Referencia térkép
-- `references/experiment-patterns.md`: kísérleti szerkezet és heurisztikák.
-- `references/tutorial-patterns.md`: oktatóanyag szerkezete és tanítási folyamat.
-- `references/notebook-structure.md`: a jegyzetfüzet JSON alakja és a biztonságos szerkesztési szabályok.
-- `references/quality-checklist.md`: végső érvényesítési ellenőrzőlista.
+## Hivatkozási térkép
+- `references/experiment-patterns.md`: kísérleti felépítés és heurisztikák.
+- `references/tutorial-patterns.md`: oktatóanyag-felépítés és tanítási folyamat.
+- `references/notebook-structure.md`: a notebook JSON-felépítése és a biztonságos szerkesztés szabályai.
+- `references/quality-checklist.md`: végső ellenőrzési lista.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Felelősségkizárás:
-Ezt a dokumentumot a Co-op Translator mesterséges intelligencia alapú fordítószolgáltatás (https://github.com/Azure/co-op-translator) segítségével fordították le. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti, anyanyelvi dokumentum tekintendő a hiteles forrásnak. Fontos információk esetén javasolt hivatásos, emberi fordítást igénybe venni. Nem vállalunk felelősséget az ebből a fordításból eredő félreértésekért vagy téves értelmezésekért.
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,22 @@
-# Github MCP serverio pavyzdys
+# „Github MCP Server“ pavyzdys
 
-## Aprašymas
+## Aprašas
 
-Tai demonstracinė versija, sukurta AI Agents hakatonui, kurį surengė „Microsoft Reactor“.
+Tai demonstracinė versija, sukurta AI Agents Hackathon renginiui, kurį organizavo „Microsoft Reactor“.
 
-Įrankiai naudojami rekomenduoti hakatono projektus pagal naudotojo „Github“ saugyklas.
-Tai atliekama taip:
+Šis įrankis naudojamas rekomenduoti hakatono projektus pagal naudotojo „GitHub“ saugyklas.
+Tai daroma taip:
 
-1. **Github agentas** - Naudojant „Github MCP“ serverį saugykloms ir informacijai apie jas gauti.
-2. **Hakatono agentas** - Perima duomenis iš „Github“ agento ir pasiūlo kūrybiškų hakatono projektų idėjų, pagrįstų projektais, naudotojo naudojamomis programavimo kalbomis ir AI Agents hakatono projekto kryptimis.
-3. **Renginių agentas** - Remdamasis hakatono agento pasiūlymu, renginių agentas rekomenduoja aktualius renginius iš AI Agent Hackathon renginių serijos.
+1. **„Github“ agentas** – Naudodamas „Github MCP Server“, jis gauna saugyklas ir informaciją apie jas.
+2. **Hakatono agentas** – Jis naudoja „Github“ agento duomenis ir siūlo kūrybiškas hakatono projektų idėjas, pagrįstas projektais, naudotojo naudojamomis programavimo kalbomis ir AI Agents Hackathon projekto kryptimis.
+3. **Renginių agentas** – Remdamasis hakatono agento pasiūlymu, renginių agentas rekomenduoja aktualius AI Agent Hackathon serijos renginius.
 ## Kodo paleidimas 
 
-### Priklausomybių diegimas
+### Įdiekite priklausomybes
 
-Šioje pasirenkamoje „Chainlit“ sąsajoje naudojama integruota „Chainlit“ MCP integracija. „Chainlit“
-2.12.0 šiuo metu reikalauja `mcp<2`, o kituose kurso MCP pavyzdžiuose naudojamas
-MCP SDK 2.3.0. Šią demonstracinę versiją laikykite atskiroje virtualioje aplinkoje:
+Šioje pasirenkamoje „Chainlit“ naudotojo sąsajoje naudojama integruota „Chainlit“ MCP integracija. „Chainlit“
+2.12.0 šiuo metu reikalauja `mcp<2`, o kituose kurso MCP pavyzdžiuose naudojama
+MCP SDK 2.3.0. Laikykite šią demonstracinę versiją atskiroje virtualiojoje aplinkoje:
 
 ```bash
 python -m venv .venv
@@ -27,9 +27,9 @@ python -m pip install -r requirements.txt
 
 ### Aplinkos kintamieji
 
-Šioje demonstracinėje versijoje naudojama „Microsoft Agent Framework“, „Azure OpenAI Service“, „Github MCP“ serveris ir „Azure AI Search“.
+Šioje demonstracinėje versijoje naudojami „Microsoft Agent Framework“, „Azure OpenAI Service“, „Github MCP Server“ ir „Azure AI Search“.
 
-Įsitikinkite, kad nustatėte tinkamus aplinkos kintamuosius, kad galėtumėte naudoti šiuos įrankius:
+Įsitikinkite, kad šiems įrankiams naudoti nustatyti tinkami aplinkos kintamieji:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -40,39 +40,39 @@ AZURE_SEARCH_API_KEY=""
 
 ## „Chainlit“ serverio paleidimas
 
-Norint prisijungti prie MCP serverio, šioje demonstracinėje versijoje pokalbių sąsajai naudojamas „Chainlit“. 
+Norint prisijungti prie MCP serverio, šioje demonstracinėje versijoje kaip pokalbių sąsaja naudojamas „Chainlit“. 
 
-Norėdami paleisti serverį, terminale naudokite šią komandą:
+Norėdami paleisti serverį, terminale įvykdykite šią komandą:
 
 ```bash
 chainlit run app.py -w
 ```
 
-Taip turėtų būti paleistas „Chainlit“ serveris adresu `localhost:8000` ir užpildytas „Azure AI Search“ indeksas turiniu `event-descriptions.md`. 
+Taip bus paleistas „Chainlit“ serveris adresu `localhost:8000` taip pat užpildytas „Azure AI Search“ indeksas su `event-descriptions.md` turiniu. 
 
 ## Prisijungimas prie MCP serverio
 
-Norėdami prisijungti prie „Github MCP“ serverio, po pokalbio laukeliu „Type your message here..“ pasirinkite kištuko piktogramą:
+Norėdami prisijungti prie „Github MCP Server“, pasirinkite „kištuko“ piktogramą po pokalbio laukeliu „Type your message here..“:
 
-![MCP ryšys](../../../../../translated_images/lt/mcp-chainlit-1.7ed66d648e3cfb28.webp)
+![MCP prisijungimas](../../../../../translated_images/lt/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Tada galite spustelėti „Connect an MCP“ ir pridėti komandą, skirtą prisijungti prie „Github MCP“ serverio:
+Tada galite spustelėti „Connect an MCP“ ir pridėti komandą, skirtą prisijungti prie „Github MCP Server“:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Pakeiskite „[YOUR PERSONAL ACCESS TOKEN]“ savo asmeniniu prieigos žetonu. 
+Pakeiskite „[YOUR PERSONAL ACCESS TOKEN]“ savo asmeniniu prieigos raktu. 
 
-Prisijungus šalia kištuko piktogramos turėtumėte matyti (1), patvirtinantį, kad ryšys užmegztas. Jei ne, pabandykite iš naujo paleisti „Chainlit“ serverį naudodami `chainlit run app.py -w`.
+Prisijungę turėtumėte matyti (1) šalia kištuko piktogramos – tai patvirtins, kad ryšys užmegztas. Jei ne, pabandykite iš naujo paleisti „chainlit“ serverį naudodami `chainlit run app.py -w`.
 
 ## Demonstracinės versijos naudojimas 
 
-Norėdami pradėti agentų darbo eigą, kuri rekomenduoja hakatono projektus, galite parašyti, pavyzdžiui: 
+Norėdami paleisti agentų darbo eigą, kurioje rekomenduojami hakatono projektai, galite parašyti, pavyzdžiui: 
 
-„Recommend hackathon projects for the Github user koreyspace“
+„Rekomenduok hakatono projektų „GitHub“ naudotojui koreyspace“
 
-Maršrutizatoriaus agentas išanalizuos jūsų užklausą ir nustatys, kuris agentų derinys („GitHub“, hakatono ir renginių) geriausiai tinka jai apdoroti. Agentai dirba kartu ir teikia išsamias rekomendacijas, pagrįstas „GitHub“ saugyklų analize, projektų idėjų kūrimu ir aktualiais technologijų renginiais.
+Maršrutizatoriaus agentas išanalizuos jūsų užklausą ir nustatys, koks agentų derinys („GitHub“, „Hackathon“ ir „Events“) geriausiai tinka jūsų užklausai apdoroti. Agentai bendradarbiauja ir teikia išsamias rekomendacijas, pagrįstas „GitHub“ saugyklų analize, projektų idėjų kūrimu ir aktualiais technologijų renginiais.
 
 ---
 

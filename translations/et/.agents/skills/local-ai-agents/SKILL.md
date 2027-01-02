@@ -2,45 +2,45 @@
 name: local-ai-agents
 license: MIT
 ---
-# Kohalike AI-agentide loomine Foundry Locali ja Qweniga
+# Kohalike tehisintellekti agentide loomine Foundry Locali ja Qweniga
 
-> Kaaslane oskus [Õppetund 17 – Kohalike AI-agentide loomine](../../../17-creating-local-ai-agents/README.md).
-> Kasuta seda, et aidata õppijal luua agent, mis arutleb, kutsub tööriistu ja otsib
-> dokumentatsiooni täiesti oma masina peal — ilma pilvepõhise järelduseta. Too iga
-> soovitus õppetunni sisu ja jooksutatava märkmiku põhjal.
+> Täiendav oskus [17. õppetund – kohalike tehisintellekti agentide loomine](../../../17-creating-local-ai-agents/README.md).
+> Kasuta seda õppija aitamiseks agendi loomisel, mis arutleb, kutsub tööriistu ja otsib
+> dokumentatsioonist täiesti oma masinas — pilvejäreldusteta. Põhjenda iga
+> soovitust tunni sisu ja käivitatava märkmikuga.
 
 ## Käivitajad
 
-Käivita see oskus, kui õppija soovib:
-- Käivitada agent **täiesti seadmes** privaatsuse, hinna või võrguühenduseta töö tõttu.
-- Teenindada mudelit lokaalselt **Foundry Locali** abil ja ühendada OpenAI-i ühilduva lõpp-punktiga.
-- Kasutada **Qweni funktsioonikõne** mudelit usaldusväärsete kohalike tööriistakõnede tegemiseks.
-- Lisada **kohalik RAG** (Chroma) või **kohalik MCP server**.
-- Kujundada **hübriidne** lokaalne/pilv marsruutimise strateegia.
+Aktiveeri see oskus, kui õppija soovib:
+- Käivitada agenti **täielikult seadmes** privaatsuse, kulude või võrguühenduseta kasutamise tõttu.
+- Teenindada mudelit lokaalselt **Foundry Local** ja ühendada see OpenAI-ga ühilduva lõpp-punkti kaudu.
+- Kasutada **Qweni funktsioonikutsete** mudelit usaldusväärsete kohalike tööriistakutsete tegemiseks.
+- Lisada **kohalik RAG** (Chroma) või **kohalik MCP-server**.
+- Kavandada **hübriidne** kohalik/pilve suunamise strateegia.
 
-## Põhimõtteline mõttemudel
+## Põhiline mõttemudel
 
-SLM vahetab laiaulatuslikkuse privaatsuse, hinna ja võrguühenduseta töö vastu. Võitja  
-strateegia: **lase SLM-il orkestreerida ja tööriistadel raske töö teha.**  
-Mudelil ei pea olema *teadmisi* koodibaasist — tal peab olema teadmine, millal kutsuda  
-`read_file` ja `search_docs`. See mängib SLM-i tugevusele (piiratud otsused  
-nagu tööriista valik) ja hoiab eemal tema nõrkadest kohtadest (laiad teadmised, pikaajalised mitme hüppe  
-järeldused).  
+SLM loobub laiusest privaatsuse, kulude ja võrguühenduseta töötamise kasuks. Edukas
+strateegia: **lase SLM-il töövoogu juhtida ja tööriistadel raske töö ära teha.** Mudel
+ei pea *tundma* koodibaasi — ta peab teadma, millal kutsuda
+`read_file` ja `search_docs`. See sobib hästi SLM-i tugevustega (piiritletud otsused
+nagu tööriista valimine) ning väldib selle nõrkust (laiad teadmised, pikad mitmeastmelised
+arutluskäigud).
 
-## Miks just need komponendid  
+## Miks just need komponendid
 
-- **Foundry Local** pakub **OpenAI-ga ühilduvat HTTP lõpp-punkti**, nii et pilveagentide kood viibib ainult `base_url` muutmisega (ja kohalikku kohatäitjat API võtmega kasutades). Samuti valib automaatselt masina jaoks parima versiooni (CPU/GPU/NPU).  
-- **Qwen** mudelid on treenitud funktsionaalseks kutsumiseks ja annavad järjepidevalt korrektsed tööriistakutsed — see muudab kohaliku *vestlus* mudeli kohalikuks *agendiks*.  
-- **Chroma** töötab protsessis ja salvestab vektorid kettale, nii et kogu RAG torujuhe (mähis → salvestus → päring → põhjendus) jääb kohalikuks.  
-- **MCP** on transpordimehhanism, mitte pilveteenus: MCP server saab töötada lokaalselt üle `stdio`.  
+- **Foundry Local** pakub **OpenAI-ga ühilduva HTTP-lõpp-punkti**, nii et pilveagendi kood töötab, kui muuta ainult `base_url` (ja kasutada kohalikku kohatäitja API-võtit). Samuti valib see automaatselt masinale sobivaima järgu (CPU/GPU/NPU) .
+- **Qweni** mudelid on treenitud funktsioonikutseteks ja väljastavad järjekindlalt korrektselt vormistatud tööriistakutseid — just see muudab kohaliku *vestlus* mudeli kohalikuks *agendiks*.
+- **Chroma** töötab protsessi sees ja salvestab vektorid kettale, nii et kogu RAG-konveier (vektoriseeri → salvesta → otsi → arutle) jääb lokaalseks.
+- **MCP** on transpordikiht, mitte pilveteenus: MCP-server võib töötada lokaalselt, kasutades `stdio`.
 
-## Seadistamise põhiasjad  
+## Seadistamise põhialused
 
 ```bash
 foundry model run qwen2.5-7b
 foundry service status
 ```
-  
+
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager  # foundry-local-sdk 2.x
 from openai import OpenAI
@@ -54,38 +54,38 @@ model.load()
 manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
-  
-Ligikaudu 8 GB RAM on realistlik miinimum; GPU/NPU aitab, kuid ei ole kohustuslik.  
 
-## Olulised mustrid reprodutseerimiseks  
+~8 GB RAM on realistlik miinimum; GPU/või NPU aitab, kuid pole nõutav.
 
-Suuna õppija märkmikule  
-[`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):  
+## Olulised mustrid, mida korrata
 
-- **Liivakastitud tööriistad**: iga failitööriist lahendab teekonnad ja keelab kõik väljaspool üht projekti juurkausta — ka lokaalselt töötab tööriist kasutaja õigustes.  
-- **Tööriistakutsete silmus**: registreeri tööriistad OpenAI tööriistade skeemi järgi, käivita vajaminevad tööriistad kohapeal, sisesta tulemused tagasi, korda kuni lõpliku vastuseni.  
-- **Kohalik RAG**: lisa dokumendid Chroma kollektsiooni; `search_docs` tagastab top-k tükid.  
-- **Kohalik MCP**: ühendu kohaliku serveriga üle `stdio`; piira see projekti kausta ja valideeri väljundeid.  
+Suunake õppija märkmiku juurde
+[`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-## Hübriid marsruutimine (kohalik kui üks mudelitest)  
+- **Liivakastis töötavad tööriistad**: iga failitööriist lahendab asukohad ja lükkab tagasi kõik, mis jääb väljapoole üht projektijuurt — isegi kohalik tööriist töötab kasutaja õigustes.
+- **Tööriistakutsete tsükkel**: registreeri tööriistad OpenAI tööriistade skeemi abil, käivita soovitud tööriistad lokaalselt, anna tulemused tagasi ja korda, kuni saad lõpliku vastuse.
+- **Kohalik RAG**: lisa dokumendid Chroma kogusse; `search_docs` tagastab k kõige asjakohasemat lõiku.
+- **Kohalik MCP**: ühendu kohaliku serveriga `stdio`; piira selle ulatus projekti kataloogiga ja valideeri selle väljundid.
 
-| Situatsioon | Kus töötab |  
-|-----------|---------------|  
-| Tundlikud andmed / võrguühenduseta | Kohalik SLM |  
-| Lihtne, piiratud ülesanne | Kohalik SLM (odav, kiire) |  
-| Raske mitme hüppe järeldamine mitte-tundlikel andmetel | Pilvemudel |  
-| Pilve katkestus | Kohalik SLM (sujuv degradatsioon) |  
+## Hübriidne suunamine ((kohalik mudel ühe võimalusena))
 
-See peegeldab mudeli marsruutimise ideed õppetunnist 16, kus tööjaam on üks  
-marsruutidest. Eelista disaine, mis langevad tagasi kohalikule, nii et agent halveneb kvaliteedis  
-mitte täielikult ei ebaõnnestu.  
+| Olukord | Kus see töötab |
+|-----------|---------------|
+| Tundlikud andmed / võrguühenduseta | Kohalik SLM |
+| Lihtne, piiritletud ülesanne | Kohalik SLM (odav, kiire) |
+| Raske mitmeastmeline arutlus mittetundlike andmete puhul | Pilvemudel |
+| Pilvetõrge | Kohalik SLM (sujuv varurežiimile lülitumine) |
 
-## Abimehe kaitsepiirded  
+See peegeldab 16. õppetunni mudelite suunamise ideed, kus üks
+marsruutidest on tööjaam. Eelista lahendusi, mis lülituvad tõrke korral tagasi kohalikule, et agendi kvaliteet halveneks
+selle asemel, et agent täielikult tõrguks.
 
-- Hoia iga faili/tööriista toiming piiratud liivakastitud projekti kaustale.  
-- Ära saada koodi ega andmeid pilve, kui õppija eesmärgiks on privaatsus/võrguühenduseta — hoia kogu torujuhe lokaalne.  
-- Sea realistlikud ootused SLM kvaliteedile; toetu rohkem tööriistadele ja RAG-ile kui mudeli meeldejäetud teadmistele.  
-- Pane tähele, et õppetunnil 17 puudub **Foundry Responses** lõpp-punkt, nii et pilve suitsutestimise tegevus ei kehti — valideeri, käivitades märkmiku kohapeal.  
+## Assistendi kaitsepiirded
+
+- Hoia iga faili/tööriista toiming liivakastiga piiratud projektikataloogis.
+- Ära saada koodi ega andmeid pilve, kui õppija seatud eesmärk on privaatsus või/võrguühenduseta töötamine — hoia kogu töövoog lokaalne.
+- Sea SLM-i kvaliteedi suhtes realistlikud ootused; toetu mudeli mällu talletatud teadmiste asemel tööriistadele ja RAG-ile.
+- Pane tähele, et 17. õppetunnil **puudub** Foundry Responses endpoint, seega pilve suitsutesti toiming ei kehti — valideeri, käivitades märkmiku lokaalselt.
 
 ---
 

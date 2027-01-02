@@ -1,22 +1,22 @@
-# GitHub MCP 服务器示例
+# Github MCP Server 示例
 
-## 描述
+## 说明
 
-这是为微软 Reactor 举办的 AI Agents 黑客松创建的演示。
+这是为 Microsoft Reactor 举办的 AI Agents Hackathon 创建的演示项目。
 
-这些工具用于根据用户的 GitHub 仓库推荐黑客松项目。
-具体做法如下：
+该工具用于根据用户的 Github 仓库推荐黑客马拉松项目。
+具体方式如下：
 
-1. **GitHub Agent** - 使用 GitHub MCP 服务器检索仓库及其相关信息。
-2. **Hackathon Agent** - 获取 GitHub Agent 提供的数据，并根据用户的项目、使用的语言以及 AI Agents 黑客松的项目赛道，提出创意黑客松项目构想。
-3. **Events Agent** - 根据黑客松代理的建议，活动代理将推荐 AI Agent 黑客松系列中的相关活动。
+1. **Github Agent** - 使用 Github MCP Server 获取仓库及其相关信息。
+2. **Hackathon Agent** - 获取 Github Agent 提供的数据，并根据用户的项目、所用语言以及 AI Agents Hackathon 的项目赛道，提出富有创意的黑客马拉松项目创意。
+3. **Events Agent** - 根据 Hackathon Agent 的建议，Events Agent 会从 AI Agent Hackathon 系列活动中推荐相关活动。
 ## 运行代码 
 
 ### 安装依赖项
 
-此可选的 Chainlit UI 使用 Chainlit 内置的 MCP 集成。Chainlit
-2.12.0 当前需要 `mcp<2`，而课程中的其他 MCP 示例使用
-MCP SDK 2.3.0。请在其独立的虚拟环境中运行此演示：
+此 Chainlit UI 为可选项，它使用 Chainlit 内置的 MCP 集成。Chainlit
+2.12.0 目前要求使用 `mcp<2`，而课程中的其他 MCP 示例使用
+MCP SDK 2.3.0。请在单独的虚拟环境中运行此演示：
 
 ```bash
 python -m venv .venv
@@ -27,9 +27,9 @@ python -m pip install -r requirements.txt
 
 ### 环境变量
 
-此演示使用 Microsoft Agent Framework、Azure OpenAI Service、GitHub MCP 服务器和 Azure AI Search。
+此演示使用 Microsoft Agent Framework、Azure OpenAI Service、Github MCP Server 和 Azure AI Search。
 
-确保已设置正确的环境变量，以便使用这些工具：
+请确保已正确设置环境变量，以便使用这些工具：
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -38,9 +38,9 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
-## 运行 Chainlit 服务器
+## 运行 Chainlit Server
 
-为了连接到 MCP 服务器，此演示使用 Chainlit 作为聊天界面。 
+为连接到 MCP Server，此演示使用 Chainlit 作为聊天界面。 
 
 要运行服务器，请在终端中使用以下命令：
 
@@ -48,31 +48,31 @@ AZURE_SEARCH_API_KEY=""
 chainlit run app.py -w
 ```
 
-这将启动 Chainlit 服务器（地址为 `localhost:8000`），并使用 `event-descriptions.md` 内容填充 Azure AI Search 索引。 
+这将启动 Chainlit 服务器，地址为 `localhost:8000` 并使用 `event-descriptions.md` 内容填充 Azure AI Search 索引。 
 
-## 连接到 MCP 服务器
+## 连接到 MCP Server
 
-要连接到 GitHub MCP 服务器，请点击“在此输入消息...”聊天框下方的“插头”图标：
+要连接到 Github MCP Server，请点击“在此输入消息...”聊天框下方的“插头”图标：
 
 ![MCP 连接](../../../../../translated_images/zh-CN/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-然后，点击“连接 MCP”以添加连接到 GitHub MCP 服务器的命令：
+然后，您可以点击“连接 MCP”，添加用于连接到 Github MCP Server 的命令：
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-将“[YOUR PERSONAL ACCESS TOKEN]”替换为你的实际个人访问令牌。 
+将“[YOUR PERSONAL ACCESS TOKEN]”替换为您自己的个人访问令牌。 
 
-连接后，你应该会看到插头图标旁边显示 (1)，以确认已连接。如果没有，请尝试使用 `chainlit run app.py -w` 重启 Chainlit 服务器。
+连接后，您应该会看到一个 (1) 显示在插头图标旁边，以确认已连接。如果没有，请尝试使用 `chainlit run app.py -w`.
 
 ## 使用演示 
 
-要启动推荐黑客松项目的代理工作流，你可以输入类似以下的消息： 
+要启动用于推荐黑客马拉松项目的智能体工作流，可以输入类似这样的消息： 
 
-“为 GitHub 用户 koreyspace 推荐黑客松项目”
+“为 Github 用户 koreyspace 推荐黑客马拉松项目”
 
-Router Agent 将分析你的请求，并确定由哪些代理（GitHub、Hackathon 和 Events）组合处理你的查询最为合适。这些代理协同工作，根据 GitHub 仓库分析、项目构思和相关技术活动提供全面的建议。
+Router Agent 会分析您的请求，并确定由哪些智能体组合 (GitHub、Hackathon 和 Events) 最适合处理您的查询。这些智能体会协同工作，根据 GitHub 仓库分析、项目构思和相关技术活动提供全面的推荐。
 
 ---
 

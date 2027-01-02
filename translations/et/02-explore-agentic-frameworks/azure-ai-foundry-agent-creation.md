@@ -1,20 +1,20 @@
-# Agendi loomine Microsoft Foundrys
+# Loo agent Microsoft Foundrys
 
-Selles harjutuses lood Microsoft Foundry projektis viibaagendi ja katsetad seda fiktiivse lennuinfoga. Foundry salvestab mudeli versiooni, juhised ja tööriistad ning käivitab viibaagendi tsükli, kui selle välja kutsud. See harjutus ei loo ühendust päris lennufirmaga ega broneeri lende.
+Selles harjutuses loote Microsoft Foundry projektis viibaagendi ja katsetate seda väljamõeldud lennuinfoga. Foundry salvestab mudeli versiooni, juhised ja tööriistad ning käivitab viibaagendi tsükli, kui selle välja kutsute. See harjutus ei ühendu päris lennufirmaga ega broneeri lende.
 
 ## Eeltingimused
 
-- Azure'i tellimus ja Microsoft Foundry projekt, milles on juurutatud vestlusmudel.
-- Projekti roll **Foundry User**. Järgi sisselogimiseks ja juurdepääsu kontrollimiseks juhiseid lehel [Kursuse seadistamine](../00-course-setup/README.md).
-- Sinu projekti regioonis saadaval mudelijuurutus. Mudeli kasutamine võib olla tasuline.
+- Azure'i tellimus ja Microsoft Foundry projekt, kus on juurutatud vestlusmudel.
+- Projekti roll **Foundry User** projektis. Järgige juhendit [Kursuse seadistamine](../00-course-setup/README.md) sisselogimiseks ja juurdepääsu kontrollimiseks.
+- Teie projekti piirkonnas saadaolev mudelijuurutus. Mudelikutsed võivad olla tasulised.
 
 ## Viibaagendi loomine
 
-1. Ava [Microsoft Foundry](https://ai.azure.com) ja vali oma projekt.
-2. Vali projekti avalehel jaotises **Agendi loomine** käsk **Loo agent**.
-3. Sisesta kordumatu agendi nimi, näiteks `flight-assistant-demo`.
-4. Vali juurutatud mudel.
-5. Lisa näiteks järgmised juhised:
+1. Avage [Microsoft Foundry](https://ai.azure.com) ja valige oma projekt.
+2. Projekti avalehel jaotises **Agendi loomine**, valige **Loo agent**.
+3. Sisestage kordumatu agendi nimi, näiteks `flight-assistant-demo`.
+4. Valige juurutatud mudel.
+5. Lisage näiteks järgmised juhised:
 
    ```text
    You are a helpful flight-information assistant for a fictional travel exercise.
@@ -24,39 +24,39 @@ Selles harjutuses lood Microsoft Foundry projektis viibaagendi ja katsetad seda 
    Fictional flight: Northstar 204, London to Paris, 10:30 departure.
    ```
 
-6. Vali **Loo**, et avada agendi mänguväljak. Vaata agendi määratlus üle ja salvesta see, kui seda küsitakse.
+6. Valige **Loo** viibaagendi mänguväljaku avamiseks. Vaadake agendi määratlus üle ja salvestage see, kui seda küsitakse.
 
-## Mitme vooruga vestluse katsetamine
+## Mitmevoorulise vestluse katsetamine
 
-1. Küsi: `What time does Northstar 204 depart?`
-2. Esita jätkuküsimus: `Which cities does it connect?`
-3. Veendu, et agent vastab fiktiivsete juhiste põhjal ja mõistab samas vestluses esitatud jätkuküsimust.
+1. Küsige: `What time does Northstar 204 depart?`
+2. Esitage jätkuküsimus: `Which cities does it connect?`
+3. Veenduge, et agent vastab väljamõeldud juhiste põhjal ja mõistab jätkuküsimust samas vestluses.
 
-Agendil puuduvad lennuandmed reaalajas. Selle vastused näitavad, kuidas juhistel põhinev viibaagent käitub; need ei ole reisiinfo.
+Agendil puuduvad reaalajas lennuandmed. Selle vastused näitavad, kuidas juhistega viibaagent käitub; need ei ole reisiteave.
 
-## Microsoft Copiloti käituskeskkonna eelvaate proovimine
+## Microsoft Copilot harnessi eelversiooni proovimine
 
-Microsoft Copiloti käituskeskkond on valikuline käituskeskkond **uue viibaagendi** jaoks, mitte eraldi agenditüüp. Selle proovimiseks portaalis loo teine viibaagent ja vali loomise ajal **Kasuta Microsoft Copiloti käituskeskkonda**. Praeguses eelvaates ei saa olemasolevat agenti sellele käituskeskkonnale üle viia.
+Microsoft Copilot harness on valikuline käituskeskkond **uue viibaagendi jaoks**, mitte eraldi agenditüüp. Selle proovimiseks portaalis looge veel üks viibaagent ja valige **Kasuta Microsoft Copilot harnessit** loomise ajal. Olemasolevat agenti ei saa praeguses eelversioonis sellele käituskeskkonnale ümber lülitada.
 
-Projekt peab asuma toetatud regioonis ja kasutama mudelit, mis toetab arutlemist ning tööriistade kasutamist. Eelvaade lubab vaikimisi kasutada eraldatud tööruumi tööriistu, järgides teenuse- ja organisatsioonipoliitikaid. Katseta fiktiivsete andmetega, tutvu eelvaate piirangutega [Copiloti käituskeskkonna juhendis](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) ning ära kasuta seda eelvaadet tootmistöökoormuste jaoks.
+Projekt peab asuma toetatud piirkonnas ja kasutama mudelit, mis toetab arutlemist ja tööriistakutseid. Eelversioon lubab vaikimisi kasutada eraldatud tööruumi tööriistu, arvestades teenuse ja organisatsiooni eeskirju. Katsetage väljamõeldud andmetega, vaadake eelversiooni piiranguid juhendist [Copilot harnessi juhend](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)ning ärge kasutage seda eelversiooni tootmiskoormuste jaoks.
 
-SDK kasutamiseks vaata käivitatavat [viibaagendi käituskeskkonna näidet](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). See loob kordumatu nimega agendi, kutsub selle välja agendipõhise Responses-lõpp-punkti kaudu ning eemaldab vestluse ja agendi.
+SDK-lahenduse kohta vaadake käivitatavat näidet [viibaagendi harnessi näide](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). See loob kordumatu nimega agendi, kutsub selle välja agendipõhise Responsesi lõpp-punkti kaudu ning kustutab vestluse ja agendi.
 
-## Oma koodi vajamisel vali majutatud agent
+## Valige majutatud agent, kui vajate oma koodi
 
-Majutatud agent kasutab teistsugust juurutusviisi: sina annad rakenduse koodi ja raamistiku ning Foundry käitab tulemuseks olevat teenust. Juurutamiseks on vaja projekti täiendavaid õigusi ja teenuse seadistamist; viibaagendi määratlus ega ainult kohalik `ResponsesHostServer` ei juuruta koodi.
+Majutatud agent on teistsugune juurutusviis: teie annate rakenduse koodi ja raamistiku ning Foundry käitab nende põhjal loodud teenust. Juurutamiseks on vaja projekti lisaõigusi ja teenuse täiendavat seadistamist; viibaagendi määratlus ega kohalik `ResponsesHostServer` üksi ei juuruta koodi.
 
-Järgi ajakohast [majutatud agendi kiirjuhendit](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ja selle [Microsoft Agent Frameworki Responses-näidet](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Selles kirjeldatakse projektiõigusi, mudeli ja jälituse eeltingimusi, juurutamist, väljakutsumist ning koristamist. Kohalike raamistikupõhiste agentide ja juurutatud agentide erinevuse kohta vaata [16. õppetundi](../16-deploying-scalable-agents/README.md).
+Järgige kehtivat juhendit [majutatud agendi kiirstart](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ja selle [Microsoft Agent Frameworki Responsesi näide](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Selles kirjeldatakse projekti õigusi, mudeli ja jälgimise eeltingimusi, juurutamist, väljakutsumist ja puhastamist. Kohalike raamistikuagentide ja juurutatud agentide erinevuse kohta vaadake [õppetundi 16](../16-deploying-scalable-agents/README.md).
 
-## Koristamine
+## Puhastamine
 
-Kui sa demoteenust enam ei vaja, kustuta ainult enda loodud demoagent. Jäta jagatud projekt ja mudelijuurutus alles, kui teised õppetunnid või õppijad neid kasutavad. SDK käituskeskkonna näidis eemaldab loodud versiooni ja vestluse automaatselt.
+Kui te demoagenti enam ei vaja, kustutage ainult enda loodud agent. Jätke jagatud projekt ja mudelijuurutus alles, kui neid kasutavad teised õppetunnid või õppijad. SDK harnessi näidis eemaldab loodud versiooni ja vestluse automaatselt.
 
-## Lisateave
+## Lisalugemist
 
 - [Viibaagendi loomine](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
 - [Viibaagendid Microsoft Foundrys](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
-- [Microsoft Copiloti käituskeskkonna kasutamine viibaagentidega (eelvaade)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Microsoft Copilot harnessi kasutamine viibaagentidega (eelversioon)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
 - [Majutatud agendi juurutamine](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
 - [Foundry rollipõhine juurdepääsu reguleerimine](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 

@@ -1,16 +1,16 @@
 # Tutorial-Muster
 
-Verwende diese Struktur für Lehrzwecke und Schritt-für-Schritt-Anleitungen:
+Verwende diese Struktur für Anleitungen und Schritt-für-Schritt-Erklärungen:
 
-- Zielgruppe, Voraussetzungen und Lernziele: Gib an, für wen es gedacht ist, liste auf, was sie bereits wissen sollten, und beschreibe, was sie am Ende können werden.
-- Gliederung: Gib eine kurze nummerierte Übersicht, damit Leser sie überfliegen können.
-- Schritt-für-Schritt-Ablauf: Kombiniere eine kurze Markdown-Erklärung mit einer kleinen Codezelle, die eigenständig ausführbar ist, und einer kurzen Interpretation des Ergebnisses.
-- Übungen: Füge mindestens eine Übung hinzu, die das Schlüsselkonzept vertieft, und stelle in der nächsten Zelle ein Lösungsgerüst bereit.
-- Fallstricke und Erweiterungen: Nenne einen häufigen Fehler und wie man ihn behebt, und schlage eine optionale Erweiterung für neugierige Leser vor.
+- Zielgruppe, Voraussetzungen und Lernziele: Gib an, für wen der Inhalt gedacht ist, liste auf, was die Leser bereits wissen sollten, und nenne, was sie am Ende können werden.
+- Gliederung: Stelle eine kurze nummerierte Gliederung bereit, damit Leser den Inhalt schnell überfliegen können.
+- Schritt-für-Schritt-Ablauf: Kombiniere eine kurze Markdown-Erklärung mit einer kleinen, eigenständig ausführbaren Code-Zelle und einer knappen Interpretation des Ergebnisses.
+- Übungen: Füge mindestens eine Übung hinzu, die das Schlüsselkonzept festigt, und stelle in der nächsten Zelle eine Lösungsvorlage bereit.
+- Stolperfallen und Erweiterungen: Weise auf einen häufigen Fehler und seine Behebung hin und schlage eine optionale Erweiterung für neugierige Leser vor.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Haftungsausschluss:
-Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, weisen wir darauf hin, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ausgangssprache ist als maßgebliche Quelle zu betrachten. Für kritische Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die sich aus der Nutzung dieser Übersetzung ergeben.
+**Haftungsausschluss**:
+Dieses Dokument wurde mit dem KI-Übersetzungsdienst [Co-op Translator](https://github.com/Azure/co-op-translator) übersetzt. Obwohl wir uns um Genauigkeit bemühen, beachten Sie bitte, dass automatisierte Übersetzungen Fehler oder Ungenauigkeiten enthalten können. Das Originaldokument in seiner Ursprungssprache gilt als maßgebliche Quelle. Bei kritischen Informationen wird eine professionelle menschliche Übersetzung empfohlen. Wir übernehmen keine Haftung für Missverständnisse oder Fehlinterpretationen, die aus der Verwendung dieser Übersetzung entstehen.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

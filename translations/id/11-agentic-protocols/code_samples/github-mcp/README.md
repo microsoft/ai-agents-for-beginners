@@ -2,20 +2,20 @@
 
 ## Deskripsi
 
-Demo ini dibuat untuk AI Agents Hackathon yang diselenggarakan melalui Microsoft Reactor.
+Ini adalah demo yang dibuat untuk AI Agents Hackathon yang diselenggarakan melalui Microsoft Reactor.
 
-Alat ini digunakan untuk merekomendasikan proyek hackathon berdasarkan repositori Github pengguna.
-Ini dilakukan dengan:
+Alat ini digunakan untuk merekomendasikan proyek hackathon berdasarkan repo Github pengguna.
+Caranya:
 
-1. **Agen Github** - Menggunakan Server MCP Github untuk mengambil repositori dan informasi tentang repositori tersebut.
-2. **Agen Hackathon** - Mengambil data dari Agen Github dan menghasilkan ide proyek hackathon yang kreatif berdasarkan proyek, bahasa yang digunakan pengguna, serta jalur proyek untuk hackathon AI Agents.
-3. **Agen Acara** - Berdasarkan saran dari agen hackathon, agen acara akan merekomendasikan acara yang relevan dari rangkaian AI Agent Hackathon.
+1. **Agen Github** - Menggunakan Server MCP Github untuk mengambil repo dan informasi tentang repo tersebut.
+2. **Agen Hackathon** - Mengambil data dari Agen Github dan menghasilkan ide proyek hackathon kreatif berdasarkan proyek, bahasa pemrograman yang digunakan pengguna, dan jalur proyek untuk AI Agents Hackathon.
+3. **Agen Events** - Berdasarkan saran agen hackathon, agen events akan merekomendasikan acara yang relevan dari rangkaian AI Agent Hackathon.
 ## Menjalankan kode 
 
-### Memasang dependensi
+### Menginstal dependensi
 
 UI Chainlit opsional ini menggunakan integrasi MCP bawaan Chainlit. Chainlit
-2.12.0 saat ini memerlukan `mcp<2`, sementara sampel MCP lain dalam kursus menggunakan
+2.12.0 saat ini memerlukan `mcp<2`, sedangkan contoh MCP lainnya dalam kursus ini menggunakan
 MCP SDK 2.3.0. Jalankan demo ini di lingkungan virtualnya sendiri:
 
 ```bash
@@ -29,7 +29,7 @@ python -m pip install -r requirements.txt
 
 Demo ini menggunakan Microsoft Agent Framework, Azure OpenAI Service, Server MCP Github, dan Azure AI Search.
 
-Pastikan Anda telah mengatur variabel lingkungan yang sesuai untuk menggunakan alat-alat ini:
+Pastikan variabel lingkungan yang sesuai telah diatur untuk menggunakan alat-alat ini:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -48,7 +48,7 @@ Untuk menjalankan server, gunakan perintah berikut di terminal Anda:
 chainlit run app.py -w
 ```
 
-Ini akan memulai server Chainlit Anda di `localhost:8000` serta mengisi Indeks Azure AI Search Anda dengan konten `event-descriptions.md`. 
+Ini seharusnya menjalankan server Chainlit Anda pada `localhost:8000` sekaligus mengisi Indeks Azure AI Search Anda dengan `event-descriptions.md` konten. 
 
 ## Menghubungkan ke Server MCP
 
@@ -56,15 +56,15 @@ Untuk terhubung ke Server MCP Github, pilih ikon "colokan" di bawah kotak obrola
 
 ![Koneksi MCP](../../../../../translated_images/id/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Dari sana, Anda dapat mengeklik "Hubungkan MCP" untuk menambahkan perintah yang menghubungkan ke Server MCP Github:
+Dari sana, Anda dapat mengeklik "Connect an MCP" untuk menambahkan perintah agar terhubung ke Server MCP Github:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Ganti "[TOKEN AKSES PRIBADI ANDA]" dengan Token Akses Pribadi Anda yang sebenarnya. 
+Ganti "[YOUR PERSONAL ACCESS TOKEN]" dengan Token Akses Pribadi Anda yang sebenarnya. 
 
-Setelah terhubung, Anda akan melihat angka (1) di sebelah ikon colokan sebagai konfirmasi bahwa koneksi berhasil. Jika tidak, coba mulai ulang server chainlit dengan `chainlit run app.py -w`.
+Setelah terhubung, Anda akan melihat tanda (1) di samping ikon colokan untuk memastikan bahwa koneksi telah berhasil. Jika tidak, coba mulai ulang server chainlit dengan `chainlit run app.py -w`.
 
 ## Menggunakan Demo 
 
@@ -72,7 +72,7 @@ Untuk memulai alur kerja agen yang merekomendasikan proyek hackathon, Anda dapat
 
 "Rekomendasikan proyek hackathon untuk pengguna Github koreyspace"
 
-Agen Router akan menganalisis permintaan Anda dan menentukan kombinasi agen (GitHub, Hackathon, dan Acara) yang paling sesuai untuk menangani pertanyaan Anda. Para agen bekerja sama untuk memberikan rekomendasi komprehensif berdasarkan analisis repositori GitHub, pengembangan ide proyek, dan acara teknologi yang relevan.
+Router Agent akan menganalisis permintaan Anda dan menentukan kombinasi agen mana (GitHub, Hackathon, dan Events) yang paling sesuai untuk menangani kueri Anda. Para agen bekerja sama untuk memberikan rekomendasi menyeluruh berdasarkan analisis repositori GitHub, ide proyek, dan acara teknologi yang relevan.
 
 ---
 

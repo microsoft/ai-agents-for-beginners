@@ -1,23 +1,23 @@
-# 🤝 Enterprise-workflowsystemen met meerdere agents (.NET)
+# Workflow-systemen voor meerdere agents in ondernemingen (.NET)
 
 ## 📋 Leerdoelen
 
-Dit notitieboekje laat zien hoe je geavanceerde workflowsystemen met meerdere agents op ondernemingsniveau bouwt met behulp van het Microsoft Agent Framework in .NET met Microsoft Foundry (Responses API). Je leert meerdere gespecialiseerde agents te orkestreren die via gestructureerde workflows samenwerken, en daarbij de ondernemingsfuncties van .NET te benutten voor productierijpe oplossingen.
+In dit notebook zie je hoe je geavanceerde multi-agentsystemen voor ondernemingen bouwt met het Microsoft Agent Framework in .NET en Microsoft Foundry (Responses API). Je leert hoe je meerdere gespecialiseerde agents orkestreert die samenwerken via gestructureerde workflows, waarbij je de enterprisefuncties van .NET benut voor productierijpe oplossingen.
 
-**Mogelijkheden van systemen met meerdere agents op ondernemingsniveau die je gaat bouwen:**
+**Enterprisefunctionaliteit voor meerdere agents die je gaat bouwen:**
 - 👥 **Samenwerking tussen agents**: Typeveilige coördinatie van agents met validatie tijdens het compileren
 - 🔄 **Workfloworkestratie**: Declaratieve workflowdefinitie met de asynchrone patronen van .NET
-- 🎭 **Rolspecialisatie**: Sterk getypeerde persoonlijkheden en expertisedomeinen van agents
-- 🏢 **Integratie op ondernemingsniveau**: Productierijpe patronen met monitoring en foutafhandeling
+- 🎭 **Specialisatie van rollen**: Sterk getypeerde persoonlijkheden en expertisedomeinen voor agents
+- 🏢 **Integratie in bedrijfsomgevingen**: Productierijpe patronen met monitoring en foutafhandeling
 
 ## ⚙️ Vereisten en installatie
 
-De agents in dit voorbeeld worden binnen het proces uitgevoerd. Ze roepen de Responses API van het project aan voor modelinferentie; het zijn geen agentversies die in Foundry zijn geregistreerd. Sommige Responses- en tooltypen in de vastgezette SDK-pakketten zijn experimenteel; in de voorbeelden wordt expliciet gekozen voor het gebruik van deze diagnostische meldingen.
+De agents in dit voorbeeld worden uitgevoerd in hetzelfde proces. Ze gebruiken de Responses API van het project voor modelinferentie; het zijn geen geregistreerde agentversies in Foundry. In de vastgezette SDK-pakketten zijn sommige Responses- en tooltypen experimenteel; de voorbeelden schakelen expliciet in op de bijbehorende diagnostische meldingen.
 
 **Ontwikkelomgeving:**
 - .NET 10 SDK of hoger
-- Visual Studio met ondersteuning voor .NET 10 of VS Code met de C#-extensie
-- Microsoft Foundry-project met een modelimplementatie die Responses ondersteunt; meld je aan met `az login`
+- Visual Studio met ondersteuning voor .NET 10 of VS Code met C# extensie
+- Microsoft Foundry-project met een modeldeployment die Responses ondersteunt; meld je aan met `az login`
 
 **Vereiste NuGet-pakketten:**
 ```xml
@@ -37,9 +37,9 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Codevoorbeeld
 
-De volledige werkende code voor deze les staat in het bijbehorende C#-bestand: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+De volledige werkende code voor deze les is beschikbaar in het bijbehorende C# bestand: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Het voorbeeld uitvoeren:
+Voer het voorbeeld als volgt uit:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -57,31 +57,31 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Wat dit voorbeeld laat zien
 
-Dit workflowsysteem met meerdere agents maakt een hotelreisaanbevelingsdienst met twee gespecialiseerde agents:
+Dit multi-agentworkflowsysteem biedt een hotel- en reisaanbevelingsdienst met twee gespecialiseerde agents:
 
-1. **FrontDesk-agent**: Een reisagent die activiteiten en locaties aanbeveelt
-2. **Concierge-agent**: Beoordeelt aanbevelingen om authentieke ervaringen buiten de toeristische gebaande paden te waarborgen
+1. **FrontDesk-agent**: Een reisagent die aanbevelingen doet voor activiteiten en locaties
+2. **Concierge-agent**: Beoordeelt de aanbevelingen om ervoor te zorgen dat de ervaringen authentiek zijn en niet toeristisch
 
 De agents werken samen in een workflow waarin:
-- De FrontDesk-agent het initiële reisverzoek ontvangt
+- De FrontDesk-agent het oorspronkelijke reisverzoek ontvangt
 - De Concierge-agent de aanbeveling beoordeelt en verfijnt
-- De workflow antwoorden in realtime streamt
+- De workflow reacties in realtime streamt
 
-## Kernconcepten
+## Belangrijke concepten
 
 ### Coördinatie van agents
-Het voorbeeld laat typeveilige coördinatie van agents zien met behulp van het Microsoft Agent Framework, met validatie tijdens het compileren.
+Het voorbeeld laat zien hoe je agents typeveilig coördineert met het Microsoft Agent Framework, met validatie tijdens het compileren.
 
 ### Workfloworkestratie
-Gebruikt declaratieve workflowdefinitie met de asynchrone patronen van .NET om meerdere agents in een pijplijn met elkaar te verbinden.
+Maakt gebruik van declaratieve workflowdefinitie en de asynchrone patronen van .NET om meerdere agents in een pipeline met elkaar te verbinden.
 
-### Streaming van antwoorden
-Implementeert realtime streaming van antwoorden van agents met behulp van asynchrone enumerables en een gebeurtenisgestuurde architectuur.
+### Gestreamde reacties
+Implementeert het streamen van agentreacties in realtime met asynchrone enumerables en een gebeurtenisgestuurde architectuur.
 
-### Integratie op ondernemingsniveau
+### Integratie in bedrijfsomgevingen
 Toont productierijpe patronen, waaronder:
-- Configuratie van omgevingsvariabelen
-- Veilige beheer van referenties
+- Configuratie met omgevingsvariabelen
+- Veilig beheer van referenties
 - Foutafhandeling
 - Asynchrone gebeurtenisverwerking
 

@@ -1,21 +1,25 @@
-**Agentje, specifični za proces podpore strankam**:
+**Agenti, značilni za proces podpore strankam**:
 
-- **Agent stranke**: Ta agent predstavlja stranko in je odgovoren za začetek procesa podpore.
-- **Agent podpore**: Ta agent predstavlja proces podpore in je odgovoren za zagotavljanje pomoči stranki.
-- **Agent eskalacije**: Ta agent predstavlja proces eskalacije in je odgovoren za prenos težav na višjo raven podpore.
-- **Agent reševanja**: Ta agent predstavlja proces reševanja in je odgovoren za odpravo vseh težav, ki se pojavijo med procesom podpore.
-- **Agent povratnih informacij**: Ta agent predstavlja proces zbiranja povratnih informacij in je odgovoren za zbiranje mnenj strank.
-- **Agent obveščanja**: Ta agent predstavlja proces obveščanja in je odgovoren za pošiljanje obvestil stranki v različnih fazah procesa podpore.
-- **Agent analitike**: Ta agent predstavlja proces analitike in je odgovoren za analizo podatkov, povezanih s procesom podpore.
-- **Agent revizije**: Ta agent predstavlja proces revizije in je odgovoren za pregled procesa podpore, da se zagotovi pravilno izvajanje.
-- **Agent poročanja**: Ta agent predstavlja proces poročanja in je odgovoren za pripravo poročil o procesu podpore.
-- **Agent znanja**: Ta agent predstavlja proces upravljanja znanja in je odgovoren za vzdrževanje baze znanja, povezane s procesom podpore.
-- **Agent varnosti**: Ta agent predstavlja proces varnosti in je odgovoren za zagotavljanje varnosti procesa podpore.
-- **Agent kakovosti**: Ta agent predstavlja proces zagotavljanja kakovosti in je odgovoren za zagotavljanje kakovosti procesa podpore.
-- **Agent skladnosti**: Ta agent predstavlja proces skladnosti in je odgovoren za zagotavljanje, da proces podpore ustreza predpisom in politikam.
-- **Agent usposabljanja**: Ta agent predstavlja proces usposabljanja in je odgovoren za izobraževanje agentov podpore o tem, kako pomagati strankam.
+- **Agent za stranke**: Ta agent predstavlja stranko in je odgovoren za začetek postopka podpore.
+- **Agent za podporo**: Ta agent predstavlja postopek podpore in je odgovoren za zagotavljanje pomoči stranki.
+- **Agent za eskalacijo**: Ta agent predstavlja postopek eskalacije in je odgovoren za posredovanje težav na višjo raven podpore.
+- **Agent za reševanje**: Ta agent predstavlja postopek reševanja in je odgovoren za reševanje morebitnih težav, ki se pojavijo med postopkom podpore.
+- **Agent za povratne informacije**: Ta agent predstavlja postopek zbiranja povratnih informacij in je odgovoren za zbiranje povratnih informacij stranke.
+- **Agent za obvestila**: Ta agent predstavlja postopek obveščanja in je odgovoren za pošiljanje obvestil stranki v različnih fazah postopka podpore.
+- **Analitični agent**: Ta agent predstavlja analitični postopek in je odgovoren za analizo podatkov, povezanih s postopkom podpore.
+- **Revizijski agent**: Ta agent predstavlja revizijski postopek in je odgovoren za revizijo postopka podpore, da zagotovi njegovo pravilno izvajanje.
+- **Agent za poročanje**: Ta agent predstavlja postopek poročanja in je odgovoren za pripravo poročil o postopku podpore.
+- **Agent za znanje**: Ta agent predstavlja postopek upravljanja znanja in je odgovoren za vzdrževanje zbirke znanja z informacijami, povezanimi s postopkom podpore.
+- **Varnostni agent**: Ta agent predstavlja varnostni postopek in je odgovoren za zagotavljanje varnosti postopka podpore.
+- **Agent za kakovost**: Ta agent predstavlja postopek zagotavljanja kakovosti in je odgovoren za zagotavljanje kakovosti postopka podpore.
+- **Agent za skladnost**: Ta agent predstavlja postopek zagotavljanja skladnosti in je odgovoren za zagotavljanje, da je postopek podpore skladen s predpisi in politikami.
+- **Agent za usposabljanje**: Ta agent predstavlja postopek usposabljanja in je odgovoren za usposabljanje podpornih agentov o tem, kako pomagati strankam.
 
-To je nekaj agentov, je bilo to več ali manj, kot ste pričakovali?
+To je kar nekaj agentov. Je bilo to več ali manj, kot ste pričakovali?
 
-**Omejitev odgovornosti**:  
-Ta dokument je bil preveden z uporabo storitve za avtomatski prevod AI [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas opozarjamo, da lahko avtomatski prevodi vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku velja za avtoritativni vir. Za pomembne informacije priporočamo strokovni človeški prevod. Za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda, ne odgovarjamo.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Omejitev odgovornosti**:
+Ta dokument je bil preveden z uporabo AI prevajalske storitve [Co-op Translator](https://github.com/Azure/co-op-translator). Čeprav si prizadevamo za natančnost, vas prosimo, da upoštevate, da avtomatizirani prevodi lahko vsebujejo napake ali netočnosti. Izvirni dokument v njegovem izvirnem jeziku je treba obravnavati kot avtoritativni vir. Za kritične informacije je priporočljiv strokovni človeški prevod. Ne odgovarjamo za morebitna nesporazume ali napačne interpretacije, ki izhajajo iz uporabe tega prevoda.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,33 +1,45 @@
 # エージェントのスモークテスト
 
-このフォルダーには、 <strong>スモークテスト用カタログ</strong> コースで構築するエージェント向けのものが含まれています。
-スモークテストとは、 **デプロイ済みの Microsoft Foundry ホスト型
-エージェント** にアクセスでき、応答があり、最も基本的なプロンプトの
-要件に従っていることを確認する、低コストですばやいチェックです。これは最初の関門であり、レッスン
-で学ぶ完全な評価 [レッスン10](../10-ai-agents-production/README.md) と
-[レッスン16](../16-deploying-scalable-agents/README.md).
+## ノートブックランナーの回帰チェック
 
-で学ぶパイプラインの代わりにはなりません。カタログは [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
-GitHub Action から、 [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
-ワークフローを介して利用されます。
+次を実行 `python -m unittest discover -s tests -p test_validate_notebooks.py` を使って
+PATH 上の PowerShell (`pwsh`) を使います。これらのオフラインチェックではスタブインタープリターと
+一時的なノートブックを使用します。ノートブックのセルは実行せず、Azure の資格情報も使用せず、
+コースの依存関係も必要ありません。実行には明示的な
+信頼と選択が必要である一方、 `-List` Python は決して起動しないことを確認します。実際のノートブック実行は
+別途行います。まずランナーと選択したノートブックを確認してください。詳細は
+「 [検証ガイド](../.agents/skills/testing-course-samples/SKILL.md).
+
+## ホステッドエージェントのスモークテスト
+
+このフォルダーには、 <strong>スモークテスト用カタログが</strong> コースで構築するエージェント向けに格納されています。
+スモークテストとは、 **デプロイ済みの Microsoft Foundry ホステッド
+エージェントが** 到達可能で、応答し、最も基本的なプロンプトの
+要件に従っていることを確認する、手軽で素早いチェックです。これは最初の関門であり、学習する
+完全な評価パイプラインの [レッスン 10](../10-ai-agents-production/README.md) や
+[レッスン 16](../16-deploying-scalable-agents/README.md).
+
+カタログは、次の [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+GitHub Action を通じて [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
+ワークフローから使用されます。
 
 ## 実行方法
 
-1. <strong>レッスンのエージェントを</strong> Microsoft Foundry にホスト型エージェントとしてデプロイします (参照：
-   デプロイのワークフローについてはレッスン16)。 <strong>エージェント名</strong> と
-   **Foundry プロジェクトのエンドポイント**.
-2. をリポジトリシークレットに追加します (［Settings → Secrets and variables → Actions］):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`。フェデレーション ID はデプロイ済みエージェントを呼び出すだけです。
-   を割り当てます **Foundry Agent Consumer**
-   をエージェントのスコープで割り当てます。複数のエージェントをテストする場合は、プロジェクトのスコープで割り当ててください。開発者の
-   ロールは **Foundry User** 必要ありません。 [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
-3. を参照してください。 **［Actions］** タブから、 **Smoke-test hosted agents** を実行し、レッスンに対応する
-   `tests_file` を選択して、一致する `agent_name` と
+1. <strong>レッスンのエージェントを</strong> Microsoft Foundry にホステッドエージェントとしてデプロイします (。
+   デプロイの手順はレッスン 16 を参照してください)。 <strong>エージェント名</strong> と
+   **Foundry プロジェクトのエンドポイントを控えてください**.
+2. 次のリポジトリシークレットを追加します (設定 → シークレットと変数 → Actions):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`。フェデレーション
+   ID はデプロイ済みエージェントの呼び出しのみを行います。 **Foundry Agent Consumer**
+   をエージェントスコープで割り当てるか、複数のエージェントをテストする場合はプロジェクトスコープで割り当ててください。開発者の
+   ロールは **Foundry User** 必要ありません。詳細は [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. 「 **Actions** 」タブから、 <strong>ホステッドエージェントのスモークテスト</strong> を実行し、
+   `tests_file` レッスンに対応するものを選択して、一致する `agent_name` と
    `project_endpoint`.
 
-## を指定します。
+## を入力します。カタログ → レッスン → エージェント名
 
-| カタログ | レッスン | エージェントのデプロイ先 |
+| カタログ | レッスン | デプロイ先 |
 |---------|--------|-----------------|
 | [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – AI エージェント入門](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
 | [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – ツールの使用](../04-tool-use/README.md) | `TravelToolAgent` |
@@ -36,36 +48,36 @@ GitHub Action から、 [`.github/workflows/smoke-test.yml`](../../../.github/wo
 
 ## スモークテストがあるレッスン
 
-スモークテストは、既知の内容と照合して <strong>エージェントをデプロイし</strong> テキストの返信を
-検証できるレッスンで実施します。概念を学ぶレッスン、ローカルでのみ実行するレッスン、
-または非決定的な創作出力を生成するレッスンは、意図的に対象外としています。
+スモークテストの対象となるのは、 **エージェントをデプロイし、** そのテキスト応答を既知のコンテンツと
+照合できるレッスンです。概念の学習を目的とするもの、ローカルでのみ実行するもの、
+または非決定的な創作物を生成するものは、意図的に対象外としています。
 
-- **レッスン17 (ローカル AI エージェントの作成)** はワークステーション上だけで実行され、
-  Foundry Local を使うため、 <strong>公開</strong> された Foundry Responses エンドポイントがありません。そのため、この
-  アクションの対象外です。ノートブックをローカルで実行して検証してください。
-- 設計パターンと理論のレッスン (02, 03, 06, 07, 09, 12) には、スモークテスト用にデプロイできるエージェントが
-  単一で含まれているわけではありません。
+- **レッスン 17 (ローカル AI エージェントの作成)** はワークステーション上で完全に実行され、
+  Foundry Local を使用しますが、 **Foundry Responses エンドポイントを** 公開しないため、この
+  アクションの対象ではありません。ノートブックをローカルで実行して検証してください。
+- 設計パターンと理論を扱うレッスンには、 (02, 03, 06, 07, 09, 12) スモークテスト可能なデプロイ対象エージェントが
+  1 つも含まれていません。
 
-## カタログのスキーマ (クイックリファレンス)
+## カタログスキーマ (クイックリファレンス)
 
 各カタログは、トップレベルに `tests` 配列を持つ JSON ドキュメントです。各エントリは
-1 つのプロンプトを POST し、返信を検証します。
+1 つのプロンプトを POST し、応答を検証します。
 
 | フィールド | 意味 |
 |-------|---------|
 | `id` | ログに出力される一意のステップ識別子。 |
-| `description` | 人が読める目的。 |
+| `description` | 人が読める形式の目的。 |
 | `prompt` | エージェントに送信するメッセージ。 |
-| `assertions.status` | 期待する HTTP ステータス (既定値は 200). |
-| `assertions.contains_any` | 返信に次の部分文字列のいずれかが含まれていれば合格。 |
-| `assertions.contains_all` | 返信に次のすべての部分文字列が含まれていれば合格。 |
-| `assertions.contains_none` | 返信に次の部分文字列がいずれも含まれていなければ合格。 |
-| `save_response_id_as` | 後続のマルチターンステップ用に返信 ID を保存します。 |
-| `use_previous_response_id` | 保存済みの返信 ID に連結して、このターンを送信します。 |
+| `assertions.status` | 想定される HTTP ステータス (既定値は 200). |
+| `assertions.contains_any` | 応答に次の部分文字列のいずれかが含まれていれば合格。 |
+| `assertions.contains_all` | 応答に次のすべての部分文字列が含まれていれば合格。 |
+| `assertions.contains_none` | 応答に次の部分文字列がどれも含まれていなければ合格。 |
+| `save_response_id_as` | 後続の複数ターンのステップで使用するために、応答 ID を保存します。 |
+| `use_previous_response_id` | 保存済みの応答 ID に連鎖させて、このターンを送信します。 |
 
-アサーションでは大文字と小文字を区別せず、部分文字列をチェックします。
-[アクションのドキュメント](https://github.com/marketplace/actions/ai-smoke-test) を参照してください。
-Foundry が管理する会話リソースを含む完全なスキーマについて説明しています。
+検証では大文字と小文字を区別しない部分文字列チェックを行います。詳細は
+[アクションのドキュメント](https://github.com/marketplace/actions/ai-smoke-test) で
+Foundry が管理する会話リソースを含む完全なスキーマを確認してください。
 
 ---
 

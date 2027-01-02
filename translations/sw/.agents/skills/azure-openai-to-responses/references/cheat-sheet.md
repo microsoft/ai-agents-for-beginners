@@ -1,8 +1,8 @@
-# Jinsi ya Kutumia Responses API (Python + Azure OpenAI)
+# Karatasi ya Marejeo ya Responses API (Python + Azure OpenAI)
 
-> Vibonye vyote hapa chini vinadhani `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` na `client` tayari imesanifiwa (angalia usanidi wa mteja).
+> Vipande vyote vya msimbo hapa chini vinadhania kuwa `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` na `client` tayari vimeanzishwa (angalia usanidi wa mteja).
 
-## Ombi la Msingi
+## Ombi la msingi
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Usanidi wa Mteja — EntraID (inapendekezwa)
+## Usanidi wa mteja — EntraID (unaopendekezwa)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Usanidi wa Mteja — API key
+## Usanidi wa mteja — ufunguo wa API
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Usanidi wa Mteja Asynchronous — EntraID
+## Usanidi wa mteja asinkroni — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Usanidi wa Mteja Asynchronous — EntraID na tenant wazi (multi-tenant)
+## Usanidi wa mteja asinkroni — EntraID wenye mpangaji aliyebainishwa wazi (wa wapangaji wengi)
 
-Wakati rasilimali ya Azure OpenAI iko kwenye **tenant tofauti** na chaguo-msingi, pita `tenant_id` wazi kwa cheti. Hii ni kawaida katika mazingira ya maendeleo/mtihani ambapo tenant ya msanidi programu ni tofauti na tenant ya rasilimali.
+Wakati rasilimali ya Azure OpenAI iko katika **mpangaji tofauti** na ule wa chaguomsingi, pitisha `tenant_id` waziwazi kwenye kitambulisho. Hili ni jambo la kawaida katika mazingira ya uendelezaji/na majaribio ambapo mpangaji wa nyumbani wa msanidi hutofautiana na mpangaji wa rasilimali.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential kwa uzalishaji (Azure Container Apps, App Service, n.k.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # utambulisho wa msimamizi uliotengwa kwa mtumiaji
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential kwa maendeleo ya ndani — tenant_id mahususi ni muhimu
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Mnyororo: jaribu kwanza utambulisho wa msimamizi, kisha rudi kwenye azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Uhamisho wa mteja asynch — kabla/baada
+## Uhamishaji wa mteja asinkroni — kabla/baada
 
-Kabla (imeachwa nusu):
+Kabla (iliyopitwa na wakati):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Uhamisho wa usawazishaji kamili — kabla/baada
+## Uhamishaji kamili wa usawazishaji — kabla/baada
 
-Kabla (mila — Azure OpenAI Chat Completions):
+Kabla (urithi — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Baada (Responses API — mstari wa mwisho wa Azure OpenAI v1):
+Baada (Responses API — endpoint ya Azure OpenAI v1):
 ```python
 from openai import OpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Kuendesha mfululizo (sync)
+## Utiririshaji (sawazishaji)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # mstari mpya mwishoni
+        print()  # newline at end
 ```
 
-## Kuendesha mfululizo (async)
+## Utiririshaji (asinkroni)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Kivinjari cha wavuti kinapitisha mfululizo — muundo kutoka backend hadi frontend
+## Utiririshaji wa programu ya wavuti — muundo wa nyuma-mbele
 
-Wakati unahama app ya wavuti inayotiririsha SSE/JSONL hadi frontend, **muundo wa serialization wa backend** hubadilika. Tengeneza maelezo mapya ya backend ili kuhifadhi muundo wa upatikanaji wa frontend ili frontend isihitaji mabadiliko.
+Unapohamisha programu ya wavuti inayotiririsha SSE/JSONL hadi sehemu ya mbele, **muundo wa usanifu wa sehemu ya nyuma** hubadilika. Buni matokeo mapya ya sehemu ya nyuma ili yahifadhi njia za ufikiaji zilizopo za sehemu ya mbele, ili sehemu ya mbele isihitaji mabadiliko.
 
-**Kabla** — Backend ya Chat Completions kawaida ilisera kila kipande cha `choices[0]` cha kamusi:
+**Kabla** — sehemu ya nyuma ya Chat Completions kwa kawaida iliweka kila kipande katika muundo wa `choices[0]` dict:
 ```python
-# Kale: kamusi iliyoorodheshwa kamili ya uchaguzi kwa kila kipande
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Frontend husoma: `response.delta.content` (njia ndefu ndani ya kitu cha chaguo).
+Sehemu ya mbele ilisoma: `response.delta.content` (njia ya kina ndani ya kitu cha choice).
 
-**Baada** — Backend ya Responses API hutoa muundo mdogo unaohifadhi njia ile ile ya upatikanaji wa frontend:
+**Baada** — sehemu ya nyuma ya Responses API hutoa muundo mdogo unaohifadhi njia ileile ya ufikiaji ya sehemu ya mbele:
 ```python
-# Mpya: tooa tu kile ambacho sehemu ya mbele inahitaji
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Frontend bado husoma `response.delta.content` — **hakuna mabadiliko yanayohitajika kwa frontend**.
+Sehemu ya mbele bado husoma `response.delta.content` — **hakuna mabadiliko ya sehemu ya mbele yanayohitajika**.
 
-> **Uelewa wa msingi**: Muundo wa kuendesha mfululizo wa Responses API (`event.type` + `event.delta`) ni tofauti kabisa na Chat Completions (`chunk.choices[0].delta.content`). Lakini mkataba wako kutoka backend hadi frontend ni wako kuufafanua. Tengeneza maelezo ya backend ili yalingane na yale yanayotarajiwa na frontend.
+> **Jambo kuu**: Muundo wa utiririshaji wa Responses API (`event.type` + `event.delta`) ni tofauti kimsingi na Chat Completions (`chunk.choices[0].delta.content`). Hata hivyo, mkataba wako kati ya sehemu ya nyuma na ya mbele ni wako kuubainisha. Tengeneza matokeo ya sehemu ya nyuma ili yalingane na matarajio ya sehemu ya mbele yaliyopo.
 
-## Mfuatano wa matukio ya mfululizo
+## Mfuatano wa matukio ya utiririshaji
 
-Wakati `stream: true`, API hutoka matukio kwa mpangilio huu:
-1. `response.created` – kitu cha majibu kimeanzishwa
+Wakati `stream: true`, API hutoa matukio kwa mpangilio huu:
+1. `response.created` – kitu cha response kimeanzishwa
 2. `response.in_progress` – uzalishaji umeanza
-3. `response.output_item.added` – kipengele cha matokeo kimeundwa
+3. `response.output_item.added` – kipengee cha matokeo kimeundwa
 4. `response.content_part.added` – sehemu ya maudhui imeanza
-5. `response.output_text.delta` – vipande vya maandishi (vingi, kila kikiwa na `delta: string`)
+5. `response.output_text.delta` – vipande vya maandishi (vingi, kila kimoja kina `delta: string`)
 6. `response.output_text.done` – uzalishaji wa maandishi umekamilika
 7. `response.content_part.done` – sehemu ya maudhui imekamilika
-8. `response.output_item.done` – kipengele cha matokeo kimekamilika
-9. `response.completed` – jibu kamili limekamilika
+8. `response.output_item.done` – kipengee cha matokeo kimekamilika
+9. `response.completed` – response nzima imekamilika
 
-Kwa kuendesha mfululizo wa maandishi wa msingi, shughulikia tu `response.output_text.delta` (kwa vipande vya maandishi) na `response.completed` (kwa kumaliza).
+Kwa utiririshaji wa maandishi wa msingi, shughulikia tu `response.output_text.delta` (kwa vipande vya maandishi) na `response.completed` (kwa ukamilishaji).
 
-## Usimamizi wa makosa ya uelekevu wa mfululizo katika apps za wavuti
+## Kushughulikia hitilafu za utiririshaji katika programu za wavuti
 
-Wakati uko kwenye uelekevu wa mfululizo katika app ya wavuti, jifungie kurudia async katika `try/except` na toa makosa kama JSON ili frontend iweze kuyaonyesha kwa upole (mfano, vikwazo vya kiwango, kushindwa kwa muda mfupi):
+Unapotiririsha katika programu ya wavuti, funga marudio asinkroni ndani ya `try/except` na utoe hitilafu kama JSON ili sehemu ya mbele iweze kuzionyesha kwa njia inayoeleweka (kwa mfano, vikomo vya kiwango na hitilafu za muda mfupi):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Kwa nini hili ni muhimu**: Azure OpenAI hurudisha `429 Too Many Requests` wakati wa kuweka viwango. Bila `try/except`, jibu la mfululizo hufa kimya kimya. Ukiwa na hili, frontend inapokea `{"error": "Too Many Requests"}` na inaweza kuonyesha ombi la jaribio tena.
+> **Kwa nini hili ni muhimu**: Azure OpenAI hurejesha `429 Too Many Requests` wakati wa kuweka kikomo cha kiwango. Bila `try/except`, response ya utiririshaji hukatika kimyakimya. Ikiwepo, sehemu ya mbele hupokea `{"error": "Too Many Requests"}` na inaweza kuonyesha ombi la kujaribu tena.
 
-## Aina za matukio ya mfululizo (Python SDK)
+## Aina za matukio ya utiririshaji (SDK ya Python)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
 ## Muundo wa mazungumzo
 ```python
-# API ya Majibu inaunga mkono muundo wa mazungumzo kupitia safu ya ingizo
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,9 +293,9 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## Usimamizi wa makosa ya kichujio cha maudhui
+## Kushughulikia hitilafu za kichujio cha maudhui
 
-Muundo wa mwili wa kosa umebadilika kutoka Chat Completions hadi Responses API.
+Muundo wa sehemu ya hitilafu ulibadilika kutoka Chat Completions hadi Responses API.
 
 Kabla (Chat Completions):
 ```python
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 Tofauti kuu:
-- Kifuniko cha `innererror` kime **ondolewa** — maelezo ya kichujio cha maudhui sasa yako safu ya juu ya `error.body`.
-- `content_filter_result` (moja) → `content_filters` (orodha nyingi) zenye `content_filter_results` (nyingi) ndani ya kila kipengele.
-- Kila kipengele katika `content_filters` kina `blocked`, `source_type`, na `content_filter_results` zenye maelezo kwa aina (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` kifungashio **kimeondolewa** — maelezo ya kichujio cha maudhui sasa yako kwenye kiwango cha juu cha `error.body`.
+- `content_filter_result` (umoja) → `content_filters` (orodha ya wingi) iliyo na `content_filter_results` (wingi) ndani ya kila ingizo.
+- Kila ingizo katika `content_filters` lina `blocked`, `source_type`, na `content_filter_results` pamoja na maelezo ya kila kategoria (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Muundo kamili wa mwili wa kosa la kichujio cha maudhui katika Responses API:
+Muundo kamili wa sehemu ya hitilafu ya kichujio cha maudhui cha Responses API:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ Muundo kamili wa mwili wa kosa la kichujio cha maudhui katika Responses API:
 }
 ```
 
-## Uhamiaji wa HTTP ghafi (requests/httpx)
+## Uhamishaji wa HTTP ghafi (requests/httpx)
 
-Ikiwa app inaita Azure OpenAI REST moja kwa moja badala ya kutumia SDK:
+Ikiwa programu inapiga REST ya Azure OpenAI moja kwa moja badala ya kutumia SDK:
 
 Kabla (Chat Completions):
 ```python
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Kumbuka**: `output_text` ni sifa ya urahisi kwenye kitu cha Python SDK `Response`. Jibu halisi la JSON la REST halina uwanja wa `output_text` wa safu ya juu — maandishi yako katika `output[0].content[0].text`.
+> **Kumbuka**: `output_text` ni sifa ya kurahisisha inayopatikana kwenye kitu cha `Response` cha SDK ya Python. Jibu ghafi la REST JSON halina sehemu ya kiwango cha juu ya `output_text` — maandishi yako kwenye `output[0].content[0].text`.
 
-## Mazungumzo ya mizunguko mingi
+## Mazungumzo ya zamu nyingi
 ```python
-# Jenga mazungumzo na API ya Majibu
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Ongeza jibu la msaidizi kwenye mazungumzo
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Endelea na mazungumzo
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Mizunguko mingi yenye aina ya maudhui (wazi `input_text`/`output_text`):
+Mazungumzo ya zamu nyingi yenye aina ya maudhui (wazi `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Mizunguko mingi kupitia `previous_response_id` (mbadala)
+### Mazungumzo ya zamu nyingi kupitia `previous_response_id` (mbadala)
 
-Badala ya kusimamia mwenyewe orodha ya mazungumzo, unaweza kuunganisha majibu
+Badala ya kusimamia mwenyewe safu ya mazungumzo, unaweza kuunganisha majibu
 upande wa seva kwa kutumia `previous_response_id`. API huhifadhi kila jibu na
-kiotomatiki huambatanisha mizunguko ya awali.
+huongeza zamu zilizotangulia kiotomatiki mwanzoni.
 
 ```python
-# Zamu ya kwanza
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Zamu zinazofuata — tumia tu ujumbe mpya wa mtumiaji + kitambulisho cha majibu ya awali
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Lini kutumia ipi:**
+**Ni ipi itumike lini:**
 
-| Njia | Faida | Hasara |
+| Mbinu | Faida | Hasara |
 |---|---|---|
-| orodha ya `input` (manual) | Udhibiti kamili wa historia; unaweza kukata/kufupisha; haina haja ya kuhifadhi upande wa seva (`store=False`) | Msimbo mwingi; wewe husimamia orodha |
-| `previous_response_id` | Msimbo rahisi; ufuatiliaji wa kiotomatiki | Inahitaji `store=True` (chaguo-msingi); mazungumzo huhifadhiwa upande seva; huwezi kubadilisha historia kati ya mizunguko |
+| `input` safu (ya mwongozo) | Udhibiti kamili wa historia; unaweza kuipunguza/au kuifupisha; hakuna haja ya hifadhi upande wa seva (`store=False`) | Msimbo zaidi; unasimamia safu mwenyewe |
+| `previous_response_id` | Msimbo rahisi zaidi; uunganishaji wa kiotomatiki | Inahitaji `store=True` (chaguomsingi); mazungumzo huhifadhiwa upande wa seva; historia haiwezi kurekebishwa kati ya zamu |
 
-> **Kumbusho la uhamisho:** Apps nyingi za Chat Completions tayari husimamia orodha zao za ujumbe, kwa hivyo kubadilisha kuwa orodha ya `input` ni uhamisho wa moja kwa moja 1:1. Tumia `previous_response_id` kwa msimbo mpya au wakati hauitaji kubadili historia ya mazungumzo.
+> **Dokezo la uhamishaji:** Programu nyingi za Chat Completions tayari husimamia safu yao ya ujumbe, kwa hiyo kubadilisha hadi `input` safu ni uhamishaji wa moja kwa moja zaidi wa 1:1. Tumia `previous_response_id` kwa msimbo mpya au unapohitaji kutobadilisha historia ya mazungumzo.
 
-## Modeli za uelewa wa mfululizo wa O (o1, o3-mini, o3, o4-mini)
+## Miundo ya hoja ya mfululizo wa O (o1, o3-mini, o3, o4-mini)
 
-Modeli za mfululizo wa O zina vizingiti maalum vya vigezo wakati wa kuhamia Responses API.
+Miundo ya mfululizo wa O ina vikwazo vya kipekee vya vigezo inapohamishiwa kwenye Responses API.
 
-### Ramani ya vigezo kwa mfululizo wa O
+### Ulinganifu wa vigezo vya mfululizo wa O
 
 | Chat Completions (mfululizo wa O) | Responses API | Maelezo |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Weka juu (4096+) — token za uelewa huhesabiwa dhidi ya kikomo |
-| `reasoning_effort` | `reasoning.effort` | Acika kama ilivyo ikiwa ipo (chini/kati/juu) |
-| `temperature` | Ondoa au weweka hadi `1` | Mfululizo wa O hupokea tu `1` |
-| `top_p` | Ondoa | Haitegemezwe katika mfululizo wa O |
-| `seed` | Ondoa | Haitegemezwe katika Responses API |
+| `max_completion_tokens` | `max_output_tokens` | Weka thamani ya juu (4096+) — tokeni za hoja huhesabiwa katika kikomo |
+| `reasoning_effort` | `reasoning.effort` | Iache kama ilivyo ikiwa ipo (chini/wastani/juu) |
+| `temperature` | Ondoa au weka kuwa `1` | Mfululizo wa O hukubali tu `1` |
+| `top_p` | Ondoa | Haitumiki kwenye mfululizo wa O |
+| `seed` | Ondoa | Haitumiki katika Responses API |
 
-### Mfululizo wa O kabla/baada
+### Mfululizo wa O — kabla/baada
 
-Kabla (Chat Completions na mfululizo wa O):
+Kabla (Chat Completions yenye mfululizo wa O):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Kumbuka**: Modeli za mfululizo wa O zinaweza kuhifadhi matokeo wakati wa uelewa kabla ya kutoa maandishi madogo. Kuendesha mfululizo bado kunaendelea na tukio la kwanza la `response.output_text.delta` linaweza kuja baada ya kuchelewa kwa muda mrefu zaidi kuliko modeli za GPT.
+> **Kumbuka**: Miundo ya mfululizo wa O inaweza kuhifadhi matokeo kwa muda inapofanya hoja kabla ya kutoa tofauti za maandishi. Utiririshaji bado hufanya kazi, lakini tukio la kwanza la `response.output_text.delta` huenda likawasili kwa kuchelewa zaidi kuliko kwa miundo ya GPT.
 
-## Kupata token za uelewa
+## Kufikia tokeni za hoja
 ```python
-# Mifano ya mantiki hutumia mantiki ya ndani — unaweza kuona ni tokeni ngapi za mantiki zilizotumika
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Muhimu**: Tumia `max_output_tokens=1000` (si 50–200) kutokana na mchakato wa ndani wa uelewa wa modeli. Modeli hutumia token za uelewa ndani kabla ya kuzalisha matokeo ya mwisho.
+> **Muhimu**: Tumia `max_output_tokens=1000` (si 50–200) ili kuzingatia mchakato wa ndani wa hoja wa miundo ya hoja. Muundo hutumia tokeni za hoja ndani kabla ya kutoa matokeo ya mwisho.
 
-## Matokeo yaliyo na muundo — JSON Schema
+## Matokeo yenye muundo — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -529,23 +529,23 @@ print(data["answer"])
 
 ## Matumizi ya zana
 
-- Fafanua kazi katika `tools` kwa **muundo mlalo wa Responses API** — `name`, `description`, na `parameters` katika ngazi ya juu (si ndani ya `function`).
-- Wakati modeli inaomba kuitisha zana, tekeleza ndani ya app yako na jumuisha matokeo ya zana katika ombi lijalo kama kipengele cha `function_call_output` ndani ya `input`.
-- Hifadhi schemata kuwa ndogo; hakikisha kuhalalisha pembejeo kabla ya utekelezaji.
-- Wakati una tumia `strict: true`, mali zote lazima zijiandikishe katika `required` na `additionalProperties: false` ni lazima.
+- Bainisha vitendaji katika `tools` kwa kutumia muundo **tambazwa wa Responses API** — `name`, `description`, na `parameters` katika kiwango cha juu (bila kuviweka chini ya `function`).
+- Muundo unapoomba kuita zana, litekeleze katika programu yako na ujumuishe matokeo ya zana katika ombi linalofuata kama kipengee cha `function_call_output` ndani ya `input`.
+- Weka schema kuwa ndogo; thibitisha ingizo kabla ya kulitekeleza.
+- Unapotumia `strict: true`, sifa zote lazima ziorodheshwe katika `required` na `additionalProperties: false` ni la lazima.
 
-> **⚠️ `pydantic_function_tool()` hainalingani**: Msaidizi `openai.pydantic_function_tool()` bado hutengeneza muundo wa zamani wa ndani wa Chat Completions (`{"type": "function", "function": {"name": ...}}`). Usitumiwe na `responses.create()`. Fafanua schemata za zana kwa mikono au andika kifuniko cha kuleta nje maelezo.
+> **⚠️ `pydantic_function_tool()` halioani**: Kisadiaji cha `openai.pydantic_function_tool()` bado huzalisha muundo wa zamani uliopachikwa wa Chat Completions (`{"type": "function", "function": {"name": ...}}`). Usikitumie pamoja na `responses.create()`. Bainisha schema za zana mwenyewe au andika kifungashio cha kusawazisha matokeo.
 
 ### Muundo wa ufafanuzi wa zana
 
-Responses API hutumia muundo **mlalo** wa zana — `name`, `description`, `parameters` ni funguo za ngazi ya juu (si ndani ya `function`).
+Responses API hutumia muundo wa zana **uliotandazwa** — `name`, `description`, `parameters` ndizo funguo za kiwango cha juu (bila kupachikwa chini ya `function`).
 
-**Kablia (Chat Completions — ndani):**
+**Kabla (Chat Completions — iliyopachikwa):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Baada (Responses API — mlalo):**
+**Baada (Responses API — iliyotandazwa):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-Ukiwa na `strict: true` (utekelezaji wa schema):
+Kwa kutumia `strict: true` (utekelezaji wa schema):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Mali zote HITUPEWA
-            "additionalProperties": False,   # Inahitajika kwa hali kali
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Mzunguko wa kuitisha zana (tekeleza na rudisha matokeo)
+### Mzunguko wa kwenda na kurudi wa mwito wa zana (tekeleza na urejeshe matokeo)
 
-Wakati modeli inaomba kuitisha zana, tumia vipengele vya `response.output` + `function_call_output` — **siyo** mfano wa Chat Completions `role: assistant` + `role: tool`.
+Muundo unapoomba mwito wa zana, tumia `response.output` vipengee vya `function_call_output` — **badala ya** muundo wa Chat Completions `role: assistant` + `role: tool` .
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Ongeza vitu vya function_call vya mfano kwenye mazungumzo
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Tekeleza kila chombo na ongeza matokeo
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Pata jibu la mwisho lenye matokeo ya chombo
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Mifano michache ya kuitisha zana
+### Mifano ya mwito wa zana ya few-shot
 
-Wakati unatoa mifano michache ya kuitisha zana katika `input`, tumia vipengele vya `function_call` na `function_call_output`. Vitambulisho lazima viaanze na `fc_`.
+Unapotoa mifano ya few-shot ya miito ya zana katika `input`, tumia `function_call` na `function_call_output` vipengee. Vitambulisho lazima vianze na `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Mfano wa utafutaji wa wavuti uliojengwa ndani
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -674,7 +674,7 @@ print(resp.output_text)
 
 ## Ingizo la picha
 
-Vipengele vya maudhui ya picha hubadilisha aina kutoka `image_url` hadi `input_image`, na URL hubadilika kutoka kitu kilicho ndani hadi kamba moja.
+Aina ya vipengee vya maudhui ya picha hubadilika kutoka `image_url` hadi `input_image`, na URL hubadilika kutoka kitu kilichopachikwa hadi mfuatano tambarare.
 
 ### Ingizo la picha — kabla (Chat Completions)
 ```python
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Mabadiliko makubwa**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (kitu kilicho ndani) → `"image_url": "..."` (kamba moja — URL ya HTTPS au `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **Mabadiliko muhimu**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (kitu kilichopachikwa) → `"image_url": "..."` (mfuatano tambarare — URL ya HTTPS au `data:image/...;base64,...` URI ya data), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Uhamisho wa Microsoft Agent Framework (MAF)
+## Microsoft Agent Framework (MAF) uhamishaji
 
-**Kagua toleo la MAF kwanza** — uhamisho hutegemea ikiwa uko kwenye MAF 1.0.0+ au toleo la beta/rc la kabla ya 1.0.0.
+**Kwanza angalia toleo lako la MAF** — uhamishaji hutegemea kama unatumia MAF 1.0.0+ au toleo la awali la beta ya 1.0.0/au rc.
 
-Kwa kuangalia: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+Ili kuangalia: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-Katika MAF 1.0.0+, `OpenAIChatClient` **tayari hutumia Responses API** — hamna haja ya uhamisho.
+Katika MAF 1.0.0+, `OpenAIChatClient` **tayari hutumia Responses API** — hakuna uhamishaji unaohitajika.
 
-Ikiwa msimbo unatumia zamani `OpenAIChatCompletionClient` (inayotumia `chat.completions.create`), badilisha kuwa `OpenAIChatClient`:
+Ikiwa msimbo unatumia ya urithi `OpenAIChatCompletionClient` (inayotumia `chat.completions.create`), ibadilishe na `OpenAIChatClient`:
 
 Kabla:
 ```python
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF kabla ya 1.0.0 (beta/rc)
+### MAF ya kabla ya 1.0.0 (matoleo ya beta/na rc)
 
-Katika MAF kabla ya 1.0.0, `OpenAIChatClient` ilitumia Chat Completions. Boresha kuwa `agent-framework-openai>=1.0.0` ambapo `OpenAIChatClient` hutumia Responses API kama chaguo-msingi.
+Katika MAF ya kabla ya 1.0.0, `OpenAIChatClient` ilitumia Chat Completions. Boresha hadi `agent-framework-openai>=1.0.0` ambapo `OpenAIChatClient` hutumia Responses API kwa chaguomsingi.
 
-> **Kumbuka**: `Agent`, `MCPStreamableHTTPTool`, na API nyingine za MAF hazijabadilika — tu mabadiliko ya kuingiza na kuanzisha darasa ya mteja.
+> **Kumbuka**: The `Agent`, `MCPStreamableHTTPTool`, pamoja na API nyingine za MAF, hazibadiliki — ni uingizaji na uanzishaji wa darasa la mteja pekee unaobadilika.
 
-## Uhamisho wa LangChain (`langchain-openai`)
+## LangChain (`langchain-openai`) uhamishaji
 
-Ongeza `use_responses_api=True` kwa `ChatOpenAI()`. Pia sasisha upatikanaji wa maudhui ya ujumbe kutoka `.content` hadi `.text`.
+Ongeza `use_responses_api=True` kwenye `ChatOpenAI()`. Pia sasisha ufikiaji wa maudhui ya ujumbe kutoka `.content` hadi `.text`.
 
 Kabla:
 ```python
@@ -819,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... mwito wa wakala ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... kuitwa kwa wakala ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Mabadiliko muhimu**: (1) `use_responses_api=True` katika muanzishaji, (2) `.content` → `.text` kwa ujumbe wa majibu.
+> **Mabadiliko muhimu**: (1) `use_responses_api=True` katika kijenzi, (2) `.content` → `.text` kwenye ujumbe wa response.
 
 ---
 

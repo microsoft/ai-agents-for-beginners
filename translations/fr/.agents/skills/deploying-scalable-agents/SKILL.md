@@ -1,94 +1,109 @@
 ---
 name: deploying-scalable-agents
 license: MIT
+description: 'Faites passer un prototype d’agent fonctionnel à un déploiement en production
+  évolutif et observable sur Microsoft Foundry. Couvre les modèles de déploiement
+  (hébergé par le client, agents hébergés, workflows d’agents), le cycle de vie de
+  l’agent, le routage des modèles, la mise en cache des réponses, les critères d’évaluation,
+  l’approbation avec intervention humaine, l’observabilité avec OpenTelemetry, l’optimisation
+  des coûts et les tests de fumée des agents déployés avec l’action AI Smoke Test.
+  Basé sur la leçon 16 de AI Agents for Beginners. À UTILISER POUR : déployer un agent
+  en production, faire évoluer un agent, agent hébergé sur Microsoft Foundry, Foundry
+  Agent Service, routage des modèles, mise en cache des réponses, critère d’évaluation,
+  critère de mise en production, workflow d’approbation humaine, observabilité des
+  agents, traçage des agents, optimisation des coûts d’un agent, test de fumée d’un
+  agent hébergé, agent de support client en production. À NE PAS UTILISER POUR : créer
+  votre premier agent (commencez par la leçon 01), exécuter des agents localement
+  sur l’appareil (utilisez local-ai-agents / leçon 17), provisionner une infrastructure
+  Azure sans rapport avec les agents, cibles de déploiement autres que Foundry.'
 ---
 # Déployer des agents évolutifs avec Microsoft Foundry
 
 > Compétence complémentaire pour [Leçon 16 – Déployer des agents évolutifs](../../../16-deploying-scalable-agents/README.md).
-> Utilisez-la pour aider un apprenant à faire passer un agent du prototype à un déploiement
+> Aidez un apprenant à faire passer un agent du prototype à un déploiement
 > de production évolutif et observable. Fondez chaque recommandation sur le contenu de la leçon et
 > le notebook exécutable ; n’inventez pas d’API Foundry.
 
 ## Déclencheurs
 
 Activez cette compétence lorsqu’un apprenant souhaite :
-- Déployer un agent sur Microsoft Foundry en tant qu’**agent hébergé** et le rendre versionné/observable.
-- Choisir entre les modèles de déploiement **hébergé côté client, agent hébergé et flux de travail d’agent**.
-- Ajouter du **routage de modèles**, de la **mise en cache des réponses** ou de la **concurrence limitée** pour maîtriser la latence et les coûts.
-- Ajouter une **étape de validation par évaluation** afin qu’une mauvaise version de l’agent ne puisse pas être mise en production.
-- Ajouter une étape d’**approbation humaine** pour les actions à haut risque.
-- Instrumenter un agent avec le traçage **OpenTelemetry** pour assurer l’observabilité en production.
-- **Tester rapidement** un agent déployé à l’aide d’un test rapide après le déploiement.
+- Déployer un agent sur Microsoft Foundry en tant qu’ **agent hébergé** et le rendre versionné et/observable.
+- Choisir entre les modèles de déploiement **hébergé par le client, agent hébergé et workflow d’agents** .
+- Ajouter du **routage des modèles**, **de la mise en cache des réponses**, ou **du contrôle de concurrence** pour maîtriser la latence et les coûts.
+- Ajouter une **étape de validation par évaluation** afin d’éviter la mise en production d’une mauvaise version de l’agent.
+- Ajouter une étape d’ **approbation avec intervention humaine** pour les actions à haut risque.
+- Instrumenter un agent avec le traçage **OpenTelemetry** pour l’observabilité en production.
+- **Tester sommairement** un agent déployé comme vérification rapide après déploiement.
 
-## Modèle mental de base
+## Modèle mental fondamental
 
-Un agent de production repose principalement sur le squelette opérationnel *qui entoure* le modèle (~80 %),
-et non sur le modèle lui-même. Reliez chaque recommandation à l’un de ces enjeux :
+Un agent de production est principalement constitué de son squelette opérationnel *autour* du modèle (~80%),
+et non du modèle lui-même. Associez chaque recommandation à l’une de ces préoccupations :
 
-| Enjeu | Prototype → Production |
+| Préoccupation | Prototype → Production |
 |---------|------------------------|
 | Hébergement | notebook → service hébergé versionné |
-| Identité | votre `az login` → identité managée + RBAC limité au périmètre nécessaire |
-| État | en mémoire → magasin externe de fils/mémoires |
-| Échec | trace de pile → nouvelles tentatives, solutions de repli, alertes |
+| Identité | votre `az login` → identité gérée + RBAC à portée limitée |
+| État | mémoire de conversation en mémoire → magasin de mémoire de conversation/externe |
+| Défaillance | trace de pile → nouvelles tentatives, solutions de repli, alertes |
 | Coût | « quelques centimes » → suivi, routage, mise en cache, budgétisation |
-| Qualité | vérification à l’œil → étape de validation par évaluation automatisée |
-| Confiance | vous approuvez → politique + intervention humaine |
+| Qualité | évaluation à l’œil → validation automatisée par évaluation |
+| Confiance | vous approuvez → stratégie + intervention humaine |
 
-## Modèles de déploiement (choisissez-en un ou combinez-les)
+## Modèles de déploiement (en choisir un, ou les combiner)
 
-1. **Hébergé côté client** — la boucle de raisonnement s’exécute dans votre processus. Contrôle maximal ; vous gérez la mise à l’échelle et l’état.
-2. **Agent hébergé (Foundry Agent Service)** — Foundry héberge la boucle, stocke les fils, applique le RBAC et la sécurité du contenu, et affiche l’agent dans le portail. Moins de contrôle, mais une surface opérationnelle beaucoup plus réduite.
-3. **Flux de travail d’agent** — plusieurs agents/outils composés dans un graphe avec des branchements, des nœuds d’approbation et des points de contrôle durables.
+1. **Hébergé par le client** — la boucle de raisonnement s’exécute dans votre processus. Contrôle maximal ; vous gérez la mise à l’échelle et l’/état.
+2. **Agent hébergé (Foundry Agent Service)** — Foundry héberge la boucle, stocke les fils de conversation, applique le RBAC et la/sécurité du contenu, et affiche l’agent dans le portail. Moins de contrôle, mais une surface opérationnelle bien moindre.
+3. **Workflow d’agents** — plusieurs agents et/outils composés en un graphe avec branchements, nœuds d’approbation et points de contrôle durables.
 
-## Cycle de vie (la boucle qui met un agent en production)
+## Cycle de vie (la boucle de mise en production d’un agent)
 
 `create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
 **L’évaluation hors ligne est une étape de validation, pas une réflexion après coup** — une version n’est pas mise en production
-
+tant qu’elle n’a pas dépassé le seuil. L’observabilité en ligne renvoie les défaillances réelles
 dans le jeu de tests hors ligne.
 
 ## Leviers de mise à l’échelle et de maîtrise des coûts (par ordre de priorité)
 
-1. **Choisir un modèle de taille adaptée** — utilisez le plus petit modèle qui franchit l’étape de validation par évaluation.
-2. **Router selon la complexité** — modèle petit/rapide pour les requêtes simples, modèle plus grand pour le raisonnement véritable (classificateur maison ou Foundry Model Router).
-3. **Mettre en cache** — traiter les requêtes presque identiques sans appeler un modèle.
-4. **Conception sans état + concurrence limitée** — externalisez l’état ; réessayez avec un délai exponentiel.
+1. **Choisir un modèle de taille adaptée** — utiliser le plus petit modèle qui réussit l’évaluation.
+2. **Router selon la complexité** — un petit modèle/rapide pour les requêtes simples, un grand modèle pour le véritable raisonnement (classificateur personnalisé ou Foundry Model Router).
+3. **Mettre en cache** — traiter les requêtes presque identiques sans appel au modèle.
+4. **Conception sans état + contrôle de concurrence** — externaliser l’état ; réessayer avec un délai progressif.
 
 ## Principaux modèles à reproduire
 
-Orientez l’apprenant vers les éléments suivants dans le notebook
+Orientez l’apprenant vers ceux-ci dans le notebook
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Gestionnaire de requêtes** : mise en cache → routage selon la complexité → étendue de trace → exécution → mise en cache.
-- **Étape de validation par évaluation** : évaluer un jeu de tests hors ligne ; renvoyer `pass_rate >= threshold` et ne déployer que si la valeur est vraie.
-- **Approbation humaine** : `@tool(approval_mode="always_require")` pour les actions telles que les remboursements importants.
-- **Traçage** : encapsuler chaque requête dans `tracer.start_as_current_span(...)` et définir des attributs comme `routed.model`, `customer.id`.
+- **Gestionnaire de requêtes**: mise en cache → routage selon la complexité → portée de trace → exécution → mise en cache.
+- **Validation par évaluation**: évaluer un jeu de tests hors ligne ; renvoyer `pass_rate >= threshold` et ne déployer que si la valeur est vraie.
+- **Approbation humaine**: `@tool(approval_mode="always_require")` pour des actions telles que les remboursements importants.
+- **Traçage**: encadrer chaque requête dans `tracer.start_as_current_span(...)` et définir des attributs tels que `routed.model`, `customer.id`.
 
-## Tester rapidement un agent déployé
+## Tester sommairement un agent déployé
 
-Après le déploiement, vérifiez que le point de terminaison répond effectivement (un déploiement réussi peut rester
-silencieux). Utilisez l’action [Test de fumée IA](https://github.com/marketplace/actions/ai-smoke-test)
-via [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-avec le catalogue dans [`tests/`](../../../tests/README.md). L’exécuteur envoie chaque
-prompt par POST à `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+Après le déploiement, vérifiez que le point de terminaison répond effectivement (un déploiement signalé comme réussi peut tout de même rester
+silencieux). Utilisez l’ [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+action via [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+avec le catalogue dans [`tests/`](../../../tests/README.md). Le lanceur envoie chaque
+invite à `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
 et vérifie le texte de la réponse. Utilisez **Foundry Agent Consumer** sur l’agent, ou
-sur le projet pour plusieurs agents. Demandez un jeton destiné à l’audience Foundry.
+sur le projet pour plusieurs agents. Demandez un jeton pour l’audience Foundry.
 
-Superposez les validations : **test de fumée** (accessible/répond, à chaque déploiement) → **évaluation hors ligne**
-(qualité suffisante pour la mise en production, avant la promotion) → **évaluation en ligne** (comment
+Superposez les validations : **test sommaire** (accessible/qui répond, à chaque déploiement) → **évaluation
+hors ligne** (suffisamment satisfaisante pour la mise en production, avant la promotion) → **évaluation en ligne** (comment
 se comporte-t-il en conditions réelles, en continu).
 
 ## Contrôles d’entreprise
 
-- **RBAC** : attribuez à chaque agent hébergé une identité managée avec le minimum de privilèges.
-- **MCP en production** : traitez chaque serveur MCP comme une frontière non fiable — verrouillez la version, limitez la portée de son identité, validez les sorties, limitez le débit et n’exposez jamais de secrets.
+- **RBAC**: attribuez à chaque agent hébergé une identité gérée avec le minimum de privilèges.
+- **MCP en production**: considérez chaque serveur MCP comme une frontière non fiable — épinglez la version, limitez la portée de son identité, validez les sorties, appliquez une limitation de débit et n’exposez jamais de secrets.
 
 ## Garde-fous pour l’assistant
 
-- Préférez le modèle canonique `FoundryChatClient(...)` + `provider.as_agent(...)` utilisé dans tout le cours.
-- Ne promettez pas de résultats Azure en direct que vous n’avez pas vérifiés ; recommandez le processus de test de fumée pour confirmer un déploiement.
-- Associez les conseils sur l’évaluation et les coûts : l’évaluation établit le seuil minimal de qualité, tandis que le routage et la mise en cache maintiennent les coûts à un niveau proche de ce seuil.
+- Privilégiez le modèle canonique `FoundryChatClient(...)` + `provider.as_agent(...)` utilisé dans l’ensemble du cours.
+- Ne promettez pas de résultats Azure en direct que vous n’avez pas vérifiés ; recommandez le workflow de test sommaire pour confirmer un déploiement.
+- Associez les conseils sur l’évaluation et les coûts : l’évaluation fixe le niveau de qualité minimal, le routage/et la mise en cache maintiennent les coûts près de ce niveau.
 
 ---
 

@@ -1,23 +1,23 @@
-# 🤝 Kurumsal Çoklu Aracı İş Akışı Sistemleri (.NET)
+# 🤝 Kurumsal Çoklu Temsilci İş Akışı Sistemleri (.NET)
 
 ## 📋 Öğrenme Hedefleri
 
-Bu not defteri, Microsoft Foundry (Responses API) ile .NET'te Microsoft Agent Framework'ü kullanarak gelişmiş, kurumsal düzeyde çoklu aracı sistemlerinin nasıl oluşturulacağını gösterir. Birlikte çalışan birden fazla uzmanlaşmış aracıyı yapılandırılmış iş akışları aracılığıyla düzenlemeyi ve üretime hazır çözümler için .NET'in kurumsal özelliklerinden yararlanmayı öğreneceksiniz.
+Bu not defteri, Microsoft Foundry ile Microsoft Agent Framework'ü kullanarak .NET'te gelişmiş kurumsal düzeyde çoklu temsilci sistemlerinin nasıl oluşturulacağını gösterir (Responses API). Yapılandırılmış iş akışları aracılığıyla birlikte çalışan birden fazla uzmanlaşmış temsilciyi düzenlemeyi ve üretime hazır çözümler için .NET'in kurumsal özelliklerinden yararlanmayı öğreneceksiniz.
 
-**Oluşturacağınız Kurumsal Çoklu Aracı Yetenekleri:**
-- 👥 **Aracı İş Birliği**: Derleme zamanı doğrulamasıyla tür güvenli aracı koordinasyonu
+**Oluşturacağınız Kurumsal Çoklu Temsilci Yetenekleri:**
+- 👥 **Temsilci İş Birliği**: Derleme zamanında doğrulamayla tür güvenli temsilci koordinasyonu
 - 🔄 **İş Akışı Düzenleme**: .NET'in eşzamansız kalıplarıyla bildirim temelli iş akışı tanımı
-- 🎭 **Rol Uzmanlaşması**: Kesin türlendirilmiş aracı kişilikleri ve uzmanlık alanları
-- 🏢 **Kurumsal Entegrasyon**: İzleme ve hata işleme içeren, üretime hazır kalıplar
+- 🎭 **Rol Uzmanlığı**: Güçlü tür denetimine sahip temsilci kişilikleri ve uzmanlık alanları
+- 🏢 **Kurumsal Entegrasyon**: İzleme ve hata işlemeyi içeren, üretime hazır kalıplar
 
 ## ⚙️ Ön Koşullar ve Kurulum
 
-Bu örnekteki aracılar aynı işlem içinde çalışır. Model çıkarımı için proje Responses API'sini çağırırlar; Foundry'de kayıtlı aracı sürümleri değildirler. Sabitlenmiş SDK paketlerindeki bazı Responses ve araç türleri deneysel olarak işaretlenmiştir; örnekler bu tanılama uyarılarını açıkça etkinleştirir.
+Bu örnekteki temsilciler işlem içinde çalışır. Model çıkarımı için projenin Responses API'sini çağırırlar; Foundry'de kayıtlı temsilci sürümleri değildirler. Sabitlenmiş SDK paketleri bazı Responses ve araç türlerini deneysel olarak işaretler; örnekler bu tanılara açıkça izin verir.
 
 **Geliştirme Ortamı:**
 - .NET 10 SDK veya üzeri
-- .NET 10 desteğine sahip Visual Studio veya C# uzantılı VS Code
-- Responses destekleyen bir model dağıtımına sahip Microsoft Foundry projesi; `az login` ile oturum açın
+- .NET 10 desteğine sahip Visual Studio veya C ile VS Code# uzantısı
+- Responses destekleyen bir model dağıtımına sahip Microsoft Foundry projesi; şu hesapla oturum açın: `az login`
 
 **Gerekli NuGet Paketleri:**
 ```xml
@@ -37,7 +37,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Kod Örneği
 
-Bu dersin eksiksiz çalışan kodu, beraberindeki C# dosyasında mevcuttur: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Bu dersin eksiksiz çalışan kodu, eşlik eden C# dosyası: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Örneği çalıştırmak için:
 
@@ -55,31 +55,31 @@ Ya da .NET CLI kullanarak:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Bu Örneğin Gösterdikleri
+## Bu Örnek Neleri Gösteriyor?
 
-Bu çoklu aracı iş akışı sistemi, iki uzmanlaşmış aracıyla bir otel seyahat öneri hizmeti oluşturur:
+Bu çoklu temsilci iş akışı sistemi, iki uzmanlaşmış temsilciyle bir otel seyahat önerisi hizmeti oluşturur:
 
-1. **FrontDesk Aracısı**: Etkinlik ve konum önerileri sunan bir seyahat aracısı
-2. **Concierge Aracısı**: Önerileri otantik ve turist tuzağı olmayan deneyimler sunduklarından emin olmak için gözden geçirir
+1. **Ön Büro Temsilcisi**: Etkinlik ve konum önerileri sunan bir seyahat temsilcisi
+2. **Konsiyerj Temsilcisi**: Önerileri gözden geçirerek özgün ve turistlere yönelik olmayan deneyimler sunulmasını sağlar
 
-Aracılar, aşağıdaki iş akışında birlikte çalışır:
-- FrontDesk aracısı ilk seyahat isteğini alır
-- Concierge aracısı öneriyi gözden geçirip iyileştirir
+Temsilciler, aşağıdaki iş akışında birlikte çalışır:
+- Ön Büro temsilcisi ilk seyahat isteğini alır
+- Konsiyerj temsilcisi öneriyi gözden geçirir ve iyileştirir
 - İş akışı yanıtları gerçek zamanlı olarak akış biçiminde sunar
 
 ## Temel Kavramlar
 
-### Aracı Koordinasyonu
-Örnek, derleme zamanı doğrulamasıyla Microsoft Agent Framework kullanarak tür güvenli aracı koordinasyonunu gösterir.
+### Temsilci Koordinasyonu
+Örnek, derleme zamanı doğrulamasıyla Microsoft Agent Framework kullanılarak tür güvenli temsilci koordinasyonunu gösterir.
 
 ### İş Akışı Düzenleme
-Birden fazla aracıyı bir işlem hattında birbirine bağlamak için .NET'in eşzamansız kalıplarıyla bildirim temelli iş akışı tanımını kullanır.
+Birden fazla temsilciyi işlem hattında birbirine bağlamak için .NET'in eşzamansız kalıplarıyla bildirim temelli iş akışı tanımını kullanır.
 
-### Akış Yanıtları
-Eşzamansız numaralandırılabilirler ve olay odaklı mimari kullanarak aracı yanıtlarının gerçek zamanlı akışını uygular.
+### Yanıt Akışı
+Eşzamansız numaralandırıcılar ve olay güdümlü mimari kullanarak temsilci yanıtlarının gerçek zamanlı akışını uygular.
 
 ### Kurumsal Entegrasyon
-Aşağıdakiler de dahil olmak üzere üretime hazır kalıpları gösterir:
+Aşağıdakiler dâhil üretime hazır kalıpları gösterir:
 - Ortam değişkeni yapılandırması
 - Güvenli kimlik bilgisi yönetimi
 - Hata işleme

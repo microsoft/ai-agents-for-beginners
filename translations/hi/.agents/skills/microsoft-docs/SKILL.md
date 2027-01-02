@@ -3,93 +3,93 @@ name: microsoft-docs
 ---
 # Microsoft Docs
 
-Microsoft तकनीकी इकोसिस्टम के लिए अनुसंधान कौशल। इसमें learn.microsoft.com और उससे बाहर की डाक्यूमेंटेशन शामिल है (VS Code, GitHub, Aspire, Agent Framework रिपोज़)।
+Microsoft प्रौद्योगिकी इकोसिस्टम के लिए अनुसंधान कौशल। इसमें learn.microsoft.com और इसके बाहर मौजूद दस्तावेज़ शामिल हैं (VS Code, GitHub, Aspire, Agent Framework रिपॉज़िटरी).
 
 ---
 
 ## डिफ़ॉल्ट: Microsoft Learn MCP
 
-इन उपकरणों का उपयोग **learn.microsoft.com पर सब कुछ** के लिए करें — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows, और बहुत कुछ। यह अधिकांश Microsoft डाक्यूमेंटेशन प्रश्नों के लिए प्राथमिक उपकरण है।
+इन टूल का उपयोग करें **learn.microsoft.com पर उपलब्ध सभी सामग्री के लिए** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows और अन्य। Microsoft दस्तावेज़ों से जुड़े अधिकांश प्रश्नों के लिए यह प्राथमिक टूल है।
 
-| उपकरण | उद्देश्य |
+| टूल | उद्देश्य |
 |------|---------|
-| `microsoft_docs_search` | learn.microsoft.com पर खोजें — अवधारणाएं, मार्गदर्शिकाएं, ट्यूटोरियल, कॉन्फ़िगरेशन |
-| `microsoft_code_sample_search` | Learn डॉक्स से काम करने वाले कोड स्निपेट्स खोजें। सर्वोत्तम परिणाम के लिए `language` (`python`, `csharp`, आदि) पास करें |
-| `microsoft_docs_fetch` | एक विशिष्ट URL से पूर्ण पृष्ठ सामग्री प्राप्त करें (जब खोज अंश पर्याप्त न हों) |
+| `microsoft_docs_search` | learn.microsoft.com पर खोजें — अवधारणाएँ, मार्गदर्शिकाएँ, ट्यूटोरियल और कॉन्फ़िगरेशन |
+| `microsoft_code_sample_search` | Learn दस्तावेज़ों से काम करने वाले कोड स्निपेट ढूँढ़ें। बेहतर परिणामों के लिए `language` (`python`, `csharp`आदि,) पास करें |
+| `microsoft_docs_fetch` | किसी विशिष्ट URL से पूरे पृष्ठ की सामग्री प्राप्त करें (जब खोज के अंश पर्याप्त न हों) |
 
-जब आपको पूर्ण ट्यूटोरियल, सभी कॉन्फ़िग विकल्पों की आवश्यकता हो, या जब खोज अंश काटे गए हों तब खोज के बाद `microsoft_docs_fetch` का उपयोग करें।
+का उपयोग करें `microsoft_docs_fetch` खोज के बाद, जब आपको पूरे ट्यूटोरियल, सभी कॉन्फ़िगरेशन विकल्पों की आवश्यकता हो या खोज के अंश अधूरे हों।
 
 ---
 
-## अपवाद: अन्य उपकरण कब उपयोग करें
+## अपवाद: अन्य टूल कब उपयोग करें
 
-निम्नलिखित श्रेणियाँ **learn.microsoft.com के बाहर** रहती हैं। इसके बजाय निर्दिष्ट उपकरण का उपयोग करें।
+निम्नलिखित श्रेणियों की सामग्री **के बाहर** learn.microsoft.com पर है। इसके बजाय निर्दिष्ट टूल का उपयोग करें।
 
-### Aspire — Aspire MCP सर्वर (प्राथमिक) या Context7 का उपयोग करें
+### Aspire — Aspire MCP Server का उपयोग करें (प्राथमिकता वाला) या Context7
 
-Aspire डॉक्स **aspire.dev** पर रहते हैं, न कि Learn पर। सर्वोत्तम उपकरण आपके Aspire CLI संस्करण पर निर्भर करता है:
+Aspire के दस्तावेज़ यहाँ उपलब्ध हैं: **aspire.dev**, Learn पर नहीं। सबसे अच्छा टूल आपके Aspire CLI संस्करण पर निर्भर करता है:
 
-**CLI 13.2+** (सिफारिश की गई) — Aspire MCP सर्वर में अंतर्निहित डॉक्स खोज उपकरण शामिल हैं:
+**CLI 13.2+** (अनुशंसित) — Aspire MCP सर्वर में दस्तावेज़ खोजने के लिए अंतर्निहित टूल शामिल हैं:
 
-| MCP उपकरण | विवरण |
+| MCP टूल | विवरण |
 |----------|-------------|
-| `list_docs` | aspire.dev से सभी उपलब्ध डाक्यूमेंटेशन सूचीबद्ध करता है |
-| `search_docs` | aspire.dev सामग्री के पार वेटेड लेक्सिकल खोज |
-| `get_doc` | स्लग द्वारा एक विशिष्ट दस्तावेज़ प्राप्त करता है |
+| `list_docs` | aspire.dev पर उपलब्ध सभी दस्तावेज़ों की सूची देता है |
+| `search_docs` | aspire.dev की सामग्री में भारित लेक्सिकल खोज करता है |
+| `get_doc` | स्लग के आधार पर कोई विशिष्ट दस्तावेज़ प्राप्त करता है |
 
-ये Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)) में आते हैं। अपडेट के लिए: `aspire update --self --channel daily`।
+ये Aspire CLI 13.2 में शामिल हैं ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). अपडेट करने के लिए: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP सर्वर इंटीग्रेशन लुकअप (`list_integrations`, `get_integration_docs`) प्रदान करता है लेकिन **डॉक्स खोज नहीं**। इन पर वापस आने के लिए Context7 का उपयोग करें:
+**CLI 13.1** — MCP सर्वर इंटीग्रेशन खोजने की सुविधा देता है (`list_integrations`, `get_integration_docs`) लेकिन **नहीं** दस्तावेज़ खोजने की। इसके बजाय Context7 का उपयोग करें:
 
-| लाइब्रेरी ID | उपयोग हेतु |
+| लाइब्रेरी ID | उपयोग |
 |---|---|
-| `/microsoft/aspire.dev` | प्राथमिक — मार्गदर्शिकाएं, इंटीग्रेशन, CLI संदर्भ, डिप्लॉयमेंट |
-| `/microsoft/aspire` | रनटाइम स्रोत — API आंतरिक, कार्यान्वयन विवरण |
+| `/microsoft/aspire.dev` | प्राथमिक — मार्गदर्शिकाएँ, इंटीग्रेशन, CLI संदर्भ और परिनियोजन |
+| `/microsoft/aspire` | रनटाइम स्रोत — API की आंतरिक जानकारी और कार्यान्वयन विवरण |
 | `/communitytoolkit/aspire` | कम्युनिटी इंटीग्रेशन — Go, Java, Node.js, Ollama |
 
 ### VS Code — Context7 का उपयोग करें
 
-VS Code डॉक्स **code.visualstudio.com** पर रहते हैं, न कि Learn पर।
+VS Code के दस्तावेज़ यहाँ उपलब्ध हैं: **code.visualstudio.com**, Learn पर नहीं।
 
-| लाइब्रेरी ID | उपयोग हेतु |
+| लाइब्रेरी ID | उपयोग |
 |---|---|
-| `/websites/code_visualstudio` | उपयोगकर्ता डॉक्स — सेटिंग्स, फीचर्स, डिबगिंग, रिमोट डेव |
-| `/websites/code_visualstudio_api` | एक्सटेंशन API — वेबव्यू, TreeViews, कमांड, योगदान बिंदु |
+| `/websites/code_visualstudio` | उपयोगकर्ता दस्तावेज़ — सेटिंग्स, सुविधाएँ, डीबगिंग और रिमोट डेवलपमेंट |
+| `/websites/code_visualstudio_api` | एक्सटेंशन API — webviews, TreeViews, कमांड और योगदान बिंदु |
 
 ### GitHub — Context7 का उपयोग करें
 
-GitHub डॉक्स **docs.github.com** और **cli.github.com** पर रहते हैं।
+GitHub के दस्तावेज़ यहाँ उपलब्ध हैं: **docs.github.com** और **cli.github.com**.
 
-| लाइब्रेरी ID | उपयोग हेतु |
+| लाइब्रेरी ID | उपयोग |
 |---|---|
-| `/websites/github_en` | एक्शन्स, API, रिपोज, सुरक्षा, एडमिन, Copilot |
-| `/websites/cli_github` | GitHub CLI (`gh`) कमांड और फ्लैग्स |
+| `/websites/github_en` | Actions, API, रिपॉज़िटरी, सुरक्षा, एडमिन और Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) कमांड और फ़्लैग |
 
 ### Agent Framework — Learn MCP + Context7 का उपयोग करें
 
-Agent Framework ट्यूटोरियल learn.microsoft.com पर हैं (`microsoft_docs_search` का उपयोग करें), लेकिन **GitHub रिपोज** में API स्तर का विवरण होता है जो अक्सर प्रकाशित डॉक्स से आगे होता है — विशेष रूप से DevUI REST API संदर्भ, CLI विकल्प, और .NET इंटीग्रेशन।
+Agent Framework के ट्यूटोरियल learn.microsoft.com पर हैं (का उपयोग करें `microsoft_docs_search`), लेकिन **GitHub रिपॉज़िटरी** में API-स्तर का ऐसा विवरण है जो अक्सर प्रकाशित दस्तावेज़ों से अधिक अद्यतन होता है — विशेष रूप से DevUI REST API संदर्भ, CLI विकल्पों और .NET इंटीग्रेशन के लिए।
 
-| लाइब्रेरी ID | उपयोग हेतु |
+| लाइब्रेरी ID | उपयोग |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | ट्यूटोरियल — DevUI गाइड, ट्रेसिंग, वर्कफ़्लो ऑर्केस्ट्रेशन |
-| `/microsoft/agent-framework` | API विवरण — DevUI REST एंडपॉइंट, CLI फ्लैग्स, प्रमाणीकरण, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | ट्यूटोरियल — DevUI मार्गदर्शिकाएँ, ट्रेसिंग और वर्कफ़्लो ऑर्केस्ट्रेशन |
+| `/microsoft/agent-framework` | API विवरण — DevUI REST एंडपॉइंट, CLI फ़्लैग, प्रमाणीकरण और .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI टिप:** पहले Learn वेबसाइट स्रोत से कैसे-गाइड पूछें, फिर API स्तर के विशेषताओं (एंडपॉइंट स्कीमा, प्रॉक्सी सेटिंग, प्रमाणीकरण टोकन) के लिए रिपोज स्रोत देखें।
+**DevUI सुझाव:** कैसे करें वाली मार्गदर्शिकाओं के लिए Learn वेबसाइट स्रोत से और API-स्तर की विशिष्ट जानकारी के लिए रिपॉज़िटरी स्रोत से पूछताछ करें (एंडपॉइंट स्कीमा, प्रॉक्सी कॉन्फ़िगरेशन, प्रमाणीकरण टोकन).
 
 ---
 
 ## Context7 सेटअप
 
-किसी भी Context7 प्रश्न के लिए, पहले लाइब्रेरी ID हल करें (सत्र में एक बार):
+Context7 की किसी भी क्वेरी के लिए, पहले लाइब्रेरी ID हल करें (प्रति सत्र एक बार):
 
-1. प्रौद्योगिकी नाम के साथ `mcp_context7_resolve-library-id` कॉल करें
-2. प्राप्त लाइब्रेरी ID और विशिष्ट प्रश्न के साथ `mcp_context7_query-docs` कॉल करें
+1. कॉल करें `mcp_context7_resolve-library-id` तकनीक के नाम के साथ
+2. कॉल करें `mcp_context7_query-docs` लौटाई गई लाइब्रेरी ID और किसी विशिष्ट क्वेरी के साथ
 
 ---
 
-## प्रभावी प्रश्न लिखना
+## प्रभावी क्वेरी लिखना
 
-विशिष्ट बनें — संस्करण, उद्देश्य, और भाषा शामिल करें:
+विशिष्ट जानकारी दें — संस्करण, उद्देश्य और भाषा शामिल करें:
 
 ```
 # ❌ Too broad
@@ -106,9 +106,9 @@ Agent Framework ट्यूटोरियल learn.microsoft.com पर है
 ```
 
 संदर्भ शामिल करें:
-- जहां प्रासंगिक हो **संस्करण** (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **कार्य उद्देश्य** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- बहुभाषी डॉक्स के लिए **भाषा** (`Python`, `TypeScript`, `C#`)
+- **संस्करण** जहाँ प्रासंगिक हो (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **कार्य का उद्देश्य** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **भाषा** बहुभाषी दस्तावेज़ों के लिए (`Python`, `TypeScript`, `C#`)
 
 ---
 

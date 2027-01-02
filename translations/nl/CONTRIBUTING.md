@@ -1,28 +1,28 @@
 # Bijdragen
 
-Dit project verwelkomt bijdragen en suggesties. De meeste bijdragen vereisen dat u akkoord gaat met een Contributor License Agreement (CLA) waarin wordt verklaard dat u het recht heeft en daadwerkelijk de rechten verleent om uw bijdrage te gebruiken. Voor details, bezoek <https://cla.opensource.microsoft.com>.
+Dit project verwelkomt bijdragen en suggesties. Voor de meeste bijdragen moet u akkoord gaan met een Contributor License Agreement (CLA) waarin u verklaart dat u het recht hebt om ons de rechten te verlenen om uw bijdrage te gebruiken, en dat u dat ook daadwerkelijk doet. Ga voor meer informatie naar <https://cla.opensource.microsoft.com>.
 
-Wanneer u een pull request indient, zal een CLA-bot automatisch bepalen of u een CLA moet overleggen en het pull request dienovereenkomstig markeren. Volg de instructies van de bot. U hoeft dit maar één keer te doen voor repositories die de Microsoft CLA gebruiken.
+Wanneer u een pull request indient, bepaalt een CLA-bot automatisch of u een CLA moet indienen en voorziet de pull request indien nodig van een label. Volg de instructies van de bot. U hoeft dit maar één keer te doen voor alle opslagplaatsen die de Microsoft CLA gebruiken.
 
 ## Gedragscode
 
-Dit project heeft de [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/) aangenomen. Voor meer informatie, zie de [FAQ Gedragscode](https://opensource.microsoft.com/codeofconduct/faq/) of neem contact op met [opencode@microsoft.com](mailto:opencode@microsoft.com) voor aanvullende vragen of opmerkingen.
+Dit project hanteert de [Gedragscode voor open source van Microsoft](https://opensource.microsoft.com/codeofconduct/). Zie voor meer informatie de [veelgestelde vragen over de gedragscode](https://opensource.microsoft.com/codeofconduct/faq/) of neem contact op met [opencode@microsoft.com](mailto:opencode@microsoft.com) als u nog vragen of opmerkingen hebt.
 
 ## Richtlijnen voor pull requests
 
-- Houd elk pull request gericht op één logische wijziging.
-- Test de betrokken notebooks en codevoorbeelden voordat u deze indient.
+- Beperk elke pull request tot één logische wijziging.
+- Test de betreffende notebooks en codevoorbeelden voordat u ze indient.
 - Werk de relevante lesdocumentatie bij wanneer u een voorbeeld toevoegt of wijzigt.
-- Bewerk alleen Engelstalige broninhoud. Vertalingen worden onderhouden door de geautomatiseerde vertaalworkflow.
-- Commit geen inloggegevens, `.env`-bestanden, tijdelijke bestanden of gegenereerde ontwikkelartefacten.
+- Bewerk alleen de Engelse broninhoud. Vertalingen worden bijgehouden via de geautomatiseerde vertaalworkflow.
+- Commit geen inloggegevens, `.env` bestanden, tijdelijke bestanden of gegenereerde ontwikkelartefacten.
 
 ## Redactionele reikwijdte en producten van derden
 
-Deze lesinhoud richt zich op Microsoft-technologieën en leverancier-neutrale open standaarden. Bijdragen moeten een duidelijk educatief doel dienen en mogen niet primair bedoeld zijn om een commercieel product van een derde partij, gehoste dienst, modelrouter, SDK, MCP-server of andere vendor-specifieke aanbieding te introduceren of te promoten.
+Deze lesstof richt zich op Microsoft-technologieën en leveranciersneutrale open standaarden. Bijdragen moeten een duidelijk educatief doel dienen en mogen niet hoofdzakelijk bedoeld zijn om een commercieel product van derden, een gehoste dienst, een modelrouter, SDK, MCP-server of ander leveranciersspecifiek aanbod te introduceren of te promoten.
 
-Open-source software en afhankelijkheden van derden mogen worden genoemd wanneer ze nodig zijn om een open standaard of interoperabiliteitsscenario uit te leggen, op een neutrale wijze worden gepresenteerd en niet de focus vormen op een product of gehost eindpunt van een leverancier. Als uw voorgestelde bijdrage een vendor-specifiek product of dienst bevat, open dan een issue en verkrijg goedkeuring van de beheerder voordat u een pull request indient.
+Er mag worden verwezen naar opensourcesoftware en afhankelijkheden van derden wanneer die nodig zijn om een open standaard of interoperabiliteitsscenario uit te leggen, neutraal worden gepresenteerd en niet gericht zijn op een product of gehost eindpunt van een leverancier. Als uw voorgestelde bijdrage een leveranciersspecifiek product of een leveranciersspecifieke dienst bevat, maak dan een issue aan en verkrijg goedkeuring van de beheerders voordat u een pull request indient.
 
-Bijdragers moeten alle relevante werk, eigendom, sponsoring of andere banden met een product of dienst die in hun bijdrage wordt genoemd openbaar maken. Voeg geen ongecontroleerde beweringen toe over prijs, prestaties, beveiliging, privacy of vergelijkingen. Uitvoerbare voorbeelden mogen standaard geen leerlinggegevens verzenden of publieke acties uitvoeren via een externe dienst van een derde partij.
+Bijdragers moeten eventuele relevante werkverbanden, eigendomsbelangen, sponsoring of andere banden met een product of dienst waarnaar in hun bijdrage wordt verwezen, bekendmaken. Neem geen niet-onderbouwde beweringen op over prijzen, prestaties, beveiliging, privacy of vergelijkingen. Uitvoerbare voorbeelden mogen standaard geen gegevens van cursisten verzenden en geen openbare acties uitvoeren via een externe dienst van derden.
 
 ---
 

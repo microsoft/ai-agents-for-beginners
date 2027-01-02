@@ -1,25 +1,25 @@
-# 🤝 Mifumo ya Mtiririko wa Kazi ya Mawakala Wengi ya Kiwango cha Biashara (.NET)
+# 🤝 Mifumo ya Mtiririko wa Kazi wa Wakala Wengi kwa Biashara (.NET)
 
 ## 📋 Malengo ya Kujifunza
 
-Daftari hili linaonyesha jinsi ya kuunda mifumo ya kisasa ya mawakala wengi ya kiwango cha biashara kwa kutumia Microsoft Agent Framework katika .NET pamoja na Microsoft Foundry (Responses API). Utajifunza kupanga kazi za mawakala wengi waliobobea wanaoshirikiana kupitia mitiririko ya kazi iliyopangwa, huku ukitumia vipengele vya .NET vya biashara kwa suluhisho zilizo tayari kwa matumizi ya uzalishaji.
+Daftari hili linaonyesha jinsi ya kuunda mifumo ya hali ya juu ya mawakala wengi kwa kiwango cha biashara kwa kutumia Microsoft Agent Framework katika .NET pamoja na Microsoft Foundry (Responses API). Utajifunza kuratibu mawakala wengi waliobobea wanaofanya kazi pamoja kupitia mitiririko ya kazi iliyopangwa, ukitumia vipengele vya .NET vya biashara kwa suluhisho zilizo tayari kutumika katika uzalishaji.
 
-**Uwezo wa Mawakala Wengi wa Kiwango cha Biashara Utakaounda:**
-- 👥 **Ushirikiano wa Mawakala**: Uratibu wa mawakala wenye usalama wa aina na uthibitishaji wakati wa uundaji
-- 🔄 **Upangaji wa Mitiririko ya Kazi**: Ufafanuzi wa mtiririko wa kazi kwa tamko kwa kutumia mifumo ya async ya .NET
-- 🎭 **Utaalamu wa Majukumu**: Haiba za mawakala zenye aina thabiti na nyanja za utaalamu
-- 🏢 **Muunganisho wa Biashara**: Miundo iliyo tayari kwa matumizi ya uzalishaji yenye ufuatiliaji na ushughulikiaji wa hitilafu
+**Uwezo wa Mfumo wa Mawakala Wengi wa Biashara Utakaojenga:**
+- 👥 **Ushirikiano wa Mawakala**: Uratibu wa mawakala unaotumia aina salama na uthibitishaji wakati wa kukusanya msimbo
+- 🔄 **Uratibu wa Mtiririko wa Kazi**: Ufafanuzi wa mtiririko wa kazi kwa njia tangazo ukitumia mifumo ya async ya .NET
+- 🎭 **Utaalamu wa Majukumu**: Haiba na maeneo ya utaalamu ya mawakala yenye aina zilizobainishwa kikamilifu
+- 🏢 **Muunganisho wa Biashara**: Miundo iliyo tayari kwa uzalishaji yenye ufuatiliaji na ushughulikiaji wa hitilafu
 
 ## ⚙️ Mahitaji ya Awali na Usanidi
 
-Mawakala katika sampuli hii huendeshwa ndani ya mchakato. Hupiga API ya Responses ya mradi ili kupata makisio ya modeli; si matoleo ya mawakala yaliyosajiliwa katika Foundry. Vifurushi vya SDK vilivyobandikwa huweka baadhi ya aina za Responses na zana katika hali ya majaribio; mifano hii hujijumuisha waziwazi katika uchunguzi huo.
+Mawakala katika mfano huu hutumika ndani ya mchakato. Huitisha Responses API ya mradi kwa ajili ya makisio ya modeli; hawajasajiliwa kama matoleo ya mawakala katika Foundry. Vifurushi vya SDK vilivyofungwa kwenye matoleo maalum huashiria baadhi ya aina za Responses na zana kuwa za majaribio; mifano imewasha wazi uchunguzi huo.
 
 **Mazingira ya Uendelezaji:**
-- .NET 10 SDK au toleo la juu zaidi
-- Visual Studio yenye usaidizi wa .NET 10 au VS Code yenye kiendelezi cha C#
-- Mradi wa Microsoft Foundry wenye uwekaji wa modeli unaoweza kutumia Responses; ingia ukitumia `az login`
+- SDK ya .NET 10 au toleo jipya zaidi
+- Visual Studio yenye usaidizi wa .NET 10 au VS Code yenye# kiendelezi
+- Mradi wa Microsoft Foundry wenye deployment ya modeli inayotumia Responses; ingia kwa kutumia `az login`
 
-**Vifurushi vya NuGet Vinavyohitajika:**
+**Vifurushi Vinavyohitajika vya NuGet:**
 ```xml
 <PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
 <PackageReference Include="Azure.Identity" Version="1.21.0" />
@@ -28,7 +28,7 @@ Mawakala katika sampuli hii huendeshwa ndani ya mchakato. Hupiga API ya Response
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Usanidi wa mazingira** (vigezo vya shell au `.env` ambayo haifuatiliwi):
+**Usanidi wa mazingira** (vigezo vya shell au faili isiyofuatiliwa `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -37,9 +37,9 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Sampuli ya Msimbo
 
-Msimbo kamili unaofanya kazi wa somo hili unapatikana katika faili ya C# inayoambatana nalo: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Msimbo kamili unaofanya kazi wa somo hili unapatikana katika faili ya C inayoambatana nayo# faili: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Kuendesha sampuli:
+Ili kuendesha sampuli:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -59,10 +59,10 @@ dotnet run 08-dotnet-agent-framework.cs
 
 Mfumo huu wa mtiririko wa kazi wa mawakala wengi huunda huduma ya mapendekezo ya safari za hoteli yenye mawakala wawili waliobobea:
 
-1. **FrontDesk Agent**: Wakala wa usafiri anayetoa mapendekezo ya shughuli na maeneo
-2. **Concierge Agent**: Hukagua mapendekezo ili kuhakikisha yanatoa uzoefu halisi usio wa kitalii
+1. **Wakala wa FrontDesk**: Wakala wa usafiri anayetoa mapendekezo ya shughuli na maeneo
+2. **Wakala wa Concierge**: Hukagua mapendekezo ili kuhakikisha yanatoa matukio halisi, yasiyo ya kitalii
 
-Mawakala hushirikiana katika mtiririko wa kazi ambapo:
+Mawakala hufanya kazi pamoja katika mtiririko wa kazi ambapo:
 - Wakala wa FrontDesk hupokea ombi la awali la usafiri
 - Wakala wa Concierge hukagua na kuboresha pendekezo
 - Mtiririko wa kazi hutiririsha majibu kwa wakati halisi
@@ -70,20 +70,20 @@ Mawakala hushirikiana katika mtiririko wa kazi ambapo:
 ## Dhana Muhimu
 
 ### Uratibu wa Mawakala
-Sampuli hii inaonyesha uratibu wa mawakala wenye usalama wa aina kwa kutumia Microsoft Agent Framework pamoja na uthibitishaji wakati wa uundaji.
+Sampuli hii inaonyesha uratibu wa mawakala unaotumia aina salama kwa kutumia Microsoft Agent Framework, pamoja na uthibitishaji wakati wa kukusanya msimbo.
 
-### Upangaji wa Mitiririko ya Kazi
-Hutumia ufafanuzi wa mtiririko wa kazi kwa tamko pamoja na mifumo ya async ya .NET kuunganisha mawakala wengi katika mfululizo wa hatua.
+### Uratibu wa Mtiririko wa Kazi
+Hutumia ufafanuzi wa mtiririko wa kazi kwa njia tangazo pamoja na mifumo ya async ya .NET ili kuunganisha mawakala wengi katika mfululizo wa hatua.
 
 ### Utiririshaji wa Majibu
 Hutekeleza utiririshaji wa majibu ya mawakala kwa wakati halisi kwa kutumia enumerables za async na usanifu unaoendeshwa na matukio.
 
 ### Muunganisho wa Biashara
-Huonyesha miundo iliyo tayari kwa matumizi ya uzalishaji ikijumuisha:
+Huonyesha miundo iliyo tayari kwa uzalishaji, ikijumuisha:
 - Usanidi wa vigezo vya mazingira
 - Usimamizi salama wa vitambulisho
 - Ushughulikiaji wa hitilafu
-- Uchakataji wa matukio usio wa kusawazisha
+- Uchakataji wa matukio usiolandanishwa
 
 ---
 

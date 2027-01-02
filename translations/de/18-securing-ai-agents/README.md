@@ -1,55 +1,55 @@
-[Das Lehrvideo ansehen: KI-Agenten mit kryptografischen Belegen absichern](https://youtu.be/PLACEHOLDER_VIDEO_ID)
+[Sehen Sie sich das Unterrichtsvideo an: KI-Agenten mit kryptografischen Belegen absichern](https://youtu.be/PLACEHOLDER_VIDEO_ID)
 
-> _(Lehrvideo und Vorschaubild werden nach dem Merge vom Microsoft-Content-Team hinzugefügt, entsprechend dem Muster von Lektion 14 / 15.)_
+> _(Unterrichtsvideo und Vorschaubild werden nach dem Merge vom Microsoft-Content-Team hinzugefügt, entsprechend dem Muster von Lektion 14 / 15.)_
 
 # KI-Agenten mit kryptografischen Belegen absichern
 
 ## Einführung
 
-Diese Lektion behandelt:
+In dieser Lektion behandeln wir:
 
-- Warum Prüfpfade für KI-Agenten für Compliance, Fehlerbehebung und Vertrauen wichtig sind.
-- Was ein kryptografischer Beleg ist und wie er sich von einem unsignierten Protokolleintrag unterscheidet.
-- Wie man mit reinem Python einen signierten Beleg für den Tool-Aufruf eines Agenten erstellt.
-- Wie man einen Beleg offline verifiziert und Manipulationen erkennt.
-- Wie man Belege verkettet, sodass das Entfernen oder Umordnen eines Belegs die Kette unterbricht.
-- Was Belege beweisen und was sie ausdrücklich nicht beweisen.
+- Warum Prüfpfade für KI-Agenten für Compliance, Debugging und Vertrauen wichtig sind.
+- Was ein kryptografischer Beleg ist und wie er sich von einer nicht signierten Protokollzeile unterscheidet.
+- Wie Sie mit einfachem Python einen signierten Beleg für einen Tool-Aufruf eines Agenten erstellen.
+- Wie Sie einen Beleg offline verifizieren und Manipulationen erkennen.
+- Wie Sie Belege verketten, sodass das Entfernen oder Umordnen eines Belegs die Kette unterbricht.
+- Was Belege nachweisen und was ausdrücklich nicht.
 
 ## Lernziele
 
 Nach Abschluss dieser Lektion wissen Sie, wie Sie:
 
-- Fehlerszenarien erkennen, die eine kryptografische Herkunftsnachweisführung für Agentenaktionen erforderlich machen.
-- Einen mit Ed25519 signierten Beleg für eine kanonische JSON-Nutzlast erstellen.
-- Einen Beleg unabhängig verifizieren, indem Sie nur den öffentlichen Schlüssel des Unterzeichners verwenden.
-- Manipulationen erkennen, indem Sie einen veränderten Beleg erneut verifizieren.
-- Eine per Hash verkettete Folge von Belegen erstellen und erklären, warum die Kette wichtig ist.
-- Die Grenze zwischen dem erkennen, was Belege beweisen (Zuordnung, Integrität, Reihenfolge) und dem, was sie nicht beweisen (Korrektheit der Aktion, Angemessenheit der Richtlinie).
+- Fehlermodi erkennen, die den Bedarf an kryptografischer Herkunftsbestimmung für Agentenaktionen begründen.
+- Einen Ed25519-signierten Beleg für eine kanonische JSON-Nutzlast erstellen.
+- Einen Beleg unabhängig und ausschließlich mit dem öffentlichen Schlüssel des Signierers verifizieren.
+- Manipulationen erkennen, indem Sie die Verifizierung eines geänderten Belegs erneut ausführen.
+- Eine hashverkettete Folge von Belegen erstellen und erklären, warum die Kette wichtig ist.
+- Die Grenze dessen erkennen, was Belege nachweisen (Zuordnung, Integrität, Reihenfolge) und was sie nicht nachweisen (Richtigkeit der Aktion, Angemessenheit der Richtlinie).
 
-## Das Problem: Der Prüfpfad Ihres Agenten
+## Das Problem: der Prüfpfad Ihres Agenten
 
-Stellen Sie sich vor, Sie haben einen KI-Agenten für Contoso Travel bereitgestellt. Der Agent liest Kundenanfragen, ruft eine Flugsuche-API auf, um Optionen zu ermitteln, und bucht im Namen der Kunden Plätze. Im letzten Quartal hat der Agent 50.000 Buchungen bearbeitet.
+Stellen Sie sich vor, Sie haben einen KI-Agenten für Contoso Travel bereitgestellt. Der Agent liest Kundenanfragen, ruft eine Flugschnittstelle auf, um Optionen abzurufen, und bucht im Namen des Kunden Sitzplätze. Im letzten Quartal hat der Agent 50.000 Buchungen verarbeitet.
 
-Heute erscheint ein Prüfer. Er stellt eine einfache Frage: „Zeigen Sie mir, was Ihr Agent getan hat.“
+Heute kommt ein Prüfer. Er stellt eine einfache Frage: „Zeigen Sie mir, was Ihr Agent getan hat.“
 
-Sie übergeben ihm Ihre Protokolldateien. Der Prüfer sieht sie sich an und stellt die schwierigere Frage: „Woher weiß ich, dass diese Protokolle nicht bearbeitet wurden?“
+Sie legen Ihre Protokolldateien vor. Der Prüfer sieht sie sich an und stellt die schwierigere Frage: „Woher weiß ich, dass diese Protokolle nicht bearbeitet wurden?“
 
-Das ist das Prüfpfadproblem. Die meisten heutigen Agentenbereitstellungen stützen sich auf:
+Das ist das Prüfpfadproblem. Die meisten Bereitstellungen von Agenten stützen sich heute auf:
 
-- **Anwendungsprotokolle**: vom Agenten selbst geschrieben und von jedem mit Dateisystemzugriff bearbeitbar.
-- **Cloud-Protokollierungsdienste**: auf Plattformebene manipulationsnachweisbar, aber nur, wenn der Prüfer dem Plattformbetreiber vertraut.
-- **Datenbanktransaktionsprotokolle**: gut für Datenbankänderungen geeignet, aber nicht für beliebige Tool-Aufrufe.
+- **Anwendungsprotokolle**: die vom Agenten selbst geschrieben werden und von allen mit Zugriff auf das Dateisystem bearbeitet werden können.
+- **Cloud-Protokollierungsdienste**: die auf Plattformebene manipulationssicher sind, aber nur, wenn der Prüfer dem Plattformbetreiber vertraut.
+- **Datenbanktransaktionsprotokolle**: die sich für Datenbankänderungen eignen, nicht aber für beliebige Tool-Aufrufe.
 
-Keiner dieser Ansätze kann die Frage des Prüfers beantworten, ohne dass dieser jemandem vertrauen muss (Ihnen, Ihrem Cloud-Anbieter oder Ihrem Datenbankanbieter). Für die interne Nutzung ist dieses Vertrauen oft akzeptabel. Für regulierte Arbeitslasten (Finanzwesen, Gesundheitswesen und alles, was dem EU AI Act unterliegt), ist es das nicht.
+Keines davon kann die Frage des Prüfers beantworten, ohne dass dieser jemandem vertrauen muss (Ihnen, Ihrem Cloud-Anbieter, Ihrem Datenbankanbieter). Für die interne Nutzung ist dieses Vertrauen oft akzeptabel. Bei regulierten Arbeitslasten (im Finanz- und Gesundheitswesen sowie bei allem, was unter das EU-KI-Gesetz fällt)ist es das nicht.
 
 Kryptografische Belege grenzen dieses Problem ein, indem sie eine signierte Aussage unabhängig
-verifizierbar machen. Der Prüfer benötigt weiterhin einen Grund außerhalb des Belegs, dem Signaturschlüssel und
-der Komponente zu vertrauen, die die Aussage erzeugt hat. Ein eingebetteter Schlüssel beweist interne Konsistenz,
-nicht die Identität des Ausstellers oder den Ort der Durchsetzung.
+verifizierbar machen. Der Prüfer benötigt weiterhin einen außerhalb des Systems liegenden Grund, dem Signaturschlüssel und
+der Komponente zu vertrauen, die die Aussage erzeugt hat. Ein eingebetteter Schlüssel belegt die interne Konsistenz,
+nicht die Identität des Ausstellers oder die Durchsetzungsinstanz.
 
 ## Was ist ein kryptografischer Beleg?
 
-Ein Beleg ist ein JSON-Objekt, das festhält, was ein Agent getan hat, und mit einer digitalen Signatur versehen ist.
+Ein Beleg ist ein JSON-Objekt, das festhält, was ein Agent getan hat, und mit einer digitalen Signatur signiert ist.
 
 ```mermaid
 flowchart LR
@@ -84,25 +84,25 @@ Ein minimaler Beleg sieht so aus:
 }
 ```
 
-Drei Eigenschaften sind dabei entscheidend:
+Drei Eigenschaften leisten hier die entscheidende Arbeit:
 
-1. **Die Signatur**. Der Beleg wird vom Gateway des Agenten mit einem privaten Ed25519-Schlüssel signiert. Jeder, der den zugehörigen öffentlichen Schlüssel besitzt, kann die Signatur offline verifizieren. Eine sich darauf verlassende Partei muss diesen Schlüssel fest hinterlegen oder ihn aus einer vertrauenswürdigen Registrierung außerhalb des Belegs beziehen. Eine Manipulation eines beliebigen signierten Feldes macht die Signatur ungültig.
+1. **Die Signatur**. Der Beleg wird vom Gateway des Agenten mit einem privaten Ed25519-Schlüssel signiert. Jeder, der über den zugehörigen öffentlichen Schlüssel verfügt, kann die Signatur offline verifizieren. Eine vertrauende Partei muss diesen Schlüssel fest hinterlegen oder ihn aus einer vertrauenswürdigen, außerhalb des Belegs liegenden Registry beziehen. Wird ein signiertes Feld verändert, ist die Signatur ungültig.
 
-2. **Kanonische Kodierung**. Vor dem Signieren wird der Beleg mithilfe des JSON Canonicalization Scheme serialisiert (JCS, RFC 8785). Dadurch wird sichergestellt, dass zwei Implementierungen, die denselben logischen Beleg erzeugen, byteidentische Ausgaben liefern. Ohne Kanonisierung würden verschiedene JSON-Serialisierer für denselben Inhalt unterschiedliche Signaturen erzeugen.
+2. **Kanonische Kodierung**. Vor der Signierung wird der Beleg mit dem JSON Canonicalization Scheme serialisiert (JCS, RFC 8785). Dadurch erzeugen zwei Implementierungen, die denselben logischen Beleg darstellen, byteidentische Ausgaben. Ohne Kanonisierung würden verschiedene JSON-Serializer für denselben Inhalt unterschiedliche Signaturen erzeugen.
 
-3. **Hash-Verkettung**. Das Feld `previous_receipt_hash` verknüpft jeden Beleg mit seinem Vorgänger. Das Entfernen oder Umordnen eines Belegs unterbricht die vorgelegte Folge. Um eine Verkürzung oder eine vom Unterzeichner kontrollierte Neufassung zu erkennen, ist zusätzlich ein fest hinterlegter aktueller Kettenkopf, ein unabhängig bezeugter Prüfpunkt oder eine authentifizierte Festlegung einer abgeschlossenen Grundgesamtheit erforderlich.
+3. **Hash-Verkettung**. Das `previous_receipt_hash` Feld verknüpft jeden Beleg mit dem vorherigen. Wird ein Beleg entfernt oder umgeordnet, wird die vorgelegte Folge ungültig. Um eine Kürzung oder eine vom Signierer kontrollierte Neufassung zu erkennen, ist außerdem ein festgelegter aktueller Kettenkopf, ein unabhängig bezeugter Prüfpunkt oder eine authentifizierte Verpflichtung für die abgeschlossene Menge erforderlich.
 
 Zusammen bieten diese Eigenschaften drei Garantien:
 
 - **Zuordnung zu einem Schlüssel**: Dieser Schlüssel hat diesen Inhalt signiert. Für die Zuordnung zu einer Organisation oder Person ist eine vertrauenswürdige Schlüsselbindung erforderlich.
-- **Integrität**: Der Inhalt hat sich seit der Signierung nicht verändert.
-- **Reihenfolge innerhalb der verifizierten Folge**: Dieser Beleg verweist auf jenen Vorgänger.
+- **Integrität**: Der Inhalt wurde seit der Signierung nicht verändert.
+- **Reihenfolge innerhalb der verifizierten Folge**: Dieser Beleg ist mit jenem vorherigen Beleg verknüpft.
 
-## Einen Beleg in Python erstellen
+## Einen Beleg mit Python erstellen
 
-Sie benötigen keine spezielle Bibliothek, um einen Beleg zu erstellen. Die kryptografischen Grundfunktionen sind weithin verfügbar, und die Logik umfasst nur einige Dutzend Zeilen Python.
+Für die Erstellung eines Belegs benötigen Sie keine spezielle Bibliothek. Die kryptografischen Grundbausteine sind weit verbreitet, und die Logik umfasst nur ein paar Dutzend Python-Zeilen.
 
-Die praktischen Übungen in `code_samples/18-signed-receipts.ipynb` führen durch den gesamten Ablauf. Die in der Versionsverwaltung geführte Datei `code_samples/18-signed-receipts.execution-receipt.json` hält den exakten Notebook-Hash, die Python-Umgebung, die Anzahl der Zellen und die Prüfungen der letzten sauberen Ausführung fest, ohne die gespeicherten Ausgaben der Lektion zu verändern. Die Kurzfassung:
+Die praktischen Übungen in `code_samples/18-signed-receipts.ipynb` führen Sie durch den gesamten Ablauf. Die quellcodeverwaltete `code_samples/18-signed-receipts.execution-receipt.json` hält den genauen Notebook-Hash, die Python-Umgebung, die Anzahl der Zellen und die Prüfungen der letzten fehlerfreien Ausführung fest, ohne die gespeicherten Ausgaben der Lektion zu ändern. Die Kurzfassung:
 
 ```python
 import json
@@ -154,11 +154,11 @@ receipt = {
 }
 ```
 
-Das ist der gesamte Signierablauf. Die Übungen im Notebook führen durch jeden Schritt.
+Das ist die gesamte Signatur-Pipeline. In den Übungen im Notebook wird jeder Schritt erläutert.
 
 ## Einen Beleg verifizieren und Manipulationen erkennen
 
-Die Verifizierung ist die umgekehrte Operation:
+Die Verifizierung ist der umgekehrte Vorgang:
 
 ```python
 import base64
@@ -206,20 +206,20 @@ def verify_receipt(receipt: dict, trusted_public_key: str) -> bool:
         return False
 ```
 
-Diese Funktion nimmt einen Beleg und den öffentlichen Schlüssel des Ausstellers entgegen und gibt `True` zurück, wenn die Signatur gültig ist, und `False` andernfalls, auch bei fehlerhafter Eingabe. Kein Netzwerkaufruf und kein Verifizierungsdienst: Sobald Sie den Schlüssel des Ausstellers besitzen, erfolgt die Verifizierung vollständig lokal und offline. Erforderlich bleibt allerdings dieser Schlüssel, den Sie aus einer anderen Quelle als dem Beleg selbst beziehen müssen.
+Diese Funktion nimmt einen Beleg und den öffentlichen Schlüssel des Ausstellers entgegen und gibt zurück, `True` ob die Signatur gültig ist, und `False` andernfalls, auch wenn die Eingabe fehlerhaft ist. Kein Netzwerkaufruf und kein Verifizierungsdienst: Sobald Sie über den Schlüssel des Ausstellers verfügen, erfolgt die Verifizierung vollständig lokal und offline. Erforderlich ist weiterhin dieser Schlüssel, der aus einer anderen Quelle als dem Beleg selbst stammen muss.
 
-Um die Manipulationserkennung in Aktion zu sehen, führt das Notebook durch folgende Schritte:
+Um die Erkennung von Manipulationen in Aktion zu sehen, führt das Notebook durch folgende Schritte:
 
-1. Einen gültigen Beleg erstellen und bestätigen, dass die Verifizierung erfolgreich ist.
-2. Ein Byte des Feldes `tool_args_hash` verändern.
+1. Einen gültigen Beleg erstellen und bestätigen, dass er sich verifizieren lässt.
+2. Ein Byte des Felds `tool_args_hash` ändern.
 3. Die Verifizierung erneut ausführen und feststellen, dass sie fehlschlägt.
-4. Erneut manipulieren, diesmal aber mit einem vom Angreifer erzeugten Schlüssel neu signieren und diesen Schlüssel in den Beleg einbetten.
+4. Erneut eine Manipulation vornehmen, diesmal aber mit einem vom Angreifer erzeugten Schlüssel neu signieren und diesen Schlüssel in den Beleg einbetten.
 
-Schritt 4 verdient besondere Aufmerksamkeit. Dieser Beleg ist intern konsistent: Seine Signatur ist für seinen Inhalt und den enthaltenen Schlüssel gültig, sodass die Verifizierung mit dem darin enthaltenen Schlüssel erfolgreich ist. Sie schlägt erst bei der Prüfung mit dem echten Schlüssel des Ausstellers fehl. Die Schritte 2 und 3 erkennen einen Angreifer, der nicht neu signiert hat; Schritt 4 erkennt denjenigen, der es getan hat.
+Schritt 4 verdient besondere Beachtung. Dieser Beleg ist in sich stimmig: Seine Signatur ist für seinen Inhalt und den darin enthaltenen Schlüssel echt, sodass er sich mit dem eingebetteten Schlüssel verifizieren lässt. Er schlägt nur fehl, wenn er mit dem echten Schlüssel des Ausstellers geprüft wird. Die Schritte 2 und 3 erkennen einen Angreifer, der nicht neu signiert hat; Schritt 4 erkennt denjenigen, der es getan hat.
 
-Dies zeigt praktisch, dass Belege Manipulationen erkennbar machen: Jede Änderung an einem signierten Feld macht die Signatur ungültig, sofern Sie mit einem Schlüssel verifizieren, den der Angreifer nicht bereitgestellt hat. Das Objekt `signature` selbst liegt außerhalb der signierten Bytes. Deshalb muss der Schlüssel für die Verifizierung aus einer anderen Quelle als dem Beleg stammen.
+Das ist der praktische Beweis dafür, dass Belege manipulationssicher sind: Jede Änderung an einem signierten Feld macht die Signatur ungültig, sofern Sie mit einem Schlüssel verifizieren, den der Angreifer nicht bereitgestellt hat. Das `signature` Objekt selbst gehört nicht zu den signierten Bytes. Deshalb muss der Schlüssel, mit dem Sie verifizieren, aus einer anderen Quelle als dem Beleg stammen.
 
-## Belege für mehrstufige Agenten verketten
+## Belege für Agenten mit mehreren Schritten verketten
 
 Ein einzelner signierter Beleg schützt eine Aktion. Eine Belegkette schützt eine Folge von Aktionen.
 
@@ -233,201 +233,201 @@ flowchart LR
     R3 -. previous_receipt_hash .-> R2
 ```
 
-Jeder Beleg enthält den Hash des vorangehenden Belegs. Um Beleg 2 unbemerkt zu entfernen, müsste ein Angreifer entweder:
+Jeder Beleg speichert den Hash des vorherigen Belegs. Um Beleg 2 unbemerkt zu entfernen, müsste ein Angreifer entweder:
 
-- Das Feld `previous_receipt_hash` von Beleg 3 verändern (macht die Signatur von Beleg 3 ungültig), ODER
-- Eine neue Signatur für einen veränderten Beleg 3 fälschen (erfordert den privaten Schlüssel des Agenten).
+- das Feld von Beleg 3 `previous_receipt_hash` ändern (— dadurch würde die Signatur von Beleg 3 ungültig), ODER
+- eine neue Signatur für einen geänderten Beleg 3 fälschen (— dafür wäre der private Schlüssel des Agenten erforderlich).
 
-Wenn der private Schlüssel in einem Hardware-Schlüsseltresor liegt und Prüfer jeden Beleg mit dem unabhängig bezogenen öffentlichen Schlüssel des Ausstellers prüfen (einem veröffentlichten JWK Set oder einem fest hinterlegten Konfigurationswert), ist keiner der beiden Angriffe unbemerkt möglich. Es reicht nicht aus, den Schlüssel in jedem Beleg zu veröffentlichen: Ein Angreifer kann mit seinem eigenen Schlüssel neu signieren und stattdessen diesen einbetten; genau das zeigt das Testbeispiel `04_resigned_receipt.json`.
+Wenn der private Schlüssel in einem Hardware-Schlüsseltresor liegt und Verifizierer jeden Beleg mit dem unabhängig bezogenen öffentlichen Schlüssel des Ausstellers prüfen (einem veröffentlichten JWK Set oder einem fest hinterlegten Konfigurationswert), ist keiner der beiden Angriffe ohne Entdeckung möglich. Den Schlüssel in jedem Beleg zu veröffentlichen, reicht nicht aus: Ein Angreifer kann mit seinem eigenen Schlüssel neu signieren und stattdessen diesen einbetten; genau das ist ein Fixture `04_resigned_receipt.json`.
 
 Das Notebook führt durch folgende Schritte:
 
 1. Eine Kette aus drei Belegen erstellen.
-2. Verifizieren, dass das Feld `previous_receipt_hash` jedes Belegs mit dem tatsächlichen Hash des vorherigen Belegs übereinstimmt.
-3. Einen Beleg in der Mitte manipulieren und beobachten, wie die Kette genau an dieser Stelle bricht.
+2. Verifizieren, dass der `previous_receipt_hash` jedes Belegs dem tatsächlichen Hash des vorherigen Belegs entspricht.
+3. Einen Beleg in der Mitte manipulieren und sehen, dass die Kette genau an dieser Stelle unterbrochen wird.
 
-So erstellen Sie einen Prüfpfad, den ein externer Prüfer mit seinen
-eigenen fest hinterlegten Ausstellerschlüsseln und Kettenprüfpunkten verifizieren kann, ohne Ihrem veränderbaren Protokollspeicher zu vertrauen.
+So erstellen Sie einen Prüfpfad, den ein externer Prüfer anhand seiner
+eigenen fest hinterlegten Ausstellerschlüssel und Kettenprüfpunkte verifizieren kann, ohne Ihrem veränderlichen Protokollspeicher zu vertrauen.
 
-## Was Belege beweisen (und was nicht)
+## Was Belege nachweisen (und was nicht)
 
 Dies ist der wichtigste Abschnitt dieser Lektion. Belege sind leistungsfähig, aber ihre Aussagekraft ist begrenzt.
 
-**Belege beweisen drei Dinge:**
+**Belege weisen drei Dinge nach:**
 
 1. **Zuordnung**: Ein bestimmter Schlüssel hat eine bestimmte Nutzlast signiert.
-2. **Integrität**: Die Nutzlast hat sich seit der Signierung nicht verändert.
-3. **Reihenfolge innerhalb einer vorgelegten, verifizierten Folge**: Dieser Beleg verweist auf jenen Vorgänger.
+2. **Integrität**: Die Nutzlast wurde seit der Signierung nicht verändert.
+3. **Reihenfolge innerhalb einer vorgelegten, verifizierten Folge**: Dieser Beleg ist mit jenem vorherigen Beleg verknüpft.
 
-**Belege beweisen NICHT:**
+**Belege weisen NICHT nach:**
 
-1. **Korrektheit**: Dass die Aktion des Agenten die richtige war. Ein Beleg kann für eine falsche Antwort ebenso einwandfrei signiert werden wie für eine richtige.
-2. **Einhaltung von Richtlinien**: Dass die in `policy_id` referenzierte Richtlinie tatsächlich ausgewertet wurde oder dass sie diese Aktion bei einer Prüfung erlaubt hätte. Der Beleg hält fest, was behauptet wurde, nicht was durchgesetzt wurde.
-3. **Identität über den Schlüssel hinaus**: Der Beleg besagt: „Dieser Schlüssel hat diesen Inhalt signiert.“ Er besagt nicht: „Dieser Mensch hat dies genehmigt.“ Die Verbindung eines Schlüssels mit einer Person oder Organisation erfordert eine separate Identitätsinfrastruktur (ein Verzeichnis, eine Registrierung öffentlicher Schlüssel usw.).
-4. **Wahrheitsgehalt der Eingaben**: Wenn der Agent einen manipulierten Prompt erhält und darauf reagiert, hält der Beleg die Aktion wahrheitsgetreu fest. Belege setzen nach der Eingabevalidierung an und sind kein Ersatz dafür.
-5. **Ausführung oder Wirkung in der realen Welt**: Ein nach dem Aufruf ausgestellter Beleg hält fest, was laut seinem Aussteller geschehen ist. Der Nachweis einer Zulassung oder der Abgleich einer externen Wirkung erfordert Belege von der tatsächlichen Ausführungs- oder Anbietergrenze.
-6. **Vollständigkeit**: Ein fehlender Beleg kann bedeuten, dass etwas blockiert, ausgelassen, verloren oder nicht instrumentiert wurde. Ein Fehlen wird nur innerhalb einer authentifizierten abgeschlossenen Grundgesamtheit zum Nachweis.
-7. **Vertrauenswürdige Zeit**: Ein signierter Zeitstempel beweist, dass der Unterzeichner diesen Wert verwendet hat, nicht, dass der Wert korrekt war. Vertrauenswürdige Zeit erfordert eine separate Zeitinstanz oder einen bezeugten Prüfpunkt.
+1. **Richtigkeit**: dass die Aktion des Agenten die richtige war. Ein Beleg kann genauso sauber für eine falsche Antwort signiert werden wie für eine richtige.
+2. **Einhaltung von Richtlinien**: dass die in `policy_id` angegebene Richtlinie tatsächlich ausgewertet wurde oder dass sie diese Aktion erlaubt hätte, wenn sie geprüft worden wäre. Der Beleg hält fest, was behauptet wurde, nicht was durchgesetzt wurde.
+3. **Identität über den Schlüssel hinaus**: Der Beleg sagt: „Dieser Schlüssel hat diesen Inhalt signiert.“ Er sagt nicht: „Diese Person hat dies autorisiert.“ Um einen Schlüssel einer Person oder Organisation zuzuordnen, ist eine separate Identitätsinfrastruktur erforderlich (etwa ein Verzeichnis, eine Registrierung öffentlicher Schlüssel usw.).
+4. **Wahrheitsgemäße Eingaben**: Wenn der Agent eine manipulierte Eingabeaufforderung erhält und danach handelt, dokumentiert der Beleg die Aktion korrekt. Belege entstehen nach der Eingabevalidierung und ersetzen sie nicht.
+5. **Ausführung oder Auswirkung in der realen Welt**: Ein nach dem Aufruf erstellter Beleg dokumentiert, was sein Aussteller als geschehen angibt. Um die Annahme nachzuweisen oder eine externe Auswirkung abzugleichen, sind Nachweise von der tatsächlichen Ausführungs- oder Anbietergrenze erforderlich.
+6. **Vollständigkeit**: Ein fehlender Beleg kann bedeuten, dass eine Aktion blockiert, ausgelassen, verloren oder nicht instrumentiert wurde. Abwesenheit wird nur innerhalb einer authentifizierten, abgeschlossenen Menge zum Beweismittel.
+7. **Vertrauenswürdiger Zeitstempel**: Ein signierter Zeitstempel beweist, dass der Signierer diesen Wert mitgeführt hat, nicht, dass der Wert korrekt war. Vertrauenswürdige Zeit erfordert eine separate Zeitinstanz oder einen bezeugten Prüfpunkt.
 
-**Der Schlüssel im Beleg ist nicht der Schlüssel für die Verifizierung.** Dies folgt aus Punkt 3 und ist die Stelle, an der die Unterscheidung nicht nur Ihr Verständnis, sondern auch Ihren Code verändern muss. Der Schlüssel `public_key` im obigen Beispiel sorgt dafür, dass das Beispiel in sich abgeschlossen ist. Ein Prüfer darf ihm niemals vertrauen. Jeder kann einen Beleg nehmen, ihn verändern, mit einem selbst erzeugten Schlüssel signieren und diesen Schlüssel einbetten; das Ergebnis lässt sich mit sich selbst einwandfrei verifizieren. Das zeigt das Testbeispiel `04_resigned_receipt.json` in `sample_receipts/`, und deshalb nimmt `verify_receipt` oben den Schlüssel als Argument entgegen, statt ihn aus dem Beleg zu lesen. Beziehen Sie den Schlüssel des Ausstellers unabhängig, aus dem JWK Set in der nachstehenden Produktionscheckliste oder einem anderen zuvor fest hinterlegten Vertrauensanker, und verifizieren Sie damit. Eine mit einem Schlüssel aus demselben Umschlag geprüfte Signatur beweist nur, dass der Umschlag in sich konsistent ist.
+**Der im Beleg enthaltene Schlüssel ist nicht der Schlüssel, mit dem Sie verifizieren.** Das folgt aus Punkt 3 und ist die eine Stelle, an der die Unterscheidung Ihren Code und nicht nur Ihr Verständnis verändern muss. Das `public_key` im obigen Beispiel ist dafür da, dass das Beispiel in sich abgeschlossen ist. Ein Verifizierer darf ihm niemals vertrauen. Jeder kann einen Beleg nehmen, ihn ändern, mit einem selbst erzeugten Schlüssel signieren und diesen Schlüssel einbetten; das Ergebnis lässt sich problemlos anhand seiner selbst verifizieren. Genau das ist ein Fixture `04_resigned_receipt.json` in `sample_receipts/`; deshalb `verify_receipt` oben den Schlüssel als Argument entgegennimmt, statt ihn aus dem Beleg auszulesen. Beziehen Sie den Schlüssel des Ausstellers unabhängig, etwa aus dem JWK Set in der Produktions-Checkliste weiter unten oder aus einem anderen zuvor festgelegten Vertrauensanker, und verifizieren Sie damit. Eine Signatur, die mit einem Schlüssel geprüft wird, der im selben Umschlag mitgeliefert wurde, beweist lediglich, dass der Umschlag in sich stimmig ist.
 
-Diese Grenze ist aus zwei Gründen wichtig:
+Diese Abgrenzung ist aus zwei Gründen wichtig:
 
-- Sie zeigt, wofür Belege nützlich sind: um das Verhalten von Agenten auch über Organisationsgrenzen hinweg prüfbar und Manipulationen erkennbar zu machen.
-- Sie zeigt, welche zusätzlichen Ebenen Sie weiterhin benötigen: Eingabevalidierung (Lektion 6), Richtliniendurchsetzung (weiter unten kurz behandelt)und Identitätsinfrastruktur (nicht Gegenstand dieser Lektion).
+- Sie zeigt, wofür Belege nützlich sind: Agentenverhalten überprüfbar und manipulationssicher zu machen, auch über Organisationsgrenzen hinweg.
+- Sie zeigt, welche zusätzlichen Ebenen Sie weiterhin benötigen: Eingabevalidierung (Lektion 6), Richtliniendurchsetzung (weiter unten kurz behandelt)und Identitätsinfrastruktur (außerhalb des Umfangs dieser Lektion).
 
-Ein häufiger Fehler ist die Annahme, dass „wir haben Belege“ gleichbedeutend mit „wir haben Governance“ ist. Das ist es nicht. Belege sind eine Grundlage. Governance ist das System, das Sie darauf aufbauen.
+Ein verbreiteter Fehler ist die Annahme, dass „wir Belege haben“ bedeutet, dass „wir einer Governance unterliegen“. Das ist nicht der Fall. Belege sind eine Grundlage. Governance ist das System, das Sie darauf aufbauen.
 
-## Die Signatur einer genehmigenden Person an die genaue Aktion binden
+## Die Signatur eines Genehmigenden an die exakte Aktion binden
 
-Punkt 3 oben verdient einen eigenen Abschnitt: Ein Aktionsbeleg besagt „Dieser Schlüssel hat diesen Inhalt signiert“, niemals „Ein Mensch hat dies genehmigt“. Bei risikoreichen Aktionen (Erstattungen, Löschungen, Überweisungen)kann eine separate Signatur einer genehmigenden Person die genaue Aktion binden. Die Verbindung dieses Schlüssels mit einem Menschen und die Prüfung der menschlichen Anwesenheit bleiben separate Aufgaben.
+Punkt 3 oben verdient einen eigenen Abschnitt: Ein Aktionsbeleg sagt „Dieser Schlüssel hat diesen Inhalt signiert“, niemals „Ein Mensch hat dies autorisiert“. Bei Aktionen mit hohem Risiko (Rückerstattungen, Löschungen, Überweisungen)kann eine separate Signatur eines Genehmigenden die exakte Aktion binden. Den Schlüssel einer Person zuzuordnen und deren Anwesenheit zu prüfen, bleiben separate Aufgaben.
 
-Das anschließende Notebook `code_samples/human-authorization-receipts.ipynb` fügt eine zweite Belegart hinzu, `human.approval.v1`, mit derselben Umschlagstruktur wie die Belege dieser Lektion (eine typisierte Nutzlast, deren kanonische JCS-Bytes mit Ed25519 signiert werden, wobei das Objekt `signature` außerhalb der signierten Bytes liegt). Ein Genehmigungsschlüssel signiert die **vollständige kanonische Aktion und ihren Digest**; ein Agentenschlüssel signiert eine Aussage mit demselben **Aktions-Digest** und einem `parent_approval_ref`, dem `receipt_hash` der Genehmigung, nach derselben Konvention wie `previous_receipt_hash` in der oben erstellten Kette. Ein einzelnes `verify_chain` prüft beide Artefakte anhand **separater fest hinterlegter Schlüsselregistrierungen** (Genehmigungsschlüssel gegenüber Agentenschlüsseln), sodass der Codepfad gemeinsam ist, die zuständigen Instanzen aber stets getrennt bleiben.
+Das ergänzende Notebook `code_samples/human-authorization-receipts.ipynb` fügt eine zweite Belegart hinzu, `human.approval.v1`im selben Umschlagformat wie die Belege dieser Lektion (eine typisierte, mit Ed25519 über ihre kanonischen JCS-Bytes signierte Nutzlast, wobei das `signature` Objekt außerhalb der signierten Bytes liegt). Ein Genehmigungsschlüssel signiert die **vollständige kanonische Aktion und ihren Digest**; ein Agentenschlüssel signiert eine Behauptung, die denselben **Aktionsdigest** und ein `parent_approval_ref`enthält; der `receipt_hash` der Genehmigung folgt derselben Konvention wie `previous_receipt_hash` in der oben erstellten Kette. Ein `verify_chain` prüft beide Artefakte anhand von **separaten, fest hinterlegten Schlüsselregistern** (Genehmigungsschlüssel gegenüber Agentenschlüsseln), sodass der Codepfad gemeinsam genutzt wird, die Berechtigungen jedoch stets getrennt bleiben.
 
-Die dadurch erreichte Eigenschaft, sorgfältig formuliert: *Der fest hinterlegte Genehmigungsschlüssel hat genau diese
-Aktion signiert, und der Agentenschlüssel hat später eine Aussage mit demselben Aktions-Digest signiert.*
-Das ist ein nützlicher Nachweis, aber für sich genommen kein Beweis dafür, dass die Aktion ausgeführt wurde. Um
-die Ausführung zu kontrollieren, muss die genaue Genehmigung außerdem an der tatsächlichen
-Ausführungsgrenze reserviert und einmalig verbraucht werden; unbekannte Anbieterergebnisse müssen unbekannt bleiben, statt
-blind erneut versucht zu werden. Die Ablehnungstestfälle des Notebooks prüfen die Belegkettenebene:
+Die Eigenschaft, die dadurch erreicht wird, lautet genau formuliert: *Der fest hinterlegte Genehmigungsschlüssel hat diese exakte
+Aktion signiert, und der Agentenschlüssel hat später eine Aussage signiert, die denselben Aktionsdigest enthält.*
+Das sind nützliche Nachweise, aber für sich genommen kein Beweis dafür, dass die Aktion ausgeführt wurde. Um die
+Ausführung zu kontrollieren, muss die exakte Genehmigung außerdem an der tatsächlichen Ausführungsgrenze reserviert und einmalig verbraucht werden; unbekannte Ergebnisse des Anbieters müssen unbekannt bleiben, statt
+blind erneut versucht zu werden. Die Verweigerungs-Fixtures des Notebooks testen die Belegkettenebene:
+Manipulationen, den Confused-Deputy-Angriff, gefälschte Schlüssel auf beiden Seiten und fehlerhafte Eingaben;
 
-- Manipulation, Confused-Deputy-Angriffe, gefälschte Schlüssel auf beiden Seiten und fehlerhafte Eingaben;
-- **Veraltete Autorisierung**: Eine weiterhin gültige Signatur wird dennoch abgelehnt, weil sich die Richtlinienversion geändert hat, der Genehmigungsschlüssel aus der fest hinterlegten Registrierung entfernt wurde oder die Genehmigung vor dem angegebenen Verifizierungszeitpunkt abgelaufen ist;
-- **Digest-Austausch**: Ein gültig signierter Aktionsbeleg verweist auf eine *echte* Genehmigung, die eine *andere* kanonische Aktion bindet.
+- Manipulationen, Confused-Deputy-Angriffe, gefälschte Schlüssel auf beiden Seiten und fehlerhafte Eingaben;
+- **veraltete Berechtigung**: eine Signatur, die sich weiterhin verifizieren lässt, aber trotzdem abgewiesen wird, weil sich die Richtlinienversion geändert hat, der Genehmigungsschlüssel aus dem fest hinterlegten Register entfernt wurde oder die Genehmigung vor dem angegebenen Verifizierungszeitpunkt abgelaufen ist;
+- **Digest-Ersetzung**: ein gültig signierter Aktionsbeleg, der auf eine *echte* Genehmigung verweist, die eine *andere* kanonische Aktion bindet.
 
-Jeder Fehler führt zu einer Ablehnung mit einem eigenen Grund, sodass ein Prüfer erkennen kann, ob die Autorisierung veraltet ist oder sich die behauptete Aktion geändert hat. Die Verifizierung ist schreibgeschützt und wiederholbar: Sie verbraucht die Genehmigung nicht und ruft keinen Anbieter auf. Eine separate Ausführungskomponente benötigt einen dauerhaften, atomaren Schutz vor erneuter Verwendung sowie explizite Ergebnisse für Erfolg, Misserfolg und unbestimmte Ausgänge. Der Beleg für menschliche Genehmigung ist eine für diese Lektion definierte Lehrkonstruktion und kein Belegtyp, der definiert wird durch `draft-farley-acta-signed-receipts`.
+Jeder Fehler führt zu einer Verweigerung mit einem eigenen Grund, sodass ein Prüfer anhand einer Verweigerung erkennen kann, ob die Berechtigung veraltet oder die behauptete Aktion geändert wurde. Die Verifizierung ist schreibgeschützt und wiederholbar: Sie verbraucht die Genehmigung nicht und ruft keinen Anbieter auf. Eine separate Ausführungskomponente benötigt dauerhaften, atomaren Wiederholungsschutz sowie explizite Ergebnisse für Erfolg, Fehlschlag und unbestimmten Ausgang. Der Beleg für die menschliche Genehmigung ist eine zu Lehrzwecken definierte Komposition dieser Lektion und kein Belegtyp, der von `draft-farley-acta-signed-receipts`.
 
-## Referenzen für den Produktionseinsatz
+## Produktionsreferenzen
 
-Der Python-Code in dieser Lektion ist bewusst minimal gehalten, damit Sie jede Zeile lesen und genau verstehen können, was passiert. Für den Produktiveinsatz haben Sie zwei Möglichkeiten:
+Der Python-Code in dieser Lektion ist absichtlich minimal gehalten, damit du jede Zeile lesen und genau verstehen kannst, was passiert. Für den Produktiveinsatz hast du zwei Möglichkeiten:
 
-1. **Direkt auf den kryptografischen Primitiven aufbauen.** Die 50 Zeilen, die Sie oben gesehen haben, reichen für viele Anwendungsfälle aus. PyNaCl (Ed25519) und das Paket `jcs` (kanonisches JSON) sind gut gepflegte und geprüfte Bibliotheken.
+1. **Direkt auf den kryptografischen Primitiven aufbauen.** Die 50 Zeilen, die du oben gesehen hast, reichen für viele Anwendungsfälle aus. PyNaCl (Ed25519) und das `jcs` Paket für (kanonisches JSON) sind gut gepflegte und geprüfte Bibliotheken.
 
-2. **Eine Receipt-Bibliothek für den Produktiveinsatz verwenden.** Mehrere Open-Source-Projekte implementieren dasselbe Muster mit zusätzlichen Funktionen (Schlüsselrotation, Stapelverifizierung, Verteilung von JWK Sets, Integration mit Policy-Engines):
-   - Die Signatur-Pipeline verwendet die JCS- und Signature-Scope-Konventionen eines unabhängigen IETF Internet-Draft ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), Revision 02). Das einfache, didaktische Receipt dieser Lektion unterscheidet sich vom `{payload, signature}`-Envelope des Drafts und wird nicht als konforme Implementierung präsentiert. Der Draft veröffentlicht eine gemeinsame Konformitätstestsuite ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) für Implementierungen, die auf sein Wire-Format abzielen.
-   - Das Microsoft Agent Governance Toolkit verknüpft Receipts mit Cedar-basierten Policy-Entscheidungen; ein durchgängiges Beispiel finden Sie in Tutorial 33 dieses Repositorys.
-   - Die Pakete `protect-mcp` (npm) und `@veritasacta/verify` (npm) bieten eine Node-basierte Implementierung der Receipt-Signierung und Offline-Verifizierung. Sie sind dafür vorgesehen, jeden MCP-Server mit einer manipulationssicheren Prüfspur zu versehen. Dazu gehört auch ein Ablauf, bei dem eine Aktion zur gemeinsamen Signierung zurückgehalten wird und eine pausierte Aktion ein an den Aktionsdigest gebundenes Genehmigungs-Receipt ausgibt (im Desktop-Ablauf durch WebAuthn abgesichert). Dabei kommt dasselbe Muster für Genehmigungs-Receipts zum Einsatz wie im Notebook zur menschlichen Autorisierung oben.
-   - Das Python-SDK **[nobulex](https://github.com/arian-gogani/nobulex)** (`pip install nobulex`) bietet dasselbe Ed25519- und JCS-Signaturmuster in Python mit LangChain- und CrewAI-Integrationen, einschließlich veröffentlichter Testvektoren für die Kreuzvalidierung und eines über [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210) beigesteuerten Compliance-Mappings.
-   - **[EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** bietet eine ergänzende Durchsetzungsschicht für exakte Aktionen: offline verifizierbare Genehmigungs-Receipts, angeheftete WebAuthn- oder Quorum-Autorität, einmalige Verwendung an der Executor-Grenze und einen expliziten Pfad für unbestimmte Ergebnisse. Die Framework-Adapter behandeln ein Receipt als erforderlichen Nachweis, nicht als Beweis dafür, dass eine externe Wirkung eingetreten ist.
+2. **Eine Receipt-Bibliothek für den Produktiveinsatz verwenden.** Mehrere Open-Source-Projekte implementieren dasselbe Muster mit zusätzlichen Funktionen (Schlüsselrotation, Batch-Verifizierung, JWK-Set-Verteilung, Integration mit Policy-Engines):
+   - Die Signaturpipeline verwendet die JCS- und Signaturbereichskonventionen eines unabhängigen IETF-Internet-Drafts ([`draft-farley-acta-signed-receipts`](https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/), Revision 02). Der einfache, zu Lehrzwecken erstellte Beleg dieser Lektion unterscheidet sich vom `{payload, signature}` Envelope des Drafts und wird nicht als konforme Implementierung präsentiert. Der Draft veröffentlicht eine gemeinsame Conformance-Test-Suite ([agent-governance-testvectors](https://github.com/ScopeBlind/agent-governance-testvectors)) für Implementierungen, die auf sein Wire-Format abzielen.
+   - Das Microsoft Agent Governance Toolkit kombiniert Belege mit Cedar-basierten Policy-Entscheidungen; ein durchgängiges Beispiel findest du in Tutorial 33 dieses Repositorys.
+   - Die `protect-mcp` (npm) und `@veritasacta/verify` (npm) Pakete bieten eine Node-basierte Implementierung zum Signieren von Belegen und zur Offline-Verifizierung. Sie sind dafür gedacht, beliebige MCP-Server mit einer manipulationssicheren Auditspur zu versehen, einschließlich eines Ablaufs zur Zurückstellung zwecks Gegenzeichnung, bei dem eine pausierte Aktion einen an den Aktionsdigest gebundenen Genehmigungsbeleg ausgibt (im Desktop-Ablauf durch WebAuthn abgesichert), nach demselben Muster für Genehmigungsbelege wie im obigen Notebook zur menschlichen Autorisierung.
+   - Das **[nobulex](https://github.com/arian-gogani/nobulex)** Python-SDK (`pip install nobulex`) bietet dasselbe Signaturmuster mit Ed25519 + JCS in Python und Integrationen für LangChain und CrewAI, einschließlich veröffentlichter Testvektoren zur gegenseitigen Validierung und eines über [OWASP PR #2210](https://github.com/OWASP/CheatSheetSeries/pull/2210).
+   - **[Das EMILIA Protocol](https://github.com/emiliaprotocol/emilia-protocol)** bietet eine ergänzende Durchsetzungsebene für exakt festgelegte Aktionen: offline überprüfbare Genehmigungsbelege, festgelegte WebAuthn- oder Quorum-Autorität, einmalige Verwendung an der Ausführungsgrenze und einen expliziten Pfad für unbestimmte Ergebnisse. Die Framework-Adapter behandeln einen Beleg als erforderlichen Nachweis, nicht als Beweis dafür, dass eine externe Wirkung eingetreten ist.
 
-Die Entscheidung zwischen einer Eigenentwicklung und der Verwendung einer Bibliothek ähnelt der Entscheidung, ob man eine eigene JWT-Bibliothek schreibt oder eine geprüfte verwendet: Beides ist vertretbar; die Bibliothek spart Zeit und verringert den Prüfaufwand; der Ansatz von Grund auf zwingt Sie dazu, jedes Primitiv zu verstehen. Diese Lektion vermittelt den Ansatz von Grund auf, damit Sie für beide Möglichkeiten eine solide Grundlage haben.
+Die Entscheidung, ob man selbst etwas entwickelt oder eine Bibliothek verwendet, ähnelt der Entscheidung, ob man eine eigene JWT-Bibliothek schreibt oder eine getestete verwendet: Beides ist vertretbar; die Bibliothek spart Zeit und verringert den Prüfaufwand; der Ansatz von Grund auf zwingt dich, jedes Primitiv zu verstehen. Diese Lektion vermittelt den Ansatz von Grund auf, damit du für beide Möglichkeiten eine solide Grundlage hast.
 
 ## Wissensüberprüfung
 
-Überprüfen Sie Ihr Verständnis, bevor Sie mit der Übung fortfahren.
+Teste dein Verständnis, bevor du mit der Übungsaufgabe weitermachst.
 
-**1. Ein Receipt wird mit dem privaten Ed25519-Schlüssel des Agenten signiert. Dem Auditor liegt nur der öffentliche Schlüssel vor. Kann der Auditor das Receipt offline verifizieren?**
+**1. Ein Beleg wird mit dem privaten Ed25519-Schlüssel des Agenten signiert. Der Auditor verfügt nur über den öffentlichen Schlüssel. Kann der Auditor den Beleg offline verifizieren?**
 
 <details>
 <summary>Antwort</summary>
 
-Ja, für die kryptografische Verifizierung sind nur der öffentliche Schlüssel und die signierten Bytes erforderlich. Der
-Auditor muss den akzeptierten öffentlichen Schlüssel dennoch unabhängig vom Receipt beziehen und anheften.
-Nach Einrichtung dieser Vertrauenskonfiguration ist kein Netzwerkaufruf erforderlich.
+Ja, für die kryptografische Verifizierung werden nur der öffentliche Schlüssel und die signierten Bytes benötigt. Der
+Auditor muss den akzeptierten öffentlichen Schlüssel weiterhin unabhängig vom Beleg beziehen und festlegen.
+Sobald diese Vertrauenskonfiguration eingerichtet ist, ist kein Netzwerkaufruf erforderlich.
 </details>
 
-**2. Ein Angreifer ändert das Feld `policy_id` eines Receipts, um zu behaupten, es unterliege einer großzügigeren Policy. Die Signatur wurde über den ursprünglichen Payload erstellt. Was geschieht bei der Verifizierung?**
+**2. Ein Angreifer ändert das `policy_id` Feld eines Belegs, um zu behaupten, dass dafür eine freizügigere Policy galt. Die Signatur wurde über dem ursprünglichen Payload gebildet. Was passiert bei der Verifizierung?**
 
 <details>
 <summary>Antwort</summary>
 
-Die Verifizierung schlägt fehl. Die Signatur wurde über den kanonischen Byteinhalt des ursprünglichen Payloads berechnet. Durch das Ändern eines beliebigen Payload-Felds ändern sich diese Bytes, wodurch die Signatur ungültig wird. Der Angreifer müsste den privaten Schlüssel besitzen, um eine neue gültige Signatur zu erstellen, hat ihn aber nicht.
+Die Verifizierung schlägt fehl. Die Signatur wurde über den kanonischen Bytes des ursprünglichen Payloads berechnet. Jede Änderung an einem Payload-Feld verändert diese Bytes und macht dadurch die Signatur ungültig. Der Angreifer bräuchte den privaten Schlüssel, um eine neue gültige Signatur zu erzeugen, über den er nicht verfügt.
 </details>
 
-**3. Warum enthält das Receipt ein `tool_args_hash` und ein `result_hash` anstelle der rohen Argumente und des Ergebnisses?**
+**3. Warum enthält der Beleg einen `tool_args_hash` und einen `result_hash` statt der rohen Argumente und des Ergebnisses?**
 
 <details>
 <summary>Antwort</summary>
 
-Dafür gibt es zwei Gründe. Erstens muss das Receipt möglicherweise in Umgebungen archiviert oder übertragen werden, in denen die Offenlegung des Rohinhalts (personenbezogene Daten, Geschäftsdaten) problematisch ist. Hashing hält das Receipt klein und den Inhalt privat; der Auditor prüft, ob der Hash mit einer separat gespeicherten Kopie des tatsächlichen Inhalts übereinstimmt. Zweitens haben Hashes eine feste Größe; ein Receipt mit Hashes hat unabhängig von der Größe der Ein- und Ausgaben eine begrenzte Größe.
+Dafür gibt es zwei Gründe. Erstens muss der Beleg möglicherweise in Umgebungen archiviert oder übertragen werden, in denen das Offenlegen der Rohdaten (personenbezogene Daten (PII), Geschäftsdaten) problematisch ist. Durch das Hashing bleibt der Beleg klein und der Inhalt vertraulich; der Auditor prüft, ob der Hash mit einer separat gespeicherten Kopie des tatsächlichen Inhalts übereinstimmt. Zweitens haben Hashes eine feste Größe. Ein Beleg mit Hashes hat daher unabhängig von der Größe der Ein- und Ausgaben eine begrenzte Größe.
 </details>
 
-**4. Das Feld `previous_receipt_hash` verknüpft jedes Receipt mit seinem Vorgänger. Wenn ein Angreifer unbemerkt ein Receipt aus der Mitte einer Kette löscht, was wird ungültig?**
+**4. Das `previous_receipt_hash` Feld verknüpft jeden Beleg mit seinem Vorgänger. Wenn ein Angreifer unbemerkt einen Beleg aus der Mitte einer Kette löscht, was wird dadurch ungültig?**
 
 <details>
 <summary>Antwort</summary>
 
-Jedes Receipt, das auf das gelöschte folgt. Seine Felder `previous_receipt_hash` stimmen nicht mehr mit der tatsächlichen Kette überein (weil das referenzierte Receipt nicht mehr existiert oder die Kette nun auf einen anderen Vorgänger verweist). Um die Löschung zu verbergen, müsste der Angreifer jedes spätere Receipt neu signieren, wofür er den privaten Schlüssel des Ausstellers benötigt. Eine Neusignierung mit einem anderen Schlüssel schlägt fehl, wenn sie mit dem Schlüssel des Ausstellers geprüft wird.
+Jeder Beleg, der auf den gelöschten folgt. Ihre `previous_receipt_hash` Felder stimmen dann nicht mehr mit der tatsächlichen Kette überein (weil der referenzierte Beleg nicht mehr existiert oder die Kette nun auf einen anderen Vorgänger verweist). Um die Löschung zu verbergen, müsste der Angreifer jeden nachfolgenden Beleg erneut signieren, wofür der private Schlüssel des Ausstellers erforderlich ist. Eine Neusignatur mit einem anderen Schlüssel schlägt fehl, wenn sie mit dem Schlüssel des Ausstellers geprüft wird.
 </details>
 
-**5. Ein Receipt wird erfolgreich verifiziert. Beweist das, dass die Aktion des Agenten korrekt, fundiert oder richtlinienkonform war?**
+**5. Ein Beleg wird erfolgreich verifiziert. Beweist das, dass die Aktion des Agenten korrekt, fundiert oder richtlinienkonform war?**
 
 <details>
 <summary>Antwort</summary>
 
-Nein. Unter einem angehefteten Schlüssel und Kettenkontext beweist ein gültiges Receipt die Zuordnung der Signatur,
-die Integrität des Inhalts und die Verknüpfung mit dem vorgelegten Vorgänger. Es beweist NICHT, dass die
+Nein. Unter einem festgelegten Schlüssel und Kettenkontext beweist ein gültiger Beleg die Zuordnung zur Signatur,
+die Integrität des Inhalts und die Verknüpfung mit dem vorgelegten Vorgänger. Er beweist NICHT, dass die
 Aktion korrekt war oder ausgeführt wurde, dass die Policy ausgewertet wurde, dass der Zeitstempel
 vertrauenswürdig ist oder dass der Datensatz vollständig ist. Dies ist die wichtigste Einschränkung dieser Lektion.
 </details>
 
 ## Übungsaufgabe
 
-Öffnen Sie `code_samples/18-signed-receipts.ipynb` und bearbeiten Sie alle vier Abschnitte:
+Öffne `code_samples/18-signed-receipts.ipynb` und bearbeite alle vier Abschnitte:
 
-1. **Abschnitt 1**: Signieren Sie Ihr erstes Receipt und verifizieren Sie es.
-2. **Abschnitt 2**: Manipulieren Sie das Receipt und beobachten Sie, wie die Verifizierung fehlschlägt.
-3. **Abschnitt 3**: Erstellen Sie eine Kette aus drei Receipts und überprüfen Sie die Integrität der Kette.
-4. **Abschnitt 4**: Wenden Sie das Muster auf einen mit dem Microsoft Agent Framework erstellten Agenten an: Umhüllen Sie einen Tool-Aufruf mit Receipt-Signierung und verifizieren Sie das Receipt anschließend unabhängig.
+1. **Abschnitt 1**: Signiere deinen ersten Beleg und verifiziere ihn.
+2. **Abschnitt 2**: Manipuliere den Beleg und beobachte, dass die Verifizierung fehlschlägt.
+3. **Abschnitt 3**: Erstelle eine Kette aus drei Belegen und überprüfe ihre Integrität.
+4. **Abschnitt 4**: Wende das Muster auf einen mit dem Microsoft Agent Framework erstellten Agenten an: Umhülle einen Tool-Aufruf mit der Belegsignierung und verifiziere den Beleg anschließend unabhängig.
 
-**Zusatzaufgabe 1:** Erweitern Sie das Receipt-Schema um ein zusätzliches Feld Ihrer Wahl (beispielsweise eine Anforderungs-ID zur Nachverfolgung), aktualisieren Sie die kanonische Signaturlogik, sodass sie dieses Feld einschließt, und bestätigen Sie, dass das Receipt weiterhin die Verifizierung besteht. Ändern Sie anschließend das Feld nach dem Signieren und bestätigen Sie, dass die Verifizierung fehlschlägt. So müssen Sie verstehen, wie jedes Byte der kanonischen Kodierung zur Signatur beiträgt.
+**Zusatzaufgabe 1:** Erweitere das Belegschema um ein zusätzliches Feld deiner Wahl (zum Beispiel eine Anforderungs-ID für die Ablaufverfolgung), aktualisiere die kanonische Signaturlogik so, dass sie das Feld einschließt, und bestätige, dass sich der Beleg weiterhin durch Verifizierung unverändert zurückwandeln lässt. Ändere anschließend das Feld nach der Signierung und bestätige, dass die Verifizierung fehlschlägt. So musst du verstehen, wie jedes Byte der kanonischen Kodierung zur Signatur beiträgt.
 
-**Zusatzaufgabe 2:** Erstellen Sie einen SHA-256-Hash aus zwei Ihrer Receipts (durch Verkettung ihrer kanonischen Bytes in einer deterministischen Reihenfolge) und betten Sie den resultierenden Digest vor dem Signieren als neues Feld in ein drittes Receipt ein. Überprüfen Sie, ob alle drei Receipts weiterhin die Verifizierung bestehen. Damit haben Sie einen Inklusionsnachweis in einem Schritt erstellt: Jeder, der das dritte Receipt besitzt, kann beweisen, dass die ersten beiden zum Zeitpunkt der Signierung existierten, ohne ihre Inhalte offenlegen zu müssen. Dieses Muster verwenden Receipts mit selektiver Offenlegung in großem Maßstab (Merkle-Commitments, RFC 6962).
+**Zusatzaufgabe 2:** Bilde den SHA-256-Hash aus zwei deiner Belege (und verkette ihre kanonischen Bytes in einer deterministischen Reihenfolge) und füge den resultierenden Digest vor der Signierung als neues Feld in einen dritten Beleg ein. Überprüfe, dass alle drei Belege weiterhin die Verifizierung bestehen. Damit hast du einen einstufigen Inklusionsnachweis erstellt: Jeder, der den dritten Beleg besitzt, kann nachweisen, dass die ersten beiden zum Zeitpunkt seiner Signierung existierten, ohne ihren Inhalt offenlegen zu müssen. Dieses Muster verwenden Receipts mit selektiver Offenlegung in großem Maßstab (Merkle-Commitments, RFC 6962).
 
 ## Fazit
 
-Kryptografische Receipts liefern KI-Agenten eine Prüfspur, die:
+Kryptografische Belege bieten KI-Agenten eine Auditspur, die:
 
-- **Unter angeheftetem Vertrauen unabhängig verifizierbar** ist: Eine Partei mit akzeptierten öffentlichen Schlüsseln und signierten Bytes kann die Verifizierung ohne Abhängigkeit von einem Dienst durchführen.
+- **unter festgelegtem Vertrauen unabhängig verifizierbar ist**: Eine Partei mit akzeptierten öffentlichen Schlüsseln und signierten Bytes kann die Verifizierung ohne Abhängigkeit von einem Dienst durchführen.
 - **Manipulationen erkennbar macht**: Jede Änderung macht die Signatur ungültig.
-- **Übertragbar** ist: Ein Receipt ist eine kleine JSON-Datei; es kann archiviert, übertragen und überall verifiziert werden.
-- **An Standards ausgerichtet** ist: Sie basiert auf Ed25519 (RFC 8032), JCS (RFC 8785) und SHA-256, allesamt weit verbreitete Primitive.
+- **portabel ist**: Ein Beleg ist eine kleine JSON-Datei; er kann überall archiviert, übertragen und verifiziert werden.
+- **an Standards ausgerichtet ist**: und auf Ed25519 (RFC 8032), JCS (RFC 8785)und SHA-256 basiert – allesamt weit verbreitete Primitive.
 
 Sie sind kein Ersatz für Eingabevalidierung, Policy-Durchsetzung, Zulassung durch den Executor,
-Nachweise für Ergebnisse, Vollständigkeitskontrollen oder Identitätsinfrastruktur. Sie bilden eine Grundlage
-für diese Schichten. In regulierten oder organisationsübergreifenden Workflows machen Receipts konkrete
-Aussagen des Ausstellers anhand der eigenen Vertrauenskonfiguration des Auditors unabhängig überprüfbar.
+Nachweise über Ergebnisse, Vollständigkeitskontrollen oder Identitätsinfrastruktur. Sie bilden eine Grundlage
+für diese Ebenen. In regulierten oder organisationsübergreifenden Abläufen ermöglichen Belege, bestimmte
+Aussagen des Ausstellers unabhängig anhand der eigenen Vertrauenskonfiguration des Auditors zu überprüfen.
 
-Die wichtigste Erkenntnis: Receipts beweisen, dass ein bestimmter Schlüssel bestimmte
-Inhalte signiert hat. Ein mitgeführter Zeitstempel ist eine Aussage des Signierenden, sofern er nicht separat mit einem Zeitstempel beglaubigt wurde. Ein
-Receipt beweist weder, dass sein Inhalt wahr war, noch dass eine Aktion ausgeführt wurde oder dass der
-Datensatz vollständig ist. Behalten Sie diese Unterschiede stets im Blick.
+Die wichtigste Erkenntnis: Belege beweisen, dass ein bestimmter Schlüssel bestimmte
+Inhalte signiert hat. Ein mitgeführter Zeitstempel ist eine Aussage des Signierenden, sofern er nicht separat mit einem Zeitnachweis versehen wurde. Ein
+Beleg beweist weder, dass sein Inhalt wahr war, noch dass eine Aktion ausgeführt wurde oder dass der
+Datensatz vollständig ist. Achte genau auf diese Unterscheidungen.
 
 ## Checkliste für den Produktiveinsatz
 
-Wenn Sie bereit sind, von dieser Lektion zum Einsatz von mit Receipts signierten Agenten in einer realen Umgebung überzugehen:
+Wenn du bereit bist, diese Lektion hinter dir zu lassen und Agenten mit signierten Belegen in einer realen Umgebung bereitzustellen:
 
-- [ ] **Verlagern Sie den Signaturschlüssel vom Entwickler-Laptop.** Verwenden Sie Azure Key Vault, AWS KMS oder ein Hardware-Sicherheitsmodul. Der private Schlüssel, mit dem Ihre Receipts signiert werden, darf sich niemals in der Quellcodeverwaltung oder im Klartext auf Anwendungsrechnern befinden.
-- [ ] **Richten Sie das Vertrauen in Verifizierungsschlüssel ein.** Veröffentlichen Sie Schlüssel über ein JWK Set oder eine Registry und lassen Sie vertrauende Parteien anschließend die akzeptierte Ausstelleridentität, den Schlüsselsatz und die Rotationsrichtlinie unabhängig von einzelnen Receipts anheften. Ein eingebetteter Schlüssel allein ist kein Vertrauensanker.
-- [ ] **Verankern Sie die Kette extern.** Schreiben Sie regelmäßig den Hash des aktuellen Kettenkopfs in ein Transparenzprotokoll (Sigstore Rekor, eine RFC-3161-Zeitstempelstelle oder ein zweites internes System), damit eine externe Partei bestätigen kann: „Diese Kette existierte zu diesem Zeitpunkt.“
-- [ ] **Speichern Sie Receipts unveränderlich.** Ein Nur-Anhängen-Blob-Speicher (Azure Storage mit Unveränderlichkeitsrichtlinien, AWS S3 Object Lock) verhindert, dass ein Insider die Historie auf Speicherebene umschreibt.
-- [ ] **Legen Sie die Aufbewahrungsdauer fest.** Viele Compliance-Regelungen verlangen eine mehrjährige Aufbewahrung. Planen Sie das Wachstum der Receipts ein (jedes Receipt ist etwa 500 Bytes groß; ein Agent mit 10.000 Aufrufen pro Tag erzeugt etwa 1,8 GB pro Jahr).
-- [ ] **Dokumentieren Sie, was Receipts nicht abdecken.** Receipts belegen Zuordnung, Integrität und Reihenfolge. Ihr Runbook sollte ausdrücklich aufführen, welche zusätzlichen Kontrollen (Eingabevalidierung, Policy-Durchsetzung, Ratenbegrenzung, Identitätsinfrastruktur) Ihre Governance zusätzlich zu Receipts umfasst.
+- [ ] **Verlagere den Signaturschlüssel vom Entwickler-Laptop.** Verwende Azure Key Vault, AWS KMS oder ein Hardware-Sicherheitsmodul. Der private Schlüssel, mit dem deine Belege signiert werden, darf niemals in der Quellcodeverwaltung oder unverschlüsselt auf Anwendungsrechnern liegen.
+- [ ] **Vertrauen in Verifizierungsschlüssel einrichten.** Veröffentliche Schlüssel über ein JWK-Set oder eine Registry und lasse vertrauende Parteien anschließend die akzeptierte Ausstelleridentität, den Schlüsselsatz und die Rotationsrichtlinie unabhängig von einzelnen Belegen festlegen. Ein eingebetteter Schlüssel allein ist kein Vertrauensanker.
+- [ ] **Die Kette extern verankern.** Schreibe den Hash des aktuellen Kettenkopfs regelmäßig in ein Transparenzprotokoll (Sigstore Rekor, eine RFC-3161-Zeitstempelstelle oder ein zweites internes System) damit eine externe Partei bestätigen kann: „Diese Kette existierte zu diesem Zeitpunkt.“
+- [ ] **Belege unveränderlich speichern.** In einem Speicher mit ausschließlich anhängbaren Daten (Azure Storage mit Unveränderlichkeitsrichtlinien, AWS S3 Object Lock) wird verhindert, dass ein Insider den Verlauf auf Speicherebene umschreibt.
+- [ ] **Aufbewahrungsdauer festlegen.** Viele Compliance-Regelungen verlangen eine mehrjährige Aufbewahrung. Plane das Wachstum der Belege ein (jeder Beleg ist ~500 Bytes groß; ein Agent mit 10.000 Aufrufen pro Tag erzeugt ~1,8 GB pro Jahr).
+- [ ] **Dokumentieren, was Belege nicht abdecken.** Belege weisen Zuordnung, Integrität und Reihenfolge nach. Dein Runbook sollte ausdrücklich aufführen, welche zusätzlichen Kontrollen (Eingabevalidierung, Policy-Durchsetzung, Ratenbegrenzung, Identitätsinfrastruktur) in deiner Governance zusätzlich zu den Belegen vorhanden sind.
 
-### Haben Sie noch Fragen zur Absicherung von KI-Agenten?
+### Noch Fragen zur Absicherung von KI-Agenten?
 
-Treten Sie dem [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) bei, um andere Lernende kennenzulernen, an Sprechstunden teilzunehmen und Antworten auf Ihre Fragen zu KI-Agenten zu erhalten.
+Tritt dem [Microsoft Foundry Discord](https://aka.ms/ai-agents/discord) bei, um andere Lernende kennenzulernen, an Sprechstunden teilzunehmen und Antworten auf deine Fragen zu KI-Agenten zu erhalten.
 
 ## Über diese Lektion hinaus
 
-Diese Lektion behandelt die Signierung einzelner Receipts und Hash-verkettete Sequenzen. Dieselben Primitive lassen sich zu mehreren fortgeschritteneren Mustern kombinieren, auf die Sie bei der Weiterentwicklung Ihrer Governance möglicherweise stoßen:
+Diese Lektion behandelt die Signierung einzelner Belege und hashverkettete Sequenzen. Dieselben Primitive lassen sich zu einigen fortgeschritteneren Mustern kombinieren, denen du begegnen kannst, wenn deine Governance weiterentwickelt wird:
 
-- **Selektive Offenlegung.** Wenn die Felder eines Receipts unabhängig voneinander festgeschrieben werden (Merkle-Baum nach Art von RFC 6962), können Sie bestimmten Auditoren bestimmte Felder offenlegen und nachweisen, dass die übrigen unverändert sind, ohne sie offenzulegen. Das ist nützlich, wenn dasselbe Receipt sowohl eine umfassende Prüfung (die Vollständigkeit verlangt) als auch Datenschutzbestimmungen wie die DSGVO erfüllen muss (die verlangen, dass der Auditor so wenig wie nötig sieht).
-- **Widerruf von Receipts.** Wird ein Signaturschlüssel kompromittiert, benötigen Sie eine Möglichkeit, alle mit diesem Schlüssel signierten Receipts ab einem bestimmten Zeitpunkt als nicht vertrauenswürdig zu kennzeichnen. Übliche Muster: kurzlebige Signaturschlüssel mit einer veröffentlichten Widerrufsliste oder ein Transparenzprotokoll mit Widerrufseinträgen.
-- **Bilaterale Receipts / Receipts mit geteilter Signatur.** Bei einigen Implementierungen wird der signierte Payload in eine Hälfte vor der Ausführung (`authorization_*`) und eine Hälfte nach der Ausführung (`result_*`) aufgeteilt, die jeweils unabhängig signiert werden. Das ist nützlich, wenn die Autorisierungsentscheidung und das beobachtete Ergebnis von verschiedenen Akteuren oder zu verschiedenen Zeitpunkten erzeugt werden. Dieses Muster lässt sich zusätzlich auf das in dieser Lektion vermittelte Receipt-Format aufsetzen.
-- **Zusammensetzung von Payloads.** Ein Receipt versiegelt beliebige Bytes, die Sie in `result_hash` einfügen. Payloads in der Praxis sind oft umfangreicher als das Ergebnis eines einzelnen Tool-Aufrufs: Überlegungen vor der Entscheidung (Modellvorhersage, erwogene Optionen, Nachweise und ihre Vollständigkeit, Risikoeinschätzung, Verantwortlichkeitskette, Ergebnis der Kontrollinstanz) können alle im Payload enthalten und mit einem einzigen Receipt versiegelt werden. So bleibt das Receipt-Format minimal, während sich Payload-Schemas je nach Fachgebiet weiterentwickeln können.
-- **Konformität über mehrere Implementierungen hinweg.** Mehrere unabhängige Implementierungen desselben Receipt-Formats (Python, TypeScript, Rust, Go) verifizieren sich gegenseitig anhand gemeinsamer Testvektoren. Wenn Sie eine eigene Implementierung erstellen, bestätigt die Validierung anhand veröffentlichter Vektoren die Kompatibilität des Wire-Formats.
-- **Migration in die Post-Quanten-Kryptografie.** Ed25519 ist heute weit verbreitet, aber nicht quantenresistent. Eine Kennzeichnung als `alg` allein ist keine Migration: Ein Profil muss die ML-DSA-Schlüsselcodierung, die kanonischen signierten Bytes, die Verifizierung, die Richtlinien für vertrauende Parteien, die Downgrade-Resistenz und die Übergangssemantik definieren. Planen und testen Sie einen Übergang mit Doppelsignatur anhand gemeinsamer Vektoren, bevor Sie Kompatibilitätsversprechen machen.
+- **Selektive Offenlegung.** Wenn die Felder eines Belegs unabhängig voneinander committed werden (nach Art eines Merkle-Baums gemäß RFC 6962), kannst du bestimmten Auditoren ausgewählte Felder offenlegen und nachweisen, dass die übrigen unverändert sind, ohne sie preiszugeben. Das ist nützlich, wenn derselbe Beleg sowohl eine umfassende Prüfung erfüllen muss (die Vollständigkeit verlangt) als auch Datenschutzbestimmungen wie die DSGVO (die verlangen, dass der Auditor so wenig wie nötig sieht).
+- **Widerruf von Belegen.** Wenn ein Signaturschlüssel kompromittiert wird, brauchst du eine Möglichkeit, alle mit diesem Schlüssel signierten Belege ab einem bestimmten Zeitpunkt als nicht vertrauenswürdig zu kennzeichnen. Übliche Muster: kurzlebige Signaturschlüssel in Verbindung mit einer veröffentlichten Widerrufsliste oder ein Transparenzprotokoll mit Widerrufseinträgen.
+- **Zweiseitige / Belege mit geteilten Signaturen.** Bei manchen Implementierungen wird der signierte Payload in eine Phase vor der Ausführung (`authorization_*`) und eine Phase nach der Ausführung (`result_*`) aufgeteilt, die jeweils unabhängig signiert werden. Das ist nützlich, wenn die Autorisierungsentscheidung und das beobachtete Ergebnis von verschiedenen Akteuren oder zu unterschiedlichen Zeitpunkten erzeugt werden. Dieses Muster lässt sich zusätzlich zum in dieser Lektion vermittelten Belegformat einsetzen.
+- **Zusammensetzung von Payloads.** Ein Beleg versiegelt beliebige Bytes, die du hineinlegst `result_hash`. Payloads in der Praxis sind oft umfangreicher als das Ergebnis eines einzelnen Tool-Aufrufs: Schlussfolgerungen vor der Entscheidung (Modellvorhersage, erwogene Optionen, Nachweise und deren Vollständigkeit, Risikoprofil, Verantwortlichkeitskette, Ergebnis des Entscheidungstors) können alle im Payload enthalten sein und mit einem einzigen Beleg versiegelt werden. So bleibt das Belegformat minimal, während sich Payload-Schemas je nach Anwendungsbereich weiterentwickeln können.
+- **Konformität zwischen Implementierungen.** Mehrere unabhängige Implementierungen desselben Belegformats (Python, TypeScript, Rust, Go) verifizieren sich gegenseitig anhand gemeinsamer Testvektoren. Wenn du eine eigene Implementierung erstellst, bestätigt die Validierung anhand veröffentlichter Vektoren die Wire-Kompatibilität.
+- **Migration nach der Quantenära.** Ed25519 ist heute weit verbreitet, aber nicht quantenresistent. Eine `alg` Kennzeichnung allein ist keine Migration: Ein Profil muss die ML-DSA-Schlüsselkodierung, die kanonischen signierten Bytes, die Verifizierung, die Richtlinien für vertrauende Parteien, den Schutz vor Downgrade-Angriffen und die Semantik des Übergangs festlegen. Plane und teste einen Übergang mit Doppelsignaturen anhand gemeinsamer Vektoren, bevor du Kompatibilität zusicherst.
 
-## Zusätzliche Ressourcen
+## Weitere Ressourcen
 
-- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF Internet-Draft: Signierte Entscheidungs-Receipts für die maschinelle Zugriffskontrolle</a>
+- <a href="https://datatracker.ietf.org/doc/draft-farley-acta-signed-receipts/" target="_blank">IETF-Internet-Draft: Signierte Entscheidungsbelege für die maschinelle Zugriffskontrolle</a>
 - <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Verantwortungsvolle KI für Microsoft Foundry</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Digitaler Signaturalgorithmus auf Basis elliptischer Kurven (EdDSA)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: JSON-Kanonisierungsschema (JCS)</a>
-- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Zertifikattransparenz</a> (Merkle-Baum-Konstruktion für Receipts mit selektiver Offenlegung)
-- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Offline verifizierbare Entscheidungs-Receipts</a>
-- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Konformitätstestvektoren für mehrere Implementierungen</a> für das in dieser Lektion verwendete Receipt-Format (Apache-2.0)
+- <a href="https://datatracker.ietf.org/doc/html/rfc8032" target="_blank">RFC 8032: Digitale Signaturalgorithmus auf Edwards-Kurven (EdDSA)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc8785" target="_blank">RFC 8785: Kanonisierungsschema für JSON (JCS)</a>
+- <a href="https://datatracker.ietf.org/doc/html/rfc6962" target="_blank">RFC 6962: Certificate Transparency</a> (Merkle-Baum-Konstruktion für Belege mit selektiver Offenlegung)
+- <a href="https://github.com/microsoft/agent-governance-toolkit/blob/main/docs/tutorials/33-offline-verifiable-receipts.md" target="_blank">Microsoft Agent Governance Toolkit, Tutorial 33: Offline überprüfbare Entscheidungsbelege</a>
+- <a href="https://github.com/ScopeBlind/agent-governance-testvectors" target="_blank">Conformance-Testvektoren für Implementierungen</a> für das in dieser Lektion verwendete Belegformat (Apache-2.0)
 - <a href="https://pynacl.readthedocs.io/" target="_blank">PyNaCl-Dokumentation</a> (Ed25519 in Python)
 
 ## Vorherige Lektion

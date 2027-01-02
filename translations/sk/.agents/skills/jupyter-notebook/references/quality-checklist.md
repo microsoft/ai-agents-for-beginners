@@ -3,16 +3,16 @@
 Pred odovzdaním notebooku:
 
 - Spustite ho aspoň raz od začiatku do konca (alebo v rozsahu, ktorý prostredie umožňuje).
-- Uistite sa, že úvodné bunky nastavujú všetok požadovaný stav; vyhnite sa skrytému stavu z predchádzajúcich spustení.
-- Udržiavajte výstupy upratané. Vyhnite sa obrovským výstupom, keď postačuje krátke zhrnutie.
-- Uprednostnite malé tabuľky, kľúčové metriky alebo krátke výpisy.
-- Udržujte text prehľadný. Používajte nadpisy a krátke odrážky, a vyhnite sa dlhým odstavcom.
-- Zanechávajte užitočné TODO len keď je to nevyhnutné, a jasne ich označte.
-- Ak spustenie nie je možné, uveďte riziko a spôsob, ako overiť lokálne.
+- Dbajte na to, aby úvodné bunky nastavili všetky potrebné stavy; vyhnite sa skrytým stavom z predchádzajúcich spustení.
+- Udržujte výstupy prehľadné. Vyhnite sa rozsiahlym výstupom, ak stačí krátke zhrnutie.
+- Uprednostňujte malé tabuľky, kľúčové metriky alebo krátke výpisy.
+- Udržujte text prehľadný. Používajte nadpisy a krátke odrážky a vyhýbajte sa dlhým odsekom.
+- Užitočné položky TODO ponechávajte iba v prípade potreby a jasne ich označte.
+- Ak spustenie nie je možné, upozornite na riziko a uveďte, ako ho overiť lokálne.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Vylúčenie zodpovednosti:
-Tento dokument bol preložený pomocou služby prekladu s umelou inteligenciou Co-op Translator (https://github.com/Azure/co-op-translator). Aj keď sa usilujeme o presnosť, majte na pamäti, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Originálny dokument v jeho pôvodnom jazyku treba považovať za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Za akékoľvek nedorozumenia alebo nesprávne výklady vzniknuté použitím tohto prekladu nenesieme zodpovednosť.
+**Vyhlásenie o zodpovednosti**:
+Tento dokument bol preložený pomocou AI prekladateľskej služby [Co-op Translator](https://github.com/Azure/co-op-translator). Hoci sa snažíme o presnosť, vezmite prosím na vedomie, že automatické preklady môžu obsahovať chyby alebo nepresnosti. Pôvodný dokument v jeho natívnom jazyku by mal byť považovaný za autoritatívny zdroj. Pre kritické informácie sa odporúča profesionálny ľudský preklad. Nie sme zodpovední za žiadne nedorozumenia alebo nesprávne interpretácie vyplývajúce z použitia tohto prekladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

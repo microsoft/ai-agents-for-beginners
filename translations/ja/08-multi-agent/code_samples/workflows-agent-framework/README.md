@@ -1,65 +1,65 @@
-# Microsoft Agent Framework Workflow を使用したマルチエージェントアプリケーションの構築
+# Microsoft Agent Framework Workflow を使用したマルチエージェント アプリケーションの構築
 
-このチュートリアルでは、Microsoft Agent Framework を使用したマルチエージェントアプリケーションの理解と構築について説明します。マルチエージェントシステムの主要な概念を確認し、フレームワークの Workflow コンポーネントのアーキテクチャを掘り下げ、さまざまなワークフローパターンについて、Python と .NET の両方で実践的な例を見ていきます。
+このチュートリアルでは、Microsoft Agent Framework を使用してマルチエージェント アプリケーションを理解し、構築する方法を説明します。マルチエージェント システムの中核となる概念を確認し、フレームワークの Workflow コンポーネントのアーキテクチャを詳しく見たうえで、さまざまなワークフロー パターンを実装する Python と .NET の実践例を紹介します。
 
-### 条件付きワークフローの Microsoft Foundry 前提条件
+### 条件付きワークフローに必要な Microsoft Foundry の前提条件
 
-Lesson 8 の条件付きワークフローには、Responses API、構造化出力、サンプルに組み込まれたツールをサポートするデプロイを含む Foundry プロジェクトが必要です。また、プロジェクトに接続された有料の **Grounding with Bing Search** リソースも必要です。サインイン済みの ID には、プロジェクトの **Foundry User** ロールと、Bing 接続を使用する権限が必要です。接続を作成または変更するには、**Foundry Project Manager** ロールを持つプロジェクト管理者に依頼してください。Azure へのサインインと接続の設定については、[コースのセットアップ](../../../00-course-setup/README.md)に従ってください。
+レッスン 8 の条件付きワークフローには、Responses API、構造化出力、サンプルに組み込まれたツールをサポートするデプロイを含む Foundry プロジェクトが必要です。また、有料の **Bing Search によるグラウンディング** リソースをプロジェクトに接続する必要があります。サインインする ID には、プロジェクトでの **Foundry ユーザー** ロールと、Bing 接続を使用する権限が必要です。接続を作成または変更するには、 **Foundry プロジェクト マネージャー** ロールを持つプロジェクト管理者に依頼してください。Azure へのサインインと接続の設定については、 [コースのセットアップ](../../../00-course-setup/README.md) を参照してください。
 
-## 1\. マルチエージェントシステムを理解する
+## 1\. マルチエージェント システムを理解する
 
-AI エージェントは、標準的な大規模言語モデル (LLM) の機能を超えるシステムです。環境を認識し、意思決定を行い、特定の目標を達成するためのアクションを実行できます。マルチエージェントシステムでは、複数のエージェントが連携して、単独では対処が困難または不可能な問題を解決します。
+AI エージェントとは、標準的な大規模言語モデル (LLM)の能力を超えるシステムです。環境を認識し、判断を下し、特定の目標を達成するために行動できます。マルチエージェント システムでは、複数のエージェントが連携して、単一のエージェントでは対処が困難または不可能な問題を解決します。
 
-### 一般的なアプリケーションシナリオ
+### 一般的なアプリケーション シナリオ
 
-  * <strong>複雑な問題解決</strong>: 大規模なタスク (例: 全社イベントの計画) を、専門のエージェント (例: 予算エージェント、ロジスティクスエージェント、マーケティングエージェント) が処理する小さなサブタスクに分割します。
-  * <strong>バーチャルアシスタント</strong>: 主となるアシスタントエージェントが、スケジュール調整、調査、予約などのタスクを他の専門エージェントに委任します。
-  * <strong>コンテンツ作成の自動化</strong>: あるエージェントがコンテンツの下書きを作成し、別のエージェントが正確性やトーンを確認し、3つ目のエージェントが公開するワークフローです。
+  * <strong>複雑な問題解決</strong>: 大きなタスクを分割し (（例: 全社イベントの企画）) 専門のエージェントが小さなサブタスクを担当します (（例: 予算担当、ロジスティクス担当、マーケティング担当のエージェント）).
+  * **バーチャル アシスタント**: 主要なアシスタント エージェントが、スケジュール調整、調査、予約などのタスクをほかの専門エージェントに委任します。
+  * <strong>コンテンツの自動作成</strong>: あるエージェントがコンテンツの草案を作成し、別のエージェントが正確性とトーンを確認し、3つ目のエージェントが公開するワークフローです。
 
 ### マルチエージェントのパターン
 
-マルチエージェントシステムは、エージェント間のやり取りの方法を決定する、いくつかのパターンで構成できます。
+マルチエージェント システムはいくつかのパターンで構成でき、パターンによってエージェント間の連携方法が決まります。
 
-  * <strong>順次</strong>: エージェントは、組み立てラインのように、事前に定められた順序で動作します。あるエージェントの出力が、次のエージェントの入力になります。
-  * <strong>並行</strong>: エージェントはタスクの異なる部分を並行して処理し、最後に結果を集約します。
-  * <strong>条件付き</strong>: if-then-else 文と同様に、エージェントの出力に基づいてワークフローが異なる経路をたどります。
+  * <strong>逐次型</strong>: エージェントが、組み立てラインのようにあらかじめ決められた順序で動作します。あるエージェントの出力が次のエージェントの入力になります。
+  * <strong>並行型</strong>: エージェントがタスクの異なる部分を並行して処理し、最後に結果を集約します。
+  * <strong>条件分岐型</strong>: エージェントの出力に応じてワークフローが異なる経路をたどります。if-then-else 文に似た仕組みです。
 
 ## 2\. Microsoft Agent Framework Workflow のアーキテクチャ
 
-Agent Framework のワークフローシステムは、複数のエージェント間の複雑なやり取りを管理するために設計された、高度なオーケストレーションエンジンです。これは、[Pregel スタイルの実行モデル](https://kowshik.github.io/JPregel/pregel_paper.pdf)を使用するグラフベースのアーキテクチャ上に構築されており、「スーパーステップ」と呼ばれる同期されたステップで処理が行われます。
+Agent Framework のワークフロー システムは、複数のエージェント間の複雑なやり取りを管理するために設計された、高度なオーケストレーション エンジンです。 [Pregel スタイルの実行モデル](https://kowshik.github.io/JPregel/pregel_paper.pdf)を使用するグラフベースのアーキテクチャを採用しており、「スーパーステップ」と呼ばれる同期されたステップで処理が行われます。
 
-### 主要コンポーネント
+### 中核となるコンポーネント
 
-アーキテクチャは、次の3つの主要部分で構成されています。
+このアーキテクチャは、次の3つの主要な部分で構成されています。
 
-1.  <strong>エグゼキューター</strong>: 基本となる処理単位です。ここでの例では、`Agent` はエグゼキューターの一種です。各エグゼキューターは複数のメッセージハンドラーを持つことができ、受信したメッセージの種類に基づいて自動的に呼び出されます。
-2.  <strong>エッジ</strong>: エグゼキューター間でメッセージがたどる経路を定義します。エッジには条件を設定でき、ワークフローグラフ内で情報を動的にルーティングできます。
-3.  <strong>ワークフロー</strong>: このコンポーネントがプロセス全体をオーケストレーションし、エグゼキューター、エッジ、実行全体の流れを管理します。メッセージが正しい順序で処理されるようにし、可観測性のためにイベントをストリーム配信します。
+1.  **Executor**: これらは基本的な処理単位です。例では、 `Agent` は Executor の一種です。各 Executor は複数のメッセージ ハンドラーを持つことができ、受信したメッセージの種類に応じて自動的に呼び出されます。
+2.  <strong>エッジ</strong>: Executor 間でメッセージがたどる経路を定義します。エッジに条件を設定すると、ワークフロー グラフ内で情報を動的にルーティングできます。
+3.  <strong>ワークフロー</strong>: このコンポーネントは、Executor、エッジ、実行全体の流れを管理し、プロセス全体をオーケストレーションします。メッセージが正しい順序で処理されるようにし、可観測性のためのイベントをストリーミングします。
 
-*ワークフローシステムの主要コンポーネントを示す図。*
+*ワークフロー システムの中核コンポーネントを示す図.*
 
-この構造により、順次チェーン、並列処理のためのファンアウト/ファンイン、条件付きフローのための switch-case ロジックなどの基本的なパターンを使用して、堅牢でスケーラブルなアプリケーションを構築できます。
+この構造を使うと、逐次チェーン、ファンアウト/と並列処理のためのファンイン、条件付きフローのための switch-case ロジックといった基本パターンを用いて、堅牢でスケーラブルなアプリケーションを構築できます。
 
-## 3\. 実践例とコード分析
+## 3\. 実践例とコードの分析
 
-それでは、フレームワークを使用してさまざまなワークフローパターンを実装する方法を見ていきましょう。各例について、Python と .NET の両方のコードを確認します。
+それでは、フレームワークを使ってさまざまなワークフロー パターンを実装する方法を見ていきましょう。各例について、Python と .NET のコードを確認します。
 
-### ケース 1: 基本的な順次ワークフロー
+### ケース 1: 基本的な逐次ワークフロー
 
-これは最も単純なパターンで、あるエージェントの出力が別のエージェントに直接渡されます。ここでは、ホテルの `FrontDesk` エージェントが旅行のおすすめを作成し、`Concierge` エージェントがそれを確認するシナリオを扱います。
+これは最も単純なパターンで、あるエージェントの出力を別のエージェントに直接渡します。ここでは、ホテルの `FrontDesk` が旅行先を推薦し、その推薦を `Concierge` エージェントが確認するシナリオを扱います。
 
-*基本的な FrontDesk -\> Concierge ワークフローの図。*
+*基本的なフロントデスク -\> コンシェルジュ ワークフローの図.*
 
 #### シナリオの背景
 
 旅行者がパリでおすすめの場所を尋ねます。
 
-1.  簡潔さを重視する `FrontDesk` エージェントは、ルーヴル美術館を訪れることを提案します。
-2.  本物の体験を優先する `Concierge` エージェントはこの提案を受け取ります。おすすめを確認し、より地元らしく、観光客向けではない代替案を提案してフィードバックします。
+1.  この `FrontDesk` エージェントは簡潔な回答をするよう設計されており、ルーブル美術館への訪問を提案します。
+2.  この `Concierge` エージェントは、その提案を受け取ります。本物らしい体験を重視しており、推薦内容を確認したうえで、より地元に根ざした、観光客向けではない選択肢を提案します。
 
-#### Python 実装の分析
+#### Python の実装分析
 
-Python の例では、まずそれぞれに固有の指示を設定して、2つのエージェントを定義し、作成します。
+Python の例では、まずそれぞれに固有の指示を設定して、2つのエージェントを定義し作成します。
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -87,15 +87,19 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-次に、`WorkflowBuilder` を使用してグラフを構築します。`front_desk_agent` を開始点に設定し、その出力を `reviewer_agent` に接続するエッジを作成します。
+次に、 `WorkflowBuilder` を使ってグラフを構築します。 `front_desk_agent` がワークフローを開始し、その応答を `reviewer_agent`に渡します。レビュアーの応答がワークフローの出力になります。
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
-最後に、最初のユーザープロンプトを使ってワークフローを実行します。
+最後に、最初のユーザー プロンプトを指定してワークフローを実行します。
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### .NET (C\#) 実装の分析
+#### .NET (C\#) の実装分析
 
-.NET の実装も非常によく似たロジックに従います。まず、エージェントの名前と指示を定数として定義します。
+.NET の実装も、非常によく似たロジックに従います。まず、エージェント名と指示の定数を定義します。
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-.NET のエージェントは、Microsoft Foundry プロジェクトのモデルベースの Responses クライアントを共有します。`WorkflowBuilder` はフロントデスクのおすすめをレビュー担当者にルーティングします。
+.NET のエージェントは、Microsoft Foundry プロジェクトのモデルを使用する Responses クライアントを共有します。 `WorkflowBuilder` がフロントデスクの推薦をレビュアーに渡します。
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -141,25 +145,25 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-次に、ユーザーのメッセージを使ってワークフローを実行し、結果をストリーム配信します。
+その後、ユーザーのメッセージを使ってワークフローを実行し、結果をストリーミングで受け取ります。
 
-### ケース 2: 複数ステップの順次ワークフロー
+### ケース 2: 複数ステップの逐次ワークフロー
 
-このパターンは基本的な順次処理を拡張し、より多くのエージェントを含みます。複数段階の改良や変換が必要なプロセスに最適です。
+このパターンでは、基本的な逐次処理にエージェントを追加します。複数段階の調整や変換が必要なプロセスに最適です。
 
 #### シナリオの背景
 
-ユーザーがリビングルームの画像を提示し、家具の見積もりを依頼します。
+ユーザーが、リビングルームの説明または画像をもとに家具の見積もりを依頼します。
 
-1.  <strong>営業エージェント</strong>: 画像内の家具を特定し、リストを作成します。
-2.  <strong>価格エージェント</strong>: アイテムのリストを受け取り、予算重視、中価格帯、プレミアムの選択肢を含む詳細な価格の内訳を提示します。
-3.  <strong>見積もりエージェント</strong>: 価格が付いたリストを受け取り、正式な見積書として Markdown 形式に整えます。
+1.  <strong>営業エージェント</strong>: 家具を特定して一覧を作成します。
+2.  <strong>価格エージェント</strong>: 項目の一覧を受け取り、予算重視、中価格帯、高級の各選択肢を含む詳細な価格内訳を提示します。
+3.  <strong>見積もりエージェント</strong>: 価格が付いた一覧を受け取り、正式な見積書を Markdown 形式で作成します。
 
-*Sales -\> Price -\> Quote ワークフローの図。*
+*営業 -\> 価格 -\> 見積もりワークフローの図.*
 
-#### Python 実装の分析
+#### Python の実装分析
 
-それぞれに専門的な役割を持つ3つのエージェントを定義します。`add_edge` を使用してワークフローを構築し、`sales_agent` -\> `price_agent` -\> `quote_agent` というチェーンを作成します。
+それぞれに専門的な役割を持つ3つのエージェントを定義します。ワークフローは、 `add_edge` を使ってチェーンを作成します。 `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-入力はテキストと画像 URI の両方を含む `ChatMessage` です。フレームワークは、最終的な見積書が生成されるまで、各エージェントの出力を順番に次のエージェントへ渡します。
+入力は部屋のテキストによる説明です。各エージェントは応答を次のエージェントに渡します。見積もりエージェントの応答がワークフローの出力になります。
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### .NET (C\#) 実装の分析
+#### .NET (C\#) の実装分析
 
-.NET の例は Python 版と同じ構成です。3つのエージェント (`salesAgent`、`priceAgent`、`quoteAgent`) を作成します。`WorkflowBuilder` がそれらを順次接続します。
+.NET の例は Python 版と同じ構成です。3つのエージェントを (`salesAgent`, `priceAgent`, `quoteAgent`) 作成します。 `WorkflowBuilder` がそれらを順番につなぎます。
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-ユーザーのメッセージは、画像データ (バイト列として) とテキストプロンプトの両方を含むように構築します。`InProcessExecution.RunStreamingAsync` メソッドでワークフローを開始し、ストリームから最終出力を取得します。
+ユーザーのメッセージは、画像データ (をバイト列として) とテキスト プロンプトの両方を含めて構築します。 `InProcessExecution.RunStreamingAsync` メソッドでワークフローを開始し、ストリームから最終出力を取得します。
 
 ### ケース 3: 並行ワークフロー
 
-このパターンは、時間を短縮するためにタスクを同時に実行できる場合に使用します。複数のエージェントへの「ファンアウト」と、結果を集約する「ファンイン」で構成されます。
+このパターンは、時間を節約するためにタスクを同時に実行できる場合に使用します。複数のエージェントへの「ファンアウト」と、結果をまとめる「ファンイン」で構成されます。
 
 #### シナリオの背景
 
 ユーザーがシアトル旅行の計画を依頼します。
 
-1.  **ディスパッチャー (ファンアウト)**: ユーザーのリクエストを2つのエージェントに同時に送信します。
-2.  <strong>リサーチエージェント</strong>: 12月のシアトル旅行に向けて、観光スポット、天候、重要な考慮事項を調査します。
-3.  <strong>計画エージェント</strong>: 独自に、日ごとの詳細な旅行日程を作成します。
-4.  **アグリゲーター (ファンイン)**: リサーチ担当と計画担当の両方の出力を収集し、最終結果としてまとめて提示します。
+1.  **ディスパッチャー (ファンアウト)**: ユーザーの依頼が2つのエージェントに同時に送信されます。
+2.  <strong>調査エージェント</strong>: 12月のシアトル旅行に向けて、観光名所、天気、重要な考慮事項を調査します。
+3.  **プラン エージェント**: 日ごとの詳細な旅行日程を独立して作成します。
+4.  **アグリゲーター (ファンイン)**: 調査担当と計画担当の両方の出力を収集し、最終結果としてまとめて提示します。
 
-*リサーチ担当と計画担当による並行ワークフローの図。*
+*調査担当とプラン担当を並行して動かすワークフローの図.*
 
-#### Python 実装の分析
+#### Python の実装分析
 
-このノートブックでは、`InputDispatcher` エグゼキューターを使用して、同じリクエストを両方のエージェントに送信します。次に、`WorkflowBuilder` がそのメッセージをファンアウトし、両方のエージェントを出力エグゼキューターとして指定します。
+ノートブックでは、 `InputDispatcher` Executor を使って同じ依頼を両方のエージェントに送信します。 `WorkflowBuilder` がそのメッセージをファンアウトし、両方のエージェントを出力 Executor として指定します。
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-両方のエージェントは、元のリクエストをそれぞれ独立して受け取ります。計画エージェントはそのリクエストから日程を作成しますが、このグラフではリサーチエージェントの応答を利用できません。ワークフローの出力イベントをストリーム配信し、各回答に対応する `event.executor_id` を付けてください。完了順序は変わることがあるため、応答の位置に基づいて意味を判断しないでください。
+両方のエージェントが元の依頼をそれぞれ独立して受け取ります。プラン担当はその依頼から日程を作成しますが、このグラフでは調査担当の応答を利用できません。ワークフローの出力イベントをストリーミングし、各回答にその `event.executor_id`を示すラベルを付けます。完了順は変わることがあるため、応答の位置に意味があると判断しないでください。
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -256,7 +264,7 @@ async for event in workflow.run("Plan a trip to Seattle in December", stream=Tru
         print(f"{event.executor_id}: {event.data.text}")
 ```
 
-計画エージェントがリサーチエージェントの調査結果を利用する必要がある場合は、ファンアウトではなく順次エッジを使用します。
+プラン担当が調査結果を利用する必要がある場合は、ファンアウトではなく逐次エッジを使います。
 
 ```python
 workflow = (
@@ -266,11 +274,11 @@ workflow = (
 )
 ```
 
-順次グラフでは、計画エージェントの実行前に、リサーチエージェントの出力が計画エージェントに渡されます。このパターンについては、[順次ワークフローの例](#case-2-multi-step-sequential-workflow)を参照してください。
+逐次グラフでは、プラン担当の実行前に、調査担当の出力がプラン担当へ渡されます。パターンについては、 [逐次ワークフローの例](#case-2-multi-step-sequential-workflow) を参照してください。
 
-#### .NET (C\#) 実装の分析
+#### .NET (C\#) の実装分析
 
-.NET では、このパターンをより明示的に定義する必要があります。ファンアウトとファンインのロジックを処理するカスタムエグゼキューター (`ConcurrentStartExecutor` と `ConcurrentAggregationExecutor`) を作成します。
+.NET では、このパターンをより明示的に定義する必要があります。カスタム Executor を (`ConcurrentStartExecutor` と `ConcurrentAggregationExecutor`) 作成して、ファンアウトとファンインのロジックを処理します。
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-次に、`WorkflowBuilder` は `AddFanOutEdge` と `AddFanInBarrierEdge` を使用して、これらのカスタムエグゼキューターとエージェントでグラフを構築します。
+その後、 `WorkflowBuilder` を使い、 `AddFanOutEdge` と `AddFanInBarrierEdge` を用いて、これらのカスタム Executor とエージェントでグラフを構築します。
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -318,22 +326,22 @@ var workflow = new WorkflowBuilder(startExecutor)
 
 ### ケース 4: 条件付きワークフロー
 
-条件付きワークフローでは分岐ロジックを導入し、中間結果に基づいてシステムが異なる経路をたどれるようにします。
+条件付きワークフローでは分岐ロジックを導入し、中間結果に応じてシステムが異なる経路をたどれるようにします。
 
 #### シナリオの背景
 
-このワークフローは、技術チュートリアルの作成と公開を自動化します。
+このワークフローでは、技術チュートリアルの作成と公開を自動化します。
 
-1.  <strong>エバンジェリストエージェント</strong>: 与えられたアウトラインと URL に基づいて、チュートリアルの下書きを作成します。
-2.  <strong>コンテンツレビュアーエージェント</strong>: 下書きをレビューし、単語数が200語を超えているかどうかを確認します。
+1.  **エバンジェリスト エージェント**: 指定されたアウトラインと URL に基づいて、チュートリアルの草案を作成します。
+2.  **コンテンツ レビュー エージェント**: 草案を確認し、単語数が200語を超えているかをチェックします。
 3.  <strong>条件分岐</strong>:
-      * **承認された場合 (`Yes`)**: ワークフローは `Publisher-Agent` に進みます。
+      * **承認された場合 (`Yes`)**: ワークフローは `Publisher-Agent`.
       * **却下された場合 (`No`)**: ワークフローは停止し、却下理由を出力します。
-4.  <strong>公開エージェント</strong>: 下書きが承認された場合、このエージェントはコンテンツを Markdown ファイルに保存します。
+4.  <strong>公開エージェント</strong>: 草案が承認された場合、このエージェントはコンテンツを Markdown ファイルに保存します。
 
-#### Python 実装の分析
+#### Python の実装分析
 
-この例では、条件付きロジックを実装するために、`select_targets` というカスタム関数を使用します。この関数を `add_multi_selection_edge_group` に渡し、レビュー担当者の出力にある `review_result` フィールドに基づいてワークフローを振り分けます。
+この例では、カスタム関数 `select_targets`を使って条件分岐ロジックを実装します。この関数は `add_multi_selection_edge_group` に渡され、レビュー担当の出力に含まれる `review_result` フィールドに基づいてワークフローを振り分けます。
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-`to_reviewer_result` のようなカスタムエグゼキューターを使用して、エージェントの JSON 出力を解析し、選択関数で調べられる型付きオブジェクトに変換します。
+次のようなカスタム Executor、 `to_reviewer_result` を使ってエージェントの JSON 出力を解析し、選択関数で調べられる型付きオブジェクトに変換します。
 
-#### .NET (C\#) 実装の分析
+#### .NET (C\#) の実装分析
 
-.NET では、下書き作成エージェントがプロジェクトの Grounding with Bing Search 接続を使用します。レビュー担当者の構造化応答は `ReviewResult` となり、型付きエッジ条件によって Code Interpreter の公開エージェントまたは修正通知のどちらかが選択されます。
+.NET では、草案作成エージェントがプロジェクトの Bing Search によるグラウンディング接続を使用します。レビュアーの構造化応答は `ReviewResult`になります。型付きエッジ条件によって、Code Interpreter を使う公開処理か、修正通知かが選択されます。
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-`Yes` のみが `publishExecutor` に到達します。`No` は却下理由と下書きを修正のために返します。レビューエグゼキューターは、それ以外の値をすべて拒否します。
+次の場合にのみ、 `Yes` へ進みます。 `publishExecutor`; `No` は却下理由と草案を修正のために送り返します。レビュー Executor はそれ以外の値をすべて却下します。
 
-## 結論
+## まとめ
 
-Microsoft Agent Framework Workflow は、複雑なマルチエージェントシステムをオーケストレーションするための、堅牢で柔軟な基盤を提供します。グラフベースのアーキテクチャと主要コンポーネントを活用することで、開発者は Python と .NET の両方で高度なワークフローを設計、実装できます。アプリケーションで必要となるのが単純な順次処理、並列実行、動的な条件付きロジックのいずれであっても、このフレームワークは、強力でスケーラブルかつ型安全な AI ソリューションを構築するためのツールを提供します。
+Microsoft Agent Framework Workflow は、複雑なマルチエージェント システムをオーケストレーションするための、堅牢で柔軟な基盤を提供します。グラフベースのアーキテクチャと中核コンポーネントを活用すれば、開発者は Python と .NET の両方で高度なワークフローを設計し、実装できます。シンプルな逐次処理、並列実行、動的な条件分岐のいずれが必要なアプリケーションでも、このフレームワークを使って、強力でスケーラブルかつ型安全な AI ソリューションを構築できます。
 
 ---
 

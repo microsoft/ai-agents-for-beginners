@@ -1,175 +1,175 @@
-# Utilisation des Protocoles Agentics (MCP, A2A et NLWeb)
+# Utiliser des protocoles agentiques (MCP, A2A et NLWeb)
 
-[![Protocoles Agentics](../../../translated_images/fr/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
+[![Protocoles agentiques](../../../translated_images/fr/lesson-11-thumbnail.b6c742949cf1ce2a.webp)](https://youtu.be/X-Dh9R3Opn8)
 
-> _(Cliquez sur l'image ci-dessus pour visionner la vidéo de cette leçon)_
+> _(Cliquez sur l’image ci-dessus pour visionner la vidéo de cette leçon)_
 
-À mesure que l’utilisation des agents IA se développe, le besoin de protocoles assurant la standardisation, la sécurité et soutenant l'innovation ouverte augmente également. Dans cette leçon, nous aborderons 3 protocoles visant à répondre à ce besoin - Model Context Protocol (MCP), Agent to Agent (A2A) et Natural Language Web (NLWeb).
+À mesure que l’utilisation des agents d’IA se développe, le besoin de protocoles garantissant la standardisation, la sécurité et le soutien à l’innovation ouverte augmente également. Dans cette leçon, nous aborderons trois protocoles conçus pour répondre à ce besoin : le protocole de contexte de modèle (MCP), d’agent à agent (A2A) et le Web en langage naturel (NLWeb).
 
 ## Introduction
 
-Dans cette leçon, nous couvrirons :
+Dans cette leçon, nous aborderons :
 
-• Comment **MCP** permet aux agents IA d’accéder à des outils et données externes pour accomplir les tâches utilisateurs.
+• Comment **MCP** permet aux agents d’IA d’accéder à des outils et à des données externes pour accomplir les tâches des utilisateurs.
 
-• Comment **A2A** facilite la communication et la collaboration entre différents agents IA.
+• Comment **A2A** permet la communication et la collaboration entre différents agents d’IA.
 
-• Comment **NLWeb** apporte des interfaces en langage naturel à n'importe quel site web permettant aux agents IA de découvrir et interagir avec le contenu.
+• Comment **NLWeb** apporte des interfaces en langage naturel à n’importe quel site Web, permettant aux agents d’IA d’en découvrir le contenu et d’interagir avec celui-ci.
 
 ## Objectifs d’apprentissage
 
-• **Identifier** le but principal et les avantages de MCP, A2A, et NLWeb dans le contexte des agents IA.
+• **Identifier** l’objectif fondamental et les avantages de MCP, A2A et NLWeb dans le contexte des agents d’IA.
 
-• **Expliquer** comment chaque protocole facilite la communication et l’interaction entre LLM, outils et autres agents.
+• **Expliquer** comment chaque protocole facilite la communication et les interactions entre les LLM, les outils et les autres agents.
 
-• **Reconnaître** les rôles distincts que chaque protocole joue dans la construction de systèmes agentiques complexes.
+• **Reconnaître** les rôles distincts que joue chaque protocole dans la création de systèmes agentiques complexes.
 
-## Model Context Protocol
+## Protocole de contexte de modèle
 
-Le **Model Context Protocol (MCP)** est une norme ouverte qui fournit une manière standardisée pour les applications de fournir contexte et outils aux LLM. Cela permet un « adaptateur universel » aux différentes sources de données et outils auxquels les agents IA peuvent se connecter de façon cohérente.
+Le **protocole de contexte de modèle (MCP)** est une norme ouverte qui fournit un moyen standardisé aux applications de transmettre du contexte et des outils aux LLM. Il constitue ainsi un « adaptateur universel » pour différentes sources de données et différents outils auxquels les agents d’IA peuvent se connecter de manière cohérente.
 
-Examinons les composants de MCP, ses avantages par rapport à l’utilisation directe d’API, et un exemple d’utilisation d’un serveur MCP par des agents IA.
+Examinons les composants de MCP, ses avantages par rapport à l’utilisation directe d’API et un exemple de la façon dont les agents d’IA pourraient utiliser un serveur MCP.
 
-### Composants principaux de MCP
+### Composants essentiels de MCP
 
-MCP fonctionne sur une **architecture client-serveur** et les composants principaux sont :
+MCP repose sur une **architecture client-serveur** et ses principaux composants sont les suivants :
 
-• **Hôtes** : ce sont des applications LLM (par exemple un éditeur de code comme VSCode) qui initient les connexions à un serveur MCP.
+• **Hôtes** Il s’agit d’applications LLM (par exemple, un éditeur de code comme VSCode) qui établissent les connexions à un serveur MCP.
 
-• **Clients** : ce sont des composants au sein de l’application hôte qui maintiennent des connexions individuelles avec les serveurs.
+• **Clients** Il s’agit de composants de l’application hôte qui maintiennent des connexions individuelles avec les serveurs.
 
-• **Serveurs** : ce sont des programmes légers exposant des capacités spécifiques.
+• **Serveurs** Il s’agit de programmes légers qui exposent des fonctionnalités spécifiques.
 
-Le protocole inclut trois primitives principales qui correspondent aux capacités d’un serveur MCP :
+Le protocole comprend trois primitives essentielles, qui correspondent aux fonctionnalités d’un serveur MCP :
 
-• **Outils** : ce sont des actions ou fonctions distinctes qu’un agent IA peut appeler pour effectuer une action. Par exemple, un service météo pourrait exposer un outil « obtenir météo », ou un serveur e-commerce un outil « acheter produit ». Les serveurs MCP affichent dans leur liste de capacités chaque outil avec son nom, description et schéma d’entrée/sortie.
+• **Outils**: Il s’agit d’actions ou de fonctions distinctes qu’un agent d’IA peut appeler pour effectuer une opération. Par exemple, un service météo peut proposer un outil « obtenir la météo », ou un serveur de commerce électronique, un outil « acheter un produit ». Les serveurs MCP annoncent le nom, la description et le schéma d’entrée/et de sortie de chaque outil dans la liste de leurs fonctionnalités.
 
-• **Ressources** : ce sont des éléments de données ou documents en lecture seule qu’un serveur MCP peut fournir et que les clients peuvent récupérer à la demande. Exemples : contenus de fichiers, enregistrements de bases de données, ou fichiers journaux. Les ressources peuvent être du texte (comme du code ou JSON) ou des données binaires (images ou PDF).
+• **Ressources**: Il s’agit de données ou de documents en lecture seule qu’un serveur MCP peut fournir et que les clients peuvent récupérer à la demande. Il peut s’agir, par exemple, du contenu de fichiers, d’enregistrements de bases de données ou de fichiers journaux. Les ressources peuvent être du texte (comme du code ou du JSON) ou des données binaires (comme des images ou des PDF).
 
-• **Prompts** : ce sont des modèles prédéfinis qui offrent des suggestions de requêtes, permettant des flux de travail plus complexes.
+• **Invites**: Il s’agit de modèles prédéfinis qui proposent des invites et permettent de créer des flux de travail plus complexes.
 
 ### Avantages de MCP
 
-MCP offre des avantages significatifs pour les agents IA :
+MCP offre des avantages importants aux agents d’IA :
 
-• **Découverte dynamique des outils** : Les agents peuvent recevoir dynamiquement une liste des outils disponibles d’un serveur avec les descriptions de leur fonctionnement. Contrairement aux API traditionnelles nécessitant une codification statique pour les intégrations, tout changement d'API exige des mises à jour de code. MCP propose une approche « s'intègre une fois », améliorant ainsi l'adaptabilité.
+• **Découverte dynamique des outils**: Les agents peuvent recevoir dynamiquement d’un serveur la liste des outils disponibles, accompagnée de leur description. Contrairement aux API traditionnelles, qui nécessitent souvent un codage statique pour les intégrations et dont les modifications imposent donc des mises à jour du code, MCP propose une approche « intégrer une seule fois » qui améliore l’adaptabilité.
 
-• **Interopérabilité entre LLM** : MCP fonctionne avec différents LLM, offrant la flexibilité de changer de modèle principal pour améliorer les performances.
+• **Interopérabilité entre les LLM**: MCP fonctionne avec différents LLM, ce qui permet de changer de modèle de base pour en évaluer les performances.
 
-• **Sécurité standardisée** : MCP comprend une méthode d’authentification standard, améliorant la montée en charge lors de l’ajout d’accès à plusieurs serveurs MCP. C’est plus simple que gérer différentes clés et types d’authentification pour diverses API traditionnelles.
+• **Sécurité standardisée**: MCP inclut une méthode d’authentification standard, ce qui facilite la mise à l’échelle lors de l’ajout d’accès à d’autres serveurs MCP. Cette méthode est plus simple que la gestion de différentes clés et méthodes d’authentification pour plusieurs API traditionnelles.
 
-### Exemple MCP
+### Exemple de MCP
 
 ![Diagramme MCP](../../../translated_images/fr/mcp-diagram.e4ca1cbd551444a1.webp)
 
-Imaginez qu’un utilisateur souhaite réserver un vol via un assistant IA alimenté par MCP.
+Imaginez qu’un utilisateur souhaite réserver un vol à l’aide d’un assistant d’IA reposant sur MCP.
 
-1. **Connexion** : L’assistant IA (client MCP) se connecte à un serveur MCP fourni par une compagnie aérienne.
+1. **Connexion**: L’assistant d’IA (le client MCP) se connecte à un serveur MCP fourni par une compagnie aérienne.
 
-2. **Découverte des outils** : Le client demande au serveur MCP de la compagnie, « Quels outils avez-vous disponibles ? » Le serveur affiche des outils comme « recherche vols » et « réserver vols ».
+2. **Découverte des outils**: Le client demande au serveur MCP de la compagnie aérienne : « Quels outils sont disponibles ? » Le serveur répond en indiquant des outils comme « rechercher des vols » et « réserver des vols ».
 
-3. **Invocation d'outil** : Vous demandez alors à l’assistant IA : « Trouve un vol de Portland à Honolulu. » L’assistant utilise son LLM pour identifier la nécessité d’appeler l’outil « recherche vols » et transmet les paramètres (origine, destination) au serveur MCP.
+3. **Appel d’un outil**: Vous demandez ensuite à l’assistant d’IA : « Veuillez rechercher un vol de Portland à Honolulu. » À l’aide de son LLM, l’assistant d’IA détermine qu’il doit appeler l’outil « rechercher des vols » et transmet les paramètres pertinents (origine, destination) au serveur MCP.
 
-4. **Exécution et réponse** : Le serveur MCP, jouant le rôle d’intermédiaire, effectue l’appel réel à l’API interne de réservation de la compagnie. Il reçoit ensuite les informations de vol (par ex. données JSON) et les transmet à l’assistant IA.
+4. **Exécution et réponse**: Le serveur MCP, qui joue le rôle de passerelle, effectue l’appel réel à l’API de réservation interne de la compagnie aérienne. Il reçoit ensuite les informations sur le vol (par exemple, des données JSON) et les renvoie à l’assistant d’IA.
 
-5. **Interaction supplémentaire** : L’assistant IA présente les options de vol. Une fois qu’un vol est sélectionné, l’assistant peut invoquer l’outil « réserver vol » sur le même serveur MCP pour finaliser la réservation.
+5. **Interaction ultérieure**: L’assistant d’IA présente les options de vol. Une fois que vous en avez sélectionné un, l’assistant peut appeler l’outil « réserver un vol » sur le même serveur MCP pour finaliser la réservation.
 
-## Protocole Agent-à-Agent (A2A)
+## Protocole d’agent à agent (A2A)
 
-Tandis que MCP se concentre sur la connexion des LLM aux outils, le **protocole Agent-à-Agent (A2A)** va plus loin en permettant la communication et la collaboration entre différents agents IA. A2A connecte des agents IA à travers différentes organisations, environnements et stacks technologiques pour accomplir une tâche partagée.
+Alors que MCP se concentre sur la connexion des LLM aux outils, le protocole **d’agent à agent (A2A) va** plus loin en permettant la communication et la collaboration entre différents agents d’IA. A2A relie des agents d’IA issus de différentes organisations, de différents environnements et de différentes piles technologiques afin d’accomplir une tâche commune.
 
-Nous examinerons les composants et avantages d’A2A ainsi qu’un exemple d’application dans notre scénario de voyage.
+Nous examinerons les composants et les avantages d’A2A, ainsi qu’un exemple de son application dans notre application de voyage.
 
-Le [notebook de l’agent de voyage](./code_samples/11-a2a-agent-framework.ipynb) transmet des messages entre agents dans un seul processus Python. Il utilise la [configuration standard du cours](../00-course-setup/README.md), et non un client ou un serveur A2A.
+Le [notebook travel-agent](./code_samples/11-a2a-agent-framework.ipynb) transmet des messages entre agents au sein d’un même processus Python. Il utilise la [configuration standard du cours](../00-course-setup/README.md), et non un client ou un serveur A2A.
 
-Pour vous connecter à la place à un agent A2A distant, installez les [dépendances A2A facultatives](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) dans le même environnement. À la racine du dépôt, exécutez `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Cela installe l’adaptateur `agent-framework-a2a` en préversion de Microsoft et la bibliothèque de protocole compatible `a2a-sdk`. Consultez [Se connecter à un agent A2A](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) pour voir un exemple de client.
+Pour vous connecter à un agent A2A distant, installez plutôt les [dépendances A2A facultatives](../../../11-agentic-protocols/code_samples/requirements-a2a.txt) dans le même environnement. Depuis la racine du dépôt, exécutez `python -m pip install -r 11-agentic-protocols/code_samples/requirements-a2a.txt`. Cela installe l’adaptateur de préversion de Microsoft `agent-framework-a2a` et la bibliothèque de protocole compatible. Consultez `a2a-sdk` la page [Se connecter à un agent A2A](https://learn.microsoft.com/agent-framework/integrations/by-component/agent-services/a2a?pivots=programming-language-python) pour voir un exemple de client.
 
-### Composants principaux d’A2A
+### Composants essentiels d’A2A
 
-A2A se concentre sur la communication entre agents et leur collaboration pour réaliser une sous-tâche de l’utilisateur. Chaque composant du protocole contribue à cela :
+A2A vise à permettre la communication entre agents et leur collaboration afin de réaliser une sous-tâche confiée par l’utilisateur. Chaque composant du protocole y contribue :
 
-#### Fiche Agent
+#### Fiche de l’agent
 
-À l’instar d’un serveur MCP qui partage une liste d’outils, une Fiche Agent contient :
+Comme un serveur MCP qui partage une liste d’outils, une fiche d’agent contient :
 - Le nom de l’agent.
 - Une **description des tâches générales** qu’il accomplit.
-- Une **liste des compétences spécifiques** avec descriptions pour aider les autres agents (ou utilisateurs humains) à comprendre quand et pourquoi faire appel à cet agent.
-- L’**URL actuelle du point d’accès** de l’agent.
-- La **version** et les **capacités** de l’agent comme les réponses en streaming et notifications push.
+- Une **liste de compétences spécifiques** accompagnées de descriptions pour aider les autres agents (ou même les utilisateurs humains) à comprendre quand et pourquoi ils pourraient vouloir faire appel à cet agent.
+- L’URL du **point de terminaison actuel** de l’agent
+- La **version** et les **fonctionnalités** de l’agent, comme les réponses en continu et les notifications push.
 
-#### Exécuteur d’Agent
+#### Exécuteur d’agent
 
-L’Exécuteur d’Agent est responsable de **transmettre le contexte du chat utilisateur à l’agent distant**, ce dernier a besoin de ce contexte pour comprendre la tâche à accomplir. Dans un serveur A2A, un agent utilise son propre LLM pour analyser les requêtes entrantes et exécuter des tâches en utilisant ses outils internes.
+L’exécuteur d’agent est chargé de **transmettre le contexte de la conversation de l’utilisateur à l’agent distant**, , dont il a besoin pour comprendre la tâche à accomplir. Dans un serveur A2A, un agent utilise son propre grand modèle de langage (LLM) pour analyser les demandes entrantes et exécuter les tâches à l’aide de ses propres outils internes.
 
 #### Artefact
 
-Une fois qu’un agent distant a terminé la tâche demandée, le produit de son travail est créé sous forme d’artefact. Un artefact **contient le résultat du travail de l’agent**, une **description de ce qui a été accompli**, et le **contexte texte** transmis via le protocole. Après l’envoi de l’artefact, la connexion avec l’agent distant est fermée jusqu’à ce qu’elle soit nécessaire à nouveau.
+Une fois que l’agent distant a terminé la tâche demandée, son résultat prend la forme d’un artefact. Un artefact **contient le résultat du travail de l’agent**, une **description de ce qui a été réalisé**, et le **contexte textuel** transmis par le protocole. Une fois l’artefact envoyé, la connexion avec l’agent distant est fermée jusqu’à ce qu’il soit à nouveau nécessaire.
 
 #### File d’événements
 
-Ce composant sert à **gérer les mises à jour et transmettre les messages**. Il est particulièrement important en production pour les systèmes agentics afin d’éviter que la connexion entre agents ne soit fermée avant qu’une tâche soit terminée, surtout lorsque les temps de traitement peuvent être longs.
+Ce composant sert à **gérer les mises à jour et à transmettre les messages**. Il est particulièrement important en production, dans les systèmes agentiques, pour éviter que la connexion entre les agents ne soit fermée avant la fin d’une tâche, surtout lorsque celle-ci peut prendre beaucoup de temps.
 
 ### Avantages d’A2A
 
-• **Collaboration améliorée** : Permet aux agents de différents fournisseurs et plateformes d’interagir, partager le contexte et travailler ensemble, facilitant une automatisation fluide entre des systèmes traditionnellement déconnectés.
+• **Collaboration renforcée**: Ce protocole permet aux agents de différents fournisseurs et plateformes d’interagir, de partager du contexte et de travailler ensemble, facilitant ainsi l’automatisation fluide de systèmes traditionnellement déconnectés.
 
-• **Flexibilité dans le choix du modèle** : Chaque agent A2A peut décider du LLM utilisé pour gérer ses requêtes, permettant d’optimiser ou d’ajuster les modèles pour chaque agent, contrairement à une connexion LLM unique dans certains cas MCP.
+• **Flexibilité dans le choix du modèle**: Chaque agent A2A peut choisir le LLM utilisé pour traiter ses demandes, ce qui permet d’optimiser ou d’ajuster finement les modèles pour chaque agent, contrairement à certains scénarios MCP où un seul LLM est connecté.
 
-• **Authentification intégrée** : L’authentification est intégrée directement dans le protocole A2A, assurant un cadre de sécurité robuste pour les interactions entre agents.
+• **Authentification intégrée**: L’authentification est directement intégrée au protocole A2A, qui fournit ainsi un cadre de sécurité robuste pour les interactions entre agents.
 
-### Exemple A2A
+### Exemple d’A2A
 
 ![Diagramme A2A](../../../translated_images/fr/A2A-Diagram.8666928d648acc26.webp)
 
-Développons notre scénario de réservation de voyage, mais cette fois en utilisant A2A.
+Reprenons notre scénario de réservation de voyage, mais utilisons cette fois A2A.
 
-1. **Requête utilisateur vers multi-agents** : Un utilisateur interagit avec un client/agent A2A « Agent de Voyage », par exemple en disant : « Réserve-moi un voyage complet à Honolulu pour la semaine prochaine, vols, hôtel et voiture de location compris ».
+1. **Demande de l’utilisateur à plusieurs agents**: Un utilisateur interagit avec un client A2A « Agent de voyage »,/peut-être en disant : « Veuillez réserver un voyage complet à Honolulu pour la semaine prochaine, avec les vols, un hôtel et une voiture de location. »
 
-2. **Orchestration par l’Agent de Voyage** : L’agent de voyage reçoit cette requête complexe. Il utilise son LLM pour raisonner sur la tâche et déterminer qu’il doit interagir avec d’autres agents spécialisés.
+2. **Orchestration par l’agent de voyage**: L’agent de voyage reçoit cette demande complexe. Il utilise son LLM pour analyser la tâche et déterminer qu’il doit interagir avec d’autres agents spécialisés.
 
-3. **Communication inter-agents** : L’agent de voyage utilise alors le protocole A2A pour se connecter aux agents en aval, tels qu’un « Agent Compagnie Aérienne », un « Agent Hôtel » et un « Agent Location de Voiture » créés par différentes entreprises.
+3. **Communication entre agents**: L’agent de voyage utilise ensuite le protocole A2A pour se connecter aux agents en aval, tels qu’un « Agent aérien », un « Agent hôtelier » et un « Agent de location de voitures », créés par différentes entreprises.
 
-4. **Exécution déléguée des tâches** : L’agent de voyage transmet des tâches spécifiques à ces agents spécialisés (ex. : « Trouve des vols pour Honolulu », « Réserve un hôtel », « Loue une voiture »). Chacun de ces agents spécialisés, utilisant leurs propres LLM et outils (qui peuvent être eux-mêmes des serveurs MCP), exécute sa partie spécifique de la réservation.
+4. **Exécution des tâches déléguées**: L’agent de voyage transmet des tâches spécifiques à ces agents spécialisés, (par exemple : « Trouver des vols pour Honolulu », « Réserver un hôtel », « Louer une voiture »). Chacun de ces agents spécialisés, qui exécutent leurs propres LLM et utilisent leurs propres outils (qui peuvent eux-mêmes être des serveurs MCP), effectue sa partie de la réservation.
 
-5. **Réponse consolidée** : Une fois que tous les agents en aval ont terminé leurs tâches, l’agent de voyage compile les résultats (détails des vols, confirmation d’hôtel, réservation de voiture) et renvoie une réponse complète au format conversationnel à l’utilisateur.
+5. **Réponse consolidée**: Une fois que tous les agents en aval ont terminé leurs tâches, l’agent de voyage rassemble les résultats (détails des vols, confirmation de l’hôtel, réservation de la voiture) et envoie à l’utilisateur une réponse complète, sous forme de conversation.
 
-## Natural Language Web (NLWeb)
+## Web en langage naturel (NLWeb)
 
-Les sites web sont depuis longtemps le moyen principal pour les utilisateurs d’accéder à l’information et aux données sur Internet.
+Depuis longtemps, les sites Web sont le principal moyen pour les utilisateurs d’accéder aux informations et aux données sur Internet.
 
-Examinons les différents composants de NLWeb, les avantages de NLWeb et un exemple de fonctionnement de NLWeb via notre application de voyage.
+Examinons les différents composants de NLWeb, ses avantages et un exemple de son fonctionnement dans notre application de voyage.
 
 ### Composants de NLWeb
 
-- **Application NLWeb (code du service principal)** : Le système qui traite les questions en langage naturel. Il connecte les différentes parties de la plateforme pour créer des réponses. On peut le voir comme **le moteur qui alimente les fonctions en langage naturel** d’un site web.
+- **Application NLWeb (Code du service principal)**: Le système qui traite les questions en langage naturel. Il relie les différentes parties de la plateforme pour générer des réponses. On peut le considérer comme le **moteur qui alimente les fonctionnalités en langage naturel** d’un site Web.
 
-- **Protocole NLWeb** : C’est un **ensemble basique de règles pour l’interaction en langage naturel** avec un site web. Il renvoie des réponses au format JSON (souvent utilisant Schema.org). Son but est de créer une base simple pour le « Web IA », de la même manière que HTML a rendu possible le partage de documents en ligne.
+- **Protocole NLWeb**: Il s’agit d’un **ensemble de règles de base pour les interactions en langage naturel** avec un site Web. Il renvoie des réponses au format JSON, (souvent avec Schema.org). Son objectif est de poser des bases simples pour le « Web de l’IA », tout comme HTML a permis le partage de documents en ligne.
 
-- **Serveur MCP (point d’accès Model Context Protocol)** : Chaque installation NLWeb fait également office de **serveur MCP**. Cela signifie qu’elle peut **partager outils (comme une méthode « ask ») et données** avec d’autres systèmes IA. En pratique, cela rend le contenu et les fonctionnalités du site web accessibles aux agents IA, intégrant le site dans un écosystème agent plus large.
+- **Serveur MCP (Point de terminaison du protocole de contexte de modèle)**: Chaque configuration NLWeb fonctionne également comme un **serveur MCP**. Cela signifie qu’elle peut **partager des outils (comme une méthode « ask ») et des données** avec d’autres systèmes d’IA. En pratique, le contenu et les fonctionnalités du site deviennent utilisables par les agents d’IA, ce qui permet au site de rejoindre le vaste « écosystème agentique ».
 
-- **Modèles d’Embedding** : Ces modèles servent à **convertir le contenu du site web en représentations numériques appelées vecteurs** (embeddings). Ces vecteurs capturent la signification d’une manière exploitable par les ordinateurs pour comparer et rechercher. Ils sont stockés dans une base de données spéciale et l’utilisateur peut choisir le modèle d’embedding à utiliser.
+- **Modèles d’intégration**: Ces modèles servent à **convertir le contenu d’un site Web en représentations numériques appelées vecteurs** (intégrations). Ces vecteurs capturent le sens d’une manière que les ordinateurs peuvent comparer et rechercher. Ils sont stockés dans une base de données spéciale, et les utilisateurs peuvent choisir le modèle d’intégration qu’ils souhaitent utiliser.
 
-- **Base de données vectorielle (mécanisme de recherche)** : Cette base stocke **les embeddings du contenu du site web**. Lorsqu’une question est posée, NLWeb interroge la base vectorielle pour retrouver rapidement l’information la plus pertinente. Elle fournit une liste rapide de réponses possibles, classées par similarité. NLWeb fonctionne avec différents systèmes de stockage vectoriel tels que Qdrant, Snowflake, Milvus, Azure AI Search, et Elasticsearch.
+- **Base de données vectorielle (Mécanisme de récupération)**: Cette base de données **stocke les intégrations du contenu du site Web**. Lorsqu’une personne pose une question, NLWeb consulte la base de données vectorielle pour trouver rapidement les informations les plus pertinentes. Il fournit rapidement une liste de réponses possibles, classées par similarité. NLWeb fonctionne avec différents systèmes de stockage vectoriel, comme Qdrant, Snowflake, Milvus, Azure AI Search et Elasticsearch.
 
-### NLWeb par exemple
+### NLWeb en pratique
 
 ![NLWeb](../../../translated_images/fr/nlweb-diagram.c1e2390b310e5fe4.webp)
 
-Considérons à nouveau notre site de réservation de voyage, cette fois alimenté par NLWeb.
+Reprenons notre site Web de réservation de voyages, mais cette fois, il est optimisé par NLWeb.
 
-1. **Ingestion de données** : Les catalogues produits existants du site (ex. listes de vols, descriptions d’hôtels, packs touristiques) sont formatés avec Schema.org ou chargés via des flux RSS. Les outils de NLWeb ingèrent ces données structurées, créent des embeddings, et les stockent dans une base vectorielle locale ou distante.
+1. **Ingestion des données**: Les catalogues de produits existants du site Web de voyage, (par exemple, les listes de vols, les descriptions d’hôtels et les forfaits touristiques,) sont formatés avec Schema.org ou chargés via des flux RSS. Les outils de NLWeb ingèrent ces données structurées, créent des intégrations et les stockent dans une base de données vectorielle locale ou distante.
 
-2. **Requête en langage naturel (humain)** : Un utilisateur visite le site et, au lieu de naviguer dans les menus, tape dans une interface de chat : « Trouve-moi un hôtel familial à Honolulu avec piscine pour la semaine prochaine ».
+2. **Requête en langage naturel (Humain)**: Un utilisateur se rend sur le site Web et, au lieu de parcourir les menus, saisit dans une interface de clavardage : « Trouve-moi un hôtel familial à Honolulu avec une piscine pour la semaine prochaine. »
 
-3. **Traitement NLWeb** : L’application NLWeb reçoit la requête. Elle l’envoie à un LLM pour compréhension et simultanément interroge sa base vectorielle pour des listes d’hôtels pertinentes.
+3. **Traitement par NLWeb**: L’application NLWeb reçoit cette requête. Elle l’envoie à un LLM pour en comprendre le sens et recherche simultanément dans sa base de données vectorielle les offres d’hôtels pertinentes.
 
-4. **Résultats précis** : Le LLM aide à interpréter les résultats de recherche dans la base, à identifier les meilleures correspondances selon les critères « familial », « piscine », « Honolulu », puis formule une réponse en langage naturel. Crucialement, la réponse fait référence aux vrais hôtels du catalogue du site, évitant les informations inventées.
+4. **Résultats précis**: Le LLM aide à interpréter les résultats de recherche de la base de données, à repérer les meilleures correspondances selon les critères « familial », « piscine » et « Honolulu », puis à formuler une réponse en langage naturel. Il est essentiel que la réponse mentionne de véritables hôtels du catalogue du site Web, afin d’éviter toute information inventée.
 
-5. **Interaction agent IA** : Parce que NLWeb fait aussi office de serveur MCP, un agent de voyage IA externe pourrait se connecter à cette instance NLWeb du site. L’agent IA pourrait alors utiliser la méthode `ask` MCP pour interroger directement le site : `ask("Y a-t-il des restaurants vegan-friendly dans la zone de Honolulu recommandés par l’hôtel ?")`. L’instance NLWeb traiterait cela, exploitant sa base de données d’informations sur les restaurants (si chargée), et renverrait une réponse JSON structurée.
+5. **Interaction avec un agent d’IA**: Comme NLWeb sert de serveur MCP, un agent de voyage externe doté d’IA peut également se connecter à cette instance NLWeb du site Web. L’agent d’IA peut alors utiliser la `ask` méthode MCP pour interroger directement le site Web : `ask("Are there any vegan-friendly restaurants in the Honolulu area recommended by the hotel?")`. L’instance NLWeb traite la demande en s’appuyant sur sa base de données d’informations sur les restaurants, (si celle-ci a été chargée)et renvoie une réponse JSON structurée.
 
-### Vous avez encore des questions sur MCP/A2A/NLWeb ?
+### Vous avez d’autres questions sur MCP,/A2A/ou NLWeb ?
 
-Rejoignez le [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pour rencontrer d’autres apprenants, assister aux sessions d’aide et faire répondre vos questions sur les agents IA.
+Rejoignez le [serveur Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pour rencontrer d’autres apprenants, participer aux permanences et obtenir des réponses à vos questions sur les agents d’IA.
 
 ## Ressources
 
@@ -183,9 +183,9 @@ Rejoignez le [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) 
 
 [Agents IA en production](../10-ai-agents-production/README.md)
 
-## Prochaine leçon
+## Leçon suivante
 
-[Conception de contexte pour agents IA](../12-context-engineering/README.md)
+[Ingénierie du contexte pour les agents IA](../12-context-engineering/README.md)
 
 ---
 

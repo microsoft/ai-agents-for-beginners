@@ -2,23 +2,23 @@
 
 ## 📋 Ciele vzdelávania
 
-Tento notebook demonštruje vzory integrácie nástrojov na podnikovej úrovni pomocou Microsoft Agent Framework v .NET s Microsoft Foundry (Responses API). Naučíte sa vytvárať sofistikovaných agentov s viacerými špecializovanými nástrojmi a využívať silné typovanie jazyka C# a podnikové funkcie .NET.
+Tento zápisník ukazuje vzory integrácie nástrojov na podnikovej úrovni pomocou Microsoft Agent Framework v .NET s Microsoft Foundry (Responses API). Naučíte sa vytvárať sofistikovaných agentov s viacerými špecializovanými nástrojmi a využívať#silné typovanie jazyka C# a podnikové funkcie platformy .NET.
 
-### Pokročilé funkcie nástrojov, ktoré si osvojíte
+### Pokročilé možnosti nástrojov, ktoré si osvojíte
 
-- 🔧 **Architektúra s viacerými nástrojmi**: Vytváranie agentov s viacerými špecializovanými funkciami
-- 🎯 **Typovo bezpečné spúšťanie nástrojov**: Využitie validácie jazyka C# pri kompilácii
-- 📊 **Vzory podnikových nástrojov**: Návrh nástrojov pripravený na produkčné nasadenie a spracovanie chýb
+- 🔧 **Architektúra s viacerými nástrojmi**: Tvorba agentov s viacerými špecializovanými schopnosťami
+- 🎯 **Typovo bezpečné vykonávanie nástrojov**: Využitie možností jazyka C#pri validácii počas kompilácie
+- 📊 **Podnikové vzory používania nástrojov**: Návrh nástrojov pripravený na produkčné nasadenie a spracovanie chýb
 - 🔗 **Kombinovanie nástrojov**: Kombinovanie nástrojov pre komplexné podnikové pracovné postupy
 
-## 🎯 Výhody architektúry nástrojov .NET
+## 🎯 Výhody architektúry nástrojov v .NET
 
-### Funkcie podnikových nástrojov
+### Podnikové funkcie nástrojov
 
-- **Validácia pri kompilácii**: Silné typovanie zaisťuje správnosť parametrov nástrojov
+- **Validácia počas kompilácie**: Silné typovanie zaručuje správnosť parametrov nástrojov
 - **Vkladanie závislostí**: Integrácia kontajnera IoC na správu nástrojov
-- **Vzory Async/Await**: Neblokujúce spúšťanie nástrojov so správou prostriedkov
-- **Štruktúrované protokolovanie**: Zabudovaná integrácia protokolovania na monitorovanie spúšťania nástrojov
+- **Async/Await vzory**: Nezablokujúce vykonávanie nástrojov so správnou správou prostriedkov
+- **Štruktúrované zaznamenávanie**: Zabudovaná integrácia zaznamenávania na monitorovanie vykonávania nástrojov
 
 ### Vzory pripravené na produkčné nasadenie
 
@@ -31,11 +31,11 @@ Tento notebook demonštruje vzory integrácie nástrojov na podnikovej úrovni p
 
 ### Základné komponenty nástrojov .NET
 
-- **Microsoft.Extensions.AI**: Zjednotená abstrakčná vrstva nástrojov
+- **Microsoft.Extensions.AI**: Jednotná abstraktná vrstva nástrojov
 - **Microsoft.Agents.AI**: Orchestrácia nástrojov na podnikovej úrovni
-- **Microsoft Foundry (Responses API)**: Vysokovýkonný klient API s fondom pripojení
+- **Microsoft Foundry (Responses API)**: Vysokovýkonný klient API s opätovným využívaním pripojení
 
-### Proces spúšťania nástrojov
+### Postupnosť vykonávania nástrojov
 
 ```mermaid
 graph LR
@@ -54,9 +54,9 @@ graph LR
 
 ### 1. **Nástroje na spracovanie údajov**
 
-- **Validácia vstupu**: Silné typovanie s anotáciami údajov
-- **Transformačné operácie**: Typovo bezpečná konverzia a formátovanie údajov
-- **Obchodná logika**: Nástroje na výpočty a analýzy špecifické pre doménu
+- **Validácia vstupu**: Silné typovanie pomocou anotácií údajov
+- **Transformácie**: Typovo bezpečný prevod a formátovanie údajov
+- **Obchodná logika**: Nástroje na výpočty a analýzu špecifické pre danú doménu
 - **Formátovanie výstupu**: Generovanie štruktúrovaných odpovedí
 
 ### 2. **Integračné nástroje** 
@@ -69,21 +69,21 @@ graph LR
 ### 3. **Pomocné nástroje**
 
 - **Spracovanie textu**: Pomocné nástroje na manipuláciu s reťazcami a ich formátovanie
-- **Operácie s dátumom a časom**: Výpočty dátumu a času zohľadňujúce jazykové prostredie
+- **Dátumové/a časové operácie**: Výpočty dátumov/a času zohľadňujúce kultúrne nastavenia
 - **Matematické nástroje**: Presné výpočty a štatistické operácie
-- **Validačné nástroje**: Validácia obchodných pravidiel a overovanie údajov
+- **Validačné nástroje**: Overovanie obchodných pravidiel a údajov
 
-Ste pripravení vytvárať agentov na podnikovej úrovni s výkonnými typovo bezpečnými nástrojmi v .NET? Poďme navrhnúť profesionálne riešenia! 🏢⚡
+Ste pripravení vytvárať agentov na podnikovej úrovni s výkonnými a typovo bezpečnými nástrojmi v .NET? Navrhnime profesionálne riešenia! 🏢⚡
 
 ## 🚀 Začíname
 
-Agenti v tejto ukážke sa spúšťajú v procese. Na inferenciu modelu volajú projektové rozhranie Responses API; nejde o verzie agentov zaregistrované vo Foundry. Verzie balíkov SDK s pevne stanovenými číslami označujú niektoré typy Responses a nástrojov ako experimentálne; v príkladoch sa tieto diagnostické hlásenia výslovne potláčajú.
+Agenti v tejto ukážke bežia v rámci procesu. Na odvodzovanie výstupov modelu volajú projektové rozhranie Responses API; nejde o registrované verzie agentov v Foundry. Pripnuté balíky SDK označujú niektoré typy Responses a nástrojov ako experimentálne; ukážky tieto diagnostické hlásenia výslovne potláčajú.
 
-### Požiadavky
+### Predpoklady
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) alebo novšia verzia
-- [Predplatné Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry a nasadeným modelom podporujúcim Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prihláste sa pomocou `az login`
+- Predplatné [Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry a nasadeným modelom podporujúcim Responses
+- Rozhranie [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prihláste sa pomocou `az login`
 
 ### Požadované premenné prostredia
 
@@ -113,13 +113,13 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Alebo pomocou dotnet CLI:
+Alebo pomocou rozhrania dotnet CLI:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs
 ```
 
-Úplný kód nájdete v súbore [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs).
+Pozrite si [`04-dotnet-agent-framework.cs`](../../../../04-tool-use/code_samples/04-dotnet-agent-framework.cs) kde nájdete celý kód.
 
 ---
 

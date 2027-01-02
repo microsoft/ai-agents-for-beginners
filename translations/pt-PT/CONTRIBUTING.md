@@ -1,28 +1,28 @@
 # Contribuir
 
-Este projeto aceita contribuições e sugestões. A maioria das contribuições requer que concorde com um Acordo de Licença de Contribuidor (CLA) declarando que tem o direito e realmente nos concede os direitos de usar a sua contribuição. Para mais detalhes, visite <https://cla.opensource.microsoft.com>.
+Este projeto dá as boas-vindas a contribuições e sugestões. A maioria das contribuições exige que aceite um Contrato de Licença de Contribuidor (CLA) declarando que tem o direito de nos conceder, e que efetivamente nos concede, os direitos de utilizar a sua contribuição. Para obter mais informações, visite <https://cla.opensource.microsoft.com>.
 
-Quando submeter um pull request, um bot CLA determinará automaticamente se precisa fornecer um CLA e irá decorar o pull request conforme apropriado. Siga as instruções fornecidas pelo bot. Só terá de fazer isto uma vez em todos os repositórios que usam o CLA da Microsoft.
+Quando submeter um pedido de pull request, um bot de CLA determinará automaticamente se precisa de fornecer uma CLA e assinalará o pedido de pull request em conformidade. Siga as instruções fornecidas pelo bot. Só terá de o fazer uma vez em todos os repositórios que utilizam a CLA da Microsoft.
 
 ## Código de Conduta
 
-Este projeto adotou o [Código de Conduta de Código Aberto da Microsoft](https://opensource.microsoft.com/codeofconduct/). Para mais informações, consulte as [FAQ do Código de Conduta](https://opensource.microsoft.com/codeofconduct/faq/) ou contacte [opencode@microsoft.com](mailto:opencode@microsoft.com) para perguntas ou comentários adicionais.
+Este projeto adotou o [Código de Conduta de Código Aberto da Microsoft](https://opensource.microsoft.com/codeofconduct/). Para obter mais informações, consulte as [Perguntas frequentes sobre o Código de Conduta](https://opensource.microsoft.com/codeofconduct/faq/) ou contacte [opencode@microsoft.com](mailto:opencode@microsoft.com) se tiver outras perguntas ou comentários.
 
-## Diretrizes para pull requests
+## Orientações para pedidos de pull request
 
-- Mantenha cada pull request focado numa única alteração lógica.
-- Teste os notebooks e exemplos de código afetados antes de submeter.
+- Mantenha cada pedido de pull request centrado numa única alteração lógica.
+- Teste os blocos de notas e os exemplos de código afetados antes de submeter as alterações.
 - Atualize a documentação relevante da lição ao adicionar ou alterar um exemplo.
-- Edite apenas o conteúdo fonte em inglês. As traduções são mantidas pelo fluxo de trabalho automático de tradução.
-- Não confirme credenciais, ficheiros `.env`, ficheiros temporários ou artefactos de desenvolvimento gerados.
+- Edite apenas o conteúdo de origem em inglês. As traduções são mantidas pelo fluxo de trabalho de tradução automatizada.
+- Não faça commit de credenciais, `.env` ficheiros, ficheiros temporários ou artefactos de desenvolvimento gerados.
 
 ## Âmbito editorial e produtos de terceiros
 
-Este currículo foca-se em tecnologias Microsoft e standards abertos neutros relativamente aos fornecedores. As contribuições devem servir um propósito educacional claro e não devem ter como principal objetivo introduzir ou promover um produto comercial de terceiros, serviço alojado, router modelo, SDK, servidor MCP ou outra oferta específica de um fornecedor.
+Este currículo centra-se nas tecnologias da Microsoft e em normas abertas neutras em termos de fornecedores. As contribuições devem ter um objetivo educativo claro e não devem destinar-se principalmente a apresentar ou promover um produto comercial de terceiros, um serviço alojado, um router de modelos, um SDK, um servidor MCP ou outra oferta específica de um fornecedor.
 
-Software de código aberto e dependências de terceiros podem ser referenciados quando são necessários para explicar um standard aberto ou um cenário de interoperabilidade, são apresentados de forma neutra e não estão centrados num produto de um fornecedor ou num ponto final alojado. Se a sua contribuição proposta incluir um produto ou serviço específico de um fornecedor, abra uma issue e obtenha aprovação do mantenedor antes de submeter um pull request.
+O software de código aberto e as dependências de terceiros podem ser referidos quando forem necessários para explicar uma norma aberta ou um cenário de interoperabilidade, forem apresentados de forma neutra e não estiverem centrados num produto ou ponto de acesso alojado de um fornecedor. Se a contribuição proposta incluir um produto ou serviço específico de um fornecedor, abra uma issue e obtenha a aprovação dos responsáveis pela manutenção antes de submeter um pedido de pull request.
 
-Os contribuintes devem divulgar qualquer relação relevante de emprego, propriedade, patrocínio ou outra afiliação com um produto ou serviço referenciado na sua contribuição. Não inclua reivindicações não suportadas sobre preços, desempenho, segurança, privacidade ou comparativos. Exemplos executáveis não devem transmitir dados dos aprendizes nem realizar ações públicas através de um serviço externo de terceiros por defeito.
+Os contribuidores devem declarar qualquer relação profissional, participação, patrocínio ou outra afiliação relevante com um produto ou serviço referido na sua contribuição. Não inclua alegações sem fundamento sobre preços, desempenho, segurança, privacidade ou comparações. Por predefinição, os exemplos executáveis não devem transmitir dados dos formandos nem realizar ações públicas através de um serviço externo de terceiros.
 
 ---
 

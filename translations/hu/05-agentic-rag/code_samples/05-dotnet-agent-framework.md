@@ -1,29 +1,29 @@
-# 🔍 Vállalati RAG a Microsoft Foundry használatával (.NET)
+# 🔍 Vállalati RAG a Microsoft Foundryval (.NET)
 
 ## 📋 Tanulási célok
 
-A Microsoft Agent Framework és egy verziózott Microsoft Foundry-ügynök használatával válaszoljon a megadott `document.md`-ban szereplő utasításra vonatkozó utasbiztosítási kérdésre.
+A Microsoft Agent Framework és egy verziózott Microsoft Foundry-ügynök használata az utazási biztosítással kapcsolatos kérdés megválaszolására a megadott `document.md`.
 
-- Töltse fel a dokumentumot, és várja meg, amíg befejeződik az indexelése egy vektortárolóban.
-- Adjon az ügynöknek az adott tárolóra korlátozott File Search eszközt.
-- Kérjen hivatkozásokkal ellátott választ. Tegyen fel egy nem kapcsolódó kérdést is, hogy lássa, követi-e az ügynök az utasítást, hogy utasítsa vissza a választ.
-- A gyakorlat után távolítsa el a feltöltött fájlt, a tárolót és az ügynökverziót.
+- Töltse fel a dokumentumot, és várja meg, amíg befejeződik az indexelése egy vektortárban.
+- Adjon az ügynöknek a vektortárra korlátozott File Search-eszközt.
+- Kérjen hivatkozásokkal ellátott választ. Tegyen fel egy nem kapcsolódó kérdést, és figyelje meg, hogy az ügynök követi-e az elutasításra vonatkozó utasítást.
+- A gyakorlat után távolítsa el a feltöltött fájlt, a vektortárat és az ügynökverziót.
 
 ## 🎯 Vállalati RAG-architektúra
 
-### Alapvető vállalati összetevők
+### A vállalat alapvető összetevői
 - **Microsoft Foundry**: Felügyelt vállalati AI-platform biztonsági és megfelelőségi funkciókkal
-- **Verziózott ügynökök**: A deklaratív Foundry-ügynökdefiníció ehhez a futtatáshoz tartozó vektortárolóhoz köti a File Search funkciót
-- **Vektortárolók kezelése**: Vállalati szintű dokumentumindexelés és -visszakeresés
+- **Verziózott ügynökök**: A deklaratív Foundry-ügynökdefiníció a File Search szolgáltatást az aktuális futtatás vektortárához köti
+- **Vektortár-kezelés**: Vállalati szintű dokumentumindexelés és -lekérés
 - **Identitásintegráció**: Microsoft Entra ID-hitelesítés és szerepköralapú hozzáférés-vezérlés
 
-### A .NET vállalati előnyei
-- **Típusbiztonság**: Fordítási idejű ellenőrzés a RAG-műveletekhez és adatstruktúrákhoz
+### .NET-vállalati előnyök
+- **Típusbiztonság**: Fordítási idejű ellenőrzés a RAG-műveletekhez és az adatstruktúrákhoz
 - **Aszinkron teljesítmény**: Nem blokkoló dokumentumfeldolgozási és keresési műveletek
-- **Memóriakezelés**: Hatékony erőforrás-kihasználás nagyméretű dokumentumgyűjtemények esetén
+- **Memóriakezelés**: Nagy dokumentumgyűjtemények erőforrásainak hatékony felhasználása
 - **Integrációs minták**: Natív Azure-szolgáltatásintegráció függőséginjektálással
 
-## 🏗️ Technikai architektúra
+## 🏗️ Műszaki architektúra
 
 ### Vállalati RAG-folyamat
 ```
@@ -31,40 +31,40 @@ Upload document → Index in vector store → Bind store to agent version
 User question → Project Responses API → File Search → Grounded answer
 ```
 
-### Alapvető .NET-összetevők
-- **Azure.AI.Projects**: Verziózott ügynök létrehozása és a projekthez kötött fájl-, vektortároló- és Responses-ügyfelek lekérése.
-- **Azure.Identity**: Használja a `AzureCliCredential` értéket a `az login` után.
-- **Microsoft Agent Framework**: A verzióhoz kötött Responses-ügyfél átalakítása `AIAgent` típusúvá, majd a kérdés feltevése egy `AgentSession` példányban.
+### A .NET alapvető összetevői
+- **Azure.AI.Projects**: Hozzon létre egy verziózott ügynököt, és szerezze be a projekthez kötött fájl-, vektortár- és Responses-ügyfeleket.
+- **Azure.Identity**: Használja a következőt: `AzureCliCredential` után `az login`.
+- **Microsoft Agent Framework**: Alakítsa át a verzióhoz kötött Responses-ügyfelet egy `AIAgent` és tegye fel a kérdést egy `AgentSession`.
 
 ## 🔧 Vállalati funkciók és előnyök
 
-A biztonságról, skálázásról és üzembe helyezésről szóló szakaszok a minta továbbfejlesztésével kapcsolatos szempontokat ismertetik, nem pedig a bemutatóban megvalósított vezérlőket.
+A biztonságról, a skálázásról és az üzembe helyezésről szóló részek az alkalmazás továbbfejlesztésével kapcsolatos szempontokat ismertetik, nem a bemutató által megvalósított vezérlőket.
 
 ### Biztonság és megfelelőség
-- **Microsoft Entra ID-integráció**: Vállalati identitáskezelés és -hitelesítés
-- **Szerepköralapú hozzáférés**: Részletes jogosultságok a dokumentumokhoz való hozzáféréshez és a műveletekhez
-- **Adatvédelem**: Az érzékeny dokumentumok titkosítása tárolás és továbbítás közben
+- **Microsoft Entra ID-integráció**: Vállalati identitáskezelés és hitelesítés
+- **Szerepköralapú hozzáférés**: Részletes engedélyek a dokumentumokhoz való hozzáféréshez és a műveletekhez
+- **Adatvédelem**: Bizalmas dokumentumok titkosítása tárolás és továbbítás közben
 - **Naplózás**: Átfogó tevékenységkövetés a megfelelőségi követelmények teljesítéséhez
 
 ### Teljesítmény és skálázhatóság
-- **Kapcsolatkezelés**: Az Azure-szolgáltatások kapcsolatainak hatékony kezelése
-- **Aszinkron feldolgozás**: Nem blokkoló műveletek nagy áteresztőképességű helyzetekben
-- **Gyorsítótárazási stratégiák**: Gyakran használt dokumentumok intelligens gyorsítótárazása
-- **Terheléselosztás**: Elosztott feldolgozás nagyméretű üzembe helyezéseknél
+- **Kapcsolatkészletezés**: Az Azure-szolgáltatások kapcsolatainak hatékony kezelése
+- **Aszinkron feldolgozás**: Nem blokkoló műveletek nagy áteresztőképességű helyzetekhez
+- **Gyorsítótárazási stratégiák**: Intelligens gyorsítótárazás a gyakran elért dokumentumokhoz
+- **Terheléselosztás**: Elosztott feldolgozás nagyléptékű üzembe helyezésekhez
 
 ### Kezelés és monitorozás
-- **Állapotellenőrzések**: Beépített monitorozás a RAG-rendszer összetevőihez
+- **Állapot-ellenőrzések**: Beépített monitorozás a RAG-rendszer összetevőihez
 - **Teljesítménymutatók**: Részletes elemzések a keresés minőségéről és a válaszidőkről
-- **Hibakezelés**: Átfogó kivételkezelés újrapróbálkozási szabályzatokkal
-- **Konfigurációkezelés**: Környezetenkénti beállítások ellenőrzéssel
+- **Hibakezelés**: Átfogó kivételkezelés újrapróbálkozási szabályokkal
+- **Konfigurációkezelés**: Környezetfüggő beállítások ellenőrzéssel
 
 ## ⚙️ Előfeltételek és beállítás
 
-Futtassa a `05-agentic-rag/code_samples` könyvtárból, hogy a `document.md` feloldható legyen. A jegyzetfüzethez C#- ( .NET Interactive-) kernelt használjon. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletinek jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikai üzeneteket.
+Innen futtassa: `05-agentic-rag/code_samples` így a `document.md` feloldódik. Használjon egy C# (.NET Interactive) kernelt a jegyzetfüzethez. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletinek jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikai üzeneteket.
 
-**Fejlesztői környezet:**
+**Fejlesztési környezet:**
 - .NET 10 SDK vagy újabb
-- Visual Studio .NET 10-támogatással vagy VS Code C#-bővítménnyel
+- Visual Studio .NET 10-támogatással vagy VS Code C# bővítménnyel
 - Azure-előfizetés Microsoft Foundry-hozzáféréssel
 
 **Szükséges NuGet-csomagok:**
@@ -76,45 +76,45 @@ Futtassa a `05-agentic-rag/code_samples` könyvtárból, hogy a `document.md` fe
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Környezet és jogosultságok:** Jelentkezzen be a `az login` használatával. Az identitásának **Foundry User** szerepkörre van szüksége a projekten az ügynökverzió létrehozásához és a File Search használatához. A projekt-hozzáférés ellenőrzéséhez kövesse a [Kurzus beállítása](../../00-course-setup/README.md) útmutatót. Állítsa be ezeket a shell-változókat, vagy helyezze el őket egy nem verziókövetett `.env` fájlban:
+**Környezet és engedélyek:** Jelentkezzen be a következővel: `az login`. Az identitásának rendelkeznie kell a projektben a következő **Foundry User** szerepkörrel az ügynökverzió létrehozásához és a File Search használatához. Kövesse a [Kurzus beállítása](../../00-course-setup/README.md) útmutatót a projekthozzáférés ellenőrzéséhez. Állítsa be ezeket a rendszerhéj-változókat, vagy helyezze őket egy verziókövetésbe nem vett `.env`:
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-Az üzembe helyezésnek támogatnia kell a Responses és a File Search funkciót. Az alkalmazás csak a megadott `document.md` fájlt tölti fel, megvárja az indexelést, majd lekérdezi az általa létrehozott verziót. Megpróbálja törölni ezt a verziót, a vektortárolót és a feltöltött fájlt a `finally` során. Ha a futtatás megszakad, ellenőrizze, hogy maradtak-e elemek a projektben.
+A telepítésnek támogatnia kell a Responses szolgáltatást és a File Search funkciót. Az alkalmazás csak a megadott `document.md`fájlt tölti fel, megvárja az indexelés befejeződését, majd lekérdezi az általa létrehozott verziót. Megpróbálja törölni ezt a verziót, a vektortárat és a feltöltött fájlt a `finally`mappában. Ha a futtatás megszakad, ellenőrizze, maradtak-e fájlok a projektben.
 
 ## 📊 Vállalati RAG-minták
 
 ### Dokumentumkezelési minták
 - **Tömeges feltöltés**: Nagy dokumentumgyűjtemények hatékony feldolgozása
 - **Növekményes frissítések**: Dokumentumok valós idejű hozzáadása és módosítása
-- **Verziókezelés**: Dokumentumverziók kezelése és a változások nyomon követése
-- **Metaadat-kezelés**: Részletes dokumentumattribútumok és taxonómia
+- **Verziókezelés**: Dokumentumverziók és változások nyomon követése
+- **Metaadat-kezelés**: Gazdag dokumentumattribútumok és taxonómia
 
-### Keresési és visszakeresési minták
+### Keresési és lekérési minták
 - **Hibrid keresés**: Szemantikus és kulcsszavas keresés kombinálása az optimális eredményekért
 - **Szempontok szerinti keresés**: Többdimenziós szűrés és kategorizálás
-- **Relevanciahangolás**: Egyedi pontozási algoritmusok a szakterület-specifikus igényekhez
-- **Eredmények rangsorolása**: Fejlett rangsorolás üzleti logika integrálásával
+- **Relevanciahangolás**: Egyéni pontozási algoritmusok az adott szakterület igényeihez
+- **Eredmények rangsorolása**: Fejlett rangsorolás üzleti logikával
 
 ### Biztonsági minták
 - **Dokumentumszintű biztonság**: Részletes hozzáférés-vezérlés dokumentumonként
-- **Adatbesorolás**: Automatikus érzékenységi címkézés és védelem
-- **Naplózási nyomvonalak**: Minden RAG-művelet átfogó naplózása
-- **Adatvédelem**: Személyes adatok észlelése és kitakarása
+- **Adatbesorolás**: Automatikus bizalmassági címkézés és védelem
+- **Naplózási nyomvonalak**: Valamennyi RAG-művelet átfogó naplózása
+- **Adatvédelem**: Személyazonosításra alkalmas adatok észlelése és kitakarása
 
 ## 🔒 Vállalati biztonsági funkciók
 
-### Hitelesítés és engedélyezés
-`AIProjectClient` az Azure CLI-identitását használja. A projekt szerepkör-hozzárendelései szabályozzák, hogy ki hozhat létre ügynököket vagy olvashatja a feltöltött fájlokat, nem pedig a promptban szereplő utasítások.
+### Hitelesítés és jogosultságkezelés
+`AIProjectClient` az Azure CLI-identitását használja. A projekt szerepkör-hozzárendelései – nem az utasítások a promptban – szabályozzák, hogy ki hozhat létre ügynököket, illetve ki olvashatja a feltöltött fájlokat.
 
 ### Adatvédelem
-- **Titkosítás**: Végpontok közötti titkosítás a dokumentumok és keresési indexek esetén
-- **Hozzáférés-vezérlés**: Integráció a Microsoft Entra ID-val a felhasználói és csoportos jogosultságok kezeléséhez
-- **Adattárolási hely**: Földrajzi alapú adattárolás-szabályozás a megfelelőség érdekében
-- **Biztonsági mentés és helyreállítás**: Automatikus biztonsági mentési és katasztrófa-helyreállítási lehetőségek
+- **Titkosítás**: Végpontok közötti titkosítás a dokumentumokhoz és keresési indexekhez
+- **Hozzáférés-vezérlés**: Microsoft Entra ID-integráció a felhasználói és csoportengedélyek kezeléséhez
+- **Adattárolási hely**: Az adatok földrajzi helyének szabályozása a megfelelőség érdekében
+- **Biztonsági mentés és helyreállítás**: Automatikus biztonsági mentés és katasztrófa utáni helyreállítás
 
 ## 📈 Teljesítményoptimalizálás
 
@@ -128,58 +128,58 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Memóriakezelés
-- **Folyamfeldolgozás**: Nagy dokumentumok kezelése memóriaproblémák nélkül
-- **Erőforrás-készletezés**: Költséges erőforrások hatékony újrafelhasználása
+- **Folyamatos adatfolyamú feldolgozás**: Nagy dokumentumok kezelése memóriahasználati problémák nélkül
+- **Erőforrás-készletezés**: A költséges erőforrások hatékony újrafelhasználása
 - **Szemétgyűjtés**: Optimalizált memóriakiosztási minták
-- **Kapcsolatkezelés**: Az Azure-szolgáltatások kapcsolatainak megfelelő életciklus-kezelése
+- **Kapcsolatkezelés**: Az Azure-szolgáltatási kapcsolatok életciklusának megfelelő kezelése
 
 ### Gyorsítótárazási stratégiák
-- **Lekérdezések gyorsítótárazása**: Gyakran futtatott keresések gyorsítótárazása
+- **Lekérdezések gyorsítótárazása**: A gyakran végrehajtott keresések gyorsítótárazása
 - **Dokumentumok gyorsítótárazása**: Gyakran használt dokumentumok memóriabeli gyorsítótárazása
-- **Indexek gyorsítótárazása**: Vektorindexek optimalizált gyorsítótárazása
-- **Eredmények gyorsítótárazása**: Létrehozott válaszok intelligens gyorsítótárazása
+- **Indexek gyorsítótárazása**: Optimalizált vektorindex-gyorsítótárazás
+- **Eredmények gyorsítótárazása**: A létrehozott válaszok intelligens gyorsítótárazása
 
 ## 📊 Vállalati felhasználási esetek
 
 ### Tudásmenedzsment
 - **Vállalati wiki**: Intelligens keresés a vállalati tudásbázisokban
 - **Szabályzatok és eljárások**: Automatizált megfelelőségi és eljárási útmutatás
-- **Oktatási anyagok**: Intelligens segítségnyújtás a tanuláshoz és fejlődéshez
-- **Kutatási adatbázisok**: Tudományos és kutatási publikációkat elemző rendszerek
+- **Oktatási anyagok**: Intelligens támogatás a tanuláshoz és a fejlődéshez
+- **Kutatási adatbázisok**: Tudományos és kutatási cikkeket elemző rendszerek
 
-### Ügyféltámogatás
-- **Ügyféltámogatási tudásbázis**: Automatizált ügyfélszolgálati válaszok
-- **Termékdokumentáció**: Intelligens termékinformáció-visszakeresés
-- **Hibaelhárítási útmutatók**: Kontextusfüggő segítségnyújtás a problémamegoldáshoz
+### Ügyfélszolgálat
+- **Ügyfélszolgálati tudásbázis**: Automatizált ügyfélszolgálati válaszok
+- **Termékdokumentáció**: Intelligens termékinformáció-lekérés
+- **Hibaelhárítási útmutatók**: Kontextusfüggő problémamegoldási segítség
 - **GYIK-rendszerek**: Dinamikus GYIK létrehozása dokumentumgyűjteményekből
 
 ### Szabályozási megfelelőség
 - **Jogi dokumentumok elemzése**: Szerződések és jogi dokumentumok intelligens feldolgozása
 - **Megfelelőség monitorozása**: Automatizált szabályozási megfelelőség-ellenőrzés
 - **Kockázatértékelés**: Dokumentumalapú kockázatelemzés és jelentéskészítés
-- **Auditálás támogatása**: Intelligens dokumentumfelderítés az auditokhoz
+- **Audit támogatása**: Intelligens dokumentumfelderítés auditokhoz
 
-## 🚀 Éles környezetbe történő üzembe helyezés
+## 🚀 Éles üzembe helyezés
 
 ### Monitorozás és megfigyelhetőség
-- **Application Insights**: Részletes telemetria és teljesítmény-monitorozás
+- **Application Insights**: Részletes telemetria és teljesítményfigyelés
 - **Egyéni metrikák**: Üzletspecifikus KPI-k követése és riasztások
-- **Elosztott nyomkövetés**: Kérések végpontok közötti nyomon követése a szolgáltatások között
+- **Elosztott nyomkövetés**: Kérések végpontok közötti követése a szolgáltatásokon keresztül
 - **Állapot-irányítópultok**: A rendszer állapotának és teljesítményének valós idejű megjelenítése
 
 ### Skálázhatóság és megbízhatóság
 - **Automatikus skálázás**: Automatikus skálázás a terhelés és a teljesítménymutatók alapján
-- **Magas rendelkezésre állás**: Több régióra kiterjedő üzembe helyezés feladatátvételi lehetőséggel
-- **Terheléses tesztelés**: Teljesítmény-ellenőrzés vállalati terhelési feltételek mellett
+- **Magas rendelkezésre állás**: Többrégiós üzembe helyezés feladatátvételi lehetőségekkel
+- **Terheléses tesztelés**: Teljesítmény ellenőrzése vállalati terhelési körülmények között
 - **Katasztrófa utáni helyreállítás**: Automatizált biztonsági mentési és helyreállítási eljárások
 
-Készen áll olyan vállalati szintű RAG-rendszerek építésére, amelyek nagy léptékben is képesek érzékeny dokumentumokat kezelni? Tervezzünk intelligens tudásrendszereket vállalatok számára! 🏢📖✨
+Készen áll arra, hogy olyan vállalati szintű RAG-rendszereket építsen, amelyek nagy léptékben is képesek bizalmas dokumentumokat kezelni? Tervezzünk intelligens tudásrendszereket a vállalat számára! 🏢📖✨
 
 ## Kódmegvalósítás
 
-[Jegyzetfüzetes kiadás](./05-dotnet-agent-framework.ipynb) · [Fájlalapú alkalmazás](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
+[Jegyzetfüzetes változat](./05-dotnet-agent-framework.ipynb) · [Fájlszintű alkalmazás](../../../../05-agentic-rag/code_samples/05-dotnet-agent-framework.cs)
 
-A példa futtatásához:
+A példa futtatása:
 
 ```bash
 # Make the script executable (Linux/macOS)
@@ -189,7 +189,7 @@ chmod +x 05-dotnet-agent-framework.cs
 ./05-dotnet-agent-framework.cs
 ```
 
-Vagy használja közvetlenül a `dotnet run` értéket:
+Vagy használja közvetlenül a `dotnet run` következőt:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
@@ -197,12 +197,12 @@ dotnet run 05-dotnet-agent-framework.cs
 
 A kód a következőket mutatja be:
 
-1. **Csomagtelepítés**: Az Azure AI Agents számára szükséges NuGet-csomagok telepítése
+1. **Csomagok telepítése**: Az Azure AI Agents használatához szükséges NuGet-csomagok telepítése
 2. **Környezet konfigurálása**: A Microsoft Foundry-végpont és modellbeállítások betöltése
-3. **Dokumentumfeltöltés**: Dokumentum feltöltése RAG-feldolgozáshoz
-4. **Vektortároló létrehozása**: Vektortároló létrehozása szemantikus kereséshez
+3. **Dokumentum feltöltése**: Dokumentum feltöltése RAG-feldolgozáshoz
+4. **Vektortár létrehozása**: Vektortár létrehozása szemantikus kereséshez
 5. **Ügynök konfigurálása**: Fájlkeresési képességekkel rendelkező AI-ügynök beállítása
-6. **Lekérdezések végrehajtása**: Lekérdezések futtatása a feltöltött dokumentumon
+6. **Lekérdezés végrehajtása**: Lekérdezések futtatása a feltöltött dokumentumon
 
 ---
 

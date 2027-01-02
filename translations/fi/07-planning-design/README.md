@@ -1,55 +1,55 @@
-[![Suunnittelumalli](../../../translated_images/fi/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
+[![Suunnittelumallin suunnittelu](../../../translated_images/fi/lesson-7-thumbnail.f7163ac557bea123.webp)](https://youtu.be/kPfJ2BrBCMY?si=9pYpPXp0sSbK91Dr)
 
-> _(Napsauta yllä olevaa kuvaa nähdäksesi tämän oppitunnin videon)_
+> _(Katso tämän oppitunnin video napsauttamalla yllä olevaa kuvaa)_
 
-# Suunnittelu
+# Suunnittelumallin suunnittelu
 
 ## Johdanto
 
 Tässä oppitunnissa käsitellään seuraavia aiheita:
 
-* Selkeän yleistavoitteen määrittely ja monimutkaisen tehtävän jakaminen hallittaviin osatehtäviin.
+* Selkeän kokonaistavoitteen määrittäminen ja monimutkaisen tehtävän jakaminen hallittaviksi osatehtäviksi.
 * Jäsennellyn tulosteen hyödyntäminen luotettavampien ja koneellisesti luettavien vastausten saamiseksi.
-* Tapahtumalähtöisen lähestymistavan soveltaminen dynaamisten tehtävien ja odottamattomien syötteiden käsittelyyn.
+* Tapahtumapohjaisen lähestymistavan soveltaminen dynaamisten tehtävien ja odottamattomien syötteiden käsittelyyn.
 
 ## Oppimistavoitteet
 
 Tämän oppitunnin suoritettuasi ymmärrät seuraavat asiat:
 
-* Määrittää ja asettaa tekoälyagentille yleistavoitteen varmistaen, että se tietää selkeästi, mitä pitää saavuttaa.
-* Jakaa monimutkaisen tehtävän hallittaviin osatehtäviin ja järjestää ne loogiseen järjestykseen.
-* Varustaa agentit sopivilla työkaluilla (esim. hakutyökaluilla tai data-analytiikkatyökaluilla), päättää milloin ja miten niitä käytetään sekä käsitellä esiin tulevia odottamattomia tilanteita.
-* Arvioida osatehtävien tuloksia, mitata suorituskykyä ja kehittää toimintaa iteratiivisesti lopputuloksen parantamiseksi.
+* Määrität ja asetat tekoälyagentille kokonaistavoitteen, jotta se tietää selkeästi, mitä sen on saavutettava.
+* Jaotat monimutkaisen tehtävän hallittaviksi osatehtäviksi ja järjestät ne loogiseen järjestykseen.
+* Varustat agentit sopivilla työkaluilla (esimerkiksi hakutyökaluilla tai data-analytiikkatyökaluilla), päätät, milloin ja miten niitä käytetään, ja käsittelet esiin tulevat odottamattomat tilanteet.
+* Arvioit osatehtävien tuloksia, mittaat suorituskykyä ja toistat toimia lopputuloksen parantamiseksi.
 
-## Yleistavoitteen määrittely ja tehtävän pilkkominen
+## Kokonaistavoitteen määrittäminen ja tehtävän jakaminen osiin
 
-![Tavoitteiden ja tehtävien määrittely](../../../translated_images/fi/defining-goals-tasks.d70439e19e37c47a.webp)
+![Tavoitteiden ja tehtävien määrittäminen](../../../translated_images/fi/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Useimmat tosielämän tehtävät ovat liian monimutkaisia ratkaistaviksi yhdellä kertaa. Tekoälyagentti tarvitsee ytimekkään tavoitteen, joka ohjaa sen suunnittelua ja toimintaa. Tarkastellaan esimerkiksi seuraavaa tavoitetta:
+Useimmat todellisen maailman tehtävät ovat liian monimutkaisia ratkaistavaksi yhdellä kertaa. Tekoälyagentti tarvitsee tiiviin tavoitteen ohjaamaan suunnitteluaan ja toimintaansa. Tarkastellaan esimerkiksi seuraavaa tavoitetta:
 
     "Generate a 3-day travel itinerary."
 
-Vaikka tavoite on helppo esittää, sitä on silti täsmennettävä. Mitä selkeämpi tavoite on, sitä paremmin agentti (ja mahdolliset ihmisyhteistyökumppanit) voivat keskittyä oikean lopputuloksen saavuttamiseen, esimerkiksi kattavan matkasuunnitelman laatimiseen, joka sisältää lentovaihtoehtoja, hotellisuosituksia ja ehdotuksia aktiviteeteiksi.
+Vaikka tavoite on helppo ilmaista, sitä on silti tarkennettava. Mitä selkeämpi tavoite on, sitä paremmin agentti (ja mahdolliset ihmisyhteistyökumppanit) voivat keskittyä oikeanlaisen lopputuloksen saavuttamiseen, kuten kattavan matkasuunnitelman laatimiseen lentovaihtoehtoineen, hotellisuosituksineen ja aktiviteettiehdotuksineen.
 
-### Tehtävän pilkkominen
+### Tehtävän jakaminen osiin
 
-Suuret tai monimutkaiset tehtävät muuttuvat helpommin hallittaviksi, kun ne jaetaan pienempiin, tavoitteellisiin osatehtäviin.
-Matkasuunnitelmaesimerkin tavoitteen voisi jakaa seuraaviin osatehtäviin:
+Suuret tai monimutkaiset tehtävät on helpompi hallita, kun ne jaetaan pienempiin, tavoitteellisiin osatehtäviin.
+Matkasuunnitelmaesimerkin tavoite voitaisiin jakaa seuraavasti:
 
 * Lentojen varaaminen
 * Hotellin varaaminen
 * Auton vuokraaminen
-* Henkilökohtaistaminen
+* Mukauttaminen käyttäjän mukaan
 
-Jokainen osatehtävä voidaan sitten antaa erikoistuneiden agenttien tai prosessien hoidettavaksi. Yksi agentti voi erikoistua parhaiden lentotarjousten etsimiseen, toinen keskittyä hotellivarauksiin ja niin edelleen. Koordinoiva eli ”jatkokäsittelyä tekevä” agentti voi sitten koota nämä tulokset yhdeksi yhtenäiseksi matkasuunnitelmaksi loppukäyttäjälle.
+Kukin osatehtävä voidaan sitten antaa erikoistuneiden agenttien tai prosessien hoidettavaksi. Yksi agentti voi erikoistua parhaiden lentotarjousten etsimiseen, toinen keskittyä hotellivarauksiin ja niin edelleen. Koordinoiva eli ”jatkokäsittelystä” vastaava agentti voi sitten koota tulokset yhdeksi yhtenäiseksi matkasuunnitelmaksi loppukäyttäjälle.
 
-Tämä modulaarinen lähestymistapa mahdollistaa myös asteittaiset parannukset. Voit esimerkiksi lisätä erikoistuneita agentteja ruokasuosituksia tai paikallisia aktiviteettiehdotuksia varten ja kehittää matkasuunnitelmaa ajan myötä.
+Tämä modulaarinen lähestymistapa mahdollistaa myös vaiheittaiset parannukset. Voit esimerkiksi lisätä erikoistuneita agentteja ruokasuosituksia tai paikallisia aktiviteettiehdotuksia varten ja hioa matkasuunnitelmaa ajan mittaan.
 
 ### Jäsennelty tuloste
 
-Suuret kielimallit (LLM:t) voivat tuottaa jäsenneltyä tulostetta (esim. JSON), jota jatkokäsittelyä tekevien agenttien tai palveluiden on helpompi jäsentää ja käsitellä. Tämä on erityisen hyödyllistä moniagenttisessa ympäristössä, jossa voimme toteuttaa nämä tehtävät suunnittelutulosteen saatuamme.
+Suuret kielimallit (LLM:t) voivat tuottaa jäsenneltyä tulostetta (esimerkiksi JSON-muodossa) jota jatkokäsittelyn agenttien tai palveluiden on helpompi jäsentää ja käsitellä. Tämä on erityisen hyödyllistä usean agentin ympäristössä, jossa nämä tehtävät voidaan käynnistää suunnittelutulosteen vastaanottamisen jälkeen.
 
-Seuraava Python-koodiesimerkki näyttää yksinkertaisen suunnitteluagentin, joka jakaa tavoitteen osatehtäviin ja luo jäsennellyn suunnitelman:
+Seuraava Python-koodikatkelma havainnollistaa yksinkertaista suunnitteluagenttia, joka jakaa tavoitteen osatehtäviksi ja luo jäsennellyn suunnitelman:
 
 ```python
 from pydantic import BaseModel
@@ -111,16 +111,16 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Suunnitteluagentti moniagenttisella orkestroinnilla
+### Suunnitteluagentti usean agentin orkestroinnissa
 
-Tässä esimerkissä semanttinen reititinagentti vastaanottaa käyttäjän pyynnön (esim. ”Tarvitsen matkalleni hotellisuunnitelman.”).
+Tässä esimerkissä Semantic Router Agent vastaanottaa käyttäjän pyynnön (esimerkiksi ”Tarvitsen hotellisuunnitelman matkaani varten.”).
 
 Suunnittelija tekee sitten seuraavaa:
 
-* Vastaanottaa hotellisuunnitelmaa koskevan pyynnön: Suunnittelija ottaa käyttäjän viestin ja luo jäsennellyn matkasuunnitelman järjestelmäkehotteen (joka sisältää käytettävissä olevien agenttien tiedot) perusteella.
-* Luettelee agentit ja niiden työkalut: Agenttirekisterissä on luettelo agenteista (esim. lentoja, hotelleja, autonvuokrausta ja aktiviteetteja varten) sekä niiden tarjoamista funktioista tai työkaluista.
-* Reitittää suunnitelman vastaaville agenteille: Osatehtävien määrästä riippuen suunnittelija joko lähettää viestin suoraan erikoistuneelle agentille (yhden tehtävän tilanteissa) tai koordinoi toimintaa ryhmäkeskustelun hallinnan avulla moniagenttista yhteistyötä varten.
-* Tiivistää lopputuloksen: Lopuksi suunnittelija tiivistää luodun suunnitelman selkeyden vuoksi.
+* Vastaanottaa hotellisuunnitelman: Suunnittelija ottaa käyttäjän viestin ja luo järjestelmäkehotteen perusteella (mukaan lukien käytettävissä olevien agenttien tiedot)jäsennellyn matkasuunnitelman.
+* Listaa agentit ja niiden työkalut: Agenttirekisterissä on luettelo agenteista (esimerkiksi lentoja, hotelleja, autonvuokrausta ja aktiviteetteja varten) sekä niiden tarjoamista toiminnoista ja työkaluista.
+* Reitittää suunnitelman asianmukaisille agenteille: Osatehtävien määrästä riippuen suunnittelija joko lähettää viestin suoraan erikoistuneelle agentille (yhden tehtävän tapauksissa) tai koordinoi toimintaa ryhmäkeskustelun hallinnan avulla usean agentin yhteistyötä varten.
+* Tiivistää tuloksen: Lopuksi suunnittelija tiivistää luodun suunnitelman selkeyden vuoksi.
 Seuraava Python-koodiesimerkki havainnollistaa näitä vaiheita:
 
 ```python
@@ -189,7 +189,7 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-Edellinen koodi tuottaa seuraavan tulosteen. Voit sitten käyttää tätä jäsenneltyä tulostetta reitittääksesi sen kohteeseen `assigned_agent` ja tiivistääksesi matkasuunnitelman loppukäyttäjälle.
+Seuraavassa on edellisen koodin tuloste, jonka jälkeen voit käyttää tätä jäsenneltyä tulostetta reitittääksesi sen `assigned_agent` ja tiivistääksesi matkasuunnitelman loppukäyttäjälle.
 
 ```json
 {
@@ -220,15 +220,15 @@ Edellinen koodi tuottaa seuraavan tulosteen. Voit sitten käyttää tätä jäse
 }
 ```
 
-Suorita [Foundry-muistikirjan määritys](../00-course-setup/README.md#verify-your-setup) ja käynnistä sitten [suunnittelumuistikirja](./code_samples/07-python-agent-framework.ipynb). Sen varaustyökalut ovat simuloituja; matkapalvelun tunnistetietoja ei tarvita.
+Viimeistele [Foundry-muistikirjan määritys](../00-course-setup/README.md#verify-your-setup), suorita sitten [suunnittelumuistikirja](./code_samples/07-python-agent-framework.ipynb). Varaustyökalut ovat simuloituja, eikä matkailupalveluiden tunnistetietoja tarvita.
 
 ### Iteratiivinen suunnittelu
 
-Jotkin tehtävät vaativat vuorovaikutusta tai suunnitelman uudelleentarkastelua, jolloin yhden osatehtävän tulos vaikuttaa seuraavaan. Jos agentti esimerkiksi havaitsee lentojen varaamisen yhteydessä odottamattoman tietomuodon, sen on ehkä mukautettava strategiaansa ennen hotellivarausten käsittelyä.
+Jotkin tehtävät vaativat vuorovaikutteista etenemistä tai suunnitelman uudelleenarviointia, jossa yhden osatehtävän tulos vaikuttaa seuraavaan. Jos agentti esimerkiksi havaitsee odottamattoman tietomuodon lentoja varatessaan, sen on ehkä mukautettava toimintatapaansa ennen hotellivarausten käsittelyä.
 
-Lisäksi käyttäjän palaute (esim. se, että ihminen päättää suosivansa aikaisempaa lentoa) voi käynnistää suunnitelman osittaisen uudelleentarkastelun. Tämä dynaaminen ja iteratiivinen lähestymistapa varmistaa, että lopullinen ratkaisu vastaa tosielämän rajoitteita ja muuttuvia käyttäjämieltymyksiä.
+Lisäksi käyttäjän palaute (esimerkiksi ihmisen päätös valita aikaisempi lento) voi käynnistää suunnitelman osittaisen uudelleenarvioinnin. Tämä dynaaminen ja iteratiivinen lähestymistapa varmistaa, että lopullinen ratkaisu vastaa todellisen maailman rajoitteita ja käyttäjän muuttuvia mieltymyksiä.
 
-esim. koodiesimerkki
+esimerkkikoodi
 
 ```python
 import os
@@ -256,19 +256,19 @@ response = client.create_response(
 # .. re-plan and send the tasks to respective agents
 ```
 
-Kattavampaa suunnittelua varten tutustu Magnetic Onea käsittelevään <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogikirjoitukseen</a>, jossa käsitellään monimutkaisten tehtävien ratkaisemista.
+Kattavampaa suunnittelua varten tutustu Magnetic Oneen <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">blogikirjoitus</a> monimutkaisten tehtävien ratkaisemisesta.
 
 ## Yhteenveto
 
-Tässä artikkelissa tarkastelimme esimerkkiä suunnittelijasta, joka voi valita määritellyistä käytettävissä olevista agenteista dynaamisesti. Suunnittelijan tuloste pilkkoo tehtävät ja määrittää agentit niiden suorittamista varten. Oletuksena on, että agenteilla on käytössään tehtävän suorittamiseen tarvittavat funktiot/työkalut. Agenttien lisäksi voit sisällyttää muita malleja, kuten reflektointia, tiivistäjää ja vuorotteluun perustuvaa keskustelua, mukauttaaksesi ratkaisua edelleen.
+Tässä artikkelissa tarkastelimme esimerkkiä suunnittelijan luomisesta niin, että se voi valita käytettävissä olevat määritetyt agentit dynaamisesti. Suunnittelijan tuloste jakaa tehtävät osiin ja osoittaa ne agenteille suoritettaviksi. Oletuksena on, että agenteilla on käytettävissään tehtävän suorittamiseen tarvittavat toiminnot/ja työkalut. Agenttien lisäksi voit sisällyttää muita malleja, kuten reflektion, tiivistäjän ja vuorotellen puhumisen sisältävän keskustelun, mukauttaaksesi toimintaa edelleen.
 
 ## Lisäresurssit
 
-Magentic One – yleiskäyttöinen moniagenttijärjestelmä monimutkaisten tehtävien ratkaisemiseen, joka on saavuttanut vaikuttavia tuloksia useissa vaativissa agenttijärjestelmien vertailutesteissä. Viite: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Tässä toteutuksessa orkestroija luo tehtäväkohtaisia suunnitelmia ja delegoi tehtävät käytettävissä oleville agenteille. Suunnittelun lisäksi orkestroija käyttää myös seurantamekanismia tehtävän etenemisen tarkkailuun ja suunnitelman uudelleentarkasteluun tarpeen mukaan.
+Magentic One – yleiskäyttöinen moniagenttijärjestelmä monimutkaisten tehtävien ratkaisemiseen, joka on saavuttanut vaikuttavia tuloksia useissa haastavissa agenttijärjestelmien vertailutesteissä. Lähde: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Tässä toteutuksessa orkestroija luo tehtäväkohtaisia suunnitelmia ja delegoi tehtävät käytettävissä oleville agenteille. Suunnittelun lisäksi orkestroija käyttää seurantamekanismia tehtävän edistymisen tarkkailuun ja suunnitelmien uudelleenarviointiin tarpeen mukaan.
 
-### Lisää kysyttävää suunnittelumallista?
+### Onko sinulla lisää kysymyksiä suunnittelumallista?
 
-Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D), jossa voit tavata muita oppijoita, osallistua vastaanottoaikoihin ja saada vastauksia tekoälyagentteja koskeviin kysymyksiisi.
+Liity [Microsoft Foundry Discord -palvelimelle](https://discord.com/invite/ATgtXmAS5D) tavataksesi muita oppijoita, osallistuaksesi vastaanottoaikoihin ja saadaksesi vastauksia tekoälyagentteja koskeviin kysymyksiisi.
 
 ## Edellinen oppitunti
 
@@ -276,7 +276,7 @@ Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D), jos
 
 ## Seuraava oppitunti
 
-[Moniagenttinen suunnittelumalli](../08-multi-agent/README.md)
+[Moniagenttijärjestelmän suunnittelumalli](../08-multi-agent/README.md)
 
 ---
 

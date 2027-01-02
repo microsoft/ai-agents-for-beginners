@@ -1,44 +1,42 @@
 ---
 name: jupyter-notebook
-description: 當使用者要求建立、搭建或編輯 Jupyter 筆記本（`.ipynb`）以進行實驗、探索或教學範例時使用；優先使用隨附的範本，並執行輔助腳本
-  `new_notebook.py` 來產生一個乾淨的起始筆記本。
 ---
 # Jupyter Notebook 技能
 
-建立清晰、可重現的 Jupyter 筆記本，以兩種主要模式為主：
+為兩種主要用途建立整潔、可重現的 Jupyter Notebook：
 
-- 實驗與探索性分析
-- 教學導向的教學步驟
+- 實驗及探索性分析
+- 教學及以教學為主的逐步講解
 
-優先使用內建範本與輔助腳本，以維持一致的結構並減少 JSON 錯誤。
+優先使用隨附的範本和輔助指令碼，以確保結構一致並減少 JSON 錯誤。
 
-## 何時使用
-- 從頭建立新的 `.ipynb` 筆記本。
-- 將草稿筆記或腳本轉換為結構化的筆記本。
-- 重構現有筆記本，使其更具可重現性與易讀性。
-- 建立會被其他人閱讀或重新執行的實驗或教學。
+## 適用時機
+- 建立新的 `.ipynb` Notebook，從零開始。
+- 將零散筆記或指令碼整理成結構化的 Notebook。
+- 重構現有的 Notebook，令其更可重現、更易瀏覽。
+- 建立供其他人閱讀或重新執行的實驗或教學內容。
 
-## 決策流程
-- 如果請求屬於探索性、分析性或以假設為驅動，選擇 `experiment`。
-- 如果請求是教學性的、逐步說明或針對特定受眾，選擇 `tutorial`。
-- 如果是編輯現有筆記本，視為重構：保留原意並改善結構。
+## 決策樹
+- 如果要求屬於探索性、分析性或以假設為導向，請選擇 `experiment`.
+- 如果要求屬於教學性、循序漸進或針對特定受眾，請選擇 `tutorial`.
+- 如果要編輯現有的 Notebook，請將其視為重構：保留原意並改善結構。
 
-## 技能路徑（設定一次）
+## 技能路徑 (只需設定一次)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+使用者範圍的技能會安裝在 `$CODEX_HOME/skills` (預設值： `~/.codex/skills`).
 
 ## 工作流程
-1. Lock the intent.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+1. 確定意圖。
+識別 Notebook 類型： `experiment` 或 `tutorial`.
+記下目標、受眾，以及怎樣才算「完成」。
 
-2. Scaffold from the template.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. 從範本建立基本架構。
+使用輔助指令碼，避免手動編寫原始 Notebook JSON。
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -54,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Fill the notebook with small, runnable steps.
-Keep each code cell focused on one step.
-Add short markdown cells that explain the purpose and expected result.
-Avoid large, noisy outputs when a short summary works.
+3. 以小而可執行的步驟填寫 Notebook。
+每個程式碼儲存格只專注處理一個步驟。
+加入簡短的 Markdown 儲存格，說明用途和預期結果。
+如簡短摘要已足夠，就避免產生大量冗長輸出。
 
-4. Apply the right pattern.
-For experiments, follow `references/experiment-patterns.md`.
-For tutorials, follow `references/tutorial-patterns.md`.
+4. 套用合適的模式。
+實驗請遵循 `references/experiment-patterns.md`.
+教學請遵循 `references/tutorial-patterns.md`.
 
-5. Edit safely when working with existing notebooks.
-Preserve the notebook structure; avoid reordering cells unless it improves the top-to-bottom story.
-Prefer targeted edits over full rewrites.
-If you must edit raw JSON, review `references/notebook-structure.md` first.
+5. 編輯現有 Notebook 時要安全操作。
+保留 Notebook 結構；除非有助改善由上而下的敘事流程，否則避免重新排列儲存格。
+優先進行針對性編輯，而非全面重寫。
+如必須編輯原始 JSON，請先檢查 `references/notebook-structure.md` 。
 
-6. Validate the result.
-Run the notebook top-to-bottom when the environment allows.
-If execution is not possible, say so explicitly and call out how to validate locally.
-Use the final pass checklist in `references/quality-checklist.md`.
+6. 驗證結果。
+在環境允許的情況下，從頭到尾執行 Notebook。
+如果無法執行，請明確說明，並指出如何在本機驗證。
+使用以下的最終檢查清單 `references/quality-checklist.md`.
 
-## 範本與輔助腳本
-- 範本位於 `assets/experiment-template.ipynb` 與 `assets/tutorial-template.ipynb`。
-- 輔助腳本會載入範本、更新標題儲存格，並寫出筆記本。
+## 範本及輔助指令碼
+- 範本位於 `assets/experiment-template.ipynb` 及 `assets/tutorial-template.ipynb`.
+- 輔助指令碼會載入範本、更新標題儲存格，並寫入 Notebook。
 
-腳本路徑：
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+指令碼路徑：
+- `$JUPYTER_NOTEBOOK_CLI` (預設安裝位置： `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## 暫存和輸出慣例
-- 將 `tmp/jupyter-notebook/` 用作中間檔案；完成後刪除。
-- 在此專案內工作時，將最終產物寫到 `output/jupyter-notebook/`。
-- 使用穩定且具描述性的檔名（例如，`ablation-temperature.ipynb`）。
+## 暫存檔及輸出慣例
+- 使用 `tmp/jupyter-notebook/` 作為中間檔案；完成後刪除。
+- 在此專案中工作時，請將最終產物寫入 `output/jupyter-notebook/` 。
+- 使用穩定且具描述性的檔名 (例如， `ablation-temperature.ipynb`).
 
-## 相依套件（僅在需要時安裝）
-偏好使用 `uv` 來管理相依性。
+## 依賴項 (只在需要時安裝)
+優先使用 `uv` 管理依賴項。
 
-可選的本地執行筆記本用 Python 套件：
+本機執行 Notebook 時可選用的 Python 套件：
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+隨附的基本架構指令碼只使用 Python 標準程式庫，毋須額外依賴項。
 
 ## 環境
-不需要任何環境變數。
+沒有必需的環境變數。
 
-## 參考清單
-- `references/experiment-patterns.md`: 實驗結構與啟發式準則。
-- `references/tutorial-patterns.md`: 教學結構與教學流程。
-- `references/notebook-structure.md`: 筆記本 JSON 結構與安全編輯規則。
-- `references/quality-checklist.md`: 最終驗證清單。
+## 參考資料索引
+- `references/experiment-patterns.md`：實驗結構及啟發式方法。
+- `references/tutorial-patterns.md`：教學結構及教學流程。
+- `references/notebook-structure.md`：Notebook JSON 結構及安全編輯規則。
+- `references/quality-checklist.md`：最終驗證檢查清單。
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-免責聲明：
-本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯。雖然我們力求準確，但請注意，自動翻譯可能包含錯誤或不準確之處。以原始語言撰寫的原文應被視為具權威性的版本。對於重要資訊，建議採用專業人工翻譯。我們對因使用本翻譯而導致的任何誤解或錯誤詮釋概不負責。
+**免責聲明**：
+本文件由 AI 翻譯服務 [Co-op Translator](https://github.com/Azure/co-op-translator) 翻譯而成。雖然我們致力於確保準確性，但請注意，機器自動翻譯可能包含錯誤或不準確之處。原始文件的母語版本應被視為權威來源。對於重要資訊，建議進行專業人工翻譯。我們不對因使用本翻譯而產生的任何誤解或誤釋承擔責任。
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,6 +1,6 @@
-[![AI Agent Wey Person Fit Trust](../../../translated_images/pcm/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![AI Agent wey person fit trust](../../../translated_images/pcm/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Click di image wey dey up to watch video of dis lesson)_
+> _(Click di image wey dey up to watch video for dis lesson)_
 
 # How to Build AI Agents Wey Person Fit Trust
 
@@ -8,37 +8,37 @@
 
 Dis lesson go cover:
 
-- How to build and deploy safe and effective AI Agents
-- Important security tins to think about when developing AI Agents.
-- How to protect data and user privacy when developing AI Agents.
+- How to build and deploy AI Agents wey safe and dey work well
+- Important security things to consider wen you dey develop AI Agents.
+- How to protect data and user privacy wen you dey develop AI Agents.
 
 ## Wetin You Go Learn
 
-After you don finish dis lesson, you go sabi how to:
+After you don complete dis lesson, you go sabi how to:
 
-- Identify and reduce risks when you dey create AI Agents.
-- Use security measures to make sure say dem dey manage data and access well.
-- Create AI Agents wey dey protect data privacy and give users good experience.
+- Identify and reduce risks wen you dey create AI Agents.
+- Put security measures in place to make sure say dem dey manage data and access properly.
+- Create AI Agents wey dey protect data privacy and give users better experience.
 
 ## Safety
 
-Make we first look how to build safe agentic applications. Safety mean say the AI agent dey work as dem design am. As people wey dey build agentic applications, we get methods and tools wey fit help us make sure say dem safe:
+Make we first look how to build safe agentic applications. Safety mean say di AI agent dey do wetin dem design am to do. As people wey dey build agentic applications, we get methods and tools to make sure say dem dey safe as much as possible:
 
 ### How to Build System Message Framework
 
-If you don ever build AI application wey dey use Large Language Models (LLMs), you go sabi how important e be to design strong system prompt or system message. These prompts set the main rules, instructions, and guidelines for how the LLM go interact with the user and data.
+If you don ever build AI application wey use Large Language Models (LLMs), you go know how important e be to design strong system prompt or system message. Dis prompts set di meta rules, instructions, and guidelines for how di LLM go interact wit di user and data.
 
-For AI Agents, system prompt dey even more important because the AI Agents go need very specific instructions to finish the tasks wey we design for dem.
+For AI Agents, di system prompt even important pass because di AI Agents go need very specific instructions to complete di tasks wey we don design for dem.
 
-To create system prompts wey fit grow well, we fit use system message framework to build one or more agents for our application:
+To create system prompts wey fit grow as needed, we fit use system message framework to build one or more agents for our application:
 
 ![How to Build System Message Framework](../../../translated_images/pcm/system-message-framework.3a97368c92d11d68.webp)
 
 #### Step 1: Create Meta System Message 
 
-We go use the meta prompt make LLM generate the system prompts for the agents wey we create. We go design am as template so we fit quickly create plenty agents if we need am.
+LLM go use di meta prompt to generate system prompts for di agents we dey create. We go design am as template so we fit create plenty agents easily if need be.
 
-Na dis be example of meta system message we go give the LLM:
+Na dis be example of meta system message we go give di LLM:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Step 2: Create basic prompt
+#### Step 2: Create Basic Prompt
 
-The next step na to create basic prompt to describe the AI Agent. You suppose include the agent role, the tasks wey the agent go finish, and any other work wey the agent dey responsible for.
+Di next step na to create basic prompt wey go describe di AI Agent. You suppose include di agent role, di tasks di agent go complete, and any oda responsibilities wey di agent get.
 
 Na dis be example:
 
@@ -59,9 +59,9 @@ You are a travel agent for Contoso Travel that is great at booking flights for c
 
 #### Step 3: Give LLM Basic System Message
 
-Now we fit make dis system message better by giving am the meta system message as the system message, plus our basic system message.
+Now we fit improve dis system message by giving di meta system message as di system message, plus our basic system message.
 
-Dis go produce system message wey dem design better to guide our AI agents:
+Dis go produce system message wey better for guiding our AI agents:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,53 +113,53 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Step 4: Try Am Again and Make Am Better
+#### Step 4: Keep Improving
 
-The good thing about dis system message framework na say e make am easier to create system messages for plenty agents, and to improve your system messages as time dey go. E rare to get system message wey go work for your whole use case the first time. If you fit make small changes and improvements to the basic system message, then run am through the system, you go fit compare and check the results.
+Wetin make dis system message framework useful na say e make am easier to create system messages for plenty agents, and to improve your system messages as time dey go. E rare to get system message wey go work perfectly for your whole use case di first time. If you fit make small changes and improvements by changing di basic system message and running am through di system, you go fit compare and check di results.
 
-## Understand Threats
+## Understanding Threats
 
-To build AI agents wey person fit trust, e important to understand and reduce the risks and threats wey fit affect your AI agent. Make we look some of the different threats to AI agents, and how you fit plan and prepare better for dem.
+To build AI agents wey person fit trust, e important to understand and reduce di risks and threats wey fit affect your AI agent. Make we look just some of di different threats to AI agents and how you fit plan and prepare better for dem.
 
-![Understand Threats](../../../translated_images/pcm/understanding-threats.89edeada8a97fc0f.webp)
+![Understanding Threats](../../../translated_images/pcm/understanding-threats.89edeada8a97fc0f.webp)
 
 ### Task and Instruction
 
-**Description:** People wey dey attack fit try change the AI agent instructions or goals through prompts or by manipulating inputs.
+**Description:** Attackers dey try change di AI agent instructions or goals through prompting or by manipulating inputs.
 
-**Mitigation**: Run validation checks and input filters to detect prompts wey fit cause wahala before the AI Agent process dem. Since these attacks usually need plenty interaction with the Agent, you fit also prevent dem by limiting how many turns conversation fit get.
+**How to Reduce Risk**: Run validation checks and input filters to detect prompts wey fit dangerous before di AI Agent process dem. Since dis attacks usually need plenty interaction wit di Agent, limiting how many turns fit happen for one conversation na another way to prevent dis kind attacks.
 
 ### Access to Important Systems
 
-**Description**: If AI agent fit access systems and services wey dey store sensitive data, attackers fit compromise the communication between the agent and these services. Dem fit attack directly or try use the agent to get information about these systems.
+**Description**: If AI agent get access to systems and services wey store sensitive data, attackers fit compromise communication between di agent and dis services. Dem fit do direct attacks or try indirectly get information about dis systems through di agent.
 
-**Mitigation**: AI agents suppose only get access to systems wey dem really need, to prevent these kind attacks. Communication between the agent and system suppose dey secure too. You fit also protect this information by setting up authentication and access control.
+**How to Reduce Risk**: AI agents suppose only get access to systems wey dem need, to prevent dis kind attacks. Communication between di agent and system suppose dey secure too. Authentication and access control na another way to protect dis information.
 
-### Too Much Load on Resources and Services
+### Too Much Use of Resources and Services
 
-**Description:** AI agents fit access different tools and services to finish tasks. Attackers fit use dis ability to attack these services by sending plenty requests through the AI Agent, wey fit cause system failure or high costs.
+**Description:** AI agents fit access different tools and services to complete tasks. Attackers fit use dis ability to attack dis services by sending plenty requests through di AI Agent, wey fit cause system failure or high costs.
 
-**Mitigation:** Set policies to limit how many requests AI agent fit make to a service. You fit also prevent these kind attacks by limiting how many conversation turns and requests your AI agent fit make.
+**How to Reduce Risk:** Put policies in place to limit how many requests AI agent fit make to one service. Limiting how many conversation turns and requests your AI agent fit make na another way to prevent dis kind attacks.
 
-### Poisoning Knowledge Base
+### Knowledge Base Poisoning
 
-**Description:** Dis kind attack no target the AI agent directly; e target the knowledge base and other services wey the AI agent go use. E fit involve spoiling the data or information wey the AI agent go use to finish task, wey fit make am give user biased or unintended answers.
+**Description:** Dis kind attack no target di AI agent directly; e target di knowledge base and oda services wey di AI agent go use. E fit involve corrupting di data or information wey di AI agent go use to complete task, wey fit make am give user biased or unintended responses.
 
-**Mitigation:** Regularly check the data wey the AI agent go use for its workflows. Make sure say access to this data dey secure and na only people wey you trust fit change am, so this kind attack no go happen.
+**How to Reduce Risk:** Regularly check di data wey di AI agent go use for im workflows. Make sure say access to dis data dey secure and na only people wey you trust fit change am, to avoid dis kind attack.
 
-### Errors Wey Dey Spread
+### Errors Wey Spread From One System to Another
 
-**Description:** AI agents dey access different tools and services to finish tasks. Errors wey attackers cause fit make other systems wey the AI agent connect to fail, make the attack spread more and hard to troubleshoot.
+**Description:** AI agents dey access different tools and services to complete tasks. Errors wey attackers cause fit make oda systems wey di AI agent connect to fail, wey go make di attack spread further and make am harder to troubleshoot.
 
-**Mitigation**: One way to prevent dis na to make the AI Agent work inside limited environment, like doing tasks inside Docker container, so e no go attack systems directly. You fit also prevent bigger system failures by creating fallback methods and retry logic for when some systems respond with error.
+**How to Reduce Risk**: One way to avoid dis na to make di AI Agent work inside limited environment, like to do tasks inside Docker container, so e no go attack systems directly. To prevent bigger system failures, you fit also create fallback mechanisms and retry logic for when some systems return error.
 
 ## Human-in-the-Loop
 
-Another good way to build AI Agent systems wey person fit trust na to use Human-in-the-loop. E create process wey users fit give feedback to Agents while dem dey run. Users basically act as agents inside multi-agent system by approving or stopping the process wey dey run.
+Another effective way to build AI Agent systems wey person fit trust na to use Human-in-the-loop. Dis one create flow wey users fit give Agents feedback while dem dey run. Users basically act like agents inside multi-agent system by approving or stopping di process wey dey run.
 
-![Human Wey Dey Inside the Process](../../../translated_images/pcm/human-in-the-loop.5f0068a678f62f4f.webp)
+![Human-in-the-Loop](../../../translated_images/pcm/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Na dis be code example wey use Microsoft Agent Framework to show how dem take use dis idea:
+Na dis code snippet dey show how dem implement dis idea wit Microsoft Agent Framework:
 
 ```python
 import os
@@ -190,29 +190,29 @@ else:
 
 ## Conclusion
 
-To build AI agents wey person fit trust, you need careful design, strong security measures, and continuous improvements. If developers use well-planned meta prompting systems, understand possible threats, and apply ways to reduce dem, dem fit create AI agents wey safe and effective. Also, if dem include human-in-the-loop approach, e go make sure say AI agents still follow wetin users need while reducing risks. As AI dey continue to change, e go important to stay ahead on security, privacy, and ethical issues to build trust and reliability for systems wey AI dey power.
+To build AI agents wey person fit trust, you need careful design, strong security measures, and continuous improvement. By using structured meta prompting systems, understanding possible threats, and applying ways to reduce risk, developers fit create AI agents wey safe and dey work well. Plus, using human-in-the-loop approach make sure say AI agents dey follow wetin users need, while e dey reduce risks. As AI dey continue to change, e go important to stay ahead on security, privacy, and ethical issues to build trust and make sure say AI-driven systems dey reliable.
 
-## Code Samples
+## Code Examples
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Step-by-step example of meta-prompt system-message framework.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Approval checks before actions, risk levels, and audit logs for agents wey person fit trust.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Step-by-step demonstration of di meta-prompt system-message framework.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Approval gates before actions, risk tiering, and audit logging for agents wey person fit trust.
 
 ### You Get More Questions About How to Build AI Agents Wey Person Fit Trust?
 
-Join [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet other learners, join office hours, and get answers to your AI Agents questions.
+Join di [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) to meet other learners, attend office hours, and get answers to your AI Agents questions.
 
-## More Resources
+## Extra Resources
 
 - <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Responsible AI for Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluation and observability in Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluation and observability for Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Safety system messages</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Risk Assessment Template</a>
 
-## Lesson Wey Come Before
+## Previous Lesson
 
 [Agentic RAG](../05-agentic-rag/README.md)
 
-## Lesson Wey Come Next
+## Next Lesson
 
 [Planning Design Pattern](../07-planning-design/README.md)
 

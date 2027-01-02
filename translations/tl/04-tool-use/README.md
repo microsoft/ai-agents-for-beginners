@@ -1,76 +1,76 @@
 [![Paano Magdisenyo ng Mahuhusay na AI Agent](../../../translated_images/tl/lesson-4-thumbnail.546162853cb3daff.webp)](https://youtu.be/vieRiPRx-gI?si=cEZ8ApnT6Sus9rhn)
 
-> _(I-click ang larawan sa itaas upang panoorin ang video ng araling ito)_
+> _(I-click ang larawan sa itaas para panoorin ang video ng araling ito)_
 
-# Disenyo ng Paggamit ng Tool
+# Padron ng Disenyo sa Paggamit ng Tool
 
-Interesante ang mga tool dahil binibigyan nila ang mga AI agent ng mas malawak na kakayahan. Sa halip na magkaroon lamang ng limitadong mga aksyon ang isang agent, maaari itong magsagawa ng iba't ibang aksyon sa pamamagitan ng pagdaragdag ng tool. Sa kabanatang ito, tatalakayin natin ang Disenyo ng Paggamit ng Tool, na naglalarawan kung paano makakagamit ang mga AI agent ng mga partikular na tool upang makamit ang kanilang mga layunin.
+Kawili-wili ang mga tool dahil nagbibigay ang mga ito sa mga AI agent ng mas malawak na kakayahan. Sa halip na limitado lang sa iilang pagkilos ang kayang gawin ng agent, maaari itong magsagawa ng maraming uri ng pagkilos kapag dinagdagan ng tool. Sa kabanatang ito, titingnan natin ang Padron ng Disenyo sa Paggamit ng Tool, na naglalarawan kung paano makakagamit ng mga partikular na tool ang mga AI agent para makamit ang kanilang mga layunin.
 
 ## Panimula
 
 Sa araling ito, sasagutin natin ang mga sumusunod na tanong:
 
-- Ano ang disenyo ng paggamit ng tool?
-- Sa anong mga sitwasyon ito maaaring gamitin?
-- Ano ang mga elemento/pangunahing bahagi na kailangan upang ipatupad ang disenyong ito?
-- Ano ang mga espesyal na dapat isaalang-alang sa paggamit ng Disenyo ng Paggamit ng Tool upang bumuo ng mga mapagkakatiwalaang AI agent?
+- Ano ang padron ng disenyo sa paggamit ng tool?
+- Ano ang mga sitwasyong magagamit ito?
+- Ano ang mga elemento/at bloke ng pagbuo na kailangan para maipatupad ang padron ng disenyo?
+- Ano ang mga natatanging konsiderasyon sa paggamit ng Padron ng Disenyo sa Paggamit ng Tool para makabuo ng mga mapagkakatiwalaang AI agent?
 
 ## Mga Layunin sa Pagkatuto
 
-Pagkatapos ng araling ito, magagawa mong:
+Pagkatapos makumpleto ang araling ito, magagawa mong:
 
-- Tukuyin ang Disenyo ng Paggamit ng Tool at ang layunin nito.
-- Tukuyin ang mga sitwasyon kung saan maaaring gamitin ang Disenyo ng Paggamit ng Tool.
-- Maunawaan ang mahahalagang elementong kailangan upang ipatupad ang disenyong ito.
-- Kilalanin ang mga dapat isaalang-alang upang matiyak na mapagkakatiwalaan ang mga AI agent na gumagamit ng disenyong ito.
+- Ipaliwanag ang Padron ng Disenyo sa Paggamit ng Tool at ang layunin nito.
+- Tukuyin ang mga sitwasyong angkop gamitin ang Padron ng Disenyo sa Paggamit ng Tool.
+- Unawain ang mahahalagang elementong kailangan para maipatupad ang padron ng disenyo.
+- Kilalanin ang mga konsiderasyong tumutulong matiyak ang pagiging mapagkakatiwalaan ng mga AI agent na gumagamit ng padron ng disenyong ito.
 
-## Ano ang Disenyo ng Paggamit ng Tool?
+## Ano ang Padron ng Disenyo sa Paggamit ng Tool?
 
-Ang **Disenyo ng Paggamit ng Tool** ay nakatuon sa pagbibigay sa mga LLM ng kakayahang makipag-ugnayan sa mga panlabas na tool upang makamit ang mga partikular na layunin. Ang mga tool ay code na maaaring patakbuhin ng isang agent upang magsagawa ng mga aksyon. Ang isang tool ay maaaring simpleng function tulad ng calculator, o API call sa isang third-party na serbisyo tulad ng paghahanap ng presyo ng stock o pagtataya ng panahon. Sa konteksto ng mga AI agent, idinisenyo ang mga tool na patakbuhin ng mga agent bilang tugon sa **mga function call na ginawa ng modelo**.
+Nakatuon ang **Padron ng Disenyo sa Paggamit ng Tool** sa pagbibigay sa mga LLM ng kakayahang makipag-ugnayan sa mga panlabas na tool para makamit ang mga partikular na layunin. Ang mga tool ay code na maaaring patakbuhin ng isang agent upang magsagawa ng mga pagkilos. Maaaring isang simpleng function ang tool, gaya ng calculator, o isang API call sa serbisyo ng ikatlong partido, gaya ng paghahanap ng presyo ng stock o pagtataya ng lagay ng panahon. Sa konteksto ng mga AI agent, idinisenyo ang mga tool upang patakbuhin ng mga agent bilang tugon sa **mga function call na binuo ng modelo**.
 
-## Sa anong mga sitwasyon ito maaaring gamitin?
+## Ano ang mga sitwasyong magagamit ito?
 
-Maaaring gumamit ng mga tool ang mga AI agent upang tapusin ang mga komplikadong gawain, kumuha ng impormasyon, o gumawa ng mga desisyon. Madalas gamitin ang disenyo ng paggamit ng tool sa mga sitwasyong nangangailangan ng dinamikong pakikipag-ugnayan sa mga panlabas na system, tulad ng mga database, web service, o code interpreter. Kapaki-pakinabang ang kakayahang ito sa iba't ibang sitwasyon, kabilang ang:
+Maaaring gumamit ang mga AI Agent ng mga tool para matapos ang mga masalimuot na gawain, kumuha ng impormasyon, o magpasya. Madalas gamitin ang padron ng disenyo sa paggamit ng tool sa mga sitwasyong nangangailangan ng pabago-bagong pakikipag-ugnayan sa mga panlabas na system, gaya ng mga database, web service, o interpreter ng code. Kapaki-pakinabang ang kakayahang ito sa maraming uri ng sitwasyon, kabilang ang:
 
-- **Dinamikong Pagkuha ng Impormasyon:** Maaaring mag-query ang mga agent sa mga panlabas na API o database upang kumuha ng napapanahong data (hal., pag-query sa isang SQLite database para sa pagsusuri ng data, pagkuha ng mga presyo ng stock o impormasyon tungkol sa panahon).
-- **Pagpapatakbo at Interpretasyon ng Code:** Maaaring magpatakbo ang mga agent ng code o script upang lutasin ang mga problemang matematikal, gumawa ng mga ulat, o magsagawa ng mga simulation.
-- **Pag-automate ng Workflow:** Pag-automate ng paulit-ulit o maraming hakbang na workflow sa pamamagitan ng pagsasama ng mga tool tulad ng task scheduler, email service, o data pipeline.
-- **Suporta sa Customer:** Maaaring makipag-ugnayan ang mga agent sa mga CRM system, ticketing platform, o knowledge base upang lutasin ang mga katanungan ng user.
-- **Paglikha at Pag-edit ng Nilalaman:** Maaaring gumamit ang mga agent ng mga tool tulad ng grammar checker, text summarizer, o content safety evaluator upang tumulong sa mga gawain sa paglikha ng nilalaman.
+- **Dinamikong Pagkuha ng Impormasyon:** Maaaring mag-query ang mga agent sa mga panlabas na API o database para kumuha ng napapanahong data (hal., pag-query sa SQLite database para sa pagsusuri ng data, pagkuha ng mga presyo ng stock o impormasyon tungkol sa lagay ng panahon).
+- **Pagpapatakbo at Pagpapakahulugan ng Code:** Maaaring magpatakbo ng code o script ang mga agent para lutasin ang mga problemang matematikal, gumawa ng mga ulat, o magsagawa ng mga simulation.
+- **Pag-automate ng Workflow:** Pag-automate ng mga paulit-ulit o maraming-hakbang na workflow sa pamamagitan ng pagsasama ng mga tool gaya ng mga task scheduler, serbisyo ng email, o data pipeline.
+- **Suporta sa Customer:** Maaaring makipag-ugnayan ang mga agent sa mga CRM system, platform ng ticketing, o knowledge base para lutasin ang mga tanong ng user.
+- **Pagbuo at Pag-edit ng Nilalaman:** Maaaring gumamit ang mga agent ng mga tool gaya ng mga pangsuri ng grammar, pangbuod ng teksto, o tagasuri ng kaligtasan ng nilalaman para tumulong sa mga gawain sa paglikha ng nilalaman.
 
-## Ano ang mga elemento/pangunahing bahagi na kailangan upang ipatupad ang disenyo ng paggamit ng tool?
+## Ano ang mga elemento/at bloke ng pagbuo na kailangan para maipatupad ang padron ng disenyo sa paggamit ng tool?
 
-Binibigyang-daan ng mga pangunahing bahaging ito ang AI agent na magsagawa ng iba't ibang gawain. Tingnan natin ang mahahalagang elementong kailangan upang ipatupad ang Disenyo ng Paggamit ng Tool:
+Nagbibigay-daan ang mga bloke ng pagbuong ito sa AI agent na magsagawa ng maraming uri ng gawain. Tingnan natin ang mahahalagang elementong kailangan para maipatupad ang Padron ng Disenyo sa Paggamit ng Tool:
 
-- **Function/Mga Schema ng Tool**: Mga detalyadong depinisyon ng mga available na tool, kabilang ang pangalan ng function, layunin, mga kinakailangang parameter, at mga inaasahang output. Tinutulungan ng mga schema na ito ang LLM na maunawaan kung anong mga tool ang available at kung paano bumuo ng mga wastong request.
+- **Mga Function/Schema ng Tool**: Mga detalyadong depinisyon ng mga available na tool, kabilang ang pangalan ng function, layunin, mga kinakailangang parameter, at inaasahang output. Tinutulungan ng mga schema na ito ang LLM na maunawaan kung anong mga tool ang available at kung paano bumuo ng mga wastong request.
 
-- **Lohika ng Pagpapatakbo ng Function**: Nagtatakda kung paano at kailan tatawagin ang mga tool batay sa layunin ng user at konteksto ng pag-uusap. Maaaring kabilang dito ang mga planner module, mekanismo ng routing, o conditional flow na dinamikong nagtatakda ng paggamit ng tool.
+- **Lohika ng Pagpapatakbo ng Function**: Namamahala kung paano at kailan tinatawag ang mga tool batay sa layunin ng user at konteksto ng pag-uusap. Maaaring kabilang dito ang mga module ng pagpaplano, mekanismo ng pagruruta, o mga kondisyunal na daloy na nagtatakda kung kailan gagamit ng tool.
 
-- **System sa Paghawak ng Mensahe**: Mga bahaging namamahala sa daloy ng pag-uusap sa pagitan ng mga input ng user, tugon ng LLM, tool call, at output ng tool.
+- **Sistema ng Pangangasiwa ng Mensahe**: Mga component na namamahala sa daloy ng pag-uusap sa pagitan ng mga input ng user, tugon ng LLM, mga tool call, at output ng tool.
 
-- **Framework para sa Integrasyon ng Tool**: Imprastrukturang nag-uugnay sa agent sa iba't ibang tool, simple mang mga function o komplikadong panlabas na serbisyo ang mga ito.
+- **Framework ng Integrasyon ng Tool**: Imprastrakturang nag-uugnay sa agent sa iba't ibang tool, simple mang function ang mga ito o masalimuot na panlabas na serbisyo.
 
-- **Paghawak ng Error at Pagpapatunay**: Mga mekanismo para harapin ang mga pagkabigo sa pagpapatakbo ng tool, patunayan ang mga parameter, at pamahalaan ang mga hindi inaasahang tugon.
+- **Pangangasiwa ng Error at Pagpapatunay**: Mga mekanismong humahawak sa mga pagkabigo sa pagpapatakbo ng tool, nagpapatunay sa mga parameter, at namamahala sa mga hindi inaasahang tugon.
 
-- **Pamamahala ng State**: Sinusubaybayan ang konteksto ng pag-uusap, mga nakaraang pakikipag-ugnayan sa tool, at persistent na data upang matiyak ang pagkakapare-pareho sa mga pakikipag-ugnayang maraming turn.
+- **Pamamahala ng Estado**: Sinusubaybayan ang konteksto ng pag-uusap, mga naunang pakikipag-ugnayan sa tool, at permanenteng data upang matiyak ang pagkakapare-pareho sa maraming palitan ng mensahe.
 
-Susunod, tingnan natin nang mas detalyado ang pagtawag ng function/tool.
+Susunod, tingnan natin ang/pagtawag sa Function/Tool nang mas detalyado.
  
-### Pagtawag ng Function/Tool
+### Pagtawag sa Function/Tool/Pagtawag sa Function/Tool
 
-Ang pagtawag ng function ang pangunahing paraan upang bigyang-daan ang mga Large Language Model (LLM) na makipag-ugnayan sa mga tool. Madalas mong makikitang ginagamit nang salitan ang 'Function' at 'Tool' dahil ang mga 'function' (mga bloke ng code na maaaring gamitin muli) ay ang mga 'tool' na ginagamit ng mga agent upang magsagawa ng mga gawain. Upang matawag ang code ng isang function, dapat ihambing ng LLM ang request ng user sa paglalarawan ng function. Para magawa ito, ipinapadala sa LLM ang isang schema na naglalaman ng mga paglalarawan ng lahat ng available na function. Pagkatapos, pinipili ng LLM ang pinakaangkop na function para sa gawain at ibinabalik ang pangalan at mga argument nito. Tinatawag ang napiling function, at ipinapadala ang tugon nito pabalik sa LLM, na gumagamit ng impormasyon upang tumugon sa request ng user.
+Ang pagtawag sa function ang pangunahing paraan para bigyang-kakayahan ang mga Large Language Model (LLM) na makipag-ugnayan sa mga tool. Madalas mong makikita na salit-salitang ginagamit ang 'Function' at 'Tool' dahil ang mga 'function' (mga bloke ng code na magagamit muli) ang mga 'tool' na ginagamit ng mga agent para magsagawa ng mga gawain. Para mapatakbo ang code ng isang function, kailangang ihambing ng LLM ang kahilingan ng user sa paglalarawan ng function. Para magawa ito, ipinapadala sa LLM ang isang schema na naglalaman ng mga paglalarawan ng lahat ng available na function. Pagkatapos, pipiliin ng LLM ang pinakangangkop na function para sa gawain at ibabalik ang pangalan at mga argumento nito. Tatawagin ang napiling function, ipapadala ang tugon nito pabalik sa LLM, at gagamitin ng LLM ang impormasyon para sagutin ang kahilingan ng user.
 
-Upang maipatupad ng mga developer ang pagtawag ng function para sa mga agent, kakailanganin ang:
+Para maipatupad ng mga developer ang pagtawag sa function para sa mga agent, kakailanganin ninyo ang:
 
-1. Isang LLM model na sumusuporta sa pagtawag ng function
+1. Isang LLM model na sumusuporta sa pagtawag sa function
 2. Isang schema na naglalaman ng mga paglalarawan ng function
-3. Ang code para sa bawat inilarawang function
+3. Ang code para sa bawat inilalarawang function
 
-Gamitin natin bilang halimbawa ang pagkuha ng kasalukuyang oras sa isang lungsod:
+Gamitin natin ang halimbawa ng pagkuha sa kasalukuyang oras sa isang lungsod para ipakita kung paano ito gumagana:
 
-1. **Mag-initialize ng LLM na sumusuporta sa pagtawag ng function:**
+1. **Magpasimula ng LLM na sumusuporta sa pagtawag sa function:**
 
-    Hindi lahat ng modelo ay sumusuporta sa pagtawag ng function, kaya mahalagang suriin kung sinusuportahan ito ng LLM na ginagamit mo.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ay sumusuporta sa pagtawag ng function. Maaari tayong magsimula sa pamamagitan ng pag-initialize ng OpenAI client na nakaturo sa Azure OpenAI **Responses API** (ang stable na `/openai/v1/` endpoint — hindi kailangan ng `api_version` para rito). 
+    Hindi lahat ng modelo ay sumusuporta sa pagtawag sa function, kaya mahalagang tiyaking sinusuportahan ito ng LLM na ginagamit mo.     <a href="https://learn.microsoft.com/azure/ai-services/openai/how-to/function-calling" target="_blank">Azure OpenAI</a> ay sumusuporta sa pagtawag sa function. Maaari tayong magsimula sa pamamagitan ng pagsisimula sa OpenAI client gamit ang Azure OpenAI **Responses API** (ang stable `/openai/v1/` endpoint — hindi `api_version` kailangan). 
 
     ```python
     # Initialize the OpenAI client for Azure OpenAI (Responses API, v1 endpoint)
@@ -83,8 +83,8 @@ Gamitin natin bilang halimbawa ang pagkuha ng kasalukuyang oras sa isang lungsod
 
 1. **Gumawa ng Function Schema**:
 
-    Susunod, magtatakda tayo ng JSON schema na naglalaman ng pangalan ng function, paglalarawan ng ginagawa nito, at mga pangalan at paglalarawan ng mga parameter nito.
-    Pagkatapos, ipapasa natin ang schema na ito sa client na ginawa kanina, kasama ang request ng user na alamin ang oras sa San Francisco. Mahalagang tandaan na isang **tool call** ang ibinabalik, **hindi** ang pinal na sagot sa tanong. Gaya ng nabanggit kanina, ibinabalik ng LLM ang pangalan ng function na pinili nito para sa gawain, at ang mga argument na ipapasa rito.
+    Susunod, tutukuyin natin ang isang JSON schema na naglalaman ng pangalan ng function, paglalarawan sa ginagawa nito, at mga pangalan at paglalarawan ng mga parameter ng function.
+    Pagkatapos, ipapasa natin ang schema na ito sa client na ginawa kanina, kasama ang kahilingan ng user na alamin ang oras sa San Francisco. Mahalagang tandaan na ang ibinabalik ay **tool call** at **hindi** ang pinal na sagot sa tanong. Gaya ng nabanggit kanina, ibinabalik ng LLM ang pangalan ng function na pinili nito para sa gawain at ang mga argumentong ipapasa rito.
 
     ```python
     # Function description for the model to read (Responses API flat tool format)
@@ -135,10 +135,10 @@ Gamitin natin bilang halimbawa ang pagkuha ng kasalukuyang oras sa isang lungsod
     [ResponseFunctionToolCall(arguments='{"location":"San Francisco"}', call_id='call_pOsKdUlqvdyttYB67MOj434b', name='get_current_time', type='function_call')]
     ```
   
-1. **Ang function code na kailangan upang isagawa ang gawain:**
+1. **Ang code ng function na kailangan para maisagawa ang gawain:**
 
     Ngayong napili na ng LLM kung aling function ang kailangang patakbuhin, kailangang ipatupad at patakbuhin ang code na magsasagawa ng gawain.
-    Maaari nating ipatupad ang code para kunin ang kasalukuyang oras gamit ang Python. Kailangan din nating isulat ang code para kunin ang pangalan at mga argument mula sa response_message upang makuha ang pinal na resulta.
+    Maaari nating ipatupad sa Python ang code para kunin ang kasalukuyang oras. Kakailanganin din nating isulat ang code para kunin ang pangalan at mga argumento mula sa response_message upang makuha ang pinal na resulta.
 
     ```python
       def get_current_time(location):
@@ -198,22 +198,22 @@ Gamitin natin bilang halimbawa ang pagkuha ng kasalukuyang oras sa isang lungsod
       The current time in San Francisco is 09:24 AM.
      ```
 
-Ang Pagtawag ng Function ang sentro ng karamihan, kung hindi man lahat, ng disenyo ng paggamit ng tool ng agent, ngunit maaaring maging mahirap ang pagpapatupad nito mula sa simula.
-Gaya ng natutuhan natin sa [Aralin 2](../../../02-explore-agentic-frameworks) binibigyan tayo ng mga agentic framework ng mga handa nang pangunahing bahagi upang ipatupad ang paggamit ng tool.
+Sentral sa karamihan, kung hindi man sa lahat, ng disenyo ng paggamit ng tool ng agent ang pagtawag sa function, ngunit kung minsan ay mahirap itong ipatupad mula sa simula.
+Gaya ng natutuhan natin sa [Aralin 2](../../../02-explore-agentic-frameworks) nagbibigay sa atin ang mga agentic framework ng mga paunang binuong bloke ng pagbuo para maipatupad ang paggamit ng tool.
  
-## Mga Halimbawa ng Paggamit ng Tool gamit ang mga Agentic Framework
+## Mga Halimbawa ng Paggamit ng Tool sa mga Agentic Framework
 
-Narito ang ilang halimbawa kung paano mo maipapatupad ang Disenyo ng Paggamit ng Tool gamit ang iba't ibang agentic framework:
+Narito ang ilang halimbawa kung paano mo maipapatupad ang Padron ng Disenyo sa Paggamit ng Tool gamit ang iba't ibang agentic framework:
 
 ### Microsoft Agent Framework
 
-<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> ay isang open-source na AI framework para sa pagbuo ng mga AI agent. Pinapasimple nito ang paggamit ng pagtawag ng function sa pamamagitan ng pagpapahintulot na magtakda ng mga tool bilang Python function gamit ang `@tool` decorator. Ang framework ang humahawak sa pabalik-balik na komunikasyon sa pagitan ng modelo at ng iyong code. Nagbibigay din ito ng access sa mga handa nang tool tulad ng File Search at Code Interpreter sa pamamagitan ng `FoundryChatClient`.
+<a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a> ay isang open-source AI framework para sa pagbuo ng mga AI agent. Pinapasimple nito ang paggamit ng pagtawag sa function sa pamamagitan ng pagpapahintulot sa iyong magtakda ng mga tool bilang mga Python function na may `@tool` decorator. Pinangangasiwaan ng framework ang palitan ng komunikasyon sa pagitan ng modelo at ng iyong code. Nagbibigay din ito ng access sa mga paunang binuong tool gaya ng File Search at Code Interpreter sa pamamagitan ng `FoundryChatClient`.
 
-Inilalarawan ng sumusunod na diagram ang proseso ng pagtawag ng function gamit ang Microsoft Agent Framework:
+Ipinapakita ng sumusunod na diagram ang proseso ng pagtawag sa function gamit ang Microsoft Agent Framework:
 
-![pagtawag ng function](../../../translated_images/tl/functioncalling-diagram.a84006fc287f6014.webp)
+![pagtawag sa function](../../../translated_images/tl/functioncalling-diagram.a84006fc287f6014.webp)
 
-Sa Microsoft Agent Framework, ang mga tool ay itinatakda bilang mga function na may decorator. Maaari nating gawing tool ang `get_current_time` function na nakita natin kanina gamit ang `@tool` decorator. Awtomatikong ise-serialize ng framework ang function at mga parameter nito, at gagawa ng schema na ipapadala sa LLM.
+Sa Microsoft Agent Framework, itinatakda ang mga tool bilang mga function na nilagyan ng decorator. Maaari nating gawing tool ang `get_current_time` function na nakita natin kanina sa pamamagitan ng paggamit sa `@tool` decorator. Awtomatikong ise-serialize ng framework ang function at ang mga parameter nito, at gagawa ito ng schema na ipapadala sa LLM.
 
 ```python
 import os
@@ -238,11 +238,11 @@ agent = provider.as_agent(name="TimeAgent", instructions="Use available tools to
 response = await agent.run("What time is it?")
 ```
 
-#### Mga tool mula sa isang MCP server
+#### Mga Tool mula sa MCP server
 
-Hindi kailangang mga function sa sarili mong code ang mga tool. Ang isang server na gumagamit ng Model Context Protocol (MCP, na tinatalakay sa [Aralin 11](../11-agentic-protocols/README.md)) ay naglalathala ng mga tool nito kasama ang mga schema ng mga ito, at maaaring i-load ng framework ang mga ito sa parehong paraan ng pagse-serialize nito ng function na may decorator. `MCPStreamableHTTPTool` ay kumokonekta sa naturang server sa pamamagitan ng HTTP, binabasa ang mga schema ng tool, at iniaalok ang mga ito sa modelo kasama ng anumang lokal na tool.
+Hindi kailangang mga function sa sarili mong code ang mga tool. Ang server na gumagamit ng Model Context Protocol (MCP, na tinalakay sa [Aralin 11](../11-agentic-protocols/README.md)) ay naglalathala ng mga tool nito kasama ng mga schema ng mga ito, at maaaring i-load ng framework ang mga ito sa paraang katulad ng pagse-serialize nito sa isang function na nilagyan ng decorator. `MCPStreamableHTTPTool` kumokonekta sa ganitong server sa pamamagitan ng HTTP, binabasa ang mga schema ng tool, at iniaalok ang mga ito sa modelo kasama ng anumang lokal na tool.
 
-Ginagamit ng halimbawa sa ibaba ang web search server na hino-host ng <a href="https://keenable.ai" target="_blank">Keenable</a>. Libre itong gamitin nang walang account o API key (may limitasyon sa bilang ng request bawat IP), kaya ang kailangan mo lamang na mga credential ay para sa iyong modelo. Tulad ng anumang remote na tool, ipinapadala sa server na iyon ang mga query na isinulat ng modelo.
+Ginagamit ng halimbawa sa ibaba ang web search server na pinangangasiwaan ng <a href="https://keenable.ai" target="_blank">Keenable</a>. Libre itong gamitin nang walang account o API key (may limitasyon sa dalas ng mga request batay sa IP), kaya ang mga kredensyal lang na kakailanganin mo ay ang para sa modelo mo. Gaya ng anumang remote tool, ipinapadala sa server na iyon ang mga query na binubuo ng modelo.
 
 ```python
 from agent_framework import MCPStreamableHTTPTool
@@ -263,17 +263,17 @@ async with web_search:
     print(response.text)
 ```
 
-Naglalathala ang server ng dalawang tool, `search_web_pages` at `fetch_page_content`. Kapag nangangailangan ng napapanahong impormasyon ang isang tanong, tinatawag ng modelo ang `search_web_pages`, kumukuha ng mga pamagat, URL at sipi ng teksto, at isinusulat ang sagot mula sa mga ito, gamit ang parehong proseso sa `get_current_time` halimbawa sa itaas.
+Naglalathala ang server ng dalawang tool, `search_web_pages` at `fetch_page_content`. Kapag nangangailangan ang isang tanong ng napapanahong impormasyon, tinatawag ng modelo ang `search_web_pages`, ibinabalik nito ang mga pamagat, URL at sipi ng teksto, at mula sa mga ito binubuo ng modelo ang sagot nito. Ito rin ang siklo sa `get_current_time` halimbawa sa itaas.
   
 ### Microsoft Foundry Agent Service
 
-[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) ay isang managed service, hindi pangalawang agent framework. Mahalaga kung saan tumatakbo ang isang tool: pinapatakbo ng Foundry ang mga hosted na tool tulad ng Code Interpreter, samantalang kailangang patakbuhin ng iyong application ang custom function call at ibalik ang resulta nito. Maaaring itago ng isang pag-uusap ang kasaysayan sa bawat turn; hindi kailangan ang klasikong thread/run API.
+[Microsoft Foundry Agent Service](https://learn.microsoft.com/en-us/azure/foundry/agents/overview) ay isang pinamamahalaang serbisyo, hindi pangalawang agent framework. Mahalaga kung saan tumatakbo ang isang tool: pinapatakbo ng Foundry ang mga naka-host na tool gaya ng Code Interpreter, samantalang kailangang patakbuhin ng iyong application ang custom function call at ibalik ang resulta nito. Maaaring mag-imbak ang isang pag-uusap ng kasaysayan sa maraming palitan ng mensahe; hindi kailangan ang klasikong thread/run API.
 
-Isipin ang isang sales analyst sa Contoso. Maaaring kumuha ng mga awtorisadong bilang ng benta ang isang lokal na function. Pagkatapos, maaaring suriin ng isang hosted na tool ang mga bilang na iyon nang hindi pinapatakbo ang code na ginawa ng modelo sa workstation ng analyst.
+Isipin ang isang sales analyst sa Contoso. Maaaring kumuha ang isang lokal na function ng mga awtorisadong bilang ng benta. Pagkatapos, maaaring suriin ng isang naka-host na tool ang mga bilang na iyon nang hindi nagpapatakbo ng code na binuo ng modelo sa workstation ng analyst.
 
-![Agentic Service na Gumagana](../../../translated_images/tl/agent-service-in-action.34fb465c9a84659e.webp)
+![Agentic Service sa Aktuwal na Paggamit](../../../translated_images/tl/agent-service-in-action.34fb465c9a84659e.webp)
 
-Inihihiwalay ng sumusunod na halimbawa ang hakbang ng pagsusuri gamit ang mga sintetikong bilang. Direkta nitong tinatawag ang Responses API ng proyekto, nang hindi gumagawa ng persistent na agent. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) ay nangangailangan ng sinusuportahang modelo at rehiyon at maaaring magkaroon ng hiwalay na singil sa container. Ito ay **hindi** kinakailangan para sa notebook ng aralin.
+Ipinapakita ng sumusunod na halimbawa ang hakbang ng pagsusuri gamit ang sintetikong bilang. Direktang tinatawag nito ang Responses API ng proyekto nang hindi gumagawa ng permanenteng agent. [Code Interpreter](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/tools/code-interpreter) nangangailangan ng sinusuportahang modelo at rehiyon, at maaaring magkaroon ng hiwalay na singil para sa container. Hindi ito **kinakailangan** para sa notebook ng aralin.
 
 ```python
 import os
@@ -294,32 +294,32 @@ with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credentia
         print(response.output_text)
 ```
 
-## Ano ang mga espesyal na dapat isaalang-alang sa paggamit ng Disenyo ng Paggamit ng Tool upang bumuo ng mga mapagkakatiwalaang AI agent?
+## Ano ang mga natatanging konsiderasyon sa paggamit ng Padron ng Disenyo sa Paggamit ng Tool para makabuo ng mga mapagkakatiwalaang AI agent?
 
-Karaniwang alalahanin sa SQL na dinamikong ginagawa ng mga LLM ang seguridad, lalo na ang panganib ng SQL injection o malisyosong aksyon, tulad ng pagbura o pakikialam sa database. Bagama't makatwiran ang mga alalahaning ito, mabisang mababawasan ang mga ito sa pamamagitan ng wastong pag-configure ng mga pahintulot sa access sa database. Para sa karamihan ng mga database, kabilang dito ang pag-configure sa database bilang read-only. Para sa mga database service tulad ng PostgreSQL o Azure SQL, dapat bigyan ang app ng read-only na (SELECT) role.
+Karaniwang ikinababahala sa SQL na dinamiko itong binubuo ng mga LLM ang seguridad, lalo na ang panganib ng SQL injection o mga mapaminsalang pagkilos, gaya ng pagbura o pakikialam sa database. Bagama't may batayan ang mga alalahaning ito, mabisang maiiwasan ang mga ito sa pamamagitan ng wastong pag-configure ng mga pahintulot sa pag-access sa database. Para sa karamihan ng database, nangangahulugan ito ng pag-configure dito bilang read-only. Para sa mga serbisyo ng database gaya ng PostgreSQL o Azure SQL, dapat bigyan ang app ng read-only na (SELECT) role.
 
-Lalo pang pinapalakas ng pagpapatakbo ng app sa isang ligtas na kapaligiran ang proteksyon. Sa mga enterprise na sitwasyon, karaniwang kinukuha at binabago ang data mula sa mga operational system tungo sa isang read-only na database o data warehouse na may madaling gamitin na schema. Tinitiyak ng paraang ito na ligtas ang data, na-optimize para sa performance at accessibility, at may limitado at read-only na access ang app.
+Lalo pang pinatitibay ang proteksiyon kapag pinapatakbo ang app sa isang ligtas na kapaligiran. Sa mga sitwasyong pang-enterprise, karaniwang kinukuha at binabago ang data mula sa mga sistemang pang-operasyon, at inililipat ito sa isang read-only na database o data warehouse na may madaling gamiting schema. Tinitiyak ng paraang ito na ligtas ang data, na-optimize para sa pagganap at pagiging madaling ma-access, at limitado sa read-only na access ang app.
 
 ## Mga Halimbawang Code
 
-Kumpletuhin ang [pag-set up ng Foundry notebook](../00-course-setup/README.md#verify-your-setup). Gumagamit ang Python notebook ng mga lokal na tool function; hindi ito nangangailangan ng remote tool server o model API key.
+Kumpletuhin ang pag-setup ng [Foundry notebook](../00-course-setup/README.md#verify-your-setup). Gumagamit ang Python notebook ng mga lokal na tool function; hindi nito kailangan ng remote tool server o model API key.
 
 - Python: [Agent Framework](./code_samples/04-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/04-dotnet-agent-framework.md)
 
-## May Iba Pang Tanong tungkol sa mga Disenyo ng Paggamit ng Tool?
+## May Iba Pang Tanong tungkol sa mga Padron ng Disenyo sa Paggamit ng Tool?
 
-Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) upang makakilala ng ibang mga nag-aaral, dumalo sa office hours at masagot ang iyong mga tanong tungkol sa AI Agents.
+Sumali sa [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) para makakilala ng iba pang nag-aaral, dumalo sa oras ng konsultasyon, at masagot ang mga tanong mo tungkol sa mga AI Agent.
 
 ## Mga Karagdagang Mapagkukunan
 
-- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Azure AI Agents Service Workshop</a>
-- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Contoso Creative Writer Multi-Agent Workshop</a>
+- <a href="https://microsoft.github.io/build-your-first-agent-with-azure-ai-agent-service-workshop/" target="_blank">Workshop ng Azure AI Agents Service</a>
+- <a href="https://github.com/Azure-Samples/contoso-creative-writer/tree/main/docs/workshop" target="_blank">Workshop ng Contoso Creative Writer Multi-Agent</a>
 - <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Pangkalahatang-ideya ng Microsoft Agent Framework</a>
 
-## Smoke Test para sa Agent na Ito (Opsyonal)
+## Smoke Test sa Agent na Ito (Opsyonal)
 
-Pagkatapos mong matutunang mag-deploy ng mga agent sa [Aralin 16](../16-deploying-scalable-agents/README.md), maaari mong subukan sa pamamagitan ng smoke test ang `TravelToolAgent` (tinatawag pa rin ba nito ang mga tool nito at sumasagot?) gamit ang [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Tingnan ang [`tests/README.md`](../tests/README.md) para sa paraan ng pagpapatakbo nito.
+Pagkatapos mong matutuhan kung paano mag-deploy ng mga agent sa [Aralin 16](../16-deploying-scalable-agents/README.md), maaari kang magsagawa ng smoke test sa araling ito para malaman kung `TravelToolAgent` (tinatawag pa rin nito ang mga tool nito at sumasagot?) gamit ang [`tests/lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json). Tingnan ang [`tests/README.md`](../tests/README.md) para malaman kung paano ito patakbuhin.
 
 ## Nakaraang Aralin
 

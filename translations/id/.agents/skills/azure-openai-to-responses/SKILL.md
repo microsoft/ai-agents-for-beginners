@@ -2,32 +2,32 @@
 name: azure-openai-to-responses
 license: MIT
 ---
-# Migrasi Aplikasi Python dari Azure OpenAI Chat Completions ke Responses API
+# Migrasikan Aplikasi Python dari Azure OpenAI Chat Completions ke Responses API
 
-> **PANDUAN OTORITATIF — IKUTI DENGAN TEPAT**
+> **PANDUAN RESMI — IKUTI PERSIS**
 >
-> Skill ini memigrasi basis kode Python yang menggunakan Azure OpenAI Chat Completions
-> ke Responses API yang terpadu. Ikuti instruksi ini dengan tepat.
-> Jangan mengimprovisasi pemetaan parameter atau menciptakan bentuk API baru.
+> Keahlian ini memigrasikan basis kode Python yang menggunakan Azure OpenAI Chat Completions
+> ke Responses API terpadu. Ikuti instruksi ini dengan saksama.
+> Jangan berimprovisasi dalam pemetaan parameter atau mengarang bentuk API.
 
 ---
 
 ## Pemicu
 
-Aktifkan skill ini ketika pengguna ingin:
-- Memigrasi aplikasi Python dari Azure OpenAI Chat Completions ke Responses API
-- Memperbarui penggunaan SDK Python OpenAI ke bentuk API terbaru terhadap Azure OpenAI
-- Mempersiapkan kode Python untuk model GPT-5 atau yang lebih baru yang memerlukan Responses di Azure
-- Beralih dari `AzureOpenAI`/`AsyncAzureOpenAI` ke klien standar `OpenAI`/`AsyncOpenAI` dengan endpoint v1
-- Memperbaiki peringatan deprecation terkait konstruktor `AzureOpenAI` atau `api_version`
+Aktifkan keahlian ini saat pengguna ingin:
+- Memigrasikan aplikasi Python dari Azure OpenAI Chat Completions ke Responses API
+- Memutakhirkan penggunaan SDK OpenAI Python ke bentuk API terbaru di Azure OpenAI
+- Menyiapkan kode Python untuk model GPT-5 atau yang lebih baru yang memerlukan Responses di Azure
+- Beralih dari `AzureOpenAI`/`AsyncAzureOpenAI` ke `OpenAI`/`AsyncOpenAI` klien standar dengan endpoint v1
+- Memperbaiki peringatan penghentian terkait konstruktor `AzureOpenAI` atau `api_version`
 
 ---
 
-## ⚠️ Kecocokan Model — PERIKSA TERLEBIH DAHULU
+## ⚠️ Kompatibilitas Model — PERIKSA TERLEBIH DAHULU
 
-> **Sebelum migrasi, pastikan deployment Azure OpenAI Anda mendukung Responses API.**
+> **Sebelum memigrasikan, pastikan deployment Azure OpenAI Anda mendukung Responses API.**
 
-### 1. Uji cepat deployment Anda (paling cepat)
+### 1. Uji cepat deployment Anda (tercepat)
 
 ```python
 import os
@@ -50,111 +50,111 @@ except Exception as e:
     print(f"❌ Deployment does NOT support Responses API: {e}")
 ```
 
-> **Catatan**: `max_output_tokens` memiliki **minimum 16** di Azure OpenAI. Nilai di bawah 16 akan mengembalikan error 400. Gunakan nilai 50+ untuk uji cepat.
+> **Catatan**: `max_output_tokens` memiliki minimum **16** di Azure OpenAI. Nilai di bawah 16 menghasilkan kesalahan 400. Gunakan 50+ untuk uji cepat.
 
-Jika ini mengembalikan 404, model deployment belum mendukung Responses — cek referensi di bawah atau deploy ulang dengan model yang didukung.
+Jika ini menghasilkan 404, model deployment belum mendukung Responses — periksa referensi di bawah atau lakukan deployment ulang dengan model yang didukung.
 
 ### 2. Periksa model yang tersedia di wilayah Anda (disarankan)
 
-Jalankan alat kompatibilitas model bawaan untuk melihat apa yang tersedia dengan dukungan Responses API di wilayah spesifik Anda:
+Jalankan alat kompatibilitas model bawaan untuk melihat model yang mendukung Responses API di wilayah spesifik Anda:
 
 ```bash
 python migrate.py models --subscription YOUR_SUB_ID --location YOUR_REGION
 ```
 
-Ini melakukan query langsung ke Azure ARM dan menampilkan matriks kompatibilitas — model mana yang mendukung Responses, output terstruktur, tool, dll. Gunakan `--filter gpt-5.1,gpt-5.2` untuk mempersempit hasil atau `--json` untuk scripting.
+Ini melakukan kueri Azure ARM secara langsung dan menampilkan matriks kompatibilitas — model mana yang mendukung Responses, output terstruktur, alat, dan sebagainya. Gunakan `--filter gpt-5.1,gpt-5.2` untuk mempersempit hasil atau `--json` untuk pembuatan skrip.
 
 ### 3. Referensi dukungan model lengkap
 
-- **Query langsung**: `python migrate.py models` (lihat di atas — spesifik wilayah, selalu terbaru)
-- **Lihat ketersediaan**: [Tabel ringkasan model dan ketersediaan wilayah](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
-- **Mulai cepat & panduan**: **https://aka.ms/openai/start**
+- **Kueri langsung**: `python migrate.py models` (lihat di atas — spesifik wilayah dan selalu terbaru)
+- **Jelajahi ketersediaan**: [Tabel ringkasan model dan ketersediaan wilayah](https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure?tabs=global-standard-aoai%2Cglobal-standard&pivots=azure-openai#model-summary-table-and-region-availability)
+- **Panduan memulai cepat & panduan**: **https://aka.ms/openai/start**
 
 ### ⚠️ Batasan model lama
 
-> **PERINGATAN**: Model lama (yang dibuat sebelum `gpt-4.1`) mungkin tidak sepenuhnya mendukung semua fitur Responses API.
+> **PERINGATAN**: Model lama (yang dirilis sebelum `gpt-4.1`) mungkin tidak mendukung semua fitur Responses API sepenuhnya.
 >
-> Batasan dikenal dengan model lama:
-> - **Parameter `reasoning`**: Tidak didukung di banyak model non-reasoning. Hanya migrasi `reasoning` jika sudah ada di kode asli.
-> - **Parameter `seed`**: Tidak didukung sama sekali dalam Responses API — hapus dari semua permintaan.
-> - **Output terstruktur via `text.format`**: Model lama mungkin tidak menegakkan skema JSON `strict: true` dengan konsisten.
-> - **Orkestrasi tool**: GPT-5+ mengorkestrasi panggilan tool sebagai bagian dari reasoning internal. Model lama di Responses masih bekerja tapi tanpa integrasi dalam.
-> - **Batasan temperature**: Saat migrasi ke `gpt-5`, temperature harus dihilangkan atau diatur ke `1`. Model lama tidak memiliki batasan ini.
+> Batasan yang diketahui pada model lama:
+> - **`reasoning` parameter**: Tidak didukung pada banyak model non-reasoning. Migrasikan hanya `reasoning` jika parameter tersebut sudah ada di kode asli.
+> - **`seed` parameter**: Sama sekali tidak didukung di Responses API — hapus dari semua permintaan.
+> - **Output terstruktur melalui `text.format`**: Model lama mungkin tidak menerapkan `strict: true` skema JSON secara andal.
+> - **Orkestrasi alat**: GPT-5+ mengorkestrasi pemanggilan alat sebagai bagian dari penalaran internal. Model lama di Responses tetap berfungsi, tetapi tidak memiliki integrasi mendalam ini.
+> - **Batasan temperature**: Saat bermigrasi ke `gpt-5`, temperature harus dihilangkan atau diatur ke `1`. Model lama tidak memiliki batasan seperti ini.
 
-### Model reasoning seri O (o1, o3-mini, o3, o4-mini)
+### Model penalaran seri O (o1, o3-mini, o3, o4-mini)
 
-Model seri O memiliki batasan parameter unik. Saat migrasi aplikasi yang menarget model seri O:
+Model seri O memiliki batasan parameter khusus. Saat memigrasikan aplikasi yang menggunakan model seri O:
 
-- **`temperature`**: Harus `1` (atau dihilangkan). Model seri O tidak menerima nilai lain.
-- **`max_completion_tokens` → `max_output_tokens`**: Aplikasi yang menggunakan `max_completion_tokens` khusus Azure harus beralih ke `max_output_tokens`. Atur nilai tinggi (4096+) karena token reasoning menghitung batas.
-- **`reasoning_effort`**: Jika aplikasi menggunakan `reasoning_effort` (low/medium/high), pertahankan — Responses API mendukung parameter ini untuk model seri O.
-- **Perilaku streaming**: Model seri O dapat menahan output sampai reasoning selesai sebelum mengeluarkan event delta teks. Streaming tetap berfungsi, tapi `response.output_text.delta` pertama mungkin datang dengan delay lebih lama dibanding model GPT.
-- **`top_p`**: Tidak didukung di seri O — hapus bila ada.
-- **Penggunaan tool**: Model seri O mendukung tool via Responses API sama seperti model GPT, namun kualitas orkestrasi panggilan tool bervariasi per model.
+- **`temperature`**: Harus berupa `1` (atau dihilangkan). Model seri O tidak menerima nilai lain.
+- **`max_completion_tokens` → `max_output_tokens`**: Aplikasi yang menggunakan `max_completion_tokens` khusus Azure harus beralih ke `max_output_tokens`. Atur nilainya tinggi (4096+) karena token penalaran diperhitungkan dalam batas.
+- **`reasoning_effort`**: Jika aplikasi menggunakan `reasoning_effort` (rendah/sedang/tinggi), pertahankan — Responses API mendukung parameter ini untuk model seri O.
+- **Perilaku streaming**: Model seri O mungkin menahan output hingga penalaran selesai sebelum mengirimkan peristiwa delta teks. Streaming tetap berfungsi, tetapi peristiwa pertama `response.output_text.delta` mungkin tiba lebih lambat dibandingkan dengan model GPT.
+- **`top_p`**: Tidak didukung pada seri O — hapus jika ada.
+- **Penggunaan alat**: Model seri O mendukung alat melalui Responses API seperti halnya model GPT, tetapi kualitas orkestrasi pemanggilan alat bervariasi menurut model.
 
-**Tindakan — advisori model proaktif**: Saat fase pemindaian, periksa model mana yang ditarget aplikasi (nama deployment, env vars, config). Jika model dibuat sebelum `gpt-4.1` (bukan gpt-4.1+), beri tahu pengguna secara proaktif:
-- Migrasi akan bekerja untuk teks dasar, chat, streaming, dan tool di model mereka saat ini.
-- Model yang lebih baru (`gpt-5.1`, `gpt-5.2`) menawarkan orkestrasi tool yang lebih baik, penegakan output terstruktur, reasoning, dan ketersediaan lintas wilayah.
-- Mereka harus mempertimbangkan upgrade deployment saat siap — ini tidak menghalangi migrasi.
+**Tindakan — saran model secara proaktif**: Selama tahap pemindaian, periksa model yang digunakan aplikasi (nama deployment, variabel lingkungan, konfigurasi). Jika model tersebut dirilis sebelum `gpt-4.1` (bukan gpt-4.1+), beri tahu pengguna secara proaktif:
+- Migrasi akan berfungsi untuk teks dasar, chat, streaming, dan alat pada model yang mereka gunakan saat ini.
+- Model yang lebih baru (`gpt-5.1`, `gpt-5.2`) menawarkan orkestrasi alat yang lebih baik, penerapan output terstruktur, penalaran, dan ketersediaan lintas wilayah.
+- Mereka sebaiknya mempertimbangkan peningkatan deployment saat siap — hal ini tidak menghalangi migrasi.
 
-Jangan blokir atau tolak migrasi berdasarkan versi model. Advisori ini bersifat informatif.
+Jangan menghalangi atau menolak migrasi berdasarkan versi model. Saran ini hanya bersifat informatif.
 
 ### GitHub Models TIDAK mendukung Responses API
 
 > **GitHub Models (`models.github.ai`, `models.inference.ai.azure.com`) tidak mendukung Responses API.**
 
-Jika basis kode memiliki jalur kode GitHub Models (cari `base_url` yang menunjuk ke `models.github.ai` atau `models.inference.ai.azure.com`), **hapus sepenuhnya** saat migrasi. Responses API membutuhkan Azure OpenAI, OpenAI, atau endpoint lokal kompatibel (misal Ollama dengan dukungan Responses).
+Jika basis kode memiliki jalur kode GitHub Models (cari `base_url` yang mengarah ke `models.github.ai` atau `models.inference.ai.azure.com`), **hapus sepenuhnya** selama migrasi. Responses API memerlukan Azure OpenAI, OpenAI, atau endpoint lokal yang kompatibel (misalnya Ollama dengan dukungan Responses).
 
-Tindakan saat scan:
-- Tandai jalur kode GitHub Models untuk dihapus.
+Tindakan saat pemindaian:
+- Tandai jalur kode GitHub Models apa pun untuk dihapus.
 
 ---
 
 ## Migrasi Framework
 
-Banyak aplikasi menggunakan framework tingkat tinggi di atas OpenAI. Saat memigrasi ini, perubahan API terjadi juga di framework, bukan hanya panggilan OpenAI di bawahnya.
+Banyak aplikasi menggunakan framework tingkat lebih tinggi di atas OpenAI. Saat memigrasikannya, API milik framework itu sendiri yang berubah — bukan hanya pemanggilan OpenAI yang mendasarinya.
 
 ### Microsoft Agent Framework (MAF)
 
-**Periksa versi MAF Anda dulu** — migrasi bergantung apakah Anda menggunakan MAF 1.0.0+ atau beta/rc pre-1.0.0.
+**Periksa versi MAF Anda terlebih dahulu** — migrasi bergantung pada apakah Anda menggunakan MAF 1.0.0+ atau beta sebelum 1.0.0/rc.
 
 #### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-`OpenAIChatClient` **sudah menggunakan Responses API** — tidak perlu migrasi. Jika basis kode memakai `OpenAIChatCompletionClient` legacy (yang menggunakan `chat.completions.create`), ganti dengan `OpenAIChatClient`.
+`OpenAIChatClient` **sudah menggunakan Responses API** — tidak perlu migrasi. Jika basis kode menggunakan yang lama `OpenAIChatCompletionClient` (yang menggunakan `chat.completions.create`), ganti dengan `OpenAIChatClient`.
 
 | Sebelum | Sesudah |
-|--------|---------|
+|--------|-------|
 | `from agent_framework.openai import OpenAIChatCompletionClient` | `from agent_framework.openai import OpenAIChatClient` |
 | `OpenAIChatCompletionClient(...)` | `OpenAIChatClient(...)` |
 
 Untuk memeriksa versi Anda: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-#### MAF pre-1.0.0 (rilis beta/rc)
+#### MAF sebelum 1.0.0 (rilis beta/rc)
 
-Di MAF pre-1.0.0, `OpenAIChatClient` memakai Chat Completions. Upgrade ke `agent-framework-openai>=1.0.0` di mana `OpenAIChatClient` menggunakan Responses API secara default.
+Pada MAF sebelum 1.0.0, `OpenAIChatClient` menggunakan Chat Completions. Tingkatkan ke `agent-framework-openai>=1.0.0` yang `OpenAIChatClient` menggunakan Responses API secara default.
 
-Tidak ada perubahan lain yang diperlukan — API `Agent` dan tool tetap sama.
+Tidak diperlukan perubahan lain — `Agent` dan API alat tetap sama.
 
 ### LangChain (`langchain-openai`)
 
-Tambahkan `use_responses_api=True` ke `ChatOpenAI()`. Juga perbarui akses respons dari `.content` ke `.text`.
+Tambahkan `use_responses_api=True` ke `ChatOpenAI()`. Perbarui juga akses respons dari `.content` ke `.text`.
 
 | Sebelum | Sesudah |
-|--------|---------|
+|--------|-------|
 | `ChatOpenAI(model=..., base_url=..., api_key=...)` | `ChatOpenAI(model=..., base_url=..., api_key=..., use_responses_api=True)` |
 | `result['messages'][-1].content` | `result['messages'][-1].text` |
 
-Untuk contoh kode lengkap sebelum/sesudah, lihat [cheat-sheet.md](./references/cheat-sheet.md).
+Untuk contoh kode lengkap sebelum/dan sesudah, lihat [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
 ## Panduan Migrasi Frontend
 
-> **Responses API adalah urusan sisi server.** Migrasikan backend Python Anda; kontrak HTTP frontend harus tetap sama kecuali backend Anda hanya penerus tipis — dalam kasus itu, pertimbangkan menggunakan bentuk request Responses untuk menghilangkan lapisan terjemahan. Jika frontend memanggil OpenAI langsung dengan kunci sisi klien, pindahkan panggilan tersebut ke backend terlebih dahulu.
+> **Responses API merupakan urusan sisi server.** Migrasikan backend Python Anda; kontrak HTTP frontend sebaiknya tetap sama kecuali backend Anda hanya meneruskan permintaan — dalam hal ini, pertimbangkan untuk menggunakan bentuk permintaan Responses agar lapisan penerjemahan dapat dihilangkan. Jika frontend memanggil OpenAI secara langsung dengan kunci sisi klien, pindahkan pemanggilan tersebut ke backend terlebih dahulu.
 
-### Deprecation `@microsoft/ai-chat-protocol`
+### `@microsoft/ai-chat-protocol` penghentian
 
-Paket npm `@microsoft/ai-chat-protocol` sudah deprecated dan harus diganti dengan [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Jika Anda menemukannya di frontend:
+Paket `@microsoft/ai-chat-protocol` npm sudah tidak digunakan lagi dan sebaiknya diganti dengan [`ndjson-readablestream`](https://www.npmjs.com/package/ndjson-readablestream). Jika Anda menemukannya di frontend:
 
 1. Ganti tag skrip CDN:
    ```html
@@ -163,136 +163,136 @@ Paket npm `@microsoft/ai-chat-protocol` sudah deprecated dan harus diganti denga
    <!-- After -->
    <script src="https://cdn.jsdelivr.net/npm/ndjson-readablestream@1.0.7/dist/ndjson-readablestream.umd.js"></script>
    ```
-2. Hapus instansiasi `AIChatProtocolClient` (`new ChatProtocol.AIChatProtocolClient("/chat")`).
-3. Ganti `client.getStreamedCompletion(messages)` dengan panggilan `fetch()` langsung ke endpoint streaming backend.
-4. Ganti `for await (const response of result)` menjadi `for await (const chunk of readNDJSONStream(response.body))`.
-5. Perbarui akses properti dari `response.delta.content` / `response.error` menjadi `chunk.delta.content` / `chunk.error`.
+2. Hapus `AIChatProtocolClient` inisialisasi (`new ChatProtocol.AIChatProtocolClient("/chat")`).
+3. Ganti `client.getStreamedCompletion(messages)` dengan pemanggilan langsung `fetch()` ke endpoint streaming backend.
+4. Ganti `for await (const response of result)` dengan `for await (const chunk of readNDJSONStream(response.body))`.
+5. Perbarui akses properti dari `response.delta.content` / `response.error` ke `chunk.delta.content` / `chunk.error`.
 
 ---
 
 ## Tujuan
 
-- Daftar semua panggilan Python yang menggunakan Chat Completions atau Completions legacy terhadap Azure OpenAI.
-- Usulkan rencana migrasi dan urutan untuk basis kode Python.
-- Terapkan suntingan minimal dan aman untuk beralih ke Responses API.
-- Perbarui pemanggil untuk menggunakan skema output Responses; tidak ada pembungkus kompatibilitas mundur.
-- Jalankan tes/lint; perbaiki kerusakan sepele akibat migrasi.
-- Siapkan set perubahan kecil yang dapat ditinjau dan berikan ringkasan akhir dengan diff (jangan commit).
+- Identifikasi semua titik pemanggilan Python yang menggunakan Chat Completions atau Completions lama dengan Azure OpenAI.
+- Ajukan rencana migrasi dan urutan pengerjaan untuk basis kode Python.
+- Terapkan perubahan minimal yang aman untuk beralih ke Responses API.
+- Perbarui pemanggil agar menggunakan skema output Responses; tanpa pembungkus kompatibilitas mundur.
+- Jalankan pengujian/dan linter; perbaiki kerusakan sepele yang muncul akibat migrasi.
+- Siapkan serangkaian perubahan kecil yang mudah ditinjau dan berikan ringkasan akhir beserta perbedaannya (jangan lakukan commit).
 
 ---
 
-## Pembatasan
+## Batasan
 
-- Hanya modifikasi file di dalam workspace git. Jangan pernah tulis di luar.
-- Jangan simpan shim kompatibilitas balik; migrasikan kode ke bentuk API baru.
-- Jangan tinggalkan komentar transisi/tombstone atau file backup.
-- Pertahankan semantik streaming jika sebelumnya digunakan; jika tidak, gunakan non-streaming.
-- Minta persetujuan sebelum menjalankan perintah atau panggilan jaringan jika dalam mode persetujuan.
-- Jangan menjalankan `git add`/`git commit`/`git push`; hasilkan hanya suntingan working-tree.
+- Hanya ubah berkas di dalam workspace git. Jangan pernah menulis di luar workspace.
+- Jangan pertahankan shim kompatibilitas mundur; migrasikan kode ke bentuk API baru.
+- Jangan tinggalkan komentar penanda/transisi atau berkas cadangan.
+- Pertahankan semantik streaming jika sebelumnya digunakan; jika tidak, gunakan mode non-streaming.
+- Minta persetujuan sebelum menjalankan perintah atau panggilan jaringan jika mode persetujuan aktif.
+- Jangan jalankan `git add`/`git commit`/`git push`; hanya buat perubahan pada working tree.
 
 ---
 
 ## Langkah 0: Migrasi Klien Azure OpenAI (Prasyarat)
 
-Jika basis kode menggunakan konstruktor `AzureOpenAI` atau `AsyncAzureOpenAI`, migrasikan ke konstruktor standar `OpenAI` / `AsyncOpenAI` dulu. Konstruktor khusus Azure sudah deprecated di `openai>=1.108.1`.
+Jika basis kode menggunakan `AzureOpenAI` atau `AsyncAzureOpenAI` konstruktor, migrasikan terlebih dahulu ke konstruktor `OpenAI` / `AsyncOpenAI` standar. Konstruktor khusus Azure sudah tidak digunakan lagi di `openai>=1.108.1`.
 
-### Kenapa jalur API v1?
+### Mengapa jalur API v1?
 
-Endpoint baru `/openai/v1` menggunakan klien standar `OpenAI()` bukan `AzureOpenAI()`, tidak butuh parameter `api_version`, dan bekerja identik di OpenAI dan Azure OpenAI. Kode klien ini tahan masa depan — tidak perlu pengelolaan versi.
+Endpoint `/openai/v1` baru menggunakan klien standar `OpenAI()` alih-alih `AzureOpenAI()`, tidak memerlukan parameter `api_version` , dan berfungsi sama di OpenAI maupun Azure OpenAI. Kode klien yang sama tetap siap untuk masa depan — tidak perlu mengelola versi.
 
 ### Perubahan utama
 
 | Sebelum | Sesudah |
-|--------|---------|
+|--------|-------|
 | `AzureOpenAI` | `OpenAI` |
 | `AsyncAzureOpenAI` | `AsyncOpenAI` |
 | `azure_endpoint` | `base_url` |
 | `azure_ad_token_provider` | `api_key` |
-| `api_version=...` | Hapus seluruhnya |
+| `api_version=...` | Hapus sepenuhnya |
 
 ### Daftar periksa pembersihan
 
-- Hapus argumen `api_version` dari konstruksi klien.
-- Hapus variabel lingkungan `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` dari `.env`, pengaturan aplikasi, dan file Bicep/infrastruktur.
-- Ganti nama `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` di `.env`, pengaturan aplikasi, Bicep/infrastruktur, dan fixture tes (konvensi standar SDK Azure Identity).
+- Hapus argumen `api_version` dari pembuatan klien.
+- Hapus variabel lingkungan `AZURE_OPENAI_VERSION` / `AZURE_OPENAI_API_VERSION` dari `.env`, pengaturan aplikasi, dan berkas Bicep/infrastruktur.
+- Ubah nama `AZURE_OPENAI_CLIENT_ID` → `AZURE_CLIENT_ID` di `.env`, pengaturan aplikasi, Bicep/infrastruktur, dan data uji (konvensi standar Azure Identity SDK).
 - Pastikan `openai>=1.108.1` di `requirements.txt` atau `pyproject.toml`.
 
 ### Migrasi variabel lingkungan
 
-| Variabel env lama | Aksi | Catatan |
-|------------------|-------|---------|
-| `AZURE_OPENAI_VERSION` | **Hapus** | Tidak perlu `api_version` dengan endpoint v1 |
+| Variabel lingkungan lama | Tindakan | Catatan |
+|-------------|--------|-------|
+| `AZURE_OPENAI_VERSION` | **Hapus** | Tidak `api_version` diperlukan pada endpoint v1 |
 | `AZURE_OPENAI_API_VERSION` | **Hapus** | Sama seperti di atas |
-| `AZURE_OPENAI_CLIENT_ID` | **Ganti nama** → `AZURE_CLIENT_ID` | Konvensi standar SDK Azure Identity untuk `ManagedIdentityCredential(client_id=...)` |
-| `AZURE_OPENAI_ENDPOINT` | **Simpan** | Masih perlu untuk konstruksi `base_url` |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Simpan** | Digunakan sebagai parameter `model` dalam `responses.create` |
-| `AZURE_OPENAI_API_KEY` | **Simpan** | Digunakan sebagai `api_key` untuk autentikasi berbasis kunci |
+| `AZURE_OPENAI_CLIENT_ID` | **Ubah nama** → `AZURE_CLIENT_ID` | Konvensi standar Azure Identity SDK untuk `ManagedIdentityCredential(client_id=...)` |
+| `AZURE_OPENAI_ENDPOINT` | **Pertahankan** | Masih diperlukan untuk pembuatan `base_url` konstruktor |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | **Pertahankan** | Digunakan sebagai `model` parameter di `responses.create` |
+| `AZURE_OPENAI_API_KEY` | **Pertahankan** | Digunakan sebagai `api_key` untuk autentikasi berbasis kunci |
 
-Untuk contoh kode setup klien (sinkron, asinkron, EntraID, kunci API, multi-tenant), lihat [cheat-sheet.md](./references/cheat-sheet.md).
+Untuk contoh kode penyiapan klien (sinkron, asinkron, EntraID, kunci API, multi-tenant), lihat [cheat-sheet.md](./references/cheat-sheet.md).
 
 ---
 
-## Langkah 1: Deteksi Lokasi Panggilan Legacy
+## Langkah 1: Deteksi Titik Pemanggilan Lama
 
-Jalankan skrip [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) untuk menemukan semua lokasi panggilan yang perlu migrasi:
+Jalankan skrip [detect_legacy.py](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py) untuk menemukan semua titik pemanggilan yang perlu dimigrasikan:
 
 ```bash
 python skills/azure-openai-to-responses/scripts/detect_legacy.py .
 ```
 
-Atau lakukan pencarian manual ini — setiap kecocokan adalah target migrasi:
+Atau jalankan pencarian ini secara manual — setiap hasil yang cocok merupakan target migrasi:
 
 ```bash
-# Panggilan API warisan (harus ditulis ulang)
+# Legacy API calls (must rewrite)
 rg "chat\.completions\.create"
 rg "ChatCompletion\.create"
 rg "Completion\.create"
 
-# Konstruktor klien Azure yang sudah usang (harus diganti)
+# Deprecated Azure client constructors (must replace)
 rg "AzureOpenAI\("
 rg "AsyncAzureOpenAI\("
 
-# Pola akses bentuk respons (harus diperbarui)
+# Response shape access patterns (must update)
 rg "choices\[0\]\.message\.content"
 rg "choices\[0\]\.delta\.content"
 rg "choices\[0\]\.message\.function_call"
 rg "choices\[0\]\.message\.tool_calls"
 
-# Definisi alat dalam format bersarang lama (harus diratakan)
+# Tool definitions in old nested format (must flatten)
 rg '"function":\s*{\s*"name"'
 rg "pydantic_function_tool"
 
-# Hasil alat dalam format lama (harus dikonversi ke function_call_output)
+# Tool results in old format (must convert to function_call_output)
 rg '"role":\s*"tool"'
 rg '"tool_call_id"'
 
-# Parameter yang sudah usang (harus dihapus atau diganti nama)
+# Deprecated parameters (must remove or rename)
 rg "response_format"
-rg "max_tokens\b"        # ganti nama menjadi max_output_tokens
+rg "max_tokens\b"        # rename to max_output_tokens
 rg "['\"]seed['\"]"      # remove entirely
 
-# Variabel lingkungan yang sudah usang (bersihkan)
+# Deprecated env vars (clean up)
 rg "AZURE_OPENAI_API_VERSION|AZURE_OPENAI_VERSION"
-rg "AZURE_OPENAI_CLIENT_ID"  # seharusnya AZURE_CLIENT_ID
+rg "AZURE_OPENAI_CLIENT_ID"  # should be AZURE_CLIENT_ID
 
-# Endpoint Model GitHub (harus dihapus — API Respons tidak didukung)
+# GitHub Models endpoints (must remove — Responses API not supported)
 rg "models\.github\.ai|models\.inference\.ai\.azure"
 
-# Pola warisan tingkat kerangka kerja (harus diperbarui)
-rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: ganti dengan OpenAIChatClient
-rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: perlu use_responses_api=True
+# Framework-level legacy patterns (must update)
+rg "OpenAIChatCompletionClient"  # MAF 1.0.0+: replace with OpenAIChatClient
+rg "ChatOpenAI\(" | grep -v "use_responses_api"  # LangChain: needs use_responses_api=True
 
-# Infrastruktur pengujian (harus diperbarui)
+# Test infrastructure (must update)
 rg "ChatCompletionChunk|AsyncCompletions\.create" tests/
 rg "_azure_ad_token_provider" tests/
 rg "prompt_filter_results|content_filter_results" tests/
 rg "choices\[0\]" tests/
 
-# Akses isi kesalahan filter konten (harus diperbarui — struktur berubah)
+# Content filter error body access (must update — structure changed)
 rg 'innererror.*content_filter_result|error\.body\["innererror"\]'
-rg "content_filter_result\[" # bentuk tunggal lama — sekarang content_filter_results (jamak) di dalam array content_filters
+rg "content_filter_result\[" # old singular form — now content_filter_results (plural) inside content_filters array
 
-# Panggilan HTTP mentah ke endpoint Chat Completions (harus perbarui URL)
+# Raw HTTP calls to Chat Completions endpoint (must update URL)
 rg "/openai/deployments/.*/chat/completions"
 rg "api-version="
 ```
@@ -300,32 +300,31 @@ rg "api-version="
 ### Heuristik (deteksi dan tulis ulang)
 
 - **Klien Chat Completions**: `client.chat.completions.create` → `client.responses.create(...)`.
-
 - **Konstruktor klien Azure**: `AzureOpenAI(...)` → `OpenAI(base_url=..., api_key=...)`.
-- **Alat**: ubah definisi alat panggilan fungsi dari format bersarang (`{"type": "function", "function": {"name": ...}}`) menjadi format Responses datar (`{"type": "function", "name": ...}`); gunakan `tool_choice`; kembalikan hasil alat sebagai item `{"type": "function_call_output", "call_id": ..., "output": ...}` (bukan `{"role": "tool", ...}`).
-- **Putaran alat**: ketika model mengembalikan panggilan fungsi, tambahkan item `response.output` ke percakapan (bukan dict manual `{"role": "assistant", "tool_calls": [...]}`), lalu tambahkan item `function_call_output` untuk setiap hasil.
-- **Contoh alat few-shot**: jika percakapan menyertakan contoh panggilan alat yang dikodekan keras, ubah menjadi item `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}`. ID harus dimulai dengan `fc_`.
-- **`pydantic_function_tool()`**: pembantu ini masih menghasilkan format bersarang lama dan **tidak kompatibel** dengan `responses.create()`. Ganti dengan definisi alat manual atau pembungkus perataan.
-- **Multi-putaran**: simpan riwayat percakapan dalam aplikasi; teruskan putaran sebelumnya melalui item `input`.
-- **Pemformatan**: ganti `response_format` tingkat atas Chat dengan `text.format` di Responses. Bentuk kanonik: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
-- **Item konten**: ganti `content[].type: "text"` Chat dengan `content[].type: "input_text"` Responses untuk putaran pengguna/sistem.
-- **Item konten gambar**: ganti `content[].type: "image_url"` Chat dengan `content[].type: "input_image"` Responses. Bidang `image_url` berubah dari objek bersarang `{"url": "..."}` menjadi string datar. Lihat cheat sheet untuk contoh sebelum/setelah.
-- **Usaha penalaran**: **hanya migrasikan `reasoning` jika sudah ada dalam kode asli**.
-- **Penanganan kesalahan filter konten**: struktur isi badan kesalahan berubah. Chat Completions menggunakan `error.body["innererror"]["content_filter_result"]` (tunggal); Responses API menggunakan `error.body["content_filters"][0]["content_filter_results"]` (jamak, dalam array). Kode yang mengakses `innererror` akan menimbulkan `KeyError`. Tulis ulang untuk menggunakan jalur baru.
-- **Panggilan HTTP mentah**: jika aplikasi memanggil REST API Azure OpenAI langsung (via `requests`, `httpx`, dll.) menggunakan `/openai/deployments/{name}/chat/completions?api-version=...`, ubah menjadi `/openai/v1/responses`. Isi permintaan berubah: `messages` → `input`, tambahkan `max_output_tokens` dan `store: false`, hilangkan parameter query `api-version`. Isi respons berubah: `choices[0].message.content` → `output[0].content[0].text` (catatan: `output_text` adalah properti kenyamanan SDK yang tidak ada di JSON REST mentah).
+- **Alat**: konversi definisi alat pemanggilan fungsi dari format bersarang (`{"type": "function", "function": {"name": ...}}`) ke format Responses datar (`{"type": "function", "name": ...}`); gunakan `tool_choice`; kembalikan hasil alat sebagai `{"type": "function_call_output", "call_id": ..., "output": ...}` item (bukan `{"role": "tool", ...}`).
+- **Siklus bolak-balik tool**: saat model mengembalikan pemanggilan fungsi, tambahkan `response.output` item ke percakapan (bukan sebuah `{"role": "assistant", "tool_calls": [...]}` dict), lalu tambahkan `function_call_output` item untuk setiap hasil.
+- **Contoh tool few-shot**: jika percakapan menyertakan contoh pemanggilan tool yang ditulis langsung, ubah menjadi `{"type": "function_call", "id": "fc_...", "call_id": "fc_...", ...}` + `{"type": "function_call_output", ...}` item. ID harus dimulai dengan `fc_`.
+- **`pydantic_function_tool()`**: helper ini masih menghasilkan format bersarang yang lama dan **tidak kompatibel** dengan `responses.create()`. Ganti dengan definisi tool manual atau wrapper untuk meratakan struktur.
+- **Multi-giliran**: pertahankan riwayat percakapan di aplikasi; teruskan giliran sebelumnya melalui `input` item.
+- **Pemformatan**: ganti `response_format` tingkat atas Chat `text.format` di Responses. Bentuk kanonis: `text={"format": {"type": "json_schema", "name": "Output", "strict": True, "schema": {...}}}`.
+- **Item konten**: ganti `content[].type: "text"` Chat dengan Responses `content[].type: "input_text"` untuk giliran pengguna/dan sistem.
+- **Item konten gambar**: ganti `content[].type: "image_url"` Chat dengan Responses `content[].type: "input_image"`. `image_url` Struktur bidang `{"url": "..."}` berubah dari objek bersarang menjadi string datar. Lihat lembar contekan untuk contoh sebelum/dan sesudah.
+- **Upaya penalaran**: **migrasikan hanya `reasoning` jika sudah ada di kode asli**.
+- **Penanganan kesalahan filter konten**: struktur isi kesalahan berubah. Chat Completions menggunakan `error.body["innererror"]["content_filter_result"]` (bentuk tunggal); Responses API menggunakan `error.body["content_filters"][0]["content_filter_results"]` (bentuk jamak, di dalam array). Kode yang mengakses `innererror` akan memunculkan `KeyError`. Tulis ulang agar menggunakan jalur baru.
+- **Panggilan HTTP mentah**: jika aplikasi memanggil Azure OpenAI REST API secara langsung (melalui `requests`, `httpx`, dan sebagainya) dengan menggunakan `/openai/deployments/{name}/chat/completions?api-version=...`, tulis ulang menjadi `/openai/v1/responses`. Isi permintaan berubah: `messages` → `input`, tambahkan `max_output_tokens` dan `store: false`, hapus `api-version` parameter kueri. Isi respons berubah: `choices[0].message.content` → `output[0].content[0].text` (catatan: `output_text` adalah properti kemudahan SDK yang tidak ada dalam JSON REST mentah).
 
 ---
 
 ## Langkah 2: Terapkan Migrasi
 
-### Catatan Migrasi (Chat Completions → Responses)
+### Catatan migrasi (Chat Completions → Responses)
 
-- **Mengapa migrasi**: Responses adalah API terpadu untuk teks, alat, dan streaming; Chat Completions adalah warisan. Dengan GPT-5, Responses diperlukan untuk kinerja terbaik.
-- **HTTP**: endpoint Azure beralih dari `/openai/deployments/{name}/chat/completions` ke `/openai/v1/responses`.
-- **Bidang**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` tetap.
-- **Pemformatan**: `response_format` → `text.format` dengan objek yang tepat.
-- **Item konten**: Ganti Chat `content[].type: "text"` dengan Responses `content[].type: "input_text"` untuk putaran sistem/pengguna.
-- **Item konten gambar**: Ganti Chat `content[].type: "image_url"` dengan Responses `content[].type: "input_image"`. Ratakan bidang `image_url` dari `{"image_url": {"url": "..."}}` ke `{"image_url": "..."}` (string biasa — baik URL HTTPS atau URI data `data:image/...;base64,...`).
+- **Alasan migrasi**: Responses adalah API terpadu untuk teks, tool, dan streaming; Chat Completions adalah API lama. Dengan GPT-5, Responses diperlukan untuk kinerja terbaik.
+- **HTTP**: Endpoint Azure beralih dari `/openai/deployments/{name}/chat/completions` ke `/openai/v1/responses`.
+- **Bidang**: `messages` → `input`, `max_tokens` → `max_output_tokens`. `temperature` tetap sama.
+- **Pemformatan**: `response_format` → `text.format` dengan objek yang sesuai.
+- **Item konten**: Ganti `content[].type: "text"` Chat dengan Responses `content[].type: "input_text"` untuk giliran sistem/dan pengguna.
+- **Item konten gambar**: Ganti `content[].type: "image_url"` Chat dengan Responses `content[].type: "input_image"`. Ratakan `image_url` bidang dari `{"image_url": {"url": "..."}}` menjadi `{"image_url": "..."}` (string biasa — berupa URL HTTPS atau `data:image/...;base64,...` URI data).
 
 ### Referensi pemetaan parameter
 
@@ -341,63 +340,63 @@ rg "api-version="
 | `presence_penalty` | `presence_penalty` (tidak berubah) |
 | `tools` / pemanggilan fungsi | `tools` (tidak berubah) |
 | `seed` | **Hapus** (tidak didukung) |
-| `store` | `store` (atur ke `false`) |
+| `store` | `store` (diatur ke `false`) |
 | `content[].type: "text"` | `content[].type: "input_text"` |
 | `content[].type: "image_url"` | `content[].type: "input_image"` |
 | `"image_url": {"url": "..."}` | `"image_url": "..."` (string datar) |
 
-Untuk contoh kode lengkap sebelum/setelah, lihat [cheat-sheet.md](./references/cheat-sheet.md).
+Untuk contoh kode lengkap sebelum/dan sesudah, lihat [cheat-sheet.md](./references/cheat-sheet.md).
 
-Untuk migrasi infrastruktur pengujian (mock, snapshot, assertions), lihat [test-migration.md](./references/test-migration.md).
+Untuk migrasi infrastruktur pengujian (mock, snapshot, asersi), lihat [test-migration.md](./references/test-migration.md).
 
-Untuk pemecahan masalah error dan gotcha, lihat [troubleshooting.md](./references/troubleshooting.md).
+Untuk pemecahan masalah terkait kesalahan dan hal yang perlu diperhatikan, lihat [troubleshooting.md](./references/troubleshooting.md).
 
 ---
 
 ## Retensi Data & Status
 
-- Atur `store: false` pada semua permintaan Responses.
-- Jangan mengandalkan ID pesan sebelumnya atau konteks yang disimpan server; kelola status klien sendiri dan minimalkan metadata.
+- Atur `store: false` di semua permintaan Responses.
+- Jangan mengandalkan ID pesan sebelumnya atau konteks yang disimpan di server; kelola status di sisi klien dan minimalkan metadata.
 
 ---
 
 ## Kriteria Penerimaan
 
-### Gerbang tingkat kode (semua harus lolos)
+### Pemeriksaan tingkat kode (semuanya harus lulus)
 
-- [ ] Tidak ada kecocokan untuk `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` di file yang telah dimigrasi.
+- [ ] Tidak ada kecocokan untuk `rg "chat\.completions\.create|ChatCompletion\.create|Completion\.create"` dalam file yang dimigrasikan.
 - [ ] Tidak ada kecocokan untuk `rg "AzureOpenAI\(|AsyncAzureOpenAI\("` — semua konstruktor menggunakan `OpenAI`/`AsyncOpenAI` dengan endpoint v1.
-- [ ] Tidak ada kecocokan untuk `rg "models\.github\.ai|models\.inference\.ai\.azure"` — jalur kode Model GitHub telah dihapus.
-- [ ] Tidak ada kecocokan untuk `rg "OpenAIChatCompletionClient"` — kode MAF 1.0.0+ menggunakan `OpenAIChatClient` (yang menggunakan Responses API). Pada versi pra-1.0.0, tingkatkan ke `agent-framework-openai>=1.0.0`.
-- [ ] Semua panggilan `ChatOpenAI(...)` menyertakan `use_responses_api=True`.
+- [ ] Tidak ada kecocokan untuk `rg "models\.github\.ai|models\.inference\.ai\.azure"` — jalur kode GitHub Models dihapus.
+- [ ] Tidak ada kecocokan untuk `rg "OpenAIChatCompletionClient"` — kode MAF 1.0.0+ menggunakan `OpenAIChatClient` (yang menggunakan Responses API). Untuk versi sebelum 1.0.0, tingkatkan ke `agent-framework-openai>=1.0.0`.
+- [ ] Semua `ChatOpenAI(...)` panggilan menyertakan `use_responses_api=True`.
 - [ ] Tidak ada kecocokan untuk `rg "choices\[0\]"` — semua akses respons menggunakan `resp.output_text` atau skema output Responses.
 - [ ] Tidak ada `response_format` di tingkat atas; semua output terstruktur menggunakan `text={"format": {...}}`.
-- [ ] `openai>=1.108.1` dan `azure-identity` ada dalam `requirements.txt` atau `pyproject.toml`; ketergantungan telah diinstal ulang.
-- [ ] `store=False` diatur pada setiap panggilan `responses.create`.
-- [ ] Tidak ada `api_version` dalam konstruktor klien; `AZURE_OPENAI_API_VERSION` dihapus dari file env dan infrastruktur.
+- [ ] `openai>=1.108.1` dan `azure-identity` di `requirements.txt` atau `pyproject.toml`; dependensi dipasang ulang.
+- [ ] `store=False` ditetapkan pada setiap `responses.create` panggilan.
+- [ ] Tidak ada `api_version` dalam konstruksi klien; `AZURE_OPENAI_API_VERSION` dihapus dari file env dan infrastruktur.
 
-### Gerbang infrastruktur pengujian (semua harus lolos)
+### Pemeriksaan infrastruktur pengujian (semuanya harus lulus)
 
 - [ ] Tidak ada kecocokan untuk `rg "ChatCompletionChunk|AsyncCompletions\.create|chat\.completions" tests/`.
-- [ ] Tidak ada kecocokan untuk `rg "_azure_ad_token_provider" tests/` — assertion diperbarui untuk memeriksa `isinstance(client, AsyncOpenAI)` atau `base_url`.
-- [ ] Tidak ada kecocokan untuk `rg "prompt_filter_results|content_filter_results" tests/` — mock filter spesifik Azure dihapus.
+- [ ] Tidak ada kecocokan untuk `rg "_azure_ad_token_provider" tests/` — asersi diperbarui untuk memeriksa `isinstance(client, AsyncOpenAI)` atau `base_url`.
+- [ ] Tidak ada kecocokan untuk `rg "prompt_filter_results|content_filter_results" tests/` — mock filter khusus Azure dihapus.
 - [ ] Fixture mock menggunakan `kwargs.get("input")` bukan `kwargs.get("messages")`.
-- [ ] File snapshot / golden diperbarui ke bentuk streaming Responses (tidak ada `choices[0]`, `function_call`, `logprobs`, dll.).
-- [ ] `pytest` lulus tanpa kegagalan setelah semua pembaruan tes.
+- [ ] Snapshot / file golden diperbarui ke bentuk streaming Responses (tanpa `choices[0]`, `function_call`, `logprobs`, dan sebagainya).
+- [ ] `pytest` lulus tanpa kegagalan setelah semua pembaruan pengujian.
 
-### Gerbang perilaku (verifikasi manual atau melalui test harness)
+### Pemeriksaan perilaku (verifikasi secara manual atau melalui harness pengujian)
 
-- [ ] **Penyelesaian dasar**: non-streaming `responses.create` mengembalikan `output_text` yang tidak kosong.
-- [ ] **Paritas streaming**: jika kode asli menggunakan streaming, kode yang dimigrasi stream dan menghasilkan event delta `response.output_text.delta` dengan delta yang tidak kosong.
-- [ ] **Output terstruktur**: jika menggunakan `text.format` dengan `json_schema`, `json.loads(resp.output_text)` berhasil dan cocok dengan skema.
-- [ ] **Loop panggilan alat**: jika alat digunakan, model mengeluarkan panggilan alat, aplikasi mengeksekusinya, dan permintaan tindak lanjut mengembalikan `output_text` final (tidak terjadi loop tanpa akhir).
-- [ ] **Paritas Async**: jika `AsyncAzureOpenAI` digunakan, ekuivalennya `AsyncOpenAI` bekerja dengan `await`.
-- [ ] **Tingkat kesalahan**: tidak ada error 400/401/404 baru dibandingkan baseline sebelum migrasi.
+- [ ] **Penyelesaian dasar**: non-streaming `responses.create` mengembalikan `output_text`.
+- [ ] **Kesetaraan streaming**: jika kode asli menggunakan streaming, kode yang dimigrasikan melakukan streaming dan menghasilkan `response.output_text.delta` peristiwa dengan delta yang tidak kosong.
+- [ ] **Output terstruktur**: jika menggunakan `text.format` dengan `json_schema`, `json.loads(resp.output_text)` berhasil dan sesuai dengan skema.
+- [ ] **Siklus pemanggilan tool**: jika tool digunakan, model mengeluarkan pemanggilan tool, aplikasi menjalankannya, dan permintaan tindak lanjut mengembalikan `output_text` (tanpa putaran tak terbatas).
+- [ ] **Kesetaraan asinkron**: jika `AsyncAzureOpenAI` digunakan, `AsyncOpenAI` padanannya berfungsi dengan `await`.
+- [ ] **Tingkat kesalahan**: tidak ada kesalahan 400 baru/401/atau 404 dibandingkan dengan tolok ukur sebelum migrasi.
 
-### Hasil yang diserahkan
+### Hasil yang harus diserahkan
 
-- Ringkasan mencakup file yang diedit, hitungan situs panggilan warisan sebelum/sesudah, dan langkah selanjutnya.
-- Perubahan hanya di pohon kerja (tanpa commit).
+- Ringkasan mencakup file yang diedit, jumlah sebelum/dan sesudah untuk titik pemanggilan API lama, serta langkah berikutnya.
+- Perubahan hanya berupa edit di working tree (tanpa commit).
 
 ---
 
@@ -412,9 +411,9 @@ Untuk pemecahan masalah error dan gotcha, lihat [troubleshooting.md](./reference
 
 ## Referensi
 
-- [Cheat Sheet — semua potongan kode](./references/cheat-sheet.md)
-- [Test Migration — mock, snapshot, assertions](./references/test-migration.md)
-- [Troubleshooting — error, tabel risiko, gotcha](./references/troubleshooting.md)
+- [Lembar Contekan — semua cuplikan kode](./references/cheat-sheet.md)
+- [Migrasi Pengujian — mock, snapshot, asersi](./references/test-migration.md)
+- [Pemecahan Masalah — kesalahan, tabel risiko, hal yang perlu diperhatikan](./references/troubleshooting.md)
 - [detect_legacy.py — pemindai otomatis](../../../../../.agents/skills/azure-openai-to-responses/scripts/detect_legacy.py)
 - [Azure OpenAI Starter Kit](https://aka.ms/openai/start)
 - [Dokumentasi Azure OpenAI Responses API](https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/responses)

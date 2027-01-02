@@ -1,28 +1,32 @@
-# TODO: Underhållaren av detta repo har ännu inte redigerat denna fil
+# ATT GÖRA: Den som underhåller det här kodförrådet har ännu inte redigerat den här filen
 
-**REPO OWNER**: Vill du ha Customer Service & Support (CSS) för detta produkt/projekt?
+**KODFÖRRÅDETS ÄGARE**: Vill du ha kundtjänst och support (CSS) support för den här produkten/projekt?
 
-- **Ingen CSS-support:** Fyll i denna mall med information om hur man rapporterar problem och får hjälp.
-- **Ja till CSS-support:** Fyll i ett intagningsformulär på [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS kommer att samarbeta med dig/hjälpa dig att bestämma nästa steg.
-- **Osäker?** Fyll i ett intagningsformulär som om svaret vore "Ja". CSS hjälper dig att bestämma.
+- **Ingen CSS-support:** Fyll i den här mallen med information om hur du rapporterar problem och får hjälp.
+- **Ja, CSS-support:** Fyll i ett intagningsformulär på [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS hjälper dig att/avgöra nästa steg.
+- **Osäker?** Fyll i ett intagningsformulär som om svaret vore ”Ja”. CSS hjälper dig att bestämma.
 
-*Ta sedan bort denna första rubrik från denna SUPPORT.MD-fil innan du publicerar ditt repo.*
+*Ta sedan bort den här första rubriken från SUPPORT.MD-filen innan du publicerar kodförrådet.*
 
 ## Support
 
-## Hur man rapporterar problem och får hjälp  
+## Så rapporterar du problem och får hjälp  
 
-Detta projekt använder GitHub Issues för att spåra buggar och funktionsförfrågningar. Sök gärna bland befintliga
-ärenden innan du skapar nya för att undvika dubbletter. För nya ärenden, skapa en ny Issue för din bugg eller
-funktionsförfrågan.
+Det här projektet använder GitHub Issues för att hålla reda på buggar och funktionsförfrågningar. Sök bland befintliga
+ärenden innan du skickar in nya, så att du undviker dubbletter. För nya ärenden skickar du in din buggrapport eller
+funktionsförfrågan som ett nytt ärende.
 
-För hjälp och frågor om hur man använder detta projekt, vänligen **REPO MAINTAINER: INFÖR INSTRUKTIONER HÄR
-FÖR HUR MAN KONTAKTAR REPO-ÄGARE ELLER GEMENSKAPEN FÖR HJÄLP. KAN VARA EN STACK OVERFLOW-TAGG ELLER ANNAN
-KANAL. VAR KOMMER DU ATT HJÄLPA FOLK?**.
+Om du behöver hjälp eller har frågor om hur du använder det här projektet kan du **KODFÖRRÅDETS UNDERHÅLLSANSVARIGE: LÄGG INSTRUKTIONER HÄR
+OM HUR DU KONTAKTAR KODFÖRRÅDETS ÄGARE ELLER GEMENSKAPEN FÖR ATT FÅ HJÄLP. DET KAN VARA EN STACK OVERFLOW-TAGG ELLER EN ANNAN
+KANAL. VAR KOMMER DU ATT HJÄLPA MÄNNISKOR?**.
 
-## Microsoft Support Policy  
+## Microsofts supportpolicy  
 
-Support för detta **PROJECT or PRODUCT** är begränsad till de resurser som listas ovan.
+Support för det här **PROJEKTET eller PRODUKTEN** är begränsad till resurserna som anges ovan.
 
-**Ansvarsfriskrivning**:  
-Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, vänligen observera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår vid användning av denna översättning.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Ansvarsfriskrivning**:
+Detta dokument har översatts med hjälp av AI-översättningstjänsten [Co-op Translator](https://github.com/Azure/co-op-translator). Även om vi strävar efter noggrannhet, var vänlig notera att automatiska översättningar kan innehålla fel eller brister. Det ursprungliga dokumentet på dess modersmål bör betraktas som den auktoritativa källan. För kritisk information rekommenderas professionell mänsklig översättning. Vi ansvarar inte för några missförstånd eller feltolkningar som uppstår till följd av användningen av denna översättning.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: Sök i officiell Microsoft-dokumentation för att hitta begrepp, handledningar
-  och kodexempel inom Azure, .NET, Agent Framework, Aspire, VS Code, GitHub med mera.
-  Använder Microsoft Learn MCP som standard, med Context7 och Aspire MCP för innehåll
-  som finns utanför learn.microsoft.com.
 ---
 # Microsoft Docs
 
-Forskningsfärdighet för Microsofts teknologiekosystem. Täcker learn.microsoft.com och dokumentation som finns utanför detta (VS Code, GitHub, Aspire, Agent Framework-repositorier).
+Researchfärdighet för Microsofts teknikekosystem. Täcker learn.microsoft.com och dokumentation som finns utanför den (VS Code-, GitHub- och Aspire-repon samt Agent Framework-repon).
 
 ---
 
 ## Standard: Microsoft Learn MCP
 
-Använd dessa verktyg för **allt på learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows och mer. Detta är det primära verktyget för de allra flesta Microsoft-dokumentationsfrågor.
+Använd dessa verktyg för **allt på learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows och mer. Det här är det primära verktyget för de allra flesta frågor om Microsoft-dokumentation.
 
 | Verktyg | Syfte |
 |------|---------|
-| `microsoft_docs_search` | Sök på learn.microsoft.com — koncept, guider, handledningar, konfiguration |
-| `microsoft_code_sample_search` | Hitta fungerande kodexempel från Learn-dokumentation. Använd `language` (`python`, `csharp`, osv.) för bästa resultat |
-| `microsoft_docs_fetch` | Hämta komplett sidinnehåll från en specifik URL (när utdrag från sök inte räcker) |
+| `microsoft_docs_search` | Sök på learn.microsoft.com — begrepp, guider, självstudier och konfiguration |
+| `microsoft_code_sample_search` | Hitta fungerande kodexempel från Learn-dokumentationen. Ange `language` (`python`, `csharp`, osv.) för bästa resultat |
+| `microsoft_docs_fetch` | Hämta hela sidinnehållet från en specifik URL (när sökutdragen inte räcker) |
 
-Använd `microsoft_docs_fetch` efter sökning när du behöver kompletta handledningar, alla konfigurationsalternativ eller när sökutdrag är avkortade.
+Använd `microsoft_docs_fetch` efter sökningen när du behöver fullständiga självstudier, alla konfigurationsalternativ eller när sökutdragen är avkortade.
 
 ---
 
-## Undantag: När man ska använda andra verktyg
+## Undantag: När du ska använda andra verktyg
 
-Följande kategorier finns **utanför** learn.microsoft.com. Använd det angivna verktyget istället.
+Följande kategorier finns **utanför** learn.microsoft.com. Använd det angivna verktyget i stället.
 
 ### Aspire — Använd Aspire MCP Server (föredras) eller Context7
 
-Aspire-dokumentation finns på **aspire.dev**, inte på Learn. Det bästa verktyget beror på din Aspire CLI-version:
+Aspire-dokumentationen finns på **aspire.dev**, inte Learn. Vilket verktyg som passar bäst beror på din version av Aspire CLI:
 
-**CLI 13.2+** (rekommenderas) — Aspire MCP-servern inkluderar inbyggda sökverktyg för dokumentation:
+**CLI 13.2+** (rekommenderas) — Aspire MCP-servern innehåller inbyggda verktyg för dokumentsökning:
 
 | MCP-verktyg | Beskrivning |
 |----------|-------------|
-| `list_docs` | Listar all tillgänglig dokumentation från aspire.dev |
-| `search_docs` | Viktad lexikalisk sökning över aspire.dev:s innehåll |
-| `get_doc` | Hämtar ett specifikt dokument via slug |
+| `list_docs` | Visar all tillgänglig dokumentation från aspire.dev |
+| `search_docs` | Viktad lexikal sökning i innehåll på aspire.dev |
+| `get_doc` | Hämtar ett specifikt dokument utifrån dess slug |
 
-Dessa ingår i Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). För att uppdatera: `aspire update --self --channel daily`.
+Dessa ingår i Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Så här uppdaterar du: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP-servern erbjuder integreringsuppslag (`list_integrations`, `get_integration_docs`) men **ingen** dokumentsökning. Återgå till Context7:
+**CLI 13.1** — MCP-servern erbjuder uppslagning av integrationer (`list_integrations`, `get_integration_docs`) men **inte** dokumentsökning. Använd Context7 i stället:
 
 | Biblioteks-ID | Används för |
 |---|---|
-| `/microsoft/aspire.dev` | Primärt — guider, integrationer, CLI-referens, distribution |
-| `/microsoft/aspire` | Körningens källkod — API-internals, implementationsdetaljer |
+| `/microsoft/aspire.dev` | Primärt — guider, integrationer, CLI-referens och distribution |
+| `/microsoft/aspire` | Källkod för körmiljön — API-interna delar och implementeringsdetaljer |
 | `/communitytoolkit/aspire` | Community-integrationer — Go, Java, Node.js, Ollama |
 
 ### VS Code — Använd Context7
 
-VS Code-dokumentationen finns på **code.visualstudio.com**, inte på Learn.
+VS Code-dokumentationen finns på **code.visualstudio.com**, inte Learn.
 
 | Biblioteks-ID | Används för |
 |---|---|
-| `/websites/code_visualstudio` | Användardokumentation — inställningar, funktioner, felsökning, fjärrutveckling |
-| `/websites/code_visualstudio_api` | Tilläggs-API — webviews, TreeViews, kommandon, bidragspunkter |
+| `/websites/code_visualstudio` | Användardokumentation — inställningar, funktioner, felsökning och fjärrutveckling |
+| `/websites/code_visualstudio_api` | Tilläggs-API — webbvyer, TreeViews, kommandon och utökningspunkter |
 
 ### GitHub — Använd Context7
 
-GitHub-dokumentation finns på **docs.github.com** och **cli.github.com**.
+GitHub-dokumentationen finns på **docs.github.com** och **cli.github.com**.
 
 | Biblioteks-ID | Används för |
 |---|---|
-| `/websites/github_en` | Actions, API, repos, säkerhet, administration, Copilot |
+| `/websites/github_en` | Actions, API, repon, säkerhet, administration och Copilot |
 | `/websites/cli_github` | GitHub CLI (`gh`) kommandon och flaggor |
 
 ### Agent Framework — Använd Learn MCP + Context7
 
-Agent Framework-handledningar finns på learn.microsoft.com (använd `microsoft_docs_search`), men **GitHub-repot** har API-nivådetaljer som ofta är före de publicerade dokumenten — särskilt DevUI REST API-referens, CLI-alternativ och .NET-integration.
+Självstudier för Agent Framework finns på learn.microsoft.com (använd `microsoft_docs_search`), men **GitHub-repot** innehåller API-detaljer som ofta är mer aktuella än den publicerade dokumentationen — särskilt referensen för DevUI REST API, CLI-alternativ och .NET-integrering.
 
 | Biblioteks-ID | Används för |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Handledningar — DevUI-guider, spårning, arbetsflödsorkestrering |
-| `/microsoft/agent-framework` | API-detaljer — DevUI REST-endpoints, CLI-flaggor, autentisering, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Självstudier — DevUI-guider, spårning och arbetsflödesorkestrering |
+| `/microsoft/agent-framework` | API-detaljer — DevUI REST-slutpunkter, CLI-flaggor, autentisering och .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI tips:** Fråga Learn-webbplatsens källa efter instruktionsguider, sedan repots källa för API-nivåsärskilda detaljer (endpoint-scheman, proxykonfiguration, autentiseringstoken).
+**DevUI-tips:** Fråga Learn-webbplatsens källa om guider med instruktioner och därefter repots källa om API-detaljer (slutpunktsscheman, proxykonfiguration och autentiseringstoken).
 
 ---
 
-## Context7 Setup
+## Konfigurera Context7
 
-För varje Context7-fråga, lös bibliotekets ID först (en gång per session):
+För alla Context7-frågor måste du först slå upp biblioteks-ID:t (en gång per session):
 
-1. Anropa `mcp_context7_resolve-library-id` med teknologinamnet
+1. Anropa `mcp_context7_resolve-library-id` med teknikens namn
 2. Anropa `mcp_context7_query-docs` med det returnerade biblioteks-ID:t och en specifik fråga
 
 ---
 
-## Att skriva effektiva frågor
+## Skriv effektiva frågor
 
-Var specifik — inkludera version, avsikt och språk:
+Var specifik — ange version, avsikt och språk:
 
 ```
 # ❌ Too broad
@@ -109,10 +105,10 @@ Var specifik — inkludera version, avsikt och språk:
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-Inkludera kontext:
-- **Version** när relevant (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Uppgiftsavsikt** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Språk** för polyglotta dokument (`Python`, `TypeScript`, `C#`)
+Ta med sammanhang:
+- **Version** när det är relevant (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **Uppgiftens avsikt** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Språk** för dokumentation på flera språk (`Python`, `TypeScript`, `C#`)
 
 ---
 

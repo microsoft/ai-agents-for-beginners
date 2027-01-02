@@ -1,85 +1,101 @@
 ---
 name: testing-course-samples
-description: ប្រើនៅពេលត្រូវបានស្នើឱ្យផ្ទៀងផ្ទាត់ ពិសោធន៍ ពិសោធន៍ស្ពឹក ឬរត់សៀវភៅកំណត់ត្រានិងគំរូកូដនៃវគ្គសិក្សាពីលើការកំណត់
-  Microsoft Foundry / Azure OpenAI ដែលកំពុងដំណើរការ។ គ្របដណ្ដប់ការតំឡើងបរិយាកាស (.env,
-  az login, packages), កម្មវិធីរត់ scripts/validate-notebooks.ps1, ការបកស្រាយលទ្ធផល
-  PASS/FAIL, និងមេរៀនណាដែលត្រូវការធនធានបន្ថែម (Azure AI Search, GitHub MCP, Foundry
-  Local, Playwright)।
 ---
-# ការធ្វើតេស្តគំរូវគ្គសិក្សា
+# ការសាកល្បងគំរូមេរៀន
 
-ផ្ទៀងផ្ទាត់ថា សៀវភៅកំណត់ត្រាបង្រៀននិងគំរូកូដរត់បានលើការតំឡើង Microsoft Foundry / Azure OpenAI ត៌មានជាក់លាក់មួយ។ ឃ្លាំងកូដផ្ដល់ឧបករណ៌ដំណើរការនៅ
+ផ្ទៀងផ្ទាត់ថា notebook មេរៀន និងគំរូកូដដំណើរការជាមួយ
+Microsoft Foundry / ការរៀបចំ Azure OpenAI ដែលកំពុងដំណើរការ។ ឃ្លាំងនេះមានកម្មវិធី runner នៅ
 [`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) ដែល
-អនុវត្តសៀវភៅកំណត់ត្រា Python ទាំងអស់ដោយគ្មានការបង្ហាញ UI និងបោះពុម្ពមាត្រលេខ PASS/FAIL។
+ដំណើរការ notebook Python ទាំងអស់ដោយគ្មាន UI ហើយបង្ហាញតារាង PASS/FAIL។
 
+## ពេលណាគួរប្រើ
+- «ផ្ទៀងផ្ទាត់ notebook ទាំងអស់ / និងគំរូជាមួយការជាវ Azure របស់ខ្ញុំ»។
+- «សាកល្បងដំណើរការវគ្គសិក្សាបន្ទាប់ពីដំឡើងកំណែ package ឬប្ដូរ model»។
+- «តើមេរៀនណាខ្លះនៅតែដំណើរការបាន / ឬបរាជ័យនៅក្នុងបរិស្ថាន live?»។
 
-- "ផ្ទៀងផ្ទាត់សៀវភៅកំណត់ត្រា / គំរូទាំងអស់នៅលើការជាវ Azure របស់ខ្ញុំ។"
-- "ធ្វើតេស្តសម្រាប់ការបើកវគ្គបណ្តុះបណ្តាល បន្ទាប់ពីធ្វើបច្ចុប្បន្នភាពកញ្ចប់ឬប្ដូរម៉ូដែល។"
-- "មេរៀនណាដែលនៅតែឆ្លងតេស្ត / បរាជ័យនៅលើប្រព័ន្ធតូច?"
+សូម **កុំ** ប្រើវាសម្រាប់ AI Smoke Test GitHub Action (ដែលផ្ទៀងផ្ទាត់ *ដែលបានដាក់ពង្រាយ*
+ភ្នាក់ងារដែលបានបង្ហោះ — សូមមើល [`tests/README.md`](../../../tests/README.md))។ ជំនាញនេះ
+ដំណើរការ notebook នៅលើម៉ាស៊ីនមូលដ្ឋាន។
 
+## តម្រូវការជាមុន (ដែលត្រូវពិនិត្យជាមុន)
+មុនពេលចាប់ផ្ដើម Python ឬដំឡើង dependency សូមពិនិត្យ runner និង
+មាតិកានៃ notebook នីមួយៗដែលអ្នកគ្រោងនឹងដំណើរការ។ ប្រើ `-List` ដើម្បីមើលការជ្រើសរើសជាមុន
+ដោយមិនចាប់ផ្ដើម Python។ កុំដំណើរការ branch របស់ PR ដែលមិនទាន់បានពិនិត្យ ឬ clone ដែលត្រូវបានកែប្រែ
+នៅក្នុងបរិស្ថានដែលមានព័ត៌មានសម្គាល់សម្រាប់ចូលប្រើ។
 
-កុំប្រើនេះសម្រាប់សកម្មភាព AI Smoke Test GitHub (ដែលធ្វើការត្រួតពិនិត្យ *បានបញ្ចូន*
-អ្នកតំណាងដែលភ្ជាប់រួច — មើល [`tests/README.md`](../../../tests/README.md))។ ជំនាញនេះ
-ប្រតិបត្ដិការវិចសៀវបណ្ណនៅក្នុងកន្លែង។
-
-## លក្ខខណ្ឌមុន (ត្រួតពិនិត្យមុន)
-1. **Python 3.12+** ជាមួយ deps តាមវគ្គ៖ `python -m pip install -r requirements.txt`
-   បូកបន្ថែមអ្នកប្រតិបត្ដិការ៖ `python -m pip install nbconvert ipykernel`។
-2. **`.env` នៅឬបាតដើម repo** (ចម្លងពី [`.env.example`](../../../../../.env.example)) ជាមួយយ៉ាងហោចណាស់៖
-   - `AZURE_AI_PROJECT_ENDPOINT` — ចំណុចបញ្ចប់ផែនការរបស់ Foundry
+1. **Python 3.12+** ជាមួយ dependency របស់វគ្គសិក្សា៖ `python -m pip install -r requirements.txt`
+   បូករួមទាំងកម្មវិធី executor៖ `python -m pip install nbconvert ipykernel`.
+2. **`.env` នៅថត root របស់ឃ្លាំង** (ចម្លងពី [`.env.example`](../../../../../.env.example)) ដែលមានយ៉ាងហោចណាស់៖
+   - `AZURE_AI_PROJECT_ENDPOINT` — endpoint របស់គម្រោង Foundry
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — ការដាក់បង្ហាញមិនត្រូវបានចាកចេញ (ឧ. `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — deployment ដែលមិនត្រូវបានលែងប្រើ (ឧទាហរណ៍ `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) និង `AZURE_OPENAI_DEPLOYMENT`
-     សម្រាប់មេរៀនដែលហៅ Azure OpenAI តាមរយៈផ្ទាល់ (មេរៀន 06, 02-azure-openai, 14 handoff/human-loop)។
-3. **`az login`** បានបញ្ចប់ — គំរូត្រូវបាន Authenticate ជាមួយ `AzureCliCredential` (Entra ID, keyless)។
-4. ត្រួតពិនិត្យមើលការដាក់បង្ហាញម៉ូដែលមានអត់៖
-   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`។
+     សម្រាប់មេរៀនដែលហៅ Azure OpenAI ដោយផ្ទាល់ (មេរៀន 06, 02-azure-openai, 14 handoff/human-loop).
+3. **`az login`** បានបញ្ចប់ — គំរូផ្ទៀងផ្ទាត់អត្តសញ្ញាណដោយប្រើ `AzureCliCredential` (Entra ID ដោយមិនប្រើសោ).
+4. ផ្ទៀងផ្ទាត់ថា model deployment មានស្រាប់៖
+   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## ការប្រតិបត្ដិការត្រួតពិនិត្យ
+## ការដំណើរការការផ្ទៀងផ្ទាត់
 ```powershell
-# All Python notebooks (skips .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# A single lesson, with a longer per-cell timeout
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Just list what would run (no execution)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Explicit interpreter (if `python` is not on PATH, e.g. Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-ស្គ្រីបនិពន្ធចម្លងបានអនុវត្ត, កំណត់ត្រាបានភាគNotebook, និង `results.json` ទៅ
-`$env:TEMP\aiab-nbval` ហើយចាកចេញជាមួយចំនួនជំហានបរាជ័យ។
+ការដំណើរការនឹងបរាជ័យដោយសុវត្ថិភាព ប្រសិនបើគ្មាន `-TrustSelectedNotebooks` និងការជ្រើសរើស
+(`-Filter`, `-Only`ឬ `-All`). `-All` មិនអាចប្រើរួមគ្នាជាមួយតម្រងជ្រើសរើសបានទេ។
+តម្រងគ្រាន់តែជួយសម្រួលការជ្រើសរើសប៉ុណ្ណោះ មិនមែនជាព្រំដែនសុវត្ថិភាពទេ។ អក្សរជំនួសទូលំទូលាយអាច
+រួមបញ្ចូល notebook ដែលទើបត្រូវបានបន្ថែម។ សូមពិនិត្យមាតិកាដែលបានជ្រើស មិនមែនត្រឹមតែឈ្មោះឯកសារទេ។
 
-ជំហានបរាជ័យបណ្តោះអាសន្ន (កំណត់អត្រា HTTP 429 អ្នកជាវចែករំលែក, ការខូច token `AzureCliCredential` តិចតួច, ឬការបញ្ចប់ពេលវេលា) ត្រូវបានព្យាយាមឡើងវិញដោយស្វ័យប្រវត្តិ
-(`-Retries`, លំនាំដើម 2, ជាមួយការផ្តាច់ `-RetryDelaySeconds`, លំនាំដើម 20)។ ប្រសិនបើ
-ការដាក់ម៉ូដែលត្រូវបាន 429 ជាប្រចាំ, សូមពិនិត្យ quota TPM GlobalStandard
-នៃការជាវ (`az cognitiveservices usage list -l <region>`) — ការលើកសមត្ថភាពនៃការដាក់បង្ហាញតែមួយមិនជួយប្រសិនបើ quota *ជាវ* ត្រូវបានប្រើប្រាស់។
+ការទទួលស្គាល់ការជឿទុកចិត្តនេះ **មិនមែនជាបរិស្ថានដាច់ដោយឡែកទេ**, ជាការពិនិត្យហត្ថលេខា ឬជាការធានាថា
+notebook មានសុវត្ថិភាពទេ។ កូដក្នុង notebook ដំណើរការដោយសិទ្ធិអ្នកប្រើរបស់អ្នក ហើយអាចចូលប្រើ
+ឯកសារដែលអាចអានបាន (រួមទាំង `.env`)អថេរបរិស្ថានដែលបានទទួលមកពីដំណើរការមេ ធនធានបណ្ដាញ
+និងព័ត៌មានសម្គាល់ Azure ដែលមានស្រាប់។ Notebook ដែលបានតាមដាន ឬ Git tree ស្អាត
+មិនមែនជាភស្តុតាងនៃការជឿទុកចិត្តទេ។ Runner ដែលត្រូវបានកែប្រែដោយចេតនាអាក្រក់ អាចដកច្រកត្រួតពិនិត្យរបស់ខ្លួនចេញបាន។
+ប្រើ runner ដែលគួរឱ្យទុកចិត្ត និងការបំបែកបរិស្ថានដែលអនុវត្តដោយឡែក ដោយគ្មានព័ត៌មានសម្គាល់ ឬ
+mount ដែលមានទិន្នន័យរសើប ប្រសិនបើអ្នកត្រូវពិនិត្យ ឬដំណើរការកូដដែលមិនគួរឱ្យទុកចិត្តពិតប្រាកដ។
 
+ស្គ្រីបសរសេរច្បាប់ចម្លងដែលបានដំណើរការ កំណត់ហេតុតាម notebook និង `results.json` ទៅកាន់
+`$env:TEMP\aiab-nbval` ហើយបញ្ចប់ដោយចំនួននៃការបរាជ័យ។
 
+ការបរាជ័យបណ្ដោះអាសន្ន (ដែនកំណត់ HTTP 429 របស់ការជាវដែលប្រើរួមគ្នា ការរអាក់រអួលម្តងម្កាលនៃ
+`AzureCliCredential` token ឬការអស់ពេល) នឹងត្រូវបានសាកល្បងម្ដងទៀតដោយស្វ័យប្រវត្តិ
+(`-Retries`ចំនួនលំនាំដើម 2 ដង ជាមួយនឹង `-RetryDelaySeconds` ចន្លោះពេលរង់ចាំកើនឡើង ជាលំនាំដើម 20)។ ប្រសិនបើ
+model deployment តែងតែជួប 429 សូមពិនិត្យកូតា GlobalStandard
+TPM (`az cognitiveservices usage list -l <region>`) — ការបង្កើនសមត្ថភាពរបស់
+deployment តែមួយមិនអាចជួយបានទេ នៅពេលដែលកូតា *របស់ការជាវ* បានអស់។
 
-- `PASS` — វិចសៀវបណ្ណបានរត់លង្កតបញ្ចប់ដោយគ្មានកំហុសគ្រាប់កោសិកា។
-- `FAIL` — បន្ទាត់ `*Error` / `*Exception` ជួរដំបូងត្រូវបានបង្ហាញ; បើក
-  `log_*.txt` ត្រូវគ្នាក្នុងកន្លែងលទ្ធផលសម្រាប់ការត្រួតពិនិត្យពេញលេញ។
-- ការបរាជ័យតែមួយនៃវិចសៀវបណ្ណត្រូវបានដាក់កំណត់ដោយ `-Timeout` (ក្នុងមួយគ្រាប់កោសិកា), ដូច្នេះគ្រាប់កោសិកាដែលមានមនុស្សនៅក្នុងលំនាំមិនសកម្មបង្ហាញជា `StdinNotImplementedError` មិនមែននៅក្នុងស្ថានភាពរង់ចាំទេ។
+## ការបកស្រាយលទ្ធផល
+- `PASS` — notebook ដំណើរការចប់ដោយគ្មានកំហុសក្នុង cell ណាមួយ។
+- `FAIL` — បន្ទាត់ `*Error` / `*Exception` ដំបូងត្រូវបានបង្ហាញ។ បើកឯកសារដែលត្រូវគ្នានៅ
+  `log_*.txt` ក្នុងថតលទ្ធផល ដើម្បីមើល traceback ពេញលេញ។
+- ការបរាជ័យរបស់ notebook មួយត្រូវបានកំណត់ដោយ `-Timeout` (ក្នុងមួយ cell)ដូច្នេះ cell ដែលគាំង
+  human-in-the-loop នឹងបង្ហាញជា `StdinNotImplementedError` ជំនួសឱ្យការគាំងដោយមិនបញ្ចប់។
 
-## មេរៀនដែលត្រូវការពាណិជ្ជកម្មបន្ថែម (រំពឹងថាបរាជ័យដោយគ្មានវា)
-
+## មេរៀនដែលត្រូវការធនធានបន្ថែម (រំពឹងថានឹងបរាជ័យ បើគ្មានធនធានទាំងនេះ)
+| មេរៀន | តម្រូវការបន្ថែម |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, key) — មានផ្លូវ fallback ក្នុងចំណោមនាទីមួយ |
-| 11 MCP / GitHub | ម៉ាស៊ីនបម្រើ GitHub MCP + PAT |
-| 13 memory (cognee) | `cognee` ត្រូវបានកំណត់ជាមួយអ្នកផ្គត់ផ្គង់ម៉ូដែល |
-| 15 browser-use | កម្មវិធីរុករក Playwright ត្រូវបានដំឡើង (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry Local runtime + ម៉ូដែល Qwen ដែលបានទាញយក (នៅលើឧបករណ៍, គ្មានវេប) |
-| `*-dotnet-*` notebooks | កឺរណែល .NET Interactive (មិនបានរួមបញ្ចូលដោយលំនាំដើម; ប្រើ `-IncludeDotnet`) |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`ដែលជាសោ) — មានផ្លូវបម្រុងដែលរក្សាទុកទិន្នន័យក្នុងអង្គចងចាំ |
+| 11 MCP / GitHub | ម៉ាស៊ីនមេ GitHub MCP + PAT |
+| 13 memory (cognee) | `cognee` កំណត់រចនាសម្ព័ន្ធជាមួយអ្នកផ្ដល់ model |
+| 15 browser-use | បានដំឡើង browser របស់ Playwright (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Local runtime + model Qwen ដែលបានទាញយក (ដំណើរការលើឧបករណ៍ ដោយមិនប្រើ cloud) |
+| `*-dotnet-*` notebook | ខឺណែល .NET Interactive (ត្រូវបានដកចេញតាមលំនាំដើម; ប្រើ `-IncludeDotnet`) |
 
-## ការរាយការណ៍ត្រឡប់មកវិញ
-
-## រាយការណ៍ត្រឡប់វិញ
-សង្ខេបជាតារាង PASS/FAIL ក្រុមតាមមេរៀន។ បំបែកការកើនឡើងពិតប្រាកដ
-(កំហុសកូដ/កំណត់រចនាសម្ព័ន្ធត្រូវបានជួសជុល) ពីចន្លោះបរិស្ថាន (គណនី Search/Foundry Local/PAT ខ្វះ),
-ហើយយោងនៅ `log_*.txt` ដែលបរាជ័យសម្រាប់ជំហរបរាជ័យពិតប្រាកដនីមួយៗ។
+## ការរាយការណ៍លទ្ធផល
+សង្ខេបជាតារាង PASS/FAIL ដោយបែងចែកតាមមេរៀន។ បំបែកការខូចខាតពិតប្រាកដ
+(នៃកូដ/និងកំហុស config ដែលត្រូវកែ) ចេញពីបញ្ហាបរិស្ថានដែលខ្វះខាត (ដូចជា Search ដែលបាត់/Foundry Local/PAT),
+ហើយយោងទៅកាន់ `log_*.txt` សម្រាប់ការបរាជ័យពិតប្រាកដនីមួយៗ។
 
 ---
 

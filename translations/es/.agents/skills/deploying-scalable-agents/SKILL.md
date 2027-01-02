@@ -4,91 +4,91 @@ license: MIT
 ---
 # Implementación de agentes escalables con Microsoft Foundry
 
-> Habilidad complementaria para [Lección 16 – Implementación de agentes escalables](../../../16-deploying-scalable-agents/README.md).
-> Úsala para ayudar a un alumno a pasar un agente de prototipo a una implementación
-> de producción escalable y observable. Fundamenta cada recomendación en el contenido de la lección y
-> el cuaderno ejecutable; no inventes API de Foundry.
+> Recurso complementario para [Lección 16: Implementación de agentes escalables](../../../16-deploying-scalable-agents/README.md).
+> Úsalo para ayudar a un alumno a llevar un agente del prototipo a una implementación escalable y
+> observable en producción. Fundamenta cada recomendación en el contenido de la lección y
+> en el cuaderno ejecutable; no inventes API de Foundry.
 
 ## Activadores
 
 Activa esta habilidad cuando un alumno quiera:
-- Implementar un agente en Microsoft Foundry como **agente hospedado** y hacer que tenga versiones y sea observable.
-- Elegir entre los patrones de implementación **alojado en el cliente, agente hospedado y flujo de trabajo de agentes**.
-- Añadir **enrutamiento de modelos**, **almacenamiento en caché de respuestas** o **concurrencia acotada** para controlar la latencia y el costo.
+- Implementar un agente en Microsoft Foundry como agente **alojado** y hacerlo versionado y/observable.
+- Elegir entre patrones de implementación **alojados en el cliente, como agente alojado y como flujo de trabajo de agentes** .
+- Añadir **enrutamiento de modelos**, **almacenamiento en caché de respuestas**, o **concurrencia limitada** para controlar la latencia y el costo.
 - Añadir una **barrera de evaluación** para impedir que se publique una versión defectuosa del agente.
-- Añadir un paso de **aprobación con intervención humana** para acciones de alto riesgo.
+- Añadir un paso de **aprobación con intervención humana** para las acciones de alto riesgo.
 - Instrumentar un agente con trazas de **OpenTelemetry** para la observabilidad en producción.
-- **Probar rápidamente** un agente implementado como barrera rápida posterior a la implementación.
+- **Probar** un agente implementado con una prueba rápida posterior a la implementación.
 
 ## Modelo mental básico
 
-Un agente de producción consiste en su mayor parte en el esqueleto operativo *alrededor* del modelo (aproximadamente el 80 %),
-no en el modelo en sí. Asocia cada recomendación con una de estas preocupaciones:
+Un agente de producción consiste principalmente en el esqueleto operativo *que rodea* al modelo (~80%),
+no en el modelo mismo. Relaciona cada recomendación con una de estas áreas:
 
-| Preocupación | De prototipo a producción |
+| Área | Del prototipo a producción |
 |---------|------------------------|
-| Hospedaje | cuaderno → servicio hospedado con versiones |
-| Identidad | tu `az login` → identidad administrada + RBAC con ámbito |
-| Estado | en memoria → almacén externo de hilos/memoria |
-| Errores | rastreo de errores → reintentos, alternativas, alertas |
-| Costo | «unos centavos» → seguimiento, enrutamiento, almacenamiento en caché, presupuestos |
-| Calidad | evaluación a simple vista → barrera de evaluación automatizada |
-| Confianza | tú apruebas → directiva + intervención humana |
+| Alojamiento | cuaderno → servicio alojado con versiones |
+| Identidad | tu `az login` → identidad administrada + RBAC con alcance limitado |
+| Estado | en memoria → almacén externo de memoria/de hilos |
+| Fallas | rastreo de pila → reintentos, alternativas, alertas |
+| Costo | «unos pocos centavos» → seguimiento, enrutamiento, almacenamiento en caché y presupuestos |
+| Calidad | evaluación visual → barrera de evaluación automatizada |
+| Confianza | tú apruebas → políticas + intervención humana |
 
 ## Patrones de implementación (elige uno o combínalos)
 
-1. **Alojado en el cliente** — el bucle de razonamiento se ejecuta en tu proceso. Máximo control; tú gestionas el escalado y el estado.
-2. **Agente hospedado (Foundry Agent Service)** — Foundry aloja el bucle, almacena los hilos, aplica RBAC y la seguridad del contenido, y muestra el agente en el portal. Menos control, mucha menos carga operativa.
-3. **Flujo de trabajo de agentes** — varios agentes/herramientas se combinan en un grafo con ramificaciones, nodos de aprobación y puntos de control duraderos.
+1. **Alojado en el cliente** : el ciclo de razonamiento se ejecuta en tu proceso. Control máximo; tú gestionas el escalado y el/estado.
+2. **Agente alojado (Foundry Agent Service)** : Foundry aloja el ciclo, almacena los hilos, aplica RBAC y la/seguridad del contenido, y muestra el agente en el portal. Menos control, pero mucha menos carga operativa.
+3. **Flujo de trabajo de agentes** : varios agentes y/herramientas se combinan en un grafo con bifurcaciones, nodos de aprobación y puntos de control duraderos.
 
-## Ciclo de vida (el ciclo para poner un agente en producción)
+## Ciclo de vida (el ciclo que lleva un agente a producción)
 
 `create → version → evaluate (gate) → deploy hosted → observe online → collect failures → repeat`.
-**La evaluación sin conexión es una barrera, no algo que se deja para el final** — una versión no se publica
+**La evaluación sin conexión es una barrera, no algo que se deja para después** : una versión no se publica
 a menos que supere el umbral. La observabilidad en línea devuelve los fallos reales
 al conjunto de pruebas sin conexión.
 
-## Palancas de escalado y costo (por orden de prioridad)
+## Medidas para escalar y reducir costos (por orden de prioridad)
 
-1. **Ajusta el tamaño del modelo** — usa el modelo más pequeño que supere la barrera de evaluación.
-2. **Enruta según la complejidad** — modelo pequeño/rápido para solicitudes simples, modelo grande para razonamiento real (clasificador propio o Foundry Model Router).
-3. **Almacena en caché** — atiende solicitudes casi duplicadas sin llamar a un modelo.
-4. **Diseño sin estado + concurrencia acotada** — externaliza el estado; reintenta con espera progresiva.
+1. **Ajusta el tamaño del modelo** : usa el modelo más pequeño que supere la barrera de evaluación.
+2. **Enruta según la complejidad** : un modelo pequeño y/rápido para solicitudes sencillas y uno grande para razonamiento real (clasificador propio o Foundry Model Router).
+3. **Almacenamiento en caché** : atiende solicitudes casi duplicadas sin llamar a un modelo.
+4. **Diseño sin estado + concurrencia limitada** : externaliza el estado; reintenta con retroceso exponencial.
 
-## Patrones clave que se deben reproducir
+## Patrones clave que debes reproducir
 
-Dirige al alumno a estos ejemplos del cuaderno
+Dirige al alumno a estos patrones del cuaderno
 [`16-python-agent-framework.ipynb`](../../../16-deploying-scalable-agents/code_samples/16-python-agent-framework.ipynb):
 
-- **Controlador de solicitudes**: caché → enrutamiento según la complejidad → intervalo de traza → ejecución → caché.
-- **Barrera de evaluación**: puntúa un conjunto de pruebas sin conexión; devuelve `pass_rate >= threshold` y solo implementa si es true.
-- **Aprobación humana**: `@tool(approval_mode="always_require")` para acciones como reembolsos cuantiosos.
-- **Trazado**: encapsula cada solicitud en `tracer.start_as_current_span(...)` y establece atributos como `routed.model`, `customer.id`.
+- **Controlador de solicitudes**: caché → enrutamiento según la complejidad → tramo de rastreo → ejecución → caché.
+- **Barrera de evaluación**: puntúa un conjunto de pruebas sin conexión; devuelve `pass_rate >= threshold` y solo implementa si es verdadero.
+- **Aprobación humana**: `@tool(approval_mode="always_require")` para acciones como los reembolsos elevados.
+- **Trazas**: envuelve cada solicitud en `tracer.start_as_current_span(...)` y establece atributos como `routed.model`, `customer.id`.
 
-## Prueba rápida de un agente implementado
+## Pruebas rápidas de un agente implementado
 
-Después de la implementación, comprueba que el punto de conexión realmente responda (una implementación correcta puede seguir
-sin responder). Usa la acción [Prueba de humo de IA](https://github.com/marketplace/actions/ai-smoke-test)
-mediante [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
-con el catálogo de [`tests/`](../../../tests/README.md). El ejecutor envía mediante POST cada
-solicitud al punto de conexión `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
+Tras la implementación, verifica que el punto de conexión realmente responda ((un despliegue marcado como correcto aún puede estar
+silencioso)). Usa la [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
+acción mediante [`.github/workflows/smoke-test.yml`](../../../../../.github/workflows/smoke-test.yml)
+con el catálogo en [`tests/`](../../../tests/README.md). El ejecutor envía por POST cada
+indicador a `POST {project_endpoint}/agents/{agent_name}/endpoint/protocols/openai/responses`
 y comprueba el texto de la respuesta. Usa **Foundry Agent Consumer** en el agente, o
-en el proyecto para varios agentes. Solicita un token para la audiencia de Foundry.
+en el proyecto si hay varios agentes. Solicita un token para la audiencia de Foundry.
 
-Combina las barreras: **prueba de humo** (accesible y responde, en cada implementación) → **evaluación
-sin conexión** (calidad suficiente para publicar, antes de la promoción) → **evaluación en línea** (cómo
-funciona en condiciones reales, de forma continua).
+Combina las barreras: **prueba rápida** (accesible/y con respuesta; cada implementación) → **evaluación
+sin conexión** (lo bastante buena para publicarse antes de promoverla) → **evaluación en línea** (cómo
+funciona en la práctica, de forma continua).
 
 ## Controles empresariales
 
-- **RBAC**: asigna a cada agente hospedado una identidad administrada con los privilegios mínimos.
-- **MCP en producción**: trata cada servidor MCP como un límite que no es de confianza: fija la versión, limita el ámbito de su identidad, valida las salidas, limita la velocidad y nunca expongas secretos.
+- **RBAC**: asigna a cada agente alojado una identidad administrada con los mínimos privilegios.
+- **MCP en producción**: trata cada servidor MCP como un límite no confiable: fija la versión, limita el alcance de su identidad, valida las salidas, limita la tasa de solicitudes y nunca expongas secretos.
 
-## Límites para el asistente
+## Directrices para el asistente
 
-- Prefiere el patrón canónico `FoundryChatClient(...)` + `provider.as_agent(...)` que se usa en todo el curso.
-- No prometas resultados en Azure en vivo que no hayas verificado; recomienda el flujo de trabajo de prueba rápida para confirmar una implementación.
-- Relaciona las recomendaciones sobre evaluación y costo: la evaluación establece el nivel mínimo de calidad; el enrutamiento y el almacenamiento en caché mantienen el costo cerca de ese nivel.
+- Prefiere el patrón `FoundryChatClient(...)` + `provider.as_agent(...)` canónico utilizado en todo el curso.
+- No prometas resultados en Azure en vivo que no hayas verificado; recomienda el flujo de trabajo de pruebas rápidas para confirmar una implementación.
+- Mantén vinculados los consejos sobre evaluación y costos: la evaluación fija el nivel mínimo de calidad, y el enrutamiento/y el almacenamiento en caché mantienen los costos cerca de ese nivel mínimo.
 
 ---
 

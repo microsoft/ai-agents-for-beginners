@@ -1,28 +1,28 @@
-# Contributing
+# How to contribute
 
-Dis project dey welcome contributions and suggestions. Most contributions go require say you agree to Contributor License Agreement (CLA) wey talk say you get the right and you really dey give us the rights to use your contribution. For details, visit <https://cla.opensource.microsoft.com>.
+Dis contributions and suggestions dey welcome for dis project. Most contributions require make you agree to Contributor License Agreement (CLA) wey dey declare say you get right to grant us, and say you really dey grant us, the rights to use wetin you contribute. For details, visit <https://cla.opensource.microsoft.com>.
 
-Wen you submit pull request, CLA bot go automatically check if you need give CLA and go put mark for the pull request as e suppose be. Follow wetin the bot talk. You go only need do am one time for repositories wey dey use Microsoft CLA.
+When you submit pull request, CLA bot go automatically check whether you need to provide CLA and mark the pull request as e suppose be. Follow the instructions wey the bot provide. You go only need to do dis once for all repositories wey dey use Microsoft CLA.
 
 ## Code of Conduct
 
-Dis project don adopt the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). For more info, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) if you get more questions or comments.
+Dis project don adopt the [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). For more information, see the [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) or contact [opencode@microsoft.com](mailto:opencode@microsoft.com) if you get more questions or comments.
 
-## Pull request guidelines
+## Guidelines for pull requests
 
-- Make sure each pull request fokus on one logical change.
-- Test affected notebooks and code samples before you submit am.
-- Update the correct lesson documentation when you add or change example.
-- Edit English source content only. Translations dey done by the automated translation workflow.
-- No put credentials, `.env` files, temporary files, or generated development artifacts inside commit.
+- Make each pull request focus on one clear change.
+- Test the notebooks and code samples wey the change affect before you submit am.
+- Update the relevant lesson documentation when you add or change an example.
+- Edit English source content only. The automated translation workflow dey maintain translations.
+- No commit login details, `.env` files, temporary files, or generated development artifacts.
 
 ## Editorial scope and third-party products
 
-Dis curriculum focus on Microsoft technologies and vendor-neutral open standards. Contributions suppose get clear educational purpose and dem no suppose mainly dey try introduce or promote third-party commercial product, hosted service, model router, SDK, MCP server, or other vendor-specific offering.
+Dis curriculum focus on Microsoft technologies and open standards wey no depend on one vendor. Contributions suppose get clear educational purpose and must not mainly aim to introduce or promote any third-party commercial product, hosted service, model router, SDK, MCP server, or other offering wey dey tied to one vendor.
 
-Open-source software and third-party dependencies fit talk about if dem necessary to explain open standard or interoperability scenario, dem show am neutrally, and e no be only to promote vendor product or hosted endpoint. If your contribution get vendor-specific product or service, open issue and get approvement from maintainer before you submit pull request.
+You fit mention open-source software and third-party dependencies when dem dey necessary to explain an open standard or interoperability scenario, dem dey present neutrally, and dem no dey focus on one vendor product or hosted endpoint. If the contribution wey you propose include a product or service tied to one vendor, open an issue and get approval from maintainers before you submit a pull request.
 
-Contributors suppose talk about any relevant work, ownership, sponsorship, or other link with product or service wey dem talk about for their contribution. No put unsupported pricing, performance, security, privacy, or comparison claims. Runnable examples no suppose carry learner data or do public actions through external third-party service by default.
+Contributors must disclose any relevant work, ownership, sponsorship, or other connection wey dem get with any product or service wey dem mention for their contribution. No include claims about pricing, performance, security, privacy, or comparison unless you get evidence to support dem. Runnable examples must not send learner data or carry out public actions through an external third-party service by default.
 
 ---
 

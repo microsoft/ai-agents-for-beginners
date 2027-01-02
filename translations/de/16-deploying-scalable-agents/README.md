@@ -2,91 +2,91 @@
 
 ![Skalierbare Agents bereitstellen](../../../translated_images/de/lesson-16-thumbnail.d78cace536bc5d50.webp)
 
-Bis hierher im Kurs hast du Agents entwickelt, die auf deinem Laptop in einem Notebook laufen und gesteuert werden von `az login` und einer Handvoll Umgebungsvariablen. Genau so lernt man am besten. So betreibt man jedoch keinen Agent, auf den sich Tausende von Kunden um 3 Uhr morgens verlassen.
+Bis zu diesem Punkt im Kurs haben Sie Agents erstellt, die auf Ihrem Laptop oder in einem Notebook ausgeführt und durch `az login` sowie eine Handvoll Umgebungsvariablen gesteuert werden. Genau so lernt man am besten. So betreibt man jedoch keinen Agent, auf den sich Tausende Kunden um 3 Uhr morgens verlassen.
 
-In dieser Lektion geht es um die Lücke zwischen „Bei mir funktioniert es“ und „Es funktioniert zuverlässig und kostengünstig in der Produktion“. Wir schließen diese Lücke mit **Microsoft Foundry** und dem **Microsoft Foundry Agent Service**, und entwickeln dazu einen echten Kundenservice-Agent mit Tools, Retrieval, Memory, Evaluation und Monitoring.
+In dieser Lektion geht es um den Unterschied zwischen „Auf meinem Rechner funktioniert es“ und „In der Produktion funktioniert es zuverlässig und kosteneffizient“. Wir schließen diese Lücke mit **Microsoft Foundry** und dem **Microsoft Foundry Agent Service**, und erstellen dazu einen echten Kundensupport-Agent mit Tools, Retrieval, Memory, Evaluierung und Monitoring.
 
 ## Einführung
 
-In dieser Lektion geht es um:
+In dieser Lektion geht es um Folgendes:
 
-- den Unterschied zwischen einem **Prototyp-Agent** und einem **bereitgestellten Agent**, und darum, warum es beim Übergang vor allem um alles geht, was *das Modell* umgibt.
-- **Bereitstellungsmuster** für Agents: clientgehostet, servicegehostet (Hosted Agents), und workfloworchestriert.
-- den **Lebenszyklus eines Agents** in Microsoft Foundry – erstellen, versionieren, bereitstellen, evaluieren, beobachten und außer Betrieb nehmen.
-- **Skalierungsstrategien**: Modellrouting, Caching, Nebenläufigkeit und zustandsloses Design.
+- Den Unterschied zwischen einem **Prototyp-Agent** und einem **bereitgestellten Agent**, und darum, warum es beim Übergang hauptsächlich um alles *rund um* das Modell geht.
+- **Bereitstellungsmuster** für Agents: clientgehostet, servicegehostet (Hosted Agents)und workfloworchestriert.
+- Den **Agent-Lebenszyklus** in Microsoft Foundry – erstellen, versionieren, bereitstellen, evaluieren, beobachten und außer Betrieb nehmen.
+- **Skalierungsstrategien**: Modellrouting, Caching, Parallelität und zustandsloses Design.
 - **Beobachtbarkeit** mit OpenTelemetry und Foundry-Tracing.
-- **Kostenoptimierung** durch Modellauswahl, Routing und Evaluationsschranken.
-- **Überlegungen für Unternehmen**: Governance, menschliche Freigabe und der sichere Betrieb von MCP-Servern in der Produktion.
+- **Kostenoptimierung** durch Modellauswahl, Routing und Evaluierungsschranken.
+- **Aspekte für Unternehmen**: Governance, menschliche Genehmigung und der sichere Betrieb von MCP-Servern in der Produktion.
 
 ## Lernziele
 
-Nach Abschluss dieser Lektion weißt du, wie du:
+Nach Abschluss dieser Lektion wissen Sie, wie Sie:
 
-- das passende Bereitstellungsmuster für eine bestimmte Agent-Workload auswählst.
-- einen Agent im Microsoft Foundry Agent Service bereitstellst, sodass er versioniert, verwaltet und beobachtbar ist.
-- einen Agent für Tracing instrumentierst und eine Evaluationspipeline einrichtest, die vor jeder Veröffentlichung ausgeführt wird.
-- Modellrouting und Caching einsetzt, um Latenz und Kosten auch bei hoher Skalierung unter Kontrolle zu halten.
-- für Aktionen mit hohem Risiko eine menschliche Freigabeschranke einrichtest und einen MCP-Server auf produktionssichere Weise integrierst.
+- das passende Bereitstellungsmuster für eine bestimmte Agent-Arbeitslast auswählen.
+- einen Agent im Microsoft Foundry Agent Service bereitstellen, sodass er versioniert, verwaltet und beobachtbar ist.
+- einen Agent für Tracing instrumentieren und eine Evaluierungspipeline einrichten, die vor jeder Veröffentlichung ausgeführt wird.
+- Modellrouting und Caching einsetzen, um Latenz und Kosten auch bei hoher Skalierung unter Kontrolle zu halten.
+- für risikoreiche Aktionen eine menschliche Genehmigungsschranke einrichten und einen MCP-Server auf sichere Weise in die Produktion integrieren.
 
 ## Voraussetzungen
 
-Diese Lektion setzt voraus, dass du die vorherigen Lektionen abgeschlossen hast und dich mit Folgendem auskennst:
+Für diese Lektion wird vorausgesetzt, dass Sie die vorherigen Lektionen abgeschlossen haben und mit Folgendem vertraut sind:
 
-- Agents mit dem [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lektion 14).
-- [Toolverwendung](../04-tool-use/README.md) (Lektion 4) und [agentischem RAG](../05-agentic-rag/README.md) (Lektion 5).
-- [Agent-Memory](../13-agent-memory/README.md) (Lektion 13) und [agentischen Protokollen / MCP](../11-agentic-protocols/README.md) (Lektion 11).
-- [Beobachtbarkeit und Evaluation](../10-ai-agents-production/README.md) (Lektion 10) – diese Lektion baut direkt darauf auf.
+- Erstellen von Agents mit dem [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (Lektion 14).
+- [Toolverwendung](../04-tool-use/README.md) (Lektion 4) und [Agentic RAG](../05-agentic-rag/README.md) (Lektion 5).
+- [Agent-Memory](../13-agent-memory/README.md) (Lektion 13) und [Agentic-Protokollen / MCP](../11-agentic-protocols/README.md) (Lektion 11).
+- [Beobachtbarkeit und Evaluierung](../10-ai-agents-production/README.md) (Lektion 10) – diese Lektion baut direkt darauf auf.
 
-Außerdem benötigst du:
+Außerdem benötigen Sie:
 
-- ein **Azure-Abonnement** und ein **Microsoft Foundry-Projekt** mit mindestens einem bereitgestellten Chatmodell.
-- Die **Azure CLI** mit Anmeldung beim Verzeichnis des Projekts und der Rolle **Foundry User** für das Projekt. Folge den [Einrichtungs- und Anmeldeprüfungen des Kurses](../00-course-setup/README.md#verify-your-setup).
-- Python 3.12+ und die Pakete aus dem Repository [`requirements.txt`](../../../requirements.txt).
+- Ein **Azure-Abonnement** und ein **Microsoft Foundry-Projekt** mit mindestens einem bereitgestellten Chatmodell.
+- Die **Azure CLI** mit Anmeldung beim Verzeichnis des Projekts und der Rolle **Foundry User** für das Projekt. Folgen Sie den [Einrichtungs- und Anmeldeprüfungen des Kurses](../00-course-setup/README.md#verify-your-setup).
+- Python 3.12+ und die Pakete im Repository [`requirements.txt`](../../../requirements.txt).
 
-Für das gesamte Notebook reichen eine Bereitstellung und die In-Memory-Richtliniendaten. Um zwei Routing-Stufen auszuprobieren, setze `AZURE_AI_SMALL_MODEL` und `AZURE_AI_LARGE_MODEL` auf tatsächliche Bereitstellungsnamen im selben Projekt. Für die optionale Verwendung von Azure AI Search gib sowohl `AZURE_SEARCH_SERVICE_ENDPOINT` als auch einen schreibgeschützten Abfrageschlüssel in `AZURE_SEARCH_API_KEY`an. Der vorhandene Index (`contoso-policies`oder `AZURE_SEARCH_INDEX_NAME`) muss durchsuchbaren Richtlinientext enthalten und diesen in einem abrufbaren `content` Feld zurückgeben. Das Notebook fragt den Index ab; es erstellt oder befüllt ihn nicht.
+Eine Bereitstellung und die In-Memory-Richtliniendaten reichen für das gesamte Notebook aus. Wenn Sie zwei Routing-Stufen ausprobieren möchten, setzen Sie `AZURE_AI_SMALL_MODEL` und `AZURE_AI_LARGE_MODEL` auf tatsächliche Bereitstellungsnamen im selben Projekt, zum Beispiel `gpt-6-luna` für die kleine Stufe und `gpt-5-mini` für die große Stufe. Prüfen Sie den [Zeitplan für die Einstellung von Foundry-Modellen](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule) bevor Sie Ihre Wahl treffen. Wenn Sie optional Azure AI Search verwenden möchten, geben Sie sowohl `AZURE_SEARCH_SERVICE_ENDPOINT` als auch einen schreibgeschützten Abfrageschlüssel in `AZURE_SEARCH_API_KEY`an. Der vorhandene Index (`contoso-policies`oder `AZURE_SEARCH_INDEX_NAME`) muss durchsuchbaren Richtlinientext enthalten und diesen in einem abrufbaren `content` Feld zurückgeben. Das Notebook fragt den Index ab, erstellt oder befüllt ihn jedoch nicht.
 
-## Vom Prototyp zur Produktion: Was ändert sich wirklich?
+## Vom Prototyp zur Produktion: Was sich tatsächlich ändert
 
-Ein Prototyp-Agent und ein Produktions-Agent haben denselben Kernablauf – überlegen, Tools aufrufen, antworten. Was sich ändert, ist alles, was diesen Ablauf umgibt. Das Modell macht vielleicht 20 % eines Produktions-Agents aus; die übrigen 80 % sind das operative Gerüst.
+Ein Prototyp-Agent und ein Produktions-Agent haben dieselbe grundlegende Schleife – überlegen, Tools aufrufen, antworten. Was sich ändert, ist alles, was diese Schleife umgibt. Das Modell macht bei einem Produktions-Agent vielleicht 20 % aus; die übrigen 80 % bilden das betriebliche Gerüst.
 
 | Aspekt | Prototyp | Produktion |
 | --- | --- | --- |
-| **Hosting** | Läuft in deinem Notebook | Läuft als gehosteter Dienst, versioniert und schrittweise ausgerollt |
-| **Identität** | Dein `az login` Token | Verwaltete Identität mit eingeschränktem RBAC |
-| **Zustand** | Im Arbeitsspeicher, beim Neustart verloren | Extern gespeichert (Thread-Speicher, Memory-Dienst) |
-| **Fehler** | Du siehst den Traceback | Wiederholungsversuche, Fallbacks, Dead Letter, Benachrichtigungen |
+| **Hosting** | Wird in Ihrem Notebook ausgeführt | Wird als gehosteter Dienst ausgeführt, versioniert und schrittweise ausgerollt |
+| **Identität** | Ihr `az login` Token | Verwaltete Identität mit eingeschränktem RBAC |
+| **Zustand** | Im Arbeitsspeicher, bei Neustart verloren | Extern gespeichert (Thread-Speicher, Memory-Dienst) |
+| **Fehler** | Sie sehen den Stacktrace | Wiederholungsversuche, Fallbacks, Dead-Letter-Verarbeitung, Warnungen |
 | **Kosten** | „Das kostet nur ein paar Cent“ | Pro Anfrage erfasst, geroutet, zwischengespeichert und budgetiert |
-| **Qualität** | Du prüfst die Ausgabe mit bloßem Auge | Vor jeder Veröffentlichung automatisch evaluiert |
-| **Vertrauen** | Du genehmigst jede Aktion | Richtlinie und Mensch-in-der-Schleife bei riskanten Aktionen |
+| **Qualität** | Sie prüfen die Ausgabe mit dem Auge | Vor jeder Veröffentlichung automatisch evaluiert |
+| **Vertrauen** | Sie genehmigen jede Aktion | Richtlinien und Human-in-the-Loop für riskante Aktionen |
 
-Behalte diese Tabelle im Hinterkopf. Jeder Abschnitt unten bezieht sich auf eine dieser Zeilen.
+Behalten Sie diese Tabelle im Hinterkopf. Jeder Abschnitt weiter unten entspricht einer dieser Zeilen.
 
-## Bereitstellungsmuster für Agents
+## Muster für die Bereitstellung von Agents
 
-Es gibt drei Muster, die du oft kombiniert einsetzen wirst.
+Es gibt drei Muster, die Sie oft in Kombination verwenden werden.
 
-Bevor du eine Laufzeitumgebung für die Produktion auswählst, vergleiche [die Microsoft-Agent-Typen auf einen Blick in Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Wähle einen Foundry-Prompt-Agent, wenn Modell, Anweisungen und Tools ausreichen, oder einen gehosteten Agent, wenn du dein eigenes Framework, einen eigenen Zustand, Middleware oder eine Multi-Agent-Orchestrierung benötigst. Ein Prompt-Agent mit dem Microsoft-Copilot-Harness in der (Vorschau) ergänzt verwaltete mehrstufige Datei-, Tool- und Skill-Aufgaben. Microsoft empfiehlt diese Vorschau jedoch nicht für Produktions-Workloads. Das Harness ist eine Laufzeitoption für einen Prompt-Agent und kein separater Agent-Typ.
+Vergleichen Sie vor der Wahl einer Produktionslaufzeit [die Microsoft-Agent-Typen im Überblick in Lektion 02](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance). Wählen Sie einen Foundry-Prompt-Agent, wenn Modell, Anweisungen und Tools ausreichen, oder einen gehosteten Agent, wenn Sie ein eigenes Framework, einen eigenen Zustand oder eigene Middleware benötigen oder mehrere Agents orchestrieren möchten. Ein Prompt-Agent mit dem Microsoft-Copilot-Harness in der (Vorschau) ermöglicht die verwaltete mehrstufige Arbeit mit Dateien, Tools und Skills. Microsoft empfiehlt diese Vorschau jedoch nicht für Produktionsarbeitslasten. Das Harness ist eine Laufzeitoption für einen Prompt-Agent und kein eigener Agent-Typ.
 
 ### 1. Clientgehostete Agents
 
-Das Agent-Objekt befindet sich innerhalb *deines* Anwendungsprozesses. Dein Code ruft den Modellanbieter direkt auf; der Denkablauf wird in deinem Dienst ausgeführt. So waren alle vorherigen Lektionen aufgebaut.
+Das Agent-Objekt lebt innerhalb Ihres *eigenen* Anwendungsprozesses. Ihr Code ruft den Modellanbieter direkt auf; die Reasoning-Schleife wird in Ihrem Dienst ausgeführt. So funktionierten alle bisherigen Lektionen.
 
-- **Verwende dieses Muster, wenn** du die volle Kontrolle über den Ablauf oder benutzerdefinierte Middleware benötigst oder den Agent in ein vorhandenes Backend einbettest.
-- **Kompromiss**: Du bist selbst für Skalierung, Zustand und Ausfallsicherheit verantwortlich.
+- **Verwenden Sie dieses Muster, wenn** Sie die volle Kontrolle über die Schleife oder benutzerdefinierte Middleware benötigen oder den Agent in ein vorhandenes Backend einbetten.
+- **Abwägung**: Sie sind selbst für Skalierung, Zustand und Resilienz verantwortlich.
 
-### 2. Hosted Agents (Foundry Agent Service)
+### 2. Gehostete Agents (Foundry Agent Service)
 
-Packe deinen eigenen Agent-Code und dein Framework in einen Container. Dein Code steuert den Denkablauf und die Orchestrierung; Foundry führt den Container aus und stellt Endpunkt, Identität, Skalierung und Beobachtbarkeit bereit. Das unterscheidet sich von einem Prompt-Agent, bei dem Foundry auch die Orchestrierung übernimmt.
+Packen Sie Ihren eigenen Agent-Code und Ihr Framework in einen Container. Ihr Code steuert die Reasoning-Schleife und Orchestrierung; Foundry führt den Container aus und stellt Endpunkt, Identität, Skalierung und Beobachtbarkeit bereit. Das unterscheidet sich von einem Prompt-Agent, bei dem Foundry auch die Orchestrierung übernimmt.
 
-- **Verwende dieses Muster, wenn** du dein eigenes Framework, deinen eigenen Zustand, Middleware oder eine Multi-Agent-Orchestrierung mit von Foundry verwaltetem Hosting benötigst.
-- **Kompromiss**: Du musst deine Agent-Logik und Abhängigkeiten weiterhin warten, auch wenn Foundry das Hosting verwaltet.
+- **Verwenden Sie dieses Muster, wenn** Sie ein eigenes Framework, einen eigenen Zustand oder eigene Middleware benötigen oder mehrere Agents mit von Foundry verwaltetem Hosting orchestrieren möchten.
+- **Abwägung**: Sie müssen Ihre Agent-Logik und Abhängigkeiten weiterhin pflegen, auch wenn Foundry das Hosting verwaltet.
 
 ### 3. Agent-Workflows
 
-Mehrere Agents (und Tools) werden zu einem Graphen mit explizitem Kontrollfluss verbunden – mit sequenziellen Schritten, Verzweigungen, Knoten für menschliche Freigaben und dauerhaften Prüfpunkten, an denen angehalten und fortgesetzt werden kann. Das ist die **Workflows** Funktion des Microsoft Agent Framework im Maßstab der Bereitstellung.
+Mehrere Agents (und Tools) werden zu einem Graphen mit explizitem Kontrollfluss zusammengesetzt – mit sequenziellen Schritten, Verzweigungen, Knoten für menschliche Genehmigungen und dauerhaften Prüfpunkten, an denen pausiert und fortgesetzt werden kann. Dies ist die Microsoft-Agent-Framework-Funktion **Workflows** im Maßstab der Bereitstellung.
 
-- **Verwende dieses Muster, wenn** eine einzelne Aufgabe mehrere spezialisierte Agents umfasst oder einen Freigabeschritt zwischendurch erfordert.
-- **Kompromiss**: Mehr bewegliche Teile; erfordert Beobachtbarkeit auf Orchestrierungsebene.
+- **Verwenden Sie dieses Muster, wenn** eine einzelne Aufgabe mehrere spezialisierte Agents umfasst oder einen Genehmigungsschritt in der Mitte erfordert.
+- **Abwägung**: mehr bewegliche Teile; erfordert Beobachtbarkeit auf Orchestrierungsebene.
 
 ```mermaid
 flowchart TB
@@ -107,7 +107,7 @@ flowchart TB
 
 ## Der Agent-Lebenszyklus in Microsoft Foundry
 
-Einen Agent bereitzustellen ist keine einmalige `push`. Es ist ein Kreislauf, der einem Software-Release-Zyklus sehr ähnelt, denn genau das ist er.
+Einen Agent bereitzustellen, ist kein einmaliger `push`Vorgang. Es ist ein Kreislauf, der einem Software-Releasezyklus sehr ähnlich sieht – denn genau das ist er.
 
 ```mermaid
 flowchart LR
@@ -121,19 +121,19 @@ flowchart LR
     Deploy --> Retire[Retire old version]
 ```
 
-Der Kerngedanke aus [Lektion 10](../10-ai-agents-production/README.md): **Die Offline-Evaluation ist eine Schranke, kein nachträglicher Gedanke..** Eine neue Agent-Version wird nur veröffentlicht, wenn sie deine Evaluationsschwellenwerte erfüllt. Die Online-Beobachtbarkeit speist anschließend Fehler aus der Praxis in deinen Offline-Testsatz zurück. Das ist der gesamte Kreislauf.
+Die zentrale Idee, die wir aus [Lektion 10](../10-ai-agents-production/README.md): **übernehmen: Offline-Evaluierung ist eine Freigabeschranke und kein nachträglicher Gedanke.** Eine neue Agent-Version wird nur veröffentlicht, wenn sie Ihre Evaluierungsschwellenwerte erfüllt. Die Online-Beobachtbarkeit speist dann reale Fehler in Ihren Offline-Testsatz zurück. Das ist der gesamte Kreislauf.
 
 ## Skalierungsstrategien
 
-Die Skalierung eines Agents unterscheidet sich von der Skalierung einer zustandslosen Web-API, weil jede Anfrage mehrere kostspielige Modell- und Tool-Aufrufe auslösen kann. Vier Techniken bewältigen den Großteil der Last.
+Die Skalierung eines Agents unterscheidet sich von der Skalierung einer zustandslosen Web-API, da jede Anfrage mehrere kostspielige Modell- und Tool-Aufrufe auslösen kann. Vier Techniken bewältigen den größten Teil der Last.
 
-**Zustandslose Anfrageverarbeitung.** Speichere keinen benutzerspezifischen Zustand im Arbeitsspeicher deines Prozesses. Speichere Konversations-Threads im Foundry-Thread-Speicher oder einem Memory-Dienst, damit jede Instanz jede Anfrage bearbeiten kann. So kannst du horizontal skalieren – füge Instanzen hinzu, ohne sitzungsgebundene Zuordnung.
+**Zustandslose Anfrageverarbeitung.** Speichern Sie keinen benutzerspezifischen Zustand im Arbeitsspeicher Ihres Prozesses. Speichern Sie Konversationsthreads im Foundry-Thread-Speicher oder in einem Memory-Dienst, damit jede Instanz jede Anfrage verarbeiten kann. So können Sie horizontal skalieren – Instanzen hinzufügen, ohne sitzungsgebundene Verbindungen.
 
-**Modellrouting.** Nicht jede Anfrage erfordert dein leistungsfähigstes (und teuerstes) Modell. Leite einfache Anfragen – etwa Absichtsklassifizierung und kurze Faktenantworten – an ein kleines, schnelles Modell weiter und reserviere das große Modell für echtes Schlussfolgern. Foundrys **Model Router** kann das für dich übernehmen; alternativ kannst du selbst einen einfachen Klassifikator implementieren. Die Do-it-yourself-Version entwickelst du im Lab.
+**Modellrouting.** Nicht jede Anfrage benötigt Ihr leistungsfähigstes (und teuerstes) Modell. Leiten Sie einfache Anfragen – etwa zur Absichtsklassifizierung oder für kurze, sachliche Antworten – an ein kleines, schnelles Modell weiter und reservieren Sie das große Modell für echtes Reasoning. Foundrys **Model Router** kann das für Sie übernehmen; alternativ können Sie selbst einen einfachen Klassifizierer implementieren. Die selbst entwickelte Variante erstellen Sie im Praktikum.
 
-**Antwort-Caching.** Viele Supportanfragen sind nahezu identisch („Wie setze ich mein Passwort zurück?“). Zwischenspeichere Antworten auf häufige Fragen und gib sie aus, ohne überhaupt das Modell aufzurufen. Selbst eine mäßige Cache-Trefferquote senkt Kosten und Latenz spürbar.
+**Antwort-Caching.** Viele Supportanfragen sind nahezu identisch, etwa („Wie setze ich mein Passwort zurück?“). Zwischenspeichern Sie Antworten auf häufige Fragen und geben Sie sie aus, ohne das Modell überhaupt aufzurufen. Schon eine moderate Cache-Trefferquote senkt Kosten und Latenz erheblich.
 
-**Nebenläufigkeit und Überlastschutz.** Modellanbieter haben Ratenlimits. Begrenze die Nebenläufigkeit, verwende Wiederholungsversuche mit exponentiellem Backoff und gehe bei Fehlern kontrolliert vor (Eine Antwort wie „Wir kümmern uns darum“ aus der Warteschlange ist besser als ein HTTP-500-Fehler.).
+**Parallelität und Backpressure.** Modellanbieter haben Ratenbegrenzungen. Begrenzen Sie die Parallelität, verwenden Sie Wiederholungsversuche mit exponentiellem Backoff und reagieren Sie bei Fehlern kontrolliert – (eine Antwort wie „Wir kümmern uns darum“ aus der Warteschlange ist besser als ein 500-Fehler).
 
 ```mermaid
 flowchart LR
@@ -149,11 +149,11 @@ flowchart LR
 
 ## Beobachtbarkeit in der Produktion
 
-Was du nicht sehen kannst, kannst du nicht betreiben. Wie in Lektion 10 behandelt, erzeugt das Microsoft Agent Framework nativ **OpenTelemetry** Traces – jeder Modellaufruf, jede Tool-Ausführung und jeder Orchestrierungsschritt wird zu einem Span. In der Produktion exportierst du diese Spans zu Microsoft Foundry (oder einem beliebigen OTel-kompatiblen Backend) damit du Folgendes tun kannst:
+Was Sie nicht sehen können, können Sie nicht betreiben. Wie in Lektion 10 behandelt, erzeugt das Microsoft Agent Framework nativ **OpenTelemetry** Traces – jeder Modellaufruf, jede Tool-Ausführung und jeder Orchestrierungsschritt wird zu einem Span. In der Produktion exportieren Sie diese Spans an Microsoft Foundry (oder ein anderes OTel-kompatibles Backend) damit Sie Folgendes tun können:
 
-- Eine einzelne Kundenbeschwerde über jeden Modell- und Tool-Aufruf hinweg lückenlos verfolgen.
-- Die p50- und/p95-Latenz sowie die Kosten pro Anfrage im Zeitverlauf beobachten.
-- Bei Spitzen der Fehlerrate und Kostenanomalien alarmieren, bevor deine Benutzer (oder dein Finanzteam) sie bemerken.
+- Einen einzelnen Kundenbericht durchgehend über jeden Modell- und Tool-Aufruf hinweg verfolgen.
+- Die p50-/und p95-Latenz sowie die Kosten pro Anfrage im Zeitverlauf beobachten.
+- Auf Anstiege der Fehlerrate und Kostenanomalien reagieren, bevor Ihre Nutzer (oder Ihr Finanzteam) sie bemerken.
 
 ```python
 from agent_framework.observability import get_tracer
@@ -162,29 +162,29 @@ tracer = get_tracer()
 
 with tracer.start_as_current_span("support_request") as span:
     span.set_attribute("customer.tier", "enterprise")
-    span.set_attribute("routed.model", "gpt-5-nano")
+    span.set_attribute("routed.model", "gpt-6-luna")
     # agent execution is traced automatically inside this span
 ```
 
-Attribute wie `customer.tier` und `routed.model` machen aus einer Wand voller Traces Fragen, die sich beantworten lassen („Werden Unternehmenskunden zu oft an das kleine Modell weitergeleitet?“).
+Attribute wie `customer.tier` und `routed.model` machen aus einer Wand voller Traces Fragen, die sich beantworten lassen, zum Beispiel: („Werden Unternehmenskunden zu oft an das kleine Modell weitergeleitet?“).
 
 ## Kostenoptimierung
 
-Bei Produktions-Agents werden die Kosten vor allem durch Tokens bestimmt. Drei Stellschrauben, nach Wirkungsgrad geordnet:
+Bei Agent-Systemen in der Produktion machen Tokens den größten Teil der Kosten aus. Die drei wichtigsten Stellschrauben, nach Wirkung geordnet:
 
-1. **Das Modell passend dimensionieren.** Ein kleines Modell, das deine Evaluationsschranke besteht, ist fast immer günstiger als ein großes, das sie ebenfalls besteht. Nutze Evaluation, um *nachzuweisen,* dass das kleine Modell gut genug ist, statt aus Vorsicht standardmäßig das größte Modell zu verwenden.
-2. **Nach Komplexität routen.** Wie oben beschrieben: Zahle die Preise für große Modelle nur bei Anfragen, die Schlussfolgerungen auf diesem Niveau erfordern.
-3. **Konsequent cachen.** Der günstigste Modellaufruf ist der, den du gar nicht erst tätigst.
+1. **Das passende Modell wählen.** Ein kleines Modell, das Ihre Evaluierungsschranke besteht, ist fast immer günstiger als ein großes Modell, das ebenfalls besteht. Nutzen Sie die Evaluierung, um *nachzuweisen, dass* das kleine Modell ausreicht, anstatt aus Vorsicht standardmäßig das größte Modell zu verwenden.
+2. **Nach Komplexität routen.** Wie oben beschrieben: Zahlen Sie die Preise für große Modelle nur bei Anfragen, die Reasoning auf diesem Niveau erfordern.
+3. **Konsequent zwischenspeichern.** Der günstigste Modellaufruf ist der, den Sie gar nicht erst tätigen.
 
-Evaluationsschranken und Kostenkontrolle sind dieselbe Disziplin aus zwei Blickwinkeln: Evaluation legt die *Qualitätsuntergrenze*, fest, während Routing und Caching dich so nah wie möglich an den *Kosten* dieser Untergrenze halten.
+Evaluierungsschranken und Kostenkontrolle sind dieselbe Disziplin aus zwei Blickwinkeln: Die Evaluierung gibt Ihnen den *Qualitätsboden*, und Routing sowie Caching halten Sie so nahe wie möglich an dessen *Kosten* .
 
-## Überlegungen zur Bereitstellung in Unternehmen
+## Aspekte bei der Bereitstellung in Unternehmen
 
-**Governance.** Hosted Agents übernehmen Foundrys RBAC, Inhaltssicherheit und Auditprotokollierung. Weise jedem Agent eine verwaltete Identität mit den geringstmöglichen Berechtigungen zu – schreibgeschützter Zugriff auf die Wissensdatenbank, begrenzter Zugriff auf die Ticketing-API, sonst nichts.
+**Governance.** Gehostete Agents übernehmen RBAC, Inhaltssicherheit und Auditprotokollierung von Foundry. Weisen Sie jedem Agent eine verwaltete Identität mit den geringstmöglichen Berechtigungen zu – schreibgeschützter Zugriff auf die Wissensdatenbank, gezielter Zugriff auf die Ticketing-API und nicht mehr.
 
-**Mensch-in-der-Schleife.** Manche Aktionen sind zu folgenreich, um sie vollständig zu automatisieren – eine Rückerstattung ausstellen, ein Konto löschen, an ein Rechtsteam eskalieren. Das Microsoft Agent Framework unterstützt **freigabepflichtige** Tools: Der Agent schlägt die Aktion vor, die Ausführung wird angehalten, ein Mensch genehmigt oder lehnt sie ab und der Workflow wird fortgesetzt. Das Grundprinzip hast du in [Lektion 6](../06-building-trustworthy-agents/README.md)gesehen; hier setzt du es ein.
+**Human-in-the-Loop.** Manche Aktionen haben zu weitreichende Folgen, um sie vollständig zu automatisieren – etwa eine Rückerstattung auszustellen, ein Konto zu löschen oder einen Fall an die Rechtsabteilung weiterzuleiten. Das Microsoft Agent Framework unterstützt Tools, die eine **Genehmigung erfordern** : Der Agent schlägt die Aktion vor, die Ausführung wird angehalten, ein Mensch genehmigt oder lehnt sie ab und der Workflow wird fortgesetzt. Das Grundprinzip haben Sie in [Lektion 6](../06-building-trustworthy-agents/README.md)kennengelernt; hier setzen Sie es ein.
 
-**MCP in der Produktion.** [MCP](../11-agentic-protocols/README.md) ermöglicht deinem Agent, externe Tools über eine Standardschnittstelle zu verwenden. Behandle in der Produktion jeden MCP-Server als nicht vertrauenswürdige Grenze: Fixiere die Serverversion, führe ihn mit einer eingeschränkten Identität aus, überprüfe seine Ausgaben und gib niemals Geheimnisse preis. Ein MCP-Server ist eine Abhängigkeit, und Abhängigkeiten müssen aktualisiert, geprüft und mit Ratenlimits versehen werden.
+**MCP in der Produktion.** [MCP](../11-agentic-protocols/README.md) ermöglicht es Ihrem Agent, externe Tools über eine standardisierte Schnittstelle zu nutzen. Betrachten Sie in der Produktion jeden MCP-Server als nicht vertrauenswürdige Grenze: Fixieren Sie die Serverversion, führen Sie ihn mit einer eingeschränkten Identität aus, überprüfen Sie seine Ausgaben und geben Sie niemals Geheimnisse an ihn weiter. Ein MCP-Server ist eine Abhängigkeit, und Abhängigkeiten müssen aktualisiert, geprüft und in ihrer Rate begrenzt werden.
 
 ```mermaid
 flowchart TB
@@ -209,24 +209,24 @@ flowchart TB
     end
 ```
 
-Diese drei Diagramme – Entwicklung, Bereitstellung und Laufzeit – zeigen denselben Agent in drei Phasen seines Lebens. Das folgende Lab führt dich durch seine Entwicklung.
+Diese drei Diagramme – Entwicklung, Bereitstellung, Laufzeit – zeigen denselben Agent in drei Phasen seines Lebens. Das folgende Praktikum führt Sie durch seine Erstellung.
 
-## Praktisches Lab: Ein produktionsreifer Kundenservice-Agent
+## Praktikum: Ein produktionsreifer Kundensupport-Agent
 
-Öffne [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) und arbeite es von Anfang bis Ende durch. Du stellst einen **Contoso-Kundenservice-Agent** zusammen, bei dem alle Aspekte des Produktionsbetriebs integriert sind:
+Öffnen Sie [`code_samples/16-python-agent-framework.ipynb`](./code_samples/16-python-agent-framework.ipynb) und arbeiten Sie es von Anfang bis Ende durch. Sie erstellen einen **Contoso-Kundensupport-Agent** und richten alle produktionsrelevanten Aspekte ein:
 
-1. **Tool-Aufrufe** – Bestellstatus abfragen und Supporttickets erstellen.
-2. **RAG** – Richtlinienfragen anhand einer Wissensdatenbank beantworten (Azure AI Search, mit einem In-Memory-Fallback, damit das Notebook auch ohne Search-Ressource läuft).
+1. **Tool-Aufrufe** – Bestellstatus abrufen und Supporttickets eröffnen.
+2. **RAG** – Richtlinienfragen anhand einer Wissensdatenbank beantworten (Azure AI Search, mit einem In-Memory-Fallback, damit das Notebook auch ohne Search-Ressource ausgeführt werden kann).
 3. **Memory** – den Kunden über mehrere Gesprächsrunden hinweg im Gedächtnis behalten.
-4. **Modellrouting** – ein Komplexitätsklassifikator leitet jede Anfrage an ein kleines oder großes Modell weiter.
+4. **Modellrouting** – ein Komplexitätsklassifizierer leitet jede Anfrage an ein kleines oder großes Modell weiter.
 5. **Antwort-Caching** – wiederholte Fragen werden aus dem Cache beantwortet.
-6. **Menschliche Freigabe** – Rückerstattungen oberhalb eines Schwellenwerts werden bis zur menschlichen Freigabe angehalten.
-7. **Evaluationspipeline** – ein kleiner Offline-Testsatz bewertet den Agent und dient als Freigabeschranke.
+6. **Menschliche Genehmigung** – jede Rückerstattung wird bis zu einer Entscheidung angehalten, und Rückerstattungen über einem Schwellenwert müssen von einer Person genehmigt werden.
+7. **Evaluierungspipeline** – ein kleiner Offline-Testsatz bewertet den Agent und dient als Freigabeschranke.
 8. **Beobachtbarkeit** – OpenTelemetry-Tracing für jede Anfrage.
 
 ### Durchgang
 
-Das Notebook ist so aufgebaut, dass jeder Produktionsaspekt in einem eigenständigen, ausführbaren Abschnitt behandelt wird. Das Herzstück ist der Anfrage-Handler, der Routing und Caching kombiniert:
+Das Notebook ist so aufgebaut, dass jeder produktionsrelevante Aspekt in einem eigenständigen, ausführbaren Abschnitt behandelt wird. Das Herzstück ist der Anfragehandler mit Routing und Caching:
 
 ```python
 async def handle_support_request(query: str, customer_id: str) -> str:
@@ -236,7 +236,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
         return cached
 
     # 2. Route by complexity to control cost.
-    model = "gpt-5-nano" if is_simple(query) else "gpt-5-mini"
+    model = "gpt-6-luna" if is_simple(query) else "gpt-5-mini"
 
     # 3. Run the agent inside a trace span for observability.
     with tracer.start_as_current_span("support_request") as span:
@@ -249,7 +249,7 @@ async def handle_support_request(query: str, customer_id: str) -> str:
     return response.text
 ```
 
-Die Evaluationsschranke, die eine Veröffentlichung absichert, sieht so aus:
+So sieht die Evaluierungsschranke aus, die eine Veröffentlichung absichert:
 
 ```python
 async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
@@ -263,18 +263,18 @@ async def evaluation_gate(agent, test_cases, threshold: float = 0.8) -> bool:
     return pass_rate >= threshold  # only deploy if the gate passes
 ```
 
-Lies jede Zeile – das Notebook hält die Grundbausteine bewusst klein, damit nichts hinter einem Framework-Aufruf verborgen bleibt.
+Lesen Sie jede Zeile – die grundlegenden Bausteine im Notebook sind bewusst einfach gehalten, sodass nichts hinter einem Framework-Aufruf verborgen bleibt.
 
-## Einen bereitgestellten Agent mit Smoke-Tests validieren
+## Einen bereitgestellten Agenten mit Smoke-Tests validieren
 
-Die obige Evaluationsschranke wird *offline* für dein Agent-Objekt ausgeführt. Sobald der Agent als Hosted Agent bereitgestellt ist, benötigst du noch eine weitere, sogar günstigere Prüfung: **Antwortet der bereitgestellte Endpunkt tatsächlich??**
+Das oben beschriebene Evaluierungsgate läuft *offline* mit deinem Agent-Objekt. Sobald der Agent als Hosted Agent bereitgestellt ist, brauchst du eine weitere, noch günstigere Prüfung: **Antwortet der bereitgestellte Endpunkt tatsächlich?**
 
-Eine erfolgreiche Bereitstellung beweist lediglich, dass die Steuerungsebene die Definition akzeptiert hat – sie beweist nicht, dass der Agent reagiert. Eine fehlende Abhängigkeit, ein fehlerhaftes Modellrouting oder eine abgelaufene Verbindung kann zu einer erfolgreichen Bereitstellung führen, die nichts zurückgibt. Ein **Smoke-Test** deckt das in Sekundenschnelle bei jeder Bereitstellung auf, ohne die Kosten einer vollständigen Evaluierung.
+Eine „erfolgreiche“ Bereitstellung beweist nur, dass die Steuerungsebene die Definition akzeptiert hat – nicht, dass der Agent reagiert. Eine fehlende Abhängigkeit, ein fehlerhaftes Modell-Routing oder eine abgelaufene Verbindung können zu einer grünen Bereitstellung führen, die nichts zurückgibt. Ein **Smoke-Test** erkennt das innerhalb von Sekunden bei jeder Bereitstellung – ohne die Kosten einer vollständigen Evaluierung.
 
 Dieses Repository enthält eine sofort einsatzbereite Smoke-Test-Pipeline auf Basis der [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test) GitHub Action:
 
-- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) enthält Prompts und Assertionen für den Contoso-Support-Agenten (fundierte Antworten zu Richtlinien, eine Bestellabfrage, Themenfokus und Kontinuität über mehrere Nachrichten hinweg). Kataloge für die Agents anderer Lektionen befinden sich daneben – siehe [`tests/README.md`](../tests/README.md).
-- **Workflow** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) meldet sich mit Azure OIDC an und sendet jeden Prompt per POST an den Responses-Endpunkt des Agents. Der Job schlägt fehl, sobald eine Assertion nicht erfüllt wird.
+- **Katalog** — [`tests/lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) enthält Prompts und Assertions für den Contoso-Support-Agenten (richtlinienkonforme Antworten, eine Bestellabfrage, themenbezogene Antworten und die Kontinuität mehrerer Nachrichten im Thread). Kataloge für Agenten aus anderen Lektionen befinden sich ebenfalls hier – siehe [`tests/README.md`](../tests/README.md).
+- **Workflow** — [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml) meldet sich mit Azure OIDC an und sendet jeden Prompt per POST an den Responses-Endpunkt des Agenten. Der Job schlägt fehl, sobald eine Assertion nicht erfüllt wird.
 
 ```yaml
 - name: Smoke-test hosted agent
@@ -285,26 +285,26 @@ Dieses Repository enthält eine sofort einsatzbereite Smoke-Test-Pipeline auf Ba
     tests_file: tests/lesson-16-smoke-tests.json
 ```
 
-Führen Sie ihn auf der Registerkarte **Aktionen** aus, sobald Ihr Agent bereitgestellt ist, und geben Sie den Foundry-Projektendpunkt sowie den Agent-Namen an. Die föderierte Identität ruft den Endpunkt auf, ohne den Agent zu ändern: Weisen Sie ihr die Rolle **Foundry Agent Consumer** für den Agenten oder für das Projekt zu, um mehrere Agents zu testen. Stellen Sie sich die Ebenen als Pyramide vor: Smoke-Tests (ist der Endpunkt erreichbar und reagiert er?) laufen bei jeder Bereitstellung, die Offline-Evaluierung (ist die Qualität gut genug für die Veröffentlichung?) wird vor der Freigabe ausgeführt und die Online-Evaluierung (wie schlägt sich der Agent im laufenden Betrieb?) läuft kontinuierlich.
+Führe ihn über die Registerkarte **Actions** aus, sobald dein Agent bereitgestellt ist, und gib den Endpunkt deines Foundry-Projekts sowie den Agentennamen an. Die föderierte Identität ruft den Endpunkt auf, ohne den Agenten zu ändern: Weise ihr **Foundry Agent Consumer** für den Agenten oder für das Projekt zu, um mehrere Agenten zu testen. Stell dir die Ebenen als Pyramide vor: Smoke-Tests prüfen, ob der Agent (erreichbar ist und reagiert;) sie laufen bei jeder Bereitstellung. Die Offline-Evaluierung prüft, ob der Agent (gut genug für die Veröffentlichung ist;) sie läuft vor der Freigabe. Die Online-Evaluierung prüft, (wie er sich im laufenden Betrieb bewährt;) sie läuft kontinuierlich.
 
 ## Wissensüberprüfung
 
-Überprüfen Sie Ihr Verständnis, bevor Sie mit der Aufgabe beginnen.
+Überprüfe dein Verständnis, bevor du mit der Aufgabe beginnst.
 
-**1. Wie viel von einem Produktiv-Agenten entfällt ungefähr auf „das Modell“, und woraus besteht der Rest?**
+**1. Wie viel eines Produktionsagenten macht ungefähr „das Modell“ aus, und woraus besteht der Rest?**
 
 <details>
 <summary>Antwort</summary>
 
-Das Modell macht nur einen kleinen Teil des Systems aus – häufig wird ein Anteil von etwa 20 % genannt. Der Rest ist das operative Gerüst: Hosting und Versionierung, Identität und RBAC, ausgelagerter Zustand, Fehlerbehandlung, Kostenüberwachung, Evaluierung und Kontrollen mit menschlicher Beteiligung. Der Übergang in die Produktion besteht größtenteils darin, alles *um* die Reasoning-Schleife herum aufzubauen.
+Das Modell ist nur ein kleiner Teil des Systems – häufig wird ein Anteil von etwa 20 % genannt. Der Rest ist das operative Grundgerüst: Hosting und Versionierung, Identität und RBAC, externe Zustandsverwaltung, Fehlerbehandlung, Kostenverfolgung, Evaluierung und Kontrollen mit menschlicher Beteiligung. Bei der Überführung in die Produktion geht es vor allem darum, all das *um* die Reasoning-Schleife herum aufzubauen.
 </details>
 
-**2. Wann würden Sie einen gehosteten Agent einem clientgehosteten Agenten vorziehen?**
+**2. Wann solltest du einen Hosted Agent einem clientseitig gehosteten Agenten vorziehen?**
 
 <details>
 <summary>Antwort</summary>
 
-Wählen Sie einen gehosteten Agenten, wenn Sie Ihr eigenes Framework und Ihre eigene Reasoning-Schleife beibehalten möchten, während Foundry Container-Hosting, Endpunkt, Skalierung, Identität und Beobachtbarkeit verwaltet. Ihren Code und dessen Abhängigkeiten müssen Sie weiterhin selbst pflegen. Wählen Sie einen clientgehosteten Agenten, wenn dieser Code im Prozess Ihrer eigenen Anwendung bleiben muss; wählen Sie einen Prompt-Agenten, wenn Foundry auch die Orchestrierung übernehmen soll.
+Wähle einen Hosted Agent, wenn du dein eigenes Framework und deine eigene Reasoning-Schleife beibehalten möchtest, während Foundry das Container-Hosting, den Endpunkt, die Skalierung, die Identität und die Beobachtbarkeit verwaltet. Deinen Code und dessen Abhängigkeiten wartest du weiterhin selbst. Wähle clientseitiges Hosting, wenn dieser Code in deinem eigenen Anwendungsprozess bleiben muss; wähle einen Prompt-Agenten, wenn Foundry auch die Orchestrierung übernehmen soll.
 </details>
 
 **3. Warum muss ein skalierbarer Agent in seinem eigenen Prozessspeicher zustandslos sein?**
@@ -312,23 +312,23 @@ Wählen Sie einen gehosteten Agenten, wenn Sie Ihr eigenes Framework und Ihre ei
 <details>
 <summary>Antwort</summary>
 
-Damit jede Instanz jede Anfrage bearbeiten kann – das ermöglicht horizontale Skalierung ohne Sticky Sessions. Der Konversationszustand pro Benutzer wird in einem Thread-Speicher oder einem Memory-Dienst ausgelagert. Würde der Zustand im Prozessspeicher liegen, ginge er bei einem Neustart verloren und die Last ließe sich nicht frei verteilen.
+Damit jede Instanz jede Anfrage bearbeiten kann – das ermöglicht horizontale Skalierung ohne Sticky Sessions. Der Konversationszustand einzelner Benutzer wird extern in einem Thread-Speicher oder einem Memory-Dienst abgelegt. Würde der Zustand im Prozessspeicher liegen, ginge er bei einem Neustart verloren und die Last ließe sich nicht frei verteilen.
 </details>
 
-**4. Welches Problem löst Modellrouting, und wie hängt es mit der Evaluierung zusammen?**
+**4. Welches Problem löst Modell-Routing, und wie hängt es mit der Evaluierung zusammen?**
 
 <details>
 <summary>Antwort</summary>
 
-Beim Routing werden einfache Anfragen an ein kleines, günstiges und schnelles Modell gesendet; das große Modell bleibt anspruchsvollem Reasoning vorbehalten. So werden sowohl Latenz als auch Kosten kontrolliert. Der Zusammenhang mit der Evaluierung besteht darin, dass die Evaluierung *beweist, dass* das kleine Modell für eine bestimmte Anfrageklasse gut genug ist – Routing ohne Evaluierung ist bloßes Raten.
+Beim Routing werden einfache Anfragen an ein kleines, günstiges und schnelles Modell gesendet, während das große Modell für echtes Schlussfolgern reserviert bleibt. So lassen sich sowohl die Latenz als auch die Kosten kontrollieren. Der Zusammenhang mit der Evaluierung besteht darin, dass die Evaluierung *beweist,* dass das kleine Modell für eine bestimmte Klasse von Anfragen gut genug ist – Routing ohne Evaluierung ist bloßes Raten.
 </details>
 
-**5. Was ist ein „Evaluierungs-Gate“, und wo ist es im Lebenszyklus angesiedelt?**
+**5. Was ist ein „Evaluierungsgate“ und an welcher Stelle des Lebenszyklus befindet es sich?**
 
 <details>
 <summary>Antwort</summary>
 
-Ein Evaluierungs-Gate führt eine Offline-Testsuite mit einer neuen Agent-Version aus und blockiert die Bereitstellung, wenn die Erfolgsquote einen Schwellenwert nicht erreicht. Im Lebenszyklus liegt es zwischen „Versionierung“ und „Bereitstellung“ und macht Qualität zur Voraussetzung für die Veröffentlichung, anstatt sie erst danach zu überprüfen.
+Ein Evaluierungsgate führt eine Offline-Testsuite mit einer neuen Agentenversion aus und blockiert die Bereitstellung, wenn die Erfolgsquote einen Schwellenwert nicht erreicht. Es befindet sich im Lebenszyklus zwischen „Versionierung“ und „Bereitstellung“ und macht die Qualität so zu einer Voraussetzung für die Veröffentlichung, statt sie erst danach zu prüfen.
 </details>
 
 **6. Warum sollte ein MCP-Server in der Produktion als nicht vertrauenswürdige Grenze behandelt werden?**
@@ -336,54 +336,54 @@ Ein Evaluierungs-Gate führt eine Offline-Testsuite mit einer neuen Agent-Versio
 <details>
 <summary>Antwort</summary>
 
-Weil er eine externe Abhängigkeit ist, die Ihr Agent aufruft. Sie sollten seine Version festschreiben, ihn mit einer eingeschränkten Identität ausführen, seine Ausgaben validieren, seine Rate begrenzen und ihm niemals Geheimnisse offenlegen – genauso sorgfältig wie bei jeder Drittanbieterabhängigkeit. Seine Ausgaben fließen in das Reasoning Ihres Agents ein; ungeprüftes Vertrauen ist daher ein Sicherheitsrisiko.
+Weil er eine externe Abhängigkeit ist, die dein Agent aufruft. Du solltest seine Version festlegen, ihn mit einer Identität mit begrenztem Berechtigungsumfang ausführen, seine Ausgaben validieren, seine Anfragerate begrenzen und ihm niemals Geheimnisse preisgeben – dieselben Vorsichtsmaßnahmen gelten für jede Drittanbieterabhängigkeit. Seine Ausgaben fließen in die Schlussfolgerungen deines Agenten ein; ungeprüftes Vertrauen ist daher ein Sicherheitsrisiko.
 </details>
 
-**7. Welche einzelne Änderung hat üblicherweise den größten Einfluss auf die Kosten eines Produktiv-Agents, und warum?**
+**7. Welche einzelne Änderung hat normalerweise den größten Einfluss auf die Kosten eines Produktionsagenten und warum?**
 
 <details>
 <summary>Antwort</summary>
 
-Das Modell passend dimensionieren – also das kleinste Modell verwenden, das Ihr Evaluierungs-Gate noch besteht. Die Kosten werden vor allem durch Tokens bestimmt, und ein kleineres Modell, das die Qualitätsanforderungen erfüllt, ist fast immer günstiger als ein größeres. Caching und Routing senken die Kosten zusätzlich, aber die Wahl des passenden Basismodells hat den größten unmittelbaren Effekt.
+Die passende Modellgröße wählen – also das kleinste Modell verwenden, das dein Evaluierungsgate noch besteht. Die Kosten werden maßgeblich von der Token-Anzahl bestimmt, und ein kleineres Modell, das die Qualitätsanforderungen erfüllt, ist fast immer günstiger als ein größeres. Caching und Routing senken die Kosten zusätzlich, aber die Wahl des richtigen Basismodells hat den größten unmittelbaren Effekt.
 </details>
 
-**8. Welche Rolle spielen Span-Attribute wie `customer.tier` und `routed.model` bei der Beobachtbarkeit?**
+**8. Welche Rolle spielen Span-Attribute wie `customer.tier` und `routed.model` für die Beobachtbarkeit?**
 
 <details>
 <summary>Antwort</summary>
 
-Sie machen aus rohen Traces konkrete, beantwortbare Geschäftsfragen. Ohne Attribute sehen Sie eine Wand aus Spans; mit ihnen können Sie fragen: „Werden Unternehmenskunden zu oft an das kleine Modell weitergeleitet?“ oder „Welches Modell bearbeitet unsere langsamsten Anfragen?“ Mithilfe von Attributen können Sie Telemetriedaten nach den für Ihren Betrieb relevanten Dimensionen aufschlüsseln.
+Sie machen aus rohen Traces Fragen, die sich geschäftlich beantworten lassen. Ohne Attribute siehst du nur eine Wand aus Spans; mit ihnen kannst du fragen: „Werden Unternehmenskunden zu häufig an das kleine Modell weitergeleitet?“ oder „Welches Modell bearbeitet unsere langsamsten Anfragen?“ Mit Attributen kannst du Telemetriedaten nach den für deinen Betrieb wichtigen Dimensionen aufschlüsseln.
 </details>
 
 ## Aufgabe
 
-Nehmen Sie den Support-Agenten aus dem Lab und härten Sie ihn für ein konkretes Szenario ab: **einen SaaS-Support-Agenten für Abonnementabrechnungen.**
+Nimm den Support-Agenten aus dem Lab und passe ihn für ein bestimmtes Szenario an: **einen Support-Agenten für Abonnementabrechnungen bei einem SaaS-Unternehmen.**
 
-Ihre Abgabe sollte Folgendes umfassen:
+Deine Einreichung sollte Folgendes enthalten:
 
-1. **Ersetzen Sie die Tools** durch abrechnungsrelevante Tools: `get_subscription_status`, `get_invoice`und `issue_credit` ((Gutschriften über $50 erfordern eine menschliche Genehmigung).).
-2. **Fügen Sie drei RAG-Dokumente hinzu** zu den Rückerstattungsrichtlinien, dem Abrechnungszeitraum und den Kündigungsbedingungen des Unternehmens.
-3. **Erweitern Sie die Evaluierungssuite** auf mindestens acht Fälle, darunter mindestens zwei, die *den* Pfad für menschliche Genehmigung auslösen sollten, und bestätigen Sie, dass Ihr Evaluierungs-Gate wie vorgesehen besteht oder fehlschlägt.
-4. **Fügen Sie einen Kostenbericht hinzu**: Geben Sie nach zehn gemischten Anfragen an den Agenten aus, wie viele an das kleine Modell und wie viele an das große Modell gingen und wie viele aus dem Cache bedient wurden.
+1. **Ersetze die Tools** durch abrechnungsrelevante Tools: `get_subscription_status`, `get_invoice`sowie `issue_credit` (Gutschriften über $50 erfordern eine Genehmigung durch einen Menschen).
+2. **Füge drei RAG-Dokumente hinzu,** die die Erstattungsrichtlinie, den Abrechnungszyklus und die Kündigungsrichtlinie des Unternehmens abdecken.
+3. **Erweitere die Evaluierungssuite** auf mindestens acht Fälle, darunter mindestens zwei, die *sollten* den Pfad für die Genehmigung durch einen Menschen auslösen, und bestätige, dass dein Evaluierungsgate korrekt besteht oder fehlschlägt.
+4. **Füge einen Kostenbericht hinzu:**: Lass zehn gemischte Anfragen durch den Agenten laufen und gib aus, wie viele an das kleine Modell, wie viele an das große Modell und wie viele aus dem Cache bedient wurden.
 
-Schreiben Sie einen kurzen Absatz (in einer Markdown-Zelle) und erklären Sie darin, welche Modellrouting-Regel Sie gewählt haben und wie Sie sie mit echtem Datenverkehr validieren würden. Es gibt keine einzig richtige Antwort – bewertet wird, ob die Aspekte des Produktivbetriebs schlüssig miteinander verknüpft sind.
+Schreibe einen kurzen Absatz (in einer Markdown-Zelle,) in dem du erklärst, für welche Modell-Routing-Regel du dich entschieden hast und wie du sie mit echtem Datenverkehr validieren würdest. Es gibt keine einzelne richtige Antwort – bewertet wird, ob die Produktionsanforderungen schlüssig miteinander verknüpft sind.
 
 ## Zusammenfassung
 
-In dieser Lektion haben Sie einen Agenten mit Microsoft Foundry vom Prototyp in die Produktion überführt:
+In dieser Lektion hast du mit Microsoft Foundry einen Agenten vom Prototyp bis zur Produktion weiterentwickelt:
 
-- Der Schritt in die Produktion dreht sich größtenteils um das **operative Gerüst** rund um das Modell – Hosting, Identität, Zustand, Fehlerbehandlung, Kosten, Qualität und Vertrauen.
-- Sie haben die drei **Bereitstellungsmuster** kennengelernt – clientgehostete Agents, gehostete Agents und Agent Workflows – und erfahren, wann welches Muster geeignet ist.
-- Sie haben den **Lebenszyklus eines Agents**, durchlaufen, in dem die Offline- **Evaluierung als Freigabe-Gate dient** und die Online-Beobachtbarkeit Fehler in die Testsuite zurückführt.
-- Sie haben **Skalierungsstrategien** angewendet – zustandsloses Design, Modellrouting, Caching und begrenzte Nebenläufigkeit – und sie mit der **Kostenoptimierung**.
-- verknüpft. **Sie haben**: Unternehmenskontrollen
-- integriert: RBAC, Genehmigungen mit menschlicher Beteiligung und eine sichere MCP-Integration für den Produktivbetrieb. **Sie haben einen** produktionsreifen Kundensupport-Agenten
+- Der Schritt zur Produktion besteht größtenteils darin, **das operative Grundgerüst** um das Modell herum aufzubauen – Hosting, Identität, Zustand, Fehlerbehandlung, Kosten, Qualität und Vertrauenswürdigkeit.
+- Du hast die drei **Bereitstellungsmuster** kennengelernt – clientseitig gehostete Agenten, Hosted Agents und Agent Workflows – und erfahren, wann sich welches eignet.
+- Du hast den **Lebenszyklus eines Agenten**, durchlaufen, in dem die Offline- **Evaluierung als Freigabegate fungiert** und die Online-Beobachtbarkeit Fehler zurück in die Testsuite einfließen lässt.
+- Du hast **Skalierungsstrategien** angewendet – zustandsloses Design, Modell-Routing, Caching und begrenzte Nebenläufigkeit – und sie mit der **Kostenoptimierung**.
+- verknüpft. **Du hast**: Unternehmenskontrollen
+- eingebunden, darunter RBAC, Genehmigungen mit menschlicher Beteiligung und eine sichere MCP-Integration für den Produktionseinsatz. **Du hast einen** produktionsreifen Kundensupport-Agenten
 
-entwickelt, der all diese Aspekte in ausführbarem Code zusammenführt. In der nächsten Lektion geht die Reise in die entgegengesetzte Richtung: Statt Agents in der Cloud zu skalieren, holen Sie sie *zurück* auf einen einzelnen Entwicklerrechner und führen sie vollständig lokal aus.
+entwickelt, der all diese Aspekte in ausführbarem Code miteinander verbindet. *Die nächste Lektion geht den umgekehrten Weg: Statt Agenten für die Cloud zu skalieren, bringst du sie* auf einen einzelnen Entwicklercomputer und führst sie vollständig lokal aus.
 
 ## Zusätzliche Ressourcen
 
-- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundry-Dokumentation</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Dokumentation zu Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/foundry/agents/overview" target="_blank">Übersicht über den Microsoft Foundry Agent Service</a>
 - <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
 - <a href="https://learn.microsoft.com/azure/foundry/openai/how-to/model-router" target="_blank">Model Router in Microsoft Foundry</a>
@@ -394,23 +394,23 @@ entwickelt, der all diese Aspekte in ausführbarem Code zusammenführt. In der n
 
 ## Bereit für die Veröffentlichung?
 
-Sie haben das operative Gerüst eines Produktiv-Agents kennengelernt: Bereitstellungsmuster, Evaluierungs-Gates, Beobachtbarkeit, Kostenkontrollen und Sicherheitsvorkehrungen für Unternehmen. Die Lektionen 17 und 18 setzen den Kurs mit lokalen Agents und Agentensicherheit fort. Wenn Sie stattdessen eine eigenständige, durchgängige Reise in die Produktion unternehmen möchten, bei der diese Praktiken an einem Agenten zusammengeführt werden, sehen Sie sich Folgendes an:
+Du hast das operative Grundgerüst eines Produktionsagenten kennengelernt: Bereitstellungsmuster, Evaluierungsgates, Beobachtbarkeit, Kostenkontrollen und Sicherheitsvorkehrungen für Unternehmen. Die Lektionen 17 und 18 setzen den Kurs mit lokalen Agenten und Agentensicherheit fort. Wenn du stattdessen eine separate, durchgängige Reise in die Produktion unternehmen möchtest, bei der diese Praktiken für einen einzelnen Agenten zusammengeführt werden, sieh dir Folgendes an:
 
-**[KI-Agents von Grund auf bis zur Produktion entwickeln](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** ist als Schritt-für-Schritt-Kurs mit einem einzigen Beispiel konzipiert: einem **Agenten für das Entwickler-Onboarding**. Er führt diesen Agenten durch den gesamten Lebenszyklus:
+**[KI-Agenten von Grund auf bis zur Produktion entwickeln](https://github.com/microsoft/Building-AI-Agents-From-Zero-To-Production)** ist so konzipiert, dass du den Kurs der Reihe nach anhand eines Beispiels durcharbeitest: eines **Agenten für die Einarbeitung von Entwicklern**. Der Agent durchläuft den vollständigen Lebenszyklus:
 
-- **Entwurf**, und anschließende **Entwicklung** mit dem Microsoft Agent Framework.
-- **Evaluierung** in Microsoft Foundry nach demselben Prinzip eines Freigabe-Gates wie in dieser Lektion.
-- **Bereitstellung** als gehosteter Agent und Vorbereitung auf den Produktivbetrieb: Governance, Memory, eine Toolbox über MCP und A2A.
+- **Entwurf**, und anschließend **Implementierung** mit dem Microsoft Agent Framework.
+- **Evaluierung** in Microsoft Foundry – nach demselben Prinzip eines Freigabegates wie in dieser Lektion.
+- **Bereitstellung** als gehosteter Agent und Vorbereitung auf den Produktionseinsatz: Governance, Memory, eine Tool-Sammlung über MCP und A2A.
 
-Der Kurs verknüpft die hier behandelten Aspekte des Produktivbetriebs anhand des gesamten Lebenszyklus eines Agents.
+Der Kurs verknüpft die hier behandelten Produktionsanforderungen anhand des vollständigen Lebenszyklus eines Agenten.
 
 ## Vorherige Lektion
 
-[Agents für die Computersteuerung entwickeln (CUA)](../15-browser-use/README.md)
+[Agenten für die Computerbedienung entwickeln (CUA)](../15-browser-use/README.md)
 
 ## Nächste Lektion
 
-[Lokale KI-Agents erstellen](../17-creating-local-ai-agents/README.md)
+[Lokale KI-Agenten erstellen](../17-creating-local-ai-agents/README.md)
 
 ---
 

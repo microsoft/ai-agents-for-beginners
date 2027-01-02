@@ -1,12 +1,12 @@
-# Knowledge Check Answers
+# Answers for Knowledge Check
 
 ## Question 1
 
-**Answer: A2.** Plenty agents dey useful wen task get different specialist roles, different tools or permissions, and clear handoffs wey need coordination. Simple support bot fit usually remain single agent. Plenty same kind request na mainly scaling wahala and e no mean say you go need multi-agent design.
+**Answer: A2.** Multiple agents dey useful when task get different specialist roles, separate tools or permissions, and clear handoffs wey need coordination. Simple support bot fit usually remain one agent. Plenty identical requests na mainly scaling matter, e no mean by itself say multi-agent design dey necessary.
 
 ## Question 2
 
-**Answer: A1.** Single agent dey easier to test, watch, and run wen one set of instructions and tools fit handle the task. Access to many tools no mean sey you go need many agents. Different roles wey get different permissions and audit needs fit reason multi-agent design.
+**Answer: A1.** One agent dey usually easier to test, observe, and operate when one set of instructions and tools fit handle the task. Access to plenty tools no automatically mean say plenty agents dey necessary. Separate roles wey get different permissions and audit requirements fit make multi-agent design necessary.
 
 ---
 

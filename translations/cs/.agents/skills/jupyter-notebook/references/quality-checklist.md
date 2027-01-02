@@ -1,16 +1,18 @@
 # Kontrolní seznam kvality
 
-- Spusťte ho od začátku do konce alespoň jednou (nebo tolik, kolik to prostředí umožní).
-- Ujistěte se, že první buňky nastavují veškerý potřebný stav; vyhněte se skrytému stavu z předchozích běhů.
-- Udržujte výstupy přehledné. Vyvarujte se obrovských výstupů, pokud stačí krátké shrnutí.
+Před předáním notebooku:
+
+- Alespoň jednou jej spusťte od začátku do konce (nebo v největším možném rozsahu podle možností prostředí).
+- Zajistěte, aby počáteční buňky nastavily veškerý potřebný stav; vyhněte se skrytému stavu z předchozích spuštění.
+- Udržujte výstupy přehledné. Vyhněte se rozsáhlým výstupům, když stačí krátké shrnutí.
 - Upřednostňujte malé tabulky, klíčové metriky nebo krátké výpisy.
-- Udržujte text snadno přeskočitelný. Používejte nadpisy a krátké odrážky a vyhněte se dlouhým odstavcům.
-- Zanechte užitečné poznámky TODO pouze tam, kde jsou nutné, a jasně je označte.
-- Pokud není možné provést spuštění, uveďte riziko a jak ověřit lokálně.
+- Pište přehledně a snadno čitelně. Používejte nadpisy a krátké odrážky a vyhýbejte se dlouhým odstavcům.
+- Užitečné úkoly k dokončení ponechávejte jen v nezbytných případech a jasně je označte.
+- Pokud spuštění není možné, upozorněte na riziko a uveďte, jak vše ověřit lokálně.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Prohlášení o vyloučení odpovědnosti:
-Tento dokument byl přeložen pomocí AI překladatelské služby Co-op Translator (https://github.com/Azure/co-op-translator). Přestože usilujeme o přesnost, mějte prosím na paměti, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho původním jazyce by měl být považován za autoritativní zdroj. Pro zásadní informace se doporučuje profesionální lidský překlad. Za jakákoli nedorozumění nebo chybné výklady vyplývající z použití tohoto překladu neneseme odpovědnost.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

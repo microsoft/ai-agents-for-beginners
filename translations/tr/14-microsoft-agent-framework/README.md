@@ -6,65 +6,65 @@
 
 Bu derste şunları ele alacağız:
 
-- Microsoft Agent Framework'ün temel özelliklerini ve değerini anlama  
-- Microsoft Agent Framework'ün temel kavramlarını keşfetme
-- Gelişmiş MAF kalıpları: İş akışları, ara yazılımlar ve bellek
+- Microsoft Agent Framework'ü Anlama: Temel Özellikler ve Değer  
+- Microsoft Agent Framework'ün Temel Kavramlarını Keşfetme
+- Gelişmiş MAF Kalıpları: İş Akışları, Ara Katman Yazılımları ve Bellek
 
 ## Öğrenme Hedefleri
 
 Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-- Microsoft Agent Framework'ü kullanarak üretime hazır yapay zekâ ajanları oluşturma
-- Microsoft Agent Framework'ün temel özelliklerini ajan tabanlı kullanım senaryolarınıza uygulama
-- İş akışları, ara yazılımlar ve gözlemlenebilirlik gibi gelişmiş kalıpları kullanma
+- Microsoft Agent Framework kullanarak üretime hazır yapay zekâ aracıları oluşturma
+- Microsoft Agent Framework'ün temel özelliklerini aracı tabanlı kullanım senaryolarınıza uygulama
+- İş akışları, ara katman yazılımları ve gözlemlenebilirlik gibi gelişmiş kalıpları kullanma
 
 ## Kod Örnekleri 
 
-Kod örnekleri [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) için şu depoda bulunabilir: `xx-python-agent-framework` ve `xx-dotnet-agent-framework` dosyaları.
+Kod örnekleri [Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) bu depoda şu konumlarda bulunabilir: `xx-python-agent-framework` ve `xx-dotnet-agent-framework` dosyaları.
 
 ## Microsoft Agent Framework'ü Anlama
 
 ![Framework'e Giriş](../../../translated_images/tr/framework-intro.077af16617cf130c.webp)
 
-[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) Microsoft'un yapay zekâ ajanları oluşturmaya yönelik birleşik çerçevesidir. Hem üretim hem de araştırma ortamlarında görülen çok çeşitli ajan tabanlı kullanım senaryolarını ele alma esnekliği sunar. Bunlar şunları içerir:
+[Microsoft Agent Framework (MAF)](https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python) Microsoft'un yapay zekâ aracıları oluşturmak için sunduğu birleşik çerçevedir. Üretim ve araştırma ortamlarında karşılaşılan çok çeşitli aracı tabanlı kullanım senaryolarını ele alacak esnekliği sunar. Bunlara şunlar dahildir:
 
-- **Sıralı ajan orkestrasyonu** adım adım iş akışlarının gerektiği senaryolarda.
-- **Eşzamanlı orkestrasyon** ajanların görevleri aynı anda tamamlaması gereken senaryolarda.
-- **Grup sohbeti orkestrasyonu** ajanların tek bir görev üzerinde birlikte çalışabildiği senaryolarda.
-- **Devir orkestrasyonu** alt görevler tamamlandıkça ajanların görevi birbirlerine devrettiği senaryolarda.
-- **Manyetik orkestrasyon** bir yönetici ajanın görev listesi oluşturup değiştirdiği ve görevi tamamlamaları için alt ajanların koordinasyonunu sağladığı senaryolarda.
+- **Sıralı aracı düzenleme** adım adım iş akışlarının gerekli olduğu senaryolarda.
+- **Eşzamanlı düzenleme** aracıların görevleri aynı anda tamamlaması gereken senaryolarda.
+- **Grup sohbeti düzenleme** aracıların bir görev üzerinde birlikte çalışabildiği senaryolarda.
+- **Görev devri düzenlemesi** alt görevler tamamlandıkça aracıların görevi birbirlerine devrettiği senaryolarda.
+- **Manyetik düzenleme** bir yönetici aracının görev listesi oluşturup değiştirdiği ve görevi tamamlamak için alt aracıların koordinasyonunu sağladığı senaryolarda.
 
-MAF, yapay zekâ ajanlarını üretim ortamına taşımak için ayrıca şu özellikleri de içerir:
+Yapay zekâ aracılarını üretim ortamında kullanıma sunmak için MAF şu özellikleri de içerir:
 
-- **Gözlemlenebilirlik** Her yapay zekâ ajanı eyleminin (araç çağrıları, orkestrasyon adımları ve akıl yürütme akışları dahil) izlenmesi ve Microsoft Foundry panoları üzerinden performansın takip edilmesi için OpenTelemetry kullanımıyla.
-- **Güvenlik** Ajanların, rol tabanlı erişim, özel verilerin işlenmesi ve yerleşik içerik güvenliği gibi güvenlik denetimleri içeren Microsoft Foundry üzerinde yerel olarak barındırılmasıyla.
-- **Dayanıklılık** Ajan iş parçacıkları ve iş akışları duraklatılabildiği, sürdürülebildiği ve hatalardan kurtarılabildiği için daha uzun süre çalışan süreçlerin yürütülmesini sağlar.
-- **Denetim** İnsan onayı gerektiren görevlerin işaretlendiği, insan denetimli iş akışlarının desteklenmesiyle.
+- **Gözlemlenebilirlik** OpenTelemetry kullanılarak; yapay zekâ aracısının araç çağrıları, düzenleme adımları ve akıl yürütme akışları dahil her eylemi izlenir, performans da Microsoft Foundry panoları aracılığıyla izlenir.
+- **Güvenlik** aracıları, rol tabanlı erişim, özel veri işleme ve yerleşik içerik güvenliği gibi güvenlik denetimlerini içeren Microsoft Foundry'de yerel olarak barındırarak sağlanır.
+- **Dayanıklılık** aracı dizileri ve iş akışları duraklatılabildiği, sürdürülebildiği ve hatalardan kurtarılabildiği için uzun süre çalışan süreçlere olanak tanır.
+- **Denetim** insan onayını gerektiren görevlerin işaretlenebildiği, insan müdahalesi içeren iş akışlarını destekler.
 
-Microsoft Agent Framework ayrıca şu yollarla birlikte çalışabilirliğe odaklanır:
+Microsoft Agent Framework ayrıca birlikte çalışabilirliğe de odaklanır:
 
-- **Buluttan bağımsız olma** - Ajanlar kapsayıcılarda, şirket içi ortamlarda ve birden fazla farklı bulutta çalışabilir.
-- **Sağlayıcıdan bağımsız olma** - Ajanlar, Azure OpenAI ve OpenAI dahil olmak üzere tercih ettiğiniz SDK ile oluşturulabilir.
-- **Açık standartları tümleştirme** - Ajanlar, Agent-to-Agent gibi protokollerden(A2A) ve Model Context Protocol'den (MCP) yararlanarak diğer ajanları ve araçları keşfedebilir ve kullanabilir.
-- **Eklentiler ve Bağlayıcılar** - Microsoft Fabric, SharePoint, Pinecone ve Qdrant gibi veri ve bellek hizmetlerine bağlantı kurulabilir.
+- **Buluttan bağımsız olma** - Aracılar kapsayıcılarda, şirket içi ortamlarda ve birden fazla farklı bulutta çalışabilir.
+- **Sağlayıcıdan bağımsız olma** - Aracılar, Azure OpenAI ve OpenAI dahil olmak üzere tercih ettiğiniz SDK aracılığıyla oluşturulabilir.
+- **Açık standartları tümleştirme** - Aracılar, Agent-to-Agent gibi protokollerden(A2A) ve Model Context Protocol'den (MCP) yararlanarak diğer aracıları ve araçları keşfedip kullanabilir.
+- **Eklentiler ve Bağlayıcılar** - Microsoft Fabric, SharePoint, Pinecone ve Qdrant gibi veri ve bellek hizmetlerine bağlantılar kurulabilir.
 
-Şimdi bu özelliklerin Microsoft Agent Framework'ün temel kavramlarından bazılarına nasıl uygulandığına bakalım.
+Şimdi bu özelliklerin Microsoft Agent Framework'ün temel kavramlarından bazılarında nasıl uygulandığına bakalım.
 
-Microsoft Agent Framework kodunuzu yerel olarak çalıştırabilir, barındırılan ajan olarak Microsoft Foundry'ye dağıtabilir veya bir Foundry istem ajanına bağlayabilirsiniz. İstem ajanı kullanmak, Foundry'nin bu ajanın orkestrasyonunu yürüttüğü anlamına gelir; barındırılan ajan dağıtmak ise orkestrasyonun kodunuz tarafından yönetildiği, barındırmanın ise Foundry tarafından üstlenildiği anlamına gelir. İnceleyin [Ders 02'de Microsoft ajan türlerine genel bakış](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) çerçeve seçiminizi çalışma zamanı ve barındırma tercihlerinizden ayrı değerlendirmek için.
+Microsoft Agent Framework kodunuzu yerel olarak çalıştırabilir, Microsoft Foundry'ye barındırılan aracı olarak dağıtabilir veya bir Foundry istem aracıya bağlayabilirsiniz. İstem aracı kullanıldığında Foundry aracının düzenlemesini yürütür; barındırılan aracı dağıtıldığında ise düzenleme kodunuzun denetiminde olurken barındırmayı Foundry yönetir. Şu kaynağa göz atın: [Ders 02'de Microsoft aracı türlerine genel bakış](../02-explore-agentic-frameworks/README.md#microsoft-agent-types-at-a-glance) çerçeve seçiminizi çalışma zamanı ve barındırma tercihlerinizden ayrı değerlendirmek için.
 
 ## Microsoft Agent Framework'ün Temel Kavramları
 
-### Ajanlar
+### Aracılar
 
 ![Agent Framework](../../../translated_images/tr/agent-components.410a06daf87b4fef.webp)
 
-**Ajan Oluşturma**
+**Aracı Oluşturma**
 
-Ajan oluşturmak için çıkarım hizmeti tanımlanır (LLM Sağlayıcısı), bir
-yapay zekâ ajanının izlemesi gereken talimatlar dizisi ve atanmış bir `name`.
-Kurs bağımlılıklarını yükleyin ve Microsoft Foundry projenizi yapılandırın
-kullanarak [kurs kurulum kılavuzunu](../00-course-setup/README.md) çalıştırmadan önce
-bu örnekleri.
+Aracı oluşturmak için çıkarım hizmeti tanımlanır (LLM sağlayıcısı), yapay zekâ aracısının izleyeceği bir
+talimatlar kümesi ve atanmış bir `name`.
+Örnekleri çalıştırmadan önce ders bağımlılıklarını yükleyin ve Microsoft Foundry projenizi yapılandırın
+kullanarak [ders kurulum kılavuzunu](../00-course-setup/README.md) çalıştırmadan
+önce.
 
 ```python
 import os
@@ -86,23 +86,41 @@ agent = client.as_agent(
 )
 ```
 
-Bağımsız bir Azure OpenAI uç noktası için şuraya bakın: [Ders 2 Azure OpenAI örneği](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
-OpenAI da kullanıyorsanız, ortamınızda `OPENAI_API_KEY` değerini ayarlayın. `OpenAIChatClient`
-Responses API'yi kullanır ve `OpenAIChatCompletionClient` Chat Completions API'yi kullanır.
+Bağımsız bir Azure OpenAI uç noktası için şu kaynağa bakın: [Ders 2 Azure OpenAI örneği](../02-explore-agentic-frameworks/code_samples/02-python-agent-framework-azure-openai.ipynb).
+
+Agent Framework ayrıca iki OpenAI istemcisi içerir. Aralarındaki fark, hangi
+API'yi çağırdıklarıdır:
+
+• **`OpenAIChatClient`**: Bu kursta aracı ve araçlar için kullanılan daha yeni Responses API'yi kullanır.
+
+• **`OpenAIChatCompletionClient`**: Mevcut birçok uygulamanın hâlâ kullandığı eski “iletileri gönder, bir ileti al” API'si olan Chat Completions API'yi kullanır.
+
+Bu kursta her iki istemci de Microsoft Foundry'deki bir model dağıtımına bağlanır. Şunları
+onlara `azure_endpoint` ve `credential`ile, şu `AZURE_OPENAI_ENDPOINT` ve
+`AZURE_OPENAI_DEPLOYMENT` değerlerini kullanarak iletirsiniz: [ders kurulum kılavuzu](../00-course-setup/README.md):
 
 ```python
 from agent_framework.openai import OpenAIChatClient, OpenAIChatCompletionClient
 
-responses_agent = OpenAIChatClient(model="gpt-5-mini").as_agent(
-    name="WeatherBot", instructions="You are a helpful weather assistant."
-)
-chat_agent = OpenAIChatCompletionClient(model="gpt-5-mini").as_agent(
-    name="HelpfulAssistant", instructions="You are a helpful assistant."
-)
+endpoint = os.environ["AZURE_OPENAI_ENDPOINT"]
+deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]
+credential = AzureCliCredential()
+
+responses_agent = OpenAIChatClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="WeatherBot", instructions="You are a helpful weather assistant.")
+chat_agent = OpenAIChatCompletionClient(
+    model=deployment, azure_endpoint=endpoint, credential=credential
+).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-OpenAI ile uyumlu bir Chat Completions uç noktası için temel URL'yi ve modeli belirtin.
-Bu [MiniMax](https://platform.minimaxi.com/) örneği ayrıca şunu gerektirir: `MINIMAX_API_KEY`.
+Hangisini seçeceğinizden emin değilseniz şunu seçin: `OpenAIChatClient`. `model` değeri Foundry dağıtımınızın
+adıdır; bu nedenle
+[Foundry model kullanımdan kaldırma takvimine](https://learn.microsoft.com/azure/foundry/openai/concepts/model-retirement-schedule)
+uymalıdır, OpenAI'ninkine değil.
+
+OpenAI ile uyumlu bir Chat Completions uç noktası için temel URL'sini ve modelini belirtin.
+Bu [MiniMax](https://platform.minimaxi.com/) örneği de şunu gerektirir: `MINIMAX_API_KEY`.
 
 ```python
 minimax_agent = OpenAIChatCompletionClient(
@@ -112,12 +130,12 @@ minimax_agent = OpenAIChatCompletionClient(
 ).as_agent(name="HelpfulAssistant", instructions="You are a helpful assistant.")
 ```
 
-A2A protokolünü kullanan uzak ajanlar için şuraya bakın: [Ders 11 A2A örneği](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
+A2A protokolünü kullanan uzak aracılar için şu kaynağa bakın: [Ders 11 A2A örneği](../11-agentic-protocols/code_samples/11-a2a-agent-framework.ipynb).
 
-**Ajanları Çalıştırma**
+**Aracıları Çalıştırma**
 
-kullanın `agent.run()` tam bir yanıt almak için. Güncellemeleri geldikçe almak için
-üzerinde yineleme yapın. `agent.run(..., stream=True)`.
+Tam bir yanıt için şunu kullanın: `agent.run()` Güncellemeleri geldikçe almak için
+üzerinde yineleme yapın: `agent.run(..., stream=True)`.
 
 ```python
 result = await agent.run("What are good places to visit in Amsterdam?")
@@ -130,13 +148,13 @@ async for update in agent.run("What are good places to visit in Amsterdam?", str
         print(update.text, end="", flush=True)
 ```
 
-Her ajan çalıştırması; `max_tokens` ajan tarafından kullanılan `tools` ajanın çağırabildiği araçlar ve hatta `model` ajan için kullanılan model gibi parametreleri özelleştirme seçenekleri de içerebilir.
+Her aracı çalıştırmasında, aşağıdaki gibi parametreleri özelleştirme seçenekleri de bulunabilir: `max_tokens` aracının kullandığı `tools` aracının çağırabildiği araçlar ve hatta aracının kendisi için kullanılan `model` .
 
 Bu, kullanıcının görevini tamamlamak için belirli modellerin veya araçların gerektiği durumlarda yararlıdır.
 
 **Araçlar**
 
-Araçlar hem ajan tanımlanırken
+Araçlar hem aracı tanımlanırken belirtilebilir:
 
 ```python
 from typing import Annotated
@@ -160,18 +178,18 @@ agent_with_tools = client.as_agent(
 )
 ```
 
-hem de ajan çalıştırılırken tanımlanabilir:
+hem de aracı çalıştırırken:
 
 ```python
 result = await agent.run("What's the best place to visit in Seattle?", tools=[get_attractions])
 print(result.text)
 ```
 
-**Ajan Oturumları**
+**Aracı Oturumları**
 
-kullanın `agent.create_session()` ve konuşma durumunu turlar arasında korumak için her çalıştırmada aynı oturumu iletin.
-Oturum olmadan yapılan bir çalıştırma, daha sonraki bir çalıştırmayla bağlamı paylaşmaz.
-daha sonraki bir çalıştırmayla bağlamı paylaşmaz.
+Şunu kullanın: `agent.create_session()` ve konuşma
+durumunu turlar arasında korumak için her çalıştırmada aynı oturumu iletin. Oturum olmadan yapılan bir çalıştırma,
+sonraki çalıştırmayla bağlam paylaşmaz.
 
 ```python
 session = agent.create_session()
@@ -180,7 +198,7 @@ response = await agent.run("What should I see on the first day?", session=sessio
 print(response.text)
 ```
 
-Daha sonra kullanmak üzere oturumu serileştirip depolayabilirsiniz:
+Daha sonra kullanmak üzere oturumu serileştirip saklayabilirsiniz:
 
 ```python
 from agent_framework import AgentSession
@@ -189,15 +207,15 @@ saved_session = session.to_dict()
 resumed_session = AgentSession.from_dict(saved_session)
 ```
 
-**Ajan Ara Yazılımı**
+**Aracı Ara Katman Yazılımları**
 
-Ajanlar, kullanıcı görevlerini tamamlamak için araçlarla ve LLM'lerle etkileşime girer. Bazı senaryolarda bu etkileşimler arasında işlem yürütmek veya izleme yapmak isteriz. Ajan ara yazılımı bunu şu yollarla yapmamızı sağlar:
+Aracılar, kullanıcı görevlerini tamamlamak için araçlarla ve LLM'lerle etkileşime girer. Bazı senaryolarda bu etkileşimlerin arasında bir işlem yürütmek veya bunları izlemek isteriz. Aracı ara katman yazılımları bunu şu yollarla yapmamızı sağlar:
 
-*İşlev Ara Yazılımı*
+*İşlev Ara Katman Yazılımı*
 
-Bu ara yazılım, ajan ile çağıracağı işlev/aracı arasında bir eylem yürütmemizi sağlar. Örneğin, işlev çağrısını günlüğe kaydetmek istediğinizde kullanılabilir.
+Bu ara katman yazılımı, aracı ile çağıracağı işlev/aracı arasında bir işlem yürütmemizi sağlar. Örneğin, işlev çağrısını günlüğe kaydetmek istediğinizde kullanılabilir.
 
-Aşağıdaki kodda `next` sonraki ara yazılımın mı yoksa işlevin kendisinin mi çağrılacağını belirler.
+Aşağıdaki kodda `next` sonraki ara katman yazılımının mı yoksa işlevin kendisinin mi çağrılacağını belirler.
 
 ```python
 async def logging_function_middleware(
@@ -215,11 +233,11 @@ async def logging_function_middleware(
     print(f"[Function] {context.function.name} completed")
 ```
 
-*Sohbet Ara Yazılımı*
+*Sohbet Ara Katman Yazılımı*
 
-Bu ara yazılım, ajan ile LLM'ye gönderilen istekler arasında bir eylem yürütmemizi veya günlüğe kaydetmemizi sağlar.
+Bu ara katman yazılımı, aracı ile LLM'ye gönderilen istekler arasında bir işlem yürütmemizi veya günlüğe kaydetmemizi sağlar.
 
-Bu, yapay zekâ hizmetine gönderilen `messages` gibi önemli bilgileri içerir.
+Bu, yapay zekâ hizmetine gönderilen `messages` gibi önemli bilgiler içerir.
 
 ```python
 async def logging_chat_middleware(
@@ -238,63 +256,123 @@ async def logging_chat_middleware(
 
 ```
 
-**Ajan Belleği**
+**Aracı Belleği**
 
-Dersinde ele alındığı gibi, bellek `Agentic Memory` ajanın farklı bağlamlarda çalışabilmesini sağlayan önemli bir unsurdur. MAF çeşitli bellek türleri sunar:
+Şu derste [Aracı Belleği](../13-agent-memory/README.md)belleğin neden önemli olduğunu gördünüz:
+aracının kendisine anlattıklarınızı hatırlamasını sağlar; böylece aynı şeyleri tekrarlamanız gerekmez.
+Microsoft Agent Framework, bellek için üç yapı taşı sunar ve her biri
+bir öncekini temel alır. Üçünü de aynı anda kullanmanız gerekmez. Oturumlarla başlayın ve
+aracınızın ihtiyaç duyduğu diğerlerini ekleyin.
 
-*Bellek İçi Depolama*
+*Oturumlarla kısa süreli bellek*
 
-Bu, uygulama çalışma zamanı boyunca oturumlarda depolanan bellektir.
+Bir **oturum** tek bir konuşmanın geçmişini tutar. Bunu, siz konuşurken aracının yanında tuttuğu bir not defteri gibi
+düşünebilirsiniz. Oturumlarla yukarıdaki Aracı Oturumları bölümünde tanıştınız:
 
 ```python
 session = agent.create_session()
-response = await agent.run("Hello, I am here to help you book travel. Where would you like to go?", session=session)
+await agent.run("Hi, I'd like to plan a trip to Lisbon.", session=session)
 ```
 
-*Kalıcı İletiler*
+Ekstra bir kurulum gerekmez. Agent Framework iletileri oturumda sizin için saklar;
+bunu yerleşik bir **geçmiş sağlayıcısı** (yani iletileri yükleyip kaydeden bir bileşen)
+kullanarak yapar; adı `InMemoryHistoryProvider`. Bu not defteri yalnızca programınız çalıştığı sürece kalır.
 
-Bu bellek, konuşma geçmişini farklı oturumlar arasında saklamak için kullanılır. Şu kullanılarak tanımlanır: `chat_message_store_factory` :
+*Konuşmayı daha sonra kaydetme*
+
+Uygulamanız yeniden başladıktan sonra konuşmaya devam etmek için oturumu kaydedip yeniden yükleyin.
+`to_dict()` geçmişi dahil oturumu, JSON olarak saklayabileceğiniz basit verilere dönüştürür:
 
 ```python
-from agent_framework import ChatMessageStore
+import json
 
-# Create a custom message store
-def create_message_store():
-    return ChatMessageStore()
+from agent_framework import AgentSession
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a Travel assistant.",
-    chat_message_store_factory=create_message_store
-)
+# Save the conversation, for example when the user closes the app.
+with open("trip_session.json", "w", encoding="utf-8") as file:
+    json.dump(session.to_dict(), file)
 
+# Later, load it and carry on where you left off.
+with open("trip_session.json", encoding="utf-8") as file:
+    restored_session = AgentSession.from_dict(json.load(file))
+
+response = await agent.run("Where am I going again?", session=restored_session)
+print(response.text)
 ```
 
-*Dinamik Bellek*
+Geri yüklenen oturum önceki iletileri hâlâ tuttuğu için aracı “Lizbon” diye yanıtlayabilir.
+Gerçek bir uygulama genellikle her kullanıcı için kaydedilmiş bir oturumu yerel dosyada değil,
+bir veritabanında tutar.
 
-Bu bellek, ajanlar çalıştırılmadan önce bağlama eklenir. Bu bellekler mem0 gibi harici hizmetlerde depolanabilir:
+*Bağlam sağlayıcılarıyla uzun süreli bellek*
+
+Bazen bir aracının, örneğin bir *gezginin* tercih ettiği koltuk gibi bir bilgiyi farklı
+konuşmalar arasında hatırlaması gerekir. Bunu bir **bağlam sağlayıcısı** yapar. Bu, Agent Framework'ün her çalıştırmada çağırdığı
+iki kancaya sahip küçük bir sınıftır:
+
+• **`before_run`**: Model çağrılmadan önce çalışır. Aracının hatırlaması gereken “Bu gezgin pencere kenarı koltuğunu tercih ediyor” gibi bilgileri eklemek için kullanın.
+
+• **`after_run`**: Model yanıt verdikten sonra çalışır. Saklamaya değer yeni bilgileri bulmak için kullanın.
+
+İşte tek tür tercihi hatırlayan küçük bir sağlayıcı:
 
 ```python
-from agent_framework.mem0 import Mem0Provider
+from agent_framework import ContextProvider
 
-# Using Mem0 for advanced memory capabilities
-memory_provider = Mem0Provider(
-    api_key="your-mem0-api-key",
-    user_id="user_123",
-    application_id="my_app"
-)
 
-agent = ChatAgent(
-    chat_client=OpenAIChatClient(),
-    instructions="You are a helpful assistant with memory.",
-    context_providers=memory_provider
-)
+class TravelPreferences(ContextProvider):
+    """Remembers seat preferences the traveler mentions."""
 
+    def __init__(self) -> None:
+        super().__init__(source_id="travel_preferences")
+        self.preferences: set[str] = set()
+
+    async def before_run(self, *, agent, session, context, state) -> None:
+        # Tell the model what we already know before it answers.
+        if self.preferences:
+            context.extend_instructions(
+                self.source_id,
+                "Traveler preferences: " + ", ".join(sorted(self.preferences)),
+            )
+
+    async def after_run(self, *, agent, session, context, state) -> None:
+        # Remember a preference if the traveler just mentioned one.
+        for message in context.input_messages:
+            if "window seat" in message.text.lower():
+                self.preferences.add("prefers a window seat")
 ```
 
-**Ajan Gözlemlenebilirliği**
+Kullanmak için sağlayıcıyı şuna iletin: `as_agent()` aynı `client` ile; bu değeri dersin
+başında oluşturdunuz:
 
-Gözlemlenebilirlik, güvenilir ve sürdürülebilir ajan tabanlı sistemler oluşturmak için önemlidir. MAF, daha iyi gözlemlenebilirlik sağlamak üzere izleme ve ölçümler sunmak için OpenTelemetry ile tümleşir.
+```python
+agent = client.as_agent(
+    name="TravelAgent",
+    instructions="You are a friendly travel assistant.",
+    context_providers=[TravelPreferences()],
+)
+
+await agent.run("I always book a window seat.", session=agent.create_session())
+
+# A brand-new session has no shared history, but the provider still remembers.
+response = await agent.run("Which seat should I choose?", session=agent.create_session())
+print(response.text)
+```
+
+İkinci çalıştırma yeni bir oturum başlatır, bu nedenle ilk konuşmayı göremez. Ancak
+aracı yine de pencere kenarı koltuğu önerir; çünkü `before_run` kaydedilen tercihi talimatlarına eklemiştir
+. Oturumlar da eskisi gibi çalışmaya devam eder: Kendi sağlayıcınızı sunmadığınız sürece Agent Framework yerleşik geçmiş sağlayıcısını otomatik olarak ekler.
+yerleşik geçmiş sağlayıcısını otomatik olarak ekler.
+
+Bu örnek, tercihleri tüm kullanıcılar için bellekte tutar; öğrenme amacıyla bu uygundur.
+Gerçek bir uygulamada bunları kullanıcı başına bir veritabanında saklarsınız. Hazır bellek hizmetleri de
+aynı şekilde eklenir. Örneğin, isteğe bağlı `agent-framework-mem0` paketi (yazım sırasında ön sürüm olan
+sürümünde) şunları sunar: `Mem0ContextProvider`, anıları şu konumda saklar:
+[Mem0](../13-agent-memory/README.md#mem0).
+
+**Aracı Gözlemlenebilirliği**
+
+Gözlemlenebilirlik, güvenilir ve sürdürülebilir aracı tabanlı sistemler oluşturmak için önemlidir. MAF, daha iyi gözlemlenebilirlik sağlamak üzere izleme ve ölçümler sunmak için OpenTelemetry ile tümleşir.
 
 ```python
 from agent_framework.observability import get_tracer, get_meter
@@ -310,19 +388,19 @@ counter.add(1, {"key": "value"})
 
 ### İş Akışları
 
-MAF, bir görevi tamamlamak için önceden tanımlanmış adımlardan oluşan ve bu adımlarda bileşen olarak yapay zekâ ajanlarını içeren iş akışları sunar.
+MAF, bir görevi tamamlamaya yönelik önceden tanımlanmış adımlar sunan ve bu adımlarda bileşen olarak yapay zekâ aracılarını içeren iş akışları sağlar.
 
-İş akışları, akış denetimini iyileştiren çeşitli bileşenlerden oluşur. İş akışları ayrıca şunları sağlar: **çok ajanlı orkestrasyon** ve **denetim noktaları oluşturma** ile iş akışı durumlarını kaydetme.
+İş akışları, akış denetimini iyileştiren farklı bileşenlerden oluşur. İş akışları ayrıca **çok aracılı düzenlemeyi** ve **denetim noktalarını** iş akışı durumlarını kaydetmek için destekler.
 
 Bir iş akışının temel bileşenleri şunlardır:
 
 **Yürütücüler**
 
-Yürütücüler giriş iletilerini alır, kendilerine atanan görevleri yerine getirir ve ardından bir çıktı iletisi oluşturur. Bu, iş akışını daha büyük görevin tamamlanmasına doğru ilerletir. Yürütücüler bir yapay zekâ ajanı veya özel mantık olabilir.
+Yürütücüler girdi iletilerini alır, kendilerine atanan görevleri gerçekleştirir ve ardından bir çıktı iletisi üretir. Bu, iş akışını daha büyük görevin tamamlanmasına doğru ilerletir. Yürütücüler yapay zekâ aracısı veya özel mantık olabilir.
 
 **Kenarlar**
 
-Kenarlar, iş akışındaki ileti akışını tanımlamak için kullanılır. Şunlar olabilir:
+Kenarlar, iş akışındaki ileti akışını tanımlamak için kullanılır. Bunlar şunlar olabilir:
 
 *Doğrudan Kenarlar* - Yürütücüler arasında basit bire bir bağlantılar:
 
@@ -337,65 +415,65 @@ workflow = builder.build()
 
 *Koşullu Kenarlar* - Belirli bir koşul karşılandığında etkinleştirilir. Örneğin, otel odaları müsait olmadığında bir yürütücü başka seçenekler önerebilir.
 
-*Switch-case Kenarları* - İletileri, tanımlanmış koşullara göre farklı yürütücülere yönlendirir. Örneğin, seyahat müşterisinin öncelikli erişimi varsa görevleri başka bir iş akışı üzerinden yürütülür.
+*Switch-case Kenarları* - İletileri, tanımlı koşullara göre farklı yürütücülere yönlendirir. Örneğin, seyahat müşterisinin öncelikli erişimi varsa görevleri başka bir iş akışı üzerinden ele alınabilir.
 
 *Fan-out Kenarları* - Tek bir iletiyi birden fazla hedefe gönderir.
 
-*Fan-in Kenarları* - Farklı yürütücülerden birden fazla ileti toplar ve tek bir hedefe gönderir.
+*Fan-in Kenarları* - Farklı yürütücülerden gelen birden fazla iletiyi toplar ve tek bir hedefe gönderir.
 
 **Olaylar**
 
-İş akışlarının gözlemlenebilirliğini iyileştirmek için MAF, yürütme sırasında oluşan şu yerleşik olayları sunar:
+İş akışlarının gözlemlenebilirliğini iyileştirmek için MAF, yürütmeye yönelik yerleşik olaylar sunar. Bunlar şunlardır:
 
 - `WorkflowStartedEvent`  - İş akışı yürütmesi başlar
 - `WorkflowOutputEvent` - İş akışı bir çıktı üretir
 - `WorkflowErrorEvent` - İş akışında hata oluşur
-- `ExecutorInvokeEvent`  - Yürütücü işlemeyi başlatır
+- `ExecutorInvokeEvent`  - Yürütücü işlemeye başlar
 - `ExecutorCompleteEvent`  - Yürütücü işlemeyi tamamlar
 - `RequestInfoEvent` - Bir istek gönderilir
 
 ## Gelişmiş MAF Kalıpları
 
-Yukarıdaki bölümlerde Microsoft Agent Framework'ün temel kavramları ele alındı. Daha karmaşık ajanlar oluştururken göz önünde bulundurabileceğiniz bazı gelişmiş kalıplar şunlardır:
+Yukarıdaki bölümler Microsoft Agent Framework'ün temel kavramlarını ele alıyor. Daha karmaşık aracılar oluştururken şu gelişmiş kalıpları göz önünde bulundurun:
 
-- **Ara Yazılım Bileşimi**: Birden fazla ara yazılım işleyicisini zincirleyin (günlük kaydı, kimlik doğrulama, hız sınırlama) ajan davranışı üzerinde ayrıntılı denetim sağlamak için işlev ve sohbet ara yazılımlarını kullanarak.
-- **İş Akışı Denetim Noktaları**: Uzun süren ajan süreçlerini kaydetmek ve sürdürmek için iş akışı olaylarını ve serileştirmeyi kullanın.
-- **Dinamik Araç Seçimi**: Her sorguda yalnızca ilgili araçları sunmak için araç açıklamalarına yönelik RAG'i MAF'nin araç kaydıyla birleştirin.
-- **Çok Ajanlı Devir**: Uzmanlaşmış ajanlar arasındaki devirleri düzenlemek için iş akışı kenarlarını ve koşullu yönlendirmeyi kullanın.
+- **Ara Katman Yazılımı Bileşimi**: Birden fazla ara katman işleyicisini zincirleme (günlük kaydı, kimlik doğrulama, hız sınırlama) aracı davranışı üzerinde ayrıntılı denetim sağlamak için işlev ve sohbet ara katman yazılımlarını kullanarak.
+- **İş Akışı Denetim Noktaları**: Uzun süre çalışan aracı süreçlerini kaydetmek ve sürdürmek için iş akışı olaylarını ve serileştirmeyi kullanın.
+- **Dinamik Araç Seçimi**: Her sorgu için yalnızca ilgili araçları sunmak üzere araç açıklamalarında RAG'i MAF'ın araç kaydıyla birleştirin.
+- **Çok Aracılı Görev Devri**: Uzmanlaşmış aracılar arasındaki görev devirlerini düzenlemek için iş akışı kenarlarını ve koşullu yönlendirmeyi kullanın.
 
-## LangChain Ajanlarını Barındırma / Microsoft Foundry'de LangGraph Ajanları
+## LangChain'i Barındırma / Microsoft Foundry'de LangGraph Aracıları
 
-Microsoft Agent Framework **çerçeveler arasında birlikte çalışabilir** — yalnızca MAF ile yazılmış ajanlarla sınırlı değilsiniz. Zaten **LangChain** veya **LangGraph**, ile oluşturulmuş bir ajanınız varsa, onu bir **Microsoft Foundry barındırılan ajanı** olarak çalıştırabilirsiniz. Böylece ajan mantığınız LangGraph'te kalırken Foundry çalışma zamanını, oturumları, ölçeklendirmeyi, kimliği ve protokol uç noktalarını sizin için yönetir.
+Microsoft Agent Framework **framework'ler arasında birlikte çalışabilir** — MAF ile yazılmış aracılarla sınırlı değilsiniz. Zaten **LangChain** veya **LangGraph**, kullanılarak oluşturulmuş bir aracınız varsa, onu **Microsoft Foundry'de barındırılan bir aracı** olarak çalıştırabilirsiniz; böylece Foundry çalışma zamanını, oturumları, ölçeklendirmeyi, kimliği ve protokol uç noktalarını sizin için yönetirken aracı mantığınız LangGraph'te kalır.
 
-Bu işlem `langchain_azure_ai.agents.hosting` paketiyle yapılır. Paket, derlenmiş bir LangGraph grafiğini Foundry barındırılan ajanlarının kullandığı protokoller üzerinden sunar.
+Bu işlem `langchain_azure_ai.agents.hosting` paketiyle yapılır; bu paket, derlenmiş bir LangGraph grafiğini Foundry'de barındırılan aracıların kullandığı protokoller üzerinden sunar.
 
-**1. Barındırma ek bileşenini yükleyin:**
+**1. Barındırma eklentisini yükleyin:**
 
 ```bash
 pip install -U "langchain-azure-ai[hosting]>=1.2.4" azure-identity
 ```
 
-ek bileşeni `hosting` Foundry protokol kitaplıklarını yükler: `azure-ai-agentserver-responses` (OpenAI uyumlu `/responses` uç noktası) ve `azure-ai-agentserver-invocations` (genel `/invocations` uç noktası.).
+Şu `hosting` eklentisi Foundry protokol kitaplıklarını yükler: `azure-ai-agentserver-responses` (OpenAI ile uyumlu `/responses` uç noktası) ve `azure-ai-agentserver-invocations` (genel `/invocations` uç noktası).
 
 **2. Barındırma protokolünü seçin:**
 
-| Protokol | Barındırıcı sınıfı | Uç nokta | Kullanım durumu |
+| Protokol | Barındırma sınıfı | Uç noktası | Kullanım amacı |
 |----------|-----------|----------|----------|
-| **Responses** | `ResponsesHostServer` | `/responses` | OpenAI ile uyumlu sohbet, akış, yanıt geçmişi ve konuşma iş parçacıkları istiyorsanız — konuşma ajanları için önerilen varsayılan seçenektir. |
-| **Invocations** | `InvocationsHostServer` | `/invocations` | Özel bir JSON biçimine, web kancası tarzı bir uç noktaya veya konuşma tabanlı olmayan işlemeye ihtiyacınız varsa. |
+| **Responses** | `ResponsesHostServer` | `/responses` | OpenAI ile uyumlu sohbet, akış, yanıt geçmişi ve konuşma dizileri istiyorsanız — sohbet aracılarında önerilen varsayılan seçenek. |
+| **Invocations** | `InvocationsHostServer` | `/invocations` | Özel bir JSON yapısına, webhook tarzı bir uç noktaya veya sohbet dışı işlemeye ihtiyacınız varsa. |
 
-Çünkü **Responses API, Foundry'de ajan geliştirme için birincil API'dir**, bu nedenle çoğu ajan için `ResponsesHostServer` ile başlayın.
+... olduğu için **Responses API, Foundry'de aracı geliştirme için birincil API'dir**, çoğu aracı için `ResponsesHostServer` ile başlayın.
 
-**3. Ortam değişkenlerini yapılandırın** (`az login` önce, böylece `DefaultAzureCredential` kimlik doğrulaması yapabilir.):
+**3. Ortam değişkenlerini yapılandırın** (`az login` önce; böylece `DefaultAzureCredential` kimlik doğrulayabilir):
 
 ```bash
 export FOUNDRY_PROJECT_ENDPOINT="https://<resource>.services.ai.azure.com/api/projects/<project>"
 export FOUNDRY_MODEL_NAME="gpt-5-mini"
 ```
 
-Ajan daha sonra Foundry'de barındırılan bir ajan olarak çalıştığında platform, `FOUNDRY_PROJECT_ENDPOINT` değerini otomatik olarak ekler.
+Aracı daha sonra Foundry'de barındırılan bir aracı olarak çalıştığında platform, otomatik olarak `FOUNDRY_PROJECT_ENDPOINT` ekler.
 
-**4. Bir LangGraph ajanını Responses protokolü üzerinden sunun:**
+**4. Responses protokolü üzerinden bir LangGraph aracısı sunun:**
 
 ```python
 import os
@@ -435,30 +513,30 @@ if __name__ == "__main__":
     main()
 ```
 
-Yerel olarak `python main.py`ile çalıştırın, ardından şuraya bir Responses isteği gönderin: `http://localhost:8088/responses`.
+Yerel olarak şununla çalıştırın: `python main.py`, ardından şuraya bir Responses isteği gönderin: `http://localhost:8088/responses`.
 
 **Temel davranışlar:**
 
-- **Konuşmalar**: İstemciler, `previous_response_id` veya bir `conversation` kimliği ileterek konuşmayı sürdürür. Grafiğiniz bir LangGraph denetim noktasıyla derlenmişse Foundry, konuşma durumunu denetim noktasına bağlar (üretimde kalıcı bir denetim noktası kullanın; `MemorySaver` yerel testler için uygundur).
-- **İnsan denetimi**: Grafiğiniz LangGraph kullanıyorsa `interrupt()`, `ResponsesHostServer` bekleyen kesintiyi bir Responses `function_call` / `mcp_approval_request` öğesi olarak sunar ve istemciler eşleşen bir `function_call_output` / `mcp_approval_response`.
-- **değeriyle devam eder.**: Foundry'ye dağıtma `ResponsesHostServer` Bu yerel [örneği tek başına bir Foundry dağıtım şablonu değildir. Gerçek bir dağıtım için güncel](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)barındırılan ajan hızlı başlangıç kılavuzunu izleyin, LangChain/LangGraph yolunu seçin ve bakımı yapılan [Foundry barındırılan ajan örneğini](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)kullanın. Dağıtım için **Foundry Project Manager** rolü ve ek proje ön koşulları gerekir; kaynakları sağlamadan önce şablonu inceleyin.
+- **Konuşmalar**: İstemciler, şu değeri ileterek bir konuşmayı sürdürür: `previous_response_id` veya bir `conversation` kimliği. Grafiğiniz bir LangGraph denetim noktası kaydedicisiyle derlenmişse Foundry, konuşma durumunu denetim noktasıyla ilişkilendirir (üretimde kalıcı bir denetim noktası kaydedicisi kullanın; `MemorySaver` yerel testler için uygundur).
+- **İnsan müdahalesi**: Grafiğiniz LangGraph'i kullanıyorsa `interrupt()`, `ResponsesHostServer` bekleyen kesintiyi bir Responses `function_call` / `mcp_approval_request` ögesi olarak sunar; istemciler de eşleşen bir `function_call_output` / `mcp_approval_response`.
+- **Foundry'ye dağıtım**: Bu yerel `ResponsesHostServer` örneği tek başına bir Foundry dağıtım şablonu değildir. Gerçek bir dağıtım için güncel [barındırılan aracı hızlı başlangıç kılavuzunu](https://learn.microsoft.com/azure/foundry/agents/quickstarts/quickstart-hosted-agent)seçin; LangChain//LangGraph yolunu kullanın ve bakımı sürdürülen [Foundry'de barındırılan aracı örneğine](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)başvurun. Dağıtım için **Foundry Project Manager** rolü ve ek proje önkoşulları gerekir; kaynakları sağlamadan önce şablonu inceleyin.
 
-Bu örneğin çalıştırılabilir yerel bir sürümü [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) dosyasında bulunur. Invocations protokolü, özel istek şemaları ve sorun giderme dahil olmak üzere LangGraph barındırma sürecinin tamamını adım adım anlatan kılavuz için [LangGraph aracılarını Foundry tarafından barındırılan aracılar olarak barındırma](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents) sayfasına bakın.
+Bu örneğin çalıştırılabilir yerel sürümü şurada bulunur: [code-samples/14-langchain-hosted-agent.py](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py). Invocations protokolü, özel istek şemaları ve sorun giderme dahil olmak üzere LangGraph barındırma kılavuzunun tamamı için bkz. [LangGraph aracılarını Foundry'de barındırılan aracılar olarak barındırma](https://learn.microsoft.com/azure/foundry/how-to/develop/langchain-hosted-agents).
 
 ## Kod Örnekleri 
 
-Microsoft Agent Framework için kod örnekleri bu depoda `xx-python-agent-framework` ve `xx-dotnet-agent-framework` dosyalarının altında bulunabilir.
+Microsoft Agent Framework için kod örneklerini bu depoda şu konumlarda bulabilirsiniz: `xx-python-agent-framework` ve `xx-dotnet-agent-framework` dosyalarında.
 
-## Microsoft Agent Framework Hakkında Daha Fazla Sorunuz mu Var?
+## Microsoft Agent Framework Hakkında Başka Sorularınız mı Var?
 
-Diğer öğrenenlerle tanışmak, danışma saatlerine katılmak ve yapay zeka aracılarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) sunucusuna katılın.
+Diğer öğrenenlerle tanışmak, danışma saatlerine katılmak ve yapay zekâ aracılarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord'una](https://discord.com/invite/ATgtXmAS5D) katılın.
 ## Önceki Ders
 
-[Yapay Zeka Ajanları için Bellek](../13-agent-memory/README.md)
+[Yapay Zekâ Ajanları için Bellek](../13-agent-memory/README.md)
 
 ## Sonraki Ders
 
-[Bilgisayar Kullanım Ajanları (CUA) Oluşturma](../15-browser-use/README.md)
+[Bilgisayar Kullanım Aracıları Oluşturma (CUA)](../15-browser-use/README.md)
 
 ---
 

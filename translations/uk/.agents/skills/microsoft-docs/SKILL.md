@@ -3,93 +3,93 @@ name: microsoft-docs
 ---
 # Microsoft Docs
 
-Навички дослідження для екосистеми технологій Microsoft. Охоплює learn.microsoft.com та документацію, що знаходиться за його межами (VS Code, GitHub, Aspire, Agent Framework репозиторії).
+Дослідницька навичка для екосистеми технологій Microsoft. Охоплює learn.microsoft.com і документацію поза ним (репозиторіїв VS Code, GitHub, Aspire, Agent Framework).
 
 ---
 
 ## За замовчуванням: Microsoft Learn MCP
 
-Використовуйте ці інструменти для **всього на learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows та інше. Це основний інструмент для більшості запитів до документації Microsoft.
+Використовуйте ці інструменти для **усього на learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows та іншого. Це основний інструмент для переважної більшості запитів щодо документації Microsoft.
 
-| Tool | Purpose |
+| Інструмент | Призначення |
 |------|---------|
-| `microsoft_docs_search` | Пошук learn.microsoft.com — концепції, керівництва, навчальні посібники, конфігурація |
-| `microsoft_code_sample_search` | Пошук робочих фрагментів коду з документації Learn. Використовуйте `language` (`python`, `csharp` та ін.) для кращих результатів |
-| `microsoft_docs_fetch` | Отримання повного вмісту сторінки за конкретним URL (коли витяги з пошуку недостатні) |
+| `microsoft_docs_search` | Пошук на learn.microsoft.com — концепції, посібники, навчальні матеріали, конфігурація |
+| `microsoft_code_sample_search` | Пошук робочих фрагментів коду з документації Learn. Передайте `language` (`python`, `csharp`, тощо) для найкращих результатів |
+| `microsoft_docs_fetch` | Отримання повного вмісту сторінки за певною URL-адресою (коли уривків із результатів пошуку недостатньо) |
 
-Використовуйте `microsoft_docs_fetch` після пошуку, коли потрібні повні навчальні посібники, усі параметри конфігурації або коли витяги пошуку скорочені.
+Використовуйте `microsoft_docs_fetch` після пошуку, якщо потрібні повні навчальні матеріали, усі параметри конфігурації або якщо уривки з результатів пошуку обрізано.
 
 ---
 
-## Винятки: Коли використовувати інші інструменти
+## Винятки: коли використовувати інші інструменти
 
-Наступні категорії розташовані **поза межами** learn.microsoft.com. Натомість використовуйте вказаний інструмент.
+Наведені нижче категорії розміщено **поза** learn.microsoft.com. Натомість використовуйте вказаний інструмент.
 
-### Aspire — Використовуйте Aspire MCP Server (бажано) або Context7
+### Aspire — використовуйте Aspire MCP Server (переважно) або Context7
 
-Документація Aspire розміщена на **aspire.dev**, а не в Learn. Найкращий інструмент залежить від вашої версії Aspire CLI:
+Документація Aspire розміщена на **aspire.dev**, а не на Learn. Найкращий інструмент залежить від версії Aspire CLI:
 
-**CLI 13.2+** (рекомендовано) — сервер Aspire MCP включає вбудовані інструменти пошуку документації:
+**CLI 13.2+** (рекомендовано) — Сервер Aspire MCP містить вбудовані інструменти пошуку документації:
 
-| MCP Tool | Description |
+| Інструмент MCP | Опис |
 |----------|-------------|
-| `list_docs` | Перелічує всю доступну документацію з aspire.dev |
-| `search_docs` | Вагомий лексичний пошук по контенту aspire.dev |
-| `get_doc` | Отримує конкретний документ за слагом |
+| `list_docs` | Перелік усієї доступної документації з aspire.dev |
+| `search_docs` | Зважений лексичний пошук у вмісті aspire.dev |
+| `get_doc` | Отримання певного документа за його slug |
 
-Ці інструменти з'явилися в Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Для оновлення: `aspire update --self --channel daily`.
+Ці інструменти входять до Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Щоб оновити: `aspire update --self --channel daily`.
 
-**CLI 13.1** — Сервер MCP забезпечує пошук інтеграцій (`list_integrations`, `get_integration_docs`), але **не** пошук документації. Використовуйте Context7:
+**CLI 13.1** — Сервер MCP надає засоби пошуку інтеграцій (`list_integrations`, `get_integration_docs`) але **не** пошук документації. Скористайтеся Context7:
 
-| Library ID | Use for |
+| Ідентифікатор бібліотеки | Для чого використовувати |
 |---|---|
-| `/microsoft/aspire.dev` | Основний — керівництва, інтеграції, довідка CLI, розгортання |
-| `/microsoft/aspire` | Джерело часу виконання — внутрішній API, деталі реалізації |
-| `/communitytoolkit/aspire` | Спільнотні інтеграції — Go, Java, Node.js, Ollama |
+| `/microsoft/aspire.dev` | Основне джерело — посібники, інтеграції, довідник CLI, розгортання |
+| `/microsoft/aspire` | Вихідний код середовища виконання — внутрішня будова API, подробиці реалізації |
+| `/communitytoolkit/aspire` | Інтеграції спільноти — Go, Java, Node.js, Ollama |
 
-### VS Code — Використовуйте Context7
+### VS Code — використовуйте Context7
 
-Документація VS Code знаходиться на **code.visualstudio.com**, а не на Learn.
+Документація VS Code розміщена на **code.visualstudio.com**, а не на Learn.
 
-| Library ID | Use for |
+| Ідентифікатор бібліотеки | Для чого використовувати |
 |---|---|
-| `/websites/code_visualstudio` | Документація користувача — налаштування, функції, налагодження, віддалена розробка |
-| `/websites/code_visualstudio_api` | API розширень — вебперегляди, TreeViews, команди, пункти внеску |
+| `/websites/code_visualstudio` | Документація для користувачів — параметри, функції, налагодження, віддалена розробка |
+| `/websites/code_visualstudio_api` | API розширень — вебподання, TreeViews, команди, точки розширення |
 
-### GitHub — Використовуйте Context7
+### GitHub — використовуйте Context7
 
-Документація GitHub знаходиться на **docs.github.com** та **cli.github.com**.
+Документація GitHub розміщена на **docs.github.com** і **cli.github.com**.
 
-| Library ID | Use for |
+| Ідентифікатор бібліотеки | Для чого використовувати |
 |---|---|
 | `/websites/github_en` | Actions, API, репозиторії, безпека, адміністрування, Copilot |
-| `/websites/cli_github` | Команди та прапорці GitHub CLI (`gh`) |
+| `/websites/cli_github` | GitHub CLI (`gh`) команди та прапорці |
 
-### Agent Framework — Використовуйте Learn MCP + Context7
+### Agent Framework — використовуйте Learn MCP і Context7
 
-Навчальні посібники Agent Framework розміщені на learn.microsoft.com (використовуйте `microsoft_docs_search`), але **репозиторій GitHub** містить деталі API, які часто оновлюються раніше за опубліковану документацію — особливо довідник DevUI REST API, параметри CLI та інтеграції .NET.
+Навчальні матеріали Agent Framework розміщено на learn.microsoft.com (використовуйте `microsoft_docs_search`), але **репозиторій GitHub** містить подробиці на рівні API, які часто випереджають опубліковану документацію, зокрема довідник REST API DevUI, параметри CLI та інтеграцію з .NET.
 
-| Library ID | Use for |
+| Ідентифікатор бібліотеки | Для чого використовувати |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Навчальні посібники — керівництва DevUI, трасування, оркестрація робочих процесів |
-| `/microsoft/agent-framework` | Деталі API — кінцеві точки DevUI REST, прапорці CLI, автентифікація, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Навчальні матеріали — посібники з DevUI, трасування, оркестрація робочих процесів |
+| `/microsoft/agent-framework` | Подробиці API — кінцеві точки REST DevUI, прапорці CLI, автентифікація, .NET `AddDevUI`/`MapDevUI` |
 
-**Порада для DevUI:** Спершу зверніться до джерела сайту Learn для керівництв по використанню, а потім — до джерела репозиторію для деталей API (схеми кінцевих точок, конфігурація проксі, маркери автентифікації).
+**Порада щодо DevUI:** Шукайте в джерелі вебсайту Learn інструкції, а потім у джерелі репозиторію — подробиці на рівні API (схеми кінцевих точок, конфігурація проксі, токени автентифікації).
 
 ---
 
 ## Налаштування Context7
 
-Щоб здійснити будь-який запит у Context7, спершу отримайте library ID (одноразово за сесію):
+Для будь-якого запиту Context7 спершу визначте ідентифікатор бібліотеки (один раз за сеанс):
 
-1. Викличте `mcp_context7_resolve-library-id` з назвою технології
-2. Викличте `mcp_context7_query-docs` з отриманим library ID та конкретним запитом
+1. Викличте `mcp_context7_resolve-library-id` із назвою технології
+2. Викличте `mcp_context7_query-docs` із повернутим ідентифікатором бібліотеки та конкретним запитом
 
 ---
 
-## Написання ефективних запитів
+## Як формулювати ефективні запити
 
-Будьте конкретними — вказуйте версію, мету та мову:
+Будьте конкретними — вказуйте версію, мету й мову:
 
 ```
 # ❌ Too broad
@@ -105,10 +105,10 @@ name: microsoft-docs
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-Включайте контекст:
-- **Версія** коли це доречно (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+Додавайте контекст:
+- **Версія** за потреби (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
 - **Мета завдання** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Мова** для полілінгвальних документів (`Python`, `TypeScript`, `C#`)
+- **Мова** для документації кількома мовами (`Python`, `TypeScript`, `C#`)
 
 ---
 

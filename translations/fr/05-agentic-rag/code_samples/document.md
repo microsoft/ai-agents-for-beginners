@@ -4,7 +4,7 @@ Cette police fictive est un support de formation pour l’exemple du cours. Elle
 
 ## Frais médicaux d’urgence
 
-Les frais médicaux d’urgence admissibles sont couverts jusqu’à concurrence de 50 000 £ par voyageur. Conservez les reçus détaillés et communiquez avec l’équipe d’assistance dès qu’il est possible de le faire en toute sécurité.
+Les frais médicaux d’urgence admissibles sont couverts jusqu’à concurrence de 50 000 £ par voyageur. Conservez les reçus détaillés et contactez l’équipe d’assistance dès qu’il est possible de le faire en toute sécurité.
 
 ## Annulation du voyage
 
@@ -12,11 +12,11 @@ L’annulation est couverte jusqu’à concurrence de 2 000 £ par voyageur lors
 
 ## Exclusions
 
-La police ne couvre pas les soins médicaux courants, les bagages laissés sans surveillance ni les frais dépassant les plafonds indiqués ici.
+La police ne couvre pas les soins médicaux courants, les bagages laissés sans surveillance ni les frais dépassant les limites indiquées ici.
 
-## Documents justificatifs pour une demande de règlement
+## Exemple de pièces justificatives pour une demande d’indemnisation
 
-Joignez à votre demande une preuve de l’événement couvert, les reçus et les documents de voyage. Cet exemple ne contient aucun vrai numéro de police ni aucune information personnelle.
+Joignez à votre demande une preuve de l’événement couvert, les reçus et les documents de voyage. Cet exemple ne contient aucun véritable numéro de police ni renseignement personnel.
 
 ---
 

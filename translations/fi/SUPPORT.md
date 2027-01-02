@@ -1,28 +1,32 @@
 # TODO: Tämän repositorion ylläpitäjä ei ole vielä muokannut tätä tiedostoa
 
-**REPO OWNER**: Haluatko Customer Service & Support (CSS) -tuen tälle tuotteelle/projektille?
+**REPOSITORION OMISTAJA**: Haluatko asiakaspalvelun ja tuen (CSS) tukea tälle tuotteelle/projektille?
 
-- **Ei CSS-tukea:** Täytä tämä lomake tiedoilla siitä, miten ilmoittaa ongelmista ja saada apua.
-- **Kyllä CSS-tuki:** Täytä aloituslomake osoitteessa [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS työskentelee kanssasi ja auttaa määrittämään seuraavat askeleet.
-- **Et ole varma?** Täytä aloituslomake ikään kuin vastaus olisi "Kyllä". CSS auttaa sinua päättämään.
+- **Ei CSS-tukea:** Täytä tämä malli ja kerro, miten ongelmista ilmoitetaan ja mistä saa apua.
+- **Kyllä, CSS-tuki:** Täytä vastaanottolomake osoitteessa [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS auttaa/sinua määrittämään seuraavat vaiheet.
+- **Etkö ole varma?** Täytä vastaanottolomake ikään kuin vastaus olisi "Kyllä". CSS auttaa sinua päättämään.
 
-*Poista sitten tämä ensimmäinen otsikko tästä SUPPORT.MD-tiedostosta ennen repositorion julkaisua.*
+*Poista sitten tämä SUPPORT.MD-tiedoston ensimmäinen otsikko ennen repositoriosi julkaisemista.*
 
 ## Tuki
 
-## Kuinka ilmoittaa ongelmista ja saada apua
+## Ongelmista ilmoittaminen ja avun saaminen  
 
-Tämä projekti käyttää GitHub Issues -järjestelmää virheiden ja ominaisuuspyyntöjen seuraamiseen. Etsi olemassa olevat
-ongelmat ennen uusien ilmoittamista, jotta vältytään päällekkäisyyksiltä. Uusissa ongelmissa ilmoita virheesi tai
-ominaisuuspyyntösi uutena Issue-na.
+Tämä projekti käyttää GitHub Issues -palvelua virheiden ja ominaisuuspyyntöjen seurantaan. Etsi ensin aiemmista
+ongelmista, ettei samaa ongelmaa ilmoiteta useaan kertaan. Ilmoita uusista virheistä tai
+ominaisuuspyynnöistä luomalla uusi Issue.
 
-Apua ja kysymyksiä varten tämän projektin käytöstä, **REPO MAINTAINER: LISÄÄ OHJEET TÄHÄN
-MITEN OTTAA YHTEYTTÄ REPO-OMISTAJIIN TAI YHTEISÖÖN AVUN SAAMISEKSI. VOI OLLA STACK OVERFLOW -TAGI TAI MUU
-KANAVA. MISSÄ AUTAT IHMISIÄ?**.
+Jos tarvitset apua tai sinulla on kysyttävää tämän projektin käytöstä, **REPOSITORION YLLÄPITÄJÄ: LISÄÄ OHJEET TÄHÄN
+OHJEET SIIHEN, MITEN SAAT APUA REPOSITORION OMISTAJILTA TAI YHTEISÖLTÄ. TÄMÄ VOI OLLA STACK OVERFLOW -TUNNISTE TAI JOKIN MUU
+KANAVA. MISSÄ TARJOAT APUA?**.
 
-## Microsoftin tukipolitiikka
+## Microsoftin tukikäytäntö  
 
-Tuen tarjoaminen tälle **PROJECT tai PRODUCT** rajoittuu yllä mainittuihin resursseihin.
+Tämän **PROJEKTIN tai TUOTTEEN** tuki rajoittuu edellä lueteltuihin resursseihin.
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattikäännöksissä saattaa esiintyä virheitä tai epätarkkuuksia. Alkuperäistä asiakirjaa sen alkuperäiskielellä tulee pitää virallisena lähteenä. Tärkeissä tiedoissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

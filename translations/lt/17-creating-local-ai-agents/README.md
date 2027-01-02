@@ -1,67 +1,67 @@
-# Vietinių DI agentų kūrimas naudojant „Microsoft Foundry Local“ ir „Qwen“
+# Vietinių DI agentų kūrimas naudojant Microsoft Foundry Local ir Qwen
 
 ![Vietinių DI agentų kūrimas](../../../translated_images/lt/lesson-17-thumbnail.f86434c595a408fc.webp)
 
-Ankstesnėje pamokoje agentus išplėtėme *į viršų* — į debesiją. Šioje perkeliame juos *žemyn* — į vieną įrenginį. Baigę turėsite veikiantį inžinerijos asistentą, kuris samprotauja, iškviečia įrankius, skaito jūsų failus ir ieško dokumentacijoje — **neišsiųsdamas nė vienos išvadų generavimo užklausos į debesiją.**
+Ankstesnėje pamokoje agentus išplėtėme *į* debesį. Šioje pamokoje juos perkeliame *žemyn* į vieną įrenginį. Baigę turėsite veikiantį inžinerinį asistentą, kuris samprotauja, iškviečia įrankius, skaito jūsų failus ir ieško dokumentacijoje — **neatlikdamas nė vienos išvados debesyje.**
 
-Kodėl to norėtumėte? Trys priežastys, nuolat pasitaikančios tikrame inžineriniame darbe:
+Kodėl to norėtumėte? Štai trys priežastys, dažnai pasitaikančios realiame inžineriniame darbe:
 
-- **Privatumas.** Kodas ir dokumentai niekada nepalieka įrenginio. Jokia užklausa, kodo fragmentas ar kliento duomenys neperžengia tinklo ribos.
-- **Kaina.** Už vietinį išvadų generavimą nereikia mokėti už kiekvieną žetoną. Galite visą dieną kartoti veiksmus ir mokėti tik už elektrą.
-- **Darbas neprisijungus.** Lėktuve, saugioje įstaigoje ar sutrikus paslaugos veikimui agentas vis tiek veikia.
+- **Privatumas.** Kodas ir dokumentai niekada nepalieka įrenginio. Jokie raginimai, kodo fragmentai ar klientų duomenys neperžengia tinklo ribų.
+- **Kaina.** Už vietinį išvadų generavimą nereikia mokėti pagal žetonų skaičių. Galite dirbti visą dieną mokėdami tik už elektrą.
+- **Darbas neprisijungus.** Lėktuve, saugioje įstaigoje ar sutrikus paslaugoms agentas vis tiek veikia.
 
-Tačiau vietoj pažangaus debesijos modelio naudosite **mažąjį kalbos modelį (SLM)**, veikiantį jūsų procesoriuje, vaizdo plokštėje arba neuroniniame procesoriuje. Šioje pamokoje aptarsime, kaip kurti agentus, kurie, paisydami šio apribojimo, veikia *gerai*, o ne apsimeta, kad jo nėra.
+Tačiau už tai tenka iškeisti debesijos pažangiausią modelį į **mažąjį kalbos modelį (SLM)** veikiantį jūsų CPU, GPU arba NPU. Šioje pamokoje mokysimės kurti agentus, kurie *gerai veikia* nepaisant šio apribojimo, o ne apsimesti, kad jo nėra.
 
 ## Įvadas
 
 Šioje pamokoje aptarsime:
 
-- **Mažuosius kalbos modelius (SLM)** — kas jie yra, kur jie puikiai tinka, o kur ne.
-- **„Microsoft Foundry Local“** — vykdymo aplinką, kuri atsisiunčia ir įrenginyje pateikia modelius per **su „OpenAI“ suderinamą API**.
-- **„Qwen“ modelius su funkcijų iškvietimo funkcija** — SLM, kurie patikimai generuoja įrankių iškvietimus, todėl galima kurti vietinius *agentus* (ne vien vietinius pokalbių robotus).
-- **Vietinius įrankius, vietinę RAG ir vietinį MCP** — suteikiame agentui galimybių be debesijos.
-- **Hibridinius šablonus** — kada viską vykdyti vietoje ir kada kreiptis į debesiją.
+- **Mažuosius kalbos modelius (SLM)** — kas tai, kur jie geriausiai tinka ir kur ne.
+- **Microsoft Foundry Local** — vykdymo aplinką, kuri atsisiunčia ir vietoje įrenginyje aptarnauja modelius per **su OpenAI suderinamą API**.
+- **Qwen modelius su funkcijų iškvietimo palaikymu** — SLM, kurie patikimai generuoja įrankių iškvietimus, ir tai leidžia kurti vietinius *agentus* (o ne vien vietinius pokalbių robotus) .
+- **Vietinius įrankius, vietinį RAG ir vietinį MCP** — kad agentas galėtų veikti be debesijos.
+- **Hibridinius šablonus** — kada viską laikyti vietoje, o kada naudotis debesija.
 
 ## Mokymosi tikslai
 
-Baigę šią pamoką, mokėsite:
+Baigę šią pamoką, žinosite, kaip:
 
-- Paaiškinti SLM kompromisus ir parinkti tinkamus vietinių agentų panaudojimo atvejus.
-- Vietoje pateikti „Qwen“ modelį naudojant „Foundry Local“ ir prisijungti prie jo per su „OpenAI“ suderinamą galinį punktą.
+- Paaiškinti SLM privalumus ir trūkumus bei pasirinkti tinkamus vietinių agentų naudojimo atvejus.
+- Vietoje pateikti Qwen modelį naudojant Foundry Local ir prie jo prisijungti per su OpenAI suderinamą galinį tašką.
 - Sukurti įrankius iškviečiantį agentą, kuris veikia tik jūsų darbo stotyje.
-- Pridėti vietinę RAG savo dokumentams, naudojant vietinę vektorių duomenų bazę („Chroma“).
-- Prijungti agentą prie vietinio MCP serverio ir įvertinti hibridines vietines bei debesijos architektūras.
+- Pridėti vietinį RAG pagal savo dokumentus, naudojant vietinę vektorių duomenų bazę (Chroma).
+- Prijungti agentą prie vietinio MCP serverio ir aptarti hibridinius vietinius/debesijos sprendimus.
 
-## Būtinosios sąlygos
+## Būtinos žinios
 
-Laikoma, kad esate baigę ankstesnes pamokas ir mokate naudotis:
+Daroma prielaida, kad jau baigėte ankstesnes pamokas ir gerai išmanote:
 
-- [Įrankių naudojimas](../04-tool-use/README.md) (4 pamoka) ir [Agentinė RAG](../05-agentic-rag/README.md) (5 pamoka).
-- [Agentų protokolai / MCP](../11-agentic-protocols/README.md) (11 pamoka).
-- [„Microsoft Agent Framework“](../14-microsoft-agent-framework/README.md) (14 pamoka).
+- [Įrankių naudojimą](../04-tool-use/README.md) (4 pamoka) ir [Agentinį RAG](../05-agentic-rag/README.md) (5 pamoka).
+- [Agentinius protokolus / MCP](../11-agentic-protocols/README.md) (11 pamoka).
+- Microsoft Agent Framework [Microsoft Agent Framework](../14-microsoft-agent-framework/README.md) (14 pamoka).
 
 Taip pat reikės:
 
-- Kūrėjo darbo stoties. **Reali minimali riba yra 8 GB RAM**; turint 16 GB ar daugiau dirbti patogu. Vaizdo plokštė arba neuroninis procesorius padeda, bet nėra būtini.
-- Įdiegtos **„Microsoft Foundry Local“** (žr. toliau pateiktą sąrankos skyrių).
-- „Python 3.12“ ar naujesnės versijos ir saugyklos [`requirements.txt`](../../../requirements.txt) paketų, taip pat šiai pamokai skirtų `foundry-local-sdk` (2.x), `openai` ir `chromadb`.
+- Kūrėjo darbo stoties. **Realistiškas minimumas yra 8 GB RAM**; 16 GB ar daugiau užtikrina patogų darbą. GPU arba NPU padeda, bet nėra būtinas.
+- **Microsoft Foundry Local** įdiegto (žr. toliau pateiktą sąrankos skyrių).
+- Python 3.12+ ir saugykloje nurodytų paketų [`requirements.txt`](../../../requirements.txt), taip pat `foundry-local-sdk` (2.x), `openai`ir `chromadb` šiai pamokai.
 
-## Mažieji kalbos modeliai: tinkamas įrankis vietiniam darbui
+## Mažieji kalbos modeliai: tinkamas pasirinkimas vietinėms užduotims
 
-Pažangus debesijos modelis turi šimtus milijardų parametrų ir veikia duomenų centre. SLM turi kelis milijardus parametrų ir turi tilpti į jūsų nešiojamojo kompiuterio RAM. Dėl šio skirtumo reikia turėti aiškių lūkesčių.
+Pažangiausias debesijos modelis turi šimtus milijardų parametrų ir veikia duomenų centre. SLM turi kelis milijardus parametrų ir turi tilpti į jūsų nešiojamojo kompiuterio RAM. Šis skirtumas lemia aiškius lūkesčius.
 
-**SLM puikiai tinka:**
+**SLM tinka:**
 
-- Struktūruotoms, aiškiai apibrėžtoms užduotims — klasifikavimui, ištraukimui, žinomo dokumento santraukos sudarymui.
-- **Įrankių iškvietimui** — nuspręsti, kurią funkciją iškviesti ir kokius argumentus perduoti.
-- Greitam, nebrangiam ir privačiam darbui su jūsų duomenimis.
+- Struktūruotoms, aiškiai apibrėžtoms užduotims — klasifikavimui, išgavimui, žinomo dokumento apibendrinimui.
+- **Įrankių iškvietimui** — sprendimui, kurią funkciją iškviesti ir kokius argumentus jai perduoti.
+- Greitam, nebrangiam ir privačiam darbui su savo duomenimis.
 
-**SLM prasčiau sekasi:**
+**SLM prasčiau tinka:**
 
-- Atvirai apibrėžtoms, kelių žingsnių samprotavimo užduotims su dideliu kontekstu.
-- Plačioms bendrosioms žinioms (jie yra matę mažiau ir daugiau pamiršta).
+- Atviram, kelių etapų samprotavimui didelės apimties kontekste.
+- Plačioms pasaulio žinioms (jie matė mažiau ir daugiau pamiršta).
 
-Todėl sėkmingiausias vietinių agentų kūrimo būdas yra toks: **tegu SLM koordinuoja darbą, o sunkius darbus atlieka įrankiai.** Modeliui nebūtina *žinoti* jūsų kodų bazės — jam reikia žinoti, kada iškviesti `read_file` ir `search_docs`. Tai tiesiogiai atitinka SLM stipriąsias puses.
+Todėl vietinių agentų kūrimo strategija yra tokia: **leiskite SLM koordinuoti darbą, o sudėtingą darbą patikėkite įrankiams.** Modeliui nereikia *išmanyti* jūsų kodų bazės — jam reikia žinoti, kada iškviesti `read_file` ir `search_docs`. Tai tiesiogiai išnaudoja SLM stipriąsias puses.
 
 ```mermaid
 flowchart LR
@@ -75,15 +75,15 @@ flowchart LR
     A --> R[Answer, fully on-device]
 ```
 
-## „Microsoft Foundry Local“
+## Microsoft Foundry Local
 
-**„Microsoft Foundry Local“** yra lengva vykdymo aplinka, kuri atsisiunčia, tvarko ir pateikia modelius tik jūsų įrenginyje. Mums svarbiausia jos funkcija yra **su „OpenAI“ suderinamas HTTP galinis punktas** — tai reiškia, kad „OpenAI“ SDK ir „Microsoft Agent Framework“ „OpenAI“ klientas veikia su ja pakeitus tik `base_url`. Visa tai, ką išmokote apie agentų kūrimą, galima tiesiogiai pritaikyti; keičiasi tik galinis punktas — iš debesijos į `localhost`.
+**Microsoft Foundry Local** yra lengva vykdymo aplinka, kuri atsisiunčia, tvarko ir pateikia modelius tik jūsų įrenginyje. Mums svarbiausia jos savybė yra ta, kad ji pateikia **su OpenAI suderinamą HTTP galinį tašką** — tai reiškia, kad OpenAI SDK ir Microsoft Agent Framework OpenAI klientas veikia su ja pakeitus tik `base_url`. Viskas, ko išmokote kurdami agentus, pritaikoma tiesiogiai; pasikeičia tik galinis taškas — vietoj debesijos jis nukreipiamas į `localhost`.
 
-„Foundry Local“ taip pat automatiškai parenka jūsų aparatinei įrangai tinkamiausią modelio versiją — procesoriaus, „CUDA“ / vaizdo plokštės arba neuroninio procesoriaus versiją — todėl nereikia rankiniu būdu optimizuoti kiekvieno įrenginio.
+Be to, Foundry Local automatiškai parenka jūsų aparatinei įrangai tinkamiausią modelio versiją — CPU, CUDA/GPU arba NPU — todėl nereikia kiekvieno įrenginio optimizuoti rankiniu būdu.
 
 ### Sąranka
 
-Įdiekite „Foundry Local“ (savo OS skirtą versiją rasite [dokumentacijoje](https://learn.microsoft.com/azure/foundry-local/get-started)), tada patikrinkite, ar ji veikia:
+Įdiekite Foundry Local (žr. [dokumentaciją](https://learn.microsoft.com/azure/foundry-local/get-started) savo operacinei sistemai), tada patikrinkite, ar viskas veikia:
 
 ```bash
 # Install (example; follow the docs for your platform)
@@ -95,13 +95,13 @@ foundry model run qwen2.5-7b
 foundry service status
 ```
 
-Paleidus paslaugą, turėsite vietinį su „OpenAI“ suderinamą galinį punktą (paprastai `http://localhost:PORT/v1`). Užrašinė naudoja `foundry-local-sdk` modeliui atsisiųsti ir įkelti bei pačiam galiniam punktui paleisti, o tada SDK nuskaito URL, todėl nereikia nurodyti prievado tiesiogiai.
+Paleidus paslaugą, turėsite vietinį, su OpenAI suderinamą galinį tašką (paprastai `http://localhost:PORT/v1`). Užrašinėje naudojama `foundry-local-sdk` modeliui atsisiųsti ir įkelti bei pačiam galiniam taškui paleisti, o tada iš SDK nuskaitomas URL, todėl prievado nereikia įrašyti į kodą.
 
-## „Qwen“ funkcijų iškvietimas: kodėl tai svarbu
+## Qwen funkcijų iškvietimas: kodėl tai svarbu
 
-Agentas yra agentas tik tada, jei gali iškviesti įrankius. Daugelis SLM gali kalbėtis, bet nepatikimai generuoja netaisyklingus įrankių iškvietimus. **„Qwen“** modeliai mokomi iškviesti funkcijas ir nuosekliai pateikia taisyklingas įrankių iškvietimo struktūras — būtent tai vietinį pokalbių modelį paverčia vietiniu *agentu*.
+Agentas yra agentas tik tada, jei gali iškviesti įrankius. Daugelis SLM gali kalbėtis, bet nepatikimai generuoja netaisyklingus įrankių iškvietimus. **Qwen** modeliai mokomi iškviesti funkcijas ir nuosekliai generuoja taisyklingas įrankių iškvietimų struktūras — būtent tai vietinį pokalbių modelį paverčia vietiniu *agentu*.
 
-Veiksmų eiga tokia pati, kaip jau žinote iš įrankių iškvietimo ciklo, tik šįkart viskas vyksta įrenginyje:
+Darbo eiga yra įprastas įrankių iškvietimo ciklas, kurį jau žinote, tik viskas vyksta įrenginyje:
 
 ```mermaid
 sequenceDiagram
@@ -116,11 +116,11 @@ sequenceDiagram
     A-->>U: Explanation
 ```
 
-## Vietinė RAG
+## Vietinis RAG
 
-Dokumentacijos paieška yra ta sritis, kurioje vietiniai agentai labiausiai pasiteisina. Užuot tikėjęsi, kad SLM įsiminė jūsų sistemos dokumentaciją, įterpiame ją į **vietinę vektorių duomenų bazę** ir leidžiame agentui prireikus gauti aktualias ištraukas.
+Dokumentacijos paieška — sritis, kurioje vietiniai agentai ypač praverčia. Užuot tikėjęsi, kad SLM įsiminė jūsų karkaso dokumentaciją, įterpkite ją į **vietinę vektorių duomenų bazę** ir leiskite agentui prireikus gauti aktualias ištraukas.
 
-Naudojame **„Chroma“** — įterptąją vektorių saugyklą, kuri veikia tame pačiame procese ir kurios nereikia tvarkyti kaip serverio. Visas procesas vyksta vietoje: vietinis įterpinių modelis → vietiniai vektoriai → vietinė paieška → vietinis SLM.
+Naudojame **Chroma**, — įterptinę vektorių saugyklą, kuri veikia tame pačiame procese ir kurios nereikia administruoti serveryje. Visas procesas vyksta vietoje: vietinis įterpinių modelis → vietiniai vektoriai → vietinė paieška → vietinis SLM.
 
 ```mermaid
 flowchart TB
@@ -132,26 +132,26 @@ flowchart TB
     A --> Ans[Grounded answer]
 ```
 
-Tai tas pats agentinės RAG šablonas iš 5 pamokos — pasikeitė tik tai, kad visi komponentai veikia jūsų įrenginyje.
+Tai tas pats agentinio RAG šablonas iš 5 pamokos — pasikeitė tik tai, kad visi komponentai veikia jūsų įrenginyje.
 
 ## Vietiniai MCP serveriai
 
-[MCP](../11-agentic-protocols/README.md) yra perdavimo protokolas, o ne debesijos paslauga. MCP serveris gali veikti kaip vietinis procesas naudojant `stdio`, ir teikti įrankius agentui per standartinį protokolą. Taip galite visiškai neprisijungę naudotis augančia MCP serverių ekosistema — prieiga prie failų sistemos, „git“ operacijos, duomenų bazių užklausos.
+[MCP](../11-agentic-protocols/README.md) yra transporto protokolas, o ne debesijos paslauga. MCP serveris gali veikti kaip vietinis procesas `stdio`, pateikdamas įrankius jūsų agentui per standartinį protokolą. Taip galite visiškai neprisijungę naudotis vis gausėjančia MCP serverių ekosistema — prieiga prie failų sistemos, git operacijos, duomenų bazių užklausos.
 
-Saugumo padėtis skiriasi nuo debesijos, tačiau saugumas vis tiek svarbus: vietinis MCP serveris veikia su jūsų naudotojo teisėmis, todėl apribokite, ką jis gali pasiekti (projekto katalogą, o ne visą namų aplanką), ir laikykite jo išvestis įvestimis, kurias reikia patikrinti.
+Saugumo principai skiriasi nuo taikomų debesijoje, tačiau jų vis tiek reikia: vietinis MCP serveris veikia su jūsų naudotojo teisėmis, todėl apribokite, ką jis gali pasiekti (— pavyzdžiui, projekto katalogą, o ne visą namų aplanką) ir tikrinkite jo rezultatus prieš juos naudodami.
 
-## Hibridinio darbo debesijoje ir vietoje šablonai
+## Hibridiniai debesijos ir vietiniai šablonai
 
-Vietinio vykdymo prioritetas nereiškia, kad viskas turi vykti tik vietoje. Brandžios sistemos parenka vykdymo vietą pagal duomenų jautrumą ir užduoties sudėtingumą:
+Vietinis prioritetas nereiškia, kad viskas turi vykti tik vietoje. Brandžios sistemos parenka vykdymo vietą pagal duomenų jautrumą ir užduoties sudėtingumą:
 
 | Situacija | Kur vykdoma |
 | --- | --- |
 | Jautrus kodas / duomenys arba darbas neprisijungus | **Vietinis SLM** |
 | Paprasta, aiškiai apibrėžta užduotis | **Vietinis SLM** (nebrangu, greita) |
-| Sudėtingas kelių žingsnių samprotavimas su nejautriais duomenimis | **Debesijos modelis** |
-| Viskas sutrikus paslaugos veikimui | **Vietinis SLM** (sklandus veikimo degradavimas) |
+| Sudėtingas kelių etapų samprotavimas su nejautriais duomenimis | **Debesijos modelis** |
+| Viskas sutrikimo metu | **Vietinis SLM** (tolygus funkcionalumo sumažėjimas) |
 
-Tai atkartoja **modelių maršrutizavimo** idėją iš 16 pamokos — tik vienas iš „modelių“ dabar yra jūsų įrenginys. Patikimas dizainas, kai debesija nepasiekiama, persijungia į vietinį vykdymą, todėl agento kokybė suprastėja, užuot jam visiškai nustojus veikti.
+Tai atspindi **modelių parinkimo** principą iš 16 pamokos — tik dabar vienas iš „modelių“ yra jūsų pačių įrenginys. Patikima sistema persijungia prie vietinio modelio, kai debesija nepasiekiama, todėl agento kokybė suprastėja, o ne jis visiškai nustoja veikti.
 
 ```mermaid
 flowchart LR
@@ -164,21 +164,21 @@ flowchart LR
     Cloud --> Out
 ```
 
-## Praktinis laboratorinis darbas: vietinis inžinerijos asistentas
+## Praktinis darbas: vietinis inžinerinis asistentas
 
-Atverkite [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) ir atlikite užduotis. Sukursite **vietinį inžinerijos asistentą**, kuris veikia tik jūsų darbo stotyje ir gali:
+Atverkite [`code_samples/17-local-agent-foundry-local.ipynb`](./code_samples/17-local-agent-foundry-local.ipynb) ir atlikite užduotis. Sukursite **vietinį inžinerinį asistentą** kuris veikia tik jūsų darbo stotyje ir gali:
 
-1. **Iškviesti įrankius** — naudodamas „Qwen“ funkcijų iškvietimą per „Foundry Local“.
-2. **Atlikti vietines failų operacijas** — išvardyti projekto katalogo failus ir juos skaityti.
-3. **Analizuoti kodą** — pateikti pagrindinius šaltinio failo rodiklius.
-4. **Ieškoti dokumentacijoje** — atlikti vietinę RAG paiešką dokumentų aplanke naudojant „Chroma“.
-5. **Naudoti MCP** — prisijungti prie vietinio MCP serverio (jei jis nesukonfigūruotas, saugiai praleisti šį veiksmą).
+1. **Iškviesti įrankius** — naudodamas Qwen funkcijų iškvietimą per Foundry Local.
+2. **Atlikti vietines failų operacijas** — išvardyti ir skaityti projekto katalogo failus.
+3. **Analizuoti kodą** — pateikti pagrindinę šaltinio failo metriką.
+4. **Ieškoti dokumentacijoje** — atlikti vietinį RAG su Chroma dokumentų aplanke.
+5. **Naudoti MCP** — prisijungti prie vietinio MCP serverio (ir sklandžiai praleisti šį veiksmą, jei serveris nesukonfigūruotas).
 
-Nė viename etape nenaudojamas išvadų generavimas debesijoje.
+Jokia išvada debesyje nebus generuojama.
 
-### Apžvalga
+### Peržiūra
 
-Asistentas prisijungia prie „Foundry Local“ per su „OpenAI“ suderinamą galinį punktą, todėl agento kodas beveik nesiskiria nuo pamokų apie debesiją — keičiasi tik klientas:
+Asistentas prisijungia prie Foundry Local per su OpenAI suderinamą galinį tašką, todėl agento kodas beveik nesiskiria nuo naudoto debesijos pamokose — keičiasi tik klientas:
 
 ```python
 from foundry_local_sdk import Configuration, FoundryLocalManager
@@ -197,7 +197,7 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # api_key is a local placeholder
 ```
 
-Įrankiai yra įprastos „Python“ funkcijos, apribotos projekto katalogu:
+Įrankiai yra įprastos Python funkcijos, apribotos projekto katalogu:
 
 ```python
 def read_file(path: str) -> str:
@@ -208,117 +208,117 @@ def read_file(path: str) -> str:
     return full.read_text(encoding="utf-8")
 ```
 
-Atkreipkite dėmesį į smėlio dėžės patikrą — net ir vietoje įrankis, galintis skaityti bet kokius kelius, kelia riziką. Užrašinėje kiekvieno įrankio prieiga apribota vienu projekto šakniniu katalogu.
+Atkreipkite dėmesį į smėlio dėžės patikrą — net ir vietoje bet koks įrankis, skaitantis bet kokius kelius, kelia riziką. Užrašinėje kiekvienas įrankis apribotas vienu projekto šakniniu katalogu.
 
 ## Žinių patikrinimas
 
-Prieš pereidami prie užduoties patikrinkite, ar supratote medžiagą.
+Prieš pereidami prie užduoties, patikrinkite, ar supratote medžiagą.
 
 **1. Nurodykite dvi konkrečias priežastis, kodėl agentą verta vykdyti vietoje, o ne debesijoje.**
 
 <details>
 <summary>Atsakymas</summary>
 
-Bet kurios dvi iš šių: **privatumas** (kodas ir duomenys niekada nepalieka įrenginio), **kaina** (nereikia mokėti už kiekvieną išvadų generavimo žetoną) ir **galimybė dirbti neprisijungus** (veikia be tinklo — lėktuve, saugioje įstaigoje ar sutrikus paslaugos veikimui). Dažna privatumo priežastis yra teisės aktų ar atitikties reikalavimai, draudžiantys siųsti duomenis už įrenginio ribų.
+Tinka bet kurios dvi priežastys: **privatumas** (kodas ir duomenys niekada nepalieka įrenginio), **kaina** (nereikia mokėti už išvadų generavimą pagal žetonų skaičių), ir **galimybė dirbti neprisijungus** (veikia be tinklo — lėktuve, saugioje įstaigoje ar sutrikus paslaugoms). Reikalavimų/laikymasis, kai draudžiama siųsti duomenis už įrenginio ribų, dažnai yra svarbi privatumo priežastis.
 </details>
 
-**2. Kaip vietiniame agente rekomenduojama paskirstyti darbą tarp SLM ir jo įrankių ir kodėl?**
+**2. Kaip rekomenduojama paskirstyti darbą tarp SLM ir jo įrankių vietiniame agente ir kodėl?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Tegul SLM **koordinuoja** darbą (nusprendžia, kurį įrankį iškviesti ir kokius argumentus perduoti), o **įrankiai atlieka sunkius darbus** (skaito failus, gauna dokumentus, apskaičiuoja rezultatus). SLM gerai atlieka aiškiai apibrėžtas užduotis, pavyzdžiui, parenka įrankius, bet prasčiau sekasi bendrųjų žinių ir ilgose kelių žingsnių samprotavimo užduotyse, todėl įrankių naudojimas leidžia išnaudoti jų stipriąsias puses.
+Leiskite SLM **koordinuoti darbą** (nuspręsti, kurį įrankį iškviesti ir kokius argumentus jam perduoti) o **sudėtingą darbą patikėkite įrankiams** (skaityti failus, gauti dokumentus, apskaičiuoti rezultatus). SLM gerai atlieka aiškiai apibrėžtas užduotis, pavyzdžiui, parenka įrankius, bet prasčiau tvarkosi su plačiomis žiniomis ir ilgu kelių etapų samprotavimu, todėl naudojant įrankius išnaudojamos stipriosios modelio pusės.
 </details>
 
-**3. Kas leidžia pakartotinai naudoti debesijos agento kodą su „Foundry Local“?**
+**3. Kas leidžia pakartotinai naudoti debesijos agentų kodą su Foundry Local?**
 
 <details>
 <summary>Atsakymas</summary>
 
-„Foundry Local“ pateikia **su „OpenAI“ suderinamą HTTP galinį punktą**. „OpenAI“ SDK ir „Agent Framework“ „OpenAI“ klientas veikia su juo pakeitus tik `base_url` (ir naudojant vietinį fiktyvų API raktą). Visa kita agento kodo dalis lieka tokia pati.
+Foundry Local pateikia **su OpenAI suderinamą HTTP galinį tašką**. . OpenAI SDK ir Agent Framework OpenAI klientas veikia su juo pakeitus tik `base_url` (ir nurodžius vietinį fiktyvų API raktą). Visa kita agento kode lieka taip pat.
 </details>
 
-**4. Kodėl naudojame būtent „Qwen“ modelį su funkcijų iškvietimo funkcija, o ne bet kurį SLM?**
+**4. Kodėl naudojame būtent Qwen modelį su funkcijų iškvietimo palaikymu, o ne bet kurį SLM?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Nes agentas turi patikimai generuoti taisyklingus **įrankių iškvietimus**. Daugelis SLM gali kalbėtis, bet generuoja netaisyklingas arba nenuoseklias įrankių iškvietimo struktūras. „Qwen“ modeliai mokomi iškviesti funkcijas ir nuosekliai generuoja įrankių iškvietimus — būtent tai vietinį pokalbių modelį paverčia veikiančiu vietiniu agentu.
+Nes agentas turi patikimai generuoti taisyklingus **įrankių iškvietimus**. . Daugelis SLM gali kalbėtis, bet generuoja netaisyklingas arba nenuoseklias įrankių iškvietimų struktūras. Qwen modeliai mokomi iškviesti funkcijas ir nuosekliai generuoja įrankių iškvietimus — tai vietinį pokalbių modelį paverčia veikiančiu vietiniu agentu.
 </details>
 
-**5. Kurie komponentai vietinėje RAG grandinėje veikia įrenginyje?**
+**5. Kurie vietinio RAG proceso komponentai veikia įrenginyje?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Visi: įterpinių modelis, vektorių duomenų bazė („Chroma“, diske), paieškos veiksmas ir SLM. Dokumentai įterpiami vietoje, saugomi vietoje, gaunami vietoje, o vietinis modelis juos analizuoja — nė vienas komponentas nesiekia debesijos.
+Visi: įterpinių modelis, vektorių duomenų bazė (Chroma diske), paieškos etapas ir SLM. Dokumentai įterpiniais paverčiami vietoje, saugomi vietoje, gaunami vietoje, o juos apdoroja vietinis modelis — nė vienas komponentas nesinaudoja debesija.
 </details>
 
-**6. Vietinis MCP serveris veikia jūsų įrenginyje. Ar tai reiškia, kad jis automatiškai saugus? Kokių atsargumo priemonių vis tiek turėtumėte imtis?**
+**6. Vietinis MCP serveris veikia jūsų įrenginyje. Ar dėl to jis automatiškai saugus? Kokių atsargumo priemonių vis tiek reikėtų imtis?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Ne. Vietinis MCP serveris veikia su jūsų naudotojo teisėmis, todėl gali pasiekti viską, ką galite pasiekti jūs. Apribokite jo prieigą iki to, ko jam reikia (pavyzdžiui, vieno projekto katalogo, o ne viso namų aplanko), ir prieš imdamiesi veiksmų patikrinkite jo išvestis.
+Ne. Vietinis MCP serveris veikia su jūsų naudotojo teisėmis, todėl gali pasiekti viską, ką galite pasiekti jūs. Apribokite jo prieigą tik tuo, ko jam reikia (pavyzdžiui, vienu projekto katalogu, o ne visu namų aplanku) ir prieš imdamiesi veiksmų patikrinkite jo rezultatus.
 </details>
 
-**7. Aprašykite tinkamą hibridinio maršrutizavimo taisyklę, kurioje naudojamas vietinis modelis.**
+**7. Apibūdinkite tinkamą hibridinio maršrutizavimo taisyklę, į kurią įtrauktas vietinis modelis.**
 
 <details>
 <summary>Atsakymas</summary>
 
-Jautrias užklausas arba užklausas, pateiktas neprisijungus, nukreipkite į vietinį SLM; paprastas, aiškiai apibrėžtas užduotis dėl spartos ir kainos taip pat nukreipkite į vietinį SLM; sudėtingas kelių žingsnių samprotavimo užduotis su nejautriais duomenimis nukreipkite į debesijos modelį; o jei debesija nepasiekiama, grįžkite prie vietinio SLM, kad agentas sklandžiai veiktų prasčiau, o ne nustotų veikti. Tai modelių maršrutizavimas (16 pamoka), kuriame vienas iš modelių yra vietinis įrenginys.
+Jautrias užklausas arba užklausas, kai nėra interneto, nukreipkite vietiniam SLM; paprastas ir aiškiai apibrėžtas užduotis taip pat nukreipkite vietiniam SLM, kad jos būtų atliekamos greitai ir nebrangiai; sudėtingą kelių etapų samprotavimą su nejautriais duomenimis patikėkite debesijos modeliui; o jei debesija nepasiekiama, grįžkite prie vietinio SLM, kad agento kokybė suprastėtų, bet jis nenustotų veikti. Tai modelių parinkimas (16 pamoka) — vietinis įrenginys naudojamas kaip vienas iš modelių.
 </details>
 
-**8. Koks yra realus minimalus RAM kiekis, reikalingas šioje pamokoje aptariamam vietiniam agentui paleisti, ir ką suteikia didesnis RAM kiekis?**
+**8. Kiek RAM realistiškai reikia norint paleisti šios pamokos vietinį agentą ir ką suteikia didesnis RAM kiekis?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Reali minimali riba yra apie **8 GB**; turint 16 GB ar daugiau dirbti patogu. Didesnis RAM kiekis leidžia paleisti didesnius, pajėgesnius modelius ir atmintyje išlaikyti daugiau konteksto. Vaizdo plokštė arba neuroninis procesorius pagreitina išvadų generavimą, bet nėra būtini — jei nėra spartintuvo, „Foundry Local“ parenka procesoriaus versiją.
+Apie **8 GB** yra realistiškas minimumas; 16 GB ar daugiau užtikrina patogų darbą. Didesnis RAM kiekis leidžia paleisti didesnius ir pajėgesnius modelius bei išlaikyti atmintyje daugiau konteksto. GPU arba NPU paspartina išvadų generavimą, bet nėra būtinas — jei spartintuvo nėra, Foundry Local parenka CPU versiją.
 </details>
 
 ## Užduotis
 
-Išplėskite vietinį inžinerijos asistentą ir paverskite jį **vietiniu dokumentacijos tikrintoju**, skirtu jūsų pasirinktam nedideliam projektui (jei norite, naudokite vieną iš šios saugyklos pamokų aplankų).
+Išplėskite vietinį inžinerinį asistentą ir paverskite jį **vietiniu dokumentacijos peržiūros įrankiu** nedideliam jūsų pasirinktam projektui (jei norite, pasirinkite vieną iš šios saugyklos pamokų aplankų).
 
 Jūsų darbe turi būti:
 
-1. **Indeksuoti tikrą dokumentacijos / kodo aplanką** „Chroma“ duomenų bazėje (bent penkis failus).
-2. **Pridėkite `find_todos` įrankį**, kuris ieško projekte `TODO`/`FIXME` komentarų ir pateikia juos su failo pavadinimu bei eilutės numeriu — išlaikydamas tą pačią smėlio dėžės patikrą kaip `read_file`.
-3. **Užduokite agentui tris klausimus**, kurie priverstų jį derinti įrankius: vieną grynai RAG klausimą, vieną, kuriam reikia perskaityti konkretų failą, ir vieną, kuriam reikia rasti TODO.
-4. **Įvertinkite**: išmatuokite kiekvieno iš trijų atsakymų trukmę ir užrašykite ją „markdown“ langelyje. Pakomentuokite, ar delsa priimtina jūsų numatytai darbo eigai.
+1. **Indeksuotas tikras dokumentacijos/kodo aplankas** į Chroma (bent penki failai).
+2. **Pridėkite `find_todos` įrankį** kuris projekte ieško `TODO`/`FIXME` komentarų ir pateikia juos kartu su failo pavadinimu ir eilutės numeriu, taikydamas tą pačią smėlio dėžės patikrą kaip `read_file`.
+3. **Užduokite agentui tris klausimus** kurie priverstų jį derinti įrankius: vieną grynai RAG klausimą, vieną, į kurį atsakant reikia perskaityti konkretų failą, ir vieną, kuriam reikia rasti TODO įrašus.
+4. **Išmatuokite**: kiekvieno iš trijų atsakymų trukmę ir užrašykite ją Markdown langelyje. Pakomentuokite, ar delsa priimtina jūsų numatytai darbo eigai.
 
-Tada parašykite trumpą pastraipą apie tai, **ką šiam peržiūros įrankiui perkeltumėte į debesiją, o ką paliktumėte vietoje**, ir kodėl. Vertinama, ar vietiniai komponentai tinkamai sujungti ir ar jūsų hibridinis samprotavimas pagrįstas — ne modelio kokybė.
+Tada parašykite trumpą pastraipą apie **ką perkeltumėte į debesiją, o ką paliktumėte vietoje** šiam vertintojui ir kodėl. Būsite vertinami pagal tai, ar vietiniai komponentai tinkamai sujungti ir ar jūsų hibridinis samprotavimas pagrįstas, o ne pagal modelio kokybę.
 
 ## Santrauka
 
 Šioje pamokoje sukūrėte agentą, kuris veikia tik jūsų kompiuteryje:
 
-- **SLM** atsisako plataus pritaikymo, kad užtikrintų privatumą, mažesnes išlaidas ir veikimą neprisijungus prie interneto — jie ypač naudingi, kai **koordinuoja įrankius**, o ne kaupia visas žinias savyje.
-- **Foundry Local** teikia modelius įrenginyje per **su „OpenAI“ suderinamą galinį punktą**, todėl jūsų debesijos agento kodą galima perkelti pakeitus vieną eilutę.
-- **Qwen modeliai su funkcijų iškvietimo palaikymu** leidžia patikimai iškviesti įrankius vietoje, taigi ir kurti vietinius *agentus*.
-- **Vietinis RAG** (Chroma) ir **vietinis MCP** suteikia agentui galimybių, neišeinant iš kompiuterio.
-- **Hibridiniai šablonai** leidžia nukreipti užklausas pagal jautrumą ir sudėtingumą, o vietinis variantas gali būti sklandžiai naudojamas kaip atsarginis.
+- **Mažieji kalbos modeliai** suteikia mažesnę aprėptį mainais į privatumą, mažesnes sąnaudas ir galimybę veikti neprisijungus, o ypač gerai pasirodo, kai jie **orkestruoja įrankius** užuot patys turėję visas žinias.
+- **Foundry Local** teikia modelius įrenginyje per **su OpenAI suderinamą galinį punktą**, todėl jūsų debesijos agento kodą galima perkelti pakeitus vos vieną eilutę.
+- **Qwen modeliai su funkcijų iškvietimo palaikymu** leidžia patikimai iškviesti įrankius vietoje, todėl tampa įmanomi ir vietiniai *agentai* .
+- **Vietinis RAG** (Chroma) ir **vietinis MCP** suteikia agentui galimybių, neišeinant iš įrenginio.
+- **Hibridiniai šablonai** leidžia parinkti vykdymo aplinką pagal jautrumą ir sudėtingumą, o vietinę aplinką naudoti kaip sklandų atsarginį variantą.
 
-Taip užbaigiamas diegimo ciklas: 16 pamokoje agentų mastelis buvo išplėstas naudojant „Microsoft Foundry“, o šioje pamokoje jie buvo sumažinti iki vienos darbo stoties. Kitoje pamokoje aptarsime, kaip užtikrinti įdiegtų agentų saugumą.
+Taip užbaigiama diegimo tema: 16-oje pamokoje agentai buvo išplėsti naudojant Microsoft Foundry, o šioje pamokoje jie perkelti į vieną darbo stotį. Kitoje pamokoje nagrinėsime įdiegtų agentų saugumo užtikrinimą.
 
 ## Papildomi ištekliai
 
-- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">„Microsoft Foundry Local“ dokumentacija</a>
-- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">„Microsoft Foundry“ dokumentacija</a>
-- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">„Microsoft Agent Framework“</a>
-- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">„Qwen“ funkcijų iškvietimo dokumentacija</a>
-- <a href="https://modelcontextprotocol.io/" target="_blank">Modelio konteksto protokolas (MCP)</a>
-- <a href="https://docs.trychroma.com/" target="_blank">„Chroma“ vektorinė duomenų bazė</a>
+- <a href="https://learn.microsoft.com/azure/foundry-local/get-started" target="_blank">Microsoft Foundry Local dokumentacija</a>
+- <a href="https://learn.microsoft.com/azure/foundry/what-is-foundry" target="_blank">Microsoft Foundry dokumentacija</a>
+- <a href="https://learn.microsoft.com/en-us/agent-framework/overview/?wt.mc_id=youtube_26688_organicsocial_reactor&pivots=programming-language-python" target="_blank">Microsoft Agent Framework</a>
+- <a href="https://qwen.readthedocs.io/en/latest/framework/function_call.html" target="_blank">Qwen funkcijų iškvietimo dokumentacija</a>
+- <a href="https://modelcontextprotocol.io/" target="_blank">Model Context Protocol (MCP)</a>
+- <a href="https://docs.trychroma.com/" target="_blank">Chroma vektorinė duomenų bazė</a>
 
 ## Ankstesnė pamoka
 
-[Mastelio keičiamų agentų diegimas](../16-deploying-scalable-agents/README.md)
+[Keičiamo mastelio agentų diegimas](../16-deploying-scalable-agents/README.md)
 
 ## Kita pamoka
 
-[DI agentų saugumo užtikrinimas](../18-securing-ai-agents/README.md)
+[DI agentų apsauga](../18-securing-ai-agents/README.md)
 
 ---
 

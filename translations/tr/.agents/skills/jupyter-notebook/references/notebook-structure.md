@@ -1,24 +1,24 @@
-# Notebook Yapısı
+# Not Defterinin Yapısı
 
-Jupyter notebook'ları şu yüksek seviyeli yapıya sahip JSON belgeleridir:
+Jupyter not defterleri şu üst düzey yapıya sahip JSON belgeleridir:
 
-- `nbformat` and `nbformat_minor`
+- `nbformat` ve `nbformat_minor`
 - `metadata`
-- `cells` (markdown ve kod hücrelerinden oluşan bir liste)
+- `cells` (markdown ve kod hücrelerinin listesi)
 
-When editing `.ipynb` files programmatically:
+Düzenlerken `.ipynb` dosyalarını programlı olarak:
 
-- Şablondan `nbformat` ve `nbformat_minor` öğelerini koruyun.
-- `cells`'i sıralı bir liste olarak tutun; kasıtlı olmadıkça yeniden sıraya koymayın.
-- Kod hücreleri için, `execution_count` bilinmiyorsa `null` olarak ayarlayın.
-- Kod hücreleri için, iskelet oluştururken `outputs`'u boş bir listeye ayarlayın.
-- Markdown hücreleri için, `cell_type="markdown"` ve `metadata={}` olarak bırakın.
+- Koruyun `nbformat` ve `nbformat_minor` şablondakileri.
+- Tutun `cells` sıralı bir liste olarak; bilinçli bir tercih olmadıkça sıralamayı değiştirmeyin.
+- Kod hücrelerinde `execution_count` değerini `null` bilinmiyorsa ayarlayın.
+- Kod hücrelerinde `outputs` iskelet oluştururken boş bir liste olarak ayarlayın.
+- Markdown hücrelerinde `cell_type="markdown"` ve `metadata={}`.
 
-Prefer scaffolding from the bundled templates or `new_notebook.py` (for example, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) instead of hand-authoring raw notebook JSON.
+Birlikte sunulan şablonlardan veya `new_notebook.py` (örneğin, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) ham not defteri JSON'unu elle yazmak yerine bunlardan yararlanarak iskelet oluşturmayı tercih edin.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Sorumluluk Reddi:
-Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk konusunda çaba gösterilse de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayın. Orijinal belge, kendi dilindeki metin yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel bir insan çevirisi önerilir. Bu çevirinin kullanılmasından doğan herhangi bir yanlış anlama veya yanlış yorumlamadan sorumlu değiliz.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

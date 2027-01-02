@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: Použijte, když uživatel požádá o vytvoření, inicializaci nebo úpravu
-  Jupyter notebooků (`.ipynb`) pro experimenty, průzkumy nebo návody; upřednostněte
-  zabudované šablony a spusťte pomocný skript `new_notebook.py`, abyste vygenerovali
-  čistý výchozí notebook.
 ---
 # Dovednost Jupyter Notebook
 
-Vytvářejte čisté, reprodukovatelné Jupyter notebooky pro dva hlavní režimy:
+Vytvářejte přehledné a reprodukovatelné notebooky Jupyter pro dva hlavní účely:
 
-- Experimenty a průzkumné analýzy
-- Tutoriály a výukové průvodce
+- Experimenty a průzkumnou analýzu
+- Výukové materiály a návody zaměřené na výuku
 
-Upřednostněte dodané šablony a pomocný skript pro konzistentní strukturu a méně chyb v JSONu.
+Upřednostňujte přibalené šablony a pomocný skript, abyste zajistili jednotnou strukturu a omezili chyby v JSON.
 
 ## Kdy použít
 - Vytvořte nový `.ipynb` notebook od začátku.
-- Převeďte hrubé poznámky nebo skripty do strukturovaného notebooku.
-- Přepracujte existující notebook tak, aby byl více reprodukovatelný a přehledný.
-- Vytvářejte experimenty nebo tutoriály, které budou čteny nebo znovu spouštěny jinými lidmi.
+- Převeďte hrubé poznámky nebo skripty na strukturovaný notebook.
+- Upravte existující notebook tak, aby byl lépe reprodukovatelný a přehlednější.
+- Vytvářejte experimenty nebo výukové materiály, které budou číst nebo znovu spouštět další lidé.
 
 ## Rozhodovací strom
-- Pokud je požadavek průzkumný, analytický nebo založený na hypotéze, zvolte `experiment`.
-- Pokud je požadavek instruktážní, krok za krokem nebo zaměřený na konkrétní publikum, zvolte `tutorial`.
-- Při úpravě existujícího notebooku jej považujte za refaktorizaci: zachovejte záměr a vylepšete strukturu.
+- Pokud je požadavek průzkumný, analytický nebo vychází z hypotézy, zvolte `experiment`.
+- Pokud je požadavek výukový, postupuje krok za krokem nebo je určen konkrétnímu publiku, zvolte `tutorial`.
+- Při úpravě existujícího notebooku k ní přistupujte jako k refaktoringu: zachovejte záměr a vylepšete strukturu.
 
-## Cesta dovednosti (nastavit jednou)
+## Postup instalace dovednosti (nastavit jednou)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+Dovednosti instalované pro uživatele se ukládají do `$CODEX_HOME/skills` (výchozí: `~/.codex/skills`).
 
-## Pracovní postup
-1. Lock the intent.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+## Postup
+1. Ujasněte si záměr.
+Určete typ notebooku: `experiment` nebo `tutorial`.
+Stanovte cíl, cílové publikum a to, jak vypadá „hotovo“.
 
-2. Scaffold from the template.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. Vytvořte základ podle šablony.
+Pomocí pomocného skriptu se vyhněte ručnímu vytváření nezpracovaného JSON notebooku.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Fill the notebook with small, runnable steps.
-Keep each code cell focused on one step.
-Add short markdown cells that explain the purpose and expected result.
-Avoid large, noisy outputs when a short summary works.
+3. Doplňte notebook malými, spustitelnými kroky.
+Každou buňku kódu zaměřte na jeden krok.
+Přidejte krátké buňky Markdown, které vysvětlují účel a očekávaný výsledek.
+Vyhněte se rozsáhlým, nepřehledným výstupům, pokud stačí krátké shrnutí.
 
-4. Apply the right pattern.
-For experiments, follow `references/experiment-patterns.md`.
-For tutorials, follow `references/tutorial-patterns.md`.
+4. Použijte odpovídající vzor.
+U experimentů postupujte podle `references/experiment-patterns.md`.
+U výukových materiálů postupujte podle `references/tutorial-patterns.md`.
 
-5. Edit safely when working with existing notebooks.
-Preserve the notebook structure; avoid reordering cells unless it improves the top-to-bottom story.
-Prefer targeted edits over full rewrites.
-If you must edit raw JSON, review `references/notebook-structure.md` first.
+5. Při práci s existujícími notebooky upravujte bezpečně.
+Zachovejte strukturu notebooku; buňky přeuspořádejte jen tehdy, pokud to zlepší návaznost obsahu od začátku do konce.
+Upřednostňujte cílené úpravy před úplným přepisováním.
+Pokud musíte upravovat nezpracovaný JSON, nejprve si prostudujte `references/notebook-structure.md` .
 
-6. Validate the result.
-Run the notebook top-to-bottom when the environment allows.
-If execution is not possible, say so explicitly and call out how to validate locally.
-Use the final pass checklist in `references/quality-checklist.md`.
+6. Ověřte výsledek.
+Pokud to prostředí umožňuje, spusťte notebook od začátku do konce.
+Pokud spuštění není možné, výslovně to uveďte a popište, jak ověření provést lokálně.
+Použijte závěrečný kontrolní seznam v `references/quality-checklist.md`.
 
 ## Šablony a pomocný skript
-- Šablony se nacházejí v `assets/experiment-template.ipynb` a `assets/tutorial-template.ipynb`.
-- Pomocný skript načte šablonu, aktualizuje titulní buňku a zapíše notebook.
+- Šablony jsou v `assets/experiment-template.ipynb` a `assets/tutorial-template.ipynb`.
+- Pomocný skript načte šablonu, aktualizuje buňku s názvem a zapíše notebook.
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+Cesta ke skriptu:
+- `$JUPYTER_NOTEBOOK_CLI` (výchozí instalace: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Konvence pro dočasné a výstupní soubory
-- Používejte `tmp/jupyter-notebook/` pro mezisoubory; smažte je po dokončení.
-- Zapisujte finální artefakty do `output/jupyter-notebook/` při práci v tomto repozitáři.
-- Používejte stabilní, popisné názvy souborů (například `ablation-temperature.ipynb`).
+## Zásady pro dočasné a výstupní soubory
+- Pro `tmp/jupyter-notebook/` používejte mezisoubory; po dokončení je smažte.
+- Pokud pracujete v tomto repozitáři, ukládejte finální artefakty do `output/jupyter-notebook/` .
+- Používejte stabilní a výstižné názvy souborů (například `ablation-temperature.ipynb`).
 
-## Závislosti (instalovat pouze pokud je potřeba)
-Preferujte `uv` pro správu závislostí.
+## Závislosti (instalujte pouze v případě potřeby)
+Upřednostňujte `uv` pro správu závislostí.
 
-Volitelné Python balíčky pro lokální spuštění notebooku:
+Volitelné balíčky Pythonu pro lokální spouštění notebooků:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+Přibalený skript pro vytvoření základu používá pouze standardní knihovnu Pythonu a nevyžaduje žádné další závislosti.
 
 ## Prostředí
 Žádné povinné proměnné prostředí.
 
-## Referenční mapa
+## Přehled referenčních materiálů
 - `references/experiment-patterns.md`: struktura experimentu a heuristiky.
-- `references/tutorial-patterns.md`: struktura tutoriálu a průběh výuky.
-- `references/notebook-structure.md`: tvar JSONu notebooku a pravidla bezpečných úprav.
-- `references/quality-checklist.md`: finální kontrolní seznam pro ověření.
+- `references/tutorial-patterns.md`: struktura výukových materiálů a průběh výuky.
+- `references/notebook-structure.md`: struktura JSON notebooku a pravidla bezpečných úprav.
+- `references/quality-checklist.md`: závěrečný kontrolní seznam pro ověření.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Prohlášení o vyloučení odpovědnosti:
-Tento dokument byl přeložen pomocí AI překladatelské služby Co-op Translator (https://github.com/Azure/co-op-translator). I když usilujeme o co nejvyšší přesnost, vezměte prosím na vědomí, že automatické překlady mohou obsahovat chyby nebo nepřesnosti. Původní dokument v jeho původním jazyce by měl být považován za rozhodující zdroj. Pro zásadní informace doporučujeme využít profesionální lidský překlad. Nejsme odpovědní za žádná nedorozumění nebo nesprávné výklady vyplývající z použití tohoto překladu.
+**Prohlášení o omezení odpovědnosti**:
+Tento dokument byl přeložen pomocí AI překladatelské služby [Co-op Translator](https://github.com/Azure/co-op-translator). Přestože usilujeme o co největší přesnost, mějte prosím na paměti, že automatizované překlady mohou obsahovat chyby nebo nepřesnosti. Originální dokument v jeho mateřském jazyce by měl být považován za autoritativní zdroj. Pro kritické informace se doporučuje profesionální lidský překlad. Nejsme odpovědní za jakékoli nedorozumění nebo nesprávné interpretace vzniklé použitím tohoto překladu.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

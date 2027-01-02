@@ -1,12 +1,12 @@
-# परीक्षण पूर्वधार संरचना स्थानान्तरण
+# परीक्षण पूर्वाधारको स्थानान्तरण
 
-जब Chat Completions बाट Responses API मा कोडबेस स्थानान्तरण गरिन्छ, **परीक्षणहरू पूर्वानुमेय तरिकाले भंग हुन्छन्**। यो सन्दर्भले के सुधार गर्ने हो त्यसभने चर्चा गर्छ।
+Chat Completions बाट Responses API मा कोडबेस स्थानान्तरण गर्दा, **परीक्षणहरूमा अनुमान गर्न सकिने किसिमका समस्या आउँछन्**. यस सन्दर्भमा के-कस्ता कुरा सुधार्ने भन्ने समेटिएको छ।
 
 ---
 
-## स्ट्रीमिंग प्रतिक्रिया नक्कली बनाउने (Python pytest)
+## स्ट्रिमिङ प्रतिक्रियाहरूको मोक बनाउने (Python pytest)
 
-### मुख्य मोक वर्गहरू
+### मुख्य मोक क्लासहरू
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # रिक्त स्थान सुरक्षित गर्नुहोस्: पहिलोबाहेक सबै शब्दहरूको अगाडि खाली ठाउँ थप्नुहोस्
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### सन्देश सामग्री अनुसार मोक प्रतिक्रियाहरू रुट गर्ने
+### सन्देशको सामग्रीअनुसार मोक प्रतिक्रियाहरू रुट गर्ने
 
-वास्तविक एपहरूले प्रॉम्प्ट आधारमा फरक उत्तरहरू सेवा गर्छन्। `input` द्वारा रुट गर्नुहोस् (`messages` होइन):
+वास्तविक एपहरूले प्रॉम्प्टका आधारमा फरक उत्तरहरू दिन्छन्। यसका आधारमा रुट गर्नुहोस् `input` (होइन `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # प्रतिक्रियाहरू API ले 'input' प्रयोग गर्छ, 'messages' होइन
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,22 +54,22 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### मङ्कीप्याच मार्गहरू
+### Monkeypatch मार्गहरू
 
-| क्लाइन्ट प्रकार | मङ्कीप्याच मार्ग |
+| क्लाइन्टको प्रकार | Monkeypatch मार्ग |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (सिंक) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (सिङ्क्रोनस) | `openai.resources.responses.Responses.create` |
 
-> **अघिल्लो** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
-> **पछिल्लो** (Responses): `openai.resources.responses.AsyncResponses.create`
+> **अघि** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
+> **पछि** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### पूर्ण फिक्स्चर उदाहरण
+### पूर्ण फिक्स्चरको उदाहरण
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... MockResponseEvent र AsyncResponseIterator कक्षाहरू यहाँ ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. मोक फिक्स्चरहरू अपडेट गर्नुहोस्
+## १. मोक फिक्स्चरहरू अद्यावधिक गर्नुहोस्
 
-`ChatCompletionChunk`-आधारित मोकहरूलाई माथि दिइएको `MockResponseEvent` / `AsyncResponseIterator` ढाँचामा प्रतिस्थापन गर्नुहोस्। महत्वपूर्ण परिवर्तनहरू:
+यसलाई बदल्नुहोस् `ChatCompletionChunk`-आधारित मोकहरूलाई माथिको `MockResponseEvent` / `AsyncResponseIterator` ढाँचाले बदल्नुहोस्। मुख्य परिवर्तनहरू:
 
-| अघिल्लो (Chat Completions मोक) | पछिल्लो (Responses मोक) |
+| अघि (Chat Completions मोक) | पछि (Responses मोक) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| टुक्रामा `finish_reason="stop"` | `event.type == "response.completed"` |
-| Azure-विशेष `prompt_filter_results` टुक्रा | पुरा हटाउनुहोस् |
-| Azure-विशेष `content_filter_results` प्रति विकल्प | पुरा हटाउनुहोस् |
-| मोकमा `kwargs.get("messages")` | मोकमा `kwargs.get("input")` |
+| `finish_reason="stop"` चङ्कमा | `event.type == "response.completed"` |
+| Azure-विशिष्ट `prompt_filter_results` चङ्क | पूर्ण रूपमा हटाउनुहोस् |
+| Azure-विशिष्ट `content_filter_results` प्रति विकल्प | पूर्ण रूपमा हटाउनुहोस् |
+| `kwargs.get("messages")` मोकमा | `kwargs.get("input")` मोकमा |
 
 ---
 
-## 2. स्न्यापशट / गोल्डेन फाइलहरू अपडेट गर्नुहोस्
+## २. स्न्यापसट / गोल्डन फाइलहरू अद्यावधिक गर्नुहोस्
 
-यदि परीक्षण सूटले स्न्यापशट परीक्षण प्रयोग गर्छ (जस्तै, `pytest-snapshot`, syrupy, वा हातले बनाएको JSONL स्न्यापशटहरू), अपेक्षित आउटपुट आकार परिवर्तन हुन्छ:
+यदि परीक्षण सुइटले स्न्यापसट परीक्षण प्रयोग गर्छ भने (जस्तै, `pytest-snapshot`, syrupy, वा आफैँ बनाइएका JSONL स्न्यापसटहरू), अपेक्षित आउटपुटको ढाँचा परिवर्तन हुन्छ:
 
-**अघिल्लो** (Chat Completions स्ट्रीमिंग JSONL):
+**अघि** (Chat Completions स्ट्रिमिङ JSONL):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**पछिल्लो** (Responses API स्ट्रीमिंग JSONL):
+**पछि** (Responses API स्ट्रिमिङ JSONL):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-नयाँ आकार अत्यन्त सरल छ — कुनै `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, वा `content_filter_results` क्षेत्रहरू छैनन्। सबै स्न्यापशट फाइलहरू अपडेट वा पुनःउत्पादन गर्नुहोस्।
+नयाँ ढाँचा निकै सरल छ — यसमा `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, वा `content_filter_results` फिल्डहरू छैनन्। सबै स्न्यापसट फाइलहरू अद्यावधिक गर्नुहोस् वा फेरि बनाउनुहोस्।
 
-> **सुझाव**: स्थानान्तरण पछि स्वत: पुनःउत्पादन गर्न `--snapshot-update` (pytest-snapshot) वा `--update-snapshots` (syrupy) सँग परीक्षणहरू चलाउनुहोस्।
+> **सुझाव**: स्थानान्तरणपछि परीक्षणहरू चलाउन `--snapshot-update` (pytest-snapshot) वा `--update-snapshots` (syrupy) प्रयोग गरी स्वतः फेरि बनाउन सक्नुहुन्छ।
 
 ---
 
-## 3. परीक्षण परीक्षणहरू अपडेट गर्नुहोस्
+## ३. परीक्षणका दाबीहरू अद्यावधिक गर्नुहोस्
 
-सामान्य परीक्षण भंगहरू:
+दाबीहरूमा प्रायः देखिने समस्याहरू:
 
-| पुरानो परीक्षण | समस्या | नयाँ परीक्षण |
+| पुरानो दाबी | समस्या | नयाँ दाबी |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` मा `_azure_ad_token_provider` एट्रिब्युट छैन | `isinstance(client, AsyncOpenAI)` र `"/openai/v1/"` `str(client.base_url)` मा छ |
-| `client.api_version == "2024-..."` | `OpenAI`/`AsyncOpenAI` मा `api_version` छैन | पुरा हटाउनुहोस् |
-| `isinstance(client, AsyncAzureOpenAI)` | क्लाइन्ट प्रकार परिवर्तन भयो | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` मा छैन `_azure_ad_token_provider` विशेषता | `isinstance(client, AsyncOpenAI)` र `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | कुनै `api_version` मा `OpenAI`/`AsyncOpenAI` | पूर्ण रूपमा हटाउनुहोस् |
+| `isinstance(client, AsyncAzureOpenAI)` | क्लाइन्टको प्रकार परिवर्तन भयो | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. परीक्षण फिक्स्चरमा वातावरण चरहरू अपडेट गर्नुहोस्
+## ४. परीक्षण फिक्स्चरहरूमा वातावरणीय चरहरू अद्यावधिक गर्नुहोस्
 
-परीक्षणहरूले प्रायः `monkeypatch.setenv` द्वारा वातावरण चरहरू सेट गर्छन्। यी अपडेट गर्नुहोस्:
+परीक्षणहरूले प्रायः `monkeypatch.setenv`मार्फत वातावरणीय चरहरू सेट गर्छन्। यी अद्यावधिक गर्नुहोस्:
 
-| पुरानो वातावरण चर | नयाँ वातावरण चर | नोटहरू |
+| पुरानो वातावरणीय चर | नयाँ वातावरणीय चर | टिप्पणीहरू |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | मानक Azure आइडेन्टिटी SDK परम्परा |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Azure Identity SDK को मानक परिपाटी |
 | `AZURE_OPENAI_VERSION` | हटाउनुहोस् | कुनै `api_version` आवश्यक छैन |
 | `AZURE_OPENAI_API_VERSION` | हटाउनुहोस् | कुनै `api_version` आवश्यक छैन |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | राख्नुहोस् (अझै पनि `base_url` का लागि आवश्यक) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | राख्नुहोस् (`model` पारामिटरको लागि डिप्लोयमेन्ट नाम) |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | राख्नुहोस् (का लागि अझै आवश्यक छ `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | राख्नुहोस् (का लागि डिप्लोयमेन्ट नाम `model` प्यारामिटर) |
 
 ---
 
-## 5. स्थानान्तरण आवश्यक परीक्षण कोडको खोजी गर्नुहोस्
+## ५. स्थानान्तरण गर्नुपर्ने परीक्षण कोड खोज्नुहोस्
 
 ```bash
-# परीक्षण-विशेष पुरानो ढाँचाहरू
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

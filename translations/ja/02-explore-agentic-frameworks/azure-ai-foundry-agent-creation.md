@@ -1,20 +1,20 @@
 # Microsoft Foundry でエージェントを作成する
 
-この演習では、Microsoft Foundry プロジェクトでプロンプト エージェントを作成し、架空のフライト情報を使ってテストします。Foundry はモデル、指示、ツールのバージョンを保存し、エージェントを呼び出すとプロンプト エージェントのループを実行します。この演習は実際の航空会社に接続したり、フライトを予約したりするものではありません。
+この演習では、Microsoft Foundry プロジェクトでプロンプトエージェントを作成し、架空のフライト情報を使ってテストします。Foundry はモデル、指示、ツールのバージョンを保存し、エージェントを呼び出すとプロンプトエージェントのループを実行します。この演習は実在する航空会社に接続したり、フライトを予約したりするものではありません。
 
 ## 前提条件
 
-- Azure サブスクリプションと、チャット モデルがデプロイされた Microsoft Foundry プロジェクト。
-- プロジェクトの **Foundry User** ロール。[コースのセットアップ](../00-course-setup/README.md)に従ってサインインし、アクセスを確認します。
-- プロジェクトのリージョンで利用できるモデルのデプロイ。モデルの呼び出しには料金が発生する場合があります。
+- Azure サブスクリプションと、デプロイ済みのチャットモデルがある Microsoft Foundry プロジェクト。
+- プロジェクトで **Foundry User** ロールが必要です。次の手順に従って [コースのセットアップ](../00-course-setup/README.md) に進み、サインインしてアクセス権を確認してください。
+- プロジェクトのリージョンで使用できるモデルのデプロイ。モデルの呼び出しには料金が発生する場合があります。
 
-## プロンプト エージェントを作成する
+## プロンプトエージェントを作成する
 
-1. [Microsoft Foundry](https://ai.azure.com) を開き、プロジェクトを選択します。
-2. プロジェクトのホーム ページで、<strong>エージェントを構築する</strong> の下にある <strong>エージェントを作成する</strong> を選択します。
-3. `flight-assistant-demo` のような一意のエージェント名を入力します。
-4. デプロイ済みのモデルを選択します。
-5. 次のような指示を追加します。
+1. を開き、 [Microsoft Foundry](https://ai.azure.com) を選択して、プロジェクトを選びます。
+2. プロジェクトのホームページで、 <strong>エージェントを構築</strong>, の下にある <strong>エージェントを作成</strong>.
+3. を選択します。 `flight-assistant-demo`.
+4. 「エージェントの作成」ページで、
+5. 一意のエージェント名を入力します。例:
 
    ```text
    You are a helpful flight-information assistant for a fictional travel exercise.
@@ -24,40 +24,40 @@
    Fictional flight: Northstar 204, London to Paris, 10:30 departure.
    ```
 
-6. <strong>作成</strong> を選択して、エージェントのプレイグラウンドを開きます。プロンプトが表示された場合は、エージェント定義を確認して保存します。
+6. デプロイ済みのモデルを選択します。 **次のような指示を追加します。** を選択してエージェントのプレイグラウンドを開きます。指示が表示されたら、エージェントの定義を確認して保存します。
 
 ## 複数ターンの会話をテストする
 
-1. 次のように質問します。`What time does Northstar 204 depart?`
-2. 続けて質問します。`Which cities does it connect?`
-3. エージェントが架空の指示に基づいて回答し、同じ会話内の追加質問を理解していることを確認します。
+1. 次のように質問します: `What time does Northstar 204 depart?`
+2. 続けて質問します: `Which cities does it connect?`
+3. エージェントが架空の指示に基づいて回答し、同じ会話内での追加質問を理解することを確認します。
 
-このエージェントはリアルタイムのフライト データを持っていません。その回答は、指示に基づくプロンプト エージェントの動作を示すものであり、旅行情報ではありません。
+このエージェントはリアルタイムのフライト情報を持ちません。回答は、指示に基づくプロンプトエージェントの動作を示すものであり、旅行情報ではありません。
 
 ## Microsoft Copilot ハーネスのプレビューを試す
 
-Microsoft Copilot ハーネスは、<strong>新しいプロンプト エージェント</strong>用のオプションのランタイムであり、別のエージェントの種類ではありません。ポータルで試すには、別のプロンプト エージェントを作成し、作成中に **Microsoft Copilot ハーネスを使用する** を選択します。現在のプレビューでは、既存のエージェントをこのランタイムに切り替えることはできません。
+Microsoft Copilot ハーネスは、次のためのオプションのランタイムです。 <strong>新しいプロンプトエージェント</strong>, これは別種のエージェントではありません。ポータルで試すには、別のプロンプトエージェントを作成し、 **Microsoft Copilot ハーネスを使用** を作成時に選択します。現在のプレビューでは、既存のエージェントをこのランタイムに切り替えることはできません。
 
-プロジェクトはサポートされているリージョンにあり、推論とツール呼び出しをサポートするモデルを備えている必要があります。プレビューでは、サービスおよび組織のポリシーに従い、分離されたワークスペース ツールが既定で有効になります。架空のデータを使ってテストし、[Copilot ハーネス ガイド](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)でプレビューの制限事項を確認してください。また、このプレビューを運用ワークロードに使用しないでください。
+プロジェクトはサポート対象のリージョンにあり、推論とツール呼び出しに対応するモデルを使用している必要があります。プレビューでは、サービスと組織のポリシーに従い、分離されたワークスペースツールが既定で有効になります。架空のデータを使ってテストし、 [Copilot ハーネスのガイド](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)でプレビューの制限事項を確認してください。また、このプレビューを本番ワークロードに使用しないでください。
 
-SDK を使用する場合は、実行可能な[プロンプト エージェント ハーネスのサンプル](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)を参照してください。このサンプルでは、一意の名前のエージェントを作成し、エージェント スコープの Responses エンドポイントを通じて呼び出し、会話とエージェントを削除します。
+SDK を使う方法については、実行可能な [プロンプトエージェントのハーネスのサンプル](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)を参照してください。このサンプルでは、一意の名前を持つエージェントを作成し、エージェント専用の Responses エンドポイントを介して呼び出した後、会話とエージェントを削除します。
 
-## 独自のコードが必要な場合はホステッド エージェントを選ぶ
+## 独自のコードが必要な場合は、ホステッドエージェントを選ぶ
 
-ホステッド エージェントは別のデプロイ方法です。アプリケーション コードとフレームワークを用意すると、Foundry がその結果のサービスを実行します。デプロイには、追加のプロジェクト権限とサービスのセットアップが必要です。プロンプト エージェントの定義やローカルの `ResponsesHostServer` だけではコードはデプロイされません。
+ホステッドエージェントは、別のデプロイ方法です。アプリケーションのコードとフレームワークを用意すると、Foundry がその結果のサービスを実行します。デプロイには、追加のプロジェクト権限とサービスのセットアップが必要です。プロンプトエージェントの定義やローカルの `ResponsesHostServer` だけでは、コードはデプロイされません。
 
-現行の[ホステッド エージェントのクイックスタート](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)と[Microsoft Agent Framework Responses のサンプル](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)に従ってください。プロジェクトの権限、モデルとトレースの前提条件、デプロイ、呼び出し、クリーンアップについて説明しています。ローカルのフレームワーク エージェントとデプロイ済みエージェントの違いについては、[レッスン 16](../16-deploying-scalable-agents/README.md)を参照してください。
+最新の [ホステッドエージェントのクイックスタート](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) と、その [Microsoft Agent Framework Responses のサンプル](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)に従ってください。プロジェクトの権限、モデルとトレースの前提条件、デプロイ、呼び出し、クリーンアップについて説明しています。ローカルのフレームワークエージェントとデプロイ済みエージェントの違いについては、 [レッスン 16](../16-deploying-scalable-agents/README.md).
 
-## クリーンアップ
+## を参照してください。
 
-不要になった場合は、作成したデモ エージェントのみを削除してください。他のレッスンや学習者が共有プロジェクトとモデルのデプロイを使用している場合は、そのまま残してください。SDK ハーネスのサンプルでは、作成したバージョンと会話が自動的に削除されます。
+不要になった場合は、自分で作成したデモエージェントだけを削除してください。他のレッスンや学習者が使用している場合は、共有プロジェクトとモデルのデプロイを残してください。SDK ハーネスのサンプルでは、作成したバージョンと会話が自動的に削除されます。
 
-## 参考資料
+## 関連資料
 
-- [プロンプト エージェントを作成する](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
-- [Microsoft Foundry のプロンプト エージェント](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
-- [プロンプト エージェントで Microsoft Copilot ハーネスを使用する (プレビュー)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
-- [ホステッド エージェントをデプロイする](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
+- [プロンプトエージェントを作成する](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Microsoft Foundry のプロンプトエージェント](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [プロンプトエージェントで Microsoft Copilot ハーネスを使用する (プレビュー)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [ホステッドエージェントをデプロイする](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
 - [Foundry のロールベースのアクセス制御](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---

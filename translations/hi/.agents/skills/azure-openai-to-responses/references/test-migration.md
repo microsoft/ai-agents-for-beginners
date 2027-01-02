@@ -1,12 +1,12 @@
-# परीक्षण अवसंरचना माइग्रेशन
+# परीक्षण अवसंरचना का माइग्रेशन
 
-जब Chat Completions से Responses API में कोडबेस माइग्रेट किया जाता है, तो **परीक्षण पूर्वानुमानित तरीकों से टूट जाते हैं**। यह संदर्भ बताता है कि क्या ठीक करना है।
+Chat Completions से Responses API पर कोडबेस माइग्रेट करते समय, **परीक्षण अनुमानित तरीकों से विफल होते हैं**. इस संदर्भ में बताया गया है कि क्या ठीक करना है।
 
 ---
 
-## स्ट्रीमिंग प्रतिक्रियाओं का मॉक करना (Python pytest)
+## स्ट्रीमिंग प्रतिक्रियाओं का मॉकिंग (Python pytest)
 
-### कोर मॉक क्लासेस
+### मुख्य मॉक क्लास
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # रिक्त स्थान बनाए रखें: पहले शब्द को छोड़कर सभी शब्दों के आगे एक स्थान लगाएं
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### संदेश सामग्री द्वारा मॉक प्रतिक्रियाओं का रूटिंग
+### संदेश की सामग्री के आधार पर मॉक प्रतिक्रियाओं को रूट करना
 
-असली ऐप्स प्रम्प्ट के आधार पर अलग-अलग उत्तर देते हैं। `input` द्वारा रूट करें (ना कि `messages` द्वारा):
+वास्तविक ऐप्स प्रॉम्प्ट के आधार पर अलग-अलग उत्तर देते हैं। इनके आधार पर रूट करें `input` (न कि `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Responses API 'input' का उपयोग करता है, 'messages' नहीं।
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,9 +54,9 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### मंकीपैच पाथ्स
+### मंकीपैच पथ
 
-| क्लाइंट प्रकार | मंकीपैच पाथ |
+| क्लाइंट का प्रकार | मंकीपैच पथ |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (सिंक) | `openai.resources.responses.Responses.create` |
@@ -64,12 +64,12 @@ async def mock_acreate(*args, **kwargs):
 > **पहले** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **बाद में** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### पूर्ण फिक्स्चर उदाहरण
+### पूरा फ़िक्स्चर उदाहरण
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... MockResponseEvent और AsyncResponseIterator क्लासेस यहाँ ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,24 +83,24 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. मॉक फिक्स्चर अपडेट करें
+## 1. मॉक फ़िक्स्चर अपडेट करें
 
-`ChatCompletionChunk`-आधारित मॉक को ऊपर दिए गए `MockResponseEvent` / `AsyncResponseIterator` पैटर्न से बदलें। मुख्य परिवर्तन:
+बदलें `ChatCompletionChunk`-आधारित मॉक को `MockResponseEvent` / `AsyncResponseIterator` ऊपर दिए गए पैटर्न से। मुख्य बदलाव:
 
 | पहले (Chat Completions मॉक) | बाद में (Responses मॉक) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| chunk में `finish_reason="stop"` | `event.type == "response.completed"` |
-| Azure-विशिष्ट `prompt_filter_results` chunk | पूरी तरह से हटाएं |
-| Azure-विशिष्ट `content_filter_results` प्रति विकल्प | पूरी तरह से हटाएं |
-| मॉक में `kwargs.get("messages")` | मॉक में `kwargs.get("input")` |
+| `finish_reason="stop"` चंक में | `event.type == "response.completed"` |
+| Azure-विशिष्ट `prompt_filter_results` चंक | पूरी तरह हटाएँ |
+| Azure-विशिष्ट `content_filter_results` प्रति विकल्प | पूरी तरह हटाएँ |
+| `kwargs.get("messages")` मॉक में | `kwargs.get("input")` मॉक में |
 
 ---
 
 ## 2. स्नैपशॉट / गोल्डन फ़ाइलें अपडेट करें
 
-यदि परीक्षण सूट स्नैपशॉट परीक्षण का उपयोग करता है (जैसे, `pytest-snapshot`, syrupy, या हैंड-रोल्ड JSONL स्नैपशॉट्स), तो अपेक्षित आउटपुट संरचना बदल जाती है:
+यदि परीक्षण सूट में स्नैपशॉट परीक्षण का उपयोग होता है (उदाहरण के लिए, `pytest-snapshot`, syrupy या हाथ से बनाए गए JSONL स्नैपशॉट), तो अपेक्षित आउटपुट का स्वरूप बदल जाता है:
 
 **पहले** (Chat Completions स्ट्रीमिंग JSONL):
 ```jsonl
@@ -116,42 +116,42 @@ def mock_openai_responses(monkeypatch):
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-नई संरचना काफी सरल है — कोई `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, या `content_filter_results` फ़ील्ड नहीं। सभी स्नैपशॉट फ़ाइलों को अपडेट या पुनः उत्पन्न करें।
+नया स्वरूप काफ़ी सरल है — इसमें `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`या `content_filter_results` फ़ील्ड नहीं हैं। सभी स्नैपशॉट फ़ाइलें अपडेट करें या फिर से जनरेट करें।
 
-> **टिप**: माइग्रेट करने के बाद परीक्षणों को `--snapshot-update` (pytest-snapshot) या `--update-snapshots` (syrupy) के साथ चलाएं ताकि ऑटो-रिजनरेट हो सके।
+> **सुझाव**: इनके साथ परीक्षण चलाएँ `--snapshot-update` (pytest-snapshot) या `--update-snapshots` (syrupy) माइग्रेशन के बाद इन्हें अपने आप फिर से जनरेट करने के लिए।
 
 ---
 
-## 3. परीक्षण कथनों को अपडेट करें
+## 3. परीक्षण अभिकथन अपडेट करें
 
-सामान्य अटकल टूटने के मामले:
+अभिकथनों में आम समस्याएँ:
 
-| पुराना आश्वासन | समस्या | नया आश्वासन |
+| पुराना अभिकथन | समस्या | नया अभिकथन |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` के पास `_azure_ad_token_provider` विशेषता नहीं है | `isinstance(client, AsyncOpenAI)` और `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | `OpenAI`/`AsyncOpenAI` पर कोई `api_version` नहीं | पूरी तरह से हटा दें |
-| `isinstance(client, AsyncAzureOpenAI)` | क्लाइंट प्रकार बदल गया | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` में नहीं है `_azure_ad_token_provider` विशेषता | `isinstance(client, AsyncOpenAI)` और `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | नहीं `api_version` पर `OpenAI`/`AsyncOpenAI` | पूरी तरह हटाएँ |
+| `isinstance(client, AsyncAzureOpenAI)` | क्लाइंट का प्रकार बदल गया | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. परीक्षण फिक्स्चर में पर्यावरण चर अपडेट करें
+## 4. परीक्षण फ़िक्स्चर में पर्यावरण चर अपडेट करें
 
-परीक्षण अक्सर `monkeypatch.setenv` के जरिए env vars सेट करते हैं। इन्हें अपडेट करें:
+परीक्षण अक्सर env vars को `monkeypatch.setenv`के ज़रिए सेट करते हैं। इन्हें अपडेट करें:
 
-| पुराना env var | नया env var | नोट्स |
+| पुराना env var | नया env var | टिप्पणियाँ |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | मानक Azure पहचान SDK कन्वेंशन |
-| `AZURE_OPENAI_VERSION` | हटाएं | कोई `api_version` आवश्यक नहीं |
-| `AZURE_OPENAI_API_VERSION` | हटाएं | कोई `api_version` आवश्यक नहीं |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | रखें (अभी भी `base_url` के लिए आवश्यक) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | रखें (`model` पैरामीटर के लिए डिप्लॉयमेंट नाम) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Azure Identity SDK का मानक तरीका |
+| `AZURE_OPENAI_VERSION` | हटाएँ | की `api_version` ज़रूरत नहीं |
+| `AZURE_OPENAI_API_VERSION` | हटाएँ | की `api_version` ज़रूरत नहीं |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | रखें (के लिए अब भी ज़रूरी है `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | रखें (के लिए डिप्लॉयमेंट का नाम `model` पैरामीटर) |
 
 ---
 
-## 5. माइग्रेशन की आवश्यकता वाले परीक्षण कोड की खोज करें
+## ऐसा परीक्षण कोड खोजें जिसे माइग्रेट करने की ज़रूरत है
 
 ```bash
-# टेस्ट-विशिष्ट विरासत पैटर्न
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

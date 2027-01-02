@@ -1,28 +1,28 @@
-# Contribuyendo
+# Contribuir
 
-Este proyecto acepta contribuciones y sugerencias. La mayoría de las contribuciones requieren que aceptes un Acuerdo de Licencia de Contribuyente (CLA) que declara que tienes el derecho y realmente otorgas los derechos para que usemos tu contribución. Para más detalles, visita <https://cla.opensource.microsoft.com>.
+Este proyecto agradece las contribuciones y sugerencias. La mayoría de las contribuciones requieren que aceptes un Acuerdo de licencia de contribución (CLA) en el que declaras que tienes derecho a otorgarnos, y que efectivamente nos otorgas, los derechos para usar tu contribución. Para obtener más información, visita <https://cla.opensource.microsoft.com>.
 
-Cuando envías una solicitud de extracción, un bot CLA determinará automáticamente si necesitas proporcionar un CLA y adornará la solicitud de extracción según corresponda. Sigue las instrucciones proporcionadas por el bot. Solo necesitarás hacer esto una vez en los repositorios que usan el CLA de Microsoft.
+Cuando envíes una solicitud de incorporación de cambios, un bot de CLA determinará automáticamente si debes proporcionar una CLA y marcará la solicitud según corresponda. Sigue las instrucciones del bot. Solo tendrás que hacerlo una vez en los repositorios que usan la CLA de Microsoft.
 
-## Código de Conducta
+## Código de conducta
 
-Este proyecto ha adoptado el [Código de Conducta de Código Abierto de Microsoft](https://opensource.microsoft.com/codeofconduct/). Para más información, consulta las [Preguntas frecuentes del Código de Conducta](https://opensource.microsoft.com/codeofconduct/faq/) o contacta a [opencode@microsoft.com](mailto:opencode@microsoft.com) con preguntas o comentarios adicionales.
+Este proyecto ha adoptado el [Código de conducta de código abierto de Microsoft](https://opensource.microsoft.com/codeofconduct/). Para obtener más información, consulta las [Preguntas frecuentes sobre el Código de conducta](https://opensource.microsoft.com/codeofconduct/faq/) o escribe a [opencode@microsoft.com](mailto:opencode@microsoft.com) si tienes más preguntas o comentarios.
 
-## Directrices para solicitudes de extracción
+## Pautas para las solicitudes de incorporación de cambios
 
-- Mantén cada solicitud de extracción enfocada en un cambio lógico.
-- Prueba los notebooks y ejemplos de código afectados antes de enviar.
-- Actualiza la documentación relevante de la lección al añadir o cambiar un ejemplo.
-- Edita solo el contenido fuente en inglés. Las traducciones se mantienen mediante el flujo de trabajo automatizado de traducción.
-- No confirmes credenciales, archivos `.env`, archivos temporales, ni artefactos generados de desarrollo.
+- Limita cada solicitud de incorporación de cambios a un único cambio lógico.
+- Prueba los cuadernos y ejemplos de código afectados antes de enviarlos.
+- Actualiza la documentación pertinente de la lección al añadir o modificar un ejemplo.
+- Edita únicamente el contenido original en inglés. Las traducciones se mantienen mediante el flujo de trabajo de traducción automatizada.
+- No confirmes credenciales, `.env` archivos, archivos temporales ni artefactos de desarrollo generados.
 
 ## Alcance editorial y productos de terceros
 
-Este plan de estudios se enfoca en tecnologías de Microsoft y estándares abiertos neutrales al proveedor. Las contribuciones deben tener un propósito educativo claro y no deben estar principalmente destinadas a introducir o promover un producto comercial de un tercero, un servicio alojado, un enrutador modelo, un SDK, un servidor MCP u otra oferta específica de un proveedor.
+Este plan de estudios se centra en las tecnologías de Microsoft y en los estándares abiertos neutrales respecto a los proveedores. Las contribuciones deben tener un propósito educativo claro y no deben estar destinadas principalmente a introducir o promocionar un producto comercial de terceros, un servicio alojado, un enrutador de modelos, un SDK, un servidor MCP u otra oferta específica de un proveedor.
 
-Se pueden referenciar software de código abierto y dependencias de terceros cuando son necesarios para explicar un estándar abierto o un escenario de interoperabilidad, se presentan de manera neutral y no están centrados en un producto o punto final alojado de un proveedor. Si tu contribución propuesta incluye un producto o servicio específico de un proveedor, abre un issue y obtén la aprobación del mantenedor antes de enviar una solicitud de extracción.
+Se puede hacer referencia a software de código abierto y dependencias de terceros cuando sean necesarios para explicar un estándar abierto o un escenario de interoperabilidad, se presenten de forma neutral y no se centren en el producto o punto de conexión alojado de un proveedor. Si tu contribución propuesta incluye un producto o servicio específico de un proveedor, abre una incidencia y obtén la aprobación de los responsables del mantenimiento antes de enviar una solicitud de incorporación de cambios.
 
-Los contribuyentes deben divulgar cualquier empleo, propiedad, patrocinio u otra afiliación relevante con un producto o servicio referenciado en su contribución. No incluyas afirmaciones no respaldadas sobre precios, rendimiento, seguridad, privacidad o comparaciones. Los ejemplos ejecutables no deben transmitir datos de los estudiantes ni realizar acciones públicas mediante un servicio externo de terceros por defecto.
+Los colaboradores deben declarar cualquier relación laboral, participación en la propiedad, patrocinio u otra afiliación pertinente con un producto o servicio mencionado en su contribución. No incluyas afirmaciones sin fundamento sobre precios, rendimiento, seguridad, privacidad o comparaciones. Los ejemplos ejecutables no deben transmitir datos de los estudiantes ni realizar acciones públicas a través de un servicio externo de terceros de forma predeterminada.
 
 ---
 

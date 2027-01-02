@@ -2,39 +2,39 @@
 name: local-ai-agents
 license: MIT
 ---
-# Paikallisten tekoälyagenttien luominen Foundry Localin ja Qwenin avulla
+# Paikallisten tekoälyagenttien luominen Foundry Localilla ja Qwenillä
 
-> Seurantaosa [Oppitunti 17 – Paikallisten tekoälyagenttien luominen](../../../17-creating-local-ai-agents/README.md).
-> Käytä sitä auttamaan oppijaa rakentamaan agentti, joka päättelyttää, kutsuu työkaluja ja etsii
-> dokumentaatiota täysin omalla koneellaan — ei pilviperusteista päättelyä. Perusta jokainen
-> suositus oppitunnin sisältöön ja suoritettavaan muistioon.
+> Täydentävä taito oppitunnille [Oppitunti 17 – Paikallisten tekoälyagenttien luominen](../../../17-creating-local-ai-agents/README.md).
+> Auta oppijaa rakentamaan agentti, joka päättelee, kutsuu työkaluja ja etsii
+> dokumentaatiosta täysin omalla koneellaan – ilman pilvipäättelyä. Perusta kaikki
+> suositukset oppitunnin sisältöön ja suoritettavaan muistikirjaan.
 
-## Laukaisimet
+## Käyttötilanteet
 
-Aktivoi tämä osaaminen, kun oppija haluaa:
-- Suorittaa agentin **täysin laitteessa** tietosuoja-, kustannus- tai offline-syistä.
-- Palveluttaa mallin paikallisesti **Foundry Localin** avulla ja yhdistää OpenAI-yhteensopivan päätepisteen kautta.
-- Käyttää **Qwen-funktiokutsumallia** luotettavien paikallisten työkalukutsujen ajamiseen.
-- Lisätä **paikallinen RAG** (Chroma) tai **paikallinen MCP-palvelin**.
-- Suunnitella **hybridistrategia** paikallisen ja pilven yhteiskäytöstä reitityksessä.
+Ota tämä taito käyttöön, kun oppija haluaa:
+- Suorittaa agentin **kokonaan laitteella** yksityisyyden, kustannusten tai verkkoyhteydettömyyden vuoksi.
+- Tarjota mallia paikallisesti käyttäen **Foundry Localia** ja yhdistää se OpenAI-yhteensopivan päätepisteen kautta.
+- Käyttää **Qwenin funktiokutsumismallia** luotettavien paikallisten työkalukutsujen tekemiseen.
+- Lisätä **paikallisen RAG:n** (Chroman) tai **paikallisen MCP-palvelimen**.
+- Suunnitella **hybridinen** paikallisen ja/pilvipalvelun reititysstrategia.
 
-## Keskeinen ajatusmalli
+## Keskeinen ajattelumalli
 
-SLM vaihtaa laajuuden tietosuojaan, kustannuksiin ja offline-käyttöön. Voittava
-strategia: **anna SLM:n orkestroida ja työkalujen hoitaa raskaat työt.** The
-mallin ei tarvitse *tuntea* koodipohjaa — sen täytyy tietää, milloin kutsua
-`read_file` ja `search_docs`. Tämä hyödyntää SLM:n vahvuutta (rajattuja päätöksiä
-kuten työkalun valinta) ja ohittaa sen heikkouden (laaja tietämys, pitkä monivaiheinen
-päättely).
+Pienen kielimallin (SLM) myötä laajuudesta tingitään yksityisyyden, kustannusten ja verkkoyhteydettömän toiminnan hyväksi. Toimiva
+strategia on: **anna SLM:n ohjata toimintaa ja anna työkalujen tehdä raskas työ.** Mallin
+ei tarvitse *tuntea* koodikantaa – sen on tiedettävä, milloin kutsua
+`read_file` ja `search_docs`. Näin hyödynnetään SLM:n vahvuutta (rajattuja päätöksiä, kuten
+työkalun valintaa) ja vältetään sen heikkouksia: (laajaa tietämystä ja pitkää monivaiheista
+päättelyä).
 
-## Miksi nämä tietyt osat
+## Miksi juuri nämä osat
 
-- **Foundry Local** tarjoaa **OpenAI-yhteensopivan HTTP-päätepisteen**, joten pilviagenttikoodi siirtyy muokkaamalla vain `base_url` (ja käyttämällä paikallista paikkamerkkipalvelimen API-avainta). Se myös valitsee automaattisesti koneelle parhaan käännöksen (CPU/GPU/NPU).
-- **Qwen**-mallit on koulutettu funktiokutsuihin ja ne lähettävät johdonmukaisesti hyvin muodostettuja työkalukutsuja — tämä muuttaa paikallisen *chat*-mallin paikalliseksi *agentiksi*.
-- **Chroma** toimii prosessin sisällä ja tallentaa vektorit levylle, joten koko RAG-putki (upotus → tallennus → hakeminen → päättely) pysyy paikallisena.
-- **MCP** on siirtojärjestelmä, ei pilvipalvelu: MCP-palvelin voi toimia paikallisesti `stdio`-yhteyden kautta.
+- **Foundry Local** tarjoaa **OpenAI-yhteensopivan HTTP-päätepisteen**, joten pilviagentin koodi toimii, kun muutetaan vain `base_url` (ja käytetään paikallista paikkamerkki-API-avainta). Se valitsee myös automaattisesti parhaan suoritustavan (suorittimelle/näytönohjaimelle/NPU:lle) laitteessa.
+- **Qwen** -mallit on koulutettu funktiokutsuihin, ja ne tuottavat johdonmukaisesti hyvin muodostettuja työkalukutsuja – tämä muuttaa paikallisen *chat-* mallin paikalliseksi *agentiksi*.
+- **Chroma** toimii saman prosessin sisällä ja tallentaa vektorit levylle, joten koko RAG-putki (upotus → tallennus → haku → päättely) pysyy paikallisena.
+- **MCP** on siirtotapa, ei pilvipalvelu: MCP-palvelin voi toimia paikallisesti käyttäen `stdio`.
 
-## Asennuksen perusasiat
+## Asennuksen perusteet
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +55,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-Noin 8 Gt RAM-muistia on realistinen minimi; GPU/NPU auttaa, mutta ei ole pakollinen.
+~8 Gt RAM-muistia on realistinen vähimmäisvaatimus; näytönohjain/tai NPU auttaa, mutta ei ole välttämätön.
 
-## Keskeiset mallit jäljittelemiseksi
+## Keskeiset toimintamallit
 
-Suuntaa oppija muistikirjaan
+Ohjaa oppija muistikirjan pariin
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Suojaetut työkalut**: jokainen tiedostotyökalu ratkaisee polut ja hylkää kaiken, mikä on yksittäisen projektin juurihakemiston ulkopuolella — myös paikallisesti työkalu toimii käyttäjän oikeuksilla.
-- **Työkalukutsusilmukka**: rekisteröi työkalut OpenAI-työkalujen skeemaan, suorita pyydetyt työkalut paikallisesti, syötä tulokset takaisin, toista, kunnes saadaan lopullinen vastaus.
-- **Paikallinen RAG**: lisää dokumentteja Chroma-kokoelmaan; `search_docs` palauttaa top-k-palasia.
-- **Paikallinen MCP**: yhdistä paikalliseen palvelimeen `stdio`-yhteyden kautta; rajaa se projektihakemistoon ja validoi sen tulokset.
+- **Eristetyt työkalut**: jokainen tiedostotyökalu ratkaisee polut ja hylkää kaikki yhden projektin juuren ulkopuolelle johtavat polut – myös paikallisesti työkalu toimii käyttäjän oikeuksilla.
+- **Työkalukutsusilmukka**: rekisteröi työkalut OpenAI-työkalujen skeemalla, suorita pyydetyt työkalut paikallisesti, palauta tulokset ja toista, kunnes saat lopullisen vastauksen.
+- **Paikallinen RAG**: lisää dokumentit Chroma-kokoelmaan; `search_docs` palauttaa k parasta tekstijaksoa.
+- **Paikallinen MCP**: muodosta yhteys paikalliseen palvelimeen käyttäen `stdio`-yhteyttä; rajaa se projektihakemistoon ja tarkista sen tulosteet.
 
-## Hybridiohjaus (paikallinen yksi malleista)
+## Hybridireititys (paikallinen yhtenä malleista)
 
-| Tilanne | Missä se toimii |
-|----------|---------------|
-| Harkitut tiedot / offline | Paikallinen SLM |
-| Yksinkertainen, rajattu tehtävä | Paikallinen SLM (halpa, nopea) |
-| Vaikea monivaiheinen päättely ei-salaisilla tiedoilla | Pilvimalli |
-| Pilvipalvelun katkeaminen | Paikallinen SLM (armollinen heikkeneminen) |
+| Tilanne | Suorituspaikka |
+|-----------|---------------|
+| Arkaluonteiset tiedot / verkkoyhteydettömyys | Paikallinen SLM |
+| Yksinkertainen, rajattu tehtävä | Paikallinen SLM (edullinen ja nopea) |
+| Vaikea monivaiheinen päättely ei-arkaluonteisilla tiedoilla | Pilvimalli |
+| Pilvipalvelun käyttökatko | Paikallinen SLM (hallittu heikkeneminen) |
 
-Tämä heijastaa malliohjauksen ideaa Oppitunnista 16, ja työasema on yksi
-reiteistä. Suosi suunnitelmia, jotka palaavat paikalliseen, jotta agentti heikkenee laadultaan
-sen sijaan, että epäonnistuisi kokonaan.
+Tämä muistuttaa oppitunnin 16 mallien reititysajatusta, jossa työasema on yksi
+reititysvaihtoehdoista. Suosi ratkaisuja, jotka siirtyvät paikalliseen käyttöön, jotta agentin
+laatu heikkenee sen sijaan, että se lakkaisi toimimasta kokonaan.
 
-## Avustajan turvarajoitteet
+## Avustajan suojakaiteet
 
-- Pidä jokainen tiedosto-/työkaluoperaatio rajattuna suojattuun projektihakemistoon.
-- Älä lähetä koodia tai dataa pilveen, kun oppijan asetettu tavoite on yksityisyys/offline — pidä koko putki paikallisena.
-- Aseta realistiset odotukset SLM:n laadulle; tukeudu työkaluihin ja RAGiin ennemmin kuin mallin ulkoa muistettuun tietoon.
-- Huomaa, että Oppitunnilla 17 ei ole **Foundry Responses** -päätepistettä, joten pilven savutestaustoiminto ei koske tätä — varmista toiminta suorittamalla muistikirja paikallisesti.
+- Rajaa jokainen tiedosto-/työkalun toiminto eristettyyn projektihakemistoon.
+- Älä lähetä koodia tai tietoja pilveen, jos oppijan ilmoittama tavoite on yksityisyys/tai verkkoyhteydettömyys – pidä koko putki paikallisena.
+- Aseta realistiset odotukset SLM:n laadulle; hyödynnä työkaluja ja RAG:ia mallin muistiin tallentuneen tiedon sijaan.
+- Huomaa, että oppitunnilla 17 ei ole **Foundry Responses -päätepistettä** joten pilven toimintatestitoiminto ei sovellu – varmista toiminta suorittamalla muistikirja paikallisesti.
 
 ---
 

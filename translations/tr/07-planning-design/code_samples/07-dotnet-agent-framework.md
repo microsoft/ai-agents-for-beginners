@@ -1,18 +1,18 @@
-# 🎯 Microsoft Foundry (Responses API) ile Planlama ve Tasarım Desenleri (.NET)
+# 🎯 Microsoft Foundry ile Planlama ve Tasarım Örüntüleri (Responses API) (.NET)
 
 ## 📋 Öğrenme Hedefleri
 
-Bu not defteri, Microsoft Foundry (Responses API) ile .NET'te Microsoft Agent Framework kullanarak akıllı aracılar oluşturmak için kurumsal düzeyde planlama ve tasarım desenlerini gösterir. Karmaşık problemleri parçalara ayırabilen, çok adımlı çözümler planlayabilen ve .NET'in kurumsal özellikleriyle gelişmiş iş akışlarını yürütebilen aracılar oluşturmayı öğreneceksiniz.
+Bu not defteri, Microsoft Foundry ile .NET'te Microsoft Agent Framework'ü kullanarak akıllı aracılar oluşturmak için kurumsal düzeyde planlama ve tasarım örüntülerini gösterir (Responses API). Karmaşık problemleri parçalara ayırabilen, çok adımlı çözümler planlayabilen ve .NET'in kurumsal özellikleriyle gelişmiş iş akışları yürütebilen aracılar oluşturmayı öğreneceksiniz.
 
 ## ⚙️ Ön Koşullar ve Kurulum
 
-Bu örnekteki aracılar işlem içinde çalışır. Model çıkarımı için projenin Responses API'sini çağırırlar; Foundry'de kayıtlı aracı sürümleri değildirler. Sabitlenmiş SDK paketlerindeki bazı Responses ve araç türleri deneysel olarak işaretlenmiştir; örnekler bu tanılamaları açıkça etkinleştirir.
+Bu örnekteki aracılar işlem içinde çalışır. Model çıkarımı için projenin Responses API'sini çağırırlar; Foundry'de kayıtlı aracı sürümleri değildirler. Sabitlenmiş SDK paketlerindeki bazı Responses ve araç türleri deneyseldir; örneklerde bu tanılama iletileri için açıkça izin verilir.
 
 **Geliştirme Ortamı:**
 - .NET 10 SDK veya üzeri
-- .NET 10 desteğine sahip Visual Studio veya C# uzantısıyla VS Code
-- Microsoft Foundry projesi ve Responses destekli model dağıtımı bulunan bir Azure aboneliği
-- Azure CLI — `az login` ile oturum açın
+- .NET 10 desteğiyle Visual Studio veya C# uzantısı yüklü VS Code
+- Microsoft Foundry projesi ve Responses destekleyen bir model dağıtımı içeren bir Azure aboneliği
+- Azure CLI — şu komutla oturum açın `az login`
 
 **Gerekli Bağımlılıklar:**
 ```xml
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Kodu Çalıştırma
 
-Bu ders, .NET Single File App uygulaması içerir. Çalıştırmak için:
+Bu ders, .NET Tek Dosyalı Uygulama uygulamasını içerir. Çalıştırmak için:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Kod Uygulaması
 
-Tam uygulama, aşağıdakileri gösteren `07-dotnet-agent-framework.cs` içinde bulunabilir:
+Eksiksiz uygulama şu dosyada bulunur: `07-dotnet-agent-framework.cs`, burada aşağıdakiler gösterilir:
 
-- DotNetEnv ile ortam yapılandırmasının yüklenmesi
-- Microsoft Foundry istemcisinin yapılandırılması ve `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` kullanılarak bir AI aracısı oluşturulması
-- JSON serileştirmesiyle yapılandırılmış veri modellerinin (Plan ve TravelPlan) tanımlanması
-- JSON şeması kullanarak yapılandırılmış çıktı veren bir AI aracısı oluşturulması
-- Tür güvenli yanıtlarla planlama isteklerinin yürütülmesi
+- DotNetEnv ile ortam yapılandırmasını yükleme
+- Microsoft Foundry istemcisini yapılandırma ve şu yöntemi kullanarak bir yapay zekâ aracısı oluşturma: `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Yapılandırılmış veri modelleri tanımlama (Plan ve TravelPlan) JSON serileştirmesiyle
+- JSON şeması kullanarak yapılandırılmış çıktı üreten bir yapay zekâ aracısı oluşturma
+- Tür güvenli yanıtlarla planlama isteklerini yürütme
 
 ## Temel Kavramlar
 
 ### Tür Güvenli Modellerle Yapılandırılmış Planlama
 
-Aracı, planlama çıktılarının yapısını tanımlamak için C# sınıflarını kullanır:
+Aracı C# sınıflarını kullanarak planlama çıktılarının yapısını tanımlar:
 
 ```csharp
 public class Plan
@@ -85,7 +85,7 @@ public class TravelPlan
 
 ### Yapılandırılmış Çıktılar için JSON Şeması
 
-Aracı, TravelPlan şemasıyla eşleşen yanıtlar döndürecek şekilde yapılandırılmıştır:
+Aracı, TravelPlan şemasıyla eşleşen yanıtlar döndürecek şekilde yapılandırılır:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -107,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Planlama Aracısı Talimatları
 
-Planlayıcı, yönlendirme talimatlarını `ChatOptions.Instructions` aracılığıyla alır ve aşağıda listelenen aracılara alt görevler atamak için bu talimatları kullanır.
+Planlayıcı, yönlendirme talimatlarını şu yolla alır: `ChatOptions.Instructions` ve alt görevleri aşağıda listelenen aracılara atamak için bunu kullanır.
 
 - FlightBooking: Uçuş rezervasyonu yapmak ve uçuş bilgileri sağlamak için
 - HotelBooking: Otel rezervasyonu yapmak ve otel bilgileri sağlamak için
 - CarRental: Araç rezervasyonu yapmak ve araç kiralama bilgileri sağlamak için
 - ActivitiesBooking: Etkinlik rezervasyonu yapmak ve etkinlik bilgileri sağlamak için
 - DestinationInfo: Destinasyonlar hakkında bilgi sağlamak için
-- DefaultAgent: Genel istekleri ele almak için
+- DefaultAgent: Genel istekleri işlemek için
 
 ## Beklenen Çıktı
 
-Aracıyı bir seyahat planlama isteğiyle çalıştırdığınızda, isteği analiz eder ve uzmanlaşmış aracılara uygun görev atamaları içeren, TravelPlan şemasına uygun JSON biçiminde yapılandırılmış bir plan oluşturur.
+Aracıyı bir seyahat planlama isteğiyle çalıştırdığınızda, isteği analiz eder ve TravelPlan şemasına uygun JSON biçiminde, uygun görev atamalarını uzmanlaşmış aracılara yönlendiren yapılandırılmış bir plan oluşturur.
 
 ---
 

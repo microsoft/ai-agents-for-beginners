@@ -1,40 +1,40 @@
-# 🎨 Agentic ontwerppatronen met Microsoft Foundry (Responses API) (.NET)
+# 🎨 Agentische ontwerppatronen met Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Leerdoelen
 
-Dit voorbeeld demonstreert ontwerppatronen van enterprise-niveau voor het bouwen van intelligente agents met behulp van het Microsoft Agent Framework in .NET, geïntegreerd met Microsoft Foundry (Responses API). Je leert professionele patronen en architecturale benaderingen die agents productieklaar, onderhoudbaar en schaalbaar maken.
+Dit voorbeeld demonstreert ontwerppatronen op ondernemingsniveau voor het bouwen van intelligente agents met het Microsoft Agent Framework in .NET en Microsoft Foundry (Responses API) integratie. Je leert professionele patronen en architecturale benaderingen die agents geschikt maken voor productie, onderhoudbaar en schaalbaar.
 
 ### Ontwerppatronen voor ondernemingen
 
-- 🏭 **Factory-patroon**: Gestandaardiseerde agentcreatie met dependency injection
-- 🔧 **Builder-patroon**: Vloeiende agentconfiguratie en -instelling
-- 🧵 **Thread-safe patronen**: Beheer van gelijktijdige gesprekken
+- 🏭 **Factory-patroon**: Gestandaardiseerde creatie van agents met dependency injection
+- 🔧 **Builder-patroon**: Vloeiende configuratie en inrichting van agents
+- 🧵 **Threadveilige patronen**: Gelijktijdig gespreksbeheer
 - 📋 **Repository-patroon**: Georganiseerd beheer van tools en mogelijkheden
 
-## 🎯 Architecturale voordelen specifiek voor .NET
+## 🎯 Architecturale voordelen die specifiek zijn voor .NET
 
-### Enterprisefuncties
+### Functies voor ondernemingen
 
-- **Sterke typering**: Validatie tijdens het compileren en ondersteuning voor IntelliSense
+- **Sterke typering**: Validatie tijdens compilatie en ondersteuning voor IntelliSense
 - **Dependency injection**: Integratie met de ingebouwde DI-container
 - **Configuratiebeheer**: IConfiguration- en Options-patronen
 - **Async/Await**: Eersteklas ondersteuning voor asynchroon programmeren
 
-### Productieklaar gemaakte patronen
+### Productiegerichte patronen
 
 - **Integratie van logging**: Ondersteuning voor ILogger en gestructureerde logging
 - **Healthchecks**: Ingebouwde bewaking en diagnostiek
 - **Configuratievalidatie**: Sterke typering met data-annotaties
-- **Foutafhandeling**: Gestructureerd uitzonderingsbeheer
+- **Foutafhandeling**: Gestructureerd beheer van uitzonderingen
 
 ## 🔧 Technische architectuur
 
-### Kerncomponenten van .NET
+### Kernonderdelen van .NET
 
 - **Microsoft.Extensions.AI**: Uniforme abstracties voor AI-services
-- **Microsoft.Agents.AI**: Enterpriseframework voor agentorkestratie
+- **Microsoft.Agents.AI**: Framework voor orkestratie van agents voor ondernemingen
 - **Microsoft Foundry (Responses API)**: Patronen voor hoogwaardige API-clients
-- **Configuratiesysteem**: Integratie van appsettings.json en omgevingsinstellingen
+- **Configuratiesysteem**: Integratie met appsettings.json en de omgeving
 
 ### Implementatie van ontwerppatronen
 
@@ -46,82 +46,82 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Gedemonstreerde enterprisepatronen
+## 🏗️ Gedemonstreerde patronen voor ondernemingen
 
-### 1. **Creational-patronen**
+### 1. **Creatiepatronen**
 
-- **Agent Factory**: Gecentraliseerde agentcreatie met consistente configuratie
-- **Builder-patroon**: Vloeiende API voor complexe agentconfiguratie
+- **Agent factory**: Gecentraliseerde creatie van agents met consistente configuratie
+- **Builder-patroon**: Vloeiende API voor complexe configuratie van agents
 - **Singleton-patroon**: Gedeelde resources en configuratiebeheer
 - **Dependency injection**: Losse koppeling en testbaarheid
 
-### 2. **Behavioral-patronen**
+### 2. **Gedragspatronen**
 
-- **Strategy-patroon**: Onderling verwisselbare strategieën voor tooluitvoering
-- **Command-patroon**: Ingekapselde agentbewerkingen met ongedaan maken/opnieuw uitvoeren
-- **Observer-patroon**: Gebeurtenisgestuurd beheer van de levenscyclus van agents
+- **Strategiepatroon**: Verwisselbare strategieën voor tooluitvoering
+- **Commandpatroon**: Ingekapselde agentbewerkingen met ongedaan maken/opnieuw uitvoeren
+- **Observerpatroon**: Gebeurtenisgestuurd beheer van de levenscyclus van agents
 - **Template Method**: Gestandaardiseerde workflows voor agentuitvoering
 
-### 3. **Structural-patronen**
+### 3. **Structurele patronen**
 
-- **Adapter-patroon**: Integratielaag voor Microsoft Foundry (Responses API)
-- **Decorator-patroon**: Uitbreiding van agentmogelijkheden
-- **Facade-patroon**: Vereenvoudigde interfaces voor agentinteractie
-- **Proxy-patroon**: Lazy loading en caching voor betere prestaties
+- **Adapterpatroon**: Microsoft Foundry (Responses API) integratielaag
+- **Decoratorpatroon**: Uitbreiding van agentmogelijkheden
+- **Facade-patroon**: Vereenvoudigde interfaces voor interactie met agents
+- **Proxy-patroon**: Lazygeladen en cachen voor betere prestaties
 
-## 📚 .NET-ontwerpprincipes
+## 📚 Ontwerpprincipes voor .NET
 
 ### SOLID-principes
 
-- **Single Responsibility**: Elke component heeft één duidelijk doel
-- **Open/Closed**: Uitbreidbaar zonder aanpassingen
-- **Liskov Substitution**: Op interfaces gebaseerde toolimplementaties
-- **Interface Segregation**: Gerichte, samenhangende interfaces
-- **Dependency Inversion**: Afhankelijk zijn van abstracties, niet van concrete implementaties
+- **Enkelvoudige verantwoordelijkheid**: Elk onderdeel heeft één duidelijk doel
+- **Open/Gesloten**: Uitbreidbaar zonder wijzigingen
+- **Substitutie van Liskov**: Op interfaces gebaseerde toolimplementaties
+- **Interfacesegregatie**: Gerichte, samenhangende interfaces
+- **Dependency inversion**: Vertrouw op abstracties, niet op concrete implementaties
 
 ### Clean Architecture
 
 - **Domeinlaag**: Kernabstracties voor agents en tools
-- **Applicatielaag**: Agentorkestratie en workflows
-- **Infrastructuurlaag**: Integratie met Microsoft Foundry (Responses API) en externe services
+- **Applicatielaag**: Orkestratie en workflows van agents
+- **Infrastructuurlaag**: Microsoft Foundry (Responses API) integratie en externe services
 - **Presentatielaag**: Gebruikersinteractie en opmaak van antwoorden
 
-## 🔒 Overwegingen voor ondernemingen
+## 🔒 Aandachtspunten voor ondernemingen
 
 ### Beveiliging
 
-- **Referentiegegevensbeheer**: Veilige verwerking van API-sleutels met IConfiguration
-- **Invoervalidatie**: Sterke typering en validatie van data-annotaties
-- **Opschoning van uitvoer**: Veilige verwerking en filtering van antwoorden
+- **Referentiegegevens beheren**: API-sleutels veilig verwerken met IConfiguration
+- **Invoervalidatie**: Sterke typering en validatie met data-annotaties
+- **Uitvoer opschonen**: Veilige verwerking en filtering van antwoorden
 - **Auditlogging**: Uitgebreide registratie van bewerkingen
 
 ### Prestaties
 
 - **Async-patronen**: Niet-blokkerende I/O-bewerkingen
 - **Verbindingspooling**: Efficiënt beheer van HTTP-clients
-- **Caching**: Antwoordcaching voor betere prestaties
-- **Resourcebeheer**: Correcte patronen voor vrijgave en opschoning
+- **Caching**: Antwoorden cachen voor betere prestaties
+- **Resourcebeheer**: Patronen voor correcte vrijgave en opschoning
 
 ### Schaalbaarheid
 
-- **Threadveiligheid**: Ondersteuning voor gelijktijdige agentuitvoering
+- **Threadveiligheid**: Ondersteuning voor gelijktijdige uitvoering van agents
 - **Resourcepooling**: Efficiënt gebruik van resources
-- **Belastingsbeheer**: Afhandeling van snelheidsbeperking en backpressure
+- **Belastingsbeheer**: Rate limiting en afhandeling van backpressure
 - **Bewaking**: Prestatiestatistieken en healthchecks
 
 ## 🚀 Productie-implementatie
 
 - **Configuratiebeheer**: Omgevingsspecifieke instellingen
 - **Loggingstrategie**: Gestructureerde logging met correlatie-ID's
-- **Foutafhandeling**: Globale uitzonderingsafhandeling met correct herstel
-- **Bewaking**: Application Insights en prestatietellers
-- **Testen**: Patronen voor unittests, integratietests en belastingtests
+- **Foutafhandeling**: Globale afhandeling van uitzonderingen met passend herstel
+- **Bewaking**: Application Insights en prestatiemeters
+- **Testen**: Patronen voor unit-, integratie- en belastingstests
 
-Klaar om intelligente agents van enterprise-niveau te bouwen met .NET? Laten we een robuuste architectuur ontwerpen! 🏢✨
+Klaar om intelligente agents op ondernemingsniveau te bouwen met .NET? Laten we een robuuste architectuur ontwerpen! 🏢✨
 
 ## 🚀 Aan de slag
 
-De agents in dit voorbeeld worden binnen het proces uitgevoerd. Ze roepen de Responses API van het project aan voor modelinferentie; het zijn geen geregistreerde agentversies in Foundry. De vastgezette SDK-pakketten markeren sommige Responses- en tooltypen als experimenteel; de voorbeelden schakelen expliciet in voor deze diagnostische meldingen.
+De agents in dit voorbeeld worden in proces uitgevoerd. Ze roepen de Responses API van het project aan voor modelinferentie; het zijn geen geregistreerde agentversies in Foundry. Sommige typen voor Responses en tools zijn in de vastgezette SDK-pakketten experimenteel; in de voorbeelden worden die diagnostische meldingen expliciet onderdrukt.
 
 ### Vereisten
 
@@ -163,7 +163,7 @@ Of met de dotnet CLI:
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Zie [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) voor de volledige code.
+Bekijk [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) voor de volledige code.
 
 ---
 

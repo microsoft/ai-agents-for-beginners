@@ -1,68 +1,68 @@
-# 🔍 Microsoft Agent Framework を探る - 基本エージェント (.NET)
+# 🔍 Microsoft Agent Frameworkを探る - 基本的なエージェント (.NET)
 
 ## 📋 学習目標
 
-この例では、.NET で基本的なエージェントを実装しながら、Microsoft Agent Framework の基本概念を探ります。エージェントの中核となるパターンを学び、C# と .NET エコシステムを使って、インテリジェント エージェントが内部でどのように動作するかを理解します。
+この例では、.NETで基本的なエージェントを実装し、Cを使ってMicrosoft Agent Frameworkの基本概念を探ります。# と.NETエコシステムについて学びます。
 
-### 学べること
+### この例で学べること
 
-- 🏗️ <strong>エージェントのアーキテクチャ</strong>: .NET における AI エージェントの基本構造を理解する
+- 🏗️ <strong>エージェントのアーキテクチャ</strong>: .NETにおけるAIエージェントの基本構造を理解する
 - 🛠️ <strong>ツールの統合</strong>: エージェントが外部関数を使って機能を拡張する方法  
-- 💬 <strong>会話の流れ</strong>: セッション管理を使って複数ターンの会話とコンテキストを管理する
-- 🔧 <strong>構成パターン</strong>: .NET でのエージェントのセットアップと管理に関するベスト プラクティス
+- 💬 <strong>会話のフロー</strong>: セッション管理を使って複数ターンの会話とコンテキストを管理する
+- 🔧 <strong>構成パターン</strong>: .NETでエージェントをセットアップおよび管理するためのベストプラクティス
 
-## 🎯 対象となる主要概念
+## 🎯 対象となる主な概念
 
-### エージェント フレームワークの原則
+### エージェント型フレームワークの原則
 
-- <strong>自律性</strong>: .NET AI 抽象化を使ってエージェントが自律的に意思決定する方法
+- <strong>自律性</strong>: .NET AI抽象化を使って、エージェントが独自に判断する方法
 - <strong>反応性</strong>: 環境の変化やユーザー入力への応答
-- <strong>積極性</strong>: 目標とコンテキストに基づいた自発的な行動
-- <strong>社会的能力</strong>: エージェント セッションを通じた自然言語でのやり取り
+- <strong>能動性</strong>: 目標とコンテキストに基づいて率先して行動すること
+- <strong>社会的能力</strong>: エージェントセッションを通じた自然言語でのやり取り
 
 ### 技術コンポーネント
 
 - **AIAgent**: エージェントの中核となるオーケストレーションと会話管理 (.NET)
-- <strong>ツール関数</strong>: C# のメソッドと属性を使ったエージェント機能の拡張
-- **Microsoft Foundry との統合**: Microsoft Foundry Responses API を通じた言語モデルの活用
+- <strong>ツール関数</strong>: Cを使ってエージェントの機能を拡張する# メソッドと属性
+- **Microsoft Foundryとの統合**: Microsoft Foundry Responses APIを通じて言語モデルを活用する
 - <strong>セキュアな構成</strong>: 環境に基づくエンドポイント管理
 
 ## 🔧 技術スタック
 
-### コア技術
+### 中核となるテクノロジー
 
 - Microsoft Agent Framework (.NET)
 - Microsoft Foundry (Responses API) との統合
-- Azure.AI.Projects クライアント パターン
-- プロセス環境からの環境ベースの構成
+- Azure.AI.Projectsクライアントのパターン
+- プロセス環境からの環境ベース構成
 
 ### エージェントの機能
 
 - 自然言語の理解と生成
-- C# 属性を使った関数呼び出しとツールの使用
+- Cを使った関数呼び出しとツールの使用# 属性
 - 会話セッションを使ったコンテキストを考慮した応答
-- 依存関係の注入パターンによる拡張可能なアーキテクチャ
+- 依存性注入パターンによる拡張可能なアーキテクチャ
 
 ## 📚 フレームワークの比較
 
-この例では、Microsoft Agent Framework のアプローチを他のエージェント フレームワークと比較して紹介します。
+この例では、他のエージェント型フレームワークと比較しながら、Microsoft Agent Frameworkのアプローチを紹介します。
 
 | 機能 | Microsoft Agent Framework | その他のフレームワーク |
 |---------|-------------------------|------------------|
-| <strong>統合</strong> | Microsoft エコシステムとのネイティブな統合 | 互換性はさまざま |
-| <strong>シンプルさ</strong> | すっきりとした直感的な API | セットアップが複雑なことが多い |
-| <strong>拡張性</strong> | 簡単なツール統合 | フレームワークによって異なる |
+| <strong>統合</strong> | Microsoftエコシステムとのネイティブな統合 | 互換性はさまざま |
+| <strong>シンプルさ</strong> | すっきりとした直感的なAPI | セットアップが複雑なことが多い |
+| <strong>拡張性</strong> | 簡単なツール統合 | フレームワークに依存 |
 | <strong>エンタープライズ対応</strong> | 本番環境向けに構築 | フレームワークによって異なる |
 
 ## 🚀 はじめに
 
-このサンプルのエージェントはプロセス内で実行されます。モデル推論にはプロジェクトの Responses API を呼び出します。Foundry に登録されたエージェント バージョンではありません。固定された SDK パッケージでは、一部の Responses とツールの型が実験的としてマークされており、サンプルではこれらの診断を明示的にオプトインしています。
+このサンプルのエージェントはプロセス内で実行されます。モデル推論にはプロジェクトのResponses APIを呼び出します。Foundryに登録されたエージェントのバージョンではありません。固定されたSDKパッケージでは、Responsesと一部のツール型が実験的扱いとなっており、各例ではこれらの診断を明示的にオプトインしています。
 
 ### 前提条件
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) 以降
-- Microsoft Foundry プロジェクトと Responses 対応モデルのデプロイがある [Azure サブスクリプション](https://azure.microsoft.com/free/)
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — `az login` を使ってサインイン
+- Microsoft FoundryプロジェクトとResponses対応モデルのデプロイがある [Azureサブスクリプション](https://azure.microsoft.com/free/) が必要です
+- 「 [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) にサインインします `az login`
 
 ### 必要な環境変数
 
@@ -82,7 +82,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### サンプル コード
+### サンプルコード
 
 コード例を実行するには、
 
@@ -92,28 +92,28 @@ chmod +x ./02-dotnet-agent-framework.cs
 ./02-dotnet-agent-framework.cs
 ```
 
-または dotnet CLI を使います。
+またはdotnet CLIを使います：
 
 ```bash
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-完全なコードについては [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) を参照してください。
+完全なコードは [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) をご覧ください。
 
 ## 🎓 主なポイント
 
-1. <strong>エージェントのアーキテクチャ</strong>: Microsoft Agent Framework は、.NET で AI エージェントを構築するための、明快で型安全なアプローチを提供します
-2. <strong>ツールの統合</strong>: `[Description]` 属性で修飾された関数は、エージェントが利用できるツールになります
+1. <strong>エージェントのアーキテクチャ</strong>: Microsoft Agent Frameworkは、.NETでAIエージェントを構築するための、明快で型安全なアプローチを提供します
+2. <strong>ツールの統合</strong>: 次の属性で修飾された関数は、 `[Description]` エージェントが利用できるツールになります
 3. <strong>会話のコンテキスト</strong>: セッション管理により、コンテキストを完全に認識した複数ターンの会話が可能になります
-4. <strong>構成管理</strong>: 環境変数とセキュアな認証情報の取り扱いは、.NET のベスト プラクティスに従います
-5. **Microsoft Foundry Responses API**: エージェントは Azure.AI.Projects SDK を通じて Microsoft Foundry Responses API を使用します
+4. <strong>構成管理</strong>: 環境変数と安全な認証情報の取り扱いは、.NETのベストプラクティスに準拠しています
+5. **Microsoft Foundry Responses API**: エージェントはAzure.AI.Projects SDKを通じてMicrosoft Foundry Responses APIを使用します
 
-## 🔗 その他のリソース
+## 🔗 追加リソース
 
-- [Microsoft Agent Framework のドキュメント](https://learn.microsoft.com/agent-framework)
+- [Microsoft Agent Frameworkのドキュメント](https://learn.microsoft.com/agent-framework)
 - [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET 単一ファイル アプリ](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

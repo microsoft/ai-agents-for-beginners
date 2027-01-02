@@ -3,93 +3,93 @@ name: microsoft-docs
 ---
 # Microsoft Docs
 
-Microsoft ప్రौద్యోగికీ పరిసరానికి సంబంధించిన పరిశోధన నైపుణ్యం. learn.microsoft.com మరియు దీనికి బయట ఉండే డాక్యుమెంటేషన్ (VS కోడ్, GitHub, Aspire, Agent Framework రిపోజిటరీలు)ను కవర్ చేస్తుంది.
+Microsoft సాంకేతిక పర్యావరణ వ్యవస్థ కోసం పరిశోధనా నైపుణ్యం. learn.microsoft.com మరియు దాని వెలుపల ఉన్న డాక్యుమెంటేషన్‌ను కవర్ చేస్తుంది (VS Code, GitHub, Aspire, Agent Framework రిపోజిటరీలు).
 
 ---
 
 ## డిఫాల్ట్: Microsoft Learn MCP
 
-**learn.microsoft.com** పై ఉన్న గందరగోళమయిన అంశాలకు — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows మరియు మరిన్ని విషయాలకు ఈ టూల్స్ ఉపయోగించండి. మైక్రోసాఫ్ట్ డాక్యుమెంటేషన్ ప్రశ్నలకు ఇది ప్రధాన టూల్.
+వీటిని ఉపయోగించండి **learn.microsoft.comలోని మొత్తం కంటెంట్ కోసం** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows మరియు మరిన్నింటి కోసం. Microsoft డాక్యుమెంటేషన్‌కు సంబంధించిన చాలా ప్రశ్నలకు ఇదే ప్రాథమిక సాధనం.
 
-| టూల్ | ప్రయోజనం |
+| సాధనం | ప్రయోజనం |
 |------|---------|
-| `microsoft_docs_search` | learn.microsoft.com లో సెర్చ్ చేయండి — కాన్సెప్ట్‌లు, గైడ్లు, ట్యుటోరియల్స్, కాన్ఫిగరేషన్ |
-| `microsoft_code_sample_search` | Learn డాక్‌ల నుండి పని చేసే కోడ్ స్నిపెట్లు కనుగొనండి. ఉత్తమ ఫలితాల కోసం `language` (`python`, `csharp`, మొదలైనవి) పంపండి |
-| `microsoft_docs_fetch` | సెర్చ్ ఎర్రిప్ట్స్ సరిపోకపోతే, నిర్దిష్ట URL నుండి పూర్తి పేజీ కంటెంట్ పొందండి |
+| `microsoft_docs_search` | learn.microsoft.comలో శోధించండి — భావనలు, గైడ్‌లు, ట్యుటోరియల్‌లు, కాన్ఫిగరేషన్ |
+| `microsoft_code_sample_search` | Learn డాక్యుమెంటేషన్‌లోని పనిచేసే కోడ్ స్నిపెట్‌లను కనుగొనండి. వీటిని పంపండి `language` (`python`, `csharp`మొదలైనవి.) మెరుగైన ఫలితాల కోసం |
+| `microsoft_docs_fetch` | నిర్దిష్ట URLలోని పూర్తి పేజీ కంటెంట్‌ను పొందండి (శోధనలోని సారాంశాలు సరిపోనప్పుడు) |
 
-సెర్చ్ తరువాత `microsoft_docs_fetch` ఉపయోగించండి, మీరు పూర్తి ట్యుటోరియల్స్, అన్ని కాన్ఫిగ్ ఆప్షన్లను కావాలంటే లేదా సెర్చ్ ఎర్రిప్ట్స్ చిన్నగా ఉన్నప్పుడు.
+ఉపయోగించండి `microsoft_docs_fetch` పూర్తి ట్యుటోరియల్‌లు, అన్ని కాన్ఫిగరేషన్ ఎంపికలు అవసరమైనప్పుడు లేదా శోధన సారాంశాలు కత్తిరించబడినప్పుడు శోధన తర్వాత.
 
 ---
 
-## మినహాయింపులు: ఇతర టూల్స్‌ని ఎప్పుడు ఉపయోగించాలి
+## మినహాయింపులు: ఇతర సాధనాలను ఎప్పుడు ఉపయోగించాలి
 
-ఈ క్రింది వర్గాలు **learn.microsoft.com** కు బయట ఉంటాయి. వాటి బదులు సూచించిన టూల్ ఉపయోగించండి.
+కింది వర్గాలు ఇక్కడ ఉన్నాయి **వెలుపల** learn.microsoft.com. బదులుగా పేర్కొన్న సాధనాన్ని ఉపయోగించండి.
 
-### Aspire — Aspire MCP Server (ప్రాధాన్యం) లేదా Context7 ఉపయోగించండి
+### Aspire — Aspire MCP Serverను ఉపయోగించండి (ప్రాధాన్యమైనది) లేదా Context7
 
-Aspire డాక్స్ **aspire.dev** పై ఉంటాయి, Learn వద్ద కాదు. ఉత్తమ టూల్ మీ Aspire CLI సంస్కరణ పై ఆధారపడుతుంది:
+Aspire డాక్యుమెంటేషన్ ఇక్కడ ఉంది **aspire.devలో**, Learnలో కాదు. మీ Aspire CLI సంస్కరణపై ఆధారపడి ఉత్తమ సాధనం మారుతుంది:
 
-**CLI 13.2+** (సిఫార్సు చేయబడినది) — Aspire MCP సర్వర్ లో అంతర్నిర్మిత డాక్స్ సెర్చ్ టూల్స్ ఉంటాయి:
+**CLI 13.2+** (సిఫార్సు చేయబడినది) — Aspire MCP serverలో అంతర్నిర్మిత డాక్యుమెంటేషన్ శోధన సాధనాలు ఉన్నాయి:
 
-| MCP టూల్ | వివరణ |
+| MCP సాధనం | వివరణ |
 |----------|-------------|
-| `list_docs` | aspire.dev నుండి అందుబాటులో ఉన్న అన్ని డాక్యుమెంటేషన్ జాబితా |
-| `search_docs` | aspire.dev కంటెంట్ పై వెయిటెడ్ లెక్సికల్ సెర్చ్ |
-| `get_doc` | నిర్దిష్ట డాక్యుమెంట్‌ని స్లగ్ ద్వారా పొందండి |
+| `list_docs` | aspire.devలో అందుబాటులో ఉన్న అన్ని డాక్యుమెంటేషన్‌ను జాబితా చేస్తుంది |
+| `search_docs` | aspire.dev కంటెంట్‌లో బరువుతో కూడిన లెక్సికల్ శోధన |
+| `get_doc` | స్లగ్ ద్వారా నిర్దిష్ట డాక్యుమెంట్‌ను పొందుతుంది |
 
-ఇవి Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)) లో వస్తాయి. అప్‌డేట్ చేయడానికి: `aspire update --self --channel daily`.
+ఇవి Aspire CLI 13.2లో అందించబడతాయి ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). నవీకరించడానికి: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP సర్వర్ ఇన్టిగ్రేషన్ లుకప్ (`list_integrations`, `get_integration_docs`) ఇస్తుంది కానీ డాక్స్ సెర్చ్ అందదు. Context7 కిFallback అవ్వండి:
+**CLI 13.1** — MCP server ఇంటిగ్రేషన్ లుకప్‌ను అందిస్తుంది (`list_integrations`, `get_integration_docs`) కానీ **కాదు** డాక్యుమెంటేషన్ శోధన. ప్రత్యామ్నాయంగా Context7ను ఉపయోగించండి:
 
-| లైబ్రరీ ID | ఉపయోగం |
+| లైబ్రరీ ID | దేనికి ఉపయోగించాలి |
 |---|---|
-| `/microsoft/aspire.dev` | ప్రాథమికం — గైడ్లు, ఇన్టిగ్రేషన్స్, CLI సూచిక, డిప్లాయ్‌మెంట్ |
-| `/microsoft/aspire` | రన్‌టైమ్ మూలం — API లోపలివివరాలు, అమలు వివరాలు |
-| `/communitytoolkit/aspire` | కమ్యూనిటీ ఇన్టిగ్రేషన్స్ — Go, Java, Node.js, Ollama |
+| `/microsoft/aspire.dev` | ప్రధానమైనది — గైడ్‌లు, ఇంటిగ్రేషన్‌లు, CLI రిఫరెన్స్, డిప్లాయ్‌మెంట్ |
+| `/microsoft/aspire` | రన్‌టైమ్ సోర్స్ — API అంతర్గతాలు, అమలు వివరాలు |
+| `/communitytoolkit/aspire` | కమ్యూనిటీ ఇంటిగ్రేషన్‌లు — Go, Java, Node.js, Ollama |
 
-### VS కోడ్ — Context7 ఉపయోగించండి
+### VS Code — Context7ను ఉపయోగించండి
 
-VS కోడ్ డాక్స్ **code.visualstudio.com** పై ఉంటాయి, Learn దగ్గరకు కాదు.
+VS Code డాక్యుమెంటేషన్ ఇక్కడ ఉంది **code.visualstudio.comలో**, Learnలో కాదు.
 
-| లైబ్రరీ ID | ఉపయోగం |
+| లైబ్రరీ ID | దేనికి ఉపయోగించాలి |
 |---|---|
-| `/websites/code_visualstudio` | వాడుకరి డాక్స్ — సెట్టింగ్స్, ఫీచర్స్, డీబగ్గింగ్, రిమోట్ డెవ్ |
-| `/websites/code_visualstudio_api` | ఎక్స్టెన్షన్ API — వెబ్‌వ్యూస్, TreeViews, క‌మాండ్లు, కాంట్రిబ్యూషన్ పాయింట్లు |
+| `/websites/code_visualstudio` | వినియోగదారు డాక్యుమెంటేషన్ — సెట్టింగ్‌లు, ఫీచర్‌లు, డీబగ్గింగ్, రిమోట్ డెవలప్‌మెంట్ |
+| `/websites/code_visualstudio_api` | ఎక్స్‌టెన్షన్ API — webviewలు, TreeViewలు, ఆదేశాలు, కాంట్రిబ్యూషన్ పాయింట్లు |
 
-### GitHub — Context7 ఉపయోగించండి
+### GitHub — Context7ను ఉపయోగించండి
 
-GitHub డాక్స్ **docs.github.com** మరియు **cli.github.com** పైన ఉంటాయి.
+GitHub డాక్యుమెంటేషన్ ఇక్కడ ఉంది **docs.github.comలో** మరియు **cli.github.comలో**.
 
-| లైబ్రరీ ID | ఉపయోగం |
+| లైబ్రరీ ID | దేనికి ఉపయోగించాలి |
 |---|---|
-| `/websites/github_en` | యాక్షన్లు, API, రిపోజిటరీలు, సెక్యూరిటీ, అడ్మిన్, Copilot |
-| `/websites/cli_github` | GitHub CLI (`gh`) క‌మాండ్లు మరియు ఫ్లాగ్స్ |
+| `/websites/github_en` | Actions, API, రిపోజిటరీలు, భద్రత, అడ్మిన్, Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) ఆదేశాలు మరియు ఫ్లాగ్‌లు |
 
-### Agent Framework — Learn MCP + Context7 ఉపయోగించండి
+### Agent Framework — Learn MCP + Context7ను ఉపయోగించండి
 
-Agent Framework ట్యుటోరియల్స్ learn.microsoft.com(లో ఉంటాయి (`microsoft_docs_search` ఉపయోగించండి), కానీ **GitHub రిపో**లో డాక్స్ కంటే ముందుగానే API స్థాయి వివరాలు ఉంటాయి — ప్రత్యేకంగా DevUI REST API సూచిక, CLI ఎంపికలు, మరియు .NET ఇన్టిగ్రేషన్.
+Agent Framework ట్యుటోరియల్‌లు learn.microsoft.comలో ఉన్నాయి (ఉపయోగించండి `microsoft_docs_search`), అయితే **GitHub రిపోజిటరీలో** ప్రచురిత డాక్యుమెంటేషన్ కంటే తరచుగా ముందుండే API-స్థాయి వివరాలు ఉన్నాయి — ముఖ్యంగా DevUI REST API రిఫరెన్స్, CLI ఎంపికలు, .NET ఇంటిగ్రేషన్.
 
-| లైబ్రరీ ID | ఉపయోగం |
+| లైబ్రరీ ID | దేనికి ఉపయోగించాలి |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | ట్యుటోరియల్స్ — DevUI గైడ్లు, ట్రేసింగ్, వర్క్‌ఫ్లో ఆర్కెస్ట్రేషన్ |
-| `/microsoft/agent-framework` | API వివరాలు — DevUI REST ఎండ్‌పాయింట్లు, CLI ఫ్లాగ్స్, ఆథ్, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | ట్యుటోరియల్‌లు — DevUI గైడ్‌లు, ట్రేసింగ్, వర్క్‌ఫ్లో ఆర్కెస్ట్రేషన్ |
+| `/microsoft/agent-framework` | API వివరాలు — DevUI REST ఎండ్‌పాయింట్‌లు, CLI ఫ్లాగ్‌లు, ఆథ్, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI సూచన:** ఉపయోగించే విధాన గైడ్ల కోసం Learn వెబ్‌సైట్ సోర్స్‌ని ప్రశ్నించండి, తరువాత API స్థాయి వివరాలకు రిపో సోర్స్ (ఎండ్‌పాయింట్ స్కీమాలు, ప్రాక్సీ కాన్ఫిగర్, ఆథ్ టోకెన్లు) చూడండి.
+**DevUI చిట్కా:** ఎలా చేయాలో తెలిపే గైడ్‌ల కోసం Learn వెబ్‌సైట్ సోర్స్‌ను, ఆపై API-స్థాయి వివరాల కోసం రిపోజిటరీ సోర్స్‌ను ప్రశ్నించండి (ఎండ్‌పాయింట్ స్కీమాలు, ప్రాక్సీ కాన్ఫిగరేషన్, ఆథ్ టోకెన్‌లు).
 
 ---
 
-## Context7 సెట్‌అప్
+## Context7 సెటప్
 
-ఏ Context7 ప్రశ్న కోసం, ముందుగా లైబ్రరీ ID పరిష్కరించండి (ప్రతి సెషన్ కి ఒకసారి):
+ఏదైనా Context7 ప్రశ్న కోసం ముందుగా లైబ్రరీ IDను పరిష్కరించండి (ప్రతి సెషన్‌కు ఒక్కసారి):
 
-1. టెక్నాలజీ పేరు తో `mcp_context7_resolve-library-id` పిలవండి
-2. రాబోయే లైబ్రరీ ID తో మరియు నిర్దిష్ట ప్రశ్న తో `mcp_context7_query-docs` పిలవండి
+1. కాల్ చేయండి `mcp_context7_resolve-library-id` సాంకేతికత పేరుతో
+2. కాల్ చేయండి `mcp_context7_query-docs` తిరిగి వచ్చిన లైబ్రరీ IDతో పాటు నిర్దిష్ట ప్రశ్నను ఉపయోగించి
 
 ---
 
 ## సమర్థవంతమైన ప్రశ్నలు రాయడం
 
-స్పష్టంగా ఉండండి — సంస్కరణ, ఉద్దేశ్యం, మరియు భాషను చేర్చండి:
+నిర్దిష్టంగా ఉండండి — సంస్కరణ, ఉద్దేశ్యం, భాషను చేర్చండి:
 
 ```
 # ❌ Too broad
@@ -106,9 +106,9 @@ Agent Framework ట్యుటోరియల్స్ learn.microsoft.com(ల�
 ```
 
 సందర్భాన్ని చేర్చండి:
-- **సంస్కరణ** అవసరమైతే (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **సంస్కరణ** సంబంధించినప్పుడు (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
 - **పని ఉద్దేశ్యం** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **భాష** బహుభాషా డాక్స్ కోసం (`Python`, `TypeScript`, `C#`)
+- **భాష** బహుభాషా డాక్యుమెంటేషన్ కోసం (`Python`, `TypeScript`, `C#`)
 
 ---
 

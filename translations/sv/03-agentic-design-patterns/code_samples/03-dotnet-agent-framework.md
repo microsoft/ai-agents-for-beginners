@@ -2,29 +2,29 @@
 
 ## 📋 Lärandemål
 
-Det här exemplet demonstrerar designmönster för företag för att bygga intelligenta agenter med Microsoft Agent Framework i .NET och integration med Microsoft Foundry (Responses API). Du får lära dig professionella mönster och arkitektoniska angreppssätt som gör agenter produktionsklara, lättunderhållna och skalbara.
+Det här exemplet visar designmönster för företagsklass för att bygga intelligenta agenter med Microsoft Agent Framework i .NET och Microsoft Foundry (Responses API) -integrering. Du får lära dig professionella mönster och arkitekturlösningar som gör agenter produktionsklara, lättunderhållna och skalbara.
 
 ### Designmönster för företag
 
 - 🏭 **Fabriksmönster**: Standardiserad skapande av agenter med beroendeinjektion
-- 🔧 **Byggarmönster**: Flytande konfigurering och inställning av agenter
-- 🧵 **Trådsäkra mönster**: Hantering av samtidiga konversationer
+- 🔧 **Byggarmönster**: Fluent-konfiguration och konfiguration av agenter
+- 🧵 **Trådsäkra mönster**: Samtidig hantering av konversationer
 - 📋 **Repository-mönster**: Organiserad hantering av verktyg och funktioner
 
-## 🎯 Arkitektoniska fördelar specifika för .NET
+## 🎯 Arkitekturella fördelar specifika för .NET
 
 ### Funktioner för företag
 
 - **Stark typning**: Validering vid kompilering och stöd för IntelliSense
-- **Beroendeinjektion**: Inbyggd integration med DI-containrar
+- **Beroendeinjektion**: Integrering med inbyggd DI-container
 - **Konfigurationshantering**: Mönstren IConfiguration och Options
-- **Async/Await**: Förstklassigt stöd för asynkron programmering
+- **Async/Await**: Inbyggt stöd för asynkron programmering
 
 ### Produktionsklara mönster
 
-- **Loggningsintegration**: Stöd för ILogger och strukturerad loggning
+- **Loggningsintegrering**: Stöd för ILogger och strukturerad loggning
 - **Hälsokontroller**: Inbyggd övervakning och diagnostik
-- **Konfigurationsvalidering**: Stark typning med dataannoteringar
+- **Konfigurationsvalidering**: Stark typning med dataanteckningar
 - **Felhantering**: Strukturerad undantagshantering
 
 ## 🔧 Teknisk arkitektur
@@ -32,9 +32,9 @@ Det här exemplet demonstrerar designmönster för företag för att bygga intel
 ### Centrala .NET-komponenter
 
 - **Microsoft.Extensions.AI**: Enhetliga abstraktioner för AI-tjänster
-- **Microsoft.Agents.AI**: Ramverk för orkestrering av agenter för företag
-- **Microsoft Foundry (Responses API)**: Mönster för högpresterande API-klienter
-- **Konfigurationssystem**: appsettings.json och miljöintegration
+- **Microsoft.Agents.AI**: Ramverk för orkestrering av agenter i företag
+- **Microsoft Foundry (Responses API)**: Mönster för API-klienter med hög prestanda
+- **Konfigurationssystem**: appsettings.json och miljöintegrering
 
 ### Implementering av designmönster
 
@@ -46,52 +46,52 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Demonstrerade mönster för företag
+## 🏗️ Demonstrerade företagsmönster
 
 ### 1. **Skapandemönster**
 
-- **Agentfabrik**: Centraliserat skapande av agenter med konsekvent konfiguration
-- **Byggarmönster**: Flytande API för komplex konfigurering av agenter
+- **Agentfabrik**: Centraliserat skapande av agenter med enhetlig konfiguration
+- **Byggarmönster**: Fluent-API för komplex konfiguration av agenter
 - **Singleton-mönster**: Delade resurser och konfigurationshantering
 - **Beroendeinjektion**: Lös koppling och testbarhet
 
 ### 2. **Beteendemönster**
 
 - **Strategimönster**: Utbytbara strategier för verktygskörning
-- **Kommandomönster**: Inkapslade agentoperationer med ångra/gör om
+- **Kommandomönster**: Inkapslade agentåtgärder med ångra/gör om
 - **Observatörsmönster**: Händelsestyrd hantering av agenters livscykel
 - **Mallmetod**: Standardiserade arbetsflöden för agentkörning
 
 ### 3. **Strukturella mönster**
 
-- **Adaptermönster**: Integreringslager för Microsoft Foundry (Responses API)
-- **Dekoratörsmönster**: Utökning av agentfunktioner
-- **Fasadmönster**: Förenklade gränssnitt för interaktion med agenter
-- **Proxymönster**: Lazy loading och cachelagring för bättre prestanda
+- **Adaptermönster**: Microsoft Foundry (Responses API) integreringslager
+- **Dekoratormönster**: Utökning av agentfunktioner
+- **Fasadmönster**: Förenklade gränssnitt för agentinteraktion
+- **Proxymönster**: Laddning vid behov och cachelagring för bättre prestanda
 
 ## 📚 Designprinciper för .NET
 
-### SOLID-principerna
+### SOLID-principer
 
-- **Enskilt ansvar**: Varje komponent har ett tydligt syfte
-- **Öppen/sluten**: Utbyggbar utan ändringar
-- **Liskovs substitutionsprincip**: Gränssnittsbaserade verktygsimplementationer
+- **Enkelt ansvar**: Varje komponent har ett tydligt syfte
+- **Öppen/Sluten**: Utbyggbar utan ändringar
+- **Liskov-substitution**: Verktygsimplementeringar baserade på gränssnitt
 - **Gränssnittssegregering**: Fokuserade, sammanhängande gränssnitt
-- **Beroendeinversion**: Bero på abstraktioner, inte konkreta implementationer
+- **Beroendeinversion**: Bygg på abstraktioner, inte konkreta implementationer
 
 ### Ren arkitektur
 
-- **Domänlager**: Centrala abstraktioner för agenter och verktyg
-- **Applikationslager**: Orkestrering av agenter och arbetsflöden
-- **Infrastrukturlager**: Integration med Microsoft Foundry (Responses API) och externa tjänster
+- **Domänlager**: Grundläggande abstraktioner för agenter och verktyg
+- **Applikationslager**: Agentorkestrering och arbetsflöden
+- **Infrastrukturlager**: Microsoft Foundry (Responses API) integrering och externa tjänster
 - **Presentationslager**: Användarinteraktion och formatering av svar
 
-## 🔒 Överväganden för företag
+## 🔒 Företagsaspekter
 
 ### Säkerhet
 
 - **Hantering av autentiseringsuppgifter**: Säker hantering av API-nycklar med IConfiguration
-- **Indatavalidering**: Stark typning och validering av dataannoteringar
+- **Indatavalidering**: Stark typning och validering av dataanteckningar
 - **Sanering av utdata**: Säker bearbetning och filtrering av svar
 - **Granskningsloggning**: Omfattande spårning av åtgärder
 
@@ -99,15 +99,15 @@ graph LR
 
 - **Asynkrona mönster**: Icke-blockerande I/O-operationer
 - **Anslutningspoolning**: Effektiv hantering av HTTP-klienter
-- **Cachelagring**: Cachelagring av svar för bättre prestanda
+- **Cachelagring**: Cachelagring av svar för förbättrad prestanda
 - **Resurshantering**: Korrekt mönster för frigöring och rensning
 
 ### Skalbarhet
 
 - **Trådsäkerhet**: Stöd för samtidig körning av agenter
-- **Resurspoolning**: Effektivt resursutnyttjande
+- **Resurspoolning**: Effektiv resursanvändning
 - **Belastningshantering**: Hastighetsbegränsning och hantering av mottryck
-- **Övervakning**: Prestandamätvärden och hälsokontroller
+- **Övervakning**: Prestandamått och hälsokontroller
 
 ## 🚀 Produktionsdistribution
 
@@ -117,19 +117,19 @@ graph LR
 - **Övervakning**: Application Insights och prestandaräknare
 - **Testning**: Enhetstester, integrationstester och mönster för belastningstestning
 
-Redo att bygga intelligenta agenter för företag med .NET? Nu utformar vi något robust! 🏢✨
+Redo att bygga intelligenta agenter för företag med .NET? Låt oss utforma en robust lösning! 🏢✨
 
 ## 🚀 Kom igång
 
-Agenterna i det här exemplet körs i processen. De anropar projektets Responses API för modellinferens; de är inte registrerade agentversioner i Foundry. De låsta SDK-paketen markerar vissa Responses- och verktygstyper som experimentella; exemplen väljer uttryckligen att aktivera dessa diagnostikmeddelanden.
+Agenterna i det här exemplet körs i processen. De anropar projektets Responses API för modellinferens; de är inte registrerade agentversioner i Foundry. De fastlåsta SDK-paketen markerar vissa typer för Responses och verktyg som experimentella; exemplen väljer uttryckligen att aktivera dessa diagnostikmeddelanden.
 
 ### Förutsättningar
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller senare
 - En [Azure-prenumeration](https://azure.microsoft.com/free/) med ett Microsoft Foundry-projekt och en modelldistribution som stöder Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logga in med `az login`
+- Azure [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logga in med `az login`
 
-### Obligatoriska miljövariabler
+### Nödvändiga miljövariabler
 
 ```bash
 # zsh/bash
@@ -149,7 +149,7 @@ az login
 
 ### Exempelkod
 
-Så här kör du kodexemplet:
+Kör kodexemplet så här:
 
 ```bash
 # zsh/bash

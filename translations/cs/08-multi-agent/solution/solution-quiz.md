@@ -1,12 +1,12 @@
-# Odpovědi na kontrolní otázky
+# Odpovědi na ověřovací otázky
 
 ## Otázka 1
 
-**Odpověď: A2.** Více agentů je užitečné, když má úkol odlišné specializované role, samostatné nástroje nebo oprávnění a jasná předávání, která je potřeba koordinovat. Jednoduchý podpůrný bot obvykle může zůstat jako jeden agent. Velké množství identických žádostí je především problém škálování a samo o sobě nevyžaduje design s více agenty.
+**Odpověď: A2.** Více agentů se hodí, když má úloha odlišné specializované role, samostatné nástroje nebo oprávnění a jasně definovaná předání, která je třeba koordinovat. Jednoduchý bot zákaznické podpory může obvykle zůstat jediným agentem. Vysoký počet totožných požadavků je především otázkou škálování a sám o sobě nevyžaduje návrh s více agenty.
 
 ## Otázka 2
 
-**Odpověď: A1.** Jeden agent je obvykle snazší na testování, sledování a provoz, když jeden soubor instrukcí a nástrojů zvládne úkol. Přístup k několika nástrojům automaticky nevyžaduje více agentů. Oddělené role s různými oprávněními a požadavky na audit mohou ospravedlnit design s více agenty.
+**Odpověď: A1.** Jediný agent se obvykle snadněji testuje, sleduje a provozuje, pokud lze úlohu zvládnout pomocí jedné sady instrukcí a nástrojů. Přístup k několika nástrojům automaticky nevyžaduje několik agentů. Samostatné role s různými oprávněními a požadavky na audit mohou odůvodnit návrh s více agenty.
 
 ---
 

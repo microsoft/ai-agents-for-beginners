@@ -1,12 +1,12 @@
 # Migracija testne infrastrukture
 
-Prilikom migracije kôdne baze s Chat Completions na Responses API, **testovi se kvare na predvidljive načine**. Ovaj referentni dokument pokriva što treba popraviti.
+Pri migraciji baze koda s Chat Completions na Responses API, **testovi se predvidljivo kvare**. Ovaj pregled obuhvaća što treba ispraviti.
 
 ---
 
 ## Mockiranje streaming odgovora (Python pytest)
 
-### Osnovne mock klase
+### Temeljne mock klase
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Sačuvajte razmake: dodajte razmak ispred svih riječi osim prve
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -40,11 +40,11 @@ class AsyncResponseIterator:
 
 ### Usmjeravanje mock odgovora prema sadržaju poruke
 
-Stvarne aplikacije daju različite odgovore na temelju prompta. Usmjeravajte prema `input` (ne `messages`):
+Stvarne aplikacije daju različite odgovore ovisno o upitu. Usmjeravajte prema `input` (ne `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Responses API koristi 'input', a ne 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,22 +54,22 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### Putanje za monkeypatch
+### Putanje monkeypatcha
 
-| Tip klijenta | Putanja za monkeypatch |
-|-------------|-----------------------|
+| Vrsta klijenta | Putanja monkeypatcha |
+|-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (sinkroni) | `openai.resources.responses.Responses.create` |
 
 > **Prije** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **Nakon** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Potpuni primjer fixturea
+### Cjelovit primjer fixturea
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... Ovdje su klase MockResponseEvent i AsyncResponseIterator ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -85,73 +85,73 @@ def mock_openai_responses(monkeypatch):
 
 ## 1. Ažurirajte mock fixturee
 
-Zamijenite mockove bazirane na `ChatCompletionChunk` s uzorkom `MockResponseEvent` / `AsyncResponseIterator` iznad. Ključne promjene:
+Zamijenite `ChatCompletionChunk`-temeljene mockove obrascem `MockResponseEvent` / `AsyncResponseIterator` iznad. Ključne promjene:
 
 | Prije (Chat Completions mock) | Nakon (Responses mock) |
-|-------------------------------|-----------------------|
+|-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` u chunku | `event.type == "response.completed"` |
-| Chunk specifičan za Azure `prompt_filter_results` | Uklonite u potpunosti |
-| Po izboru specifičan za Azure `content_filter_results` | Uklonite u potpunosti |
+| `finish_reason="stop"` u fragmentu | `event.type == "response.completed"` |
+| Specifično za Azure `prompt_filter_results` fragment | Uklonite u cijelosti |
+| Specifično za Azure `content_filter_results` po izboru | Uklonite u cijelosti |
 | `kwargs.get("messages")` u mocku | `kwargs.get("input")` u mocku |
 
 ---
 
-## 2. Ažurirajte snapshot / zlatne datoteke
+## 2. Ažurirajte snapshot / referentne datoteke
 
-Ako test suite koristi snapshot testiranje (npr., `pytest-snapshot`, syrupy ili ručno rađene JSONL snapshotove), očekivani oblik izlaza se mijenja:
+Ako testni skup koristi testiranje snapshotima (npr., `pytest-snapshot`, syrupy ili ručno izrađene JSONL snimke), očekivani oblik izlaza se mijenja:
 
-**Prije** (Chat Completions streaming JSONL):
+**Prije** (JSONL streaminga Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Nakon** (Responses API streaming JSONL):
+**Nakon** (JSONL streaminga Responses API-ja):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Novi oblik je drastično jednostavniji — bez polja `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs` ili `content_filter_results`. Ažurirajte ili regenerirajte sve snapshot datoteke.
+Novi je oblik znatno jednostavniji — nema `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, ni `content_filter_results` polja. Ažurirajte ili ponovno generirajte sve datoteke snapshotova.
 
-> **Savjet**: Pokrenite testove s `--snapshot-update` (pytest-snapshot) ili `--update-snapshots` (syrupy) nakon migracije da se automatski regeneriraju.
+> **Savjet**: Pokrenite testove pomoću `--snapshot-update` (pytest-snapshot) ili `--update-snapshots` (syrupy) nakon migracije radi automatskog ponovnog generiranja.
 
 ---
 
-## 3. Ažurirajte testne tvrdnje
+## 3. Ažurirajte tvrdnje testova
 
-Česti razlozi pada tvrdnji:
+Uobičajene greške u tvrdnjama:
 
 | Stara tvrdnja | Problem | Nova tvrdnja |
-|--------------|---------|-------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` nema atribut `_azure_ad_token_provider` | `isinstance(client, AsyncOpenAI)` i `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | Nema `api_version` na `OpenAI`/`AsyncOpenAI` | Uklonite u potpunosti |
-| `isinstance(client, AsyncAzureOpenAI)` | Tip klijenta se promijenio | `isinstance(client, AsyncOpenAI)` |
+|--------------|---------|---------------|
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` nema `_azure_ad_token_provider` atribut | `isinstance(client, AsyncOpenAI)` i `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | Nema `api_version` na `OpenAI`/`AsyncOpenAI` | Uklonite u cijelosti |
+| `isinstance(client, AsyncAzureOpenAI)` | Vrsta klijenta promijenjena | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Ažurirajte varijable okoline u testnim fixtureima
+## 4. Ažurirajte varijable okruženja u testnim fixtureima
 
-Testovi često postavljaju varijable okoline putem `monkeypatch.setenv`. Ažurirajte ih:
+Testovi često postavljaju varijable okruženja putem `monkeypatch.setenv`. Ažurirajte ih:
 
-| Stara varijabla | Nova varijabla | Napomene |
-|-------------|--------------|---------|
+| Stara varijabla okruženja | Nova varijabla okruženja | Napomene |
+|-------------|-------------|-------|
 | `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Standardna konvencija Azure Identity SDK-a |
-| `AZURE_OPENAI_VERSION` | Uklonite | Nije potrebna `api_version` |
-| `AZURE_OPENAI_API_VERSION` | Uklonite | Nije potrebna `api_version` |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Zadržati (još uvijek potrebno za `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Zadržati (ime deploymenta za parametar `model`) |
+| `AZURE_OPENAI_VERSION` | Uklonite | Nije `api_version` potrebno |
+| `AZURE_OPENAI_API_VERSION` | Uklonite | Nije `api_version` potrebno |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Zadržite (i dalje potrebna za `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Zadržite (naziv implementacije za `model` parametar) |
 
 ---
 
-## 5. Potražite testni kôd koji treba migrirati
+## 5. Potražite testni kod koji treba migrirati
 
 ```bash
-# Naslijeđeni obrasci specifični za testiranje
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

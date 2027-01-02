@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: Poizvedovanje uradne Microsoftove dokumentacije za iskanje konceptov,
-  vodičev in primerov kode v Azure, .NET, Agent Framework, Aspire, VS Code, GitHub
-  in še več. Kot privzeto uporablja Microsoft Learn MCP, za vsebino, ki je zunaj learn.microsoft.com,
-  pa Context7 in Aspire MCP.
 ---
-# Microsoft Docs
+# Microsoftova dokumentacija
 
-Spretnost raziskovanja za Microsoftov tehnološki ekosistem. Vsebuje learn.microsoft.com in dokumentacijo, ki živi zunaj njega (VS Code, GitHub, Aspire, Agent Framework repozitoriji).
+Raziskovalna veščina za Microsoftov tehnološki ekosistem. Zajema learn.microsoft.com in dokumentacijo zunaj njega (repozitoriji VS Code, GitHub, Aspire in Agent Framework).
 
 ---
 
 ## Privzeto: Microsoft Learn MCP
 
-Uporabite ta orodja za **vse na learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows in več. To je glavno orodje za velikansko večino poizvedb o Microsoftovi dokumentaciji.
+Ta orodja uporabite za **vse na learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows in drugo. To je primarno orodje za veliko večino poizvedb o Microsoftovi dokumentaciji.
 
 | Orodje | Namen |
 |------|---------|
-| `microsoft_docs_search` | Iskanje na learn.microsoft.com — koncepti, vodniki, vadnice, konfiguracija |
-| `microsoft_code_sample_search` | Iskanje delujočih izvlečkov kode iz Learn dokumentacije. Podajte `language` (`python`, `csharp`, itd.) za najboljše rezultate |
-| `microsoft_docs_fetch` | Dobite celotno vsebino strani z določenega URL-ja (ko izvlečki iskanja niso dovolj) |
+| `microsoft_docs_search` | Iskanje po learn.microsoft.com — koncepti, vodniki, vadnice, konfiguracija |
+| `microsoft_code_sample_search` | Iskanje delujočih delčkov kode v dokumentaciji Learn. Podajte `language` (`python`, `csharp`, itd.) za najboljše rezultate |
+| `microsoft_docs_fetch` | Pridobivanje celotne vsebine strani z določenega URL-ja (ko izvlečki iz iskanja ne zadoščajo) |
 
-Uporabite `microsoft_docs_fetch` po iskanju, ko potrebujete popolne vadnice, vse konfiguracijske možnosti ali ko so izvlečki iskanja skrajšani.
+Uporabite `microsoft_docs_fetch` po iskanju, ko potrebujete celotne vadnice, vse možnosti konfiguracije ali ko so izvlečki iz iskanja odrezani.
 
 ---
 
-## Izjeme: Kdaj uporabiti druga orodja
+## Izjeme: kdaj uporabiti druga orodja
 
-Naslednje kategorije so **izven** learn.microsoft.com. Namesto tega uporabite določeno orodje.
+Naslednje kategorije so **zunaj** learn.microsoft.com. Namesto tega uporabite navedeno orodje.
 
-### Aspire — uporabite Aspire MCP strežnik (priporočeno) ali Context7
+### Aspire — uporabite Aspire MCP Server (priporočeno) ali Context7
 
-Aspire dokumentacija je na **aspire.dev**, ne na Learn. Najboljše orodje je odvisno od vaše Aspire CLI različice:
+Dokumentacija Aspire je na spletnem mestu **aspire.dev**, ne na Learn. Najboljše orodje je odvisno od različice Aspire CLI:
 
-**CLI 13.2+** (priporočeno) — Aspire MCP strežnik vključuje vgrajena orodja za iskanje v dokumentaciji:
+**CLI 13.2+** (priporočeno) — Aspire MCP Server vključuje vgrajena orodja za iskanje po dokumentaciji:
 
-| MCP orodje | Opis |
+| Orodje MCP | Opis |
 |----------|-------------|
-| `list_docs` | Prikaže vse na voljo dokumente z aspire.dev |
-| `search_docs` | Neuravnoteženo leksikalno iskanje v vsebini aspire.dev |
-| `get_doc` | Pridobi določen dokument po slugu |
+| `list_docs` | Prikaže seznam vse razpoložljive dokumentacije na aspire.dev |
+| `search_docs` | Uteženo leksikalno iskanje po vsebini na aspire.dev |
+| `get_doc` | Pridobi določen dokument glede na njegov polž |
 
-Ta so vključena v Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Za posodobitev: `aspire update --self --channel daily`.
+Ta orodja so vključena v Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Za posodobitev: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP strežnik ponuja iskanje integracij (`list_integrations`, `get_integration_docs`) vendar **ne** iskanje dokumentacije. Vrnite se na Context7:
+**CLI 13.1** — Strežnik MCP omogoča iskanje integracij (`list_integrations`, `get_integration_docs`) vendar **ne** iskanja po dokumentaciji. Namesto tega uporabite Context7:
 
-| ID knjižnice | Uporaba za |
+| ID knjižnice | Uporaba |
 |---|---|
-| `/microsoft/aspire.dev` | Primarno — vodniki, integracije, CLI referenca, namestitev |
-| `/microsoft/aspire` | Izvor izvajanja — API notranjosti, podrobnosti implementacije |
-| `/communitytoolkit/aspire` | Skupnostne integracije — Go, Java, Node.js, Ollama |
+| `/microsoft/aspire.dev` | Primarno — vodniki, integracije, referenca CLI, uvajanje |
+| `/microsoft/aspire` | Izvorna koda izvajalnega okolja — notranjost API-ja, podrobnosti izvedbe |
+| `/communitytoolkit/aspire` | Integracije skupnosti — Go, Java, Node.js, Ollama |
 
-### VS Code — uporabi Context7
+### VS Code — uporabite Context7
 
-VS Code dokumentacija je na **code.visualstudio.com**, ne na Learn.
+Dokumentacija VS Code je na spletnem mestu **code.visualstudio.com**, ne na Learn.
 
-| ID knjižnice | Uporaba za |
+| ID knjižnice | Uporaba |
 |---|---|
-| `/websites/code_visualstudio` | Uporabniška dokumentacija — nastavitve, funkcije, odpravljanje napak, oddaljen razvoj |
-| `/websites/code_visualstudio_api` | Razširitev API — spletni prikazi, TreeViews, ukazi, prispevne točke |
+| `/websites/code_visualstudio` | Uporabniška dokumentacija — nastavitve, funkcije, odpravljanje težav, oddaljeni razvoj |
+| `/websites/code_visualstudio_api` | API razširitev — spletni pogledi, drevesni pogledi, ukazi, točke za prispevke |
 
-### GitHub — uporabi Context7
+### GitHub — uporabite Context7
 
-GitHub dokumentacija je na **docs.github.com** in **cli.github.com**.
+Dokumentacija GitHub je na spletnem mestu **docs.github.com** in **cli.github.com**.
 
-| ID knjižnice | Uporaba za |
+| ID knjižnice | Uporaba |
 |---|---|
-| `/websites/github_en` | Actions, API, repozitoriji, varnost, upravljanje, Copilot |
+| `/websites/github_en` | Actions, API, repozitoriji, varnost, skrbništvo, Copilot |
 | `/websites/cli_github` | GitHub CLI (`gh`) ukazi in zastavice |
 
-### Agent Framework — uporabi Learn MCP + Context7
+### Agent Framework — uporabite Learn MCP + Context7
 
-Vadnice za Agent Framework so na learn.microsoft.com (uporabite `microsoft_docs_search`), vendar ima **GitHub repozitorij** podrobnosti na nivoju API, ki pogosto prednjačijo pred objavljeno dokumentacijo — predvsem DevUI REST API referenco, možnosti CLI in .NET integracijo.
+Vadnice za Agent Framework so na learn.microsoft.com (uporabite `microsoft_docs_search`), vendar ima **repozitorij GitHub** podrobnosti na ravni API-ja, ki pogosto presegajo objavljeno dokumentacijo — zlasti referenco za DevUI REST API, možnosti CLI in integracijo za .NET.
 
-| ID knjižnice | Uporaba za |
+| ID knjižnice | Uporaba |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Vadnice — DevUI vodniki, sledljivost, orkestracija potekov dela |
-| `/microsoft/agent-framework` | Podrobnosti API — DevUI REST končne točke, CLI zastavice, avtentikacija, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Vadnice — vodniki za DevUI, sledenje, orkestracija potekov dela |
+| `/microsoft/agent-framework` | Podrobnosti API-ja — končne točke DevUI REST, zastavice CLI, preverjanje pristnosti, .NET `AddDevUI`/`MapDevUI` |
 
-**Nasvet za DevUI:** Poizvedujte Learn spletno mesto za kako vodnike, nato pa repozitorij za API podrobnosti (sheme končnih točk, konfiguracija proxyja, avtorizacijski žetoni).
+**Namig za DevUI:** V viru spletnega mesta Learn poiščite vodnike z navodili, nato pa v viru repozitorija podrobnosti na ravni API-ja (sheme končnih točk, konfiguracija posrednika, žetoni za preverjanje pristnosti).
 
 ---
 
 ## Nastavitev Context7
 
-Za katerokoli Context7 poizvedbo najprej razjasnite ID knjižnice (eno na sejo):
+Pri vsaki poizvedbi Context7 najprej razrešite ID knjižnice (enkrat na sejo):
 
 1. Pokličite `mcp_context7_resolve-library-id` z imenom tehnologije
-2. Pokličite `mcp_context7_query-docs` z vrnjenim ID knjižnice in določeno poizvedbo
+2. Pokličite `mcp_context7_query-docs` z vrnjenim ID-jem knjižnice in določeno poizvedbo
 
 ---
 
-## Pisanje učinkovitih poizvedb
+## Učinkovito oblikovanje poizvedb
 
-Bodite specifični — vključite različico, namen in jezik:
+Bodite natančni — navedite različico, namen in jezik:
 
 ```
 # ❌ Too broad
@@ -110,9 +106,9 @@ Bodite specifični — vključite različico, namen in jezik:
 ```
 
 Vključite kontekst:
-- **Različica** kjer je pomembno (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Namen naloge** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Jezik** za poliglotske dokumente (`Python`, `TypeScript`, `C#`)
+- **Različica** kadar je to ustrezno (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **Namen opravila** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Jezik** za dokumentacijo v več jezikih (`Python`, `TypeScript`, `C#`)
 
 ---
 

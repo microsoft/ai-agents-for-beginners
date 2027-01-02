@@ -1,97 +1,97 @@
-[![Návrh viacerých agentov](../../../translated_images/sk/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Návrh s viacerými agentmi](../../../translated_images/sk/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Kliknutím na obrázok vyššie zobrazíte video tejto lekcie)_
+> _(Kliknutím na obrázok vyššie zobrazíte video k tejto lekcii)_
 # Metakognícia v agentoch AI
 
 ## Úvod
 
-[Python notebook](./code_samples/09-python-agent-framework.ipynb) sa spúšťa v projekte Foundry pomocou prihlásenia cez CLI. Postupujte podľa [nastavenia kurzu](../00-course-setup/README.md#verify-your-setup); kľúč API uvedený v samostatnom príklade nižšie nie je pre notebook potrebný.
+Poznámkový blok [Python](./code_samples/09-python-agent-framework.ipynb) sa spúšťa v projekte Foundry pomocou prihlásenia cez CLI. Postupujte podľa pokynov v časti [nastavenie kurzu](../00-course-setup/README.md#verify-your-setup); kľúč API uvedený v samostatnom príklade nižšie nie je pre poznámkový blok potrebný.
 
-Vitajte na lekcii o metakognícii v agentoch AI! Táto kapitola je určená začiatočníkom, ktorých zaujíma, ako môžu agenti AI premýšľať o vlastných procesoch myslenia. Po skončení tejto lekcie budete rozumieť kľúčovým pojmom a získate praktické príklady, ktoré vám pomôžu uplatniť metakogníciu pri navrhovaní agentov AI.
+Vitajte v lekcii o metakognícii v agentoch AI! Táto kapitola je určená začiatočníkom, ktorých zaujíma, ako môžu agenti AI premýšľať o vlastných myšlienkových procesoch. Na konci tejto lekcie budete rozumieť kľúčovým pojmom a získate praktické príklady, ktoré môžete uplatniť pri návrhu agentov AI.
 
 ## Ciele vzdelávania
 
 Po absolvovaní tejto lekcie budete vedieť:
 
-1. Pochopiť dôsledky cyklov uvažovania v definíciách agentov.
-2. Využívať techniky plánovania a hodnotenia, ktoré pomáhajú agentom vykonávať samoopravu.
-3. Vytvárať vlastných agentov schopných upravovať kód na plnenie úloh.
+1. Porozumieť dôsledkom uvažovacích slučiek v definíciách agentov.
+2. Používať plánovacie a vyhodnocovacie techniky na podporu samoopravných agentov.
+3. Vytvárať vlastných agentov, ktorí dokážu manipulovať s kódom na plnenie úloh.
 
 ## Úvod do metakognície
 
-Metakognícia označuje kognitívne procesy vyššieho rádu, ktoré zahŕňajú premýšľanie o vlastnom myslení. V prípade agentov AI to znamená schopnosť vyhodnocovať a upravovať svoje činnosti na základe sebauvedomenia a predchádzajúcich skúseností. Metakognícia alebo „premýšľanie o premýšľaní“ je dôležitým pojmom pri vývoji agentických systémov AI. Zahŕňa uvedomovanie si vlastných vnútorných procesov systémami AI a ich schopnosť monitorovať, regulovať a prispôsobovať svoje správanie. Podobne ako keď si všímame atmosféru v miestnosti alebo sa zamýšľame nad problémom. Toto sebauvedomenie môže systémom AI pomôcť prijímať lepšie rozhodnutia, identifikovať chyby a postupne zlepšovať ich výkon – opäť to súvisí s Turingovým testom a diskusiou o tom, či AI prevezme vládu.
+Metakognícia označuje kognitívne procesy vyššieho rádu, ktoré zahŕňajú premýšľanie o vlastnom premýšľaní. Pre agentov AI to znamená schopnosť vyhodnocovať a upravovať svoje činnosti na základe sebauvedomenia a minulých skúseností. Metakognícia alebo „premýšľanie o premýšľaní“ je dôležitým pojmom pri vývoji agentových systémov AI. Znamená, že systémy AI si uvedomujú svoje vlastné vnútorné procesy a dokážu podľa toho monitorovať, regulovať a prispôsobovať svoje správanie. Podobne ako my, keď odhadujeme náladu v miestnosti alebo sa zamýšľame nad problémom. Toto sebauvedomenie môže systémom AI pomôcť robiť lepšie rozhodnutia, identifikovať chyby a časom zlepšovať výkon – a opäť nás privádza k Turingovmu testu a diskusii o tom, či AI prevezme vládu.
 
-V kontexte agentických systémov AI môže metakognícia pomôcť riešiť viaceré výzvy, napríklad:
+V kontexte agentových systémov AI môže metakognícia pomôcť riešiť viacero výziev, napríklad:
 - Transparentnosť: Zabezpečenie toho, aby systémy AI dokázali vysvetliť svoje uvažovanie a rozhodnutia.
-- Uvažovanie: Zlepšenie schopnosti systémov AI syntetizovať informácie a prijímať správne rozhodnutia.
-- Prispôsobovanie: Umožnenie systémom AI prispôsobiť sa novým prostrediam a meniacim sa podmienkam.
-- Vnímanie: Zlepšenie presnosti systémov AI pri rozpoznávaní a interpretácii údajov z ich prostredia.
+- Uvažovanie: Posilnenie schopnosti systémov AI syntetizovať informácie a robiť správne rozhodnutia.
+- Prispôsobovanie: Umožnenie systémom AI prispôsobovať sa novým prostrediam a meniacim sa podmienkam.
+- Vnímanie: Zlepšenie presnosti systémov AI pri rozpoznávaní a interpretácii údajov z prostredia.
 
 ### Čo je metakognícia?
 
-Metakognícia alebo „premýšľanie o premýšľaní“ je kognitívny proces vyššieho rádu, ktorý zahŕňa sebauvedomenie a samoreguláciu vlastných kognitívnych procesov. V oblasti AI umožňuje metakognícia agentom vyhodnocovať a prispôsobovať svoje stratégie a činnosti, čím zlepšuje ich schopnosť riešiť problémy a prijímať rozhodnutia. Vďaka porozumeniu metakognícii môžete navrhovať agentov AI, ktorí sú nielen inteligentnejší, ale aj prispôsobivejší a efektívnejší. Pri skutočnej metakognícii by ste videli, ako AI výslovne uvažuje o vlastnom uvažovaní.
+Metakognícia alebo „premýšľanie o premýšľaní“ je kognitívny proces vyššieho rádu, ktorý zahŕňa sebauvedomenie a sebareguláciu vlastných kognitívnych procesov. V oblasti AI umožňuje metakognícia agentom vyhodnocovať a prispôsobovať svoje stratégie a činnosti, čím zlepšuje ich schopnosť riešiť problémy a rozhodovať sa. Ak porozumiete metakognícii, môžete navrhovať agentov AI, ktorí sú nielen inteligentnejší, ale aj prispôsobivejší a efektívnejší. Pri skutočnej metakognícii by ste videli, ako AI výslovne uvažuje o svojom vlastnom uvažovaní.
 
-Príklad: „Uprednostnil som lacnejšie lety, pretože… Možno prichádzam o priame lety, tak to ešte raz skontrolujem.“.
-Sledovanie toho, ako alebo prečo si vybral konkrétnu trasu.
-- Všímanie si, že došlo k chybám, pretože sa príliš spoliehal na používateľove preferencie z minula, a následná úprava stratégie rozhodovania, nielen konečného odporúčania.
-- Rozpoznávanie vzorcov, napríklad: „Vždy, keď používateľ povie ‚príliš preplnené‘, nemal by som len vynechať niektoré atrakcie, ale aj sa zamyslieť nad tým, že môj spôsob výberu ‚najlepších atrakcií‘ je chybný, ak ich vždy zoradím podľa obľúbenosti.“
+Príklad: „Uprednostnil som lacnejšie lety, pretože… Možno mi unikajú priame lety, tak to ešte raz skontrolujem.“
+Sledovanie toho, ako alebo prečo si vybral určitú trasu.
+- Uvedomenie si, že robil chyby, pretože sa príliš spoliehal na preferencie používateľa z minula, a následná úprava stratégie rozhodovania, nielen konečného odporúčania.
+- Diagnostikovanie vzorcov, napríklad: „Vždy, keď používateľ spomenie ‚príliš veľa ľudí‘, nemal by som len odstrániť niektoré atrakcie, ale aj zvážiť, či nie je chybná moja metóda výberu ‚najlepších atrakcií‘, ak ich vždy radím podľa obľúbenosti.“
 
 ### Význam metakognície v agentoch AI
 
-Metakognícia zohráva pri navrhovaní agentov AI kľúčovú úlohu z viacerých dôvodov:
+Metakognícia zohráva pri návrhu agentov AI kľúčovú úlohu z niekoľkých dôvodov:
 
 ![Význam metakognície](../../../translated_images/sk/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Sebareflexia: Agenti môžu hodnotiť vlastný výkon a určovať oblasti, ktoré treba zlepšiť.
-- Prispôsobivosť: Agenti môžu upravovať svoje stratégie na základe predchádzajúcich skúseností a meniacich sa prostredí.
-- Oprava chýb: Agenti môžu samostatne zisťovať a opravovať chyby, čo vedie k presnejším výsledkom.
-- Správa zdrojov: Agenti môžu optimalizovať využitie zdrojov, ako sú čas a výpočtový výkon, plánovaním a vyhodnocovaním svojich činností.
+- Sebareflexia: Agenti môžu hodnotiť vlastný výkon a identifikovať oblasti, ktoré treba zlepšiť.
+- Prispôsobivosť: Agenti môžu upravovať svoje stratégie na základe minulých skúseností a meniacich sa prostredí.
+- Oprava chýb: Agenti dokážu samostatne zisťovať a opravovať chyby, čo vedie k presnejším výsledkom.
+- Správa zdrojov: Agenti môžu optimalizovať využívanie zdrojov, napríklad času a výpočtového výkonu, plánovaním a vyhodnocovaním svojich činností.
 
-## Zložky agenta AI
+## Komponenty agenta AI
 
-Predtým, než sa pustíme do metakognitívnych procesov, je dôležité porozumieť základným zložkám agenta AI. Agent AI zvyčajne pozostáva z týchto zložiek:
+Predtým, ako sa pustíme do metakognitívnych procesov, je dôležité porozumieť základným komponentom agenta AI. Agent AI zvyčajne pozostáva z týchto častí:
 
 - Persona: Osobnosť a vlastnosti agenta, ktoré určujú, ako komunikuje s používateľmi.
-- Nástroje: Schopnosti a funkcie, ktoré agent dokáže využívať.
-- Zručnosti: Znalosti a odbornosť, ktorými agent disponuje.
+- Nástroje: Schopnosti a funkcie, ktoré agent dokáže vykonávať.
+- Zručnosti: Znalosti a odbornosť, ktoré agent má.
 
-Tieto zložky spolu vytvárajú „jednotku odborných znalostí“, ktorá dokáže vykonávať konkrétne úlohy.
+Tieto komponenty spoločne tvoria „jednotku odbornosti“, ktorá dokáže vykonávať konkrétne úlohy.
 
 **Príklad**:
-Predstavte si cestovnú agentúru, ktorej služby nielen plánujú vašu dovolenku, ale aj upravujú jej priebeh na základe údajov v reálnom čase a skúseností z ciest predchádzajúcich zákazníkov.
+Predstavte si cestovného agenta – službu, ktorá nielen plánuje vašu dovolenku, ale aj upravuje svoj postup na základe údajov v reálnom čase a skúseností z predchádzajúcich ciest zákazníkov.
 
-### Príklad: Metakognícia v službe cestovnej agentúry
+### Príklad: Metakognícia v službe cestovného agenta
 
-Predstavte si, že navrhujete službu cestovnej agentúry poháňanú AI. Tento agent s názvom „Travel Agent“ pomáha používateľom plánovať dovolenky. Aby bolo možné uplatniť metakogníciu, Travel Agent musí vyhodnocovať a upravovať svoje činnosti na základe sebauvedomenia a predchádzajúcich skúseností. Pozrime sa, ako môže metakognícia pomôcť:
+Predstavte si, že navrhujete službu cestovného agenta poháňanú AI. Tento agent „Cestovný agent“ pomáha používateľom plánovať dovolenky. Aby služba využívala metakogníciu, cestovný agent musí vyhodnocovať a upravovať svoje činnosti na základe sebauvedomenia a minulých skúseností. Metakognícia by sa mohla uplatniť takto:
 
 #### Aktuálna úloha
 
 Aktuálnou úlohou je pomôcť používateľovi naplánovať cestu do Paríža.
 
-#### Kroky na splnenie úlohy
+#### Kroky potrebné na splnenie úlohy
 
-1. **Zistenie preferencií používateľa**: Spýtajte sa používateľa na termíny cesty, rozpočet, záujmy (napr. múzeá, gastronómia, nakupovanie) a prípadné konkrétne požiadavky.
-2. **Získanie informácií**: Vyhľadajte možnosti letov, ubytovania, atrakcie a reštaurácie zodpovedajúce preferenciám používateľa.
-3. **Vytvorenie odporúčaní**: Poskytnite personalizovaný itinerár s podrobnosťami o letoch, rezerváciami hotelov a navrhovanými aktivitami.
+1. **Zistenie preferencií používateľa**: Opýtajte sa používateľa na dátumy cesty, rozpočet a záujmy (napr. múzeá, kuchyňa, nakupovanie)a na všetky osobitné požiadavky.
+2. **Získanie informácií**: Vyhľadajte možnosti letov, ubytovania, atrakcie a reštaurácie, ktoré zodpovedajú preferenciám používateľa.
+3. **Vytvorenie odporúčaní**: Pripravte personalizovaný itinerár s podrobnosťami o letoch, rezerváciami hotelov a navrhovanými aktivitami.
 4. **Úprava na základe spätnej väzby**: Požiadajte používateľa o spätnú väzbu k odporúčaniam a vykonajte potrebné úpravy.
 
 #### Potrebné zdroje
 
-- Prístup k databázam rezervácií letov a hotelov.
+- Prístup k databázam na rezerváciu letov a hotelov.
 - Informácie o parížskych atrakciách a reštauráciách.
 - Údaje o spätnej väzbe používateľov z predchádzajúcich interakcií.
 
 #### Skúsenosti a sebareflexia
 
-Travel Agent využíva metakogníciu na vyhodnocovanie svojho výkonu a učenie sa z predchádzajúcich skúseností. Napríklad:
+Cestovný agent využíva metakogníciu na vyhodnocovanie svojho výkonu a učenie sa z minulých skúseností. Napríklad:
 
-1. **Analýza spätnej väzby používateľov**: Travel Agent kontroluje spätnú väzbu používateľov, aby zistil, ktoré odporúčania prijali pozitívne a ktoré nie. Podľa toho upravuje budúce návrhy.
-2. **Prispôsobivosť**: Ak používateľ už skôr spomenul, že nemá rád preplnené miesta, Travel Agent sa v budúcnosti vyhne odporúčaniu obľúbených turistických miest počas najrušnejších hodín.
-3. **Oprava chýb**: Ak Travel Agent v minulosti urobil chybu pri rezervácii, napríklad navrhol hotel, ktorý bol plne obsadený, naučí sa pred vytvorením odporúčaní dôkladnejšie kontrolovať dostupnosť.
+1. **Analýza spätnej väzby používateľov**: Cestovný agent kontroluje spätnú väzbu používateľov, aby zistil, ktoré odporúčania prijali dobre a ktoré nie. Podľa toho upravuje budúce návrhy.
+2. **Prispôsobivosť**: Ak používateľ už skôr spomenul, že nemá rád preplnené miesta, cestovný agent sa v budúcnosti vyhne odporúčaniu obľúbených turistických miest v čase najväčšej návštevnosti.
+3. **Oprava chýb**: Ak cestovný agent urobil chybu pri predchádzajúcej rezervácii, napríklad navrhol hotel, ktorý bol plne obsadený, naučí sa pred odporúčaním dôkladnejšie overovať dostupnosť.
 
 #### Praktický príklad pre vývojárov
 
-Zjednodušený príklad kódu Travel Agent s uplatnením metakognície môže vyzerať takto:
+Tu je zjednodušený príklad toho, ako by mohol vyzerať kód cestovného agenta, ktorý využíva metakogníciu:
 
 ```python
 class Travel_Agent:
@@ -136,70 +136,70 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 #### Prečo je metakognícia dôležitá
 
-- **Sebareflexia**: Agenti môžu analyzovať svoj výkon a určovať oblasti, ktoré treba zlepšiť.
-- **Prispôsobivosť**: Agenti môžu upravovať svoje stratégie na základe spätnej väzby a meniacich sa podmienok.
+- **Sebareflexia**: Agenti môžu analyzovať svoj výkon a identifikovať oblasti, ktoré treba zlepšiť.
+- **Prispôsobivosť**: Agenti môžu upravovať stratégie na základe spätnej väzby a meniacich sa podmienok.
 - **Oprava chýb**: Agenti dokážu samostatne zisťovať a opravovať chyby.
-- **Správa zdrojov**: Agenti môžu optimalizovať využívanie zdrojov, ako sú čas a výpočtový výkon.
+- **Správa zdrojov**: Agenti môžu optimalizovať využívanie zdrojov, napríklad času a výpočtového výkonu.
 
-Uplatnením metakognície môže Travel Agent poskytovať personalizovanejšie a presnejšie odporúčania týkajúce sa cestovania, čím zlepšuje celkový používateľský zážitok.
+Vďaka metakognícii môže cestovný agent poskytovať personalizovanejšie a presnejšie cestovné odporúčania, čím zlepšuje celkovú používateľskú skúsenosť.
 
 ---
 
 ## 2. Plánovanie v agentoch
 
-Plánovanie je kľúčovou súčasťou správania agentov AI. Zahŕňa určenie krokov potrebných na dosiahnutie cieľa s ohľadom na aktuálny stav, zdroje a možné prekážky.
+Plánovanie je kľúčovou súčasťou správania agentov AI. Zahŕňa načrtnutie krokov potrebných na dosiahnutie cieľa s ohľadom na aktuálny stav, zdroje a možné prekážky.
 
 ### Prvky plánovania
 
 - **Aktuálna úloha**: Jasne definujte úlohu.
-- **Kroky na splnenie úlohy**: Rozdeľte úlohu na zvládnuteľné kroky.
+- **Kroky potrebné na splnenie úlohy**: Rozdeľte úlohu na zvládnuteľné kroky.
 - **Potrebné zdroje**: Určte potrebné zdroje.
-- **Skúsenosti**: Využite predchádzajúce skúsenosti pri plánovaní.
+- **Skúsenosti**: Pri plánovaní využite predchádzajúce skúsenosti.
 
 **Príklad**:
-Tu sú kroky, ktoré musí Travel Agent vykonať, aby používateľovi účinne pomohol naplánovať cestu:
+Tu sú kroky, ktoré musí cestovný agent vykonať, aby používateľovi účinne pomohol naplánovať cestu:
 
-### Kroky pre Travel Agent
+### Kroky cestovného agenta
 
 1. **Zistenie preferencií používateľa**
-   - Spýtajte sa používateľa na podrobnosti o termínoch cesty, rozpočte, záujmoch a prípadných konkrétnych požiadavkách.
-   - Príklady: „Kedy plánujete cestovať?“ „Aký je váš rozpočet?“ „Akým aktivitám sa radi venujete na dovolenke?“
+   - Požiadajte používateľa o podrobnosti o dátumoch cesty, rozpočte, záujmoch a prípadných osobitných požiadavkách.
+   - Príklady: „Kedy plánujete cestovať?“ „Aký je váš rozpočet?“ „Aké aktivity máte na dovolenke radi?“
 
 2. **Získanie informácií**
-   - Na základe preferencií používateľa vyhľadajte vhodné možnosti cestovania.
-   - **Lety**: Vyhľadajte dostupné lety v rámci rozpočtu používateľa a v ním preferovaných termínoch cesty.
-   - **Ubytovanie**: Nájdite hotely alebo prenájmy zodpovedajúce preferenciám používateľa, pokiaľ ide o polohu, cenu a vybavenie.
+   - Vyhľadajte relevantné možnosti cestovania na základe preferencií používateľa.
+   - **Lety**: Vyhľadajte dostupné lety v rámci rozpočtu používateľa a v preferovaných termínoch cesty.
+   - **Ubytovanie**: Nájdite hotely alebo prenajímané nehnuteľnosti, ktoré zodpovedajú preferenciám používateľa, pokiaľ ide o polohu, cenu a vybavenie.
    - **Atrakcie a reštaurácie**: Určte obľúbené atrakcie, aktivity a možnosti stravovania, ktoré zodpovedajú záujmom používateľa.
 
 3. **Vytvorenie odporúčaní**
    - Zhromaždené informácie zostavte do personalizovaného itinerára.
-   - Uveďte podrobnosti, ako sú možnosti letov, rezervácie hotelov a navrhované aktivity, a odporúčania prispôsobte preferenciám používateľa.
+   - Uveďte podrobnosti, napríklad možnosti letov, rezervácie hotelov a navrhované aktivity, a odporúčania prispôsobte preferenciám používateľa.
 
-4. **Predstavenie itinerára používateľovi**
-   - Zdieľajte navrhovaný itinerár s používateľom, aby si ho mohol prezrieť.
-   - Príklad: „Tu je návrh itinerára vašej cesty do Paríža. Zahŕňa podrobnosti o letoch, rezervácie hotelov a zoznam odporúčaných aktivít a reštaurácií. Dajte mi vedieť, čo si o ňom myslíte!“
+4. **Predloženie itinerára používateľovi**
+   - Predložte používateľovi navrhovaný itinerár na posúdenie.
+   - Príklad: „Tu je návrh itinerára vašej cesty do Paríža. Obsahuje podrobnosti o letoch, rezervácie hotelov a zoznam odporúčaných aktivít a reštaurácií. Dajte mi vedieť, čo si o ňom myslíte!"
 
 5. **Zhromaždenie spätnej väzby**
    - Požiadajte používateľa o spätnú väzbu k navrhovanému itineráru.
-   - Príklady: „Páčia sa vám možnosti letov?“ „Vyhovuje vám hotel?“ „Chceli by ste pridať alebo odstrániť nejaké aktivity?“
+   - Príklady: „Vyhovujú vám možnosti letov?“ „Je hotel vhodný pre vaše potreby?“ „Chceli by ste niektoré aktivity pridať alebo odstrániť?“
 
 6. **Úprava na základe spätnej väzby**
-   - Upravte itinerár na základe spätnej väzby používateľa.
+   - Upravte itinerár podľa spätnej väzby používateľa.
    - Vykonajte potrebné zmeny v odporúčaniach letov, ubytovania a aktivít, aby lepšie zodpovedali preferenciám používateľa.
 
 7. **Záverečné potvrdenie**
-   - Predložte používateľovi upravený itinerár na záverečné potvrdenie.
-   - Príklad: „Na základe vašej spätnej väzby som vykonal úpravy. Tu je aktualizovaný itinerár. Vyzerá všetko v poriadku?“
+   - Predložte používateľovi aktualizovaný itinerár na záverečné potvrdenie.
+   - Príklad: „Urobil som úpravy na základe vašej spätnej väzby. Tu je aktualizovaný itinerár. Vyhovuje vám všetko?“
 
 8. **Rezervácia a potvrdenie**
-   - Keď používateľ itinerár schváli, pokračujte rezerváciou letov, ubytovania a všetkých vopred naplánovaných aktivít.
-   - Pošlite používateľovi podrobnosti potvrdenia.
+   - Keď používateľ schváli itinerár, pokračujte rezerváciou letov, ubytovania a všetkých vopred naplánovaných aktivít.
+   - Odošlite používateľovi podrobnosti potvrdenia.
 
 9. **Priebežná podpora**
-   - Buďte k dispozícii a pomáhajte používateľovi so všetkými zmenami alebo ďalšími požiadavkami pred cestou aj počas nej.
-   - Príklad: „Ak budete počas cesty potrebovať ďalšiu pomoc, kedykoľvek sa na mňa obráťte!“
+   - Zostaňte používateľovi k dispozícii pre prípadné zmeny alebo ďalšie požiadavky pred cestou aj počas nej.
+   - Príklad: „Ak budete počas cesty potrebovať ďalšiu pomoc, kedykoľvek sa na mňa obráťte!"
 
-### Príklad interakcie
+### Ukážková interakcia
 
 ```python
 class Travel_Agent:
@@ -240,48 +240,48 @@ feedback = {"liked": ["Louvre Museum"], "disliked": ["Eiffel Tower (too crowded)
 travel_agent.adjust_based_on_feedback(feedback)
 ```
 
-## 3. Korektívny systém RAG
+## 3. Korekčný systém RAG
 
-Najprv začnime tým, že pochopíme rozdiel medzi nástrojom RAG a vopred načítaným kontextom.
+Najprv si vysvetlíme rozdiel medzi nástrojom RAG a vopred načítaným kontextom
 
 ![RAG verzus načítanie kontextu](../../../translated_images/sk/rag-vs-context.9eae588520c00921.webp)
 
-### Generovanie s rozšíreným vyhľadávaním (RAG)
+### Generovanie s podporou vyhľadávania (RAG)
 
-RAG kombinuje systém vyhľadávania s generatívnym modelom. Keď používateľ zadá otázku, systém vyhľadávania načíta relevantné dokumenty alebo údaje z externého zdroja a tieto získané informácie sa použijú na rozšírenie vstupu generatívneho modelu. Model tak môže vytvárať presnejšie odpovede, ktoré lepšie zodpovedajú kontextu.
+RAG spája systém na vyhľadávanie s generatívnym modelom. Keď používateľ zadá požiadavku, systém na vyhľadávanie načíta relevantné dokumenty alebo údaje z externého zdroja a tieto informácie použije na doplnenie vstupu generatívneho modelu. Model tak môže vytvárať presnejšie odpovede, ktoré lepšie zodpovedajú kontextu.
 
-V systéme RAG agent vyhľadáva relevantné informácie v znalostnej báze a používa ich na vytváranie vhodných odpovedí alebo činností.
+V systéme RAG agent načíta relevantné informácie z vedomostnej databázy a použije ich na vytvorenie vhodných odpovedí alebo vykonanie činností.
 
-### Prístup korektívneho RAG
+### Korekčný prístup RAG
 
-Prístup korektívneho RAG sa zameriava na používanie techník RAG na opravovanie chýb a zlepšovanie presnosti agentov AI. Zahŕňa:
+Korekčný prístup RAG sa zameriava na využitie techník RAG na opravu chýb a zlepšenie presnosti agentov AI. Zahŕňa:
 
-1. **Technika tvorby promptov**: Používanie konkrétnych promptov, ktoré agentovi pomáhajú vyhľadávať relevantné informácie.
-2. **Nástroj**: Implementácia algoritmov a mechanizmov, ktoré agentovi umožňujú vyhodnocovať relevantnosť získaných informácií a vytvárať presné odpovede.
-3. **Hodnotenie**: Priebežné posudzovanie výkonu agenta a vykonávanie úprav na zlepšenie jeho presnosti a efektívnosti.
+1. **Technika tvorby výziev**: Používanie konkrétnych výziev na usmernenie agenta pri vyhľadávaní relevantných informácií.
+2. **Nástroj**: Implementácia algoritmov a mechanizmov, ktoré agentovi umožňujú vyhodnocovať relevantnosť načítaných informácií a vytvárať presné odpovede.
+3. **Vyhodnocovanie**: Priebežné hodnotenie výkonu agenta a vykonávanie úprav na zlepšenie jeho presnosti a efektívnosti.
 
-#### Príklad: Korektívny RAG vo vyhľadávacom agentovi
+#### Príklad: Korekčný RAG vo vyhľadávacom agentovi
 
-Predstavte si vyhľadávacieho agenta, ktorý získava informácie z webu na zodpovedanie otázok používateľov. Prístup korektívneho RAG môže zahŕňať:
+Predstavte si vyhľadávacieho agenta, ktorý načítava informácie z webu, aby odpovedal na otázky používateľov. Korekčný prístup RAG by mohol zahŕňať:
 
-1. **Technika tvorby promptov**: Vytváranie vyhľadávacích dopytov na základe vstupu používateľa.
+1. **Technika tvorby výziev**: Formulovanie vyhľadávacích dopytov na základe vstupu používateľa.
 2. **Nástroj**: Používanie algoritmov spracovania prirodzeného jazyka a strojového učenia na zoradenie a filtrovanie výsledkov vyhľadávania.
-3. **Hodnotenie**: Analýza spätnej väzby používateľov s cieľom identifikovať a opraviť nepresnosti v získaných informáciách.
+3. **Vyhodnocovanie**: Analýza spätnej väzby používateľov s cieľom identifikovať a opraviť nepresnosti v načítaných informáciách.
 
-### Korektívny RAG v Travel Agent
+### Korekčný RAG v cestovnom agentovi
 
-Korektívny RAG (generovanie s rozšíreným vyhľadávaním) zlepšuje schopnosť AI získavať a vytvárať informácie a zároveň opravovať prípadné nepresnosti. Pozrime sa, ako môže Travel Agent využívať prístup korektívneho RAG na poskytovanie presnejších a relevantnejších odporúčaní týkajúcich sa cestovania.
+Korekčný RAG (Generovanie s podporou vyhľadávania) zlepšuje schopnosť AI načítavať a vytvárať informácie a zároveň opravovať prípadné nepresnosti. Pozrime sa, ako môže cestovný agent využiť korekčný prístup RAG na poskytovanie presnejších a relevantnejších cestovných odporúčaní.
 
-Zahŕňa:
+Zahŕňa to:
 
-- **Technika tvorby promptov:** Používanie konkrétnych promptov, ktoré agentovi pomáhajú vyhľadávať relevantné informácie.
-- **Nástroj:** Implementácia algoritmov a mechanizmov, ktoré agentovi umožňujú vyhodnocovať relevantnosť získaných informácií a vytvárať presné odpovede.
-- **Hodnotenie:** Priebežné posudzovanie výkonu agenta a vykonávanie úprav na zlepšenie jeho presnosti a efektívnosti.
+- **Technika tvorby výziev:** Používanie konkrétnych výziev na usmernenie agenta pri vyhľadávaní relevantných informácií.
+- **Nástroj:** Implementácia algoritmov a mechanizmov, ktoré agentovi umožňujú vyhodnocovať relevantnosť načítaných informácií a vytvárať presné odpovede.
+- **Vyhodnocovanie:** Priebežné hodnotenie výkonu agenta a vykonávanie úprav na zlepšenie jeho presnosti a efektívnosti.
 
-#### Kroky na implementáciu korektívneho RAG v Travel Agent
+#### Postup zavedenia korekčného RAG v cestovnom agentovi
 
 1. **Úvodná interakcia s používateľom**
-   - Travel Agent zisťuje úvodné preferencie používateľa, napríklad cieľovú destináciu, termíny cesty, rozpočet a záujmy.
+   - Cestovný agent zistí od používateľa úvodné preferencie, napríklad cieľ cesty, termíny, rozpočet a záujmy.
    - Príklad:
 
      ```python
@@ -293,8 +293,8 @@ Zahŕňa:
      }
      ```
 
-2. **Získanie informácií**
-   - Travel Agent získava informácie o letoch, ubytovaní, atrakciách a reštauráciách na základe preferencií používateľa.
+2. **Načítanie informácií**
+   - Cestovný agent na základe preferencií používateľa načíta informácie o letoch, ubytovaní, atrakciách a reštauráciách.
    - Príklad:
 
      ```python
@@ -304,7 +304,7 @@ Zahŕňa:
      ```
 
 3. **Vytvorenie úvodných odporúčaní**
-   - Travel Agent na základe získaných informácií vytvára personalizovaný itinerár.
+   - Cestovný agent použije načítané informácie na vytvorenie personalizovaného itinerára.
    - Príklad:
 
      ```python
@@ -313,7 +313,7 @@ Zahŕňa:
      ```
 
 4. **Zhromaždenie spätnej väzby používateľa**
-   - Travel Agent požiada používateľa o spätnú väzbu k úvodným odporúčaniam.
+   - Cestovný agent požiada používateľa o spätnú väzbu k úvodným odporúčaniam.
    - Príklad:
 
      ```python
@@ -323,8 +323,8 @@ Zahŕňa:
      }
      ```
 
-5. **Proces korektívneho RAG**
-   - **Technika tvorby promptov**: Travel Agent vytvára nové vyhľadávacie dopyty na základe spätnej väzby používateľa.
+5. **Proces korekčného RAG**
+   - **Technika tvorby výziev**: Cestovný agent na základe spätnej väzby používateľa vytvorí nové vyhľadávacie dopyty.
      - Príklad:
 
        ```python
@@ -332,7 +332,7 @@ Zahŕňa:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Nástroj**: Travel Agent používa algoritmy na zoradenie a filtrovanie nových výsledkov vyhľadávania, pričom kladie dôraz na relevantnosť vzhľadom na spätnú väzbu používateľa.
+   - **Nástroj**: Cestovný agent pomocou algoritmov zoradí a vyfiltruje nové výsledky vyhľadávania, pričom ich relevantnosť určí na základe spätnej väzby používateľa.
      - Príklad:
 
        ```python
@@ -341,7 +341,7 @@ Zahŕňa:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Hodnotenie**: Travel Agent priebežne posudzuje relevantnosť a presnosť svojich odporúčaní, analyzuje spätnú väzbu používateľa a vykonáva potrebné úpravy.
+   - **Vyhodnocovanie**: Cestovný agent priebežne posudzuje relevantnosť a presnosť svojich odporúčaní, analyzuje spätnú väzbu používateľa a vykonáva potrebné úpravy.
      - Príklad:
 
        ```python
@@ -357,7 +357,7 @@ Zahŕňa:
 
 #### Praktický príklad
 
-Tu je zjednodušený príklad kódu v jazyku Python, ktorý uplatňuje prístup korektívneho RAG v Travel Agent:
+Tu je zjednodušený príklad kódu v jazyku Python, ktorý využíva korekčný prístup RAG v cestovnom agentovi:
 
 ```python
 class Travel_Agent:
@@ -403,9 +403,9 @@ print("Updated Itinerary:", new_itinerary)
 
 ### Predbežné načítanie kontextu
 
-Predbežné načítanie kontextu zahŕňa načítanie relevantného kontextu alebo podkladových informácií do modelu pred spracovaním dopytu. To znamená, že model má k týmto informáciám prístup hneď od začiatku, čo mu môže pomôcť vytvárať informovanejšie odpovede bez potreby získavať počas spracovania ďalšie údaje.
+Predbežné načítanie kontextu spočíva v načítaní relevantného kontextu alebo informácií na pozadí do modelu ešte pred spracovaním otázky. Model tak má tieto informácie k dispozícii hneď od začiatku, čo mu môže pomôcť vytvárať informovanejšie odpovede bez potreby získavať počas spracovania ďalšie údaje.
 
-Tu je zjednodušený príklad, ako by mohlo vyzerať predbežné načítanie kontextu v aplikácii cestovnej agentúry v Pythone:
+Tu je zjednodušený príklad toho, ako by mohlo vyzerať predbežné načítanie kontextu v aplikácii cestovnej kancelárie v jazyku Python:
 
 ```python
 class TravelAgent:
@@ -434,29 +434,29 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Vysvetlenie
 
-1. **Inicializácia (metóda `__init__`)**: Trieda `TravelAgent` vopred načíta slovník obsahujúci informácie o obľúbených destináciách, ako sú Paríž, Tokio, New York a Sydney. Tento slovník obsahuje podrobnosti, ako sú krajina, mena, jazyk a hlavné atrakcie pre každú destináciu.
+1. **Inicializačná (`__init__` metóda)**: Trieda `TravelAgent` vopred načíta slovník obsahujúci informácie o obľúbených destináciách, ako sú Paríž, Tokio, New York a Sydney. Tento slovník zahŕňa podrobnosti, napríklad krajinu, menu, jazyk a hlavné atrakcie pre každú destináciu.
 
-2. **Získavanie informácií (metóda `get_destination_info`)**: Keď sa používateľ opýta na konkrétnu destináciu, metóda `get_destination_info` načíta relevantné informácie z vopred načítaného kontextového slovníka.
+2. **Získavanie informácií (`get_destination_info` metóda)**: Keď sa používateľ opýta na konkrétnu destináciu, `get_destination_info` metóda načíta príslušné informácie z vopred načítaného kontextového slovníka.
 
-Vďaka predbežnému načítaniu kontextu môže aplikácia cestovnej agentúry rýchlo odpovedať na otázky používateľov bez toho, aby musela tieto informácie v reálnom čase získavať z externého zdroja. Vďaka tomu je aplikácia efektívnejšia a pohotovejšia.
+Vďaka predbežnému načítaniu kontextu môže aplikácia cestovnej kancelárie rýchlo odpovedať na otázky používateľov bez toho, aby musela tieto informácie získavať v reálnom čase z externého zdroja. Aplikácia je tak efektívnejšia a pohotovejšia.
 
-### Vytvorenie východiskového plánu s cieľom pred iteráciami
+### Vytvorenie základného plánu s cieľom ešte pred iteráciou
 
-Vytvorenie východiskového plánu s cieľom znamená začať s jasným zámerom alebo cieľovým výsledkom. Vopred definovaný cieľ môže model používať ako hlavný princíp počas celého iteratívneho procesu. Pomáha to zabezpečiť, aby sa každá iterácia približovala k dosiahnutiu želaného výsledku, čím sa proces stáva efektívnejším a cielenejším.
+Vytvorenie základného plánu s cieľom znamená začať s jasným zámerom alebo požadovaným výsledkom. Ak model tento cieľ určí vopred, môže sa ním počas iteratívneho procesu riadiť. Pomáha to zabezpečiť, aby každá iterácia približovala proces k dosiahnutiu požadovaného výsledku, vďaka čomu je efektívnejší a cielenejší.
 
-Tu je príklad, ako by ste mohli vytvoriť východiskový cestovný plán s cieľom pred iteráciami pre cestovnú agentúru v Pythone:
+Tu je príklad toho, ako môžete v jazyku Python vytvoriť základný cestovný plán s cieľom ešte pred iteráciou pre aplikáciu cestovnej kancelárie:
 
 ### Scenár
 
-Cestovná agentúra chce klientovi naplánovať dovolenku na mieru. Cieľom je vytvoriť cestovný itinerár, ktorý maximalizuje spokojnosť klienta na základe jeho preferencií a rozpočtu.
+Cestovná kancelária chce klientovi naplánovať dovolenku na mieru. Cieľom je vytvoriť cestovný itinerár, ktorý maximalizuje spokojnosť klienta na základe jeho preferencií a rozpočtu.
 
-### Kroky
+### Postup
 
-1. Definujte preferencie a rozpočet klienta.
-2. Vytvorte východiskový plán na základe týchto preferencií.
-3. Vylepšujte plán iteráciami a optimalizujte ho tak, aby bol klient čo najspokojnejší.
+1. Určite preferencie a rozpočet klienta.
+2. Na základe týchto preferencií vytvorte základný plán.
+3. Opakovaným vylepšovaním plánu optimalizujte spokojnosť klienta.
 
-#### Kód v Pythone
+#### Kód v jazyku Python
 
 ```python
 class TravelAgent:
@@ -512,55 +512,55 @@ print("Refined Plan:", refined_plan)
 
 #### Vysvetlenie kódu
 
-1. **Inicializácia (metóda `__init__`)**: Trieda `TravelAgent` sa inicializuje zoznamom možných destinácií, z ktorých každá má atribúty, ako sú názov, cena a typ aktivity.
+1. **Inicializačná (`__init__` metóda)**: Trieda `TravelAgent` sa inicializuje zoznamom možných destinácií, z ktorých každá má atribúty, ako sú názov, cena a typ aktivít.
 
-2. **Vytvorenie východiskového plánu (metóda `bootstrap_plan`)**: Táto metóda vytvorí východiskový cestovný plán na základe preferencií a rozpočtu klienta. Prechádza zoznam destinácií a pridáva ich do plánu, ak zodpovedajú preferenciám klienta a zmestia sa do rozpočtu.
+2. **Vytvorenie základného plánu (`bootstrap_plan` metóda)**: Táto metóda vytvorí počiatočný cestovný plán na základe preferencií a rozpočtu klienta. Prechádza zoznam destinácií a pridáva ich do plánu, ak zodpovedajú preferenciám klienta a zmestia sa do rozpočtu.
 
-3. **Zhoda s preferenciami (metóda `match_preferences`)**: Táto metóda kontroluje, či destinácia zodpovedá preferenciám klienta.
+3. **Porovnávanie preferencií (`match_preferences` metóda)**: Táto metóda overuje, či destinácia zodpovedá preferenciám klienta.
 
-4. **Iterovanie plánu (metóda `iterate_plan`)**: Táto metóda vylepšuje východiskový plán tým, že sa pokúša nahradiť každú destináciu v pláne vhodnejšou alternatívou, pričom zohľadňuje preferencie klienta a obmedzenia rozpočtu.
+4. **Iteratívne vylepšovanie plánu (`iterate_plan` metóda)**: Táto metóda vylepšuje počiatočný plán tým, že sa pokúša nahradiť každú destináciu v pláne vhodnejšou alternatívou, pričom zohľadňuje preferencie klienta a obmedzenia rozpočtu.
 
-5. **Výpočet nákladov (metóda `calculate_cost`)**: Táto metóda vypočíta celkové náklady aktuálneho plánu vrátane prípadnej novej destinácie.
+5. **Výpočet nákladov (`calculate_cost` metóda)**: Táto metóda vypočíta celkové náklady aktuálneho plánu vrátane prípadnej novej destinácie.
 
 #### Príklad použitia
 
-- **Východiskový plán**: Cestovná agentúra vytvorí východiskový plán na základe klientových preferencií týkajúcich sa pamiatok a rozpočtu 2000 $.
-- **Vylepšený plán**: Cestovná agentúra iteráciami optimalizuje plán podľa preferencií a rozpočtu klienta.
+- **Počiatočný plán**: Cestovná kancelária vytvorí počiatočný plán na základe klientových preferencií týkajúcich sa poznávania pamiatok a rozpočtu vo výške $2000.
+- **Vylepšený plán**: Cestovná kancelária plán iteratívne vylepšuje a optimalizuje ho podľa preferencií klienta a jeho rozpočtu.
 
-Vytvorením východiskového plánu s jasným cieľom (napr. maximalizovať spokojnosť klienta) a jeho následným vylepšovaním pomocou iterácií môže cestovná agentúra pripraviť cestovný itinerár na mieru a optimalizovaný pre klienta. Tento prístup zabezpečuje, že cestovný plán od začiatku zodpovedá preferenciám a rozpočtu klienta a s každou iteráciou sa zlepšuje.
+Vytvorením základného plánu s jasným cieľom (napríklad maximalizovať spokojnosť klienta) a jeho následným vylepšovaním môže cestovná kancelária vytvoriť cestovný itinerár na mieru, ktorý je optimalizovaný pre klienta. Tento prístup zabezpečuje, že cestovný plán od začiatku zodpovedá preferenciám a rozpočtu klienta a s každou iteráciou sa zlepšuje.
 
-### Využitie LLM na zmenu poradia a hodnotenie
+### Využitie LLM na zmenu poradia a bodovanie
 
-Veľké jazykové modely (LLM) možno použiť na zmenu poradia a hodnotenie tak, že posúdia relevantnosť a kvalitu získaných dokumentov alebo vygenerovaných odpovedí. Funguje to takto:
+Veľké jazykové modely (LLM) možno použiť na zmenu poradia a bodovanie vyhodnocovaním relevantnosti a kvality načítaných dokumentov alebo vygenerovaných odpovedí. Funguje to takto:
 
-**Vyhľadávanie:** Počiatočný krok vyhľadávania získa na základe dopytu skupinu kandidátskych dokumentov alebo odpovedí.
+**Načítanie:** Počiatočný krok načítania získa na základe otázky množinu kandidátskych dokumentov alebo odpovedí.
 
-**Zmena poradia:** LLM vyhodnotí týchto kandidátov a zmení ich poradie podľa relevantnosti a kvality. Tento krok zabezpečí, že sa najrelevantnejšie a najkvalitnejšie informácie zobrazia ako prvé.
+**Zmena poradia:** LLM vyhodnotí týchto kandidátov a zmení ich poradie podľa relevantnosti a kvality. Vďaka tomu sa najrelevantnejšie a najkvalitnejšie informácie zobrazia ako prvé.
 
-**Hodnotenie:** LLM priradí každému kandidátovi skóre, ktoré vyjadruje jeho relevantnosť a kvalitu. To pomáha vybrať pre používateľa najlepšiu odpoveď alebo dokument.
+**Bodovanie:** LLM priradí každému kandidátovi skóre vyjadrujúce jeho relevantnosť a kvalitu. Pomáha to vybrať pre používateľa najlepšiu odpoveď alebo dokument.
 
-Využitím LLM na zmenu poradia a hodnotenie môže systém poskytovať presnejšie a kontextovo relevantnejšie informácie, čím sa zlepšuje celková používateľská skúsenosť.
+Využitím LLM na zmenu poradia a bodovanie môže systém poskytovať presnejšie a kontextovo relevantnejšie informácie, čím zlepšuje celkovú používateľskú skúsenosť.
 
-Tu je príklad, ako by cestovná agentúra mohla v Pythone použiť veľký jazykový model (LLM) na zmenu poradia a hodnotenie cestovných destinácií na základe preferencií používateľa:
+Tu je príklad toho, ako by cestovná kancelária mohla využiť veľký jazykový model (LLM) na zmenu poradia a bodovanie cestovných destinácií podľa preferencií používateľa v jazyku Python:
 
 #### Scenár – cestovanie podľa preferencií
 
-Cestovná agentúra chce klientovi odporučiť najlepšie cestovné destinácie na základe jeho preferencií. LLM pomôže zmeniť poradie destinácií a ohodnotiť ich, aby sa zobrazili najrelevantnejšie možnosti.
+Cestovná kancelária chce klientovi odporučiť najvhodnejšie cestovné destinácie podľa jeho preferencií. LLM pomôže zmeniť poradie destinácií a prideliť im skóre, aby sa zobrazili najrelevantnejšie možnosti.
 
-#### Kroky:
+#### Postup:
 
 1. Zozbierajte preferencie používateľa.
-2. Získajte zoznam možných cestovných destinácií.
-3. Pomocou LLM zmeňte poradie destinácií a ohodnoťte ich na základe preferencií používateľa.
+2. Načítajte zoznam možných cestovných destinácií.
+3. Pomocou LLM zmeňte poradie destinácií a ohodnoťte ich podľa preferencií používateľa.
 
-Tu je návod, ako môžete upraviť predchádzajúci príklad a použiť služby Azure OpenAI:
+Tu je postup, ako môžete upraviť predchádzajúci príklad a použiť služby Azure OpenAI:
 
 #### Požiadavky
 
-1. Musíte mať predplatné Azure.
-2. Vytvorte zdroj Azure OpenAI a získajte kľúč API.
+1. Potrebujete predplatné Azure.
+2. Vytvorte prostriedok Azure OpenAI a získajte kľúč API.
 
-#### Ukážkový kód v Pythone
+#### Príklad kódu v jazyku Python
 
 ```python
 import requests
@@ -623,69 +623,69 @@ for rec in recommendations:
 
 #### Vysvetlenie kódu – Preference Booker
 
-1. **Inicializácia**: Trieda `TravelAgent` sa inicializuje zoznamom možných cestovných destinácií, z ktorých každá má atribúty, ako sú názov a opis.
+1. **Inicializačná**: Trieda `TravelAgent` sa inicializuje zoznamom možných cestovných destinácií, z ktorých každá má atribúty, ako sú názov a opis.
 
-2. **Získanie odporúčaní (metóda `get_recommendations`)**: Táto metóda vytvorí výzvu pre službu Azure OpenAI na základe preferencií používateľa a odošle požiadavku HTTP POST do rozhrania Azure OpenAI API, aby získala destinácie s upraveným poradím a prideleným skóre.
+2. **Získavanie odporúčaní (`get_recommendations` metóda)**: Táto metóda vytvorí výzvu pre službu Azure OpenAI na základe preferencií používateľa a odošle požiadavku HTTP POST do rozhrania Azure OpenAI API, aby získala destinácie s upraveným poradím a prideleným skóre.
 
-3. **Generovanie výzvy (metóda `generate_prompt`)**: Táto metóda zostaví výzvu pre Azure OpenAI vrátane preferencií používateľa a zoznamu destinácií. Výzva nasmeruje model, aby zmenil poradie destinácií a ohodnotil ich na základe zadaných preferencií.
+3. **Vytváranie výzvy (`generate_prompt` metóda)**: Táto metóda zostaví výzvu pre Azure OpenAI vrátane preferencií používateľa a zoznamu destinácií. Výzva navedie model, aby zmenil poradie destinácií a ohodnotil ich podľa zadaných preferencií.
 
-4. **Volanie API**: Knižnica `requests` sa používa na odoslanie požiadavky HTTP POST na koncový bod Azure OpenAI API. Odpoveď obsahuje destinácie s upraveným poradím a prideleným skóre.
+4. **Volanie API**: Knižnica `requests` sa používa na odoslanie požiadavky HTTP POST do koncového bodu Azure OpenAI API. Odpoveď obsahuje destinácie s upraveným poradím a prideleným skóre.
 
-5. **Príklad použitia**: Cestovná agentúra zhromaždí preferencie používateľa (napr. záujem o pamiatky a rozmanitú kultúru) a pomocou služby Azure OpenAI získa odporúčania cestovných destinácií s upraveným poradím a prideleným skóre.
+5. **Príklad použitia**: Cestovná kancelária zhromaždí preferencie používateľa (napríklad záujem o poznávanie pamiatok a rôznorodé kultúry) a pomocou služby Azure OpenAI získa odporúčania cestovných destinácií s upraveným poradím a prideleným skóre.
 
-Nezabudnite nahradiť `your_azure_openai_api_key` skutočným kľúčom Azure OpenAI API a `https://your-endpoint.com/...` skutočnou URL adresou koncového bodu nasadenia Azure OpenAI.
+Nezabudnite nahradiť `your_azure_openai_api_key` skutočným kľúčom Azure OpenAI API a `https://your-endpoint.com/...` skutočnou adresou URL koncového bodu nasadenia Azure OpenAI.
 
-Využitím LLM na zmenu poradia a hodnotenie môže cestovná agentúra poskytovať klientom personalizovanejšie a relevantnejšie cestovné odporúčania, čím zlepší ich celkovú skúsenosť.
+Využitím LLM na zmenu poradia a bodovanie môže cestovná kancelária poskytovať klientom personalizovanejšie a relevantnejšie cestovné odporúčania, čím zlepšuje ich celkovú skúsenosť.
 
-### RAG: technika tvorby výziev verzus nástroj
+### RAG: technika tvorby výziev alebo nástroj
 
-Generovanie rozšírené o vyhľadávanie (RAG) môže byť pri vývoji agentov AI technikou tvorby výziev aj nástrojom. Pochopenie rozdielu medzi nimi vám môže pomôcť efektívnejšie využívať RAG vo vašich projektoch.
+Generovanie s rozšíreným vyhľadávaním (RAG) môže byť pri vývoji agentov AI technikou tvorby výziev aj nástrojom. Pochopenie rozdielu medzi týmito dvoma možnosťami vám pomôže efektívnejšie využívať RAG vo vašich projektoch.
 
 #### RAG ako technika tvorby výziev
 
 **Čo to je?**
 
-- Ako technika tvorby výziev zahŕňa RAG formulovanie konkrétnych dopytov alebo výziev, ktoré usmerňujú vyhľadávanie relevantných informácií vo veľkom korpuse alebo databáze. Tieto informácie sa potom používajú na generovanie odpovedí alebo akcií.
+- Ako technika tvorby výziev zahŕňa RAG zostavovanie konkrétnych otázok alebo výziev, ktoré usmerňujú vyhľadávanie relevantných informácií vo veľkom korpuse alebo databáze. Tieto informácie sa potom používajú na vytvorenie odpovedí alebo akcií.
 
 **Ako to funguje:**
 
-1. **Formulovanie výziev**: Vytvorte dobre štruktúrované výzvy alebo dopyty na základe aktuálnej úlohy alebo vstupu používateľa.
-2. **Získavanie informácií**: Pomocou výziev vyhľadajte relevantné údaje v existujúcej znalostnej báze alebo súbore údajov.
-3. **Generovanie odpovede**: Skombinujte získané informácie s generatívnymi modelmi AI a vytvorte komplexnú a ucelenú odpoveď.
+1. **Formulovanie výziev**: Vytvorte dobre štruktúrované výzvy alebo otázky na základe zadania alebo vstupu používateľa.
+2. **Načítanie informácií**: Pomocou výziev vyhľadajte relevantné údaje v existujúcej znalostnej báze alebo súbore údajov.
+3. **Generovanie odpovede**: Spojte načítané informácie s generatívnymi modelmi AI a vytvorte komplexnú a súvislú odpoveď.
 
-**Príklad z cestovnej agentúry**:
+**Príklad pre cestovnú kanceláriu**:
 
-- Vstup používateľa: "Chcem navštíviť múzeá v Paríži."
-- Výzva: "Nájdi najlepšie múzeá v Paríži."
-- Získané informácie: Podrobnosti o múzeu Louvre, Musée d'Orsay atď.
-- Vygenerovaná odpoveď: "Tu je niekoľko najlepších múzeí v Paríži: múzeum Louvre, Musée d'Orsay a Centre Pompidou."
+- Vstup používateľa: „Chcem navštíviť múzeá v Paríži.“
+- Výzva: „Nájdi najlepšie múzeá v Paríži.“
+- Načítané informácie: Podrobnosti o múzeu Louvre, Musée d'Orsay atď.
+- Vygenerovaná odpoveď: „Tu sú niektoré z najlepších múzeí v Paríži: múzeum Louvre, Musée d'Orsay a Centre Pompidou.“
 
 #### RAG ako nástroj
 
 **Čo to je?**
 
-- Ako nástroj je RAG integrovaný systém, ktorý automatizuje proces vyhľadávania a generovania, vďaka čomu môžu vývojári jednoduchšie implementovať komplexné funkcie AI bez ručného vytvárania výziev pre každý dopyt.
+- Ako nástroj je RAG integrovaný systém, ktorý automatizuje proces načítania a generovania. Vývojárom tak uľahčuje implementáciu komplexných funkcií AI bez potreby ručne vytvárať výzvy pre každú otázku.
 
 **Ako to funguje:**
 
-1. **Integrácia**: Začleňte RAG do architektúry agenta AI, aby mohol automaticky vykonávať úlohy vyhľadávania a generovania.
-2. **Automatizácia**: Nástroj spravuje celý proces od prijatia vstupu používateľa až po vygenerovanie konečnej odpovede bez potreby zadávať konkrétne výzvy pre každý krok.
-3. **Efektívnosť**: Zvyšuje výkon agenta zjednodušením procesu vyhľadávania a generovania, čo umožňuje rýchlejšie a presnejšie odpovede.
+1. **Integrácia**: Začleňte RAG do architektúry agenta AI, aby automaticky spracovával úlohy načítania a generovania.
+2. **Automatizácia**: Nástroj riadi celý proces od prijatia vstupu používateľa až po vytvorenie konečnej odpovede bez potreby zadávať osobitné výzvy pre každý krok.
+3. **Efektívnosť**: Zvyšuje výkon agenta zjednodušením procesu načítania a generovania, čo umožňuje rýchlejšie a presnejšie odpovede.
 
-**Príklad z cestovnej agentúry**:
+**Príklad pre cestovnú kanceláriu**:
 
-- Vstup používateľa: "Chcem navštíviť múzeá v Paríži."
-- Nástroj RAG: Automaticky vyhľadá informácie o múzeách a vygeneruje odpoveď.
-- Vygenerovaná odpoveď: "Tu je niekoľko najlepších múzeí v Paríži: múzeum Louvre, Musée d'Orsay a Centre Pompidou."
+- Vstup používateľa: „Chcem navštíviť múzeá v Paríži.“
+- Nástroj RAG: Automaticky načíta informácie o múzeách a vytvorí odpoveď.
+- Vygenerovaná odpoveď: „Tu sú niektoré z najlepších múzeí v Paríži: múzeum Louvre, Musée d'Orsay a Centre Pompidou.“
 
 ### Porovnanie
 
-| Aspekt                 | Technika tvorby výziev                                    | Nástroj                                               |
+| Aspekt                 | Technika tvorby výziev                                        | Nástroj                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Ručné vs. automatické**| Ručné formulovanie výziev pre každý dopyt.                  | Automatizovaný proces vyhľadávania a generovania.      |
-| **Kontrola**            | Poskytuje väčšiu kontrolu nad procesom vyhľadávania.        | Zjednodušuje a automatizuje vyhľadávanie a generovanie.|
-| **Flexibilita**        | Umožňuje vytvárať výzvy na mieru podľa konkrétnych potrieb. | Efektívnejšie pri rozsiahlych implementáciách.         |
-| **Zložitosť**         | Vyžaduje vytváranie a dolaďovanie výziev.                   | Jednoduchšie sa integruje do architektúry agenta AI.   |
+| **Ručné verzus automatické**| Ručné zostavovanie výziev pre každú otázku.               | Automatizovaný proces načítania a generovania.       |
+| **Kontrola**            | Poskytuje väčšiu kontrolu nad procesom načítania.             | Zjednodušuje a automatizuje načítanie a generovanie.|
+| **Flexibilita**        | Umožňuje prispôsobiť výzvy konkrétnym potrebám.      | Efektívnejší pri rozsiahlych implementáciách.       |
+| **Zložitosť**         | Vyžaduje tvorbu a dolaďovanie výziev.                  | Jednoduchšia integrácia do architektúry agenta AI. |
 
 ### Praktické príklady
 
@@ -720,30 +720,30 @@ print("Top Museums in Paris:", museums)
 
 ### Vyhodnocovanie relevantnosti
 
-Vyhodnocovanie relevantnosti je kľúčovým aspektom výkonu agenta AI. Zabezpečuje, aby informácie získané a vytvorené agentom boli vhodné, presné a užitočné pre používateľa. Pozrime sa, ako vyhodnocovať relevantnosť agentov AI vrátane praktických príkladov a techník.
+Vyhodnocovanie relevantnosti je kľúčovým aspektom výkonu agenta AI. Zabezpečuje, že informácie, ktoré agent načíta a vytvorí, sú pre používateľa vhodné, presné a užitočné. Pozrime sa, ako vyhodnocovať relevantnosť agentov AI vrátane praktických príkladov a techník.
 
 #### Kľúčové pojmy pri vyhodnocovaní relevantnosti
 
 1. **Vnímanie kontextu**:
-   - Agent musí pochopiť kontext dopytu používateľa, aby mohol získať a vytvoriť relevantné informácie.
-   - Príklad: Ak používateľ požiada o "najlepšie reštaurácie v Paríži", agent by mal zohľadniť jeho preferencie, napríklad typ kuchyne a rozpočet.
+   - Agent musí porozumieť kontextu otázky používateľa, aby mohol načítať a vytvoriť relevantné informácie.
+   - Príklad: Ak sa používateľ opýta na „najlepšie reštaurácie v Paríži“, agent by mal zohľadniť jeho preferencie, napríklad typ kuchyne a rozpočet.
 
 2. **Presnosť**:
    - Informácie poskytnuté agentom by mali byť fakticky správne a aktuálne.
-   - Príklad: Odporúčanie reštaurácií, ktoré sú momentálne otvorené a majú dobré recenzie, namiesto zastaraných alebo zatvorených podnikov.
+   - Príklad: Odporúčanie reštaurácií, ktoré sú momentálne otvorené a majú dobré recenzie, namiesto zastaraných alebo zatvorených možností.
 
 3. **Zámer používateľa**:
-   - Agent by mal odhadnúť zámer používateľa, ktorý sa skrýva za dopytom, a poskytnúť tak čo najrelevantnejšie informácie.
-   - Príklad: Ak používateľ požiada o "cenovo dostupné hotely", agent by mal uprednostniť lacnejšie možnosti.
+   - Agent by mal odhadnúť zámer používateľa, ktorý stojí za otázkou, aby poskytol čo najrelevantnejšie informácie.
+   - Príklad: Ak sa používateľ opýta na „cenovo dostupné hotely“, agent by mal uprednostniť lacnejšie možnosti.
 
 4. **Spätná väzba**:
-   - Priebežné zhromažďovanie a analyzovanie spätnej väzby od používateľov pomáha agentovi zdokonaľovať proces vyhodnocovania relevantnosti.
-   - Príklad: Zohľadňovanie hodnotení a spätnej väzby používateľov k predchádzajúcim odporúčaniam na zlepšenie budúcich odpovedí.
+   - Priebežné zhromažďovanie a analýza spätnej väzby od používateľov pomáha agentovi zdokonaľovať proces vyhodnocovania relevantnosti.
+   - Príklad: Zohľadnenie hodnotení a spätnej väzby používateľov k predchádzajúcim odporúčaniam s cieľom zlepšiť budúce odpovede.
 
 #### Praktické techniky vyhodnocovania relevantnosti
 
 1. **Bodovanie relevantnosti**:
-   - Každej získanej položke priraďte skóre relevantnosti podľa toho, ako dobre zodpovedá dopytu a preferenciám používateľa.
+   - Každej načítanej položke priraďte skóre relevantnosti podľa toho, ako dobre zodpovedá otázke a preferenciám používateľa.
    - Príklad:
 
      ```python
@@ -759,7 +759,7 @@ Vyhodnocovanie relevantnosti je kľúčovým aspektom výkonu agenta AI. Zabezpe
      ```
 
 2. **Filtrovanie a zoraďovanie**:
-   - Odstráňte nerelevantné položky a zostávajúce zoraďte podľa skóre relevantnosti.
+   - Odstráňte nerelevantné položky a zoraďte zostávajúce podľa skóre relevantnosti.
    - Príklad:
 
      ```python
@@ -769,7 +769,7 @@ Vyhodnocovanie relevantnosti je kľúčovým aspektom výkonu agenta AI. Zabezpe
      ```
 
 3. **Spracovanie prirodzeného jazyka (NLP)**:
-   - Pomocou techník NLP porozumejte dopytu používateľa a získajte relevantné informácie.
+   - Pomocou techník NLP porozumejte otázke používateľa a načítajte relevantné informácie.
    - Príklad:
 
      ```python
@@ -779,8 +779,8 @@ Vyhodnocovanie relevantnosti je kľúčovým aspektom výkonu agenta AI. Zabezpe
          return processed_query
      ```
 
-4. **Začlenenie spätnej väzby od používateľov**:
-   - Zhromažďujte spätnú väzbu používateľov k poskytnutým odporúčaniam a využívajte ju na úpravu budúcich vyhodnotení relevantnosti.
+4. **Zohľadnenie spätnej väzby používateľov**:
+   - Zhromažďujte spätnú väzbu používateľov na poskytnuté odporúčania a využívajte ju na úpravu budúceho vyhodnocovania relevantnosti.
    - Príklad:
 
      ```python
@@ -793,9 +793,9 @@ Vyhodnocovanie relevantnosti je kľúčovým aspektom výkonu agenta AI. Zabezpe
          return items
      ```
 
-#### Príklad: vyhodnocovanie relevantnosti v cestovnej agentúre
+#### Príklad: vyhodnocovanie relevantnosti v aplikácii cestovnej kancelárie
 
-Tu je praktický príklad, ako môže cestovná agentúra vyhodnocovať relevantnosť cestovných odporúčaní:
+Tu je praktický príklad toho, ako môže aplikácia cestovnej kancelárie vyhodnocovať relevantnosť cestovných odporúčaní:
 
 ```python
 class Travel_Agent:
@@ -858,28 +858,28 @@ print("Updated Itinerary with Feedback:", updated_items)
 
 ### Vyhľadávanie podľa zámeru
 
-Vyhľadávanie podľa zámeru zahŕňa pochopenie a interpretáciu skrytého účelu alebo cieľa, ktorý sa skrýva za dopytom používateľa, s cieľom získať a vytvoriť čo najrelevantnejšie a najužitočnejšie informácie. Tento prístup prekračuje rámec jednoduchého porovnávania kľúčových slov a zameriava sa na pochopenie skutočných potrieb a kontextu používateľa.
+Vyhľadávanie podľa zámeru spočíva v pochopení a interpretácii skrytého účelu alebo cieľa otázky používateľa s cieľom načítať a vytvoriť čo najrelevantnejšie a najužitočnejšie informácie. Tento prístup presahuje jednoduché párovanie kľúčových slov a zameriava sa na skutočné potreby a kontext používateľa.
 
 #### Kľúčové pojmy pri vyhľadávaní podľa zámeru
 
 1. **Pochopenie zámeru používateľa**:
    - Zámer používateľa možno rozdeliť do troch hlavných typov: informačný, navigačný a transakčný.
-     - **Informačný zámer**: Používateľ hľadá informácie o téme (napr. "Ktoré múzeá v Paríži sú najlepšie?").
-     - **Navigačný zámer**: Používateľ chce prejsť na konkrétnu webovú lokalitu alebo stránku (napr. "Oficiálna webová lokalita múzea Louvre").
-     - **Transakčný zámer**: Používateľ chce uskutočniť transakciu, napríklad rezervovať let alebo nakúpiť (napr. "Rezervovať let do Paríža").
+     - **Informačný zámer**: Používateľ hľadá informácie o určitej téme (napr. „Ktoré múzeá v Paríži sú najlepšie?“).
+     - **Navigačný zámer**: Používateľ chce prejsť na konkrétnu webovú stránku alebo stránku webu (napr. „Oficiálna webová stránka múzea Louvre“).
+     - **Transakčný zámer**: Používateľ chce vykonať transakciu, napríklad rezervovať let alebo uskutočniť nákup (napr. „Rezervovať let do Paríža“).
 
 2. **Vnímanie kontextu**:
-   - Analýza kontextu dopytu používateľa pomáha presne určiť jeho zámer. Zahŕňa zohľadnenie predchádzajúcich interakcií, preferencií používateľa a konkrétnych podrobností aktuálneho dopytu.
+   - Analýza kontextu otázky používateľa pomáha presne určiť jeho zámer. Zahŕňa zohľadnenie predchádzajúcich interakcií, preferencií používateľa a konkrétnych podrobností aktuálnej otázky.
 
 3. **Spracovanie prirodzeného jazyka (NLP)**:
-   - Na pochopenie a interpretáciu dopytov v prirodzenom jazyku, ktoré zadávajú používatelia, sa používajú techniky NLP. Patria sem úlohy, ako je rozpoznávanie entít, analýza sentimentu a parsovanie dopytov.
+   - Techniky NLP sa používajú na pochopenie a interpretáciu otázok v prirodzenom jazyku, ktoré zadávajú používatelia. Zahŕňa to úlohy, ako je rozpoznávanie entít, analýza sentimentu a syntaktická analýza otázok.
 
 4. **Personalizácia**:
-   - Personalizácia výsledkov vyhľadávania na základe histórie, preferencií a spätnej väzby používateľa zvyšuje relevantnosť získaných informácií.
+   - Prispôsobenie výsledkov vyhľadávania na základe histórie, preferencií a spätnej väzby používateľa zvyšuje relevantnosť načítaných informácií.
 
-#### Praktický príklad: vyhľadávanie podľa zámeru v cestovnej agentúre
+#### Praktický príklad: vyhľadávanie podľa zámeru v aplikácii cestovnej kancelárie
 
-Pozrime sa na príklad cestovnej agentúry a ukážme si, ako možno implementovať vyhľadávanie podľa zámeru.
+Pozrime sa na aplikáciu cestovnej kancelárie ako na príklad implementácie vyhľadávania podľa zámeru.
 
 1. **Zhromažďovanie preferencií používateľa**
 
@@ -916,7 +916,7 @@ Pozrime sa na príklad cestovnej agentúry a ukážme si, ako možno implementov
        return context
    ```
 
-4. **Vyhľadávanie a prispôsobenie výsledkov**
+4. **Vyhľadávanie a prispôsobovanie výsledkov**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -971,41 +971,41 @@ Pozrime sa na príklad cestovnej agentúry a ukážme si, ako možno implementov
 
 ## 4. Generovanie kódu ako nástroj
 
-Agenti generujúci kód používajú modely AI na písanie a spúšťanie kódu, riešenie zložitých problémov a automatizáciu úloh.
+Agenti generujúci kód využívajú modely AI na písanie a spúšťanie kódu, čím riešia zložité problémy a automatizujú úlohy.
 
 ### Agenti generujúci kód
 
-Agenti generujúci kód používajú generatívne modely AI na písanie a spúšťanie kódu. Títo agenti dokážu riešiť zložité problémy, automatizovať úlohy a poskytovať cenné poznatky generovaním a spúšťaním kódu v rôznych programovacích jazykoch.
+Agenti generujúci kód využívajú generatívne modely AI na písanie a spúšťanie kódu. Dokážu riešiť zložité problémy, automatizovať úlohy a poskytovať cenné poznatky generovaním a spúšťaním kódu v rôznych programovacích jazykoch.
 
-#### Praktické použitia
+#### Praktické využitie
 
-1. **Automatické generovanie kódu**: Generovanie úryvkov kódu na konkrétne úlohy, napríklad analýzu údajov, web scraping alebo strojové učenie.
-2. **SQL ako RAG**: Používanie dotazov SQL na získavanie a manipuláciu s údajmi z databáz.
-3. **Riešenie problémov**: Vytváranie a spúšťanie kódu na riešenie konkrétnych problémov, napríklad optimalizáciu algoritmov alebo analýzu údajov.
+1. **Automatické generovanie kódu**: Generovanie úryvkov kódu na konkrétne úlohy, napríklad na analýzu údajov, web scraping alebo strojové učenie.
+2. **SQL ako RAG**: Používanie dotazov SQL na získavanie a manipuláciu s údajmi v databázach.
+3. **Riešenie problémov**: Vytváranie a spúšťanie kódu na riešenie konkrétnych problémov, napríklad na optimalizáciu algoritmov alebo analýzu údajov.
 
-#### Príklad: Agent generujúci kód na analýzu údajov
+#### Príklad: Agent na generovanie kódu na analýzu údajov
 
-Predstavte si, že navrhujete agenta generujúceho kód. Mohol by fungovať takto:
+Predstavte si, že navrhujete agenta na generovanie kódu. Mohol by fungovať takto:
 
-1. **Úloha**: Analyzovať súbor údajov s cieľom identifikovať trendy a vzory.
-2. **Kroky**:
+1. **Úloha**: Analyzovať súbor údajov s cieľom identifikovať trendy a vzorce.
+2. **Postup**:
    - Načítať súbor údajov do nástroja na analýzu údajov.
-   - Vygenerovať dotazy SQL na filtrovanie a agregáciu údajov.
-   - Spustiť dotazy a načítať výsledky.
+   - Generovať dotazy SQL na filtrovanie a agregáciu údajov.
+   - Spustiť dotazy a získať výsledky.
    - Použiť výsledky na vytvorenie vizualizácií a získanie poznatkov.
-3. **Potrebné zdroje**: Prístup k súboru údajov, nástroje na analýzu údajov a možnosti práce s SQL.
-4. **Skúsenosti**: Použiť výsledky predchádzajúcich analýz na zlepšenie presnosti a relevantnosti budúcich analýz.
+3. **Potrebné zdroje**: Prístup k súboru údajov, nástroje na analýzu údajov a podpora SQL.
+4. **Skúsenosti**: Využívať výsledky predchádzajúcich analýz na zvýšenie presnosti a relevantnosti budúcich analýz.
 
-### Príklad: Agent generujúci kód pre cestovnú kanceláriu
+### Príklad: Agent na generovanie kódu pre cestovnú agentúru
 
-V tomto príklade navrhneme agenta generujúceho kód s názvom Travel Agent, ktorý bude používateľom pomáhať plánovať cesty generovaním a spúšťaním kódu. Tento agent dokáže pomocou generatívnej AI zvládať úlohy, ako je získavanie možností cestovania, filtrovanie výsledkov a zostavovanie itinerára.
+V tomto príklade navrhneme agenta na generovanie kódu s názvom Travel Agent, ktorý bude používateľom pomáhať plánovať cesty generovaním a spúšťaním kódu. Tento agent zvládne úlohy, ako je získavanie možností cestovania, filtrovanie výsledkov a zostavovanie itinerára pomocou generatívnej AI.
 
-#### Prehľad agenta generujúceho kód
+#### Prehľad agenta na generovanie kódu
 
-1. **Zhromažďovanie preferencií používateľa**: Zbiera vstupy od používateľa, napríklad cieľ cesty, dátumy cestovania, rozpočet a záujmy.
+1. **Zhromažďovanie preferencií používateľa**: Zhromažďuje údaje od používateľa, napríklad cieľ cesty, dátumy cestovania, rozpočet a záujmy.
 2. **Generovanie kódu na získavanie údajov**: Generuje úryvky kódu na získavanie údajov o letoch, hoteloch a atrakciách.
-3. **Spúšťanie vygenerovaného kódu**: Spúšťa vygenerovaný kód na získanie informácií v reálnom čase.
-4. **Generovanie itinerára**: Zostavuje získané údaje do prispôsobeného cestovného plánu.
+3. **Spúšťanie vygenerovaného kódu**: Spúšťa vygenerovaný kód na získanie aktuálnych informácií.
+4. **Generovanie itinerára**: Zostavuje získané údaje do personalizovaného cestovného plánu.
 5. **Úpravy na základe spätnej väzby**: Prijíma spätnú väzbu od používateľa a v prípade potreby znova generuje kód, aby spresnil výsledky.
 
 #### Implementácia krok za krokom
@@ -1114,13 +1114,13 @@ V tomto príklade navrhneme agenta generujúceho kód s názvom Travel Agent, kt
    print("Updated Itinerary:", updated_itinerary)
    ```
 
-### Využitie environmentálneho povedomia a uvažovania
+### Využitie povedomia o prostredí a uvažovania
 
-Zohľadnenie schémy tabuľky môže skutočne zlepšiť proces generovania dotazov využitím environmentálneho povedomia a uvažovania.
+Využitie schémy tabuľky spolu s povedomím o prostredí a uvažovaním môže skutočne zlepšiť proces generovania dotazov.
 
-Tu je príklad, ako to možno urobiť:
+Tu je príklad, ako to možno dosiahnuť:
 
-1. **Porozumenie schéme**: Systém porozumie schéme tabuľky a použije tieto informácie na ukotvenie generovania dotazov.
+1. **Porozumenie schéme**: Systém porozumie schéme tabuľky a použije tieto informácie ako základ na generovanie dotazov.
 2. **Úpravy na základe spätnej väzby**: Systém upraví preferencie používateľa na základe spätnej väzby a určí, ktoré polia v schéme treba aktualizovať.
 3. **Generovanie a spúšťanie dotazov**: Systém vygeneruje a spustí dotazy na získanie aktualizovaných údajov o letoch a hoteloch na základe nových preferencií.
 
@@ -1187,33 +1187,33 @@ print("Updated Itinerary:", updated_itinerary)
 
 #### Vysvetlenie – rezervácia na základe spätnej väzby
 
-1. **Povedomie o schéme**: Slovník `schema` určuje, ako sa majú preferencie upravovať na základe spätnej väzby. Zahŕňa polia ako `favorites` a `avoid` so zodpovedajúcimi úpravami.
-2. **Úprava preferencií (metóda `adjust_based_on_feedback`)**: Táto metóda upravuje preferencie na základe spätnej väzby od používateľa a schémy.
-3. **Úpravy na základe prostredia (metóda `adjust_based_on_environment`)**: Táto metóda prispôsobuje úpravy na základe schémy a spätnej väzby.
+1. **Povedomie o schéme**: Slovník `schema` definuje, ako sa majú upravovať preferencie na základe spätnej väzby. Obsahuje polia, ako sú `favorites` a `avoid`, s príslušnými úpravami.
+2. **Úprava preferencií (`adjust_based_on_feedback` metóda)**: Táto metóda upravuje preferencie na základe spätnej väzby od používateľa.
+3. **Úpravy podľa prostredia (`adjust_based_on_environment` metóda)**: Táto metóda prispôsobuje úpravy schéme a spätnej väzbe.
 4. **Generovanie a spúšťanie dotazov**: Systém vygeneruje kód na získanie aktualizovaných údajov o letoch a hoteloch na základe upravených preferencií a simuluje spustenie týchto dotazov.
 5. **Generovanie itinerára**: Systém vytvorí aktualizovaný itinerár na základe nových údajov o letoch, hoteloch a atrakciách.
 
-Ak systém dokáže vnímať svoje prostredie a uvažovať na základe schémy, môže generovať presnejšie a relevantnejšie dotazy, čo vedie k lepším odporúčaniam na cestovanie a osobnejšiemu používateľskému zážitku.
+Ak systém získa povedomie o prostredí a bude uvažovať na základe schémy, dokáže generovať presnejšie a relevantnejšie dotazy, čo povedie k lepším odporúčaniam na cestovanie a personalizovanejšiemu používateľskému zážitku.
 
-### Používanie SQL ako techniky generovania s rozšíreným vyhľadávaním (RAG)
+### Používanie SQL ako generovania s rozšíreným vyhľadávaním (RAG) technika
 
-SQL (Structured Query Language) je výkonný nástroj na prácu s databázami. Ak sa SQL použije ako súčasť prístupu generovania s rozšíreným vyhľadávaním (RAG), môže z databáz získavať relevantné údaje, na základe ktorých možno vytvárať odpovede alebo akcie v agentoch AI. Pozrime sa, ako možno SQL použiť ako techniku RAG v kontexte agenta Travel Agent.
+SQL (štruktúrovaný dopytovací jazyk) je výkonný nástroj na prácu s databázami. Ak sa použije ako súčasť generovania s rozšíreným vyhľadávaním (RAG) SQL dokáže v rámci tohto prístupu získavať relevantné údaje z databáz, ktoré pomáhajú pri tvorbe odpovedí alebo vykonávaní činností agentmi AI. Pozrime sa, ako možno SQL použiť ako techniku RAG v kontexte agenta Travel Agent.
 
 #### Kľúčové koncepty
 
 1. **Práca s databázou**:
-   - SQL sa používa na vytváranie dotazov do databáz, získavanie relevantných informácií a manipuláciu s údajmi.
-   - Príklad: Získavanie podrobností o letoch, informácií o hoteloch a atrakciách z cestovnej databázy.
+   - SQL sa používa na dopytovanie databáz, získavanie relevantných informácií a manipuláciu s údajmi.
+   - Príklad: Získavanie podrobností o letoch, informácií o hoteloch a údajov o atrakciách z cestovnej databázy.
 
 2. **Integrácia s RAG**:
-   - Dotazy SQL sa generujú na základe vstupov a preferencií používateľa.
-   - Získané údaje sa potom používajú na generovanie prispôsobených odporúčaní alebo akcií.
+   - Dotazy SQL sa generujú na základe vstupu a preferencií používateľa.
+   - Získané údaje sa potom používajú na vytváranie personalizovaných odporúčaní alebo vykonávanie činností.
 
 3. **Dynamické generovanie dotazov**:
    - Agent AI generuje dynamické dotazy SQL na základe kontextu a potrieb používateľa.
    - Príklad: Prispôsobenie dotazov SQL na filtrovanie výsledkov podľa rozpočtu, dátumov a záujmov.
 
-#### Použitia
+#### Využitie
 
 - **Automatické generovanie kódu**: Generovanie úryvkov kódu na konkrétne úlohy.
 - **SQL ako RAG**: Používanie dotazov SQL na manipuláciu s údajmi.
@@ -1223,13 +1223,13 @@ SQL (Structured Query Language) je výkonný nástroj na prácu s databázami. A
 Agent na analýzu údajov:
 
 1. **Úloha**: Analyzovať súbor údajov a nájsť trendy.
-2. **Kroky**:
+2. **Postup**:
    - Načítať súbor údajov.
-   - Vygenerovať dotazy SQL na filtrovanie údajov.
-   - Spustiť dotazy a načítať výsledky.
+   - Generovať dotazy SQL na filtrovanie údajov.
+   - Spustiť dotazy a získať výsledky.
    - Vytvoriť vizualizácie a získať poznatky.
-3. **Zdroje**: Prístup k súboru údajov, možnosti práce s SQL.
-4. **Skúsenosti**: Použiť predchádzajúce výsledky na zlepšenie budúcich analýz.
+3. **Zdroje**: Prístup k súboru údajov, podpora SQL.
+4. **Skúsenosti**: Využívať predchádzajúce výsledky na zlepšenie budúcich analýz.
 
 #### Praktický príklad: Používanie SQL v agentovi Travel Agent
 
@@ -1321,21 +1321,21 @@ Agent na analýzu údajov:
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Využitím SQL ako súčasti techniky generovania s rozšíreným vyhľadávaním (RAG) môžu agenti AI, ako napríklad Travel Agent, dynamicky získavať a používať relevantné údaje na poskytovanie presných a prispôsobených odporúčaní.
+Využívaním SQL ako súčasti generovania s rozšíreným vyhľadávaním (RAG) môžu agenti AI, ako je Travel Agent, dynamicky získavať a využívať relevantné údaje, aby poskytovali presné a personalizované odporúčania.
 
 ### Príklad metakognície
 
-Na ukážku implementácie metakognície vytvorme jednoduchého agenta, ktorý *premýšľa o svojom rozhodovacom procese* pri riešení problému. V tomto príklade vytvoríme systém, v ktorom sa agent pokúša optimalizovať výber hotela, potom však zhodnotí vlastné uvažovanie a upraví svoju stratégiu, keď urobí chybu alebo zvolí neoptimálne riešenie.
+Na ukážku implementácie metakognície vytvorme jednoduchého agenta, ktorý *reflektuje svoj rozhodovací proces* pri riešení problému. V tomto príklade vytvoríme systém, v ktorom sa agent pokúsi vybrať optimálny hotel, potom vyhodnotí vlastné uvažovanie a upraví svoju stratégiu, keď urobí chyby alebo zvolí neoptimálne možnosti.
 
-Nasimulujeme to pomocou jednoduchého príkladu, v ktorom agent vyberá hotely na základe kombinácie ceny a kvality, no zároveň svoje rozhodnutia „reflektuje“ a podľa toho ich upravuje.
+Nasimulujeme to na jednoduchom príklade, v ktorom agent vyberá hotely na základe kombinácie ceny a kvality, no zároveň bude svoje rozhodnutia „reflektovať“ a podľa toho ich upravovať.
 
 #### Ako to ilustruje metakogníciu:
 
-1. **Počiatočné rozhodnutie**: Agent vyberie najlacnejší hotel bez toho, aby chápal vplyv na kvalitu.
-2. **Reflexia a vyhodnotenie**: Po počiatočnom výbere agent pomocou spätnej väzby od používateľa skontroluje, či je hotel „zlou“ voľbou. Ak zistí, že kvalita hotela bola príliš nízka, zamyslí sa nad svojím uvažovaním.
-3. **Úprava stratégie**: Na základe reflexie agent zmení svoju stratégiu z „najlacnejší“ na „najvyššia_kvalita“, čím zlepší svoj rozhodovací proces v budúcich opakovaniach.
+1. **Počiatočné rozhodnutie**: Agent vyberie najlacnejší hotel bez toho, aby zohľadnil vplyv na kvalitu.
+2. **Reflexia a vyhodnotenie**: Po počiatočnom výbere agent pomocou spätnej väzby od používateľa overí, či ide o „zlú“ voľbu. Ak zistí, že kvalita hotela bola príliš nízka, zamyslí sa nad svojím uvažovaním.
+3. **Úprava stratégie**: Agent na základe reflexie upraví svoju stratégiu a v ďalších iteráciách prejde od možnosti „najlacnejšie“ k možnosti „highest_qualitynajvyššia_kvalita
 
-Tu je príklad:
+“, čím zlepší svoj rozhodovací proces.
 
 ```python
 class HotelRecommendationAgent:
@@ -1411,25 +1411,25 @@ adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
-#### Schopnosti agentov v oblasti metakognície
+#### Metakognitívne schopnosti agentov
 
 Kľúčová je schopnosť agenta:
-- Vyhodnocovať svoje predchádzajúce rozhodnutia a rozhodovací proces.
-- Upravovať svoju stratégiu na základe tejto reflexie, teda prejavovať metakogníciu v praxi.
+- Vyhodnocovať svoje predchádzajúce voľby a rozhodovací proces.
+- Upravovať svoju stratégiu na základe tejto reflexie, teda uplatňovať metakogníciu v praxi.
 
 Ide o jednoduchú formu metakognície, pri ktorej je systém schopný upravovať svoj proces uvažovania na základe internej spätnej väzby.
 
 ### Záver
 
-Metakognícia je výkonný nástroj, ktorý môže výrazne rozšíriť schopnosti agentov AI. Začlenením metakognitívnych procesov môžete navrhovať inteligentnejších, prispôsobivejších a efektívnejších agentov. Pomocou ďalších zdrojov sa môžete podrobnejšie oboznámiť s fascinujúcim svetom metakognície v agentoch AI.
+Metakognícia je účinný nástroj, ktorý môže výrazne rozšíriť možnosti agentov AI. Začlenením metakognitívnych procesov môžete navrhovať inteligentnejších, prispôsobivejších a efektívnejších agentov. Preskúmajte ďalšie zdroje a dozviete sa viac o fascinujúcom svete metakognície v agentoch AI.
 
 ### Máte ďalšie otázky o návrhovom vzore metakognície?
 
-Pridajte sa na [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), kde sa môžete stretnúť s ďalšími študentmi, zúčastniť sa konzultačných hodín a získať odpovede na otázky o agentoch AI.
+Pridajte sa na [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) a stretnite sa s ďalšími študentmi, zúčastnite sa konzultačných hodín a získajte odpovede na otázky o agentoch AI.
 
 ## Predchádzajúca lekcia
 
-[Návrhový vzor pre viacerých agentov](../08-multi-agent/README.md)
+[Návrhový vzor viacerých agentov](../08-multi-agent/README.md)
 
 ## Nasledujúca lekcia
 

@@ -1,45 +1,42 @@
 ---
 name: jupyter-notebook
-description: ใช้เมื่อผู้ใช้ร้องขอให้สร้าง จัดโครงร่าง หรือแก้ไข Jupyter notebooks
-  (`.ipynb`) สำหรับการทดลอง การสำรวจ หรือบทแนะนำ; ควรใช้เทมเพลตที่มาพร้อมและรันสคริปต์ช่วยเหลือ
-  `new_notebook.py` เพื่อสร้างโน้ตบุ๊กเริ่มต้นที่สะอาด
 ---
 # ทักษะ Jupyter Notebook
 
-สร้างโน้ตบุ๊ก Jupyter ที่สะอาดและทำซ้ำได้สำหรับสองโหมดหลัก:
+สร้างโน้ตบุ๊ก Jupyter ที่เป็นระเบียบและทำซ้ำได้ สำหรับรูปแบบการใช้งานหลักสองแบบ:
 
 - การทดลองและการวิเคราะห์เชิงสำรวจ
-- บทช่วยสอนและการแนะนำสำหรับการสอน
+- บทช่วยสอนและคำแนะนำทีละขั้นตอนเพื่อการเรียนการสอน
 
-ให้ใช้เทมเพลตที่มาพร้อมและสคริปต์ช่วยเหลือเพื่อโครงสร้างที่สม่ำเสมอและลดความผิดพลาดของ JSON.
+เลือกใช้เทมเพลตที่มาพร้อมชุดและสคริปต์ตัวช่วย เพื่อให้มีโครงสร้างที่สม่ำเสมอและลดข้อผิดพลาดของ JSON
 
 ## เมื่อใดควรใช้
-- สร้างโน้ตบุ๊ก `.ipynb` ใหม่จากศูนย์.
-- แปลงบันทึกหรือสคริปต์ร่างให้เป็นโน้ตบุ๊กที่มีโครงสร้าง.
-- รีแฟกเตอร์โน้ตบุ๊กที่มีอยู่ให้ทำซ้ำได้ง่ายขึ้นและอ่านผ่านได้ง่ายขึ้น.
-- สร้างการทดลองหรือบทช่วยสอนที่ผู้อื่นจะอ่านหรือรันซ้ำได้.
+- สร้าง `.ipynb` โน้ตบุ๊กตั้งแต่ต้น
+- แปลงบันทึกหรือสคริปต์ที่ยังไม่เป็นระเบียบให้เป็นโน้ตบุ๊กที่มีโครงสร้าง
+- ปรับโครงสร้างโน้ตบุ๊กที่มีอยู่ให้ทำซ้ำได้และอ่านกวาดตาได้ง่ายขึ้น
+- สร้างการทดลองหรือบทช่วยสอนที่ผู้อื่นจะอ่านหรือนำไปรันซ้ำ
 
 ## แผนผังการตัดสินใจ
-- หากคำขอเป็นเชิงสำรวจ เชิงวิเคราะห์ หรือขับเคลื่อนด้วยสมมติฐาน ให้เลือก `experiment`.
-- หากคำขอเป็นเชิงสอน ทีละขั้นตอน หรือระบุผู้ชม ให้เลือก `tutorial`.
-- หากแก้ไขโน้ตบุ๊กที่มีอยู่ ให้ถือว่าเป็นการรีแฟกเตอร์: รักษาจุดประสงค์เดิมและปรับปรุงโครงสร้าง.
+- หากคำขอเป็นการสำรวจ วิเคราะห์ หรือขับเคลื่อนด้วยสมมติฐาน ให้เลือก `experiment`.
+- หากคำขอเป็นการสอน อธิบายทีละขั้นตอน หรือเจาะจงกลุ่มผู้อ่าน ให้เลือก `tutorial`.
+- หากแก้ไขโน้ตบุ๊กที่มีอยู่ ให้ถือว่าเป็นการปรับโครงสร้าง โดยคงเจตนาเดิมและปรับปรุงโครงสร้าง
 
-## เส้นทางทักษะ (ตั้งครั้งเดียว)
+## เส้นทางของทักษะ (ตั้งค่าเพียงครั้งเดียว)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+ทักษะที่กำหนดขอบเขตผู้ใช้จะติดตั้งไว้ใน `$CODEX_HOME/skills` (ค่าเริ่มต้น: `~/.codex/skills`).
 
 ## เวิร์กโฟลว์
-1. ยืนยันความตั้งใจ.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+1. กำหนดเจตนาให้ชัดเจน
+ระบุประเภทของโน้ตบุ๊ก: `experiment` หรือ `tutorial`.
+ระบุวัตถุประสงค์ กลุ่มผู้อ่าน และลักษณะของผลลัพธ์ที่ถือว่า "เสร็จแล้ว"
 
-2. สร้างโครงจากเทมเพลต.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. เริ่มต้นโครงสร้างจากเทมเพลต
+ใช้สคริปต์ตัวช่วยเพื่อหลีกเลี่ยงการเขียน JSON ของโน้ตบุ๊กด้วยตนเอง
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -55,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. เติมโน้ตบุ๊กด้วยขั้นตอนขนาดเล็กที่รันได้.
-Keep each code cell focused on one step.
-Add short markdown cells that explain the purpose and expected result.
-หลีกเลี่ยงผลลัพธ์ขนาดใหญ่ที่รกเมื่อสรุปสั้นๆ ก็เพียงพอ.
+3. เติมเนื้อหาในโน้ตบุ๊กด้วยขั้นตอนสั้นๆ ที่เรียกใช้ได้
+ให้แต่ละเซลล์โค้ดมุ่งเน้นเพียงขั้นตอนเดียว
+เพิ่มเซลล์ Markdown สั้นๆ เพื่ออธิบายวัตถุประสงค์และผลลัพธ์ที่คาดหวัง
+หลีกเลี่ยงผลลัพธ์ขนาดใหญ่ที่มีข้อมูลรบกวน หากใช้บทสรุปสั้นๆ แทนได้
 
-4. ใช้รูปแบบที่เหมาะสม.
-For experiments, follow `references/experiment-patterns.md`.
-For tutorials, follow `references/tutorial-patterns.md`.
+4. ใช้รูปแบบที่เหมาะสม
+สำหรับการทดลอง ให้ทำตาม `references/experiment-patterns.md`.
+สำหรับบทช่วยสอน ให้ทำตาม `references/tutorial-patterns.md`.
 
-5. แก้ไขอย่างปลอดภัยเมื่อทำงานกับโน้ตบุ๊กที่มีอยู่.
-Preserve the notebook structure; avoid reordering cells unless it improves the top-to-bottom story.
-Prefer targeted edits over full rewrites.
-If you must edit raw JSON, review `references/notebook-structure.md` first.
+5. แก้ไขโน้ตบุ๊กที่มีอยู่อย่างปลอดภัย
+คงโครงสร้างของโน้ตบุ๊กไว้ และหลีกเลี่ยงการเรียงลำดับเซลล์ใหม่ เว้นแต่จะช่วยให้เนื้อหาไหลลื่นเมื่อติดตามจากต้นจนจบ
+เลือกแก้ไขเฉพาะจุดแทนการเขียนใหม่ทั้งหมด
+หากจำเป็นต้องแก้ไข JSON ดิบ ให้ตรวจทาน `references/notebook-structure.md` ก่อน
 
-6. ตรวจสอบผลลัพธ์.
-Run the notebook top-to-bottom when the environment allows.
-If execution is not possible, say so explicitly and call out how to validate locally.
-Use the final pass checklist in `references/quality-checklist.md`.
+6. ตรวจสอบความถูกต้องของผลลัพธ์
+รันโน้ตบุ๊กตั้งแต่ต้นจนจบเมื่อสภาพแวดล้อมเอื้ออำนวย
+หากไม่สามารถเรียกใช้ได้ ให้ระบุอย่างชัดเจนและบอกวิธีตรวจสอบในเครื่อง
+ใช้รายการตรวจสอบขั้นสุดท้ายใน `references/quality-checklist.md`.
 
-## เทมเพลตและสคริปต์ช่วยเหลือ
+## เทมเพลตและสคริปต์ตัวช่วย
 - เทมเพลตอยู่ใน `assets/experiment-template.ipynb` และ `assets/tutorial-template.ipynb`.
-- สคริปต์ช่วยเหลือจะโหลดเทมเพลต อัปเดตเซลล์ชื่อเรื่อง และเขียนโน้ตบุ๊ก.
+- สคริปต์ตัวช่วยจะโหลดเทมเพลต อัปเดตเซลล์ชื่อเรื่อง และเขียนโน้ตบุ๊ก
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+พาธของสคริปต์:
+- `$JUPYTER_NOTEBOOK_CLI` (ค่าเริ่มต้นเมื่อติดตั้ง: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## แบบแผนสำหรับไฟล์ชั่วคราวและเอาต์พุต
-- ใช้ `tmp/jupyter-notebook/` สำหรับไฟล์ชั่วคราว; ลบเมื่อเสร็จ.
-- เขียนผลลัพธ์สุดท้ายภายใต้ `output/jupyter-notebook/` เมื่อทำงานในรีโปนี้.
-- ใช้ชื่อไฟล์ที่คงที่และมีคำอธิบาย (ตัวอย่างเช่น `ablation-temperature.ipynb`).
+## แนวทางการจัดการไฟล์ชั่วคราวและไฟล์ผลลัพธ์
+- ใช้ `tmp/jupyter-notebook/` เป็นไฟล์ชั่วคราวระหว่างทำงาน และลบเมื่อเสร็จแล้ว
+- เขียนไฟล์ผลลัพธ์สุดท้ายไว้ใน `output/jupyter-notebook/` เมื่อทำงานใน repo นี้
+- ใช้ชื่อไฟล์ที่คงที่และสื่อความหมาย (ตัวอย่างเช่น `ablation-temperature.ipynb`).
 
 ## การพึ่งพา (ติดตั้งเฉพาะเมื่อจำเป็น)
-Prefer `uv` for dependency management.
+เลือกใช้ `uv` สำหรับจัดการการพึ่งพา
 
-Optional Python packages for local notebook execution:
+แพ็กเกจ Python เสริมสำหรับเรียกใช้โน้ตบุ๊กในเครื่อง:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+สคริปต์สร้างโครงร่างที่มาพร้อมชุดใช้เฉพาะไลบรารีมาตรฐานของ Python และไม่ต้องติดตั้งการพึ่งพาเพิ่มเติม
 
 ## สภาพแวดล้อม
-ไม่มีตัวแปรสภาพแวดล้อมที่จำเป็น.
+ไม่มีตัวแปรสภาพแวดล้อมที่จำเป็น
 
-## แผนที่อ้างอิง
-- `references/experiment-patterns.md`: โครงสร้างการทดลองและหลักเกณฑ์เชิงประสบการณ์.
-- `references/tutorial-patterns.md`: โครงสร้างบทช่วยสอนและลำดับการสอน.
-- `references/notebook-structure.md`: รูปแบบ JSON ของโน้ตบุ๊กและกฎการแก้ไขอย่างปลอดภัย.
-- `references/quality-checklist.md`: เช็คลิสต์การตรวจสอบขั้นสุดท้าย.
+## แผนผังเอกสารอ้างอิง
+- `references/experiment-patterns.md`: โครงสร้างการทดลองและแนวทางฮิวริสติก
+- `references/tutorial-patterns.md`: โครงสร้างบทช่วยสอนและลำดับการสอน
+- `references/notebook-structure.md`: รูปแบบ JSON ของโน้ตบุ๊กและกฎการแก้ไขอย่างปลอดภัย
+- `references/quality-checklist.md`: รายการตรวจสอบความถูกต้องขั้นสุดท้าย
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-คำปฏิเสธ:
-เอกสารฉบับนี้ได้รับการแปลโดยใช้บริการแปลด้วยปัญญาประดิษฐ์ [Co-op Translator](https://github.com/Azure/co-op-translator) แม้ว่าเราจะมุ่งมั่นให้การแปลมีความถูกต้อง โปรดทราบว่าการแปลอัตโนมัติอาจมีข้อผิดพลาดหรือความคลาดเคลื่อนได้ ฉบับต้นฉบับในภาษาต้นทางควรถือเป็นแหล่งอ้างอิงหลัก สำหรับข้อมูลที่มีความสำคัญ แนะนำให้ใช้บริการแปลโดยนักแปลมืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดใด ๆ ที่เกิดขึ้นจากการใช้การแปลนี้
+**ปฏิเสธความรับผิดชอบ**:
+เอกสารนี้ได้รับการแปลโดยใช้บริการแปลภาษา AI [Co-op Translator](https://github.com/Azure/co-op-translator) ขณะที่เราพยายามให้ความถูกต้อง โปรดทราบว่าการแปลโดยอัตโนมัติอาจมีข้อผิดพลาดหรือความไม่ถูกต้อง เอกสารต้นฉบับในภาษาต้นทางควรถูกพิจารณาเป็นแหล่งข้อมูลที่เชื่อถือได้ สำหรับข้อมูลที่สำคัญ แนะนำให้ใช้การแปลโดยมนุษย์มืออาชีพ เราไม่รับผิดชอบต่อความเข้าใจผิดหรือการตีความที่ผิดพลาดที่เกิดขึ้นจากการใช้การแปลนี้
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

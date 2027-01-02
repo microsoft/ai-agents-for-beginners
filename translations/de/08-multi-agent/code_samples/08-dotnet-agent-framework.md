@@ -1,23 +1,23 @@
-# 🤝 Enterprise-Multi-Agenten-Workflow-Systeme (.NET)
+# 🤝 Enterprise-Multi-Agent-Workflow-Systeme (.NET)
 
 ## 📋 Lernziele
 
-Dieses Notebook zeigt, wie sich mit dem Microsoft Agent Framework in .NET und Microsoft Foundry (Responses API) anspruchsvolle Multi-Agenten-Systeme auf Enterprise-Niveau erstellen lassen. Sie lernen, mehrere spezialisierte Agenten zu orchestrieren, die über strukturierte Workflows zusammenarbeiten, und dabei die Enterprise-Funktionen von .NET für produktionsreife Lösungen zu nutzen.
+Dieses Notebook zeigt, wie Sie mit dem Microsoft Agent Framework in .NET und der Microsoft Foundry (Responses API). anspruchsvolle Multi-Agent-Systeme für Unternehmen entwickeln. Sie lernen, mehrere spezialisierte Agenten mithilfe strukturierter Workflows zusammenarbeiten zu lassen und dabei die Enterprise-Funktionen von .NET für produktionsreife Lösungen zu nutzen.
 
-**Funktionen für Enterprise-Multi-Agenten, die Sie entwickeln werden:**
+**Funktionen für Enterprise-Multi-Agent-Systeme, die Sie entwickeln werden:**
 - 👥 **Agentenzusammenarbeit**: Typsichere Agentenkoordination mit Validierung zur Kompilierzeit
 - 🔄 **Workflow-Orchestrierung**: Deklarative Workflow-Definition mit den asynchronen Mustern von .NET
 - 🎭 **Rollenspezialisierung**: Stark typisierte Agentenpersönlichkeiten und Fachgebiete
 - 🏢 **Enterprise-Integration**: Produktionsreife Muster mit Überwachung und Fehlerbehandlung
 
-## ⚙️ Voraussetzungen & Einrichtung
+## ⚙️ Voraussetzungen und Einrichtung
 
-Die Agenten in diesem Beispiel werden prozessintern ausgeführt. Sie rufen die Responses API des Projekts für Modellinferenz auf; sie sind keine registrierten Agentenversionen in Foundry. Die festgelegten SDK-Pakete kennzeichnen einige Responses- und Tooltypen als experimentell; in den Beispielen werden diese Diagnosen ausdrücklich zugelassen.
+Die Agenten in diesem Beispiel laufen innerhalb des Prozesses. Für die Modellinferenz rufen sie die Responses API des Projekts auf; sie sind keine in Foundry registrierten Agentenversionen. Bei den festgelegten SDK-Paketen sind einige Responses- und Tool-Typen als experimentell gekennzeichnet; in den Beispielen werden diese Diagnosen ausdrücklich zugelassen.
 
 **Entwicklungsumgebung:**
 - .NET 10 SDK oder höher
-- Visual Studio mit .NET 10-Unterstützung oder VS Code mit der C#-Erweiterung
-- Microsoft Foundry-Projekt mit einer Responses-fähigen Modellbereitstellung; melden Sie sich mit `az login` an
+- Visual Studio mit .NET 10-Unterstützung oder VS Code mit C-# Erweiterung
+- Microsoft Foundry-Projekt mit einer Responses-fähigen Modellbereitstellung; melden Sie sich an mit `az login`
 
 **Erforderliche NuGet-Pakete:**
 ```xml
@@ -28,7 +28,7 @@ Die Agenten in diesem Beispiel werden prozessintern ausgeführt. Sie rufen die R
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Umgebungskonfiguration** (Shell-Variablen oder eine nicht nachverfolgte Datei `.env`):
+**Umgebungskonfiguration** (Shell-Variablen oder eine nicht versionierte `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -37,7 +37,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Codebeispiel
 
-Der vollständige, funktionsfähige Code für diese Lektion ist in der zugehörigen C#-Datei verfügbar: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Der vollständige funktionsfähige Code für diese Lektion ist in der begleitenden C# Datei: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 So führen Sie das Beispiel aus:
 
@@ -49,7 +49,7 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Oder mit der .NET CLI:
+Oder über die .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
@@ -57,23 +57,23 @@ dotnet run 08-dotnet-agent-framework.cs
 
 ## Was dieses Beispiel zeigt
 
-Dieses Multi-Agenten-Workflow-System erstellt einen Hotel-Reiseempfehlungsdienst mit zwei spezialisierten Agenten:
+Dieses Multi-Agent-Workflow-System erstellt einen Reiseservice mit Hotelempfehlungen und zwei spezialisierten Agenten:
 
-1. **FrontDesk-Agent**: Ein Reiseagent, der Aktivitäten und Orte empfiehlt
-2. **Concierge-Agent**: Prüft die Empfehlungen, um authentische, nicht touristische Erlebnisse sicherzustellen
+1. **FrontDesk-Agent**: Ein Reiseagent, der Empfehlungen zu Aktivitäten und Orten gibt
+2. **Concierge-Agent**: Prüft die Empfehlungen, damit authentische Erlebnisse abseits der Touristenpfade empfohlen werden
 
 Die Agenten arbeiten in einem Workflow zusammen, in dem:
 - Der FrontDesk-Agent die ursprüngliche Reiseanfrage erhält
 - Der Concierge-Agent die Empfehlung prüft und verfeinert
 - Der Workflow Antworten in Echtzeit streamt
 
-## Zentrale Konzepte
+## Wichtige Konzepte
 
 ### Agentenkoordination
-Das Beispiel veranschaulicht typsichere Agentenkoordination mit dem Microsoft Agent Framework und Validierung zur Kompilierzeit.
+Das Beispiel zeigt typsichere Agentenkoordination mit dem Microsoft Agent Framework und Validierung zur Kompilierzeit.
 
 ### Workflow-Orchestrierung
-Verwendet eine deklarative Workflow-Definition mit den asynchronen Mustern von .NET, um mehrere Agenten in einer Pipeline zu verbinden.
+Verwendet deklarative Workflow-Definitionen mit den asynchronen Mustern von .NET, um mehrere Agenten in einer Pipeline zu verbinden.
 
 ### Gestreamte Antworten
 Implementiert das Streaming von Agentenantworten in Echtzeit mithilfe asynchroner Enumerables und einer ereignisgesteuerten Architektur.
@@ -81,7 +81,7 @@ Implementiert das Streaming von Agentenantworten in Echtzeit mithilfe asynchrone
 ### Enterprise-Integration
 Zeigt produktionsreife Muster, darunter:
 - Konfiguration über Umgebungsvariablen
-- Sichere Verwaltung von Anmeldedaten
+- Sichere Verwaltung von Anmeldeinformationen
 - Fehlerbehandlung
 - Asynchrone Ereignisverarbeitung
 

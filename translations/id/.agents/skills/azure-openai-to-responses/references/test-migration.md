@@ -1,10 +1,10 @@
-# Migrasi Infrastruktur Tes
+# Migrasi Infrastruktur Pengujian
 
-Saat memigrasi basis kode dari Chat Completions ke Responses API, **tes gagal dengan cara yang dapat diprediksi**. Referensi ini membahas apa yang harus diperbaiki.
+Saat memigrasikan basis kode dari Chat Completions ke Responses API, **pengujian gagal dengan cara yang dapat diprediksi**. Referensi ini mencakup hal-hal yang perlu diperbaiki.
 
 ---
 
-## Mocking Respons Streaming (Python pytest)
+## Membuat Mock untuk Respons Streaming (pytest Python)
 
 ### Kelas mock inti
 
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Pertahankan spasi: tambahkan spasi di depan semua kata kecuali yang pertama
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Mengarahkan mock respons berdasarkan isi pesan
+### Mengarahkan respons mock berdasarkan isi pesan
 
 Aplikasi nyata memberikan jawaban berbeda berdasarkan prompt. Arahkan berdasarkan `input` (bukan `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # API Responses menggunakan 'input' bukan 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,9 +54,9 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### Path monkeypatch
+### Jalur monkeypatch
 
-| Tipe Klien | Path Monkeypatch |
+| Jenis klien | Jalur monkeypatch |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (sinkron) | `openai.resources.responses.Responses.create` |
@@ -64,12 +64,12 @@ async def mock_acreate(*args, **kwargs):
 > **Sebelum** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **Sesudah** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Contoh lengkap fixture
+### Contoh fixture lengkap
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... kelas MockResponseEvent dan AsyncResponseIterator di sini ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. Perbarui mock fixtures
+## 1. Perbarui fixture mock
 
-Gantikan mock berbasis `ChatCompletionChunk` dengan pola `MockResponseEvent` / `AsyncResponseIterator` di atas. Perubahan kunci:
+Ganti `ChatCompletionChunk`yang menjadi basis mock dengan `MockResponseEvent` / `AsyncResponseIterator` pola di atas:
 
-| Sebelum (mock Chat Completions) | Sesudah (mock Responses) |
+| Sebelum (Mock Chat Completions) | Sesudah (Mock Responses) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` di chunk | `event.type == "response.completed"` |
-| Chunk khusus Azure `prompt_filter_results` | Hapus sepenuhnya |
-| `content_filter_results` per pilihan khusus Azure | Hapus sepenuhnya |
-| `kwargs.get("messages")` di mock | `kwargs.get("input")` di mock |
+| `finish_reason="stop"` dalam potongan | `event.type == "response.completed"` |
+| Khusus Azure `prompt_filter_results` potongan | Hapus sepenuhnya |
+| Khusus Azure `content_filter_results` per pilihan | Hapus sepenuhnya |
+| `kwargs.get("messages")` dalam mock | `kwargs.get("input")` dalam mock |
 
 ---
 
-## 2. Perbarui snapshot / file golden
+## 2. Perbarui snapshot / berkas golden
 
-Jika suite tes menggunakan snapshot testing (misal, `pytest-snapshot`, syrupy, atau snapshot JSONL buatan tangan), bentuk keluaran yang diharapkan berubah:
+Jika rangkaian pengujian menggunakan pengujian snapshot (misalnya, `pytest-snapshot`, syrupy, atau snapshot JSONL buatan sendiri), bentuk output yang diharapkan berubah:
 
-**Sebelum** (Chat Completions streaming JSONL):
+**Sebelum** (JSONL streaming Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Sesudah** (Responses API streaming JSONL):
+**Sesudah** (JSONL streaming Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Bentuk baru jauh lebih sederhana — tidak ada bidang `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, atau `content_filter_results`. Perbarui atau buat ulang semua file snapshot.
+Bentuk baru jauh lebih sederhana — tanpa `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, atau `content_filter_results` field. Perbarui atau buat ulang semua berkas snapshot.
 
-> **Tip**: Jalankan tes dengan `--snapshot-update` (pytest-snapshot) atau `--update-snapshots` (syrupy) setelah migrasi untuk menggenerasi ulang secara otomatis.
+> **Tips**: Jalankan pengujian dengan `--snapshot-update` (pytest-snapshot) atau `--update-snapshots` (syrupy) setelah migrasi untuk membuat ulang secara otomatis.
 
 ---
 
-## 3. Perbarui assertion tes
+## 3. Perbarui asersi pengujian
 
-Kerusakan assertion umum:
+Asersi yang sering gagal:
 
-| Assertion lama | Masalah | Assertion baru |
+| Asersi lama | Masalah | Asersi baru |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` tidak memiliki atribut `_azure_ad_token_provider` | `isinstance(client, AsyncOpenAI)` dan `"/openai/v1/" in str(client.base_url)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` tidak memiliki `_azure_ad_token_provider` atribut | `isinstance(client, AsyncOpenAI)` dan `"/openai/v1/" in str(client.base_url)` |
 | `client.api_version == "2024-..."` | Tidak ada `api_version` pada `OpenAI`/`AsyncOpenAI` | Hapus sepenuhnya |
-| `isinstance(client, AsyncAzureOpenAI)` | Tipe klien berubah | `isinstance(client, AsyncOpenAI)` |
+| `isinstance(client, AsyncAzureOpenAI)` | Jenis klien berubah | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Perbarui variabel lingkungan di fixture tes
+## 4. Perbarui variabel lingkungan dalam fixture pengujian
 
-Tes sering mengatur variabel lingkungan lewat `monkeypatch.setenv`. Perbarui ini:
+Pengujian sering menetapkan variabel lingkungan melalui `monkeypatch.setenv`. Perbarui hal-hal berikut:
 
 | Variabel lingkungan lama | Variabel lingkungan baru | Catatan |
 |-------------|-------------|-------|
 | `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Konvensi standar Azure Identity SDK |
-| `AZURE_OPENAI_VERSION` | Hapus | Tidak perlu `api_version` |
-| `AZURE_OPENAI_API_VERSION` | Hapus | Tidak perlu `api_version` |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Tetap (masih diperlukan untuk `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Tetap (nama deployment untuk param `model`) |
+| `AZURE_OPENAI_VERSION` | Hapus | Tidak `api_version` diperlukan |
+| `AZURE_OPENAI_API_VERSION` | Hapus | Tidak `api_version` diperlukan |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Pertahankan (masih diperlukan untuk `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Pertahankan (nama deployment untuk `model` param) |
 
 ---
 
-## 5. Cari kode tes yang perlu migrasi
+## 5. Cari kode pengujian yang perlu dimigrasikan
 
 ```bash
-# Pola warisan spesifik untuk pengujian
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

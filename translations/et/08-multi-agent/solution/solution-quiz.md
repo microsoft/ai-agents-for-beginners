@@ -1,12 +1,12 @@
-# Teadmiste Kontrolli Vastused
+# Teadmiste kontrolli vastused
 
-## Küsimus 1
+## 1. küsimus
 
-**Vastus: A2.** Mitmed agendid on kasulikud, kui ülesandel on eraldiseisvad spetsialistide rollid, erinevad tööriistad või õigused ja selged üleandmised, mis vajavad koordineerimist. Lihtne tugibot võib tavaliselt jääda üheks agendiks. Suur arv identseid päringuid on peamiselt skaleerimise küsimus ja ei nõua iseenesest mitme agendi lahendust.
+**Vastus: A2.** Mitu agenti on kasulikud siis, kui ülesandel on erinevad spetsialistirollid, eraldi tööriistad või õigused ning selged üleandmised, mida tuleb koordineerida. Lihtne klienditoevestlusbot võib tavaliselt jääda üheks agendiks. Suur hulk identseid päringuid on eelkõige skaleerimise küsimus ega nõua iseenesest mitme agendiga lahendust.
 
-## Küsimus 2
+## 2. küsimus
 
-**Vastus: A1.** Üks agent on tavaliselt lihtsam testida, jälgida ja kasutada, kui ühe komplekti juhised ja tööriistad suudavad ülesande lahendada. Ligipääs mitmele tööriistale ei tähenda automaatselt vajadust mitme agendi järele. Erinevat rolli omavad erinevate õiguste ja auditeerimisnõuetega võib õigustada mitme agendi lahendust.
+**Vastus: A1.** Üht agenti on tavaliselt lihtsam testida, jälgida ja töös hoida, kui ülesandega saab hakkama ühe juhiste ja tööriistade komplektiga. Juurdepääs mitmele tööriistale ei tähenda automaatselt, et vaja on mitut agenti. Erinevate õiguste ja auditeerimisnõuetega eraldi rollid võivad õigustada mitme agendiga lahendust.
 
 ---
 

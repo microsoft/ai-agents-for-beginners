@@ -1,97 +1,97 @@
 [![Kelių agentų projektavimas](../../../translated_images/lt/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
-# Metakognicija DI agentuose
+> _(Spustelėkite viršuje esantį paveikslėlį, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
+# Metakognicija dirbtinio intelekto agentuose
 
 ## Įvadas
 
-[Python užrašinė](./code_samples/09-python-agent-framework.ipynb) veikia „Foundry“ projekte, naudojant jūsų prisijungimą per CLI. Vadovaukitės [kurso sąrankos instrukcijomis](../00-course-setup/README.md#verify-your-setup); API rakto, pateikto atskirame toliau esančiame pavyzdyje, užrašinei nereikia.
+Ši [Python užrašinė](./code_samples/09-python-agent-framework.ipynb) veikia Foundry projekte naudojant jūsų CLI prisijungimą. Vadovaukitės [kurso sąrankos instrukcijomis](../00-course-setup/README.md#verify-your-setup); toliau pateiktame atskirame pavyzdyje nurodyto API rakto užrašinei nereikia.
 
-Sveiki atvykę į pamoką apie metakogniciją DI agentuose! Šis skyrius skirtas pradedantiesiems, norintiems sužinoti, kaip DI agentai gali apmąstyti savo mąstymo procesus. Baigę šią pamoką suprasite pagrindines sąvokas ir turėsite praktinių pavyzdžių, kuriuos galėsite pritaikyti kurdami DI agentus su metakognicijos galimybėmis.
+Sveiki atvykę į pamoką apie metakogniciją dirbtinio intelekto agentuose! Šis skyrius skirtas pradedantiesiems, kuriems įdomu, kaip dirbtinio intelekto agentai gali mąstyti apie savo mąstymo procesus. Baigę šią pamoką suprasite pagrindines sąvokas ir turėsite praktinių pavyzdžių, kuriuos galėsite pritaikyti kurdami metakognityvius dirbtinio intelekto agentus.
 
 ## Mokymosi tikslai
 
 Baigę šią pamoką galėsite:
 
-1. Suprasti samprotavimo ciklų poveikį agentų apibrėžimams.
-2. Naudoti planavimo ir vertinimo metodus, kad padėtumėte agentams pasitaisyti patiems.
-3. Kurti savo agentus, galinčius manipuliuoti kodu užduotims atlikti.
+1. Suprasti samprotavimo ciklų reikšmę agentų apibrėžimuose.
+2. Taikyti planavimo ir vertinimo metodus, padedančius agentams savarankiškai taisyti savo veiksmus.
+3. Sukurti savo agentus, gebančius manipuliuoti kodu užduotims atlikti.
 
-## Įvadas į metakogniciją
+## Metakognicijos įvadas
 
-Metakognicija – tai aukštesnio lygmens kognityviniai procesai, apimantys mąstymą apie savo mąstymą. DI agentams tai reiškia gebėjimą įvertinti ir pakoreguoti savo veiksmus, remiantis savimone ir ankstesne patirtimi. Metakognicija arba „mąstymas apie mąstymą“ yra svarbi agentinio DI sistemų kūrimo sąvoka. Ji apima DI sistemų gebėjimą suvokti savo vidinius procesus, juos stebėti, reguliuoti ir atitinkamai pritaikyti savo elgseną. Panašiai kaip ir mes, kai perprantame situaciją arba nagrinėjame problemą. Ši savimonė gali padėti DI sistemoms priimti geresnius sprendimus, pastebėti klaidas ir ilgainiui pagerinti savo veikimą – vėl susiedama tai su Tiuringo testu ir diskusijomis apie tai, ar DI užvaldys pasaulį.
+Metakognicija – tai aukštesnio lygmens kognityviniai procesai, apimantys mąstymą apie savo paties mąstymą. Dirbtinio intelekto agentams tai reiškia gebėjimą įvertinti ir koreguoti savo veiksmus, remiantis savivoka ir ankstesne patirtimi. Metakognicija, arba „mąstymas apie mąstymą“, yra svarbi agentinių DI sistemų kūrimo sąvoka. Ji apima DI sistemų gebėjimą suvokti savo vidinius procesus, juos stebėti, valdyti ir atitinkamai keisti savo elgesį. Panašiai kaip mes, kai įvertiname situaciją ar apmąstome problemą. Ši savivoka gali padėti DI sistemoms priimti geresnius sprendimus, pastebėti klaidas ir ilgainiui pagerinti veikimą – taip vėl grįžtama prie Tiuringo testo ir diskusijų, ar DI perims valdžią.
 
-Agentinio DI sistemų kontekste metakognicija gali padėti spręsti keletą iššūkių, pavyzdžiui:
+Agentinėse DI sistemose metakognicija gali padėti spręsti keletą iššūkių, pavyzdžiui:
 - Skaidrumas: užtikrinti, kad DI sistemos galėtų paaiškinti savo samprotavimus ir sprendimus.
 - Samprotavimas: sustiprinti DI sistemų gebėjimą apibendrinti informaciją ir priimti pagrįstus sprendimus.
-- Prisitaikymas: suteikti DI sistemoms galimybę prisitaikyti prie naujos aplinkos ir besikeičiančių sąlygų.
-- Suvokimas: pagerinti DI sistemų tikslumą atpažįstant ir interpretuojant aplinkos duomenis.
+- Prisitaikymas: suteikti DI sistemoms galimybę prisiderinti prie naujos aplinkos ir kintančių sąlygų.
+- Suvokimas: pagerinti DI sistemų gebėjimą tiksliai atpažinti ir interpretuoti aplinkos duomenis.
 
 ### Kas yra metakognicija?
 
-Metakognicija arba „mąstymas apie mąstymą“ yra aukštesnio lygmens kognityvinis procesas, apimantis savo kognityvinių procesų savimonę ir savireguliaciją. DI srityje metakognicija leidžia agentams įvertinti ir pritaikyti savo strategijas bei veiksmus, taip pagerinant gebėjimą spręsti problemas ir priimti sprendimus. Suprasdami metakogniciją galite kurti DI agentus, kurie yra ne tik išmanesni, bet ir lengviau prisitaiko bei veikia efektyviau. Esant tikrai metakognicijai, DI aiškiai samprotautų apie savo pačios samprotavimus.
+Metakognicija, arba „mąstymas apie mąstymą“, yra aukštesnio lygmens kognityvinis procesas, apimantis savivoką ir savo kognityvinių procesų savireguliaciją. DI srityje metakognicija suteikia agentams galimybę įvertinti ir pritaikyti savo strategijas bei veiksmus, taip pagerinant problemų sprendimą ir sprendimų priėmimą. Suprasdami metakogniciją, galite kurti ne tik išmanesnius, bet ir lengviau prisitaikančius bei efektyvesnius DI agentus. Tikros metakognicijos atveju DI aiškiai samprotautų apie savo paties samprotavimą.
 
 Pavyzdys: „Pirmenybę teikiau pigesniems skrydžiams, nes… Galbūt praleidžiu tiesioginius skrydžius, tad patikrinsiu dar kartą.“
-Stebima, kaip ir kodėl buvo pasirinktas konkretus maršrutas.
-- Pastebima, kad klaidų padaryta per daug pasikliovus praėjusio karto naudotojo pageidavimais, todėl keičiama ne tik galutinė rekomendacija, bet ir sprendimų priėmimo strategija.
-- Nustatomi pasikartojantys dėsningumai, pavyzdžiui: „Kai tik naudotojas pasako „per daug žmonių“, turėčiau ne tik pašalinti tam tikras lankytinas vietas, bet ir įvertinti, ar mano „populiariausių lankytinų vietų“ atrankos metodas nėra ydingas, jei visada rikiuoju pagal populiarumą.“
+Stebėti, kaip ir kodėl buvo pasirinktas tam tikras maršrutas.
+- Pastebėti, kad buvo padaryta klaidų, nes pernelyg pasikliauta ankstesnio karto naudotojo pageidavimais, ir atitinkamai pakeisti sprendimų priėmimo strategiją, o ne vien galutinę rekomendaciją.
+- Diagnozuoti dėsningumus, pavyzdžiui: „Kai tik naudotojas pamini, kad vieta „perpildyta“, turėčiau ne tik pašalinti tam tikras lankytinas vietas, bet ir suprasti, kad mano „populiariausių lankytinų vietų“ parinkimo metodas yra ydingas, jei visada jas rikiuoju pagal populiarumą.“
 
-### Metakognicijos svarba DI agentuose
+### Metakognicijos svarba dirbtinio intelekto agentuose
 
-Metakognicija yra labai svarbi kuriant DI agentus dėl kelių priežasčių:
+Metakognicija atlieka svarbų vaidmenį kuriant DI agentus dėl kelių priežasčių:
 
 ![Metakognicijos svarba](../../../translated_images/lt/importance-of-metacognition.b381afe9aae352f7.webp)
 
 - Savirefleksija: agentai gali įvertinti savo veikimą ir nustatyti, ką reikėtų tobulinti.
-- Gebėjimas prisitaikyti: agentai gali keisti savo strategijas, remdamiesi ankstesne patirtimi ir besikeičiančia aplinka.
-- Klaidų taisymas: agentai gali savarankiškai aptikti ir ištaisyti klaidas, todėl rezultatai tampa tikslesni.
-- Išteklių valdymas: agentai gali optimizuoti išteklių, pavyzdžiui, laiko ir skaičiavimo galios, naudojimą planuodami ir vertindami savo veiksmus.
+- Prisitaikymas: agentai gali keisti savo strategijas, remdamiesi ankstesne patirtimi ir kintančia aplinka.
+- Klaidų taisymas: agentai gali savarankiškai aptikti ir ištaisyti klaidas, todėl rezultatai būna tikslesni.
+- Išteklių valdymas: planuodami ir vertindami savo veiksmus agentai gali optimizuoti išteklių, pavyzdžiui, laiko ir skaičiavimo galios, naudojimą.
 
 ## DI agento komponentai
 
 Prieš nagrinėjant metakognityvinius procesus, svarbu suprasti pagrindinius DI agento komponentus. DI agentą paprastai sudaro:
 
-- Asmenybė: agento asmenybė ir savybės, apibrėžiančios, kaip jis sąveikauja su naudotojais.
-- Įrankiai: agento galimybės ir funkcijos.
+- Persona: agento asmenybė ir savybės, apibrėžiančios, kaip jis bendrauja su naudotojais.
+- Įrankiai: agento gebėjimai ir funkcijos, kurias jis gali atlikti.
 - Įgūdžiai: agento turimos žinios ir kompetencija.
 
-Šie komponentai veikia kartu ir sudaro „kompetencijų vienetą“, galintį atlikti konkrečias užduotis.
+Šie komponentai veikia kartu ir sudaro „kompetencijų visumą“, galinčią atlikti konkrečias užduotis.
 
 **Pavyzdys**:
-Įsivaizduokite kelionių agentą – agento paslaugą, kuri ne tik suplanuoja jūsų atostogas, bet ir koreguoja maršrutą pagal realiojo laiko duomenis bei ankstesnę klientų kelionių patirtį.
+Pavyzdžiui, kelionių agento paslauga ne tik suplanuoja jūsų atostogas, bet ir koreguoja savo veiksmus pagal tiesioginius duomenis bei ankstesnę klientų kelionių patirtį.
 
 ### Pavyzdys: metakognicija kelionių agento paslaugoje
 
-Įsivaizduokite, kad kuriate DI pagrįstą kelionių agento paslaugą. Šis agentas „Travel Agent“ padeda naudotojams planuoti atostogas. Kad būtų galima pasitelkti metakogniciją, „Travel Agent“ turi įvertinti ir koreguoti savo veiksmus, remdamasis savimone ir ankstesne patirtimi. Štai kaip galėtų pasireikšti metakognicija:
+Įsivaizduokite, kad kuriate DI pagrįstą kelionių agento paslaugą. Šis agentas „Travel Agent“ padeda naudotojams planuoti atostogas. Kad būtų įdiegta metakognicija, „Travel Agent“ turi vertinti ir koreguoti savo veiksmus, remdamasis savivoka ir ankstesne patirtimi. Štai kaip metakognicija galėtų būti pritaikyta:
 
 #### Dabartinė užduotis
 
 Dabartinė užduotis – padėti naudotojui suplanuoti kelionę į Paryžių.
 
-#### Užduoties atlikimo žingsniai
+#### Užduoties atlikimo veiksmai
 
-1. **Išsiaiškinti naudotojo pageidavimus**: paklausti naudotojo apie kelionės datas, biudžetą, pomėgius (pvz., muziejus, virtuvę, apsipirkimą) ir konkrečius poreikius.
-2. **Surinkti informaciją**: ieškoti naudotojo pageidavimus atitinkančių skrydžių, apgyvendinimo vietų, lankytinų objektų ir restoranų.
-3. **Pateikti rekomendacijas**: pasiūlyti asmeninį kelionės planą su skrydžių informacija, viešbučio rezervacijomis ir siūlomomis veiklomis.
-4. **Koreguoti pagal atsiliepimus**: paprašyti naudotojo įvertinti rekomendacijas ir atlikti reikiamus pakeitimus.
+1. **Sužinoti naudotojo pageidavimus**: Paklausti naudotojo apie kelionės datas, biudžetą ir pomėgius (pvz., muziejus, virtuvę, apsipirkimą)bei konkrečius reikalavimus.
+2. **Gauti informaciją**: Ieškoti skrydžių, apgyvendinimo, lankytinų vietų ir restoranų, atitinkančių naudotojo pageidavimus.
+3. **Pateikti rekomendacijas**: Pateikti asmeninį kelionės planą su skrydžio informacija, viešbučio rezervacija ir siūlomomis veiklomis.
+4. **Koreguoti atsižvelgiant į atsiliepimus**: Paprašyti naudotojo įvertinti rekomendacijas ir atlikti reikiamus pakeitimus.
 
 #### Reikalingi ištekliai
 
 - Prieiga prie skrydžių ir viešbučių rezervavimo duomenų bazių.
 - Informacija apie Paryžiaus lankytinas vietas ir restoranus.
-- Ankstesnių sąveikų metu gauti naudotojų atsiliepimų duomenys.
+- Ankstesnių sąveikų metu gauti naudotojų atsiliepimai.
 
 #### Patirtis ir savirefleksija
 
-„Travel Agent“ naudoja metakogniciją savo veikimui įvertinti ir mokytis iš ankstesnės patirties. Pavyzdžiui:
+„Travel Agent“ pasitelkia metakogniciją, kad įvertintų savo veikimą ir pasimokytų iš ankstesnės patirties. Pavyzdžiui:
 
-1. **Naudotojų atsiliepimų analizė**: „Travel Agent“ peržiūri naudotojų atsiliepimus ir nustato, kurios rekomendacijos jiems patiko, o kurios – ne. Atitinkamai koreguoja būsimus pasiūlymus.
-2. **Gebėjimas prisitaikyti**: jei naudotojas anksčiau minėjo, kad nemėgsta perpildytų vietų, ateityje „Travel Agent“ vengs rekomenduoti populiarias turistines vietas piko valandomis.
-3. **Klaidų taisymas**: jei „Travel Agent“ anksčiau suklydo rezervuodamas, pavyzdžiui, pasiūlė jau užimtą viešbutį, jis išmoksta nuodugniau patikrinti užimtumą prieš pateikdamas rekomendacijas.
+1. **Naudotojų atsiliepimų analizė**: „Travel Agent“ peržiūri naudotojų atsiliepimus, kad nustatytų, kurios rekomendacijos buvo palankiai įvertintos, o kurios – ne. Atitinkamai koreguoja būsimas rekomendacijas.
+2. **Prisitaikymas**: Jei naudotojas anksčiau minėjo nemėgstantis perpildytų vietų, „Travel Agent“ ateityje vengs rekomenduoti populiarias turistines vietas piko valandomis.
+3. **Klaidų taisymas**: Jei „Travel Agent“ anksčiau padarė klaidą rezervuodamas, pavyzdžiui, pasiūlė viešbutį, kuriame nebebuvo vietų, jis išmoks prieš teikdamas rekomendacijas atidžiau tikrinti laisvas vietas.
 
 #### Praktinis pavyzdys kūrėjams
 
-Štai supaprastintas pavyzdys, kaip galėtų atrodyti „Travel Agent“ kodas, naudojantis metakogniciją:
+Štai supaprastintas pavyzdys, kaip galėtų atrodyti „Travel Agent“ kodas, kuriame taikoma metakognicija:
 
 ```python
 class Travel_Agent:
@@ -136,70 +136,70 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 #### Kodėl metakognicija svarbi
 
-- **Savirefleksija**: agentai gali analizuoti savo veikimą ir nustatyti, ką reikėtų tobulinti.
-- **Gebėjimas prisitaikyti**: agentai gali keisti strategijas, atsižvelgdami į atsiliepimus ir besikeičiančias sąlygas.
-- **Klaidų taisymas**: agentai gali savarankiškai aptikti ir ištaisyti klaidas.
-- **Išteklių valdymas**: agentai gali optimizuoti išteklių, pavyzdžiui, laiko ir skaičiavimo galios, naudojimą.
+- **Savirefleksija**: Agentai gali analizuoti savo veikimą ir nustatyti, ką reikėtų tobulinti.
+- **Prisitaikymas**: Agentai gali keisti strategijas, atsižvelgdami į atsiliepimus ir kintančias sąlygas.
+- **Klaidų taisymas**: Agentai gali savarankiškai aptikti ir ištaisyti klaidas.
+- **Išteklių valdymas**: Agentai gali optimizuoti išteklių, pavyzdžiui, laiko ir skaičiavimo galios, naudojimą.
 
-Pasitelkęs metakogniciją, „Travel Agent“ gali teikti labiau pritaikytas ir tikslesnes kelionių rekomendacijas, taip pagerindamas bendrą naudotojo patirtį.
+Taikydamas metakogniciją, „Travel Agent“ gali teikti labiau pritaikytas ir tikslesnes kelionių rekomendacijas, taip pagerindamas bendrą naudotojo patirtį.
 
 ---
 
 ## 2. Agentų planavimas
 
-Planavimas yra esminė DI agento elgsenos dalis. Jis apima tikslo siekimui reikalingų veiksmų išdėstymą, atsižvelgiant į esamą situaciją, išteklius ir galimas kliūtis.
+Planavimas yra itin svarbi DI agentų elgesio dalis. Jis apima tikslo siekimui reikalingų veiksmų numatymą, atsižvelgiant į dabartinę situaciją, išteklius ir galimas kliūtis.
 
 ### Planavimo elementai
 
-- **Dabartinė užduotis**: aiškiai apibrėžti užduotį.
-- **Užduoties atlikimo žingsniai**: suskaidyti užduotį į įveikiamus žingsnius.
-- **Reikalingi ištekliai**: nustatyti būtinus išteklius.
-- **Patirtis**: planuojant pasinaudoti ankstesne patirtimi.
+- **Dabartinė užduotis**: Aiškiai apibrėžti užduotį.
+- **Užduoties atlikimo veiksmai**: Suskirstyti užduotį į įveikiamus veiksmus.
+- **Reikalingi ištekliai**: Nustatyti reikalingus išteklius.
+- **Patirtis**: Pasitelkti ankstesnę patirtį planuojant.
 
 **Pavyzdys**:
-Štai kokių veiksmų turi imtis „Travel Agent“, kad veiksmingai padėtų naudotojui suplanuoti kelionę:
+Štai kokių veiksmų „Travel Agent“ turi imtis, kad veiksmingai padėtų naudotojui suplanuoti kelionę:
 
 ### „Travel Agent“ veiksmai
 
-1. **Išsiaiškinti naudotojo pageidavimus**
-   - Paklausti naudotojo apie kelionės datas, biudžetą, pomėgius ir konkrečius poreikius.
-   - Pavyzdžiai: „Kada planuojate keliauti?“ „Koks jūsų biudžetas?“ „Kokios veiklos jums patinka per atostogas?“
+1. **Sužinoti naudotojo pageidavimus**
+   - Paprašyti naudotojo nurodyti kelionės datas, biudžetą, pomėgius ir konkrečius reikalavimus.
+   - Pavyzdžiai: „Kada planuojate keliauti?“ „Koks jūsų biudžetas?“ „Kokia veikla mėgstate užsiimti per atostogas?“
 
-2. **Surinkti informaciją**
-   - Ieškoti tinkamų kelionės variantų pagal naudotojo pageidavimus.
-   - **Skrydžiai**: ieškoti laisvų skrydžių, atitinkančių naudotojo biudžetą ir pageidaujamas kelionės datas.
-   - **Apgyvendinimas**: rasti viešbučių ar nuomojamų būstų, atitinkančių naudotojo vietos, kainos ir patogumų pageidavimus.
-   - **Lankytinos vietos ir restoranai**: nustatyti populiarius lankytinus objektus, veiklas ir maitinimo įstaigas, atitinkančias naudotojo pomėgius.
+2. **Gauti informaciją**
+   - Ieškoti tinkamų kelionių variantų pagal naudotojo pageidavimus.
+   - **Skrydžiai**: Ieškoti laisvų skrydžių, atitinkančių naudotojo biudžetą ir pageidaujamas kelionės datas.
+   - **Apgyvendinimas**: Rasti viešbučių arba nuomojamų būstų, atitinkančių naudotojo pageidavimus dėl vietos, kainos ir patogumų.
+   - **Lankytinos vietos ir restoranai**: Nustatyti populiarias lankytinas vietas, veiklas ir maitinimo įstaigas, atitinkančias naudotojo pomėgius.
 
 3. **Pateikti rekomendacijas**
    - Surinktą informaciją sudėti į asmeninį kelionės planą.
-   - Pateikti skrydžių variantų, viešbučių rezervacijų ir siūlomų veiklų informaciją, rekomendacijas pritaikant naudotojo pageidavimams.
+   - Pateikti išsamią informaciją, pavyzdžiui, skrydžių variantus, viešbučių rezervacijas ir siūlomas veiklas, pasirūpinant, kad rekomendacijos atitiktų naudotojo pageidavimus.
 
 4. **Pristatyti naudotojui kelionės planą**
-   - Pasidalyti siūlomu kelionės planu, kad naudotojas jį peržiūrėtų.
-   - Pavyzdys: „Štai siūlomas jūsų kelionės į Paryžių planas. Jame pateikiama informacija apie skrydžius, viešbučių rezervacijas ir rekomenduojamų veiklų bei restoranų sąrašas. Praneškite, ką manote!“
+   - Pateikti naudotojui siūlomą kelionės planą peržiūrėti.
+   - Pavyzdys: „Štai siūlomas jūsų kelionės į Paryžių planas. Jame pateikiama informacija apie skrydžius, viešbučių rezervacijas ir rekomenduojamų veiklų bei restoranų sąrašas. Praneškite, ką manote!"
 
 5. **Surinkti atsiliepimus**
    - Paprašyti naudotojo pateikti atsiliepimų apie siūlomą kelionės planą.
-   - Pavyzdžiai: „Ar jums tinka skrydžių variantai?“ „Ar viešbutis atitinka jūsų poreikius?“ „Ar norėtumėte įtraukti arba pašalinti kokių nors veiklų?“
+   - Pavyzdžiai: „Ar jums tinka skrydžių variantai?“ „Ar viešbutis atitinka jūsų poreikius?“ „Ar yra veiklų, kurias norėtumėte įtraukti arba pašalinti?“
 
-6. **Koreguoti pagal atsiliepimus**
+6. **Koreguoti atsižvelgiant į atsiliepimus**
    - Pakeisti kelionės planą pagal naudotojo atsiliepimus.
-   - Atlikti reikiamus skrydžių, apgyvendinimo ir veiklų rekomendacijų pakeitimus, kad jos labiau atitiktų naudotojo pageidavimus.
+   - Atlikti reikiamus skrydžių, apgyvendinimo ir veiklų rekomendacijų pakeitimus, kad jos geriau atitiktų naudotojo pageidavimus.
 
 7. **Galutinis patvirtinimas**
-   - Pateikti naudotojui atnaujintą kelionės planą galutiniam patvirtinimui.
-   - Pavyzdys: „Atlikau pakeitimus pagal jūsų atsiliepimus. Štai atnaujintas kelionės planas. Ar viskas atrodo gerai?“
+   - Pateikti naudotojui atnaujintą kelionės planą galutinai patvirtinti.
+   - Pavyzdys: „Atlikau pakeitimus pagal jūsų atsiliepimus. Štai atnaujintas kelionės planas. Ar viskas jums tinka?“
 
-8. **Rezervuoti ir patvirtinti**
-   - Kai naudotojas patvirtina kelionės planą, rezervuoti skrydžius, apgyvendinimą ir visas iš anksto suplanuotas veiklas.
+8. **Užsakyti ir patvirtinti rezervacijas**
+   - Kai naudotojas patvirtins kelionės planą, užsakyti skrydžius, apgyvendinimą ir iš anksto numatytas veiklas.
    - Nusiųsti naudotojui patvirtinimo informaciją.
 
 9. **Teikti nuolatinę pagalbą**
-   - Būti pasirengusiam padėti naudotojui atlikti pakeitimus ar patenkinti papildomus prašymus prieš kelionę ir jos metu.
-   - Pavyzdys: „Jei kelionės metu prireiktų papildomos pagalbos, bet kada kreipkitės į mane!“
+   - Būti pasirengusiam padėti naudotojui atlikti pakeitimus ar pateikti papildomų pageidavimų prieš kelionę ir jos metu.
+   - Pavyzdys: „Jei kelionės metu prireiktų papildomos pagalbos, bet kada kreipkitės į mane!"
 
-### Sąveikos pavyzdys
+### Pokalbio pavyzdys
 
 ```python
 class Travel_Agent:
@@ -242,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Korekcinė RAG sistema
 
-Pirmiausia išsiaiškinkime, kuo skiriasi RAG įrankis ir išankstinis konteksto įkėlimas.
+Pirmiausia išsiaiškinkime, kuo skiriasi RAG įrankis ir išankstinis konteksto įkėlimas
 
 ![RAG ir konteksto įkėlimas](../../../translated_images/lt/rag-vs-context.9eae588520c00921.webp)
 
 ### Generavimas, papildytas paieška (RAG)
 
-RAG sujungia informacijos paieškos sistemą su generatyviniu modeliu. Pateikus užklausą, paieškos sistema gauna aktualius dokumentus ar duomenis iš išorinio šaltinio, o ši gauta informacija panaudojama generatyvinio modelio įvesčiai papildyti. Tai padeda modeliui generuoti tikslesnius ir kontekstui aktualesnius atsakymus.
+RAG sujungia paieškos sistemą su generatyviniu modeliu. Pateikus užklausą, paieškos sistema iš išorinio šaltinio gauna susijusius dokumentus ar duomenis, o ši gauta informacija naudojama generatyvinio modelio įvesčiai papildyti. Tai padeda modeliui generuoti tikslesnius ir kontekstui aktualesnius atsakymus.
 
-RAG sistemoje agentas gauna aktualią informaciją iš žinių bazės ir naudoja ją tinkamiems atsakymams ar veiksmams generuoti.
+RAG sistemoje agentas iš žinių bazės gauna susijusią informaciją ir pasitelkia ją tinkamiems atsakymams arba veiksmams parengti.
 
 ### Korekcinis RAG metodas
 
-Korekcinio RAG metodo tikslas – naudoti RAG metodus klaidoms taisyti ir DI agentų tikslumui gerinti. Tai apima:
+Korekcinis RAG metodas taiko RAG būdus klaidoms taisyti ir DI agentų tikslumui didinti. Tai apima:
 
-1. **Užklausų formavimo būdas**: naudoti konkrečias užklausas, kad agentas būtų nukreiptas ieškoti aktualios informacijos.
-2. **Įrankis**: įgyvendinti algoritmus ir mechanizmus, leidžiančius agentui įvertinti gautos informacijos aktualumą ir generuoti tikslius atsakymus.
-3. **Vertinimas**: nuolat vertinti agento veikimą ir atlikti pakeitimus, kad būtų pagerintas jo tikslumas ir efektyvumas.
+1. **Raginimo metodas**: Naudoti konkrečius raginimus, kad agentas būtų nukreiptas gauti susijusią informaciją.
+2. **Įrankis**: Įdiegti algoritmus ir mechanizmus, leidžiančius agentui įvertinti gautos informacijos aktualumą ir generuoti tikslius atsakymus.
+3. **Vertinimas**: Nuolat vertinti agento veikimą ir atlikti pakeitimus, kad padidėtų jo tikslumas bei efektyvumas.
 
 #### Pavyzdys: korekcinis RAG paieškos agente
 
-Panagrinėkime paieškos agentą, kuris gauna informaciją iš žiniatinklio atsakydamas į naudotojų užklausas. Korekcinis RAG metodas galėtų apimti:
+Panagrinėkime paieškos agentą, kuris, atsakydamas į naudotojų užklausas, gauna informaciją iš žiniatinklio. Korekcinis RAG metodas galėtų apimti:
 
-1. **Užklausų formavimo būdas**: formuluoti paieškos užklausas pagal naudotojo įvestį.
-2. **Įrankis**: naudoti natūraliosios kalbos apdorojimo ir mašininio mokymosi algoritmus paieškos rezultatams reitinguoti ir filtruoti.
-3. **Vertinimas**: analizuoti naudotojų atsiliepimus, kad būtų galima nustatyti ir ištaisyti gautos informacijos netikslumus.
+1. **Raginimo metodas**: Formuluoti paieškos užklausas pagal naudotojo įvestį.
+2. **Įrankis**: Naudoti natūraliosios kalbos apdorojimo ir mašininio mokymosi algoritmus paieškos rezultatams reitinguoti ir filtruoti.
+3. **Vertinimas**: Analizuoti naudotojų atsiliepimus, kad būtų galima nustatyti ir ištaisyti gautos informacijos netikslumus.
 
 ### Korekcinis RAG „Travel Agent“ sistemoje
 
-Korekcinis RAG (generavimas, papildytas paieška) pagerina DI gebėjimą gauti ir generuoti informaciją, kartu taisant netikslumus. Pažiūrėkime, kaip „Travel Agent“ gali pasitelkti korekcinį RAG metodą ir pateikti tikslesnes bei aktualesnes kelionių rekomendacijas.
+Korekcinis RAG (Generavimas, papildytas paieška) didina DI gebėjimą gauti ir generuoti informaciją bei taisyti netikslumus. Pažiūrėkime, kaip „Travel Agent“ gali taikyti korekcinį RAG metodą, kad pateiktų tikslesnes ir aktualesnes kelionių rekomendacijas.
 
 Tai apima:
 
-- **Užklausų formavimo būdas:** naudoti konkrečias užklausas, kad agentas būtų nukreiptas ieškoti aktualios informacijos.
-- **Įrankis:** įgyvendinti algoritmus ir mechanizmus, leidžiančius agentui įvertinti gautos informacijos aktualumą ir generuoti tikslius atsakymus.
-- **Vertinimas:** nuolat vertinti agento veikimą ir atlikti pakeitimus, kad būtų pagerintas jo tikslumas ir efektyvumas.
+- **Raginimo metodas:** Naudoti konkrečius raginimus, kad agentas būtų nukreiptas gauti susijusią informaciją.
+- **Įrankis:** Įdiegti algoritmus ir mechanizmus, leidžiančius agentui įvertinti gautos informacijos aktualumą ir generuoti tikslius atsakymus.
+- **Vertinimas:** Nuolat vertinti agento veikimą ir atlikti pakeitimus, kad padidėtų jo tikslumas bei efektyvumas.
 
-#### Korekcinio RAG įgyvendinimo „Travel Agent“ sistemoje žingsniai
+#### Korekcinio RAG diegimo „Travel Agent“ sistemoje veiksmai
 
 1. **Pradinė sąveika su naudotoju**
-   - „Travel Agent“ surenka pradinius naudotojo pageidavimus, pavyzdžiui, kelionės tikslą, datas, biudžetą ir pomėgius.
+   - „Travel Agent“ išsiaiškina pradinius naudotojo pageidavimus, pavyzdžiui, kelionės tikslą, datas, biudžetą ir pomėgius.
    - Pavyzdys:
 
      ```python
@@ -293,8 +293,8 @@ Tai apima:
      }
      ```
 
-2. **Informacijos paieška**
-   - „Travel Agent“ pagal naudotojo pageidavimus ieško informacijos apie skrydžius, apgyvendinimą, lankytinas vietas ir restoranus.
+2. **Informacijos gavimas**
+   - „Travel Agent“ pagal naudotojo pageidavimus gauna informaciją apie skrydžius, apgyvendinimą, lankytinas vietas ir restoranus.
    - Pavyzdys:
 
      ```python
@@ -304,7 +304,7 @@ Tai apima:
      ```
 
 3. **Pradinių rekomendacijų generavimas**
-   - „Travel Agent“ naudoja rastą informaciją asmeniniam kelionės planui parengti.
+   - „Travel Agent“ gautą informaciją panaudoja asmeniniam kelionės planui parengti.
    - Pavyzdys:
 
      ```python
@@ -313,7 +313,7 @@ Tai apima:
      ```
 
 4. **Naudotojo atsiliepimų rinkimas**
-   - „Travel Agent“ prašo naudotojo pateikti atsiliepimų apie pradines rekomendacijas.
+   - „Travel Agent“ paprašo naudotojo pateikti atsiliepimų apie pradines rekomendacijas.
    - Pavyzdys:
 
      ```python
@@ -324,7 +324,7 @@ Tai apima:
      ```
 
 5. **Korekcinio RAG procesas**
-   - **Užklausų formavimo būdas**: „Travel Agent“ pagal naudotojo atsiliepimus suformuluoja naujas paieškos užklausas.
+   - **Raginimo metodas**: „Travel Agent“ pagal naudotojo atsiliepimus suformuluoja naujas paieškos užklausas.
      - Pavyzdys:
 
        ```python
@@ -332,7 +332,7 @@ Tai apima:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Įrankis**: „Travel Agent“ naudoja algoritmus naujiems paieškos rezultatams reitinguoti ir filtruoti, išskirdamas jų aktualumą pagal naudotojo atsiliepimus.
+   - **Įrankis**: „Travel Agent“ naudoja algoritmus naujiems paieškos rezultatams reitinguoti ir filtruoti, daugiau dėmesio skirdamas jų atitikčiai naudotojo atsiliepimams.
      - Pavyzdys:
 
        ```python
@@ -341,7 +341,7 @@ Tai apima:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Vertinimas**: „Travel Agent“ nuolat vertina rekomendacijų aktualumą ir tikslumą, analizuodamas naudotojų atsiliepimus ir atlikdamas reikiamus pakeitimus.
+   - **Vertinimas**: „Travel Agent“ nuolat vertina savo rekomendacijų aktualumą ir tikslumą, analizuodamas naudotojo atsiliepimus ir atlikdamas reikiamus pakeitimus.
      - Pavyzdys:
 
        ```python
@@ -403,9 +403,9 @@ print("Updated Itinerary:", new_itinerary)
 
 ### Išankstinis konteksto įkėlimas
 
-Išankstinis konteksto įkėlimas apima modeliui aktualaus konteksto arba foninės informacijos įkėlimą prieš apdorojant užklausą. Tai reiškia, kad modelis turi prieigą prie šios informacijos nuo pat pradžių, todėl gali pateikti labiau pagrįstus atsakymus ir proceso metu nebereikia gauti papildomų duomenų.
+Išankstinis konteksto įkėlimas – tai svarbaus konteksto ar pagrindinės informacijos įkėlimas į modelį prieš apdorojant užklausą. Tai reiškia, kad modelis nuo pat pradžių turi prieigą prie šios informacijos, todėl gali generuoti geriau pagrįstus atsakymus ir proceso metu neturi gauti papildomų duomenų.
 
-Štai supaprastintas pavyzdys, kaip galėtų atrodyti išankstinis konteksto įkėlimas kelionių agento programoje, sukurtoje naudojant Python:
+Štai supaprastintas pavyzdys, kaip išankstinis konteksto įkėlimas galėtų atrodyti kelionių agento programoje, parašytoje Python:
 
 ```python
 class TravelAgent:
@@ -434,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Paaiškinimas
 
-1. **Inicializavimas (`__init__` metodas)**: `TravelAgent` klasė iš anksto įkelia žodyną, kuriame pateikiama informacija apie populiarias vietas, tokias kaip Paryžius, Tokijas, Niujorkas ir Sidnėjus. Šiame žodyne pateikiama informacija apie kiekvienos vietos šalį, valiutą, kalbą ir pagrindines lankytinas vietas.
+1. **Inicializavimo (`__init__` metodas)**: Klasė `TravelAgent` iš anksto įkelia žodyną su informacija apie populiarias vietas, tokias kaip Paryžius, Tokijas, Niujorkas ir Sidnėjus. Žodyne pateikiama informacija apie kiekvienos vietos šalį, valiutą, kalbą ir pagrindines lankytinas vietas.
 
-2. **Informacijos gavimas (`get_destination_info` metodas)**: kai naudotojas pateikia užklausą apie konkrečią vietą, `get_destination_info` metodas iš anksto įkelto konteksto žodyne randa aktualią informaciją.
+2. **Informacijos gavimo (`get_destination_info` metodas)**: Kai naudotojas pateikia užklausą apie konkrečią vietą, `get_destination_info` metodas gauna reikiamą informaciją iš iš anksto įkelto konteksto žodyno.
 
-Iš anksto įkėlus kontekstą, kelionių agento programa gali greitai atsakyti į naudotojų užklausas ir jai nereikia šios informacijos realiuoju laiku gauti iš išorinio šaltinio. Taip programa veikia efektyviau ir greičiau reaguoja.
+Iš anksto įkėlus kontekstą, kelionių agento programa gali greitai atsakyti į naudotojų užklausas ir realiuoju laiku negauti šios informacijos iš išorinio šaltinio. Taip programa veikia efektyviau ir greičiau reaguoja.
 
-### Plano parengimas prieš iteravimą, apibrėžus tikslą
+### Plano pradinis parengimas prieš kartojant
 
-Rengiant planą, svarbu pradėti nuo aiškaus tikslo arba siekiamo rezultato. Iš anksto apibrėžęs šį tikslą, modelis gali juo vadovautis per visą iteravimo procesą. Tai padeda užtikrinti, kad kiekviena iteracija priartintų prie norimo rezultato, o procesas būtų efektyvesnis ir labiau sutelktas.
+Plano pradinio parengimo tikslas – pradėti turint aiškų uždavinį arba norimą rezultatą. Iš anksto apibrėžęs šį tikslą, modelis gali vadovautis juo viso iteracinio proceso metu. Taip užtikrinama, kad kiekviena iteracija priartintų prie norimo rezultato, o procesas taptų efektyvesnis ir tikslingesnis.
 
-Štai pavyzdys, kaip kelionių agentui, sukurtam naudojant Python, galima parengti kelionės planą, prieš iteruojant apibrėžus tikslą:
+Štai pavyzdys, kaip kelionių agentas galėtų iš anksto parengti kelionės planą pagal tikslą, prieš pradėdamas jį kartoti, naudodamas Python:
 
 ### Scenarijus
 
-Kelionių agentas nori suplanuoti klientui pritaikytas atostogas. Tikslas – sudaryti kelionės maršrutą, kuris, atsižvelgiant į kliento pageidavimus ir biudžetą, maksimaliai padidintų jo pasitenkinimą.
+Kelionių agentas nori suplanuoti klientui pritaikytas atostogas. Tikslas – sudaryti kelionės maršrutą, kuris kuo labiau patenkintų klientą, atsižvelgiant į jo pomėgius ir biudžetą.
 
 ### Veiksmai
 
-1. Apibrėžkite kliento pageidavimus ir biudžetą.
-2. Pagal šiuos pageidavimus parenkite pradinį planą.
-3. Iteruokite, tobulindami planą ir siekdami didesnio kliento pasitenkinimo.
+1. Apibrėžkite kliento pomėgius ir biudžetą.
+2. Pagal šiuos pomėgius parenkite pradinį planą.
+3. Kartokite procesą, tobulindami planą ir siekdami kuo labiau patenkinti klientą.
 
 #### Python kodas
 
@@ -512,53 +512,53 @@ print("Refined Plan:", refined_plan)
 
 #### Kodo paaiškinimas
 
-1. **Inicializavimas (`__init__` metodas)**: `TravelAgent` klasė inicializuojama galimų kelionės vietų sąrašu. Kiekvienai vietai priskiriami tokie atributai kaip pavadinimas, kaina ir veiklos tipas.
+1. **Inicializavimo (`__init__` metodas)**: Klasė `TravelAgent` inicijuojama su galimų kelionės vietų sąrašu; kiekviena vieta turi tokius atributus kaip pavadinimas, kaina ir veiklos tipas.
 
-2. **Plano parengimas (`bootstrap_plan` metodas)**: šis metodas, atsižvelgdamas į kliento pageidavimus ir biudžetą, sukuria pradinį kelionės planą. Jis peržiūri kelionės vietų sąrašą ir įtraukia jas į planą, jei jos atitinka kliento pageidavimus ir telpa į biudžetą.
+2. **Plano pradinio parengimo (`bootstrap_plan` metodas)**: Šis metodas sudaro pradinį kelionės planą pagal kliento pomėgius ir biudžetą. Jis peržiūri kelionės vietų sąrašą ir įtraukia jas į planą, jei jos atitinka kliento pomėgius ir telpa į biudžetą.
 
-3. **Pageidavimų atitikimas (`match_preferences` metodas)**: šis metodas patikrina, ar kelionės vieta atitinka kliento pageidavimus.
+3. **Pomėgių atitikimo (`match_preferences` metodas)**: Šis metodas patikrina, ar kelionės vieta atitinka kliento pomėgius.
 
-4. **Plano iteravimas (`iterate_plan` metodas)**: šis metodas tobulina pradinį planą, bandydamas pakeisti kiekvieną į jį įtrauktą kelionės vietą tinkamesne, atsižvelgdamas į kliento pageidavimus ir biudžeto apribojimus.
+4. **Plano iteravimo (`iterate_plan` metodas)**: Šis metodas patobulina pradinį planą, bandydamas kiekvieną jame esančią kelionės vietą pakeisti tinkamesne, atsižvelgdamas į kliento pomėgius ir biudžeto apribojimus.
 
-5. **Kainos apskaičiavimas (`calculate_cost` metodas)**: šis metodas apskaičiuoja bendrą dabartinio plano kainą, įskaitant galimą naują kelionės vietą.
+5. **Kainos apskaičiavimo (`calculate_cost` metodas)**: Šis metodas apskaičiuoja bendrą dabartinio plano kainą, įskaitant galimą naują kelionės vietą.
 
 #### Naudojimo pavyzdys
 
-- **Pradinis planas**: kelionių agentas sudaro pradinį planą pagal kliento pageidavimą apžiūrėti lankytinas vietas ir 2000 $ biudžetą.
-- **Patobulintas planas**: kelionių agentas iteruoja planą, atsižvelgdamas į kliento pageidavimus ir biudžetą.
+- **Pradinis planas**: Kelionių agentas sudaro pradinį planą pagal kliento pomėgį lankytis lankytinose vietose ir $2000.
+- **Patobulintas planas**: Kelionių agentas kartoja plano sudarymo procesą ir tobulina jį pagal kliento pomėgius bei biudžetą.
 
-Parengęs planą, kuriuo siekiama aiškaus tikslo (pvz., maksimaliai padidinti kliento pasitenkinimą), ir jį iteruodamas bei tobulindamas, kelionių agentas gali sudaryti klientui pritaikytą ir optimizuotą kelionės maršrutą. Taip užtikrinama, kad kelionės planas nuo pat pradžių atitiktų kliento pageidavimus ir biudžetą, o kiekviena iteracija jį dar labiau patobulintų.
+Iš anksto parengęs planą pagal aiškų tikslą (pvz., kuo labiau patenkinti klientą) ir kartodamas procesą, kad jį patobulintų, kelionių agentas gali sudaryti klientui pritaikytą ir optimizuotą kelionės maršrutą. Taip užtikrinama, kad kelionės planas nuo pat pradžių atitiktų kliento pomėgius ir biudžetą bei būtų tobulinamas su kiekviena iteracija.
 
-### LLM panaudojimas rezultatams perrikiuoti ir įvertinti
+### LLM panaudojimas pakartotiniam reitingavimui ir vertinimui
 
-Dideli kalbos modeliai (LLM) gali būti naudojami rezultatams perrikiuoti ir įvertinti, nustatant gautų dokumentų arba sugeneruotų atsakymų aktualumą ir kokybę. Štai kaip tai veikia:
+Didieji kalbos modeliai (LLM) galima naudoti dokumentams ar generuojamiems atsakymams pakartotinai reitinguoti ir vertinti pagal jų aktualumą bei kokybę. Štai kaip tai veikia:
 
-**Gavimas:** pradiniu gavimo etapu pagal užklausą atrenkami galimi dokumentai arba atsakymai.
+**Informacijos gavimas:** Pradiniu gavimo etapu pagal užklausą atrenkamas galimų dokumentų arba atsakymų rinkinys.
 
-**Perrikiavimas:** LLM įvertina šiuos kandidatus ir perrikiuoja juos pagal aktualumą ir kokybę. Taip užtikrinama, kad aktualiausia ir kokybiškiausia informacija būtų pateikta pirmiausia.
+**Pakartotinis reitingavimas:** LLM įvertina šiuos kandidatus ir iš naujo juos surikiuoja pagal aktualumą ir kokybę. Taip užtikrinama, kad pirmiausia būtų pateikta aktualiausia ir kokybiškiausia informacija.
 
-**Įvertinimas:** LLM kiekvienam kandidatui priskiria įvertį, atspindintį jo aktualumą ir kokybę. Tai padeda naudotojui parinkti geriausią atsakymą arba dokumentą.
+**Vertinimas:** LLM kiekvienam kandidatui priskiria balą, atspindintį jo aktualumą ir kokybę. Tai padeda parinkti naudotojui tinkamiausią atsakymą arba dokumentą.
 
-Pasitelkus LLM rezultatams perrikiuoti ir įvertinti, sistema gali pateikti tikslesnę ir kontekstui aktualesnę informaciją, taip pagerindama bendrą naudotojo patirtį.
+Panaudojus LLM pakartotiniam reitingavimui ir vertinimui, sistema gali pateikti tikslesnę ir labiau kontekstą atitinkančią informaciją, taip pagerindama bendrą naudotojo patirtį.
 
-Štai pavyzdys, kaip kelionių agentas galėtų naudoti didelį kalbos modelį (LLM), kad pagal naudotojo pageidavimus perrikiuotų ir įvertintų kelionės vietas, naudodamas Python:
+Štai pavyzdys, kaip kelionių agentas galėtų panaudoti didįjį kalbos modelį (LLM) kelionės vietoms pakartotinai reitinguoti ir vertinti pagal naudotojo pomėgius, naudojant Python:
 
-#### Scenarijus – kelionė pagal pageidavimus
+#### Scenarijus – kelionė pagal pomėgius
 
-Kelionių agentas nori rekomenduoti klientui geriausias kelionės vietas pagal jo pageidavimus. LLM padės perrikiuoti ir įvertinti šias vietas, kad būtų pateikti aktualiausi variantai.
+Kelionių agentas nori rekomenduoti klientui tinkamiausias kelionės vietas pagal jo pomėgius. LLM padės iš naujo reitinguoti ir įvertinti kelionės vietas, kad būtų pateikti aktualiausi variantai.
 
 #### Veiksmai:
 
-1. Surinkite naudotojo pageidavimus.
+1. Surinkite naudotojo pomėgius.
 2. Gaukite galimų kelionės vietų sąrašą.
-3. Naudokite LLM, kad pagal naudotojo pageidavimus perrikiuotumėte ir įvertintumėte kelionės vietas.
+3. Naudodami LLM, iš naujo reitinguokite ir įvertinkite kelionės vietas pagal naudotojo pomėgius.
 
-Štai kaip galite atnaujinti ankstesnį pavyzdį, kad būtų naudojamos „Azure OpenAI Services“:
+Štai kaip galite atnaujinti ankstesnį pavyzdį, kad jame būtų naudojamos Azure OpenAI paslaugos:
 
 #### Reikalavimai
 
-1. Jums reikia „Azure“ prenumeratos.
-2. Sukurkite „Azure OpenAI“ išteklių ir gaukite API raktą.
+1. Turite turėti Azure prenumeratą.
+2. Sukurkite Azure OpenAI išteklių ir gaukite API raktą.
 
 #### Python kodo pavyzdys
 
@@ -621,75 +621,75 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Kodo paaiškinimas – „Preference Booker“
+#### Kodo paaiškinimas – Preference Booker
 
-1. **Inicializavimas**: `TravelAgent` klasė inicializuojama galimų kelionės vietų sąrašu. Kiekvienai vietai priskiriami tokie atributai kaip pavadinimas ir aprašymas.
+1. **Inicializavimas**: Klasė `TravelAgent` inicijuojama su galimų kelionės vietų sąrašu; kiekviena vieta turi tokius atributus kaip pavadinimas ir aprašas.
 
-2. **Rekomendacijų gavimas (`get_recommendations` metodas)**: šis metodas, atsižvelgdamas į naudotojo pageidavimus, parengia užklausą „Azure OpenAI“ paslaugai ir siunčia HTTP POST užklausą į „Azure OpenAI“ API, kad gautų perrikiuotas ir įvertintas kelionės vietas.
+2. **Rekomendacijų gavimo (`get_recommendations` metodas)**: Šis metodas pagal naudotojo pomėgius sukuria užklausą Azure OpenAI paslaugai ir siunčia HTTP POST užklausą į Azure OpenAI API, kad gautų iš naujo reitinguotas ir įvertintas kelionės vietas.
 
-3. **Užklausos generavimas (`generate_prompt` metodas)**: šis metodas parengia užklausą „Azure OpenAI“, įtraukiant naudotojo pageidavimus ir kelionės vietų sąrašą. Užklausa nurodo modeliui pagal pateiktus pageidavimus perrikiuoti ir įvertinti kelionės vietas.
+3. **Užklausos generavimo (`generate_prompt` metodas)**: Šis metodas parengia užklausą Azure OpenAI, įtraukdamas naudotojo pomėgius ir kelionės vietų sąrašą. Užklausa nurodo modeliui iš naujo reitinguoti ir įvertinti kelionės vietas pagal pateiktus pomėgius.
 
-4. **API iškvietimas**: `requests` biblioteka naudojama HTTP POST užklausai siųsti į „Azure OpenAI“ API galinį punktą. Atsakyme pateikiamos perrikiuotos ir įvertintos kelionės vietos.
+4. **API iškvietimas**: Biblioteka `requests` naudojama HTTP POST užklausai į Azure OpenAI API galinį punktą siųsti. Atsakyme pateikiamos iš naujo reitinguotos ir įvertintos kelionės vietos.
 
-5. **Naudojimo pavyzdys**: kelionių agentas surenka naudotojo pageidavimus (pvz., norą apžiūrėti lankytinas vietas ir domėjimąsi įvairiomis kultūromis) ir pasitelkia „Azure OpenAI“ paslaugą, kad gautų perrikiuotas ir įvertintas kelionės vietų rekomendacijas.
+5. **Naudojimo pavyzdys**: Kelionių agentas surenka naudotojo pomėgius (pvz., susidomėjimą lankytinomis vietomis ir įvairialype kultūra) ir pasitelkia Azure OpenAI paslaugą, kad gautų iš naujo reitinguotas ir įvertintas kelionės vietų rekomendacijas.
 
-Būtinai pakeiskite `your_azure_openai_api_key` tikruoju „Azure OpenAI“ API raktu, o `https://your-endpoint.com/...` – tikruoju „Azure OpenAI“ diegimo galinio punkto URL.
+Nepamirškite pakeisti `your_azure_openai_api_key` savo tikruoju Azure OpenAI API raktu, o `https://your-endpoint.com/...` – tikruoju Azure OpenAI diegimo galinio punkto URL.
 
-Pasitelkęs LLM rezultatams perrikiuoti ir įvertinti, kelionių agentas gali pateikti klientams labiau suasmenintas ir aktualesnes kelionių rekomendacijas, taip pagerindamas bendrą jų patirtį.
+Panaudojęs LLM pakartotiniam reitingavimui ir vertinimui, kelionių agentas gali klientams pateikti labiau suasmenintas ir aktualesnes kelionių rekomendacijas, taip pagerindamas bendrą jų patirtį.
 
-### RAG: užklausų rengimo būdas ar įrankis
+### RAG: užklausų formulavimo metodas ar įrankis
 
-Paieška papildytas generavimas (RAG) gali būti ir užklausų rengimo būdas, ir įrankis dirbtinio intelekto agentams kurti. Supratę šių dviejų variantų skirtumą, galėsite veiksmingiau pasitelkti RAG savo projektuose.
+Paieška papildytas generavimas (RAG) gali būti naudojamas tiek kaip užklausų formulavimo metodas, tiek kaip įrankis kuriant DI agentus. Supratę šių dviejų naudojimo būdų skirtumą, galėsite veiksmingiau taikyti RAG savo projektuose.
 
-#### RAG kaip užklausų rengimo būdas
+#### RAG kaip užklausų formulavimo metodas
 
 **Kas tai?**
 
-- Kaip užklausų rengimo būdas, RAG apima konkrečių užklausų arba raginimų formulavimą, kad iš didelės duomenų bazės ar tekstyno būtų gauta aktuali informacija. Ši informacija vėliau naudojama atsakymams arba veiksmams generuoti.
+- Kaip užklausų formulavimo metodas, RAG apima konkrečių užklausų ar komandų sudarymą, kad iš didelio dokumentų rinkinio ar duomenų bazės būtų atrinkta aktuali informacija. Ši informacija vėliau naudojama atsakymams arba veiksmams generuoti.
 
 **Kaip tai veikia:**
 
-1. **Suformuluokite užklausas**: pagal atliekamą užduotį arba naudotojo įvestį sukurkite aiškios struktūros raginimus arba užklausas.
-2. **Gaukite informaciją**: naudodami raginimus, ieškokite aktualių duomenų esamoje žinių bazėje arba duomenų rinkinyje.
-3. **Sugeneruokite atsakymą**: sujunkite gautą informaciją su generatyviniais DI modeliais, kad pateiktumėte išsamų ir nuoseklų atsakymą.
+1. **Suformuluokite užklausas**: Sukurkite gerai struktūruotas užklausas arba komandas, atsižvelgdami į atliekamą užduotį ar naudotojo įvestį.
+2. **Gaukite informaciją**: Naudodami užklausas, ieškokite aktualių duomenų esamoje žinių bazėje arba duomenų rinkinyje.
+3. **Sugeneruokite atsakymą**: Sujunkite gautą informaciją su generatyvinio DI modeliais, kad sukurtumėte išsamų ir nuoseklų atsakymą.
 
-**Pavyzdys kelionių agente**:
+**Pavyzdys kelionių agento atveju**:
 
-- Naudotojo įvestis: „Noriu aplankyti Paryžiaus muziejus.“
-- Raginimas: „Raskite geriausius Paryžiaus muziejus.“
+- Naudotojo įvestis: „Noriu aplankyti muziejus Paryžiuje.“
+- Užklausa: „Raskite geriausius muziejus Paryžiuje.“
 - Gauta informacija: informacija apie Luvro muziejų, Musée d'Orsay ir kt.
-- Sugeneruotas atsakymas: „Štai keli geriausi Paryžiaus muziejai: Luvro muziejus, Musée d'Orsay ir Centre Pompidou.“
+- Sugeneruotas atsakymas: „Štai keletas geriausių Paryžiaus muziejų: Luvro muziejus, Musée d'Orsay ir Centre Pompidou.“
 
 #### RAG kaip įrankis
 
 **Kas tai?**
 
-- Kaip įrankis, RAG yra integruota sistema, automatizuojanti informacijos gavimo ir generavimo procesą. Ji padeda kūrėjams įdiegti sudėtingas DI funkcijas ir nebereikia kiekvienai užklausai rankiniu būdu kurti raginimų.
+- Kaip įrankis, RAG yra integruota sistema, automatizuojanti informacijos gavimo ir generavimo procesą. Ji padeda kūrėjams įdiegti sudėtingas DI funkcijas, nes nebereikia rankiniu būdu kurti užklausų kiekvienai užklausai.
 
 **Kaip tai veikia:**
 
-1. **Integravimas**: integruokite RAG į DI agento architektūrą, kad jis galėtų automatiškai atlikti informacijos gavimo ir generavimo užduotis.
-2. **Automatizavimas**: įrankis valdo visą procesą – nuo naudotojo įvesties gavimo iki galutinio atsakymo generavimo – ir kiekvienam etapui nereikia atskirų raginimų.
-3. **Efektyvumas**: supaprastina informacijos gavimo ir generavimo procesą, pagerina agento veikimą ir leidžia greičiau bei tiksliau atsakyti.
+1. **Integravimas**: Integruokite RAG į DI agento architektūrą, kad jis galėtų automatiškai atlikti informacijos gavimo ir generavimo užduotis.
+2. **Automatizavimas**: Įrankis valdo visą procesą – nuo naudotojo įvesties gavimo iki galutinio atsakymo generavimo – ir kiekvienam etapui nereikia atskirai pateikti užklausų.
+3. **Efektyvumas**: Padidina agento našumą, supaprastindamas informacijos gavimo ir generavimo procesą, todėl atsakymai pateikiami greičiau ir tiksliau.
 
-**Pavyzdys kelionių agente**:
+**Pavyzdys kelionių agento atveju**:
 
-- Naudotojo įvestis: „Noriu aplankyti Paryžiaus muziejus.“
+- Naudotojo įvestis: „Noriu aplankyti muziejus Paryžiuje.“
 - RAG įrankis: automatiškai gauna informaciją apie muziejus ir sugeneruoja atsakymą.
-- Sugeneruotas atsakymas: „Štai keli geriausi Paryžiaus muziejai: Luvro muziejus, Musée d'Orsay ir Centre Pompidou.“
+- Sugeneruotas atsakymas: „Štai keletas geriausių Paryžiaus muziejų: Luvro muziejus, Musée d'Orsay ir Centre Pompidou.“
 
 ### Palyginimas
 
-| Aspektas               | Užklausų rengimo būdas                                      | Įrankis                                               |
+| Aspektas                 | Užklausų formulavimo metodas                                        | Įrankis                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Rankinis ar automatinis**| Rankinis kiekvienos užklausos raginimų formulavimas.               | Automatizuotas informacijos gavimo ir generavimo procesas.       |
+| **Rankinis ar automatinis**| Kiekvienai užklausai rankiniu būdu sudaromos užklausos.               | Automatizuotas informacijos gavimo ir generavimo procesas.       |
 | **Valdymas**            | Suteikia daugiau galimybių valdyti informacijos gavimo procesą.             | Supaprastina ir automatizuoja informacijos gavimą bei generavimą.|
-| **Lankstumas**        | Leidžia kurti konkrečius poreikius atitinkančius raginimus.      | Efektyviau tinka didelio masto įgyvendinimams.       |
-| **Sudėtingumas**         | Reikia kurti ir koreguoti raginimus.                  | Lengviau integruoti į DI agento architektūrą. |
+| **Lankstumas**        | Leidžia kurti pagal konkrečius poreikius pritaikytas užklausas.      | Veiksmingesnis didelio masto diegimams.       |
+| **Sudėtingumas**         | Reikia kurti ir koreguoti užklausas.                  | Lengviau integruoti į DI agento architektūrą. |
 
 ### Praktiniai pavyzdžiai
 
-**Užklausų rengimo būdo pavyzdys:**
+**Užklausų formulavimo metodo pavyzdys:**
 
 ```python
 def search_museums_in_paris():
@@ -720,30 +720,30 @@ print("Top Museums in Paris:", museums)
 
 ### Aktualumo vertinimas
 
-Aktualumo vertinimas yra itin svarbus DI agento veikimo aspektas. Jis užtikrina, kad agento gaunama ir generuojama informacija būtų tinkama, tiksli ir naudinga naudotojui. Panagrinėkime, kaip vertinti DI agentų pateikiamos informacijos aktualumą, ir aptarkime praktinius pavyzdžius bei metodus.
+Aktualumo vertinimas yra itin svarbus DI agento veikimo aspektas. Jis padeda užtikrinti, kad agento gauta ir sugeneruota informacija būtų tinkama, tiksli ir naudinga naudotojui. Aptarkime, kaip vertinti DI agentų pateikiamos informacijos aktualumą, įskaitant praktinius pavyzdžius ir metodus.
 
 #### Pagrindinės aktualumo vertinimo sąvokos
 
-1. **Konteksto suvokimas**:
+1. **Konteksto supratimas**:
    - Agentas turi suprasti naudotojo užklausos kontekstą, kad galėtų gauti ir generuoti aktualią informaciją.
-   - Pavyzdys: jei naudotojas klausia apie „geriausius Paryžiaus restoranus“, agentas turėtų atsižvelgti į jo pageidavimus, pavyzdžiui, virtuvės tipą ir biudžetą.
+   - Pavyzdys: jei naudotojas klausia „geriausi restoranai Paryžiuje“, agentas turėtų atsižvelgti į naudotojo pomėgius, pavyzdžiui, virtuvės tipą ir biudžetą.
 
 2. **Tikslumas**:
-   - Agentas turėtų pateikti faktiškai teisingą ir naujausią informaciją.
-   - Pavyzdys: rekomenduoti šiuo metu veikiančius gerai įvertintus restoranus, o ne pasenusius ar uždarytus variantus.
+   - Agento pateikiama informacija turi būti faktiškai teisinga ir naujausia.
+   - Pavyzdys: rekomenduoti šiuo metu veikiančius, gerai įvertintus restoranus, o ne pasenusius ar uždarytus variantus.
 
 3. **Naudotojo ketinimas**:
-   - Agentas turėtų nustatyti, kokio tikslo naudotojas siekia pateikdamas užklausą, kad galėtų pateikti aktualiausią informaciją.
-   - Pavyzdys: jei naudotojas klausia apie „nebrangius viešbučius“, agentas turėtų teikti pirmenybę įperkamiems variantams.
+   - Agentas turėtų nustatyti, ko naudotojas siekia pateikdamas užklausą, kad galėtų pateikti aktualiausią informaciją.
+   - Pavyzdys: jei naudotojas klausia apie „nebrangius viešbučius“, agentas turėtų teikti pirmenybę prieinamų kainų variantams.
 
 4. **Grįžtamojo ryšio ciklas**:
    - Nuolatinis naudotojų atsiliepimų rinkimas ir analizavimas padeda agentui tobulinti aktualumo vertinimo procesą.
-   - Pavyzdys: atsižvelgti į naudotojų įvertinimus ir atsiliepimus apie ankstesnes rekomendacijas, kad ateityje būtų galima pateikti geresnius atsakymus.
+   - Pavyzdys: atsižvelgti į naudotojų ankstesnių rekomendacijų įvertinimus ir atsiliepimus, kad būtų galima pagerinti būsimus atsakymus.
 
 #### Praktiniai aktualumo vertinimo metodai
 
-1. **Aktualumo įvertinimas**:
-   - Kiekvienam gautam elementui priskirkite aktualumo įvertį, atsižvelgdami į tai, kaip gerai jis atitinka naudotojo užklausą ir pageidavimus.
+1. **Aktualumo balų skyrimas**:
+   - Kiekvienam gautam elementui skirkite aktualumo balą pagal tai, kaip gerai jis atitinka naudotojo užklausą ir pomėgius.
    - Pavyzdys:
 
      ```python
@@ -759,7 +759,7 @@ Aktualumo vertinimas yra itin svarbus DI agento veikimo aspektas. Jis užtikrina
      ```
 
 2. **Filtravimas ir reitingavimas**:
-   - Pašalinkite neaktualius elementus ir likusius surikiuokite pagal jų aktualumo įverčius.
+   - Pašalinkite neaktualius elementus, o likusius surikiuokite pagal jų aktualumo balus.
    - Pavyzdys:
 
      ```python
@@ -780,7 +780,7 @@ Aktualumo vertinimas yra itin svarbus DI agento veikimo aspektas. Jis užtikrina
      ```
 
 4. **Naudotojų atsiliepimų integravimas**:
-   - Surinkite naudotojų atsiliepimus apie pateiktas rekomendacijas ir pasinaudokite jais koreguodami būsimus aktualumo vertinimus.
+   - Rinkite naudotojų atsiliepimus apie pateiktas rekomendacijas ir naudokite juos būsimiems aktualumo vertinimams koreguoti.
    - Pavyzdys:
 
      ```python
@@ -795,7 +795,7 @@ Aktualumo vertinimas yra itin svarbus DI agento veikimo aspektas. Jis užtikrina
 
 #### Pavyzdys: aktualumo vertinimas kelionių agente
 
-Štai praktinis pavyzdys, kaip kelionių agentas gali įvertinti kelionių rekomendacijų aktualumą:
+Štai praktinis pavyzdys, kaip Travel Agent gali įvertinti kelionių rekomendacijų aktualumą:
 
 ```python
 class Travel_Agent:
@@ -858,28 +858,28 @@ print("Updated Itinerary with Feedback:", updated_items)
 
 ### Paieška pagal ketinimą
 
-Ieškant pagal ketinimą, reikia suprasti ir interpretuoti naudotojo užklausos tikrąjį tikslą, kad būtų galima gauti ir pateikti aktualiausią bei naudingiausią informaciją. Šis metodas neapsiriboja vien raktažodžių atitikmenų paieška – juo siekiama suprasti tikruosius naudotojo poreikius ir kontekstą.
+Paieška pagal ketinimą apima naudotojo užklausos pagrindinio tikslo ar siekio supratimą ir interpretavimą, kad būtų galima rasti bei generuoti kuo aktualesnę ir naudingesnę informaciją. Taikant šį metodą neapsiribojama vien raktinių žodžių atitikmenų paieška – stengiamasi suprasti tikruosius naudotojo poreikius ir kontekstą.
 
 #### Pagrindinės paieškos pagal ketinimą sąvokos
 
 1. **Naudotojo ketinimo supratimas**:
-   - Naudotojo ketinimai skirstomi į tris pagrindines rūšis: informacinius, navigacinius ir transakcinius.
-     - **Informacinis ketinimas**: naudotojas ieško informacijos tam tikra tema (pvz., „Kokie yra geriausi Paryžiaus muziejai?“).
-     - **Navigacinis ketinimas**: naudotojas nori pereiti į konkrečią svetainę arba puslapį (pvz., „Oficiali Luvro muziejaus svetainė“).
-     - **Transakcinis ketinimas**: naudotojas siekia atlikti operaciją, pavyzdžiui, užsisakyti skrydį arba ką nors įsigyti (pvz., „Užsisakyti skrydį į Paryžių“).
+   - Naudotojo ketinimą galima suskirstyti į tris pagrindinius tipus: informacinį, navigacinį ir transakcinį.
+     - **Informacinis ketinimas**: Naudotojas ieško informacijos apie temą (pvz., „Kokie yra geriausi Paryžiaus muziejai?“).
+     - **Navigacinis ketinimas**: Naudotojas nori patekti į konkrečią svetainę ar puslapį (pvz., „Oficiali Luvro muziejaus svetainė“).
+     - **Transakcinis ketinimas**: Naudotojas siekia atlikti operaciją, pavyzdžiui, užsisakyti skrydį arba ką nors nusipirkti (pvz., „Užsisakyti skrydį į Paryžių“).
 
-2. **Konteksto suvokimas**:
-   - Analizuojant naudotojo užklausos kontekstą lengviau tiksliai nustatyti jo ketinimą. Reikia atsižvelgti į ankstesnes sąveikas, naudotojo pageidavimus ir konkrečią dabartinės užklausos informaciją.
+2. **Konteksto supratimas**:
+   - Naudotojo užklausos konteksto analizė padeda tiksliai nustatyti jo ketinimą. Reikia atsižvelgti į ankstesnius pokalbius, naudotojo pomėgius ir konkrečią dabartinės užklausos informaciją.
 
 3. **Natūraliosios kalbos apdorojimas (NLP)**:
-   - Naudotojų pateiktoms natūraliosios kalbos užklausoms suprasti ir interpretuoti naudojami NLP metodai. Tai apima tokias užduotis kaip esybių atpažinimas, nuotaikų analizė ir užklausų analizavimas.
+   - Naudotojų pateiktoms natūraliosios kalbos užklausoms suprasti ir interpretuoti naudojami NLP metodai. Jie apima tokias užduotis kaip esybių atpažinimas, nuotaikų analizė ir užklausų analizavimas.
 
 4. **Suasmeninimas**:
-   - Suasmeninus paieškos rezultatus pagal naudotojo istoriją, pageidavimus ir atsiliepimus, padidėja gaunamos informacijos aktualumas.
+   - Paieškos rezultatų suasmeninimas pagal naudotojo istoriją, pomėgius ir atsiliepimus padidina gaunamos informacijos aktualumą.
 
 #### Praktinis pavyzdys: paieška pagal ketinimą kelionių agente
 
-Paimkime kelionių agentą kaip pavyzdį ir pažiūrėkime, kaip galima įgyvendinti paiešką pagal ketinimą.
+Pateiksime Travel Agent pavyzdį ir pažiūrėsime, kaip galima įgyvendinti paiešką pagal ketinimą.
 
 1. **Naudotojo nuostatų rinkimas**
 
@@ -916,7 +916,7 @@ Paimkime kelionių agentą kaip pavyzdį ir pažiūrėkime, kaip galima įgyvend
        return context
    ```
 
-4. **Paieška ir rezultatų pritaikymas**
+4. **Paieška ir rezultatų personalizavimas**
 
    ```python
    def search_with_intent(query, preferences, user_history):
@@ -971,41 +971,41 @@ Paimkime kelionių agentą kaip pavyzdį ir pažiūrėkime, kaip galima įgyvend
 
 ## 4. Kodo generavimas kaip įrankis
 
-Kodą generuojantys agentai naudoja DI modelius kodui rašyti ir vykdyti, sudėtingoms problemoms spręsti ir užduotims automatizuoti.
+Kodą generuojantys agentai naudoja DI modelius kodui rašyti ir vykdyti, taip spręsdami sudėtingas problemas ir automatizuodami užduotis.
 
 ### Kodą generuojantys agentai
 
-Kodą generuojantys agentai naudoja generatyvinio DI modelius kodui rašyti ir vykdyti. Šie agentai gali spręsti sudėtingas problemas, automatizuoti užduotis ir teikti vertingų įžvalgų generuodami bei vykdydami kodą įvairiomis programavimo kalbomis.
+Kodą generuojantys agentai naudoja generatyvinio DI modelius kodui rašyti ir vykdyti. Šie agentai gali spręsti sudėtingas problemas, automatizuoti užduotis ir teikti vertingų įžvalgų, generuodami bei vykdydami įvairiomis programavimo kalbomis parašytą kodą.
 
 #### Praktinis pritaikymas
 
-1. **Automatinis kodo generavimas**: Generuokite kodo fragmentus konkrečioms užduotims, pavyzdžiui, duomenų analizei, žiniatinklio duomenų rinkimui ar mašininiam mokymuisi.
+1. **Automatizuotas kodo generavimas**: Generuokite kodo fragmentus konkrečioms užduotims, pavyzdžiui, duomenų analizei, žiniatinklio duomenų rinkimui ar mašininiam mokymuisi.
 2. **SQL kaip RAG**: Naudokite SQL užklausas duomenims iš duomenų bazių gauti ir apdoroti.
-3. **Problemų sprendimas**: Kurkite ir vykdykite kodą konkrečioms problemoms spręsti, pavyzdžiui, algoritmams optimizuoti arba duomenims analizuoti.
+3. **Problemų sprendimas**: Kurkite ir vykdykite kodą konkrečioms problemoms spręsti, pavyzdžiui, algoritmams optimizuoti ar duomenims analizuoti.
 
-#### Pavyzdys: kodą generuojantis duomenų analizės agentas
+#### Pavyzdys: duomenų analizės kodą generuojantis agentas
 
 Įsivaizduokite, kad kuriate kodą generuojantį agentą. Štai kaip jis galėtų veikti:
 
 1. **Užduotis**: Išanalizuoti duomenų rinkinį ir nustatyti tendencijas bei dėsningumus.
 2. **Veiksmai**:
    - Įkelti duomenų rinkinį į duomenų analizės įrankį.
-   - Generuoti SQL užklausas duomenims filtruoti ir apibendrinti.
+   - Generuoti SQL užklausas duomenims filtruoti ir agreguoti.
    - Vykdyti užklausas ir gauti rezultatus.
    - Naudoti rezultatus vizualizacijoms ir įžvalgoms generuoti.
 3. **Reikalingi ištekliai**: Prieiga prie duomenų rinkinio, duomenų analizės įrankiai ir SQL galimybės.
-4. **Patirtis**: Naudoti ankstesnių analizių rezultatus būsimų analizių tikslumui ir aktualumui didinti.
+4. **Patirtis**: Naudoti ankstesnės analizės rezultatus būsimų analizių tikslumui ir aktualumui pagerinti.
 
-### Pavyzdys: kelionių agento kodą generuojantis agentas
+### Pavyzdys: kelionių agentui skirtas kodą generuojantis agentas
 
-Šiame pavyzdyje sukursime kodą generuojantį agentą „Travel Agent“, kuris padės naudotojams planuoti keliones generuodamas ir vykdydamas kodą. Šis agentas, naudodamas generatyvinį DI, gali atlikti tokias užduotis kaip kelionės variantų paieška, rezultatų filtravimas ir kelionės maršruto sudarymas.
+Šiame pavyzdyje sukursime kodą generuojantį agentą „Travel Agent“, kuris padės naudotojams planuoti keliones, generuodamas ir vykdydamas kodą. Šis agentas gali atlikti tokias užduotis kaip kelionių variantų paieška, rezultatų filtravimas ir maršruto sudarymas naudojant generatyvinį DI.
 
 #### Kodą generuojančio agento apžvalga
 
-1. **Naudotojo nuostatų rinkimas**: Surenka naudotojo pateiktą informaciją, pavyzdžiui, kelionės tikslą, datas, biudžetą ir pomėgius.
+1. **Naudotojo nuostatų rinkimas**: Renka naudotojo pateiktą informaciją, pavyzdžiui, kelionės tikslą, datas, biudžetą ir pomėgius.
 2. **Kodo duomenims gauti generavimas**: Generuoja kodo fragmentus skrydžių, viešbučių ir lankytinų vietų duomenims gauti.
-3. **Sugeneruoto kodo vykdymas**: Vykdo sugeneruotą kodą ir gauna naujausią informaciją.
-4. **Kelionės maršruto sudarymas**: Surinktus duomenis sujungia į asmeninį kelionės planą.
+3. **Sugeneruoto kodo vykdymas**: Vykdo sugeneruotą kodą, kad gautų naujausią informaciją.
+4. **Kelionės plano sudarymas**: Surinktus duomenis sujungia į personalizuotą kelionės planą.
 5. **Koregavimas pagal atsiliepimus**: Gauna naudotojo atsiliepimus ir, jei reikia, iš naujo generuoja kodą, kad patikslintų rezultatus.
 
 #### Įgyvendinimas žingsnis po žingsnio
@@ -1073,7 +1073,7 @@ Kodą generuojantys agentai naudoja generatyvinio DI modelius kodui rašyti ir v
    print("Hotel Options:", hotels)
    ```
 
-4. **Kelionės maršruto sudarymas**
+4. **Kelionės plano sudarymas**
 
    ```python
    def generate_itinerary(flights, hotels, attractions):
@@ -1116,15 +1116,15 @@ Kodą generuojantys agentai naudoja generatyvinio DI modelius kodui rašyti ir v
 
 ### Aplinkos suvokimo ir samprotavimo panaudojimas
 
-Lentelės schemos panaudojimas iš tiesų gali pagerinti užklausų generavimo procesą, pasitelkiant aplinkos suvokimą ir samprotavimą.
+Užklausų generavimo procesą galima patobulinti pasitelkiant lentelės schemą, aplinkos suvokimą ir samprotavimą.
 
 Štai pavyzdys, kaip tai galima padaryti:
 
-1. **Schemos supratimas**: Sistema supras lentelės schemą ir pasinaudos šia informacija, kad generuojamos užklausos būtų pagrįstos.
+1. **Schemos supratimas**: Sistema supras lentelės schemą ir pasinaudos šia informacija, kad užklausų generavimas būtų pagrįstas schema.
 2. **Koregavimas pagal atsiliepimus**: Sistema koreguos naudotojo nuostatas pagal atsiliepimus ir nustatys, kuriuos schemos laukus reikia atnaujinti.
-3. **Užklausų generavimas ir vykdymas**: Sistema sugeneruos ir vykdys užklausas, kad pagal naujas nuostatas gautų atnaujintus skrydžių ir viešbučių duomenis.
+3. **Užklausų generavimas ir vykdymas**: Sistema generuos ir vykdys užklausas, kad pagal naujas nuostatas gautų atnaujintus skrydžių ir viešbučių duomenis.
 
-Štai atnaujintas „Python“ kodo pavyzdys, kuriame pritaikytos šios sąvokos:
+Štai atnaujintas Python kodo pavyzdys, kuriame įgyvendintos šios sąvokos:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
@@ -1187,27 +1187,27 @@ print("Updated Itinerary:", updated_itinerary)
 
 #### Paaiškinimas – užsakymas pagal atsiliepimus
 
-1. **Schemos suvokimas**: Žodynas `schema` apibrėžia, kaip nuostatos turėtų būti koreguojamos atsižvelgiant į atsiliepimus. Jame yra tokie laukai kaip `favorites` ir `avoid` bei atitinkami koregavimai.
+1. **Schemos suvokimas**: Žodynas `schema` apibrėžia, kaip reikėtų koreguoti nuostatas pagal atsiliepimus. Jame yra tokie laukai kaip `favorites` ir `avoid`, su atitinkamais koregavimais.
 2. **Nuostatų koregavimas (`adjust_based_on_feedback` metodas)**: Šis metodas koreguoja nuostatas pagal naudotojo atsiliepimus ir schemą.
 3. **Aplinkos nulemti koregavimai (`adjust_based_on_environment` metodas)**: Šis metodas pritaiko koregavimus pagal schemą ir atsiliepimus.
-4. **Užklausų generavimas ir vykdymas**: Sistema generuoja kodą atnaujintiems skrydžių ir viešbučių duomenims gauti pagal pakoreguotas nuostatas ir imituoja šių užklausų vykdymą.
-5. **Kelionės maršruto sudarymas**: Sistema sudaro atnaujintą maršrutą pagal naujus skrydžių, viešbučių ir lankytinų vietų duomenis.
+4. **Užklausų generavimas ir vykdymas**: Sistema generuoja kodą, kad pagal pakoreguotas nuostatas gautų atnaujintus skrydžių ir viešbučių duomenis, ir imituoja šių užklausų vykdymą.
+5. **Kelionės plano sudarymas**: Sistema sudaro atnaujintą kelionės planą pagal naujus skrydžių, viešbučių ir lankytinų vietų duomenis.
 
-Padarius sistemą suvokiančią aplinką ir samprotavimus grindžiant schema, ji gali generuoti tikslesnes ir aktualesnes užklausas, todėl kelionių rekomendacijos bus geresnės, o naudotojo patirtis – labiau pritaikyta asmeniškai.
+Pritaikius sistemą prie aplinkos ir leidus jai samprotauti pagal schemą, galima generuoti tikslesnes ir aktualesnes užklausas, todėl kelionių rekomendacijos bus geresnės, o naudotojo patirtis – labiau suasmeninta.
 
-### SQL naudojimas kaip paieška papildyto generavimo (RAG) metodas
+### SQL naudojimas kaip papildyta informacija generavimo technika (RAG) technika
 
-SQL (struktūrinė užklausų kalba) yra galingas įrankis sąveikai su duomenų bazėmis. Naudojant SQL kaip paieška papildyto generavimo (RAG) metodo dalį, galima iš duomenų bazių gauti aktualius duomenis, kuriais DI agentai remiasi generuodami atsakymus ar atlikdami veiksmus. Panagrinėkime, kaip SQL galima naudoti kaip RAG metodą „Travel Agent“ kontekste.
+SQL (Struktūrinė užklausų kalba) yra galingas įrankis darbui su duomenų bazėmis. Naudojant SQL kaip papildyta informacija generavimo (RAG) metodo dalį, SQL gali gauti iš duomenų bazių aktualius duomenis, kuriais DI agentai gali pagrįsti ir generuoti atsakymus ar veiksmus. Panagrinėkime, kaip SQL galima naudoti kaip RAG techniką „Travel Agent“ kontekste.
 
 #### Pagrindinės sąvokos
 
 1. **Sąveika su duomenų baze**:
-   - SQL naudojamas duomenų bazėms užklausti, aktualiai informacijai gauti ir duomenims apdoroti.
-   - Pavyzdys: skrydžių informacijos, viešbučių duomenų ir lankytinų vietų gavimas iš kelionių duomenų bazės.
+   - SQL naudojama duomenų bazėms teikti užklausas, aktualiai informacijai gauti ir duomenims apdoroti.
+   - Pavyzdys: skrydžių informacijos, viešbučių duomenų ir lankytinų vietų paieška kelionių duomenų bazėje.
 
 2. **Integravimas su RAG**:
-   - SQL užklausos generuojamos pagal naudotojo įvestus duomenis ir nuostatas.
-   - Tada gauti duomenys naudojami suasmenintoms rekomendacijoms ar veiksmams generuoti.
+   - SQL užklausos generuojamos pagal naudotojo įvestį ir nuostatas.
+   - Gauti duomenys vėliau naudojami personalizuotoms rekomendacijoms ar veiksmams generuoti.
 
 3. **Dinaminis užklausų generavimas**:
    - DI agentas generuoja dinamines SQL užklausas pagal kontekstą ir naudotojo poreikius.
@@ -1215,7 +1215,7 @@ SQL (struktūrinė užklausų kalba) yra galingas įrankis sąveikai su duomenų
 
 #### Pritaikymas
 
-- **Automatinis kodo generavimas**: Generuokite kodo fragmentus konkrečioms užduotims.
+- **Automatizuotas kodo generavimas**: Generuokite kodo fragmentus konkrečioms užduotims.
 - **SQL kaip RAG**: Naudokite SQL užklausas duomenims apdoroti.
 - **Problemų sprendimas**: Kurkite ir vykdykite kodą problemoms spręsti.
 
@@ -1321,19 +1321,19 @@ Duomenų analizės agentas:
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Naudodami SQL kaip paieška papildyto generavimo (RAG) metodo dalį, DI agentai, tokie kaip „Travel Agent“, gali dinamiškai gauti ir panaudoti aktualius duomenis, kad pateiktų tikslias ir suasmenintas rekomendacijas.
+Naudodami SQL kaip papildyta informacija generavimo (RAG) metodo dalį, DI agentai, tokie kaip „Travel Agent“, gali dinamiškai gauti ir panaudoti aktualius duomenis, kad pateiktų tikslias ir personalizuotas rekomendacijas.
 
 ### Metakognicijos pavyzdys
 
-Norėdami pademonstruoti metakognicijos įgyvendinimą, sukurkime paprastą agentą, kuris *apmąsto savo sprendimų priėmimo procesą* spręsdamas problemą. Šiame pavyzdyje sukursime sistemą, kurioje agentas mėgina parinkti optimalų viešbutį, tada įvertina savo samprotavimus ir pakeičia strategiją, kai padaro klaidų arba priima neoptimalius sprendimus.
+Norėdami pademonstruoti metakognicijos įgyvendinimą, sukurkime paprastą agentą, kuris *apmąsto savo sprendimų priėmimo procesą* spręsdamas problemą. Šiame pavyzdyje sukursime sistemą, kurioje agentas bando parinkti optimalų viešbutį, o tada įvertina savo samprotavimus ir pakeičia strategiją, kai suklysta arba pasirenka ne patį geriausią variantą.
 
-Tai imituosime naudodami paprastą pavyzdį, kuriame agentas viešbučius renkasi pagal kainos ir kokybės derinį, tačiau „apmąsto“ savo sprendimus ir atitinkamai juos koreguoja.
+Imituosime tai paprastu pavyzdžiu, kuriame agentas renkasi viešbučius pagal kainos ir kokybės derinį, tačiau „apmąsto“ savo sprendimus ir atitinkamai juos koreguoja.
 
-#### Kaip čia atskleidžiama metakognicija:
+#### Kaip tai iliustruoja metakogniciją:
 
-1. **Pradinis sprendimas**: Agentas pasirinks pigiausią viešbutį, neatsižvelgdamas į kokybės poveikį.
-2. **Apmąstymas ir vertinimas**: Pasirinkęs viešbutį, agentas pagal naudotojo atsiliepimus patikrins, ar šis pasirinkimas nėra „blogas“. Jei paaiškės, kad viešbučio kokybė buvo per prasta, jis apmąstys savo samprotavimus.
-3. **Strategijos koregavimas**: Apmąstęs savo sprendimą, agentas pakeis strategiją iš „pigiausias“ į „aukščiausios_kokybės“ ir taip pagerins sprendimų priėmimo procesą būsimose iteracijose.
+1. **Pradinis sprendimas**: Agentas pasirinks pigiausią viešbutį, neatsižvelgdamas į kokybės įtaką.
+2. **Apmąstymas ir įvertinimas**: Po pirminio pasirinkimo agentas, remdamasis naudotojų atsiliepimais, patikrins, ar viešbutis nėra „prastas“ pasirinkimas. Jei paaiškės, kad viešbučio kokybė buvo pernelyg žema, jis apmąstys savo samprotavimus.
+3. **Strategijos koregavimas**: Agentas, remdamasis savo apmąstymais, koreguoja strategiją ir pereina nuo „pigiausio“ prie „highest_quality“, taip pagerindamas savo sprendimų priėmimo procesą būsimose iteracijose.
 
 Štai pavyzdys:
 
@@ -1415,17 +1415,17 @@ print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendatio
 
 Svarbiausia čia yra agento gebėjimas:
 - Įvertinti ankstesnius pasirinkimus ir sprendimų priėmimo procesą.
-- Remiantis šiuo apmąstymu koreguoti strategiją, t. y. praktiškai taikyti metakogniciją.
+- Koreguoti strategiją remiantis tais apmąstymais, t. y. taikyti metakogniciją.
 
-Tai paprasta metakognicijos forma, kai sistema gali koreguoti savo samprotavimo procesą remdamasi vidiniais atsiliepimais.
+Tai paprasta metakognicijos forma, kai sistema gali koreguoti savo samprotavimo procesą, remdamasi vidiniais atsiliepimais.
 
 ### Išvada
 
-Metakognicija yra galingas įrankis, galintis gerokai išplėsti DI agentų galimybes. Įtraukdami metakognityvinius procesus, galite kurti protingesnius, lengviau prisitaikančius ir efektyvesnius agentus. Pasinaudokite papildomais ištekliais ir toliau tyrinėkite įdomų DI agentų metakognicijos pasaulį.
+Metakognicija yra galingas įrankis, galintis gerokai išplėsti DI agentų galimybes. Įtraukdami metakognityvinius procesus galite kurti išmanesnius, lengviau prisitaikančius ir efektyvesnius agentus. Pasinaudokite papildomais ištekliais ir toliau tyrinėkite įdomų DI agentų metakognicijos pasaulį.
 
 ### Turite daugiau klausimų apie metakognicijos projektavimo šabloną?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), susipažinkite su kitais besimokančiaisiais, dalyvaukite konsultacijose ir gaukite atsakymus į klausimus apie DI agentus.
+Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ir susipažinkite su kitais besimokančiaisiais, dalyvaukite konsultacijose bei gaukite atsakymus į klausimus apie DI agentus.
 
 ## Ankstesnė pamoka
 

@@ -2,70 +2,70 @@
 
 ## 📋 Oppimistavoitteet
 
-Käytä Microsoft Agent Frameworkia ja versioitua Microsoft Foundry -agenttia vastataksesi matkavakuutusta koskevaan kysymykseen toimitetun `document.md` perusteella.
+Käytä Microsoft Agent Frameworkia ja versioitua Microsoft Foundry -agenttia vastataksesi toimitetun `document.md`.
 
-- Lataa asiakirja ja odota, kunnes sen indeksointi vektoritietovarastoon on valmis.
-- Anna agentille kyseiseen tietovarastoon rajattu File Search -työkalu.
-- Pyydä vastausta, jossa on lähdeviitteet. Kokeile aiheeseen liittymätöntä kysymystä ja katso, noudattaako agentti ohjettaan kieltäytyä vastaamasta.
-- Poista ladattu tiedosto, tietovarasto ja agentin versio harjoituksen jälkeen.
+- Lataa asiakirja ja odota, että sen indeksointi vektoritallennukseen valmistuu.
+- Anna agentille File Search -työkalu, jonka käyttö rajataan kyseiseen tallennukseen.
+- Pyydä lähdeviitteillä varustettua vastausta. Kokeile asiaankuulumatonta kysymystä ja katso, kieltäytyykö agentti ohjeensa mukaisesti vastaamasta.
+- Poista ladattu tiedosto, tallennus ja agenttiversio harjoituksen jälkeen.
 
 ## 🎯 Yritystason RAG-arkkitehtuuri
 
-### Yritysympäristön keskeiset osat
-- **Microsoft Foundry**: Hallittu yritystason tekoälyalusta, jossa on tietoturva- ja vaatimustenmukaisuusominaisuudet
-- **Versioidut agentit**: Foundry-agentin deklaratiivinen määritys liittää File Searchin tämän suorituksen vektoritietovarastoon
-- **Vektoritietovaraston hallinta**: Yritystason asiakirjojen indeksointi ja haku
-- **Identiteetin integrointi**: Microsoft Entra ID -todennus ja roolipohjainen käyttöoikeuksien hallinta
+### Yritystason keskeiset komponentit
+- **Microsoft Foundry**: Hallittu yrityskäyttöön tarkoitettu tekoälyalusta, jossa on tietoturva- ja vaatimustenmukaisuusominaisuudet
+- **Versioidut agentit**: Foundry-agentin deklaratiivinen määrittely kytkee File Searchin tämän suorituskerran vektoritallennukseen
+- **Vektoritallennuksen hallinta**: Yritystason asiakirjojen indeksointi ja haku
+- **Identiteetti-integraatio**: Microsoft Entra ID -todennus ja roolipohjainen käyttöoikeuksien hallinta
 
-### .NET-ympäristön edut
-- **Tyyppiturvallisuus**: RAG-toimintojen ja tietorakenteiden tarkistus käännösaikana
-- **Asynkroninen suorituskyky**: Asiakirjojen käsittely ja hakutoiminnot eivät estä muuta suoritusta
-- **Muistinhallinta**: Resurssien tehokas käyttö suurissa asiakirjakokoelmissa
-- **Integrointimallit**: Azure-palveluiden natiivi integrointi riippuvuusinjektion avulla
+### .NETin edut yrityskäytössä
+- **Tyyppiturvallisuus**: RAG-toimintojen ja tietorakenteiden käännösaikainen validointi
+- **Asynkroninen suorituskyky**: Asiakirjojen käsittely ja haku ilman kutsuvan säikeen estymistä
+- **Muistinhallinta**: Suurten asiakirjakokoelmien resurssien tehokas käyttö
+- **Integraatiomallit**: Azure-palveluiden natiivi integraatio riippuvuusinjektion avulla
 
 ## 🏗️ Tekninen arkkitehtuuri
 
-### Yritystason RAG-putki
+### Yritystason RAG-prosessi
 ```
 Upload document → Index in vector store → Bind store to agent version
 User question → Project Responses API → File Search → Grounded answer
 ```
 
-### .NET-ympäristön keskeiset osat
-- **Azure.AI.Projects**: Luo versioitu agentti ja hanki projektikohtaiset tiedosto-, vektoritietovarasto- ja Responses-asiakasohjelmat.
-- **Azure.Identity**: Käytä `AzureCliCredential`-komentoa `az login`-komennon jälkeen.
-- **Microsoft Agent Framework**: Sovita versioon sidottu Responses-asiakasohjelma `AIAgent`-muotoon ja esitä kysymys `AgentSession`-muodossa.
+### .NETin keskeiset komponentit
+- **Azure.AI.Projects**: Luo versioitu agentti ja hanki projektiin rajatut tiedosto-, vektoritallennus- ja Responses-asiakasoliot.
+- **Azure.Identity**: Käytä `AzureCliCredential` jälkeen `az login`.
+- **Microsoft Agent Framework**: Sovita versioon sidottu Responses-asiakasolio käytettäväksi `AIAgent` ja esitä kysymys `AgentSession`.
 
-## 🔧 Yritysominaisuudet ja niiden edut
+## 🔧 Yritystason ominaisuudet ja edut
 
-Tietoturvaa, skaalautuvuutta ja käyttöönottoa käsittelevissä osioissa kuvataan huomioon otettavia asioita tämän esimerkin laajentamisessa, ei demon toteuttamia hallintakeinoja.
+Tietoturvaa, skaalausta ja käyttöönottoa käsittelevissä osioissa kuvataan näkökohtia tämän esimerkin laajentamiseen, ei demon toteuttamia hallintatoimia.
 
 ### Tietoturva ja vaatimustenmukaisuus
-- **Microsoft Entra ID -integrointi**: Yritystason identiteetinhallinta ja todennus
-- **Roolipohjaiset käyttöoikeudet**: Tarkasti rajatut käyttöoikeudet asiakirjoihin ja toimintoihin
-- **Tietosuoja**: Arkaluonteisten asiakirjojen salaus levossa ja siirron aikana
-- **Tarkastusloki**: Kattava toimintojen seuranta vaatimustenmukaisuutta varten
+- **Microsoft Entra ID -integraatio**: Yrityksen identiteetinhallinta ja todennus
+- **Roolipohjaiset käyttöoikeudet**: Asiakirjojen käytön ja toimintojen tarkkarajaiset käyttöoikeudet
+- **Tietosuoja**: Arkaluonteisten asiakirjojen salaus tallennettaessa ja siirrettäessä
+- **Tarkastusloki**: Kattava toimintojen seuranta vaatimustenmukaisuuden tarpeisiin
 
 ### Suorituskyky ja skaalautuvuus
-- **Yhteyksien allas**: Azure-palveluyhteyksien tehokas hallinta
-- **Asynkroninen käsittely**: Toiminnot eivät estä muuta suoritusta suuren läpimenon tilanteissa
+- **Yhteyksien yhdistäminen**: Azure-palveluyhteyksien tehokas hallinta
+- **Asynkroninen käsittely**: Toiminnot, jotka eivät estä suoritusta suuren läpimenon tilanteissa
 - **Välimuististrategiat**: Usein käytettyjen asiakirjojen älykäs välimuistitus
-- **Kuormantasaus**: Hajautettu käsittely laajamittaisissa käyttöönotoissa
+- **Kuormantasaus**: Hajautettu käsittely suurissa käyttöönotoissa
 
 ### Hallinta ja valvonta
-- **Kuntotarkistukset**: RAG-järjestelmän osien sisäänrakennettu valvonta
-- **Suorituskykymittarit**: Yksityiskohtainen analytiikka haun laadusta ja vasteajoista
+- **Kuntotarkistukset**: RAG-järjestelmän komponenttien sisäänrakennettu valvonta
+- **Suorituskykymittarit**: Yksityiskohtainen analytiikka haun laadusta ja vastausajoista
 - **Virheenkäsittely**: Kattava poikkeusten hallinta uudelleenyrityskäytäntöineen
-- **Määritysten hallinta**: Ympäristökohtaiset asetukset ja niiden tarkistus
+- **Kokoonpanon hallinta**: Ympäristökohtaiset asetukset ja niiden validointi
 
 ## ⚙️ Edellytykset ja käyttöönotto
 
-Suorita komento kohteesta `05-agentic-rag/code_samples`, jotta `document.md` ratkeaa oikein. Käytä muistikirjassa C#-ydintä (.NET Interactive). Kiinnitetyt SDK-paketit merkitsevät jotkin Responses- ja työkalutyypit kokeellisiksi; esimerkeissä nämä diagnostiikat otetaan käyttöön erikseen.
+Suorita kohteesta `05-agentic-rag/code_samples` niin, että `document.md` ratkeaa. Käytä muistikirjassa C# (.NET Interactive) -ydintä. Kiinnitetyt SDK-paketit merkitsevät osan Responses- ja työkalutyypeistä kokeellisiksi; esimerkeissä näihin diagnostiikkailmoituksiin suostutaan erikseen.
 
 **Kehitysympäristö:**
 - .NET 10 SDK tai uudempi
-- Visual Studio, jossa on .NET 10 -tuki, tai VS Code ja C#-laajennus
-- Azure-tilaus, jolla on Microsoft Foundry -käyttöoikeus
+- Visual Studio, jossa on .NET 10 -tuki, tai VS Code ja C-# laajennus
+- Azure-tilaus ja Microsoft Foundry -käyttöoikeus
 
 **Vaaditut NuGet-paketit:**
 ```xml
@@ -76,34 +76,34 @@ Suorita komento kohteesta `05-agentic-rag/code_samples`, jotta `document.md` rat
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Ympäristö ja käyttöoikeudet:** Kirjaudu sisään käyttäen `az login`-tunnistetietoja. Identiteetilläsi on oltava projektissa **Foundry User** -rooli, jotta voit luoda agentin version ja käyttää File Searchia. Vahvista projektin käyttöoikeus noudattamalla [Kurssin käyttöönotto-ohjeita](../../00-course-setup/README.md). Aseta nämä komentotulkin muuttujat tai lisää ne versionhallintaan jättämättömään `.env`-tiedostoon:
+**Ympäristö ja käyttöoikeudet:** Kirjaudu sisään komennolla `az login`. Identiteetilläsi on oltava projektissa **Foundry User** -rooli, jotta voit luoda agenttiversion ja käyttää File Searchia. Varmista projektin käyttöoikeudet noudattamalla ohjeita kohdassa [Kurssin käyttöönotto](../../00-course-setup/README.md) . Määritä nämä komentotulkin muuttujat tai lisää ne seuraamattomaan `.env`:
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-Käyttöönoton on tuettava Responses- ja File Search -toimintoja. Sovellus lataa vain toimitetun `document.md`-tiedoston, odottaa indeksoinnin valmistumista ja tekee sitten kyselyn luomallaan versiolla. Se yrittää poistaa kyseisen version, vektoritietovaraston ja ladatun tiedoston kohdassa `finally`. Jos suoritus keskeytyy, tarkista projektista jäljelle jääneet resurssit.
+Käyttöönoton on tuettava Responses- ja File Search -toimintoja. Sovellus lataa vain toimitetun `document.md`-tiedoston, odottaa indeksoinnin valmistumista ja tekee sitten kyselyn luomallaan versiolla. Se yrittää poistaa kyseisen version, vektoritallennuksen ja ladatun tiedoston `finally`-hakemistossa. Jos suoritus keskeytyy, tarkista, onko projektiin jäänyt ylimääräisiä resursseja.
 
 ## 📊 Yritystason RAG-mallit
 
-### Asiakirjojen hallintamallit
+### Asiakirjahallinnan mallit
 - **Joukkolataus**: Suurten asiakirjakokoelmien tehokas käsittely
 - **Inkrementaaliset päivitykset**: Asiakirjojen lisääminen ja muokkaaminen reaaliajassa
 - **Versiohallinta**: Asiakirjojen versiointi ja muutosten seuranta
-- **Metatietojen hallinta**: Monipuoliset asiakirjamääritteet ja taksonomia
+- **Metatietojen hallinta**: Monipuoliset asiakirjamääritteet ja luokittelu
 
 ### Haku- ja noutomallit
-- **Yhdistelmähaku**: Semanttisen haun ja avainsanahaun yhdistäminen parhaiden tulosten saamiseksi
+- **Yhdistelmähaku**: Semanttisen haun ja avainsanahaun yhdistäminen optimaalisten tulosten saamiseksi
 - **Fasettihaku**: Moniulotteinen suodatus ja luokittelu
-- **Relevanssin säätö**: Mukautetut pisteytysalgoritmit toimialakohtaisiin tarpeisiin
-- **Tulosten järjestäminen**: Edistynyt järjestäminen liiketoimintalogiikkaa hyödyntäen
+- **Relevanssin hienosäätö**: Mukautetut pisteytysalgoritmit toimialakohtaisiin tarpeisiin
+- **Tulosten järjestäminen**: Edistynyt järjestäminen ja liiketoimintalogiikan integrointi
 
 ### Tietoturvamallit
-- **Asiakirjakohtainen tietoturva**: Tarkasti rajattu käyttöoikeuksien hallinta asiakirjakohtaisesti
-- **Tietojen luokittelu**: Arkaluonteisuuden automaattinen merkitseminen ja tietojen suojaus
+- **Asiakirjakohtainen tietoturva**: Asiakirjakohtainen tarkkarajainen käyttöoikeuksien hallinta
+- **Tietojen luokittelu**: Automaattinen arkaluonteisuusmerkintä ja suojaus
 - **Tarkastusketjut**: Kaikkien RAG-toimintojen kattava lokikirjaus
-- **Yksityisyyden suoja**: Henkilötietojen tunnistus ja peittäminen
+- **Yksityisyyden suoja**: Henkilötietojen tunnistus- ja peittomahdollisuudet
 
 ## 🔒 Yritystason tietoturvaominaisuudet
 
@@ -112,9 +112,9 @@ Käyttöönoton on tuettava Responses- ja File Search -toimintoja. Sovellus lata
 
 ### Tietosuoja
 - **Salaus**: Asiakirjojen ja hakuindeksien päästä päähän -salaus
-- **Käyttöoikeuksien hallinta**: Microsoft Entra ID -integrointi käyttäjien ja ryhmien käyttöoikeuksia varten
-- **Tietojen sijainti**: Maantieteellisen tietojen sijainnin hallinta vaatimustenmukaisuuden varmistamiseksi
-- **Varmuuskopiointi ja palautus**: Automaattiset varmuuskopiointi- ja palautustoiminnot
+- **Käyttöoikeuksien hallinta**: Microsoft Entra ID:n integrointi käyttäjä- ja ryhmäkäyttöoikeuksien hallintaan
+- **Tietojen sijainti**: Maantieteellistä tietojen sijaintia koskevat vaatimustenmukaisuuden hallintakeinot
+- **Varmuuskopiointi ja palautus**: Automaattiset varmuuskopiointi- ja palautumistoiminnot
 
 ## 📈 Suorituskyvyn optimointi
 
@@ -128,34 +128,34 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 ```
 
 ### Muistinhallinta
-- **Virtauskäsittely**: Suurten asiakirjojen käsittely ilman muistiongelmia
-- **Resurssien allas**: Kalliiden resurssien tehokas uudelleenkäyttö
+- **Tietojen käsittely virtoina**: Käsittele suuria asiakirjoja ilman muistiongelmia
+- **Resurssien yhdistäminen**: Kalliiden resurssien tehokas uudelleenkäyttö
 - **Roskienkeruu**: Optimoidut muistinvarausmallit
 - **Yhteyksien hallinta**: Azure-palveluyhteyksien elinkaaren asianmukainen hallinta
 
 ### Välimuististrategiat
 - **Kyselyvälimuisti**: Usein suoritettujen hakujen välimuistitus
-- **Asiakirjavälimuisti**: Usein käytettyjen asiakirjojen välimuistitus muistiin
-- **Indeksivälimuisti**: Vektori-indeksin välimuistin optimointi
+- **Asiakirjavälimuisti**: Usein käytettyjen asiakirjojen välimuistitus muistissa
+- **Indeksivälimuisti**: Optimoitu vektori-indeksin välimuistitus
 - **Tulosvälimuisti**: Luotujen vastausten älykäs välimuistitus
 
 ## 📊 Yritystason käyttötapaukset
 
-### Tiedonhallinta
-- **Yrityswiki**: Älykäs haku yrityksen tietämyskannoista
-- **Käytännöt ja menettelytavat**: Automaattinen vaatimustenmukaisuus- ja menettelyohjeistus
-- **Koulutusmateriaalit**: Älykäs tuki oppimiseen ja osaamisen kehittämiseen
-- **Tutkimustietokannat**: Tieteellisten ja tutkimusjulkaisujen analysointijärjestelmät
+### Tietämyksen hallinta
+- **Yrityksen wiki**: Älykäs haku yrityksen tietämyskannoista
+- **Käytännöt ja menettelyt**: Automaattinen vaatimustenmukaisuus- ja menettelyohjeistus
+- **Koulutusmateriaalit**: Älykäs oppimisen ja kehittymisen tuki
+- **Tutkimustietokannat**: Tieteellisten ja tutkimusartikkelien analysointijärjestelmät
 
 ### Asiakastuki
 - **Tuen tietämyskanta**: Automaattiset asiakaspalveluvastaukset
 - **Tuotedokumentaatio**: Älykäs tuotetietojen haku
-- **Vianmääritysoppaat**: Tilannekohtainen apu ongelmien ratkaisemiseen
-- **UKK-järjestelmät**: Dynaamisten usein kysyttyjen kysymysten luominen asiakirjakokoelmista
+- **Vianmääritysoppaat**: Kontekstuaalinen ongelmanratkaisun tuki
+- **UKK-järjestelmät**: Dynaaminen UKK:n luonti asiakirjakokoelmista
 
-### Sääntelyn noudattaminen
-- **Oikeudellisten asiakirjojen analyysi**: Sopimusten ja oikeudellisten asiakirjojen älykäs analysointi
-- **Vaatimustenmukaisuuden valvonta**: Sääntelyvaatimusten automaattinen tarkistaminen
+### Säädösten noudattaminen
+- **Oikeudellisten asiakirjojen analysointi**: Sopimusten ja oikeudellisten asiakirjojen älykäs käsittely
+- **Vaatimustenmukaisuuden valvonta**: Säädösten noudattamisen automaattinen tarkistus
 - **Riskien arviointi**: Asiakirjoihin perustuva riskianalyysi ja raportointi
 - **Tarkastusten tuki**: Älykäs asiakirjahaku tarkastuksia varten
 
@@ -165,15 +165,15 @@ await foreach (var document in documentStream.AsAsyncEnumerable())
 - **Application Insights**: Yksityiskohtainen telemetria ja suorituskyvyn valvonta
 - **Mukautetut mittarit**: Liiketoimintakohtaisten KPI-mittareiden seuranta ja hälytykset
 - **Hajautettu jäljitys**: Pyyntöjen päästä päähän -seuranta palveluiden välillä
-- **Kuntokoontinäytöt**: Järjestelmän kunnon ja suorituskyvyn reaaliaikainen visualisointi
+- **Kuntokoontinäytöt**: Järjestelmän kunnon ja suorituskyvyn visualisointi reaaliajassa
 
 ### Skaalautuvuus ja luotettavuus
-- **Automaattinen skaalautuminen**: Automaattinen skaalaus kuormituksen ja suorituskykymittareiden perusteella
-- **Korkea käytettävyys**: Monialuekäyttöönotto ja vikasietoisuus
-- **Kuormitustestaus**: Suorituskyvyn varmennus yritystason kuormitusolosuhteissa
-- **Hätäpalautus**: Automaattiset varmuuskopiointi- ja palautusmenettelyt
+- **Automaattinen skaalaus**: Automaattinen skaalaus kuormituksen ja suorituskykymittareiden perusteella
+- **Korkea käytettävyys**: Monialueinen käyttöönotto ja vikasietotoiminnot
+- **Kuormitustestaus**: Suorituskyvyn validointi yritystason kuormituksella
+- **Hätäpalautuminen**: Automaattiset varmuuskopiointi- ja palautusmenettelyt
 
-Oletko valmis rakentamaan yritystason RAG-järjestelmiä, jotka pystyvät käsittelemään arkaluonteisia asiakirjoja laajassa mittakaavassa? Suunnitellaan älykkäitä tietojärjestelmiä yrityksille! 🏢📖✨
+Valmis rakentamaan yritystason RAG-järjestelmiä, jotka käsittelevät arkaluonteisia asiakirjoja suuressa mittakaavassa? Suunnitellaan älykkäitä yrityksen tietämysjärjestelmiä! 🏢📖✨
 
 ## Koodin toteutus
 
@@ -189,20 +189,20 @@ chmod +x 05-dotnet-agent-framework.cs
 ./05-dotnet-agent-framework.cs
 ```
 
-Tai käytä suoraan komentoa `dotnet run`:
+Tai käytä `dotnet run` suoraan:
 
 ```bash
 dotnet run 05-dotnet-agent-framework.cs
 ```
 
-Koodi havainnollistaa seuraavia vaiheita:
+Koodi havainnollistaa seuraavia asioita:
 
-1. **Pakettien asennus**: Azure AI Agents -sovelluksen tarvitsemien NuGet-pakettien asennus
+1. **Pakettien asennus**: Azure AI Agentsin vaadittujen NuGet-pakettien asentaminen
 2. **Ympäristön määritys**: Microsoft Foundry -päätepisteen ja malliasetusten lataaminen
 3. **Asiakirjan lataus**: Asiakirjan lataaminen RAG-käsittelyä varten
-4. **Vektoritietovaraston luominen**: Vektoritietovaraston luominen semanttista hakua varten
-5. **Agentin määritys**: Tekoälyagentin määrittäminen tiedostohakutoiminnoilla
-6. **Kyselyn suorittaminen**: Kyselyjen suorittaminen ladattua asiakirjaa vasten
+4. **Vektoritallennuksen luonti**: Vektoritallennuksen luonti semanttista hakua varten
+5. **Agentin määritys**: Tekoälyagentin määritys tiedostohakutoiminnoilla
+6. **Kyselyn suoritus**: Kyselyjen suorittaminen ladattua asiakirjaa vasten
 
 ---
 

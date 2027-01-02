@@ -1,13 +1,13 @@
 # Gabay sa Integrasyon ng MCP Server
 
 ## Mga Kinakailangan
-- Nakainstall na Node.js (bersyon 14 o mas mataas)
-- npm package manager
-- Python environment na may mga kinakailangang dependencies
+- Naka-install ang Node.js (bersyon 14 o mas mataas)
+- package manager na npm
+- Kapaligiran ng Python na may mga kinakailangang dependency
 
-## Mga Hakbang sa Setup
+## Mga Hakbang sa Pag-setup
 
-1. **I-install ang MCP Server Package**
+1. **I-install ang Package ng MCP Server**
    ```bash
    npm install -g @modelcontextprotocol/server-github
    ```
@@ -15,61 +15,63 @@
 2. **Simulan ang MCP Server**
    ```bash
    npx @modelcontextprotocol/server-github
-   ```  
-   Dapat magsimula ang server at magpakita ng connection URL.
+   ```
+   Dapat magsimula ang server at magpakita ng URL ng koneksyon.
 
 3. **I-verify ang Koneksyon**
-   - Hanapin ang icon ng plug (🔌) sa iyong Chainlit interface  
-   - Dapat lumitaw ang numero (1) sa tabi ng plug icon na nagpapahiwatig ng matagumpay na koneksyon  
-   - Ang console ay dapat magpakita ng: "GitHub plugin setup completed successfully" (kasama ang iba pang status lines)
+   - Hanapin ang icon ng plug (🔌) sa iyong interface ng Chainlit
+   - Isang numero (1) ay dapat lumitaw sa tabi ng icon ng plug na nagpapahiwatig na matagumpay ang koneksyon
+   - Dapat ipakita ng console ang: "GitHub plugin setup completed successfully" (kasama ang mga karagdagang linya ng status)
 
-## Pag-aayos ng Problema
+## Pag-troubleshoot
 
-### Karaniwang Isyu
+### Mga Karaniwang Isyu
 
-1. **Port Conflict**
+1. **Salungatan sa Port**
    ```bash
    Error: listen EADDRINUSE: address already in use
-   ```  
-   Solusyon: Palitan ang port gamit ang:  
+   ```
+   Solusyon: Baguhin ang port gamit ang:
    ```bash
    npx @modelcontextprotocol/server-github --port 3001
    ```
 
-2. **Mga Isyu sa Authentication**
-   - Siguraduhing maayos ang pagkaka-configure ng GitHub credentials  
-   - Suriin kung ang .env file ay naglalaman ng mga kinakailangang token  
+2. **Mga Isyu sa Pagpapatotoo**
+   - Tiyaking wastong na-configure ang mga kredensyal ng GitHub
+   - Tiyaking nasa .env file ang mga kinakailangang token
    - I-verify ang access sa GitHub API
 
-3. **Nabigong Koneksyon**
-   - Siguraduhing tumatakbo ang server sa inaasahang port  
-   - Suriin ang mga setting ng firewall  
-   - I-verify kung ang Python environment ay may mga kinakailangang package
+3. **Nabigo ang Koneksyon**
+   - Kumpirmahing tumatakbo ang server sa inaasahang port
+   - Suriin ang mga setting ng firewall
+   - I-verify na may mga kinakailangang package ang kapaligiran ng Python
 
 ## Pag-verify ng Koneksyon
 
-Ang iyong MCP server ay maayos na nakakonekta kapag:  
-1. Ang console ay nagpapakita ng "GitHub plugin setup completed successfully"  
-2. Ang connection logs ay nagpapakita ng "✓ MCP Connection Status: Active"  
-3. Gumagana ang mga utos ng GitHub sa chat interface
+Maayos na nakakonekta ang iyong MCP server kapag:
+1. Ipinapakita ng console ang "GitHub plugin setup completed successfully"
+2. Ipinapakita ng mga log ng koneksyon ang "✓ MCP Connection Status: Active"
+3. Gumagana ang mga command ng GitHub sa interface ng chat
 
-## Mga Environment Variable
+## Mga Variable ng Kapaligiran
 
-Kinakailangan sa iyong .env file:  
+Kinakailangan sa iyong .env file:
 ```
 GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
 ```
 
-## Pagsubok ng Koneksyon
+## Pagsubok sa Koneksyon
 
-Magpadala ng test message sa chat:  
+Ipadala ang test message na ito sa chat:
 ```
 Show me the repositories for username: [GitHub Username]
-```  
-Ang matagumpay na tugon ay magpapakita ng impormasyon ng repository.
+```
+Magpapakita ng impormasyon tungkol sa repositoryo ang matagumpay na tugon.
 
 ---
 
-**Paunawa**:  
-Ang dokumentong ito ay isinalin gamit ang AI translation service na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't sinisikap naming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa kanyang katutubong wika ang dapat ituring na opisyal na sanggunian. Para sa mahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na maaaring magmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

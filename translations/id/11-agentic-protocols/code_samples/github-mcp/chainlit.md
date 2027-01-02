@@ -1,19 +1,21 @@
-# Selamat Datang di Chainlit! 🚀🤖
+# Selamat datang di Chainlit! 🚀🤖
 
-Hai, Developer! 👋 Kami senang menyambut Anda. Chainlit adalah alat yang kuat yang dirancang untuk membantu Anda membuat prototipe, debug, dan berbagi aplikasi yang dibangun di atas LLMs.
+Halo, Developer! 👋 Kami senang Anda bergabung. Chainlit adalah alat canggih yang dirancang untuk membantu Anda membuat prototipe, men-debug, dan membagikan aplikasi yang dibangun di atas LLM.
 
 ## Tautan Berguna 🔗
 
-- **Dokumentasi:** Mulai dengan [Dokumentasi Chainlit](https://docs.chainlit.io) kami yang komprehensif 📚
-- **Komunitas Discord:** Bergabunglah dengan [Chainlit Discord](https://discord.gg/k73SQ3FyUh) kami yang ramah untuk bertanya, berbagi proyek, dan terhubung dengan pengembang lainnya! 💬
+- **Dokumentasi:** Mulailah dengan panduan komprehensif kami di [Dokumentasi Chainlit](https://docs.chainlit.io) 📚
+- **Komunitas Discord:** Bergabunglah dengan komunitas kami yang ramah di [Chainlit Discord](https://discord.gg/k73SQ3FyUh) untuk mengajukan pertanyaan, membagikan proyek Anda, dan terhubung dengan pengembang lain! 💬
 
-Kami tidak sabar untuk melihat apa yang Anda buat dengan Chainlit! Selamat coding! 💻😊
+Kami tak sabar melihat apa yang Anda buat dengan Chainlit! Selamat berkarya! 💻😊
 
-## Layar Sambutan
+## Layar sambutan
 
-Untuk mengubah layar sambutan, edit file `chainlit.md` di root proyek Anda. Jika Anda tidak ingin layar sambutan, cukup kosongkan file ini.
+Untuk mengubah layar sambutan, edit `chainlit.md` file di direktori utama proyek Anda. Jika Anda tidak ingin menggunakan layar sambutan, biarkan file ini kosong.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan layanan penerjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berusaha untuk memberikan hasil yang akurat, harap diingat bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang otoritatif. Untuk informasi yang bersifat kritis, disarankan menggunakan jasa penerjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan layanan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Meskipun kami berupaya untuk mencapai akurasi, harap diketahui bahwa terjemahan otomatis mungkin mengandung kesalahan atau ketidakakuratan. Dokumen asli dalam bahasa aslinya harus dianggap sebagai sumber yang sah. Untuk informasi penting, disarankan menggunakan terjemahan profesional oleh manusia. Kami tidak bertanggung jawab atas kesalahpahaman atau penafsiran yang keliru yang timbul dari penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

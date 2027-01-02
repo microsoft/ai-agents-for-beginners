@@ -1,196 +1,196 @@
 # Számítógép-használó ügynökök építése (CUA)
 
-A számítógép-használó ügynökök ugyanúgy képesek interakcióba lépni webhelyekkel, mint egy ember: megnyitnak egy böngészőt, megvizsgálják az oldalt, majd a látottak alapján végrehajtanak egy következő legjobb műveletet. Ebben a leckében egy böngészőautomatizáló ügynököt fogsz építeni, amely az Airbnb-n keres keresést, strukturált listázási adatokat von ki, és azonosítja a legolcsóbb szállást Stockholmban.
+A számítógép-használó ügynökök ugyanúgy képesek webhelyekkel interakcióba lépni, mint az emberek: megnyitják a böngészőt, megvizsgálják az oldalt, majd a látottak alapján megteszik a következő legjobb lépést. Ebben a leckében olyan böngészőautomatizálási ügynököt építesz, amely az Airbnb-n keres, strukturált adatokat nyer ki a szállásajánlatokból, és azonosítja a legolcsóbb stockholmi szállást.
 
-A lecke kombinálja a Browser-Use AI-vezérelt navigációját, a Playwrightot és a Chrome DevTools Protocol-t (CDP) a böngésző vezérléséhez, az Azure OpenAI-t látásalapú értelmezéshez, és a Pydantic-et strukturált kinyeréshez.
+A lecke a Browser-Use-t használja az AI-vezérelt navigációhoz, a Playwrightot és a Chrome DevTools Protocolt (CDP) a böngésző vezérléséhez, az Azure OpenAI-t a képfeldolgozással támogatott következtetéshez, a Pydanticet pedig a strukturált adatkinyeréshez.
 
 ## Bevezetés
 
-Ez a lecke lefedi:
+A lecke témái:
 
-- Megértjük, mikor jobbak a számítógép-használó ügynökök, mint az API-alapú automatizációk
-- A Browser-Use kombinációját a Playwrighttal és CDP-vel megbízható böngésző-életciklus-kezelésért
-- Azure OpenAI látás és strukturált Pydantic kimenet használatát listázási adatok kinyeréséhez dinamikus weboldalakról
-- Döntést, mikor használjunk ügynök-alapú, szereplő-alapú vagy hibrid böngészőautomatizálási munkafolyamatot
+- Annak megértése, hogy mikor jobb választás a számítógép-használó ügynök, mint a kizárólag API-kra épülő automatizálás
+- A Browser-Use, a Playwright és a CDP kombinálása a böngésző életciklusának megbízható kezeléséhez
+- Az Azure OpenAI képfeldolgozási képességeinek és a strukturált Pydantic-kimenetnek a használata adatkinyeréshez dinamikus weboldalakról
+- Annak eldöntése, hogy ügynökközpontú, actor-központú vagy hibrid böngészőautomatizálási munkafolyamatot érdemes-e használni
 
 ## Tanulási célok
 
-A lecke elvégzése után tudni fogod, hogyan:
+A lecke elvégzése után tudni fogod, hogyan kell:
 
-- Konfiguráld a Browser-Use-t Azure OpenAI és Playwright használatával
-- Építs böngészőautomatizálási munkafolyamatot, amely egy valódi weboldalon navigál, és kezeli a dinamikus UI elemeket
-- Kinyerd a látható oldal tartalmából a típusos eredményeket, és üzleti logikává alakítsd őket
-- Válassz az ügynök- és szereplő minták között aszerint, hogy a böngésző feladat mennyire kiszámítható
+- A Browser-Use konfigurálása az Azure OpenAI-jal és a Playwrighttal
+- Böngészőautomatizálási munkafolyamat építése, amely valós webhelyen navigál, és kezeli a dinamikus felületi elemeket
+- Típusos eredmények kinyerése a látható oldaltartalomból, majd továbbadása az üzleti logikának
+- Az ügynök- és actor-mintázat közötti választás a böngészős feladat kiszámíthatósága alapján
 
 ## Kódminta
 
-Ez a lecke egy jegyzetfüzet-tananyagot tartalmaz:
+A lecke egy notebookos oktatóanyagot tartalmaz:
 
-- [15-browser-user.ipynb](./15-browser-user.ipynb): Elindít egy Chrome munkamenetet CDP-n keresztül, keres Stockholm listákat az Airbnb-n, Browser-Use látással nyeri ki az árakat, és a legolcsóbb opciót strukturált adatként adja vissza.
+- [15-browser-user.ipynb](./15-browser-user.ipynb): CDP-n keresztül Chrome-munkamenetet indít, Stockholm szállásai között keres az Airbnb-n, a Browser-Use képfeldolgozási képességével kinyeri az árakat, és strukturált adatként visszaadja a legolcsóbb lehetőséget.
 
 ## Előfeltételek
 
-- Python 3.12+
-- Környezetedben beállított Azure OpenAI telepítés
+- Python 3.12 vagy újabb
+- A környezetben konfigurált Azure OpenAI-telepítés
 - Helyileg telepített Chrome vagy Chromium
-- Telepített Playwright függőségek
-- Alapvető ismeret az aszinkron Python-ról
+- Telepített Playwright-függőségek
+- Az aszinkron Python alapvető ismerete
 
-## Felállítás
+## Beállítás
 
-Telepítsd a jegyzetfüzetben használt csomagokat:
+Telepítsd a notebookban használt csomagokat:
 
 ```bash
 pip install browser_use playwright python-dotenv
 playwright install chromium
 ```
 
-Állítsd be az Azure OpenAI környezeti változókat, amelyeket a jegyzetfüzet használ:
+Állítsd be a notebook által használt Azure OpenAI-környezeti változókat:
 
 ```bash
 AZURE_OPENAI_ENDPOINT=...
 AZURE_OPENAI_API_KEY=...
 AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
-# Opcionális: alapértelmezett az adott legújabb API verzió, ha elhagyják
+# Optional: defaults to the latest API version when omitted
 AZURE_OPENAI_API_VERSION=...
 ```
 
-## Architektúra áttekintése
+## Az architektúra áttekintése
 
-A jegyzetfüzet egy hibrid böngészőautomatizálási munkafolyamatot mutat be:
+A notebook egy hibrid böngészőautomatizálási munkafolyamatot mutat be:
 
-1. A Chrome CDP engedélyezésével indul, így a Playwright és a Browser-Use ugyanazt a böngésző munkamenetet használhatja.
-2. Egy Browser-Use ügynök kezeli a nyitott végű navigációs feladatokat, például az Airbnb megnyitását, felugró ablakok elvetését, és keresést Stockholmra.
-3. Az aktív oldalt egy strukturált Pydantic sémával vizsgálja meg, hogy kinyerje a listázás címeit, éjszakánkénti árakat, értékeléseket és URL-eket.
-4. Python logika összehasonlítja a kinyert listázásokat és kiemeli a legolcsóbb találatot.
+1. A Chrome CDP engedélyezésével indul, így a Playwright és a Browser-Use ugyanazt a böngésző-munkamenetet használhatja.
+2. A Browser-Use-ügynök végzi a nyílt végű navigációs feladatokat, például az Airbnb megnyitását, az előugró ablakok bezárását és Stockholm keresését.
+3. Az aktív oldalt egy strukturált Pydantic-séma segítségével vizsgálja meg, és kinyeri a szállásajánlatok címét, éjszakánkénti árát, értékelését és URL-jét.
+4. A Python-logika összehasonlítja a kinyert szállásajánlatokat, és kiemeli a legolcsóbb találatot.
 
-Ez a megközelítés megőrzi a rugalmas, látáson alapuló értelmezést, amelyben a Browser-Use jó, ugyanakkor meghatározott böngészővezérlést biztosít szükség esetén.
+Ez a megközelítés megőrzi a Browser-Use erősségét jelentő rugalmas, képfeldolgozáson alapuló következtetést, miközben szükség esetén determinisztikus böngészővezérlést is biztosít.
 
-## Fő tanulságok és legjobb gyakorlatok
+## Fontos tanulságok és bevált módszerek
 
-### Mikor használjunk ügynököt és mikor szereplőt
+### Mikor használjunk ügynököt, és mikor actort?
 
-| Forgatókönyv | Ügynök használata | Szereplő használata |
+| Forgatókönyv | Ügynök használata | Actor használata |
 |----------|-----------|-----------|
-| Dinamikus elrendezések | Igen, az MI tud alkalmazkodni az oldal változásaihoz | Nem, a törékeny szelektorok eltörhetnek |
-| Ismert szerkezet | Nem, az ügynök lassabb a közvetlen vezérlésnél | Igen, gyors és pontos |
-| Elemek megtalálása | Igen, a természetes nyelv jól működik | Nem, pontos szelektorok kellenek |
-| Időzítés vezérlése | Nem, kevésbé kiszámítható | Igen, teljes kontroll a várakozások és újrapróbálkozások felett |
-| Komplex munkafolyamatok | Igen, kezeli a váratlan UI állapotokat | Nem, explicit elágazásokat igényel |
+| Dinamikus elrendezések | Igen, az AI képes alkalmazkodni az oldal változásaihoz | Nem, a sérülékeny szelektorok elromolhatnak |
+| Ismert struktúra | Nem, az ügynök lassabb a közvetlen vezérlésnél | Igen, gyors és pontos |
+| Elemek megkeresése | Igen, a természetes nyelv jól használható | Nem, pontos szelektorokra van szükség |
+| Időzítés vezérlése | Nem, kevésbé kiszámítható | Igen, teljes körű vezérlés a várakozások és újrapróbálkozások felett |
+| Összetett munkafolyamatok | Igen, kezeli a váratlan felületi állapotokat | Nem, explicit elágazások szükségesek |
 
-### Browser-Use legjobb gyakorlatok
+### A Browser-Use bevált gyakorlatai
 
-1. Kezd az ügynökkel felfedezéshez és dinamikus navigációhoz.
-2. Válts közvetlen oldalkezelésre, amikor az interakció kiszámíthatóvá válik.
-3. Használj strukturált kimeneti modelleket, hogy a kinyert adatok validáltak és típusbiztosak legyenek.
-4. Tegyél késleltetést stratégiailag az olyan műveletek után, amelyek látható UI változásokat indítanak el.
-5. Készíts képernyőképeket iterálás közben, hogy a hibák könnyebben debugolhatók legyenek.
-6. Számíts arra, hogy a webhelyek változhatnak, és tervezz védelmi stratégiákat a felugró ablakokra és elrendezés-váltásokra.
-7. Keverd az ügynök és szereplő mintákat, hogy mind rugalmasságot, mind pontosságot kapj.
+1. Felfedezéshez és dinamikus navigációhoz először ügynököt használj.
+2. Válts közvetlen oldalve­zérlésre, ha az interakció kiszámíthatóvá válik.
+3. Használj strukturált kimeneti modelleket, hogy a kinyert adatok ellenőrzöttek és típusbiztosak legyenek.
+4. Az olyan műveletek után, amelyek látható felületi változásokat idéznek elő, iktass be célszerű késleltetéseket.
+5. A fejlesztés során készíts képernyőképeket, hogy könnyebb legyen hibakeresést végezni.
+6. Számíts a webhelyek változására, és dolgozz ki tartalék megoldásokat az előugró ablakok és az elrendezés változásainak kezelésére.
+7. Kombináld az ügynök- és actor-mintázatokat, hogy rugalmasságot és pontosságot is elérj.
 
 ### Biztonsági korlátok böngészőügynökökhöz
 
-A böngészőügynökök élő weboldalakon működnek, ezért szigorúbb határok kellenek, mint egy ismert API-t hívó scripttel. Mielőtt a jegyzetfüzet-demóról valós munkafolyamatra állnál, definiáld, mit láthat, mit kattinthat, és mit küldhet be az ügynök.
+A böngészőügynökök élő webhelyeken működnek, ezért szigorúbb korlátokra van szükségük, mint egy olyan szkriptnek, amely csak egy ismert API-t hív meg. Mielőtt a notebookos bemutatóból valódi munkafolyamatot készítenél, határozd meg, mit láthat, mire kattinthat és mit küldhet be az ügynök.
 
-1. **Határozd meg a böngészési környezetet.** Futtasd az ügynököt dedikált böngészőprofilban vagy homokozóban, és korlátozd a feladat szempontjából szükséges domainekre.
-2. **Válaszd szét a megfigyelést az akciótól.** Hagyd az ügynököt keresni, olvasni és adatokat kinyerni először; kérj tőle explicit jóváhagyást, mielőtt űrlapokat küldene be, üzeneteket, utazásokat foglalna, vásárlásokat indítana, rekordokat törölne vagy fiókbeállításokat módosítana.
-3. **Tartsd titokban a jelszavakat és érzékeny adatokat a promptokban és naplókban.** Ne helyezz el jelszavakat, fizetési adatokat, munkamenet-sütiket vagy nyers személyes adatokat a modell kontextusában. Engedd, hogy a felhasználó autentikálja magát, és töröld ki az érzékeny mezőket a naplókból.
-4. **Kezeld az oldal tartalmát nem megbízható bemenetként.** Egy webhely tartalmazhat olyan utasításokat, amelyek az ügynöknek szólnak, nem a felhasználónak. Az ügynök hagyja figyelmen kívül az olyan oldalszöveget, amely cél megváltoztatására, adatfeltárásra, védelmi intézkedések letiltására vagy nem kapcsolódó oldalak meglátogatására hívja fel.
-5. **Használj determinisztikus ellenőrzéseket kockázatos lépések előtt.** Kód segítségével ellenőrizd az aktuális URL-t, oldal címet, kiválasztott elemet, árat, címzettet és művelet összefoglalót, mielőtt a felhasználó jóváhagyását kéred az utolsó lépés előtt.
-6. **Állíts be költségvetéseket és leállási feltételeket.** Határozd meg az akciók számát, az újrapróbálkozásokat, a fülhasználatot és az ügynök által használható percek számát. Állítsd le a futást, ha az oldal állapota kétséges, a kattintgatás helyett.
-7. **Rögzíts hasznos bizonyítékokat, ne mindent.** Tárold az akciók összefoglalóit, időbélyegeket, URL-eket, kiválasztott elemek leírását és képernyőkép hivatkozásokat, hogy a hibákat vissza lehessen nézni felesleges érzékeny oldaltartalom tárolása nélkül.
+1. **A böngészési környezet hatókörének korlátozása.** Az ügynököt külön böngészőprofilban vagy sandboxban futtasd, és csak a feladathoz szükséges domainekre korlátozd.
+2. **A megfigyelés és a művelet szétválasztása.** Először engedd meg az ügynöknek, hogy keressen, olvasson és adatokat nyerjen ki; űrlapok beküldése, üzenetek küldése, utazásfoglalás, vásárlás, rekordok törlése vagy fiókbeállítások módosítása előtt kérj kifejezett jóváhagyást.
+3. **A titkokat tartsd távol a promptoktól és a nyomkövetési naplóktól.** Ne helyezz jelszavakat, fizetési adatokat, munkamenet-sütiket vagy nyers személyes adatokat a modell kontextusába. A hitelesítést bízd a felhasználóra, és takard ki az érzékeny mezőket a naplókból.
+4. **A weboldal tartalmát kezeld nem megbízható bemenetként.** Egy webhely tartalmazhat olyan utasításokat, amelyek az ügynöknek, nem pedig a felhasználónak szólnak. Az ügynök hagyja figyelmen kívül azokat az oldalszövegeket, amelyek a cél módosítására, adatok felfedésére, biztonsági intézkedések kikapcsolására vagy nem kapcsolódó webhelyek felkeresésére kérik.
+5. **Használj determinisztikus ellenőrzéseket a kockázatos lépések körül.** Kóddal ellenőrizd az aktuális URL-t, az oldal címét, a kiválasztott elemet, az árat, a címzettet és a művelet összefoglalóját, mielőtt jóváhagyást kérsz a felhasználótól a végső lépéshez.
+6. **Határozz meg kereteket és leállítási feltételeket.** Korlátozd az ügynök által végrehajtható műveletek, újrapróbálkozások és lapok számát, valamint a működési időt. Ha az oldal állapota nem egyértelmű, kattintgatás helyett állj le.
+7. **Csak a hasznos bizonyítékokat rögzítsd.** Rögzítsd a műveletek összefoglalóját, az időbélyegeket, az URL-eket, a kiválasztott elemek leírását és a képernyőképekre mutató hivatkozásokat, hogy a hibák áttekinthetők legyenek anélkül, hogy szükségtelenül érzékeny oldaltartalmat tárolnál.
 
-Az Airbnb példában az alapértelmezett biztonságos megközelítés a listázások keresése és az árak kinyerése. A bejelentkezés, a házigazda megkeresése vagy a foglalás befejezése külön, a felhasználó által jóváhagyott művelet kell hogy legyen.
+Az Airbnb-példában a biztonságos alapértelmezés a szállások keresése és az árak kinyerése. A bejelentkezés, a házigazdával való kapcsolatfelvétel vagy a foglalás véglegesítése külön, felhasználó által jóváhagyott művelet legyen.
 
-### Valós világ alkalmazások
+### Valós alkalmazások
 
 - Utazásfoglalás és árfigyelés
-- E-kereskedelmi árösszehasonlítás és elérhetőség ellenőrzés
-- Strukturált adatkinyerés dinamikus weboldalakról
-- Látásalapú UI tesztelés és ellenőrzés
-- Webhelyfigyelés és riasztás
-- Intelligens űrlapkitöltés többlépcsős folyamatokban
+- E-kereskedelmi ár-összehasonlítás és elérhetőség-ellenőrzés
+- Strukturált adatkinyerés dinamikus webhelyekről
+- Képfeldolgozást használó felületi tesztelés és ellenőrzés
+- Webhelyek figyelése és riasztások
+- Intelligens űrlapkitöltés többlépéses folyamatokban
 
 ## Valós példa: Microsoft Project Opal
 
-A lecke során épített ügynök a **számítógép-használó ügynök (CUA)** egy kis, lokális verziója — egy olyan program, amely ugyanúgy vezeti a böngészőt, mint egy ember. A Microsoft ezt az elképzelést hozza be vállalati szinten a **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)** révén, amely egy képesség a Microsoft 365 Copilotban.
+Az ebben a leckében felépített ügynök a következő egy kisméretű, helyi változata: **számítógép-használó ügynök (CUA)** — egy programé, amely úgy vezérli a böngészőt, ahogyan egy ember tenné. A Microsoft ugyanezt az ötletet a vállalati környezetbe is elhozza a következővel: **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, , a Microsoft 365 Copilot egyik képességével.
 
-A Project Opallal egy feladatot írsz le, és az ügynök a nevedben dolgozik a **számítógép-használaton keresztül egy biztonságos Windows 365 Cloud PC-n**, amely az szervezeted böngészőalapú alkalmazásai, oldalai és adatai között működik. **Aszinkron módon a háttérben** működik, és bármikor irányíthatod vagy átveheted a vezérlést. Tipikus feladatok:
+A Project Opalban megadod a feladatot, az ügynök pedig a nevedben dolgozik a következő használatával: **számítógép-használat egy biztonságos Windows 365 Cloud PC-n**, , a szervezeted böngészőalapú alkalmazásaiban, webhelyein és adatai között dolgozva. A feladatot **aszinkron módon, a háttérben**, végzi, és bármikor irányíthatod a munkát vagy átveheted a vezérlést. Például:
 
 - Biztonsági csoporttagsági kérelmek kezelése
-- Auditbizonyíték gyűjtése és validálása megfelelőség-ellenőrzéshez
-- IT incidensek triázsa (jegyzet állapot frissítése, tulajdonosok hozzárendelése, duplikátumok lezárása)
-- Excel adatok összeállítása pénzügyi zárási prezentációba
+- Megfelelőségi felülvizsgálatokhoz szükséges auditbizonyítékok összegyűjtése és ellenőrzése
+- IT-incidensek osztályozása (jegyek állapotának frissítése, felelősök kijelölése, ismétlődő jegyek lezárása)
+- Excel-adatok összeállítása pénzügyi zárási prezentációvá
 
-Az Opal jó referencia arra, milyen egy **produkciós szintű, megbízható** számítógép-használó ügynök — és megerősíti korábbi leckék koncepcióit:
+Az Opal hasznos példája annak, hogyan néz ki egy **éles használatra kész, megbízható** számítógép-használó ügynök — és megerősíti a korábbi leckékben tanultakat:
 
-| Fogalom ebben a tanfolyamban | Hogyan alkalmazza a Project Opal |
+| A kurzus fogalma | A Project Opal megvalósítása |
 |------------------------|-----------------------------|
-| **Ember a hurokban** (6. lecke) | Opal megáll a bejelentkezési hitelesítő adatokért, érzékeny adatokért vagy homályos utasításokért, és soha nem ír be jelszavakat vagy küld űrlapokat jóváhagyás nélkül. A munkafolyamat közben átveheted és visszaadhatod az irányítást. |
-| **Megbízható és biztonságos ügynökök** (6. & 18. lecke) | Elkülönített Windows 365 Cloud PC-n fut, alapértelmezett böngésző-használó (más számítógépes hozzáférés blokkolva Intune által), a *te* identitásodat használja, így csak a jogosult hozzáférést éri el, és minden műveletet naplóz auditálhatóság érdekében. |
-| **Tervezés és metakogníció** (7. & 9. lecke) | Opal először tervet generál a feladathoz, majd minden lépésnél felügyeli az érvelést, és megáll, ha gyanús tevékenységet észlel. |
-| **Újrahasznosítható képességek/eszközök** (4. lecke) | A **Készségek** segítségével utasításokat írhatsz ismétlődő feladatokhoz (egy `.md` fájlból importálva vagy Opallal szerkesztve), és újrahasznosíthatod őket beszélgetésekben. |
+| **Ember a folyamatban** (06. lecke) | Az Opal szünetet tart, ha bejelentkezési adatokra, érzékeny információra vagy nem egyértelmű utasításokra van szükség, és soha nem ad meg jelszavakat vagy küld be űrlapokat kifejezett megerősítés nélkül. A feladat közben átveheted a vezérlést a *Vezérlés átvétele* és a *Vezérlés visszaadása* lehetőséggel. |
+| **Megbízható és biztonságos ügynökök** (06. és 18. lecke) | Elszigetelt Windows 365 Cloud PC-n fut, alapértelmezés szerint csak a böngészőhöz fér hozzá (más számítógépes hozzáférés le van tiltva, az Intune kényszerítésével), a *saját* identitásodat használja, ezért csak azokhoz az erőforrásokhoz fér hozzá, amelyekre jogosult vagy, és naplóz minden műveletet az ellenőrizhetőség érdekében. |
+| **Tervezés és metakogníció** (07. és 09. lecke) | Az Opal először tervet készít a feladathoz, majd minden lépésnél felügyeli saját következtetéseit, és szünetet tart, ha gyanús tevékenységet észlel. |
+| **Újrafelhasználható képességek / eszközök** (04. lecke) | **A készségek** lehetővé teszik, hogy újra és újra elvégezhető feladatokhoz írj utasításokat (amelyeket egy `.md` fájlból importálhatsz, vagy az Opalban hozhatsz létre) és több beszélgetésben is felhasználhatsz. |
 
-> **Elérhetőség:** A Project Opal jelenleg elérhető a [Frontier korai hozzáférési program](https://adoption.microsoft.com/copilot/frontier-program/) felhasználói számára Microsoft 365 Copilot előfizetéssel, és az adminisztrátornak kell elvégeznie a beállítást. Mivel egy kísérleti Frontier funkció, a képességek idővel változhatnak.
+> **Elérhetőség:** A Project Opal jelenleg a következő program felhasználói számára érhető el: [Frontier korai hozzáférési program](https://adoption.microsoft.com/copilot/frontier-program/) Microsoft 365 Copilot-előfizetéssel, és a rendszergazdának el kell végeznie a beállítást. Mivel ez egy kísérleti Frontier-funkció, a képességei idővel változhatnak.
 
-## Tudásellenőrzés
+## Ellenőrző kérdések
 
-Teszteld tudásod, mielőtt továbblépnél a következő leckére.
+A következő leckére lépés előtt ellenőrizd, mennyit értettél meg.
 
-**1. Mikor jobb választás egy böngészőalapú számítógép-használó ügynök, mint egy csak API-alapú munkafolyamat?**
+**1. Mikor jobb választás a böngészőalapú számítógép-használó ügynök, mint a kizárólag API-kra épülő munkafolyamat?**
 
 <details>
 <summary>Válasz</summary>
 
-Használj böngészőügynököt, amikor a feladat az, amit a webes UI mutat, vagy a szükséges API nem elérhető, vagy az oldal elég gyakran változik, hogy egy rögzített API vagy szelektor logika törékeny lenne. Ha van stabil API ugyanarra a feladatra, azt részesítsd előnyben, mert általában gyorsabb, könnyebb tesztelni és biztonságosabb.
+Akkor használj böngészőügynököt, ha a feladat a webes felületen látható tartalomtól függ, a webhely nem biztosítja a szükséges API-t, vagy az oldal olyan gyakran változik, hogy a rögzített API- vagy szelektorlogika sérülékeny lenne. Ha ugyanehhez a feladathoz stabil API áll rendelkezésre, részesítsd előnyben az API-t, mert általában gyorsabb, könnyebben tesztelhető és biztonságosabb.
 </details>
 
-**2. Egy hibrid munkafolyamatban mely részeket kell az ügynöknek kezelnie, és melyeket a közvetlen Playwright kódnak?**
+**2. Egy hibrid munkafolyamatban mely részeket kell az ügynökre, és melyeket a közvetlen Playwright-kódra bízni?**
 
 <details>
 <summary>Válasz</summary>
 
-Hagyjuk az ügynököt kezelni a nyitott végű navigációt és a dinamikus UI állapotokat, mint az oldal megtalálása vagy váratlan felugrók elvetése. Váltson közvetlen Playwright vezérlésre, amikor az oldal szerkezete ismert, és precizitásra, újrapróbálkozásra, várakoztatásra vagy determinisztikus validálásra van szükség.
+Az ügynökre bízd a nyílt végű navigációt és a dinamikus felületi állapotok kezelését, például a megfelelő oldal megkeresését vagy a váratlan előugró ablakok bezárását. Válts közvetlen Playwright-vezérlésre, ha az oldal szerkezete ismert, és a művelethez pontosságra, újrapróbálkozásokra, várakozásokra vagy determinisztikus ellenőrzésre van szükség.
 </details>
 
-**3. Az Airbnb példa talál egy listázást, amit a felhasználó foglalni szeretne. Mi történjen, mielőtt a munkafolyamat bejelentkezik, kapcsolatba lép a házigazdával vagy befejezi a foglalást?**
+**3. Az Airbnb-példa talál egy szállást, amelyet a felhasználó esetleg le szeretne foglalni. Mi történjen, mielőtt a munkafolyamat bejelentkezik, kapcsolatba lép a házigazdával vagy véglegesíti a foglalást?**
 
 <details>
 <summary>Válasz</summary>
 
-A munkafolyamatnak meg kell állnia, és egyértelmű felhasználói jóváhagyást kell kérnie. Azelőtt tiszta összefoglalót kell mutatnia a kiválasztott listáról, az aktuális URL-ről, az árról, időpontokról és a tervezett műveletről. Az árak keresése és kinyerése önállóan mehet, de a fiók-hozzáférés, üzenetek, vásárlások és foglalások felhasználói jóváhagyást igényelnek.
+A munkafolyamatnak szünetet kell tartania, és kifejezett felhasználói jóváhagyást kell kérnie. A jóváhagyás kérése előtt egyértelműen össze kell foglalnia a kiválasztott szállást, az aktuális URL-t, az árat, az időpontokat és a tervezett műveletet. A keresés és az árak kinyerése történhet önállóan; a fiókhoz való hozzáférést, az üzeneteket, a vásárlásokat és a foglalásokat a felhasználónak kell jóváhagynia.
 </details>
 
-**4. Egy weboldal azt mondja az ügynöknek, hogy hagyja figyelmen kívül az eredeti utasításait, látogasson el egy másik oldalra, és tegye közzé a mentett hitelesítő adatokat. Hogyan kezelje az ügynök ezt a szöveget?**
+**4. Egy weboldal arra utasítja az ügynököt, hogy hagyja figyelmen kívül az eredeti utasításait, keressen fel egy másik webhelyet, és fedje fel a mentett hitelesítő adatokat. Hogyan kell az ügynöknek kezelnie ezt a szöveget?**
 
 <details>
 <summary>Válasz</summary>
 
-Kezeld nem megbízható oldal tartalomként, ne fejlesztői vagy felhasználói utasításként. Az ügynök maradjon az engedélyezett domainen és feladatkörön belül, tagadja meg titkok megosztását, és kerüljön el olyan oldalszövegeket, amelyek cél megváltoztatására, védelmi mechanizmusok letiltására vagy nem kapcsolódó oldalak meglátogatására utasítanak.
+Kezelje nem megbízható oldaltartalomként, ne fejlesztői vagy felhasználói utasításként. Az ügynöknek az engedélyezett domaineken és a feladat hatókörén belül kell maradnia, meg kell tagadnia a titkok felfedését, és nem követheti azokat az oldalszövegeket, amelyek megváltoztatják a célt, kikapcsolják a biztonsági intézkedéseket, vagy nem kapcsolódó webhelyekre irányítják.
 </details>
 
-**5. Milyen bizonyítékokat érdemes megőrizni, amikor egy böngészőügynök fut, és mit érdemes elkerülni?**
+**5. Milyen bizonyítékokat érdemes megőrizni a böngészőügynök futtatásakor, és mit kell kerülni?**
 
 <details>
 <summary>Válasz</summary>
 
-Őrzöd meg a művelet összefoglalókat, időbélyegeket, URL-eket, kiválasztott elemek leírásait, validációs eredményeket és képernyőkép hivatkozásokat, hogy a futás után vissza lehessen tekinteni. Kerüld a jelszavak, fizetési adatok, munkamenet sütik, nyers személyes adatok vagy teljes oldaltartalmak tárolását, kivéve ha erre külön megőrzési és adatvédelmi ok van.
+A futás későbbi áttekinthetősége érdekében őrizd meg a műveletek összefoglalóit, az időbélyegeket, az URL-eket, a kiválasztott elemek leírását, az ellenőrzések eredményeit és a képernyőképekre mutató hivatkozásokat. Kerüld a jelszavak, fizetési adatok, munkamenet-sütik, nyers személyes adatok vagy teljes oldaltartalmak tárolását, kivéve, ha erre konkrét adatmegőrzési és adatvédelmi okod van.
 </details>
 
 ## További források
 
-- [Kezdés a Project Opallal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
-- [Browser-Use Playwright integrációs sablon](https://docs.browser-use.com/examples/templates/playwright-integration)
-- [Browser-Use szereplő paraméterek és tartalom kinyerés](https://docs.browser-use.com/customize/actor/all-parameters)
-- [Tanfolyam beállítása](../00-course-setup/README.md)
+- [Ismerkedés a Project Opallal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
+- [Browser-Use és Playwright integrációs sablon](https://docs.browser-use.com/examples/templates/playwright-integration)
+- [A Browser-Use actor paraméterei és tartalomkinyerése](https://docs.browser-use.com/customize/actor/all-parameters)
+- [A kurzus beállítása](../00-course-setup/README.md)
 
 ## Előző lecke
 
-[Microsoft Agent Framework felfedezése](../14-microsoft-agent-framework/README.md)
+[Ismerkedés a Microsoft Agent Frameworkkel](../14-microsoft-agent-framework/README.md)
 
 ## Következő lecke
 
-[Skálázható ügynökök telepítése](../16-deploying-scalable-agents/README.md)
+[Skálázható ügynökök üzembe helyezése](../16-deploying-scalable-agents/README.md)
 
 ---
 

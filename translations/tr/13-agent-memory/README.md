@@ -1,175 +1,175 @@
-# AI Ajanları için Bellek
-[![Agent Memory](../../../translated_images/tr/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# Yapay Zekâ Ajanları için Bellek 
+[![Ajan Belleği](../../../translated_images/tr/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-AI Ajanları oluşturmanın benzersiz faydaları tartışılırken, çoğunlukla iki şey ele alınır: görevleri tamamlamak için araç çağırabilme yeteneği ve zamanla gelişebilme yeteneği. Bellek, kullanıcılarımıza daha iyi deneyimler sunabilen kendini geliştiren ajanlar oluşturmanın temelidir.
+Yapay zekâ ajanları oluşturmanın benzersiz faydaları ele alınırken genellikle iki özellikten söz edilir: görevleri tamamlamak için araçları çağırabilme ve zamanla gelişebilme. Kullanıcılarımıza daha iyi deneyimler sunabilen, kendini geliştiren ajanlar oluşturmanın temelinde bellek yatar.
 
-Bu derste, AI Ajanlar için bellek nedir, nasıl yönetilir ve uygulamalarımızın faydası için nasıl kullanılır gibi konuları inceleyeceğiz.
+Bu derste yapay zekâ ajanları için belleğin ne olduğuna, onu nasıl yönetebileceğimize ve uygulamalarımızın yararına nasıl kullanabileceğimize bakacağız.
 
 ## Giriş
 
-Bu ders şunları içerecektir:
+Bu derste şunlar ele alınacaktır:
 
-• **AI Ajan Belleğini Anlamak**: Belleğin ne olduğu ve ajanlar için neden önemli olduğu.
+• **Yapay Zekâ Ajanı Belleğini Anlamak**: Belleğin ne olduğu ve ajanlar için neden vazgeçilmez olduğu.
 
-• **Bellek Uygulama ve Depolama**: AI ajanlarınıza bellek yetenekleri eklemek için pratik yöntemler; kısa ve uzun süreli bellek odaklı.
+• **Belleği Uygulama ve Depolama**: Yapay zekâ ajanlarınıza bellek özellikleri eklemek için kısa süreli ve uzun süreli belleğe odaklanan pratik yöntemler.
 
-• **AI Ajanlarının Kendini Geliştirmesi**: Belleğin, ajanların geçmiş etkileşimlerden öğrenmesini ve zamanla gelişmesini nasıl sağladığı.
+• **Yapay Zekâ Ajanlarının Kendini Geliştirmesini Sağlama**: Belleğin, ajanların geçmiş etkileşimlerden öğrenip zamanla gelişmesini nasıl sağladığı.
 
-## Mevcut Uygulamalar
+## Kullanılabilir Uygulamalar
 
-Bu ders iki kapsamlı not defteri eğitimini içerir:
+Bu derste iki kapsamlı not defteri öğreticisi yer alıyor:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Microsoft Agent Framework ile Mem0 ve Azure AI Search kullanarak belleği uygular
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Microsoft Agent Framework ile Mem0 ve Azure AI Search kullanarak bellek uygular
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Cognee kullanarak yapılandırılmış bellek uygular, gömülerle desteklenen bilgi grafiği otomatik olarak oluşturur, grafiği görselleştirir ve akıllı veri alma yapar
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Cognee kullanarak yapılandırılmış bellek uygular; eklemelerle desteklenen bir bilgi grafiğini otomatik olarak oluşturur, grafiği görselleştirir ve akıllı bilgi erişimi sağlar
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra şunları bileceksiniz:
+Bu dersi tamamladıktan sonra şunları yapabileceksiniz:
 
-• **AI ajan bellek tipleri arasında ayrım yapabilme**, çalışma, kısa süreli ve uzun süreli belleklerin yanı sıra persona ve epizodik bellek gibi özel türler de dahil.
+• **Yapay zekâ ajanı belleğinin farklı türlerini ayırt etmek**, çalışma, kısa süreli ve uzun süreli belleğin yanı sıra persona ve epizodik bellek gibi özel türler de dahil olmak üzere.
 
-• **Microsoft Agent Framework kullanarak kısa ve uzun süreli belleği uygulama ve yönetme**, Mem0, Cognee, Whiteboard belleği gibi araçları kullanma ve Azure AI Search ile entegrasyon.
+• **Yapay zekâ ajanları için kısa süreli ve uzun süreli belleği uygulamak ve yönetmek** Microsoft Agent Framework'ü kullanarak Mem0, Cognee ve Whiteboard belleği gibi araçlardan yararlanmak ve Azure AI Search ile tümleştirmek.
 
-• **Kendini geliştiren AI ajanlarının prensiplerini anlama** ve sağlam bellek yönetim sistemlerinin sürekli öğrenme ve uyuma nasıl katkı sağladığını kavrama.
+• **Kendini geliştiren yapay zekâ ajanlarının ardındaki ilkeleri anlamak** ve güçlü bellek yönetimi sistemlerinin sürekli öğrenmeye ve uyum sağlamaya nasıl katkıda bulunduğunu kavramak.
 
-## AI Ajan Belleğini Anlamak
+## Yapay Zekâ Ajanı Belleğini Anlamak
 
-Temelde, **AI ajanları için bellek, bilgiyi saklamalarını ve hatırlamalarını sağlayan mekanizmalar anlamına gelir**. Bu bilgi, bir konuşma hakkındaki özel detaylar, kullanıcı tercihleri, geçmiş eylemler ya da öğrenilen kalıplar olabilir.
+Özünde, **yapay zekâ ajanları için bellek, bilgileri saklamalarını ve gerektiğinde hatırlamalarını sağlayan mekanizmaları ifade eder**. Bu bilgiler; bir konuşmanın belirli ayrıntıları, kullanıcı tercihleri, geçmiş eylemler ve hatta öğrenilmiş örüntüler olabilir.
 
-Bellek olmadan, AI uygulamaları genellikle durum bilgisi olmayan (state-less) olur, yani her etkileşim sıfırdan başlar. Bu durum, ajanın önceki bağlamı veya tercihleri "unutması" ile tekrarlayan ve kullanıcı için sinir bozucu deneyime yol açar.
+Bellek olmadan yapay zekâ uygulamaları çoğunlukla durumsuzdur; yani her etkileşim en baştan başlar. Bu da ajanın önceki bağlamı veya tercihleri "unutmasıyla" tekrarlayan ve can sıkıcı bir kullanıcı deneyimine yol açar.
 
 ### Bellek Neden Önemlidir?
 
-Bir ajanın zekası, büyük ölçüde geçmiş bilgileri hatırlama ve kullanma becerisiyle bağlantılıdır. Bellek, ajanların:
+bir ajanın zekâsı, geçmiş bilgileri hatırlama ve kullanma becerisiyle yakından ilişkilidir. Bellek, ajanların şu özelliklere sahip olmasını sağlar:
 
-• **Yansıtıcı** olmalarını sağlar: Geçmiş eylemlerden ve sonuçlardan öğrenme.
+• **Yansıtıcı**: Geçmiş eylemlerden ve sonuçlardan öğrenme.
 
-• **Etkileşimli** olmalarını sağlar: Devam eden bir konuşma boyunca bağlamı koruma.
+• **Etkileşimli**: Devam eden bir konuşmanın bağlamını koruma.
 
-• **Proaktif ve Reaktif** olmalarını sağlar: İhtiyaçları önceden tahmin etme veya tarihsel verilere dayanarak uygun tepki verme.
+• **Proaktif ve Tepkisel**: İhtiyaçları öngörme veya geçmiş verilere dayanarak uygun şekilde yanıt verme.
 
-• **Özerk** olmalarını sağlar: Depolanmış bilgiden çekerek daha bağımsız hareket etme.
+• **Özerk**: Depolanan bilgiden yararlanarak daha bağımsız çalışma.
 
-Bellek uygulamanın amacı, ajanları daha **güvenilir ve yetenekli** hale getirmektir.
+Bellek uygulamanın amacı, ajanları daha **güvenilir ve yetkin**.
 
 ### Bellek Türleri
 
 #### Çalışma Belleği
 
-Bunu, bir ajan tarafından tek bir devam eden görev veya düşünce süreci boyunca kullanılan bir taslak kağıdı gibi düşünebilirsiniz. Bir sonraki adımı hesaplamak için gereken anlık bilgiyi tutar.
+Bunu, bir ajanın tek bir devam eden görev veya düşünce süreci sırasında kullandığı karalama kâğıdı gibi düşünebilirsiniz. Bir sonraki adımı hesaplamak için gereken anlık bilgileri tutar.
 
-AI ajanları için çalışma belleği genellikle bir konuşmanın en alakalı bilgilerini yakalar, sohbet geçmişi uzun veya kısaltılmış olsa bile. Gereksinimler, teklifler, kararlar ve eylemler gibi anahtar öğeleri çıkarma üzerine odaklanır.
+Yapay zekâ ajanlarında çalışma belleği, sohbet geçmişi uzun veya kısaltılmış olsa bile konuşmadaki en ilgili bilgileri çoğunlukla yakalar. Gereksinimler, öneriler, kararlar ve eylemler gibi temel unsurları çıkarmaya odaklanır.
 
 **Çalışma Belleği Örneği**
 
-Bir seyahat rezervasyon ajanında, çalışma belleği kullanıcının mevcut isteğini yakalayabilir, örneğin "Paris'e bir gezi rezervasyonu yapmak istiyorum". Bu özel gereksinim, mevcut etkileşimi yönlendirmek için ajanın anlık bağlamında tutulur.
+Bir seyahat rezervasyonu yapan ajanın çalışma belleği, kullanıcının "Paris'e bir gezi ayırtmak istiyorum" gibi mevcut isteğini içerebilir. Bu özel gereksinim, mevcut etkileşimi yönlendirmek için ajanın anlık bağlamında tutulur.
 
 #### Kısa Süreli Bellek
 
-Bu bellek türü, tek bir konuşma veya oturum süresince bilgiyi tutar. Şu anki sohbetin bağlamıdır ve ajanın diyaloğun önceki turlarına atıfta bulunmasını sağlar.
+Bu bellek türü, bilgileri tek bir konuşma veya oturum süresince saklar. Mevcut sohbetin bağlamını tutar ve ajanın diyalogdaki önceki mesajlara başvurmasını sağlar.
 
-[Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK örneklerinde bu, `AgentSession` ile eşleşir, `agent.create_session()` ile oluşturulur. Oturum, frameworkün yerleşik kısa süreli belleğidir: aynı oturum kullanıldığı sürece konuşma bağlamı erişilebilir tutulur, ancak oturum sona erdiğinde veya uygulama yeniden başlatıldığında bu bağlam kalıcı olmaz. Oturumlar arasında yaşamaları gereken gerçekler ve tercihler için genellikle bir veritabanı, vektör indeksi veya başka kalıcı bir depolama ile uzun süreli bellek kullanın.
+Şu [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK örneklerinde bu, `AgentSession`, şu kullanılarak oluşturulan `agent.create_session()`. Oturum, çerçevenin yerleşik kısa süreli belleğidir: aynı oturum yeniden kullanıldığında konuşma bağlamını kullanılabilir durumda tutar; ancak oturum sona erdiğinde veya uygulama yeniden başlatıldığında bu bağlam kalıcı olmaz. Oturumlar arasında korunması gereken bilgiler ve tercihler için genellikle bir veritabanı, vektör dizini veya başka bir kalıcı depolama alanı aracılığıyla uzun süreli bellek kullanın.
 
 **Kısa Süreli Bellek Örneği**
 
-Bir kullanıcı, "Paris'e uçak bileti ne kadar tutar?" diye sorarsa ve ardından "Orada konaklama nasıl?" diye devam ederse, kısa süreli bellek ajanın aynı konuşma içinde "orada" nın "Paris" anlamına geldiğini bilmesini sağlar.
+Bir kullanıcı "Paris'e uçak bileti ne kadar tutar?" diye sorup ardından "Peki oradaki konaklama?" diye devam ederse kısa süreli bellek, aynı konuşma içinde ajanın "oradaki" ifadesinin "Paris" anlamına geldiğini bilmesini sağlar.
 
 #### Uzun Süreli Bellek
 
-Birden çok konuşma veya oturum boyunca kalan bilgidir. Ajanların kullanıcı tercihlerini, geçmiş etkileşimleri veya genel bilgileri uzun süre hatırlamasını sağlar. Bu kişiselleştirme için önemlidir.
+Bu, birden çok konuşma veya oturum boyunca kalıcı olan bilgilerdir. Ajanların kullanıcı tercihlerini, geçmiş etkileşimleri veya genel bilgileri uzun süre hatırlamasını sağlar. Kişiselleştirme açısından önemlidir.
 
 **Uzun Süreli Bellek Örneği**
 
-Uzun süreli bellek, "Ben kayak ve açık hava aktivitelerini sever, dağ manzaralı kahveyi tercih eder ve geçmişteki bir yaralanma nedeniyle ileri kayak pistlerinden kaçınır" bilgisini saklayabilir. Bu önceki etkileşimlerden öğrenilmiş bilgi, gelecekteki seyahat planlama oturumlarındaki önerileri son derece kişiselleştirir.
+Uzun süreli bellekte "Ben kayak yapmayı ve açık hava etkinliklerini sever, dağ manzaralı yerlerde kahve içmekten hoşlanır ve geçmişteki bir sakatlık nedeniyle zor kayak pistlerinden kaçınmak ister" bilgisi saklanabilir. Önceki etkileşimlerden öğrenilen bu bilgi, gelecekteki seyahat planlama oturumlarındaki önerileri etkileyerek bunları son derece kişiselleştirir.
 
 #### Persona Belleği
 
-Bu özelleşmiş bellek türü, bir ajanın tutarlı bir "kişilik" veya "persona" geliştirmesine yardımcı olur. Ajanın kendisi veya amacı hakkında detayları hatırlamasını sağlayarak, etkileşimleri daha akıcı ve odaklı hale getirir.
+Bu özel bellek türü, ajanın tutarlı bir "kişilik" veya "persona" geliştirmesine yardımcı olur. Ajanın kendisi ya da üstlendiği rol hakkındaki ayrıntıları hatırlamasını sağlayarak etkileşimleri daha akıcı ve odaklı hâle getirir.
 
 **Persona Belleği Örneği**
-Seyahat ajanı "uzman kayak planlayıcısı" olarak tasarlanmışsa, persona belleği bu rolü pekiştirir ve yanıtlarını bir uzman ton ve bilgi seviyesine uygun hale getirir.
+Seyahat ajanı "uzman bir kayak planlayıcısı" olacak şekilde tasarlanmışsa persona belleği bu rolü pekiştirerek yanıtlarının bir uzmanın üslubuna ve bilgisine uygun olmasını sağlayabilir.
 
 #### İş Akışı/Epizodik Bellek
 
-Bu bellek, bir ajanın karmaşık bir görev sırasında attığı adımların sırasını, başarılarını ve başarısızlıklarını saklar. Geçmiş deneyimler veya "epizodları" hatırlamak ve bunlardan öğrenmek gibidir.
+Bu bellek, başarılar ve başarısızlıklar da dahil olmak üzere ajanın karmaşık bir görev sırasında izlediği adımların sırasını saklar. Öğrenmek için belirli "olayları" veya geçmiş deneyimleri hatırlamaya benzer.
 
 **Epizodik Bellek Örneği**
 
-Ajan belirli bir uçuşu rezerve etmeye çalıştı ancak müsaitlik olmadığı için başarısız olduysa, epizodik bellek bu hatayı kaydedebilir ve ajan sonraki denemede alternatif uçuşları deneyebilir ya da kullanıcıyı daha bilgili şekilde bilgilendirebilir.
+Ajan belirli bir uçuşu ayırtmaya çalışıp uçuşun müsait olmaması nedeniyle başarısız olursa epizodik bellek bu başarısızlığı kaydedebilir. Böylece ajan sonraki denemesinde alternatif uçuşları deneyebilir veya kullanıcıyı sorun hakkında daha bilinçli bir şekilde bilgilendirebilir.
 
 #### Varlık Belleği
 
-Konuşmalardan belirli varlıklar (kişi, yer veya nesne gibi) ve olaylar çıkarma ve hatırlamayı içerir. Ajanın tartışılan önemli öğeler hakkında yapılandırılmış bir anlayış geliştirmesini sağlar.
+Bu yaklaşım, belirli varlıkları (kişiler, yerler veya nesneler gibi) ve konuşmalardaki olayları çıkarmayı ve hatırlamayı içerir. Ajanın ele alınan temel unsurları yapılandırılmış biçimde anlamasını sağlar.
 
 **Varlık Belleği Örneği**
 
-Geçmiş bir seyahat hakkındaki konuşmadan ajanın "Paris", "Eyfel Kulesi" ve "Le Chat Noir restoranında akşam yemeği" gibi varlıkları çıkarması mümkündür. Gelecekteki bir etkileşimde ajan "Le Chat Noir"u hatırlayarak orada yeni bir rezervasyon yapmayı teklif edebilir.
+Geçmiş bir geziyle ilgili konuşmadan ajan "Paris", "Eyfel Kulesi" ve "Le Chat Noir restoranında akşam yemeği" ifadelerini varlık olarak çıkarabilir. Gelecekteki bir etkileşimde "Le Chat Noir" adını hatırlayıp orada yeni bir rezervasyon yapmayı önerebilir.
 
-#### Yapılandırılmış RAG (Retrieval Augmented Generation)
+#### Yapılandırılmış RAG (Bilgi Eriştirmeyle Artırılmış Üretim)
 
-RAG daha geniş bir tekniktir, ancak "Yapılandırılmış RAG" güçlü bir bellek teknolojisi olarak öne çıkar. Konuşma, e-posta, resim gibi çeşitli kaynaklardan yoğun, yapılandırılmış bilgiyi çıkarır ve yanıtların doğruluğunu, hatırlanmasını ve hızını artırmak için kullanır. Klasik RAG'ın sadece anlamsal benzerliğe dayanmasının aksine, Yapılandırılmış RAG bilgilerin doğal yapısıyla çalışır.
+RAG daha geniş kapsamlı bir teknik olsa da "Yapılandırılmış RAG" güçlü bir bellek teknolojisi olarak öne çıkar. Çeşitli kaynaklardan yoğun ve yapılandırılmış bilgiler çıkarır (konuşmalar, e-postalar, görseller) ve yanıtların kesinliğini, hatırlama başarısını ve hızını artırmak için bunlardan yararlanır. Yalnızca anlamsal benzerliğe dayanan klasik RAG'den farklı olarak Yapılandırılmış RAG, bilgilerin doğasında bulunan yapıyla çalışır.
 
 **Yapılandırılmış RAG Örneği**
 
-Anahtar kelime eşleştirmek yerine, Yapılandırılmış RAG bir e-posta içinden uçuş detaylarını (varış yeri, tarih, saat, havayolu) ayrıştırabilir ve yapılandırılmış şekilde depolayabilir. Böylece "Salı günü Paris'e hangi uçuşu ayırttım?" gibi kesin sorgular yapılabilir.
+Yapılandırılmış RAG, yalnızca anahtar sözcükleri eşleştirmek yerine bir e-postadaki uçuş ayrıntılarını ayrıştırabilir (varış noktası, tarih, saat, hava yolu) ve bunları yapılandırılmış biçimde saklayabilir. Böylece "Salı günü Paris'e hangi uçuşu ayırtmıştım?" gibi kesin sorgular sorulabilir.
 
 ## Belleği Uygulama ve Depolama
 
-AI ajanları için bellek uygulamak, bilgi üretme, depolama, alma, bütünleştirme, güncelleme ve hatta "unutma" (veya silme) süreçlerini içeren sistematik bir **bellek yönetimi** sürecidir. Veri alma aşaması özellikle kritik bir unsurdur.
+Yapay zekâ ajanları için bellek uygulamak, sistematik bir **bellek yönetimi**, sürecini içerir; bu süreç bilgileri oluşturma, depolama, getirme, tümleştirme, güncelleme ve hatta "unutma" işlemlerini kapsar (ya da silmeyi) içerir. Bilgilerin getirilmesi özellikle kritik bir unsurdur.
 
-### Özelleşmiş Bellek Araçları
+### Özel Bellek Araçları
 
 #### Mem0
 
-Ajan belleğini saklamanın ve yönetmenin bir yolu, Mem0 gibi özel araçlar kullanmaktır. Mem0, ajanların ilgili etkileşimleri hatırlamasına, kullanıcı tercihleri ve gerçekçi bağlamları depolamasına, başarı ve başarısızlıklardan zamanla öğrenmesine olanak tanıyan kalıcı bir bellek katmanı olarak çalışır. Amaç, durum bilgisiz ajanların durum bilgili hale gelmesidir.
+Ajan belleğini depolayıp yönetmenin bir yolu Mem0 gibi özel araçlar kullanmaktır. Mem0, kalıcı bir bellek katmanı olarak çalışır; ajanların ilgili etkileşimleri hatırlamasına, kullanıcı tercihlerini ve olgusal bağlamı saklamasına ve zaman içinde başarılarından ve başarısızlıklarından öğrenmesine olanak tanır. Buradaki fikir, durumsuz ajanları durum bilgisi olan ajanlara dönüştürmektir.
 
-Bu, **iki aşamalı bir bellek iş akışı: çıkarma ve güncelleme** yoluyla işler. Önce, bir ajan sohbetine eklenen mesajlar Mem0 servisine gönderilir, burada Büyük Dil Modeli (LLM) konuşma geçmişini özetler ve yeni bellekleri çıkarır. Ardından LLM destekli güncelleme aşaması, bu bellekleri ekleyip değiştirme veya silme kararını verir, ve bunlar vektör, grafik ve anahtar-değer veritabanlarını içerebilen karma bir veri deposuna kaydedilir. Bu sistem farklı bellek türlerini destekler ve varlıklar arasındaki ilişkileri yönetmek için grafik belleği ekleyebilir.
+Bu, **iki aşamalı bir bellek işlem hattı: çıkarma ve güncelleme**. aracılığıyla çalışır. Öncelikle ajanın iş parçacığına eklenen mesajlar, bir Büyük Dil Modeli kullanan Mem0 hizmetine gönderilir (BDM) bu model sohbet geçmişini özetleyip yeni anıları çıkarır. Ardından BDM destekli bir güncelleme aşaması, bu anıların eklenip eklenmeyeceğine, değiştirilip değiştirilmeyeceğine veya silinip silinmeyeceğine karar verir ve bunları vektör, grafik ve anahtar-değer veritabanlarını içerebilen karma bir veri deposunda saklar. Bu sistem çeşitli bellek türlerini de destekler ve varlıklar arasındaki ilişkileri yönetmek için grafik belleği kullanabilir.
 
 #### Cognee
 
-Diğer güçlü yaklaşım, yapılandırılmış ve yapılandırılmamış verileri gömülerle desteklenen sorgulanabilir bilgi grafiğine dönüştüren açık kaynak kodlu semantik bellek olan **Cognee** kullanmaktır. Cognee, vektörel benzerlik araması ile grafik ilişkilerini birleştiren **çift deposu mimarisine** sahiptir, böylece ajanlar sadece hangi bilgilerin benzer olduğunu değil, kavramların birbirleriyle nasıl ilişkili olduğunu da anlar.
+Diğer bir güçlü yaklaşım ise **Cognee**, kullanmaktır. Cognee, yapılandırılmış ve yapılandırılmamış verileri, eklemelerle desteklenen ve sorgulanabilir bilgi grafiklerine dönüştüren, yapay zekâ ajanlarına yönelik açık kaynaklı bir anlamsal bellek sistemidir. Cognee, **çift depo mimarisi** sağlayarak vektör benzerliği aramasını grafik ilişkileriyle birleştirir. Böylece ajanlar yalnızca hangi bilgilerin benzer olduğunu değil, kavramların birbiriyle nasıl ilişkili olduğunu da anlayabilir.
 
-Vektör benzerliği, grafik yapısı ve LLM mantığını harmanlayan **karma veri alma** konusunda üstündür - ham parça aramasından grafik-bilinçli soru yanıta kadar. Sistem, kısa süreli oturum bağlamı ve uzun süreli kalıcı belleği destekleyerek, bağlantılı tek bir grafik olarak sorgulanabilir şekilde gelişen ve büyüyen **yaşayan bellek** tutar.
+Özellikle başarılı olduğu alan **karma bilgi erişimidir** ; vektör benzerliğini, grafik yapısını ve BDM akıl yürütmesini bir araya getirerek ham parça aramasından grafik farkındalıklı soru yanıtlamaya kadar çeşitli işlemleri destekler. Sistem, **canlı bir belleği** korur. Bu bellek, tek bir bağlantılı grafik olarak sorgulanabilir kalırken gelişip büyür; hem kısa süreli oturum bağlamını hem de uzun süreli kalıcı belleği destekler.
 
-Cognee not defteri eğitimi ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)), çeşitli veri kaynaklarını alma, bilgi grafiğini görselleştirme ve farklı arama stratejileriyle sorgulama örneklerini içeren bu birleşik bellek katmanını oluşturmayı gösterir.
+Cognee not defteri öğreticisi ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) çeşitli veri kaynaklarını içe aktarma, bilgi grafiğini görselleştirme ve belirli ajan ihtiyaçlarına göre uyarlanmış farklı arama stratejileriyle sorgulama konusunda pratik örnekler sunarak bu birleşik bellek katmanının nasıl oluşturulacağını gösterir.
 
-### Belleği RAG ile Depolama
+### RAG ile Bellek Depolama
 
-Mem0 gibi özel bellek araçlarının ötesinde, özellikle yapılandırılmış RAG için, bellekleri depolamak ve almak için sağlam arama hizmetleri olarak **Azure AI Search** kullanılabilir.
+Mem0 gibi özel bellek araçlarının yanı sıra, bellekleri depolamak ve getirmek için arka uç olarak **Azure AI Search gibi güçlü arama hizmetlerinden**, özellikle yapılandırılmış RAG için yararlanabilirsiniz.
 
-Bu, ajanınızın yanıtlarını kendi verilerinizle güçlendirmenizi sağlar ve daha alakalı ve doğru cevaplar sunar. Azure AI Search, kullanıcıya özgü seyahat anılarını, ürün kataloglarını veya herhangi bir başka alana özgü bilgileri depolamak için kullanılabilir.
+Bu sayede ajanın yanıtlarını kendi verilerinizle temellendirerek daha ilgili ve doğru yanıtlar alabilirsiniz. Azure AI Search; kullanıcıya özel seyahat anılarını, ürün kataloglarını veya başka herhangi bir alana özgü bilgiyi depolamak için kullanılabilir.
 
-Azure AI Search, konuşma geçmişleri, e-postalar veya hatta görüntüler gibi büyük veri kümelerinden yoğun, yapılandırılmış bilgileri çıkarmada ve almadaki üstün özellikleriyle **Yapılandırılmış RAG**'yi destekler. Bu, geleneksel metin parçalayıcı ve gömme yaklaşımlarına kıyasla "insanüstü hassasiyet ve hatırlama" sağlar.
+Azure AI Search, **Yapılandırılmış RAG**, gibi özellikleri destekler. Bu özellik, konuşma geçmişleri, e-postalar ve hatta görseller gibi büyük veri kümelerinden yoğun ve yapılandırılmış bilgileri çıkarmada ve getirmede başarılıdır. Geleneksel metin parçalama ve gömme yaklaşımlarına kıyasla "insanüstü kesinlik ve hatırlama başarısı" sunar.
 
-## AI Ajanlarının Kendini Geliştirmesini Sağlama
+## Yapay Zekâ Ajanlarının Kendini Geliştirmesini Sağlama
 
-Kendini geliştiren ajanlar için yaygın bir model, ayrı bir **"bilgi ajanı"** kullanmaktır. Bu ajan, kullanıcı ile birincil ajan arasındaki ana konuşmayı gözlemler. Rolü:
+Kendini geliştiren ajanlar için yaygın bir örüntü, bir **"bilgi ajanı"**. eklemeyi içerir. Bu ayrı ajan, kullanıcı ile birincil ajan arasındaki ana konuşmayı gözlemler. Görevi şunlardır:
 
-1. **Değerli bilgiyi belirlemek**: Konuşmanın herhangi bir bölümünün genel bilgi veya özel kullanıcı tercihi olarak kaydedilmeye değer olup olmadığını anlamak.
+1. **Değerli bilgileri belirleme**: Konuşmanın herhangi bir bölümünün genel bilgi veya belirli bir kullanıcı tercihi olarak saklanmaya değer olup olmadığına karar verme.
 
-2. **Çıkarma ve özetleme**: Konuşmadan temel öğrenmeyi veya tercihi özlü şekilde çıkarmak.
+2. **Çıkarma ve özetleme**: Konuşmadan temel öğrenimleri veya tercihleri derleyip özetleme.
 
-3. **Bilgi tabanına kaydetme**: Çıkarılan bu bilgiyi, genellikle bir vektör veritabanında kalıcı hale getirmek ve daha sonra erişilebilir kılmak.
+3. **Bilgi tabanında saklama**: Çıkarılan bu bilgileri, daha sonra getirilebilmeleri için genellikle bir vektör veritabanında kalıcı olarak saklama.
 
-4. **Gelecekteki sorguları zenginleştirme**: Kullanıcı yeni bir sorgu başlattığında, bilgi ajanı ilgili kaydedilmiş bilgileri alır ve kullanıcının promptuna ekler, birincil ajan için kritik bağlam sağlar (RAG benzeri).
+4. **Gelecekteki sorguları zenginleştirme**: Kullanıcı yeni bir sorgu başlattığında bilgi ajanı, depolanan ilgili bilgileri getirip kullanıcının istemine ekleyerek birincil ajana önemli bağlam sağlar (RAG'e benzer şekilde).
 
-### Bellek için Optimizasyonlar
+### Bellek İyileştirmeleri
 
-• **Gecikme Yönetimi**: Kullanıcı etkileşimlerini yavaşlatmamak için, önce daha ucuz ve hızlı bir model kullanılarak bilginin kaydedilmeye ya da alınmaya değer olup olmadığı hızlıca kontrol edilir, yalnızca gerektiğinde daha karmaşık çıkarma/geri alma süreçleri devreye sokulur.
+• **Gecikme Yönetimi**: Kullanıcı etkileşimlerini yavaşlatmamak için, bilgilerin saklanmaya veya getirilmeye değer olup olmadığını hızlıca denetlemek üzere başlangıçta daha ucuz ve hızlı bir model kullanılabilir. Daha karmaşık çıkarma işlemi/ve bilgi getirme süreci yalnızca gerektiğinde başlatılır.
 
-• **Bilgi Tabanı Bakımı**: Büyüyen bir bilgi tabanı için daha az kullanılan bilgiler maliyeti yönetmek adına "soğuk depolamaya" taşınabilir.
+• **Bilgi Tabanı Bakımı**: Büyüyen bir bilgi tabanında maliyetleri yönetmek için daha seyrek kullanılan bilgiler "soğuk depolama" alanına taşınabilir.
 
 ## Ajan Belleği Hakkında Daha Fazla Sorunuz mu Var?
 
-Diğer öğrenenlerle tanışmak, ofis saatlerine katılmak ve AI Ajanlar ile ilgili sorularınızı cevaplamak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) topluluğuna katılın.
+Diğer öğrencilerle tanışmak, danışma saatlerine katılmak ve yapay zekâ ajanlarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) topluluğuna katılın.
 ## Önceki Ders
 
-[AI Ajanlar için Bağlam Mühendisliği](../12-context-engineering/README.md)
+[Yapay Zekâ Ajanları için Bağlam Mühendisliği](../12-context-engineering/README.md)
 
 ## Sonraki Ders
 
-[Microsoft Agent Framework'ü Keşfetmek](../14-microsoft-agent-framework/README.md)
+[Microsoft Agent Framework'ü Keşfetme](../14-microsoft-agent-framework/README.md)
 
 ---
 

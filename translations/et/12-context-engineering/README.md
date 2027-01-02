@@ -1,184 +1,183 @@
-# Konteksti inseneritöö AI agentidele
+# Konteksti kujundamine tehisintellekti agentidele
 
-[![Context Engineering](../../../translated_images/et/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
+[![Konteksti kujundamine](../../../translated_images/et/lesson-12-thumbnail.ed19c94463e774d4.webp)](https://youtu.be/F5zqRV7gEag)
 
-> _(Klõpsa ülaloleval pildil, et vaadata selle tunni videot)_
+> _(Selle õppetunni video vaatamiseks klõpsake ülaloleval pildil)_
 
-Rakenduse keerukuse mõistmine, mille jaoks AI agenti ehitad, on oluline usaldusväärse agenti loomisel. Me peame looma AI agente, kes haldavad efektiivselt informatsiooni, et lahendada keerukaid vajadusi, mis ületavad pelga promptide inseneritöö.
+Usaldusväärse tehisintellekti agendi loomisel on oluline mõista selle rakenduse keerukust, mille jaoks agenti ehitate. Peame looma tehisintellekti agente, mis haldavad teavet tõhusalt, et vastata keerukatele vajadustele, mis ulatuvad pelgast promptide koostamisest kaugemale.
 
-Selles õppetükis vaatame, mis on konteksti inseneritöö ja selle roll AI agentide loomisel.
+Selles õppetunnis vaatleme, mis on konteksti kujundamine ja milline on selle roll tehisintellekti agentide loomisel.
 
 ## Sissejuhatus
 
-See õppetund käsitleb:
+Selles õppetunnis käsitleme järgmist:
 
-• **Mis on konteksti inseneritöö** ja miks see erineb promptide inseneritööst.
+• **Mis on konteksti kujundamine** ja mille poolest see erineb promptide koostamisest.
 
-• **Efektiivse konteksti inseneritöö strateegiaid**, sealhulgas kuidas kirjutada, valida, tihendada ja isoleerida infot.
+• **Tõhusa konteksti kujundamise strateegiad**, sealhulgas teabe kirjutamine, valimine, tihendamine ja eraldamine.
 
-• **Tavalisi konteksti tõrkeid**, mis võivad AI agenti rikkuda, ja kuidas neid parandada.
+• **Levinud kontekstivead** mis võivad tehisintellekti agendi rivist välja lüüa, ning nende parandamine.
 
 ## Õpieesmärgid
 
-Pärast selle tunni lõpetamist tead, kuidas:
+Pärast selle õppetunni läbimist saate aru, kuidas:
 
-• **Määratleda konteksti inseneritöö** ja eristada seda promptide inseneritööst.
+• **määratleda konteksti kujundamist** ja eristada seda promptide koostamisest.
 
-• **Tuvastada konteksti põhikomponendid** suurte keelemudelite rakendustes.
+• **tuvastada konteksti põhikomponente** suurtes keelemudelites (LLM) põhinevates rakendustes.
 
-• **Rakendada strateegiaid kontekti kirjutamiseks, valimiseks, tihendamiseks ja isoleerimiseks** agentide jõudluse parandamiseks.
+• **rakendada konteksti kirjutamise, valimise, tihendamise ja eraldamise strateegiaid** agendi jõudluse parandamiseks.
 
-• **Tuvastada tavalisi kontekstitõrkeid** nagu mürgitamine, tähelepanu hajumine, segadus ja vastuolu, ning rakendada leevendusmeetodeid.
+• **tunda ära levinud kontekstivead** näiteks mürgitamine, tähelepanu hajumine, segadus ja konflikt, ning rakendada nende leevendamise võtteid.
 
-## Mis on konteksti inseneritöö?
+## Mis on konteksti kujundamine?
 
-AI agentide kontekst juhib AI agendi planeerimist teatud toimingute tegemiseks. Konteksti inseneritöö on praktika tagada, et AI agentil on õige info, et täita järgmine ülesande samm. Konteksti aken on piiratud suurusega, seepärast peame agendi looja rollis üles ehitama süsteeme ja protsesse, et hallata info lisamist, eemaldamist ja kokkusurumist konteksti aknas.
+Tehisintellekti agentide puhul suunab kontekst agendi planeerimist ja teatud toimingute tegemist. Konteksti kujundamine tähendab selle tagamist, et agendil oleks ülesande järgmise sammu täitmiseks vajalik teave. Kontekstiakna suurus on piiratud, seega peame agentide ehitajatena looma süsteeme ja protsesse, mis haldavad kontekstiaknasse teabe lisamist, sealt eemaldamist ja selle kokkuvõtmist.
 
-### Promptide inseneritöö vs konteksti inseneritöö
+### Promptide koostamine vs. konteksti kujundamine
 
-Promptide inseneritöö keskendub ühele komplektile staatilisi juhiseid, mis juhivad AI agente efektiivselt reeglite kogumiga. Konteksti inseneritöö käsitleb dünaamilise infokogumi haldamist, kaasa arvatud esialgne prompt, et tagada AI agendil vajalik informatsioon aja jooksul. Põhimõte on muuta see protsess korduvaks ja usaldusväärseks.
+Promptide koostamine keskendub ühele staatiliste juhiste kogumile, mis suunab tehisintellekti agente tõhusalt reeglistiku abil. Konteksti kujundamine tähendab dünaamilise teabekogumi, sealhulgas algse prompti haldamist, et tehisintellekti agendil oleks aja jooksul vajalik teave. Konteksti kujundamise põhiidee on muuta see protsess korratavaks ja usaldusväärseks.
 
 ### Konteksti tüübid
 
-[![Types of Context](../../../translated_images/et/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
+[![Konteksti tüübid](../../../translated_images/et/context-types.fc10b8927ee43f06.webp)](https://youtu.be/F5zqRV7gEag)
 
-Oluline on meeles pidada, et kontekst ei ole vaid üks asi. AI agendi jaoks vajalik info võib tulla erinevatest allikatest ja meie ülesanne on tagada agendi ligipääs neile allikatele:
+Oluline on meeles pidada, et kontekst ei ole üksainus asi. Teave, mida tehisintellekti agent vajab, võib pärineda mitmesugustest allikatest ning meie ülesanne on tagada, et agendil oleks neile allikatele juurdepääs:
 
-Konteksti tüübid, mida AI agent võib vajada haldamiseks, hõlmavad:
+Tehisintellekti agendil võib olla vaja hallata järgmist tüüpi konteksti:
 
-• **Juhised:** Need on agenti "reeglid" – promptid, süsteemisõnumid, mõne näite kasutamine (näitamaks, kuidas midagi teha) ja tööriistade kirjeldused, mida agent saab kasutada. Siin kattub promptide inseneritöö fookus konteksti inseneritööga.
+• **Juhised:** Need on nagu agendi „reeglid“ – promptid, süsteemisõnumid, väheste näidetega juhised, (mis näitavad tehisintellektile, kuidas midagi teha), ning kasutatavate tööriistade kirjeldused. Siin kohtuvad promptide koostamise ja konteksti kujundamise fookused.
 
-• **Teadmised:** See hõlmab fakte, andmeid andmebaasidest või pikaajalisi mälestusi, mida agent on kogunud. Siia kuulub ka Retrieval Augmented Generation (RAG) süsteemi integreerimine, kui agent vajab ligipääsu erinevatele teadmusbaasidele ja andmebaasidele.
+• **Teadmised:** See hõlmab fakte, andmebaasidest hangitud teavet ja agendi aja jooksul kogutud pikaajalisi mälestusi. Siia kuulub ka otsinguga täiendatud genereerimise (RAG) süsteemi integreerimine, kui agent vajab juurdepääsu eri teadmistehoidlatele ja andmebaasidele.
 
-• **Tööriistad:** Need on väliste funktsioonide, API-de ja MCP serverite määratlused, mida agent saab kutsuda, koos tagasisidega (tulemustega), mida ta nende kasutamisest saab.
+• **Tööriistad:** Need on väliste funktsioonide, API-de ja MCP-serverite määratlused, mida agent saab kasutada, ning tagasiside (tulemused,) mida ta nende kasutamisel saab.
 
-• **Vestluse ajalugu:** Jooksev dialoog kasutajaga. Aja jooksul pikenevad ja keerukamaks muutuvad need vestlused, võtavad ruumi konteksti aknas.
+• **Vestluse ajalugu:** Kasutajaga peetav käimasolev dialoog. Aja jooksul muutuvad vestlused pikemaks ja keerukamaks ning võtavad seetõttu kontekstiaknas ruumi.
 
-• **Kasutaja eelistused:** Infot, mida on kasutaja eelistuste kohta aja jooksul kogutud. Seda võib salvestada ja kasutada oluliste otsuste tegemisel kasutaja abistamiseks.
+• **Kasutaja eelistused:** Teave, mida on aja jooksul kasutaja meeldivuste ja mittemeeldivuste kohta kogutud. Seda saab salvestada ja oluliste otsuste tegemisel kasutaja abistamiseks kasutada.
 
-## Efektiivse konteksti inseneritöö strateegiad
+## Tõhusa konteksti kujundamise strateegiad
 
 ### Planeerimisstrateegiad
 
-[![Context Engineering Best Practices](../../../translated_images/et/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
+[![Konteksti kujundamise head tavad](../../../translated_images/et/best-practices.f4170873dc554f58.webp)](https://youtu.be/F5zqRV7gEag)
 
-Hea konteksti inseneritöö algab heast planeerimisest. Siin on lähenemine, mis aitab alustada mõtlemist, kuidas rakendada konteksti inseneritöö mõistet:
+Hea konteksti kujundamine algab heast planeerimisest. Järgnev lähenemisviis aitab teil hakata mõtlema, kuidas konteksti kujundamise põhimõtet rakendada:
 
-1. **Määra selged tulemused** - AI agentidele määratavate ülesannete tulemused peaksid olema selgelt sõnastatud. Vasta küsimusele - "Milline näeb maailm välja, kui AI agent on oma ülesande lõpetanud?" Teisisõnu, milline muutus, info või vastus peaks kasutajal olema pärast AI agendiga suhtlemist.
-2. **Kaardista kontekst** - Kui oled tulemused määratlenud, pead vastama küsimusele "Millist infot vajab AI agent selle ülesande täitmiseks?". Nii saad hakata kaardistama, kus see info asub.
-3. **Loo konteksti vood** - Kui tead, kus info on, pead vastama küsimusele "Kuidas saab agent selle info kätte?". Seda saab teha mitmel moel, sh RAG süsteemi, MCP serverite ja muude tööriistade kasutamise kaudu.
+1. **Määratlege selged tulemused** - Tehisintellekti agentidele määratavate ülesannete tulemused peaksid olema selgelt sõnastatud. Vastake küsimusele: „Milline on maailm pärast seda, kui tehisintellekti agent on oma ülesande täitnud?“ Teisisõnu, milline muutus, teave või vastus peaks kasutajal pärast agendiga suhtlemist olema?
+2. **Kaardistage kontekst** - Kui olete tehisintellekti agendi tulemused määratlenud, peate vastama küsimusele: „Millist teavet vajab agent selle ülesande täitmiseks?“ Nii saate hakata kaardistama, kust seda teavet leida võib.
+3. **Looge konteksti töötlemise ahelad** - Nüüd, kui teate, kus teave asub, peate vastama küsimusele: „Kuidas agent selle teabe kätte saab?“ Seda saab teha mitmel viisil, sealhulgas RAG-i, MCP-serverite ja muude tööriistade abil.
 
 ### Praktilised strateegiad
 
-Planeerimine on tähtis, kuid kui info hakkab voolama meie agendi konteksti aknasse, vajame praktilisi strateegiaid selle haldamiseks:
+Planeerimine on oluline, kuid kui teave hakkab agendi kontekstiaknasse voolama, vajame selle haldamiseks praktilisi strateegiaid:
 
 #### Konteksti haldamine
 
-Kuigi osa infot lisatakse konteksti aknasse automaatselt, on konteksti inseneritöö aktiivsema rolli võtmine selles infosisus võimalik mitme strateegiaga:
+Osa teabest lisatakse kontekstiaknasse automaatselt, kuid konteksti kujundamisel tuleb seda teavet aktiivsemalt hallata. Selleks saab kasutada mõnd järgmistest strateegiatest:
 
- 1. **Agendi märkmeleht**
- See võimaldab AI agendil teha märkmeid asjakohase info kohta jooksva ülesande ja kasutajategevuste kohta ühe seansi jooksul. See peaks asuma konteksti aknast väljas, failis või tööajal objekti kujul, mida agent saab vajadusel selle seansi jooksul hiljem kasutada.
+ 1. **Agendi mustandiplokk**
+ See võimaldab tehisintellekti agendil teha ühe seansi jooksul märkmeid jooksva ülesande ja kasutajaga suhtlemise seisukohalt olulise teabe kohta. See peaks asuma väljaspool kontekstiakent, failis või käitusajaobjektis, kust agent saab selle vajaduse korral sama seansi jooksul hiljem kätte.
 
  2. **Mälestused**
- Märkmelehed sobivad info haldamiseks ühe seansi konteksti aknast väljaspool. Mälestused võimaldavad agentidel salvestada ja taastada asjakohast infot mitme seansi jooksul. Sellesse võib kuuluda kokkuvõtteid, kasutaja eelistusi ja tagasisidet tulevikuks paremuse saavutamiseks.
+ Mustandiplokid sobivad ühe seansi ajal teabe haldamiseks väljaspool kontekstiakent. Mälestused võimaldavad agentidel asjakohast teavet mitme seansi vältel salvestada ja kätte saada. See võib hõlmata kokkuvõtteid, kasutaja eelistusi ja tagasisidet edaspidiseks täiustamiseks.
 
  3. **Konteksti tihendamine**
-  Kui konteksti aken tuleb suureks ja hakkab oma piiri lähedale jõudma, saab kasutada selliseid tehnikaid nagu kokkuvõtete tegemine ja kärpimine. See hõlmab ainult kõige asjakohasema info hoidmist või vanemate sõnumite eemaldamist.
+  Kui kontekstiaken kasvab ja läheneb oma piirile, saab kasutada selliseid võtteid nagu kokkuvõtete tegemine ja kärpimine. See tähendab, et alles jäetakse ainult kõige asjakohasem teave või eemaldatakse vanemad sõnumid.
   
- 4. **Mitme agendi süsteemid**
-  Mitme agendi süsteemi arendamine on konteksti inseneritöö vorm, kuna iga agendil on oma konteksti aken. Kuidas seda konteksti jagatakse ja erinevatele agentidele edasi antakse, on midagi, mida tuleb nende süsteemide ehitamisel planeerida.
+ 4. **Mitme agendiga süsteemid**
+  Mitme agendiga süsteemi loomine on üks konteksti kujundamise vorm, sest igal agendil on oma kontekstiaken. Nende süsteemide loomisel tuleb samuti läbi mõelda, kuidas konteksti jagatakse ja eri agentidele edastatakse.
   
- 5. **Liivakasti keskkonnad**
-  Kui agent peab käivitama koodi või töötlema suuri infokoguseid dokumendis, võib see võtta palju token'e tulemuste töötlemiseks. Selle asemel, et see kõik jääks konteksti aknasse salvestatuks, saab agent kasutada liivakasti keskkonda, mis suudab koodi käivitada ning lugeda ainult tulemusi ja muud asjakohast infot.
+ 5. **Liivakastikeskkonnad**
+  Kui agent peab käivitama koodi või töötlema dokumendis suurt hulka teavet, võib tulemuste töötlemine nõuda palju tokeneid. Selle asemel et hoida kõike kontekstiaknas, saab agent kasutada liivakastikeskkonda, kus kood käivitatakse ning loetakse ainult tulemusi ja muud asjakohast teavet.
   
- 6. **Tööaja oleku objektid**
-   Seda tehakse info konteinerite loomisega, et hallata olukordi, kus agendil on vaja teatud infole ligi pääseda. Kompleksi ülesande puhul võimaldab see agentidel salvestada iga alamülesande tulemusi samm-sammult, hoides konteksti seotud ainult selle konkreetse alamülesandega.
+ 6. **Käitusaegsed olekuobjektid**
+   Selleks luuakse teabemahutid, mis aitavad hallata olukordi, kus agent vajab juurdepääsu teatud teabele. Keeruka ülesande puhul võimaldab see agendil salvestada iga alamülesande tulemused sammhaaval, nii et kontekst jääb seotuks ainult selle konkreetse alamülesandega.
 
 #### Konteksti kontrollimine
 
-Pärast ühe sellise strateegia rakendamist tasub kontrollida, mida järgmise mudelikõne ajal tegelikult vastu võeti. Kasulik silumiseks küsimus on:
+Pärast ühe sellise strateegia rakendamist tasub kontrollida, millise teabe mudel järgmise päringu ajal tegelikult sai. Kasulik silumiseks mõeldud küsimus on järgmine:
 
-> Kas agent laadis liiga palju konteksti, vale konteksti või jäi kontekst puudu, mida ta vajas?
+> Kas agent laadis liiga palju konteksti, vale konteksti või jättis vajaliku konteksti laadimata?
 
-Selle küsimuse vastamiseks ei pea logima tooreid promte, tööriistade väljundeid ega mälu sisu. Tootmises eelista väikseid konteksti kontrollikirjeid, mis sisaldavad loendusi, ID-sid, räsi ja poliitikamärke:
+Sellele küsimusele vastamiseks pole vaja logida algseid prompte, tööriistade väljundeid ega mälestuste sisu. Tootmiskeskkonnas eelistage väikeseid konteksti kontrollkirjeid, kuhu salvestatakse arvud, ID-d, räsid ja poliitikasildid:
 
-- **Valik:** Jälgi, kui palju kandidaatkilde, tööriistu või mälestusi kaaluti, kui palju neist valiti ja milline reegel või skoor põhjustas teiste filtreerimise.
-- **Tihendamine:** Salvestage allika vahemik või jälgimis-ID, kokkuvõtte ID, hinnanguline tokenite arv enne ja pärast tihendamist ning kas tooraine sisu jäeti järgmise kõne juurest välja.
-- **Isoleerimine:** Märgi, milline alamülesanne käis teises agendis, seansis või liivakastis, milline piiritletud kokkuvõte tagastati ja kas mahukas tööriista väljund jäi emateenuse agendi kontekstist väljapoole.
-- **Mälu ja RAG:** Salvesta taastatud dokumendi ID-d, mälu ID-d, skoorid, valitud ID-d ja redigeerimise olek täistekstide asemel.
-- **Turvalisus ja privaatsus:** Eelista räside, ID-de, tokenite korvide ja poliitikamärkide kasutamist tundlike promptide teksti, tööriista argumentide, tööriista tulemuste või kasutaja mälu sisu asemel.
+- **Valimine:** Jälgige, kui palju võimalikke tekstilõike, tööriistu või mälestusi kaaluti ja kui palju neist valiti, ning milline reegel või skoor põhjustas ülejäänute väljajätmise.
+- **Tihendamine:** Salvestage lähteteksti vahemik või jälje ID, kokkuvõtte ID, hinnanguline tokenite arv enne ja pärast tihendamist ning see, kas algne sisu jäeti järgmisest päringust välja.
+- **Eraldamine:** Märkige, milline alamülesanne käivitati eraldi agendis, seansis või liivakastis, milline piiratud kokkuvõte tagastati ning kas suur tööriistaväljund jäi emaagendi kontekstist välja.
+- **Mälu ja RAG:** Salvestage allalaaditud dokumentide ID-d, mälestuste ID-d, skoorid, valitud ID-d ja tundliku teabe eemaldamise olek, mitte kogu hangitud teksti.
+- **Ohutus ja privaatsus:** Eelistage tundlike promptide tekstide, tööriistaargumentide, tööriistade tulemuste või kasutaja mälestuste sisu asemel räside, ID-de, tokenivahemike ja poliitikasiltide kasutamist.
 
-Eesmärk ei ole hoida rohkem konteksti, vaid jätta piisavalt tõendeid, et arendaja saaks tuvastada, millisest konteksti strateegiast oli jutt ja kas see mõjutas järgmist mudelikõnet soovitud viisil.
+Eesmärk ei ole hoida rohkem konteksti. Eesmärk on jätta piisavalt tõendeid, et arendaja saaks aru, millist kontekstistrateegiat rakendati ja kas see muutis järgmist mudelipäringut soovitud viisil.
 
-### Näide konteksti inseneritööst
+### Konteksti kujundamise näide
 
-Oletame, et tahame AI agendilt **"Broneeri mulle reis Pariisi."**
+Oletame, et tahame, et tehisintellekti agent **"Broneeriks mulle reisi Pariisi."**
 
-• Lihtne agent, mis kasutab ainult promptide inseneritööd, vastaks näiteks: **"Olgu, millal soovid Pariisi sõita?"** See töötles ainult sinu otsest küsimust sellel ajal, kui kasutaja seda küsis.
+• Ainult promptide koostamisele tuginev lihtne agent võib vastata näiteks nii: **"Olgu, millal soovite Pariisi sõita??**". See töötles ainult teie otsest küsimust sel hetkel, kui kasutaja selle esitas.
 
-• Agent, kes kasutab siin käsitletud konteksti inseneritöö strateegiaid, teeks palju enamat. Enne vastamist võib tema süsteem näiteks:
+• Konteksti kujundamise strateegiaid kasutav agent teeks palju rohkem. Enne vastamist võiks süsteem näiteks:
 
-  ◦ **Kontrollida sinu kalendrit** saadaolevate kuupäevade jaoks (saades reaalajas andmeid).
+  ◦ **kontrollida teie kalendrit** sobivate kuupäevade leidmiseks (ja hankida reaalajas andmeid.).
 
- ◦ **Meenutada varasemaid reisieelistusi** (pikaajaline mälu), näiteks eelistatud lennufirma, eelarve või kas eelistad otselende.
+ ◦ **meenutada varasemaid reisieelistusi** (pikaajalisest mälust,) näiteks teie eelistatud lennufirmat ja eelarvet või seda, kas eelistate otselende.
 
- ◦ **Tuua välja saadaolevad tööriistad** lennupiletite ja hotellibroneeringu tegemiseks.
+ ◦ **tuvastada saadaolevad tööriistad** lennu- ja hotellibroneeringute tegemiseks.
 
-- Siis võiks näidisvastus olla: "Hei [Sinu nimi]! Märkan, et oled vaba oktoobri esimesel nädalal. Kas otsin otse lende Pariisi [Eelistatud lennufirma]ga tavapärase [eelarve] piires?" See rikkalik, kontekstitundlik vastus demonstreerib konteksti inseneritöö võimu.
+- Seejärel võiks vastus näiteks kõlada nii: „Tere, [Your Name]! näen, et olete oktoobri esimesel nädalal vaba. Kas otsin teile Pariisi otselende [Preferred Airline] teie tavapärase eelarve piires, [Budget]?“ See rikkalikum, konteksti arvestav vastus näitab konteksti kujundamise jõudu.
 
-## Levinud kontekstitõrked
+## Levinud kontekstivead
 
 ### Konteksti mürgitamine
 
-**Mis see on:** Kui hallutsinatsioon (LLMi poolt genereeritud valeinfo) või viga jõuab konteksti ja sellele viidatakse korduvalt, põhjustades agendi võimatute eesmärkide ja mitte­tõsiste strateegiate tekkimist.
+**Mis see on:** Kui hallutsinatsioon (ehk LLM-i loodud vale teave) või viga satub konteksti ja sellele viidatakse korduvalt, võib agent hakata püüdlema võimatute eesmärkide poole või töötada välja mõttetuid strateegiaid.
 
-**Mida teha:** Rakenda **konteksti valideerimist** ja **karantiini**. Kontrolli infot enne selle lisamist pikaajalisse mällu. Kui avastatakse võimalik mürgitamine, alusta uut konteksti lõime, et takistada halbade andmete levikut.
+**Mida teha:** Rakendage **konteksti valideerimine** ja **karantiini panemine.**. Valideerige teave enne selle lisamist pikaajalisse mällu. Võimaliku mürgitamise tuvastamisel alustage uut kontekstilõime, et vältida vale teabe levikut.
 
-**Reisibroneeringu näide:** Agent hallutsineerib **otse lennu väiksel kohalikul lennujaamal kaugesse rahvusvahelisse linna**, kuhu tegelikult ei lenda rahvusvahelisi lende. See mittetegutsev lennuinfo salvestatakse konteksti. Hiljem, kui küsid agentilt broneerimist, üritab see kogu aeg leida pileteid sellele võimatule marsruudile, põhjustades korduvaid vigu.
+**Näide reisibroneeringust:** Teie agent hallutsineerib **otselennu väikesest kohalikust lennujaamast kaugesse rahvusvahelisse linna,** kuigi sealt ei välju tegelikult rahvusvahelisi lende. See olematu lennu teave salvestatakse konteksti. Hiljem, kui palute agendil broneering teha, üritab see ikka ja jälle leida pileteid sellele võimatule marsruudile ning teeb korduvalt vigu.
 
-**Lahendus:** Rakenda samm, mis **valideerib lennu olemasolu ja marsruudid reaalajas API abil** _enne_ lennuinfo lisamist agendi töökonteksti. Kui valideerimine ebaõnnestub, pannakse valeinfo "karantiini" ega kasutata edasi.
+**Lahendus:** Rakendage etappi, mis **kontrollib lennu olemasolu ja marsruuti reaalajas API abil** _enne_ lennuandmete lisamist agendi aktiivsesse konteksti. Kui valideerimine ebaõnnestub, pannakse ekslik teave „karantiini“ ja seda enam ei kasutata.
 
-### Konteksti tähelepanu hajumine
+### Konteksti hajutav mõju
 
-**Mis see on:** Kui kontekst muutub nii suureks, et mudel keskendub liiga palju kogunenud ajaloole ja unustab kasutada treeningu käigus õpitut, põhjustades korduvaid või ebaotstarbekaid tegevusi. Mudelid hakkavad vigu tegema isegi enne, kui konteksti aken on täis.
+**Mis see on:** Kui kontekst muutub nii mahukaks, et mudel keskendub treeningu käigus õpitu kasutamise asemel liiga palju kogunenud ajaloole, võib see kaasa tuua korduvaid või kasutuid tegevusi. Mudelid võivad hakata vigu tegema juba enne kontekstiakna täitumist.
 
-**Mida teha:** Kasuta **konteksti kokkusurumist**. Aeg-ajalt tihenda kogutud infot lühemateks kokkuvõteteks, hoides olulisi detaile ja eemaldades liigse ajaloo. See aitab "lähtestada" fookuse.
+**Mida teha:** Kasutage **konteksti kokkuvõtete tegemist.**. Tihendage kogunenud teave regulaarselt lühemateks kokkuvõteteks, säilitades olulised üksikasjad ja eemaldades korduva ajaloo. See aitab fookust „lähtestada“.
 
-**Reisibroneeringu näide:** Oled kauem arutanud mitmeid reisunumbreid, sh detailselt rääkinud oma kahe aasta tagusest matkapäevikus. Kui lõpuks palud **"Leia odav lend järgmisel kuul"**, muutub agent vanade, ebaoluliste detailide tõttu segadusse ja küsib korduvalt sinu matkapakki või varasemaid marsruute, ignoreerides sinu praegust küsimust.
+**Näide reisibroneeringust:** Olete pikka aega arutanud mitmesuguseid unistuste reisisihtkohti, sealhulgas kirjeldanud üksikasjalikult oma kahe aasta tagust seljakotireisi. Kui lõpuks palute agendil **"leida mulle odav lend** **järgmiseks kuuks,****,"** takerdub agent vanadesse ebaolulistesse üksikasjadesse ning küsib teie seljakotivarustuse või varasemate reisikavade kohta, jättes praeguse soovi tähelepanuta.
 
-**Lahendus:** Pärast teatavat arvu küsimusi või kui kontekst liiga suureks läheb, peaks agent **kokku võtma vestluse kõige uuemad ja asjakohasemad osad** – keskendudes sinu hetke reisikuupäevadele ja sihtkohale – ning kasutama seda tihendatud kokkuvõtet järgmiseks LLM kõneks, visates vähem olulise ajaloo kõrvale.
+**Lahendus:** Pärast teatud arvu vestlusvoore või konteksti liigset suurenemist peaks agent **tegema vestluse kõige hiljutisemast ja asjakohasemast osast kokkuvõtte,** keskendudes teie praegustele reisikuupäevadele ja sihtkohale, ning kasutama järgmiseks LLM-i päringuks seda tihendatud kokkuvõtet, jättes vähem asjakohase varasema vestluse kõrvale.
 
 ### Konteksti segadus
 
-**Mis see on:** Kui mittevajalik kontekst, sageli liiga paljude saadaolevate tööriistade kujul, paneb mudeli genereerima halbu vastuseid või kutsuma sobimatuid tööriistu. Väiksemad mudelid on sellele eriti vastuvõtlikud.
+**Mis see on:** Kui tarbetu kontekst, sageli liiga paljude saadaolevate tööriistade kujul, paneb mudeli andma halbu vastuseid või kasutama ebaolulisi tööriistu. Väiksemad mudelid on sellele eriti altid.
 
-**Mida teha:** Rakenda **tööriistade valiku haldamist** RAG tehnikate abil. Salvestage tööriistade kirjeldused vektoriandmebaasi ja vali iga ülesande jaoks _ainult_ kõige asjakohasemad tööriistad. Uuringud näitavad, et tööriistade valik tuleks piirata alla 30.
+**Mida teha:** Rakendage **tööriistakomplekti haldamist** RAG-tehnikaid kasutades. Salvestage tööriistade kirjeldused vektorandmebaasi ja valige _ainult_ iga konkreetse ülesande jaoks kõige asjakohasemad tööriistad. Uuringud näitavad, et valitud tööriistade arvu tasub piirata vähem kui 30-ga.
 
-**Reisibroneeringu näide:** Sinu agendil on ligipääs kümnetele tööriistadele: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations` jne. Küsimus on, **"Mis on parim viis Pariisis ringi liikumiseks?"** Paljude tööriistade hulgast võib agent segadusse sattuda ja proovida kutsuda näiteks `book_flight` Pariisi sees või `rent_car`, kuigi eelistad ühistransporti, sest tööriistade kirjeldused võivad kattuda või ta ei suuda valida parimat.
+**Näide reisibroneeringust:** Teie agendil on juurdepääs kümnetele tööriistadele: `book_flight`, `book_hotel`, `rent_car`, `find_tours`, `currency_converter`, `weather_forecast`, `restaurant_reservations`, jne. Te küsite: **"Kuidas oleks kõige parem Pariisis ringi liikuda?"** Tööriistade suure hulga tõttu satub agent segadusse ja üritab kasutada `book_flight` _Pariisis_ või `rent_car` kuigi eelistate ühistransporti, sest tööriistade kirjeldused võivad kattuda või ei suuda agent lihtsalt parimat valikut eristada.
 
-**Lahendus:** Kasuta **RAG-i üle tööriistade kirjelduste**. Kui küsid Pariisis ringiliikumise kohta, saab süsteem dünaamiliselt tuua välja _ainult_ kõige asjakohasemad tööriistad nagu `rent_car` või `public_transport_info` vastavalt sinu päringule, esitades LLM-ile fokuseeritud tööriistade komplekti.
+**Lahendus:** Kasutage **tööriistade kirjelduste puhul RAG-i.**. Kui küsite, kuidas Pariisis ringi liikuda, hangib süsteem dünaamiliselt _ainult_ kõige asjakohasemad tööriistad, näiteks `rent_car` või `public_transport_info` teie päringu põhjal, ning esitab LLM-ile keskendunud tööriistakomplekti.
 
-### Konteksti vastuolu
+### Kontekstikonflikt
 
-**Mis see on:** Kui konfliktne info eksisteerib kontekstis, põhjustades ebajärjekindlat mõtlemist või halbu lõppvastuseid. Seda juhtub tihti, kui info saabub etapiti ja varasemad, valed eeldused jäävad konteksti.
+**Mis see on:** Kui kontekstis leidub vastuolulist teavet, mis viib ebaühtlase arutluskäigu või halbade lõppvastusteni. See juhtub sageli siis, kui teave saabub järk-järgult ning varased, valed eeldused jäävad konteksti alles.
 
-**Mida teha:** Kasuta **konteksti kärpimist** ja **väljavahetamist**. Kärpimine tähendab aegunud või vastuolulise info eemaldamist uute andmete saabudes. Väljavahetamine annab mudelile eraldi "märkmelehe" tööruumi, kus infot töödelda ilma peamist konteksti ülekoormamata.
+**Mida teha:** Kasutage **konteksti kärpimist** ja **kontekstist välja tõstmist.**. Kärpimine tähendab vananenud või vastuolulise teabe eemaldamist uute üksikasjade lisandumisel. Kontekstist välja tõstmine annab mudelile eraldi „mustandiploki“, kus teavet töödelda ilma põhikonteksti risustamata.
 
+**Reisi broneerimise näide:** Annate alguses oma agendile teada, **"Soovin lennata turistiklassis."** Hiljem vestluse käigus muudate meelt ja ütlete, **"Tegelikult valime selle reisi jaoks äriklassi."** Kui mõlemad juhised jäävad konteksti, võib agent saada vastuolulisi otsingutulemusi või sattuda segadusse, kumba eelistust esikohale seada.
 
-**Reisibroneerimise näide:** Sa ütled oma agendile algselt, **"Ma tahan lennata majandusklassis."** Hiljem vestluse käigus muudad meelt ja ütled, **"Tegelikult, selle reisi jaoks valime äriklassi."** Kui mõlemad juhised jäävad konteksti alles, võib agent saada vastuolulisi otsingutulemusi või jääda segadusse, millist eelistust eelistada.
+**Lahendus:** Rakendage **konteksti kärpimine**. Kui uus juhis on vana juhisega vastuolus, eemaldatakse vanem juhis kontekstist või kirjutatakse see seal selgesõnaliselt üle. Teise võimalusena saab agent kasutada **mustandiplokki** vastuoluliste eelistuste kooskõlastamiseks enne otsuse tegemist, tagades, et tema tegevust juhib ainult lõplik ja järjepidev juhis.
 
-**Lahendus:** Rakenda **konteksti kärpimist**. Kui uus juhis on vastuolus vana juhisega, eemaldatakse vanem juhis või asendatakse see kontekstis selgelt. Alternatiivselt võib agent kasutada **märkmelehte**, et lepitada vastuolulisi eelistusi enne otsuse tegemist, tagades, et ainult lõplik ja ühtne juhis juhib selle toiminguid.
+## Kas teil on konteksti kujundamise kohta veel küsimusi?
 
-## Kas sul on veel küsimusi konteksti insenertehnika kohta?
-
-Liitu [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)-iga, et kohtuda teiste õppijatega, osaleda konsultatsioonides ja saada vastused oma AI agentide küsimustele.
+Liituge [Microsoft Foundry Discordiga](https://discord.com/invite/ATgtXmAS5D) et kohtuda teiste õppijatega, osaleda konsultatsioonitundidel ja saada vastused oma tehisintellekti agentidega seotud küsimustele.
 ## Eelmine õppetund
 
-[Agentic Protocols](../11-agentic-protocols/README.md)
+[Agentlikud protokollid](../11-agentic-protocols/README.md)
 
 ## Järgmine õppetund
 
-[Memory for AI Agents](../13-agent-memory/README.md)
+[Tehisintellekti agentide mälu](../13-agent-memory/README.md)
 
 ---
 

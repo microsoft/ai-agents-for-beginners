@@ -1,32 +1,32 @@
-[![Comment concevoir de bons agents IA](../../../translated_images/fr/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
+[![Comment concevoir de bons agents d’IA](../../../translated_images/fr/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
-> _(Cliquez sur l'image ci-dessus pour voir la vidéo de cette leçon)_
-# Principes de conception agentique pour l'IA
+> _(Cliquez sur l’image ci-dessus pour voir la vidéo de cette leçon)_
+# Principes de conception agentique de l’IA
 
 ## Introduction
 
-Il existe de nombreuses façons de penser la création de systèmes IA agentiques. Étant donné que l'ambiguïté est une caractéristique et non un défaut dans la conception de l'IA générative, il est parfois difficile pour les ingénieurs de savoir par où commencer. Nous avons créé un ensemble de principes de conception UX centrés sur l'humain pour permettre aux développeurs de construire des systèmes agentiques centrés sur le client afin de répondre à leurs besoins métier. Ces principes de conception ne constituent pas une architecture prescriptive mais plutôt un point de départ pour les équipes qui définissent et construisent des expériences agentiques.
+Il existe de nombreuses façons d’aborder la création de systèmes agentiques d’IA. Étant donné que, dans la conception de l’IA générative, l’ambiguïté est une caractéristique et non un défaut, les ingénieurs ont parfois du mal à savoir par où commencer. Nous avons créé un ensemble de principes de conception UX centrés sur l’humain afin de permettre aux développeurs de créer des systèmes agentiques centrés sur le client et répondant à ses besoins métier. Ces principes de conception ne constituent pas une architecture prescriptive, mais plutôt un point de départ pour les équipes qui définissent et développent des expériences agentiques.
 
-En général, les agents doivent :
+En général, les agents devraient :
 
-- Élargir et accroître les capacités humaines (brainstorming, résolution de problèmes, automatisation, etc.)
-- Combler les lacunes de connaissances (me mettre à jour sur des domaines de connaissances, traduction, etc.)
-- Faciliter et soutenir la collaboration de la manière dont nous, en tant qu'individus, préférons travailler avec les autres
-- Faire de nous de meilleures versions de nous-mêmes (par ex., coach de vie/gestionnaire de tâches, nous aider à apprendre la régulation émotionnelle et la pleine conscience, construire la résilience, etc.)
+- Élargir et amplifier les capacités humaines (réflexion collective, résolution de problèmes, automatisation, etc.)
+- Combler les lacunes en matière de connaissances (me permettre de me familiariser avec des domaines de connaissance, de traduire, etc.)
+- Faciliter et soutenir la collaboration selon nos préférences individuelles de travail avec les autres
+- Faire de nous de meilleures versions de nous-mêmes (par exemple, coach de vie/maître des tâches, qui nous aide à apprendre la régulation émotionnelle et les compétences de pleine conscience, à développer notre résilience, etc.)
 
-## Ce que couvrira cette leçon
+## Cette leçon abordera
 
-- Qu'est-ce que les principes de conception agentique
-- Quelles sont les lignes directrices à suivre lors de la mise en œuvre de ces principes de conception
-- Quels sont quelques exemples d'utilisation des principes de conception
+- Quels sont les principes de conception agentique ?
+- Quelles consignes suivre lors de la mise en œuvre de ces principes de conception ?
+- Quels sont quelques exemples d’utilisation de ces principes de conception ?
 
-## Objectifs d'apprentissage
+## Objectifs d’apprentissage
 
-À l'issue de cette leçon, vous serez capable de :
+À l’issue de cette leçon, vous serez en mesure de :
 
-1. Expliquer ce que sont les principes de conception agentique
-2. Expliquer les directives pour l'utilisation des principes de conception agentique
-3. Comprendre comment construire un agent en utilisant les principes de conception agentique
+1. Expliquer les principes de conception agentique
+2. Expliquer les consignes d’utilisation des principes de conception agentique
+3. Comprendre comment créer un agent en appliquant les principes de conception agentique
 
 ## Les principes de conception agentique
 
@@ -34,83 +34,83 @@ En général, les agents doivent :
 
 ### Agent (Espace)
 
-C'est l'environnement dans lequel l'agent opère. Ces principes guident la conception des agents pour qu'ils s'engagent dans des mondes physiques et numériques.
+Il s’agit de l’environnement dans lequel l’agent fonctionne. Ces principes orientent la façon dont nous concevons les agents qui évoluent dans les mondes physiques et numériques.
 
-- **Connecter, ne pas écraser** – aider à connecter les personnes à d'autres personnes, événements et connaissances exploitables pour permettre collaboration et connexion.
-- Les agents aident à relier événements, connaissances et personnes.
-- Les agents rapprochent les gens. Ils ne sont pas conçus pour remplacer ou diminuer les personnes.
-- **Facilement accessibles mais parfois invisibles** – l'agent opère largement en arrière-plan et ne nous sollicite que lorsqu'il est pertinent et approprié.
-  - L'agent est facilement découvrable et accessible pour les utilisateurs autorisés sur tout appareil ou plateforme.
-  - L'agent supporte des entrées et sorties multimodales (son, voix, texte, etc.).
-  - L'agent peut passer sans effort de premier plan à arrière-plan ; réagir de manière proactive ou réactive selon sa perception des besoins de l'utilisateur.
-  - L'agent peut opérer sous une forme invisible, mais son chemin de processus en arrière-plan et sa collaboration avec d'autres agents sont transparents et contrôlables par l'utilisateur.
+- **Relier, sans fusionner** – aider à mettre les gens en relation avec d’autres personnes, des événements et des connaissances exploitables, afin de favoriser la collaboration et les échanges.
+- Les agents contribuent à mettre en relation les événements, les connaissances et les personnes.
+- Les agents rapprochent les gens. Ils ne sont pas conçus pour remplacer ou dévaloriser les personnes.
+- **Facilement accessible, mais parfois invisible** – l’agent fonctionne principalement en arrière-plan et ne nous sollicite que lorsque cela est pertinent et approprié.
+  - L’agent est facile à trouver et accessible aux utilisateurs autorisés, sur tout appareil ou toute plateforme.
+  - L’agent prend en charge les entrées et sorties multimodales (son, voix, texte, etc.).
+  - L’agent peut passer de manière fluide du premier plan à l’arrière-plan, et d’un mode proactif à un mode réactif, selon sa perception des besoins de l’utilisateur.
+  - L’agent peut fonctionner de manière invisible, mais le cheminement de ses processus en arrière-plan et sa collaboration avec d’autres agents sont transparents pour l’utilisateur et restent sous son contrôle.
 
 ### Agent (Temps)
 
-C'est la manière dont l'agent fonctionne dans le temps. Ces principes guident la conception des agents interagissant à travers passé, présent et futur.
+Il s’agit de la façon dont l’agent fonctionne au fil du temps. Ces principes orientent la façon dont nous concevons des agents qui interagissent avec le passé, le présent et l’avenir.
 
-- **Passé** : Refléter l'histoire qui comprend à la fois état et contexte.
-  - L'agent fournit des résultats plus pertinents basés sur l'analyse de données historiques plus riches au-delà de l'événement, des personnes ou des états seuls.
-  - L'agent crée des connexions à partir d'événements passés et réfléchit activement à la mémoire pour s'engager dans les situations présentes.
-- **Maintenant** : Encourager plus que notifier.
-  - L'agent incarne une approche complète d'interaction avec les personnes. Lorsqu'un événement se produit, l'agent va au-delà d'une simple notification statique ou autre forme statique. L'agent peut simplifier les flux ou générer dynamiquement des indices pour diriger l'attention de l'utilisateur au bon moment.
-  - L'agent délivre l'information basée sur l'environnement contextuel, les changements sociaux et culturels et adaptés à l'intention de l'utilisateur.
-  - L'interaction avec l'agent peut être progressive, évoluant en complexité pour autonomiser long terme les utilisateurs.
-- **Futur** : S'adapter et évoluer.
-  - L'agent s'adapte à divers appareils, plateformes et modalités.
-  - L'agent s'adapte au comportement utilisateur, aux besoins d'accessibilité, et est librement personnalisable.
-  - L'agent est façonné par et évolue à travers une interaction continue avec l'utilisateur.
+- **Passé**: Tirer des enseignements de l’historique, qui comprend à la fois l’état et le contexte.
+  - L’agent fournit des résultats plus pertinents en s’appuyant sur l’analyse de données historiques plus riches, au-delà des seuls événements, personnes ou états.
+  - L’agent établit des liens à partir d’événements passés et s’appuie activement sur ses souvenirs pour interagir avec les situations actuelles.
+- **Présent**: Inciter plutôt que notifier.
+  - L’agent adopte une approche globale des interactions avec les personnes. Lorsqu’un événement se produit, il ne se limite pas à une notification statique ou à une autre formalité figée. Il peut simplifier les flux de travail ou générer dynamiquement des indications pour attirer l’attention de l’utilisateur au bon moment.
+  - L’agent fournit des informations en fonction du contexte environnemental, des changements sociaux et culturels, et des intentions de l’utilisateur.
+  - L’interaction avec l’agent peut être progressive et évoluer/en gagnant en complexité pour permettre aux utilisateurs de se perfectionner à long terme.
+- **Futur**: S’adapter et évoluer.
+  - L’agent s’adapte à différents appareils, plateformes et modalités.
+  - L’agent s’adapte au comportement de l’utilisateur et à ses besoins en matière d’accessibilité, et peut être entièrement personnalisé.
+  - L’agent est façonné par les interactions continues avec l’utilisateur et évolue grâce à elles.
 
-### Agent (Noyau)
+### Agent (Principes fondamentaux)
 
-Ce sont les éléments clés au cœur de la conception d’un agent.
+Voici les éléments clés au cœur de la conception d’un agent.
 
-- **Accepter l'incertitude mais établir la confiance**.
-  - Un certain niveau d'incertitude de l'agent est attendu. L'incertitude est un élément clé de la conception des agents.
-  - La confiance et la transparence sont les fondations de la conception des agents.
-  - Les humains contrôlent l’activation/désactivation de l’agent et le statut de l’agent est clairement visible en permanence.
+- **Accepter l’incertitude tout en établissant la confiance**.
+  - Un certain degré d’incertitude de l’agent est attendu. L’incertitude est un élément clé de la conception agentique.
+  - La confiance et la transparence sont des fondements essentiels de la conception agentique.
+  - Les personnes contrôlent le moment où l’agent est activé/ou désactivé, et son état est clairement visible à tout moment.
 
-## Les directives pour appliquer ces principes
+## Consignes de mise en œuvre de ces principes
 
-Lorsque vous utilisez les principes de conception précédents, appliquez les directives suivantes :
+Lorsque vous appliquez les principes de conception précédents, suivez les consignes ci-dessous :
 
-1. **Transparence** : Informez l'utilisateur que l'IA est impliquée, comment elle fonctionne (y compris les actions passées) et comment donner un retour et modifier le système.
-2. **Contrôle** : Permettez à l'utilisateur de personnaliser, spécifier ses préférences et personnaliser, et de garder le contrôle sur le système et ses attributs (y compris la capacité à oublier).
-3. **Cohérence** : Visez des expériences cohérentes et multimodales sur les appareils et points d’accès. Utilisez des éléments UI/UX familiers lorsque possible (par ex., icône microphone pour interaction vocale) et réduisez la charge cognitive du client autant que possible (par ex., réponses concises, aides visuelles et contenu « En savoir plus »).
+1. **Transparence**: Informer l’utilisateur de l’intervention de l’IA et de son fonctionnement (y compris ses actions passées), et lui expliquer comment donner son avis et modifier le système.
+2. **Contrôle**: Permettre à l’utilisateur de personnaliser le système, de définir ses préférences et de contrôler le système et ses attributs (y compris la possibilité d’oublier).
+3. **Cohérence**: Viser des expériences multimodales cohérentes sur tous les appareils et points de terminaison. Utiliser des éléments d’interface utilisateur familiers/et d’expérience utilisateur lorsque c’est possible (par exemple, une icône de microphone pour l’interaction vocale) et réduire autant que possible la charge cognitive du client (par exemple, privilégier des réponses concises, des supports visuels et du contenu « En savoir plus »).
 
-## Comment concevoir un agent de voyage avec ces principes et directives
+## Comment concevoir un agent de voyage en appliquant ces principes et consignes
 
-Imaginez que vous concevez un agent de voyage, voici comment vous pourriez penser à utiliser les principes et directives de conception :
+Imaginez que vous concevez un agent de voyage. Voici comment vous pourriez envisager d’appliquer les principes et consignes de conception :
 
-1. **Transparence** – Informez l'utilisateur que l'agent de voyage est un agent activé par IA. Fournissez des instructions de base sur la manière de commencer (par ex., un message « Bonjour », des exemples de prompts). Documentez clairement cela sur la page produit. Montrez la liste des prompts qu'un utilisateur a demandés auparavant. Indiquez clairement comment donner un retour (pouces levés et baissés, bouton Envoyer un retour, etc.). Articulez clairement si l’agent a des restrictions d’utilisation ou de sujet.
-2. **Contrôle** – Assurez-vous qu’il soit clair comment l’utilisateur peut modifier l'agent après sa création avec des éléments comme le System Prompt. Permettez à l’utilisateur de choisir la verbosité de l’agent, son style d’écriture, et toute mise en garde sur les sujets que l’agent ne doit pas aborder. Autorisez l’utilisateur à visualiser et supprimer tous fichiers ou données associés, prompts et conversations passées.
-3. **Cohérence** – Assurez-vous que les icônes pour Partager un prompt, ajouter un fichier ou une photo et taguer quelqu’un ou quelque chose soient standard et reconnaissables. Utilisez l’icône trombone pour indiquer le téléchargement/partage de fichiers avec l’agent, et une icône image pour indiquer le téléchargement de graphiques.
+1. **Transparence** – Indiquer à l’utilisateur que l’agent de voyage est un agent doté d’IA. Fournir quelques instructions de base pour commencer (par exemple, un message « Bonjour » et des exemples de requêtes). Documenter clairement ces éléments sur la page du produit. Afficher la liste des requêtes que l’utilisateur a formulées par le passé. Expliquer clairement comment donner son avis (pouces vers le haut ou vers le bas, bouton Envoyer des commentaires, etc.). Indiquer clairement si l’agent est soumis à des restrictions d’utilisation ou de sujet.
+2. **Contrôle** – Veiller à ce que l’utilisateur sache clairement comment modifier l’agent après sa création, notamment à l’aide de l’invite système. Lui permettre de choisir le niveau de détail de l’agent, son style rédactionnel et les sujets dont il ne doit pas parler. Permettre à l’utilisateur de consulter et de supprimer les fichiers ou données associés, les requêtes et les conversations passées.
+3. **Cohérence** – Veiller à ce que les icônes Partager la requête, Ajouter un fichier ou une photo et Identifier une personne ou un élément soient standardisées et facilement reconnaissables. Utiliser l’icône de trombone pour indiquer le téléversement d’un fichier/à partager avec l’agent, et une icône d’image pour indiquer le téléversement de graphiques.
 
-## Exemples de codes
+## Exemples de code
 
-Utilisez la même connexion CLI, le même projet Foundry et le même déploiement de modèle que dans les leçons 01 et 02. En cas d’erreur d’identification, vérifiez le [locataire, l’abonnement et le rôle du projet](../00-course-setup/README.md#verify-your-setup) avant de changer de compte.
+Utilisez la même connexion CLI, le même projet Foundry et le même déploiement de modèle que dans les leçons 01 et 02. En cas d’erreur d’identifiants, vérifiez le [locataire, l’abonnement et le rôle associé au projet](../00-course-setup/README.md#verify-your-setup) avant de changer de compte.
 
 - Python : [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET : [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
 
 
-## Vous avez plus de questions sur les modèles de conception agentiques en IA ?
+## Vous avez d’autres questions sur les modèles de conception agentique de l’IA ?
 
-Rejoignez le [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) pour rencontrer d’autres apprenants, participer aux heures de bureau et obtenir des réponses à vos questions sur les agents IA.
+Rejoignez le [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) pour rencontrer d’autres apprenants, participer aux heures de permanence et obtenir des réponses à vos questions sur les agents d’IA.
 
 ## Ressources supplémentaires
 
-- <a href="https://openai.com" target="_blank">Pratiques pour la gouvernance des systèmes d’IA agentiques | OpenAI</a>
+- <a href="https://openai.com" target="_blank">Pratiques pour gouverner les systèmes d’IA agentique | OpenAI</a>
 - <a href="https://microsoft.com" target="_blank">Le projet HAX Toolkit - Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Boîte à outils IA responsable</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Boîte à outils d’IA responsable</a>
 
 ## Leçon précédente
 
-[Explorer les cadres agentiques](../02-explore-agentic-frameworks/README.md)
+[Découverte des frameworks agentiques](../02-explore-agentic-frameworks/README.md)
 
 ## Leçon suivante
 
-[Modèle de conception pour l’usage d’outils](../04-tool-use/README.md)
+[Modèle de conception d’utilisation des outils](../04-tool-use/README.md)
 
 ---
 

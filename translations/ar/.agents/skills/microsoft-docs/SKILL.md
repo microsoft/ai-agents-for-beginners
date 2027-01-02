@@ -1,95 +1,95 @@
 ---
 name: microsoft-docs
 ---
-# مستندات مايكروسوفت
+# Microsoft Docs
 
-مهارة البحث لنظام تكنولوجيا مايكروسوفت. تغطي learn.microsoft.com والمستندات التي تقع خارجها (VS Code، GitHub، Aspire، مستودعات Agent Framework).
+مهارة بحث في منظومة تقنيات Microsoft. تشمل learn.microsoft.com والوثائق الموجودة خارجها (مستودعات VS Code وGitHub وAspire وAgent Framework).
 
 ---
 
 ## الافتراضي: Microsoft Learn MCP
 
-استخدم هذه الأدوات لـ **كل شيء على learn.microsoft.com** — أزور، .NET، M365، Power Platform، Agent Framework، Semantic Kernel، ويندوز، وأكثر. هذه هي الأداة الأساسية لمعظم استعلامات مستندات مايكروسوفت.
+استخدم هذه الأدوات لكل ما يتعلق بـ **محتوى learn.microsoft.com** — Azure و.NET وM365 وPower Platform وAgent Framework وSemantic Kernel وWindows وغيرها. هذه هي الأداة الأساسية للغالبية العظمى من الاستفسارات المتعلقة بوثائق Microsoft.
 
 | الأداة | الغرض |
 |------|---------|
-| `microsoft_docs_search` | البحث في learn.microsoft.com — المفاهيم، الأدلة، البرامج التعليمية، التكوين |
-| `microsoft_code_sample_search` | إيجاد مقتطفات كود تعمل من مستندات Learn. مرر `language` (`python`، `csharp`، إلخ) لأفضل النتائج |
-| `microsoft_docs_fetch` | الحصول على محتوى الصفحة كاملة من عنوان URL محدد (عندما لا تكفي مقتطفات البحث) |
+| `microsoft_docs_search` | البحث في learn.microsoft.com — المفاهيم والأدلة والبرامج التعليمية والإعدادات |
+| `microsoft_code_sample_search` | العثور على مقتطفات برمجية عملية من وثائق Learn. مرّر `language` (`python`, `csharp`، وما إلى ذلك) للحصول على أفضل النتائج |
+| `microsoft_docs_fetch` | الحصول على المحتوى الكامل لصفحة من عنوان URL محدد (عندما لا تكون مقتطفات البحث كافية) |
 
-استخدم `microsoft_docs_fetch` بعد البحث عندما تحتاج إلى برامج تعليمية كاملة، كل خيارات التكوين، أو عندما تُقتطع مقتطفات البحث.
+استخدم `microsoft_docs_fetch` بعد البحث عندما تحتاج إلى برامج تعليمية كاملة أو جميع خيارات الإعداد، أو عندما تكون مقتطفات البحث مبتورة.
 
 ---
 
 ## استثناءات: متى تستخدم أدوات أخرى
 
-الفئات التالية تقع **خارج** learn.microsoft.com. استخدم الأداة المحددة بدلاً من ذلك.
+توجد الفئات التالية **خارج** learn.microsoft.com. استخدم الأداة المحددة بدلاً من ذلك.
 
-### Aspire — استخدم Aspire MCP Server (المفضل) أو Context7
+### Aspire — استخدم Aspire MCP Server (المفضّل) أو Context7
 
-مستندات Aspire تقع على **aspire.dev**، ليست في Learn. أفضل أداة تعتمد على إصدار Aspire CLI الخاص بك:
+توجد وثائق Aspire على **aspire.dev**, وليس على Learn. تعتمد أفضل أداة على إصدار Aspire CLI لديك:
 
-**CLI 13.2+** (مستحسن) — يتضمن خادم Aspire MCP أدوات بحث مستندات مضمنة:
+**CLI 13.2+** (موصى به) — يتضمن خادم Aspire MCP أدوات مضمّنة للبحث في الوثائق:
 
 | أداة MCP | الوصف |
 |----------|-------------|
-| `list_docs` | يعرض كل المستندات المتاحة من aspire.dev |
-| `search_docs` | بحث لغوي موزون عبر محتوى aspire.dev |
-| `get_doc` | يستعيد مستند معين بواسطة slug |
+| `list_docs` | يسرد جميع الوثائق المتاحة على aspire.dev |
+| `search_docs` | بحث معجمي موزون عبر محتوى aspire.dev |
+| `get_doc` | استرجاع مستند محدد باستخدام المعرّف النصي (slug) |
 
-هذه الأدوات تُشحن مع Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). للتحديث: `aspire update --self --channel daily`.
+هذه الأدوات مضمنة في Aspire CLI 13.2 ([طلب السحب #14028](https://github.com/microsoft/aspire/pull/14028)). للتحديث: `aspire update --self --channel daily`.
 
-**CLI 13.1** — يوفر خادم MCP بحث تكامل (`list_integrations`، `get_integration_docs`) لكن **لا** يوفر بحث مستندات. استخدم Context7 بدلاً من ذلك:
+**CLI 13.1** — يوفر خادم MCP إمكانية البحث عن عمليات التكامل (`list_integrations`, `get_integration_docs`) لكن **لا يوفر** البحث في الوثائق. استخدم Context7 بديلاً لذلك:
 
-| معرف المكتبة | يُستخدم لـ |
+| معرّف المكتبة | يُستخدم في |
 |---|---|
-| `/microsoft/aspire.dev` | أساسي — أدلة، تكاملات، مرجع CLI، النشر |
-| `/microsoft/aspire` | مصادر وقت التشغيل — تفاصيل API، تفاصيل التنفيذ |
-| `/communitytoolkit/aspire` | تكاملات المجتمع — Go، Java، Node.js، Ollama |
+| `/microsoft/aspire.dev` | الأساسي — الأدلة وعمليات التكامل ومرجع CLI والنشر |
+| `/microsoft/aspire` | مصدر وقت التشغيل — تفاصيل واجهة API الداخلية وتفاصيل التنفيذ |
+| `/communitytoolkit/aspire` | عمليات تكامل المجتمع — Go وJava وNode.js وOllama |
 
 ### VS Code — استخدم Context7
 
-مستندات VS Code تقع على **code.visualstudio.com**، ليست في Learn.
+توجد وثائق VS Code على **code.visualstudio.com**, وليس على Learn.
 
-| معرف المكتبة | يُستخدم لـ |
+| معرّف المكتبة | يُستخدم في |
 |---|---|
-| `/websites/code_visualstudio` | مستندات المستخدم — الإعدادات، الميزات، التصحيح، التطوير عن بُعد |
-| `/websites/code_visualstudio_api` | Extension API — webviews، TreeViews، الأوامر، نقاط المساهمة |
+| `/websites/code_visualstudio` | وثائق المستخدم — الإعدادات والميزات وتصحيح الأخطاء والتطوير عن بُعد |
+| `/websites/code_visualstudio_api` | واجهة API للإضافات — عروض الويب وTreeViews والأوامر ونقاط المساهمة |
 
 ### GitHub — استخدم Context7
 
-مستندات GitHub تقع على **docs.github.com** و **cli.github.com**.
+توجد وثائق GitHub على **docs.github.com** و **cli.github.com**.
 
-| معرف المكتبة | يُستخدم لـ |
+| معرّف المكتبة | يُستخدم في |
 |---|---|
-| `/websites/github_en` | Actions، API، المستودعات، الأمان، الإدارة، Copilot |
-| `/websites/cli_github` | أوامر وعلامات GitHub CLI (`gh`) |
+| `/websites/github_en` | Actions وAPI والمستودعات والأمان والإدارة وCopilot |
+| `/websites/cli_github` | واجهة سطر أوامر GitHub (`gh`) الأوامر والخيارات |
 
-### Agent Framework — استخدم Learn MCP + Context7
+### Agent Framework — استخدم Learn MCP وContext7
 
-برامج Agent Framework التعليمية على learn.microsoft.com (استخدم `microsoft_docs_search`)، لكن **مستودع GitHub** يحتوي على تفاصيل على مستوى API غالبًا ما تتفوق على المستندات المنشورة — خصوصًا مرجع DevUI REST API، خيارات CLI، وتكامل .NET.
+توجد البرامج التعليمية لـ Agent Framework على learn.microsoft.com (استخدم `microsoft_docs_search`)، لكن **مستودع GitHub** يحتوي على تفاصيل على مستوى API غالباً ما تكون أحدث من الوثائق المنشورة — ولا سيما مرجع DevUI REST API وخيارات CLI والتكامل مع .NET.
 
-| معرف المكتبة | يُستخدم لـ |
+| معرّف المكتبة | يُستخدم في |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | البرامج التعليمية — أدلة DevUI، التتبع، تنظيم سير العمل |
-| `/microsoft/agent-framework` | تفاصيل API — نقاط نهاية DevUI REST، علامات CLI، المصادقة، .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | البرامج التعليمية — أدلة DevUI والتتبّع وتنسيق سير العمل |
+| `/microsoft/agent-framework` | تفاصيل API — نقاط نهاية DevUI REST وخيارات CLI والمصادقة و.NET `AddDevUI`/`MapDevUI` |
 
-**نصيحة DevUI:** استعلم أولًا من مصدر موقع Learn لأدلة كيفية العمل، ثم من مصدر المستودع لتفاصيل مستوى API (مخططات النقاط النهائية، تكوين البروكسي، رموز المصادقة).
+**نصيحة DevUI:** استعلم من مصدر موقع Learn عن أدلة «كيفية الاستخدام»، ثم من مصدر المستودع للحصول على تفاصيل محددة على مستوى API (مخططات نقاط النهاية وإعداد الوكيل ورموز المصادقة).
 
 ---
 
 ## إعداد Context7
 
-لأي استعلام Context7، حل معرف المكتبة أولاً (مرة واحدة لكل جلسة):
+لكل استعلام في Context7، حلّل معرّف المكتبة أولاً (مرة واحدة في كل جلسة):
 
-1. استدعِ `mcp_context7_resolve-library-id` مع اسم التكنولوجيا
-2. استدعِ `mcp_context7_query-docs` مع معرف المكتبة المُعاد والاستعلام المحدد
+1. استدعِ `mcp_context7_resolve-library-id` باستخدام اسم التقنية
+2. استدعِ `mcp_context7_query-docs` باستخدام معرّف المكتبة المُعاد واستعلام محدد
 
 ---
 
-## كتابة استعلامات فعالة
+## كتابة استعلامات فعّالة
 
-كن محددًا — ضمن النسخة، الهدف، واللغة:
+كن محدداً — أدرج الإصدار والهدف واللغة:
 
 ```
 # ❌ Too broad
@@ -105,10 +105,10 @@ name: microsoft-docs
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-أضف السياق:
-- **الإصدار** عندما يكون ذا صلة (`.NET 8`، `Aspire 13`، `VS Code 1.96`)
-- **هدف المهمة** (`quickstart`، `tutorial`، `overview`، `limits`، `API reference`)
-- **اللغة** لوثائق متعددة اللغات (`Python`، `TypeScript`، `C#`)
+أدرج السياق:
+- **الإصدار** عند الحاجة (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **الهدف من المهمة** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **اللغة** للوثائق متعددة اللغات (`Python`, `TypeScript`, `C#`)
 
 ---
 

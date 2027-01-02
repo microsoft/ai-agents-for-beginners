@@ -1,20 +1,20 @@
-# 🎯 Modelli di pianificazione e progettazione con Microsoft Foundry (Responses API) (.NET)
+# 🎯 Pianificazione e pattern di progettazione con Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Obiettivi di apprendimento
 
-Questo notebook illustra modelli di pianificazione e progettazione di livello aziendale per creare agenti intelligenti usando Microsoft Agent Framework in .NET con Microsoft Foundry (Responses API). Imparerai a creare agenti in grado di scomporre problemi complessi, pianificare soluzioni in più fasi ed eseguire flussi di lavoro sofisticati con le funzionalità aziendali di .NET.
+Questo notebook illustra pattern di pianificazione e progettazione di livello enterprise per creare agenti intelligenti con Microsoft Agent Framework in .NET e Microsoft Foundry (Responses API). Imparerai a creare agenti in grado di scomporre problemi complessi, pianificare soluzioni articolate in più passaggi ed eseguire flussi di lavoro sofisticati con le funzionalità enterprise di .NET.
 
 ## ⚙️ Prerequisiti e configurazione
 
-Gli agenti di questo esempio vengono eseguiti in-process. Chiamano la Responses API del progetto per l'inferenza del modello; non sono versioni di agenti registrate in Foundry. I pacchetti SDK bloccati contrassegnano alcuni tipi di Responses e di strumenti come sperimentali; gli esempi abilitano esplicitamente la generazione di tali diagnostiche.
+Gli agenti di questo esempio vengono eseguiti in-process. Chiamano la Responses API del progetto per l'inferenza del modello; non sono versioni di agenti registrate in Foundry. Alcuni tipi di Responses e degli strumenti nei pacchetti SDK bloccati su una versione specifica sono contrassegnati come sperimentali; gli esempi abilitano esplicitamente tali diagnostiche.
 
 **Ambiente di sviluppo:**
-- SDK .NET 10 o versione successiva
-- Visual Studio con supporto per .NET 10 oppure VS Code con l'estensione C#
-- Una sottoscrizione Azure con un progetto Microsoft Foundry e una distribuzione di modelli compatibile con Responses
+- .NET 10 SDK o versione successiva
+- Visual Studio con supporto per .NET 10 oppure VS Code con C# estensione
+- Una sottoscrizione Azure con un progetto Microsoft Foundry e una distribuzione di modello compatibile con Responses
 - Azure CLI — accedi con `az login`
 
-**Dipendenze necessarie:**
+**Dipendenze richieste:**
 ```xml
 <PackageReference Include="Azure.AI.Projects" Version="3.0.0" />
 <PackageReference Include="Azure.Identity" Version="1.21.0" />
@@ -41,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-Oppure usa il comando dotnet run:
+In alternativa, usa il comando dotnet run:
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Implementazione del codice
 
-L'implementazione completa è disponibile in `07-dotnet-agent-framework.cs` e illustra:
+L'implementazione completa è disponibile in `07-dotnet-agent-framework.cs`, dove vengono illustrate:
 
-- Caricamento della configurazione dell'ambiente con DotNetEnv
-- Configurazione del client Microsoft Foundry e creazione di un agente IA usando `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
-- Definizione di modelli di dati strutturati (Plan e TravelPlan) con serializzazione JSON
-- Creazione di un agente IA con output strutturato usando uno schema JSON
-- Esecuzione di richieste di pianificazione con risposte type-safe
+- Il caricamento della configurazione dell'ambiente con DotNetEnv
+- La configurazione del client Microsoft Foundry e la creazione di un agente AI usando `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- La definizione di modelli di dati strutturati (Plan e TravelPlan) con serializzazione JSON
+- La creazione di un agente AI con output strutturato usando uno schema JSON
+- L'esecuzione di richieste di pianificazione con risposte tipizzate in modo sicuro
 
 ## Concetti chiave
 
-### Pianificazione strutturata con modelli type-safe
+### Pianificazione strutturata con modelli tipizzati in modo sicuro
 
-L'agente usa classi C# per definire la struttura degli output di pianificazione:
+L'agente usa C# classi per definire la struttura degli output di pianificazione:
 
 ```csharp
 public class Plan
@@ -107,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Istruzioni dell'agente di pianificazione
 
-Il pianificatore riceve le istruzioni di instradamento tramite `ChatOptions.Instructions` e le usa per assegnare le attività secondarie agli agenti elencati di seguito.
+Il planner riceve le istruzioni di instradamento tramite `ChatOptions.Instructions` e le usa per assegnare sottoattività agli agenti elencati di seguito.
 
 - FlightBooking: per prenotare voli e fornire informazioni sui voli
 - HotelBooking: per prenotare hotel e fornire informazioni sugli hotel
-- CarRental: per prenotare auto e fornire informazioni sul noleggio auto
+- CarRental: per prenotare auto e fornire informazioni sul noleggio
 - ActivitiesBooking: per prenotare attività e fornire informazioni sulle attività
 - DestinationInfo: per fornire informazioni sulle destinazioni
 - DefaultAgent: per gestire richieste generiche
 
 ## Output previsto
 
-Quando esegui l'agente con una richiesta di pianificazione di viaggio, analizzerà la richiesta e genererà un piano strutturato con assegnazioni appropriate delle attività ad agenti specializzati, formattato come JSON conforme allo schema TravelPlan.
+Quando esegui l'agente con una richiesta di pianificazione di un viaggio, analizzerà la richiesta e genererà un piano strutturato con le assegnazioni di attività appropriate ad agenti specializzati, formattato come JSON conforme allo schema TravelPlan.
 
 ---
 

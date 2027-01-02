@@ -1,80 +1,101 @@
 ---
 name: testing-course-samples
 ---
-# ਕੋਰਸ ਸੈਂਪਲਾਂ ਦੀ ਜਾਂਚ ਕਰਨਾ
+# ਕੋਰਸ ਦੇ ਨਮੂਨਿਆਂ ਦੀ ਜਾਂਚ
 
-ਪੁਸ਼ਟੀ ਕਰੋ ਕਿ ਲੈਸਨ ਨੋਟਬੁੱਕ ਅਤੇ ਕੋਡ ਸੈਂਪਲਜ਼ ਇੱਕ ਲਾਈਵ
-Microsoft Foundry / Azure OpenAI ਸੈਟਅੱਪ ਵਿਰੁੱਧ ਚੱਲ ਰਹੇ ਹਨ। ਰਿਪੋ ਵਿੱਚ ਇੱਕ ਰਨਰ ਸ਼ਾਮਿਲ ਹੈ
+ਜਾਂਚੋ ਕਿ ਪਾਠ ਦੇ ਨੋਟਬੁੱਕ ਅਤੇ ਕੋਡ ਨਮੂਨੇ ਲਾਈਵ
+Microsoft Foundry / Azure OpenAI ਸੈੱਟਅੱਪ ਦੇ ਖ਼ਿਲਾਫ਼ ਚੱਲਦੇ ਹਨ। ਰਿਪੋ ਵਿੱਚ ਇੱਕ ਰਨਰ ਦਿੱਤਾ ਗਿਆ ਹੈ
 [`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) ਜੋ
-ਸਾਰੇ ਪਾਇਥਨ ਨੋਟਬੁੱਕ ਨੂੰ ਬਿਨਾਂ ਵਿਖਾਵਟ ਦੇ ਚਲਾਉਂਦਾ ਹੈ ਅਤੇ ਇੱਕ PASS/FAIL ਮੈਟ੍ਰਿਕਸ ਪ੍ਰਿੰਟ ਕਰਦਾ ਹੈ।
+ਹਰ Python ਨੋਟਬੁੱਕ ਨੂੰ ਹੈੱਡਲੈੱਸ ਢੰਗ ਨਾਲ ਚਲਾਉਂਦਾ ਹੈ ਅਤੇ PASS/FAIL ਮੈਟ੍ਰਿਕਸ ਛਾਪਦਾ ਹੈ।
 
 ## ਕਦੋਂ ਵਰਤਣਾ ਹੈ
-- "ਮੇਰੇ Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਵਿਰੁੱਧ ਸਾਰੇ ਨੋਟਬੁੱਕ / ਸੈਂਪਲਜ਼ ਦੀ ਪੁਸ਼ਟੀ ਕਰੋ।"
-- "ਪੈਕੇਜ ਰੁੱਪਾਂਤਰਾਂ ਜਾਂ ਮਾਡਲ ਬਦਲਣ ਤੋਂ ਬਾਅਦ ਕੋਰਸ ਦਾ ਸਟੈਮ ਟੈਸਟ ਕਰੋ।"
-- "ਕਿਹੜੇ ਲੈਸਨ ਜੀਵੰਤ ਤੌਰ ਤੇ ਅਜੇ ਵੀ ਪਾਸ / ਫੇਲ ਹੋ ਰਹੇ ਹਨ?"
+- “ਮੇਰੀਆਂ ਸਾਰੀਆਂ ਨੋਟਬੁੱਕਾਂ ਦੀ ਜਾਂਚ ਕਰੋ / ਅਤੇ ਨਮੂਨਿਆਂ ਨੂੰ ਮੇਰੀ Azure ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦੇ ਖ਼ਿਲਾਫ਼ ਚਲਾਓ।”
+- “ਪੈਕੇਜ ਅੱਪਗ੍ਰੇਡ ਕਰਨ ਜਾਂ ਮਾਡਲ ਬਦਲਣ ਤੋਂ ਬਾਅਦ ਕੋਰਸ ਦੀ ਸਮੋਕ-ਟੈਸਟਿੰਗ ਕਰੋ।”
+- “ਕਿਹੜੇ ਪਾਠ ਲਾਈਵ ਜਾਂਚ ਵਿੱਚ / ਪਾਸ ਜਾਂ ਫੇਲ੍ਹ ਹੁੰਦੇ ਹਨ?”
 
-ਇਸਨੂੰ AI Smoke Test GitHub Action (ਜੋ ਤैनਾਤ ਕੀਤੇ
-ਹੋਏ ਏਜੰਟਾਂ ਦੀ ਪੁਸ਼ਟੀ ਕਰਦਾ ਹੈ — ਵੇਖੋ [`tests/README.md`](../../../tests/README.md)) ਲਈ ਵਰਤੋਂ ਨਾ ਕਰੋ। ਇਹ ਸਕਿਲ
-ਨੋਟਬੁੱਕਸ ਨੂੰ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਚਲਾਉਂਦਾ ਹੈ।
+ਇਸਨੂੰ **ਨਾ** AI Smoke Test GitHub Action ਲਈ ਵਰਤੋ (ਜੋ ਜਾਂਚਦਾ ਹੈ *ਤੈਨਾਤ ਕੀਤੇ*
+ਹੋਸਟ ਕੀਤੇ ਏਜੰਟਾਂ ਦੀ — ਵੇਖੋ [`tests/README.md`](../../../tests/README.md)). ਇਹ ਸਕਿੱਲ
+ਨੋਟਬੁੱਕਾਂ ਨੂੰ ਸਥਾਨਕ ਤੌਰ 'ਤੇ ਚਲਾਉਂਦਾ ਹੈ।
 
-## ਪੂਰਵ-ਸ਼ਰਤਾਂ (ਪਹਿਲਾਂ ਚੈੱਕ ਕਰੋ)
-1. **Python 3.12+** ਕੋਰਸ ਡਿਪੈਂਡੈਂਸੀਜ਼ ਨਾਲ: `python -m pip install -r requirements.txt`
-   ਅਤੇ ਐਗਜ਼ੀਕਿਊਟਰ: `python -m pip install nbconvert ipykernel`।
-2. **ਰਿਪੋ ਰੂਟ ਤੇ `.env`** (ਨਕਲ ਕਰੋ [`.env.example`](../../../../../.env.example) ਤੋਂ) ਘੱਟੋ-ਘੱਟ:
-   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry ਪ੍ਰੋਜੈਕਟ ਐਂਡਪੌਇੰਟ
+## ਪੂਰਵ-ਲੋੜਾਂ (ਪਹਿਲਾਂ ਜਾਂਚੋ)
+Python ਸ਼ੁਰੂ ਕਰਨ ਜਾਂ dependencies ਇੰਸਟਾਲ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ, ਰਨਰ ਅਤੇ
+ਹਰ ਉਸ ਨੋਟਬੁੱਕ ਦੀ ਸਮੱਗਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰੋ ਜਿਸਨੂੰ ਤੁਸੀਂ ਚਲਾਉਣ ਦੀ ਯੋਜਨਾ ਬਣਾ ਰਹੇ ਹੋ। ਵਰਤੋ `-List` ਚੋਣ ਦੀ ਪੂਰਵ-ਝਲਕ ਵੇਖਣ ਲਈ
+Python ਸ਼ੁਰੂ ਕੀਤੇ ਬਿਨਾਂ। ਅਣਜਾਂਚੀਆਂ PR ਸ਼ਾਖਾਵਾਂ ਜਾਂ ਛੇੜਛਾੜ ਕੀਤੀਆਂ ਕਲੋਨਾਂ ਨੂੰ
+ਪ੍ਰਮਾਣ-ਪੱਤਰਾਂ ਵਾਲੇ ਵਾਤਾਵਰਣ ਵਿੱਚ ਨਾ ਚਲਾਓ।
+
+1. **Python 3.12+** ਕੋਰਸ ਦੀਆਂ deps ਨਾਲ: `python -m pip install -r requirements.txt`
+   ਨਾਲ ਹੀ executor: `python -m pip install nbconvert ipykernel`.
+2. **`.env` ਰਿਪੋ ਦੇ root ਵਿੱਚ** (ਇਸ ਤੋਂ ਕਾਪੀ ਕਰੋ [`.env.example`](../../../../../.env.example)) ਘੱਟੋ-ਘੱਟ ਇਹਨਾਂ ਨਾਲ:
+   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry ਪ੍ਰੋਜੈਕਟ endpoint
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — ਇੱਕ ਗੈਰ-ਡਿਪ੍ਰੀਕੇਟਿਡ ਡਿਪਲੋਇਮੈਂਟ (ਜਿਵੇਂ `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — ਕੋਈ ਗੈਰ-ਪੁਰਾਣਾ deployment (ਜਿਵੇਂ `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) ਅਤੇ `AZURE_OPENAI_DEPLOYMENT`
-     ਉਹਨਾਂ ਲੈਸਨਾਂ ਲਈ ਜੋ ਸਿੱਧਾ Azure OpenAI ਨੂੰ ਕਾਲ ਕਰਦੇ ਹਨ (ਲੈਸਨ 06, 02-azure-openai, 14 handoff/human-loop)।
-3. **`az login`** ਮੁਕੰਮਲ ਕੀਤਾ ਹੋਇਆ — ਸੈਂਪਲਜ਼ `AzureCliCredential` ਨਾਲ ਪ੍ਰਮਾਣਿਤ ਹੁੰਦੇ ਹਨ (Entra ID, ਕੀ-ਬਿਨਾਂ)।
-4. ਮਾਡਲ ਡਿਪਲੋਇਮੈਂਟ ਮੌਜੂਦ ਹੈ ਜਾਂ ਨਹੀਂ ਇਹ ਪੁਸ਼ਟੀ ਕਰੋ:
-   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`।
+     ਉਹਨਾਂ ਪਾਠਾਂ ਲਈ ਜੋ Azure OpenAI ਨੂੰ ਸਿੱਧਾ ਕਾਲ ਕਰਦੇ ਹਨ (Lesson 06, 02-azure-openai, 14 handoff/human-loop).
+3. **`az login`** ਪੂਰੇ ਹੋਏ — ਨਮੂਨੇ ਇਸ ਰਾਹੀਂ ਪ੍ਰਮਾਣਿਤ ਹੁੰਦੇ ਹਨ `AzureCliCredential` (Entra ID, ਬਿਨਾਂ ਕੁੰਜੀ ਦੇ).
+4. ਜਾਂਚੋ ਕਿ ਮਾਡਲ deployment ਮੌਜੂਦ ਹੈ:
+   `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
 ## ਜਾਂਚ ਚਲਾਉਣਾ
 ```powershell
-# ਸਾਰੇ ਪਾਇਥਨ ਨੋਟਬੁੱਕ (।NET, .venv, ਸਾਈਟ-ਪੈਕੇਜ, ਅਨੁਵਾਦ, ਸкил assets ਨੂੰ ਛੱਡ ਕੇ)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# ਇੱਕ ਇਕੱਲਾ ਪਾਠ, ਪ੍ਰਤੀ-ਸੈੱਲ ਲੰਮੀ ਟਾਈਮਆਉਟ ਦੇ ਨਾਲ
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# ਸਿਰਫ਼ ਦਰਸਾਓ ਕਿ ਕੀ ਚਲੇਗਾ (ਕੋਈ ਚਲਾਉਣਾ ਨਹੀਂ)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# ਖ਼ਾਸ ਤੌਰ ਤੇ ਵਿਆਖਿਆਕਾਰ (ਜੇ `python` PATH 'ਤੇ ਨਹੀਂ ਹੈ, ਜਿਵੇਂ ਕਿ Windows Store ਦਾ ਜੁਗ੍ਹਾ)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
- ਸਕ੍ਰਿਪਟ ਚਲਾਵਾਂ ਕਾਪੀਆਂ, ਪ੍ਰਤੀ-ਨੋਟਬੁੱਕ ਲੌਗਾਂ, ਅਤੇ `results.json` ਨੂੰ
-`$env:TEMP\aiab-nbval` ਵਿੱਚ ਲਿਖਦਾ ਹੈ ਅਤੇ ਅਸਫਲਤਾਵਾਂ ਦੀ ਗਿਣਤੀ ਨਾਲ ਬਾਹਰ ਨਿਕਲਦਾ ਹੈ।
+ਬਿਨਾਂ `-TrustSelectedNotebooks` ਅਤੇ ਚੋਣ ਦੇ, ਚਲਾਉਣਾ ਅਸਫਲ ਹੋ ਜਾਂਦਾ ਹੈ
+(`-Filter`, `-Only`, ਜਾਂ `-All`). `-All` ਚੋਣ ਫਿਲਟਰਾਂ ਨਾਲ ਜੋੜਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ।
+ਫਿਲਟਰ ਸਹੂਲਤ ਲਈ ਚੋਣਕਾਰ ਹਨ, ਸੁਰੱਖਿਆ ਦੀਆਂ ਹੱਦਾਂ ਨਹੀਂ; ਵਿਆਪਕ ਵਾਈਲਡਕਾਰਡ
+ਨਵੇਂ ਜੋੜੇ ਨੋਟਬੁੱਕ ਵੀ ਸ਼ਾਮਲ ਕਰ ਸਕਦੇ ਹਨ। ਚੁਣੀ ਗਈ ਸਮੱਗਰੀ ਦੀ ਸਮੀਖਿਆ ਕਰੋ, ਸਿਰਫ਼ ਫ਼ਾਈਲ-ਨਾਂਵਾਂ ਦੀ ਨਹੀਂ।
 
-ਅਸਥਾਈ ਅਸਫਲਤਾਵਾਂ (ਸਾਂਝੇ ਸਬਸਕ੍ਰਿਪਸ਼ਨ HTTP 429 ਦਰ ਸੀਮਾਵਾਂ, ਕਦੇ-ਕਦੇ
-`AzureCliCredential` ਟੋਕਨ ਵਿੱਚ ਰੁਕਾਵਟ, ਜਾਂ ਸਮਾਂ ਸਮਾਪਤੀ) ਆਪਣੇ ਆਪ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ
-(`-Retries`, ਡੀਫਾਲਟ 2, ਨਾਲ `-RetryDelaySeconds` ਬੈਕਆਫ, ਡੀਫਾਲਟ 20)। ਜੇਕਰ
-ਇੱਕ ਮਾਡਲ ਡਿਪਲੋਇਮੈਂਟ ਲਗਾਤਾਰ 429 ਕਰ ਰਿਹਾ ਹੈ, ਤਾਂ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦੇ GlobalStandard
-TPM ਕੋਟਾ ਨੂੰ ਚੈੱਕ ਕਰੋ (`az cognitiveservices usage list -l <region>`) — ਇੱਕ ਸਿਰਫ
-ਡਿਪਲੋਇਮੈਂਟ ਦੀ ਸਮਰੱਥਾ ਵਧਾਉਣਾ ਮਦਦਗਾਰ ਨਹੀਂ ਜਦੋਂ *ਸਬਸਕ੍ਰਿਪਸ਼ਨ* ਕੋਟਾ ਖਤਮ ਹੋ ਜਾਵੇ।
+ਭਰੋਸੇ ਦੀ ਪੁਸ਼ਟੀ **ਸੈਂਡਬਾਕਸ ਨਹੀਂ ਹੈ,**, ਦਸਤਖ਼ਤ ਦੀ ਜਾਂਚ ਨਹੀਂ ਹੈ, ਨਾ ਹੀ ਇਹ ਗਾਰੰਟੀ ਹੈ ਕਿ
+ਕੋਈ ਨੋਟਬੁੱਕ ਸੁਰੱਖਿਅਤ ਹੈ। ਨੋਟਬੁੱਕ ਦਾ ਕੋਡ ਤੁਹਾਡੇ ਯੂਜ਼ਰ ਅਧਿਕਾਰਾਂ ਨਾਲ ਚੱਲਦਾ ਹੈ ਅਤੇ ਪਹੁੰਚ ਕਰ ਸਕਦਾ ਹੈ
+ਪੜ੍ਹੀਆਂ ਜਾ ਸਕਣ ਵਾਲੀਆਂ ਫ਼ਾਈਲਾਂ ਤੱਕ (ਜਿਨ੍ਹਾਂ ਵਿੱਚ ਸ਼ਾਮਲ ਹਨ `.env`), ਵਿਰਾਸਤ ਵਿੱਚ ਮਿਲੇ ਵਾਤਾਵਰਣ ਵੇਰੀਏਬਲ, ਨੈੱਟਵਰਕ
+ਸਰੋਤ ਅਤੇ ਉਪਲਬਧ Azure ਪ੍ਰਮਾਣ-ਪੱਤਰ। ਟ੍ਰੈਕ ਕੀਤੀ ਨੋਟਬੁੱਕ ਜਾਂ ਸਾਫ਼ Git ਟ੍ਰੀ
+ਭਰੋਸਾ ਸਥਾਪਤ ਨਹੀਂ ਕਰਦੇ। ਖ਼ਰਾਬੀ ਨਾਲ ਸੋਧਿਆ ਰਨਰ ਆਪਣੀ ਹੀ ਰੋਕ ਹਟਾ ਸਕਦਾ ਹੈ।
+ਭਰੋਸੇਯੋਗ ਰਨਰ ਵਰਤੋ ਅਤੇ ਵੱਖਰੇ ਤੌਰ 'ਤੇ ਲਾਗੂ ਕੀਤੀ ਆਈਸੋਲੇਸ਼ਨ ਵਰਤੋ, ਜਿਸ ਵਿੱਚ ਪ੍ਰਮਾਣ-ਪੱਤਰ ਜਾਂ
+ਸੰਵੇਦਨਸ਼ੀਲ ਮਾਊਂਟ ਨਾ ਹੋਣ, ਜੇ ਤੁਹਾਨੂੰ ਸੱਚਮੁੱਚ ਅਣਭਰੋਸੇਯੋਗ ਕੋਡ ਦੀ ਜਾਂਚ ਜਾਂ ਉਸਨੂੰ ਚਲਾਉਣ ਦੀ ਲੋੜ ਹੋਵੇ।
 
-## ਨਤੀਜੇ ਸਮਝਣਾ
-- `PASS` — ਨੋਟਬੁੱਕ ਬਿਨਾਂ ਕਿਸੇ ਸੈੱਲ ਦੀ ਗਲਤੀ ਦੇ ਕਮਲ ਤੱਕ ਚੱਲਿਆ।
-- `FAIL` — ਪਹਿਲੀ `*Error` / `*Exception` ਲਾਈਨ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ; ਪੂਰੇ ਟ੍ਰੇਸਬੈਕ ਲਈ
-  ਆਉਟਪੁੱਟ ਡਾਇਰੈਕਟਰੀ ਵਿੱਚ ਮਿਲਦੇ ਜੁਲਦੇ `log_*.txt` ਨੂੰ ਖੋਲ੍ਹੋ।
-- ਇੱਕ ਹੀ ਨੋਟਬੁੱਕ ਦੀ ਅਸਫਲਤਾ `-Timeout` (ਹਰੇਕ ਸੈੱਲ) ਨਾਲ ਸੀਮਿਤ ਹੁੰਦੀ ਹੈ, ਇਸ ਲਈ ਇੱਕ ਫਸਿਆ ਹੋਇਆ
-  human-in-the-loop ਸੈੱਲ `StdinNotImplementedError` ਵਜੋਂ ਉਤਪੰਨ ਹੁੰਦਾ ਹੈ ਨਾ ਕਿ ਫਸਦਾ ਹੈ।
+ਸਕ੍ਰਿਪਟ ਚਲਾਈਆਂ ਕਾਪੀਆਂ, ਹਰ ਨੋਟਬੁੱਕ ਲਈ ਲੌਗ ਅਤੇ `results.json` ਇੱਥੇ
+`$env:TEMP\aiab-nbval` ਲਿਖਦੀ ਹੈ ਅਤੇ ਅਸਫਲਤਾਵਾਂ ਦੀ ਗਿਣਤੀ ਨਾਲ ਬਾਹਰ ਨਿਕਲਦੀ ਹੈ।
 
-## ਉਹ ਲੈਸਨ ਜਿਨ੍ਹਾਂ ਨੂੰ ਵੱਧ ਸਰੋਤਾਂ ਦੀ ਲੋੜ ਹੈ (ਬਿਨਾਂ ਉਹਨਾਂ ਦੇ ਫੇਲ ਹੋਣ ਦੀ ਸੰਭਾਵਨਾ)
-| ਲੈਸਨ | ਵਾਧੂ ਜ਼ਰੂਰਤ |
+ਅਸਥਾਈ ਅਸਫਲਤਾਵਾਂ (ਸਾਂਝੀ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦੀਆਂ HTTP 429 ਦਰ-ਸੀਮਾਵਾਂ, ਕਦੇ-ਕਦਾਈਂ
+`AzureCliCredential` ਟੋਕਨ ਦੀ ਰੁਕਾਵਟ ਜਾਂ ਸਮਾਂ-ਸੀਮਾ ਪਾਰ ਹੋਣਾ) ਆਪਣੇ ਆਪ ਮੁੜ ਕੋਸ਼ਿਸ਼ ਕੀਤੀਆਂ ਜਾਂਦੀਆਂ ਹਨ
+(`-Retries`, ਮੂਲ ਰੂਪ ਵਿੱਚ 2 ਵਾਰ, `-RetryDelaySeconds` ਬੈਕਆਫ਼ ਨਾਲ, ਮੂਲ ਰੂਪ ਵਿੱਚ 20). ਜੇ ਕੋਈ
+ਮਾਡਲ deployment ਅਕਸਰ 429 ਗਲਤੀ ਦੇ ਰਿਹਾ ਹੈ, ਤਾਂ ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦਾ GlobalStandard
+TPM ਕੋਟਾ ਜਾਂਚੋ (`az cognitiveservices usage list -l <region>`) — ਇੱਕ deployment ਦੀ
+ਸਮਰੱਥਾ ਵਧਾਉਣ ਨਾਲ ਕੋਈ ਲਾਭ ਨਹੀਂ ਹੁੰਦਾ, ਜਦੋਂ *ਸਬਸਕ੍ਰਿਪਸ਼ਨ ਦਾ* ਕੋਟਾ ਖ਼ਤਮ ਹੋ ਚੁੱਕਾ ਹੋਵੇ।
+
+## ਨਤੀਜਿਆਂ ਦੀ ਵਿਆਖਿਆ
+- `PASS` — ਨੋਟਬੁੱਕ ਅੰਤ ਤੱਕ ਬਿਨਾਂ ਕਿਸੇ cell ਗਲਤੀ ਦੇ ਚੱਲੀ।
+- `FAIL` — ਪਹਿਲੀ `*Error` / `*Exception` ਲਾਈਨ ਦਿਖਾਈ ਜਾਂਦੀ ਹੈ; ਪੂਰਾ traceback ਵੇਖਣ ਲਈ output dir ਵਿੱਚ ਮੇਲ ਖਾਂਦੀ ਫ਼ਾਈਲ
+  `log_*.txt` ਖੋਲ੍ਹੋ।
+- ਇੱਕ ਨੋਟਬੁੱਕ ਦੀ ਅਸਫਲਤਾ ਦੀ ਹੱਦ `-Timeout` (ਹਰ cell ਲਈ)ਤੈਅ ਹੈ, ਇਸ ਲਈ ਜੇ ਕੋਈ ਅਟਕਿਆ ਹੋਇਆ
+  human-in-the-loop cell ਹੋਵੇ ਤਾਂ ਉਹ `StdinNotImplementedError` ਵਜੋਂ ਸਾਹਮਣੇ ਆਉਂਦਾ ਹੈ, ਅਟਕਦਾ ਨਹੀਂ।
+
+## ਵਾਧੂ ਸਰੋਤਾਂ ਦੀ ਲੋੜ ਵਾਲੇ ਪਾਠ (ਉਹਨਾਂ ਤੋਂ ਬਿਨਾਂ ਅਸਫਲ ਹੋਣ ਦੀ ਉਮੀਦ ਹੈ)
+| ਪਾਠ | ਵਾਧੂ ਲੋੜ |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, ਕੁੰਜੀ) — ਇੱਕ ਮੈਮੋਰੀ ਬੈਕਅੱਪ ਪਾਥ ਹੈ |
-| 11 MCP / GitHub | GitHub MCP ਸਰਵਰ + PAT |
-| 13 memory (cognee) | `cognee` ਇੱਕ ਮਾਡਲ ਪ੍ਰਦਾਤਾ ਨਾਲ ਸੰਰਚਿਤ |
-| 15 browser-use | Playwright ਬਰਾਊਜ਼ਰ ਇੰਸਟਾਲ ਕੀਤੇ (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry ਲੋਕਲ ਰਨਟਾਈਮ + ਡਾਊਨਲੋਡ ਕੀਤਾ ਹੋਇਆ Qwen ਮਾਡਲ (ਡਿਵਾਈਸ ਉਤੇ, ਕੋਈ ਕਲਾਉਡ ਨਹੀਂ) |
-| `*-dotnet-*` ਨੋਟਬੁੱਕ | .NET Interactive ਕੇਰਨਲ (ਡਿਫਾਲਟ ਤੌਰ 'ਤੇ ਬਾਹਰ; `-IncludeDotnet` ਵਰਤਣ) |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, ਕੁੰਜੀ) — ਮੈਮੋਰੀ ਵਿੱਚ fallback path ਉਪਲਬਧ ਹੈ |
+| 11 MCP / GitHub | GitHub MCP server + PAT |
+| 13 memory (cognee) | `cognee` ਮਾਡਲ ਪ੍ਰਦਾਤਾ ਨਾਲ ਕੌਂਫ਼ਿਗਰ ਕੀਤਾ ਹੋਇਆ |
+| 15 browser-use | Playwright ਬ੍ਰਾਊਜ਼ਰ ਇੰਸਟਾਲ ਹੋਣੇ ਚਾਹੀਦੇ ਹਨ (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Local runtime + ਡਾਊਨਲੋਡ ਕੀਤਾ Qwen ਮਾਡਲ (ਡਿਵਾਈਸ ਉੱਤੇ, ਕਲਾਉਡ ਤੋਂ ਬਿਨਾਂ) |
+| `*-dotnet-*` ਨੋਟਬੁੱਕਾਂ | .NET Interactive kernel (ਮੂਲ ਰੂਪ ਵਿੱਚ ਸ਼ਾਮਲ ਨਹੀਂ; ਵਰਤੋ `-IncludeDotnet`) |
 
-## ਵਾਪਸੀ ਰਿਪੋਰਟਿੰਗ
-ਇੱਕ PASS/FAIL ਟੇਬਲ ਵਜੋਂ ਸਾਰ ਸੰਖੇਪ ਜੋ ਲੈਸਨ ਅਨੁਸਾਰ ਗਰੁੱਪ ਕੀਤਾ ਹੋਇਆ ਹੈ। ਅਸਲੀ ਰਿਗ੍ਰੈਸ਼ਨ
-(ਕੋਡ/ਕੰਫਿਗ ਬੱਗ ਸਮਝਦਾਰ) ਨੂੰ ਮਾਹੌਲ ਦੇ ਫਰਕਾਂ (ਗੁੰਮਸ਼ੁਦਾ Search/Foundry Local/PAT)
-ਤੋਂ ਵੱਖਰੇ ਕਰੋ, ਅਤੇ ਹਰ ਅਸਲੀ ਅਸਫਲਤਾ ਲਈ ਫੇਲਿੰਗ `log_*.txt` ਨੂੰ ਹਵਾਲਾ ਦਿਓ।
+## ਵਾਪਸ ਰਿਪੋਰਟ ਕਰਨਾ
+ਪਾਠ ਅਨੁਸਾਰ ਸਮੂਹਬੱਧ PASS/FAIL ਟੇਬਲ ਵਜੋਂ ਸੰਖੇਪ ਦਿਓ। ਅਸਲ ਰਿਗ੍ਰੈਸ਼ਨਾਂ ਨੂੰ ਵੱਖ ਰੱਖੋ
+(ਕੋਡ/ਠੀਕ ਕਰਨ ਲਈ config ਦੀਆਂ ਗੜਬੜਾਂ) ਵਾਤਾਵਰਣ ਦੀਆਂ ਕਮੀਆਂ ਤੋਂ (ਗੁੰਮ Search/Foundry Local/PAT),
+ਅਤੇ ਹਰ ਅਸਲ ਅਸਫਲਤਾ ਲਈ ਅਸਫਲ ਹੋਣ ਵਾਲੀ `log_*.txt` ਚੀਜ਼ ਦਾ ਹਵਾਲਾ ਦਿਓ।
 
 ---
 

@@ -1,70 +1,70 @@
-# 🔍 Susipažinkite su „Microsoft Agent Framework“ – pagrindinis agentas (.NET)
+# 🔍 Microsoft Agent Framework tyrinėjimas – pagrindinis agentas (.NET)
 
 ## 📋 Mokymosi tikslai
 
-Šiame pavyzdyje nagrinėjamos pagrindinės „Microsoft Agent Framework“ sąvokos, įgyvendinant paprastą agentą .NET aplinkoje. Susipažinsite su pagrindiniais agentinių sistemų šablonais ir sužinosite, kaip veikia išmanieji agentai, naudojant C# ir .NET ekosistemą.
+Šiame pavyzdyje, įgyvendinant paprastą agentą .NET aplinkoje, nagrinėjamos pagrindinės Microsoft Agent Framework sąvokos. Sužinosite pagrindinius agentų veikimo principus ir suprasite, kaip iš vidaus veikia išmanieji agentai, naudojant C# ir .NET ekosistemą.
 
 ### Ką sužinosite
 
-- 🏗️ **Agentų architektūra**: Pagrindinės AI agentų struktūros supratimas .NET aplinkoje
-- 🛠️ **Įrankių integravimas**: Kaip agentai naudoja išorines funkcijas galimybėms išplėsti  
+- 🏗️ **Agentų architektūra**: Pagrindinės AI agentų struktūros .NET aplinkoje supratimas
+- 🛠️ **Įrankių integravimas**: Kaip agentai naudoja išorines funkcijas savo galimybėms išplėsti  
 - 💬 **Pokalbio eiga**: Kelių ėjimų pokalbių ir konteksto valdymas naudojant seansų valdymą
-- 🔧 **Konfigūravimo šablonai**: Geriausios agentų nustatymo ir valdymo praktikos .NET aplinkoje
+- 🔧 **Konfigūravimo principai**: Geriausia agentų nustatymo ir valdymo .NET aplinkoje praktika
 
-## 🎯 Pagrindinės aptariamos sąvokos
+## 🎯 Aptariamos pagrindinės sąvokos
 
 ### Agentinių sistemų principai
 
-- **Autonomija**: Kaip agentai savarankiškai priima sprendimus naudodami .NET AI abstrakcijas
+- **Autonomiškumas**: Kaip agentai savarankiškai priima sprendimus naudodami .NET AI abstrakcijas
 - **Reaktyvumas**: Reagavimas į aplinkos pokyčius ir naudotojų įvestį
 - **Proaktyvumas**: Iniciatyvos rodymas atsižvelgiant į tikslus ir kontekstą
-- **Socialiniai gebėjimai**: Sąveika natūralia kalba agentų seansuose
+- **Gebėjimas bendrauti**: Bendravimas natūralia kalba per agentų seansus
 
 ### Techniniai komponentai
 
 - **AIAgent**: Pagrindinis agentų orkestravimas ir pokalbių valdymas (.NET)
-- **Įrankių funkcijos**: Agentų galimybių plėtimas naudojant C# metodus ir atributus
-- **„Microsoft Foundry“ integravimas**: Kalbos modelių naudojimas per „Microsoft Foundry Responses API“
-- **Saugus konfigūravimas**: Aplinkos kintamaisiais pagrįstas galinių punktų valdymas
+- **Įrankių funkcijos**: Agento galimybių išplėtimas naudojant C# metodus ir atributus
+- **Microsoft Foundry integravimas**: Kalbos modelių naudojimas per Microsoft Foundry Responses API
+- **Saugus konfigūravimas**: Galinių punktų valdymas pagal aplinkos kintamuosius
 
 ## 🔧 Technologijų rinkinys
 
 ### Pagrindinės technologijos
 
-- „Microsoft Agent Framework“ (.NET)
-- „Microsoft Foundry“ (Responses API) integravimas
-- Azure.AI.Projects kliento šablonai
-- Procesų aplinkos kintamaisiais pagrįsta konfigūracija
+- Microsoft Agent Framework (.NET)
+- Microsoft Foundry (Responses API) integravimas
+- Azure.AI.Projects kliento naudojimo principai
+- Konfigūravimas pagal proceso aplinkos kintamuosius
 
-### Agentų galimybės
+### Agento galimybės
 
 - Natūralios kalbos supratimas ir generavimas
 - Funkcijų iškvietimas ir įrankių naudojimas su C# atributais
-- Kontekstą atitinkantys atsakymai pokalbių seansuose
-- Išplečiama architektūra su priklausomybių įterpimo šablonais
+- Kontekstą atitinkantys atsakymai naudojant pokalbių seansus
+- Išplečiama architektūra, pagrįsta priklausomybių įterpimo principais
 
 ## 📚 Sistemų palyginimas
 
-Šiame pavyzdyje parodomas „Microsoft Agent Framework“ metodas, palyginti su kitomis agentinėmis sistemomis:
+Šiame pavyzdyje Microsoft Agent Framework metodas palyginamas su kitomis agentinių sistemų struktūromis:
 
-| Funkcija | „Microsoft Agent Framework“ | Kitos sistemos |
+| Funkcija | Microsoft Agent Framework | Kitos sistemos |
 |---------|-------------------------|------------------|
-| **Integravimas** | Glaudi integracija su „Microsoft“ ekosistema | Įvairus suderinamumas |
-| **Paprastumas** | Aiški, intuityvi API | Dažnai sudėtingas nustatymas |
-| **Išplečiamumas** | Lengvas įrankių integravimas | Priklauso nuo sistemos |
-| **Parengta įmonėms** | Sukurta gamybinei aplinkai | Priklauso nuo sistemos |
+| **Integravimas** | Natūraliai integruota į Microsoft ekosistemą | Suderinamumas įvairus |
+| **Paprastumas** | Aiški, intuityvi API | Dažnai sudėtinga sąranka |
+| **Išplečiamumas** | Paprastas įrankių integravimas | Priklauso nuo sistemos |
+| **Parengta įmonėms** | Sukurta naudoti produkcinėje aplinkoje | Priklauso nuo sistemos |
 
-## 🚀 Pradžia
+## 🚀 Darbo pradžia
 
-Šiame pavyzdyje pateikti agentai veikia procese. Modelio išvadoms jie iškviečia projekto „Responses API“; „Foundry“ jie nėra registruoti agentų variantai. Prisegtieji SDK paketai kai kuriuos „Responses“ ir įrankių tipus žymi kaip eksperimentinius; pavyzdžiuose šių diagnostikos pranešimų aiškiai atsisakoma.
+Šiame pavyzdyje pateikti agentai veikia tame pačiame procese. Modelio išvadoms gauti jie iškviečia projekto Responses API; tai nėra Foundry užregistruotos agentų versijos. Prisegtuose SDK paketuose kai kurie Responses ir įrankių tipai pažymėti kaip eksperimentiniai; pavyzdžiuose šie diagnostiniai pranešimai aiškiai patvirtinami.
 
 ### Būtinosios sąlygos
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) arba naujesnė versija
-- [„Azure“ prenumerata](https://azure.microsoft.com/free/) su „Microsoft Foundry“ projektu ir modelio dieginiu, palaikančiu „Responses“
-- [„Azure CLI“](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite naudodami `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) arba naujesnis
+- „Azure“ [prenumerata](https://azure.microsoft.com/free/) su Microsoft Foundry projektu ir Responses palaikančiu modelio dieginiu
+- „Azure“ [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prisijunkite naudodami `az login`
 
-### Būtini aplinkos kintamieji
+### Privalomi aplinkos kintamieji
 
 ```bash
 # zsh/bash
@@ -82,7 +82,7 @@ $env:AZURE_AI_MODEL_DEPLOYMENT_NAME = "<deployment>"
 az login
 ```
 
-### Pavyzdinis kodas
+### Pavyzdžio kodas
 
 Norėdami paleisti kodo pavyzdį,
 
@@ -98,20 +98,20 @@ Arba naudodami dotnet CLI:
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-Visą kodą rasite faile [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs).
+Visą kodą rasite [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) .
 
 ## 🎓 Pagrindinės išvados
 
-1. **Agentų architektūra**: „Microsoft Agent Framework“ suteikia aiškų ir tipų saugumą užtikrinantį būdą AI agentams kurti .NET aplinkoje
+1. **Agentų architektūra**: Microsoft Agent Framework suteikia aiškų, tipų saugų būdą kurti AI agentus .NET aplinkoje
 2. **Įrankių integravimas**: Funkcijos, pažymėtos `[Description]` atributais, tampa agentui prieinamais įrankiais
-3. **Pokalbio kontekstas**: Seansų valdymas leidžia vesti kelių ėjimų pokalbius išlaikant visą kontekstą
-4. **Konfigūracijos valdymas**: Aplinkos kintamųjų ir saugaus kredencialų tvarkymo naudojimas atitinka geriausias .NET praktikas
-5. **„Microsoft Foundry Responses API“**: Agentas naudoja „Microsoft Foundry Responses API“ per Azure.AI.Projects SDK
+3. **Pokalbio kontekstas**: Seansų valdymas leidžia rengti kelių ėjimų pokalbius ir išsaugoti visą kontekstą
+4. **Konfigūracijos valdymas**: Aplinkos kintamųjų naudojimas ir saugus kredencialų tvarkymas atitinka geriausią .NET praktiką
+5. **Microsoft Foundry Responses API**: Agentas naudoja Microsoft Foundry Responses API per Azure.AI.Projects SDK
 
 ## 🔗 Papildomi ištekliai
 
-- [„Microsoft Agent Framework“ dokumentacija](https://learn.microsoft.com/agent-framework)
-- [„Microsoft Foundry“ SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [Microsoft Agent Framework dokumentacija](https://learn.microsoft.com/agent-framework)
+- [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
 - [.NET vieno failo programos](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 

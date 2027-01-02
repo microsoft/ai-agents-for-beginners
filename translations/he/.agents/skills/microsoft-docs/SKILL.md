@@ -1,98 +1,95 @@
 ---
 name: microsoft-docs
-description: שאילתה לתיעוד הרשמי של מיקרוסופט למציאת מושגים, מדריכים, ודוגמאות קוד
-  ב-Azure, .NET, Agent Framework, Aspire, VS Code, GitHub, ועוד. משתמש ב-Microsoft
-  Learn MCP כברירת מחדל, עם Context7 ו-Aspire MCP עבור תוכן שנמצא מחוץ ל-learn.microsoft.com.
 ---
 # Microsoft Docs
 
-מיומנות מחקר לאקוסיסטם הטכנולוגיה של מיקרוסופט. כולל את learn.microsoft.com ותיעוד שמתארח מחוצה לו (VS Code, GitHub, Aspire, Agent Framework repos).
+מיומנות מחקר עבור מערכת האקולוגית של טכנולוגיות Microsoft. מכסה את learn.microsoft.com ואת התיעוד שנמצא מחוץ לו (VS Code, GitHub, Aspire, מאגרי Agent Framework).
 
 ---
 
 ## ברירת מחדל: Microsoft Learn MCP
 
-השתמש בכלים האלו עבור **כל דבר ב-learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows, ועוד. זהו הכלי הראשי עבור רוב השאלות בנושא תיעוד של מיקרוסופט.
+השתמש בכלים האלה עבור **כל מה שנמצא ב-learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows ועוד. זהו הכלי העיקרי לרוב המכריע של השאילתות על תיעוד Microsoft.
 
 | כלי | מטרה |
 |------|---------|
-| `microsoft_docs_search` | חיפוש ב-learn.microsoft.com — מושגים, מדריכים, הדרכות, קונפיגורציה |
-| `microsoft_code_sample_search` | מציאת קטעי קוד עובדים מתיעוד Learn. העבר `language` (`python`, `csharp`, וכו') לתוצאות מיטביות |
-| `microsoft_docs_fetch` | קבלת תוכן עמוד מלא מכתובת URL ספציפית (כאשר קטעי החיפוש אינם מספקים) |
+| `microsoft_docs_search` | חיפוש ב-learn.microsoft.com — מושגים, מדריכים, הדרכות והגדרות |
+| `microsoft_code_sample_search` | איתור קטעי קוד עובדים ממסמכי Learn. העבר `language` (`python`, `csharp`, וכו׳.) לקבלת התוצאות הטובות ביותר |
+| `microsoft_docs_fetch` | קבלת תוכן מלא של עמוד מכתובת URL מסוימת (כשהקטעים מתוצאות החיפוש אינם מספיקים) |
 
-השתמש ב-`microsoft_docs_fetch` לאחר החיפוש כאשר אתה צריך הדרכות מלאות, את כל אפשרויות הקונפיגורציה, או כאשר קטעי החיפוש קצרים מדי.
+השתמש ב- `microsoft_docs_fetch` אחרי החיפוש כשנדרשים מדריכים מלאים, כל אפשרויות ההגדרה, או כשתוצאות החיפוש נקטעות.
 
 ---
 
-## יוצאים מן הכלל: מתי להשתמש בכלים אחרים
+## חריגים: מתי להשתמש בכלים אחרים
 
-הקטגוריות הבאות מתארחות **מחוץ** ל-learn.microsoft.com. השתמש בכלי המתאים במקום זאת.
+הקטגוריות הבאות נמצאות **מחוץ ל-** learn.microsoft.com. השתמש במקום זאת בכלי שצוין.
 
-### Aspire — השתמש ב-Aspire MCP Server (מומלץ) או ב-Context7
+### Aspire — השתמש בשרת Aspire MCP (מועדף) או Context7
 
-תיעודי Aspire מתארחים ב-**aspire.dev**, לא ב-Learn. הכלי הטוב ביותר תלוי בגרסת Aspire CLI שלך:
+התיעוד של Aspire נמצא ב- **aspire.dev**, ולא ב-Learn. הכלי המתאים ביותר תלוי בגרסת Aspire CLI שלך:
 
-**CLI 13.2+** (מומלץ) — שרת Aspire MCP כולל כלים מובנים לחיפוש תיעוד:
+**CLI 13.2+** (מומלץ) — שרת Aspire MCP כולל כלי חיפוש מובנים בתיעוד:
 
 | כלי MCP | תיאור |
 |----------|-------------|
-| `list_docs` | מציג את כל התיעוד הזמין מ-aspire.dev |
-| `search_docs` | חיפוש לקסיקלי מושקל ברחבי תוכן aspire.dev |
-| `get_doc` | משחזר מסמך ספציפי לפי סלג |
+| `list_docs` | מציג את כל התיעוד הזמין באתר aspire.dev |
+| `search_docs` | חיפוש לקסיקלי משוקלל בתוכן של aspire.dev |
+| `get_doc` | אחזור מסמך מסוים לפי slug |
 
-כלים אלו נשלחו ב-Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). לעדכון: `aspire update --self --channel daily`.
+אלה כלולים ב-Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). לעדכון: `aspire update --self --channel daily`.
 
-**CLI 13.1** — שרת MCP מספק חיפוש אינטגרציה (`list_integrations`, `get_integration_docs`) אך **לא** חיפוש תיעוד. חזור ל-Context7:
+**CLI 13.1** — שרת MCP מספק חיפוש אינטגרציות (`list_integrations`, `get_integration_docs`) אבל **לא** חיפוש בתיעוד. השתמש ב-Context7 כחלופה:
 
-| מזהה ספריה | שימוש עבור |
+| מזהה ספרייה | שימוש עבור |
 |---|---|
-| `/microsoft/aspire.dev` | ראשי — מדריכים, אינטגרציות, הפניה ל-CLI, פריסה |
-| `/microsoft/aspire` | מקור בזמן ריצה — פרטי API פנימיים, פרטים ליישום |
+| `/microsoft/aspire.dev` | העיקרי — מדריכים, אינטגרציות, עיון ב-CLI ופריסה |
+| `/microsoft/aspire` | קוד המקור של סביבת הריצה — פרטי API פנימיים ופרטי מימוש |
 | `/communitytoolkit/aspire` | אינטגרציות קהילתיות — Go, Java, Node.js, Ollama |
 
 ### VS Code — השתמש ב-Context7
 
-תיעוד VS Code מתארח ב-**code.visualstudio.com**, לא ב-Learn.
+התיעוד של VS Code נמצא ב- **code.visualstudio.com**, ולא ב-Learn.
 
-| מזהה ספריה | שימוש עבור |
+| מזהה ספרייה | שימוש עבור |
 |---|---|
-| `/websites/code_visualstudio` | תיעוד משתמש — הגדרות, תכונות, דיבוג, פיתוח מרחוק |
-| `/websites/code_visualstudio_api` | API של הרחבות — webviews, TreeViews, פקודות, נקודות תרומה |
+| `/websites/code_visualstudio` | תיעוד למשתמשים — הגדרות, תכונות, איתור באגים ופיתוח מרוחק |
+| `/websites/code_visualstudio_api` | API של הרחבות — webviews, TreeViews, פקודות ונקודות הרחבה |
 
 ### GitHub — השתמש ב-Context7
 
-תיעוד GitHub מתארח ב-**docs.github.com** ו-**cli.github.com**.
+התיעוד של GitHub נמצא ב- **docs.github.com** וגם ב- **cli.github.com**.
 
-| מזהה ספריה | שימוש עבור |
+| מזהה ספרייה | שימוש עבור |
 |---|---|
-| `/websites/github_en` | Actions, API, ריפוזיטוריות, אבטחה, ניהול, Copilot |
-| `/websites/cli_github` | פקודות ודגלים של GitHub CLI (`gh`) |
+| `/websites/github_en` | Actions, API, מאגרים, אבטחה, ניהול ו-Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) פקודות ודגלים |
 
-### Agent Framework — השתמש ב-Learn MCP + Context7
+### Agent Framework — השתמש ב-Learn MCP וב-Context7
 
-הדרכות Agent Framework נמצאות ב-learn.microsoft.com (השתמש ב-`microsoft_docs_search`), אך **הריפוזיטורי של GitHub** מכיל פרטי API ברמת עומק שלעתים מקדימים את התיעוד המשתחרר — בפרט הפנייה ל-DevUI REST API, אפשרויות CLI, ואינטגרציה עם .NET.
+המדריכים של Agent Framework נמצאים ב-learn.microsoft.com (השתמש ב- `microsoft_docs_search`), אך ה- **מאגר GitHub** מכיל פרטים ברמת ה-API שלעיתים קרובות מקדימים את התיעוד שפורסם — במיוחד הפניה ל-DevUI REST API, אפשרויות CLI ואינטגרציה עם .NET.
 
-| מזהה ספריה | שימוש עבור |
+| מזהה ספרייה | שימוש עבור |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | הדרכות — מדריכי DevUI, ניתור, תזמון זרימות עבודה |
-| `/microsoft/agent-framework` | פרטי API — נקודות קצה של DevUI REST, דגלי CLI, אימות, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | הדרכות — מדריכי DevUI, מעקב ותזמור זרימות עבודה |
+| `/microsoft/agent-framework` | פרטי API — נקודות קצה של DevUI REST, דגלי CLI, אימות ו-.NET `AddDevUI`/`MapDevUI` |
 
-**עצה ל-DevUI:** חפש באתר Learn מדריכים מעשיים, ואז בדוק בריפוזיטורי לפרטים ברמת API (סכימות נקודות קצה, קונפיגורציית פרוקסי, אסימוני אימות).
+**טיפ ל-DevUI:** חפש במקור של אתר Learn מדריכים לביצוע משימות, ואז במקור המאגר פרטים ספציפיים ברמת ה-API (סכמות של נקודות קצה, הגדרות proxy, אסימוני אימות).
 
 ---
 
 ## הגדרת Context7
 
-לכל שאילתה ב-Context7, פענח את מזהה הספריה תחילה (פעם אחת לכל סשן):
+לכל שאילתה ב-Context7, פתור תחילה את מזהה הספרייה (פעם אחת בכל הפעלה):
 
-1. תקרא ל-`mcp_context7_resolve-library-id` עם שם הטכנולוגיה
-2. תקרא ל-`mcp_context7_query-docs` עם מזהה הספריה שהוחזר ושאילתה ספציפית
+1. הפעל את `mcp_context7_resolve-library-id` עם שם הטכנולוגיה
+2. הפעל את `mcp_context7_query-docs` עם מזהה הספרייה שהוחזר ועם שאילתה ממוקדת
 
 ---
 
-## כתיבת שאילתות אפקטיביות
+## כתיבת שאילתות יעילות
 
-תהיה ספציפי — כלול גרסה, כוונה, ושפה:
+היה ספציפי — ציין גרסה, כוונה ושפה:
 
 ```
 # ❌ Too broad
@@ -109,9 +106,9 @@ description: שאילתה לתיעוד הרשמי של מיקרוסופט למצ
 ```
 
 כלול הקשר:
-- **גרסה** כשהוא רלוונטי (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **גרסה** כשזה רלוונטי (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
 - **כוונת המשימה** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **שפה** עבור תיעוד רב-לשוני (`Python`, `TypeScript`, `C#`)
+- **שפה** לתיעוד רב-לשוני (`Python`, `TypeScript`, `C#`)
 
 ---
 

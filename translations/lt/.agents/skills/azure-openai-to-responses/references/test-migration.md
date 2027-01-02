@@ -1,10 +1,10 @@
-# Testavimo infrastruktūros migracija
+# Testų infrastruktūros migravimas
 
-Migruojant kodo bazę nuo Chat Completions prie Responses API, **testai nutrūksta numatomais būdais**. Ši nuoroda apima, ką taisyti.
+Perkeliant kodo bazę iš Chat Completions į Responses API, **testai sugenda nuspėjamais būdais**. Šiame žinyne aptariama, ką reikia pataisyti.
 
 ---
 
-## Srauto atsakymų imituojimas (Python pytest)
+## Srautinių atsakymų imitavimas (Python pytest)
 
 ### Pagrindinės imitavimo klasės
 
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Išlaikyti tarpą: pridėti tarpą prie visų žodžių, išskyrus pirmąjį
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Maršrutuoti imituojamus atsakymus pagal žinutės turinį
+### Imituojamų atsakymų parinkimas pagal pranešimo turinį
 
-Tikros programos pateikia skirtingus atsakymus pagal užklausą. Maršrutuokite pagal `input` (ne `messages`):
+Realios programos pateikia skirtingus atsakymus pagal užklausą. Parinkite pagal `input` (o ne `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Atsakymai API naudoja 'input', o ne 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,22 +54,22 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### Keliavimo kelių pertvarkymas
+### Monkeypatch keliai
 
-| Kliento tipas | Keliavimo kelias |
+| Kliento tipas | Monkeypatch kelias |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (sinchroninis) | `openai.resources.responses.Responses.create` |
 
-> **Ankstesnis** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
-> **Vėlesnis** (Responses): `openai.resources.responses.AsyncResponses.create`
+> **Prieš** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
+> **Po** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Pilnas pavyzdys su fixture
+### Visas fixture pavyzdys
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... Čia yra MockResponseEvent ir AsyncResponseIterator klasės ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -85,73 +85,73 @@ def mock_openai_responses(monkeypatch):
 
 ## 1. Atnaujinkite imitavimo fixture'us
 
-Pakeiskite `ChatCompletionChunk` pagrįstus imitavimus į aukščiau pateiktą `MockResponseEvent` / `AsyncResponseIterator` šabloną. Pagrindiniai pakeitimai:
+Pakeiskite `ChatCompletionChunk`pagrįstas imitacijas į `MockResponseEvent` / `AsyncResponseIterator` aukščiau pateiktą šabloną. Pagrindiniai pakeitimai:
 
-| Ankstesnis (Chat Completions imitavimas) | Vėlesnis (Responses imitavimas) |
+| Prieš (Chat Completions imitacija) | Po (Responses imitacija) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` į gabalėlį | `event.type == "response.completed"` |
-| Azure specifinis `prompt_filter_results` gabalėlis | Pašalinkite visiškai |
-| Azure specifinis `content_filter_results` kiekvienam pasirinkimui | Pašalinkite visiškai |
-| `kwargs.get("messages")` imitavime | `kwargs.get("input")` imitavime |
+| `finish_reason="stop"` fragmento dalyje | `event.type == "response.completed"` |
+| Tik Azure skirta `prompt_filter_results` fragmento dalis | Pašalinkite visiškai |
+| Tik Azure skirtą `content_filter_results` kiekvienam pasirinkimui | Pašalinkite visiškai |
+| `kwargs.get("messages")` imitacijoje | `kwargs.get("input")` imitacijoje |
 
 ---
 
-## 2. Atnaujinkite snapshot / golden failus
+## 2. Atnaujinkite snapshot / etaloninius failus
 
-Jei testų paketas naudoja snapshot testavimą (pvz., `pytest-snapshot`, syrupy arba ranka rašyti JSONL snapshot'ai), tikėtinas išvesties formatas pasikeičia:
+Jei testų rinkinyje naudojamas snapshot testavimas (pvz., `pytest-snapshot`, syrupy arba rankiniu būdu sukurti JSONL snapshot failai), numatoma išvesties struktūra pasikeičia:
 
-**Ankstesnis** (Chat Completions srauto JSONL):
+**Prieš** (Chat Completions srautinis JSONL):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Vėlesnis** (Responses API srauto JSONL):
+**Po** (Responses API srautinis JSONL):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Naujas formatas yra ženkliai paprastesnis — nėra jokių laukų `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs` ar `content_filter_results`. Atitinkamai atnaujinkite arba sugeneruokite visus snapshot failus iš naujo.
+Naujoji struktūra gerokai paprastesnė – joje nėra `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`arba `content_filter_results` laukų. Atnaujinkite arba iš naujo sugeneruokite visus snapshot failus.
 
-> **Patvirtinimas**: Iš naujo paleiskite testus su `--snapshot-update` (pytest-snapshot) arba `--update-snapshots` (syrupy) po migracijos, kad automatiškai sugeneruotumėte.
+> **Patarimas**: Paleiskite testus su `--snapshot-update` (pytest-snapshot) arba `--update-snapshots` (syrupy) po migravimo, kad failai būtų sugeneruoti iš naujo automatiškai.
 
 ---
 
-## 3. Atnaujinkite testavimo patvirtinimus
+## 3. Atnaujinkite testų patikras
 
-Dažni patvirtinimų gedimai:
+Dažniausios patikrų problemos:
 
-| Senas patvirtinimas | Problema | Naujas patvirtinimas |
+| Sena patikra | Problema | Nauja patikra |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` neturi atributo `_azure_ad_token_provider` | `isinstance(client, AsyncOpenAI)` ir `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | `OpenAI` / `AsyncOpenAI` nėra `api_version` | Pašalinkite visiškai |
-| `isinstance(client, AsyncAzureOpenAI)` | Kliento tipas pasikeitė | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` neturi `_azure_ad_token_provider` atributo | `isinstance(client, AsyncOpenAI)` ir `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | nėra `api_version` lauke `OpenAI`/`AsyncOpenAI` | Pašalinkite visiškai |
+| `isinstance(client, AsyncAzureOpenAI)` | Pasikeitė kliento tipas | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Atnaujinkite aplinkos kintamuosius testų fixture'uose
+## 4. Atnaujinkite testų fixture'uose naudojamus aplinkos kintamuosius
 
-Testai dažnai nustato aplinkos kintamuosius naudojant `monkeypatch.setenv`. Atnaujinkite juos:
+Testuose aplinkos kintamieji dažnai nustatomi per `monkeypatch.setenv`. Atnaujinkite šiuos:
 
 | Senas aplinkos kintamasis | Naujas aplinkos kintamasis | Pastabos |
 |-------------|-------------|-------|
 | `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Standartinė Azure Identity SDK konvencija |
-| `AZURE_OPENAI_VERSION` | Pašalinkite | `api_version` nereikia |
-| `AZURE_OPENAI_API_VERSION` | Pašalinkite | `api_version` nereikia |
+| `AZURE_OPENAI_VERSION` | Pašalinkite | Nereikia `api_version` reikalingo |
+| `AZURE_OPENAI_API_VERSION` | Pašalinkite | Nereikia `api_version` reikalingo |
 | `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Palikite (vis dar reikalingas `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Palikite (diegiamos aplinkos pavadinimas `model` parametrui) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Palikite (diegimo pavadinimo `model` parametras) |
 
 ---
 
-## 5. Ieškokite testų kodo, kurį reikia migruoti
+## 5. Ieškokite testų kode vietų, kurias reikia perkelti
 
 ```bash
-# Testams būdingi paveldimi šablonai
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

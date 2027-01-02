@@ -1,12 +1,12 @@
-# ការផ្លាស់ប្តូររចនាសម្ព័ន្ធតេស្ត
+# ការផ្លាស់ប្តូរហេដ្ឋារចនាសម្ព័ន្ធតេស្ត
 
-នៅពេលផ្លាស់ប្តូរមូលដ្ឋានកូដពី Chat Completions ទៅ Responses API, **តេស្តឆ្អែតដោយរបៀបដែលអាចទាយបាន**។ ឯកសារដែលយោងនេះគ្របដណ្តប់អ្វីដែលត្រូវជួសជុល។
+នៅពេលផ្លាស់ប្តូរមូលដ្ឋានកូដពី Chat Completions ទៅ Responses API, **តេស្តនឹងបរាជ័យតាមរបៀបដែលអាចព្យាករណ៍បាន**. ឯកសារយោងនេះរៀបរាប់អំពីអ្វីដែលត្រូវកែ។
 
 ---
 
-## ការបង្កើត Mock Streaming Responses (Python pytest)
+## ការបង្កើត Mock សម្រាប់ការឆ្លើយតបជាស្ទ្រីម (Python pytest)
 
-### ថ្នាក់ mock សំខាន់ៗ
+### ថ្នាក់ Mock ស្នូល
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # រក្សាទុកចន្លោះ: បន្ថែមចន្លោះទៅជាការប្រកួតទាំងអស់លើកលែងតែពាក្យដំបូង
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### ការបង្វិល mock responses ដោយអាស្រ័យលើមាតិកាសារ
+### កំណត់ផ្លូវចម្លើយ Mock តាមខ្លឹមសារសារ
 
-ពφαρកម្មពិតបម្រើចម្លើយខុសគ្នាពីមូលដ្ឋានលើ prompt។ បង្វិលដោយ `input` (មិនមែន `messages`)៖
+កម្មវិធីពិតផ្តល់ចម្លើយខុសៗគ្នាតាម prompt។ កំណត់ផ្លូវតាម `input` (មិនមែន `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Responses API ប្រើ 'input' មិនមែន 'messages' នោះទេ
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -56,20 +56,20 @@ async def mock_acreate(*args, **kwargs):
 
 ### ផ្លូវ Monkeypatch
 
-| ប្រភេទអតិថិជន | ផ្លូវ Monkeypatch |
+| ប្រភេទ Client | ផ្លូវ Monkeypatch |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (sync) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (សមកាលកម្ម) | `openai.resources.responses.Responses.create` |
 
 > **មុន** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
-> **បន្ទាប់** (Responses): `openai.resources.responses.AsyncResponses.create`
+> **ក្រោយ** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### ឧទាហរណ៍ fixture ពេញលេញ
+### ឧទាហរណ៍ Fixture ពេញលេញ
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... ក្លាស MockResponseEvent និង AsyncResponseIterator នៅទីនេះ ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. បន្ទាន់សម័យ mock fixtures
+## ១. ធ្វើបច្ចុប្បន្នភាព Fixture របស់ Mock
 
-ជំនួស mocks រៀបចំបែប `ChatCompletionChunk` ដោយរចនាបែប `MockResponseEvent` / `AsyncResponseIterator` ខាងលើ។ ជំនួសសំខាន់ៗ៖
+ជំនួស `ChatCompletionChunk`ដែលផ្អែកលើសម្រាប់ Mock ដោយប្រើ `MockResponseEvent` / `AsyncResponseIterator` តាមលំនាំខាងលើ។ ការផ្លាស់ប្តូរសំខាន់ៗ៖
 
-| មុន (Chat Completions mock) | បន្ទាប់ (Responses mock) |
+| មុន (Mock របស់ Chat Completions) | ក្រោយ (Mock របស់ Responses) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` ក្នុង chunk | `event.type == "response.completed"` |
-| chunk ជាក់លាក់ Azure `prompt_filter_results` | លុបចោលទាំងស្រុង |
-| ជ្រើសរើសជាក់លាក់ Azure `content_filter_results` | លុបចោលទាំងស្រុង |
-| `kwargs.get("messages")` ក្នុង mock | `kwargs.get("input")` ក្នុង mock |
+| `finish_reason="stop"` ក្នុង Chunk | `event.type == "response.completed"` |
+| ជាក់លាក់សម្រាប់ Azure `prompt_filter_results` Chunk | លុបចេញទាំងស្រុង |
+| ជាក់លាក់សម្រាប់ Azure `content_filter_results` ក្នុងមួយ Choice | លុបចេញទាំងស្រុង |
+| `kwargs.get("messages")` ក្នុង Mock | `kwargs.get("input")` ក្នុង Mock |
 
 ---
 
-## 2. បន្ទាន់សម័យ snapshot / ឯកសារសំឡេងមាស
+## ២. ធ្វើបច្ចុប្បន្នភាព Snapshot / ឯកសារ Golden
 
-ប្រសិនបើសំណុំតេស្តប្រើតេស្ត snapshot (ដូចជា `pytest-snapshot`, syrupy, ឬ snapshot JSONL ដោយដៃ), រចនាប័ទ្មលទ្ធផលដែលរំពឹងទុកបានផ្លាស់ប្តូរ៖
+ប្រសិនបើឈុតតេស្តប្រើការធ្វើតេស្ត Snapshot (ឧទាហរណ៍ `pytest-snapshot`សម្រាប់ syrupy ឬ Snapshot JSONL ដែលបង្កើតដោយខ្លួនឯង)នោះ រចនាសម្ព័ន្ធលទ្ធផលដែលរំពឹងទុកនឹងផ្លាស់ប្តូរ៖
 
-**មុន** (Chat Completions streaming JSONL):
+**មុន** (JSONL ស្ទ្រីមរបស់ Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**បន្ទាប់** (Responses API streaming JSONL):
+**ក្រោយ** (JSONL ស្ទ្រីមរបស់ Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-ទម្រង់ថ្មីសាមញ្ញជាងគេ — គ្មានវាល `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, ឬ `content_filter_results` ទៀត។ បន្ទាន់សម័យ ឬ បង្កើតឡើងវិញឯកសារ snapshot ទាំងអស់។
+រចនាសម្ព័ន្ធថ្មីសាមញ្ញជាងមុនយ៉ាងខ្លាំង — គ្មាន `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`ឬ `content_filter_results` ទេ។ ធ្វើបច្ចុប្បន្នភាព ឬបង្កើតឯកសារ Snapshot ទាំងអស់ឡើងវិញ។
 
-> **គន្លឹះ**៖ រត់តេស្តជាមួយ `--snapshot-update` (pytest-snapshot) ឬ `--update-snapshots` (syrupy) បន្ទាប់ពីផ្លាស់ប្ដូរដើម្បីបង្កើតឡើងវិញអូតូម៉ាទិក។
+> **គន្លឹះ**: ដំណើរការតេស្តជាមួយ `--snapshot-update` (pytest-snapshot) ឬ `--update-snapshots` (syrupy) ក្រោយពេលផ្លាស់ប្តូរ ដើម្បីបង្កើតឡើងវិញដោយស្វ័យប្រវត្តិ។
 
 ---
 
-## 3. បន្ទាន់សម័យការបញ្ជាក់តេស្ត
+## ៣. ធ្វើបច្ចុប្បន្នភាពការអះអាងក្នុងតេស្ត
 
-ការបែកបាក់នៃការបញ្ជាក់ដែលមានន័យសាកលវិទ្យា៖
+បញ្ហាការអះអាងដែលជួបញឹកញាប់៖
 
-| ការបញ្ជាក់ចាស់ | បញ្ហា | ការបញ្ជាក់ថ្មី |
+| ការអះអាងចាស់ | បញ្ហា | ការអះអាងថ្មី |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` មិនមានគុណលក្ខណៈ `_azure_ad_token_provider` | `isinstance(client, AsyncOpenAI)` និង `"/openai/v1/" នៅក្នុង str(client.base_url)` |
-| `client.api_version == "2024-..."` | គ្មាន `api_version` លើ `OpenAI`/`AsyncOpenAI` | លុបចោលទាំងស្រុង |
-| `isinstance(client, AsyncAzureOpenAI)` | ប្រភេទអតិថិជនផ្លាស់ប្តូរ | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` មិនមាន `_azure_ad_token_provider` គុណលក្ខណៈ | `isinstance(client, AsyncOpenAI)` និង `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | គ្មាន `api_version` លើ `OpenAI`/`AsyncOpenAI` | លុបចេញទាំងស្រុង |
+| `isinstance(client, AsyncAzureOpenAI)` | ប្រភេទ Client បានផ្លាស់ប្តូរ | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. បន្ទាន់សម័យអថេរស្ថានបរិដ្ឋានក្នុង fixture តេស្ត
+## ៤. ធ្វើបច្ចុប្បន្នភាពអថេរបរិស្ថានក្នុង Fixture តេស្ត
 
-តេស្តស្ថិតនៅជាច្រើនកំណត់អថេរស្ថានបរិដ្ឋានតាមរយៈ `monkeypatch.setenv`។ បន្ទាន់សម័យទាំងនេះ៖
+តេស្តជាញឹកញាប់កំណត់អថេរ env តាមរយៈ `monkeypatch.setenv`។ ធ្វើបច្ចុប្បន្នភាពអថេរទាំងនេះ៖
 
-| អថេរស្ថានបរិដ្ឋានចាស់ | អថេរស្ថានបរិដ្ឋានថ្មី | កំណត់ខ្លឹមសារ |
+| អថេរ env ចាស់ | អថេរ env ថ្មី | ចំណាំ |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | ប្រពៃណី SDK មូលដ្ឋានអត្តសញ្ញាណ Azure ផ្លូវការជាមួយ |
-| `AZURE_OPENAI_VERSION` | លុប | មិនត្រូវការចំពោះ `api_version` |
-| `AZURE_OPENAI_API_VERSION` | លុប | មិនត្រូវការចំពោះ `api_version` |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | រក្សាទុក (ត្រូវការសម្រាប់ `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | រក្សាទុក (ឈ្មោះ deployment សម្រាប់ប៉ារ៉ាម៉ែត្រ `model`) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | អនុសញ្ញាស្តង់ដាររបស់ Azure Identity SDK |
+| `AZURE_OPENAI_VERSION` | លុបចេញ | គ្មាន `api_version` ចាំបាច់ |
+| `AZURE_OPENAI_API_VERSION` | លុបចេញ | គ្មាន `api_version` ចាំបាច់ |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | រក្សាទុក (នៅតែចាំបាច់សម្រាប់ `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | រក្សាទុក (ឈ្មោះ Deployment សម្រាប់ `model` ប៉ារ៉ាម៉ែត្រ) |
 
 ---
 
-## 5. ស្វែងរកកូដតេស្តដែលត្រូវផ្លាស់ប្តូរ
+## ៥. ស្វែងរកកូដតេស្តដែលត្រូវការផ្លាស់ប្តូរ
 
 ```bash
-# លំនាំបុរាណជាក់លាក់សម្រាប់ការប្រឡង
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

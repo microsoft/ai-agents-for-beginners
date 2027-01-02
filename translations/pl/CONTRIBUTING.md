@@ -1,28 +1,28 @@
-# Wkład
+# Współtworzenie
 
-Ten projekt z radością przyjmuje wkład i sugestie. Większość wkładów wymaga zgody na Umowę Licencyjną Współtwórcy (CLA), która potwierdza, że masz prawo, i faktycznie udzielasz nam praw do korzystania z twojego wkładu. Szczegóły znajdziesz na <https://cla.opensource.microsoft.com>.
+Projekt zaprasza do współtworzenia i zgłaszania sugestii. Większość wkładów wymaga wyrażenia zgody na Umowę licencyjną współtwórcy (CLA) oświadczającą, że masz prawo do udzielenia nam praw do wykorzystania Twojego wkładu i faktycznie ich nam udzielasz. Szczegółowe informacje znajdziesz pod adresem <https://cla.opensource.microsoft.com>.
 
-Gdy wyślesz pull request, bot CLA automatycznie sprawdzi, czy musisz dostarczyć CLA i odpowiednio oznaczy pull request. Postępuj zgodnie z instrukcjami bota. Będziesz musiał to zrobić tylko raz dla repozytoriów korzystających z Microsoft CLA.
+Po przesłaniu żądania ściągnięcia zmian bot CLA automatycznie ustali, czy musisz dostarczyć CLA, i odpowiednio oznaczy żądanie. Postępuj zgodnie z instrukcjami bota. W repozytoriach korzystających z CLA Microsoftu wystarczy zrobić to tylko raz.
 
-## Kodeks Postępowania
+## Kodeks postępowania
 
-Ten projekt przyjął [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Po więcej informacji zobacz [Code of Conduct FAQ](https://opensource.microsoft.com/codeofconduct/faq/) lub skontaktuj się pod adresem [opencode@microsoft.com](mailto:opencode@microsoft.com) w razie dodatkowych pytań lub uwag.
+Ten projekt przyjął [Kodeks postępowania dotyczący oprogramowania open source firmy Microsoft](https://opensource.microsoft.com/codeofconduct/). Więcej informacji można znaleźć w sekcji [FAQ dotyczącej kodeksu postępowania](https://opensource.microsoft.com/codeofconduct/faq/) lub skontaktować się z [opencode@microsoft.com](mailto:opencode@microsoft.com) w razie dodatkowych pytań lub uwag.
 
-## Wytyczne dotyczące pull requestów
+## Wytyczne dotyczące żądań ściągnięcia zmian
 
-- Każdy pull request powinien skupiać się na jednej logicznej zmianie.
-- Przetestuj zmienione notatniki i przykłady kodu przed wysłaniem.
-- Zaktualizuj odpowiednią dokumentację lekcji przy dodawaniu lub zmienianiu przykładu.
-- Edytuj tylko angielską zawartość źródłową. Tłumaczenia są utrzymywane przez zautomatyzowany proces tłumaczeń.
-- Nie dodawaj poświadczeń, plików `.env`, plików tymczasowych ani generowanych artefaktów rozwojowych.
+- Każde żądanie ściągnięcia zmian powinno dotyczyć jednej logicznej zmiany.
+- Przed przesłaniem przetestuj zmienione notebooki i przykłady kodu.
+- Dodając lub zmieniając przykład, zaktualizuj odpowiednią dokumentację lekcji.
+- Edytuj wyłącznie angielską treść źródłową. Tłumaczenia są obsługiwane przez zautomatyzowany przepływ pracy tłumaczeniowej.
+- Nie zatwierdzaj danych uwierzytelniających, `.env` plików, plików tymczasowych ani wygenerowanych artefaktów deweloperskich.
 
-## Zakres redakcyjny i produkty firm trzecich
+## Zakres redakcyjny i produkty innych firm
 
-Ten program nauczania koncentruje się na technologiach Microsoft i neutralnych standardach otwartych. Wkłady powinny służyć jasnemu celowi edukacyjnemu i nie mogą mieć na celu przede wszystkim wprowadzenia lub promocji komercyjnego produktu firm trzecich, usługi hostingowej, modelu routera, SDK, serwera MCP ani innej oferty specyficznej dla dostawcy.
+Ten program nauczania koncentruje się na technologiach firmy Microsoft i otwartych standardach niezależnych od dostawców. Wkład powinien mieć jasno określony cel edukacyjny i nie może służyć przede wszystkim wprowadzaniu ani promowaniu komercyjnego produktu innej firmy, hostowanej usługi, routera modeli, zestawu SDK, serwera MCP ani innej oferty konkretnego dostawcy.
 
-Oprogramowanie open-source i zależności firm trzecich mogą być przywoływane, gdy są niezbędne do wyjaśnienia otwartego standardu lub scenariusza interoperacyjności, są prezentowane neutralnie i nie koncentrują się na produkcie dostawcy lub jego hostowanym punkcie końcowym. Jeśli Twój proponowany wkład zawiera produkt lub usługę specyficzną dla dostawcy, otwórz issue i uzyskaj zgodę opiekuna przed wysłaniem pull requesta.
+Oprogramowanie open source i zależności od innych firm można wymieniać, jeśli są niezbędne do wyjaśnienia otwartego standardu lub scenariusza interoperacyjności, są przedstawione w sposób neutralny i nie stanowią głównego tematu produktu ani hostowanego punktu końcowego danego dostawcy. Jeśli proponowany wkład obejmuje produkt lub usługę konkretnego dostawcy, przed przesłaniem żądania ściągnięcia zmian utwórz zgłoszenie i uzyskaj zgodę opiekunów projektu.
 
-Współtwórcy muszą ujawnić wszelkie istotne zatrudnienie, własność, sponsorowanie lub inne powiązania z produktem lub usługą wymienioną w ich wkładzie. Nie zamieszczaj niepopartych roszczeń dotyczących cen, wydajności, bezpieczeństwa, prywatności ani porównań. Przykłady wykonywalne nie powinny domyślnie przesyłać danych uczestnika ani wykonywać publicznych akcji przez zewnętrzną usługę firm trzecich.
+Współtwórcy muszą ujawnić wszelkie istotne informacje o zatrudnieniu, własności, sponsorowaniu lub innych powiązaniach z produktem lub usługą wspomnianą we wkładzie. Nie zamieszczaj niepopartych dowodami twierdzeń dotyczących cen, wydajności, bezpieczeństwa, prywatności ani porównań. Przykłady możliwe do uruchomienia nie mogą domyślnie przesyłać danych uczących się ani wykonywać publicznych działań za pośrednictwem zewnętrznej usługi innej firmy.
 
 ---
 

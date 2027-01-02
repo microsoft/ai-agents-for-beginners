@@ -1,19 +1,19 @@
-## Ime dogodka: Ustvarite aplikacijo, ki temelji na kodi, s storitvijo Microsoft Foundry Agent Service (ponudba za EMEA/ZDA)
+## Ime dogodka: Ustvarite aplikacijo, pri kateri je koda na prvem mestu, s storitvijo Microsoft Foundry Agent Service (EMEA/ponudba za ZDA)
 
 ## Opis
 
-Microsoft Foundry Agent Service je brezhibna kombinacija storitve in SDK-ja, ki poenostavi razvoj robustnih rešitev, ki temeljijo na umetni inteligenci. Na tej seji se boste naučili, kako z Azure ustvariti svojega agenta umetne inteligence, ki temelji na kodi ter lahko odgovarja na vprašanja, izvaja analizo podatkov in se povezuje z zunanjimi viri podatkov. Spoznali boste tudi kompleksnejše arhitekture, vključno s sodelovanjem več agentov.
+Microsoft Foundry Agent Service je brezhibna kombinacija storitve in SDK-ja, ki poenostavlja razvoj zmogljivih rešitev, ki temeljijo na umetni inteligenci. Na tej seji se boste naučili, kako z Azure ustvariti lastnega agenta umetne inteligence, pri katerem je koda na prvem mestu in ki lahko odgovarja na vprašanja, analizira podatke ter se povezuje z zunanjimi viri podatkov. Spoznali boste tudi kompleksnejše arhitekture, v katerih sodeluje več agentov.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25325/>
 
 ---
 
-## Ime dogodka: Preoblikovanje poslovnih procesov z večagentno umetno inteligenco in Semantic Kernel
+## Ime dogodka: Preoblikovanje poslovnih procesov z večagentsko umetno inteligenco in Semantic Kernel
 
 ## Opis
 
-Spoznajte moč večagentnih sistemov umetne inteligence prek predstavitev v živo in praktičnega učenja z vzorci, kot so skupinski klepet, refleksija, izbirnik in roj. Uporabite ogrodje Semantic Kernel Process Framework za avtomatizacijo in prilagajanje obsega ključnih poslovnih procesov, od podpore strankam do vodenja projektov s Pythonom
+Odkrijte moč večagentskih sistemov umetne inteligence prek predstavitev v živo in praktičnega učenja z vzorci, kot so skupinski klepet, refleksija, izbirnik in roj. Uporabite ogrodje Semantic Kernel Process Framework za avtomatizacijo in razširjanje ključnih poslovnih procesov, od podpore strankam do vodenja projektov, s Pythonom
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25313/>
@@ -24,7 +24,7 @@ Spoznajte moč večagentnih sistemov umetne inteligence prek predstavitev v živ
 
 ## Opis
 
-Začnite ustvarjati agente in večagentne ekipe z AutoGen v0.4. Predstavili bomo pregled nove arhitekture AutoGen v0.4 in vas vodili skozi ustvarjanje večagentne ekipe s spletnim uporabniškim vmesnikom.
+Začnite ustvarjati agente in večagentske ekipe z AutoGen v0.4. Predstavili bomo novo arhitekturo AutoGen v0.4 in vam pokazali, kako ustvariti večagentsko ekipo s spletnim uporabniškim vmesnikom.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25327/>
@@ -35,41 +35,41 @@ Začnite ustvarjati agente in večagentne ekipe z AutoGen v0.4. Predstavili bomo
 
 ## Opis
 
-Zahvaljujoč GitHub Models za izdelavo svojega prvega agenta umetne inteligence potrebujete le račun GitHub! GitHub Models vključuje zmogljive modele, kot so OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 in številni drugi, ki jih lahko preizkusite v igralnem okolju ali v svoji kodi.
-Na tej seji bomo pokazali, kako se iz Pythona povezati z GitHub Models in nato ustvariti agente s priljubljenimi paketi za Python, kot so PydanticAI, AutoGen in Semantic Kernel.
-Dogajanje lahko spremljate v živo v GitHub Codespaces ali pa primere preizkusite kadar koli po seji.
+Zahvaljujoč storitvi GitHub Models za izdelavo prvega agenta umetne inteligence potrebujete le račun GitHub! GitHub Models vključuje zmogljive modele, kot so OpenAI gpt-4.1, DeepSeek-R1, Llama-3.1 in številni drugi, ki jih lahko preizkusite v peskovniku ali v svoji kodi.
+Na tej seji bomo pokazali, kako vzpostaviti povezavo s storitvijo GitHub Models iz Pythona, nato pa izdelati agente z uporabo priljubljenih paketov za Python, kot so PydanticAI, AutoGen in Semantic Kernel.
+Spremljate nas lahko v živo v GitHub Codespaces ali pa primere kadar koli po seji preizkusite sami.
 
-> **Opomba o arhiviranem posnetku:** GitHub Models je bil ukinjen julija 2026. Ta dogodek opisuje zgodovinsko integracijo; za trenutne projekte uporabite modele **Microsoft Foundry**.
+> **Opomba o arhiviranem posnetku:** GitHub Models je bil ukinjen julija 2026. Ta dogodek opisuje zgodovinsko integracijo; za trenutne projekte uporabite **Microsoft Foundry** modele.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25481/>
 
 ---
 
-## Ime dogodka: Ustvarjanje agentov z vojsko modelov iz kataloga modelov Azure AI
+## Ime dogodka: Ustvarjanje agentov z množico modelov iz kataloga modelov Azure AI
 
 ## Opis
 
-Katalog modelov Azure AI ponuja širok nabor modelov z različnimi znanji in zmogljivostmi. Za začetek lahko uporabite že pripravljen model, razvijalci pa lahko pri delu z zahtevnejšimi poteki dela izkoristijo specializirane modele in tako opravijo delo v svojem priljubljenem ogrodju. V tej predstavitvi bomo pregledali ponudbo kataloga modelov in prikazali, kako lahko ustvarite agente, ki temeljijo na vojski modelov – ne da bi za to zapravili celo premoženje.
+Katalog modelov Azure AI ponuja širok izbor modelov z različnimi znanji in zmogljivostmi. Za začetek lahko uporabite že pripravljen model, z uporabo zahtevnejših delovnih tokov pa lahko razvijalci izkoristijo specializirane modele za svoje izbrano ogrodje. V tej predstavitvi bomo pregledali ponudbo kataloga modelov in pokazali, kako lahko ustvarite agente, ki temeljijo na množici modelov, ne da bi za to zapravili celo premoženje.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25328/>
 
 ---
 
-## Ime dogodka: Večagentni API z LangGraph in Azure Cosmos DB
+## Ime dogodka: Večagentski API z LangGraph in Azure Cosmos DB
 
 ## Opis
 
-Razmah večagentnih aplikacij umetne inteligence spreminja način, kako ustvarjamo inteligentne sisteme – toda kako jih zasnovati, da bodo v resničnem svetu razširljive in zmogljive? Na tej seji bomo podrobno pregledali večagentno aplikacijo, pripravljeno za produkcijsko okolje, ki uporablja LangGraph za orkestracijo agentov, FastAPI za plast API-ja in Azure Cosmos DB kot temelj za upravljanje stanja, vektorsko shranjevanje in transakcijske podatke.
+Vzpon večagentskih aplikacij umetne inteligence spreminja način ustvarjanja inteligentnih sistemov – toda kako jih zasnovati za razširljivost in zmogljivost v resničnem svetu? Na tej seji bomo podrobno obravnavali večagentsko aplikacijo za produkcijsko okolje, zgrajeno z LangGraph za orkestracijo agentov, FastAPI za plast API-ja ter Azure Cosmos DB kot osnovo za upravljanje stanja, vektorsko shrambo in transakcijske podatke.
 
-S podrobnim pregledom kode boste spoznali, kako zasnovati in implementirati potek dela, ki ga vodijo agenti ter brezhibno vključuje generiranje z dopolnjevanjem z iskanjem (RAG), trajno shranjevanje pomnilnika in dinamične prehode stanj. Obravnavali bomo:
+S podrobnim pregledom kode boste videli, kako zasnovati in uvesti potek dela, ki ga vodijo agenti in ki brezhibno vključuje generiranje z razširjenim pridobivanjem informacij (RAG), trajno shranjevanje pomnilnika in dinamične prehode stanj. Obravnavali bomo:
 
 Sodelovanje agentov z LangGraph za strukturirano sklepanje
-Shranjevanje zgodovine klepeta v realnem času z Azure Cosmos DB – isto zbirko podatkov, ki poganja zgodovino klepetov v ChatGPT, najhitreje rastoči aplikaciji agentov umetne inteligence v zgodovini
+Shranjevanje zgodovine klepeta v realnem času z Azure Cosmos DB – isti podatkovni zbirki, ki poganja zgodovino klepetov v ChatGPT, najhitreje rastoči aplikaciji z agenti umetne inteligence v zgodovini
 Vektorsko iskanje za pridobivanje znanja z izvorno podporo za vdelave v Cosmos DB
-Zmožnosti asinhronega izvajanja v FastAPI za odzivno in razširljivo interakcijo
-Ob koncu seje boste imeli jasen načrt za ustvarjanje in uvajanje lastnih razširljivih večagentnih aplikacij, zasnovanih za oblak, ki izkoriščajo moč sodobne umetne inteligence in infrastrukture v oblaku. Ne glede na to, ali ste inženir umetne inteligence, arhitekt za oblak ali razvijalec Pythona, boste na tem predavanju dobili praktičen vpogled in preverjene vzorce, s katerimi boste lahko ustvarili naslednjo generacijo aplikacij, ki jih poganja umetna inteligenca
+Zmogljivosti asinkronizacije v FastAPI za odzivno in razširljivo interakcijo
+Ob koncu te seje boste imeli jasen načrt za ustvarjanje in uvajanje lastnih razširljivih večagentskih aplikacij, zasnovanih za oblak, ki izkoriščajo moč sodobne umetne inteligence in infrastrukture v oblaku. Ne glede na to, ali ste inženir za umetno inteligenco, arhitekt za oblak ali razvijalec Pythona, boste v tem predavanju dobili praktične vpoglede in preizkušene vzorce za ustvarjanje naslednje generacije aplikacij, ki jih poganja umetna inteligenca
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25314/>
@@ -80,7 +80,7 @@ Ob koncu seje boste imeli jasen načrt za ustvarjanje in uvajanje lastnih razši
 
 ## Opis
 
-Naučite se ustvariti svojega prvega agenta umetne inteligence z SDK-jem za JavaScript za Microsoft Foundry Agent Service, popolnoma upravljano platformo, ki poenostavi razvoj. Spoznali boste, kako jo nastaviti, povezati orodja, kot je Azure AI Search, in uvesti preprostega agenta za odgovarjanje na vprašanja. V predstavitvi v živo boste odkrili, kako samodejno klicanje orodij in upravljano stanje poenostavita postopek. Ta seja, primerna za začetnike, vam ponuja praktične korake in nasvete za samozavesten začetek ustvarjanja agentov umetne inteligence.
+Naučite se ustvariti svojega prvega agenta umetne inteligence z uporabo JavaScript SDK-ja za Microsoft Foundry Agent Service, popolnoma upravljano platformo, ki poenostavlja razvoj. Spoznali boste, kako ga nastaviti, povezati orodja, kot je Azure AI Search, in uvesti preprostega agenta za odgovarjanje na vprašanja. Predstavitev v živo vam bo pokazala, kako samodejno klicanje orodij in upravljano stanje poenostavita postopek. Ta seja je kot nalašč za začetnike in ponuja praktične korake ter nasvete za samozavesten začetek ustvarjanja agentov umetne inteligence.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25381/>
@@ -91,18 +91,18 @@ Naučite se ustvariti svojega prvega agenta umetne inteligence z SDK-jem za Java
 
 ## Opis
 
-jQuery je nekoč poenostavil spletni razvoj tako, da je skril zapletenost in razvijalcem omogočil, da se osredotočijo na izdelavo namesto na spopadanje z muhami brskalnikov. Danes se razvoj umetne inteligence sooča s podobnim izzivom. Nenehno se pojavljajo novi vzorci, zato jim je težko slediti, zlasti ker orodja umetne inteligence – še posebej agentska – postajajo vse zmogljivejša in kompleksnejša. Kaj pa, če bi lahko izkoristili najsodobnejše zmogljivosti umetne inteligence za avtomatizacijo opravil s preprostimi, znanimi abstrakcijami JavaScripta? Predstavljamo GenAIScript – način za preprosto vključevanje umetne inteligence v potek dela, pri katerem so pozivi obravnavani kot znova uporabni delčki kode. Na tem predavanju bomo raziskali, kako GenAIScript poskrbi, da je avtomatizacija z agenti umetne inteligence tako intuitivna kot pisanje JavaScripta, ter vam pomaga poenostaviti ponavljajoče se delo brez potrebe po poglobljenem znanju umetne inteligence.
+jQuery je nekoč olajšal spletni razvoj tako, da je skril zapletenost in razvijalcem omogočil, da se osredotočijo na izdelavo, namesto da bi se borili z muhavostmi brskalnikov. Danes se razvoj umetne inteligence sooča s podobnim izzivom. Nenehno se pojavljajo novi vzorci, zato je lahko sledenje vsemu naporno, zlasti ker postajajo orodja umetne inteligence – še posebej agentska – vse zmogljivejša in kompleksnejša. Kaj če bi lahko izkoristili najsodobnejše zmogljivosti umetne inteligence za avtomatizacijo opravil s preprostimi, znanimi abstrakcijami JavaScripta? Predstavljamo GenAIScript – način za preprosto vključevanje umetne inteligence v potek dela, pri katerem so pozivi kot vnovič uporabni delčki kode. V tem predavanju bomo raziskali, kako GenAIScript omogoča, da je avtomatizacija z agenti umetne inteligence tako intuitivna kot pisanje JavaScripta, ter vam pomaga poenostaviti ponavljajoče se delo brez potrebe po poglobljenem znanju umetne inteligence.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25441/>
 
 ---
 
-## Ime dogodka: Agenti, obogateni z znanjem, z LlamaIndex.TS
+## Ime dogodka: Agenti z razširjenim znanjem z LlamaIndex.TS
 
 ## Opis
 
-LlamaIndex je znan po tem, da olajša ustvarjanje generiranja z dopolnjevanjem z iskanjem (RAG), vendar naša ogrodja olajšajo tudi ustvarjanje agentov in večagentnih sistemov! Na tej seji bomo predstavili Workflows, naš osnovni gradnik za ustvarjanje agentskih sistemov, in ustvarili agenta, ki uporablja RAG ter druga orodja.
+LlamaIndex je znan po tem, da olajša izdelavo generiranja z razširjenim pridobivanjem informacij (RAG), naša ogrodja pa omogočajo tudi preprosto izdelavo agentov in večagentskih sistemov! Na tej seji bomo predstavili Workflows, naš osnovni gradnik za ustvarjanje agentskih sistemov, in izdelali agenta, ki uporablja RAG ter druga orodja.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25440/>
@@ -113,7 +113,7 @@ LlamaIndex je znan po tem, da olajša ustvarjanje generiranja z dopolnjevanjem z
 
 ## Opis
 
-Na tej seji vam bomo pokazali, kako v svoje aplikacije Java vgraditi napredne zmogljivosti agentov umetne inteligence z Microsoft Foundry, vključno z določanjem ciljev projektov, preizkušanjem modelov in varnim uvajanjem rešitev, pripravljenih za produkcijsko okolje, v velikem obsegu. Ob tem boste izvedeli, kako lahko GitHub Copilot (v IntelliJ, VS Code in Eclipse) poenostavi kodiranje in ustvarjanje pozivov, medtem ko najboljše prakse pri izbiri modelov, dodatnem učenju in agentskih potekih dela zagotavljajo odgovoren in učinkovit razvoj. Ne glede na to, ali ste novinec na področju agentov umetne inteligence ali iščete napredne tehnike za ustvarjanje agentov, vam bo ta seja pomagala ustvariti izjemne izkušnje z orodji, ki jih že poznate.
+Na tej seji bomo pokazali, kako v aplikacije Java vključiti napredne zmogljivosti agentov umetne inteligence z uporabo Microsoft Foundry, vključno z določanjem ciljev projekta, preizkušanjem modelov ter varno uvedbo produkcijskih rešitev v velikem obsegu. Ob tem se boste naučili, kako vam GitHub Copilot (v IntelliJ, VS Code in Eclipse) lahko olajša pisanje kode in ustvarjanje pozivov, medtem ko najboljše prakse pri izbiri modelov, natančnem prilagajanju in agentskih delovnih tokovih zagotavljajo odgovoren in učinkovit razvoj. Ne glede na to, ali šele spoznavate agente umetne inteligence ali iščete napredne tehnike za njihovo ustvarjanje, boste na tej seji pridobili znanje za ustvarjanje vrhunskih izkušenj z orodji, ki jih že poznate.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25336/>
@@ -124,7 +124,7 @@ Na tej seji vam bomo pokazali, kako v svoje aplikacije Java vgraditi napredne zm
 
 ## Opis
 
-Odkrijte potencial agentov umetne inteligence v svojih aplikacijah Java s kombinacijo LangChain4j in dinamičnih sej Azure Container Apps (ACA), povezanih s storitvami Azure AI. Na tej seji boste spoznali praktičen primer ustvarjanja agenta, ki lahko komunicira z oddaljenim okoljem, tudi upravlja datoteke. Naučite se določiti orodja po meri, jih vključiti v poteke dela agentov in izkoristiti razširljivo infrastrukturo Azure za uvajanje inteligentnih, dinamičnih rešitev.
+Odkrijte potencial agentov umetne inteligence v svojih aplikacijah Java s kombinacijo LangChain4j in dinamičnih sej Azure Container Apps (ACA) ki so povezane s storitvami Azure AI. Na tej seji bomo predstavili praktičen primer izdelave agenta, ki lahko komunicira z oddaljenim okoljem, vključno z upravljanjem datotek. Naučite se določiti orodja po meri, jih vključiti v poteke dela agentov in izkoristiti razširljivo infrastrukturo Azure za uvedbo inteligentnih, dinamičnih rešitev.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25337/>
@@ -135,27 +135,27 @@ Odkrijte potencial agentov umetne inteligence v svojih aplikacijah Java s kombin
 
 ## Opis
 
-Pridružite se nam pri raziskovanju morebitnih tveganj agentov umetne inteligence in spopadanju z izzivom vgrajevanja praks zaupanja vredne umetne inteligence v pogovorne platforme umetne inteligence! Na tej seji si bomo podrobno ogledali primere neodgovornih agentov umetne inteligence – osupljive primere napak modelov, nasprotniških napadov za obhod zaščitnih ukrepov in drugih tveganj, ki spodkopavajo zaupanje in skladnost.
+Pridružite se nam pri raziskovanju morebitnih tveganj agentov umetne inteligence in izziva vključevanja praks zaupanja vredne umetne inteligence v pogovorne platforme umetne inteligence! Na tej seji bomo podrobno preučili primere neodgovornih agentov umetne inteligence – predstavili bomo osupljive primere odpovedi modelov, nasprotniških poskusov zaobida zaščitnih ukrepov in druga tveganja, ki spodkopavajo zaupanje in skladnost.
 
-Raziskali bomo Microsoftova najsodobnejša orodja za zaupanja vredno umetno inteligenco, vključno s filtri vsebine, strategijami rdeče ekipe in vrednotenji – ob predstavitvah v živo, ki prikazujejo neverjetno odgovorno in neodgovorno vedenje agentov umetne inteligence.
+Raziskali bomo Microsoftova najsodobnejša orodja za zaupanja vredno umetno inteligenco, vključno s filtri vsebine, strategijami rdeče ekipe in vrednotenji, ter si ogledali predstavitve v živo, na katerih se bodo agenti umetne inteligence vedli odgovorno in neodgovorno na načine, ki jim ne boste verjeli.
 
 🔥 Kaj boste odnesli s seje:
-✅ Kako prepoznati in ublažiti tveganja umetne inteligence, še preden jih je mogoče izkoristiti
-✅ Kako uvesti Azure AI Content Safety za zaznavanje in ublažitev tveganega vedenja
-✅ Skrivna sestavina za ustvarjanje zaupanja vrednih agentov umetne inteligence
+✅ Kako prepoznati in zmanjšati tveganja umetne inteligence, preden jih je mogoče izkoristiti
+✅ Kako uvesti Azure AI Content Safety za zaznavanje in zmanjševanje tveganega vedenja
+✅ Skrivna sestavina za zaupanja vredne agente umetne inteligence
 
-Pripravite se na sejo, polno navdušenja, napete drame umetne inteligence in ključnih strategij, s katerimi boste poskrbeli, da bo vaša umetna inteligenca na pravi strani zgodovine. Ne ustvarjajte zgolj umetne inteligence – ustvarjajte umetno inteligenco, ki šteje!
+Pripravite se na sejo, polno navdušenja, napete drame z umetno inteligenco in ključnih strategij, s katerimi bo vaša umetna inteligenca ostala na pravi strani zgodovine. Ne ustvarjajte zgolj umetne inteligence – ustvarite umetno inteligenco, ki šteje!
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25388/>
 
 ---
 
-## Ime dogodka: Ustvarite aplikacijo, ki temelji na kodi, s storitvijo Microsoft Foundry Agent Service (.NET)
+## Ime dogodka: Ustvarite aplikacijo, pri kateri je koda na prvem mestu, s storitvijo Microsoft Foundry Agent Service (.NET)
 
 ## Opis
 
-Microsoft Foundry Agent Service je brezhibna kombinacija storitve in SDK-ja, ki poenostavi razvoj robustnih rešitev, ki temeljijo na umetni inteligenci. Na tej seji se boste naučili, kako z Azure in C# ustvariti svojega agenta umetne inteligence, ki temelji na kodi ter lahko odgovarja na vprašanja, izvaja analizo podatkov in se povezuje z zunanjimi viri podatkov. Spoznali boste tudi kompleksnejše arhitekture, vključno s sodelovanjem več agentov.
+Microsoft Foundry Agent Service je brezhibna kombinacija storitve in SDK-ja, ki poenostavlja razvoj zmogljivih rešitev, ki temeljijo na umetni inteligenci. Na tej seji se boste naučili, kako z Azure in C# ustvariti lastnega agenta umetne inteligence, ki lahko odgovarja na vprašanja, analizira podatke ter se povezuje z zunanjimi viri podatkov. Spoznali boste tudi kompleksnejše arhitekture, v katerih sodeluje več agentov.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25370/>
@@ -166,18 +166,18 @@ Microsoft Foundry Agent Service je brezhibna kombinacija storitve in SDK-ja, ki 
 
 ## Opis
 
-Na tej seji bomo predstavili nekaj najzanimivejših novosti na platformi .NET na področju agentov. Spoznajte trenutno stanje platforme .NET, vključno z njenimi novimi funkcijami in izboljšavami. Raziščite zmogljive možnosti agentov umetne inteligence. Izvedli bomo tudi nekaj programiranja z agenti in Aspire v živo.
+Na tej seji bomo predstavili nekaj najzanimivejših novosti na platformi .NET, povezanih z agenti. Odkrijte trenutno stanje platforme .NET, vključno z njenimi novimi funkcijami in izboljšavami. Raziščite zmogljive zmožnosti agentov umetne inteligence. Izvedli bomo tudi praktično kodiranje z agenti in Aspire.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25332/>
 
 ---
 
-## Ime dogodka: Semantic Kernel s C# za ustvarjanje večagentnih aplikacij umetne inteligence, ki jih poganja Azure Cosmos
+## Ime dogodka: Semantic Kernel s C# za ustvarjanje večagentskih aplikacij umetne inteligence, ki jih poganja Azure Cosmos
 
 ## Opis
 
-Predstavili vam bomo večagentno aplikacijo v C#, zgrajeno na ogrodju Semantic Kernel. Spoznali boste koncepte agentskih aplikacij, podrobnosti in posebnosti njihove implementacije ter izvedeli, kako vključiti Azure Cosmos DB kot zbirko podatkov za različne primere uporabe.
+Predstavili vam bomo večagentsko aplikacijo v C# #, zgrajeno na ogrodju Semantic Kernel. Spoznali boste koncepte agentskih aplikacij in podrobnosti ter nianse njihove implementacije, obenem pa se naučili vključiti Azure Cosmos DB kot podatkovno zbirko za različne primere uporabe.
 
 ## URL
 <https://developer.microsoft.com/en-us/reactor/events/25455/>

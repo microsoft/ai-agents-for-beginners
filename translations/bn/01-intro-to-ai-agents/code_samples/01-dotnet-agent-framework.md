@@ -1,30 +1,30 @@
-# 🌍 Microsoft Agent Framework দিয়ে AI ট্রাভেল এজেন্ট (.NET)
+# 🌍 Microsoft Agent Framework-সহ AI ভ্রমণ সহকারী (.NET)
 
 ## 📋 পরিস্থিতির সংক্ষিপ্ত বিবরণ
 
-এই উদাহরণে দেখানো হয়েছে কীভাবে .NET-এর জন্য Microsoft Agent Framework ব্যবহার করে একটি বুদ্ধিমান ভ্রমণ পরিকল্পনা এজেন্ট তৈরি করা যায়। এজেন্টটি বিশ্বের বিভিন্ন এলোমেলো গন্তব্যের জন্য স্বয়ংক্রিয়ভাবে ব্যক্তিগতকৃত দৈনিক ভ্রমণসূচি তৈরি করতে পারে।
+এই উদাহরণে দেখানো হয়েছে কীভাবে .NET-এর Microsoft Agent Framework ব্যবহার করে একটি বুদ্ধিমান ভ্রমণ পরিকল্পনাকারী এজেন্ট তৈরি করা যায়। এজেন্টটি সারা বিশ্বের এলোমেলো গন্তব্যের জন্য ব্যক্তিগত পছন্দ অনুযায়ী এক দিনের ভ্রমণসূচি স্বয়ংক্রিয়ভাবে তৈরি করতে পারে।
 
-### প্রধান সক্ষমতা:
+### মূল সক্ষমতাগুলো:
 
-- 🎲 **এলোমেলো গন্তব্য নির্বাচন**: ছুটি কাটানোর স্থান বেছে নিতে একটি কাস্টম টুল ব্যবহার করে
-- 🗺️ **বুদ্ধিমান ভ্রমণ পরিকল্পনা**: দিনভিত্তিক বিস্তারিত ভ্রমণসূচি তৈরি করে
-- 🔄 **রিয়েল-টাইম স্ট্রিমিং**: তাৎক্ষণিক ও স্ট্রিমিং উভয় ধরনের প্রতিক্রিয়া সমর্থন করে
+- 🎲 **এলোমেলো গন্তব্য নির্বাচন**: ছুটির গন্তব্য বেছে নিতে একটি কাস্টম টুল ব্যবহার করে
+- 🗺️ **বুদ্ধিমান ভ্রমণ পরিকল্পনা**: দিন অনুযায়ী বিস্তারিত ভ্রমণসূচি তৈরি করে
+- 🔄 **রিয়েল-টাইম স্ট্রিমিং**: তাৎক্ষণিক এবং স্ট্রিমিং—উভয় ধরনের প্রতিক্রিয়া সমর্থন করে
 - 🛠️ **কাস্টম টুল ইন্টিগ্রেশন**: এজেন্টের সক্ষমতা কীভাবে বাড়ানো যায় তা দেখায়
 
-## 🔧 প্রযুক্তিগত আর্কিটেকচার
+## 🔧 প্রযুক্তিগত স্থাপত্য
 
 ### মূল প্রযুক্তি
 
-- **Microsoft Agent Framework**: AI এজেন্ট তৈরির জন্য সর্বশেষ .NET বাস্তবায়ন
+- **Microsoft Agent Framework**: .NET-এ AI এজেন্ট তৈরির সর্বশেষ বাস্তবায়ন
 - **Microsoft Foundry (Responses API)**: মডেল ইনফারেন্সের জন্য Microsoft Foundry Responses API ব্যবহার করে
-- **Azure Identity**: নিরাপদ সাইন-ইনের জন্য ব্যবহার করা হয় `AzureCliCredential` (`az login`)
-- **নিরাপদ কনফিগারেশন**: এনভায়রনমেন্টভিত্তিক এন্ডপয়েন্ট ব্যবস্থাপনা
+- **Azure Identity**: এর মাধ্যমে নিরাপদে সাইন ইন `AzureCliCredential` (`az login`)
+- **নিরাপদ কনফিগারেশন**: পরিবেশভিত্তিক এন্ডপয়েন্ট ব্যবস্থাপনা
 
-### প্রধান উপাদান
+### মূল উপাদান
 
 1. **AIAgent**: মূল এজেন্ট অর্কেস্ট্রেটর, যা কথোপকথনের প্রবাহ পরিচালনা করে
-2. **কাস্টম টুল**: `GetRandomDestination()` এজেন্টের জন্য উপলব্ধ ফাংশন
-3. **Responses Client**: Microsoft Foundry Responses-ভিত্তিক কথোপকথন ইন্টারফেস
+2. **কাস্টম টুল**: `GetRandomDestination()` এজেন্টের জন্য উপলভ্য ফাংশন
+3. **Responses ক্লায়েন্ট**: Microsoft Foundry Responses-ভিত্তিক কথোপকথন ইন্টারফেস
 4. **স্ট্রিমিং সমর্থন**: রিয়েল-টাইমে প্রতিক্রিয়া তৈরির সক্ষমতা
 
 ### ইন্টিগ্রেশন প্যাটার্ন
@@ -38,17 +38,17 @@ graph LR
     D --> E
 ```
 
-## 🚀 শুরু করা
+## 🚀 শুরু করুন
 
-এই নমুনার এজেন্টগুলো প্রক্রিয়ার মধ্যেই চলে। মডেল ইনফারেন্সের জন্য তারা প্রজেক্টের Responses API কল করে; এগুলো Foundry-তে নিবন্ধিত এজেন্ট সংস্করণ নয়। নির্দিষ্ট সংস্করণে পিন করা SDK প্যাকেজগুলো কিছু Responses ও টুল টাইপকে পরীক্ষামূলক হিসেবে চিহ্নিত করে; উদাহরণগুলোতে স্পষ্টভাবে সেই ডায়াগনস্টিকগুলো সক্রিয় করা হয়েছে।
+এই নমুনার এজেন্টগুলো একই প্রক্রিয়ার মধ্যে চলে। মডেল ইনফারেন্সের জন্য এগুলো প্রজেক্ট Responses API-তে কল করে; Foundry-তে নিবন্ধিত এজেন্ট সংস্করণ হিসেবে এগুলো থাকে না। পিন করা SDK প্যাকেজে কিছু Responses এবং tool টাইপকে পরীক্ষামূলক হিসেবে চিহ্নিত করা হয়েছে; উদাহরণগুলো স্পষ্টভাবে সেই ডায়াগনস্টিকগুলোর জন্য সম্মতি দেয়।
 
 ### পূর্বশর্ত
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) বা তার পরবর্তী সংস্করণ
-- একটি [Azure সাবস্ক্রিপশন](https://azure.microsoft.com/free/) যাতে একটি Microsoft Foundry প্রজেক্ট ও Responses-সমর্থিত মডেল ডিপ্লয়মেন্ট রয়েছে
-- এই [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — সাইন ইন করুন এই কমান্ড দিয়ে: `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) অথবা এর পরের সংস্করণ
+- একটি [Azure সাবস্ক্রিপশন](https://azure.microsoft.com/free/) যাতে একটি Microsoft Foundry প্রজেক্ট এবং Responses-সমর্থিত মডেল ডিপ্লয়মেন্ট আছে
+- এবং [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) দিয়ে সাইন ইন করুন `az login`
 
-### প্রয়োজনীয় এনভায়রনমেন্ট ভেরিয়েবল
+### প্রয়োজনীয় পরিবেশ ভেরিয়েবল
 
 ```bash
 # zsh/bash
@@ -82,21 +82,21 @@ chmod +x ./01-dotnet-agent-framework.cs
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-দেখুন [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) সম্পূর্ণ কোডের জন্য।
+সম্পূর্ণ কোডের জন্য দেখুন [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) ।
 
 ## 🎓 মূল শিক্ষণীয় বিষয়
 
-1. **এজেন্ট আর্কিটেকচার**: Microsoft Agent Framework .NET-এ AI এজেন্ট তৈরির জন্য একটি পরিচ্ছন্ন, টাইপ-সুরক্ষিত পদ্ধতি প্রদান করে
-2. **টুল ইন্টিগ্রেশন**: যেসব ফাংশনে `[Description]` অ্যাট্রিবিউট যুক্ত করা হয়, সেগুলো এজেন্টের জন্য উপলব্ধ টুল হয়ে ওঠে
-3. **কনফিগারেশন ব্যবস্থাপনা**: এনভায়রনমেন্ট ভেরিয়েবল ও নিরাপদ ক্রেডেনশিয়াল ব্যবস্থাপনায় .NET-এর সর্বোত্তম অনুশীলন অনুসরণ করা হয়
+1. **এজেন্ট আর্কিটেকচার**: Microsoft Agent Framework .NET-এ AI এজেন্ট তৈরির জন্য একটি পরিচ্ছন্ন, টাইপ-নিরাপদ পদ্ধতি দেয়
+2. **টুল ইন্টিগ্রেশন**: যেসব ফাংশনে `[Description]` অ্যাট্রিবিউট যোগ করা হয়, সেগুলো এজেন্টের জন্য উপলভ্য টুল হয়ে ওঠে
+3. **কনফিগারেশন ব্যবস্থাপনা**: পরিবেশ ভেরিয়েবল এবং নিরাপদ ক্রেডেনশিয়াল ব্যবস্থাপনা .NET-এর সর্বোত্তম অনুশীলন অনুসরণ করে
 4. **Microsoft Foundry Responses API**: এজেন্টটি Azure.AI.Projects SDK-এর মাধ্যমে Microsoft Foundry Responses API ব্যবহার করে
 
 ## 🔗 অতিরিক্ত রিসোর্স
 
-- [Microsoft Agent Framework ডকুমেন্টেশন](https://learn.microsoft.com/agent-framework)
+- [Microsoft Agent Framework-এর ডকুমেন্টেশন](https://learn.microsoft.com/agent-framework)
 - [Microsoft Foundry SDK](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET একক ফাইল অ্যাপ](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

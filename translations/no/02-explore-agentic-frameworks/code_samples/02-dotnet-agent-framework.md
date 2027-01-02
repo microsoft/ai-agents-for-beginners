@@ -2,29 +2,29 @@
 
 ## 📋 Læringsmål
 
-Dette eksempelet utforsker de grunnleggende konseptene i Microsoft Agent Framework gjennom en enkel agentimplementering i .NET. Du lærer grunnleggende agentiske mønstre og forstår hvordan intelligente agenter fungerer under panseret ved hjelp av C# og .NET-økosystemet.
+Dette eksemplet utforsker de grunnleggende konseptene i Microsoft Agent Framework gjennom en enkel agentimplementering i .NET. Du lærer sentrale agentiske mønstre og får forståelse for hvordan intelligente agenter fungerer under panseret ved hjelp av C# og .NET-økosystemet.
 
-### Dette vil du lære
+### Dette får du se
 
 - 🏗️ **Agentarkitektur**: Forstå den grunnleggende strukturen til AI-agenter i .NET
-- 🛠️ **Verktøyintegrasjon**: Hvordan agenter bruker eksterne funksjoner for å utvide funksjonaliteten  
-- 💬 **Samtaleflyt**: Håndtere samtaler med flere turer og kontekst med øktadministrasjon
-- 🔧 **Konfigurasjonsmønstre**: Anbefalte fremgangsmåter for oppsett og administrasjon av agenter i .NET
+- 🛠️ **Verktøyintegrering**: Hvordan agenter bruker eksterne funksjoner for å utvide funksjonaliteten  
+- 💬 **Samtaleflyt**: Håndtering av samtaler med flere turer og kontekst ved hjelp av øktadministrasjon
+- 🔧 **Konfigurasjonsmønstre**: Beste praksis for oppsett og administrasjon av agenter i .NET
 
 ## 🎯 Sentrale konsepter
 
 ### Prinsipper for agentiske rammeverk
 
-- **Autonomi**: Hvordan agenter tar selvstendige avgjørelser ved hjelp av .NET AI-abstraksjoner
-- **Reaktivitet**: Reagere på endringer i omgivelsene og bruker inndata
+- **Autonomi**: Hvordan agenter tar selvstendige beslutninger ved hjelp av .NET AI-abstraksjoner
+- **Reaktivitet**: Reagere på endringer i omgivelsene og brukerinnspill
 - **Proaktivitet**: Ta initiativ basert på mål og kontekst
 - **Sosial evne**: Samhandle gjennom naturlig språk med agentøkter
 
 ### Tekniske komponenter
 
-- **AIAgent**: Kjerneorkestrering av agenter og samtalehåndtering (.NET)
-- **Verktøyfunksjoner**: Utvide agentens funksjonalitet med C#-metoder og attributter
-- **Microsoft Foundry-integrasjon**: Utnytte språkmodeller gjennom Microsoft Foundry Responses API
+- **AIAgent**: Grunnleggende agentorkestrering og samtalehåndtering (.NET)
+- **Verktøyfunksjoner**: Utvide agentfunksjonaliteten med C# metoder og attributter
+- **Integrering med Microsoft Foundry**: Utnytte språkmodeller gjennom Microsoft Foundry Responses API
 - **Sikker konfigurasjon**: Endepunktadministrasjon basert på miljøvariabler
 
 ## 🔧 Teknologistakk
@@ -32,37 +32,37 @@ Dette eksempelet utforsker de grunnleggende konseptene i Microsoft Agent Framewo
 ### Kjerneteknologier
 
 - Microsoft Agent Framework (.NET)
-- Integrasjon med Microsoft Foundry (Responses API)
-- Klientmønstre for Azure.AI.Projects
+- Microsoft Foundry (Responses API) integrering
+- Mønstre for Azure.AI.Projects-klienten
 - Miljøbasert konfigurasjon fra prosessmiljøet
 
 ### Agentfunksjoner
 
 - Forståelse og generering av naturlig språk
-- Funksjonskall og bruk av verktøy med C#-attributter
+- Funksjonskall og bruk av verktøy med C# attributter
 - Kontekstbevisste svar med samtaleøkter
 - Utvidbar arkitektur med mønstre for avhengighetsinjeksjon
 
 ## 📚 Sammenligning av rammeverk
 
-Dette eksempelet viser hvordan Microsoft Agent Framework fungerer sammenlignet med andre agentiske rammeverk:
+Dette eksemplet viser hvordan Microsoft Agent Framework skiller seg fra andre agentiske rammeverk:
 
 | Funksjon | Microsoft Agent Framework | Andre rammeverk |
 |---------|-------------------------|------------------|
-| **Integrasjon** | Opprinnelig integrasjon med Microsoft-økosystemet | Varierende kompatibilitet |
-| **Enkelhet** | Rent, intuitivt API | Ofte komplisert oppsett |
-| **Utvidbarhet** | Enkel verktøyintegrasjon | Avhenger av rammeverket |
-| **Klar for bedrifter** | Utviklet for produksjonsmiljøer | Varierer fra rammeverk til rammeverk |
+| **Integrering** | Innebygd i Microsoft-økosystemet | Varierende kompatibilitet |
+| **Enkelhet** | Ryddig og intuitivt API | Ofte komplisert oppsett |
+| **Utvidbarhet** | Enkel verktøyintegrering | Avhengig av rammeverk |
+| **Klar for bedrifter** | Bygget for produksjon | Varierer fra rammeverk til rammeverk |
 
 ## 🚀 Kom i gang
 
-Agentene i dette eksempelet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De låste SDK-pakkene markerer noen Responses- og verktøytyper som eksperimentelle; eksemplene aktiverer eksplisitt diagnostikk for disse.
+Agentene i dette eksemplet kjører i prosessen. De kaller prosjektets Responses API for modellinferens; de er ikke registrerte agentversjoner i Foundry. De fastlåste SDK-pakkene merker enkelte Responses- og verktøytyper som eksperimentelle; eksemplene velger uttrykkelig å aktivere disse diagnostikkmeldingene.
 
 ### Forutsetninger
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller nyere
 - Et [Azure-abonnement](https://azure.microsoft.com/free/) med et Microsoft Foundry-prosjekt og en modelldistribusjon som støtter Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logg på med `az login`
+- Den [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logg inn med `az login`
 
 ### Nødvendige miljøvariabler
 
@@ -84,7 +84,7 @@ az login
 
 ### Eksempelkode
 
-Slik kjører du kodeeksempelet,
+Slik kjører du kodeeksemplet,
 
 ```bash
 # zsh/bash
@@ -100,12 +100,12 @@ dotnet run ./02-dotnet-agent-framework.cs
 
 Se [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) for den fullstendige koden.
 
-## 🎓 Viktige lærdommer
+## 🎓 Viktige punkter
 
-1. **Agentarkitektur**: Microsoft Agent Framework tilbyr en ryddig, typesikker tilnærming til å bygge AI-agenter i .NET
-2. **Verktøyintegrasjon**: Funksjoner dekorert med `[Description]`-attributter blir tilgjengelige verktøy for agenten
-3. **Samtalekontekst**: Øktadministrasjon muliggjør samtaler med flere turer og full kontekstforståelse
-4. **Konfigurasjonsadministrasjon**: Miljøvariabler og sikker håndtering av legitimasjon følger anbefalte fremgangsmåter for .NET
+1. **Agentarkitektur**: Microsoft Agent Framework tilbyr en ryddig, typesikker tilnærming til bygging av AI-agenter i .NET
+2. **Verktøyintegrering**: Funksjoner dekorert med `[Description]` attributter blir tilgjengelige verktøy for agenten
+3. **Samtalekontekst**: Øktadministrasjon gjør det mulig å ha samtaler med flere turer og full kontekstforståelse
+4. **Konfigurasjonsadministrasjon**: Miljøvariabler og sikker håndtering av legitimasjon følger beste praksis for .NET
 5. **Microsoft Foundry Responses API**: Agenten bruker Microsoft Foundry Responses API gjennom Azure.AI.Projects SDK
 
 ## 🔗 Flere ressurser

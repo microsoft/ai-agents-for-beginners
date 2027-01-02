@@ -1,53 +1,53 @@
-# Gabay sa Pag-setup ng Foundry IQ (Azure AI Search)
+# Foundry IQ (Azure AI Search) Gabay sa Pag-setup
 
-Kino-configure ng gabay na ito ang isang serbisyo at index ng Azure AI Search para sa mga halimbawa ng direktang paghahanap sa kurso. Ang kasalukuyang pangalan ng produkto ay **Foundry IQ (Azure AI Search)**. Hiwalay na integrasyon ang pagkonekta ng index bilang pinamamahalaang tool ng ahente ng Foundry; tingnan ang [gabay sa tool ng Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
+Inilalarawan ng gabay na ito kung paano i-configure ang isang serbisyo at index ng Azure AI Search para sa mga halimbawa ng direktang paghahanap sa kurso. Ang kasalukuyang pangalan ng produkto ay **Foundry IQ (Azure AI Search)**. Hiwalay na integrasyon ang pagkonekta ng index bilang pinamamahalaang tool ng ahente ng Foundry; tingnan ang [gabay sa tool ng Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
 ## Mga Kinakailangan
 
-Bago ka magsimula, tiyaking mayroon ka ng mga sumusunod:
+Bago magsimula, tiyaking mayroon ka ng mga sumusunod:
 
-- Isang Azure subscription. Kung wala kang Azure subscription, maaari kang gumawa ng libreng account sa [Libreng Account ng Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- Isang subscription sa Azure. Kung wala kang subscription sa Azure, maaari kang gumawa ng libreng account sa [Libreng Account sa Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## Hakbang 1: Gumawa ng Azure Storage Account
+## Hakbang 1: Gumawa ng Storage Account sa Azure
 
-1. Sundin ang tagubiling ito, [Gumawa ng Azure storage account](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), para gumawa ng bagong Azure Storage Account.
-   **TANDA**: Tiyaking Standard General Purpose V2 ang uri ng Storage Account.
+1. Sundin ang tagubiling ito, [Gumawa ng storage account sa Azure](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), para gumawa ng bagong Storage Account sa Azure.
+   **TANDAAN**: Tiyaking Standard General Purpose V2 ang uri ng Storage Account.
 
-## Hakbang 2: Gumawa ng serbisyo ng Foundry IQ (Azure AI Search)
+## Hakbang 2: Gumawa ng Foundry IQ (Azure AI Search) na serbisyo
 
 1. Mag-sign in sa [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. Sa kaliwang navigation pane, i-click ang **Gumawa ng resource**.
-3. Sa search box, i-type ang "Azure AI Search" at piliin ang **Azure AI Search** mula sa listahan ng mga resulta.
-4. I-click ang button na **Gumawa**.
-5. Sa tab na **Mga Pangunahing Kaalaman**, ibigay ang sumusunod na impormasyon:
-   - **Subscription**: Piliin ang iyong Azure subscription.
+2. Sa pane ng nabigasyon sa kaliwa, i-click ang **Gumawa ng resource**.
+3. Sa box para sa paghahanap, i-type ang "Azure AI Search" at piliin ang **Azure AI Search** mula sa listahan ng mga resulta.
+4. I-click ang button na **Gumawa** .
+5. Sa tab na **Mga Pangunahing Kaalaman** , ibigay ang sumusunod na impormasyon:
+   - **Subscription**: Piliin ang iyong subscription sa Azure.
    - **Resource group**: Gumawa ng bagong resource group o pumili ng dati nang grupo.
-   - **Pangalan ng resource**: Maglagay ng natatanging pangalan para sa iyong search service.
+   - **Pangalan ng resource**: Maglagay ng natatanging pangalan para sa iyong serbisyo sa paghahanap.
    - **Rehiyon**: Piliin ang rehiyong pinakamalapit sa iyong mga user.
-   - **Pricing tier**: Pumili ng pricing tier na angkop sa iyong mga kinakailangan. Maaari kang magsimula sa Free tier para sa pagsubok.
+   - **Antas ng pagpepresyo**: Pumili ng antas ng pagpepresyo na angkop sa iyong mga pangangailangan. Maaari kang magsimula sa Free tier para sa pagsubok.
 6. I-click ang **Suriin + gumawa**.
-7. Suriin ang mga setting at i-click ang **Gumawa** para gawin ang search service.
+7. Suriin ang mga setting at i-click ang **Gumawa** para gawin ang serbisyo sa paghahanap.
 
 ## Hakbang 3: Magsimula sa Foundry IQ (Azure AI Search)
 
-1. Kapag kumpleto na ang deployment, pumunta sa iyong search service sa Azure portal.
-2. Sa overview pane ng search service, kopyahin ang URL. Dapat ay ganito ang hitsura nito: `https://<service-name>.search.windows.net`.
-3. **(Inirerekomenda)** Paganahin ang walang-key na access gamit ang Microsoft Entra ID (RBAC) gaya ng ipinapakita sa Hakbang 4 sa ibaba — hindi kailangan ng key. Gumagawa/nag-a-update ng mga index at nag-a-upload ng mga dokumento ang mga sample sa gabay na ito, kaya kailangan ang mga role na **Search Service Contributor** at **Search Index Data Contributor** (o, para sa key-based na pagpapatotoo, ang **primary admin key** — hindi ang query key). Kung hindi mo lang talaga magagamit ang RBAC, buksan ang pane na **Mga Setting > Mga Key** at kopyahin ang **primary admin key**.
+1. Kapag kumpleto na ang deployment, pumunta sa iyong serbisyo sa paghahanap sa Azure portal.
+2. Sa pane ng pangkalahatang-ideya ng serbisyo sa paghahanap, kopyahin ang URL. Dapat ganito ang hitsura nito: `https://<service-name>.search.windows.net`.
+3. **(Inirerekomenda)** Paganahin ang access na walang key gamit ang Microsoft Entra ID (RBAC) gaya ng ipinapakita sa Hakbang 4 sa ibaba — hindi kailangan ng key. Gumagawa ang mga sample sa gabay na ito ng/mga index, nag-a-update ng mga ito at nag-a-upload ng mga dokumento, na nangangailangan ng mga role na **Search Service Contributor** at **Search Index Data Contributor** na role (o, kung key-based na pagpapatotoo ang gagamitin, ang **pangunahing admin key** — hindi ang query key). Kung hindi mo lang magagamit ang RBAC, buksan ang pane na **Mga Setting > Mga Key** at kopyahin ang **pangunahing admin key**.
 4. Sundin ang mga hakbang sa pahina ng [Gabay sa mabilisang pagsisimula](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) para gumawa ng index, mag-upload ng data, at magsagawa ng paghahanap.
 
 ## Hakbang 4: Gamitin ang mga Tool ng Azure AI Search
 
-Isinasama ang Azure AI Search sa iba't ibang tool para pahusayin ang mga kakayahan mo sa paghahanap. Maaari mong gamitin ang Azure CLI, Python SDK, .NET SDK at iba pang tool para sa mga advanced na configuration at operasyon.
+Nakikipag-integrate ang Azure AI Search sa iba't ibang tool upang mapahusay ang mga kakayahan mo sa paghahanap. Maaari kang gumamit ng Azure CLI, Python SDK, .NET SDK at iba pang tool para sa mga advanced na configuration at operasyon.
 
 ### Paggamit ng Azure CLI
 
 1. I-install ang Azure CLI sa pamamagitan ng pagsunod sa mga tagubilin sa [I-install ang Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
-2. Mag-sign in sa Azure CLI gamit ang command:
+2. Mag-sign in sa Azure CLI gamit ang command na:
 
    ```bash
    az login
    ```
-3. **(Inirerekomenda) Paganahin ang walang-key na access gamit ang Microsoft Entra ID (RBAC):**
+3. **(Inirerekomenda) Paganahin ang access na walang key gamit ang Microsoft Entra ID (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Isinasama ang Azure AI Search sa iba't ibang tool para pahusayin ang mga kakayah
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    Kapag naka-enable ang RBAC, nagpapatotoo ang mga Python at .NET SDK sample sa ibaba gamit ang `DefaultAzureCredential`, na gumagamit ng iyong `az login` session habang lokal na nagde-develop — hindi kailangan ng admin key. Tingnan ang [Kumonekta sa Azure AI Search gamit ang mga role](https://learn.microsoft.com/azure/search/search-security-rbac).
+    Kapag pinagana ang RBAC, nagpapatotoo ang mga sample ng Python at .NET SDK sa pamamagitan ng `DefaultAzureCredential`, na gumagamit ng iyong `az login` session habang lokal na nagde-develop — hindi kailangan ng admin key. Tingnan ang [Kumonekta sa Azure AI Search gamit ang mga role](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Fallback) Pagpapatotoo gamit ang key** — kung hindi mo lang talaga magagamit ang RBAC, i-store din ang admin key:
+4. **(Pamamaraan bilang fallback) Pagpapatotoo gamit ang key** — kung hindi mo lang magagamit ang RBAC, itabi rin ang admin key:
 
-#### I-store ang endpoint at API key ng instance ng Azure AI Search bilang mga environment variable.
+#### Itabi ang endpoint at API key ng instance ng Azure AI Search sa mga environment variable.
 
    * **zsh / bash**
      ```bash
@@ -79,7 +79,7 @@ Isinasama ang Azure AI Search sa iba't ibang tool para pahusayin ang mga kakayah
 
 ### Paggamit ng Python SDK
 
-1. I-install ang Azure Cognitive Search client library at Azure Identity para sa Python:
+1. I-install ang client library ng Azure Cognitive Search at ang Azure Identity para sa Python:
 
    ```bash
    pip install azure-search-documents azure-identity
@@ -132,21 +132,21 @@ Isinasama ang Azure AI Search sa iba't ibang tool para pahusayin ang mga kakayah
     dotnet run ./AzureSearch.cs
     ```
 
-    Ginagamit ng .NET sample ang `DefaultAzureCredential`, na maaaring gumamit ng iyong pag-sign in sa Azure CLI mula sa `az login` habang lokal na nagde-develop.
+    Gumagamit ang .NET sample ng `DefaultAzureCredential`, na maaaring gumamit ng iyong pag-sign in sa Azure CLI mula sa `az login` habang lokal na nagde-develop.
 
 2. Tingnan ang [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) para sa mga naka-pin na package, schema ng index, pag-upload ng dokumento, at opsyonal na pagpapatotoo gamit ang key.
 
 Para sa mas detalyadong impormasyon, sumangguni sa sumusunod na dokumentasyon:
 
-- [Gumawa ng serbisyo ng Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Gumawa ng Foundry IQ (Azure AI Search) na serbisyo](https://learn.microsoft.com/azure/search/search-create-service-portal)
 - [Magsimula sa Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [Tool ng Foundry IQ (Azure AI Search) para sa mga ahente](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [Foundry IQ (Azure AI Search) na tool para sa mga ahente](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Konklusyon
 
-Matagumpay mong na-set up ang Azure AI Search gamit ang Azure portal at mga integrated na tool. Maaari mo na ngayong tuklasin ang mas advanced na mga feature at kakayahan ng Azure AI Search para pahusayin ang iyong mga solusyon sa paghahanap.
+Matagumpay mong na-set up ang Azure AI Search gamit ang Azure portal at mga integrated na tool. Maaari mo na ngayong tuklasin ang mas advanced na mga feature at kakayahan ng Azure AI Search upang mapahusay ang iyong mga solusyon sa paghahanap.
 
-Para sa karagdagang tulong, bisitahin ang [dokumentasyon ng Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
+Para sa karagdagang tulong, bisitahin ang [Foundry IQ (Azure AI Search) dokumentasyon](https://learn.microsoft.com/azure/search/).
 
 ---
 

@@ -2,12 +2,12 @@
 
 ## 📋 Prehľad scenára
 
-Tento príklad ukazuje, ako vytvoriť inteligentného agenta na plánovanie ciest pomocou Microsoft Agent Framework pre .NET. Agent dokáže automaticky generovať personalizované itineráre jednodňových výletov do náhodne vybraných destinácií po celom svete.
+Tento príklad ukazuje, ako vytvoriť inteligentného agenta na plánovanie ciest pomocou Microsoft Agent Framework pre .NET. Agent dokáže automaticky vytvárať personalizované itineráre jednodňových výletov do náhodne vybraných destinácií po celom svete.
 
-### Kľúčové funkcie:
+### Kľúčové možnosti:
 
 - 🎲 **Výber náhodnej destinácie**: Pomocou vlastného nástroja vyberá miesta na dovolenku
-- 🗺️ **Inteligentné plánovanie výletu**: Vytvára podrobné itineráre na každý deň
+- 🗺️ **Inteligentné plánovanie výletov**: Vytvára podrobné itineráre na jednotlivé dni
 - 🔄 **Streamovanie v reálnom čase**: Podporuje okamžité aj streamované odpovede
 - 🛠️ **Integrácia vlastných nástrojov**: Ukazuje, ako rozšíriť možnosti agenta
 
@@ -15,17 +15,17 @@ Tento príklad ukazuje, ako vytvoriť inteligentného agenta na plánovanie cies
 
 ### Základné technológie
 
-- **Microsoft Agent Framework**: Najnovšia implementácia pre .NET určená na vývoj agentov AI
-- **Microsoft Foundry (Responses API)**: Na odvodzovanie modelu používa Microsoft Foundry Responses API
-- **Azure Identity**: Zabezpečené prihlásenie cez `AzureCliCredential` (`az login`)
-- **Zabezpečená konfigurácia**: Správa koncových bodov na základe premenných prostredia
+- **Microsoft Agent Framework**: Najnovšia implementácia .NET na vývoj agentov AI
+- **Microsoft Foundry (Responses API)**: Na odvodenie modelu používa Responses API služby Microsoft Foundry
+- **Azure Identity**: Bezpečné prihlásenie pomocou `AzureCliCredential` (`az login`)
+- **Bezpečná konfigurácia**: Správa koncových bodov na základe premenných prostredia
 
 ### Kľúčové komponenty
 
-1. **AIAgent**: Hlavný koordinátor agenta, ktorý riadi priebeh konverzácie
-2. **Vlastné nástroje**: Agent má k dispozícii funkciu `GetRandomDestination()`
+1. **AIAgent**: Hlavný orchestrátor agenta, ktorý riadi priebeh konverzácie
+2. **Vlastné nástroje**: `GetRandomDestination()` funkcia dostupná agentovi
 3. **Klient Responses**: Rozhranie konverzácie založené na Microsoft Foundry Responses
-4. **Podpora streamovania**: Možnosti generovania odpovedí v reálnom čase
+4. **Podpora streamovania**: Možnosť generovať odpovede v reálnom čase
 
 ### Vzor integrácie
 
@@ -40,13 +40,13 @@ graph LR
 
 ## 🚀 Začíname
 
-Agenti v tejto ukážke sa spúšťajú v rámci procesu. Na odvodzovanie modelu volajú Responses API projektu; nejde o registrované verzie agentov vo Foundry. Pripnuté balíky SDK označujú niektoré typy Responses a nástrojov ako experimentálne; príklady tieto diagnostické hlásenia výslovne povoľujú.
+Agenti v tejto ukážke bežia v rámci procesu. Na odvodenie modelu volajú rozhranie Responses API projektu; nejde o registrované verzie agentov v službe Foundry. Verzie balíkov SDK sú pevne určené a niektoré typy Responses a nástrojov označujú ako experimentálne; príklady tieto diagnostické upozornenia výslovne povolujú.
 
-### Požiadavky
+### Predpoklady
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) alebo novšia verzia
-- [Predplatné Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry a nasadeným modelom podporujúcim Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prihláste sa pomocou `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) alebo novší
+- Predplatné [Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry a nasadeným modelom podporujúcim Responses
+- Nástroj [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prihláste sa pomocou `az login`
 
 ### Požadované premenné prostredia
 
@@ -76,19 +76,19 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Alebo pomocou dotnet CLI:
+Alebo pomocou rozhrania príkazového riadka dotnet:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Kompletný kód nájdete v súbore [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs).
+Pozrite si [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) úplný kód.
 
 ## 🎓 Kľúčové poznatky
 
-1. **Architektúra agentov**: Microsoft Agent Framework ponúka prehľadný a typovo bezpečný prístup k tvorbe agentov AI v .NET
-2. **Integrácia nástrojov**: Funkcie označené atribútmi `[Description]` sú agentovi k dispozícii ako nástroje
-3. **Správa konfigurácie**: Premenné prostredia a bezpečná správa poverení zodpovedajú osvedčeným postupom .NET
+1. **Architektúra agenta**: Microsoft Agent Framework ponúka prehľadný a typovo bezpečný prístup k vytváraniu agentov AI v jazyku .NET
+2. **Integrácia nástrojov**: Funkcie označené `[Description]` atribútmi sa agentovi sprístupnia ako nástroje
+3. **Správa konfigurácie**: Premenné prostredia a bezpečné spracovanie poverení zodpovedajú osvedčeným postupom pre .NET
 4. **Microsoft Foundry Responses API**: Agent používa Microsoft Foundry Responses API prostredníctvom súpravy SDK Azure.AI.Projects
 
 ## 🔗 Ďalšie zdroje
@@ -96,7 +96,7 @@ Kompletný kód nájdete v súbore [`01-dotnet-agent-framework.cs`](../../../../
 - [Dokumentácia k Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
 - [Súpravy SDK Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Jednosúborové aplikácie .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

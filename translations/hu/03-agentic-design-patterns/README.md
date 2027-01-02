@@ -1,94 +1,94 @@
 [![Hogyan tervezzünk jó MI-ügynököket](../../../translated_images/hu/lesson-3-thumbnail.1092dd7a8f1074a5.webp)](https://youtu.be/m9lM8qqoOEA?si=4KimounNKvArQQ0K)
 
-> _(Kattints a fenti képre a lecke videójának megtekintéséhez)_
-# MI-ügynökök tervezési alapelvei
+> _(Kattints a fenti képre az ehhez a leckéhez tartozó videó megtekintéséhez)_
+# Az MI-ügynökök tervezési alapelvei
 
 ## Bevezetés
 
-Az MI-ügynökalapú rendszerek létrehozásának számos módja van. Mivel a kétértelműség a generatív MI tervezésének sajátossága, nem pedig hibája, a mérnököknek néha nehéz eldönteniük, hol is kezdjék. Létrehoztunk egy emberközpontú UX-tervezési alapelvekből álló készletet, amely lehetővé teszi a fejlesztők számára, hogy ügyfélközpontú, ügynökalapú rendszereket építsenek az üzleti igények megoldására. Ezek a tervezési alapelvek nem előíró jellegű architektúrát határoznak meg, hanem kiindulópontot jelentenek azoknak a csapatoknak, amelyek ügynöki élményeket terveznek és valósítanak meg.
+Az MI-ügynökrendszerek létrehozásának számos megközelítése létezik. Mivel a generatív MI tervezésében a kétértelműség nem hiba, hanem jellemző, a mérnököknek néha nehéz eldönteniük, hol is kezdjék. Kidolgoztunk egy emberközpontú UX-tervezési alapelvcsomagot, amely lehetővé teszi a fejlesztők számára, hogy az üzleti igényeket kielégítő, ügyfélközpontú ügynökrendszereket hozzanak létre. Ezek a tervezési alapelvek nem előíró jellegű architektúrát határoznak meg, hanem kiindulópontot jelentenek az ügynöki élményeket meghatározó és kialakító csapatok számára.
 
 Általánosságban az ügynököknek a következőket kell tenniük:
 
-- Bővíteniük és skálázniuk kell az emberi képességeket (ötletelés, problémamegoldás, automatizálás stb.)
-- Ki kell tölteniük az ismerethiányokat (segíteniük kell az ismeretkörök gyors elsajátításában, fordításban stb.)
-- Elő kell segíteniük és támogatniuk kell az együttműködést úgy, ahogyan egyénileg másokkal dolgozni szeretünk
-- Jobbá kell tenniük minket (pl. életvezetési tanácsadóként/feladatmesterként, segítve az érzelmi önszabályozás és a tudatos jelenlét készségeinek elsajátítását, a reziliencia fejlesztését stb.)
+- Bővíteni és kiterjeszteni az emberi képességeket (ötletelés, problémamegoldás, automatizálás stb.)
+- Pótolni a tudásbeli hiányosságokat (segíteni a tudásterületek megismerését, a fordítást stb.)
+- Elősegíteni és támogatni az együttműködést az általunk, egyénenként előnyben részesített módokon
+- Segíteni, hogy önmagunk jobb változataivá váljunk (például életvezetési tanácsadóként/feladatmesterként, segítve az érzelmek szabályozásának és a tudatos jelenlétnek az elsajátítását, valamint a rugalmasság fejlesztését stb.)
 
 ## A lecke témái
 
-- Mik az ügynökalapú tervezési alapelvek?
-- Milyen irányelveket érdemes követni ezeknek a tervezési alapelveknek a megvalósítása során?
-- Milyen példák vannak a tervezési alapelvek használatára?
+- Mik az ügynökalapú tervezés alapelvei?
+- Milyen irányelveket érdemes követni ezen tervezési alapelvek megvalósítása során?
+- Milyen példák vannak a tervezési alapelvek alkalmazására?
 
 ## Tanulási célok
 
-A lecke elvégzése után képes leszel:
+A lecke elvégzése után képes leszel a következőkre:
 
-1. Elmagyarázni, mik az ügynökalapú tervezési alapelvek
-2. Elmagyarázni az ügynökalapú tervezési alapelvek használatára vonatkozó irányelveket
-3. Megérteni, hogyan lehet ügynököt építeni az ügynökalapú tervezési alapelvek használatával
+1. Elmagyarázni, mik az ügynökalapú tervezés alapelvei
+2. Elmagyarázni az ügynökalapú tervezés alapelveinek alkalmazására vonatkozó irányelveket
+3. Megérteni, hogyan lehet ügynököt létrehozni az ügynökalapú tervezés alapelveinek alkalmazásával
 
-## Az ügynökalapú tervezési alapelvek
+## Az ügynökalapú tervezés alapelvei
 
-![Ügynökalapú tervezési alapelvek](../../../translated_images/hu/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
+![Az ügynökalapú tervezés alapelvei](../../../translated_images/hu/agentic-design-principles.1cfdf8b6d3cc73c2.webp)
 
-### Ügynök (tér)
+### Ügynök (Tér)
 
-Ez az a környezet, amelyben az ügynök működik. Ezek az alapelvek útmutatást adnak ahhoz, hogyan tervezzünk ügynököket a fizikai és digitális világban való tevékenységhez.
+Ez az a környezet, amelyben az ügynök működik. Ezek az alapelvek meghatározzák, hogyan tervezzünk ügynököket a fizikai és digitális világban való tevékenységre.
 
-- **Összekapcsolás, nem elszigetelés** – segítsük az emberek összekapcsolódását másokkal, eseményekkel és hasznosítható tudással, hogy lehetővé tegyük az együttműködést és a kapcsolódást.
-- Az ügynökök összekapcsolják az eseményeket, a tudást és az embereket.
-- Az ügynökök közelebb hozzák egymáshoz az embereket. Nem az emberek helyettesítésére vagy lekicsinylésére tervezték őket.
-- **Könnyen elérhető, mégis időnként láthatatlan** – az ügynök többnyire a háttérben működik, és csak akkor jelez nekünk, amikor ez releváns és helyénvaló.
-  - Az ügynök könnyen felfedezhető és elérhető a jogosult felhasználók számára bármely eszközön vagy platformon.
-  - Az ügynök támogatja a multimodális bemeneteket és kimeneteket (hang, beszéd, szöveg stb.).
-  - Az ügynök zökkenőmentesen válthat az előtér és a háttér, valamint a proaktív és reaktív működés között, a felhasználói igények érzékelése alapján.
-  - Az ügynök láthatatlan formában is működhet, a háttérfolyamatok útvonala és a többi ügynökkel való együttműködése azonban átlátható a felhasználó számára, és a felhasználó szabályozhatja azt.
+- **Összekapcsolni, nem összeolvasztani** – segíteni az emberek, események és hasznosítható ismeretek összekapcsolását az együttműködés és a kapcsolatteremtés érdekében.
+- Az ügynökök összekapcsolják az eseményeket, az ismereteket és az embereket.
+- Az ügynökök közelebb hozzák egymáshoz az embereket. Nem az emberek helyettesítésére vagy lekicsinylésére készültek.
+- **Könnyen hozzáférhető, mégis olykor láthatatlan** – az ügynök többnyire a háttérben működik, és csak akkor jelez nekünk, amikor az releváns és helyénvaló.
+  - Az ügynök könnyen megtalálható és hozzáférhető a jogosult felhasználók számára bármely eszközön vagy platformon.
+  - Az ügynök többféle bemenetet és kimenetet támogat (hang, beszéd, szöveg stb.).
+  - Az ügynök zökkenőmentesen válthat az előtér és a háttér, illetve a proaktív és a reaktív működés között, a felhasználói igények érzékelésétől függően.
+  - Az ügynök láthatatlanul is működhet, de a háttérben zajló folyamatai és a többi ügynökkel való együttműködése átlátható és szabályozható a felhasználó számára.
 
-### Ügynök (idő)
+### Ügynök (Idő)
 
-Ez azt mutatja be, hogyan működik az ügynök az idő múlásával. Ezek az alapelvek útmutatást adnak ahhoz, hogyan tervezzünk a múlton, a jelenen és a jövőn átívelően együttműködő ügynököket.
+Ez azt mutatja be, hogyan működik az ügynök az idő múlásával. Ezek az alapelvek meghatározzák, hogyan tervezzünk a múltban, a jelenben és a jövőben egyaránt működő ügynököket.
 
-- **Múlt**: A történtek átgondolása, beleértve az állapotot és a kontextust is.
-  - Az ügynök a gazdagabb múltbeli adatok elemzésére támaszkodva relevánsabb eredményeket nyújt, és nem csupán az eseményt, az embereket vagy az állapotokat veszi figyelembe.
-  - Az ügynök kapcsolatokat hoz létre a múltbeli eseményekből, és aktívan felidézi az emlékeit, hogy a jelenlegi helyzetekben is megfelelően működjön.
-- **Jelen**: Több ösztönzés, kevesebb értesítés.
-  - Az ügynök átfogó megközelítést alkalmaz az emberekkel való interakcióban. Esemény bekövetkezésekor az ügynök túlmutat a statikus értesítésen és más statikus formaságokon. Egyszerűsítheti a folyamatokat, vagy dinamikusan generálhat jelzéseket, hogy a megfelelő pillanatban irányítsa a felhasználó figyelmét.
-  - Az ügynök a kontextuális környezet, a társadalmi és kulturális változások alapján, a felhasználói szándékhoz igazítva nyújt információt.
-  - Az ügynökkel folytatott interakció fokozatos lehet, és idővel egyre összetettebbé válhat, hogy hosszú távon képessé tegye a felhasználókat.
+- **Múlt**: A történtek felidézése, beleértve az állapotot és a kontextust is.
+  - Az ügynök a gazdagabb múltbeli adatok elemzése alapján relevánsabb eredményeket biztosít, nem csupán az eseményt, az embereket vagy az állapotokat veszi figyelembe.
+  - Az ügynök kapcsolatokat teremt a múltbeli események között, és aktívan felidézi az emlékeket, hogy a jelenlegi helyzetekben is hasznos legyen.
+- **Jelen**: Értesítés helyett inkább finom ösztönzés.
+  - Az ügynök átfogó megközelítést alkalmaz az emberekkel való interakció során. Esemény bekövetkezésekor túlmutat a statikus értesítésen és más kötött formákon. Egyszerűsítheti a folyamatokat, vagy dinamikusan olyan jelzéseket hozhat létre, amelyek a megfelelő pillanatban irányítják a felhasználó figyelmét.
+  - Az ügynök a kontextuális környezet, a társadalmi és kulturális változások, valamint a felhasználói szándék figyelembevételével ad tájékoztatást.
+  - Az ügynökkel való interakció fokozatos lehet, és fejlődhet/idővel egyre összetettebbé válva, hogy hosszú távon segítse a felhasználók képességeinek kibontakoztatását.
 - **Jövő**: Alkalmazkodás és fejlődés.
-  - Az ügynök alkalmazkodik a különféle eszközökhöz, platformokhoz és modalitásokhoz.
-  - Az ügynök alkalmazkodik a felhasználói viselkedéshez és a hozzáférhetőségi igényekhez, valamint szabadon testreszabható.
-  - Az ügynök folyamatos felhasználói interakciók révén formálódik és fejlődik.
+  - Az ügynök alkalmazkodik a különféle eszközökhöz, platformokhoz és interakciós módokhoz.
+  - Az ügynök alkalmazkodik a felhasználói viselkedéshez és a kisegítő lehetőségekkel kapcsolatos igényekhez, továbbá szabadon testre szabható.
+  - Az ügynököt a folyamatos felhasználói interakció alakítja és fejleszti.
 
-### Ügynök (alap)
+### Ügynök (Alap)
 
-Ezek az ügynök tervezésének központi elemei.
+Ezek az ügynöktervezés alapvető elemei.
 
-- **Fogadjuk el a bizonytalanságot, de építsünk bizalmat**.
-  - Az ügynökkel kapcsolatban bizonyos fokú bizonytalanság várható. A bizonytalanság az ügynöktervezés egyik kulcsfontosságú eleme.
-  - A bizalom és az átláthatóság az ügynöktervezés alapvető rétegei.
-  - Az emberek szabályozzák, hogy az ügynök be- vagy kikapcsolt állapotban legyen-e, és az ügynök állapota mindig jól látható.
+- **Fogadjuk el a bizonytalanságot, de teremtsünk bizalmat**.
+  - Az ügynök bizonyos fokú bizonytalansága elvárható. A bizonytalanság az ügynöktervezés egyik kulcseleme.
+  - A bizalom és az átláthatóság az ügynöktervezés alapjai.
+  - Az emberek szabályozzák, mikor van bekapcsolva az ügynök/és mikor van kikapcsolva, az ügynök állapota pedig mindig jól látható.
 
-## Irányelvek ezen alapelvek megvalósításához
+## Az alapelvek megvalósítására vonatkozó irányelvek
 
-Az előző tervezési alapelvek alkalmazásakor kövesd az alábbi irányelveket:
+A korábbi tervezési alapelvek alkalmazásakor kövesd az alábbi irányelveket:
 
-1. **Átláthatóság**: Tájékoztasd a felhasználót arról, hogy MI vesz részt a folyamatban, hogyan működik (beleértve a korábbi műveleteket is), és hogyan adhat visszajelzést, illetve módosíthatja a rendszert.
-2. **Irányítás**: Tedd lehetővé a felhasználónak a rendszer és annak jellemzői testreszabását, a beállítások megadását és személyre szabását, valamint az irányítást felette (beleértve az elfelejtés lehetőségét is).
-3. **Következetesség**: Törekedj következetes, többmodalitású élmény biztosítására az eszközök és végpontok között. Lehetőség szerint használj ismerős felhasználói felületi és felhasználói élményt meghatározó elemeket (pl. mikrofonikont a hangalapú interakcióhoz), és a lehető legnagyobb mértékben csökkentsd az ügyfél kognitív terhelését (pl. tömör válaszokkal, vizuális segédletekkel és „További tudnivalók” tartalommal).
+1. **Átláthatóság**: Tájékoztasd a felhasználót arról, hogy MI vesz részt a működésben, hogyan működik (beleértve a korábbi műveleteket is), valamint arról, hogyan adhat visszajelzést és módosíthatja a rendszert.
+2. **Irányítás**: Tedd lehetővé a felhasználónak, hogy testre szabja a rendszert, megadja a beállításait és személyre szabja, valamint irányítsa a rendszer működését és jellemzőit (beleértve az elfelejtés lehetőségét is).
+3. **Következetesség**: Törekedj következetes, többféle módot támogató élmény biztosítására az eszközökön és végpontokon. Használj ismerős felhasználói felületi/és felhasználói élménybeli elemeket, ahol lehetséges (például mikrofonikont a hangalapú interakcióhoz) és a lehető legkisebbre csökkentsd az ügyfél gondolkodási terhelését (például tömör válaszokkal, vizuális segédletekkel és „További információ” tartalmakkal).
 
-## Utazási ügynök tervezése ezen alapelvek és irányelvek segítségével
+## Utazási ügynök tervezése ezen alapelvek és irányelvek alkalmazásával
 
-Képzeld el, hogy egy utazási ügynököt tervezel; így gondolkodhatsz a tervezési alapelvek és irányelvek alkalmazásáról:
+Képzeld el, hogy egy utazási ügynököt tervezel. A következőképpen gondolkodhatsz a tervezési alapelvek és irányelvek alkalmazásáról:
 
-1. **Átláthatóság** – Tudasd a felhasználóval, hogy az utazási ügynök MI-alapú. Adj néhány alapvető útmutatást a használat megkezdéséhez (pl. „Helló” üzenet, példakérések). Ezt egyértelműen tüntesd fel a termékoldalon. Mutasd meg a felhasználó által korábban feltett kérések listáját. Tedd egyértelművé, hogyan adható visszajelzés (pozitív és negatív értékelés, „Visszajelzés küldése” gomb stb.). Világosan fogalmazd meg, hogy az ügynök használatára vagy témaköreire vonatkoznak-e korlátozások.
-2. **Irányítás** – Tedd egyértelművé, hogyan módosíthatja a felhasználó az ügynököt a létrehozása után, például a System Prompt segítségével. Tedd lehetővé a felhasználónak az ügynök válaszainak részletességét, írásstílusát és azokat az esetleges korlátozásokat is beállítani, amelyek meghatározzák, miről ne beszéljen az ügynök. Engedd meg a felhasználónak a kapcsolódó fájlok és adatok, kérések, valamint korábbi beszélgetések megtekintését és törlését.
-3. **Következetesség** – Gondoskodj róla, hogy a „Kérés megosztása”, „Fájl vagy fénykép hozzáadása”, illetve „Személy vagy dolog megcímkézése” műveletek ikonjai szabványosak és könnyen felismerhetők legyenek. A gemkapocs ikont használd az ügynökkel való fájlfeltöltés vagy -megosztás jelzésére, a képikont pedig a grafikai elemek feltöltésének jelzésére.
+1. **Átláthatóság** – Tudasd a felhasználóval, hogy az utazási ügynök MI-alapú ügynök. Adj néhány alapvető útmutatást az első lépésekhez (például egy „Helló!” üzenetet és mintapromptokat). Ezt egyértelműen dokumentáld a termékoldalon. Jelenítsd meg a felhasználó által korábban megadott promptok listáját. Tedd egyértelművé, hogyan adható visszajelzés (például hüvelykujj fel és le ikonokkal, Visszajelzés küldése gombbal stb.). Világosan fogalmazd meg, ha az ügynök használatára vagy témáira vonatkozó korlátozások vannak.
+2. **Irányítás** – Gondoskodj róla, hogy egyértelmű legyen, hogyan módosíthatja a felhasználó az ügynököt a létrehozása után, például a System Prompt segítségével. Tedd lehetővé, hogy a felhasználó kiválassza az ügynök válaszainak részletességét, írásstílusát, valamint azokat a korlátozásokat, amelyek meghatározzák, miről ne beszéljen az ügynök. Engedd meg a felhasználónak, hogy megtekintse és törölje a kapcsolódó fájlokat, adatokat, promptokat és korábbi beszélgetéseket.
+3. **Következetesség** – Gondoskodj róla, hogy a Prompt megosztása, a fájl vagy fénykép hozzáadása, valamint egy személy vagy dolog megjelölése ikonok szabványosak és felismerhetők legyenek. Fájl feltöltésének jelzésére használj gemkapocsikont/az ügynökkel való megosztáshoz, képek feltöltésének jelzésére pedig képikont.
 
 ## Mintakódok
 
-Használd ugyanazt a CLI-bejelentkezést, Foundry-projektet és modelltelepítést, mint az 01. és 02. leckében. Ha hitelesítési hiba történik, fiókváltás előtt ellenőrizd a [bérlői, előfizetési és projektbeli szerepkört](../00-course-setup/README.md#verify-your-setup).
+Használd ugyanazt a CLI-bejelentkezést, Foundry-projektet és modelltelepítést, mint az 01. és 02. leckében. Ha hitelesítő adatokkal kapcsolatos hiba történik, ellenőrizd a [bérlői, előfizetési és projektbeli szerepkört](../00-course-setup/README.md#verify-your-setup) mielőtt fiókot váltanál.
 
 - Python: [Agent Framework](./code_samples/03-python-agent-framework.ipynb)
 - .NET: [Agent Framework](./code_samples/03-dotnet-agent-framework.md)
@@ -96,17 +96,17 @@ Használd ugyanazt a CLI-bejelentkezést, Foundry-projektet és modelltelepíté
 
 ## További kérdéseid vannak az MI-ügynökök tervezési mintáiról?
 
-Csatlakozz a [Microsoft Foundry Discordhoz](https://discord.com/invite/ATgtXmAS5D), ahol találkozhatsz más tanulókkal, részt vehetsz konzultációs alkalmakon, és választ kaphatsz az MI-ügynökökkel kapcsolatos kérdéseidre.
+Csatlakozz a [Microsoft Foundry Discordhoz](https://discord.com/invite/ATgtXmAS5D) hogy találkozz más tanulókkal, részt vegyél fogadóórákon, és választ kapj az MI-ügynökökkel kapcsolatos kérdéseidre.
 
 ## További források
 
-- <a href="https://openai.com" target="_blank">Gyakorlatok az ügynökalapú MI-rendszerek irányítására | OpenAI</a>
-- <a href="https://microsoft.com" target="_blank">The HAX Toolkit Project – Microsoft Research</a>
-- <a href="https://responsibleaitoolbox.ai" target="_blank">Felelős MI-eszköztár</a>
+- <a href="https://openai.com" target="_blank">Az ügynöki MI-rendszerek irányításának gyakorlatai | OpenAI</a>
+- <a href="https://microsoft.com" target="_blank">A HAX Toolkit Project – Microsoft Research</a>
+- <a href="https://responsibleaitoolbox.ai" target="_blank">Responsible AI Toolbox</a>
 
 ## Előző lecke
 
-[Az ügynökalapú keretrendszerek felfedezése](../02-explore-agentic-frameworks/README.md)
+[Ügynöki keretrendszerek áttekintése](../02-explore-agentic-frameworks/README.md)
 
 ## Következő lecke
 

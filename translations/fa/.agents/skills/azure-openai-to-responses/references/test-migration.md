@@ -1,10 +1,10 @@
-# مهاجرت زیرساخت تست
+# مهاجرت زیرساخت آزمون
 
-هنگام مهاجرت یک پایگاه کد از Chat Completions به Responses API، **تست‌ها به صورت پیش‌بینی‌پذیری خراب می‌شوند**. این مرجع مواردی که باید اصلاح شوند را پوشش می‌دهد.
+هنگام مهاجرت یک پایگاه کد از Chat Completions به Responses API، **آزمون‌ها به شکل‌های قابل‌پیش‌بینی‌ای خراب می‌شوند**. این مرجع مواردی را که باید اصلاح کنید پوشش می‌دهد.
 
 ---
 
-## شبیه‌سازی پاسخ‌های استریمی (Python pytest)
+## شبیه‌سازی پاسخ‌های جریانی (pytest در Python)
 
 ### کلاس‌های اصلی شبیه‌سازی
 
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # حفظ فاصله‌های سفید: افزودن فاصله به ابتدای همه کلمات به جز کلمه اول
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### مسیردهی پاسخ‌های شبیه‌سازی شده بر اساس محتوای پیام
+### مسیریابی پاسخ‌های شبیه‌سازی بر اساس محتوای پیام
 
-برنامه‌های واقعی پاسخ‌های مختلفی بر اساس پرامپت ارائه می‌دهند. مسیردهی بر اساس `input` (نه `messages`):
+برنامه‌های واقعی بر اساس متن درخواست، پاسخ‌های متفاوتی ارائه می‌دهند. مسیریابی را بر اساس `input` (نه `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # رابط کاربری پاسخ‌ها از 'input' استفاده می‌کند نه 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,9 +54,9 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### مسیرهای Monkeypatch
+### مسیرهای monkeypatch
 
-| نوع کلاینت | مسیر Monkeypatch |
+| نوع کلاینت | مسیر monkeypatch |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (همگام) | `openai.resources.responses.Responses.create` |
@@ -64,12 +64,12 @@ async def mock_acreate(*args, **kwargs):
 > **قبل** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **بعد** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### نمونه کامل پیکربندی
+### نمونهٔ کامل fixture
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... کلاس‌های MockResponseEvent و AsyncResponseIterator اینجا ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. به‌روزرسانی پیکربندی‌های شبیه‌سازی شده
+## ۱. به‌روزرسانی fixtureهای شبیه‌سازی
 
-جایگزینی شبیه‌سازی‌های مبتنی بر `ChatCompletionChunk` با الگوی `MockResponseEvent` / `AsyncResponseIterator` بالا. تغییرات کلیدی:
+جایگزین کنید `ChatCompletionChunk`شبیه‌سازی‌های مبتنی بر را با الگوی `MockResponseEvent` / `AsyncResponseIterator` بالا جایگزین کنید. تغییرات اصلی:
 
 | قبل (شبیه‌سازی Chat Completions) | بعد (شبیه‌سازی Responses) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` در chunk | `event.type == "response.completed"` |
-| chunk خاص Azure با `prompt_filter_results` | کاملاً حذف شود |
-| فیلتر محتوای خاص Azure در هر انتخاب | کاملاً حذف شود |
+| `finish_reason="stop"` در قطعه | `event.type == "response.completed"` |
+| ویژهٔ Azure `prompt_filter_results` قطعه | کاملاً حذف شود |
+| ویژهٔ Azure `content_filter_results` به‌ازای هر انتخاب | کاملاً حذف شود |
 | `kwargs.get("messages")` در شبیه‌سازی | `kwargs.get("input")` در شبیه‌سازی |
 
 ---
 
-## 2. به‌روزرسانی فایل‌های snapshot / golden
+## ۲. به‌روزرسانی snapshot / فایل‌های مرجع
 
-اگر مجموعه تست از تست snapshot استفاده می‌کند (مانند `pytest-snapshot`، syrupy، یا snapshotهای JSONL ساخته شده دستی)، شکل خروجی مورد انتظار تغییر می‌کند:
+اگر مجموعه‌آزمون از آزمون‌گیری مبتنی بر snapshot استفاده می‌کند (برای مثال، `pytest-snapshot`، syrupy یا snapshotهای JSONL دست‌ساز)، شکل خروجی مورد انتظار تغییر می‌کند:
 
-**قبل** (JSONL استریمی Chat Completions):
+**قبل** (JSONL جریانی Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**بعد** (JSONL استریمی Responses API):
+**بعد** (JSONL جریانی Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-شکل جدید به طور چشمگیری ساده‌تر است — هیچ فیلد `function_call`، `refusal`، `role`، `tool_calls`، `index`، `logprobs`، یا `content_filter_results` وجود ندارد. همه فایل‌های snapshot را به‌روزرسانی یا بازتولید کنید.
+ساختار جدید بسیار ساده‌تر است — بدون `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`، یا `content_filter_results` فیلد. همهٔ فایل‌های snapshot را به‌روزرسانی یا دوباره تولید کنید.
 
-> **نکته**: پس از مهاجرت، با گزینه `--snapshot-update` (pytest-snapshot) یا `--update-snapshots` (syrupy) تست‌ها را اجرا کنید تا به طور خودکار بازتولید شوند.
+> **نکته**: آزمون‌ها را با `--snapshot-update` (pytest-snapshot) یا `--update-snapshots` (syrupy) پس از مهاجرت اجرا کنید تا فایل‌ها به‌طور خودکار دوباره تولید شوند.
 
 ---
 
-## 3. به‌روزرسانی_assertionهای تست
+## ۳. به‌روزرسانی assertionهای آزمون
 
-شکست‌های معمول در assertion:
+خرابی‌های رایج assertionها:
 
 | assertion قدیمی | مشکل | assertion جدید |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` ویژگی `_azure_ad_token_provider` ندارد | `isinstance(client, AsyncOpenAI)` و `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | `OpenAI`/`AsyncOpenAI` دیگر `api_version` ندارد | کامل حذف شود |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` فاقد `_azure_ad_token_provider` ویژگی است | `isinstance(client, AsyncOpenAI)` و `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | هیچ `api_version` روی `OpenAI`/`AsyncOpenAI` | کاملاً حذف شود |
 | `isinstance(client, AsyncAzureOpenAI)` | نوع کلاینت تغییر کرده است | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. به‌روزرسانی متغیرهای محیطی در پیکربندی‌های تست
+## ۴. به‌روزرسانی متغیرهای محیطی در fixtureهای آزمون
 
-تست‌ها اغلب متغیرهای محیطی را با `monkeypatch.setenv` تنظیم می‌کنند. این‌ها را به‌روزرسانی کنید:
+آزمون‌ها اغلب متغیرهای محیطی را با استفاده از `monkeypatch.setenv`تنظیم می‌کنند. این موارد را به‌روزرسانی کنید:
 
-| متغیر محیطی قدیمی | متغیر محیطی جدید | یادداشت‌ها |
+| متغیر محیطی قدیمی | متغیر محیطی جدید | توضیحات |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | قرارداد استاندارد Azure Identity SDK |
-| `AZURE_OPENAI_VERSION` | حذف شود | دیگر نیازی به `api_version` نیست |
-| `AZURE_OPENAI_API_VERSION` | حذف شود | دیگر نیازی به `api_version` نیست |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | نگه دارید (برای `base_url` همچنان لازم است) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | نگه دارید (نام استقرار برای پارامتر `model`) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | رویهٔ استاندارد SDK مربوط به Azure Identity |
+| `AZURE_OPENAI_VERSION` | حذف شود | نیازی `api_version` نیست |
+| `AZURE_OPENAI_API_VERSION` | حذف شود | نیازی `api_version` نیست |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | نگه‌داری شود (هنوز برای مورد زیر لازم است `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | نگه‌داری شود (نام استقرار برای `model` پارامتر) |
 
 ---
 
-## 5. جستجو برای کد تستی که نیاز به مهاجرت دارد
+## ۵. جست‌وجو برای یافتن کد آزمونی که نیاز به مهاجرت دارد
 
 ```bash
-# الگوهای قدیمی خاص تست
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

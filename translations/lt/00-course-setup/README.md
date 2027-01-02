@@ -2,31 +2,31 @@
 
 ## Įvadas
 
-Šioje pamokoje sužinosite, kaip paleisti šio kurso kodo pavyzdžius.
+Šioje pamokoje sužinosite, kaip paleisti kurso kodo pavyzdžius.
 
 ## Prisijunkite prie kitų besimokančiųjų ir gaukite pagalbos
 
-Prieš klonuodami saugyklą, prisijunkite prie [AI Agents For Beginners Discord kanalo](https://aka.ms/ai-agents/discord) ir gaukite pagalbos dėl paruošimo, atsakymų į klausimus apie kursą arba susisiekite su kitais besimokančiaisiais.
+Prieš pradėdami klonuoti savo saugyklą, prisijunkite prie [„AI Agents For Beginners“ „Discord“ kanalo](https://aka.ms/ai-agents/discord) kad gautumėte pagalbos dėl sąrankos, atsakymų į klausimus apie kursą arba galėtumėte susisiekti su kitais besimokančiaisiais.
 
-## Klonuokite šią saugyklą arba susikurkite jos atšaką
+## Klonuokite arba išsišakokite šią saugyklą
 
-Norėdami pradėti, klonuokite GitHub saugyklą arba susikurkite jos atšaką. Taip turėsite savo kurso medžiagos versiją, kurioje galėsite paleisti, išbandyti ir keisti kodą!
+Norėdami pradėti, klonuokite arba išsišakokite „GitHub“ saugyklą. Taip susikursite savo kurso medžiagos versiją, kurioje galėsite paleisti, išbandyti ir keisti kodą!
 
-Tai galite padaryti spustelėję nuorodą <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">sukurti saugyklos atšaką</a>
+Tai galite padaryti spustelėję nuorodą, kad <a href="https://github.com/microsoft/ai-agents-for-beginners/fork" target="_blank">išsišakotumėte saugyklą</a>
 
-Dabar turėtumėte turėti savo šio kurso saugyklos atšaką, pasiekiamą šia nuoroda:
+Dabar turėtumėte turėti savo šio kurso išsišakotą versiją, pasiekiamą šioje nuorodoje:
 
-![Saugyklos atšaka](../../../translated_images/lt/forked-repo.33f27ca1901baa6a.webp)
+![Išsišakota saugykla](../../../translated_images/lt/forked-repo.33f27ca1901baa6a.webp)
 
-### Paviršinis klonavimas (rekomenduojama praktiniams užsiėmimams / Codespaces)
+### Negilusis klonavimas (rekomenduojama praktiniam seminarui / „Codespaces“)
 
-  >Visa saugykla gali būti didelė (~3 GB) jei atsisiunčiate visą istoriją ir visus failus. Jei dalyvaujate tik praktiniuose užsiėmimuose arba jums reikia tik kelių pamokų aplankų, paviršinio klonavimo (arba pasirinktinio klonavimo) metu atsisiunčiama gerokai mažiau duomenų.
+  >Visa saugykla gali būti didelė (~3 GB) kai atsisiunčiama visa istorija ir visi failai. Jei dalyvaujate tik praktiniame seminare arba jums reikia tik kelių pamokų aplankų, negilusis klonavimas (arba dalinis klonavimas) leidžia atsisiųsti daug mažiau duomenų.
 
-#### Greitas paviršinis klonavimas – minimali istorija, visi failai
+#### Greitas negilusis klonavimas – minimali istorija, visi failai
 
-Pakeiskite `<your-username>` toliau pateiktose komandose savo atšakos URL adresu (arba pirminės saugyklos URL adresu, jei pageidaujate).
+Pakeiskite `<your-username>` toliau pateiktose komandose savo išsišakotos saugyklos URL (arba pradinės saugyklos URL, jei pageidaujate).
 
-Norėdami klonuoti tik naujausią įrašų istoriją (atsisiunčiama nedaug duomenų):
+Norėdami klonuoti tik naujausio įrašo istoriją (nedidelis atsisiuntimas):
 
 ```bash
 git clone --depth 1 https://github.com/<your-username>/ai-agents-for-beginners.git
@@ -38,9 +38,9 @@ Norėdami klonuoti konkrečią šaką:
 git clone --depth 1 --branch <branch-name> https://github.com/<your-username>/ai-agents-for-beginners.git
 ```
 
-#### Dalinis (pasirinktinis) klonavimas – minimalus duomenų objektų kiekis ir tik pasirinkti aplankai
+#### Dalinis (retasis) klonavimas – minimalūs objektai ir tik pasirinkti aplankai
 
-Čia naudojamas dalinis klonavimas ir sparse-checkout (reikia Git 2.25+; rekomenduojama nauja Git versija, palaikanti dalinį klonavimą):
+Naudojamas dalinis klonavimas ir retasis išsiregistravimas (reikalinga Git 2.25 arba naujesnė versija; rekomenduojama naujesnė Git versija su dalinio klonavimo palaikymu):
 
 ```bash
 git clone --depth 1 --filter=blob:none --sparse https://github.com/<your-username>/ai-agents-for-beginners.git
@@ -52,13 +52,13 @@ Pereikite į saugyklos aplanką:
 cd ai-agents-for-beginners
 ```
 
-Tada nurodykite, kurių aplankų norite (toliau pateiktame pavyzdyje nurodyti du aplankai):
+Tada nurodykite, kurių aplankų jums reikia (toliau pateiktame pavyzdyje parodyti du aplankai):
 
 ```bash
 git sparse-checkout set 00-course-setup 01-intro-to-ai-agents
 ```
 
-Jei po klonavimo ir failų patikrinimo jums reikia tik failų ir norite atlaisvinti vietos (be git istorijos), ištrinkite saugyklos metaduomenis (💀negrįžtamas veiksmas – prarasite visas Git funkcijas):
+Suklonavę ir patikrinę failus, jei jums reikia tik failų ir norite atlaisvinti vietos (be Git istorijos), ištrinkite saugyklos metaduomenis (💀negrįžtama – prarasite visas Git funkcijas):
 
 ```bash
 # zsh/bash
@@ -70,41 +70,41 @@ rm -rf .git
 Remove-Item -Recurse -Force .git
 ```
 
-#### GitHub Codespaces naudojimas (rekomenduojama, kad nereikėtų vietoje atsisiųsti didelio duomenų kiekio)
+#### „GitHub Codespaces“ naudojimas (rekomenduojama, kad nereikėtų atsisiųsti didelių failų į vietinį kompiuterį)
 
-- Sukurkite naują šios saugyklos Codespace naudodami [GitHub sąsają](https://github.com/codespaces).  
+- Sukurkite naują šios saugyklos „Codespace“ naudodami [„GitHub“ sąsają](https://github.com/codespaces).  
 
-- Naujai sukurtos Codespace aplinkos terminale paleiskite vieną iš pirmiau pateiktų paviršinio/pasirinktinio klonavimo komandų, kad į Codespace darbo sritį atsisiųstumėte tik reikiamus pamokų aplankus.
-- Pasirinktinai: klonavę Codespaces aplinkoje, pašalinkite .git, kad atlaisvintumėte daugiau vietos (žr. pirmiau pateiktas šalinimo komandas).
-- Pastaba: jei norite atidaryti saugyklą tiesiogiai Codespaces aplinkoje (papildomai neklonuodami), atminkite, kad Codespaces sukurs devcontainer aplinką ir vis tiek gali paruošti daugiau išteklių, nei jums reikia.
+- Naujai sukurtoje „Codespace“ terminale paleiskite vieną iš pirmiau pateiktų negiliojo arba retojo klonavimo/komandų, kad į „Codespace“ darbo sritį perkeltumėte tik jums reikalingus pamokų aplankus.
+- Pasirinktinai: suklonavę „Codespaces“ aplinkoje, pašalinkite .git, kad atlaisvintumėte papildomos vietos (žr. pirmiau pateiktas pašalinimo komandas).
+- Pastaba: jei norite atidaryti saugyklą tiesiogiai „Codespaces“ aplinkoje (neatlikdami papildomo klonavimo), turėkite omenyje, kad „Codespaces“ sukurs devcontainer aplinką ir vis tiek gali parengti daugiau, nei jums reikia.
 
 #### Patarimai
 
-- Jei norite redaguoti/kurti įrašus, visada pakeiskite klonavimo URL savo atšakos adresu.
-- Jei vėliau prireiks daugiau istorijos ar failų, galite juos atsisiųsti arba pakoreguoti sparse-checkout, kad būtų įtraukti papildomi aplankai.
+- Jei norite redaguoti, klonavimo URL visada pakeiskite savo išsišakotos saugyklos URL/ir atlikti įrašą.
+- Jei vėliau prireiks daugiau istorijos ar failų, galite juos gauti arba pakoreguoti retojo išsiregistravimo nustatymus, įtraukdami papildomus aplankus.
 
 ## Kodo paleidimas
 
-Šiame kurse pateikiama Jupyter užrašinių, kurias galite paleisti ir įgyti praktinės AI agentų kūrimo patirties.
+Šiame kurse pateikiama „Jupyter“ užrašinių serija, kurią galite paleisti ir praktiškai išbandyti DI agentų kūrimą.
 
-Foundry užrašinėse naudojama **Microsoft Agent Framework (MAF)**. `FoundryChatClient` siunčia užklausas į **jūsų Foundry projekto Responses API**. Agentas ir jo Python įrankiai veikia branduolyje; iškvietus `as_agent()` priegloboje veikiantis agentas nepaskelbiamas.
+„Foundry“ užrašinėse naudojama **„Microsoft Agent Framework“ (MAF)**. `FoundryChatClient` siunčia užklausas į jūsų „Foundry“ projekto **„Responses API“**. Agentas ir jo „Python“ įrankiai veikia branduolyje; iškvietus `as_agent()` priglobtas agentas nepaskelbiamas.
 
-Toliau pateiktos instrukcijos taikomos `*-python-agent-framework.ipynb` užrašinėms. Kiti Python pavyzdžiai, įskaitant atskiras Azure OpenAI ir vietinių modelių užrašines, turi savus išankstinius reikalavimus.
+Toliau pateiktos instrukcijos taikomos `*-python-agent-framework.ipynb` užrašinėms. Kitiems „Python“ pavyzdžiams, įskaitant atskiras „Azure OpenAI“ ir vietinio modelio užrašines, taikomi atskiri būtini reikalavimai.
 
-## Reikalavimai
+## Būtinos sąlygos
 
-- Python 3.12+
-  - **PASTABA**: Jei nesate įdiegę Python3.12, būtinai ją įdiekite. Tada sukurkite venv naudodami python3.12, kad būtų įdiegtos tinkamos requirements.txt faile nurodytos versijos.
+- Python 3.12 arba naujesnė versija
+  - **PASTABA**: Jei nesate įdiegę Python3.12, būtinai jį įdiekite. Tada kurdami virtualiąją aplinką naudokite python3.12, kad iš requirements.txt failo būtų įdiegtos tinkamos versijos.
   
     >Pavyzdys
 
-    Sukurkite Python venv katalogą:
+    Sukurkite Python virtualiosios aplinkos aplanką:
 
     ```bash
     python -m venv venv
     ```
 
-    Tada aktyvinkite venv aplinką atitinkamai sistemai:
+    Tada suaktyvinkite venv aplinką, skirtą:
 
     ```bash
     # zsh/bash
@@ -116,84 +116,84 @@ Toliau pateiktos instrukcijos taikomos `*-python-agent-framework.ipynb` užraši
     venv\Scripts\activate
     ```
 
-- .NET 10+: jei naudojate .NET kodo pavyzdžius, būtinai įdiekite [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) arba naujesnę versiją. Tada patikrinkite įdiegtą .NET SDK versiją:
+- .NET 10 arba naujesnė versija: jei naudojate .NET kodo pavyzdžius, būtinai įdiekite [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) arba naujesnę versiją. Tada patikrinkite įdiegtą .NET SDK versiją:
 
     ```bash
     dotnet --list-sdks
     ```
 
-- **Azure CLI** – reikalinga autentifikavimui. Įdiekite iš [aka.ms/installazurecli](https://aka.ms/installazurecli).
-- **Azure prenumerata** – reikalinga prieigai prie Microsoft Foundry ir Microsoft Foundry Agent Service.
-- **Microsoft Foundry projektas** – projektas su įdiegtu modeliu (pvz., `gpt-5-mini`). Žr. [1 veiksmą](#step-1-create-a-microsoft-foundry-project) toliau.
+- **„Azure CLI“** — reikalinga autentifikavimui. Įdiekite iš [aka.ms/installazurecli](https://aka.ms/installazurecli).
+- **„Azure“ prenumerata** — reikalinga norint pasiekti „Microsoft Foundry“ ir „Microsoft Foundry Agent Service“.
+- **„Microsoft Foundry“ projektas** — projektas su įdiegtu modeliu (pvz., `gpt-5-mini`). Žr. [1 veiksmą](#step-1-create-a-microsoft-foundry-project) toliau.
 
-Šios saugyklos šakniniame kataloge pateikėme `requirements.txt` failą, kuriame yra visi Python paketai, reikalingi kodo pavyzdžiams paleisti.
+Į šią saugyklą įtraukėme `requirements.txt` failą su visais „Python“ paketais, reikalingais kodo pavyzdžiams paleisti.
 
-Juos galite įdiegti saugyklos šakninio katalogo terminale paleidę šią komandą:
+Juos galite įdiegti paleidę šią komandą terminale, būdami saugyklos šakniniame aplanke:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Rekomenduojame sukurti Python virtualiąją aplinką, kad išvengtumėte konfliktų ir problemų.
+Rekomenduojame sukurti „Python“ virtualiąją aplinką, kad išvengtumėte konfliktų ir problemų.
 
-## VSCode paruošimas
+## „VSCode“ sąranka
 
-Įsitikinkite, kad VSCode naudojate tinkamą Python versiją.
+Įsitikinkite, kad „VSCode“ naudojate tinkamą „Python“ versiją.
 
-![paveikslėlis](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
+![vaizdas](https://github.com/user-attachments/assets/a85e776c-2edb-4331-ae5b-6bfdfb98ee0e)
 
-## Microsoft Foundry ir Microsoft Foundry Agent Service paruošimas
+## „Microsoft Foundry“ ir „Microsoft Foundry Agent Service“ sąranka
 
-### 1 veiksmas: sukurkite Microsoft Foundry projektą
+### 1 veiksmas: sukurkite „Microsoft Foundry“ projektą
 
-Užrašinėms paleisti reikia Microsoft Foundry **projekto** su įdiegtu modeliu. Jei jau turite prieigą prie tokio projekto, pereikite prie 2 veiksmo. Kitu atveju sukurkite projektą dabartinėje Microsoft Foundry aplinkoje; telkinys nebūtinas.
+Užrašinėms paleisti reikia „Microsoft Foundry“ **projekto** su įdiegtu modeliu. Jei jau turite prieigą prie tokio projekto, pereikite prie 2 veiksmo. Kitu atveju sukurkite projektą dabartinėje „Microsoft Foundry“ aplinkoje; telkinio nereikia.
 
-1. Eikite į [ai.azure.com](https://ai.azure.com) ir prisijunkite naudodami savo Azure paskyrą.
-2. Pasirinkite **Create project** ir vykdykite nurodymus, kad sukurtumėte projektą.
-3. Projekte eikite į **Build** → **Models**, pasirinkite palaikomą modelį ir jį įdiekite.
+1. Eikite į [ai.azure.com](https://ai.azure.com) ir prisijunkite naudodami savo „Azure“ paskyrą.
+2. Pasirinkite **Sukurti projektą** ir vykdykite nurodymus, kad sukurtumėte projektą.
+3. Projekte eikite į **Kūrimas** → **Modeliai**, pasirinkite palaikomą modelį ir jį įdiekite.
 
-### 2 veiksmas: raskite projekto galinį tašką ir modelio diegimo pavadinimą
+### 2 veiksmas: gaukite projekto galinį punktą ir modelio diegimo pavadinimą
 
-Savo projekte Microsoft Foundry portale:
+„Microsoft Foundry“ portale atidarykite savo projektą:
 
-- **Projekto galinis taškas** – eikite į **Overview** puslapį ir nukopijuokite galinio taško URL adresą.
+- **Projekto galinis punktas** — eikite į **puslapį „Apžvalga“** ir nukopijuokite galinio punkto URL.
 
-![Projekto ryšio eilutė](../../../translated_images/lt/project-endpoint.8cf04c9975bbfbf1.webp)
+![Projekto prisijungimo eilutė](../../../translated_images/lt/project-endpoint.8cf04c9975bbfbf1.webp)
 
-- **Modelio diegimo pavadinimas** – eikite į **Build** → **Models**, pasirinkite įdiegtą modelį ir pasižymėkite jo diegimo pavadinimą.
+- **Modelio diegimo pavadinimas** — eikite į **Kūrimas** → **Modeliai**, pasirinkite įdiegtą modelį ir užsirašykite jo diegimo pavadinimą.
 
-### 3 veiksmas: prisijunkite prie Azure naudodami `az login`
+### 3 veiksmas: prisijunkite prie „Azure“ naudodami `az login`
 
-Paleiskite `az login` terminale **kompiuteryje arba Codespace aplinkoje, kurioje veikia jūsų Jupyter branduolys**. Pasirinkite prenumeratą, kurioje yra 1 veiksmo projektas.
+Paleiskite `az login` terminale **kompiuteryje arba „Codespace“ aplinkoje, kurioje veikia jūsų „Jupyter“ branduolys**. Pasirinkite prenumeratą, kurioje yra 1 veiksme sukurtas projektas.
 
-#### Asmeninės Microsoft paskyros
+#### Asmeninės „Microsoft“ paskyros
 
-Asmeninė Microsoft paskyra (pvz., `@hotmail.com` arba `@outlook.com`) su nemokama arba pagal naudojimą apmokama Azure prenumerata gali naudotis šiomis užrašinėmis. Jums **nereikia** darbo ar mokymo įstaigos paskyros arba naujo nuomotojo. Jūsų prenumerata jau susieta su Microsoft Entra nuomotoju, dažnai vadinamu **Default Directory**. Vis tiek reikia prieinamo įdiegto modelio ir kvotos; modelio iškvietimai gali būti mokami.
+Asmeninė „Microsoft“ paskyra (pavyzdžiui, `@hotmail.com` arba `@outlook.com`) su nemokama arba mokama „Azure“ prenumerata gali naudoti šias užrašines. Jums **nereikia** darbo ar mokyklos paskyros arba naujo nuomotojo. Jūsų prenumerata jau susieta su „Microsoft Entra“ nuomotoju, dažnai vadinamu **Numatytuoju katalogu**. Vis tiek reikės pasiekiamo modelio diegimo ir kvotos; už modelio iškvietimus gali būti taikomi mokesčiai.
 
-Azure portale perjunkite į katalogą, kuriame yra jūsų prenumerata, ir nukopijuokite **Microsoft Entra ID → Overview → Tenant ID**. Jei CLI jau pasirinkta tinkama prenumerata, `az account show --query tenantId -o tsv` pateikia tą patį ID. Pakeiskite toliau pateiktus pakaitinius žymeklius (įskaitant kampinius skliaustus):
+„Azure“ portale perjunkite į katalogą, kuriame yra jūsų prenumerata, ir nukopijuokite **„Microsoft Entra ID“ → „Apžvalga“ → „Nuomotojo ID“**. Jei CLI jau pasirinkta tinkama prenumerata, `az account show --query tenantId -o tsv` pateikia tą patį ID. Toliau pateiktose vietose pakeiskite pakaitines reikšmes (įskaitant kampinius skliaustus):
 
 ```azurecli
 az login --tenant "<tenant-id>"
 az account set --subscription "<subscription-id>"
 ```
 
-> **Kodėl `az login`?** Šios užrašinės naudoja `AzureCliCredential` todėl jos naudoja jūsų pasirinktą CLI tapatybę, o ne kitą rengyklės podėlyje saugomą paskyrą. Modelio API rakto nereikia. Paprastai **nereikia** perduoti `--scope`: SDK paprašo tarnybai skirto prieigos atpažinimo žetono. Jei CLI aiškiai prašo dar kartą prisijungti Foundry auditorijai, naudokite `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`. Palikite `https://` priešdėlį.
+> **Kodėl `az login`?** Šiose užrašinėse naudojamas `AzureCliCredential` todėl jos naudoja jūsų pasirinktą CLI tapatybę, o ne kitą paskyrą, išsaugotą redaktoriaus podėlyje. Modelio API rakto nereikia. Paprastai **nereikia** perduoti `--scope`: SDK paprašo paslaugai skirto prieigos raktą. Jei CLI aiškiai paprašys vėl prisijungti prie „Foundry“ auditorijos, naudokite `az login --tenant "<tenant-id>" --scope https://ai.azure.com/.default`. Išsaugokite `https://` prefiksą.
 
 #### Suteikite besimokančiajam prieigą prie projekto
 
-Norėdami paleisti šias užrašines su jau įdiegtu modeliu, naudokite **Foundry User** (anksčiau vadintą **Azure AI User**) vaidmenį **Foundry projekte**, arba lygiavertes duomenų lygmens teises, paveldėtas iš pirminio ištekliaus. Šis vaidmuo suteikia galimybę vykdyti modelio užklausas projekte ir kurti agentus. Vien teisė peržiūrėti arba valdyti Azure išteklių nesuteikia duomenų lygmens prieigos. Projekto kūrimas ir modelio diegimas 1 veiksme yra atskiros administravimo užduotys.
+Norėdami vykdyti šias užrašines naudojant esamą diegimą, priskirkite **„Foundry User“** (anksčiau vadintą **„Azure AI User“**) „Foundry“ **projektui**, arba lygiavertes duomenų plokštumos teises, paveldėtas iš pirminio ištekliaus. Šis vaidmuo suteikia galimybę vykdyti išvadas projekte ir kurti agentus. Leidimas peržiūrėti ar tvarkyti „Azure“ išteklių savaime nesuteikia prieigos prie duomenų plokštumos. Projekto sukūrimas ir modelio diegimas 1 veiksme yra atskiros administravimo užduotys.
 
-Projekto **Access control (IAM)**, dalyje prieš pridėdami vaidmenį patikrinkite besimokančiojo prieigą. Jei reikia, paprašykite asmens, turinčio teisę priskirti vaidmenis toje srityje (pavyzdžiui, **Owner** vaidmenį turinčio asmens) paleisti šią komandą. Naudokite besimokančiojo **naudotojo objekto ID projekto nuomotojuje**, o ne el. pašto adresą, nuomotojo ar prenumeratos ID. Prisijungęs besimokantysis gali jį gauti naudodamas `az ad signed-in-user show --query id -o tsv`. Nukopijuokite visą projekto Azure **ištekliaus ID** (kuris baigiasi `/accounts/<account>/projects/<project>`) iš jo ypatybių portale; tai **nėra** HTTPS galinis taškas.
+Projekto skiltyje **Prieigos valdymas (IAM)**, prieš priskirdami vaidmenį patikrinkite besimokančiojo prieigą. Jei reikia, paprašykite asmens, turinčio teises priskirti vaidmenis šioje aprėptyje, (pavyzdžiui, **savininko** teises turinčio asmens) paleisti šią komandą. Naudokite besimokančiojo **naudotojo objekto ID projekto nuomotojuje**, o ne jo el. pašto adresą, nuomotojo ID ar prenumeratos ID. Besimokantysis gali jį gauti prisijungęs naudodamas `az ad signed-in-user show --query id -o tsv`. Nukopijuokite visą projekto „Azure“ **ištekliaus ID** (kuris baigiasi `/accounts/<account>/projects/<project>`) ir kurį rasite portalo ypatybėse; tai **nėra** HTTPS galinis punktas.
 
 ```azurecli
 az role assignment create --assignee-object-id "<learner-object-id>" --assignee-principal-type User --role "53ca6127-db72-4b80-b1b0-d745d6d5456d" --scope "<project-resource-id>" --output none
 ```
 
-Tai stabilus vaidmens ID, rekomenduojamas [Microsoft Learn: vaidmenimis pagrįsta Foundry prieigos kontrolė](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry). Palaukite kelias minutes, kol naujas priskyrimas įsigalios.
+Tai stabilus vaidmens ID, rekomenduojamas dokumente [„Microsoft Learn“: „Foundry“ vaidmenimis pagrįstas prieigos valdymas](https://learn.microsoft.com/azure/foundry/concepts/rbac-foundry). Naujam priskyrimui įsigalioti gali prireikti kelių minučių.
 
 ### 4 veiksmas: sukurkite savo `.env` failą
 
-Nukopijuokite pavyzdinį failą:
+Nukopijuokite pavyzdžio failą:
 
 ```bash
 # zsh/bash
@@ -205,7 +205,7 @@ cp .env.example .env
 Copy-Item .env.example .env
 ```
 
-Atidarykite `.env` ir įrašykite šias dvi reikšmes:
+Atidarykite `.env` ir užpildykite šias dvi reikšmes:
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT=https://<your-foundry-account>.services.ai.azure.com/api/projects/<your-project-name>
@@ -214,70 +214,70 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME=gpt-5-mini
 
 | Kintamasis | Kur rasti |
 |----------|-----------------|
-| `AZURE_AI_PROJECT_ENDPOINT` | Foundry portalas → jūsų projektas → **Overview** puslapis |
-| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | Foundry portalas → **Build** → **Models** → jūsų įdiegto modelio diegimo pavadinimas |
-| `AZURE_TENANT_ID` (pasirinktinai) | Nustatykite 3 veiksme gautą nuomotojo ID, kad žetonų užklausos būtų susietos su projekto katalogu. Palikite nenustatytą, jei norite naudoti aktyvų CLI katalogą. |
+| `AZURE_AI_PROJECT_ENDPOINT` | „Foundry“ portalas → jūsų projektas → **puslapis „Apžvalga“** puslapis |
+| `AZURE_AI_MODEL_DEPLOYMENT_NAME` | „Foundry“ portalas → **Kūrimas** → **Modeliai** → jūsų įdiegto modelio diegimo pavadinimas |
+| `AZURE_TENANT_ID` (pasirenkama) | Nustatykite 3 veiksme gautą nuomotojo ID, kad prieigos rakto užklausos būtų nukreipiamos į projekto katalogą. Jei nenurodysite, bus naudojamas aktyvus CLI katalogas. |
 
-Daugumai pamokų to pakanka! Užrašinės automatiškai autentifikuosis per jūsų `az login` seansą.
+Daugumoje pamokų to pakanka! Užrašinės automatiškai autentifikuosis per jūsų `az login` seansą.
 
-### 5 veiksmas: įdiekite Python priklausomybes
+### 5 veiksmas: įdiekite „Python“ priklausomybes
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Paleiskite tai anksčiau sukurtoje virtualiojoje aplinkoje, tada pasirinkite tą aplinką kaip užrašinės Jupyter branduolį.
+Paleiskite šią komandą anksčiau sukurtoje virtualiojoje aplinkoje, tada pasirinkite tą aplinką kaip užrašinės „Jupyter“ branduolį.
 
-### Patikrinkite paruoštą aplinką
+### Patikrinkite sąranką
 
-- [ ] Paleiskite `az account show` branduolio aplinkoje. Patikrinkite `tenantId` ir prenumeratą `id` palygindami su Azure portale prie Foundry projekto nurodytais katalogu ir prenumerata.
-- [ ] Paleiskite `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`. Laiko žyma reiškia, kad Entra išdavė Foundry žetoną; užklausa neleidžia išspausdinti paties žetono. Taip **netikrinamos** projekto teisės.
-- [ ] Atidarykite tos prenumeratos Foundry išteklių ir projektą. Palyginkite jo **Overview → Project endpoint** su `AZURE_AI_PROJECT_ENDPOINT` savo faile `.env`, įskaitant paskyros pagrindinio kompiuterio vardą ir `/api/projects/<project-name>`. Patikrinkite diegimo pavadinimą tame pačiame projekte. Vien URL nenurodo prenumeratos ar nuomotojo.
-- [ ] Po `az login`, `az account set` arba `.env` redagavimo iš naujo paleiskite Jupyter branduolį, tada paleiskite užrašinę nuo pirmojo langelio. Pirminė patikra tikrina konfigūraciją ir žetono gavimą; pirmasis agento paleidimas patikrina prieigą prie tarnybos. Prašydami pagalbos nesidalykite žetonais ar nenuasmeninta paskyros išvestimi.
+- [ ] Paleiskite `az account show` branduolio aplinkoje. Patikrinkite `tenantId` ir prenumeratą `id` pagal katalogą ir prenumeratą, nurodytus „Azure“ portale esančiame „Foundry“ projekte.
+- [ ] Paleiskite `az account get-access-token --resource https://ai.azure.com --query expires_on -o tsv`. Laiko žyma reiškia, kad „Entra“ išdavė „Foundry“ prieigos raktą; užklausa neleidžia išspausdinti paties prieigos rakto. Tai **ne** patikrina projekto teises.
+- [ ] Atidarykite tos prenumeratos „Foundry“ išteklių ir projektą. Palyginkite jų **„Apžvalga“ → „Projekto galinis punktas“** su `AZURE_AI_PROJECT_ENDPOINT` jūsų `.env`įrašu, įskaitant paskyros pagrindinio kompiuterio vardą ir `/api/projects/<project-name>`. Patikrinkite diegimo pavadinimą tame pačiame projekte. Vien URL neatskleidžia prenumeratos ar nuomotojo.
+- [ ] Pakeitę `az login`, `az account set` arba `.env` reikšmę, paleiskite „Jupyter“ branduolį iš naujo, tada vykdykite užrašinę nuo pirmojo langelio. Išankstinis patikrinimas patikrina konfigūraciją ir prieigos rakto gavimą; pirmasis agento paleidimas patikrina prieigą prie paslaugos. Prašydami pagalbos nesidalykite prieigos raktais ar neredaguotais paskyros duomenimis.
 
-## Pasirinktinis paruošimas: Foundry IQ (Azure AI Search; 5 ir 16 pamokos)
+## Pasirenkama sąranka: „Foundry IQ“ („Azure AI Search“; 5 ir 16 pamokos)
 
-5 ir 16 pamokose pagal numatytuosius nustatymus naudojama **atmintyje laikoma žinių bazė** . 5 pamoka niekada nesijungia prie Search tarnybos. 16 pamoka pereina prie esamo indekso tik tada, kai **abu** `AZURE_SEARCH_SERVICE_ENDPOINT` ir `AZURE_SEARCH_API_KEY` yra nustatyti. Ji tik siunčia užklausas indeksui, todėl naudokite **užklausų raktą**, o ne administratoriaus raktą. Indekso laukus žr. [16 pamokos išankstiniuose reikalavimuose](../16-deploying-scalable-agents/README.md#prerequisites) .
+5 ir 16 pamokose pagal numatytuosius nustatymus naudojama **atmintyje esanti žinių bazė** 5 pamoka niekada nesijungia prie „Search“ paslaugos. 16 pamoka naudoja esamą indeksą tik tada, kai nustatytos **abi** `AZURE_SEARCH_SERVICE_ENDPOINT` ir `AZURE_SEARCH_API_KEY` reikšmės. Indeksas naudojamas tik užklausoms vykdyti, todėl naudokite **užklausos raktą**, o ne administratoriaus raktą. Žr. [16 pamokos būtinas sąlygas](../16-deploying-scalable-agents/README.md#prerequisites) dėl indekso laukų.
 
-Toliau pateikti RBAC veiksmai taikomi atskiram indekso kūrimo vadovui ir jūsų pačių kodui. Pamokų užrašinėms juos praleiskite; jie neįjungia Search naudojimo be rakto 16 pamokoje.
+Toliau pateikti RBAC veiksmai taikomi atskiram indekso kūrimo vadovui ir jūsų kodui. Praleiskite juos vykdydami pamokų užrašines; jie nesuteikia 16 pamokai galimybės naudoti „Search“ be rakto.
 
-1. **Įjunkite vaidmenimis pagrįstą prieigą** savo paieškos tarnyboje:
+1. **Įjunkite vaidmenimis pagrįstą prieigos valdymą** savo „Search“ tarnyboje:
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
     ```
 
-2. **Priskirkite sau reikiamus vaidmenis** (kurti/įkelti indeksus ir teikti užklausas):
+2. **Priskirkite sau reikiamus vaidmenis** (kurti/įkelti indeksus ir vykdyti užklausas):
 
     ```bash
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Service Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     az role assignment create --assignee <your-user-or-principal-id> --role "Search Index Data Contributor" --scope $(az search service show -g <resource-group> -n <service-name> --query id -o tsv)
     ```
 
-3. **Pridėkite galinį tašką** į savo `.env` failą:
+3. **Pridėkite galinį punktą** prie savo `.env` failo:
 
 | Kintamasis | Kur rasti |
 |----------|-----------------|
-| `AZURE_SEARCH_SERVICE_ENDPOINT` | Azure portalas → jūsų **Azure AI Search** išteklius → **Overview** → URL |
-| `AZURE_SEARCH_API_KEY` | Pasirinktinei 16 pamokos integracijai: Azure portalas → jūsų paieškos tarnyba → **Settings** → **Keys** → **Manage query keys** |
+| `AZURE_SEARCH_SERVICE_ENDPOINT` | „Azure“ portalas → jūsų **„Azure AI Search“** išteklius → **Apžvalga** → URL |
+| `AZURE_SEARCH_API_KEY` | Pasirenkamai 16 pamokos integracijai: „Azure“ portalas → jūsų „Search“ tarnyba → **Parametrai** → **Raktai** → **Tvarkyti užklausų raktus** |
 
-> **Kodėl verta naudoti prieigą be rakto?** Administratoriaus raktai suteikia visas rašymo į paieškos tarnybą teises ir gali nutekėti per `.env` failus. Naudojant RBAC, vietoj jų naudojama jūsų `az login` tapatybė – tas pats Entra ID prieigos be rakto modelis, kurį naudoja kurso užrašinės (per `AzureCliCredential` / `DefaultAzureCredential`). Žr. [Prisijungimas prie Azure AI Search naudojant vaidmenis](https://learn.microsoft.com/azure/search/search-security-rbac).
+> **Kodėl verta nenaudoti rakto?** Administratoriaus raktai suteikia visas rašymo teises į „Search“ tarnybą ir gali nutekėti per `.env` failus. Naudojant RBAC, vietoj jų naudojama jūsų `az login` tapatybė – tas pats „Entra ID“ modelis be raktų, kurį naudoja šio kurso užrašinės (naudodamos `AzureCliCredential` / `DefaultAzureCredential`). Žr. [Prisijungimas prie „Azure AI Search“ naudojant vaidmenis](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-Išsamius indeksų kūrimo naudojant Python ir .NET pavyzdžius rasite [Azure AI Search paruošimo vadove](./AzureSearch.md) .
+Žr. [„Azure AI Search“ sąrankos vadovą](./AzureSearch.md) visus indekso kūrimo pavyzdžius „Python“ ir .NET kalbomis.
 
-## Papildomas užrašinių, tiesiogiai iškviečiančių Azure OpenAI, paruošimas
+## Papildoma užrašinių, kurios tiesiogiai iškviečia „Azure OpenAI“, sąranka
 
-„Lesson 2“ „Azure OpenAI“ variantas ir „Lesson 6“ sistemos pranešimų užrašinė iškviečia **„Azure OpenAI“** tiesiogiai, nenaudodami „Foundry“ projekto. Toliau nurodytus kintamuosius nustatykite tik tiems pavyzdžiams, kuriuose jie naudojami; jų nereikia `*-python-agent-framework.ipynb`.
+„Azure OpenAI“ variantas 2-ojoje pamokoje ir sistemos pranešimų užrašinė 6-ojoje pamokoje iškviečia **Azure OpenAI** tiesiogiai, o ne per „Foundry“ projektą. Toliau nurodytus kintamuosius nustatykite tik pavyzdžiams, kuriuose jie naudojami; jie nėra būtini `*-python-agent-framework.ipynb`.
 
 | Kintamasis | Kur jį rasti |
 |----------|-----------------|
-| `AZURE_OPENAI_ENDPOINT` | „Azure“ portale → jūsų **„Azure OpenAI“** išteklius → **„Keys and Endpoint“** → galinis punktas (pvz., `https://<your-resource>.openai.azure.com`) |
-| `AZURE_OPENAI_DEPLOYMENT` | jūsų įdiegto modelio pavadinimas (pvz., `gpt-5-mini`) kuris palaiko „Responses“ API |
-| `AZURE_OPENAI_API_KEY` | Pasirenkama — tik jei vietoj `az login` / „Entra ID“ |
+| `AZURE_OPENAI_ENDPOINT` | Azure portale → jūsų **Azure OpenAI** išteklius → **Raktai ir galinis punktas** → Galinis punktas (pvz., `https://<your-resource>.openai.azure.com`) |
+| `AZURE_OPENAI_DEPLOYMENT` | Jūsų įdiegto modelio pavadinimas (pvz., `gpt-5-mini`) palaikantis „Responses API“ |
+| `AZURE_OPENAI_API_KEY` | Pasirinktinis — tik jei vietoj `az login` / Entra ID |
 
-> „Responses“ API naudoja stabilią `/openai/v1/` galinio punkto versiją, todėl nereikia `api-version` . Prisijunkite naudodami `az login` ir naudokite autentifikavimą be raktų per „Entra ID“.
+> „Responses API“ naudoja stabilią `/openai/v1/` galinio punkto versiją, todėl `api-version` nereikia. Prisijunkite naudodami `az login` kad galėtumėte naudoti autentifikavimą be rakto per „Entra ID“.
 
-## Alternatyvus teikėjas: „MiniMax“ (suderinamas su „OpenAI“)
+## Alternatyvus teikėjas: „MiniMax“ (Suderinama su „OpenAI“)
 
 [„MiniMax“](https://platform.minimaxi.com/) teikia didelio konteksto modelius (iki 204 tūkst. žetonų) per su „OpenAI“ suderinamą API. Kadangi „Microsoft Agent Framework“ `OpenAIChatClient` veikia su bet kuriuo su „OpenAI“ suderinamu galiniu punktu, galite naudoti „MiniMax“ kaip tiesioginę alternatyvą pamokose, kuriose naudojamas `OpenAIChatClient`.
 
@@ -287,15 +287,15 @@ Išsamius indeksų kūrimo naudojant Python ir .NET pavyzdžius rasite [Azure AI
 |----------|-----------------|
 | `MINIMAX_API_KEY` | [„MiniMax“ platforma](https://platform.minimaxi.com/) → API raktai |
 | `MINIMAX_BASE_URL` | Naudokite `https://api.minimax.io/v1` (numatytąją reikšmę) |
-| `MINIMAX_MODEL_ID` | naudojamo modelio pavadinimas (pvz., `MiniMax-M3`) |
+| `MINIMAX_MODEL_ID` | Naudojamo modelio pavadinimas (pvz., `MiniMax-M3`) |
 
-**Modelių pavyzdžiai**: `MiniMax-M3` (rekomenduojamas), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (greitesni atsakymai). Modelių pavadinimai ir prieinamumas laikui bėgant gali keistis, o prieiga prie konkretaus modelio gali priklausyti nuo jūsų paskyros.
+**Modelių pavyzdžiai**: `MiniMax-M3` (rekomenduojama), `MiniMax-M2.7`, `MiniMax-M2.7-highspeed` (greitesni atsakymai). Modelių pavadinimai ir prieinamumas laikui bėgant gali keistis, o prieiga prie konkretaus modelio gali priklausyti nuo jūsų paskyros.
 
-Kodo pavyzdžiai, kuriuose naudojamas `OpenAIChatClient` (pvz., „Lesson 14“ viešbučio rezervavimo darbo eiga) automatiškai aptiks ir naudos jūsų „MiniMax“ konfigūraciją, kai nustatytas `MINIMAX_API_KEY` .
+Kodo pavyzdžiai, kuriuose naudojamas `OpenAIChatClient` (pvz., 14-osios pamokos viešbučio rezervavimo darbo eiga) automatiškai aptiks ir naudos jūsų „MiniMax“ konfigūraciją, kai `MINIMAX_API_KEY` nustatytas.
 
-## Alternatyvus teikėjas: „Novita AI“ (suderinamas su „OpenAI“)
+## Alternatyvus teikėjas: „Novita AI“ (Suderinama su „OpenAI“)
 
-[„Novita AI“](https://novita.ai/llm-api) teikia su „OpenAI“ suderinamą API atvirojo kodo ir pažangiausiems LLM modeliams („DeepSeek“, „Llama“, „Qwen“ ir kitiems). Kadangi „Microsoft Agent Framework“ `OpenAIChatClient` veikia su bet kuriuo su „OpenAI“ suderinamu galiniu punktu, galite naudoti „Novita AI“ kaip tiesioginę „Azure OpenAI“ arba „OpenAI“ alternatyvą.
+[„Novita AI“](https://novita.ai/llm-api) teikia su „OpenAI“ suderinamą API atvirojo kodo ir pažangiems LLM modeliams („DeepSeek“, „Llama“, „Qwen“ ir kiti). Kadangi „Microsoft Agent Framework“ `OpenAIChatClient` veikia su bet kuriuo su „OpenAI“ suderinamu galiniu punktu, galite naudoti „Novita AI“ kaip tiesioginę „Azure OpenAI“ arba „OpenAI“ alternatyvą.
 
 Įtraukite šiuos kintamuosius į savo `.env` failą:
 
@@ -303,17 +303,17 @@ Kodo pavyzdžiai, kuriuose naudojamas `OpenAIChatClient` (pvz., „Lesson 14“ 
 |----------|-----------------|
 | `NOVITA_API_KEY` | [„Novita AI“ valdymo skydas](https://novita.ai/settings/key-management) → API raktai |
 | `NOVITA_BASE_URL` | Naudokite `https://api.novita.ai/openai/v1` (numatytąją reikšmę) |
-| `NOVITA_MODEL_ID` | naudojamo modelio pavadinimas (pvz., `moonshotai/kimi-k3`) |
+| `NOVITA_MODEL_ID` | Naudojamo modelio pavadinimas (pvz., `moonshotai/kimi-k3`) |
 
-**Modelių pavyzdžiai**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. „Novita AI“ taip pat teikia daug kitų atvirojo kodo modelių šeimų („Llama“, „Qwen“, „GLM“ ir kitų) — naujausią sąrašą rasite [„Novita AI“ modelių bibliotekoje](https://novita.ai/llm-api) su šiuo metu prieinamais modeliais ir jų ID.
+**Modelių pavyzdžiai**: `moonshotai/kimi-k3`, `zai-org/glm-5.2`, `deepseek/deepseek-v4-flash-0731`. „Novita AI“ taip pat siūlo daugybę kitų atvirojo kodo modelių šeimų („Llama“, „Qwen“, „GLM“ ir kitus) — peržiūrėkite [„Novita AI“ modelių biblioteką](https://novita.ai/llm-api) ir sužinokite, kokie modeliai šiuo metu prieinami ir kokie jų modelių ID.
 
-Dabartiniai pavyzdžiai automatiškai nenaudoja `NOVITA_*` kintamųjų. Norėdami naudoti „Novita AI“, perduokite šias reikšmes aiškiai, kai kuriate `OpenAIChatClient` vykdomame pavyzdyje.
+Dabartiniuose pavyzdžiuose `NOVITA_*` kintamieji nenaudojami automatiškai. Norėdami naudoti „Novita AI“, perduokite šias reikšmes aiškiai, kai kuriate `OpenAIChatClient` naudojamame pavyzdyje.
 
-## Alternatyvus teikėjas: „Foundry Local“ (Modelių vykdymas įrenginyje)
+## Alternatyvus teikėjas: „Foundry Local“ (Paleiskite modelius įrenginyje)
 
-[„Foundry Local“](https://foundrylocal.ai) yra lengva vykdymo aplinka, kuri atsisiunčia, tvarko ir pateikia kalbos modelius **visiškai jūsų kompiuteryje** per su „OpenAI“ suderinamą API — nereikia debesijos.
+[„Foundry Local“](https://foundrylocal.ai) yra lengva vykdymo aplinka, kuri atsisiunčia, tvarko ir pateikia kalbos modelius **tiesiai jūsų kompiuteryje** per su „OpenAI“ suderinamą API — debesijos nereikia.
 
-Kadangi „Microsoft Agent Framework“ `OpenAIChatClient` veikia su bet kuriuo su „OpenAI“ suderinamu galiniu punktu, „Foundry Local“ yra tiesioginė vietinė „Azure OpenAI“ alternatyva.
+Kadangi „Microsoft Agent Framework“ `OpenAIChatClient` veikia su bet kuriuo su „OpenAI“ suderinamu galiniu punktu, „Foundry Local“ yra vietinė tiesioginė „Azure OpenAI“ alternatyva.
 
 **1. Įdiekite „Foundry Local“**
 
@@ -366,39 +366,39 @@ agent = chat_client.as_agent(
 )
 ```
 
-> **Pastaba:** „Foundry Local“ pateikia su „OpenAI“ suderinamą **„Chat Completions“** galinį punktą. Naudokite jį vietinei plėtrai ir darbui neprisijungus. Norėdami naudotis visomis **„Responses“ API** funkcijomis (būseną išsaugančiais pokalbiais ir kt.), naudokite „Azure OpenAI“ arba „Microsoft Foundry“ projektą.
+> **Pastaba:** „Foundry Local“ pateikia su „OpenAI“ suderinamą **pokalbių užbaigimo** galinį punktą. Naudokite jį vietiniam kūrimui ir darbui neprisijungus. Norėdami naudotis visomis **„Responses API“** funkcijomis (pvz., būsena pagrįstais pokalbiais ir kt.), naudokite „Azure OpenAI“ arba „Microsoft Foundry“ projektą.
 
-## Papildoma „Lesson 8“ sąranka („Bing“ pagrindu veikianti darbo eiga)
+## Papildoma 8-osios pamokos sąranka („Bing“ pagrįsto atsakymų generavimo darbo eiga)
 
-Sąlyginės darbo eigos pavyzdyje iš „Lesson 8“ naudojama **„Grounding with Bing Search“**. Tam reikia atskiro mokamo „Bing“ ištekliaus, prijungto prie jūsų „Foundry“ projekto, ir įrankį palaikančio modelio dieginio. Paprašykite projekto administratoriaus paruošti ir prijungti išteklių; kasdieniam darbui su užrašine naudotojams tereikia teisės naudoti esamą projekto jungtį. Žr. [Agentų susiejimas su „Bing Search“ įrankiais](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) kur rasite naujausias sąrankos instrukcijas.
+Sąlyginės darbo eigos pavyzdyje 8-ojoje pamokoje naudojama **paieška „Bing“ pagrįstiems atsakymams generuoti**. Tam reikia atskiro mokamo „Bing“ ištekliaus, prijungto prie jūsų „Foundry“ projekto, taip pat įrankį palaikančio modelio diegimo. Paprašykite projekto administratoriaus parengti ir prijungti išteklių; kasdieniams užrašinės naudotojams tereikia turėti teisę naudotis esamu projekto ryšiu. Žr. [„Bing Search“ įrankius naudojančių agentų atsakymų pagrindimas](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools) ir susipažinkite su dabartiniais sąrankos veiksmais.
 
-Nustatykite šį kintamąjį faile `.env` jei ketinate vykdyti pavyzdį:
+Nustatykite šį kintamąjį faile `.env` jei ketinate paleisti pavyzdį:
 
 | Kintamasis | Kur jį rasti |
 |----------|-----------------|
-| `BING_CONNECTION_ID` | „Foundry“ projekte atidarykite **„Connections“**, pasirinkite „Bing Search“ jungtį ir nukopijuokite visą projekto jungties ID. Žr. [„Bing Search“ sąrankos vadovą](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
+| `BING_CONNECTION_ID` | Savo „Foundry“ projekte atidarykite **Ryšiai**, pasirinkite „Bing Search“ ryšį ir nukopijuokite visą projekto ryšio ID. Žr. [„Bing Search“ sąrankos vadovą](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/bing-tools). |
 
 ## Trikčių šalinimas
 
-### „Autentifikavimas nuomotojuje nepavyko“ arba AADSTS klaidos
+### „Nepavyko autentifikuotis nuomotojuje“ arba AADSTS klaidos
 
-Patikrinkite projekto katalogą, tada paleiskite `az login --tenant "<tenant-id>"` ir dar kartą pasirinkite jo prenumeratą. Jei nustatėte `AZURE_TENANT_ID`, jis turi sutapti. Užbaikite bet kokį interaktyvų MFA arba sutikimo veiksmą. Jei klaida išlieka, diagnozuokite ją pagal konkretų AADSTS kodą; naujo katalogo sukūrimas nesuteikia prieigos prie esamo projekto.
+Patikrinkite projekto katalogą, tada paleiskite `az login --tenant "<tenant-id>"` ir dar kartą pasirinkite jo prenumeratą. Jei nustatėte `AZURE_TENANT_ID`, jo reikšmė turi sutapti. Užbaikite visus interaktyvaus MFA arba sutikimo veiksmus. Jei klaida išlieka, diagnozuokite ją pagal konkretų AADSTS kodą; naujo katalogo sukūrimas nesuteikia prieigos prie esamo projekto.
 
 ### 401 arba 403 „PermissionDenied“
 
-A **401** paprastai reiškia, kad tarnyba nepriėmė prieigos raktą: patikrinkite prisijungimą, nuomotoją, projekto galinį punktą ir prieigos rakto auditoriją skiltyje [Sąrankos patikra](#verify-your-setup). A **403** po sėkmingo prieigos rakto gavimo paprastai reiškia, kad prisijungusiam subjektui nesuteikta **„Foundry User“** teisė tame projekte. Prieš bandydami dar kartą patikrinkite galiojantį priskyrimą, aprėptį ir pakeitimų įsigaliojimo laiką. Sėkmingas tiesioginis „Azure OpenAI“ modelio iškvietimas neįrodo, kad turite prieigą prie „Foundry Agent Service“.
+Klaida **401** paprastai reiškia, kad tarnyba nepriėmė prieigos raktuko: patikrinkite prisijungimą, nuomotoją, projekto galinį punktą ir prieigos raktuko auditoriją puslapyje [Patikrinkite sąranką](#verify-your-setup). Klaida **403** po sėkmingo prieigos raktuko gavimo paprastai reiškia, kad prisijungusiam subjektui trūksta vaidmens **„Foundry User“** šiame projekte. Prieš bandydami dar kartą, patikrinkite efektyvų priskyrimą, aprėptį ir teisių įsigaliojimo laiką. Sėkmingas tiesioginis „Azure OpenAI“ modelio iškvietimas neįrodo, kad turite prieigą prie „Foundry Agent Service“.
 
 ### Terminalas veikia, bet užrašinė — ne
 
-VS Code pasirinkite **„Select Kernel“** ir nurodykite „Python“ aplinką, kurioje įdiegėte `requirements.txt`. Jei nesate tikri, užrašinėje patikrinkite `import sys; print(sys.executable)` . Vietinis terminalas, nuotolinis branduolys ir „Codespace“ gali naudoti skirtingas CLI sesijas. Prisijunkite ten, kur veikia branduolys, patikrinkite, ar pasenusios aplinkos kintamųjų reikšmės nepakeičia `.env`, paleiskite branduolį iš naujo ir vykdykite iš naujo nuo pirmo langelio. VS Code „Azure“ paskyra gali skirtis nuo `az account show`; šiose užrašinėse sąmoningai naudojama pastaroji.
+„VS Code“ pasirinkite **Pasirinkti branduolį** ir nurodykite „Python“ aplinką, kurioje įdiegėte `requirements.txt`. Jei nesate tikri, užrašinėje patikrinkite `import sys; print(sys.executable)` . Vietiniame terminale, nuotoliniame branduolyje ir „Codespace“ gali būti naudojamos skirtingos CLI sesijos. Prisijunkite aplinkoje, kurioje veikia branduolys, patikrinkite, ar pasenusios apvalkalo kintamųjų reikšmės nepakeičia `.env`, iš naujo paleiskite branduolį ir vykdykite nuo pirmosios langelio. „VS Code“ „Azure“ paskyra gali skirtis nuo `az account show`; šios užrašinės sąmoningai naudoja pastarąją.
 
-Jei kitame pavyzdyje naudojama `DefaultAzureCredential`, [jos kredencialų grandinė](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) gali pasirinkti aplinkoje sukonfigūruotą paslaugos pagrindinį subjektą, valdomą tapatybę arba talpykloje saugomą VS Code tapatybę anksčiau nei CLI. Patikrinkite, kuri tapatybė turi projekto vaidmenį. Vietinei užduočiai, kurioje naudojama CLI, rinkitės `AzureCliCredential` užuot priskyrę teises nenumatytai tapatybei.
+Jei kitame pavyzdyje naudojamas `DefaultAzureCredential`, [jo kredencialų parinkimo mechanizmas](https://learn.microsoft.com/azure/developer/python/sdk/authentication/credential-chains) gali pirmiau už CLI pasirinkti aplinkoje sukonfigūruotą paslaugos pagrindinį subjektą, valdomąją tapatybę arba talpykloje saugomą „VS Code“ tapatybę. Patikrinkite, kuri tapatybė turi projekto vaidmenį. Vietinei CLI pagrįstai užduočiai naudokite `AzureCliCredential` o ne suteikite teises netinkamai tapatybei.
 
-### Prisijungimo langas neveikia sistemoje „Windows“ arba neatsidaro nuotoliniu būdu
+### Prisijungimo langas neveikia „Windows“ sistemoje arba jo negalima atidaryti nuotoliniu būdu
 
-Jei kyla „Windows Web Account Manager“ (WAM) klaida, pabandykite prisijungti per naršyklę: paleiskite `az config set core.enable_broker_on_windows=false`, tada `az login --tenant "<tenant-id>"`. Norėdami vėl naudoti WAM, nustatykite parinktį į `true` . „Codespaces“, SSH ar kitoje aplinkoje be naršyklės paleiskite `az login --tenant "<tenant-id>" --use-device-code` **nuotoliniame terminale** ir vykdykite nurodymus. Žr. [interaktyvų prisijungimą prie „Azure CLI“.](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
+Jei kyla „Windows Web Account Manager“ (WAM) klaida, pabandykite prisijungti per naršyklę: paleiskite `az config set core.enable_broker_on_windows=false`, tada `az login --tenant "<tenant-id>"`. Norėdami vėl naudoti WAM, grąžinkite parinkties reikšmę į `true` . Jei naudojate „Codespaces“, SSH ar kitą aplinką be naršyklės, nuotoliniame terminale paleiskite `az login --tenant "<tenant-id>" --use-device-code` **ir nuotoliniame terminale** vykdykite nurodymus. Žr. [interaktyvų prisijungimą prie „Azure CLI“](https://learn.microsoft.com/cli/azure/authenticate-azure-cli-interactively?view=azure-cli-latest).
 
-### SSL sertifikato tikrinimo klaidos sistemoje „macOS“
+### SSL sertifikatų tikrinimo klaidos „macOS“ sistemoje
 
 Jei naudojate „macOS“ ir susiduriate su tokia klaida:
 
@@ -406,9 +406,9 @@ Jei naudojate „macOS“ ir susiduriate su tokia klaida:
 ssl.SSLCertVerificationError: [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain
 ```
 
-Tai žinoma „Python“ problema sistemoje „macOS“: sistemos SSL sertifikatai automatiškai nepatvirtinami. Išbandykite šiuos sprendimus iš eilės:
+Tai žinoma „Python“ problema „macOS“ sistemoje, kurioje sistemos SSL sertifikatai automatiškai nepatvirtinami. Išbandykite šiuos sprendimus nurodyta tvarka:
 
-**1 parinktis: paleiskite „Python“ sertifikatų diegimo scenarijų (rekomenduojama)**
+**1 parinktis: paleiskite „Python“ scenarijų „Install Certificates“ (rekomenduojama)**
 
 ```bash
 # Replace 3.XX with your installed Python version (e.g., 3.12 or 3.13):
@@ -421,20 +421,20 @@ Tai žinoma „Python“ problema sistemoje „macOS“: sistemos SSL sertifikat
 pip install truststore
 ```
 
-Tada, prieš atlikdami bet kokias tinklo užklausas, užrašinės arba scenarijaus pradžioje pridėkite:
+Tada prieš atlikdami tinklo užklausas pridėkite toliau pateiktą eilutę užrašinės arba scenarijaus pradžioje:
 
 ```python
 import truststore
 truststore.inject_into_ssl()
 ```
 
-## Užstrigote?
+## Įstrigote?
 
 Jei kyla problemų vykdant šią sąranką, prisijunkite prie mūsų <a href="https://discord.gg/kzRShWzttr" target="_blank">„Azure AI Community“ „Discord“ serverio</a> arba <a href="https://github.com/microsoft/ai-agents-for-beginners/issues?WT.mc_id=academic-105485-koreyst" target="_blank">praneškite apie problemą</a>.
 
 ## Kita pamoka
 
-Dabar galite vykdyti šio kurso kodą. Sėkmės toliau pažįstant dirbtinio intelekto agentų pasaulį! 
+Dabar galite vykdyti šio kurso kodą. Sėkmės toliau tyrinėjant dirbtinio intelekto agentų pasaulį! 
 
 [Įvadas į DI agentus ir agentų naudojimo atvejus](../01-intro-to-ai-agents/README.md)
 

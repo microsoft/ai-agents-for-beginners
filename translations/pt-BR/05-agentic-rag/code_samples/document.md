@@ -4,19 +4,19 @@ Esta apólice fictícia é um material de treinamento para o exemplo do curso. E
 
 ## Despesas médicas de emergência
 
-As despesas médicas de emergência elegíveis são cobertas até £50,000 por viajante. Guarde os recibos detalhados e entre em contato com a equipe de assistência assim que for seguro fazê-lo.
+As despesas médicas de emergência elegíveis são cobertas até £50.000 por viajante. Guarde os recibos discriminados e entre em contato com a equipe de assistência assim que for seguro fazê-lo.
 
 ## Cancelamento de viagem
 
-O cancelamento é coberto até £2,000 por viajante quando um evento inesperado listado impede a viagem. Uma mudança de planos ou um cancelamento causado por um evento conhecido não é coberto.
+O cancelamento é coberto até £2.000 por viajante quando um evento inesperado listado impede a viagem. Uma mudança de planos ou um cancelamento causado por um evento conhecido não é coberto.
 
 ## Exclusões
 
-A apólice não cobre cuidados médicos de rotina, bagagem desacompanhada ou custos acima dos limites aqui informados.
+A apólice não cobre atendimento médico de rotina, bagagem desacompanhada nem custos acima dos limites aqui especificados.
 
-## Documentos de exemplo para solicitação de indenização
+## Documentos de exemplo para sinistro
 
-Ao fazer uma solicitação de indenização, envie comprovantes do evento coberto, recibos e documentos de viagem. Este exemplo não contém nenhum número de apólice real ou informação pessoal.
+Ao apresentar um sinistro, envie comprovantes do evento coberto, recibos e documentos de viagem. Este exemplo não contém número de apólice real nem informações pessoais.
 
 ---
 

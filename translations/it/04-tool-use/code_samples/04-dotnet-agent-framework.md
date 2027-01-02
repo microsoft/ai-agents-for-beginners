@@ -2,38 +2,38 @@
 
 ## 📋 Obiettivi di apprendimento
 
-Questo notebook illustra modelli di integrazione degli strumenti di livello aziendale usando Microsoft Agent Framework in .NET con Microsoft Foundry (Responses API). Imparerai a creare agenti sofisticati con più strumenti specializzati, sfruttando la tipizzazione forte di C# e le funzionalità aziendali di .NET.
+Questo notebook illustra modelli di integrazione degli strumenti di livello enterprise usando Microsoft Agent Framework in .NET con Microsoft Foundry (Responses API). Imparerai a creare agenti sofisticati con diversi strumenti specializzati, sfruttando la tipizzazione forte di C#e le funzionalità enterprise di .NET.
 
-### Funzionalità avanzate degli strumenti che padroneggerai
+### Funzionalità avanzate degli strumenti che imparerai a usare
 
-- 🔧 **Architettura multi-strumento**: creazione di agenti con più funzionalità specializzate
-- 🎯 **Esecuzione degli strumenti con sicurezza dei tipi**: sfruttare la convalida in fase di compilazione di C#
-- 📊 **Modelli di strumenti aziendali**: progettazione degli strumenti e gestione degli errori pronte per la produzione
-- 🔗 **Composizione degli strumenti**: combinazione di strumenti per flussi di lavoro aziendali complessi
+- 🔧 **Architettura multi-strumento**: Creazione di agenti con diverse funzionalità specializzate
+- 🎯 **Esecuzione degli strumenti con sicurezza dei tipi**: Sfruttamento di C#per la convalida in fase di compilazione
+- 📊 **Modelli di strumenti enterprise**: Progettazione degli strumenti e gestione degli errori pronti per la produzione
+- 🔗 **Composizione degli strumenti**: Combinazione di strumenti per flussi di lavoro aziendali complessi
 
-## 🎯 Vantaggi dell'architettura degli strumenti in .NET
+## 🎯 Vantaggi dell'architettura degli strumenti .NET
 
-### Funzionalità aziendali degli strumenti
+### Funzionalità degli strumenti enterprise
 
-- **Convalida in fase di compilazione**: la tipizzazione forte garantisce la correttezza dei parametri degli strumenti
-- **Inserimento delle dipendenze**: integrazione del contenitore IoC per la gestione degli strumenti
-- **Modelli Async/Await**: esecuzione degli strumenti non bloccante con una corretta gestione delle risorse
-- **Registrazione strutturata**: integrazione della registrazione incorporata per monitorare l'esecuzione degli strumenti
+- **Convalida in fase di compilazione**: La tipizzazione forte garantisce la correttezza dei parametri degli strumenti
+- **Inserimento delle dipendenze**: Integrazione del contenitore IoC per la gestione degli strumenti
+- **Modelli/async/await**: Esecuzione degli strumenti non bloccante con una corretta gestione delle risorse
+- **Registrazione strutturata**: Integrazione della registrazione incorporata per monitorare l'esecuzione degli strumenti
 
 ### Modelli pronti per la produzione
 
-- **Gestione delle eccezioni**: gestione completa degli errori con eccezioni tipizzate
-- **Gestione delle risorse**: modelli di rilascio corretti e gestione della memoria
-- **Monitoraggio delle prestazioni**: metriche e contatori delle prestazioni incorporati
-- **Gestione della configurazione**: configurazione con sicurezza dei tipi e convalida
+- **Gestione delle eccezioni**: Gestione completa degli errori con eccezioni tipizzate
+- **Gestione delle risorse**: Modelli di rilascio appropriati e gestione della memoria
+- **Monitoraggio delle prestazioni**: Metriche e contatori delle prestazioni integrati
+- **Gestione della configurazione**: Configurazione con sicurezza dei tipi e convalida
 
 ## 🔧 Architettura tecnica
 
 ### Componenti principali degli strumenti .NET
 
-- **Microsoft.Extensions.AI**: livello di astrazione unificato degli strumenti
-- **Microsoft.Agents.AI**: orchestrazione degli strumenti di livello aziendale
-- **Microsoft Foundry (Responses API)**: client API ad alte prestazioni con pooling delle connessioni
+- **Microsoft.Extensions.AI**: Livello di astrazione unificato per gli strumenti
+- **Microsoft.Agents.AI**: Orchestrazione degli strumenti di livello enterprise
+- **Microsoft Foundry (Responses API)**: Client API ad alte prestazioni con pool di connessioni
 
 ### Pipeline di esecuzione degli strumenti
 
@@ -54,38 +54,38 @@ graph LR
 
 ### 1. **Strumenti di elaborazione dei dati**
 
-- **Convalida dell'input**: tipizzazione forte con annotazioni dei dati
-- **Operazioni di trasformazione**: conversione e formattazione dei dati con sicurezza dei tipi
-- **Logica aziendale**: strumenti di calcolo e analisi specifici del dominio
-- **Formattazione dell'output**: generazione di risposte strutturate
+- **Convalida dell'input**: Tipizzazione forte con annotazioni dei dati
+- **Operazioni di trasformazione**: Conversione e formattazione dei dati con sicurezza dei tipi
+- **Logica aziendale**: Strumenti di calcolo e analisi specifici del dominio
+- **Formattazione dell'output**: Generazione di risposte strutturate
 
 ### 2. **Strumenti di integrazione** 
 
-- **Connettori API**: integrazione di servizi RESTful con HttpClient
-- **Strumenti per database**: integrazione di Entity Framework per l'accesso ai dati
-- **Operazioni sui file**: operazioni sicure sul file system con convalida
-- **Servizi esterni**: modelli di integrazione di servizi di terze parti
+- **Connettori API**: Integrazione di servizi RESTful con HttpClient
+- **Strumenti per database**: Integrazione di Entity Framework per l'accesso ai dati
+- **Operazioni sui file**: Operazioni sicure sul file system con convalida
+- **Servizi esterni**: Modelli di integrazione di servizi di terze parti
 
 ### 3. **Strumenti di utilità**
 
-- **Elaborazione del testo**: utilità per la manipolazione e la formattazione delle stringhe
-- **Operazioni su data/ora**: calcoli di data/ora consapevoli delle impostazioni cultura
-- **Strumenti matematici**: calcoli di precisione e operazioni statistiche
-- **Strumenti di convalida**: convalida delle regole aziendali e verifica dei dati
+- **Elaborazione del testo**: Utilità per la manipolazione e la formattazione delle stringhe
+- **Operazioni su date/e orari**: Calcoli di date/e orari sensibili alle impostazioni cultura
+- **Strumenti matematici**: Calcoli di precisione e operazioni statistiche
+- **Strumenti di convalida**: Convalida delle regole aziendali e verifica dei dati
 
-Pronto a creare agenti di livello aziendale con funzionalità degli strumenti potenti e con sicurezza dei tipi in .NET? Progettiamo alcune soluzioni di livello professionale! 🏢⚡
+Vuoi creare agenti di livello enterprise con potenti strumenti con sicurezza dei tipi in .NET? Progettiamo insieme soluzioni professionali! 🏢⚡
 
 ## 🚀 Per iniziare
 
-Gli agenti di questo esempio vengono eseguiti in-process. Chiamano l'API Responses del progetto per l'inferenza del modello; non sono versioni di agenti registrate in Foundry. I pacchetti SDK bloccati contrassegnano alcuni tipi di Responses e degli strumenti come sperimentali; gli esempi accettano esplicitamente tali diagnostiche.
+Gli agenti di questo esempio vengono eseguiti in-process. Chiamano la Responses API del progetto per l'inferenza del modello; non sono versioni di agenti registrate in Foundry. I pacchetti SDK bloccati indicano come sperimentali alcuni tipi di Responses e strumenti; gli esempi attivano esplicitamente le diagnostiche corrispondenti.
 
 ### Prerequisiti
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) o superiore
-- Una [sottoscrizione Azure](https://azure.microsoft.com/free/) con un progetto Microsoft Foundry e una distribuzione di modello compatibile con Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — accedi con `az login`
+- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) o versione successiva
+- Un [abbonamento Azure](https://azure.microsoft.com/free/) con un progetto Microsoft Foundry e una distribuzione di modelli compatibile con Responses
+- L' [Interfaccia della riga di comando di Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — accedi con `az login`
 
-### Variabili di ambiente richieste
+### Variabili di ambiente obbligatorie
 
 ```bash
 # zsh/bash

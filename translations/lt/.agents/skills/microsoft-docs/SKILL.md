@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: Ieškokite oficialios Microsoft dokumentacijos, kad rastumėte koncepcijas,
-  pamokas ir kodo pavyzdžius apie Azure, .NET, Agent Framework, Aspire, VS Code, GitHub
-  ir daugiau. Numatytoji paieškos sistema yra Microsoft Learn MCP, o turiniui, esantys
-  už learn.microsoft.com ribų, naudojami Context7 ir Aspire MCP.
 ---
-# Microsoft Docs
+# Microsoft dokumentacija
 
-Tyrimų įgūdžiai Microsoft technologijų ekosistemai. Apima learn.microsoft.com ir dokumentaciją, esančią už jo ribų (VS Code, GitHub, Aspire, Agent Framework repozitorijos).
+Tyrimų įgūdis, skirtas Microsoft technologijų ekosistemai. Apima learn.microsoft.com ir už jos ribų esančią dokumentaciją (VS Code, GitHub, Aspire ir Agent Framework saugyklos).
 
 ---
 
-## Numatytoji reikšmė: Microsoft Learn MCP
+## Numatytoji parinktis: Microsoft Learn MCP
 
-Naudokite šiuos įrankius **viskam, kas susiję su learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows ir daugiau. Tai pagrindinis įrankis daugumai Microsoft dokumentacijos užklausų.
+Naudokite šiuos įrankius **viskam, kas yra learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows ir kt. Tai pagrindinis įrankis daugumai užklausų apie Microsoft dokumentaciją.
 
 | Įrankis | Paskirtis |
 |------|---------|
-| `microsoft_docs_search` | Ieškoti learn.microsoft.com — sąvokos, vadovai, pamokos, konfigūracija |
-| `microsoft_code_sample_search` | Rasti veikiančius kodo fragmentus Learn dokumentuose. Geriausiems rezultatams naudokite `language` (`python`, `csharp` ir kt.) |
-| `microsoft_docs_fetch` | Gauti visą puslapio turinį iš konkretaus URL (kai paieškos ištraukoms nepakanka) |
+| `microsoft_docs_search` | Ieškoti learn.microsoft.com — sąvokų, vadovų, mokomųjų instrukcijų ir konfigūracijos |
+| `microsoft_code_sample_search` | Rasti veikiančių kodo fragmentų iš Learn dokumentacijos. Nurodykite `language` (`python`, `csharp`, ir pan.) geriausiems rezultatams |
+| `microsoft_docs_fetch` | Gauti visą konkretaus URL puslapio turinį (kai paieškos ištraukų nepakanka) |
 
-Naudokite `microsoft_docs_fetch` po paieškos, kai reikia pilnų pamokų, visų konfigūracijos parinkčių arba kai paieškos ištraukos yra sutrumpintos.
+Naudokite `microsoft_docs_fetch` po paieškos, kai reikia išsamių mokomųjų instrukcijų, visų konfigūracijos parinkčių arba kai paieškos ištraukos yra sutrumpintos.
 
 ---
 
-## Išimtys: Kada naudoti kitus įrankius
+## Išimtys: kada naudoti kitus įrankius
 
-Šios kategorijos yra **už** learn.microsoft.com ribų. Vietoj to naudokite nurodytą įrankį.
+Toliau nurodytos kategorijos gyvuoja **už** learn.microsoft.com. Vietoj jo naudokite nurodytą įrankį.
 
-### Aspire — naudokite Aspire MCP Server (pirmenybė) arba Context7
+### Aspire — naudokite Aspire MCP Server (pageidautina) arba Context7
 
-Aspire dokumentacija yra **aspire.dev**, o ne Learn. Geriausias įrankis priklauso nuo jūsų Aspire CLI versijos:
+Aspire dokumentacija pateikiama svetainėje **aspire.dev**, o ne Learn. Geriausias įrankis priklauso nuo Aspire CLI versijos:
 
-**CLI 13.2+** (rekomenduojama) — Aspire MCP serveris turi įmontuotus dokumentų paieškos įrankius:
+**CLI 13.2+** (rekomenduojama) — Aspire MCP serveris turi integruotus dokumentacijos paieškos įrankius:
 
-| MCP įrankis | Aprašymas |
+| MCP įrankis | Aprašas |
 |----------|-------------|
-| `list_docs` | Išvardina visą aspit.dev dokumentaciją |
-| `search_docs` | Svorinė leksinė paieška aspit.dev turinyje |
-| `get_doc` | Gauna konkretų dokumentą pagal _slug_ |
+| `list_docs` | Pateikia visos aspire.dev dokumentacijos sąrašą |
+| `search_docs` | Svertinė leksinė paieška aspire.dev turinyje |
+| `get_doc` | Pateikia konkretų dokumentą pagal jo slug |
 
-Šie įrankiai pateikti Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Norėdami atnaujinti: `aspire update --self --channel daily`.
+Šie įrankiai įtraukti į Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Norėdami atnaujinti: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP serveris siūlo integracijos paiešką (`list_integrations`, `get_integration_docs`), bet **ne** dokumentų paiešką. Tokiu atveju naudokite Context7:
+**CLI 13.1** — MCP serveris leidžia ieškoti integracijų (`list_integrations`, `get_integration_docs`) tačiau **ne** dokumentacijoje. Naudokite Context7:
 
-| Bibliotekos ID | Naudojimas |
+| Bibliotekos ID | Naudojimo paskirtis |
 |---|---|
-| `/microsoft/aspire.dev` | Pagrindinė — vadovai, integracijos, CLI nuorodos, diegimas |
-| `/microsoft/aspire` | Vykdymo šaltinis — API vidiniai dalykai, įgyvendinimo detalės |
+| `/microsoft/aspire.dev` | Pagrindinė biblioteka — vadovai, integracijos, CLI nuoroda, diegimas |
+| `/microsoft/aspire` | Vykdymo aplinkos šaltinio kodas — API vidinės detalės, įgyvendinimo ypatumai |
 | `/communitytoolkit/aspire` | Bendruomenės integracijos — Go, Java, Node.js, Ollama |
 
 ### VS Code — naudokite Context7
 
-VS Code dokumentacija yra **code.visualstudio.com**, o ne Learn.
+VS Code dokumentacija pateikiama svetainėje **code.visualstudio.com**, o ne Learn.
 
-| Bibliotekos ID | Naudojimas |
+| Bibliotekos ID | Naudojimo paskirtis |
 |---|---|
-| `/websites/code_visualstudio` | Naudotojo dokumentacija — nustatymai, funkcijos, derinimas, nuotolinis kūrimas |
-| `/websites/code_visualstudio_api` | Plėtinių API — webviews, TreeViews, komandos, indėlio taškai |
+| `/websites/code_visualstudio` | Naudotojų dokumentacija — parametrai, funkcijos, derinimas, nuotolinė kūrimo aplinka |
+| `/websites/code_visualstudio_api` | Plėtinių API — žiniatinklio peržiūros sritys, TreeViews, komandos, plėtinių kūrimo galimybės |
 
 ### GitHub — naudokite Context7
 
-GitHub dokumentacija yra **docs.github.com** ir **cli.github.com**.
+GitHub dokumentacija pateikiama svetainėje **docs.github.com** ir **cli.github.com**.
 
-| Bibliotekos ID | Naudojimas |
+| Bibliotekos ID | Naudojimo paskirtis |
 |---|---|
-| `/websites/github_en` | Actions, API, repozitorijos, saugumas, administravimas, Copilot |
+| `/websites/github_en` | Actions, API, saugyklos, sauga, administravimas, Copilot |
 | `/websites/cli_github` | GitHub CLI (`gh`) komandos ir vėliavėlės |
 
-### Agent Framework — naudokite Learn MCP + Context7
+### Agent Framework — naudokite Learn MCP ir Context7
 
-Agent Framework pamokos yra learn.microsoft.com (naudokite `microsoft_docs_search`), tačiau **GitHub repo** turi API lygio detales, kurios dažnai yra pažangesnės nei paskelbta dokumentacija — ypač DevUI REST API nuoroda, CLI parinktys ir .NET integracija.
+Agent Framework mokomosios instrukcijos pateikiamos learn.microsoft.com (naudokite `microsoft_docs_search`), tačiau **GitHub saugykla** pateikia API lygmens detalių, kurių dažnai dar nėra paskelbtoje dokumentacijoje — ypač DevUI REST API nuorodą, CLI parinktis ir .NET integraciją.
 
-| Bibliotekos ID | Naudojimas |
+| Bibliotekos ID | Naudojimo paskirtis |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Pamokos — DevUI vadovai, sekimas, darbų tvarkaraščio organizavimas |
-| `/microsoft/agent-framework` | API detalės — DevUI REST galiniai taškai, CLI vėliavėlės, autentifikavimas, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Mokomosios instrukcijos — DevUI vadovai, sekimas, darbo eigos orkestravimas |
+| `/microsoft/agent-framework` | API detalės — DevUI REST galiniai punktai, CLI vėliavėlės, autentifikavimas, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI patarimas:** Pirma užduokite klausimą Learn svetainės šaltinyje dėl kaip padaryti vadovų, tada repo šaltinyje dėl API lygio specifikos (galinių taškų schemos, proxy konfigūracija, autentifikavimo raktai).
-
----
-
-## Context7 nustatymas
-
-Bet kokiai Context7 užklausai pirmiausia išspręskite bibliotekos ID (vienąkart per sesiją):
-
-1. Iškvieskite `mcp_context7_resolve-library-id` su technologijos pavadinimu
-2. Iškvieskite `mcp_context7_query-docs` su grąžintu bibliotekos ID ir specifine užklausa
+**DevUI patarimas:** Kaip atlikti užduotis, ieškokite Learn svetainės šaltinyje, o konkrečios API informacijos — saugyklos šaltinyje (galinių punktų schemos, tarpinio serverio konfigūracija, autentifikavimo žetonai).
 
 ---
 
-## Efektyvių užklausų rašymas
+## Context7 sąranka
 
-Būkite konkretūs — nurodykite versiją, ketinimą ir kalbą:
+Prieš bet kokią Context7 užklausą pirmiausia nustatykite bibliotekos ID (kartą per sesiją):
+
+1. Iškvieskite `mcp_context7_resolve-library-id` nurodydami technologijos pavadinimą
+2. Iškvieskite `mcp_context7_query-docs` nurodydami gautą bibliotekos ID ir konkrečią užklausą
+
+---
+
+## Veiksmingų užklausų rašymas
+
+Nurodykite konkrečiai — įtraukite versiją, tikslą ir kalbą:
 
 ```
 # ❌ Too broad
@@ -111,7 +107,7 @@ Būkite konkretūs — nurodykite versiją, ketinimą ir kalbą:
 
 Įtraukite kontekstą:
 - **Versija** kai aktualu (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Užduoties ketinimas** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Užduoties tikslas** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
 - **Kalba** daugiakalbei dokumentacijai (`Python`, `TypeScript`, `C#`)
 
 ---

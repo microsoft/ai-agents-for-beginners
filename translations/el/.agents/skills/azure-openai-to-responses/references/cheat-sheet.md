@@ -1,6 +1,6 @@
-# Φύλλο Απαραίτητων Απαντήσεων API (Python + Azure OpenAI)
+# Φύλλο γρήγορης αναφοράς για το Responses API (Python + Azure OpenAI)
 
-> Όλα τα παρακάτω αποσπάσματα υποθέτουν `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` και το `client` είναι ήδη αρχικοποιημένο (βλ. ρύθμιση client).
+> Όλα τα παρακάτω αποσπάσματα προϋποθέτουν ότι τα `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` και `client` έχουν ήδη αρχικοποιηθεί (δείτε τη ρύθμιση του client).
 
 ## Βασικό αίτημα
 ```python
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Ρύθμιση client — Κλειδί API
+## Ρύθμιση client — κλειδί API
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Ασύγχρονη ρύθμιση client — EntraID
+## Ρύθμιση ασύγχρονου client — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Ασύγχρονη ρύθμιση client — EntraID με ρητό tenant (πολυενοικιακότητα)
+## Ρύθμιση ασύγχρονου client — EntraID με ρητό tenant (πολλαπλών tenant)
 
-Όταν ο πόρος Azure OpenAI είναι σε **διαφορετικό tenant** από το προεπιλεγμένο, περάστε ρητά `tenant_id` στο διαπιστευτήριο. Αυτό είναι κοινό σε σενάρια ανάπτυξης/δοκιμής όπου ο κύριος tenant του προγραμματιστή διαφέρει από τον tenant του πόρου.
+Όταν ο πόρος Azure OpenAI βρίσκεται σε **διαφορετικό tenant** από τον προεπιλεγμένο, περάστε το `tenant_id` ρητά στο credential. Αυτό είναι συνηθισμένο σε σενάρια ανάπτυξης/και δοκιμών, όπου το αρχικό tenant του προγραμματιστή διαφέρει από το tenant του πόρου.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential για παραγωγή (Azure Container Apps, App Service, κ.λπ.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # διαχειριζόμενη ταυτότητα που έχει ανατεθεί από τον χρήστη
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential για τοπική ανάπτυξη — η ρητή tenant_id είναι κρίσιμη
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Αλυσίδα: δοκιμάστε πρώτα την διαχειριζόμενη ταυτότητα, αν αποτύχει επιστροφή στο azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Μεταφορά ασύγχρονου client — πριν/μετά
+## Μετάβαση ασύγχρονου client — πριν/μετά
 
-Πριν (καταργημένο):
+Πριν (παρωχημένο):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Πλήρης συγχρονισμένη μεταφορά — πριν/μετά
+## Πλήρης μετάβαση συγχρονισμένου client — πριν/μετά
 
-Πριν (παλαιό — Azure OpenAI Chat Completions):
+Πριν (παλαιού τύπου — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Μετά (Responses API — σημείο τέλους Azure OpenAI v1):
+Μετά (Responses API — τελικό σημείο Azure OpenAI v1):
 ```python
 from openai import OpenAI
 import os
@@ -188,7 +188,7 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # νέα γραμμή στο τέλος
+        print()  # newline at end
 ```
 
 ## Ροή δεδομένων (ασύγχρονη)
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Ροή εφαρμογής ιστού — μορφή backend προς frontend
+## Ροή δεδομένων εφαρμογής ιστού — μορφή από το backend στο frontend
 
-Κατά τη μεταφορά εφαρμογής ιστού που πραγματοποιεί ροή SSE/JSONL προς frontend, η **μορφή ακολουθίας backend** αλλάζει. Σχεδιάστε το νέο backend για να διατηρήσετε τα υπάρχοντα μοτίβα πρόσβασης του frontend ώστε να μην απαιτούνται αλλαγές στο frontend.
+Κατά τη μετάβαση μιας εφαρμογής ιστού που μεταδίδει SSE/JSONL στο frontend, αλλάζει η **μορφή σειριοποίησης του backend** Σχεδιάστε τη νέα έξοδο του backend ώστε να διατηρεί τους υπάρχοντες τρόπους πρόσβασης του frontend, για να μη χρειαστούν αλλαγές στο frontend.
 
-**Πριν** — Το backend του Chat Completions συνήθως σειριοποιούσε το λεξικό `choices[0]` κάθε τμήματος:
+**Πριν** — το backend του Chat Completions συνήθως σειριοποιούσε το `choices[0]` dict κάθε τμήματος:
 ```python
-# Παλαιό: σειριοποιημένο πλήρες λεξικό επιλογής ανά κομμάτι
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Frontend ανάγνωση: `response.delta.content` (βαθιά διαδρομή στο αντικείμενο επιλογής).
+Ανάγνωση από το frontend: `response.delta.content` (διαδρομή βάθους μέσα στο αντικείμενο choice).
 
-**Μετά** — Το backend του Responses API εκπέμπει μια μινιμαλιστική μορφή διατηρώντας την ίδια πρόσβαση frontend:
+**Μετά** — το backend του Responses API εκπέμπει μια ελάχιστη μορφή που διατηρεί την ίδια διαδρομή πρόσβασης του frontend:
 ```python
-# Νέο: εκπέμψτε μόνο ό,τι χρειάζεται το frontend
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Το frontend εξακολουθεί να διαβάζει `response.delta.content` — **δεν απαιτούνται αλλαγές frontend**.
+Το frontend εξακολουθεί να διαβάζει `response.delta.content` — **δεν χρειάζονται αλλαγές στο frontend**.
 
-> **Κύριο συμπέρασμα**: Η μορφή ροής του Responses API (`event.type` + `event.delta`) διαφέρει θεμελιωδώς από το Chat Completions (`chunk.choices[0].delta.content`). Αλλά το συμβόλαιο backend προς frontend το ορίζετε εσείς. Μορφοποιήστε την έξοδο backend ώστε να ταιριάζει με τις προβλέψεις του frontend.
+> **Βασικό συμπέρασμα**: Η μορφή ροής δεδομένων του Responses API (`event.type` + `event.delta`) διαφέρει ριζικά από εκείνη του Chat Completions (`chunk.choices[0].delta.content`). Ωστόσο, η σύμβαση μεταξύ backend και frontend καθορίζεται από εσάς. Διαμορφώστε την έξοδο του backend έτσι ώστε να ταιριάζει με ό,τι περιμένει ήδη το frontend.
 
-## Αλληλουχία γεγονότων ροής
+## Ακολουθία συμβάντων ροής δεδομένων
 
-Όταν `stream: true`, η API εκπέμπει γεγονότα με αυτή τη σειρά:
-1. `response.created` – αντικείμενο απάντησης αρχικοποιήθηκε
-2. `response.in_progress` – η δημιουργία ξεκίνησε
-3. `response.output_item.added` – δημιουργήθηκε στοιχείο εξόδου
-4. `response.content_part.added` – ξεκίνησε το μέρος του περιεχομένου
-5. `response.output_text.delta` – τμήματα κειμένου (πολλαπλά, το καθένα έχει `delta: string`)
-6. `response.output_text.done` – ολοκληρώθηκε η δημιουργία κειμένου
-7. `response.content_part.done` – ολοκληρώθηκε το μέρος περιεχομένου
-8. `response.output_item.done` – ολοκληρώθηκε το στοιχείο εξόδου
-9. `response.completed` – ολοκληρώθηκε πλήρως η απάντηση
+Όταν `stream: true`, το API εκπέμπει συμβάντα με την εξής σειρά:
+1. `response.created` – αρχικοποίηση αντικειμένου απόκρισης
+2. `response.in_progress` – έναρξη δημιουργίας
+3. `response.output_item.added` – δημιουργία στοιχείου εξόδου
+4. `response.content_part.added` – έναρξη μέρους περιεχομένου
+5. `response.output_text.delta` – τμήματα κειμένου (– πολλά, το καθένα έχει `delta: string`)
+6. `response.output_text.done` – ολοκλήρωση δημιουργίας κειμένου
+7. `response.content_part.done` – ολοκλήρωση μέρους περιεχομένου
+8. `response.output_item.done` – ολοκλήρωση στοιχείου εξόδου
+9. `response.completed` – ολοκλήρωση πλήρους απόκρισης
 
-Για απλή ροή κειμένου, χειριστείτε μόνο το `response.output_text.delta` (για τμήματα κειμένου) και το `response.completed` (για το τέλος).
+Για βασική ροή δεδομένων κειμένου, χειριστείτε μόνο τα `response.output_text.delta` (για τμήματα κειμένου) και τα `response.completed` (για την ολοκλήρωση).
 
-## Χειρισμός σφαλμάτων ροής σε εφαρμογές ιστού
+## Χειρισμός σφαλμάτων ροής δεδομένων σε εφαρμογές ιστού
 
-Κατά τη ροή σε εφαρμογή ιστού, τυλίξτε την ασύγχρονη επανάληψη με `try/except` και επιστρέψτε σφάλματα ως JSON ώστε το frontend να μπορεί να τα εμφανίσει ομαλά (π.χ., όρια ρυθμού, προσωρινές αποτυχίες):
+Κατά τη μετάδοση ροής δεδομένων σε εφαρμογή ιστού, τυλίξτε την ασύγχρονη επανάληψη σε `try/except` και αποδώστε τα σφάλματα ως JSON, ώστε το frontend να μπορεί να τα εμφανίσει με ομαλό τρόπο (π.χ. όρια ρυθμού, προσωρινές αποτυχίες):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Γιατί έχει σημασία**: Το Azure OpenAI επιστρέφει `429 Too Many Requests` κατά τον περιορισμό ρυθμού. Χωρίς το `try/except`, η ροή απάντησης τερματίζει σιωπηλά. Με αυτό, το frontend λαμβάνει `{"error": "Too Many Requests"}` και μπορεί να εμφανίσει αίτημα επανάληψης.
+> **Γιατί έχει σημασία**: Το Azure OpenAI επιστρέφει `429 Too Many Requests` κατά τον περιορισμό ρυθμού. Χωρίς το `try/except`, η απόκριση ροής δεδομένων τερματίζεται σιωπηρά. Με αυτό, το frontend λαμβάνει `{"error": "Too Many Requests"}` και μπορεί να εμφανίσει προτροπή για επανάληψη.
 
-## Τύποι γεγονότων ροής (Python SDK)
+## Τύποι συμβάντων ροής δεδομένων (SDK Python)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
-## Μορφή διαλόγου
+## Μορφή συνομιλίας
 ```python
-# Το API Απαντήσεων υποστηρίζει μορφή συνομιλίας μέσω πίνακα εισόδου
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -295,7 +295,7 @@ print(response.output_text)
 
 ## Χειρισμός σφαλμάτων φίλτρου περιεχομένου
 
-Η δομή σώματος σφάλματος άλλαξε από Chat Completions σε Responses API.
+Η δομή του σώματος σφάλματος άλλαξε από το Chat Completions στο Responses API.
 
 Πριν (Chat Completions):
 ```python
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 Βασικές διαφορές:
-- Το περιτύλιγμα `innererror` **λείπει** — οι λεπτομέρειες φίλτρου περιεχομένου τώρα βρίσκονται στο ανώτερο επίπεδο του `error.body`.
-- Το `content_filter_result` (ενικός) έγινε `content_filters` (πληθυντικός πίνακας) που περιέχει `content_filter_results` (πληθυντικός) μέσα σε κάθε είσοδο.
-- Κάθε είσοδος στα `content_filters` περιλαμβάνει `blocked`, `source_type`, και `content_filter_results` με λεπτομέρειες ανά κατηγορία (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` το περιτύλιγμα **έχει αφαιρεθεί** — οι λεπτομέρειες φίλτρου περιεχομένου βρίσκονται πλέον στο ανώτατο επίπεδο του `error.body`.
+- `content_filter_result` (ενικού) → `content_filters` (πληθυντικού πίνακα) που περιέχει `content_filter_results` (πληθυντικό) μέσα σε κάθε καταχώριση.
+- Κάθε καταχώριση στο `content_filters` περιλαμβάνει `blocked`, `source_type`και `content_filter_results` με λεπτομέρειες ανά κατηγορία (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Πλήρης μορφή σώματος σφαλμάτων φίλτρου περιεχομένου Responses API:
+Πλήρης μορφή σώματος σφάλματος φίλτρου περιεχομένου του Responses API:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ except openai.APIError as error:
 }
 ```
 
-## Ακατέργαστη μεταφορά HTTP (requests/httpx)
+## Μετάβαση ακατέργαστων αιτημάτων HTTP (requests/httpx)
 
-Αν η εφαρμογή καλεί απευθείας Azure OpenAI REST αντί να χρησιμοποιεί το SDK:
+Αν η εφαρμογή καλεί απευθείας το REST του Azure OpenAI αντί να χρησιμοποιεί το SDK:
 
 Πριν (Chat Completions):
 ```python
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Σημείωση**: Το `output_text` είναι ιδιότητα ευκολίας στο αντικείμενο `Response` της Python SDK. Η ακατέργαστη JSON απάντηση REST δεν έχει πεδίο `output_text` στην κορυφή — το κείμενο βρίσκεται στο `output[0].content[0].text`.
+> **Σημείωση**: `output_text` είναι μια βοηθητική ιδιότητα στο αντικείμενο `Response` του SDK Python. Η ακατέργαστη απόκριση JSON του REST δεν έχει πεδίο ανώτατου επιπέδου `output_text` — το κείμενο βρίσκεται στο `output[0].content[0].text`.
 
-## Πολλαπλός γύρος διαλόγου
+## Συνομιλία πολλών γύρων
 ```python
-# Δημιουργήστε μια συνομιλία με το Responses API
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Προσθέστε την απάντηση του βοηθού στη συνομιλία
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Συνεχίστε τη συνομιλία
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Πολλαπλού γύρου με τύπους περιεχομένου (ρητό `input_text`/`output_text`):
+Πολλοί γύροι με τυποποιημένο περιεχόμενο (ρητή `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Πολλαπλός γύρος μέσω `previous_response_id` (εναλλακτικό)
+### Συνομιλία πολλών γύρων μέσω `previous_response_id` (εναλλακτική)
 
-Αντί να διαχειρίζεστε τον πίνακα διαλόγου εσείς, μπορείτε να αλυσιδωτές απαντήσεις
-από την πλευρά του διακομιστή χρησιμοποιώντας `previous_response_id`. Η API αποθηκεύει κάθε απάντηση και
-προσθέτει αυτόματα τις προηγούμενες γύρους.
+Αντί να διαχειρίζεστε μόνοι σας τον πίνακα συνομιλίας, μπορείτε να συνδέετε τις αποκρίσεις
+στην πλευρά του διακομιστή, χρησιμοποιώντας `previous_response_id`. Το API αποθηκεύει κάθε απόκριση και
+προσθέτει αυτόματα εκ των προτέρων τους προηγούμενους γύρους.
 
 ```python
-# Πρώτη κίνηση
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Επόμενες κινήσεις — απλώς δώστε το νέο μήνυμα χρήστη + το προηγούμενο ID απόκρισης
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Πότε να χρησιμοποιείτε τι:**
+**Πότε να χρησιμοποιήσετε το καθένα:**
 
 | Προσέγγιση | Πλεονεκτήματα | Μειονεκτήματα |
 |---|---|---|
-| Πίνακας `input` (χειροκίνητος) | Πλήρης έλεγχος ιστορικού· δυνατότητα κοπής/συνοψίσεων· δεν χρειάζεται αποθήκευση στον διακομιστή (`store=False`) | Περισσότερος κώδικας· εσείς διαχειρίζεστε τον πίνακα |
-| `previous_response_id` | Απλούστερος κώδικας· αυτόματη αλυσιδωτή σύνδεση | Απαιτεί `store=True` (προεπιλογή)· ο διάλογος αποθηκεύεται στον διακομιστή· δεν μπορεί να τροποποιηθεί το ιστορικό μεταξύ γύρων |
+| `input` πίνακας (χειροκίνητη) | Πλήρης έλεγχος του ιστορικού· μπορείτε να περικόψετε/ή να συνοψίσετε· δεν απαιτείται αποθήκευση στην πλευρά του διακομιστή (`store=False`) | Περισσότερος κώδικας· διαχειρίζεστε τον πίνακα |
+| `previous_response_id` | Απλούστερος κώδικας· αυτόματη σύνδεση | Απαιτείται το `store=True` (προεπιλεγμένο)· η συνομιλία αποθηκεύεται στην πλευρά του διακομιστή· δεν μπορείτε να τροποποιήσετε το ιστορικό μεταξύ γύρων |
 
-> **Σημείωση μεταφοράς:** Οι περισσότερες εφαρμογές Chat Completions ήδη διαχειρίζονται τον δικό τους πίνακα μηνυμάτων, οπότε η μετάβαση σε πίνακα `input` είναι πιο άμεση μεταφορά 1:1. Χρησιμοποιήστε `previous_response_id` σε νέο κώδικα ή όταν δεν χρειάζεται να τροποποιήσετε το ιστορικό διαλόγου.
+> **Σημείωση για τη μετάβαση:** Οι περισσότερες εφαρμογές Chat Completions διαχειρίζονται ήδη τον δικό τους πίνακα μηνυμάτων, επομένως η μετατροπή σε πίνακα `input` αποτελεί πιο άμεση μετάβαση 1:1. Χρησιμοποιήστε το `previous_response_id` για νέο κώδικα ή όταν δεν χρειάζεται να χειριστείτε το ιστορικό συνομιλίας.
 
-## Μοντέλα ορθολογισμού σειράς O (o1, o3-mini, o3, o4-mini)
+## Μοντέλα συλλογισμού της σειράς O (o1, o3-mini, o3, o4-mini)
 
-Τα μοντέλα σειράς O έχουν μοναδικούς περιορισμούς παραμέτρων κατά τη μεταφορά στο Responses API.
+Τα μοντέλα της σειράς O έχουν μοναδικούς περιορισμούς παραμέτρων κατά τη μετάβαση στο Responses API.
 
-### Αντιστοίχιση παραμέτρων για σειρά O
+### Αντιστοίχιση παραμέτρων για τη σειρά O
 
 | Chat Completions (σειρά O) | Responses API | Σημειώσεις |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Ορίστε υψηλή τιμή (4096+) — τα tokens ορθολογισμού μετράνε στο όριο |
-| `reasoning_effort` | `reasoning.effort` | Κρατήστε όπως είναι αν υπάρχει (χαμηλό/μεσαίο/υψηλό) |
-| `temperature` | Αφαιρέστε ή ορίστε σε `1` | Η σειρά O δέχεται μόνο `1` |
-| `top_p` | Αφαιρέστε | Δεν υποστηρίζεται στη σειρά O |
-| `seed` | Αφαιρέστε | Δεν υποστηρίζεται στο Responses API |
+| `max_completion_tokens` | `max_output_tokens` | Ορίστε υψηλή τιμή (4096+) — τα tokens συλλογισμού προσμετρώνται στο όριο |
+| `reasoning_effort` | `reasoning.effort` | Διατηρήστε την τιμή ως έχει, αν υπάρχει (χαμηλή/μεσαία/υψηλή) |
+| `temperature` | Αφαιρέστε το ή ορίστε το σε `1` | Η σειρά O δέχεται μόνο `1` |
+| `top_p` | Αφαίρεση | Δεν υποστηρίζεται στη σειρά O |
+| `seed` | Αφαίρεση | Δεν υποστηρίζεται στο Responses API |
 
 ### Σειρά O πριν/μετά
 
-Πριν (Chat Completions με σειρά O):
+Πριν (Chat Completions με μοντέλα της σειράς O):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Σημείωση**: Τα μοντέλα σειράς O μπορεί να συγκρατούν έξοδο κατά τη διαδικασία ορθολογισμού πριν εκπέμψουν διαφορές κειμένου. Η ροή λειτουργεί ακόμα αλλά το πρώτο γεγονός `response.output_text.delta` μπορεί να φτάσει μετά από μεγαλύτερη καθυστέρηση σε σχέση με τα μοντέλα GPT.
+> **Σημείωση**: Τα μοντέλα της σειράς O ενδέχεται να αποθηκεύουν προσωρινά την έξοδο κατά τον συλλογισμό, πριν εκπέμψουν τμήματα κειμένου. Η ροή δεδομένων εξακολουθεί να λειτουργεί, αλλά το πρώτο `response.output_text.delta` συμβάν μπορεί να φτάσει με μεγαλύτερη καθυστέρηση απ’ ό,τι στα μοντέλα GPT.
 
-## Πρόσβαση σε tokens ορθολογισμού
+## Πρόσβαση στα tokens συλλογισμού
 ```python
-# Τα μοντέλα συλλογισμού χρησιμοποιούν εσωτερική λογική — μπορείτε να δείτε πόσα tokens συλλογισμού χρησιμοποιήθηκαν
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,7 +499,7 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Σημαντικό**: Χρησιμοποιήστε `max_output_tokens=1000` (όχι 50–200) για να καλύψετε την εσωτερική διαδικασία ορθολογισμού των μοντέλων. Το μοντέλο χρησιμοποιεί tokens ορθολογισμού πριν παραγάγει την τελική έξοδο.
+> **Σημαντικό**: Χρησιμοποιήστε `max_output_tokens=1000` (όχι 50–200) ώστε να λαμβάνεται υπόψη η εσωτερική διαδικασία συλλογισμού των μοντέλων συλλογισμού. Το μοντέλο χρησιμοποιεί εσωτερικά tokens συλλογισμού πριν δημιουργήσει την τελική έξοδο.
 
 ## Δομημένη έξοδος — JSON Schema
 ```python
@@ -529,23 +529,23 @@ print(data["answer"])
 
 ## Χρήση εργαλείων
 
-- Ορίστε συναρτήσεις στο `tools` με τη **επίπεδη μορφή Responses API** — `name`, `description`, και `parameters` σε ανώτατο επίπεδο (όχι μέσα σε `function`).
-- Όταν το μοντέλο ζητήσει να καλέσει εργαλείο, εκτελέστε το στην εφαρμογή σας και συμπεριλάβετε το αποτέλεσμα εργαλείου στο επόμενο αίτημα ως `function_call_output` μέσα στο `input`.
-- Κρατήστε τα σχήματα ελάχιστα· επικυρώστε τις εισόδους πριν την εκτέλεση.
-- Όταν χρησιμοποιείτε `strict: true`, όλες οι ιδιότητες πρέπει να είναι στη λίστα `required` και απαιτείται `additionalProperties: false`.
+- Ορίστε συναρτήσεις στο `tools` με τη **επίπεδη μορφή του Responses API** — `name`, `description`, και `parameters` στο ανώτατο επίπεδο (όχι ένθετα κάτω από το `function`).
+- Όταν το μοντέλο ζητήσει να καλέσει ένα εργαλείο, εκτελέστε το στην εφαρμογή σας και συμπεριλάβετε το αποτέλεσμα του εργαλείου στο επόμενο αίτημα ως στοιχείο `function_call_output` μέσα στο `input`.
+- Διατηρήστε τα σχήματα ελάχιστα· επικυρώστε τις εισόδους πριν από την εκτέλεση.
+- Κατά τη χρήση του `strict: true`, όλες οι ιδιότητες πρέπει να αναφέρονται στο `required` και το `additionalProperties: false` είναι υποχρεωτικό.
 
-> **⚠️ Η `pydantic_function_tool()` δεν είναι συμβατή**: Ο βοηθός `openai.pydantic_function_tool()` παράγει ακόμα την παλιά εμφωλευμένη μορφή του Chat Completions (`{"type": "function", "function": {"name": ...}}`). Μην τη χρησιμοποιείτε με `responses.create()`. Ορίστε τα σχήματα εργαλείων χειροκίνητα ή γράψτε wrapper για να επίπεδοποιήσετε την έξοδο.
+> **⚠️ `pydantic_function_tool()` δεν είναι συμβατό**: Το `openai.pydantic_function_tool()` helper εξακολουθεί να δημιουργεί την παλιά ένθετη μορφή του Chat Completions (`{"type": "function", "function": {"name": ...}}`). Μην το χρησιμοποιείτε με το `responses.create()`. Ορίστε τα σχήματα εργαλείων χειροκίνητα ή γράψτε ένα wrapper για να ισοπεδώσετε την έξοδο.
 
 ### Μορφή ορισμού εργαλείου
 
-Το Responses API χρησιμοποιεί **επίπεδη** μορφή εργαλείου — `name`, `description`, `parameters` είναι κλειδιά ανώτατου επιπέδου (όχι μέσα σε `function`).
+Το Responses API χρησιμοποιεί μια **επίπεδη** μορφή εργαλείου — τα `name`, `description`, `parameters` είναι κλειδιά ανώτατου επιπέδου (όχι ένθετα κάτω από το `function`).
 
-**Πριν (Chat Completions — εμφωλευμένα):**
+**Πριν (Chat Completions — ένθετη μορφή):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Μετά (Responses API — επίπεδα):**
+**Μετά (Responses API — επίπεδη μορφή):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Όλες οι ιδιότητες ΠΡΕΠΕΙ να αναφέρονται
-            "additionalProperties": False,   # Απαιτείται για αυστηρή λειτουργία
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Περίπτωση κλήσης εργαλείου (εκτέλεση και επιστροφή αποτελεσμάτων)
+### Κύκλος κλήσης εργαλείου (εκτέλεση και επιστροφή αποτελεσμάτων)
 
-Όταν το μοντέλο ζητά κλήση εργαλείου, χρησιμοποιήστε τα `response.output` + `function_call_output` — **όχι** το μοτίβο Chat Completions `role: assistant` + `role: tool`.
+Όταν το μοντέλο ζητά κλήση εργαλείου, χρησιμοποιήστε στοιχεία `response.output` + `function_call_output` — **όχι** το μοτίβο του Chat Completions `role: assistant` + `role: tool` .
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Προσθέστε τα στοιχεία function_call του μοντέλου στη συνομιλία
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Εκτελέστε κάθε εργαλείο και προσθέστε τα αποτελέσματα
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Λάβετε την τελική απάντηση με τα αποτελέσματα των εργαλείων
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Παραδείγματα κλήσεων εργαλείου με λίγα δείγματα
+### Παραδείγματα κλήσεων εργαλείων few-shot
 
-Όταν παρέχετε λίγα δείγματα κλήσεων εργαλείων στο `input`, χρησιμοποιείτε τα αντικείμενα `function_call` και `function_call_output`. Τα αναγνωριστικά πρέπει να ξεκινούν με `fc_`.
+Κατά την παροχή παραδειγμάτων few-shot κλήσεων εργαλείων στο `input`, χρησιμοποιήστε `function_call` και `function_call_output` στοιχεία. Τα ID πρέπει να αρχίζουν με `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Παράδειγμα ενσωματωμένης διαδικτυακής αναζήτησης
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -674,7 +674,7 @@ print(resp.output_text)
 
 ## Είσοδος εικόνας
 
-Τα στοιχεία περιεχομένου εικόνας αλλάζουν τύπο από `image_url` σε `input_image`, και το URL αλλάζει από εμφωλευμένο αντικείμενο σε απλό string.
+Τα στοιχεία περιεχομένου εικόνας αλλάζουν τύπο από `image_url` σε `input_image`, ενώ η διεύθυνση URL αλλάζει από ένθετο αντικείμενο σε απλή συμβολοσειρά.
 
 ### Είσοδος εικόνας — πριν (Chat Completions)
 ```python
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Βασικές αλλαγές**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (εμφωλευμένο αντικείμενο) → `"image_url": "..."` (επίπεδο string — είτε HTTPS URL είτε URI δεδομένων `data:image/...;base64,...`), (3) `"type": "text"` → `"type": "input_text"`.
+> **Βασικές αλλαγές**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (ένθετο αντικείμενο) → `"image_url": "..."` (απλή συμβολοσειρά — είτε HTTPS URL είτε `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Μεταφορά Microsoft Agent Framework (MAF)
+## Microsoft Agent Framework (MAF) μετάβαση
 
-**Ελέγξτε πρώτα την έκδοση MAF** — η μεταφορά εξαρτάται αν είστε στο MAF 1.0.0+ ή σε προ-1.0.0 beta/rc.
+**Ελέγξτε πρώτα την έκδοση του MAF** — η μετάβαση εξαρτάται από το αν χρησιμοποιείτε MAF 1.0.0+ ή beta πριν από την έκδοση 1.0.0/ή rc.
 
 Για έλεγχο: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-Στο MAF 1.0.0+, το `OpenAIChatClient` **χρησιμοποιεί ήδη το Responses API** — δεν απαιτείται μεταφορά.
+Στο MAF 1.0.0+, το `OpenAIChatClient` **χρησιμοποιεί ήδη το Responses API** — δεν απαιτείται μετάβαση.
 
-Αν ο κώδικας χρησιμοποιεί το παλιό `OpenAIChatCompletionClient` (που χρησιμοποιεί το `chat.completions.create`), αντικαταστήστε το με `OpenAIChatClient`:
+Αν η βάση κώδικα χρησιμοποιεί το παλαιού τύπου `OpenAIChatCompletionClient` (που χρησιμοποιεί το `chat.completions.create`), αντικαταστήστε το με το `OpenAIChatClient`:
 
 Πριν:
 ```python
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF προ-1.0.0 (beta/rc εκδόσεις)
+### MAF πριν από την έκδοση 1.0.0 (beta/εκδόσεις rc)
 
-Στο προ-1.0.0 MAF, το `OpenAIChatClient` χρησιμοποιούσε Chat Completions. Αναβαθμίστε σε `agent-framework-openai>=1.0.0` όπου το `OpenAIChatClient` χρησιμοποιεί εξ ορισμού το Responses API.
+Στο MAF πριν από την έκδοση 1.0.0, το `OpenAIChatClient` χρησιμοποιούσε Chat Completions. Αναβαθμίστε στο `agent-framework-openai>=1.0.0` όπου το `OpenAIChatClient` χρησιμοποιεί από προεπιλογή το Responses API.
 
-> **Σημείωση**: Οι APIs `Agent`, `MCPStreamableHTTPTool` και άλλες του MAF παραμένουν αμετάβλητες — μόνο η εισαγωγή και η δημιουργία του client αλλάζουν.
+> **Σημείωση**: Τα `Agent`, `MCPStreamableHTTPTool`, καθώς και τα άλλα API του MAF, παραμένουν αμετάβλητα — αλλάζουν μόνο η εισαγωγή και η αρχικοποίηση της κλάσης client.
 
-## Μεταφορά LangChain (`langchain-openai`)
+## LangChain (`langchain-openai`) μετάβαση
 
-Προσθέστε `use_responses_api=True` στο `ChatOpenAI()`. Ενημερώστε επίσης την πρόσβαση στο περιεχόμενο μηνυμάτων από `.content` σε `.text`.
+Προσθέστε το `use_responses_api=True` στο `ChatOpenAI()`. Ενημερώστε επίσης την πρόσβαση στο περιεχόμενο των μηνυμάτων από το `.content` στο `.text`.
 
 Πριν:
 ```python
@@ -819,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... κλήση πράκτορα ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... κλήση πράκτορα ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Βασικές αλλαγές**: (1) `use_responses_api=True` στον κατασκευαστή, (2) `.content` → `.text` στα μηνύματα απάντησης.
+> **Βασικές αλλαγές**: (1) `use_responses_api=True` στον constructor, (2) `.content` → `.text` στα μηνύματα απόκρισης.
 
 ---
 

@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: Azure, .NET, Agent Framework, Aspire, VS Code, GitHub மற்றும் பலவற்றைக்குழுவாகக்
-  கொண்ட அதிகாரப்பூர்வ Microsoft ஆவணங்களைக் கேள்வி செய்து கொள்கின்றது. பொதுவாக Microsoft
-  Learn MCP ஐ பயன்படுத்துகிறது, மேலும் learn.microsoft.com வெளியே வசிக்கும் உள்ளடக்கத்திற்காக
-  Context7 மற்றும் Aspire MCP ஐ பயன்படுத்துகிறது.
 ---
 # Microsoft Docs
 
-Microsoft தொழில்நுட்ப சுற்றுச்சூழலுக்கான ஆராய்ச்சி திறன். learn.microsoft.com மற்றும் அதற்கு வெளியே இருக்கும் டாக்குமென்டேஷன் (VS Code, GitHub, Aspire, Agent Framework பதிவுகள்) ஆகியவற்றை உள்ளடக்குகிறது.
+Microsoft தொழில்நுட்பச் சூழலுக்கான ஆய்வுத் திறன். learn.microsoft.com மற்றும் அதற்கு வெளியே உள்ள ஆவணங்களை உள்ளடக்கியது (VS Code, GitHub, Aspire, Agent Framework repos).
 
 ---
 
 ## இயல்புநிலை: Microsoft Learn MCP
 
-**learn.microsoft.com இல் உள்ள அனைத்துக்கும்** இவற்றை பயன்படுத்துங்கள் — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows மற்றும் பல. இது பெருமட்டான Microsoft டாக்குமென்டேஷன் விசாரணைகளுக்கான பிரதான கருவி ஆகும்.
+இவற்றைப் பயன்படுத்தவும் **learn.microsoft.com-இல் உள்ள அனைத்திற்கும்** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows மற்றும் பல. பெரும்பாலான Microsoft ஆவண வினவல்களுக்கான முதன்மைக் கருவி இதுவாகும்.
 
-| கருவி | பயன்பாடு |
+| கருவி | நோக்கம் |
 |------|---------|
-| `microsoft_docs_search` | learn.microsoft.com இல் தேடல் — கருத்துகள், வழிகாட்டிகள், படிப்பறைகள், கட்டமைப்பு |
-| `microsoft_code_sample_search` | Learn டாக்குமென்ட்களில் இருந்து செயல்படுத்தும் குறியீட்டு துணுக்குகள் கண்டுபிடி. சிறந்த முடிவுகளுக்கு `language` (`python`, `csharp`, போன்றவை) பயன்படுத்தவும் |
-| `microsoft_docs_fetch` | குறிப்பிட்ட URL இல் இருந்து முழு பக்கம் உள்ளடக்கத்தை பெற (தேடல் துணுக்குகள் போதவில்லை என்றால்) |
+| `microsoft_docs_search` | learn.microsoft.com-இல் தேடுதல் — கருத்துகள், வழிகாட்டிகள், பயிற்சிகள், உள்ளமைவு |
+| `microsoft_code_sample_search` | Learn ஆவணங்களில் உள்ள செயல்படும் குறியீட்டுத் துணுக்குகளைக் கண்டறியவும். சிறந்த முடிவுகளுக்கு `language` (`python`, `csharp`போன்றவற்றை அனுப்பவும்.) பயன்படுத்தவும் |
+| `microsoft_docs_fetch` | குறிப்பிட்ட URL-இலிருந்து முழுப் பக்க உள்ளடக்கத்தைப் பெறவும் (தேடல் பகுதிகள் மட்டும் போதாதபோது) |
 
-தேவைப்பட்டால் முழுமையான படிப்பறைகள், அனைத்து கட்டமைப்பு விருப்பங்கள் அல்லது தேடல் துணுக்குகள் குறைக்கப்பட்டால் தேடலைத் தொடர்ந்து `microsoft_docs_fetch` பயன்படுத்தவும்.
+பயன்படுத்தவும் `microsoft_docs_fetch` தேடலுக்குப் பிறகு, முழுப் பயிற்சிகள், அனைத்து உள்ளமைவு விருப்பங்கள் அல்லது தேடல் பகுதிகள் துண்டிக்கப்பட்டிருக்கும் போது இதைப் பயன்படுத்தவும்.
 
 ---
 
 ## விதிவிலக்குகள்: பிற கருவிகளை எப்போது பயன்படுத்துவது
 
-கீழ்க்காணும் வகைகள் **learn.microsoft.com க்குக் வெளியே** உள்ளன. பதிலுக்கு குறிப்பிடப்பட்ட கருவியை பயன்படுத்துங்கள்.
+பின்வரும் வகைகள் **வெளியே** learn.microsoft.com-இல் உள்ளன. அதற்குப் பதிலாகக் குறிப்பிடப்பட்ட கருவியைப் பயன்படுத்தவும்.
 
-### Aspire — Aspire MCP Server (விருப்பமானது) அல்லது Context7 பயன்படுத்தவும்
+### Aspire — Aspire MCP Server-ஐப் பயன்படுத்தவும் (பரிந்துரைக்கப்படுகிறது) அல்லது Context7
 
-Aspire டாக்குமென்ட்கள் **aspire.dev** இல் உள்ளன, Learn இல் அல்ல. சிறந்த கருவி உங்கள் Aspire CLI பதிப்பின் அடிப்படையில் இருக்கும்:
+Aspire ஆவணங்கள் இங்கு உள்ளன **aspire.dev**, Learn-இல் இல்லை. சிறந்த கருவி உங்கள் Aspire CLI பதிப்பைப் பொறுத்தது:
 
-**CLI 13.2+** (பரிந்துரைக்கப்படுகிறது) — Aspire MCP சேவையகம் உள்ளடக்கிய டாக்குமென்ட் தேடல் கருவிகளை கொண்டுள்ளது:
+**CLI 13.2+** (பரிந்துரைக்கப்படுகிறது) — Aspire MCP server-இல் உள்ளமைக்கப்பட்ட ஆவணத் தேடல் கருவிகள் உள்ளன:
 
 | MCP கருவி | விளக்கம் |
 |----------|-------------|
-| `list_docs` | aspire.dev இல் உள்ள அனைத்து கிடைக்கும் டாக்குமென்டேஷனையும் பட்டியலிடுகிறது |
-| `search_docs` | aspire.dev உள்ளடக்கத்தில் பண்புக்கு உட்பட்ட சொற்பொழிவுத் தேடல் |
-| `get_doc` | சிறப்பு ஆவணத்தை slug மூலம் பெறுகிறது |
+| `list_docs` | aspire.dev-இலிருந்து கிடைக்கும் அனைத்து ஆவணங்களையும் பட்டியலிடுகிறது |
+| `search_docs` | aspire.dev உள்ளடக்கத்தில் எடையிடப்பட்ட சொற்சார் தேடல் |
+| `get_doc` | slug மூலம் குறிப்பிட்ட ஆவணத்தைப் பெறுகிறது |
 
-இது Aspire CLI 13.2 இல் மையமாக உள்ளது ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). புதுப்பிக்க: `aspire update --self --channel daily`.
+இவை Aspire CLI 13.2-இல் சேர்க்கப்பட்டுள்ளன ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). புதுப்பிக்க: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP சேவையகம் ஒருங்கிணைப்பு தேடலை வழங்குகிறது (`list_integrations`, `get_integration_docs`) ஆனால் **டாக்குமென்ட் தேடலை வழங்கவில்லை**. Context7 ஐ fallback ஆக பயன்படுத்தவும்:
+**CLI 13.1** — MCP server ஒருங்கிணைப்புத் தேடலை வழங்குகிறது (`list_integrations`, `get_integration_docs`) ஆனால் **இல்லை** ஆவணத் தேடல். மாற்றாக Context7-ஐப் பயன்படுத்தவும்:
 
-| நூலக ID | பயன்பாடு |
+| நூலக ID | எதற்குப் பயன்படுத்துவது |
 |---|---|
-| `/microsoft/aspire.dev` | முதன்மை — வழிகாட்டிகள், ஒருங்கிணைப்புகள், CLI குறிக்கோள், பிணைக்கல் |
-| `/microsoft/aspire` | இயக்க நேர மூலக்கோடு — API உள் விவரங்கள், அமல்படுத்தும் விவரங்கள் |
+| `/microsoft/aspire.dev` | முதன்மையானது — வழிகாட்டிகள், ஒருங்கிணைப்புகள், CLI குறிப்பு, வெளியீடு |
+| `/microsoft/aspire` | இயக்க நேர மூலக் குறியீடு — API உள் விவரங்கள், செயலாக்க விவரங்கள் |
 | `/communitytoolkit/aspire` | சமூக ஒருங்கிணைப்புகள் — Go, Java, Node.js, Ollama |
 
-### VS Code — Context7 பயன்படுத்தவும்
+### VS Code — Context7-ஐப் பயன்படுத்தவும்
 
-VS Code டாக்குமென்ட்கள் **code.visualstudio.com** இல் உள்ளன, Learn இல் அல்ல.
+VS Code ஆவணங்கள் இங்கு உள்ளன **code.visualstudio.com**, Learn-இல் இல்லை.
 
-| நூலக ID | பயன்பாடு |
+| நூலக ID | எதற்குப் பயன்படுத்துவது |
 |---|---|
-| `/websites/code_visualstudio` | பயனர் டாக்குமென்ட் — அமைப்புகள், அம்சங்கள், பிழைத்திருத்தம், தொலைநிலை dev |
-| `/websites/code_visualstudio_api` | விரிவாக்க API — இணைய காட்சிகள், TreeViews, கட்டளைகள், பங்களிப்பு புள்ளிகள் |
+| `/websites/code_visualstudio` | பயனர் ஆவணங்கள் — அமைப்புகள், அம்சங்கள், பிழைத்திருத்தம், தொலைநிலை மேம்பாடு |
+| `/websites/code_visualstudio_api` | Extension API — webviews, TreeViews, கட்டளைகள், பங்களிப்புப் புள்ளிகள் |
 
-### GitHub — Context7 பயன்படுத்தவும்
+### GitHub — Context7-ஐப் பயன்படுத்தவும்
 
-GitHub டாக்குமென்ட் **docs.github.com** மற்றும் **cli.github.com** இல் உள்ளது.
+GitHub ஆவணங்கள் இங்கு உள்ளன **docs.github.com** மற்றும் **cli.github.com**.
 
-| நூலக ID | பயன்பாடு |
+| நூலக ID | எதற்குப் பயன்படுத்துவது |
 |---|---|
-| `/websites/github_en` | செயலிகள், API, பதிப்புகள், பாதுகாப்பு, நிர்வாகம், Copilot |
-| `/websites/cli_github` | GitHub CLI (`gh`) கட்டளைகள் மற்றும் கொடி முடிச்சுகள் |
+| `/websites/github_en` | Actions, API, repos, பாதுகாப்பு, நிர்வாகம், Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) கட்டளைகள் மற்றும் கொடிகள் |
 
-### Agent Framework — Learn MCP + Context7 பயன்படுத்தவும்
+### Agent Framework — Learn MCP + Context7-ஐப் பயன்படுத்தவும்
 
-Agent Framework படிப்பறைகள் learn.microsoft.com இல் உள்ளன ( `microsoft_docs_search` பயன்படுத்தவும்), ஆனால் **GitHub பதிவகம்** பொதுவாக வெளியிடப்பட்ட டாக்குமென்ட்களை விட API நிலை விவரங்களை, குறிப்பாக DevUI REST API குறிப்பு, CLI விருப்பங்கள் மற்றும் .NET ஒருங்கிணைப்பு முன்னோக்கி வழங்குகிறது.
+Agent Framework பயிற்சிகள் learn.microsoft.com-இல் உள்ளன (பயன்படுத்தவும் `microsoft_docs_search`), ஆனால் **GitHub repo** API-நிலை விவரங்கள் உள்ளன; அவை பெரும்பாலும் வெளியிடப்பட்ட ஆவணங்களை விட முன்னிலையில் இருக்கும் — குறிப்பாக DevUI REST API குறிப்பு, CLI விருப்பங்கள், .NET ஒருங்கிணைப்பு ஆகியவற்றில்.
 
-| நூலக ID | பயன்பாடு |
+| நூலக ID | எதற்குப் பயன்படுத்துவது |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | படிப்பறைகள் — DevUI வழிகாட்டிகள், கண்காணித்தல், பணிச் செயல் ஒழுங்கமைப்பு |
-| `/microsoft/agent-framework` | API விவரம் — DevUI REST காட்சிகள், CLI கொடிகள், அங்கீகாரம், .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | பயிற்சிகள் — DevUI வழிகாட்டிகள், tracing, workflow orchestration |
+| `/microsoft/agent-framework` | API விவரங்கள் — DevUI REST endpoints, CLI flags, auth, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI குறிப்பு:** எப்படி செய்வது வழிகாட்டிகளுக்காக Learn வலைத்தள மூலத்தை வினவவும், பிறகு API நிலை விவரங்களுக்கு (எնդ்பாயிண்ட் திட்டங்கள், பிரதிநிதித்துவ கட்டமைப்பு, அங்கீகார டோக்கன்கள்) பதிவகம் மூலத்தைப் பயன்படுத்தவும்.
+**DevUI குறிப்பு:** எப்படி செய்வது என்பதற்கான வழிகாட்டிகளுக்கு Learn இணையதள மூலத்தையும், API-நிலை விவரங்களுக்கு repo மூலத்தையும் வினவவும் (endpoint schemas, proxy config, auth tokens).
 
 ---
 
 ## Context7 அமைப்பு
 
-எந்த Context7 விசாரணைக்கும், முதலில் நூலக ID ஐ தீர்மானிக்கவும் (ஒன்று குறிப்பாக ஒவ்வொரு அமர்வுக்கும்):
+எந்த Context7 வினவலுக்கும், முதலில் நூலக ID-ஐத் தீர்மானிக்கவும் (ஒவ்வொரு அமர்விலும் ஒருமுறை):
 
-1. தொழில்நுட்ப பெயரை கொண்டு `mcp_context7_resolve-library-id` ஐ அழைக்கவும்
-2. கிடைத்த நூலக ID மற்றும் குறிப்பிட்ட விசாரணையுடன் `mcp_context7_query-docs` ஐ அழைக்கவும்
+1. அழைக்கவும் `mcp_context7_resolve-library-id` தொழில்நுட்பத்தின் பெயருடன்
+2. அழைக்கவும் `mcp_context7_query-docs` திரும்பப் பெறப்பட்ட நூலக ID மற்றும் குறிப்பிட்ட வினவலுடன்
 
 ---
 
-## திறமையான விசாரணைகள் எழுதுதல்
+## திறம்பட வினவல்களை எழுதுதல்
 
-குறிப்பாக இருங்கள் — பதிப்பு, நோக்கம் மற்றும் மொழியைச் சேர்க்கவும்:
+குறிப்பாக இருங்கள் — பதிப்பு, நோக்கம், மொழி ஆகியவற்றைச் சேர்க்கவும்:
 
 ```
 # ❌ Too broad
@@ -109,10 +105,10 @@ Agent Framework படிப்பறைகள் learn.microsoft.com இல் 
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-குறிக்கோள் சேர்க்கவும்:
-- பொருத்தமான போது **பதிப்பு** (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **பணி நோக்கம்** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- பலமொழி டாக்குமென்டுகளுக்கான **மொழி** (`Python`, `TypeScript`, `C#`)
+சூழலைச் சேர்க்கவும்:
+- **பதிப்பு** பொருத்தமானபோது (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **பணியின் நோக்கம்** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **மொழி** பல மொழிகள் உள்ள ஆவணங்களுக்கு (`Python`, `TypeScript`, `C#`)
 
 ---
 

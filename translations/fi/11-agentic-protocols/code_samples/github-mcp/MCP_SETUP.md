@@ -1,61 +1,61 @@
-# MCP Serverin integrointiohje
+# MCP-palvelimen integrointiopas
 
-## Esivaatimukset
+## Vaatimukset
 - Node.js asennettuna (versio 14 tai uudempi)
-- npm-pakettienhallinta
-- Python-ympäristö tarvittavilla riippuvuuksilla
+- npm-paketinhallinta
+- Python-ympäristö tarvittavine riippuvuuksineen
 
 ## Asennusvaiheet
 
-1. **Asenna MCP Server -paketti**
+1. **Asenna MCP-palvelinpaketti**
    ```bash
    npm install -g @modelcontextprotocol/server-github
    ```
 
-2. **Käynnistä MCP Server**
+2. **Käynnistä MCP-palvelin**
    ```bash
    npx @modelcontextprotocol/server-github
-   ```  
-   Palvelimen pitäisi käynnistyä ja näyttää yhteys-URL.
+   ```
+   Palvelimen pitäisi käynnistyä ja näyttää yhteyden URL-osoite.
 
-3. **Vahvista yhteys**
-   - Etsi pistokkeen kuvake (🔌) Chainlit-käyttöliittymästä
-   - Pistokkeen kuvakkeen vieressä pitäisi näkyä numero (1), joka osoittaa onnistuneen yhteyden
+3. **Varmista yhteys**
+   - Etsi liitinkuvake (🔌) Chainlit-käyttöliittymästäsi
+   - Numero (1) pitäisi näkyä liitinkuvakkeen vieressä onnistuneen yhteyden merkiksi
    - Konsolissa pitäisi näkyä: "GitHub plugin setup completed successfully" (sekä muita tilarivejä)
 
 ## Vianmääritys
 
 ### Yleiset ongelmat
 
-1. **Porttikonflikti**
+1. **Porttiristiriita**
    ```bash
    Error: listen EADDRINUSE: address already in use
-   ```  
-   Ratkaisu: Vaihda portti käyttämällä:
+   ```
+   Ratkaisu: Vaihda portti komennolla:
    ```bash
    npx @modelcontextprotocol/server-github --port 3001
    ```
 
 2. **Todennusongelmat**
-   - Varmista, että GitHub-tunnukset on määritetty oikein
-   - Tarkista, että .env-tiedostossa on tarvittavat tokenit
-   - Vahvista GitHub API -pääsy
+   - Varmista, että GitHub-tunnistetiedot on määritetty oikein
+   - Tarkista, että .env-tiedosto sisältää tarvittavat tunnukset
+   - Varmista GitHub API:n käyttöoikeus
 
 3. **Yhteys epäonnistui**
-   - Varmista, että palvelin toimii odotetulla portilla
-   - Tarkista palomuuriasetukset
-   - Vahvista, että Python-ympäristössä on tarvittavat paketit
+   - Varmista, että palvelin toimii odotetussa portissa
+   - Tarkista palomuurin asetukset
+   - Varmista, että Python-ympäristössä on tarvittavat paketit
 
 ## Yhteyden vahvistaminen
 
-MCP-palvelimesi on yhdistetty oikein, kun:
+MCP-palvelimesi yhteys toimii oikein, kun:
 1. Konsolissa näkyy "GitHub plugin setup completed successfully"
 2. Yhteyslokeissa näkyy "✓ MCP Connection Status: Active"
 3. GitHub-komennot toimivat chat-käyttöliittymässä
 
 ## Ympäristömuuttujat
 
-Tarvitaan .env-tiedostossa:
+Vaaditaan .env-tiedostossa:
 ```
 GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
@@ -66,10 +66,12 @@ MCP_SERVER_PORT=3000  # Optional, default is 3000
 Lähetä tämä testiviesti chatissa:
 ```
 Show me the repositories for username: [GitHub Username]
-```  
-Onnistunut vastaus näyttää tietoja repositoriosta.
+```
+Onnistunut vastaus näyttää arkiston tiedot.
 
 ---
 
-**Vastuuvapauslauseke**:  
-Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, huomioithan, että automaattiset käännökset voivat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäisellä kielellä tulisi pitää ensisijaisena lähteenä. Kriittisen tiedon osalta suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa väärinkäsityksistä tai virhetulkinnoista, jotka johtuvat tämän käännöksen käytöstä.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Vastuuvapauslauseke**:
+Tämä asiakirja on käännetty käyttämällä tekoälypohjaista käännöspalvelua [Co-op Translator](https://github.com/Azure/co-op-translator). Vaikka pyrimme tarkkuuteen, otathan huomioon, että automaattiset käännökset saattavat sisältää virheitä tai epätarkkuuksia. Alkuperäinen asiakirja sen alkuperäiskielellä on virallinen lähde. Tärkeissä asioissa suositellaan ammattimaista ihmiskäännöstä. Emme ole vastuussa tämän käännöksen käytöstä aiheutuvista väärinymmärryksistä tai tulkinnoista.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

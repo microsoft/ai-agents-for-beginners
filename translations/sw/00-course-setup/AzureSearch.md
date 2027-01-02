@@ -1,53 +1,53 @@
-# Mwongozo wa Usanidi wa Foundry IQ (Azure AI Search)
+# Foundry IQ (Azure AI Search) Mwongozo wa Usanidi
 
-Mwongozo huu husanidi huduma na faharasa ya Azure AI Search kwa mifano ya utafutaji wa moja kwa moja ya kozi. Jina la sasa la bidhaa ni **Foundry IQ (Azure AI Search)**. Kuunganisha faharasa kama zana inayosimamiwa ya wakala wa Foundry ni muunganisho tofauti; tazama [mwongozo wa zana ya Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
+Mwongozo huu husanidi huduma na faharasa ya Azure AI Search kwa mifano ya utafutaji wa moja kwa moja ya kozi. Jina la sasa la bidhaa ni **Foundry IQ (Azure AI Search)**. Kuunganisha faharasa kama zana inayodhibitiwa ya wakala wa Foundry ni muunganisho tofauti; tazama [mwongozo wa zana za Foundry IQ](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search).
 
-## Mahitaji ya awali
+## Mahitaji ya Awali
 
 Kabla ya kuanza, hakikisha una yafuatayo:
 
-- Usajili wa Azure. Ikiwa huna usajili wa Azure, unaweza kufungua akaunti ya bila malipo kwenye [Akaunti Bila Malipo ya Azure](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
+- Usajili wa Azure. Ikiwa huna usajili wa Azure, unaweza kufungua akaunti ya bila malipo kupitia [Akaunti ya Azure Isiyolipishwa](https://azure.microsoft.com/free/?wt.mc_id=studentamb_258691).
 
-## Hatua ya 1: Unda Akaunti ya Hifadhi ya Azure
+## Hatua ya 1: Kuunda Akaunti ya Hifadhi ya Azure
 
-1. Fuata maagizo haya, [Unda akaunti ya hifadhi ya Azure](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), ili kuunda Akaunti mpya ya Hifadhi ya Azure.
+1. Fuata maagizo haya, [Kuunda akaunti ya hifadhi ya Azure](https://learn.microsoft.com/azure/storage/common/storage-account-create?tabs=azure-portal), ili kuunda Akaunti mpya ya Hifadhi ya Azure.
    **KUMBUKA**: Hakikisha aina ya Akaunti ya Hifadhi ni Standard General Purpose V2.
 
-## Hatua ya 2: Unda huduma ya Foundry IQ (Azure AI Search)
+## Hatua ya 2: Kuunda Foundry IQ (Azure AI Search) huduma
 
-1. Ingia kwenye [tovuti ya Azure](https://portal.azure.com/?wt.mc_id=studentamb_258691).
-2. Kwenye kidirisha cha urambazaji cha upande wa kushoto, bofya **Unda rasilimali**.
-3. Kwenye kisanduku cha utafutaji, andika "Azure AI Search" na uchague **Azure AI Search** kutoka kwenye orodha ya matokeo.
-4. Bofya kitufe cha **Unda**.
-5. Kwenye kichupo cha **Misingi**, toa maelezo yafuatayo:
+1. Ingia kwenye [Azure portal](https://portal.azure.com/?wt.mc_id=studentamb_258691).
+2. Katika kidirisha cha kusogeza kilicho upande wa kushoto, bofya **Unda rasilimali**.
+3. Katika kisanduku cha kutafutia, andika "Azure AI Search" kisha uchague **Azure AI Search** kutoka kwenye orodha ya matokeo.
+4. Bofya kitufe cha **Unda** .
+5. Katika kichupo cha **Misingi** , toa maelezo yafuatayo:
    - **Usajili**: Chagua usajili wako wa Azure.
-   - **Kikundi cha rasilimali**: Unda kikundi kipya cha rasilimali au chagua kilichopo.
+   - **Kikundi cha rasilimali**: Unda kikundi kipya cha rasilimali au uchague kilichopo.
    - **Jina la rasilimali**: Weka jina la kipekee la huduma yako ya utafutaji.
    - **Eneo**: Chagua eneo lililo karibu zaidi na watumiaji wako.
-   - **Kiwango cha bei**: Chagua kiwango cha bei kinachokidhi mahitaji yako. Unaweza kuanza na kiwango cha Bila Malipo kwa majaribio.
+   - **Kiwango cha bei**: Chagua kiwango cha bei kinachokidhi mahitaji yako. Unaweza kuanza na kiwango cha Bila Malipo kwa ajili ya majaribio.
 6. Bofya **Kagua + unda**.
-7. Kagua mipangilio na ubofye **Unda** ili kuunda huduma ya utafutaji.
+7. Kagua mipangilio kisha ubofye **Unda** ili kuunda huduma ya utafutaji.
 
-## Hatua ya 3: Anza kutumia Foundry IQ (Azure AI Search)
+## Hatua ya 3: Kuanza kutumia Foundry IQ (Azure AI Search)
 
-1. Usambazaji utakapokamilika, nenda kwenye huduma yako ya utafutaji katika tovuti ya Azure.
-2. Kwenye kidirisha cha muhtasari wa huduma ya utafutaji, nakili URL. Inapaswa kuonekana kama `https://<service-name>.search.windows.net`.
-3. **(Inapendekezwa)** Washa ufikiaji bila ufunguo kwa kutumia Microsoft Entra ID (RBAC) kama inavyoonyeshwa katika Hatua ya 4 hapa chini — hakuna ufunguo unaohitajika. Sampuli katika mwongozo huu huunda/huarifu faharasa na kupakia hati, ambayo huhitaji majukumu ya **Search Service Contributor** na **Search Index Data Contributor** (au, kwa uthibitishaji unaotumia ufunguo, **primary admin key** — si ufunguo wa hoja). Ni ikiwa tu huwezi kutumia RBAC, fungua kidirisha cha **Mipangilio > Funguo** na unakili **primary admin key**.
-4. Fuata hatua zilizo kwenye ukurasa wa [Mwongozo wa Kuanza Haraka](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) ili kuunda faharasa, kupakia data na kufanya utafutaji.
+1. Baada ya upelekaji kukamilika, nenda kwenye huduma yako ya utafutaji katika Azure portal.
+2. Katika kidirisha cha muhtasari wa huduma ya utafutaji, nakili URL. Inapaswa kufanana na `https://<service-name>.search.windows.net`.
+3. **(Inapendekezwa)** Washa ufikiaji usiotumia ufunguo kwa kutumia Microsoft Entra ID (RBAC) kama ilivyoonyeshwa katika Hatua ya 4 hapa chini — hakuna ufunguo unaohitajika. Mifano katika mwongozo huu huunda/husasisha faharasa na kupakia hati, hatua zinazohitaji **Search Service Contributor** na **Search Index Data Contributor** majukumu (au, kwa uthibitishaji unaotumia ufunguo, **ufunguo msingi wa msimamizi** — si ufunguo wa kuulizia). Ikiwa tu huwezi kutumia RBAC, fungua kidirisha cha **Mipangilio > Funguo** na unakili **ufunguo msingi wa msimamizi**.
+4. Fuata hatua zilizo katika ukurasa wa [Mwongozo wa Kuanza Haraka](https://learn.microsoft.com/azure/search/search-get-started-portal?pivots=import-data-new) ili kuunda faharasa, kupakia data na kufanya utafutaji.
 
-## Hatua ya 4: Tumia Zana za Azure AI Search
+## Hatua ya 4: Kutumia Zana za Azure AI Search
 
-Azure AI Search huunganishwa na zana mbalimbali ili kuboresha uwezo wako wa utafutaji. Unaweza kutumia Azure CLI, Python SDK, .NET SDK na zana nyingine kwa usanidi na utendakazi wa kina.
+Azure AI Search huunganishwa na zana mbalimbali ili kuboresha uwezo wako wa kutafuta. Unaweza kutumia Azure CLI, Python SDK, .NET SDK na zana nyingine kwa usanidi na shughuli za kina.
 
 ### Kutumia Azure CLI
 
 1. Sakinisha Azure CLI kwa kufuata maagizo kwenye [Sakinisha Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli?wt.mc_id=studentamb_258691).
-2. Ingia kwenye Azure CLI kwa kutumia amri:
+2. Ingia kwenye Azure CLI ukitumia amri:
 
    ```bash
    az login
    ```
-3. **(Inapendekezwa) Washa ufikiaji bila ufunguo kwa kutumia Microsoft Entra ID (RBAC):**
+3. **(Inapendekezwa) Washa ufikiaji usiotumia ufunguo kwa kutumia Microsoft Entra ID (RBAC):**
 
     ```bash
     az search service update --name <service-name> --resource-group <resource-group> --auth-options aadOrApiKey
@@ -57,11 +57,11 @@ Azure AI Search huunganishwa na zana mbalimbali ili kuboresha uwezo wako wa utaf
     export AZURE_SEARCH_SERVICE_ENDPOINT="https://<service-name>.search.windows.net"
     ```
 
-    RBAC ikiwa imewashwa, sampuli za Python na .NET zilizo hapa chini huthibitisha utambulisho kwa `DefaultAzureCredential`, ambayo hutumia kipindi chako cha `az login` wakati wa usanidi wa ndani — hakuna ufunguo wa msimamizi unaohitajika. Tazama [Unganisha kwenye Azure AI Search kwa kutumia majukumu](https://learn.microsoft.com/azure/search/search-security-rbac).
+    RBAC ikiwa imewashwa, mifano ya Python na .NET SDK hapa chini hujithibitisha kwa kutumia `DefaultAzureCredential`, ambayo hutumia `az login` kipindi chako wakati wa uundaji wa ndani — hakuna ufunguo wa msimamizi unaohitajika. Tazama [Kuunganisha kwenye Azure AI Search kwa kutumia majukumu](https://learn.microsoft.com/azure/search/search-security-rbac).
 
-4. **(Chaguo la akiba) Uthibitishaji unaotumia ufunguo** — ikiwa tu huwezi kutumia RBAC, hifadhi pia ufunguo wa msimamizi:
+4. **(Chaguo mbadala) Uthibitishaji unaotumia ufunguo** — ikiwa tu huwezi kutumia RBAC, hifadhi pia ufunguo wa msimamizi:
 
-#### Hifadhi endpoint na API key za mfano wa Azure AI Search kwenye vigeu vya mazingira.
+#### Hifadhi sehemu ya mwisho na ufunguo wa API wa mfano wa Azure AI Search kwenye vigezo vya mazingira.
 
    * **zsh / bash**
      ```bash
@@ -79,7 +79,7 @@ Azure AI Search huunganishwa na zana mbalimbali ili kuboresha uwezo wako wa utaf
 
 ### Kutumia Python SDK
 
-1. Sakinisha maktaba ya mteja ya Azure Cognitive Search na Azure Identity kwa Python:
+1. Sakinisha maktaba ya mteja ya Azure Cognitive Search na Azure Identity ya Python:
 
    ```bash
    pip install azure-search-documents azure-identity
@@ -126,27 +126,27 @@ Azure AI Search huunganishwa na zana mbalimbali ili kuboresha uwezo wako wa utaf
 
 ### Kutumia .NET SDK
 
-1. Ukiwa na .NET 10 SDK, tekeleza amri ifuatayo ili kuunda faharasa na kupakia hati:
+1. Ukitumia .NET 10 SDK, endesha amri ifuatayo ili kuunda faharasa na kupakia hati:
 
     ```bash
     dotnet run ./AzureSearch.cs
     ```
 
-    Sampuli ya .NET hutumia `DefaultAzureCredential`, ambayo inaweza kutumia kuingia kwako kwenye Azure CLI kupitia `az login` wakati wa usanidi wa ndani.
+    Mfano wa .NET hutumia `DefaultAzureCredential`, ambayo inaweza kutumia kuingia kwako kwa Azure CLI kutoka `az login` wakati wa uundaji wa ndani.
 
 2. Tazama [AzureSearch.cs](../../../00-course-setup/AzureSearch.cs) kwa vifurushi vilivyobainishwa, muundo wa faharasa, upakiaji wa hati na uthibitishaji wa hiari unaotumia ufunguo.
 
 Kwa maelezo zaidi, rejelea nyaraka zifuatazo:
 
-- [Unda huduma ya Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-create-service-portal)
+- [Unda huduma ya (Azure AI Search) ya Foundry IQ](https://learn.microsoft.com/azure/search/search-create-service-portal)
 - [Anza kutumia Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/search-get-started-portal)
-- [Zana ya Foundry IQ (Azure AI Search) kwa mawakala](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
+- [Zana ya (Azure AI Search) ya mawakala](https://learn.microsoft.com/azure/foundry/agents/how-to/tools/ai-search)
 
 ## Hitimisho
 
-Umefanikiwa kusanidi Azure AI Search kwa kutumia tovuti ya Azure na zana zilizounganishwa. Sasa unaweza kuchunguza vipengele na uwezo wa kina zaidi wa Azure AI Search ili kuboresha suluhisho zako za utafutaji.
+Umefanikiwa kusanidi Azure AI Search ukitumia Azure portal na kuunganisha zana. Sasa unaweza kuchunguza vipengele na uwezo wa kina zaidi wa Azure AI Search ili kuboresha suluhu zako za utafutaji.
 
-Kwa usaidizi zaidi, tembelea [nyaraka za Foundry IQ (Azure AI Search)](https://learn.microsoft.com/azure/search/).
+Kwa usaidizi zaidi, tembelea [nyaraka za (Azure AI Search) Foundry IQ](https://learn.microsoft.com/azure/search/).
 
 ---
 

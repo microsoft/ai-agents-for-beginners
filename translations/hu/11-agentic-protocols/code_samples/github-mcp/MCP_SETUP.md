@@ -1,61 +1,61 @@
-# MCP Server Integrációs Útmutató
+# MCP-kiszolgáló-integrációs útmutató
 
 ## Előfeltételek
 - Telepített Node.js (14-es vagy újabb verzió)
 - npm csomagkezelő
-- Python környezet a szükséges függőségekkel
+- Python-környezet a szükséges függőségekkel
 
 ## Beállítási lépések
 
-1. **MCP Server csomag telepítése**  
+1. **MCP-kiszolgáló-csomag telepítése**
    ```bash
    npm install -g @modelcontextprotocol/server-github
    ```
 
-2. **MCP Server indítása**  
+2. **MCP-kiszolgáló indítása**
    ```bash
    npx @modelcontextprotocol/server-github
-   ```  
-   A szervernek el kell indulnia, és meg kell jelenítenie egy csatlakozási URL-t.
+   ```
+   A kiszolgálónak el kell indulnia, és meg kell jelenítenie egy kapcsolati URL-t.
 
-3. **Kapcsolat ellenőrzése**  
-   - Keresd a dugó ikont (🔌) a Chainlit felületén  
-   - Egy szám (1) kell, hogy megjelenjen a dugó ikon mellett, jelezve a sikeres kapcsolatot  
-   - A konzolnak ezt kell mutatnia: "GitHub plugin setup completed successfully" (további állapotsorokkal együtt)
+3. **Kapcsolat ellenőrzése**
+   - Keresse a csatlakozó ikont (🔌) a Chainlit felületén
+   - Egy szám (1) jelenik meg a csatlakozó ikon mellett, ami a sikeres kapcsolatot jelzi
+   - A konzolon ennek kell megjelennie: "GitHub plugin setup completed successfully" (további állapotjelző sorokkal együtt)
 
-## Hibakeresés
+## Hibaelhárítás
 
 ### Gyakori problémák
 
-1. **Portütközés**  
+1. **Portütközés**
    ```bash
    Error: listen EADDRINUSE: address already in use
-   ```  
-   Megoldás: Módosítsd a portot az alábbi paranccsal:  
+   ```
+   Megoldás: Módosítsa a portot ezzel:
    ```bash
    npx @modelcontextprotocol/server-github --port 3001
    ```
 
-2. **Hitelesítési problémák**  
-   - Győződj meg róla, hogy a GitHub hitelesítő adatok megfelelően vannak konfigurálva  
-   - Ellenőrizd, hogy a .env fájl tartalmazza a szükséges tokeneket  
-   - Ellenőrizd a GitHub API hozzáférést  
+2. **Hitelesítési problémák**
+   - Győződjön meg arról, hogy a GitHub-hitelesítő adatok megfelelően vannak beállítva
+   - Ellenőrizze, hogy a .env fájl tartalmazza-e a szükséges tokeneket
+   - Ellenőrizze a GitHub API-hozzáférést
 
-3. **Kapcsolat sikertelen**  
-   - Ellenőrizd, hogy a szerver a várt porton fut-e  
-   - Nézd meg a tűzfal beállításait  
-   - Győződj meg róla, hogy a Python környezet tartalmazza a szükséges csomagokat  
+3. **Sikertelen csatlakozás**
+   - Ellenőrizze, hogy a kiszolgáló a várt porton fut-e
+   - Ellenőrizze a tűzfal beállításait
+   - Ellenőrizze, hogy a Python-környezetben telepítve vannak-e a szükséges csomagok
 
 ## Kapcsolat ellenőrzése
 
-Az MCP szerver megfelelően csatlakozott, ha:  
-1. A konzol ezt mutatja: "GitHub plugin setup completed successfully"  
-2. A kapcsolatnaplók ezt mutatják: "✓ MCP Connection Status: Active"  
-3. A GitHub parancsok működnek a csevegési felületen  
+Az MCP-kiszolgáló megfelelően csatlakozik, ha:
+1. A konzolon megjelenik a következő: "GitHub plugin setup completed successfully"
+2. A kapcsolati naplókban megjelenik a következő: "✓ MCP Connection Status: Active"
+3. A GitHub-parancsok működnek a csevegőfelületen
 
 ## Környezeti változók
 
-Szükséges a .env fájlban:  
+A .env fájlban szükséges:
 ```
 GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
@@ -63,13 +63,15 @@ MCP_SERVER_PORT=3000  # Optional, default is 3000
 
 ## Kapcsolat tesztelése
 
-Küldd el ezt a tesztüzenetet a csevegésben:  
+Küldje el ezt a tesztüzenetet a csevegésben:
 ```
 Show me the repositories for username: [GitHub Username]
-```  
-Egy sikeres válasz a repozitórium információit fogja megjeleníteni.  
+```
+Sikeres válasz esetén megjelennek az adattár adatai.
 
 ---
 
-**Felelősségkizárás**:  
-Ez a dokumentum az [Co-op Translator](https://github.com/Azure/co-op-translator) AI fordítási szolgáltatás segítségével készült. Bár törekszünk a pontosságra, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az eredeti nyelvén tekintendő hiteles forrásnak. Kritikus információk esetén javasolt professzionális, emberi fordítást igénybe venni. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

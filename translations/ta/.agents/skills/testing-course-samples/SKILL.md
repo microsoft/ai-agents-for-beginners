@@ -1,80 +1,101 @@
 ---
 name: testing-course-samples
 ---
-# பாடநெறி மாதிரிகளை சோதனை செய்தல்
+# பாடநெறி மாதிரிகளைச் சோதித்தல்
 
-Microsoft Foundry / Azure OpenAI அமைப்பின் மீது பாடக் குறிப்புகள் மற்றும் குறியீட்டு மாதிரிகள் இயங்குகிறதா என்றதை சரிபார்க்கவும். ரெப்போவின்
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) இல் ஓர் ரன்னர் உள்ளது,
-இது
-ஒவ்வொரு Python பாடக் குறிப்பையும் தலைவிதல் இல்லாமல் இயக்கி PASS/FAIL மட்ரிக்ஸை அச்சிடுகிறது.
+பாடப் பயிற்சி நோட்புக்குகளும் குறியீட்டு மாதிரிகளும் நேரடி
+Microsoft Foundry / Azure OpenAI அமைப்பில் இயங்குகின்றனவா என்பதைச் சரிபார்க்கவும். இந்தக் களஞ்சியத்தில் runner உள்ளது:
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) இது
+ஒவ்வொரு Python நோட்புக்கையும் தலைஇல்லாமல் இயக்கி PASS/FAIL அட்டவணையை அச்சிடுகிறது.
 
-## எப்போது பயன்படுத்தவேண்டும்
-- "எனது Azure சந்தாவுக்குஅனைத்துப் பாடக் குறிப்புகளையும் / மாதிரிகளையும் சரிபார்க்க."
-- "பேக்கேஜ்களை மேம்படுத்திய பிறகு அல்லது மாதிரிகளை மாற்றிய பிறகு பாடநெறியை சிகிச்சைச் சோதனை செய்ய."
-- "எந்த பாடங்கள் இப்பொழுது உயிருடன் / தோல்வியடைகின்றன?"
+## எப்போது பயன்படுத்துவது
+- "எனது Azure சந்தாவில் உள்ள அனைத்து நோட்புக்குகளையும் / மாதிரிகளையும் சரிபார்க்கவும்."
+- "தொகுப்புகளை மேம்படுத்திய பிறகு அல்லது மாதிரிகளை மாற்றிய பிறகு பாடநெறியை விரைவாகச் சோதிக்கவும்."
+- "நேரடியாக எந்தப் பாடங்கள் இன்னும் தேர்ச்சி பெறுகின்றன / தோல்வியடைகின்றன?"
 
-AI Smoke Test GitHub செயலிக்கு இதை **பயன்படுத்த வேண்டாம்** (இது *நிகழ்நிலை*
-ஹோஸ்ட் செய்யப்பட்ட எஜென்ட்களை சரிபார்க்கிறது — பார்க்க [`tests/README.md`](../../../tests/README.md)). இந்த திறன்
-பாடக் குறிப்புகளை உள்ளூர் நடைபெறும் முறையில் இயக்குகிறது.
+பயன்படுத்த **வேண்டாம்** AI Smoke Test GitHub Action-க்காக (சரிபார்ப்பது *deployed*
+hosted agents-ஐ — பார்க்கவும் [`tests/README.md`](../../../tests/README.md)). இந்தத் திறன்
+நோட்புக்குகளை உள்ளூரில் இயக்குகிறது.
 
-## முன் தேவைகள் (முதலில் சரிபார்க்கவும்)
-1. **Python 3.12+** பாடநெறி சார்புகளில்: `python -m pip install -r requirements.txt`
-   கூடுதல் வடிவேலை: `python -m pip install nbconvert ipykernel`.
-2. **ரெப்போவின் ரூட்டில் `.env`** (நகலெடுக்க: [`.env.example`](../../../../../.env.example)) குறைந்தது:
-   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry திட்ட முகவரி
+## முன்தேவைகள் (முதலில் சரிபார்க்கவும்)
+Python-ஐத் தொடங்குவதற்கு அல்லது சார்புகளை நிறுவுவதற்கு முன், runner-ஐயும்
+நீங்கள் இயக்கத் திட்டமிடும் ஒவ்வொரு நோட்புக்கின் உள்ளடக்கத்தையும் மதிப்பாய்வு செய்யவும். தேர்வை `-List` Python-ஐத் தொடங்காமல் முன்னோட்டமிட இதைப் பயன்படுத்தவும்.
+மதிப்பாய்வு செய்யப்படாத PR கிளைகளையோ மாற்றப்பட்ட clone-களையோ சான்றளிப்புகள் உள்ள சூழலில் இயக்க வேண்டாம்
+.
+
+1. **Python 3.12+** பாடநெறி சார்புகளுடன்: `python -m pip install -r requirements.txt`
+   மேலும் executor: `python -m pip install nbconvert ipykernel`.
+2. **`.env` களஞ்சியத்தின் root-இல்** (இதிலிருந்து நகலெடுக்கவும் [`.env.example`](../../../../../.env.example)) குறைந்தபட்சம் இவற்றுடன்:
+   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry திட்ட endpoint
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — சலுகையில்லாத வழங்கல் (எ.கா `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — deprecated ஆகாத deployment (எ.கா. `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) மற்றும் `AZURE_OPENAI_DEPLOYMENT`
-     நேரடியாக Azure OpenAI உரையாடும் பாடங்களுக்கு (பாடம் 06, 02-azure-openai, 14 ஹாண்ட்ஓவ்/ஹியூமன்-லூப்).
-3. **`az login`** முடிக்கப்பட்டுள்ளது — மாதிரிகள் `AzureCliCredential` (Entra ID, கைமுறையில்லாமல்) மூலம் அங்கீகரிக்கின்றன.
-4. மாதிரி வழங்கல் இருக்குமொ என்பதை சரிபார்க்கின்றது:
+     Azure OpenAI-ஐ நேரடியாக அழைக்கும் பாடங்களுக்கு (பாடம் 06, 02-azure-openai, 14 handoff/human-loop).
+3. **`az login`** முடிந்தது — மாதிரிகள் இதைப் பயன்படுத்தி அங்கீகரிக்கின்றன `AzureCliCredential` (Entra ID, keyless).
+4. மாதிரி deployment இருப்பதைச் சரிபார்க்கவும்:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
 ## சரிபார்ப்பை இயக்குதல்
 ```powershell
-# All Python notebooks (skips .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# A single lesson, with a longer per-cell timeout
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Just list what would run (no execution)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Explicit interpreter (if `python` is not on PATH, e.g. Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-ஸ்கிரிப்ட் இயக்கிய நகல்களை, பாடக்குறிப்புகள் பதிவு கோப்புகளை, மற்றும் `results.json` இனை
-`$env:TEMP\aiab-nbval` இல் எழுதுகிறது மற்றும் தோல்விகளின் எண்ணிக்கையுடன் வெளியேறுகிறது.
+இல்லையெனில் இயக்கம் fail-closed ஆகும் `-TrustSelectedNotebooks` மற்றும் தேர்வு
+(`-Filter`, `-Only`அல்லது `-All`). `-All` தேர்வு வடிப்பான்களுடன் சேர்த்துப் பயன்படுத்த முடியாது.
+வடிப்பான்கள் வசதிக்கான தேர்விகள் மட்டுமே, பாதுகாப்பு எல்லைகள் அல்ல; பரந்த wildcard-கள்
+புதிதாகச் சேர்க்கப்பட்ட நோட்புக்குகளையும் உள்ளடக்கலாம். கோப்புப் பெயர்களை மட்டும் அல்ல, தேர்ந்தெடுக்கப்பட்ட உள்ளடக்கத்தையும் மதிப்பாய்வு செய்யவும்.
 
-தற்காலிக தோல்விகள் (பகிர்ந்துள்ள சந்தா HTTP 429 விகித வரம்புகள், சில மற்றும்
-`AzureCliCredential` டோக்கன் பிரச்சனைகள், அல்லது காலாவதி) தானாக மீண்டும் முயலப்படுகின்றன
-(`-Retries`, இயல்பானது 2, `-RetryDelaySeconds` விலக்கு காலம் உடன், இயல்பானது 20). எதுவும்
-மாதிரி வழங்கல் மாற்றமாக 429-இல் இருக்குமானால், சந்தாவின் GlobalStandard
-TPM அளவுகோல் (`az cognitiveservices usage list -l <region>`) ஐ சரிபார்க்கவும் — தனிப்பட்ட
-வழங்கலின் திறன் உயர்த்துவது சந்தா அளவுகோல் முடங்கும் போது உதவாது.
+நம்பிக்கை ஒப்புதல் **sandbox அல்ல**, signature check அல்ல, அல்லது
+நோட்புக் பாதுகாப்பானது என்பதற்கான உத்தரவாதமும் அல்ல. நோட்புக் குறியீடு உங்கள் பயனர் உரிமைகளுடன் இயங்கி, அணுகக்கூடிய
+கோப்புகளை (உட்பட `.env`), மரபாகப் பெறப்பட்ட environment variables, network
+வளங்கள் மற்றும் கிடைக்கக்கூடிய Azure சான்றளிப்புகளை அணுகலாம். கண்காணிக்கப்படும் நோட்புக் அல்லது சுத்தமான Git tree
+நம்பிக்கையை உறுதிப்படுத்தாது. தீங்கிழைக்கும் வகையில் மாற்றப்பட்ட runner அதன் சொந்தத் தடையை நீக்கலாம்.
+நம்பகமான runner-ஐயும், சான்றளிப்புகள் அல்லது
+முக்கியமான mounts இல்லாத தனியாக அமல்படுத்தப்பட்ட தனிமைப்படுத்தலையும் பயன்படுத்தவும்; உண்மையிலேயே நம்பகமற்ற குறியீட்டை ஆய்வு செய்யவோ இயக்கவோ வேண்டுமெனில்.
 
-## முடிவுகளை விளக்குதல்
-- `PASS` — பாடக் குறிப்பு முழுமையாக இடையூறு இல்லாமல் ஓடியது.
-- `FAIL` — முதலாவது `*Error` / `*Exception` வரி காட்டப்படுகிறது; முழு பின்விசாரணைக்கு பொருத்தமான
-  `log_*.txt` ஐ வெளியீடு அடைவில் திறக்கவும்.
-- ஒரே பாடக் குறிப்பின் தோல்வி `-Timeout` (ஒரு செல்லுக்கு) மூலம் கட்டுப்படுத்தப்படுகிறது, ஆகவே அடைத்தும்கொள்ளும்
-  மனித-மூலமாக இருக்கும் செல்லை `StdinNotImplementedError` போல காட்டுகிறது இடர்பு ஏற்படுத்தாமல்.
+Script இயக்கப்பட்ட பிரதிகள், ஒவ்வொரு நோட்புக்குக்குமான பதிவுகள், மற்றும் `results.json` எழுதுகிறது
+`$env:TEMP\aiab-nbval` மேலும் தோல்விகளின் எண்ணிக்கையுடன் வெளியேறுகிறது.
 
-## கூடுதல் வளங்கள் தேவையான பாடங்கள் (அவற்றின் இல்லாமல் தோல்வி அடைவினால்)
-| பாடம் | கூடுதல் தேவைகள் |
+தற்காலிக தோல்விகள் (பகிரப்பட்ட subscription-இல் HTTP 429 rate limit-கள், எப்போதாவது ஏற்படும்
+`AzureCliCredential` token தடுமாற்றம் அல்லது timeout) தானாக மீண்டும் முயற்சிக்கப்படும்
+(`-Retries`, இயல்புநிலை 2 முறை, உடன் `-RetryDelaySeconds` backoff, இயல்புநிலை 20). ஒரு
+model deployment அடிக்கடி 429 பிழை கொடுத்தால், subscription-இன் GlobalStandard
+TPM ஒதுக்கீட்டைச் சரிபார்க்கவும் (`az cognitiveservices usage list -l <region>`) — ஒரு
+deployment-இன் திறனை உயர்த்துவது உதவாது; subscription *இன்* ஒதுக்கீடு தீர்ந்துவிட்டால்.
+
+## முடிவுகளைப் புரிந்துகொள்வது
+- `PASS` — நோட்புக் முழுமையாக, cell பிழையின்றி இயங்கியது.
+- `FAIL` முதல் `*Error` / `*Exception` வரி காட்டப்படும்; பொருத்தமான
+  `log_*.txt` கோப்பைத் திறந்து, முழு traceback-ஐ வெளியீட்டு கோப்பகத்தில் பார்க்கவும்.
+- ஒரு நோட்புக்கின் தோல்வி வரம்பிடப்படுகிறது `-Timeout` (ஒவ்வொரு cell-க்கும்), எனவே முடங்கிய
+  human-in-the-loop cell இவ்வாறு தோன்றும் `StdinNotImplementedError` , முடிவில்லாமல் காத்திருக்காது.
+
+## கூடுதல் வளங்கள் தேவைப்படும் பாடங்கள் (அவை இல்லாமல் தோல்வியடையும் என எதிர்பார்க்கப்படுகிறது)
+| பாடம் | கூடுதல் தேவை |
 |--------|-------------------|
-| 05 ஏஜென்டிக் RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, விசை) — இந்த மனச் சேமிப்பில் தள்ளுபடி பாதை உள்ளது |
-| 11 MCP / GitHub | GitHub MCP சேவையகம் + PAT |
-| 13 நினைவு (cognee) | `cognee` மாதிரி வழங்குனருடன் அமைக்கப்பட்டது |
-| 15 உலாவி பயன்பாடு | Playwright உலாவிகள் நிறுவப்பட்டுள்ளன (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 உள்ளூர் முகவர் | Foundry உள்ளூர் இயக்கி + பதிவிறக்கம் செய்யப்பட்ட Qwen மாதிரி (சாதனத்தில், மேகமல்ல) |
-| `*-dotnet-*` பாடக் குறிப்புகள் | .NET Interactive கர்னல் (இயல்புநிலை தவிர்க்கப்படுகிறது; பயன்படுத்த `-IncludeDotnet`) |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, key) — நினைவகத்திலுள்ள fallback பாதை உள்ளது |
+| 11 MCP / GitHub | GitHub MCP server + PAT |
+| 13 memory (cognee) | `cognee` model provider உடன் உள்ளமைக்கப்பட்டது |
+| 15 browser-use | Playwright உலாவிகள் நிறுவப்பட்டுள்ளன (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Local runtime + பதிவிறக்கம் செய்யப்பட்ட Qwen model (சாதனத்திலேயே, cloud இல்லை) |
+| `*-dotnet-*` நோட்புக்குகள் | .NET Interactive kernel (இயல்பாக விலக்கப்பட்டுள்ளது; பயன்படுத்தவும் `-IncludeDotnet`) |
 
-## மீளாய்வு அறிக்கை
-பாடங்கள் மூலம் குழுவாக்கப்பட்ட PASS/FAIL அட்டவணையாக சுருக்கவும். உண்மையான
-சரி செய்ய வேண்டிய பிழைகள் மற்றும் சூழல் குறைவுகளை (Search/Foundry Local/PAT இல்லாமை),
-ஒவ்வொரு உண்மையான தோல்விக்கும் தோல்வியடைய `log_*.txt` குறிப்பிடவும்.
+## அறிக்கை அளித்தல்
+பாடம் வாரியாகத் தொகுக்கப்பட்ட PASS/FAIL அட்டவணையாகச் சுருக்கவும். உண்மையான பின்னடைவுகளைப் பிரித்துக் காட்டவும்
+(குறியீடு/சரிசெய்ய வேண்டிய config பிழைகள்) சூழல் குறைபாடுகளிலிருந்து (Search விடுபட்டது/Foundry Local/PAT),
+மேலும் தோல்வியுற்ற `log_*.txt` ஒவ்வொரு உண்மையான தோல்விக்கும்
 
 ---
 

@@ -2,39 +2,39 @@
 name: local-ai-agents
 license: MIT
 ---
-# Lokale AI-agents maken met Foundry Local en Qwen
+# Lokale AI-agenten maken met Foundry Local en Qwen
 
-> Vervolgvaardigheid voor [Les 17 – Lokale AI-agents maken](../../../17-creating-local-ai-agents/README.md).
-> Gebruik het om een leerling te helpen bij het bouwen van een agent die redeneert, tools aanroept en zoekt
-> in documentatie volledig op hun eigen machine — zonder cloud inferentie. Baseer elke
-> aanbeveling op de lesinhoud en het uitvoerbare notitieboek.
+> Bijbehorende vaardigheid voor [Les 17 – Lokale AI-agenten maken](../../../17-creating-local-ai-agents/README.md).
+> Gebruik dit om een cursist te helpen een agent te bouwen die redeneert, tools aanroept en documentatie doorzoekt
+> volledig op de eigen machine — zonder inferentie in de cloud. Baseer elke
+> aanbeveling op de lesinhoud en het uitvoerbare notebook.
 
-## Triggers
+## Activeringen
 
-Activeer deze vaardigheid wanneer een leerling wil:
-- Een agent **volledig op het apparaat** laten draaien vanwege privacy, kosten of offline redenen.
-- Een model lokaal bedienen met **Foundry Local** en verbinden via de OpenAI-compatibele endpoint.
-- Een **Qwen function-calling** model gebruiken om betrouwbare lokale tool-aanroepen te laten uitvoeren.
-- **Lokale RAG** (Chroma) of een **lokale MCP-server** toevoegen.
-- Een **hybride** lokale/cloud routeringsstrategie ontwerpen.
+Activeer deze vaardigheid wanneer een cursist het volgende wil:
+- Een agent uitvoeren **volledig op het apparaat** om redenen van privacy, kosten of offline gebruik.
+- Een model lokaal aanbieden met **Foundry Local** en verbinden via het OpenAI-compatibele eindpunt.
+- Een **Qwen-model voor functieaanroepen** gebruiken voor betrouwbare lokale toolaanroepen.
+- Lokale RAG **toevoegen** (Chroma) of een **lokale MCP-server**.
+- Een **hybride** lokale/cloudrouteringsstrategie ontwerpen.
 
 ## Kernmodel
 
-Een SLM ruilt breedte in voor privacy, kosten en offline werking. De winnende
-strategie: **laat de SLM orkestreren en laat tools het zware werk doen.** Het
-model hoeft de codebase niet *te kennen* — het moet weten wanneer het moet aanroepen
-`read_file` en `search_docs`. Dat speelt in op de kracht van een SLM (begrensde beslissingen
-zoals toolselectie) en weg van zijn zwakte (brede kennis, lange multi-hop
-redenering).
+Een SLM ruilt breedte in voor privacy, lagere kosten en offline gebruik. De winnende
+strategie: **laat de SLM de orkestratie doen en laat tools het zware werk uitvoeren.** Het
+model hoeft de *codebase niet te* kennen — het moet weten wanneer het moet aanroepen
+`read_file` en `search_docs`. Dat benut de sterke kant van een SLM (afgebakende beslissingen
+zoals het selecteren van tools) en vermijdt de zwakke kant (brede kennis en lange redeneringen met meerdere stappen
+redeneren).
 
-## Waarom deze specifieke onderdelen
+## Waarom juist deze onderdelen
 
-- **Foundry Local** biedt een **OpenAI-compatibele HTTP-endpoint**, zodat cloud agent-code overgaat door alleen `base_url` te veranderen (en een lokale tijdelijke API-sleutel te gebruiken). Het selecteert ook automatisch de beste build (CPU/GPU/NPU) voor de machine.
-- **Qwen** modellen zijn getraind voor function calling en genereren consequent correct gevormde tool-aanroepen — dit is wat een lokaal *chat*-model verandert in een lokale *agent*.
-- **Chroma** draait in-process en slaat vectoren op schijf op, zodat de hele RAG-pijplijn (embed → opslaan → ophalen → redeneren) lokaal blijft.
-- **MCP** is een transport, geen cloudservice: een MCP-server kan lokaal draaien over `stdio`.
+- **Foundry Local** biedt een **OpenAI-compatibel HTTP-eindpunt**, zodat cloudagentcode kan worden overgezet door alleen `base_url` (te wijzigen en een lokale tijdelijke API-sleutel te gebruiken). Het selecteert ook automatisch de beste build (CPU/GPU/NPU) voor de machine.
+- **Qwen** modellen zijn getraind voor functieaanroepen en produceren consequent goed gevormde toolaanroepen — hierdoor wordt een lokaal *chatmodel* omgezet in een lokale *agent*.
+- **Chroma** draait in het proces zelf en slaat vectoren op schijf op, zodat de volledige RAG-pijplijn (insluiten → opslaan → ophalen → redeneren) lokaal blijft.
+- **MCP** is een transportprotocol, geen clouddienst: een MCP-server kan lokaal draaien via `stdio`.
 
-## Belangrijke setup
+## Essentiële instellingen
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +55,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-~8 GB RAM is een realistisch minimum; een GPU/NPU helpt, maar is niet vereist.
+~8 GB RAM is een realistisch minimum; een GPU/of NPU helpt, maar is niet vereist.
 
-## Kernpatronen om te reproduceren
+## Belangrijke patronen om na te maken
 
-Verwijs de leerling naar de notebook
+Verwijs de cursist naar het notebook
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Gesandboxte tools**: elke bestandstool lost paden op en wijst alles buiten een enkele projectroot af — zelfs lokaal draait een tool met de gebruikersrechten.
-- **Tool-calling loop**: registreer tools met het OpenAI-toolschema, voer aangevraagde tools lokaal uit, voer resultaten terug in, herhaal tot een definitief antwoord.
-- **Lokale RAG**: voeg documenten toe aan een Chroma-collectie; `search_docs` retourneert top-k stukken.
-- **Lokale MCP**: verbind met een lokale server over `stdio`; scopeer het naar een projectmap en valideer de uitvoer.
+- **Afgeschermde tools**: elke bestandstool lost paden op en weigert alles buiten één projecthoofdmap — zelfs lokaal werkt een tool met de rechten van de gebruiker.
+- **Toolaanroeplus**: registreer tools met het OpenAI-schema voor tools, voer aangevraagde tools lokaal uit, geef de resultaten terug en herhaal dit tot er een definitief antwoord is.
+- **Lokale RAG**: voeg documenten toe aan een Chroma-collectie; `search_docs` levert de top-k-fragmenten op.
+- **Lokale MCP**: maak verbinding met een lokale server via `stdio`; beperk de toegang tot een projectmap en valideer de uitvoer.
 
-## Hybride routering (lokaal als één van de modellen)
+## Hybride routering (lokaal als een van de modellen)
 
-| Situatie | Waar het draait |
+| Situatie | Waar het wordt uitgevoerd |
 |-----------|---------------|
 | Gevoelige gegevens / offline | Lokale SLM |
-| Simpele, begrensde taak | Lokale SLM (goedkoop, snel) |
-| Moeilijke multi-hop redenering op niet-gevoelige data | Cloudmodel |
-| Clouduitval | Lokale SLM (gracieuze degradatie) |
+| Eenvoudige, afgebakende taak | Lokale SLM (goedkoop, snel) |
+| Moeilijk redeneren in meerdere stappen met niet-gevoelige gegevens | Cloudmodel |
+| Cloudstoring | Lokale SLM (soepele terugval) |
 
-Dit weerspiegelt het model-routering-idee uit Les 16, met het werkstation als één
-van de routes. Geef de voorkeur aan ontwerpen die terugvallen op lokaal zodat de agent degradeert in
-kwaliteit in plaats van volledig te falen.
+Dit weerspiegelt het modelrouteringsidee uit les 16, waarbij het werkstation een van
+de routes is. Geef de voorkeur aan ontwerpen die terugvallen op lokaal gebruik, zodat de agent in
+kwaliteit achteruitgaat in plaats van volledig uit te vallen.
 
-## Beveiligingen voor de assistent
+## Waarborgen voor de assistent
 
-- Hou elke bestand-/tooloperatie binnen een gesandboxte projectmap.
-- Stuur geen code of data naar de cloud wanneer het opgegeven doel van de leerling privacy/offline is — houd de hele pipeline lokaal.
-- Stel realistische verwachtingen voor SLM-kwaliteit; leun op tools en RAG in plaats van op de door het model gememoriseerde kennis.
-- Let op dat Les 17 **geen** Foundry Responses-endpoint heeft, dus de cloud smoke-test actie is niet van toepassing — valideer door de notebook lokaal te draaien.
+- Beperk elke bestands/toolbewerking tot een afgeschermde projectmap.
+- Stuur geen code of gegevens naar de cloud wanneer het uitgesproken doel van de cursist privacy is/of offline gebruik — houd de volledige pijplijn lokaal.
+- Stel realistische verwachtingen voor de kwaliteit van SLM's; vertrouw op tools en RAG in plaats van op de kennis die het model heeft onthouden.
+- Houd er rekening mee dat les 17 geen **Foundry** Responses-eindpunt heeft, dus de cloudactie voor een rooktest is niet van toepassing — valideer door het notebook lokaal uit te voeren.
 
 ---
 

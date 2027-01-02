@@ -1,6 +1,6 @@
-# Responses API Pikakertaus (Python + Azure OpenAI)
+# Responses API -pikaopas (Python + Azure OpenAI)
 
-> Kaikki alla olevat koodiesimerkit olettavat `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` ja että `client` on jo alustettu (katso clientin asetukset).
+> Kaikissa alla olevissa koodiesimerkeissä oletetaan, että `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` ja `client` on jo alustettu (katso asiakkaan määritys).
 
 ## Peruspyyntö
 ```python
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Clientin asetukset — EntraID (suositeltu)
+## Asiakkaan määritys — EntraID (suositeltu)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Clientin asetukset — API-avain
+## Asiakkaan määritys — API-avain
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Async clientin asetukset — EntraID
+## Async-asiakkaan määritys — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Async clientin asetukset — EntraID eksplisiittisellä tenantilla (monivuokraaja)
+## Async-asiakkaan määritys — EntraID eksplisiittisellä tenantilla (usean tenantin)
 
-Kun Azure OpenAI -resurssi on **eri tenantissa** kuin oletus, anna `tenant_id` eksplisiittisesti tunnistetietoon. Tämä on yleistä kehitys/testaus-ympäristöissä, joissa kehittäjän kotitenantti poikkeaa resurssin tenantista.
+Kun Azure OpenAI -resurssi on **eri tenantissa** kuin oletusarvoinen, välitä `tenant_id` eksplisiittisesti tunnistetiedolle. Tämä on yleistä kehitys-/ja testitilanteissa, joissa kehittäjän kotitenantti eroaa resurssin tenantista.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential tuotantoon (Azure Container Apps, App Service, jne.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # käyttäjän määrittämä hallittu identiteetti
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential paikalliseen kehitykseen — eksplisiittinen tenant_id on olennainen
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Ketju: kokeile ensin hallittua identiteettiä, palaa azd CLI:hin tarvittaessa
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,7 +94,7 @@ client = AsyncOpenAI(
 )
 ```
 
-## Async clientin siirtymä — ennen/jälkeen
+## Async-asiakkaan siirtymä — ennen/jälkeen
 
 Ennen (vanhentunut):
 ```python
@@ -136,7 +136,7 @@ print(resp.output_text)
 
 ## Täysi synkroninen siirtymä — ennen/jälkeen
 
-Ennen (perinteinen — Azure OpenAI Chat Completions):
+Ennen (vanha — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Jälkeen (Responses API — Azure OpenAI v1-päätepiste):
+Jälkeen (Responses API — Azure OpenAI v1 -päätepiste):
 ```python
 from openai import OpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Suoratoisto (synkronoitu)
+## Suoratoisto (synkroninen)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # rivinvaihto lopussa
+        print()  # newline at end
 ```
 
-## Suoratoisto (asynkronoitu)
+## Suoratoisto (asynkroninen)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Web-sovelluksen suoratoisto — tausta-frontend -muoto
+## Verkkosovelluksen suoratoisto — taustapalvelusta käyttöliittymään kulkeva muoto
 
-Kun siirrät web-sovellusta, joka suoratoistaa SSE/JSONL-viestejä frontendille, **taustan sarjoitusmuoto** muuttuu. Suunnittele uusi taustan tulostus säilyttämään frontendin olemassa olevat käyttökuviot, jotta frontend ei tarvitse muutoksia.
+Kun siirrät SSE-virtaa suoratoistavan verkkosovelluksen/JSONL-muotoon käyttöliittymää varten, **taustapalvelun sarjallistusmuoto** muuttuu. Suunnittele taustapalvelun uusi tulostemuoto niin, että käyttöliittymän nykyiset käyttötavat säilyvät eikä käyttöliittymää tarvitse muuttaa.
 
-**Ennen** — Chat Completions -tausta sarjoitti tyypillisesti jokaisen palan `choices[0]` sanakirjan:
+**Ennen** — Chat Completions -taustapalvelu sarjallisti yleensä kunkin osan `choices[0]` dict-muotoon:
 ```python
-# Vanha: sarjallistettu täydellinen valintasanakirja per lohko
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Frontend lukee: `response.delta.content` (syvä polku valintaobjektiin).
+Käyttöliittymä luki: `response.delta.content` (syvä polku choice-olioon).
 
-**Jälkeen** — Responses API -tausta tuottaa minimaalisen rakenteen, joka säilyttää saman frontendin käyttöpolun:
+**Jälkeen** — Responses API -taustapalvelu tuottaa minimaalisen muodon, joka säilyttää saman käyttöliittymän käyttämän polun:
 ```python
-# Uusi: lähetä vain se, mitä frontend tarvitsee
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Frontend lukee edelleen `response.delta.content` — **frontend ei tarvitse muutoksia**.
+Käyttöliittymä lukee edelleen `response.delta.content` — **käyttöliittymää ei tarvitse muuttaa**.
 
-> **Keskeinen oivallus**: Responses API:n suoratoiston rakenne (`event.type` + `event.delta`) on periaatteessa erilainen kuin Chat Completions (`chunk.choices[0].delta.content`). Mutta sinun tausta-frontend -sopimus on sinun määriteltävä. Muotoile taustan tulostus vastaamaan sitä, mitä frontend jo odottaa.
+> **Keskeinen huomio**: Responses API -suoratoiston muoto (`event.type` + `event.delta`) eroaa perustavanlaatuisesti Chat Completionsista (`chunk.choices[0].delta.content`). Taustapalvelun ja käyttöliittymän välinen sopimus on kuitenkin sinun määriteltävissäsi. Muotoile taustapalvelun tuloste vastaamaan käyttöliittymän nykyisiä odotuksia.
 
-## Suoratoiston tapahtumasarja
+## Suoratoiston tapahtumajärjestys
 
 Kun `stream: true`, API lähettää tapahtumat tässä järjestyksessä:
-1. `response.created` – vastausobjekti alustettu
-2. `response.in_progress` – generointi aloitettu
-3. `response.output_item.added` – tulosteen osa luotu
-4. `response.content_part.added` – sisällön osa aloitettu
-5. `response.output_text.delta` – tekstipalat (useita, jokaisella on `delta: string`)
-6. `response.output_text.done` – tekstin generointi valmis
-7. `response.content_part.done` – sisällön osa valmis
-8. `response.output_item.done` – tulosteosa valmis
-9. `response.completed` – koko vastaus valmis
+1. `response.created` – vastausolio alustetaan
+2. `response.in_progress` – generointi alkaa
+3. `response.output_item.added` – tulostekohde luodaan
+4. `response.content_part.added` – sisältöosa alkaa
+5. `response.output_text.delta` – tekstipalat (useita, kullakin on `delta: string`)
+6. `response.output_text.done` – tekstin generointi päättyy
+7. `response.content_part.done` – sisältöosa päättyy
+8. `response.output_item.done` – tulostekohde päättyy
+9. `response.completed` – koko vastaus valmistuu
 
-Perustekstisuoratoistossa käsittele vain `response.output_text.delta` (tekstipalojen käsittelyyn) ja `response.completed` (valmiin merkitsemiseen).
+Perustekstin suoratoistossa käsittele vain `response.output_text.delta` (tekstipaloille) ja `response.completed` (valmistumiselle).
 
-## Suoratoiston virheenkäsittely web-sovelluksissa
+## Suoratoistovirheiden käsittely verkkosovelluksissa
 
-Kun suoratoistat web-sovelluksessa, kiedo asynkroninen iteraatio `try/except`-lohkoon ja lähetä virheet JSON-muodossa, jotta frontend voi näyttää ne siististi (esim. nopeusrajoitukset, tilapäiset virheet):
+Kun suoratoistat verkkosovelluksessa, kääri asynkroninen iteraatio kohteeseen `try/except` ja palauta virheet JSON-muodossa, jotta käyttöliittymä voi näyttää ne hallitusti (esim. nopeusrajoitukset, tilapäiset virheet):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> **Miksi tämä on tärkeää**: Azure OpenAI palauttaa `429 Too Many Requests` nopeusrajoituksen aikana. Ilman `try/except`-lohkoa suoratoisto keskeytyy hiljaa. Lohkon kanssa frontend saa `{"error": "Too Many Requests"}` ja voi näyttää uudelleenyrityskehotuksen.
+> **Miksi tämä on tärkeää**: Azure OpenAI palauttaa `429 Too Many Requests` nopeusrajoituksen aikana. Ilman `try/except`, suoratoistovastaus lakkaa äänettömästi. Sen kanssa käyttöliittymä saa `{"error": "Too Many Requests"}` ja voi näyttää uudelleenyrityskehotteen.
 
-## Suoratoiston tapahtumatyyppit (Python SDK)
+## Suoratoiston tapahtumatyypit (Python SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
 ## Keskustelun muoto
 ```python
-# Vastausrajapinta tukee keskustelumuotoa syöte-taulukon avulla
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -293,9 +293,9 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## Sisällön suodattimen virheenkäsittely
+## Sisältösuodattimen virheiden käsittely
 
-Virhersturktuuuri muuttui Chat Completionsista Responses API:in.
+Virheen rungon rakenne muuttui siirryttäessä Chat Completionsista Responses API:in.
 
 Ennen (Chat Completions):
 ```python
@@ -314,11 +314,11 @@ except openai.APIError as error:
 ```
 
 Keskeiset erot:
-- `innererror`-kääre on **poistettu** — sisällön suodattimen tiedot ovat nyt `error.body`:n päällä.
-- `content_filter_result` (yksikkö) → `content_filters` (monikko-taulukko), joka sisältää `content_filter_results` (monikko) jokaisessa merkinnässä.
-- Jokainen merkintä `content_filters` sisältää `blocked`, `source_type` ja `content_filter_results` kategoriakohtaisine tietoineen (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` kääre **on poistettu** — sisältösuodattimen tiedot ovat nyt kohteen `error.body`.
+- `content_filter_result` (yksittäinen) → `content_filters` (monikkoarvoinen taulukko) joka sisältää `content_filter_results` (monikkomuotoisen) kunkin kohteen sisällä.
+- Jokainen kohteen `content_filters` sisältää `blocked`, `source_type`, sekä `content_filter_results` luokkakohtaiset tiedot (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Täysi Responses API:n sisällönsuodattimen virheen runkorakenne:
+Responses API -sisältösuodattimen virheen koko runkorakenne:
 ```json
 {
   "message": "The response was filtered...",
@@ -341,9 +341,9 @@ Täysi Responses API:n sisällönsuodattimen virheen runkorakenne:
 }
 ```
 
-## Raaka HTTP-siirtymä (requests/httpx)
+## Raaka-HTTP-siirtymä (requests/httpx)
 
-Jos sovellus kutsuu Azure OpenAI REST:iä suoraan ilman SDK:ta:
+Jos sovellus kutsuu Azure OpenAI REST -rajapintaa suoraan SDK:n sijaan:
 
 Ennen (Chat Completions):
 ```python
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Huom:** `output_text` on Python SDK:n `Response`-objektin kätevä attribuutti. Raaka REST JSON -vastaus ei sisällä päällimmäistä `output_text`-kenttää — teksti on kohdassa `output[0].content[0].text`.
+> **Huomautus**: `output_text` on Python SDK:n `Response` olion apuominaisuus. Raaka REST JSON -vastaus ei sisällä ylimmän tason `output_text` kenttää — teksti löytyy kohdasta `output[0].content[0].text`.
 
-## Monikierroksinen keskustelu
+## Monivuoroinen keskustelu
 ```python
-# Rakenna keskustelu Responses API:lla
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Lisää avustajan vastaus keskusteluun
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Jatka keskustelua
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Sisällön tyypitetyssä monikierroksisessa (eksplisiittinen `input_text`/`output_text`):
+Sisältötyypitetty monivuoroinen keskustelu (eksplisiittinen `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Monikierros `previous_response_id` avulla (vaihtoehto)
+### Monivuoroinen keskustelu käyttäen `previous_response_id` (vaihtoehto)
 
-Sen sijaan, että hallinnoisit keskustelua taulukossa itse, voit ketjuttaa vastauksia
-palvelinpuolella käyttämällä `previous_response_id`:tä. API tallentaa jokaisen vastauksen ja
-lisää automaattisesti aiemmat vuorot eteen.
+Sen sijaan, että hallinnoisit keskustelutaulukkoa itse, voit ketjuttaa vastaukset
+palvelinpuolella käyttäen `previous_response_id`. API tallentaa kunkin vastauksen ja
+liittää aiemmat vuorot automaattisesti alkuun.
 
 ```python
-# Ensimmäinen vuoro
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Seuraavat vuorot — lähetä vain uusi käyttäjän viesti + edellisen vastauksen tunniste
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Milloin käyttää kumpaa:**
+**Milloin mitäkin kannattaa käyttää:**
 
-| Lähestymistapa | Hyödyt | Haitat |
+| Lähestymistapa | Edut | Haitat |
 |---|---|---|
-| `input`-taulukko (manuaalinen) | Täysi hallinta historiasta; voi rajata/tiivistää; ei tarvetta palvelinpuolen tallennukselle (`store=False`) | Lisää koodia; hallinnoit taulukkoa itse |
-| `previous_response_id` | Yksinkertaisempi koodi; automaattinen ketjutus | Vaatii `store=True` (oletus); keskustelu tallennetaan palvelimelle; ei voi muokata historiaa vuorojen välillä |
+| `input` taulukko (manuaalinen) | Täysi hallinta historiasta; sitä voi lyhentää/tai tiivistää; palvelinpuolen tallennusta ei tarvita (`store=False`) | Enemmän koodia; hallinnoit taulukkoa itse |
+| `previous_response_id` | Yksinkertaisempi koodi; automaattinen ketjutus | Edellyttää `store=True` (oletusarvoista); keskustelu tallennetaan palvelinpuolelle; historiaa ei voi muokata vuorojen välillä |
 
-> **Siirtymismuistutus:** Useimmat Chat Completions -sovellukset hallinnoivat jo viestitaulukkoa itse, joten `input`-taulukkoon siirtyminen on suoraviivainen 1:1-muutos. Käytä `previous_response_id`:tä uudessa koodissa tai kun et tarvitse keskusteluhistorian muokkausta.
+> **Siirtymää koskeva huomautus:** Useimmat Chat Completions -sovellukset hallinnoivat jo omaa viestitaulukkoaan, joten siirtyminen kohteen `input` taulukkoon on suoraviivaisempi 1:1-siirtymä. Käytä kohdetta `previous_response_id` uudessa koodissa tai kun keskusteluhistoriaa ei tarvitse käsitellä.
 
 ## O-sarjan päättelymallit (o1, o3-mini, o3, o4-mini)
 
-O-sarjan malleilla on erityisiä parametrirajoituksia siirryttäessä Responses API:iin.
+O-sarjan malleilla on ainutlaatuisia parametrirajoituksia siirryttäessä Responses API:in.
 
-### Parametrien kartoitus o-sarjalle
+### O-sarjan parametrien vastaavuudet
 
-| Chat Completions (o-sarja) | Responses API | Huomautuksia |
+| Chat Completions (O-sarja) | Responses API | Huomautukset |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Aseta korkea arvo (4096+) — päättelytokenit lasketaan rajoitukseen |
-| `reasoning_effort` | `reasoning.effort` | Säilytä ennallaan, jos on (low/medium/high) |
-| `temperature` | Poista tai aseta `1` | O-sarja hyväksyy vain `1` |
-| `top_p` | Poista | Ei tuettu o-sarjalla |
+| `max_completion_tokens` | `max_output_tokens` | Aseta suureksi (4096+) — päättelytokenit lasketaan rajoitukseen |
+| `reasoning_effort` | `reasoning.effort` | Säilytä ennallaan, jos määritetty (matala/keskitaso/korkea) |
+| `temperature` | Poista tai aseta arvoon `1` | O-sarja hyväksyy vain arvon `1` |
+| `top_p` | Poista | Ei tuettu O-sarjassa |
 | `seed` | Poista | Ei tuettu Responses API:ssa |
 
-### O-sarjan ennen/jälkeen
+### O-sarja ennen/jälkeen
 
-Ennen (Chat Completions o-sarjalla):
+Ennen (Chat Completions O-sarjan malleilla):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Huom**: O-sarjan mallit voivat puskuroida tulosta päättelyn aikana ennen tekstideltan lähettämistä. Suoratoisto toimii silti, mutta ensimmäinen `response.output_text.delta` voi saapua pidemmän viiveen jälkeen verrattuna GPT-malleihin.
+> **Huomautus**: O-sarjan mallit saattavat puskuroida tulostetta päättelyn aikana ennen tekstidelta-arvojen lähettämistä. Suoratoisto toimii silti, mutta ensimmäinen `response.output_text.delta` tapahtuma voi saapua huomattavasti myöhemmin kuin GPT-malleilla.
 
-## Pääsy päättelytokeneihin
+## Päättelytokenien käyttäminen
 ```python
-# Päättelymallit käyttävät sisäistä päättelyä — voit nähdä, kuinka monta päättelytokenia käytettiin
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,7 +499,7 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Tärkeää**: Käytä `max_output_tokens=1000` (ei 50–200) ottaaksesi huomioon päättelymallien sisäisen päättelyn. Malli käyttää päättelytokeneita sisäisesti ennen lopullisen tulosteen generointia.
+> **Tärkeää**: Käytä arvoa `max_output_tokens=1000` (älä arvoa 50–200) jotta päättelymallien sisäinen päättelyprosessi tulee huomioiduksi. Malli käyttää päättelytokeneita sisäisesti ennen lopullisen tulosteen muodostamista.
 
 ## Rakenteinen tuloste — JSON Schema
 ```python
@@ -527,30 +527,30 @@ data = json.loads(resp.output_text)
 print(data["answer"])
 ```
 
-## Työkalun käyttö
+## Työkalujen käyttö
 
-- Määrittele funktiot `tools`-kentässä käyttäen **tasainen Responses API -formaatti** — `name`, `description` ja `parameters` ovat päällimmäisellä tasolla (ei `function`-avaimen alla).
-- Kun malli pyytää työkalun kutsua, suorita se sovelluksessasi ja sisällytä työkalun tulos seuraavaan pyyntöön `function_call_output`-kohteena `input`-sisällä.
-- Pidä skeemat minimalistisina; validoi syötteet ennen suoritusta.
-- Kun käytät `strict: true` -asetusta, kaikki ominaisuudet on listattava `required`-kohdassa ja `additionalProperties: false` on pakollinen.
+- Määritä funktiot kohteessa `tools` käyttäen **Responses API:n litteää muotoa** — `name`, `description`, ja `parameters` ylimmällä tasolla (älä sisäkkäin kohteen alla `function`).
+- Kun malli pyytää työkalun kutsumista, suorita se sovelluksessasi ja sisällytä työkalun tulos seuraavaan pyyntöön `function_call_output` kohteen sisällä `input`.
+- Pidä skeemat suppeina; validoi syötteet ennen suorittamista.
+- Kun käytät kohdetta `strict: true`, kaikki ominaisuudet on lueteltava kohteessa `required` ja `additionalProperties: false` on pakollinen.
 
-> **⚠️ `pydantic_function_tool()` ei ole yhteensopiva**: `openai.pydantic_function_tool()`-avustaja tuottaa edelleen vanhan Chat Completions -rakenteen (`{"type": "function", "function": {"name": ...}}`). Älä käytä sitä `responses.create()` kanssa. Määrittele työkaluskeemat manuaalisesti tai kirjoita wrapper tekemään output litteäksi.
+> **⚠️ `pydantic_function_tool()` ei ole yhteensopiva**: Kohde `openai.pydantic_function_tool()` apuohjelma muodostaa edelleen vanhan Chat Completionsin sisäkkäisen muodon (`{"type": "function", "function": {"name": ...}}`). Älä käytä sitä kohteen `responses.create()`kanssa. Määritä työkalujen skeemat itse tai kirjoita kääre, joka muuntaa tulosteen litteäksi.
 
-### Työkalun määrittelyformaatti
+### Työkalun määritysmuoto
 
-Responses API käyttää **tasapintaista** työkalumuotoa — `name`, `description`, `parameters` ovat ylimmällä tasolla (ei `function`-avaimen alla).
+Responses API käyttää **litteää** työkalumuotoa — `name`, `description`, `parameters` ovat ylimmän tason avaimia (eivät sisäkkäin kohteen alla `function`).
 
-**Ennen (Chat Completions — sisäinen):**
+**Ennen (Chat Completions — sisäkkäinen):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Jälkeen (Responses API — tasainen):**
+**Jälkeen (Responses API — litteä):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
 
-Täysi esimerkki:
+Koko esimerkki:
 ```python
 tools = [
     {
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-Kun käytössä `strict: true` (skeeman noudattaminen):
+Kohteen `strict: true` (skeeman pakotus):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Kaikki ominaisuudet TULEE luetella
-            "additionalProperties": False,   # Pakollinen tiukkaa tilaa varten
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Työkalun kutsun kahdensuuntainen käsittely (suorita ja palauta tulokset)
+### Työkalukutsun edestakainen käsittely (suorita ja palauta tulokset)
 
-Kun malli pyytää työkalun kutsua, käytä `response.output`-kohteita + `function_call_output` — **ei** Chat Completions -mallin `role: assistant` + `role: tool` -kuviota.
+Kun malli pyytää työkalukutsua, käytä kohteita `response.output` + `function_call_output` — **älä** Chat Completionsin `role: assistant` + `role: tool` mallia.
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Lisää mallin function_call-kohteet keskusteluun
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Suorita jokainen työkalu ja lisää tulokset
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Hanki lopullinen vastaus työkalujen tuloksilla
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Harjoitustyökalun kutsuesimerkit
+### Muutaman esimerkin työkalukutsut
 
-Kun annat harjoitusesimerkkejä työkalukutsuista `input`-kentässä, käytä `function_call` ja `function_call_output`-kohteita. ID:t pitää alkaa `fc_`:llä.
+Kun annat muutaman esimerkin työkalukutsuista kohteessa `input`, käytä kohteita `function_call` ja `function_call_output` . Tunnisteiden on alettava merkkijonolla `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Sisäänrakennetun verkkohakutoiminnon esimerkki
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -672,11 +672,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Kuvan syöttö
+## Kuvasyöte
 
-Kuvan sisältömuutokset muuttavat tyypin `image_url`:stä `input_image`:ksi, ja URL muuttuu sisäkkäisestä objektista tasaiseksi merkkijonoksi.
+Kuvan sisältökohteiden tyyppi muuttuu muodosta `image_url` muotoon `input_image`, ja URL muuttuu sisäkkäisestä oliosta litteäksi merkkijonoksi.
 
-### Kuvan syöttö — ennen (Chat Completions)
+### Kuvasyöte — ennen (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### Kuvan syöttö — jälkeen (Responses API, URL)
+### Kuvasyöte — jälkeen (Responses API, URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### Kuvan syöttö — jälkeen (Responses API, base64)
+### Kuvasyöte — jälkeen (Responses API, base64)
 ```python
 import base64
 
@@ -749,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Keskeiset muutokset**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (sisäkkäinen objekti) → `"image_url": "..."` (tasainen merkkijono — joko HTTPS-URL tai `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **Keskeiset muutokset**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (sisäkkäinen olio) → `"image_url": "..."` (litteä merkkijono — joko HTTPS-URL tai `data:image/...;base64,...` data-URI), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Microsoft Agent Framework (MAF) -siirtymä
+## Microsoft Agent Framework (MAF) siirtymä
 
-**Tarkista ensin MAF-versiosi** — siirtymä riippuu siitä, oletko MAF 1.0.0+ vai pre-1.0.0 beta/rc.
+**Tarkista ensin MAF-versiosi** — siirtymä riippuu siitä, käytätkö MAF-versiota 1.0.0+ vai sitä edeltävää beetaversiota/rc.
 
-Tarkistus: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+Tarkista näin: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-MAF 1.0.0+:ssa `OpenAIChatClient` **käyttää jo Responses API:a** — siirtymää ei tarvita.
+MAF-versiossa 1.0.0+, `OpenAIChatClient` **käyttää jo Responses API:a** — siirtymää ei tarvita.
 
-Jos koodikanta käyttää vanhaa `OpenAIChatCompletionClient` (käyttää `chat.completions.create`), vaihda se `OpenAIChatClient`:iin:
+Jos koodikannassa käytetään vanhaa `OpenAIChatCompletionClient` (joka käyttää kohdetta `chat.completions.create`), korvaa se kohteella `OpenAIChatClient`:
 
 Ennen:
 ```python
@@ -793,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF pre-1.0.0 (beta/rc julkaisut)
+### MAF ennen versiota 1.0.0 (beeta-/rc-julkaisut)
 
-Pre-1.0.0 MAF:ssa `OpenAIChatClient` käytti Chat Completionsia. Päivitä `agent-framework-openai>=1.0.0` versioon, jossa `OpenAIChatClient` käyttää oletuksena Responses API:a.
+MAF:n versioissa ennen 1.0.0:aa `OpenAIChatClient` käytti Chat Completionsia. Päivitä versioon `agent-framework-openai>=1.0.0` jossa `OpenAIChatClient` käytetään oletusarvoisesti Responses API:a.
 
-> **Huom:** `Agent`, `MCPStreamableHTTPTool` ja muut MAF API:t pysyvät muuttumattomina — ainoastaan client-luokan tuonti ja luonti muuttuvat.
+> **Huomautus**: Kohde `Agent`, `MCPStreamableHTTPTool`, ja muut MAF-rajapinnat pysyvät ennallaan — vain asiakasluokan tuonti ja alustaminen muuttuvat.
 
 ## LangChain (`langchain-openai`) siirtymä
 
-Lisää `use_responses_api=True` `ChatOpenAI()` konstruktorin argumentteihin. Päivitä myös viestien sisältösyöttö `.content` → `.text`.
+Lisää `use_responses_api=True` kohteeseen `ChatOpenAI()`. Päivitä myös viestin sisällön käyttö muodosta `.content` muotoon `.text`.
 
 Ennen:
 ```python
@@ -819,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... agentin kutsu ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -841,7 +841,7 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... agentin kutsu ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```

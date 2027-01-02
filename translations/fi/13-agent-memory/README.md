@@ -1,175 +1,175 @@
-# Muisti tekoälyagentteja varten 
-[![Agent Memory](../../../translated_images/fi/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# Muisti tekoälyagenteille 
+[![Agentin muisti](../../../translated_images/fi/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Kun puhutaan tekoälyagenttien ainutlaatuisista eduista, keskustellaan pääasiassa kahdesta asiasta: kyvystä kutsua työkaluja tehtävien suorittamiseksi ja kyvystä parantaa itseään ajan myötä. Muisti on itsensä parantavan agentin luomisen perusta, joka voi tarjota parempia kokemuksia käyttäjillemme.
+Tekoälyagenttien luomisen ainutlaatuisista eduista puhuttaessa esiin nostetaan yleensä kaksi asiaa: kyky kutsua työkaluja tehtävien suorittamiseksi ja kyky kehittyä ajan myötä. Muisti on perusta itseään kehittävien agenttien luomiselle, jotta voimme tarjota käyttäjillemme parempia kokemuksia.
 
-Tässä oppitunnissa tarkastelemme, mitä muisti tarkoittaa tekoälyagenteille ja kuinka voimme hallita sitä ja käyttää sitä sovellustemme hyödyksi.
+Tässä oppitunnissa tarkastelemme, mitä muisti tarkoittaa tekoälyagenteille, miten sitä voidaan hallita ja miten sitä voidaan hyödyntää sovellustemme eduksi.
 
 ## Johdanto
 
-Tässä oppitunnissa käsitellään:
+Tässä oppitunnissa käsitellään seuraavia aiheita:
 
-• **Tekoälyagentin muistin ymmärtäminen**: Mitä muisti on ja miksi se on keskeinen agentteja varten.
+• **Tekoälyagentin muistin ymmärtäminen**: Mitä muisti on ja miksi se on tärkeää agenteille.
 
-• **Muistin toteuttaminen ja tallentaminen**: Käytännön menetelmät muistikykenevyys lisäämiseksi tekoälyagentteihisi, keskittyen lyhyen ja pitkän aikavälin muistiin.
+• **Muistin toteuttaminen ja tallentaminen**: Käytännön menetelmiä muistitoimintojen lisäämiseen tekoälyagentteihin keskittyen lyhyt- ja pitkäkestoiseen muistiin.
 
-• **Tekoälyagenttien itseparantaminen**: Kuinka muisti mahdollistaa agenttien oppimisen aiemmista vuorovaikutuksista ja parantamisen ajan mittaan.
+• **Tekoälyagenttien saaminen kehittymään itsenäisesti**: Miten muisti auttaa agentteja oppimaan aiemmista vuorovaikutuksista ja kehittymään ajan myötä.
 
 ## Saatavilla olevat toteutukset
 
-Tämä oppitunti sisältää kaksi kattavaa muistikirjaopastusta:
+Tämä oppitunti sisältää kaksi kattavaa muistikirjaopasta:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Toteuttaa muistin käyttämällä Mem0:aa ja Azure AI Searchia Microsoft Agent Frameworkin kanssa
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Toteuttaa muistin Mem0:n ja Azure AI Searchin avulla Microsoft Agent Frameworkissa
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Toteuttaa jäsennellyn muistin käyttämällä Cogneeta, itsestään rakentuva tietämyskaavio upotusten pohjalta, kaavion visualisointi ja älykäs haku
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Toteuttaa rakenteisen muistin Cognee-sovelluksella: rakentaa automaattisesti upotuksiin perustuvan tietämysgraafin, visualisoi graafin ja hakee tietoa älykkäästi
 
 ## Oppimistavoitteet
 
-Oppitunnin suorittamisen jälkeen osaat:
+Oppitunnin suoritettuasi osaat:
 
-• **Erotella erilaiset tekoälyagentin muistin tyypit**, mukaan lukien työmuisti, lyhytaikainen ja pitkäaikainen muisti sekä erikoistuneet muodot kuten persoonamuisti ja episodimuisti.
+• **erottaa toisistaan tekoälyagenttien eri muistityypit**, kuten työmuistin, lyhytkestoisen muistin ja pitkäkestoisen muistin sekä erikoistuneet muodot, kuten persoonamuistin ja episodisen muistin.
 
-• **Toteuttaa ja hallita lyhytaikaista ja pitkäaikaista muistia tekoälyagenteille** käyttämällä Microsoft Agent Frameworkia, hyödyntäen työkaluja kuten Mem0, Cognee, Whiteboard-muisti ja integrointi Azure AI Searchiin.
+• **toteuttaa ja hallita tekoälyagenttien lyhyt- ja pitkäkestoista muistia** Microsoft Agent Frameworkin avulla hyödyntäen työkaluja, kuten Mem0, Cognee ja Whiteboard-muisti, sekä integroimalla ne Azure AI Searchiin.
 
-• **Ymmärtää itseään parantavien tekoälyagenttien periaatteet** ja kuinka vahvat muistinhallintajärjestelmät edesauttavat jatkuvaa oppimista ja sopeutumista.
+• **ymmärtää itseään kehittävien tekoälyagenttien taustalla olevat periaatteet** ja sen, miten vankat muistinhallintajärjestelmät edistävät jatkuvaa oppimista ja mukautumista.
 
 ## Tekoälyagentin muistin ymmärtäminen
 
-Ydinsisältönä **tekoälyagentin muisti viittaa mekanismeihin, joiden avulla agentit voivat säilyttää ja hakea tietoa**. Tämä tieto voi olla keskustelun yksityiskohtia, käyttäjän mieltymyksiä, aiempia toimintoja tai jopa opittuja malleja.
+Pohjimmiltaan **tekoälyagenttien muistilla tarkoitetaan mekanismeja, joiden avulla ne voivat säilyttää ja palauttaa mieleen tietoja**. Nämä tiedot voivat olla keskustelun yksityiskohtia, käyttäjän mieltymyksiä, aiempia toimia tai jopa opittuja malleja.
 
-Ilman muistia tekoälysovellukset ovat usein tilattomia, mikä tarkoittaa, että jokainen vuorovaikutus aloitetaan alusta eikä aiempaa kontekstia tai mieltymyksiä muisteta.
+Ilman muistia tekoälysovellukset ovat usein tilattomia, eli jokainen vuorovaikutus alkaa alusta. Tämä johtaa toisteiseen ja turhauttavaan käyttökokemukseen, jossa agentti ”unohtaa” aiemman kontekstin tai mieltymykset.
 
-### Miksi muisti on tärkeää?
+### Miksi muisti on tärkeä?
 
-Agentin älykkyys liittyy syvästi kykyynsä muistaa ja hyödyntää aiempaa tietoa. Muistin avulla agentit voivat olla:
+Agentin älykkyys liittyy vahvasti sen kykyyn palauttaa mieleen aiempia tietoja ja hyödyntää niitä. Muistin ansiosta agentit voivat olla:
 
-• **Pohdiskelevia**: Oppimassa aiemmista toiminnoista ja tuloksista.
+• **Pohdiskelevia**: Oppia aiemmista toimista ja niiden tuloksista.
 
-• **Vuorovaikutteisia**: Ylläpitämään kontekstia käynnissä olevan keskustelun aikana.
+• **Vuorovaikutteisia**: Säilyttää kontekstin jatkuvan keskustelun ajan.
 
-• **Proaktiivisia ja reaktiivisia**: Ennakoimaan tarpeita tai vastaamaan tilanteen mukaan historiatiedon perusteella.
+• **Aloitteellisia ja reaktiivisia**: Ennakoida tarpeita tai vastata asianmukaisesti aiempien tietojen perusteella.
 
-• **Autonomisia**: Toimimaan itsenäisemmin hyödyntämällä tallennettua tietoa.
+• **Itsenäisiä**: Toimia itsenäisemmin hyödyntämällä tallennettua tietoa.
 
-Muistin toteuttamisen tavoitteena on tehdä agenteista **luotettavampia ja kykenevämpiä**.
+Muistin toteuttamisen tavoitteena on tehdä agenteista entistä **luotettavampia ja kyvykkäämpiä**.
 
-### Muistin tyypit
+### Muistityypit
 
 #### Työmuisti
 
-Ajattele työmuistia muistilappuna, jota agentti käyttää yhdessä meneillään olevassa tehtävässä tai ajatteluprosessissa. Se pitää hallussaan välittömän tiedon, joka tarvitaan seuraavaan vaiheeseen.
+Ajattele sitä muistilappuna, jota agentti käyttää yksittäisen käynnissä olevan tehtävän tai ajatusprosessin aikana. Se sisältää välittömät tiedot, joita tarvitaan seuraavan vaiheen laskemiseen.
 
-Tekoälyagenteilla työmuisti tallentaa yleensä olennaisimmat tiedot keskustelusta, vaikka koko chat-historia olisi pitkä tai katkaistu. Keskitytään keskeisiin elementteihin kuten vaatimukset, ehdotukset, päätökset ja toiminnot.
+Tekoälyagenteilla työmuistiin tallentuu usein keskustelun olennaisin sisältö, vaikka koko keskusteluhistoria olisi pitkä tai sitä olisi lyhennetty. Työmuisti keskittyy poimimaan keskeiset asiat, kuten vaatimukset, ehdotukset, päätökset ja toimet.
 
-**Työmuistin esimerkki**
+**Esimerkki työmuistista**
 
-Matkavarausagentissa työmuisti voisi tallentaa käyttäjän nykyisen pyynnön, kuten "Haluan varata matkan Pariisiin". Tämä erityinen vaatimus pidetään agentin välittömässä kontekstissa, ohjaamaan nykyistä vuorovaikutusta.
+Matkanvarausagentin työmuistiin voidaan tallentaa käyttäjän nykyinen pyyntö, esimerkiksi ”Haluan varata matkan Pariisiin”. Tämä nimenomainen vaatimus säilytetään agentin välittömässä kontekstissa nykyisen vuorovaikutuksen ohjaamiseksi.
 
-#### Lyhytaikainen muisti
+#### Lyhytkestoinen muisti
 
-Tämä muistin tyyppi säilyttää tietoa yhden keskustelun tai istunnon ajan. Se on nykyisen chatin konteksti, jonka avulla agentti voi viitata aiempiin vuorovaikutuksen vaiheisiin.
+Tällainen muisti säilyttää tietoja yhden keskustelun tai istunnon ajan. Se muodostaa nykyisen keskustelun kontekstin, jonka avulla agentti voi viitata keskustelun aiempiin vuoroihin.
 
-[Microsoft Agent Framework](https://github.com/microsoft/agent-framework) Python SDK:n esimerkeissä tämä vastaa `AgentSession`-oliota, joka luodaan `agent.create_session()` -funktiolla. Istunto toimii kehyksen sisäisenä lyhytaikaisena muistina: se pitää keskustelukontekstia saatavilla kun samaa istuntoa käytetään uudelleen, mutta tätä kontekstia ei säilytetä istunnon päätyttyä tai sovelluksen uudelleenkäynnistyksessä. Pitkäaikaiseen muistiin tallennetaan faktat ja mieltymykset, jotka pitää säilyttää istuntojen yli, yleensä tietokannan, vektori-indeksin tai muun pysyvän tallennustilan avulla.
+Esimerkiksi [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) in Python SDK:n esimerkeissä tämä vastaa `AgentSession`, joka luodaan kohteella `agent.create_session()`. Istunto on kehyksen sisäinen lyhytkestoinen muisti: se pitää keskustelun kontekstin saatavilla, kun samaa istuntoa käytetään uudelleen, mutta konteksti ei säily istunnon päättyessä tai sovelluksen käynnistyessä uudelleen. Käytä pitkäkestoista muistia tiedoille ja mieltymyksille, joiden on säilyttävä istuntojen välillä. Se toteutetaan yleensä tietokannan, vektori-indeksin tai muun pysyvän tallennuspaikan avulla.
 
-**Lyhytaikaisen muistin esimerkki**
+**Esimerkki lyhytkestoisesta muistista**
 
-Jos käyttäjä kysyy: "Paljonko lento Pariisiin maksaa?" ja sen jälkeen jatkaa: "Entä majoitus sinne?", lyhytaikainen muisti varmistaa, että agentti tietää "sinne" viittaavan "Pariisiin" samassa keskustelussa.
+Jos käyttäjä kysyy ”Paljonko lento Pariisiin maksaisi?” ja jatkaa sitten kysymällä ”Entä majoitus siellä?”, lyhytkestoinen muisti auttaa agenttia ymmärtämään, että ”siellä” tarkoittaa ”Pariisissa” saman keskustelun aikana.
 
-#### Pitkäaikainen muisti
+#### Pitkäkestoinen muisti
 
-Tämä on tietoa, joka säilyy useiden keskustelujen tai istuntojen ajan. Se antaa agentille mahdollisuuden muistaa käyttäjän mieltymykset, aiemmat vuorovaikutukset tai yleisen tiedon pitkällä aikavälillä. Tämä on tärkeää henkilökohtaisessa palvelussa.
+Nämä tiedot säilyvät useiden keskustelujen tai istuntojen ajan. Niiden ansiosta agentit voivat muistaa käyttäjän mieltymyksiä, aiempia vuorovaikutuksia tai yleistä tietoa pitkällä aikavälillä. Tämä on tärkeää personoinnin kannalta.
 
-**Pitkäaikaisen muistin esimerkki**
+**Esimerkki pitkäkestoisesta muistista**
 
-Pitkäaikainen muisti voisi tallentaa tiedon, että "Ben pitää hiihtämisestä ja ulkoilusta, hän tykkää kahvista vuoristonäkymällä ja haluaa välttää vaativia hiihtorinteitä aiemman vamman vuoksi". Tämä tieto, opittu aiemmista vuorovaikutuksista, vaikuttaa suosituksiin tulevissa matkan suunnittelun istunnoissa, tehden niistä hyvin henkilökohtaisia.
+Pitkäkestoiseen muistiin voidaan tallentaa esimerkiksi, että ”Ben pitää laskettelusta ja ulkoilusta, nauttii kahvista vuoristonäkymän äärellä ja haluaa välttää vaativia laskettelurinteitä aiemman loukkaantumisen vuoksi”. Aiemmista vuorovaikutuksista opitut tiedot vaikuttavat suosituksiin tulevilla matkan suunnittelukerroilla ja tekevät niistä erittäin henkilökohtaisia.
 
 #### Persoonamuisti
 
-Tämä erikoistunut muistityyppi auttaa agenttia kehittämään johdonmukaisen "persoonallisuuden" tai "hahmon". Se antaa agentille mahdollisuuden muistaa tietoja itsestään tai roolistaan, tehden vuorovaikutuksesta sujuvampaa ja tarkennettua.
+Tämä erikoistunut muistityyppi auttaa agenttia kehittämään johdonmukaisen ”persoonallisuuden” tai ”roolin”. Sen avulla agentti voi muistaa itseään tai sille tarkoitettua roolia koskevia yksityiskohtia, mikä tekee vuorovaikutuksesta sujuvampaa ja kohdennetumpaa.
 
-**Persoonamuistin esimerkki**
-Jos matkatoimisto on suunniteltu olemaan "asiantunteva hiihtosuunnittelija", persoonamuisti voi vahvistaa tätä roolia vaikuttaen vastauksiin asiantuntijan äänensävyllä ja tiedoilla.
+**Esimerkki persoonamuistista**
+Jos matka-agentti on suunniteltu ”asiantuntevaksi laskettelumatkojen suunnittelijaksi”, persoonamuisti voi vahvistaa tätä roolia ja ohjata vastauksia asiantuntijan sävyn ja tietämyksen mukaisiksi.
 
-#### Työnkulku-/episodimuisti
+#### Työnkulku/Episodinen muisti
 
-Tämä muisti tallentaa agentin tekemien vaiheiden sarjan monimutkaisessa tehtävässä, mukaan lukien onnistumiset ja epäonnistumiset. Se on kuin muistaa tiettyjä "jaksoja" tai aiempia kokemuksia oppiakseen niistä.
+Tämä muisti tallentaa agentin suorittamien vaiheiden järjestyksen monimutkaisen tehtävän aikana, mukaan lukien onnistumiset ja epäonnistumiset. Se on kuin tiettyjen ”episodien” tai aiempien kokemusten muistamista niistä oppimista varten.
 
-**Episodimuistin esimerkki**
+**Esimerkki episodisesta muistista**
 
-Jos agentti yritti varata tietyn lennon, mutta yritys epäonnistui saatavuusongelman vuoksi, episodimuisti voisi tallentaa tämän epäonnistumisen, antaen agentille mahdollisuuden kokeilla vaihtoehtoisia lentoja tai tiedottaa käyttäjälle asiasta paremmin seuraavalla yrityksellä.
+Jos agentti yritti varata tietyn lennon mutta varaus epäonnistui saatavuuden puuttumisen vuoksi, episodinen muisti voi tallentaa epäonnistumisen. Näin agentti voi yrittää varata vaihtoehtoisen lennon tai kertoa ongelmasta käyttäjälle paremmin perustellusti seuraavalla yrityksellä.
 
-#### Entiteettimuisti
+#### Kohdemuisti
 
-Tämä sisältää keskeisten entiteettien (kuten ihmisten, paikkojen tai esineiden) ja tapahtumien poiminnan ja muistamisen keskusteluista. Se antaa agentin rakentaa jäsennellyn ymmärryksen käsitellyistä keskeisistä elementeistä.
+Tähän sisältyy tiettyjen kohteiden, (kuten ihmisten, paikkojen tai asioiden,) ja tapahtumien poimiminen ja muistaminen keskusteluista. Sen avulla agentti voi muodostaa jäsennellyn käsityksen keskustelun keskeisistä asioista.
 
-**Entiteettimuistin esimerkki**
+**Esimerkki kohdemuistista**
 
-Keskustelusta aiemmasta matkasta agentti saattaa poimia "Pariisin", "Eiffel-tornin" ja "illallisen Le Chat Noir -ravintolassa" entiteeteiksi. Tulevassa vuorovaikutuksessa agentti voisi muistaa "Le Chat Noir":n ja tarjoutua tekemään uuden varauksen sinne.
+Aiemmasta matkasta käydystä keskustelusta agentti voi poimia kohteiksi ”Pariisin”, ”Eiffel-tornin” ja ”illallisen Le Chat Noir -ravintolassa”. Tulevassa keskustelussa agentti voi muistaa ”Le Chat Noirin” ja tarjoutua tekemään sinne uuden pöytävarauksen.
 
-#### Jäsennelty RAG (Retrieval Augmented Generation)
+#### Rakenteinen RAG (RAG eli hakua hyödyntävä generointi)
 
-Vaikka RAG on laajempi tekniikka, "Jäsennelty RAG" korostetaan tehokkaana muistiteknologiana. Se poimii tiivistä, jäsenneltyä tietoa eri lähteistä (keskustelut, sähköpostit, kuvat) ja käyttää sitä vastausten tarkkuuden, haun ja nopeuden parantamiseen. Toisin kuin klassinen RAG, joka perustuu pelkkään semanttiseen samankaltaisuuteen, Jäsennelty RAG käyttää tiedon sisäistä rakennetta.
+Vaikka RAG on laajempi tekniikka, ”rakenteinen RAG” on merkittävä tehokkaana muistiteknologiana. Se poimii tiivistä, rakenteista tietoa erilaisista lähteistä, (kuten keskusteluista, sähköposteista ja kuvista,) ja käyttää sitä parantamaan vastausten tarkkuutta, kattavuutta ja nopeutta. Toisin kuin perinteinen RAG, joka perustuu yksinomaan semanttiseen samankaltaisuuteen, rakenteinen RAG hyödyntää tiedon luontaista rakennetta.
 
-**Jäsennetyn RAG:in esimerkki**
+**Esimerkki rakenteisesta RAGista**
 
-Pelkkien avainsanojen vastaamisen sijaan Jäsennelty RAG voisi purkaa lentotiedot (kohde, päivämäärä, aika, lentoyhtiö) sähköpostista ja tallentaa ne jäsennellyllä tavalla. Tämä mahdollistaa tarkat haut kuten "Mikä lento varasin Pariisiin tiistaina?"
+Sen sijaan, että rakenteinen RAG vain etsisi vastaavia avainsanoja, se voi jäsentää lennon tiedot, (kuten määränpään, päivämäärän, kellonajan ja lentoyhtiön,) sähköpostista ja tallentaa ne rakenteisessa muodossa. Näin voidaan esittää tarkkoja kysymyksiä, kuten ”Minkä lennon varasin Pariisiin tiistaina?”
 
 ## Muistin toteuttaminen ja tallentaminen
 
-Muistin toteuttaminen tekoälyagenteille sisältää järjestelmällisen prosessin, joka sisältää **muistinhallinnan**: tiedon luomisen, tallentamisen, hakemisen, integroinnin, päivittämisen ja jopa "unohtamisen" (tai poistamisen). Hakeminen on erityisen tärkeä osa.
+Muistin toteuttamiseen tekoälyagenteissa kuuluu järjestelmällinen prosessi **muistin hallitsemiseksi,**, johon sisältyy tietojen luominen, tallentaminen, hakeminen, integrointi, päivittäminen ja jopa ”unohtaminen” (eli poistaminen) Muistista hakeminen on erityisen tärkeää.
 
-### Erikoistuneet muistit työkalut
+### Erikoistuneet muistin työkalut
 
 #### Mem0
 
-Yksi tapa tallentaa ja hallita agentin muistia on käyttää erikoistuneita työkaluja kuten Mem0. Mem0 toimii pysyvänä muistikerroksena, jonka avulla agentit voivat muistella olennaisia vuorovaikutuksia, tallentaa käyttäjän mieltymyksiä ja tosiasiallista kontekstia sekä oppia onnistumisista ja epäonnistumisista ajan myötä. Ajatus on, että tilattomat agentit muuttuvat tilallisiksi.
+Yksi tapa tallentaa ja hallita agentin muistia on käyttää erikoistuneita työkaluja, kuten Mem0:aa. Mem0 toimii pysyvänä muistikerroksena, jonka avulla agentit voivat palauttaa mieleen olennaisia vuorovaikutuksia, tallentaa käyttäjän mieltymyksiä ja tosiasioihin perustuvaa kontekstia sekä oppia ajan mittaan onnistumisista ja epäonnistumisista. Ajatuksena on muuttaa tilattomat agentit tilallisiksi.
 
-Se toimii **kaksivaiheisella muistiputkella: poiminta ja päivitys**. Ensin viestit, jotka lisätään agentin ketjuun, lähetetään Mem0-palveluun, joka käyttää suurta kielimallia (LLM) keskusteluhistorian tiivistämiseen ja uusien muistojen poimimiseen. Sen jälkeen LLM-ohjattu päivitysvaihe päättää, lisätäänkö, muokataanko tai poistetaanko nämä muistot, tallentaen ne hybridi tietokantaan, joka voi sisältää vektori-, graafi- ja avain-arvo -tietokantoja. Tämä järjestelmä tukee myös erilaisia muistityyppejä ja voi integroida graafimuistin hallitsemaan entiteettien välisiä suhteita.
+Se toimii **kaksivaiheisen muistiputken avulla: poiminta ja päivitys.**. Ensin agentin keskustelusäikeeseen lisätyt viestit lähetetään Mem0-palveluun, joka käyttää suurta kielimallia ((LLM)) keskusteluhistorian tiivistämiseen ja uusien muistojen poimimiseen. Tämän jälkeen LLM-pohjainen päivitysvaihe määrittää, lisätäänkö, muokataanko vai poistetaanko näitä muistoja, ja tallentaa ne hybriditietovarastoon, johon voi sisältyä vektori-, graafi- ja avain-arvotietokantoja. Järjestelmä tukee myös erilaisia muistityyppejä ja voi hyödyntää graafimuistia kohteiden välisten suhteiden hallintaan.
 
 #### Cognee
 
-Toinen tehokas lähestymistapa on käyttää **Cogneeta**, avoimen lähdekoodin semanttista muistia tekoälyagenteille, joka muuntaa rakenteellista ja rakenteetonta dataa kyselykelpoisiksi tietämyskaavioiksi, joita tukee upotukset. Cognee tarjoaa **kaksikerroksisen arkkitehtuurin**, joka yhdistää vektorihakemisen graafisuhteisiin, mahdollistaen agenttien ymmärtää paitsi mitä tieto on samankaltaista, myös miten käsitteet liittyvät toisiinsa.
+Toinen tehokas lähestymistapa on käyttää **Cognee-sovellusta,**, tekoälyagenteille tarkoitettua avoimen lähdekoodin semanttista muistia, joka muuntaa rakenteiset ja rakenteettomat tiedot upotuksiin perustuviksi kyseltäviksi tietämysgraafeiksi. Cognee tarjoaa **kahden tallennuspaikan arkkitehtuurin,** jossa yhdistyvät vektorien samankaltaisuushaku ja graafien suhteet. Näin agentit ymmärtävät paitsi sen, mitkä tiedot ovat samankaltaisia, myös sen, miten käsitteet liittyvät toisiinsa.
 
-Se loistaa **hybridihakemisessa**, joka yhdistelee vektorisamanlaisuutta, graafirakennetta ja LLM-päättelyä - raakapoiminnasta graafitietoiseen kysymysten ratkaisuun. Järjestelmä ylläpitää **elävää muistia**, joka kehittyy ja kasvaa mutta pysyy kyselykelpoisena yhtenä yhdistettynä kaaviona, tukien sekä lyhytaikaista istuntokontekstia että pitkäaikaista pysyvää muistia.
+Sen vahvuuksiin kuuluu **hybridihaut,** joissa yhdistyvät vektorien samankaltaisuus, graafirakenne ja LLM-päättely: raakadatasta poimittujen osien hausta graafit huomioivaan kysymyksiin vastaamiseen. Järjestelmä ylläpitää **elävää muistia,** joka kehittyy ja kasvaa mutta pysyy kyseltävissä yhtenä yhdistettynä graafina ja tukee sekä lyhytkestoista istuntokontekstia että pitkäkestoista pysyvää muistia.
 
-Cognee-muistikirjaopastus ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) havainnollistaa tämän yhtenäisen muistikerroksen rakentamista käytännön esimerkkien avulla, joissa eri datalähteitä sisään syötetään, tietämyskaavio visualisoidaan ja kyselyitä tehdään erilaisilla hakumenetelmillä, jotka on räätälöity tiettyjen agenttitarpeiden mukaan.
+Cognee-muistikirjaopas ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) havainnollistaa tämän yhtenäisen muistikerroksen rakentamista käytännön esimerkein. Niissä käsitellään erilaisten tietolähteiden tuomista järjestelmään, tietämysgraafin visualisointia ja kyselyjen tekemistä eri hakustrategioilla, jotka on räätälöity agenttien tarpeisiin.
 
-### Muistin tallentaminen RAG:lla
+### Muistin tallentaminen RAGin avulla
 
-Erityistyökalujen kuten Mem0 lisäksi voit hyödyntää vankkoja hakupalveluita kuten **Azure AI Searchia muistojen tallentamisen ja hakemisen taustajärjestelmänä**, erityisesti jäsennetylle RAG:lle.
+Erikoistuneiden muistityökalujen, kuten Mem0:n, lisäksi voit hyödyntää tehokkaita hakupalveluja, kuten **Azure AI Searchia muistojen tallentamisen ja hakemisen taustajärjestelmänä,**, erityisesti rakenteista RAGia varten.
 
-Tämä antaa mahdollisuuden perustaa agentin vastaukset omiin tietoihisi varmistaen osuvammat ja tarkemmat vastaukset. Azure AI Search voi tallentaa käyttäjäkohtaisia matkamuistoja, tuotekatalogeja tai muuta erityisalaista tietoa.
+Näin agentin vastaukset voidaan ankkuroida omiin tietoihisi, mikä varmistaa niiden paremman olennaisuuden ja tarkkuuden. Azure AI Searchia voidaan käyttää käyttäjäkohtaisten matkamuistojen, tuoteluetteloiden tai minkä tahansa muun toimialakohtaisen tiedon tallentamiseen.
 
-Azure AI Search tukee ominaisuuksia kuten **Jäsennelty RAG**, joka loistaa tiiviin, jäsennetyn tiedon poiminnassa ja haussa suurista tietokokonaisuuksista kuten keskusteluhistoriat, sähköpostit tai kuvat. Tämä tarjoaa "yliluonnollisen tarkkuuden ja haun" verrattuna perinteisiin tekstin paloitteluun ja upotuksiin.
+Azure AI Search tukee esimerkiksi **rakenteista RAGia,**, joka soveltuu erinomaisesti tiiviin, rakenteisen tiedon poimimiseen ja hakemiseen suurista aineistoista, kuten keskusteluhistorioista, sähköposteista tai jopa kuvista. Tämä tarjoaa perinteiseen tekstin osiin jakamiseen ja upotuksiin perustuvaan lähestymistapaan verrattuna ”yli-inhimillistä tarkkuutta ja kattavuutta”.
 
-## Tekoälyagenttien itseparantaminen
+## Tekoälyagenttien saaminen kehittymään itsenäisesti
 
-Yleinen malli itseparantaville agenteille sisältää **"tietämysagentin"** käyttöönoton. Tämä erillinen agentti tarkkailee varsinaisen agentin ja käyttäjän välistä pääkeskustelua. Sen rooli on:
+Itseään kehittävien agenttien yleisessä toimintamallissa otetaan käyttöön erillinen **"tietämysagentti."**. Tämä erillinen agentti tarkkailee käyttäjän ja ensisijaisen agentin välistä keskustelua. Sen tehtävänä on:
 
-1. **Tunnistaa arvokas tieto**: Selvittää, kannattaako jokin keskustelun osa tallentaa yleisenä tietona tai tiettynä käyttäjän mieltymyksenä.
+1. **Tunnistaa arvokasta tietoa**: Määrittää, kannattaako jokin keskustelun osa tallentaa yleiseksi tiedoksi tai käyttäjän erityiseksi mieltymykseksi.
 
-2. **Uuttaminen ja tiivistäminen**: Erotella keskustelun oleellinen oppi tai mieltymys.
+2. **Poimia ja tiivistää**: Tiivistää keskustelusta olennainen opittu asia tai mieltymys.
 
-3. **Tallentaminen tietämyspohjaan**: Säilyttää poimittu tieto, usein vektoritietokannassa, jotta se voidaan hakea myöhemmin.
+3. **Tallentaa tiedot tietämyskantaaan**: Säilyttää poimitut tiedot, usein vektoritietokannassa, jotta niitä voidaan hakea myöhemmin.
 
-4. **Lisätä tuleviin hakuihin**: Kun käyttäjä tekee uuden haun, tietämysagentti hakee relevantin tallennetun tiedon ja liittää sen käyttäjän kehotteeseen, tarjoten tärkeän kontekstin pääagentille (samankaltainen kuin RAG).
+4. **Täydentää tulevia kyselyjä**: Kun käyttäjä aloittaa uuden kyselyn, tietämysagentti hakee olennaiset tallennetut tiedot ja lisää ne käyttäjän kehotteeseen antaen ensisijaiselle agentille tärkeää kontekstia (RAGin tapaan).
 
-### Muistin optimoinnit
+### Muistin optimointi
 
-• **Viiveen hallinta**: Välttää hidastamasta käyttäjävuorovaikutuksia käyttämällä aluksi halvempi ja nopeampi malli nopeasti tarkistamaan, onko tieto tallentamisen tai haun arvoista, käyttämällä monimutkaisempaa poiminta-/hakuprosessia vain tarvittaessa.
+• **Viiveen hallinta**: Käyttäjän vuorovaikutuksen hidastumisen välttämiseksi voidaan aluksi käyttää edullisempaa ja nopeampaa mallia tarkistamaan nopeasti, kannattaako tieto tallentaa tai hakea. Monimutkaisempaa poiminta-/tai hakuprosessia käytetään vain tarvittaessa.
 
-• **Tietämyskantan ylläpito**: Kasvavassa tietämyskannassa harvemmin käytetyt tiedot voidaan siirtää "kylmäsäilytykseen" kustannusten hallintaamiseksi.
+• **Tietämyskannan ylläpito**: Kasvavan tietämyskannan harvemmin käytetyt tiedot voidaan siirtää ”kylmäsäilytykseen” kustannusten hallitsemiseksi.
 
 ## Onko sinulla lisää kysymyksiä agentin muistista?
 
-Liity [Microsoft Foundry Discordiin](https://discord.com/invite/ATgtXmAS5D) tavata muita oppijoita, osallistua toimistotunteihin ja saada vastaukset tekoälyagenttien kysymyksiisi.
+Liity palveluun [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ja tapaa muita oppijoita, osallistu päivystysaikoihin ja saat vastauksia tekoälyagentteja koskeviin kysymyksiisi.
 ## Edellinen oppitunti
 
-[Konstekstin suunnittelu tekoälyagenteille](../12-context-engineering/README.md)
+[Kontekstin suunnittelu tekoälyagenteille](../12-context-engineering/README.md)
 
 ## Seuraava oppitunti
 
-[Microsoft Agent Frameworkin tutkiminen](../14-microsoft-agent-framework/README.md)
+[Tutustu Microsoft Agent Frameworkiin](../14-microsoft-agent-framework/README.md)
 
 ---
 

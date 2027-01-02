@@ -1,10 +1,10 @@
-# Migrasi Infrastruktur Ujian
+# Pemindahan Infrastruktur Ujian
 
-Apabila memindahkan kodbase daripada Chat Completions kepada Responses API, **ujian rosak dengan cara yang boleh diramal**. Rujukan ini merangkumi apa yang perlu diperbaiki.
+Apabila memindahkan pangkalan kod daripada Chat Completions kepada Responses API, **ujian rosak dengan cara yang boleh dijangka**. Rujukan ini merangkumi perkara yang perlu dibetulkan.
 
 ---
 
-## Memalsukan Streaming Responses (Python pytest)
+## Memalsukan Respons Penstriman (Python pytest)
 
 ### Kelas mock teras
 
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Kekalkan ruang kosong: tambah ruang di hadapan semua perkataan kecuali yang pertama
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Menyampaikan mock responses berdasarkan kandungan mesej
+### Menghalakan respons mock berdasarkan kandungan mesej
 
-Aplikasi sebenar memberikan jawapan berbeza berdasarkan prompt. Hantar berdasarkan `input` (bukan `messages`):
+Aplikasi sebenar memberikan jawapan yang berbeza berdasarkan prompt. Halakan berdasarkan `input` (bukan `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # API Respon menggunakan 'input' bukan 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -56,20 +56,20 @@ async def mock_acreate(*args, **kwargs):
 
 ### Laluan monkeypatch
 
-| Jenis Klien | Laluan Monkeypatch |
+| Jenis klien | Laluan monkeypatch |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (sync) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (segerak) | `openai.resources.responses.Responses.create` |
 
 > **Sebelum** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **Selepas** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Contoh lengkap fixture
+### Contoh fixture lengkap
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... kelas MockResponseEvent dan AsyncResponseIterator di sini ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. Kemas kini mock fixtures
+## 1. Kemas kini fixture mock
 
-Gantikan mock berdasarkan `ChatCompletionChunk` dengan corak `MockResponseEvent` / `AsyncResponseIterator` di atas. Perubahan utama:
+Gantikan `ChatCompletionChunk`berasaskan mock dengan `MockResponseEvent` / `AsyncResponseIterator` corak di atas. Perubahan utama:
 
-| Sebelum (mock Chat Completions) | Selepas (mock Responses) |
+| Sebelum (Mock Chat Completions) | Selepas (Mock Responses) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
 | `finish_reason="stop"` dalam chunk | `event.type == "response.completed"` |
-| chunk khusus Azure `prompt_filter_results` | Buang sepenuhnya |
-| hasil penapisan kandungan khusus Azure per pilihan | Buang sepenuhnya |
+| Khusus Azure `prompt_filter_results` chunk | Buang sepenuhnya |
+| Khusus Azure `content_filter_results` bagi setiap pilihan | Buang sepenuhnya |
 | `kwargs.get("messages")` dalam mock | `kwargs.get("input")` dalam mock |
 
 ---
 
 ## 2. Kemas kini snapshot / fail golden
 
-Jika suite ujian menggunakan ujian snapshot (contohnya, `pytest-snapshot`, syrupy, atau snapshot JSONL hasil tangan), bentuk output yang dijangka berubah:
+Jika suite ujian menggunakan pengujian snapshot (cth., `pytest-snapshot`, syrupy, atau snapshot JSONL buatan sendiri), bentuk output yang dijangka berubah:
 
-**Sebelum** (Chat Completions streaming JSONL):
+**Sebelum** (JSONL penstriman Chat Completions):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Selepas** (Responses API streaming JSONL):
+**Selepas** (JSONL penstriman Responses API):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Bentuk baru jauh lebih ringkas — tiada medan `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, atau `content_filter_results`. Kemas kini atau hasilkan semula semua fail snapshot.
+Struktur baharu jauh lebih ringkas — tiada `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, atau `content_filter_results` medan. Kemas kini atau jana semula semua fail snapshot.
 
-> **Petua**: Jalankan ujian dengan `--snapshot-update` (pytest-snapshot) atau `--update-snapshots` (syrupy) selepas migrasi untuk menjana semula secara automatik.
+> **Petua**: Jalankan ujian dengan `--snapshot-update` (pytest-snapshot) atau `--update-snapshots` (syrupy) selepas pemindahan untuk menjana semula secara automatik.
 
 ---
 
-## 3. Kemas kini pernyataan ujian
+## 3. Kemas kini penegasan ujian
 
-Kerusakan pernyataan biasa:
+Kerosakan lazim pada penegasan:
 
-| Pernyataan Lama | Masalah | Pernyataan Baru |
+| Penegasan lama | Masalah | Penegasan baharu |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` tiada atribut `_azure_ad_token_provider` | `isinstance(client, AsyncOpenAI)` dan `"/openai/v1/" dalam str(client.base_url)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` tidak mempunyai `_azure_ad_token_provider` atribut | `isinstance(client, AsyncOpenAI)` dan `"/openai/v1/" in str(client.base_url)` |
 | `client.api_version == "2024-..."` | Tiada `api_version` pada `OpenAI`/`AsyncOpenAI` | Buang sepenuhnya |
 | `isinstance(client, AsyncAzureOpenAI)` | Jenis klien berubah | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Kemas kini pembolehubah persekitaran dalam fixtures ujian
+## 4. Kemas kini pemboleh ubah persekitaran dalam fixture ujian
 
-Ujian sering menetapkan pembolehubah persekitaran melalui `monkeypatch.setenv`. Kemas kini ini:
+Ujian sering menetapkan pemboleh ubah persekitaran melalui `monkeypatch.setenv`. Kemas kini ini:
 
-| Pembolehubah persekitaran lama | Pembolehubah persekitaran baru | Nota |
+| Pemboleh ubah persekitaran lama | Pemboleh ubah persekitaran baharu | Nota |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Konvensyen SDK Identiti Azure standard |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Konvensyen SDK Azure Identity standard |
 | `AZURE_OPENAI_VERSION` | Buang | Tiada `api_version` diperlukan |
 | `AZURE_OPENAI_API_VERSION` | Buang | Tiada `api_version` diperlukan |
 | `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Kekalkan (masih diperlukan untuk `base_url`) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Kekalkan (nama penyebaran untuk parameter `model`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Kekalkan (nama deployment untuk `model` parameter) |
 
 ---
 
-## 5. Cari kod ujian yang perlu dimigrasi
+## 5. Cari kod ujian yang perlu dipindahkan
 
 ```bash
-# Corak legasi khusus ujian
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

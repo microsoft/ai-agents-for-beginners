@@ -1,5 +1,17 @@
 # Tests de fumée pour agent
 
+## Tests de régression du lanceur de notebooks
+
+Exécutez `python -m unittest discover -s tests -p test_validate_notebooks.py` avec
+PowerShell (`pwsh`) dans le PATH. Ces vérifications hors ligne utilisent un interpréteur factice et
+des notebooks temporaires ; elles n’exécutent pas les cellules des notebooks, n’utilisent pas d’identifiants Azure
+et ne nécessitent pas les dépendances du cours. Elles vérifient que l’exécution exige une approbation explicite
+et une sélection, tandis que `-List` ne démarre jamais Python. L’exécution réelle des notebooks
+est distincte et nécessite d’examiner d’abord le lanceur et les notebooks sélectionnés ; consultez
+le [guide de validation](../.agents/skills/testing-course-samples/SKILL.md).
+
+## Tests de vérification des agents hébergés
+
 Ce dossier contient des **catalogues de tests de fumée** pour les agents que vous créez dans le cours.
 Un test de fumée est une vérification rapide et peu coûteuse qu'un **agent hébergé Microsoft Foundry déployé**
 est accessible, répond, et respecte ses attentes de prompt les plus basiques.
@@ -10,19 +22,18 @@ que vous apprenez dans [Leçon 10](../10-ai-agents-production/README.md) et
 Les catalogues sont utilisés par l’action GitHub [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
 via le workflow [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml).
 
-
 ## Comment exécuter
 
-1. **Déployez l’agent de la leçon** sur Microsoft Foundry en tant qu’agent hébergé (voir
-   la leçon 16 pour le processus de déploiement). Notez le **nom de l’agent** et le
+1. **Déployez l’agent de la leçon** vers Microsoft Foundry en tant qu’agent hébergé (voir
+   la leçon 16 pour le processus de déploiement). Notez le **nom de l’agent** et votre
    **point de terminaison du projet Foundry**.
-2. Ajoutez ces secrets du dépôt (Paramètres → Secrets et variables → Actions) :
+2. Ajoutez ces secrets du dépôt (Paramètres → Secrets et variables → Actions):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. L’identité fédérée
-   appelle uniquement l’agent déployé ; attribuez le rôle **Consommateur d’agent Foundry**
-   au niveau de l’agent, ou au niveau du projet s’il teste plusieurs agents. Elle n’a pas
-   besoin du rôle **Utilisateur Foundry** du développeur. Voir [Contrôle d’accès en fonction du rôle dans Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
-3. Dans l’onglet **Actions**, exécutez **Tester les agents hébergés** et choisissez le
-   `tests_file` de la leçon, puis fournissez les valeurs correspondantes de `agent_name` et
+   invoque uniquement l’agent déployé ; attribuez le rôle **Foundry Agent Consumer**
+   au niveau de l’agent, ou au niveau du projet si elle teste plusieurs agents. Elle n’a pas
+   besoin du rôle **Foundry User** de développeur. Consultez [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. Dans l’onglet **Actions** exécutez **Smoke-test hosted agents** et choisissez celui
+   `tests_file` pour la leçon, puis fournissez la valeur correspondante `agent_name` et
    `project_endpoint`.
 
 ## Catalogue → leçon → nom de l’agent

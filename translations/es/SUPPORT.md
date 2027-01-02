@@ -1,24 +1,32 @@
 # TODO: El mantenedor de este repositorio aún no ha editado este archivo
 
-**PROPIETARIO DEL REPOSITORIO**: ¿Quieres soporte de Atención y Soporte al Cliente (CSS) para este producto/proyecto?
+**PROPIETARIO DEL REPOSITORIO**: ¿Quieres que el servicio de atención al cliente y soporte (CSS) brinde soporte para este producto/proyecto?
 
-- **Sin soporte CSS:** Completa esta plantilla con información sobre cómo reportar problemas y obtener ayuda.
-- **Con soporte CSS:** Llena un formulario de ingreso en [aka.ms/onboardsupport](https://aka.ms/onboardsupport). CSS trabajará contigo/te ayudará a determinar los siguientes pasos.
-- **¿No estás seguro?** Llena el formulario como si la respuesta fuera "Sí". CSS te ayudará a decidir.
+- **Sin soporte de CSS:** Completa esta plantilla con información sobre cómo informar de problemas y obtener ayuda.
+- **Con soporte de CSS:** Completa un formulario de admisión en [aka.ms/onboardsupport](https://aka.ms/onboardsupport). El equipo de CSS trabajará contigo para/ayudarte a determinar los próximos pasos.
+- **¿No estás seguro??** Completa un formulario de admisión como si la respuesta fuera «Sí». El equipo de CSS te ayudará a decidir.
 
 *Luego elimina este primer encabezado de este archivo SUPPORT.MD antes de publicar tu repositorio.*
 
 ## Soporte
 
-## Cómo reportar problemas y obtener ayuda
+## Cómo informar de problemas y obtener ayuda  
 
-Este proyecto utiliza GitHub Issues para rastrear errores y solicitudes de funciones. Por favor, busca en los issues existentes antes de crear uno nuevo para evitar duplicados. Para nuevos problemas, crea un Issue con tu error o solicitud de función.
+Este proyecto usa GitHub Issues para hacer seguimiento de errores y solicitudes de funciones. Busca en los
+problemas existentes antes de informar de otros nuevos para evitar duplicados. Para informar de problemas nuevos, envía tu error o
+solicitud de función como un problema nuevo.
 
-Para ayuda y preguntas sobre el uso de este proyecto, por favor **MANTENEDOR DEL REPOSITORIO: INSERTA AQUÍ LAS INSTRUCCIONES SOBRE CÓMO CONTACTAR A LOS PROPIETARIOS DEL REPOSITORIO O A LA COMUNIDAD PARA OBTENER AYUDA. PODRÍA SER UNA ETIQUETA DE STACK OVERFLOW U OTRO CANAL. ¿DÓNDE AYUDARÁS A LAS PERSONAS?**.
+Para obtener ayuda y hacer preguntas sobre el uso de este proyecto, **MANTENEDOR DEL REPOSITORIO: INSERTA AQUÍ LAS INSTRUCCIONES
+SOBRE CÓMO CONTACTAR A LOS PROPIETARIOS DEL REPOSITORIO O A LA COMUNIDAD PARA OBTENER AYUDA. PODRÍA SER UNA ETIQUETA DE STACK OVERFLOW U OTRO
+CANAL. ¿DÓNDE AYUDARÁS A LAS PERSONAS??**.
 
-## Política de Soporte de Microsoft
+## Política de soporte de Microsoft  
 
-El soporte para este **PROYECTO o PRODUCTO** está limitado a los recursos listados arriba.
+El soporte para este **PROYECTO o PRODUCTO** se limita a los recursos indicados arriba.
 
-**Aviso legal**:  
-Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automáticas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda la traducción profesional realizada por humanos. No nos hacemos responsables de malentendidos o interpretaciones erróneas derivadas del uso de esta traducción.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Descargo de responsabilidad**:
+Este documento ha sido traducido utilizando el servicio de traducción automática [Co-op Translator](https://github.com/Azure/co-op-translator). Aunque nos esforzamos por la precisión, tenga en cuenta que las traducciones automatizadas pueden contener errores o inexactitudes. El documento original en su idioma nativo debe considerarse la fuente autorizada. Para información crítica, se recomienda una traducción profesional humana. No somos responsables de cualquier malentendido o interpretación errónea que surja del uso de esta traducción.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

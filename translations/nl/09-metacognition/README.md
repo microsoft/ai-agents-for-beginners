@@ -1,68 +1,68 @@
-[![Ontwerp van multi-agent-systemen](../../../translated_images/nl/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
+[![Ontwerp van agents met meerdere agents](../../../translated_images/nl/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
 > _(Klik op de afbeelding hierboven om de video van deze les te bekijken)_
-# Metacognitie in AI-agenten
+# Metacognitie bij AI-agents
 
 ## Inleiding
 
-Het [Python-notebook](./code_samples/09-python-agent-framework.ipynb) wordt uitgevoerd in een Foundry-project met behulp van je aanmelding via de CLI. Volg de [cursusinstellingen](../00-course-setup/README.md#verify-your-setup); de API-sleutel die in een afzonderlijk voorbeeld hieronder wordt getoond, is niet vereist voor het notebook.
+Het [Python-notebook](./code_samples/09-python-agent-framework.ipynb) wordt uitgevoerd in een Foundry-project met je CLI-aanmelding. Volg de [installatie-instructies voor de cursus](../00-course-setup/README.md#verify-your-setup); de API-sleutel die hieronder in een apart voorbeeld wordt getoond, is niet nodig voor het notebook.
 
-Welkom bij de les over metacognitie in AI-agenten! Dit hoofdstuk is bedoeld voor beginners die nieuwsgierig zijn naar hoe AI-agenten kunnen nadenken over hun eigen denkprocessen. Aan het einde van deze les begrijp je de belangrijkste concepten en beschik je over praktische voorbeelden om metacognitie toe te passen bij het ontwerpen van AI-agenten.
+Welkom bij de les over metacognitie bij AI-agents! Dit hoofdstuk is bedoeld voor beginners die willen weten hoe AI-agents over hun eigen denkprocessen kunnen nadenken. Aan het einde van deze les begrijp je de belangrijkste concepten en beschik je over praktische voorbeelden om metacognitie toe te passen bij het ontwerpen van AI-agents.
 
 ## Leerdoelen
 
-Na het voltooien van deze les kun je:
+Na deze les kun je:
 
-1. De gevolgen van redeneerlussen in agentdefinities begrijpen.
-2. Plannings- en evaluatietechnieken gebruiken om zelfcorrigerende agenten te ondersteunen.
-3. Je eigen agenten maken die code kunnen aanpassen om taken uit te voeren.
+1. De gevolgen van redeneerloops in agentdefinities begrijpen.
+2. Planning- en evaluatietechnieken gebruiken om agents zichzelf te laten corrigeren.
+3. Je eigen agents maken die code kunnen aanpassen om taken uit te voeren.
 
 ## Inleiding tot metacognitie
 
-Metacognitie verwijst naar cognitieve processen van een hogere orde waarbij je nadenkt over je eigen denken. Voor AI-agenten betekent dit dat ze hun acties kunnen evalueren en aanpassen op basis van zelfbewustzijn en ervaringen uit het verleden. Metacognitie, ofwel 'nadenken over het denken', is een belangrijk concept bij de ontwikkeling van agentische AI-systemen. Het houdt in dat AI-systemen zich bewust zijn van hun eigen interne processen en hun gedrag dienovereenkomstig kunnen observeren, reguleren en aanpassen. Net zoals wij dat doen wanneer we de sfeer aanvoelen of een probleem bekijken. Dit zelfbewustzijn kan AI-systemen helpen betere beslissingen te nemen, fouten te identificeren en hun prestaties in de loop der tijd te verbeteren — en sluit opnieuw aan bij de Turingtest en het debat over de vraag of AI de macht zal overnemen.
+Metacognitie verwijst naar cognitieve processen van een hogere orde waarbij je nadenkt over je eigen denken. Voor AI-agents betekent dit dat ze hun handelingen kunnen evalueren en aanpassen op basis van zelfbewustzijn en eerdere ervaringen. Metacognitie, ofwel ‘nadenken over denken’, is een belangrijk concept bij de ontwikkeling van agentische AI-systemen. Het houdt in dat AI-systemen zich bewust zijn van hun eigen interne processen en hun gedrag dienovereenkomstig kunnen bewaken, reguleren en aanpassen. Net zoals wij dat doen wanneer we de sfeer aanvoelen of naar een probleem kijken. Dit zelfbewustzijn kan AI-systemen helpen betere beslissingen te nemen, fouten te herkennen en hun prestaties na verloop van tijd te verbeteren — en sluit zo opnieuw aan bij de Turingtest en het debat over de vraag of AI de overhand zal nemen.
 
 In de context van agentische AI-systemen kan metacognitie helpen bij verschillende uitdagingen, zoals:
-- Transparantie: Ervoor zorgen dat AI-systemen hun redeneringen en beslissingen kunnen uitleggen.
-- Redeneren: Het vermogen van AI-systemen vergroten om informatie samen te brengen en weloverwogen beslissingen te nemen.
-- Aanpassing: AI-systemen in staat stellen zich aan te passen aan nieuwe omgevingen en veranderende omstandigheden.
-- Perceptie: De nauwkeurigheid verbeteren waarmee AI-systemen gegevens uit hun omgeving herkennen en interpreteren.
+- Transparantie: ervoor zorgen dat AI-systemen hun redeneringen en beslissingen kunnen toelichten.
+- Redeneren: het vermogen van AI-systemen versterken om informatie samen te voegen en goede beslissingen te nemen.
+- Aanpassingsvermogen: AI-systemen in staat stellen zich aan nieuwe omgevingen en veranderende omstandigheden aan te passen.
+- Perceptie: de nauwkeurigheid verbeteren waarmee AI-systemen gegevens uit hun omgeving herkennen en interpreteren.
 
 ### Wat is metacognitie?
 
-Metacognitie, ofwel 'nadenken over het denken', is een cognitief proces van hogere orde waarbij zelfbewustzijn en zelfregulering van iemands cognitieve processen een rol spelen. Op het gebied van AI stelt metacognitie agenten in staat hun strategieën en acties te evalueren en aan te passen, wat leidt tot betere probleemoplossing en besluitvorming. Door metacognitie te begrijpen, kun je AI-agenten ontwerpen die niet alleen intelligenter, maar ook flexibeler en efficiënter zijn. Bij echte metacognitie zou je zien dat de AI expliciet nadenkt over haar eigen redeneringen.
+Metacognitie, ofwel ‘nadenken over denken’, is een cognitief proces van hogere orde dat zelfbewustzijn en zelfregulering van de eigen cognitieve processen omvat. Op het gebied van AI stelt metacognitie agents in staat hun strategieën en handelingen te evalueren en aan te passen, wat hun probleemoplossend en besluitvormend vermogen verbetert. Door metacognitie te begrijpen, kun je AI-agents ontwerpen die niet alleen intelligenter zijn, maar ook flexibeler en efficiënter. Bij echte metacognitie zou je zien dat de AI expliciet redeneert over haar eigen redeneringen.
 
-Voorbeeld: “Ik gaf voorrang aan goedkopere vluchten omdat… Misschien mis ik rechtstreekse vluchten, dus laat ik het opnieuw controleren.”.
-Bijhouden hoe of waarom een bepaalde route is gekozen.
-- Opmerken dat er fouten zijn gemaakt doordat te veel werd vertrouwd op gebruikersvoorkeuren van de vorige keer, en daarom de besluitvormingsstrategie aanpassen in plaats van alleen de uiteindelijke aanbeveling.
-- Patronen vaststellen, zoals: “Wanneer ik de gebruiker ‘te druk’ zie noemen, moet ik niet alleen bepaalde attracties verwijderen, maar ook erkennen dat mijn manier om ‘topattracties’ te kiezen gebrekkig is als ik ze altijd op populariteit rangschik.”
+Voorbeeld: ‘Ik gaf voorrang aan goedkopere vluchten omdat… Misschien mis ik rechtstreekse vluchten, dus laat ik het opnieuw controleren.’
+Bijhouden hoe of waarom de agent een bepaalde route heeft gekozen.
+- Opmerken dat de agent fouten maakte doordat die te veel vertrouwde op gebruikersvoorkeuren van de vorige keer, en daarom de besluitvormingsstrategie aanpassen in plaats van alleen de uiteindelijke aanbeveling.
+- Patronen vaststellen, zoals: ‘Als ik de gebruiker “te druk” hoor zeggen, moet ik niet alleen bepaalde attracties schrappen, maar ook beseffen dat mijn methode om “topattracties” te kiezen niet goed werkt als ik ze altijd op populariteit rangschik.’
 
-### Het belang van metacognitie in AI-agenten
+### Het belang van metacognitie bij AI-agents
 
-Metacognitie speelt om verschillende redenen een cruciale rol bij het ontwerpen van AI-agenten:
+Metacognitie speelt om verschillende redenen een cruciale rol bij het ontwerpen van AI-agents:
 
 ![Het belang van metacognitie](../../../translated_images/nl/importance-of-metacognition.b381afe9aae352f7.webp)
 
-- Zelfreflectie: Agenten kunnen hun eigen prestaties beoordelen en verbeterpunten vaststellen.
-- Aanpassingsvermogen: Agenten kunnen hun strategieën wijzigen op basis van ervaringen uit het verleden en veranderende omgevingen.
-- Foutcorrectie: Agenten kunnen fouten zelfstandig detecteren en corrigeren, wat leidt tot nauwkeurigere resultaten.
-- Resourcemanagement: Agenten kunnen het gebruik van middelen, zoals tijd en rekenkracht, optimaliseren door hun acties te plannen en te evalueren.
+- Zelfreflectie: agents kunnen hun eigen prestaties beoordelen en verbeterpunten vaststellen.
+- Aanpassingsvermogen: agents kunnen hun strategieën aanpassen op basis van eerdere ervaringen en veranderende omgevingen.
+- Foutcorrectie: agents kunnen zelfstandig fouten opsporen en corrigeren, wat tot nauwkeurigere resultaten leidt.
+- Resourcebeheer: agents kunnen het gebruik van resources, zoals tijd en rekenkracht, optimaliseren door hun handelingen te plannen en te evalueren.
 
 ## Onderdelen van een AI-agent
 
 Voordat we ingaan op metacognitieve processen, is het belangrijk de basisonderdelen van een AI-agent te begrijpen. Een AI-agent bestaat doorgaans uit:
 
-- Persona: De persoonlijkheid en kenmerken van de agent, die bepalen hoe deze met gebruikers communiceert.
-- Hulpmiddelen: De mogelijkheden en functies die de agent kan uitvoeren.
-- Vaardigheden: De kennis en expertise waarover de agent beschikt.
+- Persona: de persoonlijkheid en kenmerken van de agent, die bepalen hoe deze met gebruikers omgaat.
+- Hulpmiddelen: de mogelijkheden en functies die de agent kan gebruiken.
+- Vaardigheden: de kennis en expertise waarover de agent beschikt.
 
-Deze onderdelen werken samen om een 'expertiseenheid' te vormen die specifieke taken kan uitvoeren.
+Deze onderdelen werken samen als een ‘expertise-eenheid’ die specifieke taken kan uitvoeren.
 
 **Voorbeeld**:
-Neem een reisagent: een agentservice die niet alleen je vakantie plant, maar de route ook aanpast op basis van realtimegegevens en ervaringen met eerdere klantreizen.
+Neem een reisagent: een agentservice die niet alleen je vakantie plant, maar de route ook aanpast op basis van realtimegegevens en ervaringen uit eerdere klantreizen.
 
-### Voorbeeld: Metacognitie in een reisagentservice
+### Voorbeeld: metacognitie in een reisagentservice
 
-Stel je voor dat je een door AI aangedreven reisagentservice ontwerpt. Deze agent, 'Travel Agent', helpt gebruikers bij het plannen van hun vakanties. Om metacognitie toe te passen, moet Travel Agent zijn acties evalueren en aanpassen op basis van zelfbewustzijn en ervaringen uit het verleden. Zo kan metacognitie een rol spelen:
+Stel dat je een AI-gestuurde reisagentservice ontwerpt. Deze agent, ‘Travel Agent’, helpt gebruikers hun vakanties te plannen. Om metacognitie toe te passen, moet Travel Agent zijn handelingen evalueren en aanpassen op basis van zelfbewustzijn en eerdere ervaringen. Zo kan metacognitie een rol spelen:
 
 #### Huidige taak
 
@@ -70,12 +70,12 @@ De huidige taak is een gebruiker helpen een reis naar Parijs te plannen.
 
 #### Stappen om de taak uit te voeren
 
-1. **Gebruikersvoorkeuren verzamelen**: Vraag de gebruiker naar de reisdatums, het budget, de interesses (bijv. musea, keuken, winkelen) en eventuele specifieke vereisten.
-2. **Informatie ophalen**: Zoek naar vluchtopties, accommodaties, attracties en restaurants die bij de voorkeuren van de gebruiker passen.
-3. **Aanbevelingen opstellen**: Geef een persoonlijk reisprogramma met vluchtgegevens, hotelreserveringen en voorgestelde activiteiten.
+1. **Gebruikersvoorkeuren verzamelen**: Vraag de gebruiker naar reisdata, budget en interesses (bijvoorbeeld musea, gastronomie, winkelen), en naar eventuele specifieke vereisten.
+2. **Informatie ophalen**: Zoek naar vluchtopties, accommodaties, attracties en restaurants die aansluiten bij de voorkeuren van de gebruiker.
+3. **Aanbevelingen opstellen**: Geef een persoonlijk reisschema met vluchtgegevens, hotelreserveringen en voorgestelde activiteiten.
 4. **Aanpassen op basis van feedback**: Vraag de gebruiker om feedback op de aanbevelingen en voer de nodige aanpassingen uit.
 
-#### Benodigde middelen
+#### Benodigde resources
 
 - Toegang tot databases met vlucht- en hotelboekingen.
 - Informatie over attracties en restaurants in Parijs.
@@ -83,13 +83,13 @@ De huidige taak is een gebruiker helpen een reis naar Parijs te plannen.
 
 #### Ervaring en zelfreflectie
 
-Travel Agent gebruikt metacognitie om zijn prestaties te evalueren en van ervaringen uit het verleden te leren. Bijvoorbeeld:
+Travel Agent gebruikt metacognitie om de eigen prestaties te evalueren en van eerdere ervaringen te leren. Bijvoorbeeld:
 
-1. **Gebruikersfeedback analyseren**: Travel Agent bekijkt de feedback van gebruikers om te bepalen welke aanbevelingen goed werden ontvangen en welke niet. Vervolgens past de agent toekomstige suggesties hierop aan.
-2. **Aanpassingsvermogen**: Als een gebruiker eerder heeft aangegeven drukke plekken niet prettig te vinden, zal Travel Agent in de toekomst populaire toeristische plekken tijdens piekuren vermijden.
-3. **Foutcorrectie**: Als Travel Agent een fout heeft gemaakt bij een eerdere boeking, bijvoorbeeld door een hotel aan te bevelen dat volgeboekt was, leert de agent de beschikbaarheid grondiger te controleren voordat er aanbevelingen worden gedaan.
+1. **Gebruikersfeedback analyseren**: Travel Agent beoordeelt gebruikersfeedback om vast te stellen welke aanbevelingen goed werden ontvangen en welke niet. De agent past toekomstige suggesties hierop aan.
+2. **Aanpassingsvermogen**: Als een gebruiker eerder heeft aangegeven drukke plaatsen niet prettig te vinden, zal Travel Agent in de toekomst populaire toeristische plekken tijdens piekuren vermijden.
+3. **Foutcorrectie**: Als Travel Agent bij een eerdere boeking een fout maakte, bijvoorbeeld door een volgeboekt hotel voor te stellen, leert de agent de beschikbaarheid grondiger te controleren voordat die aanbevelingen doet.
 
-#### Praktisch ontwikkelaarsvoorbeeld
+#### Praktijkvoorbeeld voor ontwikkelaars
 
 Zo zou vereenvoudigde code voor Travel Agent eruit kunnen zien wanneer metacognitie wordt toegepast:
 
@@ -136,70 +136,70 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 #### Waarom metacognitie belangrijk is
 
-- **Zelfreflectie**: Agenten kunnen hun prestaties analyseren en verbeterpunten vaststellen.
-- **Aanpassingsvermogen**: Agenten kunnen strategieën aanpassen op basis van feedback en veranderende omstandigheden.
-- **Foutcorrectie**: Agenten kunnen zelfstandig fouten detecteren en corrigeren.
-- **Resourcemanagement**: Agenten kunnen het gebruik van middelen, zoals tijd en rekenkracht, optimaliseren.
+- **Zelfreflectie**: Agents kunnen hun prestaties analyseren en verbeterpunten vaststellen.
+- **Aanpassingsvermogen**: Agents kunnen strategieën aanpassen op basis van feedback en veranderende omstandigheden.
+- **Foutcorrectie**: Agents kunnen zelfstandig fouten opsporen en corrigeren.
+- **Resourcebeheer**: Agents kunnen het gebruik van resources, zoals tijd en rekenkracht, optimaliseren.
 
-Door metacognitie toe te passen, kan Travel Agent meer gepersonaliseerde en nauwkeurige re aanbevelingen doen, waardoor de algehele gebruikerservaring verbetert.
+Door metacognitie toe te passen, kan Travel Agent persoonlijkere en nauwkeurigere reisaanbevelingen doen en zo de algehele gebruikerservaring verbeteren.
 
 ---
 
-## 2. Plannen in agenten
+## 2. Planning bij agents
 
-Planning is een cruciaal onderdeel van het gedrag van AI-agenten. Het houdt in dat de stappen worden uitgestippeld die nodig zijn om een doel te bereiken, rekening houdend met de huidige situatie, middelen en mogelijke obstakels.
+Planning is een essentieel onderdeel van het gedrag van AI-agents. Daarbij worden de stappen uitgestippeld die nodig zijn om een doel te bereiken, rekening houdend met de huidige situatie, resources en mogelijke obstakels.
 
-### Elementen van planning
+### Onderdelen van planning
 
-- **Huidige taak**: Definieer de taak duidelijk.
-- **Stappen om de taak uit te voeren**: Verdeel de taak in behapbare stappen.
-- **Benodigde middelen**: Bepaal welke middelen nodig zijn.
-- **Ervaring**: Gebruik ervaringen uit het verleden als leidraad voor de planning.
+- **Huidige taak**: Bepaal de taak duidelijk.
+- **Stappen om de taak uit te voeren**: Deel de taak op in beheersbare stappen.
+- **Benodigde resources**: Breng de benodigde resources in kaart.
+- **Ervaring**: Gebruik eerdere ervaringen als basis voor de planning.
 
 **Voorbeeld**:
-Dit zijn de stappen die Travel Agent moet nemen om een gebruiker effectief te helpen bij het plannen van een reis:
+Dit zijn de stappen die Travel Agent moet uitvoeren om een gebruiker effectief te helpen bij het plannen van een reis:
 
 ### Stappen voor Travel Agent
 
 1. **Gebruikersvoorkeuren verzamelen**
-   - Vraag de gebruiker naar de reisdatums, het budget, de interesses en eventuele specifieke vereisten.
-   - Voorbeelden: "Wanneer ben je van plan te reizen?" "Wat is je budget?" "Welke activiteiten vind je leuk tijdens je vakantie?"
+   - Vraag de gebruiker om informatie over reisdata, budget, interesses en eventuele specifieke vereisten.
+   - Voorbeelden: ‘Wanneer wil je op reis?’ ‘Wat is je budget?’ ‘Welke activiteiten doe je graag op vakantie?’
 
 2. **Informatie ophalen**
-   - Zoek naar relevante reisopties op basis van de voorkeuren van de gebruiker.
-   - **Vluchten**: Zoek naar beschikbare vluchten binnen het budget van de gebruiker en op de gewenste reisdatums.
-   - **Accommodaties**: Zoek hotels of huurwoningen die passen bij de voorkeuren van de gebruiker voor locatie, prijs en voorzieningen.
-   - **Attracties en restaurants**: Breng populaire attracties, activiteiten en eetgelegenheden in kaart die aansluiten bij de interesses van de gebruiker.
+   - Zoek naar passende reisopties op basis van de voorkeuren van de gebruiker.
+   - **Vluchten**: Zoek naar beschikbare vluchten binnen het budget en op de gewenste reisdata van de gebruiker.
+   - **Accommodaties**: Zoek hotels of huurwoningen die aansluiten bij de voorkeuren van de gebruiker op het gebied van locatie, prijs en voorzieningen.
+   - **Attracties en restaurants**: Zoek populaire attracties, activiteiten en eetgelegenheden die aansluiten bij de interesses van de gebruiker.
 
 3. **Aanbevelingen opstellen**
-   - Stel op basis van de opgehaalde informatie een persoonlijk reisprogramma samen.
-   - Geef details zoals vluchtopties, hotelreserveringen en voorgestelde activiteiten, en stem de aanbevelingen af op de voorkeuren van de gebruiker.
+   - Verwerk de opgehaalde informatie in een persoonlijk reisschema.
+   - Geef informatie over vluchtopties, hotelreserveringen en voorgestelde activiteiten, en zorg ervoor dat de aanbevelingen zijn afgestemd op de voorkeuren van de gebruiker.
 
-4. **Reisprogramma aan de gebruiker presenteren**
-   - Deel het voorgestelde reisprogramma met de gebruiker, zodat deze het kan bekijken.
-   - Voorbeeld: "Hier is een voorgesteld reisprogramma voor je reis naar Parijs. Het bevat vluchtgegevens, hotelboekingen en een lijst met aanbevolen activiteiten en restaurants. Laat me weten wat je ervan vindt!"
+4. **Reisschema aan de gebruiker voorleggen**
+   - Deel het voorgestelde reisschema met de gebruiker, zodat die het kan bekijken.
+   - Voorbeeld: ‘Hier is een voorgesteld reisschema voor je reis naar Parijs. Het bevat vluchtgegevens, hotelboekingen en een lijst met aanbevolen activiteiten en restaurants. Laat me weten wat je ervan vindt!"
 
 5. **Feedback verzamelen**
-   - Vraag de gebruiker om feedback op het voorgestelde reisprogramma.
-   - Voorbeelden: "Bevallen de vluchtopties je?" "Is het hotel geschikt voor je behoeften?" "Zijn er activiteiten die je wilt toevoegen of verwijderen?"
+   - Vraag de gebruiker om feedback op het voorgestelde reisschema.
+   - Voorbeelden: ‘Bevallen de vluchtopties?’ ‘Is het hotel geschikt voor je?’ ‘Zijn er activiteiten die je wilt toevoegen of weglaten?’
 
 6. **Aanpassen op basis van feedback**
-   - Pas het reisprogramma aan op basis van de feedback van de gebruiker.
-   - Voer de nodige wijzigingen door in de aanbevelingen voor vluchten, accommodaties en activiteiten, zodat deze beter aansluiten bij de voorkeuren van de gebruiker.
+   - Pas het reisschema aan op basis van de feedback van de gebruiker.
+   - Pas aanbevelingen voor vluchten, accommodaties en activiteiten aan zodat ze beter aansluiten bij de voorkeuren van de gebruiker.
 
 7. **Definitieve bevestiging**
-   - Presenteer het bijgewerkte reisprogramma aan de gebruiker ter definitieve bevestiging.
-   - Voorbeeld: "Ik heb de aanpassingen op basis van je feedback doorgevoerd. Hier is het bijgewerkte reisprogramma. Ziet alles er goed uit?"
+   - Leg het bijgewerkte reisschema voor aan de gebruiker ter definitieve bevestiging.
+   - Voorbeeld: ‘Ik heb de aanpassingen op basis van je feedback verwerkt. Hier is het bijgewerkte reisschema. Ziet alles er goed uit?’
 
 8. **Reserveringen boeken en bevestigen**
-   - Zodra de gebruiker het reisprogramma goedkeurt, boek je de vluchten, accommodaties en eventuele vooraf geplande activiteiten.
+   - Zodra de gebruiker het reisschema goedkeurt, boek je de vluchten, accommodaties en eventuele vooraf geplande activiteiten.
    - Stuur de bevestigingsgegevens naar de gebruiker.
 
 9. **Doorlopende ondersteuning bieden**
-   - Blijf beschikbaar om de gebruiker te helpen met wijzigingen of aanvullende verzoeken, vóór en tijdens de reis.
-   - Voorbeeld: "Als je tijdens je reis nog hulp nodig hebt, kun je altijd contact met me opnemen!"
+   - Blijf beschikbaar om de gebruiker vóór en tijdens de reis te helpen met wijzigingen of aanvullende verzoeken.
+   - Voorbeeld: ‘Als je tijdens je reis nog hulp nodig hebt, kun je op elk moment contact met me opnemen!"
 
-### Voorbeeld van een interactie
+### Voorbeeldinteractie
 
 ```python
 class Travel_Agent:
@@ -242,46 +242,46 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Correctief RAG-systeem
 
-Laten we eerst beginnen met het verschil tussen een RAG-hulpmiddel en het vooraf laden van context.
+Laten we eerst het verschil begrijpen tussen een RAG-tool en het vooraf laden van context
 
 ![RAG versus context laden](../../../translated_images/nl/rag-vs-context.9eae588520c00921.webp)
 
 ### Retrieval-Augmented Generation (RAG)
 
-RAG combineert een ophaalsysteem met een generatief model. Wanneer een vraag wordt gesteld, haalt het ophaalsysteem relevante documenten of gegevens op uit een externe bron. Deze opgehaalde informatie wordt vervolgens gebruikt om de invoer voor het generatieve model aan te vullen. Dit helpt het model nauwkeurigere en contextueel relevantere antwoorden te genereren.
+RAG combineert een ophaalsysteem met een generatief model. Wanneer iemand een vraag stelt, haalt het ophaalsysteem relevante documenten of gegevens op uit een externe bron. Deze opgehaalde informatie wordt gebruikt om de invoer voor het generatieve model aan te vullen. Zo kan het model nauwkeurigere en contextueel relevantere antwoorden genereren.
 
-In een RAG-systeem haalt de agent relevante informatie op uit een kennisbank en gebruikt deze om passende antwoorden of acties te genereren.
+In een RAG-systeem haalt de agent relevante informatie op uit een kennisbank en gebruikt die om passende antwoorden of handelingen te genereren.
 
 ### Correctieve RAG-aanpak
 
-De Corrective RAG-aanpak is gericht op het gebruik van RAG-technieken om fouten te corrigeren en de nauwkeurigheid van AI-agenten te verbeteren. Dit omvat:
+De correctieve RAG-aanpak richt zich op het gebruik van RAG-technieken om fouten te corrigeren en de nauwkeurigheid van AI-agents te verbeteren. Dit omvat:
 
-1. **Prompttechniek**: Specifieke prompts gebruiken om de agent te begeleiden bij het ophalen van relevante informatie.
-2. **Hulpmiddel**: Algoritmen en mechanismen implementeren waarmee de agent de relevantie van de opgehaalde informatie kan beoordelen en nauwkeurige antwoorden kan genereren.
-3. **Evaluatie**: De prestaties van de agent voortdurend beoordelen en aanpassingen doorvoeren om de nauwkeurigheid en efficiëntie te verbeteren.
+1. **Prompttechniek**: Specifieke prompts gebruiken om de agent te sturen bij het ophalen van relevante informatie.
+2. **Hulpmiddel**: Algoritmen en mechanismen implementeren waarmee de agent de relevantie van opgehaalde informatie kan beoordelen en nauwkeurige antwoorden kan genereren.
+3. **Evaluatie**: De prestaties van de agent voortdurend beoordelen en aanpassingen uitvoeren om de nauwkeurigheid en efficiëntie te verbeteren.
 
-#### Voorbeeld: Corrective RAG in een zoekagent
+#### Voorbeeld: correctieve RAG bij een zoekagent
 
-Denk aan een zoekagent die informatie van het web ophaalt om vragen van gebruikers te beantwoorden. De Corrective RAG-aanpak kan bestaan uit:
+Neem een zoekagent die informatie van het web ophaalt om vragen van gebruikers te beantwoorden. De correctieve RAG-aanpak kan het volgende omvatten:
 
 1. **Prompttechniek**: Zoekopdrachten formuleren op basis van de invoer van de gebruiker.
 2. **Hulpmiddel**: Algoritmen voor natuurlijke taalverwerking en machine learning gebruiken om zoekresultaten te rangschikken en te filteren.
-3. **Evaluatie**: Feedback van gebruikers analyseren om onnauwkeurigheden in de opgehaalde informatie te identificeren en te corrigeren.
+3. **Evaluatie**: Gebruikersfeedback analyseren om onjuistheden in de opgehaalde informatie op te sporen en te corrigeren.
 
-### Corrective RAG in Travel Agent
+### Correctieve RAG bij Travel Agent
 
-Corrective RAG (Retrieval-Augmented Generation) verbetert het vermogen van AI om informatie op te halen en te genereren, en tegelijkertijd eventuele onnauwkeurigheden te corrigeren. Laten we bekijken hoe Travel Agent de Corrective RAG-aanpak kan gebruiken om nauwkeurigere en relevantere reisaanbevelingen te doen.
+Correctieve RAG (Retrieval-Augmented Generation) vergroot het vermogen van AI om informatie op te halen en te genereren en tegelijkertijd onjuistheden te corrigeren. Laten we bekijken hoe Travel Agent de correctieve RAG-aanpak kan gebruiken voor nauwkeurigere en relevantere reisaanbevelingen.
 
 Dit omvat:
 
-- **Prompttechniek:** Specifieke prompts gebruiken om de agent te begeleiden bij het ophalen van relevante informatie.
-- **Hulpmiddel:** Algoritmen en mechanismen implementeren waarmee de agent de relevantie van de opgehaalde informatie kan beoordelen en nauwkeurige antwoorden kan genereren.
-- **Evaluatie:** De prestaties van de agent voortdurend beoordelen en aanpassingen doorvoeren om de nauwkeurigheid en efficiëntie te verbeteren.
+- **Prompttechniek:** Specifieke prompts gebruiken om de agent te sturen bij het ophalen van relevante informatie.
+- **Hulpmiddel:** Algoritmen en mechanismen implementeren waarmee de agent de relevantie van opgehaalde informatie kan beoordelen en nauwkeurige antwoorden kan genereren.
+- **Evaluatie:** De prestaties van de agent voortdurend beoordelen en aanpassingen uitvoeren om de nauwkeurigheid en efficiëntie te verbeteren.
 
-#### Stappen voor het implementeren van Corrective RAG in Travel Agent
+#### Stappen voor het toepassen van correctieve RAG in Travel Agent
 
 1. **Eerste interactie met de gebruiker**
-   - Travel Agent verzamelt de eerste voorkeuren van de gebruiker, zoals bestemming, reisdatums, budget en interesses.
+   - Travel Agent verzamelt de eerste voorkeuren van de gebruiker, zoals bestemming, reisdata, budget en interesses.
    - Voorbeeld:
 
      ```python
@@ -303,8 +303,8 @@ Dit omvat:
      attractions = search_attractions(preferences)
      ```
 
-3. **Eerste aanbevelingen genereren**
-   - Travel Agent gebruikt de opgehaalde informatie om een persoonlijk reisprogramma samen te stellen.
+3. **Eerste aanbevelingen opstellen**
+   - Travel Agent gebruikt de opgehaalde informatie om een persoonlijk reisschema op te stellen.
    - Voorbeeld:
 
      ```python
@@ -323,8 +323,8 @@ Dit omvat:
      }
      ```
 
-5. **Corrective RAG-proces**
-   - **Prompttechniek**: Travel Agent formuleert nieuwe zoekopdrachten op basis van feedback van de gebruiker.
+5. **Correctieve RAG-proces**
+   - **Prompttechniek**: Travel Agent formuleert nieuwe zoekopdrachten op basis van de feedback van de gebruiker.
      - Voorbeeld:
 
        ```python
@@ -332,7 +332,7 @@ Dit omvat:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Hulpmiddel**: Travel Agent gebruikt algoritmen om nieuwe zoekresultaten te rangschikken en te filteren, waarbij de nadruk ligt op relevantie op basis van feedback van de gebruiker.
+   - **Hulpmiddel**: Travel Agent gebruikt algoritmen om nieuwe zoekresultaten te rangschikken en te filteren, waarbij de relevantie op basis van de feedback van de gebruiker vooropstaat.
      - Voorbeeld:
 
        ```python
@@ -341,7 +341,7 @@ Dit omvat:
        print("Updated Itinerary:", new_itinerary)
        ```
 
-   - **Evaluatie**: Travel Agent beoordeelt voortdurend de relevantie en nauwkeurigheid van de aanbevelingen door feedback van gebruikers te analyseren en de nodige aanpassingen door te voeren.
+   - **Evaluatie**: Travel Agent beoordeelt voortdurend de relevantie en nauwkeurigheid van de aanbevelingen door de feedback van de gebruiker te analyseren en de nodige aanpassingen uit te voeren.
      - Voorbeeld:
 
        ```python
@@ -355,9 +355,9 @@ Dit omvat:
        preferences = adjust_preferences(preferences, feedback)
        ```
 
-#### Praktisch voorbeeld
+#### Praktijkvoorbeeld
 
-Hier is een vereenvoudigd Python-codevoorbeeld waarin de Corrective RAG-aanpak wordt toegepast in Travel Agent:
+Hier is een vereenvoudigd Python-codevoorbeeld waarin de correctieve RAG-aanpak wordt toegepast in Travel Agent:
 
 ```python
 class Travel_Agent:
@@ -401,11 +401,11 @@ new_itinerary = travel_agent.adjust_based_on_feedback(feedback)
 print("Updated Itinerary:", new_itinerary)
 ```
 
-### Context vooraf laden
+### Vooraf laden van context
 
-Bij het vooraf laden van context wordt relevante context of achtergrondinformatie in het model geladen voordat een query wordt verwerkt. Dit betekent dat het model vanaf het begin toegang heeft tot deze informatie, zodat het beter geïnformeerde antwoorden kan genereren zonder tijdens het proces aanvullende gegevens te hoeven ophalen.
+Bij het vooraf laden van context wordt relevante context of achtergrondinformatie in het model geladen voordat een query wordt verwerkt. Dit betekent dat het model vanaf het begin toegang heeft tot deze informatie, zodat het beter geïnformeerde antwoorden kan genereren zonder tijdens het proces extra gegevens te hoeven ophalen.
 
-Hier volgt een vereenvoudigd voorbeeld van hoe het vooraf laden van context eruit zou kunnen zien voor een reisagenttoepassing in Python:
+Hier volgt een vereenvoudigd voorbeeld van hoe het vooraf laden van context eruit kan zien voor een reisagenttoepassing in Python:
 
 ```python
 class TravelAgent:
@@ -434,27 +434,27 @@ print(travel_agent.get_destination_info("Tokyo"))
 
 #### Uitleg
 
-1. **Initialisatie (methode `__init__`)**: De klasse `TravelAgent` laadt vooraf een woordenboek met informatie over populaire bestemmingen zoals Parijs, Tokio, New York en Sydney. Dit woordenboek bevat gegevens zoals het land, de valuta, de taal en de belangrijkste bezienswaardigheden voor elke bestemming.
+1. **Initialisatie (`__init__` methode)**: De `TravelAgent` klasse laadt vooraf een woordenboek met informatie over populaire bestemmingen, zoals Parijs, Tokio, New York en Sydney. Dit woordenboek bevat gegevens zoals het land, de valuta, de taal en de belangrijkste bezienswaardigheden van elke bestemming.
 
-2. **Informatie ophalen (methode `get_destination_info`)**: Wanneer een gebruiker een query indient over een specifieke bestemming, haalt de methode `get_destination_info` de relevante informatie op uit het vooraf geladen contextwoordenboek.
+2. **Informatie ophalen (`get_destination_info` methode)**: Wanneer een gebruiker een vraag stelt over een specifieke bestemming, haalt de `get_destination_info` methode de relevante informatie op uit het vooraf geladen contextwoordenboek.
 
-Door de context vooraf te laden, kan de reisagenttoepassing snel reageren op gebruikersvragen zonder deze informatie in realtime uit een externe bron te hoeven ophalen. Hierdoor wordt de toepassing efficiënter en responsiever.
+Door de context vooraf te laden, kan de reisagenttoepassing snel reageren op vragen van gebruikers zonder deze informatie in realtime uit een externe bron te hoeven ophalen. Hierdoor wordt de toepassing efficiënter en responsiever.
 
-### Het plan opzetten met een doel voordat je gaat itereren
+### Het plan opstarten met een doel voordat je gaat itereren
 
-Een plan opzetten met een doel houdt in dat je begint met een duidelijk doel of gewenst resultaat voor ogen. Door dit doel vooraf vast te stellen, kan het model het gedurende het iteratieve proces als leidraad gebruiken. Zo wordt ervoor gezorgd dat elke iteratie dichter bij het gewenste resultaat komt, waardoor het proces efficiënter en doelgerichter verloopt.
+Een plan opstarten met een doel houdt in dat je begint met een duidelijke doelstelling of beoogd resultaat. Door dit doel vooraf vast te stellen, kan het model het gedurende het iteratieve proces als leidraad gebruiken. Zo komt elke iteratie dichter bij het gewenste resultaat en verloopt het proces efficiënter en doelgerichter.
 
-Hier volgt een voorbeeld van hoe je voor een reisagent in Python een reisplan met een doel kunt opzetten voordat je gaat itereren:
+Hier volgt een voorbeeld van hoe je voor een reisagent in Python een reisplan kunt opstarten met een doel voordat je gaat itereren:
 
 ### Scenario
 
-Een reisagent wil een vakantie op maat plannen voor een klant. Het doel is een reisprogramma samen te stellen dat de tevredenheid van de klant maximaliseert, rekening houdend met diens voorkeuren en budget.
+Een reisagent wil een vakantie op maat plannen voor een klant. Het doel is een reisplan te maken dat de tevredenheid van de klant maximaliseert, rekening houdend met diens voorkeuren en budget.
 
 ### Stappen
 
 1. Bepaal de voorkeuren en het budget van de klant.
-2. Zet het eerste plan op aan de hand van deze voorkeuren.
-3. Itereer om het plan te verfijnen en te optimaliseren voor de tevredenheid van de klant.
+2. Start het eerste plan op basis van deze voorkeuren.
+3. Itereer om het plan te verfijnen en de tevredenheid van de klant te optimaliseren.
 
 #### Python-code
 
@@ -512,53 +512,53 @@ print("Refined Plan:", refined_plan)
 
 #### Uitleg bij de code
 
-1. **Initialisatie (methode `__init__`)**: De klasse `TravelAgent` wordt geïnitialiseerd met een lijst van mogelijke bestemmingen, die elk kenmerken hebben zoals naam, kosten en soort activiteit.
+1. **Initialisatie (`__init__` methode)**: De `TravelAgent` klasse wordt geïnitialiseerd met een lijst van mogelijke bestemmingen, elk met kenmerken zoals naam, kosten en type activiteit.
 
-2. **Het plan opzetten (methode `bootstrap_plan`)**: Deze methode maakt een eerste reisplan op basis van de voorkeuren en het budget van de klant. De methode doorloopt de lijst met bestemmingen en voegt bestemmingen aan het plan toe als ze overeenkomen met de voorkeuren van de klant en binnen het budget passen.
+2. **Het plan opstarten (`bootstrap_plan` methode)**: Deze methode maakt een eerste reisplan op basis van de voorkeuren en het budget van de klant. De methode doorloopt de lijst met bestemmingen en voegt bestemmingen aan het plan toe als ze overeenkomen met de voorkeuren van de klant en binnen het budget passen.
 
-3. **Voorkeuren vergelijken (methode `match_preferences`)**: Deze methode controleert of een bestemming overeenkomt met de voorkeuren van de klant.
+3. **Voorkeuren vergelijken (`match_preferences` methode)**: Deze methode controleert of een bestemming overeenkomt met de voorkeuren van de klant.
 
-4. **Het plan itereren (methode `iterate_plan`)**: Deze methode verfijnt het eerste plan door te proberen elke bestemming in het plan te vervangen door een betere overeenkomst, rekening houdend met de voorkeuren en budgetbeperkingen van de klant.
+4. **Het plan iteratief verfijnen (`iterate_plan` methode)**: Deze methode verfijnt het eerste plan door te proberen elke bestemming daarin te vervangen door een betere optie, rekening houdend met de voorkeuren van de klant en de budgetbeperkingen.
 
-5. **Kosten berekenen (methode `calculate_cost`)**: Deze methode berekent de totale kosten van het huidige plan, inclusief een mogelijke nieuwe bestemming.
+5. **Kosten berekenen (`calculate_cost` methode)**: Deze methode berekent de totale kosten van het huidige plan, inclusief een mogelijke nieuwe bestemming.
 
-#### Voorbeeldgebruik
+#### Gebruiksvoorbeeld
 
-- **Eerste plan**: De reisagent maakt een eerste plan op basis van de voorkeur van de klant voor bezienswaardigheden en een budget van $2000.
+- **Eerste plan**: De reisagent maakt een eerste plan op basis van de voorkeuren van de klant voor bezienswaardigheden en een budget van $2000.
 - **Verfijnd plan**: De reisagent itereert het plan en optimaliseert het op basis van de voorkeuren en het budget van de klant.
 
-Door het plan op te zetten met een duidelijk doel (bijvoorbeeld de tevredenheid van de klant maximaliseren) en het plan vervolgens te verfijnen door te itereren, kan de reisagent een reisprogramma op maat samenstellen dat optimaal aansluit op de wensen van de klant. Deze aanpak zorgt ervoor dat het reisplan vanaf het begin overeenkomt met de voorkeuren en het budget van de klant en bij elke iteratie wordt verbeterd.
+Door het plan op te starten met een duidelijk doel (bijvoorbeeld het maximaliseren van de klanttevredenheid) en het plan vervolgens iteratief te verfijnen, kan de reisagent een reisplan op maat maken dat is geoptimaliseerd voor de klant. Zo sluit het reisplan vanaf het begin aan op de voorkeuren en het budget van de klant en wordt het bij elke iteratie verbeterd.
 
-### LLM's inzetten voor herschikking en scoring
+### LLM's gebruiken voor herordening en scores
 
-Grote taalmodellen (LLM's) kunnen worden gebruikt voor herschikking en scoring door de relevantie en kwaliteit van opgehaalde documenten of gegenereerde antwoorden te beoordelen. Zo werkt het:
+Grote taalmodellen (LLM's) kunnen worden gebruikt om opgehaalde documenten of gegenereerde antwoorden te beoordelen op relevantie en kwaliteit en ze opnieuw te rangschikken. Zo werkt het:
 
 **Ophalen:** Bij de eerste ophaalstap wordt op basis van de query een reeks kandidaatdocumenten of -antwoorden opgehaald.
 
-**Herschikking:** Het LLM beoordeelt deze kandidaten en herschikt ze op basis van hun relevantie en kwaliteit. Zo wordt ervoor gezorgd dat de meest relevante informatie van hoge kwaliteit als eerste wordt gepresenteerd.
+**Herordening:** De LLM beoordeelt deze kandidaten en rangschikt ze opnieuw op basis van hun relevantie en kwaliteit. Zo wordt de meest relevante informatie van hoge kwaliteit als eerste weergegeven.
 
-**Scoring:** Het LLM kent elke kandidaat een score toe die de relevantie en kwaliteit weergeeft. Dit helpt bij het selecteren van het beste antwoord of document voor de gebruiker.
+**Scoring:** De LLM kent elke kandidaat een score toe die de relevantie en kwaliteit ervan weergeeft. Dit helpt bij het selecteren van het beste antwoord of document voor de gebruiker.
 
-Door LLM's in te zetten voor herschikking en scoring kan het systeem nauwkeurigere en contextueel relevantere informatie bieden, wat de algehele gebruikerservaring verbetert.
+Door LLM's te gebruiken voor herordening en scoring kan het systeem nauwkeurigere en contextueel relevantere informatie aanbieden, wat de algehele gebruikerservaring verbetert.
 
-Hier volgt een voorbeeld van hoe een reisagent in Python een groot taalmodel (LLM) kan gebruiken om reisbestemmingen op basis van gebruikersvoorkeuren opnieuw te rangschikken en te scoren:
+Hier volgt een voorbeeld van hoe een reisagent een groot taalmodel kan gebruiken (LLM) om reisbestemmingen op basis van gebruikersvoorkeuren opnieuw te rangschikken en te beoordelen in Python:
 
-#### Scenario - Reizen op basis van voorkeuren
+#### Scenario: reizen op basis van voorkeuren
 
-Een reisagent wil een klant op basis van diens voorkeuren de beste reisbestemmingen aanbevelen. Het LLM helpt de bestemmingen opnieuw te rangschikken en te scoren, zodat de meest relevante opties worden gepresenteerd.
+Een reisagent wil op basis van de voorkeuren van een klant de beste reisbestemmingen aanbevelen. De LLM helpt de bestemmingen opnieuw te rangschikken en te beoordelen, zodat de meest relevante opties worden weergegeven.
 
 #### Stappen:
 
 1. Verzamel de voorkeuren van de gebruiker.
 2. Haal een lijst met mogelijke reisbestemmingen op.
-3. Gebruik het LLM om de bestemmingen opnieuw te rangschikken en te scoren op basis van de voorkeuren van de gebruiker.
+3. Gebruik de LLM om de bestemmingen op basis van de voorkeuren van de gebruiker opnieuw te rangschikken en te beoordelen.
 
 Zo kun je het vorige voorbeeld aanpassen om Azure OpenAI Services te gebruiken:
 
 #### Vereisten
 
-1. Je moet een Azure-abonnement hebben.
-2. Maak een Azure OpenAI-resource aan en verkrijg je API-sleutel.
+1. Je hebt een Azure-abonnement nodig.
+2. Maak een Azure OpenAI-resource aan en haal je API-sleutel op.
 
 #### Voorbeeld van Python-code
 
@@ -621,73 +621,73 @@ for rec in recommendations:
     print(rec)
 ```
 
-#### Uitleg bij de code - Voorkeurskiezer
+#### Uitleg bij de code: Preference Booker
 
-1. **Initialisatie**: De klasse `TravelAgent` wordt geïnitialiseerd met een lijst van mogelijke reisbestemmingen, die elk kenmerken hebben zoals naam en beschrijving.
+1. **Initialisatie**: De `TravelAgent` klasse wordt geïnitialiseerd met een lijst van mogelijke reisbestemmingen, elk met kenmerken zoals naam en beschrijving.
 
-2. **Aanbevelingen ophalen (methode `get_recommendations`)**: Deze methode genereert op basis van de voorkeuren van de gebruiker een prompt voor de Azure OpenAI-service en doet een HTTP POST-verzoek aan de Azure OpenAI API om opnieuw gerangschikte en gescoorde bestemmingen op te halen.
+2. **Aanbevelingen ophalen (`get_recommendations` methode)**: Deze methode genereert op basis van de voorkeuren van de gebruiker een prompt voor de Azure OpenAI-service en stuurt een HTTP POST-verzoek naar de Azure OpenAI API om opnieuw gerangschikte en beoordeelde bestemmingen op te halen.
 
-3. **Prompt genereren (methode `generate_prompt`)**: Deze methode stelt een prompt samen voor Azure OpenAI, met daarin de voorkeuren van de gebruiker en de lijst met bestemmingen. De prompt geeft het model de opdracht om de bestemmingen opnieuw te rangschikken en te scoren op basis van de opgegeven voorkeuren.
+3. **Een prompt genereren (`generate_prompt` methode)**: Deze methode stelt een prompt samen voor Azure OpenAI, met de voorkeuren van de gebruiker en de lijst met bestemmingen. De prompt stuurt het model aan om de bestemmingen opnieuw te rangschikken en te beoordelen op basis van de opgegeven voorkeuren.
 
-4. **API-aanroep**: De bibliotheek `requests` wordt gebruikt om een HTTP POST-verzoek te doen aan het Azure OpenAI API-eindpunt. Het antwoord bevat de opnieuw gerangschikte en gescoorde bestemmingen.
+4. **API-aanroep**: De `requests` bibliotheek wordt gebruikt om een HTTP POST-verzoek naar het Azure OpenAI API-eindpunt te sturen. Het antwoord bevat de opnieuw gerangschikte en beoordeelde bestemmingen.
 
-5. **Voorbeeldgebruik**: De reisagent verzamelt de voorkeuren van de gebruiker (bijvoorbeeld interesse in bezienswaardigheden en diverse culturen) en gebruikt de Azure OpenAI-service om opnieuw gerangschikte en gescoorde aanbevelingen voor reisbestemmingen op te halen.
+5. **Gebruiksvoorbeeld**: De reisagent verzamelt de voorkeuren van de gebruiker (bijvoorbeeld interesse in bezienswaardigheden en uiteenlopende culturen) en gebruikt de Azure OpenAI-service om opnieuw gerangschikte en beoordeelde aanbevelingen voor reisbestemmingen op te halen.
 
 Vervang `your_azure_openai_api_key` door je daadwerkelijke Azure OpenAI API-sleutel en `https://your-endpoint.com/...` door de daadwerkelijke eindpunt-URL van je Azure OpenAI-implementatie.
 
-Door het LLM in te zetten voor herschikking en scoring kan de reisagent klanten meer gepersonaliseerde en relevante reisaanbevelingen geven, wat hun algehele ervaring verbetert.
+Door de LLM te gebruiken voor herordening en scoring kan de reisagent klanten meer gepersonaliseerde en relevante reisaanbevelingen geven, waardoor hun algehele ervaring verbetert.
 
-### RAG: promptingtechniek versus hulpmiddel
+### RAG: promptingtechniek versus tool
 
-Retrieval-Augmented Generation (RAG) kan bij de ontwikkeling van AI-agenten zowel een promptingtechniek als een hulpmiddel zijn. Als je het verschil tussen deze twee begrijpt, kun je RAG effectiever inzetten in je projecten.
+Retrieval-Augmented Generation (RAG) kan bij de ontwikkeling van AI-agenten zowel een promptingtechniek als een tool zijn. Als je het verschil tussen beide begrijpt, kun je RAG effectiever inzetten in je projecten.
 
 #### RAG als promptingtechniek
 
 **Wat is het?**
 
-- Als promptingtechniek houdt RAG in dat specifieke queries of prompts worden geformuleerd om het ophalen van relevante informatie uit een omvangrijk corpus of een database aan te sturen. Deze informatie wordt vervolgens gebruikt om antwoorden of acties te genereren.
+- Als promptingtechniek houdt RAG in dat je specifieke queries of prompts formuleert om het ophalen van relevante informatie uit een groot corpus of een database aan te sturen. Deze informatie wordt vervolgens gebruikt om antwoorden of acties te genereren.
 
 **Hoe werkt het:**
 
 1. **Prompts formuleren**: Maak goed gestructureerde prompts of queries op basis van de taak of de invoer van de gebruiker.
-2. **Informatie ophalen**: Gebruik de prompts om relevante gegevens te zoeken in een bestaande kennisbank of dataset.
-3. **Antwoord genereren**: Combineer de opgehaalde informatie met generatieve AI-modellen om een volledig en samenhangend antwoord te produceren.
+2. **Informatie ophalen**: Gebruik de prompts om relevante gegevens op te zoeken in een bestaande kennisbank of dataset.
+3. **Een antwoord genereren**: Combineer de opgehaalde informatie met generatieve AI-modellen om een volledig en samenhangend antwoord te produceren.
 
 **Voorbeeld bij een reisagent**:
 
-- Invoer van de gebruiker: "Ik wil musea in Parijs bezoeken."
+- Gebruikersinvoer: "Ik wil musea in Parijs bezoeken."
 - Prompt: "Zoek de beste musea in Parijs."
-- Opgehaalde informatie: Gegevens over het Louvre, Musée d'Orsay enzovoort.
-- Gegenereerd antwoord: "Hier zijn enkele van de beste musea in Parijs: het Louvre, Musée d'Orsay en Centre Pompidou."
+- Opgehaalde informatie: gegevens over het Louvre, Musée d'Orsay, enzovoort.
+- Gegenereerd antwoord: "Dit zijn enkele van de beste musea in Parijs: het Louvre, Musée d'Orsay en Centre Pompidou."
 
-#### RAG als hulpmiddel
+#### RAG als tool
 
 **Wat is het?**
 
-- Als hulpmiddel is RAG een geïntegreerd systeem dat het ophaal- en generatieproces automatiseert, zodat ontwikkelaars complexe AI-functionaliteit eenvoudiger kunnen implementeren zonder voor elke query handmatig prompts te hoeven opstellen.
+- Als tool is RAG een geïntegreerd systeem dat het ophalen en genereren automatiseert. Hierdoor kunnen ontwikkelaars complexe AI-functionaliteit eenvoudiger implementeren, zonder voor elke query handmatig prompts te hoeven opstellen.
 
 **Hoe werkt het:**
 
-1. **Integratie**: Integreer RAG in de architectuur van de AI-agent, zodat deze de ophaal- en generatietaken automatisch kan uitvoeren.
-2. **Automatisering**: Het hulpmiddel beheert het volledige proces, van het ontvangen van gebruikersinvoer tot het genereren van het uiteindelijke antwoord, zonder dat voor elke stap expliciete prompts nodig zijn.
-3. **Efficiëntie**: Verbetert de prestaties van de agent door het ophaal- en generatieproces te stroomlijnen, zodat sneller en nauwkeuriger kan worden gereageerd.
+1. **Integratie**: Integreer RAG in de architectuur van de AI-agent, zodat deze het ophalen en genereren automatisch kan afhandelen.
+2. **Automatisering**: De tool beheert het hele proces, van het ontvangen van de gebruikersinvoer tot het genereren van het uiteindelijke antwoord, zonder dat voor elke stap expliciete prompts nodig zijn.
+3. **Efficiëntie**: Verbetert de prestaties van de agent door het ophalen en genereren te stroomlijnen, waardoor antwoorden sneller en nauwkeuriger kunnen worden gegeven.
 
 **Voorbeeld bij een reisagent**:
 
-- Invoer van de gebruiker: "Ik wil musea in Parijs bezoeken."
-- RAG-hulpmiddel: Haalt automatisch informatie over musea op en genereert een antwoord.
-- Gegenereerd antwoord: "Hier zijn enkele van de beste musea in Parijs: het Louvre, Musée d'Orsay en Centre Pompidou."
+- Gebruikersinvoer: "Ik wil musea in Parijs bezoeken."
+- RAG-tool: haalt automatisch informatie over musea op en genereert een antwoord.
+- Gegenereerd antwoord: "Dit zijn enkele van de beste musea in Parijs: het Louvre, Musée d'Orsay en Centre Pompidou."
 
 ### Vergelijking
 
-| Aspect                 | Promptingtechniek                                           | Hulpmiddel                                           |
+| Aspect                 | Promptingtechniek                                        | Tool                                                  |
 |------------------------|-------------------------------------------------------------|-------------------------------------------------------|
-| **Handmatig versus automatisch**| Prompts handmatig formuleren voor elke query.               | Geautomatiseerd ophaal- en generatieproces.       |
+| **Handmatig versus automatisch**| Prompts voor elke query handmatig formuleren.               | Geautomatiseerd proces voor ophalen en genereren.       |
 | **Controle**            | Biedt meer controle over het ophaalproces.             | Stroomlijnt en automatiseert het ophalen en genereren.|
-| **Flexibiliteit**        | Maakt aangepaste prompts mogelijk op basis van specifieke behoeften.      | Efficiënter voor grootschalige implementaties.       |
-| **Complexiteit**         | Vereist het opstellen en aanpassen van prompts.                  | Eenvoudiger te integreren in de architectuur van een AI-agent. |
+| **Flexibiliteit**        | Maakt aangepaste prompts mogelijk die aansluiten op specifieke behoeften.      | Efficiënter voor grootschalige implementaties.       |
+| **Complexiteit**         | Vereist het opstellen en bijstellen van prompts.                  | Eenvoudiger te integreren in de architectuur van een AI-agent. |
 
-### Praktische voorbeelden
+### Praktijkvoorbeelden
 
 **Voorbeeld van een promptingtechniek:**
 
@@ -701,7 +701,7 @@ museums = search_museums_in_paris()
 print("Top Museums in Paris:", museums)
 ```
 
-**Voorbeeld van een hulpmiddel:**
+**Voorbeeld van een tool:**
 
 ```python
 class Travel_Agent:
@@ -720,30 +720,30 @@ print("Top Museums in Paris:", museums)
 
 ### Relevantie beoordelen
 
-Het beoordelen van relevantie is een cruciaal aspect van de prestaties van AI-agenten. Het zorgt ervoor dat de informatie die de agent ophaalt en genereert, geschikt, nauwkeurig en nuttig is voor de gebruiker. Laten we bekijken hoe je de relevantie van AI-agenten kunt beoordelen, met praktische voorbeelden en technieken.
+Het beoordelen van relevantie is een cruciaal aspect van de prestaties van AI-agenten. Het zorgt ervoor dat de informatie die de agent ophaalt en genereert passend, nauwkeurig en nuttig is voor de gebruiker. We bekijken hoe je de relevantie van AI-agenten kunt beoordelen, met praktische voorbeelden en technieken.
 
 #### Belangrijke concepten voor het beoordelen van relevantie
 
 1. **Contextbewustzijn**:
    - De agent moet de context van de query van de gebruiker begrijpen om relevante informatie op te halen en te genereren.
-   - Voorbeeld: Als een gebruiker vraagt naar "de beste restaurants in Parijs", moet de agent rekening houden met de voorkeuren van de gebruiker, zoals het soort keuken en het budget.
+   - Voorbeeld: vraagt een gebruiker naar "de beste restaurants in Parijs", dan moet de agent rekening houden met diens voorkeuren, zoals het soort keuken en het budget.
 
 2. **Nauwkeurigheid**:
    - De informatie die de agent verstrekt, moet feitelijk juist en actueel zijn.
-   - Voorbeeld: Restaurants aanbevelen die momenteel open zijn en goede beoordelingen hebben, in plaats van verouderde of gesloten opties.
+   - Voorbeeld: beveel restaurants aan die op dit moment open zijn en goede recensies hebben, in plaats van verouderde of gesloten opties.
 
 3. **Gebruikersintentie**:
-   - De agent moet de intentie achter de query van de gebruiker afleiden om de meest relevante informatie te verstrekken.
-   - Voorbeeld: Als een gebruiker vraagt naar "budgetvriendelijke hotels", moet de agent betaalbare opties voorrang geven.
+   - De agent moet de achterliggende intentie van de gebruiker afleiden om de meest relevante informatie te verstrekken.
+   - Voorbeeld: vraagt een gebruiker naar "betaalbare hotels", dan moet de agent betaalbare opties voorrang geven.
 
 4. **Feedbacklus**:
-   - Door voortdurend feedback van gebruikers te verzamelen en te analyseren, kan de agent het proces voor het beoordelen van relevantie verfijnen.
-   - Voorbeeld: Beoordelingen en feedback van gebruikers over eerdere aanbevelingen meenemen om toekomstige antwoorden te verbeteren.
+   - Door voortdurend gebruikersfeedback te verzamelen en te analyseren, kan de agent het proces voor het beoordelen van relevantie verfijnen.
+   - Voorbeeld: verwerk beoordelingen en feedback van gebruikers over eerdere aanbevelingen om toekomstige antwoorden te verbeteren.
 
 #### Praktische technieken om relevantie te beoordelen
 
 1. **Relevantie scoren**:
-   - Ken elk opgehaald item een relevantiescore toe op basis van de mate waarin het overeenkomt met de query en voorkeuren van de gebruiker.
+   - Ken elk opgehaald item een relevantiescore toe op basis van hoe goed het aansluit bij de query en voorkeuren van de gebruiker.
    - Voorbeeld:
 
      ```python
@@ -759,7 +759,7 @@ Het beoordelen van relevantie is een cruciaal aspect van de prestaties van AI-ag
      ```
 
 2. **Filteren en rangschikken**:
-   - Filter irrelevante items eruit en rangschik de overgebleven items op basis van hun relevantiescores.
+   - Verwijder irrelevante items en rangschik de overgebleven items op basis van hun relevantiescores.
    - Voorbeeld:
 
      ```python
@@ -780,7 +780,7 @@ Het beoordelen van relevantie is een cruciaal aspect van de prestaties van AI-ag
      ```
 
 4. **Gebruikersfeedback integreren**:
-   - Verzamel feedback van gebruikers over de verstrekte aanbevelingen en gebruik die om toekomstige relevantiebeoordelingen aan te passen.
+   - Verzamel gebruikersfeedback over de verstrekte aanbevelingen en gebruik die om toekomstige relevantiebeoordelingen aan te passen.
    - Voorbeeld:
 
      ```python
@@ -795,7 +795,7 @@ Het beoordelen van relevantie is een cruciaal aspect van de prestaties van AI-ag
 
 #### Voorbeeld: relevantie beoordelen bij een reisagent
 
-Hier volgt een praktisch voorbeeld van hoe een reisagent de relevantie van reisaanbevelingen kan beoordelen:
+Hier volgt een praktisch voorbeeld van hoe Travel Agent de relevantie van reisaanbevelingen kan beoordelen:
 
 ```python
 class Travel_Agent:
@@ -858,7 +858,7 @@ print("Updated Itinerary with Feedback:", updated_items)
 
 ### Zoeken op basis van intentie
 
-Zoeken op basis van intentie houdt in dat je het onderliggende doel achter een query van een gebruiker begrijpt en interpreteert, zodat je de meest relevante en nuttige informatie kunt ophalen en genereren. Deze aanpak gaat verder dan het simpelweg matchen van trefwoorden en richt zich op het begrijpen van de werkelijke behoeften en context van de gebruiker.
+Zoeken op basis van intentie houdt in dat je het onderliggende doel of de achterliggende bedoeling van een query van een gebruiker begrijpt en interpreteert, zodat je de meest relevante en nuttige informatie kunt ophalen en genereren. Deze aanpak gaat verder dan alleen het matchen van trefwoorden en richt zich op het begrijpen van de werkelijke behoeften en context van de gebruiker.
 
 #### Belangrijke concepten bij zoeken op basis van intentie
 
@@ -869,17 +869,17 @@ Zoeken op basis van intentie houdt in dat je het onderliggende doel achter een q
      - **Transactionele intentie**: De gebruiker wil een transactie uitvoeren, zoals een vlucht boeken of een aankoop doen (bijvoorbeeld: "Boek een vlucht naar Parijs").
 
 2. **Contextbewustzijn**:
-   - Door de context van de query van de gebruiker te analyseren, kan diens intentie nauwkeurig worden vastgesteld. Hierbij wordt rekening gehouden met eerdere interacties, gebruikersvoorkeuren en de specifieke details van de huidige query.
+   - Door de context van de query van de gebruiker te analyseren, kan diens intentie nauwkeurig worden vastgesteld. Daarbij houd je rekening met eerdere interacties, gebruikersvoorkeuren en de specifieke details van de huidige query.
 
 3. **Natuurlijke taalverwerking (NLP)**:
-   - NLP-technieken worden gebruikt om de natuurlijke taalqueries van gebruikers te begrijpen en te interpreteren. Hierbij gaat het onder andere om entiteitsherkenning, sentimentanalyse en het ontleden van queries.
+   - NLP-technieken worden gebruikt om de natuurlijke taalqueries van gebruikers te begrijpen en te interpreteren. Dit omvat taken zoals entiteitsherkenning, sentimentanalyse en het ontleden van queries.
 
 4. **Personalisatie**:
    - Door zoekresultaten te personaliseren op basis van de geschiedenis, voorkeuren en feedback van de gebruiker, wordt de relevantie van de opgehaalde informatie vergroot.
 
-#### Praktisch voorbeeld: zoeken op basis van intentie bij een reisagent
+#### Praktijkvoorbeeld: zoeken op basis van intentie bij een reisagent
 
-Laten we reisagenten als voorbeeld nemen en bekijken hoe zoeken op basis van intentie kan worden geïmplementeerd.
+Laten we Travel Agent als voorbeeld nemen om te bekijken hoe zoeken op basis van intentie kan worden geïmplementeerd.
 
 1. **Gebruikersvoorkeuren verzamelen**
 
@@ -892,7 +892,7 @@ Laten we reisagenten als voorbeeld nemen en bekijken hoe zoeken op basis van int
            self.user_preferences = preferences
    ```
 
-2. **De intentie van de gebruiker begrijpen**
+2. **Gebruikersintentie begrijpen**
 
    ```python
    def identify_intent(query):
@@ -904,7 +904,7 @@ Laten we reisagenten als voorbeeld nemen en bekijken hoe zoeken op basis van int
            return "informational"
    ```
 
-3. **Bewustzijn van de context**
+3. **Contextbewustzijn**
 
    ```python
    def analyze_context(query, user_history):
@@ -952,7 +952,7 @@ Laten we reisagenten als voorbeeld nemen en bekijken hoe zoeken op basis van int
        return personalized[:10]  # Return top 10 personalized results
    ```
 
-5. **Voorbeeldgebruik**
+5. **Voorbeeld van gebruik**
 
    ```python
    travel_agent = Travel_Agent()
@@ -979,36 +979,36 @@ Codegenererende agents gebruiken generatieve AI-modellen om code te schrijven en
 
 #### Praktische toepassingen
 
-1. **Geautomatiseerde codegeneratie**: Genereer codefragmenten voor specifieke taken, zoals gegevensanalyse, webscraping of machine learning.
+1. **Automatisch code genereren**: Genereer codefragmenten voor specifieke taken, zoals data-analyse, webscraping of machine learning.
 2. **SQL als RAG**: Gebruik SQL-query's om gegevens uit databases op te halen en te bewerken.
-3. **Probleemoplossing**: Maak en voer code uit om specifieke problemen op te lossen, zoals het optimaliseren van algoritmen of het analyseren van gegevens.
+3. **Probleemoplossing**: Maak code om specifieke problemen op te lossen en voer deze uit, bijvoorbeeld om algoritmen te optimaliseren of gegevens te analyseren.
 
-#### Voorbeeld: codegenererende agent voor gegevensanalyse
+#### Voorbeeld: codegenererende agent voor data-analyse
 
-Stel dat je een codegenererende agent ontwerpt. Zo zou die kunnen werken:
+Stel je voor dat je een codegenererende agent ontwerpt. Zo zou die kunnen werken:
 
-1. **Taak**: Analyseer een gegevensset om trends en patronen te identificeren.
+1. **Taak**: Analyseer een dataset om trends en patronen te identificeren.
 2. **Stappen**:
-   - Laad de gegevensset in een tool voor gegevensanalyse.
+   - Laad de dataset in een data-analysetool.
    - Genereer SQL-query's om de gegevens te filteren en samen te voegen.
    - Voer de query's uit en haal de resultaten op.
    - Gebruik de resultaten om visualisaties en inzichten te genereren.
-3. **Vereiste resources**: Toegang tot de gegevensset, tools voor gegevensanalyse en SQL-functionaliteit.
-4. **Ervaring**: Gebruik eerdere analyseresultaten om de nauwkeurigheid en relevantie van toekomstige analyses te verbeteren.
+3. **Benodigde resources**: Toegang tot de dataset, data-analysetools en SQL-mogelijkheden.
+4. **Ervaring**: Gebruik resultaten van eerdere analyses om de nauwkeurigheid en relevantie van toekomstige analyses te verbeteren.
 
-### Voorbeeld: codegenererende agent voor een reisagent
+### Voorbeeld: codegenererende reisagent
 
-In dit voorbeeld ontwerpen we een codegenererende agent, Travel Agent, om gebruikers te helpen hun reis te plannen door code te genereren en uit te voeren. Deze agent kan taken uitvoeren zoals reisopties ophalen, resultaten filteren en een reisplan samenstellen met behulp van generatieve AI.
+In dit voorbeeld ontwerpen we een codegenererende agent, Travel Agent, die gebruikers helpt hun reizen te plannen door code te genereren en uit te voeren. Deze agent kan taken uitvoeren zoals reisopties ophalen, resultaten filteren en een reisplan samenstellen met behulp van generatieve AI.
 
 #### Overzicht van de codegenererende agent
 
-1. **Gebruikersvoorkeuren verzamelen**: Verzamelt invoer van de gebruiker, zoals bestemming, reisdata, budget en interesses.
-2. **Code genereren om gegevens op te halen**: Genereert codefragmenten om gegevens over vluchten, hotels en attracties op te halen.
-3. **Gegenereerde code uitvoeren**: Voert de gegenereerde code uit om realtime informatie op te halen.
-4. **Reisplan genereren**: Verwerkt de opgehaalde gegevens tot een persoonlijk reisplan.
+1. **Gebruikersvoorkeuren verzamelen**: Verzamelt gebruikersinvoer, zoals bestemming, reisdata, budget en interesses.
+2. **Code genereren om gegevens op te halen**: Genereert codefragmenten om gegevens over vluchten, hotels en bezienswaardigheden op te halen.
+3. **Gegenereerde code uitvoeren**: Voert de gegenereerde code uit om actuele informatie op te halen.
+4. **Reisplan genereren**: Stelt de opgehaalde gegevens samen tot een gepersonaliseerd reisplan.
 5. **Aanpassen op basis van feedback**: Ontvangt feedback van de gebruiker en genereert indien nodig opnieuw code om de resultaten te verfijnen.
 
-#### Stapsgewijze implementatie
+#### Implementatie stap voor stap
 
 1. **Gebruikersvoorkeuren verzamelen**
 
@@ -1118,13 +1118,13 @@ In dit voorbeeld ontwerpen we een codegenererende agent, Travel Agent, om gebrui
 
 Op basis van het schema van de tabel kan het querygeneratieproces inderdaad worden verbeterd door omgevingsbewustzijn en redeneren te benutten.
 
-Zo kan dat worden gedaan:
+Zo kan dit worden gedaan:
 
 1. **Het schema begrijpen**: Het systeem begrijpt het schema van de tabel en gebruikt deze informatie als basis voor het genereren van query's.
-2. **Aanpassen op basis van feedback**: Het systeem past gebruikersvoorkeuren aan op basis van feedback en redeneert over welke velden in het schema moeten worden bijgewerkt.
+2. **Aanpassen op basis van feedback**: Het systeem past de gebruikersvoorkeuren aan op basis van feedback en redeneert over welke velden in het schema moeten worden bijgewerkt.
 3. **Query's genereren en uitvoeren**: Het systeem genereert en voert query's uit om bijgewerkte vlucht- en hotelgegevens op te halen op basis van de nieuwe voorkeuren.
 
-Hier is een bijgewerkt Python-codevoorbeeld waarin deze concepten zijn opgenomen:
+Hier volgt een bijgewerkt Python-codevoorbeeld waarin deze concepten zijn verwerkt:
 
 ```python
 def adjust_based_on_feedback(feedback, preferences, schema):
@@ -1185,53 +1185,53 @@ updated_itinerary = generate_itinerary(updated_flights, updated_hotels, feedback
 print("Updated Itinerary:", updated_itinerary)
 ```
 
-#### Uitleg - Boeken op basis van feedback
+#### Uitleg - Boeking op basis van feedback
 
-1. **Schema-bewustzijn**: Het woordenboek `schema` bepaalt hoe voorkeuren moeten worden aangepast op basis van feedback. Het bevat velden zoals `favorites` en `avoid`, met de bijbehorende aanpassingen.
-2. **Voorkeuren aanpassen (`adjust_based_on_feedback`-methode)**: Deze methode past voorkeuren aan op basis van gebruikersfeedback en het schema.
-3. **Omgevingsgebonden aanpassingen (`adjust_based_on_environment`-methode)**: Deze methode stemt de aanpassingen af op basis van het schema en de feedback.
+1. **Bewustzijn van het schema**: De `schema` dictionary bepaalt hoe voorkeuren moeten worden aangepast op basis van feedback. Deze bevat velden zoals `favorites` en `avoid`, met bijbehorende aanpassingen.
+2. **Voorkeuren aanpassen (`adjust_based_on_feedback` methode)**: Deze methode past voorkeuren aan op basis van feedback van de gebruiker en het schema.
+3. **Aanpassingen op basis van de omgeving (`adjust_based_on_environment` methode)**: Deze methode stemt de aanpassingen af op het schema en de feedback.
 4. **Query's genereren en uitvoeren**: Het systeem genereert code om bijgewerkte vlucht- en hotelgegevens op te halen op basis van de aangepaste voorkeuren en simuleert de uitvoering van deze query's.
-5. **Reisplan genereren**: Het systeem maakt een bijgewerkt reisplan op basis van de nieuwe vlucht-, hotel- en attractiegegevens.
+5. **Reisplan genereren**: Het systeem maakt een bijgewerkt reisplan op basis van de nieuwe gegevens over vluchten, hotels en bezienswaardigheden.
 
-Door het systeem omgevingsbewust te maken en te laten redeneren op basis van het schema, kan het nauwkeurigere en relevantere query's genereren, wat leidt tot betere reisaanbevelingen en een meer gepersonaliseerde gebruikerservaring.
+Door het systeem omgevingsbewust te maken en het te laten redeneren op basis van het schema, kan het nauwkeurigere en relevantere query's genereren. Dat leidt tot betere reisaanbevelingen en een meer gepersonaliseerde gebruikerservaring.
 
-### SQL gebruiken als een Retrieval-Augmented Generation-techniek (RAG)
+### SQL gebruiken als retrieval-augmented generation (RAG) techniek
 
-SQL (Structured Query Language) is een krachtig hulpmiddel voor interactie met databases. Wanneer SQL wordt gebruikt als onderdeel van een Retrieval-Augmented Generation-aanpak (RAG), kan het relevante gegevens uit databases ophalen om antwoorden of acties van AI-agents te onderbouwen en te genereren. Laten we onderzoeken hoe SQL kan worden gebruikt als RAG-techniek in de context van Travel Agent.
+SQL (Structured Query Language) is een krachtig hulpmiddel om met databases te werken. Wanneer SQL wordt gebruikt als onderdeel van een retrieval-augmented generation- (RAG-) aanpak, kan SQL relevante gegevens uit databases ophalen om reacties of handelingen van AI-agents te onderbouwen en te genereren. Laten we bekijken hoe SQL als RAG-techniek kan worden gebruikt voor Travel Agent.
 
-#### Belangrijke concepten
+#### Kernbegrippen
 
-1. **Database-interactie**:
-   - SQL wordt gebruikt om databases te doorzoeken, relevante informatie op te halen en gegevens te bewerken.
-   - Voorbeeld: Vluchtgegevens, hotelinformatie en attracties ophalen uit een reisdatabase.
+1. **Interactie met databases**:
+   - SQL wordt gebruikt om databases te bevragen, relevante informatie op te halen en gegevens te bewerken.
+   - Voorbeeld: vluchtgegevens, hotelinformatie en bezienswaardigheden ophalen uit een reisdatabase.
 
 2. **Integratie met RAG**:
-   - SQL-query's worden gegenereerd op basis van invoer en voorkeuren van de gebruiker.
-   - De opgehaalde gegevens worden vervolgens gebruikt om gepersonaliseerde aanbevelingen of acties te genereren.
+   - SQL-query's worden gegenereerd op basis van gebruikersinvoer en voorkeuren.
+   - De opgehaalde gegevens worden vervolgens gebruikt om gepersonaliseerde aanbevelingen of handelingen te genereren.
 
 3. **Dynamische querygeneratie**:
    - De AI-agent genereert dynamische SQL-query's op basis van de context en de behoeften van de gebruiker.
-   - Voorbeeld: SQL-query's aanpassen om resultaten te filteren op basis van budget, data en interesses.
+   - Voorbeeld: SQL-query's aanpassen om resultaten te filteren op basis van budget, reisdata en interesses.
 
 #### Toepassingen
 
-- **Geautomatiseerde codegeneratie**: Genereer codefragmenten voor specifieke taken.
+- **Automatisch code genereren**: Genereer codefragmenten voor specifieke taken.
 - **SQL als RAG**: Gebruik SQL-query's om gegevens te bewerken.
-- **Probleemoplossing**: Maak en voer code uit om problemen op te lossen.
+- **Probleemoplossing**: Maak code om problemen op te lossen en voer deze uit.
 
 **Voorbeeld**:
-Een agent voor gegevensanalyse:
+Een data-analyseagent:
 
-1. **Taak**: Analyseer een gegevensset om trends te vinden.
+1. **Taak**: Analyseer een dataset om trends te vinden.
 2. **Stappen**:
-   - Laad de gegevensset.
+   - Laad de dataset.
    - Genereer SQL-query's om gegevens te filteren.
    - Voer de query's uit en haal de resultaten op.
    - Genereer visualisaties en inzichten.
-3. **Resources**: Toegang tot de gegevensset, SQL-functionaliteit.
-4. **Ervaring**: Gebruik eerdere resultaten om toekomstige analyses te verbeteren.
+3. **Resources**: Toegang tot de dataset en SQL-mogelijkheden.
+4. **Ervaring**: Gebruik resultaten uit het verleden om toekomstige analyses te verbeteren.
 
-#### Praktisch voorbeeld: SQL gebruiken in Travel Agent
+#### Praktijkvoorbeeld: SQL gebruiken in Travel Agent
 
 1. **Gebruikersvoorkeuren verzamelen**
 
@@ -1301,7 +1301,7 @@ Een agent voor gegevensanalyse:
    print("Suggested Itinerary:", itinerary)
    ```
 
-#### Voorbeeld-SQL-query's
+#### Voorbeeldquery's in SQL
 
 1. **Vluchtenquery**
 
@@ -1315,27 +1315,27 @@ Een agent voor gegevensanalyse:
    SELECT * FROM hotels WHERE destination='Paris' AND budget='moderate';
    ```
 
-3. **Attractiequery**
+3. **Bezienswaardighedenquery**
 
    ```sql
    SELECT * FROM attractions WHERE destination='Paris' AND interests='museums, cuisine';
    ```
 
-Door SQL te benutten als onderdeel van de Retrieval-Augmented Generation-techniek (RAG), kunnen AI-agents zoals Travel Agent relevante gegevens dynamisch ophalen en gebruiken om nauwkeurige en gepersonaliseerde aanbevelingen te doen.
+Door SQL te gebruiken als onderdeel van de retrieval-augmented generation- (RAG-) techniek kunnen AI-agents zoals Travel Agent dynamisch relevante gegevens ophalen en gebruiken om nauwkeurige en gepersonaliseerde aanbevelingen te bieden.
 
 ### Voorbeeld van metacognitie
 
-Laten we dus, om een implementatie van metacognitie te demonstreren, een eenvoudige agent maken die *zijn besluitvormingsproces overdenkt* terwijl hij een probleem oplost. In dit voorbeeld bouwen we een systeem waarin een agent de keuze van een hotel probeert te optimaliseren, maar vervolgens zijn eigen redenering evalueert en zijn strategie aanpast wanneer hij fouten maakt of suboptimale keuzes maakt.
+Laten we, om een implementatie van metacognitie te demonstreren, een eenvoudige agent maken die *reflecteert op zijn besluitvormingsproces* terwijl hij een probleem oplost. Voor dit voorbeeld bouwen we een systeem waarin een agent de keuze van een hotel probeert te optimaliseren, maar vervolgens zijn eigen redenering beoordeelt en zijn strategie aanpast wanneer hij fouten maakt of suboptimale keuzes doet.
 
-We simuleren dit met een eenvoudig voorbeeld waarin de agent hotels selecteert op basis van een combinatie van prijs en kwaliteit, maar zijn beslissingen zal 'overdenken' en dienovereenkomstig aanpassen.
+We simuleren dit aan de hand van een eenvoudig voorbeeld waarin de agent hotels kiest op basis van een combinatie van prijs en kwaliteit, maar zijn beslissingen ook ‘overdenkt’ en waar nodig aanpast.
 
-#### Hoe dit metacognitie illustreert:
+#### Zo laat dit metacognitie zien:
 
-1. **Eerste beslissing**: De agent kiest het goedkoopste hotel, zonder te begrijpen wat de invloed op de kwaliteit is.
-2. **Reflectie en evaluatie**: Na de eerste keuze controleert de agent met behulp van gebruikersfeedback of het hotel een 'slechte' keuze is. Als blijkt dat de kwaliteit van het hotel te laag was, denkt de agent na over zijn redenering.
-3. **Strategie aanpassen**: De agent past zijn strategie aan op basis van zijn reflectie en schakelt over van 'goedkoopste' naar 'hoogste_kwaliteit', waardoor zijn besluitvormingsproces in toekomstige iteraties verbetert.
+1. **Eerste beslissing**: De agent kiest het goedkoopste hotel, zonder rekening te houden met de invloed op de kwaliteit.
+2. **Reflectie en evaluatie**: Na de eerste keuze controleert de agent aan de hand van feedback van gebruikers of het hotel een ‘slechte’ keuze is. Als blijkt dat de kwaliteit van het hotel te laag was, reflecteert de agent op zijn redenering.
+3. **Strategie aanpassen**: De agent past zijn strategie aan op basis van zijn reflectie en schakelt over van ‘goedkoopste’ naar ‘highest_quality’, waardoor zijn besluitvorming bij volgende iteraties verbetert.
 
-Hier is een voorbeeld:
+Hier volgt een voorbeeld:
 
 ```python
 class HotelRecommendationAgent:
@@ -1413,23 +1413,23 @@ print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendatio
 
 #### Metacognitieve vaardigheden van agents
 
-Het belangrijkste hierbij is het vermogen van de agent om:
+Het belangrijkste is dat de agent in staat is om:
 - Eerdere keuzes en het besluitvormingsproces te evalueren.
-- Zijn strategie aan te passen op basis van die reflectie, oftewel metacognitie in actie.
+- De strategie aan te passen op basis van die reflectie, oftewel metacognitie in actie.
 
 Dit is een eenvoudige vorm van metacognitie waarbij het systeem zijn redeneerproces kan aanpassen op basis van interne feedback.
 
 ### Conclusie
 
-Metacognitie is een krachtig hulpmiddel dat de mogelijkheden van AI-agents aanzienlijk kan verbeteren. Door metacognitieve processen op te nemen, kun je agents ontwerpen die intelligenter, flexibeler en efficiënter zijn. Gebruik de aanvullende resources om de fascinerende wereld van metacognitie in AI-agents verder te verkennen.
+Metacognitie is een krachtig hulpmiddel dat de mogelijkheden van AI-agents aanzienlijk kan vergroten. Door metacognitieve processen toe te passen, kun je agents ontwerpen die intelligenter, flexibeler en efficiënter zijn. Gebruik de aanvullende resources om de fascinerende wereld van metacognitie in AI-agents verder te verkennen.
 
-### Heb je meer vragen over het ontwerppatroon voor metacognitie?
+### Heb je nog vragen over het ontwerppatroon metacognitie?
 
-Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan spreekuren en antwoord te krijgen op je vragen over AI-agents.
+Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan inloopspreekuren en antwoorden op je vragen over AI-agents te krijgen.
 
 ## Vorige les
 
-[Ontwerppatroon voor multi-agentsystemen](../08-multi-agent/README.md)
+[Ontwerppatroon voor meerdere agents](../08-multi-agent/README.md)
 
 ## Volgende les
 

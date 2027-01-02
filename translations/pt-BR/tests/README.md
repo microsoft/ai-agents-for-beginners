@@ -1,28 +1,40 @@
-# Testes de fumaça de agentes
+# Testes smoke de agentes
 
-Esta pasta contém **catálogos de testes de fumaça** para os agentes que você cria no curso.
-Um teste de fumaça é uma verificação rápida e de baixo custo para confirmar que um **agente hospedado implantado no Microsoft Foundry
+## Verificações de regressão do executor de notebooks
+
+Execute `python -m unittest discover -s tests -p test_validate_notebooks.py` com
+PowerShell (`pwsh`) no PATH. Essas verificações offline usam um interpretador simulado e
+notebooks temporários; elas não executam células de notebooks, usam credenciais do Azure,
+nem exigem dependências do curso. Elas verificam se a execução exige confiança e seleção explícitas, enquanto
+o executor nunca inicia o Python. A execução de notebooks ao vivo `-List` é
+separada e exige revisar o executor e os notebooks selecionados primeiro; consulte
+o [guia de validação](../.agents/skills/testing-course-samples/SKILL.md).
+
+## Testes smoke em agentes hospedados
+
+Esta pasta contém **catálogos de testes smoke** para os agentes que você cria no curso.
+Um teste smoke é uma verificação rápida e de baixo custo para confirmar que um **agente hospedado do Microsoft Foundry
 agente** está acessível, respondendo e seguindo as expectativas mais básicas do prompt
-. É uma primeira etapa de verificação — não substitui o pipeline completo de avaliação
-que você aprende na [Lição 10](../10-ai-agents-production/README.md) e
+É uma primeira etapa — não substitui o pipeline completo de avaliação
+que você aprenderá na [Lição 10](../10-ai-agents-production/README.md) e na
 [Lição 16](../16-deploying-scalable-agents/README.md).
 
 Os catálogos são consumidos pela [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
 GitHub Action por meio do [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
-fluxo de trabalho.
+workflow.
 
 ## Como executar
 
 1. **Implante o agente da lição** no Microsoft Foundry como agente hospedado (consulte
-   a Lição 16 para ver o fluxo de implantação). Observe o **nome do agente** e o
-   **endpoint do projeto do Foundry**.
-2. Adicione estes segredos do repositório (Configurações → Segredos e variáveis → Actions):
+   a Lição 16 para ver o fluxo de implantação). Anote o **nome do agente** e o seu
+   **endpoint do projeto Foundry**.
+2. Adicione estes segredos ao repositório (Configurações → Segredos e variáveis → Actions):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. A identidade federada
-   invoca apenas o agente implantado; atribua a função **Foundry Agent Consumer**
-   no escopo do agente ou no escopo do projeto, se testar vários agentes. Ela não
+   só invoca o agente implantado; atribua a função **Foundry Agent Consumer**
+   no escopo do agente ou do projeto se testar vários agentes. Ela não
    precisa da função **Foundry User** . Consulte [RBAC do Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
-3. Na guia **Actions** , execute **Testar agentes hospedados** e escolha o
-   `tests_file` correspondente à lição; em seguida, forneça o `agent_name` correspondente e
+3. Na guia **Actions** execute **Smoke-test hosted agents** e selecione o
+   `tests_file` da lição e, em seguida, informe o correspondente `agent_name` e o
    `project_endpoint`.
 
 ## Catálogo → lição → nome do agente
@@ -34,38 +46,38 @@ fluxo de trabalho.
 | [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – RAG agêntico](../05-agentic-rag/README.md) | `TravelRAGAgent` |
 | [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – Implantação de agentes escaláveis](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## Quais lições têm testes de fumaça?
+## Quais lições têm testes smoke?
 
-Os testes de fumaça se aplicam às lições em que você **implanta um agente** cujas respostas em texto podem
-ser verificadas em relação a conteúdo conhecido. Lições que são conceituais, executadas apenas localmente
-ou produzem conteúdo criativo não determinístico são intencionalmente excluídas:
+Os testes smoke se aplicam às lições em que você **implanta um agente** cujas respostas em texto podem
+ser verificadas com base em conteúdo conhecido. Lições conceituais, executadas apenas localmente
+ou que produzem resultados criativos não determinísticos são intencionalmente excluídas:
 
 - **Lição 17 (Criando agentes de IA locais)** é executada inteiramente na sua estação de trabalho com
-  Foundry Local e não **expõe** um endpoint Foundry Responses, então esta
+  Foundry Local e não **expõe** um endpoint de Foundry Responses, portanto esta
   ação não se aplica. Valide-a executando o notebook localmente.
-- Lições sobre padrões de design e teoria (02, 03, 06, 07, 09, 12) não incluem um único
-  agente implantável para teste de fumaça.
+- Lições sobre padrões de projeto e teoria (02, 03, 06, 07, 09, 12) não incluem um único agente
+  implantável para testar com smoke tests.
 
 ## Esquema do catálogo (referência rápida)
 
-Cada catálogo é um documento JSON com um `tests` array de nível superior. Cada entrada envia uma solicitação POST
-com um prompt e verifica a resposta:
+Cada catálogo é um documento JSON com um `tests` array no nível superior. Cada entrada envia uma solicitação POST com
+um prompt e verifica a resposta:
 
 | Campo | Significado |
 |-------|---------|
-| `id` | Identificador de etapa exclusivo exibido no log. |
-| `description` | Finalidade descrita em linguagem simples. |
+| `id` | Identificador exclusivo da etapa, exibido no registro. |
+| `description` | Finalidade em linguagem simples. |
 | `prompt` | A mensagem enviada ao agente. |
 | `assertions.status` | Status HTTP esperado (padrão 200). |
-| `assertions.contains_any` | Passa se a resposta contiver qualquer uma destas substrings. |
-| `assertions.contains_all` | Passa se a resposta contiver todas estas substrings. |
-| `assertions.contains_none` | Passa se a resposta não contiver nenhuma destas substrings. |
+| `assertions.contains_any` | Aprovado se a resposta contiver qualquer uma destas substrings. |
+| `assertions.contains_all` | Aprovado se a resposta contiver todas estas substrings. |
+| `assertions.contains_none` | Aprovado se a resposta não contiver nenhuma destas substrings. |
 | `save_response_id_as` | Armazena o ID da resposta para uma etapa posterior com várias interações. |
 | `use_previous_response_id` | Envia esta interação encadeada a um ID de resposta salvo. |
 
-As verificações de substring não diferenciam maiúsculas de minúsculas. Consulte a
-[documentação da ação](https://github.com/marketplace/actions/ai-smoke-test) para
-ver o esquema completo, incluindo recursos de conversa gerenciados pelo Foundry.
+As verificações são buscas de substrings que não diferenciam maiúsculas de minúsculas. Consulte a
+[documentação da action](https://github.com/marketplace/actions/ai-smoke-test) para ver
+o esquema completo, incluindo recursos de conversa gerenciados pelo Foundry.
 
 ---
 

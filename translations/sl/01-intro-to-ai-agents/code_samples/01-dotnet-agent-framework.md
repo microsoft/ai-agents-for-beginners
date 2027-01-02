@@ -1,31 +1,31 @@
-# 🌍 Potovalni agent z UI z Microsoft Agent Framework (.NET)
+# 🌍 Potovalni agent z umetno inteligenco z Microsoft Agent Framework (.NET)
 
 ## 📋 Pregled scenarija
 
-Ta primer prikazuje, kako z uporabo Microsoft Agent Framework za .NET ustvariti inteligentnega agenta za načrtovanje potovanj. Agent lahko samodejno ustvari prilagojene načrte enodnevnih izletov na naključne destinacije po vsem svetu.
+Ta primer prikazuje, kako z ogrodjem Microsoft Agent Framework za .NET ustvariti inteligentnega agenta za načrtovanje potovanj. Agent lahko samodejno ustvari prilagojene načrte enodnevnih izletov na naključne destinacije po vsem svetu.
 
 ### Ključne zmogljivosti:
 
-- 🎲 **Izbira naključne destinacije**: Uporablja orodje po meri za izbiro počitniških destinacij
-- 🗺️ **Inteligentno načrtovanje potovanj**: Ustvarja podrobne načrte poti po dnevih
-- 🔄 **Pretakanje v realnem času**: Podpira takojšnje odgovore in odgovore, poslane v toku
+- 🎲 **Izbira naključne destinacije**: Z orodjem po meri izbere počitniške destinacije
+- 🗺️ **Inteligentno načrtovanje potovanja**: Ustvari podrobne načrte potovanja za vsak dan
+- 🔄 **Pretakanje v realnem času**: Podpira takojšnje odgovore in odgovore v toku
 - 🛠️ **Integracija orodij po meri**: Prikazuje, kako razširiti zmogljivosti agenta
 
 ## 🔧 Tehnična arhitektura
 
-### Osnovne tehnologije
+### Osrednje tehnologije
 
-- **Microsoft Agent Framework**: Najnovejša implementacija za .NET za razvoj agentov UI
+- **Microsoft Agent Framework**: Najnovejša implementacija za razvoj agentov z umetno inteligenco v .NET
 - **Microsoft Foundry (Responses API)**: Za sklepanje modela uporablja Microsoft Foundry Responses API
 - **Azure Identity**: Varna prijava prek `AzureCliCredential` (`az login`)
-- **Varna konfiguracija**: Upravljanje končnih točk na podlagi okolja
+- **Varna konfiguracija**: Upravljanje končnih točk na podlagi okoljskih spremenljivk
 
 ### Ključne komponente
 
 1. **AIAgent**: Glavni orkestrator agenta, ki upravlja potek pogovora
-2. **Orodja po meri**: Funkcija `GetRandomDestination()`, ki je na voljo agentu
-3. **Odjemalec Responses**: Pogovorni vmesnik, ki temelji na Microsoft Foundry Responses
-4. **Podpora za pretakanje**: Zmogljivosti za ustvarjanje odgovorov v realnem času
+2. **Orodja po meri**: `GetRandomDestination()` funkcija, ki je na voljo agentu
+3. **Odjemalec Responses**: Vmesnik za pogovor, ki temelji na Microsoft Foundry Responses
+4. **Podpora pretakanju**: Zmogljivosti ustvarjanja odgovorov v realnem času
 
 ### Vzorec integracije
 
@@ -38,17 +38,17 @@ graph LR
     D --> E
 ```
 
-## 🚀 Uvod
+## 🚀 Začetek
 
-Agenti v tem vzorcu se izvajajo znotraj procesa. Za sklepanje modela kličejo API Responses projekta; niso registrirane različice agentov v Foundryju. Pripete različice paketov SDK nekatere vrste Responses in orodij označujejo kot eksperimentalne; primeri za te diagnostične možnosti izrecno omogočijo sodelovanje.
+Agenti v tem vzorcu se izvajajo v procesu. Za sklepanje modela kličejo projektni Responses API; v Foundryju niso registrirane različice agentov. Nekateri tipi Responses in orodij so v zaklenjenih paketih SDK označeni kot eksperimentalni; primeri te diagnostične možnosti izrecno omogočijo.
 
 ### Predpogoji
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ali novejši
-- [Naročnina Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry in uvedbo modela, ki podpira Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se z `az login`
+- Naročnina na [Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry in uvedbo modela, ki podpira Responses
+- Z [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se z `az login`
 
-### Zahtevane spremenljivke okolja
+### Obvezne okoljske spremenljivke
 
 ```bash
 # zsh/bash
@@ -82,21 +82,21 @@ Ali pa uporabite dotnet CLI:
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Celotno kodo najdete v datoteki [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs).
+Glejte [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) za celotno kodo.
 
 ## 🎓 Ključne ugotovitve
 
-1. **Arhitektura agentov**: Microsoft Agent Framework ponuja čist pristop s statično preverjenimi tipi za ustvarjanje agentov UI v .NET
-2. **Integracija orodij**: Funkcije, označene z atributi `[Description]`, postanejo orodja, ki so na voljo agentu
-3. **Upravljanje konfiguracije**: Spremenljivke okolja in varno upravljanje poverilnic sledijo najboljšim praksam za .NET
+1. **Arhitektura agenta**: Microsoft Agent Framework omogoča čist pristop z varnostjo tipov za ustvarjanje agentov z umetno inteligenco v .NET
+2. **Integracija orodij**: Funkcije, označene z `[Description]` atributi, postanejo agentu na voljo kot orodja
+3. **Upravljanje konfiguracije**: Okoljske spremenljivke in varno ravnanje s poverilnicami sledijo najboljšim praksam za .NET
 4. **Microsoft Foundry Responses API**: Agent uporablja Microsoft Foundry Responses API prek SDK-ja Azure.AI.Projects
 
 ## 🔗 Dodatni viri
 
 - [Dokumentacija za Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
-- [SDK-ji za Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
+- [Kompleti SDK za Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Aplikacije .NET v eni datoteki](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [Samostojne aplikacije .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

@@ -1,86 +1,106 @@
 ---
 name: testing-course-samples
-description: Použite, keď sa vyžaduje overenie, testovanie, rýchle testovanie alebo
-  spustenie poznámkového bloku kurzu a ukážok kódu proti živej konfigurácii Microsoft
-  Foundry / Azure OpenAI. Pokrýva nastavenie prostredia (.env, az login, balíky),
-  skript runner scripts/validate-notebooks.ps1, interpretáciu výsledkov PASS/FAIL
-  a ktoré lekcie potrebujú ďalšie zdroje (Azure AI Search, GitHub MCP, Foundry Local,
-  Playwright).
+description: Použite, keď vás požiadajú o overenie, testovanie, smoke test alebo spustenie
+  kurzového notebooku a ukážok kódu v konfigurácii Microsoft Foundry / Azure OpenAI.
+  Zahŕňa nastavenie prostredia (.env, az login, balíky), spúšťací skript scripts/validate-notebooks.ps1,
+  interpretáciu výsledkov PASS/FAIL a informácie o tom, ktoré lekcie vyžadujú ďalšie
+  zdroje (Azure AI Search, GitHub MCP, Foundry Local, Playwright).
 ---
 # Testovanie ukážok kurzu
 
-Overte, či sa poznámkové bloky lekcií a príklady kódu spúšťajú proti live
-nastaveniu Microsoft Foundry / Azure OpenAI. Repo obsahuje spúšťač v
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1), ktorý
-spustí každý Python notebook bez zobrazenia GUI a vytlačí maticu PASS/FAIL.
+Overte, či výukové notebooky a ukážky kódu fungujú voči aktívnemu
+Microsoft Foundry / nastaveniu Azure OpenAI. Repo obsahuje spúšťač na
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) ktorý
+spúšťa každý notebook Pythonu bez používateľského rozhrania a vypisuje maticu PASS/FAIL
 
 ## Kedy použiť
-- "Overiť všetky poznámkové bloky / ukážky proti mojej Azure predplatnému."
-- "Rýchlotest kurzu po aktualizácii balíkov alebo zmene modelov."
-- "Ktoré lekcie stále prechádzajú / zlyhávajú v live režime?"
+- „Overiť všetky notebooky / a ukážky v mojom predplatnom Azure.“
+- „Rýchlo otestovať kurz po aktualizácii balíkov alebo zmene modelov.“
+- „Ktoré lekcie stále fungujú / alebo zlyhávajú v reálnom prostredí?“
 
-**Nepoužívajte** to pre AI Smoke Test GitHub Action (ktorý overuje *nasadených*
-hostovaných agentov — pozri [`tests/README.md`](../../../tests/README.md)). Tento skript
+Toto **nepoužívajte** na akciu AI Smoke Test GitHub Action (ktorá overuje *nasadených*
+hostovaných agentov — pozrite si [`tests/README.md`](../../../tests/README.md)). Táto zručnosť
 spúšťa notebooky lokálne.
 
-## Predpoklady (skontrolujte najskôr)
-1. **Python 3.12+** s dependencies kurzu: `python -m pip install -r requirements.txt`
-   plus spúšťač: `python -m pip install nbconvert ipykernel`.
-2. **`.env` v koreňovom adresári repozitára** (skopírovať z [`.env.example`](../../../../../.env.example)) minimálne s:
-   - `AZURE_AI_PROJECT_ENDPOINT` — endpoint projektu Foundry
+## Predpoklady (najprv skontrolujte)
+Pred spustením Pythonu alebo inštaláciou závislostí skontrolujte spúšťač a
+obsah každého notebooku, ktorý plánujete spustiť. Použite `-List` na zobrazenie výberu
+bez spustenia Pythonu. Nespúšťajte neskontrolované vetvy PR ani upravené klony
+v prostredí s prístupovými údajmi.
+
+1. **Python 3.12+** so závislosťami kurzu: `python -m pip install -r requirements.txt`
+   a tiež spúšťač: `python -m pip install nbconvert ipykernel`.
+2. **`.env` v koreňovom adresári repozitára** (skopírujte z [`.env.example`](../../../../../.env.example)) aspoň s týmito položkami:
+   - `AZURE_AI_PROJECT_ENDPOINT` — koncový bod projektu Foundry
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — neodporúčaný deployment (napr. `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — neukončené nasadenie (napr. `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) a `AZURE_OPENAI_DEPLOYMENT`
-     pre lekcie, ktoré volajú priamo Azure OpenAI (Lekcia 06, 02-azure-openai, 14 handoff/human-loop).
-3. Dokončený príkaz **`az login`** — príklady sa autentifikujú pomocou `AzureCliCredential` (Entra ID, bez kľúča).
-4. Overiť, že deployment modelu existuje:
+     pre lekcie, ktoré priamo volajú Azure OpenAI (Lekcia 06, 02-azure-openai, odovzdanie v lekcii 14, ľudská kontrola/človek v slučke).
+3. **`az login`** dokončené — ukážky sa overujú pomocou `AzureCliCredential` (Entra ID, bez kľúča).
+4. Overte, či nasadenie modelu existuje:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## Spustenie validácie
+## Spustenie overenia
 ```powershell
-# Všetky Python notebooky (vynecháva .NET, .venv, site-packages, preklady, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# Jedna lekcia, s dlhším časovým limitom na bunku
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Len zoznam, čo by sa spustilo (bez vykonania)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Explicitný interpret (ak `python` nie je v PATH, napr. alias Windows Store)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-Skript zapisuje spustené kópie, logy ku každému notebooku a `results.json` do
-`$env:TEMP\aiab-nbval` a končí s počtom zlyhaní.
+Spúšťanie sa bezpečne ukončí bez `-TrustSelectedNotebooks` a výberu
+(`-Filter`, `-Only`ani `-All`). `-All` nemožno kombinovať s filtrami výberu.
+Filtre slúžia na pohodlný výber, nie sú bezpečnostnými hranicami; široké zástupné znaky môžu
+zahrnúť aj novo pridané notebooky. Skontrolujte vybraný obsah, nielen názvy súborov.
 
-Prechodné chyby (HTTP 429 obmedzenia zdieľanej predplatenej služby, občasný
-problém s tokenom `AzureCliCredential` alebo timeout) sa automaticky opakujú
-(`-Retries`, predvolené 2, s `-RetryDelaySeconds` oneskorením, predvolené 20). Ak je
-deployment modelu pravidelne blokovaný 429 odpoveďami, skontrolujte globálnu kvótu
-TPM pre predplatné GlobalStandard (`az cognitiveservices usage list -l <region>`) — zvýšenie kapacity
-jedného deploymentu nepomôže, ak je *kvóta* predplatného vyčerpaná.
+Potvrdenie dôveryhodnosti **nie je sandbox**, kontrola podpisu ani záruka, že
+je notebook bezpečný. Kód notebooku sa spúšťa s oprávneniami vášho používateľského účtu a môže pristupovať k
+súborom, ktoré možno čítať (vrátane `.env`), zdedených premenných prostredia, sieťových
+zdrojov a dostupných poverení Azure. Sledovanie notebooku v Gite ani čistý pracovný strom Git
+nezaručujú dôveryhodnosť. Škodlivo upravený spúšťač môže odstrániť vlastnú ochrannú bránu.
+Ak potrebujete skúmať alebo spúšťať skutočne nedôveryhodný kód, použite dôveryhodný spúšťač a samostatne vynútenú izoláciu bez poverení či
+citlivých pripojených zväzkov.
+
+Skript zapisuje spustené kópie, protokoly pre jednotlivé notebooky a `results.json` do
+`$env:TEMP\aiab-nbval` a skončí s počtom zlyhaní.
+
+Dočasné zlyhania (limity HTTP 429 pri zdieľanom predplatnom, občasné
+`AzureCliCredential` zaseknutie tokenu alebo časový limit) sa automaticky opakujú
+(`-Retries`, predvolene 2-krát, s `-RetryDelaySeconds` oneskorením medzi pokusmi, predvolene 20). Ak sa
+nasadenie modelu pravidelne stretáva s chybou 429, skontrolujte GlobalStandard v predplatnom
+kvótu TPM (`az cognitiveservices usage list -l <region>`) — zvýšenie kapacity jedného
+nasadenia nepomôže, keď je *predplatné* vyčerpané.
 
 ## Interpretácia výsledkov
-- `PASS` — notebook prebehol celý bez chyby bunky.
-- `FAIL` — ukáže sa prvá línia `*Error` / `*Exception`; otvorte zodpovedajúci
-  súbor `log_*.txt` v výstupnom adresári pre celý traceback.
-- Zlyhanie jednotlivého notebooku sa obmedzuje parametrom `-Timeout` (pre bunku), takže zaseknutá
-  bunka s požiadavkou na človeka je nahlásená ako `StdinNotImplementedError` namiesto zaseknutia.
+- `PASS` — notebook sa spustil od začiatku do konca bez chyby v bunke.
+- `FAIL` — zobrazí sa prvý `*Error` / `*Exception` riadok; úplné trasovanie otvorte v zodpovedajúcom
+  `log_*.txt` v adresári s výstupmi.
+- Zlyhanie jedného notebooku je obmedzené `-Timeout` (na jednu bunku), takže zaseknutá bunka
+  s ľudskou kontrolou sa prejaví ako `StdinNotImplementedError` namiesto nekonečného čakania.
 
-## Lekcie vyžadujúce extra zdroje (očakáva sa zlyhanie bez nich)
-| Lekcia | Dodatočná požiadavka |
+## Lekcie, ktoré vyžadujú ďalšie zdroje (očakáva sa, že bez nich zlyhajú)
+| Lekcia | Ďalšia požiadavka |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, kľúč) — má záložnú cestu v pamäti |
-| 11 MCP / GitHub | GitHub MCP server + PAT |
-| 13 memory (cognee) | `cognee` nakonfigurovaný s poskytovateľom modelu |
-| 15 browser-use | Nainštalované prehliadače Playwright (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry Local runtime + stiahnutý model Qwen (na zariadení, bez cloudu) |
-| `*-dotnet-*` notebooky | Kernely .NET Interactive (štandardne vylúčené; použite `-IncludeDotnet`) |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, kľúč) — má záložnú cestu využívajúcu pamäť |
+| 11 MCP / GitHub | server GitHub MCP + PAT |
+| 13 pamäť (cognee) | `cognee` nakonfigurované s poskytovateľom modelu |
+| 15 browser-use | nainštalované prehliadače Playwright (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 lokálny agent | prostredie Foundry Local + stiahnutý model Qwen (priamo v zariadení, bez cloudu) |
+| `*-dotnet-*` notebooky | jadro .NET Interactive (predvolene vylúčené; použite `-IncludeDotnet`) |
 
-## Správa späť
-Zhrňte do tabuľky PASS/FAIL zoskupenej podľa lekcie. Oddeľte skutočné regresie
-(chyby/konfigurácie na opravu) od nedostatkov prostredia (chýbajúci Search/Foundry Local/PAT),
-a pre každé skutočné zlyhanie uveďte zodpovedajúci súbor `log_*.txt`.
+## Nahlásenie výsledkov
+Zhrňte výsledky do tabuľky PASS/a FAIL zoradenej podľa lekcií. Oddeľte skutočné regresie
+(kódu/a konfiguračné chyby, ktoré treba opraviť,) od nedostatkov prostredia (chýbajúce Search/Foundry Local/PAT),
+a pri každom skutočnom zlyhaní uveďte neúspešný `log_*.txt` pre každé skutočné zlyhanie.
 
 ---
 

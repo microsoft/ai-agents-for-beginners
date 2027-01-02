@@ -1,42 +1,42 @@
-# 🎨 Design Pattern wey Agent dey Use wit Microsoft Foundry (Responses API) (.NET)
+# 🎨 Agentic Design Patterns wey use Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Wetin You Go Learn
 
-Dis example dey show professional design pattern dem for build smart agent dem wit Microsoft Agent Framework for .NET, wey connect wit Microsoft Foundry (Responses API). You go learn professional pattern dem and architecture approach dem wey go make agent dem ready for production, easy to maintain, and able to grow.
+Dis example dey show enterprise-grade design patterns for building intelligent agents wit Microsoft Agent Framework for .NET and Microsoft Foundry (Responses API) integration. You go learn professional patterns and architecture approaches wey make agents ready for production, easy to maintain, and able to scale.
 
-### Enterprise Design Pattern Dem
+### Enterprise Design Patterns
 
-- 🏭 **Factory Pattern**: Standard way to create agent dem wit dependency injection
-- 🔧 **Builder Pattern**: Easy way to configure and set up agent dem
-- 🧵 **Thread-Safe Pattern Dem**: Manage conversation dem wey dey happen at the same time
-- 📋 **Repository Pattern**: Arrange tool dem and wetin dem fit do
+- 🏭 **Factory Pattern**: Standard way to create agents wit dependency injection
+- 🔧 **Builder Pattern**: Fluent configuration and setup for agents
+- 🧵 **Thread-Safe Patterns**: Managing conversations wey happen at di same time
+- 📋 **Repository Pattern**: Organized way to manage tools and capabilities
 
-## 🎯 Special Architecture Benefit for .NET
+## 🎯 Architecture Benefits Weh .NET Get
 
-### Enterprise Feature Dem
+### Enterprise Features
 
-- **Strong Typing**: Check code as you dey compile am and support IntelliSense
-- **Dependency Injection**: E dey work wit built-in DI container
-- **Configuration Management**: IConfiguration and Options pattern dem
+- **Strong Typing**: Validation during compile time and IntelliSense support
+- **Dependency Injection**: Built-in integration wit DI container
+- **Configuration Management**: IConfiguration and Options patterns
 - **Async/Await**: Full support for asynchronous programming
 
-### Pattern Dem Wey Ready for Production
+### Patterns Wey Ready for Production
 
 - **Logging Integration**: ILogger and structured logging support
-- **Health Checks**: Monitoring and diagnostics wey dey inside already
-- **Configuration Validation**: Strong typing wit data annotation dem
-- **Error Handling**: Manage exception dem in organized way
+- **Health Checks**: Built-in monitoring and diagnostics
+- **Configuration Validation**: Strong typing wit data annotations
+- **Error Handling**: Structured way to manage exceptions
 
 ## 🔧 Technical Architecture
 
-### Main .NET Component Dem
+### Main .NET Components
 
-- **Microsoft.Extensions.AI**: One set of AI service abstraction dem
-- **Microsoft.Agents.AI**: Enterprise framework to arrange how agent dem work
-- **Microsoft Foundry (Responses API)**: Pattern dem for API client wey dey perform well
-- **Configuration System**: appsettings.json and environment connection
+- **Microsoft.Extensions.AI**: Unified abstractions for AI services
+- **Microsoft.Agents.AI**: Enterprise framework for agent orchestration
+- **Microsoft Foundry (Responses API)**: High-performance patterns for API clients
+- **Configuration System**: appsettings.json and environment integration
 
-### How Dem Use Design Pattern
+### How to Implement Design Patterns
 
 ```mermaid
 graph LR
@@ -46,90 +46,90 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Enterprise Pattern Dem Wey Dis Show
+## 🏗️ Enterprise Patterns Wey Dis Example Show
 
-### 1. **Creational Pattern Dem**
+### 1. **Creational Patterns**
 
-- **Agent Factory**: One place to create agent dem wit consistent configuration
-- **Builder Pattern**: Fluent API to configure agent dem wey get plenty detail
-- **Singleton Pattern**: Manage shared resource dem and configuration
+- **Agent Factory**: Centralized way to create agents wit consistent configuration
+- **Builder Pattern**: Fluent API for complex agent configuration
+- **Singleton Pattern**: Shared resources and configuration management
 - **Dependency Injection**: Loose coupling and easy testing
 
-### 2. **Behavioral Pattern Dem**
+### 2. **Behavioral Patterns**
 
-- **Strategy Pattern**: Different strategy dem wey you fit swap to run tool dem
-- **Command Pattern**: Agent work wey dey packaged and fit undo or redo
-- **Observer Pattern**: Manage agent life cycle wit event dem
-- **Template Method**: Standard way to run agent workflow dem
+- **Strategy Pattern**: Strategies for running tools wey you fit change
+- **Command Pattern**: Agent operations wey dey encapsulated and fit undo/redo
+- **Observer Pattern**: Event-driven way to manage agent lifecycle
+- **Template Method**: Standard workflows for running agents
 
-### 3. **Structural Pattern Dem**
+### 3. **Structural Patterns**
 
-- **Adapter Pattern**: Microsoft Foundry (Responses API) connection layer
-- **Decorator Pattern**: Make agent fit do more thing
-- **Facade Pattern**: Make agent interaction interface dem simple
-- **Proxy Pattern**: Load and cache things only when dem need am, to improve performance
+- **Adapter Pattern**: Microsoft Foundry (Responses API) integration layer
+- **Decorator Pattern**: Adding more capabilities to agents
+- **Facade Pattern**: Simplified interfaces for interacting wit agents
+- **Proxy Pattern**: Lazy loading and caching to improve performance
 
-## 📚 .NET Design Principle Dem
+## 📚 .NET Design Principles
 
-### SOLID Principle Dem
+### SOLID Principles
 
-- **Single Responsibility**: Each component get one clear work
-- **Open/Closed**: You fit add new thing without changing wetin don dey
-- **Liskov Substitution**: Tool implementation dem wey dey use interface
-- **Interface Segregation**: Interface dem wey focus on related thing
-- **Dependency Inversion**: Depend on abstraction, no be concrete thing
+- **Single Responsibility**: Each component get one clear purpose
+- **Open/Closed**: You fit extend am without modifying am
+- **Liskov Substitution**: Tool implementations wey dey use interfaces
+- **Interface Segregation**: Interfaces wey focus on one thing and work well together
+- **Dependency Inversion**: Depend on abstractions, no be concrete implementations
 
 ### Clean Architecture
 
-- **Domain Layer**: Main agent and tool abstraction dem
-- **Application Layer**: How agent dem dey arranged and workflow dem
-- **Infrastructure Layer**: Microsoft Foundry (Responses API) connection and outside service dem
-- **Presentation Layer**: How user dey interact and how response dem dey arranged
+- **Domain Layer**: Core abstractions for agents and tools
+- **Application Layer**: Agent orchestration and workflows
+- **Infrastructure Layer**: Microsoft Foundry (Responses API) integration and external services
+- **Presentation Layer**: User interaction and response formatting
 
-## 🔒 Enterprise Matter Dem
+## 🔒 Things Enterprise Need to Consider
 
 ### Security
 
-- **Credential Management**: Handle API key dem securely wit IConfiguration
-- **Input Validation**: Strong typing and data annotation validation
-- **Output Sanitization**: Process and filter response dem securely
-- **Audit Logging**: Track operation dem well-well
+- **Credential Management**: Secure way to handle API keys wit IConfiguration
+- **Input Validation**: Strong typing and validation wit data annotations
+- **Output Sanitization**: Secure processing and filtering of responses
+- **Audit Logging**: Full tracking of operations
 
 ### Performance
 
-- **Async Pattern Dem**: I/O operation dem wey no dey block
-- **Connection Pooling**: Manage HTTP client dem well
-- **Caching**: Cache response dem to improve performance
-- **Resource Management**: Dispose and clean up things the right way
+- **Async Patterns**: Non-blocking I/O operations
+- **Connection Pooling**: Efficient management of HTTP clients
+- **Caching**: Cache responses to improve performance
+- **Resource Management**: Correct way to dispose and clean up
 
 ### Scalability
 
-- **Thread Safety**: Support agent dem wey dey run at the same time
-- **Resource Pooling**: Use resource dem well
-- **Load Management**: Control request rate and handle backpressure
-- **Monitoring**: Performance measurement and health check dem
+- **Thread Safety**: Support for running agents concurrently
+- **Resource Pooling**: Efficient use of resources
+- **Load Management**: Rate limiting and backpressure handling
+- **Monitoring**: Performance metrics and health checks
 
-## 🚀 Put Am for Production
+## 🚀 Deployment to Production
 
-- **Configuration Management**: Settings for different environment dem
-- **Logging Strategy**: Structured logging wit correlation ID dem
-- **Error Handling**: Handle exception dem everywhere and recover well
-- **Monitoring**: Application insights and performance counter dem
-- **Testing**: Unit test dem, integration test dem, and load testing pattern dem
+- **Configuration Management**: Settings wey dey specific to each environment
+- **Logging Strategy**: Structured logging wit correlation IDs
+- **Error Handling**: Global exception handling wit proper recovery
+- **Monitoring**: Application insights and performance counters
+- **Testing**: Patterns for unit tests, integration tests, and load testing
 
-You ready to build smart agent dem wey fit work for enterprise wit .NET? Make we design something wey strong! 🏢✨
+You ready to build intelligent agents wey get enterprise-grade quality wit .NET? Make we design something strong! 🏢✨
 
 ## 🚀 How to Start
 
-The agent dem for dis sample dey run inside the process. Dem dey call the project Responses API to make the model inference; dem no be agent version dem wey register for Foundry. The SDK package versions wey dem pin mark some Responses and tool type dem as experimental; the examples dey opt in to those diagnostics directly.
+Di agents for dis sample dey run inside di process. Dem dey call di project Responses API to infer models; dem no be agent versions wey dey registered for Foundry. Some Responses and tool types for di pinned SDK packages dey marked experimental; di examples explicitly opt in to those diagnostics.
 
 ### Wetin You Need First
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or newer
-- One [Azure subscription](https://azure.microsoft.com/free/) wey get Microsoft Foundry project and model deployment wey fit use Responses
-- The [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in wit `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) or higher
+- One [Azure subscription](https://azure.microsoft.com/free/) wit a Microsoft Foundry project and a model deployment wey fit use Responses
+- Di [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — sign in wit `az login`
 
-### Environment Variable Dem Wey You Need
+### Environment Variables Wey You Need
 
 ```bash
 # zsh/bash
@@ -149,7 +149,7 @@ az login
 
 ### Sample Code
 
-To run the code example,
+To run di code example,
 
 ```bash
 # zsh/bash
@@ -157,13 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Or use the dotnet CLI:
+Or use di dotnet CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Check [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) to see the complete code.
+See [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) for di complete code.
 
 ---
 

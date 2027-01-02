@@ -1,23 +1,23 @@
-# 🤝 Multiagent-arbejdsgangssystemer til virksomheder (.NET)
+# 🤝 Virksomhedssystemer til arbejdsgange med flere agenter (.NET)
 
 ## 📋 Læringsmål
 
-Denne notesbog demonstrerer, hvordan man bygger avancerede multiagentsystemer i virksomhedsklasse ved hjælp af Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du lærer at orkestrere flere specialiserede agenter, der arbejder sammen gennem strukturerede arbejdsgange, og udnytte .NETs virksomhedsfunktioner til produktionsklare løsninger.
+Denne notesbog viser, hvordan man bygger avancerede multiagentsystemer til virksomheder ved hjælp af Microsoft Agent Framework i .NET med Microsoft Foundry (Responses API). Du lærer at orkestrere flere specialiserede agenter, der arbejder sammen gennem strukturerede arbejdsgange, og udnytte .NETs virksomhedsfunktioner til produktionsklare løsninger.
 
-**Multiagentfunktioner til virksomheder, som du vil bygge:**
+**Virksomhedsfunktioner med flere agenter, som du kommer til at bygge:**
 - 👥 **Agentsamarbejde**: Typesikker koordinering af agenter med validering ved kompilering
-- 🔄 **Arbejdsgangsorkestrering**: Deklarativ definition af arbejdsgange med .NETs asynkrone mønstre
-- 🎭 **Rollespecialisering**: Stærkt typede agentpersonligheder og ekspertiseområder
+- 🔄 **Orkestrering af arbejdsgange**: Deklarativ definition af arbejdsgange med .NETs asynkrone mønstre
+- 🎭 **Specialisering af roller**: Stærkt typede agentpersonligheder og ekspertiseområder
 - 🏢 **Virksomhedsintegration**: Produktionsklare mønstre med overvågning og fejlhåndtering
 
-## ⚙️ Forudsætninger og konfiguration
+## ⚙️ Forudsætninger og opsætning
 
-Agenterne i dette eksempel kører i processen. De kalder projektets Responses API til modelinferens; de er ikke registrerede agentversioner i Foundry. De fastlåste SDK-pakker markerer nogle Responses- og værktøjstyper som eksperimentelle; eksemplerne tilvælger eksplicit disse diagnosticeringer.
+Agenterne i dette eksempel kører i processen. De kalder projektets Responses API for modelinferens; de er ikke registrerede agentversioner i Foundry. De fastlåste SDK-pakker markerer nogle Responses- og værktøjstyper som eksperimentelle; eksemplerne tilvælger udtrykkeligt disse diagnosticeringer.
 
 **Udviklingsmiljø:**
 - .NET 10 SDK eller nyere
-- Visual Studio med understøttelse af .NET 10 eller VS Code med C#-udvidelsen
-- Et Microsoft Foundry-projekt med en modelinstallation, der understøtter Responses; log ind med `az login`
+- Visual Studio med understøttelse af .NET 10 eller VS Code med C# udvidelse
+- Microsoft Foundry-projekt med en modelinstallation, der understøtter Responses; log ind med `az login`
 
 **Påkrævede NuGet-pakker:**
 ```xml
@@ -28,7 +28,7 @@ Agenterne i dette eksempel kører i processen. De kalder projektets Responses AP
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Miljøkonfiguration** (shellvariabler eller en ikke-sporet `.env`):
+**Miljøkonfiguration** (shellvariabler eller en fil, der ikke spores i versionsstyringen `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -37,7 +37,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Kodeeksempel
 
-Den komplette fungerende kode til denne lektion findes i den tilhørende C#-fil: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+Den komplette, fungerende kode til denne lektion findes i den tilhørende C# fil: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 Sådan kører du eksemplet:
 
@@ -49,34 +49,34 @@ chmod +x 08-dotnet-agent-framework.cs
 ./08-dotnet-agent-framework.cs
 ```
 
-Eller ved hjælp af .NET CLI:
+Eller med .NET CLI:
 
 ```bash
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Hvad dette eksempel demonstrerer
+## Hvad dette eksempel viser
 
-Dette multiagent-arbejdsgangssystem opretter en tjeneste til rejseanbefalinger for hotelgæster med to specialiserede agenter:
+Dette workflow-system med flere agenter opretter en tjeneste, der anbefaler hoteller og rejser, med to specialiserede agenter:
 
-1. **FrontDesk-agenten**: Et rejsebureau, der anbefaler aktiviteter og steder
-2. **Concierge-agenten**: Gennemgår anbefalingerne for at sikre autentiske oplevelser, der ikke er turistede
+1. **FrontDesk-agent**: En rejseagent, der anbefaler aktiviteter og steder
+2. **Concierge-agent**: Gennemgår anbefalinger for at sikre autentiske oplevelser, der ikke er præget af turisme
 
 Agenterne arbejder sammen i en arbejdsgang, hvor:
 - FrontDesk-agenten modtager den oprindelige rejseforespørgsel
-- Concierge-agenten gennemgår og forfiner anbefalingen
-- Arbejdsgangen sender svarene løbende i realtid
+- Concierge-agenten gennemgår og forbedrer anbefalingen
+- Arbejdsgangen sender svar løbende i realtid
 
-## Centrale begreber
+## Nøglebegreber
 
 ### Agentkoordinering
-Eksemplet demonstrerer typesikker koordinering af agenter ved hjælp af Microsoft Agent Framework med validering ved kompilering.
+Eksemplet viser typesikker koordinering af agenter med Microsoft Agent Framework og validering ved kompilering.
 
-### Arbejdsgangsorkestrering
-Bruger deklarativ definition af arbejdsgange med .NETs asynkrone mønstre til at forbinde flere agenter i en pipeline.
+### Orkestrering af arbejdsgange
+Bruger en deklarativ definition af arbejdsgange med .NETs asynkrone mønstre til at forbinde flere agenter i en pipeline.
 
 ### Streaming af svar
-Implementerer streaming af agentsvar i realtid ved hjælp af asynkrone enumerables og hændelsesdrevet arkitektur.
+Implementerer streaming af agentsvar i realtid ved hjælp af asynkrone enumerables og en hændelsesdrevet arkitektur.
 
 ### Virksomhedsintegration
 Viser produktionsklare mønstre, herunder:

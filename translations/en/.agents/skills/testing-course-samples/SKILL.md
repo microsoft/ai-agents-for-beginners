@@ -23,6 +23,11 @@ hosted agents — see [`tests/README.md`](../../../tests/README.md)). This skill
 runs the notebooks locally.
 
 ## Prerequisites (check first)
+Before starting Python or installing dependencies, review the runner and the
+contents of every notebook you plan to execute. Use `-List` to preview selection
+without starting Python. Do not execute unreviewed PR branches or tampered clones
+in a credential-bearing environment.
+
 1. **Python 3.12+** with course deps: `python -m pip install -r requirements.txt`
    plus the executor: `python -m pip install nbconvert ipykernel`.
 2. **`.env` at the repo root** (copy from [`.env.example`](../../../../../.env.example)) with at least:
@@ -37,18 +42,34 @@ runs the notebooks locally.
 
 ## Running the validation
 ```powershell
-# All Python notebooks (skips .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# A single lesson, with a longer per-cell timeout
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Just list what would run (no execution)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Explicit interpreter (if `python` is not on PATH, e.g. Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
+Execution fails closed without `-TrustSelectedNotebooks` and a selection
+(`-Filter`, `-Only`, or `-All`). `-All` cannot be combined with selection filters.
+Filters are convenience selectors, not security boundaries; broad wildcards can
+include newly added notebooks. Review the selected contents, not just filenames.
+
+The trust acknowledgment is **not a sandbox**, signature check, or guarantee that
+a notebook is safe. Notebook code runs with your user privileges and can access
+readable files (including `.env`), inherited environment variables, network
+resources, and available Azure credentials. A tracked notebook or clean Git tree
+does not establish trust. A maliciously modified runner can remove its own gate.
+Use a trusted runner and separately enforced isolation without credentials or
+sensitive mounts if you need to inspect or execute genuinely untrusted code.
+
 The script writes executed copies, per-notebook logs, and `results.json` to
 `$env:TEMP\aiab-nbval` and exits with the number of failures.
 

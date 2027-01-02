@@ -1,18 +1,18 @@
 # Polica putnog osiguranja Contoso
 
-Ova izmišljena polica služi kao primjer podataka za obuku u tečaju. Ne opisuje stvarni proizvod osiguranja.
+Ova izmišljena polica služi kao nastavni materijal za ogledni tečaj. Ne opisuje stvarni osigurateljni proizvod.
 
 ## Hitni medicinski troškovi
 
-Prihvatljivi hitni medicinski troškovi pokriveni su do iznosa od £50,000 po putniku. Sačuvajte razvrstane račune i obratite se timu za pomoć čim to bude sigurno.
+Prihvatljivi hitni medicinski troškovi pokriveni su do iznosa od £50,000 po putniku. Sačuvajte detaljne račune i obratite se timu za pomoć čim to bude sigurno.
 
 ## Otkazivanje putovanja
 
-Otkazivanje je pokriveno do iznosa od £2,000 po putniku ako navedeni, neočekivani događaj onemogući putovanje. Promjena planova ili otkazivanje uzrokovano poznatim događajem nije pokriveno.
+Otkazivanje je pokriveno do iznosa od £2,000 po putniku ako navedeni nepredviđeni događaj onemogući putovanje. Promjena planova ili otkazivanje uzrokovano poznatim događajem nije pokriveno.
 
 ## Isključenja
 
-Polica ne pokriva rutinsku medicinsku skrb, prtljagu ostavljenu bez nadzora ni troškove koji premašuju ovdje navedene limite.
+Polica ne pokriva uobičajenu medicinsku skrb, prtljagu ostavljenu bez nadzora ni troškove koji premašuju ovdje navedena ograničenja.
 
 ## Primjer dokumenata za odštetni zahtjev
 

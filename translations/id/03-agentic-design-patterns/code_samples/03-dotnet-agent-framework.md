@@ -1,14 +1,14 @@
-# 🎨 Pola Desain Agentik dengan Microsoft Foundry (Responses API) (.NET)
+# 🎨 Pola Desain Agentic dengan Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Tujuan Pembelajaran
 
-Contoh ini mendemonstrasikan pola desain berstandar perusahaan untuk membangun agen cerdas menggunakan Microsoft Agent Framework di .NET dengan integrasi Microsoft Foundry (Responses API). Anda akan mempelajari pola profesional dan pendekatan arsitektur yang menjadikan agen siap produksi, mudah dipelihara, dan dapat diskalakan.
+Contoh ini mendemonstrasikan pola desain tingkat perusahaan untuk membangun agen cerdas menggunakan Microsoft Agent Framework di .NET dengan Microsoft Foundry (Responses API) untuk integrasi. Anda akan mempelajari pola profesional dan pendekatan arsitektur yang membuat agen siap produksi, mudah dipelihara, dan dapat diskalakan.
 
 ### Pola Desain Perusahaan
 
-- 🏭 **Pola Factory**: Pembuatan agen terstandar dengan injeksi dependensi
+- 🏭 **Pola Factory**: Pembuatan agen terstandarisasi dengan injeksi dependensi
 - 🔧 **Pola Builder**: Konfigurasi dan penyiapan agen yang lancar
-- 🧵 **Pola Aman untuk Thread**: Pengelolaan percakapan konkuren
+- 🧵 **Pola Aman-Thread**: Pengelolaan percakapan secara bersamaan
 - 📋 **Pola Repository**: Pengelolaan alat dan kapabilitas yang terorganisasi
 
 ## 🎯 Manfaat Arsitektur Khusus .NET
@@ -17,12 +17,12 @@ Contoh ini mendemonstrasikan pola desain berstandar perusahaan untuk membangun a
 
 - **Pengetikan Kuat**: Validasi saat kompilasi dan dukungan IntelliSense
 - **Injeksi Dependensi**: Integrasi kontainer DI bawaan
-- **Manajemen Konfigurasi**: Pola IConfiguration dan Options
+- **Pengelolaan Konfigurasi**: Pola IConfiguration dan Options
 - **Async/Await**: Dukungan pemrograman asinkron kelas satu
 
 ### Pola Siap Produksi
 
-- **Integrasi Logging**: Dukungan ILogger dan logging terstruktur
+- **Integrasi Logging**: ILogger dan dukungan logging terstruktur
 - **Pemeriksaan Kesehatan**: Pemantauan dan diagnostik bawaan
 - **Validasi Konfigurasi**: Pengetikan kuat dengan anotasi data
 - **Penanganan Kesalahan**: Pengelolaan pengecualian terstruktur
@@ -32,7 +32,7 @@ Contoh ini mendemonstrasikan pola desain berstandar perusahaan untuk membangun a
 ### Komponen Inti .NET
 
 - **Microsoft.Extensions.AI**: Abstraksi layanan AI terpadu
-- **Microsoft.Agents.AI**: Kerangka kerja orkestrasi agen untuk perusahaan
+- **Microsoft.Agents.AI**: Kerangka kerja orkestrasi agen perusahaan
 - **Microsoft Foundry (Responses API)**: Pola klien API berkinerja tinggi
 - **Sistem Konfigurasi**: Integrasi appsettings.json dan lingkungan
 
@@ -52,22 +52,22 @@ graph LR
 
 - **Agent Factory**: Pembuatan agen terpusat dengan konfigurasi yang konsisten
 - **Pola Builder**: API lancar untuk konfigurasi agen yang kompleks
-- **Pola Singleton**: Sumber daya bersama dan manajemen konfigurasi
-- **Injeksi Dependensi**: Keterikatan longgar dan kemudahan pengujian
+- **Pola Singleton**: Sumber daya bersama dan pengelolaan konfigurasi
+- **Injeksi Dependensi**: Kopling longgar dan kemudahan pengujian
 
 ### 2. **Pola Perilaku**
 
 - **Pola Strategy**: Strategi eksekusi alat yang dapat dipertukarkan
-- **Pola Command**: Operasi agen yang dienkapsulasi dengan urungkan/ulangi
-- **Pola Observer**: Manajemen siklus hidup agen berbasis peristiwa
-- **Template Method**: Alur kerja eksekusi agen yang terstandar
+- **Pola Command**: Operasi agen yang dienkapsulasi dengan fungsi undo/redo
+- **Pola Observer**: Pengelolaan siklus hidup agen berbasis peristiwa
+- **Template Method**: Alur kerja eksekusi agen yang terstandarisasi
 
 ### 3. **Pola Struktural**
 
-- **Pola Adapter**: Lapisan integrasi Microsoft Foundry (Responses API)
+- **Pola Adapter**: Microsoft Foundry (Responses API) lapisan integrasi
 - **Pola Decorator**: Peningkatan kapabilitas agen
 - **Pola Facade**: Antarmuka interaksi agen yang disederhanakan
-- **Pola Proxy**: Pemuatan malas dan caching untuk meningkatkan kinerja
+- **Pola Proxy**: Pemuatan lambat dan caching demi kinerja
 
 ## 📚 Prinsip Desain .NET
 
@@ -82,52 +82,52 @@ graph LR
 ### Arsitektur Bersih
 
 - **Lapisan Domain**: Abstraksi inti agen dan alat
-- **Lapisan Aplikasi**: Orkestrasi dan alur kerja agen
-- **Lapisan Infrastruktur**: Integrasi Microsoft Foundry (Responses API) dan layanan eksternal
+- **Lapisan Aplikasi**: Orkestrasi agen dan alur kerja
+- **Lapisan Infrastruktur**: Microsoft Foundry (Responses API) integrasi dan layanan eksternal
 - **Lapisan Presentasi**: Interaksi pengguna dan pemformatan respons
 
 ## 🔒 Pertimbangan Perusahaan
 
 ### Keamanan
 
-- **Manajemen Kredensial**: Penanganan kunci API yang aman dengan IConfiguration
+- **Pengelolaan Kredensial**: Penanganan kunci API yang aman dengan IConfiguration
 - **Validasi Input**: Pengetikan kuat dan validasi anotasi data
 - **Sanitasi Output**: Pemrosesan dan pemfilteran respons yang aman
-- **Audit Logging**: Pelacakan operasi yang menyeluruh
+- **Logging Audit**: Pelacakan operasi yang menyeluruh
 
 ### Kinerja
 
-- **Pola Asinkron**: Operasi I/O yang tidak memblokir
-- **Pengumpulan Koneksi**: Manajemen klien HTTP yang efisien
+- **Pola Async**: Operasi I/O/nonblokir
+- **Pengumpulan Koneksi**: Pengelolaan klien HTTP yang efisien
 - **Caching**: Caching respons untuk meningkatkan kinerja
-- **Manajemen Sumber Daya**: Pola pembuangan dan pembersihan yang tepat
+- **Pengelolaan Sumber Daya**: Pola pembuangan dan pembersihan yang tepat
 
 ### Skalabilitas
 
-- **Keamanan Thread**: Dukungan eksekusi agen konkuren
+- **Keamanan Thread**: Dukungan eksekusi agen secara bersamaan
 - **Pengumpulan Sumber Daya**: Pemanfaatan sumber daya yang efisien
-- **Manajemen Beban**: Pembatasan laju dan penanganan tekanan balik
+- **Pengelolaan Beban**: Pembatasan laju dan penanganan tekanan balik
 - **Pemantauan**: Metrik kinerja dan pemeriksaan kesehatan
 
 ## 🚀 Penerapan Produksi
 
-- **Manajemen Konfigurasi**: Pengaturan khusus lingkungan
+- **Pengelolaan Konfigurasi**: Pengaturan khusus lingkungan
 - **Strategi Logging**: Logging terstruktur dengan ID korelasi
 - **Penanganan Kesalahan**: Penanganan pengecualian global dengan pemulihan yang tepat
 - **Pemantauan**: Application Insights dan penghitung kinerja
 - **Pengujian**: Pola pengujian unit, pengujian integrasi, dan pengujian beban
 
-Siap membangun agen cerdas berstandar perusahaan dengan .NET? Mari rancang sesuatu yang tangguh! 🏢✨
+Siap membangun agen cerdas tingkat perusahaan dengan .NET? Mari rancang solusi yang tangguh! 🏢✨
 
 ## 🚀 Memulai
 
-Agen dalam sampel ini berjalan dalam proses. Agen memanggil Responses API proyek untuk inferensi model; agen ini bukan versi agen terdaftar di Foundry. Paket SDK yang dipatok menandai beberapa tipe Responses dan alat sebagai eksperimental; contoh-contoh ini secara eksplisit mengaktifkan diagnostik tersebut.
+Agen dalam sampel ini berjalan dalam proses. Agen tersebut memanggil Responses API proyek untuk inferensi model; agen tersebut bukan versi agen yang terdaftar di Foundry. Paket SDK yang dipatok menandai beberapa jenis Responses dan alat sebagai eksperimental; contoh-contoh ini secara eksplisit mengaktifkan diagnostik tersebut.
 
 ### Prasyarat
 
-- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) atau lebih tinggi
-- [Langganan Azure](https://azure.microsoft.com/free/) dengan proyek Microsoft Foundry dan penerapan model yang mendukung Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — masuk dengan `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) atau lebih baru
+- Langganan [Azure](https://azure.microsoft.com/free/) dengan proyek Microsoft Foundry dan deployment model yang mendukung Responses
+- Azure [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — masuk dengan `az login`
 
 ### Variabel Lingkungan yang Diperlukan
 
@@ -157,7 +157,7 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Atau menggunakan dotnet CLI:
+Atau gunakan dotnet CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs

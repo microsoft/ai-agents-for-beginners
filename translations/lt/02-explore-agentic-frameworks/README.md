@@ -1,72 +1,72 @@
-[![DI agentų karkasų apžvalga](../../../translated_images/lt/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
+[![AI agentų karkasų tyrinėjimas](../../../translated_images/lt/lesson-2-thumbnail.c65f44c93b8558df.webp)](https://youtu.be/ODwF-EZo_O8?si=1xoy_B9RNQfrYdF7)
 
-> _(Spustelėkite aukščiau esantį paveikslėlį, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
+> _(Spustelėkite aukščiau esantį vaizdą, kad peržiūrėtumėte šios pamokos vaizdo įrašą)_
 
-# Susipažinkite su DI agentų karkasais
+# AI agentų karkasų tyrinėjimas
 
-DI agentų karkasai – tai programinės įrangos platformos, skirtos supaprastinti DI agentų kūrimą, diegimą ir valdymą. Šie karkasai suteikia kūrėjams paruoštus komponentus, abstrakcijas ir įrankius, kurie palengvina sudėtingų DI sistemų kūrimą.
+AI agentų karkasai – tai programinės įrangos platformos, skirtos supaprastinti AI agentų kūrimą, diegimą ir valdymą. Šiuose karkasuose kūrėjams pateikiami iš anksto sukurti komponentai, abstrakcijos ir įrankiai, kurie palengvina sudėtingų AI sistemų kūrimą.
 
-Šie karkasai padeda kūrėjams sutelkti dėmesį į išskirtinius savo programų aspektus, nes pateikia standartizuotus įprastų DI agentų kūrimo problemų sprendimo būdus. Jie didina DI sistemų kūrimo mastelio keitimo galimybes, prieinamumą ir efektyvumą.
+Šie karkasai padeda kūrėjams susitelkti į unikalius savo programų aspektus, pateikdami standartizuotus dažniausiai pasitaikančių AI agentų kūrimo iššūkių sprendimo būdus. Jie padeda kurti AI sistemas, kurias lengviau plėsti ir pasiekti, be to, didina kūrimo efektyvumą.
 
 ## Įvadas 
 
 Šioje pamokoje aptarsime:
 
-- Kas yra DI agentų karkasai ir ką jie leidžia pasiekti kūrėjams?
-- Kaip komandos gali juos naudoti, kad greitai kurtų prototipus, juos tobulintų ir gerintų savo agentų gebėjimus?
+- Kas yra AI agentų karkasai ir ką jie suteikia kūrėjams?
+- Kaip komandos gali juos naudoti, kad greitai sukurtų prototipus, iteruotų ir tobulintų agentų galimybes?
 - Kuo skiriasi Microsoft sukurti karkasai ir įrankiai (<a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service</a> ir <a href="https://learn.microsoft.com/agent-framework/overview/" target="_blank">Microsoft Agent Framework</a>)?
-- Ar galiu tiesiogiai integruoti savo turimus Azure ekosistemos įrankius, ar man reikia atskirų sprendimų?
-- Kas yra Microsoft Foundry Agent Service ir kuo ši paslauga man naudinga?
-- Kurie Microsoft agentų tipai atitinka jūsų poreikius ir kaip Microsoft Copilot vykdymo aplinka (peržiūros versija) keičia agentų vykdymą?
+- Ar galiu tiesiogiai integruoti esamus Azure ekosistemos įrankius, ar man reikia atskirų sprendimų?
+- Kas yra Microsoft Foundry Agent Service ir kuo jis man naudingas?
+- Kokie Microsoft agentų tipai atitinka jūsų poreikius ir kaip Microsoft Copilot vykdymo aplinka (peržiūros) versija pakeičia vykdymo aplinką?
 
 ## Mokymosi tikslai
 
-Ši pamoka padės jums suprasti:
+Šios pamokos tikslas – padėti jums suprasti:
 
-- DI agentų karkasų vaidmenį kuriant DI sprendimus.
-- Kaip pasitelkti DI agentų karkasus išmaniesiems agentams kurti.
-- Pagrindines DI agentų karkasų suteikiamas galimybes.
-- Microsoft Agent Framework ir Microsoft Foundry Agent Service skirtumus.
-- Kaip pasirinkti Microsoft agentų tipus pagal tai, kas valdo orkestravimą ir vykdymo aplinką, ir atskirti agento tipą nuo Microsoft Copilot vykdymo aplinkos (peržiūros versija).
+- AI agentų karkasų vaidmenį kuriant AI sprendimus.
+- Kaip pasitelkti AI agentų karkasus išmaniesiems agentams kurti.
+- Pagrindines AI agentų karkasų suteikiamas galimybes.
+- Kuo skiriasi Microsoft Agent Framework ir Microsoft Foundry Agent Service.
+- Kaip pasirinkti Microsoft agentų tipus pagal tai, kas valdo orkestravimą ir vykdymo aplinką, ir kaip atskirti agento tipą nuo Microsoft Copilot vykdymo aplinkos (peržiūros).
 
-## Kas yra DI agentų karkasai ir ką jie leidžia daryti kūrėjams?
+## Kas yra AI agentų karkasai ir ką jie leidžia kūrėjams nuveikti?
 
-Tradiciniai DI karkasai gali padėti integruoti DI į programas ir jas patobulinti šiais būdais:
+Tradiciniai AI karkasai gali padėti integruoti AI į programas ir jas patobulinti šiais būdais:
 
-- **Personalizavimas**: DI gali analizuoti naudotojų elgseną ir pageidavimus, kad pateiktų asmeniniams poreikiams pritaikytas rekomendacijas, turinį ir patirtis.
-Pavyzdys: tokios srautinio perdavimo paslaugos kaip Netflix naudoja DI filmams ir laidoms rekomenduoti pagal žiūrėjimo istoriją, taip didindamos naudotojų įsitraukimą ir pasitenkinimą.
-- **Automatizavimas ir efektyvumas**: DI gali automatizuoti pasikartojančias užduotis, supaprastinti darbo eigas ir padidinti veiklos efektyvumą.
-Pavyzdys: klientų aptarnavimo programos naudoja DI pagrįstus pokalbių robotus įprastoms užklausoms tvarkyti, taip sutrumpindamos atsakymo laiką ir leisdamos darbuotojams spręsti sudėtingesnes problemas.
-- **Geresnė naudotojo patirtis**: DI gali pagerinti bendrą naudotojo patirtį, suteikdamas tokias išmaniąsias funkcijas kaip balso atpažinimas, natūraliosios kalbos apdorojimas ir teksto prognozavimas.
-Pavyzdys: virtualieji asistentai, tokie kaip Siri ir Google Assistant, naudoja DI balso komandoms suprasti ir į jas reaguoti, todėl naudotojams lengviau bendrauti su savo įrenginiais.
+- **Personalizavimas**: AI gali analizuoti naudotojų elgseną ir pomėgius, kad pateiktų suasmenintas rekomendacijas, turinį ir patirtis.
+Pavyzdys: srautinio turinio paslaugos, tokios kaip Netflix, pagal peržiūrų istoriją siūlo filmus ir laidas, taip didindamos naudotojų įsitraukimą ir pasitenkinimą.
+- **Automatizavimas ir efektyvumas**: AI gali automatizuoti pasikartojančias užduotis, supaprastinti darbo eigas ir padidinti veiklos efektyvumą.
+Pavyzdys: klientų aptarnavimo programėlėse naudojami AI veikiantys pokalbių robotai, kurie atsako į dažnus klausimus, sutrumpina atsakymo laiką ir leidžia darbuotojams skirti dėmesį sudėtingesnėms problemoms.
+- **Geresnė naudotojo patirtis**: AI gali pagerinti bendrą naudotojo patirtį, pasiūlydama išmaniųjų funkcijų, tokių kaip balso atpažinimas, natūralios kalbos apdorojimas ir nuspėjamasis teksto įvedimas.
+Pavyzdys: virtualieji asistentai, tokie kaip Siri ir Google Assistant, naudoja AI balso komandoms suprasti ir į jas atsakyti, todėl naudotojams lengviau sąveikauti su savo įrenginiais.
 
-### Visa tai skamba puikiai, tad kam mums reikalingas DI agentų karkasas?
+### Skamba puikiai, tiesa? Tai kam mums reikia AI agentų karkaso?
 
-DI agentų karkasai yra daugiau nei įprasti DI karkasai. Jie skirti kurti išmaniesiems agentams, kurie gali sąveikauti su naudotojais, kitais agentais ir aplinka, siekdami konkrečių tikslų. Šie agentai gali veikti savarankiškai, priimti sprendimus ir prisitaikyti prie besikeičiančių sąlygų. Panagrinėkime keletą pagrindinių DI agentų karkasų suteikiamų galimybių:
+AI agentų karkasai – tai daugiau nei vien AI karkasai. Jie skirti kurti išmaniuosius agentus, kurie gali sąveikauti su naudotojais, kitais agentais ir aplinka, kad pasiektų konkrečius tikslus. Šie agentai gali veikti autonomiškai, priimti sprendimus ir prisitaikyti prie kintančių sąlygų. Aptarkime kelias pagrindines AI agentų karkasų suteikiamas galimybes:
 
-- **Agentų bendradarbiavimas ir koordinavimas**: Leidžia sukurti kelis DI agentus, kurie gali dirbti kartu, bendrauti ir koordinuoti veiksmus spręsdami sudėtingas užduotis.
-- **Užduočių automatizavimas ir valdymas**: Suteikia daugiapakopių darbo eigų automatizavimo, užduočių delegavimo ir dinaminio užduočių valdymo tarp agentų mechanizmus.
-- **Konteksto supratimas ir prisitaikymas**: Suteikia agentams galimybę suprasti kontekstą, prisitaikyti prie kintančios aplinkos ir priimti sprendimus remiantis tikralaike informacija.
+- **Agentų bendradarbiavimas ir koordinavimas**: Leidžia kurti kelis AI agentus, kurie gali kartu dirbti, bendrauti ir koordinuoti veiksmus, kad išspręstų sudėtingas užduotis.
+- **Užduočių automatizavimas ir valdymas**: Suteikia galimybę automatizuoti kelių etapų darbo eigas, paskirstyti užduotis ir dinamiškai valdyti agentų užduotis.
+- **Konteksto supratimas ir prisitaikymas**: Suteikia agentams galimybę suprasti kontekstą, prisitaikyti prie kintančios aplinkos ir priimti sprendimus pagal realiojo laiko informaciją.
 
-Apibendrinant, agentai leidžia nuveikti daugiau, pakelti automatizavimą į kitą lygį ir kurti išmanesnes sistemas, kurios gali prisitaikyti ir mokytis iš aplinkos.
+Apibendrinant galima sakyti, kad agentai leidžia nuveikti daugiau, pakelti automatizavimą į naują lygį ir kurti išmanesnes sistemas, kurios gali prisitaikyti prie aplinkos ir iš jos mokytis.
 
-## Kaip greitai kurti prototipus, juos tobulinti ir gerinti agento gebėjimus?
+## Kaip greitai kurti prototipus, iteruoti ir tobulinti agentų galimybes?
 
-Ši sritis sparčiai keičiasi, tačiau daugumai DI agentų karkasų būdingi tam tikri elementai, padedantys greitai kurti ir tobulinti prototipus: moduliniai komponentai, bendradarbiavimo įrankiai ir tikralaikis mokymasis. Panagrinėkime juos:
+Ši sritis sparčiai keičiasi, tačiau daugumai AI agentų karkasų būdingi keli bendri dalykai, padedantys greitai kurti prototipus ir iteruoti: moduliniai komponentai, bendradarbiavimo įrankiai ir mokymasis realiuoju laiku. Aptarkime juos:
 
-- **Naudokite modulinius komponentus**: DI SDK siūlo paruoštus komponentus, pavyzdžiui, DI ir atminties jungtis, funkcijų iškvietimą naudojant natūraliąją kalbą arba kodo papildinius, užklausų šablonus ir kt.
-- **Pasitelkite bendradarbiavimo įrankius**: Kurkite agentus, turinčius konkrečius vaidmenis ir užduotis, kad jie galėtų išbandyti ir tobulinti bendradarbiavimo darbo eigas.
-- **Mokykitės tikruoju laiku**: Įdiekite grįžtamojo ryšio ciklus, kuriuose agentai mokosi iš sąveikų ir dinamiškai koreguoja savo elgseną.
+- **Naudokite modulinius komponentus**: AI SDK siūlo iš anksto sukurtus komponentus, pavyzdžiui, AI ir atminties jungtis, funkcijų iškvietimą natūralia kalba arba naudojant kodo papildinius, raginimų šablonus ir dar daugiau.
+- **Pasitelkite bendradarbiavimo įrankius**: Kurkite konkrečius vaidmenis ir užduotis turinčius agentus, kad galėtumėte išbandyti ir tobulinti bendradarbiavimo darbo eigas.
+- **Mokykite realiuoju laiku**: Įdiekite grįžtamojo ryšio ciklus, kuriuose agentai mokosi iš sąveikų ir dinamiškai koreguoja savo elgseną.
 
 ### Naudokite modulinius komponentus
 
-Tokie SDK kaip Microsoft Agent Framework siūlo paruoštus komponentus, pavyzdžiui, DI jungtis, įrankių apibrėžtis ir agentų valdymo priemones.
+Tokiuose SDK kaip Microsoft Agent Framework pateikiami iš anksto sukurti komponentai, pavyzdžiui, AI jungtys, įrankių aprašai ir agentų valdymo priemonės.
 
-**Kaip komandos gali juos naudoti**: Komandos gali greitai sujungti šiuos komponentus ir sukurti veikiantį prototipą nepradėdamos nuo nulio, todėl gali sparčiai eksperimentuoti ir tobulinti sprendimą.
+**Kaip komandos gali juos naudoti**: Komandos gali greitai surinkti šiuos komponentus ir sukurti veikiantį prototipą nuo pradžių nepradėdamos, todėl galima greitai eksperimentuoti ir iteruoti.
 
-**Kaip tai veikia praktiškai**: Galite naudoti paruoštą analizatorių informacijai iš naudotojo įvesties išgauti, atminties modulį duomenims saugoti ir gauti bei užklausų generatorių sąveikai su naudotojais – nekurdami šių komponentų nuo nulio.
+**Kaip tai veikia praktiškai**: Galite naudoti iš anksto sukurtą analizatorių informacijai iš naudotojo įvesties išgauti, atminties modulį duomenims saugoti ir gauti bei raginimų generatorių sąveikai su naudotojais – viso to nereikia kurti nuo pradžių.
 
-**Kodo pavyzdys**. Pažiūrėkime į pavyzdį, kaip galima naudoti Microsoft Agent Framework kartu su `FoundryChatClient` kad modelis atsakytų į naudotojo įvestį iškviesdamas įrankius:
+**Pavyzdinis kodas**. Pažvelkime į pavyzdį, kaip galite naudoti Microsoft Agent Framework su `FoundryChatClient` kad modelis atsakytų į naudotojo įvestį ir iškviestų įrankius:
 
 ``` python
 # Microsoft Agent Framework Python Example
@@ -107,17 +107,17 @@ if __name__ == "__main__":
     asyncio.run(main())
 ```
 
-Šiame pavyzdyje matyti, kaip galima panaudoti paruoštą analizatorių svarbiausiai informacijai iš naudotojo įvesties išgauti, pavyzdžiui, skrydžio rezervavimo užklausos išvykimo ir paskirties vietoms bei datai nustatyti. Šis modulinis metodas leidžia sutelkti dėmesį į aukšto lygmens logiką.
+Šiame pavyzdyje matyti, kaip galite pasitelkti iš anksto sukurtą analizatorių pagrindinei informacijai iš naudotojo įvesties išgauti, pavyzdžiui, skrydžio užsakymo užklausos išvykimo vietai, paskirties vietai ir datai nustatyti. Taikant šį modulinį metodą galima susitelkti į aukšto lygio logiką.
 
 ### Pasitelkite bendradarbiavimo įrankius
 
-Tokie karkasai kaip Microsoft Agent Framework palengvina kelių kartu dirbančių agentų kūrimą.
+Tokie karkasai kaip Microsoft Agent Framework palengvina kelių agentų, galinčių veikti kartu, kūrimą.
 
-**Kaip komandos gali juos naudoti**: Komandos gali kurti agentus, turinčius konkrečius vaidmenis ir užduotis, kad galėtų išbandyti ir tobulinti bendradarbiavimo darbo eigas bei padidinti bendrą sistemos efektyvumą.
+**Kaip komandos gali juos naudoti**: Komandos gali sukurti konkrečius vaidmenis ir užduotis turinčius agentus, kad galėtų išbandyti bei tobulinti bendradarbiavimo darbo eigas ir padidinti bendrą sistemos efektyvumą.
 
-**Kaip tai veikia praktiškai**: Galite sukurti agentų komandą, kurioje kiekvienas agentas atlieka specializuotą funkciją, pavyzdžiui, gauna duomenis, juos analizuoja arba priima sprendimus. Šie agentai gali bendrauti ir dalytis informacija siekdami bendro tikslo, pavyzdžiui, atsakyti į naudotojo užklausą ar atlikti užduotį.
+**Kaip tai veikia praktiškai**: Galite sukurti agentų komandą, kurioje kiekvienas agentas atliktų specializuotą funkciją, pavyzdžiui, gautų duomenis, juos analizuotų arba priimtų sprendimus. Agentai gali bendrauti ir dalytis informacija, kad pasiektų bendrą tikslą, pavyzdžiui, atsakytų į naudotojo užklausą arba atliktų užduotį.
 
-**Kodo pavyzdys (Microsoft Agent Framework)**:
+**Pavyzdinis kodas (Microsoft Agent Framework)**:
 
 ```python
 # Creating multiple agents that work together using the Microsoft Agent Framework
@@ -152,34 +152,34 @@ analysis_result = await agent_analyze.run(f"Analyze this data: {retrieval_result
 print(analysis_result)
 ```
 
-Ankstesniame kode matyti, kaip sukurti užduotį, kurią atlikdami keli agentai kartu analizuoja duomenis. Kiekvienas agentas atlieka konkrečią funkciją, o jų veikla koordinuojama siekiant norimo rezultato. Kurdami specializuotus vaidmenis atliekančius agentus, galite padidinti užduočių atlikimo efektyvumą ir našumą.
+Ankstesniame kode matyti, kaip galite sukurti užduotį, kurią vykdant keli agentai kartu analizuoja duomenis. Kiekvienas agentas atlieka konkrečią funkciją, o užduotis įvykdoma koordinuojant agentų veiksmus siekiant norimo rezultato. Sukūrę atskirus specializuotus vaidmenis atliekančius agentus, galite padidinti užduočių vykdymo efektyvumą ir našumą.
 
-### Mokykitės tikruoju laiku
+### Mokykite realiuoju laiku
 
-Pažangūs karkasai suteikia galimybių suprasti kontekstą ir prisitaikyti tikruoju laiku.
+Pažangūs karkasai suteikia galimybę realiuoju laiku suprasti kontekstą ir prie jo prisitaikyti.
 
-**Kaip komandos gali juos naudoti**: Komandos gali įdiegti grįžtamojo ryšio ciklus, kuriuose agentai mokosi iš sąveikų ir dinamiškai koreguoja savo elgseną, taip nuolat gerindami ir tobulindami savo gebėjimus.
+**Kaip komandos gali juos naudoti**: Komandos gali įdiegti grįžtamojo ryšio ciklus, kuriuose agentai mokosi iš sąveikų ir dinamiškai koreguoja savo elgseną, todėl jų galimybės nuolat tobulėja ir tikslinamos.
 
-**Kaip tai veikia praktiškai**: Agentai gali analizuoti naudotojų atsiliepimus, aplinkos duomenis ir užduočių rezultatus, kad atnaujintų savo žinių bazę, koreguotų sprendimų priėmimo algoritmus ir ilgainiui pagerintų našumą. Šis pasikartojantis mokymosi procesas leidžia agentams prisitaikyti prie besikeičiančių sąlygų ir naudotojų pageidavimų, didinant bendrą sistemos veiksmingumą.
+**Kaip tai veikia praktiškai**: Agentai gali analizuoti naudotojų atsiliepimus, aplinkos duomenis ir užduočių rezultatus, kad atnaujintų žinių bazę, koreguotų sprendimų priėmimo algoritmus ir ilgainiui pagerintų našumą. Šis iteracinio mokymosi procesas leidžia agentams prisitaikyti prie kintančių sąlygų ir naudotojų pomėgių, taip padidinant bendrą sistemos veiksmingumą.
 
 ## Kuo skiriasi Microsoft Agent Framework ir Microsoft Foundry Agent Service?
 
-Šiuos sprendimus galima palyginti įvairiais būdais, tačiau apžvelkime pagrindinius jų sandaros, galimybių ir numatytų naudojimo atvejų skirtumus:
+Šiuos metodus galima palyginti įvairiais būdais, tačiau aptarkime kelis esminius jų projektavimo, galimybių ir numatytų naudojimo atvejų skirtumus:
 
 ## Microsoft Agent Framework (MAF)
 
-Microsoft Agent Framework teikia SDK agentams ir kelių agentų darbo eigoms kurti. `FoundryChatClient` prijungia jūsų programą prie modelio dieginio Foundry projekte; jis nesukuria ir nepaskelbia Foundry valdomo agento. Kodas ir įrankiai vykdomi iškviečiančiame procese, o Azure tapatybė suteikia prieigą be raktų.
+Microsoft Agent Framework pateikia SDK agentams ir kelių agentų darbo eigoms kurti. `FoundryChatClient` prijungia jūsų programą prie modelio diegimo Foundry projekte; ji nesukuria ir nepaskelbia Foundry valdomo agento. Kodas ir įrankiai veikia iškviečiančiame procese, o Azure tapatybė suteikia prieigą be raktų.
 
-**Naudojimo atvejai**: Gamybinei aplinkai paruoštų DI agentų, naudojančių įrankius, daugiapakopes darbo eigas ir įmonių integravimo scenarijus, kūrimas.
+**Naudojimo atvejai**: Gamybai paruoštų AI agentų su įrankių naudojimu, kelių etapų darbo eigomis ir įmonių integravimo scenarijais kūrimas.
 
-Štai kelios svarbios pagrindinės Microsoft Agent Framework sąvokos:
+Toliau pateikiamos kelios svarbios pagrindinės Microsoft Agent Framework sąvokos:
 
-- **Agentai**. `FoundryChatClient` yra modelio klientas. Iškvietus `provider.as_agent()` jūsų programoje sukuriamas Agent Framework agentas su nurodytu pavadinimu, instrukcijomis ir įrankiais. Agentas gali:
-  - **Apdoroti naudotojo pranešimus** ir generuoti atsakymus naudodamas modelio dieginį jūsų Foundry projekte.
+- **Agentai**. `FoundryChatClient` yra modelio klientas. Iškvietus `provider.as_agent()` jūsų programoje sukuriamas Agent Framework agentas, sukonfigūruotas nurodant pavadinimą, instrukcijas ir įrankius. Agentas gali:
+  - **Apdoroti naudotojų pranešimus** ir generuoti atsakymus naudodamas Foundry projekte įdiegtą modelį.
   - **Iškviesti įrankius** automatiškai, atsižvelgdamas į pokalbio kontekstą.
-  - **Tęsti pokalbį** kai jūsų programa pakartotinai naudoja tą pačią giją.
+  - **Tęsti pokalbį** kai programa pakartotinai naudoja tą pačią giją.
 
-  Štai kodo fragmentas, rodantis, kaip sukurti agentą:
+  Toliau pateiktas kodo fragmentas parodo, kaip sukurti agentą:
 
     ```python
     import os
@@ -236,19 +236,19 @@ Microsoft Agent Framework teikia SDK agentams ir kelių agentų darbo eigoms kur
     result = await executor.run(f"Execute this plan: {plan}")
     ```
 
-- **Azure tapatybės integracija**. Karkasas naudoja `AzureCliCredential` (arba `DefaultAzureCredential`) saugiam autentifikavimui be raktų, todėl nereikia tiesiogiai valdyti API raktų.
+- **Azure tapatybės integravimas**. Karkasas naudoja `AzureCliCredential` (arba `DefaultAzureCredential`) saugiam autentifikavimui be raktų, todėl nereikia tiesiogiai tvarkyti API raktų.
 
 ## Microsoft Foundry Agent Service
 
-Microsoft Foundry Agent Service (anksčiau vadinta Azure AI Agent Service) yra valdoma platforma agentams kurti, diegti ir jų masteliui keisti. Ji palaiko užklausų agentus, balsu valdomus užklausų agentus ir išteklių aplinkoje vykdomus agentus, naudojančius Microsoft Foundry palaikomus modelius ir įrankius.
+Microsoft Foundry Agent Service (anksčiau vadinta Azure AI Agent Service) yra valdoma platforma agentams kurti, diegti ir plėsti. Ji palaiko raginimų agentus, balsu valdomus raginimų agentus ir talpinamuosius agentus, taip pat Microsoft Foundry palaikomus modelius ir įrankius.
 
-Foundry užtikrina tapatybės valdymą, mastelio keitimą ir stebimumą. Pasirinktas agento tipas lemia, ar Foundry valdo orkestravimą, ar vykdo jūsų agento kodą.
+Foundry suteikia tapatybės valdymo, mastelio keitimo ir stebimumo galimybes. Pasirinktas agento tipas lemia, ar Foundry valdo orkestravimą, ar vykdo jūsų agento kodą.
 
-Pagrindinė Python užrašinė vykdo agentą jūsų branduolyje ir siunčia užklausas projekto Responses API. Norėdami vykdyti agentą Foundry aplinkoje, sukurkite valdomą užklausų agentą arba įdiekite savo karkaso kodą kaip išteklių aplinkoje vykdomą agentą.
+Pagrindinėje Python bloknote agentas veikia jūsų branduolyje ir siunčia užklausas į projekto Responses API. Jei norite, kad agentas veiktų Foundry aplinkoje, sukurkite valdomą raginimų agentą arba įdiekite savo karkaso kodą kaip talpinamąjį agentą.
 
-### Sukurkite valdomą užklausų agentą
+### Sukurkite valdomą raginimų agentą
 
-Skirtingai nei `provider.as_agent()`, `project.agents.create_version()` išsaugo versijomis valdomą apibrėžtį jūsų projekte. Šiame pavyzdyje naudojama konfigūracija iš [Kurso parengimo](../00-course-setup/README.md). Jame meniu asistentui tame pačiame pokalbyje užduodami du klausimai, o tada pašalinamas pokalbis ir sukurta versija.
+Skirtingai nei `provider.as_agent()`, `project.agents.create_version()` ši parinktis išsaugo projekto versijuotą aprašą. Šiame pavyzdyje naudojama sąranka iš [Kurso sąranka](../00-course-setup/README.md). Pavyzdyje meniu asistentui pateikiami du klausimai tame pačiame pokalbyje, o tada pašalinamas sukurtas pokalbis ir versija.
 
 ```python
 import os
@@ -286,133 +286,133 @@ with AIProjectClient(endpoint=os.environ["AZURE_AI_PROJECT_ENDPOINT"], credentia
         project.agents.delete(agent_name=agent.name)
 ```
 
-### Sukurkite užklausų agentą su Microsoft Copilot vykdymo aplinka (peržiūros versija)
+### Sukurkite raginimų agentą su Microsoft Copilot vykdymo aplinka (peržiūros)
 
-Ši vykdymo aplinka yra pasirenkama aplinka, skirta **naujam užklausų agentui**, o ne kitas agento tipas. Paleiskite [vykdymo aplinkos kūrimo ir iškvietimo pavyzdį](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) iš saugyklos šakninio katalogo, atlikę [kurso parengimo veiksmus](../00-course-setup/README.md). Jame naudojamas projekto galinis punktas ir modelio dieginys iš `.env`, sukuriamas unikaliai pavadintas užklausų agentas, jis iškviečiamas per agentui skirtą Responses klientą, o tada ištrinami pokalbis ir agentas.
+Vykdymo aplinka yra pasirenkama **naujo raginimų agento**, vykdymo aplinka, o ne kitas agento tipas. Paleiskite [vykdymo aplinkos sukūrimo ir iškvietimo pavyzdį](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py) iš saugyklos šakninio katalogo, kai baigsite [Kurso sąranką](../00-course-setup/README.md). Jame naudojamas projekto galinis punktas ir modelio diegimas, esantys `.env`, sukuriamas unikaliu pavadinimu pavadintas raginimų agentas, jis iškviečiamas per agento srities Responses klientą, o tada pašalinami pokalbis ir agentas.
 
-Pavyzdyje vykdymo aplinkos prašoma sukurti ir perskaityti išgalvotą kelionės maršrutą jos izoliuotoje darbo srityje. Integruoti darbo srities įrankiai įjungti pagal numatytuosius nustatymus, tačiau modelių ir įrankių prieinamumas priklauso nuo projekto regiono ir paslaugos politikos. Projektui reikia **Foundry User**, vaidmens, o modelis turi palaikyti samprotavimą ir įrankių iškvietimą regione, kuriame palaikoma ši vykdymo aplinka. Peržiūros versijos funkcijos gali keistis, o Microsoft nerekomenduoja Foundry vykdymo aplinkos peržiūros versijos naudoti gamyboje. Vykdymo aplinkai reikalingas aiškiai nurodytas pokalbis ir agentui skirtas galinis punktas; nepakeiskite jo projekto lygmens Responses galiniu punktu arba `previous_response_id`.
+Pavyzdyje vykdymo aplinkos prašoma sukurti ir perskaityti išgalvotą kelionės planą jai skirtoje izoliuotoje darbo srityje. Integruoti darbo srities įrankiai įjungti pagal numatytuosius parametrus, tačiau modelių ir įrankių prieinamumas priklauso nuo projekto regiono ir paslaugos politikos. Projektui reikia **Foundry User**, vaidmens, o modelis turi palaikyti samprotavimą ir įrankių iškvietimą regione, kuriame palaikoma vykdymo aplinka. Peržiūros funkcijos gali keistis, o Microsoft nerekomenduoja Foundry vykdymo aplinkos peržiūros versijos naudoti gamyboje. Vykdymo aplinkai būtinas aiškiai nurodytas pokalbis ir agento srities galinis punktas; nepakeiskite jo projekto lygmens Responses galiniu punktu arba `previous_response_id`.
 
-### Įdiekite išteklių aplinkoje vykdomą agentą
+### Įdiekite talpinamąjį agentą
 
-Išteklių aplinkoje vykdomas agentas vykdo jūsų karkaso kodą Foundry aplinkoje. Skirtingai nuo pirmiau pateikto užklausų agento pavyzdžio, šiuo būdu programos kodas supakuojamas ir įdiegiamas; jam reikia **Foundry Project Manager** vaidmens, suderinamo projekto/modelio ir išteklių aplinkoje vykdomo agento būtinųjų priemonių, pavyzdžiui, Application Insights. Vadovaukitės [išteklių aplinkoje vykdomo agento trumposios pradžios vadovu](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ir jame pateiktu [Microsoft Agent Framework Responses pavyzdžiu](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) kuriame aprašyta aktuali viso proceso kūrimo, diegimo, iškvietimo ir išteklių pašalinimo eiga.
+Talpinamasis agentas vykdo jūsų karkaso kodą Foundry aplinkoje. Skirtingai nuo pirmiau pateikto raginimų agento pavyzdžio, šis būdas supakuoja ir įdiegia programos kodą, be to, jam reikia **Foundry Project Manager** vaidmens, suderinamo projekto/modelio ir talpinamajam agentui būtinų sąlygų, tokių kaip Application Insights. Vadovaukitės [talpinamojo agento greitojo darbo pradžios vadovu](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ir jo [Microsoft Agent Framework Responses pavyzdžiu](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic) kad atliktumėte visą dabartinę kūrimo, diegimo, iškvietimo ir išvalymo eigą.
 
-Esamas [14 pamokos LangGraph Responses serveris](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) parodo, kaip karkaso kodas gali vietoje aptarnauti Responses protokolą; pats savaime tai nėra Foundry dieginys. Gamybinio diegimo šablonų ieškokite [16 pamokoje](../16-deploying-scalable-agents/README.md) kurioje jie aprašomi.
+Esamas [14 pamokos LangGraph Responses mazgas](../../../14-microsoft-agent-framework/code-samples/14-langchain-hosted-agent.py) parodo, kaip karkaso kodas gali teikti Responses protokolą vietoje; vien šito nepakanka, kad jis būtų įdiegtas Foundry aplinkoje. Žr. [16 pamoką](../16-deploying-scalable-agents/README.md) apie gamybinio diegimo šablonus.
 
 ### Pagrindinės sąvokos
 
-- **Agento versija**: Foundry saugomi modelis, instrukcijos ir įrankiai. Nurodžius agentą pagal pavadinimą, paslauga gali naudoti šią apibrėžtį kiekviename pokalbio žingsnyje.
-- **Pokalbis**: paslaugos pusėje saugoma istorija, bendra abiem iškvietimams. Pakartotinai naudojant jos ID, meniu asistentas gali suprasti, ką reiškia įvardis „tai“.
-- **Atsakymas**: vieno pokalbio žingsnio rezultatas, kuriame gali būti teksto ir įrankių iškvietimų. Perskaitykite `output_text` kad gautumėte tekstinį atsakymą.
+- **Agento versija**: modelis, instrukcijos ir įrankiai, saugomi Foundry. Nurodžius agentą pagal pavadinimą, paslauga kiekviename ėjime naudoja šį aprašą.
+- **Pokalbis**: paslaugos pusėje saugoma istorija, bendra abiem iškvietimams. Pakartotinai naudojant jos ID, meniu asistentas gali suprasti, ką reiškia „jis“.
+- **Atsakymas**: vieno ėjimo rezultatas, kuriame gali būti teksto ir įrankių iškvietimų. Norėdami gauti tekstinį atsakymą, nuskaitykite `output_text` tekstiniam atsakymui gauti.
 
-Žr. [Microsoft Foundry užklausų agento trumposios pradžios vadovą](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) kuriame aprašomas paslaugos gyvavimo ciklas ir pateikiami pavyzdžiai kitomis kalbomis.
+Žr. [Microsoft Foundry raginimų agento greitojo darbo pradžios vadovą](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent) apie paslaugos gyvavimo ciklą ir pavyzdžius kitomis kalbomis.
 
-**Naudojimo atvejai**: Microsoft Foundry Agent Service skirta įmonių programoms, kurioms reikia saugaus, lengvai išplečiamo ir lankstaus DI agentų diegimo.
+**Naudojimo atvejai**: Microsoft Foundry Agent Service skirta įmonių programoms, kurioms reikia saugaus, keičiamo mastelio ir lankstaus AI agentų diegimo.
 
-## Kuo skiriasi šie sprendimai?
+## Kuo skiriasi šie metodai?
  
-Gali atrodyti, kad jų funkcijos iš dalies sutampa, tačiau yra keletas esminių jų sandaros, galimybių ir numatytų naudojimo atvejų skirtumų:
+Atrodo, kad jie iš dalies sutampa, tačiau skiriasi jų projektavimas, galimybės ir numatyti naudojimo atvejai:
  
-- **Microsoft Agent Framework (MAF)**: Tai gamybinei aplinkai paruoštas SDK, skirtas DI agentams kurti. Jis suteikia supaprastintą API agentams, kurie iškviečia įrankius, valdo pokalbius ir integruojami su Azure tapatybe, kurti.
-- **Microsoft Foundry Agent Service**: Tai Microsoft Foundry platforma ir diegimo paslauga agentams. Ji siūlo integruotas jungtis su tokiomis paslaugomis kaip Azure OpenAI, Azure AI Search, Bing Search ir kodo vykdymo paslauga.
+- **Microsoft Agent Framework (MAF)**: Tai gamybai paruoštas SDK, skirtas AI agentams kurti. Jame pateikiama supaprastinta API agentams kurti, palaikanti įrankių iškvietimą, pokalbių valdymą ir Azure tapatybės integravimą.
+- **Microsoft Foundry Agent Service**: Tai Microsoft Foundry platforma ir agentų diegimo paslauga. Ji turi integruotas jungtis prie tokių paslaugų kaip Azure OpenAI, Azure AI Search, Bing Search ir kodo vykdymas.
  
 Vis dar nežinote, kurį pasirinkti?
 
 ### Naudojimo atvejai
  
-Pabandykime jums padėti aptardami keletą įprastų naudojimo atvejų:
+Pabandykime padėti aptardami kelis įprastus naudojimo atvejus:
  
-> K: Kuriu gamybinei aplinkai skirtas DI agentų programas ir noriu greitai pradėti
+> K.: Kuriu gamybai skirtas AI agentų programas ir noriu greitai pradėti
 >
 
->A: Microsoft Agent Framework yra puikus pasirinkimas. Jis suteikia paprastą, Python būdingą API per `FoundryChatClient` kuri leidžia vos keliomis kodo eilutėmis apibrėžti agentus su įrankiais ir instrukcijomis.
+>A.: Microsoft Agent Framework yra puikus pasirinkimas. Jame pateikiama paprasta, Python kalbai pritaikyta API per `FoundryChatClient` kuri leidžia vos keliomis kodo eilutėmis apibrėžti agentus su įrankiais ir instrukcijomis.
 
->K: Man reikia įmonės lygmens diegimo su Azure integracijomis, tokiomis kaip paieška ir kodo vykdymas
+>K.: Man reikia įmonėms skirto diegimo su Azure integracijomis, pavyzdžiui, Search ir kodo vykdymu
 >
-> A: Microsoft Foundry Agent Service yra tinkamiausias pasirinkimas. Tai platformos paslauga, teikianti integruotas kelių modelių, Azure AI Search, Bing Search ir Azure Functions galimybes. Ji leidžia lengvai kurti agentus Foundry portale ir diegti juos dideliu mastu.
+> A: Microsoft Foundry Agent Service yra tinkamiausias pasirinkimas. Tai platformos paslauga, kurioje integruotos kelių modelių, Azure AI Search, Bing Search ir Azure Functions galimybės. Ji leidžia lengvai kurti agentus Foundry portale ir diegti juos dideliu mastu.
  
 > K: Vis dar nesuprantu, tiesiog pasiūlykite vieną variantą
 >
-> A: Pradėkite kurti agentus naudodami Microsoft Agent Framework, o kai reikės juos įdiegti ir plėsti gamybinėje aplinkoje, pasitelkite Microsoft Foundry Agent Service. Taip galėsite greitai tobulinti agento logiką ir kartu turėsite aiškų kelią įmonės masto diegimui.
+> A: Pradėkite kurti agentus naudodami Microsoft Agent Framework, o kai reikės juos diegti ir plėsti gamybinėje aplinkoje, naudokite Microsoft Foundry Agent Service. Taip galėsite greitai tobulinti agento logiką ir kartu turėsite aiškų kelią įmonės lygmens diegimui.
  
 Apibendrinkime pagrindinius skirtumus lentelėje:
 
-| Platforma | Paskirtis | Pagrindinės sąvokos | Naudojimo atvejai |
+| Sistema | Paskirtis | Pagrindinės sąvokos | Naudojimo atvejai |
 | --- | --- | --- | --- |
-| Microsoft Agent Framework | Supaprastintas agentų SDK su įrankių iškvietimu | Agentai, įrankiai, Azure Identity | DI agentų kūrimas, įrankių naudojimas, kelių etapų darbo sekos |
-| Microsoft Foundry Agent Service | Lankstūs modeliai, įmonės lygio sauga, kodo generavimas, įrankių iškvietimas | Moduliškumas, bendradarbiavimas, procesų orkestravimas | Saugus, plečiamas ir lankstus DI agentų diegimas |
+| Microsoft Agent Framework | Supaprastintas agentų SDK su įrankių iškvietimu | Agentai, įrankiai, Azure tapatybė | DI agentų kūrimas, įrankių naudojimas, kelių veiksmų darbo eigos |
+| Microsoft Foundry Agent Service | Lankstūs modeliai, įmonės lygmens sauga, kodo generavimas, įrankių iškvietimas | Moduliškumas, bendradarbiavimas, procesų orkestravimas | Saugus, keičiamo masto ir lankstus DI agentų diegimas |
 
-## Microsoft agentų tipai iš pirmo žvilgsnio
+## Trumpai apie Microsoft agentų tipus
 
-Microsoft klasifikuoja agentus pagal platformą, todėl tas pats žodis gali apibūdinti skirtingus pasirinkimus. Pradėkite nuo vieno klausimo: **kas valdo orkestravimą ir vykdymo aplinką — Microsoft ar jūs?** Orkestravimas reiškia sprendimą, kas vyksta toliau: iškviesti modelį, naudoti įrankį ar deleguoti darbą. Vykdymo aplinka atlieka šiuos veiksmus.
+Microsoft agentus klasifikuoja pagal platformą, todėl tas pats žodis gali reikšti skirtingus pasirinkimus. Pradėkite nuo vieno klausimo: **kas valdo orkestravimą ir vykdymo aplinką – Microsoft ar jūs?** Orkestravimas reiškia sprendimą, kas vyks toliau: bus iškviestas modelis, panaudotas įrankis ar pavesta užduotis kitam agentui. Vykdymo aplinka – tai aplinka, kurioje atliekami šie veiksmai.
 
-Atskirai vertinkite šį klausimą ir 01 pamokoje aptartus, pagal elgseną apibrėžiamus agentų tipus. Tikslu pagrįstas kelionių asistentas gali naudoti kelias skirtingas Microsoft platformas. Čia renkatės, kaip jį kurti ir paleisti, o ne keičiate jo tikslą. Pirmiausia nuspręskite, kiek agento vykdymo norite valdyti patys, tada palyginkite platformų parinktis.
+Šį klausimą atskirkite nuo elgsena pagrįstų agentų tipų, aptartų 01 pamokoje. Tikslo siekiantis kelionių asistentas gali naudoti kelias skirtingas Microsoft platformas. Čia renkatės, kaip jį kurti ir paleisti, o ne keičiate jo tikslą. Pirmiausia nuspręskite, kiek agento vykdymo valdymo norite prisiimti, tada palyginkite platformų parinktis.
 
 ### Microsoft 365 Copilot
 
-Jei naudotojai dirba su Microsoft 365 Copilot, rinkitės, ar išplėsti paties Copilot variklį, ar prijungti agentą su atskiru varikliu. Abiem būdais agentą galima pateikti ten, kur žmonės dirba; svarbiausia, kas valdo jo modelius ir orkestravimą.
+Jei jūsų naudotojai dirba su Microsoft 365 Copilot, rinkitės, ar išplėsti paties Copilot variklį, ar prijungti agentą, turintį savo variklį. Abu būdai leidžia naudoti agentą ten, kur žmonės dirba; svarbiausias skirtumas – kas valdo jo modelius ir orkestravimą.
 
-| Tipas | Kas tai | Kas jį paleidžia | Kurti naudojant |
+| Tipas | Kas tai | Kas jį valdo | Kūrimo priemonės |
 | --- | --- | --- | --- |
-| Deklaratyvusis agentas | Papildo Copilot orkestratorių ir modelius jūsų instrukcijomis, žiniomis ir veiksmais. Paveldi Microsoft 365 saugos, atitikties ir atsakingo DI reikalavimus. | Microsoft paleidžia variklį Microsoft 365 aplinkoje. Papildomo agento prieglobos nereikia. | Agent Builder arba Copilot Studio; Work IQ Dev Tools šiuo metu rekomenduojama palaikomiems profesionalaus kodo scenarijams. |
-| Pasirinktinio variklio agentas | Leidžia pasirinkti modelius, orkestravimą, žinias ir įgūdžius sudėtingiems, autonominiams arba agentų tarpusavio scenarijams. | Jūsų pasirinktas variklis veikia atskirai nuo Copilot integruoto orkestravimo. Pasirinktiniams sprendimams reikia prieglobos už Microsoft 365 ribų; Copilot Studio suteikia valdomą parinktį. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
+| Deklaratyvusis agentas | Į Copilot orkestratorių ir modelius įtraukia jūsų instrukcijas, žinias ir veiksmus. Paveldi Microsoft 365 saugos, atitikties ir atsakingo DI reikalavimus. | Variklį Microsoft valdo Microsoft 365 aplinkoje. Papildomos agento prieglobos nereikia. | Agent Builder arba Copilot Studio; šiuo metu palaikomiems profesionalaus programavimo scenarijams rekomenduojama Work IQ Dev Tools. |
+| Pasirinktinio variklio agentas | Leidžia pasirinkti modelius, orkestravimą, žinias ir įgūdžius sudėtingiems, autonominiams arba agentų tarpusavio sąveikos scenarijams. | Jūsų pasirinktas variklis veikia už Copilot integruoto orkestravimo ribų. Pasirinktiniams sprendimams reikalinga priegloba už Microsoft 365 ribų; Copilot Studio siūlo valdomą parinktį. | Copilot Studio, Microsoft 365 Agents SDK/Toolkit, Microsoft Agent Framework. |
 
-Nesirinkite vien pagal programą, kurioje rodomas agentas. Teams ar Outlook aplinka savaime nereiškia, kad tai deklaratyvusis agentas. Jei šiai aplinkai reikia savo modelių ir orkestravimo, apsvarstykite pasirinktinio variklio agentą. Naudodami pasirinktinį variklį taip pat esate atsakingi už tai, kad jūsų sprendimas atitiktų saugos, atitikties ir atsakingo DI reikalavimus.
+Nesirinkite vien pagal programą, kurioje rodomas agentas. Teams ar Outlook aplinka savaime nereiškia, kad tai deklaratyvusis agentas. Jei už šios aplinkos norite naudoti savo modelius ir orkestravimą, apsvarstykite pasirinktinio variklio agentą. Naudodami pasirinktinį variklį taip pat turite užtikrinti, kad jūsų sprendimas atitiktų saugos, atitikties ir atsakingo DI reikalavimus.
 
 ### Microsoft Foundry Agent Service
 
-Azure aplinkoje Foundry Agent Service siūlo panašų pasirinkimą tarp konfigūravimo ir kodo. Rinkitės raginimo agentą, jei jūsų poreikius apibūdina instrukcijos, modelis ir įrankiai. Rinkitės talpinamą agentą, jei jūsų programa turi pateikti sistemą ir orkestravimą.
+Azure aplinkoje Foundry Agent Service siūlo panašų pasirinkimą tarp konfigūravimo ir kodo. Rinkitės raginimo agentą, kai jūsų poreikius nusako instrukcijos, modelis ir įrankiai. Rinkitės prieglobos agentą, kai jūsų programai reikia pateikti sistemą ir orkestravimą.
 
-| Tipas | Kas tai | Kas jį paleidžia | Rinkitės, kai |
+| Tipas | Kas tai | Kas jį valdo | Rinkitės, kai |
 | --- | --- | --- | --- |
-| Raginimo agentas | Versijuota modelio, instrukcijų ir įrankių konfigūracija, iškviečiama per Responses API. | Foundry valdo orkestravimą ir vykdymo aplinką. | Norite greičiausio kelio nediegdami orkestravimo kodo. |
-| Raginimo agentas su Microsoft Copilot valdikliu (peržiūros versija) | To paties tipo raginimo agentas su pasirenkama valdoma valdiklio vykdymo aplinka. | Foundry paleidžia valdiklį ir jo izoliuotą darbo sritį. | Reikia palaikomų kelių etapų darbo su failais, įrankiais ar įgūdžiais ir sutinkate su peržiūros versijos apribojimais. |
-| Balsu valdomas raginimo agentas | Realaus laiko balso agentas, prijungtas per Voice Live. | Foundry valdo balso orkestravimą. | Reikia žodinių sąveikų nepriglobiant balso orkestravimo. |
-| Talpinamas agentas | Jūsų kodas ir sistema, pavyzdžiui, Microsoft Agent Framework arba LangGraph, veikiantys konteineryje. | Jūs valdote agento logiką; Foundry teikia galinį punktą, tapatybę, mastelio keitimą ir stebimumą. | Reikia savo sistemos, būsenos, tarpinės programinės įrangos arba kelių agentų orkestravimo. Tai yra kurso Agent Framework kodo diegimo būdas. |
+| Raginimo agentas | Versijuojama modelio, instrukcijų ir įrankių konfigūracija, iškviečiama per Responses API. | Foundry valdo orkestravimą ir vykdymo aplinką. | Norite greičiausio kelio ir nenorite diegti orkestravimo kodo. |
+| Raginimo agentas su Microsoft Copilot vykdymo aplinka (peržiūra) | To paties tipo raginimo agentas su pasirinktine valdoma vykdymo aplinka. | Foundry valdo vykdymo aplinką ir izoliuotą darbo sritį. | Jums reikia palaikomo kelių veiksmų darbo su failais, įrankiais ar įgūdžiais ir tinka peržiūros versijos apribojimai. |
+| Balsu valdomas raginimo agentas | Tikruoju laiku veikiantis balso agentas, prijungtas per Voice Live. | Foundry valdo balso orkestravimą. | Jums reikia sąveikos balsu ir nenorite priglobti balso orkestravimo. |
+| Prieglobos agentas | Jūsų kodas ir sistema, pavyzdžiui, Microsoft Agent Framework arba LangGraph, veikiantys konteineryje. | Jūs valdote agento logiką; Foundry suteikia galinį punktą, tapatybę, keičiamą mastą ir stebimumą. | Jums reikia savo sistemos, būsenos, tarpinės programinės įrangos arba kelių agentų orkestravimo. Tai šio kurso Agent Framework kodo diegimo būdas. |
 
-Norint iškviesti Foundry, nebūtina turėti įrašyto agento. Iškvieskite Responses API tiesiogiai, jei jūsų programa kiekvienoje užklausoje pateikia modelį, instrukcijas ir įrankius. Šią parinktį atskirkite nuo įrašyto raginimo agento: agento apibrėžtis saugoma jūsų programoje, o ne versijuotame Foundry agento ištekliuje.
+Norint iškviesti Foundry, nebūtina turėti įrašyto agento. Iškvieskite Responses API tiesiogiai, jei jūsų programa kiekvienoje užklausoje pateikia modelį, instrukcijas ir įrankius. Šios parinkties nepainiokite su įrašytu raginimo agentu: agento apibrėžtis saugoma jūsų programoje, o ne versijuojamame Foundry agento ištekliuje.
 
 > [!NOTE]
-> Foundry deklaratyviosios darbo sekos (peržiūros versija) nutrauktos 2026 m. gruodžio 1 d. Vietoj jų naudokite kodo pagrindu veikiantį orkestravimą su Microsoft Agent Framework. Šis nutraukimas neturi įtakos kodo pagrindu veikiančiam orkestravimui talpinamuose agentuose. Žr. [darbo sekų perkėlimo gaires](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
+> Foundry deklaratyviosios darbo eigos (peržiūra) bus nutrauktos 2026 m. gruodžio 1 d. Vietoj jų naudokite kodu pagrįstą orkestravimą su Microsoft Agent Framework. Šis nutraukimas neturi įtakos kodu pagrįstam orkestravimui prieglobos agentuose. Žr. [darbo eigų perkėlimo gaires](https://learn.microsoft.com/azure/foundry/how-to/develop/vs-code-agents-workflow-low-code).
 
-### Microsoft Copilot valdiklis — vykdymo aplinka, o ne naujas agento tipas
+### Microsoft Copilot vykdymo aplinka – ne naujas agento tipas
 
-Valdiklis yra aplink modelį veikiantis variklis, kuris vykdo agento ciklą. **Microsoft Copilot valdiklis (peržiūros versija)** vykdymo metu nusprendžia, koks bus kitas žingsnis, iškviečia įrankius, taiko įgūdžius, dirba su failais smėlio dėžėje ir deleguoja užduotis poagentams. Microsoft valdo šį ciklą ir smėlio dėžę; jūs pateikiate žinias, įgūdžius ir įrankius.
+Vykdymo aplinka – tai aplink modelį veikiantis variklis, vykdantis agento ciklą. Ši **Microsoft Copilot vykdymo aplinka (peržiūra)** vykdymo metu nusprendžia, koks bus kitas veiksmas, iškviečia įrankius, taiko įgūdžius, dirba su failais smėlio dėžėje ir deleguoja užduotis poagentams. Šį ciklą ir smėlio dėžę valdo Microsoft; jūs pateikiate žinias, įgūdžius ir įrankius.
 
-**Foundry (viešosios peržiūros versijoje)** valdiklis, apie kurį paskelbta 2026 m. spalio 28 d., yra pasirenkama raginimo agentų vykdymo aplinka. Jūsų išteklius lieka raginimo agentu, o jūs ir toliau jį iškviečiate per Responses API. Pasirinkus šią vykdymo aplinką agentas netampa talpinamu agentu.
+**Foundry aplinkoje (viešai peržiūrai skirta versija)**, paskelbta 2026 m. spalio 28 d.; ši vykdymo aplinka yra pasirenkama raginimo agentų parinktis. Jūsų išteklius lieka raginimo agentu, o jį ir toliau iškviečiate per Responses API. Pasirinkus šią vykdymo aplinką, agentas netampa prieglobos agentu.
 
-Ji prideda integruotus failų sistemos, apvalkalo, žiniatinklio turinio gavimo ir poagentų įrankius, taip pat palaikomus MCP įrankius ir pakartotinai naudojamus įgūdžius, supakuotus kaip aplankai su `SKILL.md`. Kiekvienam pokalbiui suteikiama atskira smėlio dėžės darbo sritis. Susiekite šią idėją su [konteksto inžinerija 12 pamokoje](../12-context-engineering/README.md): įgūdžiai suteikia agentui pakartotinai naudojamas procedūras ir darbui reikalingą papildomą kontekstą.
+Pridedami integruoti failų sistemos, apvalkalo, žiniatinklio duomenų gavimo ir poagentų įrankiai, taip pat palaikomi MCP įrankiai ir pakartotinai naudojami įgūdžiai, supakuoti į aplankus su `SKILL.md`. Kiekvienam pokalbiui sukuriama atskira smėlio dėžės darbo sritis. Susiekite šią idėją su [12 pamokos konteksto inžinerija](../12-context-engineering/README.md): įgūdžiai suteikia agentui pakartotinai naudojamas procedūras ir jo darbui reikalingą papildomą kontekstą.
 
-**Copilot Studio (peržiūros versijoje)** valdiklis yra standartinio valdiklio alternatyva. Apibūdinkite agentą natūralia kalba, užuot kūrę aiškias pokalbio temas. Įgūdžiai pakeičia raginimo įrankius, kabliukai — temas, o kodų interpretatorius yra integruotas. Atmintis (peržiūros versija) prideda ankstesnių sąveikų kontekstą; pagrindines atminties sąvokas rasite [13 pamokoje](../13-agent-memory/README.md). Kuriant, testuojant, vertinant ir naudojant šiuos agentus gali būti naudojami Copilot kreditai, taikant pagal naudojimą apskaičiuojamą mokestį.
+**Copilot Studio aplinkoje (peržiūra)**, ši vykdymo aplinka yra alternatyva standartinei vykdymo aplinkai. Aprašykite agentą natūralia kalba, užuot kūrę aiškias pokalbio temas. Įgūdžiai pakeičia raginimo įrankius, kabliai pakeičia temas, o kodo interpretatorius jau yra integruotas. Atmintis (peržiūra) prideda ankstesnių sąveikų kontekstą; apie pagrindines atminties sąvokas skaitykite [13 pamokoje](../13-agent-memory/README.md) . Už šių agentų kūrimą, testavimą, vertinimą ir naudojimą gali būti skaičiuojami Copilot kreditai pagal naudojimą.
 
-Prieš rinkdamiesi patikrinkite peržiūros versijos apribojimus. Foundry valdiklį galima pasirinkti tik kuriant agentą; esamo agento perjungti negalima, o savo modelio naudojimas nepalaikomas. Copilot Studio taip pat pasirenkamas kuriant, tačiau dabartinėje dokumentacijoje numatyta galimybė iš standartinio valdiklio agento sukurti valdikliu pagrįstą agentą; perkelti atgal nepalaikoma. Nemanykite, kad perkėlimo galimybės abiejose platformose yra vienodos. Microsoft nerekomenduoja naudoti Foundry valdiklio peržiūros versijos gamybinėms apkrovoms.
+Prieš rinkdamiesi patikrinkite peržiūros versijos apribojimus. Foundry aplinkoje vykdymo aplinką galite pasirinkti tik kurdami agentą; esamo agento perjungti negalima, o savo modelio naudoti nepalaikoma. Copilot Studio aplinkoje ją taip pat pasirenkate kurdami agentą, tačiau dabartinėje dokumentacijoje palaikomas perėjimas nuo agento su standartine vykdymo aplinka prie agento, naudojančio šią vykdymo aplinką; grįžimas atgal nepalaikomas. Nemanykite, kad perkėlimo parinktys abiejose platformose yra vienodos. Microsoft nerekomenduoja Foundry vykdymo aplinkos peržiūros versijos gamybinėms apkrovoms.
 
-### Kurį pasirinkti?
+### Ką turėčiau pasirinkti?
 
-> K: Mano agentas veikia Teams arba Outlook, ir noriu, kad Microsoft valdytų viską.
+> K: Mano agentas naudojamas Teams arba Outlook, ir noriu, kad viską valdytų Microsoft.
 >
 > A: Rinkitės deklaratyvųjį agentą, naudojantį Microsoft 365 Copilot variklį.
 
-> K: Noriu greičiausio valdomo agento Azure aplinkoje.
+> K: Noriu Azure aplinkoje kuo greičiau sukurti valdomą agentą.
 >
 > A: Pradėkite nuo Foundry raginimo agento.
 
-> K: Mano raginimo agentui reikia kelių etapų darbo su failais, įrankiais ir įgūdžiais, o peržiūros versija tinka.
+> K: Mano raginimo agentui reikia atlikti kelių veiksmų darbą su failais, įrankiais ir įgūdžiais, o peržiūros versija man tinka.
 >
-> A: Apsvarstykite raginimo agentą su Microsoft Copilot valdikliu (peržiūros versija).
+> A: Apsvarstykite raginimo agentą su Microsoft Copilot vykdymo aplinka (peržiūra).
 
 > K: Man reikia savo sistemos, būsenos, tarpinės programinės įrangos arba kelių agentų orkestravimo.
 >
-> A: Rinkitės Foundry talpinamą agentą.
+> A: Rinkitės Foundry prieglobos agentą.
 
-> K: Man reikia savo modelių ir orkestravimo, bet naudotojai agentą pasiekia per Microsoft 365 Copilot.
+> K: Man reikia savo modelių ir orkestravimo, bet naudotojai sąveikauja su agentu per Microsoft 365 Copilot.
 >
 > A: Rinkitės pasirinktinio variklio agentą.
 
-Nykščio taisyklė: **Norite, kad Microsoft valdytų smegenis? Rinkitės deklaratyvųjį arba raginimo agentą. Reikia valdyti smegenis patiems? Rinkitės pasirinktinio variklio arba talpinamą agentą.** Čia „smegenys“ reiškia orkestravimą, o ne vien modelio pasirinkimą.
+Nykščio taisyklė: **Norite, kad „smegenis“ valdytų Microsoft? Rinkitės deklaratyvųjį arba raginimo agentą. Norite patys valdyti „smegenis“? Rinkitės pasirinktinio variklio arba prieglobos agentą.** Čia „smegenys“ reiškia orkestravimą, o ne vien modelio pasirinkimą.
 
 ### Žinių patikrinimas
 
-**1. Ar Microsoft Copilot valdiklis yra naujas agento tipas?**
+**1. Ar Microsoft Copilot vykdymo aplinka yra naujas agento tipas?**
 
 <details>
 <summary>Atsakymas</summary>
@@ -420,15 +420,15 @@ Nykščio taisyklė: **Norite, kad Microsoft valdytų smegenis? Rinkitės deklar
 Ne. Tai vykdymo aplinkos pasirinkimas; Foundry raginimo agentas ir lieka raginimo agentu.
 </details>
 
-**2. Kuris Foundry agento tipas diegia Microsoft Agent Framework kodą?**
+**2. Kurio tipo Foundry agentas diegia Microsoft Agent Framework kodą?**
 
 <details>
 <summary>Atsakymas</summary>
 
-Talpinamas agentas.
+Prieglobos agentas.
 </details>
 
-**3. Kuris Microsoft 365 agento tipas naudoja paties Copilot orkestratorių?**
+**3. Kurio tipo Microsoft 365 agentas naudoja paties Copilot orkestratorių?**
 
 <details>
 <summary>Atsakymas</summary>
@@ -436,26 +436,26 @@ Talpinamas agentas.
 Deklaratyvusis agentas.
 </details>
 
-## Ar galiu tiesiogiai integruoti esamus Azure ekosistemos įrankius, ar reikia atskirų sprendimų?
+## Ar galiu tiesiogiai integruoti esamus Azure ekosistemos įrankius, ar man reikia atskirų sprendimų?
 
-Atsakymas – taip, esamus Azure ekosistemos įrankius galite tiesiogiai integruoti, ypač su Microsoft Foundry Agent Service, nes ši paslauga sukurta taip, kad sklandžiai veiktų su kitomis Azure paslaugomis. Pavyzdžiui, galite integruoti Bing, Azure AI Search ir Azure Functions. Taip pat užtikrinama glaudi integracija su Microsoft Foundry.
+Taip, esamus Azure ekosistemos įrankius galite tiesiogiai integruoti, ypač su Microsoft Foundry Agent Service, nes jis sukurtas taip, kad sklandžiai veiktų su kitomis Azure paslaugomis. Pavyzdžiui, galite integruoti Bing, Azure AI Search ir Azure Functions. Taip pat užtikrinta glaudi integracija su Microsoft Foundry.
 
-Microsoft Agent Framework taip pat integruojama su Azure paslaugomis per `FoundryChatClient` ir Azure tapatybę, todėl Azure paslaugas galite iškviesti tiesiai iš agento įrankių.
+Microsoft Agent Framework taip pat integruojasi su Azure paslaugomis per `FoundryChatClient` ir Azure tapatybę, todėl iš agento įrankių galite tiesiogiai iškviesti Azure paslaugas.
 
-## Pavyzdinis kodas
+## Pavyzdiniai kodai
 
-Prieš naudodami Foundry užrašinę, atlikite [kurso sąrankos ir prisijungimo patikras](../00-course-setup/README.md#verify-your-setup). Atskira Azure OpenAI užrašinė tiesiogiai iškviečia modelį; sėkmingas jos paleidimas nepatikrina prieigos prie Foundry projekto.
+Norėdami naudoti Foundry bloknotą, atlikite [kurso aplinkos parengimo ir prisijungimo patikras](../00-course-setup/README.md#verify-your-setup). Atskirame Azure OpenAI bloknote modelis iškviečiamas tiesiogiai; sėkmingas jo paleidimas nepatikrina, ar turite prieigą prie Foundry projekto.
 
-- Portalo užduotis: [Sukurti agentą Microsoft Foundry](./azure-ai-foundry-agent-creation.md)
+- Pratimas portale: [Sukurkite agentą Microsoft Foundry aplinkoje](./azure-ai-foundry-agent-creation.md)
 - Python: [Agent Framework (Microsoft Foundry)](./code_samples/02-python-agent-framework.ipynb)
-- Python: [Sukurti ir iškviesti Foundry raginimo agentą su Copilot valdikliu (peržiūros versija)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
-- Python: [Įdiegti talpinamą Agent Framework agentą](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
+- Python: [Sukurkite ir iškvieskite Foundry raginimo agentą su Copilot vykdymo aplinka (peržiūra)](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py)
+- Python: [Įdiekite Agent Framework prieglobos agentą](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic)
 - Python: [Agent Framework (Azure OpenAI Responses API)](./code_samples/02-python-agent-framework-azure-openai.ipynb)
 - .NET: [Agent Framework](./code_samples/02-dotnet-agent-framework.md)
 
 ## Turite daugiau klausimų apie DI agentų sistemas?
 
-Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), susipažinkite su kitais besimokančiaisiais, dalyvaukite konsultacijų valandose ir gaukite atsakymus į klausimus apie DI agentus.
+Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ir susipažinkite su kitais besimokančiaisiais, dalyvaukite konsultacijų valandose bei gaukite atsakymus į klausimus apie DI agentus.
 
 ## Nuorodos
 
@@ -463,11 +463,11 @@ Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmA
 - <a href="https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/agents-overview" target="_blank">Microsoft 365 Copilot deklaratyviųjų ir pasirinktinio variklio agentų palyginimas</a>
 - <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/overview" target="_blank">Microsoft Foundry Agent Service apžvalga</a>
 - <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents" target="_blank">Raginimo agentai Microsoft Foundry aplinkoje</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Įdiegti talpinamą agentą</a>
-- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Microsoft Agent Framework talpinamo agento pavyzdys</a>
-- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Microsoft Copilot valdiklio naudojimas su raginimo agentais (peržiūros versija)</a>
-- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Microsoft Copilot valdiklio Foundry aplinkoje anonsas (2026 m. spalio 28 d.)</a>
-- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot valdiklis Copilot Studio aplinkoje (peržiūros versija)</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent" target="_blank">Prieglobos agento diegimas</a>
+- <a href="https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic" target="_blank">Microsoft Agent Framework prieglobos agento pavyzdys</a>
+- <a href="https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness" target="_blank">Microsoft Copilot vykdymo aplinkos naudojimas su raginimo agentais (peržiūra)</a>
+- <a href="https://devblogs.microsoft.com/foundry/microsoft-copilot-harness-in-foundry/" target="_blank">Pranešimas apie Microsoft Copilot vykdymo aplinką Foundry aplinkoje (2026 m. spalio 28 d.)</a>
+- <a href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/overview" target="_blank">Microsoft Copilot vykdymo aplinka Copilot Studio aplinkoje (peržiūra)</a>
 
 ## Ankstesnė pamoka
 
@@ -475,7 +475,7 @@ Prisijunkite prie [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmA
 
 ## Kita pamoka
 
-[Agentinių projektavimo šablonų supratimas](../03-agentic-design-patterns/README.md)
+[Agentinės projektavimo šablonų supratimas](../03-agentic-design-patterns/README.md)
 
 ---
 

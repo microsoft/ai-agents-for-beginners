@@ -1,18 +1,18 @@
-# 🎯 Planungs- und Entwurfsmuster mit Microsoft Foundry (Responses API) (.NET)
+# 🎯 Planung und Entwurfsmuster mit Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Lernziele
 
-Dieses Notebook veranschaulicht unternehmenstaugliche Planungs- und Entwurfsmuster zum Erstellen intelligenter Agents mit dem Microsoft Agent Framework in .NET und Microsoft Foundry (Responses API). Sie lernen, Agents zu erstellen, die komplexe Probleme zerlegen, mehrstufige Lösungen planen und anspruchsvolle Workflows mit den Unternehmensfunktionen von .NET ausführen können.
+Dieses Notebook veranschaulicht unternehmenstaugliche Planungs- und Entwurfsmuster für die Entwicklung intelligenter Agenten mit dem Microsoft Agent Framework in .NET und Microsoft Foundry (Responses API). Sie lernen, Agenten zu erstellen, die komplexe Probleme in Teilaufgaben zerlegen, mehrstufige Lösungen planen und anspruchsvolle Workflows mit den Funktionen von .NET für Unternehmen ausführen können.
 
 ## ⚙️ Voraussetzungen und Einrichtung
 
-Die Agents in diesem Beispiel werden prozessintern ausgeführt. Sie rufen die projektbezogene Responses API für die Modellinferenz auf; sie sind keine registrierten Agentversionen in Foundry. Bei den festgelegten SDK-Paketen sind einige Responses- und Tooltypen experimentell; die Beispiele aktivieren diese Diagnosen ausdrücklich.
+Die Agenten in diesem Beispiel werden prozessintern ausgeführt. Für die Modellinferenz rufen sie die Responses API des Projekts auf; sie sind keine registrierten Agentenversionen in Foundry. Einige Responses- und Tooltypen sind in den festgelegten SDK-Paketen als experimentell gekennzeichnet; die Beispiele aktivieren die entsprechenden Diagnosen ausdrücklich.
 
 **Entwicklungsumgebung:**
 - .NET 10 SDK oder höher
-- Visual Studio mit .NET 10-Unterstützung oder VS Code mit der C#-Erweiterung
-- Ein Azure-Abonnement mit einem Microsoft Foundry-Projekt und einer Responses-fähigen Modellbereitstellung
-- Die Azure CLI — melden Sie sich mit `az login` an
+- Visual Studio mit Unterstützung für .NET 10 oder VS Code mit der C# Erweiterung
+- Ein Azure-Abonnement mit einem Microsoft Foundry-Projekt und einer Responses-fähigen Modelldeployment
+- Azure CLI – Anmeldung mit `az login`
 
 **Erforderliche Abhängigkeiten:**
 ```xml
@@ -23,15 +23,15 @@ Die Agents in diesem Beispiel werden prozessintern ausgeführt. Sie rufen die pr
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Umgebungskonfiguration (Datei .env):**
+**Umgebungskonfiguration (.env-Datei):**
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 ```
 
-## Ausführen des Codes
+## Code ausführen
 
-Diese Lektion enthält eine .NET-Implementierung als Single-File-App. So führen Sie sie aus:
+Diese Lektion umfasst eine Implementierung als .NET Single File App. So führen Sie sie aus:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Codeimplementierung
 
-Die vollständige Implementierung ist in `07-dotnet-agent-framework.cs` verfügbar und veranschaulicht Folgendes:
+Die vollständige Implementierung finden Sie in `07-dotnet-agent-framework.cs`. Sie veranschaulicht Folgendes:
 
 - Laden der Umgebungskonfiguration mit DotNetEnv
-- Konfigurieren des Microsoft Foundry-Clients und Erstellen eines KI-Agents mit `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Konfigurieren des Microsoft Foundry-Clients und Erstellen eines KI-Agenten mithilfe von `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
 - Definieren strukturierter Datenmodelle (Plan und TravelPlan) mit JSON-Serialisierung
-- Erstellen eines KI-Agents mit strukturierter Ausgabe mithilfe eines JSON-Schemas
-- Ausführen von Planungsanforderungen mit typsicheren Antworten
+- Erstellen eines KI-Agenten mit strukturierter Ausgabe mithilfe eines JSON-Schemas
+- Ausführen von Planungsanfragen mit typsicheren Antworten
 
 ## Zentrale Konzepte
 
 ### Strukturierte Planung mit typsicheren Modellen
 
-Der Agent verwendet C#-Klassen, um die Struktur der Planungsausgaben festzulegen:
+Der Agent verwendet C# -Klassen, um die Struktur der Planungsausgaben festzulegen:
 
 ```csharp
 public class Plan
@@ -105,20 +105,20 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### Anweisungen für den Planungsagent
+### Anweisungen für den Planungsagenten
 
-Der Planer erhält seine Routinganweisungen über `ChatOptions.Instructions` und verwendet sie, um den unten aufgeführten Agents Teilaufgaben zuzuweisen.
+Der Planer erhält seine Routing-Anweisungen über `ChatOptions.Instructions` und verwendet sie, um den unten aufgeführten Agenten Teilaufgaben zuzuweisen.
 
 - FlightBooking: Zum Buchen von Flügen und Bereitstellen von Fluginformationen
 - HotelBooking: Zum Buchen von Hotels und Bereitstellen von Hotelinformationen
 - CarRental: Zum Buchen von Autos und Bereitstellen von Informationen zur Autovermietung
 - ActivitiesBooking: Zum Buchen von Aktivitäten und Bereitstellen von Informationen zu Aktivitäten
 - DestinationInfo: Zum Bereitstellen von Informationen zu Reisezielen
-- DefaultAgent: Zum Bearbeiten allgemeiner Anfragen
+- DefaultAgent: Zur Bearbeitung allgemeiner Anfragen
 
 ## Erwartete Ausgabe
 
-Wenn Sie den Agent mit einer Reiseplanungsanfrage ausführen, analysiert er die Anfrage und erstellt einen strukturierten Plan mit passenden Aufgabenzuweisungen an spezialisierte Agents. Der Plan wird als JSON formatiert und entspricht dem TravelPlan-Schema.
+Wenn Sie den Agenten mit einer Reiseplanungsanfrage ausführen, analysiert er die Anfrage und erstellt einen strukturierten Plan mit passenden Aufgaben, die spezialisierten Agenten zugewiesen werden. Die Ausgabe ist als JSON formatiert und entspricht dem TravelPlan-Schema.
 
 ---
 

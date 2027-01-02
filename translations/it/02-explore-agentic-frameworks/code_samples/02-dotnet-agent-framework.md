@@ -2,46 +2,46 @@
 
 ## 📋 Obiettivi di apprendimento
 
-Questo esempio esplora i concetti fondamentali di Microsoft Agent Framework attraverso un'implementazione di base di un agente in .NET. Imparerai i principali pattern agentici e capirai come funzionano gli agenti intelligenti dietro le quinte usando C# e l'ecosistema .NET.
+Questo esempio esplora i concetti fondamentali di Microsoft Agent Framework tramite l'implementazione di un agente di base in .NET. Imparerai i principali pattern agentici e capirai come funzionano gli agenti intelligenti dietro le quinte usando C# e l'ecosistema .NET.
 
 ### Cosa scoprirai
 
-- 🏗️ **Architettura degli agenti**: comprendere la struttura di base degli agenti IA in .NET
-- 🛠️ **Integrazione degli strumenti**: come gli agenti usano funzioni esterne per estendere le proprie capacità  
-- 💬 **Flusso della conversazione**: gestire conversazioni a più turni e il contesto con la gestione delle sessioni
-- 🔧 **Pattern di configurazione**: best practice per la configurazione e la gestione degli agenti in .NET
+- 🏗️ **Architettura degli agenti**: Comprendere la struttura di base degli agenti IA in .NET
+- 🛠️ **Integrazione degli strumenti**: Come gli agenti usano funzioni esterne per ampliare le proprie capacità  
+- 💬 **Flusso della conversazione**: Gestione delle conversazioni su più turni e del contesto tramite la gestione delle sessioni
+- 🔧 **Pattern di configurazione**: Procedure consigliate per la configurazione e la gestione degli agenti in .NET
 
 ## 🎯 Concetti chiave trattati
 
 ### Principi dei framework agentici
 
-- **Autonomia**: come gli agenti prendono decisioni indipendenti usando le astrazioni IA di .NET
-- **Reattività**: rispondere ai cambiamenti ambientali e agli input degli utenti
-- **Proattività**: prendere l'iniziativa in base agli obiettivi e al contesto
-- **Capacità sociale**: interagire tramite il linguaggio naturale con le sessioni degli agenti
+- **Autonomia**: Come gli agenti prendono decisioni autonome usando le astrazioni di IA di .NET
+- **Reattività**: Rispondere ai cambiamenti ambientali e agli input degli utenti
+- **Proattività**: Prendere l'iniziativa in base agli obiettivi e al contesto
+- **Abilità sociali**: Interagire tramite il linguaggio naturale con le sessioni dell'agente
 
 ### Componenti tecnici
 
-- **AIAgent**: orchestrazione degli agenti e gestione delle conversazioni di base (.NET)
-- **Funzioni degli strumenti**: estendere le capacità degli agenti con metodi e attributi C#
-- **Integrazione con Microsoft Foundry**: sfruttare i modelli linguistici tramite l'API Responses di Microsoft Foundry
-- **Configurazione sicura**: gestione degli endpoint basata sull'ambiente
+- **AIAgent**: Orchestrazione principale dell'agente e gestione delle conversazioni (.NET)
+- **Funzioni degli strumenti**: Estensione delle funzionalità dell'agente con C# metodi e attributi
+- **Integrazione con Microsoft Foundry**: Sfruttare i modelli linguistici tramite l'API Responses di Microsoft Foundry
+- **Configurazione sicura**: Gestione degli endpoint basata sull'ambiente
 
 ## 🔧 Stack tecnologico
 
 ### Tecnologie principali
 
 - Microsoft Agent Framework (.NET)
-- Integrazione con Microsoft Foundry (API Responses)
-- Pattern del client Azure.AI.Projects
+- Microsoft Foundry (API Responses) integrazione
+- Pattern d'uso del client Azure.AI.Projects
 - Configurazione basata sull'ambiente del processo
 
-### Capacità degli agenti
+### Funzionalità dell'agente
 
 - Comprensione e generazione del linguaggio naturale
-- Chiamata di funzioni e uso di strumenti con attributi C#
-- Risposte sensibili al contesto con sessioni di conversazione
-- Architettura estensibile con pattern di injection delle dipendenze
+- Chiamata di funzioni e uso degli strumenti con C# attributi
+- Risposte consapevoli del contesto con le sessioni di conversazione
+- Architettura estensibile con pattern di dependency injection
 
 ## 📚 Confronto tra framework
 
@@ -50,21 +50,21 @@ Questo esempio illustra l'approccio di Microsoft Agent Framework rispetto ad alt
 | Funzionalità | Microsoft Agent Framework | Altri framework |
 |---------|-------------------------|------------------|
 | **Integrazione** | Ecosistema Microsoft nativo | Compatibilità variabile |
-| **Semplicità** | API chiara e intuitiva | Spesso configurazione complessa |
+| **Semplicità** | API pulita e intuitiva | Configurazione spesso complessa |
 | **Estensibilità** | Facile integrazione degli strumenti | Dipende dal framework |
-| **Pronto per l'uso aziendale** | Progettato per la produzione | Varia in base al framework |
+| **Pronto per le aziende** | Progettato per la produzione | Varia a seconda del framework |
 
 ## 🚀 Per iniziare
 
-Gli agenti di questo esempio vengono eseguiti all'interno del processo. Chiamano l'API Responses del progetto per l'inferenza del modello; non sono versioni di agenti registrate in Foundry. I pacchetti SDK bloccati contrassegnano alcuni tipi Responses e degli strumenti come sperimentali; gli esempi scelgono esplicitamente di abilitare tali diagnostiche.
+Gli agenti di questo esempio vengono eseguiti nel processo. Chiamano l'API Responses del progetto per l'inferenza del modello; non sono versioni di agenti registrate in Foundry. I pacchetti SDK bloccati su versioni specifiche contrassegnano alcuni tipi Responses e degli strumenti come sperimentali; gli esempi acconsentono esplicitamente a questi avvisi diagnostici.
 
 ### Prerequisiti
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) o versione successiva
-- Una [sottoscrizione Azure](https://azure.microsoft.com/free/) con un progetto Microsoft Foundry e una distribuzione di un modello compatibile con Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — accedi con `az login`
+- [SDK .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) o versione successiva
+- Un [abbonamento Azure](https://azure.microsoft.com/free/) con un progetto Microsoft Foundry e una distribuzione di un modello compatibile con Responses
+- L' [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — accedi con `az login`
 
-### Variabili di ambiente obbligatorie
+### Variabili di ambiente richieste
 
 ```bash
 # zsh/bash
@@ -100,20 +100,20 @@ dotnet run ./02-dotnet-agent-framework.cs
 
 Consulta [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) per il codice completo.
 
-## 🎓 Punti chiave
+## 🎓 Concetti chiave
 
-1. **Architettura degli agenti**: Microsoft Agent Framework offre un approccio chiaro e sicuro rispetto ai tipi per creare agenti IA in .NET
-2. **Integrazione degli strumenti**: le funzioni decorate con attributi `[Description]` diventano strumenti disponibili per l'agente
-3. **Contesto della conversazione**: la gestione delle sessioni consente conversazioni a più turni con piena consapevolezza del contesto
-4. **Gestione della configurazione**: le variabili di ambiente e la gestione sicura delle credenziali seguono le best practice di .NET
-5. **API Responses di Microsoft Foundry**: l'agente usa l'API Responses di Microsoft Foundry tramite l'SDK Azure.AI.Projects
+1. **Architettura degli agenti**: Microsoft Agent Framework offre un approccio pulito e sicuro rispetto ai tipi per creare agenti IA in .NET
+2. **Integrazione degli strumenti**: Le funzioni decorate con `[Description]` attributi diventano strumenti disponibili per l'agente
+3. **Contesto della conversazione**: La gestione delle sessioni consente conversazioni su più turni con piena consapevolezza del contesto
+4. **Gestione della configurazione**: Le variabili di ambiente e la gestione sicura delle credenziali seguono le procedure consigliate di .NET
+5. **API Responses di Microsoft Foundry**: L'agente usa l'API Responses di Microsoft Foundry tramite Azure.AI.Projects SDK
 
 ## 🔗 Risorse aggiuntive
 
 - [Documentazione di Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
 - [SDK di Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [App a file singolo .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [App .NET a file singolo](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

@@ -1,16 +1,16 @@
-# Modelli di tutorial
+# Schemi per i tutorial
 
-Usa questa struttura per l'insegnamento e le guide passo-passo:
+Usa questa struttura per lezioni e guide dettagliate:
 
-- Audience, prerequisites, and learning goals: say who it is for, list what they should already know, and state what they will be able to do by the end.
-- Outline: provide a short numbered outline so readers can skim.
-- Step-by-step flow: pair a short markdown explanation with a small code cell that runs on its own and a brief interpretation of the result.
-- Exercises: include at least one exercise that reinforces the key concept and provide an answer scaffold in the next cell.
-- Pitfalls and extensions: call out one common mistake and how to fix it, and suggest one optional extension for curious readers.
+- Destinatari, prerequisiti e obiettivi di apprendimento: indica a chi è rivolto, elenca ciò che dovrebbe già sapere e specifica cosa sarà in grado di fare al termine.
+- Struttura: fornisci una breve scaletta numerata, così che i lettori possano scorrerla rapidamente.
+- Procedura passo passo: abbina una breve spiegazione in Markdown a una piccola cella di codice eseguibile autonomamente e a una breve interpretazione del risultato.
+- Esercizi: includi almeno un esercizio che rafforzi il concetto chiave e fornisci nella cella successiva una traccia per la risposta.
+- Insidie ed estensioni: segnala un errore comune e come correggerlo, e suggerisci un'estensione facoltativa per i lettori curiosi.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Dichiarazione di non responsabilità:
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Pur impegnandoci per l'accuratezza, si prega di notare che le traduzioni automatiche possono contenere errori o imprecisioni. Il documento originale, nella sua lingua, deve essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale effettuata da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

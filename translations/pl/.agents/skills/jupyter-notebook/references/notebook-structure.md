@@ -2,23 +2,23 @@
 
 Notatniki Jupyter są dokumentami JSON o następującej ogólnej strukturze:
 
-- `nbformat` and `nbformat_minor`
+- `nbformat` oraz `nbformat_minor`
 - `metadata`
-- `cells` (lista komórek markdown i kodu)
+- `cells` (lista komórek Markdown i komórek kodu)
 
-Podczas edytowania plików `.ipynb` programowo:
+Podczas programowej edycji `.ipynb` plików:
 
-- Zachowaj `nbformat` i `nbformat_minor` ze szablonu.
-- Trzymaj `cells` jako uporządkowaną listę; nie zmieniaj kolejności, chyba że celowo.
-- Dla komórek kodu ustaw `execution_count` na `null`, jeśli wartość jest nieznana.
-- Dla komórek kodu ustaw `outputs` na pustą listę podczas tworzenia szkieletu.
-- Dla komórek markdown zachowaj `cell_type="markdown"` i `metadata={}`.
+- Zachowaj `nbformat` oraz `nbformat_minor` z szablonu.
+- Zachowuj `cells` jako uporządkowaną listę; nie zmieniaj kolejności, chyba że jest to zamierzone.
+- W przypadku komórek kodu ustaw `execution_count` na `null` w przypadku braku danych.
+- W przypadku komórek kodu ustaw `outputs` na pustą listę podczas tworzenia szkieletu.
+- W przypadku komórek Markdown zachowaj `cell_type="markdown"` oraz `metadata={}`.
 
-Korzystaj w pierwszej kolejności ze szkieletów dostarczonych wraz z szablonami lub z `new_notebook.py` (na przykład, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) zamiast ręcznego tworzenia surowego JSON-a notatnika.
+Preferuj tworzenie szkieletu na podstawie dołączonych szablonów lub `new_notebook.py` (na przykład `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) zamiast ręcznie tworzyć surowy kod JSON notatnika.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Zastrzeżenie:
-Niniejszy dokument został przetłumaczony przy użyciu usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mimo że dążymy do dokładności, prosimy pamiętać, że tłumaczenia automatyczne mogą zawierać błędy lub nieścisłości. Oryginalny dokument w języku źródłowym należy uznać za autorytatywne źródło. W przypadku informacji o charakterze krytycznym zaleca się skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z korzystania z tego tłumaczenia.
+**Zastrzeżenie**:
+Niniejszy dokument został przetłumaczony za pomocą usługi tłumaczenia AI [Co-op Translator](https://github.com/Azure/co-op-translator). Choć dążymy do dokładności, prosimy pamiętać, że automatyczne tłumaczenia mogą zawierać błędy lub niedokładności. Oryginalny dokument w jego języku źródłowym należy uznawać za autorytatywne źródło. W przypadku informacji krytycznych zalecane jest skorzystanie z profesjonalnego tłumaczenia wykonanego przez człowieka. Nie ponosimy odpowiedzialności za jakiekolwiek nieporozumienia lub błędne interpretacje wynikające z użycia tego tłumaczenia.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

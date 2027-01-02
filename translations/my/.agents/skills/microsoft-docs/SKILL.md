@@ -3,93 +3,93 @@ name: microsoft-docs
 ---
 # Microsoft Docs
 
-Microsoft နည်းပညာ ecosystem အတွက် သုတေသန ကျွမ်းကျင်မှု။ learn.microsoft.com နှင့် အဲဒီထဲမှာမဟုတ်တဲ့ စာတမ်းများ (VS Code, GitHub, Aspire, Agent Framework repos) ကို ဖုံးကွယ်ပါသည်။
+Microsoft နည်းပညာဂေဟစနစ်အတွက် သုတေသနကျွမ်းကျင်မှု။ learn.microsoft.com နှင့် ၎င်းပြင်ပရှိ documentation များကို လွှမ်းခြုံသည် (VS Code၊ GitHub၊ Aspire၊ Agent Framework repos).
 
 ---
 
-## ပုံမှန်: Microsoft Learn MCP
+## မူရင်းရွေးချယ်မှု៖ Microsoft Learn MCP
 
-learn.microsoft.com အတွက် **အရာအားလုံးကို** ဒီကိရိယာများကို အသုံးပြုပါ — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows နှင့် အခြားများ။ ဒါက Microsoft စာတမ်းများ မေးခွန်းများ အများအပြားအတွက် အဓိက ကိရိယာဖြစ်သည်။
+ဤကိရိယာများကို အသုံးပြုပါ **learn.microsoft.com ပေါ်ရှိ အရာအားလုံးအတွက်** — Azure၊ .NET၊ M365၊ Power Platform၊ Agent Framework၊ Semantic Kernel၊ Windows နှင့် အခြားအရာများ။ Microsoft documentation ဆိုင်ရာ မေးမြန်းချက်အများစုအတွက် အဓိကအသုံးပြုရမည့်ကိရိယာဖြစ်သည်။
 
 | ကိရိယာ | ရည်ရွယ်ချက် |
 |------|---------|
-| `microsoft_docs_search` | learn.microsoft.com မှ ပညာရပ်များ၊ လမ်းညွှန်များ၊ သင်ခန်းစာများ၊ ဆက်တင်များကို ရှာဖွေခြင်း |
-| `microsoft_code_sample_search` | Learn စာတမ်းများမှ စမ်းသပ်ထားသော ကုဒ်နမူနာများ ရှာဖွေခြင်း။ ထိရောက်ဆုံးရလဒ်အတွက် `language` (`python`, `csharp`, စသည်) ကို ဖြတ်သန်းပါ |
-| `microsoft_docs_fetch` | ရှာဖွေမှု ဖော်ပြချက်များမလုံလောက်လျှင် ထူးချွန် URL မှ အပြည့်အစုံစာမျက်နှာအကြောင်းအရာ ရယူခြင်း |
+| `microsoft_docs_search` | learn.microsoft.com ကို ရှာဖွေရန် — အယူအဆများ၊ လမ်းညွှန်ချက်များ၊ သင်ခန်းစာများ၊ ဖွဲ့စည်းမှုဆိုင်ရာအချက်အလက်များ |
+| `microsoft_code_sample_search` | Learn docs မှ အလုပ်လုပ်နိုင်သော ကုဒ်နမူနာများကို ရှာပါ။ ပိုကောင်းသောရလဒ်များရရန် `language` (`python`, `csharp`စသည်တို့) အသုံးပြုပါ |
+| `microsoft_docs_fetch` | သတ်မှတ်ထားသော URL တစ်ခုမှ စာမျက်နှာအပြည့်အစုံကို ရယူပါ (ရှာဖွေမှုအကျဉ်းချုပ်များ မလုံလောက်သည့်အခါ) |
 
-ရှာဖွေပြီးနောက် `microsoft_docs_fetch` ကို အသုံးပြုပါ သင့်လျော်သော သင်ခန်းစာများ၊ ဆက်တင်ရွေးချယ်စရာများ အပြည့်အဝလိုအပ်ပါက သို့မဟုတ် ရှာဖွေမှုဖော်ပြချက်များကို truncated ဖြစ်လျှင်။
+အသုံးပြုပါ `microsoft_docs_fetch` ရှာဖွေပြီးနောက် သင်ခန်းစာအပြည့်အစုံ၊ ဖွဲ့စည်းမှုရွေးချယ်စရာအားလုံးကို လိုအပ်သည့်အခါ သို့မဟုတ် ရှာဖွေမှုအကျဉ်းချုပ်များ ဖြတ်တောက်ခံထားရသည့်အခါ။
 
 ---
 
-## ကွဲပြားချက်များ: အခြား ကိရိယာများ သုံးရန်အချိန်
+## ခြွင်းချက်များ- အခြားကိရိယာများကို အသုံးပြုရမည့်အချိန်
 
-အောက်ပါအမျိုးအစားများသည် learn.microsoft.com မှ **ပြင်ပမှာ** ရှိသည်။ သတ်မှတ်ထားသော ကိရိယာကို အစားထိုး အသုံးပြုပါ။
+အောက်ပါအမျိုးအစားများ၏ စာရွက်စာတမ်းများသည် **ပြင်ပတွင်** ရှိသည်။ ထိုအစား သတ်မှတ်ထားသောကိရိယာကို အသုံးပြုပါ။
 
-### Aspire — Aspire MCP Server (preferrred) သို့မဟုတ် Context7 ကို အသုံးပြုပါ
+### Aspire — Aspire MCP Server ကို အသုံးပြုပါ (ဦးစားပေး) သို့မဟုတ် Context7
 
-Aspire စာတမ်းများသည် **aspire.dev** တွင်ရှိပြီး Learn တွင်မဟုတ်ပါ။ အကောင်းဆုံး ကိရိယာသည် Aspire CLI ဗားရှင်းပေါ် မူတည်သည်။
+Aspire docs များသည် **aspire.dev**, ပေါ်တွင်ရှိပြီး Learn ပေါ်တွင် မရှိပါ။ အကောင်းဆုံးကိရိယာသည် သင့် Aspire CLI ဗားရှင်းပေါ် မူတည်သည်-
 
-**CLI 13.2+** (အကြံပြု) — Aspire MCP server တွင် စာတမ်းရှာဖွေရေးကိရိယာများ ပါဝင်သည်။
+**CLI 13.2+** (အကြံပြုထားသည်) — Aspire MCP server တွင် ပါဝင်ပြီးသား docs ရှာဖွေရေးကိရိယာများ ရှိသည်-
 
 | MCP ကိရိယာ | ဖော်ပြချက် |
 |----------|-------------|
-| `list_docs` | aspire.dev တင်သည့် စာတမ်းအားလုံး စာရင်းပြုစုချက် |
-| `search_docs` | aspire.dev အကြောင်းအရာများ ပေါ်တွင် အလေးပေး စာလုံးရှာဖွေရေး |
-| `get_doc` | slug ဖြင့် တိကျသော စာတမ်း ရယူခြင်း |
+| `list_docs` | aspire.dev မှ ရရှိနိုင်သော documentation အားလုံးကို စာရင်းပြုစုသည် |
+| `search_docs` | aspire.dev အကြောင်းအရာများကို အလေးပေးတွက်ချက်ထားသော စကားလုံးအခြေပြု ရှာဖွေမှု |
+| `get_doc` | slug ဖြင့် သတ်မှတ်ထားသော စာရွက်စာတမ်းတစ်ခုကို ရယူသည် |
 
-Aspire CLI 13.2 တွင် ပါလာသည် ([PR #14028](https://github.com/microsoft/aspire/pull/14028))။ Update ပြုလုပ်ရန်: `aspire update --self --channel daily`။
+ဤအရာများကို Aspire CLI 13.2 တွင် ထည့်သွင်းပေးထားသည် ([PR #14028](https://github.com/microsoft/aspire/pull/14028))ဖြင့်။ အပ်ဒိတ်လုပ်ရန်- `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP server တွင် integration lookup (`list_integrations`, `get_integration_docs`) ပေးထားသော်လည်း **စာတမ်းရှာဖွေမှု မပါဝင်ပါ။** Context7 ကို ပြန်လည်အသုံးပြုပါ။
+**CLI 13.1** — MCP server သည် integration များကို ရှာဖွေပေးသည် (`list_integrations`, `get_integration_docs`) သို့သော် **မဟုတ်ပါ** docs ရှာဖွေမှု။ အစားထိုးအနေဖြင့် Context7 ကို အသုံးပြုပါ-
 
-| စာကြည့်တိုက် ID | အသုံးပြုရန် |
+| Library ID | အသုံးပြုရန် |
 |---|---|
-| `/microsoft/aspire.dev` | အဓိက — လမ်းညွှန်များ၊ ပေါင်းစပ်မှုများ၊ CLI အညွှန်း၊ တပ်ဆင်ခြင်း |
-| `/microsoft/aspire` | runtime အင်တာနယ်— API အတွင်းပိုင်း၊ အကောင်အထည်ဖော်ချက် အသေးစိတ် |
-| `/communitytoolkit/aspire` | လူ့အသိုင်းအဝိုင်း ပေါင်းစပ်မှုများ — Go, Java, Node.js, Ollama |
+| `/microsoft/aspire.dev` | အဓိက — လမ်းညွှန်ချက်များ၊ integrations၊ CLI ကိုးကားချက်၊ deployment |
+| `/microsoft/aspire` | Runtime ရင်းမြစ် — API အတွင်းပိုင်း၊ အကောင်အထည်ဖော်မှုအသေးစိတ်များ |
+| `/communitytoolkit/aspire` | အသိုင်းအဝိုင်း integrations — Go၊ Java၊ Node.js၊ Ollama |
 
 ### VS Code — Context7 ကို အသုံးပြုပါ
 
-VS Code စာတမ်းများသည် **code.visualstudio.com** တွင် ရှိပြီး Learn တွင်မဟုတ်ပါ။
+VS Code docs များသည် **code.visualstudio.com**, ပေါ်တွင်ရှိပြီး Learn ပေါ်တွင် မရှိပါ။
 
-| စာကြည့်တိုက် ID | အသုံးပြုရန် |
+| Library ID | အသုံးပြုရန် |
 |---|---|
-| `/websites/code_visualstudio` | အသုံးပြုသူ စာတမ်း — တပ်ဆင်မှုများ၊ လုပ်ဆောင်ချက်များ၊ အမှားရှာခြင်း၊ အကွာအဝေး ဖွံ့ဖြိုးရေး |
-| `/websites/code_visualstudio_api` | Extension API — webviews, TreeViews, commands, contribution points |
+| `/websites/code_visualstudio` | အသုံးပြုသူစာရွက်စာတမ်းများ — ဆက်တင်များ၊ လုပ်ဆောင်ချက်များ၊ အမှားရှာဖွေခြင်း၊ remote dev |
+| `/websites/code_visualstudio_api` | Extension API — webviews၊ TreeViews၊ commands၊ contribution points |
 
 ### GitHub — Context7 ကို အသုံးပြုပါ
 
-GitHub စာတမ်းများသည် **docs.github.com** နှင့် **cli.github.com** တွင် ရှိသည်။
+GitHub docs များသည် **docs.github.com** နှင့် **cli.github.com**.
 
-| စာကြည့်တိုက် ID | အသုံးပြုရန် |
+| Library ID | အသုံးပြုရန် |
 |---|---|
-| `/websites/github_en` | Actions, API, repos, security, admin, Copilot |
+| `/websites/github_en` | Actions၊ API၊ repos၊ လုံခြုံရေး၊ စီမံခန့်ခွဲမှု၊ Copilot |
 | `/websites/cli_github` | GitHub CLI (`gh`) commands နှင့် flags |
 
 ### Agent Framework — Learn MCP + Context7 ကို အသုံးပြုပါ
 
-Agent Framework သင်ခန်းစာများသည် learn.microsoft.com တွင် ရှိသည် (`microsoft_docs_search` ကို အသုံးပြုပါ)၊ သို့သော် **GitHub repo** သည် API အဆင့်အသေးစိတ်ဖြစ်ပြီး မကြာခဏ ထုတ်ပြန်ထားသော စာတမ်းတွေထက် ရှေ့နေသည် — အထူးသဖြင့် DevUI REST API အညွှန်း၊ CLI ရွေးချယ်စရာများနှင့် .NET ပေါင်းစပ်မှု။
+Agent Framework သင်ခန်းစာများသည် learn.microsoft.com ပေါ်တွင် ရှိသည် (အသုံးပြုပါ `microsoft_docs_search`)၊ သို့သော် **GitHub repo** တွင် API အဆင့်အသေးစိတ်များ ရှိပြီး ၎င်းတို့သည် ထုတ်ဝေပြီးသော docs များထက် မကြာခဏ ပိုမိုပြည့်စုံသည် — အထူးသဖြင့် DevUI REST API ကိုးကားချက်၊ CLI ရွေးချယ်စရာများနှင့် .NET ပေါင်းစည်းမှုတို့ ဖြစ်သည်။
 
-| စာကြည့်တိုက် ID | အသုံးပြုရန် |
+| Library ID | အသုံးပြုရန် |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | သင်ခန်းစာများ — DevUI လမ်းညွှန်များ၊ အသိအမှတ်ပြုခြင်း၊ workflow စီမံခန့်ခွဲမှု |
-| `/microsoft/agent-framework` | API အသေးစိတ် — DevUI REST endpoints, CLI flags, authentication, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | သင်ခန်းစာများ — DevUI လမ်းညွှန်များ၊ tracing၊ workflow orchestration |
+| `/microsoft/agent-framework` | API အသေးစိတ်များ — DevUI REST endpoints၊ CLI flags၊ auth၊ .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI အကြံပြုချက်:** လုပ်ဆောင်နည်းလမ်းလမ်းညွှန်များအတွက် Learn ဝက်ဘ်ဆိုက် အရင်းအမြစ်ကို ခေါ်ဆိုပြီး၊ API အဆင့် အသေးစိတ်များ (endpoint schemas, proxy config, authentication tokens) အတွက် repo အရင်းအမြစ်ကို အကောက်ယူပါ။
-
----
-
-## Context7 စီစဉ်ခြင်း
-
-Context7 မေးခွန်းအတွက် library ID ကို အရင်ဆုံး ဖြေရှင်းပါ (session တစ်ခုလျှင် တစ်ကြိမ်သာ)။
-
-1. နည်းပညာအမည်ဖြင့် `mcp_context7_resolve-library-id` ကို ခေါ်ဆိုပါ
-2. ပြန်လည်ရရှိသော စာကြည့်တိုက် ID နှင့် သတ်မှတ်ထားသော မေးခွန်း ဖြင့် `mcp_context7_query-docs` ကို ခေါ်ဆိုပါ
+**DevUI အကြံပြုချက်:** လုပ်နည်းလမ်းညွှန်များအတွက် Learn ဝဘ်ဆိုက်ရင်းမြစ်ကို မေးမြန်းပြီးနောက် API အဆင့်အသေးစိတ်များအတွက် repo ရင်းမြစ်ကို မေးမြန်းပါ (endpoint schemas၊ proxy config၊ auth tokens).
 
 ---
 
-## ထိရောက်သော မေးခွန်းများ ရေးသားခြင်း
+## Context7 စနစ်ထည့်သွင်းခြင်း
 
-တိကျသေချာစွာ ရေးပါ — ဗားရှင်း၊ ရည်ရွယ်ချက်နှင့် ဘာသာစကား ပါဝင်အောင်။
+Context7 မေးမြန်းမှုတိုင်းအတွက် library ID ကို အရင်ဖြေရှင်းရယူပါ (session တစ်ခုလျှင် တစ်ကြိမ်):
+
+1. ခေါ်ဆိုပါ `mcp_context7_resolve-library-id` နည်းပညာအမည်ကို အသုံးပြုပြီး
+2. ခေါ်ဆိုပါ `mcp_context7_query-docs` ရရှိလာသော library ID နှင့် သီးခြားမေးမြန်းချက်ကို အသုံးပြုပြီး
+
+---
+
+## ထိရောက်သော မေးမြန်းချက်များ ရေးသားခြင်း
+
+တိကျစွာဖော်ပြပါ — ဗားရှင်း၊ ရည်ရွယ်ချက်နှင့် ဘာသာစကားကို ထည့်သွင်းပါ-
 
 ```
 # ❌ Too broad
@@ -105,10 +105,10 @@ Context7 မေးခွန်းအတွက် library ID ကို အရင�
 "Agent Framework workflow conditional edges branching handoff"
 ```
 
-context ပါဝင်အောင် - 
-- **ဗားရှင်း** သက်ဆိုင်လျှင် (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **အလုပ်ရည်ရွယ်ချက်** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **ဘာသာစကား** အများဘက်စာတမ်းများအတွက် (`Python`, `TypeScript`, `C#`)
+အကြောင်းအရာကို ထည့်သွင်းပါ-
+- **ဗားရှင်း** သက်ဆိုင်ပါက (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **လုပ်ငန်းရည်ရွယ်ချက်** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **ဘာသာစကား** ဘာသာစကားမျိုးစုံပါဝင်သော docs များအတွက် (`Python`, `TypeScript`, `C#`)
 
 ---
 

@@ -1,65 +1,65 @@
-# Membina Aplikasi Berbilang Ejen dengan Aliran Kerja Microsoft Agent Framework
+# Membina Aplikasi Berbilang Ejen dengan Microsoft Agent Framework Workflow
 
-Tutorial ini akan membimbing anda memahami dan membina aplikasi berbilang ejen menggunakan Microsoft Agent Framework. Kita akan meneroka konsep teras sistem berbilang ejen, mendalami seni bina komponen Workflow rangka kerja ini, dan menelusuri contoh praktikal dalam Python dan .NET untuk pelbagai corak aliran kerja.
+Tutorial ini akan membimbing anda memahami dan membina aplikasi berbilang ejen menggunakan Microsoft Agent Framework. Kita akan meneroka konsep teras sistem berbilang ejen, mendalami seni bina komponen Workflow rangka kerja ini, dan meneliti contoh praktikal dalam Python dan .NET untuk pelbagai corak aliran kerja.
 
 ### Prasyarat Microsoft Foundry untuk aliran kerja bersyarat
 
-Aliran kerja bersyarat Lesson 8 memerlukan projek Foundry dengan penggunaan yang menyokong Responses API, output berstruktur dan alat terbina dalam sampel. Aliran kerja ini juga memerlukan sumber **Grounding with Bing Search** berbayar yang disambungkan kepada projek. Identiti yang telah log masuk memerlukan peranan **Foundry User** pada projek dan kebenaran untuk menggunakan sambungan Bing. Minta pentadbir projek yang mempunyai peranan **Foundry Project Manager** untuk mencipta atau mengubah sambungan tersebut. Ikuti [Persediaan Kursus](../../../00-course-setup/README.md) untuk log masuk Azure dan menyediakan sambungan.
+Aliran kerja bersyarat Lesson 8 memerlukan projek Foundry dengan deployment yang menyokong Responses API, output berstruktur dan alat terbina dalam sampel. Aliran kerja ini juga memerlukan **Grounding with Bing Search** berbayar yang disambungkan kepada projek. Identiti yang telah log masuk memerlukan peranan **Foundry User** pada projek dan kebenaran untuk menggunakan sambungan Bing. Minta pentadbir projek yang mempunyai peranan **Foundry Project Manager** mencipta atau mengubah sambungan tersebut. Ikuti [Persediaan Kursus](../../../00-course-setup/README.md) untuk log masuk Azure dan persediaan sambungan.
 
 ## 1\. Memahami Sistem Berbilang Ejen
 
-Ejen AI ialah sistem yang melangkaui keupayaan Model Bahasa Besar (LLM) standard. Ejen ini boleh melihat persekitarannya, membuat keputusan dan mengambil tindakan untuk mencapai matlamat tertentu. Sistem berbilang ejen melibatkan beberapa ejen yang bekerjasama untuk menyelesaikan masalah yang sukar atau mustahil dikendalikan oleh satu ejen sahaja.
+Ejen AI ialah sistem yang melangkaui keupayaan Model Bahasa Besar standard (LLM). Ejen AI boleh melihat persekitarannya, membuat keputusan dan mengambil tindakan untuk mencapai matlamat tertentu. Sistem berbilang ejen melibatkan beberapa ejen ini yang bekerjasama untuk menyelesaikan masalah yang sukar atau mustahil ditangani oleh satu ejen sahaja.
 
 ### Senario Aplikasi Lazim
 
-  * **Penyelesaian Masalah Kompleks**: Memecahkan tugasan besar (cth., merancang acara seluruh syarikat) kepada subtugasan yang lebih kecil, dikendalikan oleh ejen khusus (cth., ejen belanjawan, ejen logistik, ejen pemasaran).
-  * **Pembantu Maya**: Ejen pembantu utama yang mewakilkan tugasan seperti penjadualan, penyelidikan dan tempahan kepada ejen khusus yang lain.
-  * **Penciptaan Kandungan Automatik**: Aliran kerja yang membolehkan satu ejen merangka kandungan, ejen lain menyemaknya dari segi ketepatan dan nada, dan ejen ketiga menerbitkannya.
+  * **Penyelesaian Masalah Kompleks**: Memecahkan tugas besar (cth., merancang acara seluruh syarikat) kepada subtugas yang lebih kecil dan dikendalikan oleh ejen khusus (cth., ejen belanjawan, ejen logistik, ejen pemasaran).
+  * **Pembantu Maya**: Ejen pembantu utama yang mewakilkan tugas seperti penjadualan, penyelidikan dan tempahan kepada ejen khusus yang lain.
+  * **Penciptaan Kandungan Automatik**: Aliran kerja yang mana satu ejen menggubal kandungan, ejen lain menyemak ketepatan dan nada, dan ejen ketiga menerbitkannya.
 
 ### Corak Berbilang Ejen
 
-Sistem berbilang ejen boleh disusun mengikut beberapa corak yang menentukan cara ejen berinteraksi:
+Sistem berbilang ejen boleh disusun mengikut beberapa corak, yang menentukan cara ejen berinteraksi:
 
-  * **Berjujukan**: Ejen bekerja mengikut susunan yang telah ditetapkan, seperti barisan pemasangan. Output daripada satu ejen menjadi input untuk ejen seterusnya.
-  * **Serentak**: Ejen bekerja secara selari pada bahagian tugasan yang berlainan, dan hasilnya digabungkan pada akhirnya.
-  * **Bersyarat**: Aliran kerja mengikuti laluan yang berbeza berdasarkan output ejen, serupa dengan pernyataan if-then-else.
+  * **Berjujukan**: Ejen bekerja mengikut urutan yang telah ditetapkan, seperti barisan pemasangan. Output satu ejen menjadi input untuk ejen seterusnya.
+  * **Serentak**: Ejen bekerja secara selari pada bahagian tugas yang berbeza, dan hasilnya digabungkan pada akhirnya.
+  * **Bersyarat**: Aliran kerja mengikut laluan yang berbeza berdasarkan output ejen, serupa dengan pernyataan if-then-else.
 
-## 2\. Seni Bina Aliran Kerja Microsoft Agent Framework
+## 2\. Seni Bina Workflow Microsoft Agent Framework
 
-Sistem aliran kerja Agent Framework ialah enjin orkestrasi lanjutan yang direka untuk mengurus interaksi kompleks antara berbilang ejen. Sistem ini dibina pada seni bina berasaskan graf yang menggunakan [model pelaksanaan gaya Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), yang memproses maklumat dalam langkah terselaras yang dipanggil "superstep".
+Sistem aliran kerja Agent Framework ialah enjin orkestrasi lanjutan yang direka untuk mengurus interaksi kompleks antara berbilang ejen. Sistem ini dibina berasaskan seni bina graf yang menggunakan [model pelaksanaan gaya Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), yang memproses dalam langkah terselaras yang dipanggil “superstep”.
 
 ### Komponen Teras
 
 Seni bina ini terdiri daripada tiga bahagian utama:
 
-1.  **Pelaksana**: Ini ialah unit pemprosesan asas. Dalam contoh kita, `Agent` ialah sejenis pelaksana. Setiap pelaksana boleh mempunyai berbilang pengendali mesej yang dipanggil secara automatik berdasarkan jenis mesej yang diterima.
-2.  **Sisi**: Ini menentukan laluan yang dilalui oleh mesej antara pelaksana. Sisi boleh mempunyai syarat, yang membolehkan penghalaan maklumat secara dinamik melalui graf aliran kerja.
-3.  **Aliran Kerja**: Komponen ini mengorkestrakan keseluruhan proses dengan mengurus pelaksana, sisi dan aliran pelaksanaan secara keseluruhan. Komponen ini memastikan mesej diproses mengikut susunan yang betul dan menstrimkan peristiwa untuk pemerhatian.
+1.  **Pelaksana**: Inilah unit pemprosesan asas. Dalam contoh kita, satu `Agent` ialah sejenis pelaksana. Setiap pelaksana boleh mempunyai berbilang pengendali mesej yang dipanggil secara automatik berdasarkan jenis mesej yang diterima.
+2.  **Pinggir**: Pinggir menentukan laluan yang diikuti oleh mesej antara pelaksana. Pinggir boleh mempunyai syarat, yang membolehkan maklumat dihalakan secara dinamik melalui graf aliran kerja.
+3.  **Workflow**: Komponen ini mengatur keseluruhan proses dengan mengurus pelaksana, pinggir dan aliran pelaksanaan secara keseluruhan. Komponen ini memastikan mesej diproses mengikut urutan yang betul dan menstrim peristiwa untuk kebolehcerapan.
 
 *Rajah yang menggambarkan komponen teras sistem aliran kerja.*
 
-Struktur ini membolehkan pembinaan aplikasi yang teguh dan boleh diskalakan menggunakan corak asas seperti rantaian berjujukan, fan-out/fan-in untuk pemprosesan selari, dan logik switch-case untuk aliran bersyarat.
+Struktur ini membolehkan aplikasi yang teguh dan boleh diskalakan dibina menggunakan corak asas seperti rantaian berjujukan, fan-out/fan-in untuk pemprosesan selari dan logik switch-case untuk aliran bersyarat.
 
 ## 3\. Contoh Praktikal dan Analisis Kod
 
-Sekarang, mari kita terokai cara melaksanakan pelbagai corak aliran kerja menggunakan rangka kerja ini. Kita akan melihat kod Python dan .NET untuk setiap contoh.
+Sekarang, mari kita terokai cara melaksanakan pelbagai corak aliran kerja menggunakan rangka kerja ini. Kita akan melihat kod Python dan .NET bagi setiap contoh.
 
 ### Kes 1: Aliran Kerja Berjujukan Asas
 
-Ini ialah corak paling mudah, yang menghantar output satu ejen secara langsung kepada ejen yang lain. Senario kita melibatkan ejen `FrontDesk` hotel yang memberikan cadangan perjalanan, kemudian cadangan itu disemak oleh ejen `Concierge`.
+Ini ialah corak yang paling ringkas, apabila output satu ejen diserahkan terus kepada ejen lain. Senario kita melibatkan ejen hotel `FrontDesk` yang memberikan cadangan perjalanan, kemudian disemak oleh ejen `Concierge` .
 
 *Rajah aliran kerja FrontDesk -\> Concierge asas.*
 
 #### Latar Belakang Senario
 
-Seorang pengembara meminta cadangan di Paris.
+Seorang pengembara meminta cadangan tempat untuk dikunjungi di Paris.
 
-1.  Ejen `FrontDesk`, yang direka untuk memberikan jawapan ringkas, mencadangkan lawatan ke Muzium Louvre.
-2.  Ejen `Concierge`, yang mengutamakan pengalaman autentik, menerima cadangan ini. Ejen tersebut menyemak cadangan itu dan memberikan maklum balas dengan mencadangkan pilihan yang lebih setempat dan kurang berorientasikan pelancong.
+1.  Ejen `FrontDesk` yang direka untuk memberikan jawapan ringkas, mencadangkan lawatan ke Muzium Louvre.
+2.  Ejen `Concierge` yang mengutamakan pengalaman autentik menerima cadangan ini. Ejen tersebut menyemak cadangan itu dan memberikan maklum balas dengan mencadangkan pilihan yang lebih tempatan dan kurang berorientasikan pelancong.
 
 #### Analisis Pelaksanaan Python
 
-Dalam contoh Python, kita mula-mula mentakrifkan dan mencipta dua ejen, masing-masing dengan arahan khusus.
+Dalam contoh Python, mula-mula kita mentakrifkan dan mencipta dua ejen, setiap satunya dengan arahan khusus.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -87,12 +87,16 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Seterusnya, `WorkflowBuilder` digunakan untuk membina graf. `front_desk_agent` ditetapkan sebagai titik permulaan, dan satu sisi dicipta untuk menyambungkan outputnya kepada `reviewer_agent`.
+Seterusnya, `WorkflowBuilder` digunakan untuk membina graf. Komponen `front_desk_agent` memulakan aliran kerja dan menyerahkan responsnya kepada `reviewer_agent`. Respons penyemak ialah output aliran kerja.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
 Akhir sekali, aliran kerja dilaksanakan dengan gesaan awal pengguna.
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Analisis Pelaksanaan .NET (C\#)
+#### .NET (C\#) Analisis Pelaksanaan
 
-Pelaksanaan .NET mengikuti logik yang hampir sama. Mula-mula, pemalar ditakrifkan untuk nama dan arahan ejen.
+Pelaksanaan .NET mengikut logik yang hampir sama. Mula-mula, pemalar ditakrifkan untuk nama dan arahan ejen.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Ejen .NET berkongsi klien Responses yang disokong model daripada projek Microsoft Foundry. `WorkflowBuilder` menghalakan cadangan kaunter hadapan kepada penyemak.
+Ejen .NET berkongsi klien Responses yang disokong model daripada projek Microsoft Foundry. `WorkflowBuilder` menghalakan cadangan daripada kaunter hadapan kepada penyemak.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -141,25 +145,25 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Aliran kerja kemudiannya dijalankan dengan mesej pengguna, dan hasilnya distrimkan kembali.
+Aliran kerja kemudian dijalankan dengan mesej pengguna, dan hasilnya distrim kembali.
 
 ### Kes 2: Aliran Kerja Berjujukan Berbilang Langkah
 
-Corak ini mengembangkan urutan asas dengan menyertakan lebih banyak ejen. Corak ini sesuai untuk proses yang memerlukan berbilang peringkat pemurnian atau transformasi.
+Corak ini memperluas urutan asas dengan menyertakan lebih banyak ejen. Corak ini sesuai untuk proses yang memerlukan berbilang peringkat penambahbaikan atau transformasi.
 
 #### Latar Belakang Senario
 
-Seorang pengguna memberikan imej ruang tamu dan meminta sebut harga perabot.
+Pengguna meminta sebut harga perabot berdasarkan penerangan atau imej ruang tamu.
 
-1.  **Sales-Agent**: Mengenal pasti item perabot dalam imej dan membuat senarai.
-2.  **Price-Agent**: Mengambil senarai item dan memberikan pecahan harga terperinci, termasuk pilihan bajet, julat sederhana dan premium.
-3.  **Quote-Agent**: Menerima senarai berharga dan memformatkannya sebagai dokumen sebut harga rasmi dalam Markdown.
+1.  **Ejen Jualan**: Mengenal pasti item perabot dan menghasilkan senarai.
+2.  **Ejen Harga**: Mengambil senarai item dan memberikan pecahan harga terperinci, termasuk pilihan bajet, kelas pertengahan dan premium.
+3.  **Ejen Sebut Harga**: Menerima senarai yang telah ditentukan harganya dan memformatkannya sebagai dokumen sebut harga rasmi dalam Markdown.
 
-*Rajah aliran kerja Sales -\> Price -\> Quote.*
+*Rajah aliran kerja Jualan -\> Harga -\> Sebut Harga.*
 
 #### Analisis Pelaksanaan Python
 
-Tiga ejen ditakrifkan, masing-masing dengan peranan khusus. Aliran kerja dibina menggunakan `add_edge` untuk mencipta rantaian: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Tiga ejen ditakrifkan, setiap satunya dengan peranan khusus. Aliran kerja dibina menggunakan `add_edge` untuk menghasilkan rantaian: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-Input ialah `ChatMessage` yang merangkumi teks dan URI imej. Rangka kerja ini mengendalikan penghantaran output setiap ejen kepada ejen seterusnya dalam urutan sehingga sebut harga akhir dijana.
+Inputnya ialah penerangan teks tentang bilik tersebut. Setiap ejen menyerahkan responsnya kepada ejen seterusnya. Respons ejen sebut harga ialah output aliran kerja.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Analisis Pelaksanaan .NET (C\#)
+#### .NET (C\#) Analisis Pelaksanaan
 
-Contoh .NET mencerminkan versi Python. Tiga ejen (`salesAgent`, `priceAgent`, `quoteAgent`) dicipta. `WorkflowBuilder` menghubungkan mereka secara berjujukan.
+Contoh .NET menyamai versi Python. Tiga ejen (`salesAgent`, `priceAgent`, `quoteAgent`) dicipta. Komponen `WorkflowBuilder` menghubungkan ejen-ejen tersebut secara berjujukan.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -214,22 +222,22 @@ Mesej pengguna dibina dengan data imej (sebagai bait) dan gesaan teks. Kaedah `I
 
 ### Kes 3: Aliran Kerja Serentak
 
-Corak ini digunakan apabila tugasan boleh dilaksanakan serentak untuk menjimatkan masa. Corak ini melibatkan "fan-out" kepada berbilang ejen dan "fan-in" untuk menggabungkan hasilnya.
+Corak ini digunakan apabila tugas boleh dilaksanakan serentak untuk menjimatkan masa. Corak ini melibatkan “fan-out” kepada berbilang ejen dan “fan-in” untuk menggabungkan hasilnya.
 
 #### Latar Belakang Senario
 
-Seorang pengguna meminta rancangan perjalanan ke Seattle.
+Pengguna meminta rancangan perjalanan ke Seattle.
 
-1.  **Dispatcher (Fan-Out)**: Permintaan pengguna dihantar kepada dua ejen pada masa yang sama.
-2.  **Researcher-Agent**: Menyelidik tarikan, cuaca dan pertimbangan utama untuk perjalanan ke Seattle pada bulan Disember.
-3.  **Plan-Agent**: Secara berasingan menyediakan jadual perjalanan terperinci dari hari ke hari.
-4.  **Aggregator (Fan-In)**: Output daripada penyelidik dan perancang dikumpulkan dan dipersembahkan bersama sebagai hasil akhir.
+1.  **Pengagih (Fan-Out)**: Permintaan pengguna dihantar kepada dua ejen pada masa yang sama.
+2.  **Ejen Penyelidik**: Menyelidik tarikan, cuaca dan pertimbangan utama untuk perjalanan ke Seattle pada bulan Disember.
+3.  **Ejen Perancang**: Secara kendiri menyediakan jadual perjalanan terperinci mengikut hari.
+4.  **Pengagregat (Fan-In)**: Output daripada penyelidik dan perancang dikumpulkan dan dipaparkan bersama sebagai hasil akhir.
 
-*Rajah aliran kerja serentak Researcher dan Planner.*
+*Rajah aliran kerja serentak Penyelidik dan Perancang.*
 
 #### Analisis Pelaksanaan Python
 
-Buku nota ini menggunakan pelaksana `InputDispatcher` untuk menghantar permintaan yang sama kepada kedua-dua ejen. `WorkflowBuilder` kemudian menyebarkan mesej itu kepada kedua-duanya dan menetapkan kedua-dua ejen sebagai pelaksana output:
+Notebook ini menggunakan `InputDispatcher` pelaksana untuk menghantar permintaan yang sama kepada kedua-dua ejen. `WorkflowBuilder` kemudian mengagihkan mesej itu kepada kedua-dua ejen dan menetapkan kedua-duanya sebagai pelaksana output:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Kedua-dua ejen menerima permintaan asal secara berasingan. Perancang menyediakan jadual perjalanan daripada permintaan itu; perancang tidak boleh menggunakan respons penyelidik dalam graf ini. Strimkan peristiwa output aliran kerja untuk melabelkan setiap jawapan dengan `event.executor_id`; susunan selesai boleh berubah-ubah, jadi jangan membuat andaian berdasarkan kedudukan respons.
+Kedua-dua ejen menerima permintaan asal secara berasingan. Perancang menyediakan jadual perjalanan berdasarkan permintaan itu; dalam graf ini, perancang tidak boleh menggunakan respons penyelidik. Strimkan peristiwa output aliran kerja untuk melabelkan setiap jawapan dengan `event.executor_id`; urutan penyelesaian boleh berbeza-beza, jadi jangan anggap kedudukan respons membawa maksud tertentu.
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -256,7 +264,7 @@ async for event in workflow.run("Plan a trip to Seattle in December", stream=Tru
         print(f"{event.executor_id}: {event.data.text}")
 ```
 
-Jika perancang perlu menggunakan dapatan penyelidik, gunakan sisi berjujukan dan bukannya fan-out:
+Jika perancang perlu menggunakan dapatan penyelidik, gunakan pinggir berjujukan dan bukannya fan-out:
 
 ```python
 workflow = (
@@ -266,11 +274,11 @@ workflow = (
 )
 ```
 
-Graf berjujukan menghantar output penyelidik kepada perancang sebelum perancang dijalankan. Lihat [contoh aliran kerja berjujukan](#case-2-multi-step-sequential-workflow) untuk corak ini.
+Graf berjujukan menyerahkan output penyelidik kepada perancang sebelum perancang dijalankan. Lihat [contoh aliran kerja berjujukan](#case-2-multi-step-sequential-workflow) untuk corak tersebut.
 
-#### Analisis Pelaksanaan .NET (C\#)
+#### .NET (C\#) Analisis Pelaksanaan
 
-Dalam .NET, corak ini memerlukan takrifan yang lebih eksplisit. Pelaksana tersuai (`ConcurrentStartExecutor` dan `ConcurrentAggregationExecutor`) dicipta untuk mengendalikan logik fan-out dan fan-in.
+Dalam .NET, corak ini memerlukan takrifan yang lebih jelas. Pelaksana tersuai (`ConcurrentStartExecutor` dan `ConcurrentAggregationExecutor`) dicipta untuk mengendalikan logik fan-out dan fan-in.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-`WorkflowBuilder` kemudian menggunakan `AddFanOutEdge` dan `AddFanInBarrierEdge` untuk membina graf dengan pelaksana tersuai ini dan ejen-ejen tersebut.
+Komponen `WorkflowBuilder` kemudian menggunakan `AddFanOutEdge` dan `AddFanInBarrierEdge` untuk membina graf dengan pelaksana tersuai ini dan ejen-ejen tersebut.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -322,14 +330,14 @@ Aliran kerja bersyarat memperkenalkan logik percabangan, yang membolehkan sistem
 
 #### Latar Belakang Senario
 
-Aliran kerja ini mengautomasikan penciptaan dan penerbitan tutorial teknikal.
+Aliran kerja ini mengautomatikkan penciptaan dan penerbitan tutorial teknikal.
 
-1.  **Evangelist-Agent**: Menulis draf tutorial berdasarkan rangka dan URL yang diberikan.
-2.  **ContentReviewer-Agent**: Menyemak draf. Ejen ini memeriksa sama ada jumlah perkataan melebihi 200 patah perkataan.
+1.  **Ejen Penerang**: Menulis draf tutorial berdasarkan rangka dan URL yang diberikan.
+2.  **Ejen Penyemak Kandungan**: Menyemak draf. Ejen ini memeriksa sama ada jumlah perkataan melebihi 200 patah perkataan.
 3.  **Cabang Bersyarat**:
-      * **Jika Diluluskan (`Yes`)**: Aliran kerja diteruskan ke `Publisher-Agent`.
+      * **Jika Diluluskan (`Yes`)**: Aliran kerja diteruskan kepada `Publisher-Agent`.
       * **Jika Ditolak (`No`)**: Aliran kerja berhenti dan mengeluarkan sebab penolakan.
-4.  **Publisher-Agent**: Jika draf diluluskan, ejen ini menyimpan kandungan ke dalam fail Markdown.
+4.  **Ejen Penerbit**: Jika draf diluluskan, ejen ini menyimpan kandungan ke fail Markdown.
 
 #### Analisis Pelaksanaan Python
 
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Pelaksana tersuai seperti `to_reviewer_result` digunakan untuk menghurai output JSON daripada ejen dan menukarkannya kepada objek bertip kuat yang boleh diperiksa oleh fungsi pemilihan.
+Pelaksana tersuai seperti `to_reviewer_result` digunakan untuk menghuraikan output JSON daripada ejen dan menukarkannya kepada objek bertip kuat yang boleh diperiksa oleh fungsi pemilihan.
 
-#### Analisis Pelaksanaan .NET (C\#)
+#### .NET (C\#) Analisis Pelaksanaan
 
-Dalam .NET, penggubal menggunakan sambungan Grounding with Bing Search projek. Respons berstruktur penyemak menjadi `ReviewResult`; syarat sisi bertip memilih penerbit Code Interpreter atau notis semakan semula.
+Dalam .NET, penggubal menggunakan sambungan Grounding with Bing Search projek. Respons berstruktur penyemak menjadi `ReviewResult`; syarat pinggir bertip memilih penerbit Code Interpreter atau notis semakan semula.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Hanya `Yes` mencapai `publishExecutor`; `No` menghantar sebab dan draf kembali untuk disemak semula. Pelaksana semakan menolak sebarang nilai lain.
+Hanya `Yes` mencapai `publishExecutor`; `No` menghantar sebab dan draf kembali untuk semakan semula. Pelaksana penyemak menolak sebarang nilai lain.
 
 ## Kesimpulan
 
-Microsoft Agent Framework Workflow menyediakan asas yang teguh dan fleksibel untuk mengorkestrakan sistem berbilang ejen yang kompleks. Dengan memanfaatkan seni bina berasaskan graf dan komponen terasnya, pembangun boleh mereka bentuk dan melaksanakan aliran kerja canggih dalam Python dan .NET. Sama ada aplikasi anda memerlukan pemprosesan berjujukan yang ringkas, pelaksanaan selari atau logik bersyarat yang dinamik, rangka kerja ini menyediakan alat untuk membina penyelesaian berkuasa AI yang mantap, boleh diskalakan dan selamat dari segi jenis.
+Microsoft Agent Framework Workflow menyediakan asas yang teguh dan fleksibel untuk mengatur sistem berbilang ejen yang kompleks. Dengan memanfaatkan seni bina berasaskan graf dan komponen terasnya, pembangun boleh mereka bentuk dan melaksanakan aliran kerja yang canggih dalam Python dan .NET. Sama ada aplikasi anda memerlukan pemprosesan berjujukan yang ringkas, pelaksanaan selari atau logik bersyarat dinamik, rangka kerja ini menawarkan alat untuk membina penyelesaian berkuasa AI yang berkuasa, boleh diskalakan dan selamat dari segi jenis.
 
 ---
 

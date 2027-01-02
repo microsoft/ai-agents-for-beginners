@@ -1,20 +1,20 @@
 # Contoso utasbiztosítási kötvény
 
-Ez a fiktív kötvény a kurzus mintatananyagául szolgál. Nem egy valódi biztosítási terméket ír le.
+Ez a fiktív kötvény a tanfolyami minta oktatási célú anyaga. Nem egy valós biztosítási terméket ír le.
 
 ## Sürgősségi egészségügyi költségek
 
-Az elszámolható sürgősségi egészségügyi költségekre utasonként legfeljebb 50 000 £ fedezet vehető igénybe. Őrizze meg a tételes nyugtákat, és amint biztonságos, vegye fel a kapcsolatot a segítségnyújtó csapattal.
+Az elszámolható sürgősségi egészségügyi költségeket utasonként legfeljebb 50 000 £ összegig fedezi a biztosítás. Őrizze meg a tételes nyugtákat, és amint biztonságos, vegye fel a kapcsolatot a segítségnyújtó csapattal.
 
 ## Útlemondás
 
-Utasonként legfeljebb 2 000 £ összegű útlemondási fedezet vehető igénybe, ha egy felsorolt, váratlan esemény megakadályozza az utazást. A terv megváltoztatására vagy egy ismert esemény miatt történő lemondásra nem terjed ki a fedezet.
+A biztosítás utasonként legfeljebb 2 000 £ összegig fedezi az útlemondást, ha egy felsorolt, váratlan esemény megakadályozza az utazást. A tervek megváltozása vagy egy ismert esemény miatt történő lemondás nem tartozik a fedezetbe.
 
 ## Kizárások
 
-A kötvény nem nyújt fedezetet a rutinszerű egészségügyi ellátásra, az őrizetlenül hagyott poggyászra, illetve az itt megadott limiteket meghaladó költségekre.
+A kötvény nem fedezi a szokásos orvosi ellátást, a felügyelet nélkül hagyott poggyászt, illetve az itt megadott limiteket meghaladó költségeket.
 
-## Példa a kárigényhez szükséges dokumentumokra
+## Példák a kárigényhez szükséges dokumentumokra
 
 Kárigény benyújtásakor csatolja a fedezett esemény igazolását, a nyugtákat és az úti okmányokat. Ez a példa nem tartalmaz valós kötvényszámot vagy személyes adatokat.
 

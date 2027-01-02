@@ -1,29 +1,29 @@
-# MCP Server Integratiegids
+# Integratiehandleiding voor MCP-server
 
 ## Vereisten
 - Node.js geïnstalleerd (versie 14 of hoger)
-- npm pakketbeheerder
-- Python-omgeving met vereiste afhankelijkheden
+- npm-pakketbeheerder
+- Python-omgeving met de vereiste afhankelijkheden
 
 ## Installatiestappen
 
-1. **Installeer MCP Server-pakket**
+1. **MCP-serverpakket installeren**
    ```bash
    npm install -g @modelcontextprotocol/server-github
    ```
 
-2. **Start MCP Server**
+2. **MCP-server starten**
    ```bash
    npx @modelcontextprotocol/server-github
    ```
-   De server zou moeten starten en een verbindings-URL weergeven.
+   De server zou moeten starten en een verbindings-URL moeten weergeven.
 
-3. **Controleer verbinding**
-   - Zoek naar het stekkericoon (🔌) in je Chainlit-interface
-   - Er zou een nummer (1) naast het stekkericoon moeten verschijnen, wat aangeeft dat de verbinding succesvol is
-   - De console zou moeten tonen: "GitHub plugin setup completed successfully" (samen met aanvullende statusregels)
+3. **Verbinding controleren**
+   - Zoek naar het stekkerpictogram (🔌) in uw Chainlit-interface
+   - Een getal (1) zou naast het stekkerpictogram moeten verschijnen om aan te geven dat de verbinding is geslaagd
+   - De console zou het volgende moeten weergeven: "GitHub plugin setup completed successfully" (samen met aanvullende statusregels)
 
-## Problemen oplossen
+## Probleemoplossing
 
 ### Veelvoorkomende problemen
 
@@ -31,31 +31,31 @@
    ```bash
    Error: listen EADDRINUSE: address already in use
    ```
-   Oplossing: Wijzig de poort met:
+   Oplossing: wijzig de poort met:
    ```bash
    npx @modelcontextprotocol/server-github --port 3001
    ```
 
-2. **Authenticatieproblemen**
-   - Zorg ervoor dat GitHub-credentials correct zijn geconfigureerd
+2. **Problemen met verificatie**
+   - Controleer of de GitHub-inloggegevens correct zijn geconfigureerd
    - Controleer of het .env-bestand de vereiste tokens bevat
-   - Verifieer toegang tot de GitHub API
+   - Controleer de toegang tot de GitHub-API
 
 3. **Verbinding mislukt**
-   - Controleer of de server draait op de verwachte poort
-   - Controleer firewall-instellingen
-   - Verifieer dat de Python-omgeving de vereiste pakketten bevat
+   - Controleer of de server op de verwachte poort actief is
+   - Controleer de firewallinstellingen
+   - Controleer of de Python-omgeving de vereiste pakketten bevat
 
-## Verificatie van verbinding
+## Verbinding controleren
 
-Je MCP-server is correct verbonden wanneer:
-1. De console toont "GitHub plugin setup completed successfully"
-2. Verbindingslogboeken tonen "✓ MCP Connection Status: Active"
-3. GitHub-commando's werken in de chatinterface
+Uw MCP-server is correct verbonden wanneer:
+1. De console "GitHub plugin setup completed successfully" weergeeft
+2. De verbindingslogboeken "✓ MCP Connection Status: Active" weergeven
+3. GitHub-opdrachten werken in de chatinterface
 
 ## Omgevingsvariabelen
 
-Vereist in je .env-bestand:
+Vereist in uw .env-bestand:
 ```
 GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
@@ -67,9 +67,11 @@ Stuur dit testbericht in de chat:
 ```
 Show me the repositories for username: [GitHub Username]
 ```
-Een succesvolle reactie toont informatie over de repository.
+Een geslaagde reactie toont informatie over de repository.
 
 ---
 
-**Disclaimer**:  
-Dit document is vertaald met behulp van de AI-vertalingsservice [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u zich ervan bewust te zijn dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in zijn oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor cruciale informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Dit document is vertaald met behulp van de AI vertaaldienst [Co-op Translator](https://github.com/Azure/co-op-translator). Hoewel we streven naar nauwkeurigheid, dient u er rekening mee te houden dat geautomatiseerde vertalingen fouten of onnauwkeurigheden kunnen bevatten. Het originele document in de oorspronkelijke taal moet worden beschouwd als de gezaghebbende bron. Voor kritieke informatie wordt professionele menselijke vertaling aanbevolen. Wij zijn niet aansprakelijk voor eventuele misverstanden of verkeerde interpretaties die voortvloeien uit het gebruik van deze vertaling.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

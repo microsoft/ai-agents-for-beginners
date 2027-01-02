@@ -1,22 +1,22 @@
 # Reiseversicherungspolice von Contoso
 
-Diese fiktive Police ist ein Trainingsdatensatz für das Kursbeispiel. Sie beschreibt kein echtes Versicherungsprodukt.
+Diese fiktive Police dient als Trainingsmaterial für das Kursbeispiel. Sie beschreibt kein reales Versicherungsprodukt.
 
-## Medizinische Notfallkosten
+## Notfallkosten für medizinische Behandlungen
 
-Kosten für erstattungsfähige medizinische Notfallversorgung sind bis zu 50.000 £ pro Reisenden versichert. Bewahren Sie detaillierte Belege auf und wenden Sie sich so bald wie möglich an das Assistenzteam, sobald dies sicher möglich ist.
+Erstattungsfähige Notfallkosten für medizinische Behandlungen sind bis zu 50.000 £ pro Reisendem abgedeckt. Bewahren Sie detaillierte Belege auf und wenden Sie sich so bald wie möglich, sobald dies gefahrlos möglich ist, an das Assistance-Team.
 
 ## Reiserücktritt
 
-Ein Reiserücktritt ist bis zu 2.000 £ pro Reisenden versichert, wenn ein aufgeführtes, unvorhergesehenes Ereignis die Reise verhindert. Eine Planänderung oder ein durch ein bekanntes Ereignis verursachter Reiserücktritt ist nicht versichert.
+Ein Reiserücktritt ist bis zu 2.000 £ pro Reisendem abgedeckt, wenn ein aufgeführtes, unvorhergesehenes Ereignis die Reise verhindert. Eine Planänderung oder ein durch ein bekanntes Ereignis verursachter Reiserücktritt ist nicht abgedeckt.
 
 ## Ausschlüsse
 
-Die Police deckt keine routinemäßige medizinische Versorgung, unbeaufsichtigtes Gepäck oder Kosten ab, die über den hier genannten Höchstbeträgen liegen.
+Die Police deckt keine routinemäßige medizinische Versorgung, unbeaufsichtigt gelassenes Gepäck oder Kosten ab, die die hier genannten Höchstbeträge überschreiten.
 
-## Beispielunterlagen für Schadenmeldungen
+## Beispielunterlagen für einen Versicherungsanspruch
 
-Reichen Sie zusammen mit einer Schadenmeldung einen Nachweis des versicherten Ereignisses, Belege und Reisedokumente ein. Dieses Beispiel enthält weder eine echte Policennummer noch personenbezogene Daten.
+Reichen Sie zusammen mit einem Anspruch einen Nachweis für das versicherte Ereignis, Belege und Reisedokumente ein. Dieses Beispiel enthält weder eine echte Policennummer noch personenbezogene Daten.
 
 ---
 

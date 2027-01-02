@@ -1,22 +1,22 @@
 # Polița de asigurare de călătorie Contoso
 
-Această poliță fictivă este un material de instruire pentru exemplul cursului. Nu descrie un produs de asigurare real.
+Această poliță fictivă este material de instruire pentru exemplul de curs. Nu descrie un produs de asigurare real.
 
 ## Cheltuieli medicale de urgență
 
-Cheltuielile medicale de urgență eligibile sunt acoperite până la 50.000 £ per călător. Păstrați bonurile detaliate și contactați echipa de asistență de îndată ce este sigur să faceți acest lucru.
+Cheltuielile medicale de urgență eligibile sunt acoperite în limita a £50,000 pentru fiecare călător. Păstrați chitanțele detaliate și contactați echipa de asistență imediat ce este sigur să faceți acest lucru.
 
 ## Anularea călătoriei
 
-Anularea este acoperită până la 2.000 £ per călător atunci când un eveniment neprevăzut, menționat în poliță, împiedică efectuarea călătoriei. Schimbarea planurilor sau anularea cauzată de un eveniment cunoscut nu este acoperită.
+Anularea este acoperită în limita a £2,000 pentru fiecare călător atunci când un eveniment neprevăzut, inclus în listă, împiedică efectuarea călătoriei. Schimbarea planurilor sau anularea cauzată de un eveniment cunoscut nu este acoperită.
 
 ## Excluderi
 
-Polița nu acoperă îngrijirile medicale de rutină, bagajele nesupravegheate sau costurile care depășesc limitele menționate aici.
+Polița nu acoperă îngrijirile medicale de rutină, bagajele lăsate nesupravegheate sau costurile care depășesc limitele menționate aici.
 
-## Exemple de documente pentru solicitarea despăgubirii
+## Documente justificative pentru exemplul de cerere de despăgubire
 
-La depunerea unei solicitări de despăgubire, trimiteți dovada evenimentului acoperit, bonurile și documentele de călătorie. Acest exemplu nu conține niciun număr real de poliță sau informații personale.
+La depunerea unei cereri de despăgubire, trimiteți dovada evenimentului acoperit, chitanțele și documentele de călătorie. Acest exemplu nu conține niciun număr real de poliță sau informație personală.
 
 ---
 

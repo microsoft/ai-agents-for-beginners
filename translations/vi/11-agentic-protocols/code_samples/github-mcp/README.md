@@ -1,21 +1,21 @@
-# Ví dụ về Máy chủ MCP của Github
+# Ví dụ về GitHub MCP Server
 
 ## Mô tả
 
 Đây là bản demo được tạo cho Hackathon AI Agents do Microsoft Reactor tổ chức.
 
-Các công cụ được dùng để đề xuất dự án hackathon dựa trên kho lưu trữ Github của người dùng.
+Công cụ này được dùng để đề xuất các dự án hackathon dựa trên kho lưu trữ GitHub của người dùng.
 Việc này được thực hiện bằng cách:
 
-1. **Tác tử Github** - Sử dụng Máy chủ MCP của Github để truy xuất các kho lưu trữ và thông tin về những kho lưu trữ đó.
-2. **Tác tử Hackathon** - Nhận dữ liệu từ Tác tử Github và đưa ra các ý tưởng dự án hackathon sáng tạo dựa trên các dự án, ngôn ngữ người dùng sử dụng và các chủ đề dự án của hackathon AI Agents.
-3. **Tác tử Sự kiện** - Dựa trên đề xuất của tác tử hackathon, tác tử sự kiện sẽ đề xuất các sự kiện phù hợp trong chuỗi sự kiện AI Agent Hackathon.
+1. **Tác tử GitHub** - Sử dụng GitHub MCP Server để truy xuất các kho lưu trữ và thông tin về những kho lưu trữ đó.
+2. **Tác tử Hackathon** - Nhận dữ liệu từ Tác tử GitHub và đề xuất các ý tưởng dự án hackathon sáng tạo dựa trên các dự án, ngôn ngữ người dùng sử dụng và các chủ đề của hackathon AI Agents.
+3. **Tác tử Sự kiện** - Dựa trên đề xuất của tác tử Hackathon, tác tử Sự kiện sẽ đề xuất các sự kiện phù hợp thuộc chuỗi AI Agent Hackathon.
 ## Chạy mã 
 
 ### Cài đặt các phần phụ thuộc
 
-Giao diện người dùng Chainlit tùy chọn này sử dụng tính năng tích hợp MCP có sẵn của Chainlit. Chainlit
-2.12.0 hiện yêu cầu `mcp<2`, trong khi các mẫu MCP khác của khóa học sử dụng
+Giao diện Chainlit tùy chọn này sử dụng tích hợp MCP tích hợp sẵn của Chainlit. Chainlit
+2.12.0 hiện yêu cầu `mcp<2`, trong khi các ví dụ MCP khác trong khóa học sử dụng
 MCP SDK 2.3.0. Hãy giữ bản demo này trong môi trường ảo riêng:
 
 ```bash
@@ -27,9 +27,9 @@ python -m pip install -r requirements.txt
 
 ### Biến môi trường
 
-Bản demo này sử dụng Microsoft Agent Framework, Azure OpenAI Service, Máy chủ MCP của Github và Azure AI Search.
+Bản demo này sử dụng Microsoft Agent Framework, Azure OpenAI Service, GitHub MCP Server và Azure AI Search.
 
-Hãy đảm bảo bạn đã thiết lập các biến môi trường thích hợp để sử dụng những công cụ này:
+Đảm bảo bạn đã thiết lập các biến môi trường phù hợp để sử dụng những công cụ này:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -38,7 +38,7 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
-## Chạy máy chủ Chainlit
+## Chạy Chainlit Server
 
 Để kết nối với máy chủ MCP, bản demo này sử dụng Chainlit làm giao diện trò chuyện. 
 
@@ -48,31 +48,31 @@ AZURE_SEARCH_API_KEY=""
 chainlit run app.py -w
 ```
 
-Thao tác này sẽ khởi động máy chủ Chainlit tại `localhost:8000`, đồng thời điền nội dung `event-descriptions.md` vào Chỉ mục Azure AI Search của bạn. 
+Thao tác này sẽ khởi chạy Chainlit server tại `localhost:8000` đồng thời điền vào Chỉ mục Azure AI Search của bạn `event-descriptions.md` nội dung. 
 
-## Kết nối với máy chủ MCP
+## Kết nối với MCP Server
 
-Để kết nối với Máy chủ MCP của Github, hãy chọn biểu tượng "phích cắm" bên dưới hộp trò chuyện "Nhập tin nhắn của bạn tại đây..":
+Để kết nối với GitHub MCP Server, hãy chọn biểu tượng "phích cắm" bên dưới hộp trò chuyện "Nhập tin nhắn của bạn tại đây..":
 
 ![Kết nối MCP](../../../../../translated_images/vi/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Từ đó, bạn có thể nhấp vào "Kết nối MCP" để thêm lệnh kết nối với Máy chủ MCP của Github:
+Tại đó, bạn có thể nhấp vào "Connect an MCP" để thêm lệnh kết nối với GitHub MCP Server:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Thay "[MÃ THÔNG BÁO TRUY CẬP CÁ NHÂN CỦA BẠN]" bằng Mã thông báo truy cập cá nhân thực tế của bạn. 
+Hãy thay thế "[YOUR PERSONAL ACCESS TOKEN]" bằng Mã thông báo truy cập cá nhân thực tế của bạn. 
 
-Sau khi kết nối, bạn sẽ thấy số (1) bên cạnh biểu tượng phích cắm để xác nhận đã kết nối. Nếu không, hãy thử khởi động lại máy chủ chainlit bằng `chainlit run app.py -w`.
+Sau khi kết nối, bạn sẽ thấy (1) bên cạnh biểu tượng phích cắm để xác nhận rằng kết nối đã được thiết lập. Nếu không, hãy thử khởi động lại Chainlit server bằng `chainlit run app.py -w`.
 
 ## Sử dụng bản demo 
 
-Để bắt đầu quy trình làm việc của tác tử nhằm đề xuất các dự án hackathon, bạn có thể nhập một tin nhắn như sau: 
+Để bắt đầu quy trình làm việc của tác tử nhằm đề xuất các dự án hackathon, bạn có thể nhập một tin nhắn như: 
 
-"Đề xuất các dự án hackathon cho người dùng Github koreyspace"
+"Đề xuất các dự án hackathon cho người dùng GitHub koreyspace"
 
-Tác tử Bộ định tuyến sẽ phân tích yêu cầu của bạn và xác định tổ hợp tác tử nào (GitHub, Hackathon và Sự kiện) phù hợp nhất để xử lý truy vấn. Các tác tử phối hợp với nhau để đưa ra đề xuất toàn diện dựa trên việc phân tích kho lưu trữ GitHub, lên ý tưởng dự án và các sự kiện công nghệ phù hợp.
+Tác tử Bộ định tuyến sẽ phân tích yêu cầu của bạn và xác định tổ hợp tác tử nào (GitHub, Hackathon và Sự kiện) phù hợp nhất để xử lý truy vấn của bạn. Các tác tử phối hợp với nhau để đưa ra những đề xuất toàn diện dựa trên phân tích kho lưu trữ GitHub, lên ý tưởng dự án và các sự kiện công nghệ phù hợp.
 
 ---
 

@@ -2,25 +2,25 @@
 
 ## 📋 Objektif Pembelajaran
 
-Buku nota ini menunjukkan corak penyepaduan alat bertaraf perusahaan menggunakan Microsoft Agent Framework dalam .NET dengan Microsoft Foundry (Responses API). Anda akan belajar membina ejen canggih dengan berbilang alat khusus, memanfaatkan penaipan kukuh C# dan ciri perusahaan .NET.
+Buku nota ini menunjukkan corak integrasi alat bertaraf perusahaan menggunakan Microsoft Agent Framework dalam .NET dengan Microsoft Foundry (Responses API). Anda akan belajar membina ejen canggih dengan berbilang alat khusus, dengan memanfaatkan C## dengan penaipan kukuh serta ciri perusahaan .NET.
 
 ### Keupayaan Alat Lanjutan yang Akan Anda Kuasai
 
-- 🔧 **Seni Bina Berbilang Alat**: Membina ejen dengan berbilang keupayaan khusus
-- 🎯 **Pelaksanaan Alat Selamat Jenis**: Memanfaatkan pengesahan masa kompilasi C#
-- 📊 **Corak Alat Perusahaan**: Reka bentuk alat sedia pengeluaran dan pengendalian ralat
-- 🔗 **Penggabungan Alat**: Menggabungkan alat untuk aliran kerja perniagaan yang kompleks
+- 🔧 **Seni Bina Berbilang Alat**: Membina ejen dengan pelbagai keupayaan khusus
+- 🎯 **Pelaksanaan Alat Selamat Jenis**: Memanfaatkan C## dengan pengesahan masa kompilasi
+- 📊 **Corak Alat Perusahaan**: Reka bentuk alat dan pengendalian ralat yang sedia untuk pengeluaran
+- 🔗 **Penggubahan Alat**: Menggabungkan alat untuk aliran kerja perniagaan yang kompleks
 
 ## 🎯 Kelebihan Seni Bina Alat .NET
 
 ### Ciri Alat Perusahaan
 
-- **Pengesahan Masa Kompilasi**: Penaipan kukuh memastikan ketepatan parameter alat
-- **Suntikan Kebergantungan**: Penyepaduan bekas IoC untuk pengurusan alat
-- **Corak Async/Await**: Pelaksanaan alat tanpa sekatan dengan pengurusan sumber yang betul
-- **Pengelogan Berstruktur**: Penyepaduan pengelogan terbina dalam untuk pemantauan pelaksanaan alat
+- **Pengesahan Masa Kompilasi**: Penaipan kukuh memastikan parameter alat adalah betul
+- **Suntikan Kebergantungan**: Integrasi bekas IoC untuk pengurusan alat
+- **Corak Asinkron/Await**: Pelaksanaan alat tanpa sekatan dengan pengurusan sumber yang betul
+- **Pengelogan Berstruktur**: Integrasi pengelogan terbina dalam untuk pemantauan pelaksanaan alat
 
-### Corak Sedia Pengeluaran
+### Corak Sedia untuk Pengeluaran
 
 - **Pengendalian Pengecualian**: Pengurusan ralat menyeluruh dengan pengecualian bertip
 - **Pengurusan Sumber**: Corak pelupusan dan pengurusan memori yang betul
@@ -29,10 +29,10 @@ Buku nota ini menunjukkan corak penyepaduan alat bertaraf perusahaan menggunakan
 
 ## 🔧 Seni Bina Teknikal
 
-### Komponen Teras Alat .NET
+### Komponen Alat Teras .NET
 
 - **Microsoft.Extensions.AI**: Lapisan abstraksi alat yang disatukan
-- **Microsoft.Agents.AI**: Pengorkestraan alat bertaraf perusahaan
+- **Microsoft.Agents.AI**: Orkestrasi alat bertaraf perusahaan
 - **Microsoft Foundry (Responses API)**: Klien API berprestasi tinggi dengan pengumpulan sambungan
 
 ### Saluran Paip Pelaksanaan Alat
@@ -50,7 +50,7 @@ graph LR
     G --> H[Response]
 ```
 
-## 🛠️ Kategori & Corak Alat
+## 🛠️ Kategori dan Corak Alat
 
 ### 1. **Alat Pemprosesan Data**
 
@@ -59,31 +59,31 @@ graph LR
 - **Logik Perniagaan**: Alat pengiraan dan analisis khusus domain
 - **Pemformatan Output**: Penjanaan respons berstruktur
 
-### 2. **Alat Penyepaduan** 
+### 2. **Alat Integrasi** 
 
-- **Penyambung API**: Penyepaduan perkhidmatan RESTful dengan HttpClient
-- **Alat Pangkalan Data**: Penyepaduan Entity Framework untuk akses data
+- **Penyambung API**: Integrasi perkhidmatan RESTful dengan HttpClient
+- **Alat Pangkalan Data**: Integrasi Entity Framework untuk capaian data
 - **Operasi Fail**: Operasi sistem fail yang selamat dengan pengesahan
-- **Perkhidmatan Luaran**: Corak penyepaduan perkhidmatan pihak ketiga
+- **Perkhidmatan Luaran**: Corak integrasi perkhidmatan pihak ketiga
 
 ### 3. **Alat Utiliti**
 
 - **Pemprosesan Teks**: Utiliti manipulasi dan pemformatan rentetan
-- **Operasi Tarikh/Masa**: Pengiraan tarikh/masa yang peka budaya
-- **Alat Matematik**: Pengiraan ketepatan tinggi dan operasi statistik
+- **Operasi Tarikh/dan Masa**: Pengiraan tarikh yang peka budaya/dan masa
+- **Alat Matematik**: Pengiraan tepat dan operasi statistik
 - **Alat Pengesahan**: Pengesahan peraturan perniagaan dan pengesahan data
 
-Bersedia untuk membina ejen bertaraf perusahaan dengan keupayaan alat yang berkuasa dan selamat jenis dalam .NET? Mari reka bentuk beberapa penyelesaian bertaraf profesional! 🏢⚡
+Bersedia untuk membina ejen bertaraf perusahaan dengan keupayaan alat yang berkuasa dan selamat jenis dalam .NET? Mari kita reka bentuk penyelesaian bertaraf profesional! 🏢⚡
 
 ## 🚀 Bermula
 
-Ejen dalam sampel ini berjalan dalam proses. Ejen tersebut memanggil API Responses projek untuk inferens model; ia bukan versi ejen berdaftar dalam Foundry. Pakej SDK yang dipinkan menandakan sesetengah jenis Responses dan alat sebagai percubaan; contoh ini memilih untuk mengaktifkan diagnostik tersebut secara jelas.
+Ejen dalam sampel ini berjalan dalam proses. Ejen tersebut memanggil Responses API projek untuk inferens model; ejen tersebut bukan versi ejen berdaftar dalam Foundry. Pakej SDK yang dipinkan menandakan sesetengah jenis Responses dan alat sebagai eksperimen; contoh ini memilih untuk mendayakan diagnostik tersebut secara eksplisit.
 
 ### Prasyarat
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) atau lebih tinggi
-- [Langganan Azure](https://azure.microsoft.com/free/) dengan projek Microsoft Foundry dan penggunaan model yang menyokong Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — log masuk dengan `az login`
+- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) atau lebih baharu
+- Langganan [Azure](https://azure.microsoft.com/free/) dengan projek Microsoft Foundry dan penggunaan model yang menyokong Responses
+- Azure [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — log masuk dengan `az login`
 
 ### Pemboleh Ubah Persekitaran yang Diperlukan
 
@@ -113,7 +113,7 @@ chmod +x ./04-dotnet-agent-framework.cs
 ./04-dotnet-agent-framework.cs
 ```
 
-Atau menggunakan CLI dotnet:
+Atau gunakan CLI dotnet:
 
 ```bash
 dotnet run ./04-dotnet-agent-framework.cs

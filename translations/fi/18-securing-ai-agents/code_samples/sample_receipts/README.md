@@ -1,25 +1,25 @@
-# Näytekuittien testitiedostot
+# Esimerkkikuittitiedostot
 
-Neljä ennalta luotua kuittitiedostoa tarkastelua varten ilman, että tarvitsee suorittaa muistikirjaa.
+Neljä valmiiksi luotua kuittitiedostoa tarkasteltavaksi ilman muistikirjan suorittamista.
 
-| Tiedosto | Mikä se on |
+| Tiedosto | Kuvaus |
 |---|---|
-| `01_valid_receipt.json` | Voimassa oleva allekirjoitettu kuitti `lookup_flights`-työkalukutsulle. Varmistus palauttaa True. |
-| `02_tampered_receipt.json` | Sama kuitti, jossa yksi kenttä on muutettu allekirjoituksen jälkeen. Varmistus palauttaa False. |
-| `03_chain_three_receipts.json` | Kolmen voimassa olevan kuitin ketju (etsi, varaa, kirjaa), joissa `previous_receipt_hash` linkittää kunkin edelliseen. |
-| `04_resigned_receipt.json` | Sama kuitti, jota hyökkääjä on muokannut ja allekirjoittanut uudelleen omalla julkisella avaimellaan. Varmistaa sen sisällä olevalla avaimella. Epäonnistuu julkaisijan avaimella. |
+| `01_valid_receipt.json` | Kelvollinen allekirjoitettu kuitti `lookup_flights` -työkalukutsulle. Vahvistus palauttaa arvon True. |
+| `02_tampered_receipt.json` | Sama kuitti, jonka yhtä kenttää on muutettu allekirjoittamisen jälkeen. Vahvistus palauttaa arvon False. |
+| `03_chain_three_receipts.json` | Kolmen kelvollisen kuitin ketju (search, hold, book) niin, että `previous_receipt_hash` kukin linkittyy edelliseen. |
+| `04_resigned_receipt.json` | Sama kuitti peukaloituna ja sen jälkeen hyökkääjän uudelleen allekirjoittamana; siihen on upotettu hyökkääjän oma julkinen avain. Vahvistus onnistuu sen sisältämää avainta vasten. Vahvistus epäonnistuu myöntäjän avainta vasten. |
 
-Testit allekirjoittavat kuorman kanoniset JCS-tavujoukot suoraan Ed25519:llä.
-SHA-256 on edelleen käytössä sisällön tiivisteissä ja kuittiketjun linkeissä, ei
-ylimääräisenä esitiivisteenä ennen allekirjoitusta.
+Mallitiedostot allekirjoittavat hyötykuorman kanoniset JCS-tavut suoraan Ed25519:llä.
+SHA-256:ta käytetään edelleen sisällön tiivisteisiin ja kuittiketjun linkkeihin, ei
+ylimääräisenä esitiivisteenä ennen allekirjoittamista.
 
-## Näytteiden varmistaminen
+## Näytteiden vahvistaminen
 
-`18-signed-receipts.ipynb`-osiossa suorita ensin Setup ja osiot 1–3.
-Osio 3 määrittelee `verify_chain`; osiot 1 ja 2 yksinään eivät riitä.
-Suorita sitten seuraava koodi uudessa solussa, kun muistikirjan työhakemistoksi on asetettu
-`18-securing-ai-agents/code_samples`. Alla olevat testitiedostopolut ovat suhteellisia
-siihen hakemistoon.
+Tiedostossa `18-signed-receipts.ipynb`, suorita ensin Setup ja osiot 1–3.
+Osiossa 3 määritellään `verify_chain`; pelkät osiot 1 ja 2 eivät riitä.
+Suorita sitten seuraava lohko uudessa solussa niin, että muistikirjan työhakemistoksi
+on asetettu `18-securing-ai-agents/code_samples`. Alla olevat mallitiedostopolut ovat suhteellisia
+tähän hakemistoon.
 
 ```python
 import json
@@ -53,55 +53,55 @@ print(f"Forged, checked against issuer key:  "
 
 ### Esimerkin tarkistaminen ilman Jupyteria
 
-Arkistohakemiston juuresta asenna oppitunnin riippuvuudet ja suorita:
+Asenna oppitunnin riippuvuudet repositorion juuresta ja suorita:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Nämä testit suorittavat muistikirjan Python-esimerkit ja tarkan README-lohkon
-yllä. Ne tarkistavat myös, että peukalointi ja kiinnittämättömät avaimet hylätään varmennuksessa.
-Testit ohittavat muistikirjan `%pip` asetussolun, koska riippuvuudet
-asennetaan erikseen. Ne eivät muuta muistikirjaa tai testiaineistoja.
+Nämä testit suorittavat muistikirjan Python-esimerkit ja täsmälleen yllä olevan README-lohkon.
+Ne tarkistavat myös, että vahvistimet hylkäävät peukaloinnin ja avaimet, joita ei ole kiinnitetty.
+Testit ohittavat muistikirjan `%pip` asennussolun, koska riippuvuudet
+asennetaan erikseen. Ne eivät muuta muistikirjaa tai mallitiedostoja.
 
-## Kuinka nämä on luotu
+## Näin nämä luotiin
 
-Testiaineistot käyttävät samaa koodipolkua kuin muistikirja, yhdellä kiinteällä allekirjoitusavaimella
-ja kiinteillä aikaleimoilla tavutasoisen toistettavuuden vuoksi. Uudelleenluomiseksi:
+Mallitiedostoissa käytetään samaa koodipolkua kuin muistikirjassa, yhtä kiinteää allekirjoitusavainta
+ja kiinteitä aikaleimoja tavuntarkan toistettavuuden varmistamiseksi. Luo uudelleen näin:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Skripti on hakemistossa `generate_fixtures.py`.)
+(Skripti on osoitteessa `generate_fixtures.py` tässä hakemistossa.)
 
-`../test_signed_receipts.py` tarkistaa tämän kaiken automaattisesti: se suorittaa
-muistikirjan koodin, tarkistaa nämä neljä testiaineistoa muistikirjan
-`verify_receipt` ja `verify_chain` avulla, ja vahvistaa, että testiaineistojen
-uudelleenluominen tuottaa identtiset tavut. Lähteestä `code_samples`:
+`../test_signed_receipts.py` tarkistaa kaiken tämän automaattisesti: se suorittaa
+muistikirjan koodin ja vahvistaa nämä neljä mallitiedostoa muistikirjan
+`verify_receipt` ja `verify_chain`avulla. Lisäksi se varmistaa, että uudelleen luoduissa
+mallitiedostoissa on identtiset tavut. Suorita komento hakemistosta `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Mitä opiskelijat oppivat raakalaisen JSON:n tarkastelusta
+## Mitä opiskelijat oppivat raakaa JSONia tarkastelemalla
 
-Raakamuotoisen kuittidatan lukeminen rakentaa intuitiota, mitä muistikirjan solut eivät
-aina tarjoa. Opiskelijat, jotka selaavat JSON:ia, usein huomaavat:
+Raakamuotoisen kuitin lukeminen auttaa hahmottamaan asioita, joita muistikirjan solut
+eivät aina tuo esiin. JSONia silmäilevät opiskelijat huomaavat usein:
 
-1. Allekirjoitus on läpinäkymätön base64url-merkkijono, mutta kaikki muut kentät ovat selkeää ja
-   luettavaa JSON:ia. Allekirjoitus ei salaa sisältöä; se todistaa sen aitouden.
-2. `public_key` on upotettu kuittiin, mikä tekee tiedostosta
-   on itsenäinen, mutta se ei ole se, mitä tarkastaja vahvistaa vastaan. Vertaa
-   `02_tampered_receipt.json` ja `04_resigned_receipt.json`: molempia muutettiin allekirjoituksen jälkeen,
-   mutta toinen allekirjoitettiin uudelleen hyökkääjän omalla avaimella,
-   joten se vahvistuu kantamansa avaimen perusteella. Upotettu avain
-   kertoo, että tiedosto on sisäisesti johdonmukainen. Vain avain, joka on saatu
-   muualla kertoo, kuka sen on myöntänyt.
-3. Muuttamalla yhtä merkkiä missä tahansa kentässä `signature`:n ulkopuolella ja
-   vertaamalla tämän tiedoston uudelleen `02_tampered_receipt.json`:ään,
-   tavutasolla toimiva mekanismi käy konkreettiseksi.
+1. Allekirjoitus on läpinäkymätön base64url-merkkijono, mutta kaikki muut kentät ovat tavallista
+   luettavaa JSONia. Allekirjoitus ei salaa sisältöä, vaan todistaa sen aitouden.
+2. Kenttä `public_key` on upotettu kuittiin, mikä tekee tiedostosta
+   Vertaa
+   `02_tampered_receipt.json` arvoon `04_resigned_receipt.json`: molempia
+   muutettiin allekirjoittamisen jälkeen, mutta toinen allekirjoitettiin uudelleen hyökkääjän
+   omalla avaimella, joten se vahvistuu sen kantamaa avainta vasten. Upotettu avain
+   kertoo, että tiedosto on sisäisesti johdonmukainen. Vain muualta saatu avain
+   kertoo, kuka sen myönsi.
+3. Yhden merkin muuttaminen missä tahansa kentässä lukuun ottamatta `signature`, ja tämän tiedoston vertaaminen uudelleen tiedostoon
+   tiedostoon `02_tampered_receipt.json`tekee
+   tavutason mekanismin konkreettiseksi.
 
 ---
 

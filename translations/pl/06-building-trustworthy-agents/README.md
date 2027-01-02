@@ -1,44 +1,44 @@
-[![Godne zaufania agenty AI](../../../translated_images/pl/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Godni zaufania agenci AI](../../../translated_images/pl/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(Kliknij powyższy obraz, aby obejrzeć nagranie wideo tej lekcji)_
+> _(Kliknij powyższy obraz, aby obejrzeć nagranie z tej lekcji)_
 
 # Tworzenie godnych zaufania agentów AI
 
 ## Wprowadzenie
 
-Ta lekcja obejmuje:
+W tej lekcji omówimy:
 
-- Jak tworzyć i wdrażać bezpieczne i skuteczne agenty AI
-- Ważne kwestie bezpieczeństwa podczas tworzenia agentów AI.
-- Jak chronić prywatność danych i użytkowników podczas tworzenia agentów AI.
+- Jak tworzyć i wdrażać bezpiecznych i skutecznych agentów AI
+- Ważne kwestie bezpieczeństwa, które należy uwzględnić podczas tworzenia agentów AI.
+- Jak chronić dane i prywatność użytkowników podczas tworzenia agentów AI.
 
 ## Cele nauki
 
-Po ukończeniu tej lekcji dowiesz się, jak:
+Po ukończeniu tej lekcji będziesz wiedzieć, jak:
 
-- Identyfikować zagrożenia i ograniczać ryzyko podczas tworzenia agentów AI.
-- Wdrażać środki bezpieczeństwa, aby zapewnić właściwe zarządzanie danymi i dostępem.
-- Tworzyć agenty AI, które chronią prywatność danych i zapewniają wysoką jakość obsługi użytkowników.
+- Rozpoznawać zagrożenia i ograniczać ryzyko podczas tworzenia agentów AI.
+- Wdrażać środki bezpieczeństwa zapewniające właściwe zarządzanie danymi i dostępem.
+- Tworzyć agentów AI, którzy chronią prywatność danych i zapewniają wysoką jakość obsługi użytkowników.
 
 ## Bezpieczeństwo
 
-Najpierw przyjrzyjmy się tworzeniu bezpiecznych aplikacji agentowych. Bezpieczeństwo oznacza, że agent AI działa zgodnie z założeniami. Jako twórcy aplikacji agentowych dysponujemy metodami i narzędziami, które pozwalają zmaksymalizować bezpieczeństwo:
+Najpierw przyjrzyjmy się tworzeniu bezpiecznych aplikacji agentowych. Bezpieczeństwo oznacza, że agent AI działa zgodnie z założeniami. Jako twórcy aplikacji agentowych możemy korzystać z metod i narzędzi, które maksymalizują bezpieczeństwo:
 
-### Tworzenie struktury komunikatów systemowych
+### Tworzenie struktury komunikatu systemowego
 
-Jeśli kiedykolwiek tworzono aplikację AI z wykorzystaniem dużych modeli językowych (LLM), wiadomo, jak ważne jest zaprojektowanie solidnego promptu systemowego lub komunikatu systemowego. Te prompty określają meta-zasady, instrukcje i wytyczne dotyczące sposobu interakcji LLM z użytkownikiem i danymi.
+Jeśli kiedykolwiek tworzyłeś aplikację AI z użyciem dużych modeli językowych (LLM), wiesz, jak ważne jest zaprojektowanie solidnego promptu systemowego lub komunikatu systemowego. Te prompty określają nadrzędne zasady, instrukcje i wytyczne dotyczące sposobu, w jaki LLM będzie wchodzić w interakcje z użytkownikiem i danymi.
 
-W przypadku agentów AI prompt systemowy jest jeszcze ważniejszy, ponieważ agenty AI potrzebują bardzo szczegółowych instrukcji, aby wykonywać zaprojektowane dla nich zadania.
+W przypadku agentów AI prompt systemowy jest jeszcze ważniejszy, ponieważ agenci AI będą potrzebować bardzo szczegółowych instrukcji, aby wykonać zaprojektowane dla nich zadania.
 
-Aby tworzyć skalowalne prompty systemowe, możemy użyć struktury komunikatu systemowego do zbudowania jednego lub większej liczby agentów w naszej aplikacji:
+Aby tworzyć skalowalne prompty systemowe, możemy użyć struktury komunikatu systemowego do budowania jednego lub wielu agentów w naszej aplikacji:
 
-![Tworzenie struktury komunikatów systemowych](../../../translated_images/pl/system-message-framework.3a97368c92d11d68.webp)
+![Tworzenie struktury komunikatu systemowego](../../../translated_images/pl/system-message-framework.3a97368c92d11d68.webp)
 
-#### Krok 1: Utwórz meta-komunikat systemowy
+#### Krok 1. Utwórz metakomunikat systemowy 
 
-Meta-prompt zostanie wykorzystany przez LLM do wygenerowania promptów systemowych dla tworzonych przez nas agentów. Projektujemy go jako szablon, aby w razie potrzeby móc efektywnie tworzyć wielu agentów.
+Meta-prompt będzie używany przez LLM do generowania promptów systemowych dla tworzonych przez nas agentów. Projektujemy go jako szablon, aby w razie potrzeby sprawnie tworzyć wielu agentów.
 
-Oto przykład meta-komunikatu systemowego, który przekazalibyśmy LLM:
+Oto przykład metakomunikatu systemowego, który przekazalibyśmy LLM:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Krok 2: Utwórz podstawowy prompt
+#### Krok 2. Utwórz podstawowy prompt
 
-Następnym krokiem jest utworzenie podstawowego promptu opisującego agenta AI. Należy uwzględnić rolę agenta, zadania, które będzie wykonywać, oraz wszelkie inne obowiązki agenta.
+Następnym krokiem jest utworzenie podstawowego promptu opisującego agenta AI. Należy określić rolę agenta, zadania, które będzie wykonywać, oraz wszelkie inne jego obowiązki.
 
 Oto przykład:
 
@@ -57,11 +57,11 @@ Oto przykład:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Krok 3: Przekaż LLM podstawowy komunikat systemowy
+#### Krok 3. Przekaż LLM podstawowy komunikat systemowy
 
-Teraz możemy zoptymalizować ten komunikat systemowy, przekazując meta-komunikat systemowy jako komunikat systemowy oraz nasz podstawowy komunikat systemowy.
+Teraz możemy zoptymalizować ten komunikat systemowy, przekazując metakomunikat systemowy jako komunikat systemowy oraz nasz podstawowy komunikat systemowy.
 
-W rezultacie otrzymamy komunikat systemowy lepiej zaprojektowany do kierowania naszymi agentami AI:
+W ten sposób otrzymamy komunikat systemowy lepiej dostosowany do kierowania działaniem naszych agentów AI:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,53 +113,53 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Krok 4: Iteruj i ulepszaj
+#### Krok 4. Iteruj i ulepszaj
 
-Zaletą tej struktury komunikatów systemowych jest możliwość łatwiejszego skalowania tworzenia komunikatów systemowych dla wielu agentów, a także ulepszania ich z czasem. Rzadko zdarza się, aby komunikat systemowy działał za pierwszym razem w całym przypadku użycia. Możliwość wprowadzania drobnych zmian i ulepszeń poprzez modyfikowanie podstawowego komunikatu systemowego i przepuszczanie go przez system pozwala porównywać i oceniać wyniki.
+Zaletą tej struktury komunikatu systemowego jest to, że ułatwia skalowanie tworzenia komunikatów systemowych dla wielu agentów, a także ich ulepszanie z czasem. Rzadko zdarza się, by komunikat systemowy działał zgodnie z oczekiwaniami dla całego przypadku użycia już za pierwszym razem. Możliwość wprowadzania drobnych zmian i ulepszeń w podstawowym komunikacie systemowym, a następnie ponownego przepuszczania go przez system, pozwala porównywać i oceniać wyniki.
 
-## Zrozumienie zagrożeń
+## Poznawanie zagrożeń
 
-Aby tworzyć godne zaufania agenty AI, należy rozumieć zagrożenia i ryzyko dotyczące agentów AI oraz umieć im przeciwdziałać. Przyjrzyjmy się tylko niektórym różnym zagrożeniom dla agentów AI oraz temu, jak można lepiej zaplanować i przygotować się na ich wystąpienie.
+Aby tworzyć godnych zaufania agentów AI, ważne jest rozumienie zagrożeń i ryzyka dotyczących agenta oraz ograniczanie ich. Przyjrzyjmy się niektórym zagrożeniom dotyczącym agentów AI i sposobom lepszego planowania oraz przygotowania się na nie.
 
-![Zrozumienie zagrożeń](../../../translated_images/pl/understanding-threats.89edeada8a97fc0f.webp)
+![Poznawanie zagrożeń](../../../translated_images/pl/understanding-threats.89edeada8a97fc0f.webp)
 
-### Zadania i instrukcje
+### Zadanie i instrukcje
 
-**Opis:** Atakujący próbują zmienić instrukcje lub cele agenta AI za pomocą promptów lub manipulując danymi wejściowymi.
+**Opis:** Atakujący próbują zmienić instrukcje lub cele agenta AI za pomocą promptów albo manipulując danymi wejściowymi.
 
-**Ograniczanie ryzyka**: Wykonuj kontrole walidacyjne i stosuj filtry danych wejściowych, aby wykrywać potencjalnie niebezpieczne prompty przed ich przetworzeniem przez agenta AI. Ponieważ takie ataki zazwyczaj wymagają częstych interakcji z agentem, ograniczenie liczby tur w rozmowie to kolejny sposób zapobiegania tego typu atakom.
+**Środki zaradcze**: Przeprowadzaj kontrole walidacyjne i stosuj filtry danych wejściowych, aby wykrywać potencjalnie niebezpieczne prompty, zanim zostaną przetworzone przez agenta AI. Ponieważ takie ataki zwykle wymagają częstej interakcji z agentem, innym sposobem zapobiegania im jest ograniczenie liczby tur rozmowy.
 
-### Dostęp do systemów krytycznych
+### Dostęp do krytycznych systemów
 
-**Opis**: Jeśli agent AI ma dostęp do systemów i usług przechowujących poufne dane, atakujący mogą przejąć komunikację między agentem a tymi usługami. Mogą to być bezpośrednie ataki lub pośrednie próby uzyskania informacji o tych systemach za pośrednictwem agenta.
+**Opis**: Jeśli agent AI ma dostęp do systemów i usług przechowujących poufne dane, atakujący mogą przejąć komunikację między agentem a tymi usługami. Mogą to być ataki bezpośrednie lub pośrednie próby uzyskania za pośrednictwem agenta informacji o tych systemach.
 
-**Ograniczanie ryzyka**: Agenty AI powinny mieć dostęp do systemów wyłącznie wtedy, gdy jest to niezbędne, aby zapobiegać tego typu atakom. Komunikacja między agentem a systemem również powinna być bezpieczna. Wdrożenie uwierzytelniania i kontroli dostępu to kolejny sposób ochrony tych informacji.
+**Środki zaradcze**: Aby zapobiec tego rodzaju atakom, agenci AI powinni mieć dostęp do systemów wyłącznie w zakresie niezbędnym do wykonywania swoich zadań. Komunikacja między agentem a systemem również powinna być bezpieczna. Wdrożenie uwierzytelniania i kontroli dostępu to kolejny sposób ochrony tych informacji.
 
-### Przeciążenie zasobów i usług
+### Przeciążanie zasobów i usług
 
-**Opis:** Agenty AI mogą korzystać z różnych narzędzi i usług, aby wykonywać zadania. Atakujący mogą wykorzystać tę możliwość do zaatakowania tych usług, wysyłając dużą liczbę żądań za pośrednictwem agenta AI, co może doprowadzić do awarii systemu lub wysokich kosztów.
+**Opis:** Agenci AI mogą korzystać z różnych narzędzi i usług, aby wykonywać zadania. Atakujący mogą wykorzystać tę możliwość do atakowania tych usług, wysyłając za pośrednictwem agenta AI dużą liczbę żądań, co może doprowadzić do awarii systemu lub wysokich kosztów.
 
-**Ograniczanie ryzyka:** Wdróż zasady ograniczające liczbę żądań, które agent AI może wysyłać do usługi. Ograniczenie liczby tur rozmowy i żądań wysyłanych do agenta AI to kolejny sposób zapobiegania tego typu atakom.
+**Środki zaradcze:** Wdróż zasady ograniczające liczbę żądań, które agent AI może wysyłać do usługi. Ograniczenie liczby tur rozmowy i żądań wysyłanych do agenta AI to kolejny sposób zapobiegania tego rodzaju atakom.
 
 ### Zatruwanie bazy wiedzy
 
-**Opis:** Ten typ ataku nie jest wymierzony bezpośrednio w agenta AI, lecz w bazę wiedzy i inne usługi, z których agent AI będzie korzystać. Może polegać na uszkodzeniu danych lub informacji, których agent AI użyje do wykonania zadania, co prowadzi do stronniczych lub niezamierzonych odpowiedzi dla użytkownika.
+**Opis:** Ten rodzaj ataku nie jest wymierzony bezpośrednio w agenta AI, lecz w bazę wiedzy i inne usługi, z których będzie korzystać agent. Może polegać na uszkodzeniu danych lub informacji wykorzystywanych przez agenta AI do wykonania zadania, co prowadzi do stronniczych lub niezamierzonych odpowiedzi dla użytkownika.
 
-**Ograniczanie ryzyka:** Regularnie weryfikuj dane, z których agent AI będzie korzystać w swoich przepływach pracy. Zadbaj o bezpieczny dostęp do tych danych i upewnij się, że zmieniają je wyłącznie zaufane osoby, aby uniknąć tego typu ataku.
+**Środki zaradcze:** Regularnie weryfikuj dane, z których agent AI będzie korzystać w swoich przepływach pracy. Zadbaj o to, by dostęp do tych danych był bezpieczny, a zmian dokonywały wyłącznie zaufane osoby, aby uniknąć tego rodzaju ataku.
 
-### Błędy kaskadowe
+### Kaskadowe błędy
 
-**Opis:** Agenty AI korzystają z różnych narzędzi i usług, aby wykonywać zadania. Błędy spowodowane przez atakujących mogą prowadzić do awarii innych systemów, z którymi połączony jest agent AI, powodując rozszerzenie ataku i utrudniając diagnozowanie problemów.
+**Opis:** Agenci AI korzystają z różnych narzędzi i usług, aby wykonywać zadania. Błędy spowodowane przez atakujących mogą prowadzić do awarii innych systemów połączonych z agentem AI, przez co atak może się rozprzestrzenić i być trudniejszy do zdiagnozowania.
 
-**Ograniczanie ryzyka**: Jednym ze sposobów uniknięcia takiej sytuacji jest uruchamianie agenta AI w ograniczonym środowisku, na przykład wykonywanie zadań w kontenerze Docker, aby zapobiec bezpośrednim atakom na system. Innym sposobem zapobiegania poważniejszym awariom systemu jest tworzenie mechanizmów awaryjnych i logiki ponawiania prób, gdy określone systemy zwracają błąd.
+**Środki zaradcze**: Jednym ze sposobów zapobiegania temu problemowi jest uruchamianie agenta AI w ograniczonym środowisku, na przykład wykonywanie zadań w kontenerze Docker, aby zapobiec bezpośrednim atakom na system. Innym sposobem zapobiegania poważniejszym awariom systemu jest utworzenie mechanizmów awaryjnych i logiki ponawiania prób na wypadek, gdy niektóre systemy zwrócą błąd.
 
 ## Człowiek w pętli
 
-Innym skutecznym sposobem tworzenia godnych zaufania systemów agentów AI jest zastosowanie człowieka w pętli. Tworzy to przepływ, w którym użytkownicy mogą przekazywać agentom opinie w trakcie działania. Użytkownicy działają w zasadzie jak agenci w systemie wieloagentowym, zatwierdzając lub przerywając trwający proces.
+Innym skutecznym sposobem tworzenia godnych zaufania systemów agentów AI jest zastosowanie podejścia z udziałem człowieka w pętli. Tworzy ono przepływ, w którym użytkownicy mogą przekazywać agentom informacje zwrotne podczas działania. Użytkownicy pełnią w istocie rolę agentów w systemie wieloagentowym, zatwierdzając trwający proces lub go kończąc.
 
 ![Człowiek w pętli](../../../translated_images/pl/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Oto fragment kodu pokazujący, jak ta koncepcja została zaimplementowana z użyciem platformy Microsoft Agent Framework:
+Oto fragment kodu wykorzystujący Microsoft Agent Framework, który pokazuje, jak wdrożyć tę koncepcję:
 
 ```python
 import os
@@ -190,20 +190,20 @@ else:
 
 ## Podsumowanie
 
-Tworzenie godnych zaufania agentów AI wymaga starannego projektowania, solidnych środków bezpieczeństwa i ciągłego doskonalenia. Wdrażając ustrukturyzowane systemy meta-promptów, rozumiejąc potencjalne zagrożenia i stosując strategie ograniczania ryzyka, deweloperzy mogą tworzyć agenty AI, które są zarówno bezpieczne, jak i skuteczne. Ponadto podejście uwzględniające człowieka w pętli pomaga zapewnić, że agenty AI pozostają zgodne z potrzebami użytkowników, a jednocześnie ogranicza ryzyko. Wraz z dalszym rozwojem AI proaktywne podejście do bezpieczeństwa, prywatności i kwestii etycznych będzie kluczowe dla budowania zaufania do systemów opartych na AI i zapewnienia ich niezawodności.
+Tworzenie godnych zaufania agentów AI wymaga starannego projektowania, solidnych zabezpieczeń i ciągłego doskonalenia. Dzięki wdrożeniu ustrukturyzowanych systemów meta-promptów, zrozumieniu potencjalnych zagrożeń i zastosowaniu strategii ograniczania ryzyka programiści mogą tworzyć bezpiecznych i skutecznych agentów AI. Ponadto podejście z udziałem człowieka w pętli pomaga zapewnić, że agenci AI pozostaną zgodni z potrzebami użytkowników, a jednocześnie ograniczy ryzyko. Wraz z dalszym rozwojem AI proaktywne podejście do bezpieczeństwa, prywatności i kwestii etycznych będzie kluczowe dla budowania zaufania i niezawodności systemów opartych na AI.
 
 ## Przykłady kodu
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Instruktaż krok po kroku dotyczący struktury systemu meta-promptów i komunikatów systemowych.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Mechanizmy zatwierdzania przed wykonaniem działania, klasyfikacja poziomów ryzyka i rejestrowanie audytowe dla godnych zaufania agentów.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Instruktaż krok po kroku dotyczący struktury komunikatu systemowego opartej na meta-prompcie.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Mechanizmy zatwierdzania przed wykonaniem działania, klasyfikacja poziomów ryzyka i rejestrowanie audytowe na potrzeby godnych zaufania agentów.
 
 ### Masz więcej pytań dotyczących tworzenia godnych zaufania agentów AI?
 
-Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D), aby spotkać innych uczących się, wziąć udział w dyżurach konsultacyjnych i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+Dołącz do [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) aby spotkać innych uczestników, wziąć udział w dyżurach konsultacyjnych i uzyskać odpowiedzi na pytania dotyczące agentów AI.
 
-## Dodatkowe zasoby
+## Dodatkowe materiały
 
-- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Odpowiedzialna AI dla Microsoft Foundry</a>
+- <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Odpowiedzialna AI w Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Ewaluacja i obserwowalność w Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Komunikaty systemowe dotyczące bezpieczeństwa</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Szablon oceny ryzyka</a>

@@ -1,175 +1,175 @@
-# Pamięć dla agentów AI 
-[![Agent Memory](../../../translated_images/pl/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# Pamięć agentów AI 
+[![Pamięć agenta](../../../translated_images/pl/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-W dyskusjach na temat unikalnych korzyści tworzenia agentów AI głównie porusza się dwie kwestie: możliwość korzystania z narzędzi do realizacji zadań oraz zdolność do samodoskonalenia się z czasem. Pamięć stanowi fundament tworzenia samodoskonalącego się agenta, który może kreować lepsze doświadczenia dla naszych użytkowników.
+Omawiając wyjątkowe korzyści płynące z tworzenia agentów AI, najczęściej wspomina się o dwóch możliwościach: korzystaniu z narzędzi do wykonywania zadań oraz doskonaleniu się z upływem czasu. Pamięć stanowi podstawę tworzenia samodoskonalących się agentów, które mogą zapewniać użytkownikom lepsze doświadczenia.
 
-W tej lekcji przyjrzymy się, czym jest pamięć dla agentów AI oraz jak możemy nią zarządzać i wykorzystywać ją z korzyścią dla naszych aplikacji.
+W tej lekcji przyjrzymy się temu, czym jest pamięć agentów AI, jak nią zarządzać i jak wykorzystywać ją z korzyścią dla naszych aplikacji.
 
 ## Wprowadzenie
 
-Ta lekcja obejmuje:
+W tej lekcji omówimy:
 
-• **Zrozumienie pamięci agentów AI**: Czym jest pamięć i dlaczego jest niezbędna dla agentów.
+• **Zrozumienie pamięci agentów AI**: Czym jest pamięć i dlaczego ma kluczowe znaczenie dla agentów.
 
-• **Implementacja i przechowywanie pamięci**: Praktyczne metody dodawania funkcji pamięci do twoich agentów AI, ze szczególnym uwzględnieniem pamięci krótkotrwałej i długotrwałej.
+• **Implementowanie i przechowywanie pamięci**: Praktyczne metody dodawania pamięci do agentów AI, ze szczególnym uwzględnieniem pamięci krótkotrwałej i długotrwałej.
 
-• **Tworzenie samodoskonalących się agentów AI**: Jak pamięć umożliwia agentom uczenie się na podstawie wcześniejszych interakcji i poprawianie się z czasem.
+• **Samodoskonalenie agentów AI**: Jak pamięć pozwala agentom uczyć się na podstawie wcześniejszych interakcji i doskonalić się z upływem czasu.
 
 ## Dostępne implementacje
 
-W tej lekcji znajdziesz dwa obszerne samouczki w notebookach:
+Ta lekcja zawiera dwa obszerne samouczki w formie notesów:
 
-• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implementuje pamięć za pomocą Mem0 oraz Azure AI Search wraz z Microsoft Agent Framework
+• **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implementuje pamięć za pomocą Mem0 i Azure AI Search z użyciem Microsoft Agent Framework
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementuje pamięć strukturalną z użyciem Cognee, automatycznie budując graf wiedzy oparty na embeddingach, wizualizując graf oraz inteligentne wyszukiwanie
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementuje pamięć strukturalną za pomocą Cognee, automatycznie tworząc graf wiedzy oparty na wektorach osadzeń, wizualizując go i umożliwiając inteligentne wyszukiwanie
 
 ## Cele nauki
 
-Po ukończeniu tej lekcji będziesz potrafił:
+Po ukończeniu tej lekcji będziesz wiedzieć, jak:
 
-• **Rozróżniać różne typy pamięci agentów AI**, w tym pamięć roboczą, krótkoterminową i długoterminową, a także specjalistyczne formy, takie jak pamięć persony i epizodyczna.
+• **Rozróżniać różne rodzaje pamięci agentów AI**, w tym pamięć roboczą, krótkotrwałą i długotrwałą, a także wyspecjalizowane formy, takie jak pamięć osobowości i epizodyczna.
 
-• **Implementować i zarządzać pamięcią krótkotrwałą i długotrwałą dla agentów AI**, wykorzystując Microsoft Agent Framework, korzystając z narzędzi takich jak Mem0, Cognee, pamięć tablicowa oraz integrując je z Azure AI Search.
+• **Implementować pamięć krótkotrwałą i długotrwałą agentów AI oraz zarządzać nią** z użyciem Microsoft Agent Framework, wykorzystując narzędzia takie jak Mem0, Cognee, pamięć Whiteboard oraz integrując je z Azure AI Search.
 
-• **Zrozumieć zasady działania samodoskonalących się agentów AI** oraz jak solidne systemy zarządzania pamięcią przyczyniają się do ciągłego uczenia się i adaptacji.
+• **Rozumieć zasady działania samodoskonalących się agentów AI** oraz to, jak solidne systemy zarządzania pamięcią przyczyniają się do ciągłego uczenia się i adaptacji.
 
 ## Zrozumienie pamięci agentów AI
 
-W swej istocie **pamięć agentów AI odnosi się do mechanizmów pozwalających im przechowywać i przypominać sobie informacje**. Te informacje mogą obejmować szczegółowe dane o rozmowie, preferencje użytkownika, wcześniejsze działania czy nawet wyuczone wzorce.
+Zasadniczo **pamięć agentów AI to mechanizmy umożliwiające im zapamiętywanie i przywoływanie informacji**. Informacje te mogą obejmować szczegóły rozmowy, preferencje użytkownika, wcześniejsze działania, a nawet wyuczone wzorce.
 
-Bez pamięci aplikacje AI często są bezstanowe, co oznacza, że każda interakcja zaczyna się od zera. Prowadzi to do powtarzalnych i frustrujących doświadczeń użytkownika, gdzie agent „zapomina” poprzedni kontekst lub preferencje.
+Bez pamięci aplikacje AI są często bezstanowe, co oznacza, że każda interakcja zaczyna się od zera. Prowadzi to do powtarzalnych i frustrujących doświadczeń użytkownika, w których agent „zapomina” wcześniejszy kontekst lub preferencje.
 
 ### Dlaczego pamięć jest ważna?
 
-inteligencja agenta jest ściśle związana z jego zdolnością do przypominania i wykorzystywania wcześniejszych informacji. Pamięć pozwala agentom być:
+inteligencja agenta jest ściśle związana z jego zdolnością do przywoływania i wykorzystywania wcześniejszych informacji. Pamięć pozwala agentom być:
 
-• **Refleksyjnymi**: Uczą się na podstawie wcześniejszych działań i wyników.
+• **Refleksyjnymi**: Uczyć się na podstawie wcześniejszych działań i ich rezultatów.
 
-• **Interaktywnymi**: Utrzymują kontekst podczas trwającej rozmowy.
+• **Interaktywnymi**: Utrzymywać kontekst podczas trwającej rozmowy.
 
-• **Proaktywnymi i reaktywnymi**: Przewidują potrzeby lub odpowiednio reagują na podstawie danych historycznych.
+• **Proaktywnymi i reaktywnymi**: Przewidywać potrzeby lub odpowiednio reagować na podstawie danych historycznych.
 
-• **Autonomicznymi**: Działają bardziej niezależnie, korzystając z przechowywanej wiedzy.
+• **Autonomicznymi**: Działać bardziej samodzielnie dzięki wykorzystaniu przechowywanej wiedzy.
 
-Celem implementacji pamięci jest uczynienie agentów bardziej **niezawodnymi i zdolnymi**.
+Celem implementacji pamięci jest zwiększenie **niezawodności i możliwości agentów**.
 
-### Typy pamięci
+### Rodzaje pamięci
 
 #### Pamięć robocza
 
-Można ją przyrównać do kawałka papieru roboczego, którego agent używa podczas pojedynczego, trwającego zadania lub procesu myślowego. Przechowuje natychmiastowe informacje potrzebne do wykonania następnego kroku.
+Można ją porównać do kartki, na której agent zapisuje informacje podczas pojedynczego, trwającego zadania lub procesu myślowego. Przechowuje bieżące informacje potrzebne do obliczenia kolejnego kroku.
 
-Dla agentów AI pamięć robocza często przechwytuje najbardziej istotne informacje z rozmowy, nawet jeśli pełna historia czatu jest długa lub ucięta. Koncentruje się na wydobywaniu kluczowych elementów, takich jak wymagania, propozycje, decyzje i działania.
+W przypadku agentów AI pamięć robocza często obejmuje najistotniejsze informacje z rozmowy, nawet jeśli pełna historia czatu jest długa lub została skrócona. Skupia się na wyodrębnianiu kluczowych elementów, takich jak wymagania, propozycje, decyzje i działania.
 
 **Przykład pamięci roboczej**
 
-W agencie rezerwacji podróży pamięć robocza może przechwycić aktualne żądanie użytkownika, takie jak „Chcę zarezerwować wycieczkę do Paryża”. Ten konkretny wymóg jest utrzymywany w natychmiastowym kontekście agenta, by kierować bieżącą interakcją.
+W przypadku agenta do rezerwacji podróży pamięć robocza może obejmować bieżącą prośbę użytkownika, na przykład: „Chcę zarezerwować wyjazd do Paryża”. To konkretne wymaganie jest przechowywane w bieżącym kontekście agenta i ukierunkowuje trwającą interakcję.
 
 #### Pamięć krótkotrwała
 
-Ten typ pamięci przechowuje informacje przez czas trwania pojedynczej rozmowy lub sesji. To kontekst aktualnego czatu, pozwalający agentowi odwołać się do wcześniejszych wypowiedzi w dialogu.
+Ten rodzaj pamięci przechowuje informacje przez czas trwania pojedynczej rozmowy lub sesji. Jest to kontekst bieżącego czatu, dzięki któremu agent może odwoływać się do wcześniejszych wypowiedzi w dialogu.
 
-W przykładach SDK Pythona [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) odpowiada to `AgentSession`, tworzonemu przez `agent.create_session()`. Sesja jest wbudowaną pamięcią krótkotrwałą frameworka: utrzymuje kontekst rozmowy dostępnym dopóki ta sama sesja jest używana, ale ten kontekst nie jest zachowywany po zakończeniu sesji lub restarcie aplikacji. Do przechowywania faktów i preferencji, które muszą przetrwać między sesjami, stosuje się pamięć długotrwałą, zwykle poprzez bazę danych, indeks wektorowy lub inny trwały magazyn.
+W przykładach [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) dla zestawu SDK języka Python odpowiada to `AgentSession`, utworzonej za pomocą `agent.create_session()`. Sesja to wbudowana w platformę pamięć krótkotrwała: przechowuje kontekst rozmowy, gdy ponownie używana jest ta sama sesja, ale kontekst ten nie jest zachowywany po zakończeniu sesji ani ponownym uruchomieniu aplikacji. W przypadku informacji i preferencji, które mają być dostępne również w kolejnych sesjach, używaj pamięci długotrwałej — zwykle za pośrednictwem bazy danych, indeksu wektorowego lub innego trwałego magazynu.
 
 **Przykład pamięci krótkotrwałej**
 
-Jeśli użytkownik zapyta „Ile kosztuje lot do Paryża?”, a potem doda „A jak z zakwaterowaniem tam?”, pamięć krótkotrwała zapewnia, że agent wie, iż „tam” odnosi się do „Paryża” w tej samej rozmowie.
+Jeśli użytkownik zapyta: „Ile kosztowałby lot do Paryża?”, a następnie dopyta: „A co z noclegiem na miejscu?”, pamięć krótkotrwała pozwoli agentowi zrozumieć, że „na miejscu” odnosi się do „Paryża” w ramach tej samej rozmowy.
 
 #### Pamięć długotrwała
 
-To informacje, które zachowują się przez wiele rozmów lub sesji. Pozwala agentom pamiętać preferencje użytkownika, historyczne interakcje lub ogólną wiedzę przez dłuższy czas. Jest to ważne dla personalizacji.
+Są to informacje zachowywane przez wiele rozmów lub sesji. Pozwalają agentom pamiętać preferencje użytkownika, historię interakcji lub wiedzę ogólną przez dłuższy czas. Jest to ważne dla personalizacji.
 
 **Przykład pamięci długotrwałej**
 
-Pamięć długotrwała może przechowywać informacje, że „Ben lubi narciarstwo i aktywności na świeżym powietrzu, lubi kawę z widokiem na góry i chce unikać zaawansowanych stoków narciarskich z powodu wcześniejszej kontuzji”. Ta informacja, pozyskana z wcześniejszych interakcji, wpływa na rekomendacje podczas kolejnych sesji planowania podróży, czyniąc je bardzo spersonalizowanymi.
+Pamięć długotrwała może przechowywać informację, że „Ben lubi narciarstwo i aktywność na świeżym powietrzu, lubi pić kawę z widokiem na góry i chce unikać trudnych tras narciarskich z powodu wcześniejszego urazu”. Informacje te, poznane podczas wcześniejszych interakcji, wpływają na rekomendacje w kolejnych sesjach planowania podróży, dzięki czemu są one wysoce spersonalizowane.
 
-#### Pamięć persony
+#### Pamięć osobowości
 
-Ten specjalistyczny typ pamięci pomaga agentowi rozwijać spójną „osobowość” lub „personę”. Pozwala agentowi pamiętać szczegóły na swój temat lub dotyczące jego zamierzonej roli, co sprawia, że interakcje są bardziej płynne i ukierunkowane.
+Ten wyspecjalizowany rodzaj pamięci pomaga agentowi wypracować spójną „osobowość” lub „rolę”. Umożliwia agentowi zapamiętywanie informacji o sobie lub swojej zamierzonej roli, dzięki czemu interakcje są płynniejsze i bardziej ukierunkowane.
 
-**Przykład pamięci persony**
-Jeśli agent podróży jest zaprojektowany jako „ekspert od planowania narciarskiego”, pamięć persony może wzmocnić tę rolę, wpływając na odpowiedzi, by odpowiadały tonowi i wiedzy eksperta.
+**Przykład pamięci osobowości**
+Jeśli agent podróżniczy został zaprojektowany jako „ekspert od planowania wyjazdów narciarskich”, pamięć osobowości może wzmacniać tę rolę i wpływać na odpowiedzi, tak aby odpowiadały tonowi i wiedzy eksperta.
 
-#### Pamięć przepływu pracy/epizodyczna
+#### Przepływ pracy/Pamięć epizodyczna
 
-Ta pamięć przechowuje sekwencję kroków wykonywanych przez agenta podczas złożonego zadania, włączając sukcesy i porażki. To jak zapamiętywanie konkretnych „epizodów” lub poprzednich doświadczeń, aby się na nich uczyć.
+Ta pamięć przechowuje sekwencję kroków wykonywanych przez agenta podczas złożonego zadania, w tym sukcesy i porażki. To jak zapamiętywanie konkretnych „epizodów” lub wcześniejszych doświadczeń, aby można było się z nich uczyć.
 
 **Przykład pamięci epizodycznej**
 
-Jeśli agent próbował zarezerwować konkretny lot, ale nie udało się z powodu braku dostępności, pamięć epizodyczna może zanotować tę porażkę, pozwalając agentowi próbować alternatywnych lotów lub poinformować użytkownika o problemie w bardziej świadomy sposób przy kolejnej próbie.
+Jeśli agent próbował zarezerwować konkretny lot, ale nie udało się to z powodu braku miejsc, pamięć epizodyczna może zapisać tę porażkę. Dzięki temu przy kolejnej próbie agent może poszukać alternatywnych lotów lub lepiej poinformować użytkownika o problemie.
 
 #### Pamięć encji
 
-Polega na wydobywaniu i zapamiętywaniu konkretnych encji (jak osoby, miejsca czy przedmioty) oraz zdarzeń z rozmów. Pozwala agentowi zbudować strukturalne rozumienie kluczowych elementów omawianych w dialogu.
+Polega ona na wyodrębnianiu i zapamiętywaniu konkretnych encji (takich jak osoby, miejsca lub rzeczy) oraz zdarzeń z rozmów. Pozwala agentowi tworzyć ustrukturyzowane rozumienie omawianych kluczowych elementów.
 
 **Przykład pamięci encji**
 
-Z rozmowy o przeszłej podróży agent może wyodrębnić „Paryż”, „Wieża Eiffla” oraz „kolacja w restauracji Le Chat Noir” jako encje. W przyszłej interakcji agent mógłby przypomnieć „Le Chat Noir” i zaoferować dokonanie nowej rezerwacji tam.
+Z rozmowy o minionej podróży agent może wyodrębnić encje „Paryż”, „Wieża Eiffla” i „kolacja w restauracji Le Chat Noir”. Podczas przyszłej interakcji agent może przypomnieć sobie „Le Chat Noir” i zaproponować dokonanie nowej rezerwacji w tym miejscu.
 
-#### Strukturalne RAG (Retrieval Augmented Generation)
+#### Ustrukturyzowane RAG (generowanie wspomagane wyszukiwaniem)
 
-Choć RAG to technika ogólna, „Strukturalne RAG” jest wyróżniane jako potężna technologia pamięci. Wydobywa gęste, strukturalne informacje z różnych źródeł (rozmów, maili, obrazów) i wykorzystuje je do zwiększenia precyzji, przypominania i szybkości odpowiedzi. W przeciwieństwie do klasycznego RAG, który bazuje wyłącznie na semantycznym podobieństwie, Strukturalne RAG pracuje z wrodzoną strukturą informacji.
+Choć RAG jest szerszą techniką, „ustrukturyzowane RAG” wyróżnia się jako zaawansowana technologia pamięci. Wyodrębnia obszerne, ustrukturyzowane informacje z różnych źródeł (takich jak rozmowy, wiadomości e-mail czy obrazy) i wykorzystuje je do zwiększenia precyzji, trafności wyszukiwania i szybkości odpowiedzi. W przeciwieństwie do klasycznego RAG, które opiera się wyłącznie na podobieństwie semantycznym, ustrukturyzowane RAG uwzględnia wbudowaną strukturę informacji.
 
-**Przykład strukturalnego RAG**
+**Przykład ustrukturyzowanego RAG**
 
-Zamiast dopasowywać tylko słowa kluczowe, Strukturalne RAG może analizować szczegóły lotu (miejsce docelowe, data, godzina, linia lotnicza) z maila i przechowywać je w sposób strukturalny. Umożliwia to precyzyjne zapytania, takie jak „Jaki lot zarezerwowałem do Paryża na wtorek?”
+Zamiast dopasowywać tylko słowa kluczowe, ustrukturyzowane RAG może analizować szczegóły lotu (takie jak miejsce docelowe, data, godzina i linia lotnicza) na podstawie wiadomości e-mail i zapisywać je w ustrukturyzowany sposób. Umożliwia to precyzyjne zapytania, takie jak: „Jaki lot do Paryża zarezerwowałem na wtorek?”
 
-## Implementacja i przechowywanie pamięci
+## Implementowanie i przechowywanie pamięci
 
-Implementacja pamięci dla agentów AI obejmuje systematyczny proces **zarządzania pamięcią**, który zawiera generowanie, przechowywanie, pobieranie, integrowanie, aktualizowanie, a nawet „zapominanie” (lub usuwanie) informacji. Pobieranie jest szczególnie kluczowym elementem.
+Implementowanie pamięci agentów AI obejmuje systematyczny proces **zarządzania pamięcią**, który uwzględnia tworzenie, przechowywanie, pobieranie, integrowanie, aktualizowanie, a nawet „zapominanie” (lub usuwanie) informacji. Szczególnie ważnym elementem jest ich pobieranie.
 
-### Specjalistyczne narzędzia pamięci
+### Wyspecjalizowane narzędzia pamięci
 
 #### Mem0
 
-Jednym ze sposobów przechowywania i zarządzania pamięcią agenta jest użycie specjalistycznych narzędzi jak Mem0. Mem0 działa jako trwała warstwa pamięci, pozwalając agentom przypominać sobie istotne interakcje, przechowywać preferencje użytkownika oraz kontekst faktów, a także uczyć się na podstawie sukcesów i porażek z czasem. Ideą jest przemiana agentów bezstanowych w stanowych.
+Jednym ze sposobów przechowywania pamięci agenta i zarządzania nią jest użycie wyspecjalizowanych narzędzi, takich jak Mem0. Mem0 działa jako trwała warstwa pamięci, dzięki której agenci mogą przywoływać istotne interakcje, przechowywać preferencje użytkowników i kontekst faktograficzny oraz uczyć się na podstawie sukcesów i porażek. Chodzi o to, by agenci bezstanowi stali się agentami stanowym.
 
-Działa przez **dwufazowy proces pamięci: ekstrakcję i aktualizację**. Najpierw wiadomości dodawane do wątku agenta są wysyłane do usługi Mem0, która używa Large Language Model (LLM) do podsumowania historii rozmowy i wydobycia nowych wspomnień. Następnie faza aktualizacji sterowana przez LLM decyduje, czy dodać, zmodyfikować lub usunąć te wspomnienia, przechowując je w hybrydowym magazynie danych, który może obejmować bazy danych wektorowych, grafowych i klucz-wartość. System ten wspiera różne typy pamięci oraz może integrować pamięć grafową do zarządzania relacjami między encjami.
+Działa ona w oparciu o **dwuetapowy potok pamięci: ekstrakcję i aktualizację**. Najpierw wiadomości dodane do wątku agenta są wysyłane do usługi Mem0, która wykorzystuje duży model językowy (LLM) do podsumowania historii rozmowy i wyodrębnienia nowych wspomnień. Następnie etap aktualizacji oparty na LLM decyduje, czy dodać, zmodyfikować czy usunąć te wspomnienia, zapisując je w hybrydowym magazynie danych, który może obejmować bazy danych wektorowe, grafowe i klucz-wartość. System obsługuje również różne typy pamięci i może wykorzystywać pamięć grafową do zarządzania relacjami między encjami.
 
 #### Cognee
 
-Innym potężnym podejściem jest użycie **Cognee**, otwartoźródłowej pamięci semantycznej dla agentów AI, która przekształca dane strukturalne i niestrukturalne w zapytalne grafy wiedzy oparte na embeddingach. Cognee zapewnia **architekturę podwójnego magazynu** łączącą wyszukiwanie według podobieństwa wektorowego z relacjami grafu, umożliwiając agentom zrozumienie nie tylko podobieństwa informacji, ale także powiązań między koncepcjami.
+Innym zaawansowanym podejściem jest użycie **Cognee**, — open source’owej pamięci semantycznej dla agentów AI, która przekształca dane ustrukturyzowane i nieustrukturyzowane w przeszukiwalne grafy wiedzy oparte na wektorach osadzeń. Cognee zapewnia **architekturę z dwoma magazynami danych** łączącą wyszukiwanie według podobieństwa wektorowego z relacjami grafowymi. Dzięki temu agenci mogą rozumieć nie tylko, które informacje są podobne, ale też jak poszczególne pojęcia są ze sobą powiązane.
 
-System doskonale radzi sobie z **hybrydowym pobieraniem**, które łączy podobieństwo wektorów, strukturę grafu i rozumowanie LLM - od prostego wyszukiwania fragmentów po odpowiadanie na pytania z uwzględnieniem grafu. System utrzymuje **żywą pamięć**, która ewoluuje i rośnie, pozostając jednocześnie zapytalnym, jako jeden połączony graf, wspierając zarówno kontekst sesji krótkoterminowej, jak i pamięć trwałą.
+Szczególnie dobrze sprawdza się w **wyszukiwaniu hybrydowym** łączącym podobieństwo wektorowe, strukturę grafu i rozumowanie LLM — od wyszukiwania surowych fragmentów po odpowiadanie na pytania z uwzględnieniem grafu. System utrzymuje **żywą pamięć** która ewoluuje i rozrasta się, a jednocześnie pozostaje przeszukiwalna jako jeden połączony graf, obsługując zarówno krótkotrwały kontekst sesji, jak i trwałą pamięć długotrwałą.
 
-Samouczek w notebooku Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) demonstruje budowę tej zunifikowanej warstwy pamięci, z praktycznymi przykładami przetwarzania różnych źródeł danych, wizualizacji grafu wiedzy i zapytań z różnymi strategiami wyszukiwania dostosowanymi do potrzeb agentów.
+Samouczek w notesie Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) pokazuje, jak zbudować tę ujednoliconą warstwę pamięci, i zawiera praktyczne przykłady wczytywania różnych źródeł danych, wizualizacji grafu wiedzy oraz wyszukiwania przy użyciu różnych strategii dostosowanych do konkretnych potrzeb agenta.
 
-### Przechowywanie pamięci z RAG
+### Przechowywanie pamięci z użyciem RAG
 
-Poza specjalistycznymi narzędziami pamięci jak Mem0, można wykorzystać solidne usługi wyszukiwania jak **Azure AI Search jako backend do przechowywania i pobierania wspomnień**, zwłaszcza dla strukturalnego RAG.
+Oprócz wyspecjalizowanych narzędzi pamięci, takich jak Mem0, możesz korzystać z zaawansowanych usług wyszukiwania, takich jak **Azure AI Search jako zaplecze do przechowywania i pobierania wspomnień**, zwłaszcza w przypadku ustrukturyzowanego RAG.
 
-Pozwala to ufundować odpowiedzi agenta własnymi danymi, zapewniając bardziej trafne i dokładne odpowiedzi. Azure AI Search może być używany do przechowywania pamięci podróży użytkownika, katalogów produktów lub innej wiedzy specyficznej dla danej dziedziny.
+Dzięki temu możesz ugruntować odpowiedzi agenta we własnych danych, zapewniając większą trafność i dokładność odpowiedzi. Azure AI Search może służyć do przechowywania wspomnień o podróżach związanych z konkretnymi użytkownikami, katalogów produktów lub dowolnej innej wiedzy dotyczącej określonej dziedziny.
 
-Azure AI Search obsługuje takie możliwości jak **Strukturalne RAG**, które znacznie poprawia wydobywanie i pobieranie gęstych, strukturalnych informacji z dużych zbiorów danych, takich jak historie rozmów, maile czy nawet obrazy. Dostarcza to „nadzwyczajną precyzję i przypominanie” w porównaniu z tradycyjnym dzieleniem tekstu na fragmenty i embeddingami.
+Azure AI Search obsługuje funkcje takie jak **ustrukturyzowane RAG**, które doskonale sprawdza się w wyodrębnianiu i pobieraniu obszernych, ustrukturyzowanych informacji z dużych zbiorów danych, takich jak historie rozmów, wiadomości e-mail, a nawet obrazy. Zapewnia to „nadludzką precyzję i skuteczność wyszukiwania” w porównaniu z tradycyjnymi metodami dzielenia tekstu na fragmenty i tworzenia wektorów osadzeń.
 
-## Tworzenie samodoskonalących się agentów AI
+## Samodoskonalenie agentów AI
 
-Powszechny wzorzec samodoskonalących się agentów polega na wprowadzeniu **„agenta wiedzy”**. Ten oddzielny agent obserwuje główną rozmowę między użytkownikiem a agentem głównym. Jego rolą jest:
+Typowy wzorzec samodoskonalących się agentów polega na wprowadzeniu **"agenta wiedzy"**. Ten odrębny agent obserwuje główną rozmowę między użytkownikiem a agentem nadrzędnym. Jego zadaniem jest:
 
-1. **Identyfikacja wartościowych informacji**: Określenie, czy jakaś część rozmowy jest warta zapisania jako ogólna wiedza lub konkretna preferencja użytkownika.
+1. **Wskazywanie wartościowych informacji**: Ustalanie, czy jakąś część rozmowy warto zapisać jako wiedzę ogólną lub konkretną preferencję użytkownika.
 
-2. **Ekstrakcja i podsumowanie**: Wyodrębnienie istotnej nauki lub preferencji z rozmowy.
+2. **Wyodrębnianie i podsumowywanie**: Wyciąganie z rozmowy najważniejszych wniosków lub preferencji.
 
-3. **Przechowywanie w bazie wiedzy**: Zachowanie wyodrębnionych informacji, często w bazie wektorowej, aby można je było później pobrać.
+3. **Zapisywanie w bazie wiedzy**: Trwałe przechowywanie wyodrębnionych informacji, często w bazie danych wektorowych, aby można je było później pobrać.
 
-4. **Wzbogacanie przyszłych zapytań**: Kiedy użytkownik inicjuje nowe zapytanie, agent wiedzy pobiera odpowiednie przechowane informacje i dołącza je do polecenia użytkownika, zapewniając kluczowy kontekst agentowi głównemu (podobnie jak RAG).
+4. **Wzbogacanie przyszłych zapytań**: Gdy użytkownik przesyła nowe zapytanie, agent wiedzy pobiera istotne zapisane informacje i dołącza je do promptu użytkownika, dostarczając agentowi nadrzędnemu ważny kontekst (podobnie jak w RAG).
 
-### Optymalizacje dla pamięci
+### Optymalizacja pamięci
 
-• **Zarządzanie opóźnieniami**: Aby uniknąć spowalniania interakcji użytkownika, można początkowo użyć tańszego, szybszego modelu do szybkiego sprawdzania, czy warto przechować lub pobrać daną informację, a wywołanie bardziej złożonego procesu ekstrakcji/pobierania następuje tylko w razie potrzeby.
+• **Zarządzanie opóźnieniami**: Aby nie spowalniać interakcji z użytkownikiem, można najpierw użyć tańszego i szybszego modelu do szybkiego sprawdzenia, czy daną informację warto zapisać lub pobrać, a bardziej złożony proces ekstrakcji/lub pobierania uruchamiać tylko w razie potrzeby.
 
-• **Utrzymanie bazy wiedzy**: W przypadku rosnącej bazy wiedzy, rzadziej używane informacje można przenosić do „zimnego magazynu”, aby zarządzać kosztami.
+• **Utrzymanie bazy wiedzy**: W przypadku rozrastającej się bazy wiedzy rzadziej używane informacje można przenieść do „magazynu zimnego”, aby ograniczyć koszty.
 
-## Masz więcej pytań na temat pamięci agenta?
+## Masz więcej pytań o pamięć agentów?
 
-Dołącz do [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D), aby spotkać innych uczących się, uczestniczyć w godzinach konsultacji i uzyskać odpowiedzi na pytania dotyczące agentów AI.
+Dołącz do [serwera Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) aby poznać innych uczących się, wziąć udział w dyżurach i uzyskać odpowiedzi na pytania dotyczące agentów AI.
 ## Poprzednia lekcja
 
 [Inżynieria kontekstu dla agentów AI](../12-context-engineering/README.md)
 
 ## Następna lekcja
 
-[Eksploracja Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Poznaj Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ---
 

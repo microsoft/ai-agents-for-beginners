@@ -1,12 +1,12 @@
-# Testauksen infrastruktuurin migraatio
+# Testi-infrastruktuurin siirto
 
-Siirrettäessä koodipohjaa Chat Completions -rajapinnasta Responses API:in, **testit rikkoutuvat ennustettavissa olevin tavoin**. Tämä viite kattaa, mitä korjata.
+Kun siirrät koodikantaa Chat Completionsista Responses APIin, **testit rikkoutuvat ennakoitavilla tavoilla**. Tämä viite kattaa korjattavat asiat.
 
 ---
 
-## Streaming-vastausten mokkaaminen (Python pytest)
+## Suoratoistovastausten mockaus (Python pytest)
 
-### Keskeiset mokkausluokat
+### Keskeiset mock-luokat
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Säilytä välilyönnit: lisää välilyönti kaikkien sanojen eteen paitsi ensimmäisen
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Vastausten reititys viestin sisällön mukaan
+### Mock-vastausten reitittäminen viestin sisällön mukaan
 
-Aito sovellus tarjoaa eri vastauksia kehotteen mukaan. Reititä `input`-kentän perusteella (ei `messages`):
+Todelliset sovellukset antavat eri vastauksia kehotteen perusteella. Reititä `input` (ei `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Responses-API käyttää 'input' ei 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -56,7 +56,7 @@ async def mock_acreate(*args, **kwargs):
 
 ### Monkeypatch-polut
 
-| Asiakas tyyppi | Monkeypatch-polku |
+| Asiakastyyppi | Monkeypatch-polku |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (synkroninen) | `openai.resources.responses.Responses.create` |
@@ -64,12 +64,12 @@ async def mock_acreate(*args, **kwargs):
 > **Ennen** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **Jälkeen** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Täysi esimerkkifiksaattori
+### Täydellinen fixture-esimerkki
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... MockResponseEvent- ja AsyncResponseIterator-luokat tässä ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. Päivitä mokkausfiksut
+## 1. Päivitä mock-fixturet
 
-Vaihda `ChatCompletionChunk`-pohjaiset mokit edellä kuvattuun `MockResponseEvent` / `AsyncResponseIterator` -kuvioon. Keskeiset muutokset:
+Korvaa `ChatCompletionChunk`-pohjaiset mockit yllä kuvatulla `MockResponseEvent` / `AsyncResponseIterator` mallilla. Keskeiset muutokset:
 
-| Ennen (Chat Completions -moki) | Jälkeen (Responses-moki) |
+| Ennen (Chat Completions -mock) | Jälkeen (Responses-mock) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` palasessa | `event.type == "response.completed"` |
-| Azure-spesifinen `prompt_filter_results` -pala | Poista kokonaan |
-| Azure-spesifinen `content_filter_results` per valinta | Poista kokonaan |
-| `kwargs.get("messages")` mokissa | `kwargs.get("input")` mokissa |
+| `finish_reason="stop"` osassa | `event.type == "response.completed"` |
+| Azure-kohtainen `prompt_filter_results` osan | Poista kokonaan |
+| Azure-kohtainen `content_filter_results` valintaa kohti | Poista kokonaan |
+| `kwargs.get("messages")` mockissa | `kwargs.get("input")` mockissa |
 
 ---
 
-## 2. Päivitä snapshot- ja golden-tiedostot
+## 2. Päivitä snapshot- / golden-tiedostot
 
-Jos testipaketti käyttää snapshot-testausta (esim. `pytest-snapshot`, syrupy tai omatekoinen JSONL-snapshot), odotettu ulkonäkö muuttuu:
+Jos testipaketti käyttää snapshot-testausta (esim., `pytest-snapshot`- tai itse tehtyjä JSONL-snapshotteja), odotetun tulosteen rakenne muuttuu:
 
-**Ennen** (Chat Completions streaming JSONL):
+**Ennen** (Chat Completions -suoratoiston JSONL):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Jälkeen** (Responses API:n streaming JSONL):
+**Jälkeen** (Responses API -suoratoiston JSONL):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Uusi rakenne on merkittävästi yksinkertaisempi — ei `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs` tai `content_filter_results`-kenttiä. Päivitä tai regeneroi kaikki snapshot-tiedostot.
+Uusi rakenne on huomattavasti yksinkertaisempi — ei `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, eikä `content_filter_results` -kenttiä. Päivitä tai luo uudelleen kaikki snapshot-tiedostot.
 
-> **Vinkki**: Suorita testit `--snapshot-update`-lipulla (pytest-snapshot) tai `--update-snapshots`-lipulla (syrupy) migraation jälkeen automaattisesti uudelleenluodaksesi snapshotit.
+> **Vinkki**: Suorita testit komennolla `--snapshot-update` (pytest-snapshot) tai `--update-snapshots` (syrupy) migraation jälkeen, jotta ne luodaan uudelleen automaattisesti.
 
 ---
 
-## 3. Päivitä testien väitteet
+## 3. Päivitä testiväitteet
 
-Yleisiä väitevirheitä:
+Yleisiä väitteiden rikkoutumisia:
 
 | Vanha väite | Ongelma | Uusi väite |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI`:lla ei ole `_azure_ad_token_provider`-attribuuttia | `isinstance(client, AsyncOpenAI)` ja `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | Ei `api_version`-attribuuttia `OpenAI`/`AsyncOpenAI`-luokissa | Poista kokonaan |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` ei ole `_azure_ad_token_provider` ominaisuutta | `isinstance(client, AsyncOpenAI)` ja `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | Ei `api_version` kohteessa `OpenAI`/`AsyncOpenAI` | Poista kokonaan |
 | `isinstance(client, AsyncAzureOpenAI)` | Asiakastyyppi muuttui | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Päivitä ympäristömuuttujat testifiksuissa
+## 4. Päivitä testi-fixturejen ympäristömuuttujat
 
-Testit asettavat usein ympäristömuuttujia `monkeypatch.setenv`-menetelmällä. Päivitä nämä:
+Testit asettavat usein ympäristömuuttujia komennolla `monkeypatch.setenv`. Päivitä nämä:
 
 | Vanha ympäristömuuttuja | Uusi ympäristömuuttuja | Huomautukset |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Tavallinen Azure Identity SDK -käytäntö |
-| `AZURE_OPENAI_VERSION` | Poista | Ei tarvetta `api_version`ille |
-| `AZURE_OPENAI_API_VERSION` | Poista | Ei tarvetta `api_version`ille |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Säilytä (tarvitaan edelleen `base_url`iin) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Säilytä (deploy-nimi `model`-parametrille) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Azure Identity SDK:n tavanomainen käytäntö |
+| `AZURE_OPENAI_VERSION` | Poista | Ei `api_version` tarvita |
+| `AZURE_OPENAI_API_VERSION` | Poista | Ei `api_version` tarvita |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Säilytä (tarvitaan edelleen kohteelle `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Säilytä (käyttöönoton nimi `model` parametrille) |
 
 ---
 
-## 5. Etsi siirtoa tarvitseva testikoodi
+## 5. Etsi testikoodista migraatiota vaativat kohdat
 
 ```bash
-# Testikohtaiset perintökuviot
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

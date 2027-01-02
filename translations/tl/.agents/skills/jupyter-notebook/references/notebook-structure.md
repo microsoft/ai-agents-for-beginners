@@ -1,25 +1,24 @@
 # Istruktura ng Notebook
 
-Ang mga Jupyter notebook ay mga dokumentong JSON na may ganitong pangkalahatang anyo:
+Mga dokumentong JSON ang mga Jupyter notebook na may ganitong pangkalahatang anyo:
 
 - `nbformat` at `nbformat_minor`
 - `metadata`
-- `cells` (isang listahan ng mga markdown at code na cell)
+- `cells` (isang listahan ng mga cell na markdown at code)
 
-Kapag ina-edit ang mga `.ipynb` na file sa pamamagitan ng programa:
+Kapag nag-e-edit ng `.ipynb` mga file gamit ang programmatic na paraan:
 
-- Panatilihin ang `nbformat` at `nbformat_minor` mula sa template.
-- Panatilihin ang `cells` bilang nakaayos na listahan; huwag baguhin ang pagkakasunud-sunod maliban kung sinadya.
+- Panatilihin `nbformat` at `nbformat_minor` mula sa template.
+- Panatilihin ang `cells` bilang isang nakaayos na listahan; huwag baguhin ang pagkakasunod-sunod maliban kung sinasadya.
 - Para sa mga code cell, itakda ang `execution_count` sa `null` kapag hindi alam.
-- Para sa mga code cell, itakda ang `outputs` sa isang walang laman na listahan kapag gumagawa ng paunang balangkas.
+- Para sa mga code cell, itakda ang `outputs` sa isang walang lamang listahan kapag bumubuo ng panimulang balangkas.
 - Para sa mga markdown cell, panatilihin ang `cell_type="markdown"` at `metadata={}`.
 
-Mas mainam kumuha ng paunang balangkas mula sa mga naka-bundle na template o `new_notebook.py` (halimbawa, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) sa halip na mano-manong pagsulat ng raw notebook JSON.
+Mas mainam na bumuo ng panimulang balangkas mula sa mga nakapaketeng template o `new_notebook.py` (halimbawa, `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`) sa halip na mano-manong gumawa ng hilaw na JSON ng notebook.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Paunawa:
-
-Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI para sa pagsasalin [Co-op Translator](https://github.com/Azure/co-op-translator). Bagaman nagsusumikap kaming maging tumpak, pakitandaan na ang mga awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o kamalian. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na awtoritatibong sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin na ginawa ng tao. Hindi kami mananagot sa anumang hindi pagkakaunawaan o maling interpretasyon na magmumula sa paggamit ng pagsasaling ito.
+**Pagtatanggi**:
+Ang dokumentong ito ay isinalin gamit ang serbisyo ng AI translation na [Co-op Translator](https://github.com/Azure/co-op-translator). Bagama't nagsusumikap kami para sa katumpakan, pakatandaan na ang awtomatikong pagsasalin ay maaaring maglaman ng mga pagkakamali o hindi pagkakatugma. Ang orihinal na dokumento sa orihinal nitong wika ang dapat ituring na pangunahing sanggunian. Para sa mahahalagang impormasyon, inirerekomenda ang propesyonal na pagsasalin ng tao. Hindi kami mananagot sa anumang maling pagkakaintindi o maling interpretasyon na nagmula sa paggamit ng pagsasaling ito.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,22 +1,22 @@
 # Contosos reseförsäkring
 
-Denna fiktiva försäkringstext är utbildningsdata för kursens exempel. Den beskriver inte en verklig försäkringsprodukt.
+Den här fiktiva försäkringen är utbildningsmaterial för kursens exempel. Den beskriver inte en verklig försäkringsprodukt.
 
 ## Akuta sjukvårdskostnader
 
-Ersättningsberättigande akuta sjukvårdskostnader täcks upp till £50,000 per resenär. Spara specificerade kvitton och kontakta assistansteamet så snart det är säkert att göra det.
+Ersättningsberättigade akuta sjukvårdskostnader täcks upp till 50 000 £ per resenär. Spara specificerade kvitton och kontakta assistansteamet så snart det är säkert att göra det.
 
 ## Avbeställning av resa
 
-Avbeställning ersätts med upp till £2,000 per resenär när en angiven, oförutsedd händelse hindrar resan. Ändrade planer eller en avbeställning som orsakas av en känd händelse omfattas inte.
+Avbeställning täcks upp till 2 000 £ per resenär när en angiven, oförutsedd händelse hindrar resan. Ändrade planer eller avbeställning på grund av en känd händelse täcks inte.
 
 ## Undantag
 
-Försäkringen täcker inte rutinmässig sjukvård, bagage som lämnas utan uppsikt eller kostnader som överstiger de gränser som anges här.
+Försäkringen täcker inte rutinmässig sjukvård, bagage som lämnats utan uppsikt eller kostnader som överstiger de angivna beloppen.
 
 ## Exempel på skadehandlingar
 
-Bifoga bevis på den händelse som omfattas, kvitton och resedokument när du gör en skadeanmälan. Detta exempel innehåller inget verkligt försäkringsnummer eller några personuppgifter.
+Skicka in bevis på den händelse som omfattas, kvitton och resehandlingar tillsammans med skadeanmälan. Det här exemplet innehåller inget verkligt försäkringsnummer eller några personuppgifter.
 
 ---
 

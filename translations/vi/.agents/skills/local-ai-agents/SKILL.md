@@ -2,39 +2,39 @@
 name: local-ai-agents
 license: MIT
 ---
-# Tạo tác nhân AI cục bộ với Foundry Local và Qwen
+# Tạo tác tử AI cục bộ với Foundry Local và Qwen
 
-> Kỹ năng đi kèm cho [Bài học 17 – Tạo tác nhân AI cục bộ](../../../17-creating-local-ai-agents/README.md).
-> Sử dụng nó để giúp người học xây dựng một tác nhân có khả năng suy luận, gọi công cụ và tìm kiếm
-> tài liệu hoàn toàn trên máy của họ — không sử dụng suy luận đám mây. Mọi
-> đề xuất đều dựa trên nội dung bài học và sổ tay có thể chạy.
+> Kỹ năng đi kèm cho [Bài học 17 – Tạo tác tử AI cục bộ](../../../17-creating-local-ai-agents/README.md).
+> Dùng kỹ năng này để giúp người học xây dựng một tác tử có khả năng suy luận, gọi công cụ và tìm kiếm
+> tài liệu hoàn toàn trên máy của họ — không suy luận trên đám mây. Mọi
+> đề xuất đều phải dựa trên nội dung bài học và sổ tay có thể chạy được.
 
-## Kích hoạt
+## Điều kiện kích hoạt
 
 Kích hoạt kỹ năng này khi người học muốn:
-- Chạy tác nhân **hoàn toàn trên thiết bị** vì lý do bảo mật, chi phí hoặc ngoại tuyến.
-- Phục vụ mô hình cục bộ với **Foundry Local** và kết nối qua điểm cuối tương thích OpenAI.
-- Sử dụng mô hình **gọi hàm Qwen** để vận hành các cuộc gọi công cụ cục bộ một cách đáng tin cậy.
-- Thêm **RAG cục bộ** (Chroma) hoặc **máy chủ MCP cục bộ**.
-- Thiết kế chiến lược định tuyến **lai** giữa cục bộ/đám mây.
+- Chạy một tác tử **hoàn toàn trên thiết bị** vì lý do riêng tư, chi phí hoặc cần hoạt động ngoại tuyến.
+- Phục vụ mô hình cục bộ bằng **Foundry Local** và kết nối qua điểm cuối tương thích với OpenAI.
+- Dùng mô hình **Qwen hỗ trợ gọi hàm** để thực hiện các lệnh gọi công cụ cục bộ đáng tin cậy.
+- Thêm **RAG cục bộ** (Chroma) hoặc một máy chủ **MCP cục bộ**.
+- Thiết kế một chiến lược định tuyến **lai** cục bộ/và đám mây.
 
 ## Mô hình tư duy cốt lõi
 
-Một SLM đánh đổi độ rộng kiến thức lấy bảo mật, chi phí và vận hành ngoại tuyến. Chiến lược thắng cuộc:
-**để SLM điều phối và để công cụ làm phần lớn công việc nặng nhọc.** Mô hình
-không cần *biết* toàn bộ codebase — nó chỉ cần biết khi nào gọi
-`read_file` và `search_docs`. Điều này phát huy thế mạnh của SLM (quyết định có phạm vi
-như việc lựa chọn công cụ) và tránh điểm yếu của nó (kiến thức rộng, suy luận đa bước nhiều lớp).
+SLM đánh đổi độ bao quát để có quyền riêng tư, giảm chi phí và hoạt động ngoại tuyến. Chiến lược thành công là
+chiến lược: **để SLM điều phối, còn các công cụ đảm nhận phần việc nặng.** Mô hình
+không cần *biết* toàn bộ cơ sở mã — mà cần biết khi nào nên gọi
+`read_file` và `search_docs`. Điều đó phù hợp với thế mạnh của SLM (các quyết định có phạm vi giới hạn
+như chọn công cụ) và tránh điểm yếu của nó (kiến thức rộng, suy luận nhiều bước dài
+suy luận).
 
+## Vì sao chọn những thành phần cụ thể này
 
-## Tại sao lại dùng những thành phần cụ thể này
+- **Foundry Local** cung cấp một **điểm cuối HTTP tương thích với OpenAI**, để mã tác tử trên đám mây có thể chuyển đổi chỉ bằng cách thay đổi `base_url` (và dùng khóa API cục bộ giả). Công cụ cũng tự động chọn cấu hình bản dựng tốt nhất (CPU/GPU/NPU) cho máy tính.
+- **Qwen** Các mô hình được huấn luyện để gọi hàm và nhất quán tạo ra các lệnh gọi công cụ đúng định dạng — đây chính là yếu tố biến một mô hình *trò chuyện* cục bộ thành một tác tử *cục bộ*.
+- **Chroma** chạy trong cùng tiến trình và lưu các vector trên đĩa, nhờ đó toàn bộ quy trình RAG (nhúng → lưu trữ → truy xuất → suy luận) đều diễn ra cục bộ.
+- **MCP** là một giao thức truyền tải, không phải dịch vụ đám mây: máy chủ MCP có thể chạy cục bộ qua `stdio`.
 
-- **Foundry Local** cung cấp một **điểm cuối HTTP tương thích OpenAI**, vì vậy code tác nhân đám mây chỉ cần thay đổi `base_url` (và dùng khóa API giả cục bộ). Nó cũng tự động chọn bản build tốt nhất (CPU/GPU/NPU) cho máy.
-- Các mô hình **Qwen** được huấn luyện để gọi hàm và luôn phát ra cuộc gọi công cụ đúng định dạng — điều này biến một mô hình *chat* cục bộ thành một *tác nhân* cục bộ.
-- **Chroma** chạy trong tiến trình và lưu trữ vector lên đĩa, nên toàn bộ pipeline RAG (embed → lưu trữ → truy vấn → suy luận) được giữ cục bộ.
-- **MCP** là giao thức vận chuyển, không phải dịch vụ đám mây: máy chủ MCP có thể chạy cục bộ qua `stdio`.
-
-## Các phần thiết lập cần thiết
+## Các bước thiết lập thiết yếu
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +55,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-~8 GB RAM là mức tối thiểu thực tế; một GPU/NPU sẽ tốt nhưng không bắt buộc.
+~8 GB RAM là mức tối thiểu thực tế; GPU hoặc/NPU sẽ hữu ích nhưng không bắt buộc.
 
-## Các mẫu chính để tái tạo
+## Các mẫu hình chính cần tái tạo
 
-Hướng người học tới sổ tay
+Hướng người học đến sổ tay
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Công cụ trong môi trường riêng biệt**: mỗi công cụ xử lý file giải quyết đường dẫn và từ chối mọi thứ ngoài một thư mục dự án duy nhất — ngay cả khi cục bộ, một công cụ chạy với quyền người dùng.
-- **Vòng lặp gọi công cụ**: đăng ký công cụ theo schema công cụ OpenAI, thực thi công cụ yêu cầu cục bộ, trả kết quả lại, lặp lại cho tới khi có câu trả lời cuối cùng.
-- **RAG cục bộ**: chèn tài liệu vào bộ sưu tập Chroma; `search_docs` trả về các đoạn top-k.
-- **MCP cục bộ**: kết nối với máy chủ cục bộ qua `stdio`; giới hạn phạm vi trong thư mục dự án và xác thực kết quả đầu ra.
+- **Công cụ trong môi trường cô lập**: mọi công cụ thao tác với tệp đều phân giải đường dẫn và từ chối mọi đường dẫn nằm ngoài một thư mục gốc dự án duy nhất — ngay cả khi chạy cục bộ, công cụ vẫn có quyền hạn của người dùng.
+- **Vòng lặp gọi công cụ**: đăng ký công cụ bằng lược đồ tools của OpenAI, thực thi cục bộ các công cụ được yêu cầu, gửi kết quả lại, rồi lặp lại cho đến khi có câu trả lời cuối cùng.
+- **RAG cục bộ**: thêm tài liệu vào một bộ sưu tập Chroma; `search_docs` trả về các đoạn đứng đầu theo k.
+- **MCP cục bộ**: kết nối với máy chủ cục bộ qua `stdio`; giới hạn phạm vi trong một thư mục dự án và xác thực đầu ra của máy chủ.
 
 ## Định tuyến lai (cục bộ là một trong các mô hình)
 
-| Tình huống | Nơi vận hành |
+| Tình huống | Chạy ở đâu |
 |-----------|---------------|
 | Dữ liệu nhạy cảm / ngoại tuyến | SLM cục bộ |
-| Nhiệm vụ đơn giản, phạm vi hạn chế | SLM cục bộ (rẻ, nhanh) |
-| Suy luận đa bước khó trên dữ liệu không nhạy cảm | Mô hình đám mây |
-| Mất kết nối đám mây | SLM cục bộ (giảm chất lượng dần dần) |
+| Tác vụ đơn giản, có phạm vi giới hạn | SLM cục bộ (rẻ, nhanh) |
+| Suy luận nhiều bước khó trên dữ liệu không nhạy cảm | Mô hình đám mây |
+| Sự cố đám mây | SLM cục bộ (suy giảm một cách ổn định) |
 
-Điều này phản ánh ý tưởng định tuyến mô hình từ Bài 16, với máy trạm là một trong các tuyến đường. Ưu tiên các thiết kế có thể quay về cục bộ để tác nhân giảm chất lượng
-dần thay vì thất bại hoàn toàn.
+Điều này tương tự ý tưởng định tuyến mô hình trong Bài học 16, với máy trạm là một
+trong các tuyến. Ưu tiên thiết kế có thể chuyển về cục bộ để tác tử suy giảm về
+chất lượng thay vì ngừng hoạt động hoàn toàn.
 
+## Các rào chắn cho trợ lý
 
-## Các biện pháp bảo vệ cho trợ lý
-
-- Giữ mọi thao tác file/công cụ trong phạm vi thư mục dự án riêng biệt.
-- Không gửi code hay dữ liệu lên đám mây khi mục tiêu của người học là bảo mật/ngoại tuyến — giữ toàn bộ pipeline cục bộ.
-- Đặt kỳ vọng thực tế về chất lượng SLM; dựa vào công cụ và RAG hơn là kiến thức đã nhớ của mô hình.
-- Lưu ý rằng Bài 17 **không có** điểm cuối Foundry Responses, nên thao tác kiểm thử đám mây không áp dụng — xác thực bằng cách chạy sổ tay cục bộ.
+- Giới hạn mọi thao tác/của công cụ với tệp trong một thư mục dự án được cô lập.
+- Không gửi mã hoặc dữ liệu lên đám mây khi mục tiêu người học nêu ra là quyền riêng tư/và hoạt động ngoại tuyến — hãy giữ toàn bộ quy trình ở cục bộ.
+- Đặt kỳ vọng thực tế về chất lượng SLM; hãy dựa vào công cụ và RAG thay vì kiến thức ghi nhớ của mô hình.
+- Lưu ý rằng Bài học 17 **không có** điểm cuối Foundry Responses, vì vậy không áp dụng bước kiểm tra nhanh trên đám mây — hãy xác thực bằng cách chạy sổ tay cục bộ.
 
 ---
 

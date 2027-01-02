@@ -1,28 +1,28 @@
 # Contribuire
 
-Questo progetto accoglie contributi e suggerimenti. La maggior parte dei contributi richiede che tu accetti un Accordo di Licenza per i Collaboratori (CLA) dichiarando di avere il diritto e di concederci effettivamente i diritti di utilizzare il tuo contributo. Per i dettagli, visita <https://cla.opensource.microsoft.com>.
+Questo progetto accoglie contributi e suggerimenti. Per la maggior parte dei contributi è necessario accettare un Accordo di licenza per i contributori (CLA) che dichiara che hai il diritto di concederci, e che effettivamente ci concedi, i diritti di utilizzare il tuo contributo. Per i dettagli, visita <https://cla.opensource.microsoft.com>.
 
-Quando invii una pull request, un bot CLA determinerà automaticamente se è necessario fornire un CLA e decorerà la pull request di conseguenza. Segui le istruzioni fornite dal bot. Dovrai farlo solo una volta per tutti i repository che utilizzano il CLA Microsoft.
+Quando invii una pull request, un bot CLA determinerà automaticamente se devi fornire una CLA e contrassegnerà la pull request di conseguenza. Segui le istruzioni fornite dal bot. Dovrai farlo una sola volta per tutti i repository che utilizzano la CLA di Microsoft.
 
-## Codice di Condotta
+## Codice di condotta
 
-Questo progetto ha adottato il [Microsoft Open Source Code of Conduct](https://opensource.microsoft.com/codeofconduct/). Per maggiori informazioni, consulta le [FAQ sul Codice di Condotta](https://opensource.microsoft.com/codeofconduct/faq/) o contatta [opencode@microsoft.com](mailto:opencode@microsoft.com) per domande o commenti aggiuntivi.
+Questo progetto ha adottato il [Codice di condotta Microsoft per l'open source](https://opensource.microsoft.com/codeofconduct/). Per ulteriori informazioni, consulta le [FAQ sul Codice di condotta](https://opensource.microsoft.com/codeofconduct/faq/) oppure contatta [opencode@microsoft.com](mailto:opencode@microsoft.com) per ulteriori domande o commenti.
 
 ## Linee guida per le pull request
 
-- Mantieni ogni pull request focalizzata su una singola modifica logica.
-- Testa i notebook e gli esempi di codice interessati prima di inviare.
+- Mantieni ogni pull request concentrata su una singola modifica logica.
+- Verifica i notebook e gli esempi di codice interessati prima dell'invio.
 - Aggiorna la documentazione della lezione pertinente quando aggiungi o modifichi un esempio.
-- Modifica solo il contenuto sorgente in inglese. Le traduzioni sono gestite dal flusso di lavoro di traduzione automatica.
-- Non inserire credenziali, file `.env`, file temporanei o artefatti di sviluppo generati.
+- Modifica solo i contenuti sorgente in inglese. Le traduzioni sono gestite dal flusso di lavoro di traduzione automatizzato.
+- Non eseguire il commit di credenziali, `.env` file, file temporanei o artefatti di sviluppo generati.
 
 ## Ambito editoriale e prodotti di terze parti
 
-Questo curriculum si concentra sulle tecnologie Microsoft e su standard aperti neutrali rispetto ai fornitori. I contributi devono avere uno scopo educativo chiaro e non devono essere principalmente destinati a introdurre o promuovere un prodotto commerciale di terze parti, un servizio ospitato, un router modello, un SDK, un server MCP o altre offerte specifiche di un fornitore.
+Questo programma didattico si concentra sulle tecnologie Microsoft e sugli standard aperti indipendenti dai fornitori. I contributi devono avere un chiaro scopo didattico e non devono essere destinati principalmente a introdurre o promuovere un prodotto commerciale di terze parti, un servizio ospitato, un router di modelli, un SDK, un server MCP o un'altra offerta specifica di un fornitore.
 
-Software open-source e dipendenze di terze parti possono essere citati quando sono necessari per spiegare uno standard aperto o uno scenario di interoperabilità, vengono presentati in modo neutrale e non sono centrati su un prodotto o endpoint ospitato di un fornitore. Se il tuo contributo proposto include un prodotto o servizio specifico di un fornitore, apri una issue e ottieni l'approvazione del manutentore prima di inviare una pull request.
+È possibile menzionare software open source e dipendenze di terze parti quando sono necessari per spiegare uno standard aperto o uno scenario di interoperabilità, vengono presentati in modo neutrale e non sono incentrati sul prodotto o sull'endpoint ospitato di un fornitore. Se il contributo proposto include un prodotto o servizio specifico di un fornitore, apri una segnalazione e ottieni l'approvazione dei responsabili del progetto prima di inviare una pull request.
 
-I collaboratori devono rivelare eventuali rapporti lavorativi, di proprietà, di sponsorizzazione o altre affiliazioni rilevanti con un prodotto o servizio citato nel loro contributo. Non includere affermazioni non supportate su prezzi, prestazioni, sicurezza, privacy o comparazioni. Gli esempi eseguibili non devono trasmettere dati degli studenti né eseguire azioni pubbliche tramite un servizio esterno di terze parti per impostazione predefinita.
+I contributori devono dichiarare qualsiasi rapporto di lavoro, proprietà, sponsorizzazione o altra affiliazione pertinente con un prodotto o servizio menzionato nel loro contributo. Non includere affermazioni non comprovate su prezzi, prestazioni, sicurezza, privacy o confronti. Per impostazione predefinita, gli esempi eseguibili non devono trasmettere i dati degli studenti né eseguire azioni pubbliche tramite un servizio esterno di terze parti.
 
 ---
 

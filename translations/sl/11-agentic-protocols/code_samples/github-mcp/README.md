@@ -1,22 +1,22 @@
-# Primer strežnika Github MCP
+# Primer strežnika GitHub MCP
 
 ## Opis
 
-To je predstavitveni projekt, ustvarjen za hekaton AI Agents, ki ga je organiziral Microsoft Reactor.
+To je predstavitev, ustvarjena za hekaton AI Agents, ki ga je organiziral Microsoft Reactor.
 
-Orodja priporočajo projekte za hekaton na podlagi uporabnikovih repozitorijev Github.
+Orodje se uporablja za priporočanje hekatonskih projektov na podlagi repozitorijev GitHub uporabnika.
 To poteka tako:
 
-1. **Agent Github** - Uporablja strežnik Github MCP za pridobivanje repozitorijev in informacij o njih.
-2. **Agent za hekaton** - Prevzame podatke od agenta Github in pripravi ustvarjalne zamisli za projekte hekatona na podlagi projektov, jezikov, ki jih uporablja uporabnik, in tematskih sklopov hekatona AI Agents.
-3. **Agent za dogodke** - Na podlagi predloga agenta za hekaton agent za dogodke priporoči ustrezne dogodke iz serije hekatonov AI Agent.
+1. **Agent GitHub** – S strežnikom GitHub MCP pridobi repozitorije in informacije o njih.
+2. **Agent za hekaton** – Na podlagi podatkov agenta GitHub pripravi ustvarjalne zamisli za hekatonske projekte, pri čemer upošteva projekte, uporabljene jezike in projektne sklope hekatona AI Agents.
+3. **Agent za dogodke** – Na podlagi predlogov agenta za hekaton agent za dogodke priporoči ustrezne dogodke iz serije hekatonov AI Agent.
 ## Zagon kode 
 
 ### Namestitev odvisnosti
 
 Ta izbirni uporabniški vmesnik Chainlit uporablja Chainlitovo vgrajeno integracijo MCP. Chainlit
-2.12.0 trenutno zahteva `mcp<2`, medtem ko drugi vzorčni primeri MCP v tečaju uporabljajo
-MCP SDK 2.3.0. Ta predstavitveni projekt hranite v njegovem lastnem virtualnem okolju:
+2.12.0 trenutno zahteva `mcp<2`, medtem ko drugi vzorci MCP v tečaju uporabljajo
+MCP SDK 2.3.0. To predstavitev hranite v njenem lastnem navideznem okolju:
 
 ```bash
 python -m venv .venv
@@ -27,7 +27,7 @@ python -m pip install -r requirements.txt
 
 ### Spremenljivke okolja
 
-Ta predstavitveni projekt uporablja Microsoft Agent Framework, Azure OpenAI Service, strežnik Github MCP in Azure AI Search.
+Ta predstavitev uporablja Microsoft Agent Framework, Azure OpenAI Service, strežnik GitHub MCP in Azure AI Search.
 
 Prepričajte se, da so nastavljene ustrezne spremenljivke okolja za uporabo teh orodij:
 
@@ -40,39 +40,39 @@ AZURE_SEARCH_API_KEY=""
 
 ## Zagon strežnika Chainlit
 
-Za povezavo s strežnikom MCP ta predstavitveni projekt uporablja Chainlit kot vmesnik za klepet. 
+Za povezavo s strežnikom MCP ta predstavitev uporablja Chainlit kot vmesnik za klepet. 
 
-Za zagon strežnika v terminalu uporabite naslednji ukaz:
+Strežnik zaženete tako, da v terminalu uporabite naslednji ukaz:
 
 ```bash
 chainlit run app.py -w
 ```
 
-S tem bi se moral zagnati strežnik Chainlit na `localhost:8000`, prav tako pa bi se moral indeks Azure AI Search napolniti z vsebino `event-descriptions.md`. 
+S tem bi se moral zagnati strežnik Chainlit na naslovu `localhost:8000` in hkrati napolniti indeks Azure AI Search z `event-descriptions.md` vsebino. 
 
 ## Povezovanje s strežnikom MCP
 
-Če se želite povezati s strežnikom Github MCP, izberite ikono »vtiča« pod poljem za klepet »Tukaj vnesite sporočilo..«:
+Če se želite povezati s strežnikom GitHub MCP, izberite ikono »vtiča« pod poljem za klepet »Vnesite sporočilo ...«:
 
 ![Povezava MCP](../../../../../translated_images/sl/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Nato lahko kliknete »Poveži MCP«, da dodate ukaz za povezavo s strežnikom Github MCP:
+Nato lahko kliknete »Connect an MCP« in dodate ukaz za povezavo s strežnikom GitHub MCP:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-"[YOUR PERSONAL ACCESS TOKEN]" zamenjajte s svojim dejanskim žetonom za osebni dostop. 
+Zamenjajte "[YOUR PERSONAL ACCESS TOKEN]" s svojim dejanskim osebnim žetonom za dostop. 
 
-Po vzpostavitvi povezave bi morali ob ikoni vtiča videti (1), kar potrjuje, da je povezava vzpostavljena. Če tega ne vidite, poskusite znova zagnati strežnik Chainlit z ukazom `chainlit run app.py -w`.
+Po vzpostavitvi povezave bi morali videti znak (1) ob ikoni vtiča, ki potrjuje, da je povezava vzpostavljena. Če ga ne vidite, poskusite znova zagnati strežnik Chainlit z ukazom `chainlit run app.py -w`.
 
-## Uporaba predstavitvenega projekta 
+## Uporaba predstavitve 
 
-Če želite zagnati potek dela agenta, ki priporoča projekte za hekaton, lahko vnesete sporočilo, kot je: 
+Če želite zagnati potek dela agenta za priporočanje hekatonskih projektov, lahko vnesete sporočilo, kot je: 
 
-»Priporoči projekte za hekaton za uporabnika Github koreyspace«
+»Priporoči hekatonske projekte za uporabnika GitHub koreyspace«
 
-Usmerjevalni agent bo analiziral vašo zahtevo in določil, katera kombinacija agentov (GitHub, hekaton in dogodki) je najprimernejša za obravnavo vaše poizvedbe. Agenti sodelujejo pri pripravi celovitih priporočil na podlagi analize repozitorijev GitHub, snovanja projektov in ustreznih tehnoloških dogodkov.
+Usmerjevalni agent bo analiziral vašo zahtevo in določil, katera kombinacija agentov (GitHub, Hackathon in dogodki) je najprimernejša za obravnavo vaše poizvedbe. Agenti sodelujejo pri pripravi celovitih priporočil na podlagi analize repozitorijev GitHub, snovanja projektov in ustreznih tehnoloških dogodkov.
 
 ---
 

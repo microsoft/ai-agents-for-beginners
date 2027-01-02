@@ -1,8 +1,8 @@
-[![Agen AI yang Tepercaya](../../../translated_images/id/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![Agen AI Tepercaya](../../../translated_images/id/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
 > _(Klik gambar di atas untuk melihat video pelajaran ini)_
 
-# Membangun Agen AI yang Tepercaya
+# Membangun Agen AI Tepercaya
 
 ## Pendahuluan
 
@@ -16,27 +16,27 @@ Pelajaran ini akan membahas:
 
 Setelah menyelesaikan pelajaran ini, Anda akan mengetahui cara:
 
-- Mengidentifikasi dan mengurangi risiko saat membuat Agen AI.
+- Mengidentifikasi dan memitigasi risiko saat membuat Agen AI.
 - Menerapkan langkah-langkah keamanan untuk memastikan data dan akses dikelola dengan benar.
-- Membuat Agen AI yang menjaga privasi data dan memberikan pengalaman pengguna yang berkualitas.
+- Membuat Agen AI yang menjaga privasi data dan memberikan pengalaman pengguna berkualitas.
 
-## Keselamatan
+## Keamanan
 
-Mari kita lihat terlebih dahulu cara membangun aplikasi agentik yang aman. Keselamatan berarti agen AI bekerja sesuai dengan desainnya. Sebagai pembangun aplikasi agentik, kita memiliki metode dan alat untuk memaksimalkan keselamatan:
+Pertama, mari kita lihat cara membangun aplikasi agentik yang aman. Keamanan berarti agen AI bekerja sesuai rancangan. Sebagai pembangun aplikasi agentik, kita memiliki metode dan alat untuk memaksimalkan keamanan:
 
 ### Membangun Kerangka Kerja Pesan Sistem
 
-Jika Anda pernah membangun aplikasi AI menggunakan Model Bahasa Besar (LLM), Anda tentu mengetahui pentingnya merancang perintah sistem atau pesan sistem yang tangguh. Perintah ini menetapkan aturan meta, instruksi, dan panduan tentang cara LLM akan berinteraksi dengan pengguna dan data.
+Jika Anda pernah membuat aplikasi AI menggunakan Model Bahasa Besar (LLM), Anda tahu pentingnya merancang prompt sistem atau pesan sistem yang tangguh. Prompt ini menetapkan aturan meta, instruksi, dan panduan tentang cara LLM berinteraksi dengan pengguna dan data.
 
-Untuk Agen AI, perintah sistem bahkan lebih penting karena Agen AI memerlukan instruksi yang sangat spesifik untuk menyelesaikan tugas yang telah kita rancang bagi mereka.
+Untuk Agen AI, prompt sistem bahkan lebih penting karena Agen AI memerlukan instruksi yang sangat spesifik untuk menyelesaikan tugas yang telah kita rancang bagi mereka.
 
-Untuk membuat perintah sistem yang dapat diskalakan, kita dapat menggunakan kerangka kerja pesan sistem untuk membangun satu atau beberapa agen dalam aplikasi kita:
+Untuk membuat prompt sistem yang dapat diskalakan, kita dapat menggunakan kerangka kerja pesan sistem untuk membangun satu atau beberapa agen dalam aplikasi kita:
 
 ![Membangun Kerangka Kerja Pesan Sistem](../../../translated_images/id/system-message-framework.3a97368c92d11d68.webp)
 
 #### Langkah 1: Buat Pesan Sistem Meta 
 
-Perintah meta akan digunakan oleh LLM untuk membuat perintah sistem bagi agen yang kita buat. Kita merancangnya sebagai templat agar dapat membuat beberapa agen secara efisien jika diperlukan.
+Prompt meta akan digunakan oleh LLM untuk menghasilkan prompt sistem bagi agen yang kita buat. Kita merancangnya sebagai templat agar dapat membuat beberapa agen secara efisien jika diperlukan.
 
 Berikut contoh pesan sistem meta yang akan kita berikan kepada LLM:
 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Langkah 2: Buat perintah dasar
+#### Langkah 2: Buat prompt dasar
 
-Langkah berikutnya adalah membuat perintah dasar untuk menjelaskan Agen AI. Anda harus menyertakan peran agen, tugas yang akan diselesaikan agen, dan tanggung jawab lain dari agen.
+Langkah berikutnya adalah membuat prompt dasar untuk menjelaskan Agen AI. Anda harus menyertakan peran agen, tugas yang akan diselesaikan agen, serta tanggung jawab agen lainnya.
 
 Berikut contohnya:
 
@@ -59,9 +59,9 @@ You are a travel agent for Contoso Travel that is great at booking flights for c
 
 #### Langkah 3: Berikan Pesan Sistem Dasar kepada LLM
 
-Kini kita dapat mengoptimalkan pesan sistem ini dengan memberikan pesan sistem meta sebagai pesan sistem beserta pesan sistem dasar kita.
+Sekarang kita dapat mengoptimalkan pesan sistem ini dengan memberikan pesan sistem meta sebagai pesan sistem dan pesan sistem dasar kita.
 
-Ini akan menghasilkan pesan sistem yang dirancang lebih baik untuk memandu agen AI kita:
+Cara ini akan menghasilkan pesan sistem yang dirancang lebih baik untuk memandu agen AI kita:
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,53 +113,53 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Langkah 4: Lakukan Iterasi dan Penyempurnaan
+#### Langkah 4: Ulangi dan Sempurnakan
 
-Manfaat kerangka kerja pesan sistem ini adalah kemampuannya untuk mempermudah penskalaan pembuatan pesan sistem dari beberapa agen, sekaligus meningkatkan pesan sistem seiring waktu. Pesan sistem yang langsung berfungsi untuk seluruh kebutuhan Anda sejak percobaan pertama sangat jarang ditemukan. Kemampuan untuk melakukan sedikit penyesuaian dan penyempurnaan dengan mengubah pesan sistem dasar dan menjalankannya melalui sistem memungkinkan Anda membandingkan dan mengevaluasi hasil.
+Manfaat kerangka kerja pesan sistem ini adalah memudahkan penskalaan pembuatan pesan sistem untuk beberapa agen sekaligus memungkinkan Anda menyempurnakan pesan sistem dari waktu ke waktu. Jarang sekali pesan sistem langsung berfungsi untuk seluruh kasus penggunaan Anda pada percobaan pertama. Dengan melakukan perubahan kecil dan penyempurnaan pada pesan sistem dasar, lalu menjalankannya melalui sistem, Anda dapat membandingkan dan mengevaluasi hasilnya.
 
 ## Memahami Ancaman
 
-Untuk membangun agen AI yang tepercaya, penting untuk memahami dan mengurangi risiko serta ancaman terhadap agen AI Anda. Mari kita lihat beberapa dari berbagai ancaman terhadap agen AI dan cara merencanakan serta mempersiapkan diri dengan lebih baik untuk menghadapinya.
+Untuk membangun agen AI tepercaya, penting untuk memahami dan memitigasi risiko serta ancaman terhadap agen AI Anda. Mari kita lihat beberapa ancaman yang dihadapi agen AI dan cara membuat rencana serta persiapan yang lebih baik untuk menghadapinya.
 
 ![Memahami Ancaman](../../../translated_images/id/understanding-threats.89edeada8a97fc0f.webp)
 
 ### Tugas dan Instruksi
 
-**Deskripsi:** Penyerang berupaya mengubah instruksi atau tujuan agen AI melalui perintah atau manipulasi masukan.
+**Deskripsi:** Penyerang mencoba mengubah instruksi atau sasaran agen AI melalui prompt atau manipulasi input.
 
-**Mitigasi**: Jalankan pemeriksaan validasi dan filter masukan untuk mendeteksi perintah yang berpotensi berbahaya sebelum diproses oleh Agen AI. Karena serangan ini biasanya memerlukan interaksi yang sering dengan Agen, membatasi jumlah giliran dalam percakapan adalah cara lain untuk mencegah jenis serangan ini.
+**Mitigasi**: Jalankan pemeriksaan validasi dan filter input untuk mendeteksi prompt yang berpotensi berbahaya sebelum diproses oleh Agen AI. Karena serangan ini biasanya memerlukan interaksi berulang dengan Agen, membatasi jumlah giliran dalam percakapan juga merupakan cara untuk mencegah jenis serangan ini.
 
 ### Akses ke Sistem Kritis
 
-**Deskripsi**: Jika agen AI memiliki akses ke sistem dan layanan yang menyimpan data sensitif, penyerang dapat membobol komunikasi antara agen dan layanan tersebut. Serangan ini dapat dilakukan secara langsung atau berupa upaya tidak langsung untuk memperoleh informasi tentang sistem tersebut melalui agen.
+**Deskripsi**: Jika agen AI memiliki akses ke sistem dan layanan yang menyimpan data sensitif, penyerang dapat menyusupi komunikasi antara agen dan layanan tersebut. Serangan ini dapat dilakukan secara langsung atau melalui upaya tidak langsung untuk memperoleh informasi tentang sistem tersebut melalui agen.
 
-**Mitigasi**: Agen AI hanya boleh memiliki akses ke sistem yang benar-benar diperlukan untuk mencegah jenis serangan ini. Komunikasi antara agen dan sistem juga harus aman. Menerapkan autentikasi dan kontrol akses adalah cara lain untuk melindungi informasi ini.
+**Mitigasi**: Agen AI hanya boleh memiliki akses ke sistem yang benar-benar diperlukan untuk mencegah jenis serangan ini. Komunikasi antara agen dan sistem juga harus aman. Menerapkan autentikasi dan kontrol akses merupakan cara lain untuk melindungi informasi ini.
 
-### Kelebihan Beban Sumber Daya dan Layanan
+### Pembebanan Berlebih pada Sumber Daya dan Layanan
 
-**Deskripsi:** Agen AI dapat mengakses berbagai alat dan layanan untuk menyelesaikan tugas. Penyerang dapat memanfaatkan kemampuan ini untuk menyerang layanan tersebut dengan mengirimkan permintaan dalam jumlah besar melalui Agen AI, yang dapat mengakibatkan kegagalan sistem atau biaya tinggi.
+**Deskripsi:** Agen AI dapat mengakses berbagai alat dan layanan untuk menyelesaikan tugas. Penyerang dapat memanfaatkan kemampuan ini untuk menyerang layanan tersebut dengan mengirimkan permintaan dalam jumlah besar melalui Agen AI, yang dapat mengakibatkan kegagalan sistem atau biaya yang tinggi.
 
-**Mitigasi:** Terapkan kebijakan untuk membatasi jumlah permintaan yang dapat dibuat agen AI ke suatu layanan. Membatasi jumlah giliran percakapan dan permintaan kepada agen AI Anda adalah cara lain untuk mencegah jenis serangan ini.
+**Mitigasi:** Terapkan kebijakan untuk membatasi jumlah permintaan yang dapat dikirim agen AI ke suatu layanan. Membatasi jumlah giliran percakapan dan permintaan ke agen AI Anda juga merupakan cara untuk mencegah jenis serangan ini.
 
 ### Peracunan Basis Pengetahuan
 
-**Deskripsi:** Jenis serangan ini tidak menargetkan agen AI secara langsung, tetapi menargetkan basis pengetahuan dan layanan lain yang akan digunakan agen AI. Serangan ini dapat melibatkan perusakan data atau informasi yang akan digunakan agen AI untuk menyelesaikan tugas, sehingga menghasilkan respons yang bias atau tidak diinginkan bagi pengguna.
+**Deskripsi:** Jenis serangan ini tidak menargetkan agen AI secara langsung, melainkan basis pengetahuan dan layanan lain yang akan digunakan agen AI. Serangan ini dapat mencakup perusakan data atau informasi yang akan digunakan agen AI untuk menyelesaikan tugas, sehingga menghasilkan respons yang bias atau tidak diinginkan bagi pengguna.
 
 **Mitigasi:** Lakukan verifikasi rutin terhadap data yang akan digunakan agen AI dalam alur kerjanya. Pastikan akses ke data ini aman dan hanya dapat diubah oleh individu tepercaya untuk menghindari jenis serangan ini.
 
 ### Kesalahan Berantai
 
-**Deskripsi:** Agen AI mengakses berbagai alat dan layanan untuk menyelesaikan tugas. Kesalahan yang disebabkan oleh penyerang dapat mengakibatkan kegagalan pada sistem lain yang terhubung dengan agen AI, sehingga serangan menyebar lebih luas dan lebih sulit ditelusuri.
+**Deskripsi:** Agen AI mengakses berbagai alat dan layanan untuk menyelesaikan tugas. Kesalahan yang disebabkan oleh penyerang dapat mengakibatkan kegagalan pada sistem lain yang terhubung dengan agen AI, sehingga serangan meluas dan semakin sulit ditelusuri penyebabnya.
 
-**Mitigasi**: Salah satu cara untuk menghindarinya adalah dengan mengoperasikan Agen AI dalam lingkungan terbatas, seperti menjalankan tugas dalam kontainer Docker, guna mencegah serangan langsung terhadap sistem. Membuat mekanisme cadangan dan logika percobaan ulang ketika sistem tertentu merespons dengan kesalahan adalah cara lain untuk mencegah kegagalan sistem yang lebih luas.
+**Mitigasi**: Salah satu cara untuk menghindarinya adalah dengan menjalankan Agen AI di lingkungan terbatas, seperti melakukan tugas di dalam kontainer Docker, untuk mencegah serangan sistem secara langsung. Membuat mekanisme cadangan dan logika percobaan ulang ketika sistem tertentu memberikan respons kesalahan juga merupakan cara untuk mencegah kegagalan sistem yang lebih luas.
 
 ## Keterlibatan Manusia
 
-Cara efektif lainnya untuk membangun sistem Agen AI yang tepercaya adalah dengan melibatkan manusia. Hal ini menciptakan alur yang memungkinkan pengguna memberikan umpan balik kepada Agen selama proses berlangsung. Pengguna pada dasarnya bertindak sebagai agen dalam sistem multiagen dengan memberikan persetujuan atau menghentikan proses yang sedang berjalan.
+Cara efektif lainnya untuk membangun sistem Agen AI tepercaya adalah dengan melibatkan manusia. Hal ini menciptakan alur yang memungkinkan pengguna memberikan umpan balik kepada Agen selama proses berjalan. Pada dasarnya, pengguna berperan sebagai agen dalam sistem multiagen dengan memberikan persetujuan atau menghentikan proses yang sedang berjalan.
 
 ![Keterlibatan Manusia](../../../translated_images/id/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Berikut cuplikan kode yang menggunakan Microsoft Agent Framework untuk menunjukkan cara konsep ini diterapkan:
+Berikut cuplikan kode menggunakan Microsoft Agent Framework yang menunjukkan penerapan konsep ini:
 
 ```python
 import os
@@ -190,22 +190,22 @@ else:
 
 ## Kesimpulan
 
-Membangun agen AI yang tepercaya memerlukan desain yang cermat, langkah-langkah keamanan yang tangguh, dan iterasi berkelanjutan. Dengan menerapkan sistem perintah meta yang terstruktur, memahami potensi ancaman, dan menerapkan strategi mitigasi, pengembang dapat membuat agen AI yang aman sekaligus efektif. Selain itu, pendekatan yang melibatkan manusia memastikan agen AI tetap selaras dengan kebutuhan pengguna sekaligus meminimalkan risiko. Seiring AI terus berkembang, menjaga sikap proaktif terhadap keamanan, privasi, dan pertimbangan etis akan menjadi kunci untuk menumbuhkan kepercayaan dan keandalan dalam sistem yang didukung AI.
+Membangun agen AI tepercaya memerlukan rancangan yang cermat, langkah-langkah keamanan yang tangguh, dan penyempurnaan berkelanjutan. Dengan menerapkan sistem prompting meta yang terstruktur, memahami potensi ancaman, serta menggunakan strategi mitigasi, pengembang dapat membuat agen AI yang aman sekaligus efektif. Selain itu, pendekatan yang melibatkan manusia memastikan agen AI tetap selaras dengan kebutuhan pengguna sekaligus meminimalkan risiko. Seiring perkembangan AI, sikap proaktif terhadap keamanan, privasi, dan pertimbangan etis akan menjadi kunci untuk menumbuhkan kepercayaan dan keandalan dalam sistem berbasis AI.
 
 ## Contoh Kode
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Demonstrasi langkah demi langkah kerangka kerja pesan sistem perintah meta.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Demonstrasi langkah demi langkah kerangka kerja pesan sistem prompt meta.
 - [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Gerbang persetujuan sebelum tindakan, pengelompokan tingkat risiko, dan pencatatan audit untuk agen tepercaya.
 
-### Punya Pertanyaan Lain tentang Membangun Agen AI yang Tepercaya?
+### Punya Pertanyaan Lain tentang Membangun Agen AI Tepercaya?
 
-Bergabunglah dengan [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan pelajar lain, mengikuti jam konsultasi, dan mendapatkan jawaban atas pertanyaan Anda tentang Agen AI.
+Bergabunglah dengan [Discord Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) untuk bertemu dengan peserta lain, mengikuti jam konsultasi, dan mendapatkan jawaban atas pertanyaan Anda tentang Agen AI.
 
 ## Sumber Daya Tambahan
 
 - <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">AI yang Bertanggung Jawab untuk Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluasi dan observabilitas di Microsoft Foundry</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Pesan sistem keselamatan</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Pesan sistem keamanan</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Templat Penilaian Risiko</a>
 
 ## Pelajaran Sebelumnya

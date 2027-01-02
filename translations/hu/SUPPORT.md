@@ -1,24 +1,32 @@
-# TODO: Ennek a repónak a karbantartója még nem szerkesztette ezt a fájlt
+# TEENDŐ: A tárház karbantartója még nem szerkesztette ezt a fájlt
 
-**REPO TULAJDONOS**: Szeretnél Customer Service & Support (CSS) támogatást ehhez a termékhez/projekthez?
+**TÁRHÁZ TULAJDONOSA**: Szeretne ügyfélszolgálati és támogatási (CSS) támogatást ehhez a termékhez/projekthez?
 
-- **Nincs CSS támogatás:** Töltsd ki ezt a sablont azzal az információval, hogyan lehet hibákat bejelenteni és segítséget kérni.
-- **Igen, van CSS támogatás:** Tölts ki egy jelentkezési űrlapot a [aka.ms/onboardsupport](https://aka.ms/onboardsupport) címen. A CSS együtt fog működni veled, és segít meghatározni a következő lépéseket.
-- **Nem vagy biztos benne?** Töltsd ki az űrlapot úgy, mintha a válasz „Igen” lenne. A CSS segít majd dönteni.
+- **Nincs CSS-támogatás:** Töltse ki ezt a sablont azokkal az információkkal, amelyek leírják, hogyan lehet hibát bejelenteni és segítséget kérni.
+- **Van CSS-támogatás:** Töltse ki a felvételi űrlapot itt: [aka.ms/onboardsupport](https://aka.ms/onboardsupport). A CSS együttműködik Önnel, hogy/segítsen meghatározni a következő lépéseket.
+- **Nem biztos?** Töltse ki a felvételi űrlapot úgy, mintha a válasz „Igen” lenne. A CSS segít eldönteni.
 
-*Ezután távolítsd el ezt a címsort a SUPPORT.MD fájlból, mielőtt publikálnád a repót.*
+*Ezután távolítsa el ezt az első címsort a SUPPORT.MD fájlból a tárház közzététele előtt.*
 
 ## Támogatás
 
-## Hogyan lehet hibákat bejelenteni és segítséget kérni
+## Hibák bejelentése és segítségkérés  
 
-Ez a projekt a GitHub Issues-t használja hibák és funkciókérések nyomon követésére. Kérjük, keresd meg a már meglévő hibákat, mielőtt újakat jelentesz, hogy elkerüld a duplikációkat. Új hibák vagy funkciókérések esetén nyiss új Issue-t.
+Ez a projekt a GitHub Issues szolgáltatást használja a hibák és funkciókérések nyomon követésére. Kérjük, keressen rá a meglévő
+problémákra, mielőtt újat jelentene be, hogy elkerülje a duplikátumokat. Új problémák esetén jelentse be a hibát vagy
+funkciókérést új Issue-ként.
 
-Ha segítségre vagy kérdésre van szükséged a projekt használatával kapcsolatban, kérjük, **REPO KARBANTARTÓ: IDE ÍRD BE AZ ÚTMUTATÓT, HOGYAN LEHET KAPCSOLATBA LÉPNI A REPO TULAJDONOSOKKAL VAGY A KÖZÖSSÉGGEL SEGÍTSÉGÉRT. LEHET EZ EGY STACK OVERFLOW TAG VAGY MÁS CSATORNA. HOL FOGSZ SEGÍTENI AZ EMBEREKNEK?**.
+A projekt használatával kapcsolatos segítségért és kérdésekkel kérjük, **A TÁRHÁZ KARBANTARTÓJA: IDE SZÚRJA BE AZ UTASÍTÁSOKAT
+ARRÓL, HOGYAN VEHETI FEL A KAPCSOLATOT A TÁRHÁZ TULAJDONOSAIVAL VAGY A KÖZÖSSÉGGEL SEGÍTSÉGÉRT. EZ LEHET EGY STACK OVERFLOW-CÍMKE VAGY MÁS
+CSATORNA. HOL SEGÍT AZ EMBEREKNEK?**.
 
-## Microsoft támogatási irányelvek
+## A Microsoft támogatási szabályzata  
 
-A támogatás erre a **PROJEKTRE vagy TERMÉKRE** korlátozódik a fent felsorolt erőforrásokra.
+Ennek a **PROJEKTNEK vagy TERMÉKNEK** a támogatása a fent felsorolt erőforrásokra korlátozódik.
 
-**Jogi nyilatkozat**:  
-Ez a dokumentum az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Kritikus információk esetén professzionális emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

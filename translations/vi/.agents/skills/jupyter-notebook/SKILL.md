@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: Sử dụng khi người dùng yêu cầu tạo, dựng khung (scaffold), hoặc chỉnh
-  sửa các sổ tay Jupyter (`.ipynb`) cho các thí nghiệm, khám phá, hoặc hướng dẫn;
-  ưu tiên các mẫu đi kèm và chạy script trợ giúp `new_notebook.py` để tạo một sổ tay
-  khởi đầu sạch.
 ---
 # Kỹ năng Jupyter Notebook
 
-Tạo các sổ tay Jupyter sạch sẽ, có khả năng tái tạo cho hai chế độ chính:
+Tạo các notebook Jupyter gọn gàng, có thể tái lập cho hai mục đích chính:
 
-- Thí nghiệm và phân tích khám phá
-- Hướng dẫn và các bài hướng dẫn theo từng bước phục vụ giảng dạy
+- Thử nghiệm và phân tích khám phá
+- Hướng dẫn và bài trình bày phục vụ giảng dạy
 
-Ưu tiên sử dụng các mẫu đi kèm và script trợ giúp để có cấu trúc nhất quán và ít lỗi JSON hơn.
+Ưu tiên dùng các mẫu đi kèm và tập lệnh trợ giúp để có cấu trúc nhất quán và giảm lỗi JSON.
 
-## When to use
-- Create a new `.ipynb` notebook from scratch.
-- Convert rough notes or scripts into a structured notebook.
-- Refactor an existing notebook to be more reproducible and skimmable.
-- Build experiments or tutorials that will be read or re-run by other people.
+## Khi nào nên dùng
+- Tạo một `.ipynb` notebook mới từ đầu.
+- Chuyển ghi chú hoặc tập lệnh sơ bộ thành notebook có cấu trúc.
+- Tái cấu trúc notebook hiện có để dễ tái lập và dễ đọc lướt hơn.
+- Xây dựng thử nghiệm hoặc hướng dẫn dành cho người khác đọc hoặc chạy lại.
 
-## Decision tree
-- If the request is exploratory, analytical, or hypothesis-driven, choose `experiment`.
-- If the request is instructional, step-by-step, or audience-specific, choose `tutorial`.
-- If editing an existing notebook, treat it as a refactor: preserve intent and improve structure.
+## Cây quyết định
+- Nếu yêu cầu mang tính khám phá, phân tích hoặc dựa trên giả thuyết, hãy chọn `experiment`.
+- Nếu yêu cầu mang tính hướng dẫn, theo từng bước hoặc dành riêng cho một nhóm đối tượng, hãy chọn `tutorial`.
+- Nếu chỉnh sửa notebook hiện có, hãy xem đó là một lần tái cấu trúc: giữ nguyên mục đích và cải thiện cấu trúc.
 
-## Skill path (set once)
+## Đường dẫn kỹ năng (thiết lập một lần)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+Các kỹ năng dành riêng cho người dùng được cài đặt tại `$CODEX_HOME/skills` (mặc định: `~/.codex/skills`).
 
-## Workflow
-1. Xác định rõ ý định.
-Identify the notebook kind: `experiment` or `tutorial`.
-Capture the objective, audience, and what "done" looks like.
+## Quy trình làm việc
+1. Xác định rõ mục đích.
+Xác định loại notebook: `experiment` hoặc `tutorial`.
+Ghi lại mục tiêu, đối tượng và tiêu chí hoàn thành.
 
-2. Scaffold from the template.
-Use the helper script to avoid hand-authoring raw notebook JSON.
+2. Tạo khung từ mẫu.
+Dùng tập lệnh trợ giúp để tránh phải tự viết JSON thô cho notebook.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Fill the notebook with small, runnable steps.
-Keep each code cell focused on one step.
-Add short markdown cells that explain the purpose and expected result.
-Avoid large, noisy outputs when a short summary works.
+3. Điền nội dung notebook bằng các bước nhỏ, có thể chạy được.
+Mỗi ô mã chỉ nên tập trung vào một bước.
+Thêm các ô Markdown ngắn để giải thích mục đích và kết quả mong đợi.
+Tránh đầu ra lớn, nhiễu khi chỉ cần một bản tóm tắt ngắn.
 
-4. Apply the right pattern.
-For experiments, follow `references/experiment-patterns.md`.
-For tutorials, follow `references/tutorial-patterns.md`.
+4. Áp dụng mẫu phù hợp.
+Với thử nghiệm, hãy làm theo `references/experiment-patterns.md`.
+Với hướng dẫn, hãy làm theo `references/tutorial-patterns.md`.
 
-5. Edit safely when working with existing notebooks.
-Preserve the notebook structure; avoid reordering cells unless it improves the top-to-bottom story.
-Prefer targeted edits over full rewrites.
-If you must edit raw JSON, review `references/notebook-structure.md` first.
+5. Chỉnh sửa an toàn khi làm việc với notebook hiện có.
+Giữ nguyên cấu trúc notebook; tránh đổi thứ tự các ô, trừ khi việc đó giúp mạch nội dung từ đầu đến cuối tốt hơn.
+Ưu tiên chỉnh sửa có mục tiêu thay vì viết lại toàn bộ.
+Nếu phải chỉnh sửa JSON thô, trước tiên hãy xem lại `references/notebook-structure.md` trước tiên.
 
-6. Validate the result.
-Run the notebook top-to-bottom when the environment allows.
-If execution is not possible, say so explicitly and call out how to validate locally.
-Use the final pass checklist in `references/quality-checklist.md`.
+6. Xác thực kết quả.
+Chạy notebook từ đầu đến cuối nếu môi trường cho phép.
+Nếu không thể chạy, hãy nói rõ điều đó và nêu cách xác thực trên máy cục bộ.
+Dùng danh sách kiểm tra ở bước cuối trong `references/quality-checklist.md`.
 
-## Templates and helper script
-- Templates live in `assets/experiment-template.ipynb` and `assets/tutorial-template.ipynb`.
-- The helper script loads a template, updates the title cell, and writes a notebook.
+## Mẫu và tập lệnh trợ giúp
+- Các mẫu nằm trong `assets/experiment-template.ipynb` và `assets/tutorial-template.ipynb`.
+- Tập lệnh trợ giúp tải một mẫu, cập nhật ô tiêu đề và ghi notebook ra tệp.
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (được cài đặt mặc định: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+Đường dẫn tập lệnh:
+- `$JUPYTER_NOTEBOOK_CLI` (mặc định khi cài đặt: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Temp and output conventions
-- Use `tmp/jupyter-notebook/` for intermediate files; delete when done.
-- Write final artifacts under `output/jupyter-notebook/` when working in this repo.
-- Use stable, descriptive filenames (for example, `ablation-temperature.ipynb`).
+## Quy ước về tệp tạm và đầu ra
+- Dùng `tmp/jupyter-notebook/` cho các tệp trung gian; xóa chúng khi hoàn tất.
+- Ghi các sản phẩm cuối cùng vào `output/jupyter-notebook/` khi làm việc trong repo này.
+- Dùng tên tệp ổn định, có tính mô tả (ví dụ: `ablation-temperature.ipynb`).
 
-## Dependencies (install only when needed)
-Prefer `uv` for dependency management.
+## Các phần phụ thuộc (chỉ cài đặt khi cần)
+Ưu tiên `uv` để quản lý các phần phụ thuộc.
 
-Optional Python packages for local notebook execution:
+Các gói Python tùy chọn để chạy notebook trên máy cục bộ:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-The bundled scaffold script uses only the Python standard library and does not require extra dependencies.
+Tập lệnh tạo khung đi kèm chỉ dùng thư viện chuẩn của Python và không cần thêm phần phụ thuộc.
 
-## Environment
-No required environment variables.
+## Môi trường
+Không có biến môi trường bắt buộc.
 
-## Reference map
-- `references/experiment-patterns.md`: cấu trúc thí nghiệm và các quy tắc kinh nghiệm.
-- `references/tutorial-patterns.md`: cấu trúc hướng dẫn và luồng giảng dạy.
-- `references/notebook-structure.md`: cấu trúc JSON sổ tay và các quy tắc chỉnh sửa an toàn.
+## Bản đồ tham khảo
+- `references/experiment-patterns.md`: cấu trúc và kinh nghiệm thực tiễn cho thử nghiệm.
+- `references/tutorial-patterns.md`: cấu trúc hướng dẫn và mạch giảng dạy.
+- `references/notebook-structure.md`: cấu trúc JSON của notebook và quy tắc chỉnh sửa an toàn.
 - `references/quality-checklist.md`: danh sách kiểm tra xác thực cuối cùng.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Miễn trừ trách nhiệm:
-Văn bản này đã được dịch bằng dịch vụ dịch thuật AI Co-op Translator (https://github.com/Azure/co-op-translator). Mặc dù chúng tôi nỗ lực để đảm bảo độ chính xác, xin lưu ý rằng các bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ ban đầu nên được coi là nguồn chính thức. Đối với những thông tin quan trọng, nên nhờ dịch thuật viên chuyên nghiệp. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc diễn giải sai nào phát sinh từ việc sử dụng bản dịch này.
+**Tuyên bố miễn trừ trách nhiệm**:
+Tài liệu này đã được dịch bằng dịch vụ dịch thuật AI [Co-op Translator](https://github.com/Azure/co-op-translator). Mặc dù chúng tôi cố gắng đảm bảo độ chính xác, xin lưu ý rằng bản dịch tự động có thể chứa lỗi hoặc sai sót. Tài liệu gốc bằng ngôn ngữ gốc nên được coi là nguồn tin chính thức. Đối với thông tin quan trọng, nên sử dụng dịch vụ dịch thuật chuyên nghiệp bởi con người. Chúng tôi không chịu trách nhiệm về bất kỳ hiểu lầm hoặc giải thích sai nào phát sinh từ việc sử dụng bản dịch này.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

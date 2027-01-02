@@ -1,6 +1,6 @@
 [![Multi-Agent Design](../../../translated_images/en/lesson-9-thumbnail.38059e8af1a5b71d.webp)](https://youtu.be/His9R6gw6Ec?si=3_RMb8VprNvdLRhX)
 
-> _(Click the image above to view video of this lesson)_
+> _(Click the image above to view the video for this lesson)_
 # Metacognition in AI Agents
 
 ## Introduction
@@ -19,7 +19,7 @@ After completing this lesson, you'll be able to:
 
 ## Introduction to Metacognition
 
-Metacognition refers to the higher-order cognitive processes that involve thinking about one’s own thinking. For AI agents, this means being able to evaluate and adjust their actions based on self-awareness and past experiences. Metacognition, or "thinking about thinking," is an important concept in the development of agentic AI systems. It involves AI systems being aware of their own internal processes and being able to monitor, regulate, and adapt their behavior accordingly. Much like we do when we read the room or look at a problem. This self-awareness can help AI systems make better decisions, identify errors, and improve their performance over time- again linking back to the Turing test and the debate over whether AI is going to take over.
+Metacognition refers to higher-order cognitive processes that involve thinking about one’s own thinking. For AI agents, this means being able to evaluate and adjust their actions based on self-awareness and past experiences. Metacognition, or "thinking about thinking," is an important concept in the development of agentic AI systems. It involves AI systems being aware of their own internal processes and being able to monitor, regulate, and adapt their behavior accordingly. Much like we do when we read the room or look at a problem. This self-awareness can help AI systems make better decisions, identify errors, and improve their performance over time—again linking back to the Turing test and the debate over whether AI is going to take over.
 
 In the context of agentic AI systems, metacognition can help address several challenges, such as:
 - Transparency: Ensuring that AI systems can explain their reasoning and decisions.
@@ -27,13 +27,13 @@ In the context of agentic AI systems, metacognition can help address several cha
 - Adaptation: Allowing AI systems to adjust to new environments and changing conditions.
 - Perception: Improving the accuracy of AI systems in recognizing and interpreting data from their environment.
 
-### What is Metacognition?
+### What Is Metacognition?
 
 Metacognition, or "thinking about thinking," is a higher-order cognitive process that involves self-awareness and self-regulation of one's cognitive processes. In the realm of AI, metacognition empowers agents to evaluate and adapt their strategies and actions, leading to improved problem-solving and decision-making capabilities. By understanding metacognition, you can design AI agents that are not only more intelligent but also more adaptable and efficient. In true metacognition, you’d see the AI explicitly reasoning about its own reasoning.
 
 Example: “I prioritized cheaper flights because… I might be missing out on direct flights, so let me re-check.”.
 Keeping track of how or why it chose a certain route.
-- Noting that it made mistakes because it over-relied on user preferences from last time, so it modifies its decision-making strategy not just the final recommendation.
+- Noting that it made mistakes because it over-relied on user preferences from last time, so it modifies its decision-making strategy, not just the final recommendation.
 - Diagnosing patterns like, “Whenever I see the user mention ‘too crowded,’ I should not only remove certain attractions but also reflect that my method of picking ‘top attractions’ is flawed if I always rank by popularity.”
 
 ### Importance of Metacognition in AI Agents
@@ -58,11 +58,11 @@ Before diving into metacognitive processes, it's essential to understand the bas
 These components work together to create an "expertise unit" that can perform specific tasks.
 
 **Example**:
-Consider a travel agent, agent services that not only plans your holiday but also adjusts its path based on real-time data and past customer journey experiences.
+Consider a travel agent service that not only plans your holiday but also adjusts its approach based on real-time data and past customer journey experiences.
 
 ### Example: Metacognition in a Travel Agent Service
 
-Imagine you're designing a travel agent service powered by AI. This agent, "Travel Agent," assists users with planning their vacations. To incorporate metacognition, Travel Agents needs to evaluate and adjust its actions based on self-awareness and past experiences. Here's how metacognition could play a role:
+Imagine you're designing an AI-powered travel agent service. This agent, "Travel Agent," assists users with planning their vacations. To incorporate metacognition, Travel Agent needs to evaluate and adjust its actions based on self-awareness and past experiences. Here's how metacognition could play a role:
 
 #### Current Task
 
@@ -70,7 +70,7 @@ The current task is to help a user plan a trip to Paris.
 
 #### Steps to Complete the Task
 
-1. **Gather User Preferences**: Ask the user about their travel dates, budget, interests (e.g., museums, cuisine, shopping), and any specific requirements.
+1. **Gather User Preferences**: Ask the user about their travel dates, budget, and interests (e.g., museums, cuisine, shopping), as well as any specific requirements.
 2. **Retrieve Information**: Search for flight options, accommodations, attractions, and restaurants that match the user's preferences.
 3. **Generate Recommendations**: Provide a personalized itinerary with flight details, hotel reservations, and suggested activities.
 4. **Adjust Based on Feedback**: Ask the user for feedback on the recommendations and make necessary adjustments.
@@ -91,7 +91,7 @@ Travel Agent uses metacognition to evaluate its performance and learn from past 
 
 #### Practical Developer Example
 
-Here's a simplified example of how Travel Agents code might look when incorporating metacognition:
+Here's a simplified example of what Travel Agent's code might look like when incorporating metacognition:
 
 ```python
 class Travel_Agent:
@@ -242,9 +242,9 @@ travel_agent.adjust_based_on_feedback(feedback)
 
 ## 3. Corrective RAG System
 
-Firstly let's start by understanding the difference between RAG Tool and Pre-emptive Context Load
+First, let's start by understanding the difference between a RAG tool and pre-emptive context loading
 
-![RAG vs Context Loading](../../../translated_images/en/rag-vs-context.9eae588520c00921.webp)
+![RAG vs. Context Loading](../../../translated_images/en/rag-vs-context.9eae588520c00921.webp)
 
 ### Retrieval-Augmented Generation (RAG)
 
@@ -332,7 +332,7 @@ This involves:
            preferences["avoid"] = feedback["disliked"]
        ```
 
-   - **Tool**: Travel Agent uses algorithms to rank and filter new search results, emphasizing the relevance based on user feedback.
+   - **Tool**: Travel Agent uses algorithms to rank and filter new search results, emphasizing relevance based on user feedback.
      - Example:
 
        ```python
@@ -1323,9 +1323,9 @@ A data analysis agent:
 
 By leveraging SQL as part of the Retrieval-Augmented Generation (RAG) technique, AI agents like Travel Agent can dynamically retrieve and utilize relevant data to provide accurate and personalized recommendations.
 
-### Example of Metacongition
+### Example of Metacognition
 
-So to demonstrate an implementation of metacongition, let's create a simple agent that *reflects on its decision-making process* while solving a problem. For this example, we'll build a system where an agent tries to optimize the choice of a hotel, but then evaluates its own reasoning and adjusts its strategy when it makes errors or suboptimal choices.
+So to demonstrate an implementation of metacognition, let's create a simple agent that *reflects on its decision-making process* while solving a problem. For this example, we'll build a system where an agent tries to optimize the choice of a hotel, but then evaluates its own reasoning and adjusts its strategy when it makes errors or suboptimal choices.
 
 We'll simulate this using a basic example where the agent selects hotels based on a combination of price and quality, but it will "reflect" on its decisions and adjust accordingly.
 
@@ -1411,11 +1411,11 @@ adjusted_recommendation = agent.recommend_hotel(hotels, 'highest_quality')
 print(f"Adjusted hotel recommendation (highest_quality): {adjusted_recommendation['name']}")
 ```
 
-#### Agents Metacognition Abilities
+#### Agents' Metacognitive Abilities
 
 The key here is the agent's ability to:
 - Evaluate its previous choices and decision-making process.
-- Adjust its strategy based on that reflection i.e., metacognition in action.
+- Adjust its strategy based on that reflection, i.e., metacognition in action.
 
 This is a simple form of metacognition where the system is capable of adjusting its reasoning process based on internal feedback.
 

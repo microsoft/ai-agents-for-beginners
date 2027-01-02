@@ -1,6 +1,6 @@
-# 回應 API 速查表（Python + Azure OpenAI）
+# Responses API 速查表 (Python + Azure OpenAI)
 
-> 以下所有程式碼片段均假設 `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` 且 `client` 已初始化（請參閱客戶端設置）。
+> 以下所有程式碼片段均假設 `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` 及 `client` 已經初始化 (請參閱用戶端設定).
 
 ## 基本請求
 ```python
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## 客戶端設置 — EntraID（推薦）
+## 用戶端設定 — EntraID (建議)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## 客戶端設置 — API 金鑰
+## 用戶端設定 — API 金鑰
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## 非同步客戶端設置 — EntraID
+## 非同步用戶端設定 — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## 非同步客戶端設置 — 明確指定租戶的 EntraID（多租戶）
+## 非同步用戶端設定 — 明確指定租用戶的 EntraID (多租用戶)
 
-當 Azure OpenAI 資源位於與預設不同的 <strong>租戶</strong> 時，請明確將 `tenant_id` 傳入憑證。這在開發/測試場景中很常見，因為開發者的主租戶可能與資源租戶不同。
+當 Azure OpenAI 資源位於 <strong>不同租用戶</strong> 時，請明確將 `tenant_id` 傳遞給憑證。這在開發和/測試情境中很常見，因為開發者的主租用戶與資源租用戶不同。
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# 用於生產環境的 ManagedIdentityCredential（Azure 容器應用、應用服務等）
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # 使用者指派的託管身份
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# 用於本地開發的 AzureDeveloperCliCredential — 明確的 tenant_id 非常重要
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# 鏈：首先嘗試託管身份，如失敗則回退至 azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## 非同步客戶端遷移 — 之前/之後
+## 非同步用戶端遷移 — 遷移前/遷移後
 
-之前（已棄用）：
+遷移前 (已棄用):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -114,7 +114,7 @@ resp = await client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-之後：
+遷移後：
 ```python
 from openai import AsyncOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## 完全同步遷移 — 之前/之後
+## 完整同步遷移 — 遷移前/遷移後
 
-之前（舊版 — Azure OpenAI 聊天完成）：
+遷移前 (舊版 — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-之後（回應 API — Azure OpenAI v1 端點）：
+遷移後 (Responses API — Azure OpenAI v1 端點):
 ```python
 from openai import OpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## 流式傳輸（同步）
+## 串流 (同步)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # 末尾有新行
+        print()  # newline at end
 ```
 
-## 流式傳輸（非同步）
+## 串流 (非同步)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## 網頁應用流式傳輸 — 後端至前端格式
+## 網頁應用程式串流 — 後端至前端的資料格式
 
-在將流式 SSE/JSONL 的網頁應用遷移到前端時，<strong>後端序列化格式</strong>會變更。請設計新的後端輸出以保留前端現有的存取模式，讓前端無需更改。
+將串流 SSE/JSONL 傳送至前端的網頁應用程式遷移時， <strong>後端序列化格式</strong> 會有所改變。設計新的後端輸出時，應保留前端現有的存取方式，讓前端無須作出任何更改。
 
-<strong>之前</strong> — 聊天完成的後端通常序列化每個區塊的 `choices[0]` 字典：
+<strong>遷移前</strong> — Chat Completions 後端通常會將每個區塊的 `choices[0]` dict：
 ```python
-# 舊版：每個區塊序列化的完整選擇字典
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-前端讀取：`response.delta.content`（深入選項物件的深層路徑）。
+前端讀取： `response.delta.content` (choice 物件中的深層路徑).
 
-<strong>之後</strong> — 回應 API 的後端輸出為簡化形狀，保留相同的前端存取路徑：
+<strong>遷移後</strong> — Responses API 後端會輸出精簡格式，並保留相同的前端存取路徑：
 ```python
-# 新增：只發送前端所需要的內容
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-前端仍然讀取 `response.delta.content` — <strong>無需更改前端</strong>。
+前端仍會讀取 `response.delta.content` — <strong>無須更改前端</strong>.
 
-> <strong>關鍵見解</strong>：回應 API 流式傳輸的形狀（`event.type` + `event.delta`）本質上不同於聊天完成（`chunk.choices[0].delta.content`）。但您的後端到前端協議由您定義。調整後端輸出以符合前端已有的需求。
+> <strong>重要提示</strong>: Responses API 的串流格式 (`event.type` + `event.delta`) 與 Chat Completions 有根本上的不同 (`chunk.choices[0].delta.content`)。但後端至前端的合約由你定義。請調整後端輸出格式，以符合前端現有的預期。
 
-## 流式傳輸事件序列
+## 串流事件順序
 
-當 `stream: true` 時，API 會依序發出以下事件：
-1. `response.created` – 已初始化回應物件
-2. `response.in_progress` – 開始生成
-3. `response.output_item.added` – 新增輸出項目
-4. `response.content_part.added` – 開始內容部分
-5. `response.output_text.delta` – 文字區塊（多個，每個都有 `delta: string`）
-6. `response.output_text.done` – 完成文字生成
-7. `response.content_part.done` – 內容部分完成
-8. `response.output_item.done` – 輸出項目完成
-9. `response.completed` – 回應完整
+當 `stream: true`時，API 會依以下順序發出事件：
+1. `response.created` – 回應物件已初始化
+2. `response.in_progress` – 生成已開始
+3. `response.output_item.added` – 輸出項目已建立
+4. `response.content_part.added` – 內容部分已開始
+5. `response.output_text.delta` – 文字區塊 (多個，每個都包含 `delta: string`)
+6. `response.output_text.done` – 文字生成已完成
+7. `response.content_part.done` – 內容部分已完成
+8. `response.output_item.done` – 輸出項目已完成
+9. `response.completed` – 整個回應已完成
 
-對於基本的文字流式傳輸，只需處理 `response.output_text.delta`（文字區塊）和 `response.completed`（結束）。
+對於基本文字串流，只需處理 `response.output_text.delta` (文字區塊的事件) 及 `response.completed` (完成事件).
 
-## 網頁應用中的流式錯誤處理
+## 網頁應用程式中的串流錯誤處理
 
-在網頁應用中流式傳輸時，請將非同步迭代包裹在 `try/except` 中，並以 JSON 方式產生錯誤，讓前端能優雅顯示（例如速率限制、臨時失敗）：
+在網頁應用程式中進行串流時，請將非同步迭代包在 `try/except` 中，並以 JSON 格式傳回錯誤，讓前端能妥善顯示錯誤 (例如速率限制、暫時性故障):
 
 ```python
 @stream_with_context
@@ -272,17 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
+> <strong>為何這很重要</strong>: Azure OpenAI 會在速率限制時傳回 `429 Too Many Requests` 。若沒有 `try/except`，串流回應會無聲地中斷。加入後，前端便會收到 `{"error": "Too Many Requests"}` 並可顯示重試提示。
 
-> <strong>為何這很重要</strong>：Azure OpenAI 在速率限制時會返回 `429 Too Many Requests`。如果沒有 `try/except`，串流回應會靜默失效。加上它後，前端會收到 `{"error": "Too Many Requests"}`，並可顯示重試提示。
+## 串流事件類型 (Python SDK)
 
-## 串流事件類型（Python SDK）
-
-- `ResponseTextDeltaEvent`：`type='response.output_text.delta'`，`delta: str`
-- `ResponseCompletedEvent`：`type='response.completed'`，`response: Response`
+- `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
+- `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
 ## 對話格式
 ```python
-# Responses API 支援透過輸入陣列的對話格式
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -294,11 +293,11 @@ response = client.responses.create(
 print(response.output_text)
 ```
 
-## 內容過濾錯誤處理
+## 內容篩選錯誤處理
 
-錯誤主體結構從 Chat Completions 變更為 Responses API。
+錯誤主體的結構已由 Chat Completions 格式改為 Responses API 格式。
 
-之前（Chat Completions）：
+遷移前 (Chat Completions):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -306,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-之後（Responses API）：
+遷移後 (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -315,11 +314,11 @@ except openai.APIError as error:
 ```
 
 主要差異：
-- `innererror` 包裝已<strong>移除</strong> — 內容過濾詳情現在位於 `error.body` 的頂層。
-- `content_filter_result`（單數）→ `content_filters`（複數陣列），包含每項的 `content_filter_results`（複數）。
-- `content_filters` 中的每個條目都包括 `blocked`、`source_type` 以及帶有各類別細節（`jailbreak`、`hate`、`sexual`、`violence`、`self_harm`）的 `content_filter_results`。
+- `innererror` wrapper 已 <strong>移除</strong> — 內容篩選詳細資料現在位於 `error.body`.
+- `content_filter_result` (單數) → `content_filters` (複數陣列) 當中，包含 `content_filter_results` (複數) 欄位，並位於每個項目內。
+- 中的每個項目 `content_filters` 都包含 `blocked`, `source_type`，以及 `content_filter_results` 各類別的詳細資料 (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-完整 Responses API 內容過濾錯誤主體格式：
+完整的 Responses API 內容篩選錯誤主體格式：
 ```json
 {
   "message": "The response was filtered...",
@@ -342,11 +341,11 @@ except openai.APIError as error:
 }
 ```
 
-## 原始 HTTP 遷移（requests/httpx）
+## 原始 HTTP 遷移 (requests/httpx)
 
-如果應用程式直接呼叫 Azure OpenAI REST 而非使用 SDK：
+如果應用程式直接呼叫 Azure OpenAI REST API，而非使用 SDK：
 
-之前（Chat Completions）：
+遷移前 (Chat Completions):
 ```python
 endpoint = f"{azure_endpoint}/openai/deployments/{deployment}/chat/completions?api-version=2024-03-01-preview"
 data = {
@@ -358,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-之後（Responses API）：
+遷移後 (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -372,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> <strong>注意</strong>：`output_text` 是 Python SDK 中 `Response` 物件的便利屬性。原始 REST JSON 回應並沒有頂層 `output_text` 欄位 — 該文本位於 `output[0].content[0].text`。
+> <strong>注意</strong>: `output_text` 是 Python SDK 的 `Response` 物件上的便利屬性。原始 REST JSON 回應沒有頂層的 `output_text` 欄位 — 文字位於 `output[0].content[0].text`.
 
 ## 多輪對話
 ```python
-# 使用 Responses API 建立對話
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -388,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# 將助理的回應加入對話
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# 繼續對話
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -402,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-內容型多輪（明確 `input_text`/`output_text`）：
+含內容類型的多輪對話 (明確 `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -413,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### 透過 `previous_response_id` 進行多輪（替代方法）
+### 透過以下方式進行多輪對話： `previous_response_id` (替代方案)
 
-你可以使用 `previous_response_id` 在伺服器端串接回應，而非自己管理對話陣列。API 會儲存每個回應並自動加上先前回合。
-
-
+你可以串接回應，而不必自行管理對話陣列
+在伺服器端使用 `previous_response_id`。API 會儲存每個回應，並
+自動在前面加上先前的對話輪次。
 
 ```python
-# 第一次回合
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# 後續回合 — 只需傳送新的用戶訊息 + 之前的回應編號
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -436,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**何時使用何者：**
+**如何選擇:**
 
-| 方法 | 優點 | 缺點 |
+| 方式 | 優點 | 缺點 |
 |---|---|---|
-| `input` 陣列（手動） | 完全控制歷史；可裁剪/摘要；不需伺服器端儲存（`store=False`） | 代碼較多；需自行管理陣列 |
-| `previous_response_id` | 代碼較簡單；自動串接 | 需要 `store=True`（預設）；對話儲存在伺服器端；回合間無法修改歷史 |
+| `input` 陣列 (手動) | 完全掌控對話記錄；可裁剪/或摘要；無須伺服器端儲存 (`store=False`) | 程式碼較多；需要自行管理陣列 |
+| `previous_response_id` | 程式碼較簡單；自動串接 | 需要 `store=True` (預設設定)；對話儲存於伺服器端；無法在不同輪次之間修改對話記錄 |
 
-> **遷移說明：** 大多數 Chat Completions 應用已自己管理訊息陣列，故轉為 `input` 陣列為最直接的 1:1 遷移。新代碼或無需操作對話歷史時使用 `previous_response_id`。
+> **遷移說明:** 大多數 Chat Completions 應用程式已自行管理訊息陣列，因此轉換為 `input` 陣列是較直接的一對一遷移方式。新程式碼或不需要操作對話記錄時，請使用 `previous_response_id` 。
 
-## O 系列推理模型（o1, o3-mini, o3, o4-mini）
+## O 系列推理模型 (o1、o3-mini、o3、o4-mini)
 
-O 系列模型在遷移至 Responses API 時有獨特的參數限制。
+將 O 系列模型遷移至 Responses API 時，參數有其獨特限制。
 
-### o 系列參數對應
+### O 系列的參數對應
 
-| Chat Completions（o 系列） | Responses API | 備註 |
+| Chat Completions (O 系列) | Responses API | 備註 |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | 設置高（4096+）— 推理令牌計入限制 |
-| `reasoning_effort` | `reasoning.effort` | 若存在則保持不變（低/中/高） |
-| `temperature` | 移除或設置為 `1` | O 系列僅接受 `1` |
-| `top_p` | 移除 | O 系列不支持 |
-| `seed` | 移除 | Responses API 不支持 |
+| `max_completion_tokens` | `max_output_tokens` | 設為較高值 (4096+) — 推理 token 會計入上限 |
+| `reasoning_effort` | `reasoning.effort` | 如有設定，則保留原值 (低/中/高) |
+| `temperature` | 移除或設為 `1` | O 系列只接受 `1` |
+| `top_p` | 移除 | O 系列不支援 |
+| `seed` | 移除 | Responses API 不支援 |
 
-### O 系列前後差異
+### O 系列遷移前/遷移後
 
-前（使用 Chat Completions 和 o 系列）：
+遷移前 (搭配 O 系列的 Chat Completions):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -472,7 +471,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-後（Responses API）：
+遷移後 (Responses API):
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -484,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> <strong>注意</strong>：O 系列模型在推理過程中可能會緩衝輸出，然後才發出文本增量。串流仍然有效，但第一個 `response.output_text.delta` 事件可能會比 GPT 模型晚些到達。
+> <strong>注意</strong>: O 系列模型可能會在推理期間緩衝輸出，之後才發出文字增量。串流仍可正常運作，但第一個 `response.output_text.delta` 事件可能會比 GPT 模型延遲更久才到達。
 
-## 訪問推理令牌
+## 存取推理 token
 ```python
-# 推理模型使用內部推理 — 你可以看到使用了多少推理代幣
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -500,7 +499,7 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> <strong>重要</strong>：請使用 `max_output_tokens=1000`（而非 50–200）以考慮推理模型的內部推理過程。模型在生成最終輸出前會在內部使用推理令牌。
+> <strong>重要</strong>: 請使用 `max_output_tokens=1000` (而非 50–200) 以計入推理模型的內部推理過程。模型會先在內部使用推理 token，然後才生成最終輸出。
 
 ## 結構化輸出 — JSON Schema
 ```python
@@ -530,23 +529,23 @@ print(data["answer"])
 
 ## 工具使用
 
-- 在 `tools` 中定義函數要採用 **flat Responses API 格式** — `name`、`description` 和 `parameters` 位於頂層（不嵌套在 `function` 下面）。
-- 當模型要求調用工具時，在您的應用中執行該工具，並將工具結果作為 `function_call_output` 項目放入下一次請求的 `input` 中。
-- 保持 schema 最簡；執行前先驗證輸入。
-- 使用 `strict: true` 時，所有屬性必須列在 `required` 中，且必須設置 `additionalProperties: false`。
+- 在 `tools` 中定義函式，並使用 **扁平的 Responses API 格式** — `name`, `description`，並將 `parameters` 放在頂層 (而非巢狀於 `function`).
+- 模型要求呼叫工具時，請在應用程式中執行該工具，並在下一個請求中將工具結果作為 `function_call_output` 項目加入 `input`.
+- 請盡量精簡結構描述；執行前先驗證輸入。
+- 使用 `strict: true`時，所有屬性都必須列在 `required` 中，而且 `additionalProperties: false` 是必需項目。
 
-> **⚠️ `pydantic_function_tool()` 不兼容**：`openai.pydantic_function_tool()` 助手仍會生成舊的 Chat Completions 嵌套格式（`{"type": "function", "function": {"name": ...}}`）。不要與 `responses.create()` 一起使用。請手動定義工具 schema 或寫個包裝器將輸出平坦化。
+> **⚠️ `pydantic_function_tool()` 不相容**: 該 `openai.pydantic_function_tool()` 輔助程式仍會產生舊版 Chat Completions 巢狀格式 (`{"type": "function", "function": {"name": ...}}`)。請勿將其用於 `responses.create()`。請手動定義工具結構描述，或編寫包裝程式將輸出扁平化。
 
 ### 工具定義格式
 
-Responses API 使用 <strong>扁平</strong> 工具格式 — `name`、`description`、`parameters` 位於頂層鍵（不嵌套在 `function` 下）。
+Responses API 使用 <strong>扁平</strong> 工具格式 — `name`, `description`, `parameters` 是頂層索引鍵 (而非巢狀於 `function`).
 
-**之前（Chat Completions — 嵌套）：**
+**遷移前 (Chat Completions — 巢狀格式):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**之後（Responses API — 扁平）：**
+**遷移後 (Responses API — 扁平格式):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
@@ -581,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-使用 `strict: true`（schema 強制）：
+使用 `strict: true` (結構描述強制執行):
 ```python
 tools = [
     {
@@ -594,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # 所有屬性必須列出
-            "additionalProperties": False,   # 嚴格模式下必須要求
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### 工具調用來回（執行並返回結果）
+### 工具呼叫往返流程 (執行並傳回結果)
 
-當模型請求調用工具時，使用 `response.output` 項目 + `function_call_output` — <strong>不要</strong>使用 Chat Completions 的 `role: assistant` + `role: tool` 模式。
+模型要求呼叫工具時，請使用 `response.output` 項目及 `function_call_output` — <strong>而非</strong> Chat Completions 的 `role: assistant` + `role: tool` 模式。
 
 ```python
 import json
@@ -619,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # 將模型的 function_call 項目加入對話
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # 執行每個工具並加入結果
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -631,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # 使用工具結果取得最終回應
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### 少量示例工具調用
+### 少樣本工具呼叫範例
 
-在 `input` 中提供少量示例的工具調用時，使用 `function_call` 和 `function_call_output` 項目。ID 必須以 `fc_` 開頭。
+在 `input`中提供工具呼叫的少樣本範例時，請使用 `function_call` 及 `function_call_output` 項目。ID 必須以 `fc_`.
 
 ```python
 messages = [
@@ -663,7 +662,7 @@ messages = [
 ```
 
 ```python
-# 內置網頁搜索示例
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -675,9 +674,9 @@ print(resp.output_text)
 
 ## 圖像輸入
 
-圖像內容項目類型由 `image_url` 改為 `input_image`，且 URL 從嵌套對象變為扁平字符串。
+圖像內容項目的類型會由 `image_url` 改為 `input_image`，而 URL 亦會由巢狀物件改為扁平字串。
 
-### 圖像輸入 — 之前（Chat Completions）
+### 圖像輸入 — 遷移前 (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -698,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### 圖像輸入 — 之後（Responses API，URL）
+### 圖像輸入 — 遷移後 (Responses API，URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -720,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### 圖像輸入 — 之後（Responses API，base64）
+### 圖像輸入 — 遷移後 (Responses API，base64)
 ```python
 import base64
 
@@ -750,21 +749,21 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> <strong>關鍵改動</strong>： (1) `"type": "image_url"` → `"type": "input_image"`，(2) `"image_url": {"url": "..."}`（嵌套對象）→ `"image_url": "..."`（扁平字符串—HTTPS URL 或 `data:image/...;base64,...` 資料 URI），(3) `"type": "text"` → `"type": "input_text"`。
+> <strong>主要變更</strong>: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (巢狀物件) → `"image_url": "..."` (扁平字串 — HTTPS URL 或 `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
 
 ## Microsoft Agent Framework (MAF) 遷移
 
-**先檢查您的 MAF 版本** — 遷移取決於您使用的是 MAF 1.0.0+ 還是之前的 beta/rc 版本。
+**請先檢查 MAF 版本** — 遷移方式取決於你使用的是 MAF 1.0.0+，還是 1.0.0 之前的 beta/rc。
 
-查詢方式：`python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+檢查方法： `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-在 MAF 1.0.0+ 中，`OpenAIChatClient` **已經使用 Responses API** — 不需要遷移。
+在 MAF 1.0.0+ 中， `OpenAIChatClient` **已使用 Responses API** — 無須遷移。
 
-如果程式碼庫使用的是舊的 `OpenAIChatCompletionClient`（使用 `chat.completions.create`），請替換為 `OpenAIChatClient`：
+如果程式碼庫使用舊版 `OpenAIChatCompletionClient` (（使用 `chat.completions.create`)），請將其替換為 `OpenAIChatClient`:
 
-之前：
+遷移前：
 ```python
 from agent_framework.openai import OpenAIChatCompletionClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -779,7 +778,7 @@ client = OpenAIChatCompletionClient(
 )
 ```
 
-之後：
+遷移後：
 ```python
 from agent_framework.openai import OpenAIChatClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -794,17 +793,17 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF 1.0.0 之前（beta/rc 版本）
+### MAF 1.0.0 之前的版本 (beta/rc 版本)
 
-在 1.0.0 之前的 MAF 中，`OpenAIChatClient` 使用了 Chat Completions。請升級至 `agent-framework-openai>=1.0.0`，該版本中 `OpenAIChatClient` 預設使用 Responses API。
+在 MAF 1.0.0 之前的版本中， `OpenAIChatClient` 使用 Chat Completions。請升級至 `agent-framework-openai>=1.0.0` ，其中 `OpenAIChatClient` 預設使用 Responses API。
 
-> <strong>注意</strong>：`Agent`、`MCPStreamableHTTPTool` 以及其他 MAF API 保持不變 — 只有客戶端類的導入和實例化方式改變。
+> <strong>注意</strong>: ，以及其他 MAF API 均維持不變 — 只有用戶端類別的匯入及實例化方式有所更改。 `Agent`, `MCPStreamableHTTPTool`等等
 
 ## LangChain (`langchain-openai`) 遷移
 
-在 `ChatOpenAI()` 中新增 `use_responses_api=True`。同時將訊息內容的存取從 `.content` 改為 `.text`。
+加入 `use_responses_api=True` 至 `ChatOpenAI()`。另外，請將訊息內容的存取方式由 `.content` 改為 `.text`.
 
-之前：
+遷移前：
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -820,12 +819,12 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... 代理調用 ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
 
-之後：
+遷移後：
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -842,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... 代理調用 ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> <strong>關鍵改動</strong>： (1) 建構子中加入 `use_responses_api=True`，(2) 對回應訊息使用 `.text` 取代 `.content`。
+> <strong>主要變更</strong>: (1) `use_responses_api=True` 在建構函式中，在 (2) `.content` → `.text` 在回應訊息上。
 
 ---
 

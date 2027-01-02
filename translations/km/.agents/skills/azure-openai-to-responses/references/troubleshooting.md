@@ -1,84 +1,83 @@
-# ការដោះស្រាយបញ្ហា, តារាងហានិភ័យ និងចំណុចប្រយ័ត្ន
+# ការដោះស្រាយបញ្ហា តារាងហានិភ័យ និងចំណុចគួរប្រុងប្រយ័ត្ន
 
-## ការដោះស្រាយបញ្ហា 400s
+## ការដោះស្រាយបញ្ហា 400
 
-| កំហុស | ការជួសជុល |
+| កំហុស | ដំណោះស្រាយ |
 |-------|-----|
-| `missing_required_parameter: tools[0].name` | ការកំណត់ឧបករណ៍ប្រើទម្រង់ nested ចាស់ Chat Completions | បង្រួមពី `{"type": "function", "function": {"name": ...}}` ទៅជា `{"type": "function", "name": ..., "parameters": ...}` — ឈ្មោះ, ពណ៌នា, ជំហានប៉ារ៉ាម៉ែត្រត្រូវបានដាក់នៅកម្រិតលើ |
-| `unknown_parameter: input[N].tool_calls` | លទ្ធផលឧបករណ៍ multi-turn ប្រើទម្រង់ចាស់ Chat Completions | ជំនួស `{"role": "assistant", "tool_calls": [...]}` + `{"role": "tool", ...}` ជាធាតុ `response.output` + `{"type": "function_call_output", "call_id": ..., "output": ...}` |
-| `invalid_function_parameters: 'required' is required` | ឧបករណ៍ `strict: true` ខ្វះអារៀក `required` | នៅពេល `strict: true`, លក្ខណៈទាំងអស់ត្រូវតែបញ្ជាក់ក្នុង `required` ហើយតំរូវបន្ថែម `additionalProperties: false` |
-| `invalid_function_parameters: 'additionalProperties' is required` | ឧបករណ៍ `strict: true` ខ្វះ `additionalProperties: false` | បន្ថែម `"additionalProperties": false` ទៅក្នុងវត្ថុ parameters |
-| `invalid input[N].id: Expected an ID that begins with 'fc'` | លេខសម្គាល់ function_call few-shot មាន prefix ខុស | លេខសម្គាល់ function_call ត្រូវចាប់ផ្តើមជាមួយ `fc_` (ឧ. `fc_example1`), មិនមែន `call_` ទេ |
-| `missing_required_parameter: text.format.name` | បន្ថែមសោ `"name"` ទៅ dict ទ្រង់ទ្រាយ (ឧ. `"name": "Output"`) |
-| `invalid_type: text.format` | ធានា `text.format` ជា dict ដែលមានសោ `type`, `name`, `strict`, `schema` — មិនមែនជាសរសេរទេ |
-| `invalid input content type` | ប្រើប្រភេទខ្លឹមសារ `input_text`/`output_text` ជំពូក Chat `text` |
-| `invalid input content type` (រូបភាព) | ប្រភេទខ្លឹមសាររូបភាពនៅតែប្រើ `"type": "image_url"` | ប្តូរទៅជា `"type": "input_image"` |
-| `Expected object, got string` លើ `image_url` | `image_url` នៅតែជាវត្ថុ nested `{"url": "..."}` | បង្រួមជាសរសេរធម្មតា: `"image_url": "https://..."` ឬ `"image_url": "data:image/...;base64,..."` |
-| `integer below minimum value` សម្រាប់ `max_output_tokens` | តំលៃទាបជាង **16** នៅលើ Azure OpenAI។ ប្រើ 50+ សម្រាប់តេស្ត, 1000+ សម្រាប់ផលិតកម្ម។ |
-| `429 Too Many Requests` ពេលបញ្ជូនបណ្តាយ | កំណត់អត្រា។ ប្រើ try/except ជុំវិញការបញ្ជូនបណ្តាយ, ផ្ដល់ JSON ផ្ទាល់ខ្លួនទៅ frontend, អនុវត្ត backoff/retry។ |
-| `KeyError: 'innererror'` លើកំហុសចម្រៀងខ្លឹមសារ | រចនាសម្ព័ន្ធ error body ក្នុង Responses API ផ្លាស់ប្តូរ | Chat Completions ប្រើ `error.body["innererror"]["content_filter_result"]`; Responses API ប្រើ `error.body["content_filters"][0]["content_filter_results"]` (ជាច្រើនក្នុង array). ប្តូរទាំងអស់នៃការចូលប្រើ `innererror`។ |
+| `missing_required_parameter: tools[0].name` | និយមន័យឧបករណ៍ប្រើទម្រង់ nested ចាស់របស់ Chat Completions | បម្លែងទម្រង់ពី `{"type": "function", "function": {"name": ...}}` ទៅជា `{"type": "function", "name": ..., "parameters": ...}` — name, description និង parameters ស្ថិតនៅកម្រិតកំពូល |
+| `unknown_parameter: input[N].tool_calls` | លទ្ធផលឧបករណ៍ច្រើនវេនប្រើទម្រង់ចាស់របស់ Chat Completions | ប្ដូរ `{"role": "assistant", "tool_calls": [...]}` + `{"role": "tool", ...}` ជាមួយ `response.output` items បូកនឹង `{"type": "function_call_output", "call_id": ..., "output": ...}` |
+| `invalid_function_parameters: 'required' is required` | `strict: true` tool បាត់ `required` array | នៅពេល `strict: true`លក្ខណៈសម្បត្តិទាំងអស់ត្រូវតែរាយក្នុង `required` ហើយ `additionalProperties: false` ត្រូវកំណត់ជា |
+| `invalid_function_parameters: 'additionalProperties' is required` | `strict: true` tool បាត់ `additionalProperties: false` | បន្ថែម `"additionalProperties": false` ទៅក្នុងវត្ថុ parameters |
+| `invalid input[N].id: Expected an ID that begins with 'fc'` | Few-shot function_call ID មាន prefix មិនត្រឹមត្រូវ | ID នៃការហៅមុខងារត្រូវចាប់ផ្ដើមដោយ `fc_` (ឧ.‌ `fc_example1`)មិនមែន `call_` |
+| `missing_required_parameter: text.format.name` | បន្ថែម `"name"` key ទៅក្នុង dict ទម្រង់ (ឧ.‌ `"name": "Output"`) |
+| `invalid_type: text.format` | ធានាថា `text.format` ជា dict ដែលមាន `type`, `name`, `strict`, `schema` keys — មិនមែនជា string |
+| `invalid input content type` | ប្រើ `input_text`/`output_text` ប្រភេទ content ជំនួសឱ្យ Chat `text` |
+| `invalid input content type` (image) | content រូបភាពនៅតែប្រើ `"type": "image_url"` | ប្ដូរទៅជា `"type": "input_image"` |
+| `Expected object, got string` នៅលើ `image_url` | `image_url` នៅតែជាវត្ថុ nested `{"url": "..."}` | បម្លែងទៅជា string ធម្មតា៖ `"image_url": "https://..."` ឬ `"image_url": "data:image/...;base64,..."` |
+| `integer below minimum value` សម្រាប់ `max_output_tokens` | អប្បបរមាគឺ **16** នៅលើ Azure OpenAI។ ប្រើ 50+ សម្រាប់ការសាកល្បង និង 1000+ សម្រាប់បរិស្ថានផលិតកម្ម។ |
+| `429 Too Many Requests` ក្នុងអំឡុងពេល streaming | ត្រូវបានកំណត់អត្រា។ ដាក់ streaming ក្នុង `try/except`, បញ្ជូន JSON កំហុសទៅ frontend និងអនុវត្តការរង់ចាំមុនសាកល្បងម្ដងទៀត/សាកល្បងម្ដងទៀត។ |
+| `KeyError: 'innererror'` នៅពេលមានកំហុស content filter | រចនាសម្ព័ន្ធ body នៃកំហុស content filter បានផ្លាស់ប្ដូរនៅក្នុង Responses API | Chat Completions ប្រើ `error.body["innererror"]["content_filter_result"]`; Responses API ប្រើ `error.body["content_filters"][0]["content_filter_results"]` (ទម្រង់ពហុវចនៈ ក្នុង array). សរសេរ `innererror` access ឡើងវិញ។ |
 
 ---
 
-## តារាងហានិភ័យការផ្លាស់ប្តូរ
+## តារាងហានិភ័យនៃការផ្លាស់ប្ដូរ
 
-| រោគសញ្ញា | ភាសាខុស | ការជួសជុល |
+| រោគសញ្ញា | កំហុសដែលទំនងជាកើតឡើង | ដំណោះស្រាយ |
 |---------|---------------|-----|
-| ខ្វះ `output_text` / ប្រតិកម្មចាប់ត្រង់ | `max_output_tokens` តិចពេកសម្រាប់ម៉ូឌែលហេតុផល | កំណត់ `max_output_tokens=1000` ឬខ្ពស់ជាងនេះ — លេខរាប់ token reasoning គឺដល់កម្រិតរួមក្នុង |
-| `400 invalid_type: text.format` | បញ្ជូនសរសេរ `response_format` ជំនួស `text.format` dict | ប្រើ `text={"format": {"type": "json_schema", "name": "...", "strict": True, "schema": {...}}}` |
-| `404 Not Found` នៅ `/openai/v1/responses` | `base_url` ខុស — ខ្វះផ្នែកបញ្ចប់ `/openai/v1/` | ប្រាកដថា `base_url=f"{endpoint}/openai/v1/"` (មានស្លាកចុង) |
-| `401 Unauthorized` បន្ទាប់ពីផ្លាស់ប្តូរ `OpenAI()` | មិនបានកំណត់ `api_key` ឬ មិនបានផ្តល់ token provider មកត្រឹមត្រូវ | សម្រាប់ EntraID: `api_key=token_provider` (callable). សម្រាប់ API key: `api_key=os.environ["AZURE_OPENAI_API_KEY"]` |
-| ម៉ូឌែលបញ្ជូន `deployment not found` | `model` មិនត្រូវនឹងឈ្មោះ deployment Azure របស់អ្នក | ប្រើ `model=os.environ["AZURE_OPENAI_DEPLOYMENT"]` — នេះជាឈ្មោះ deployment មិនមែន model name ទេ |
-| `json.loads(resp.output_text)` ផ្អែក `JSONDecodeError` | Schema មិនបានបង្ខំ ឬ ម៉ូឌែលមិនគាំទ្រ JSON កញ្ជឿ | ធានា `"strict": True` នៅក្នុង schema និងផ្ទៀងផ្ទាត់ម៉ូឌែលគាំទ្រលទ្ធផលមានរចនាសម្ព័ន្ធ |
-| ប្រតិកម្មបញ្ជូនបណ្តាយមិនមានព្រឹត្តិការណ៍ `delta` | កំពុងត្រួតពិនិត្យប្រភេទព្រឹត្តិការណ៍ខុស | រំលាក់ទៅលើ `event.type == "response.output_text.delta"`, មិនមែន Chat `chat.completion.chunk` ទេ |
-| កំហុស `400` លើ input រូបភាព បន្ទាប់ពីផ្លាស់ប្តូរ | ប្រភេទខ្លឹមសាររូបភាពមិនបានធ្វើបច្ចុប្បន្នភាព | ប្ដូរ `"type": "image_url"` → `"type": "input_image"` និងបង្រួម `"image_url": {"url": "..."}` → `"image_url": "..."` (សាច់ដួង) |
-| ការហៅឧបករណ៍ចាប់ត្រង់រហូត | ខ្វះលទ្ធផលឧបករណ៍ក្នុង `input` បន្ត | បន្ទាប់ពីប្រតិបត្តិឧបករណ៍ បន្ថែមធាតុ `{"type": "function_call_output", "call_id": ..., "output": ...}` ទៅ `input` សម្រាប់ការស្នើសុំបន្ទាប់ |
-| កំហុស `temperature` ជាមួយ GPT-5 ឬ o-series | តម្លៃ `temperature` ផ្សេងពី 1 ត្រូវបានបញ្ជាក់ | លុប `temperature` ឬកំណត់ជា `1` សម្រាប់ម៉ូឌែល GPT-5 និង o-series (o1, o3-mini, o3, o4-mini) |
-| កំហុស `top_p` ជាមួយ o-series | `top_p` មិនគាំទ្រ | លុប `top_p` នៅពេលគោលដៅម៉ូឌែល o-series |
-| `max_completion_tokens` មិនបានទទួលស្គាល់ | ប្រើប៉ារ៉ាម៉ែត្រ Azure ជាក់លាក់ | ជំនួស `max_completion_tokens` ជា `max_output_tokens`។ កំណត់ 4096+ សម្រាប់ o-series (token reasoning គឺចូលចិត្តកំណត់កម្រិត) |
-| លទ្ធផលទទេ/ចាប់ត្រង់ពី o-series | `max_output_tokens` តិចពេក | O-series ប្រើ token reasoning ខាងក្នុង។ កំណត់ `max_output_tokens=4096` ឬខ្ពស់ជាងនេះ — មិនមែន 500–1000 ទេ។ |
-| `400 integer_below_min_value` សម្រាប់ `max_output_tokens` | តម្លៃក្រោម 16 | Azure OpenAI អនុវត្ត `max_output_tokens >= 16`។ ប្រើ 50+ សម្រាប់តេស្ត, 1000+ សម្រាប់ផលិតកម្ម។ |
-| `429 Too Many Requests` នៅកណ្តាលបណ្តាយ | ដាក់កំណត់អត្រាដោយ Azure OpenAI | បណ្តាយរលំបាក់ទៅដោយមិនមានកំហុស។ ជាប្រចាំ ប្រើ `try/except` ជុំវិញ `async for event in await coroutine:` ហើយផ្ដល់ `{"error": str(e)}` ទៅ frontend។ |
-| `AzureDeveloperCliCredential` → `CredentialUnavailableError` | tenant ខុស ឬ មិនបានចូល | ផ្ដល់ `tenant_id=os.getenv("AZURE_TENANT_ID")` ឲ្យច្បាស់។ ដំណើរការ `azd auth login --tenant <tenant-id>` នៅក្នុងម៉ាស៊ីនមូលដ្ឋាន។ |
-| `404 Not Found` ប្រើ GitHub Models (`models.github.ai`) | GitHub Models មិនគាំទ្រ Responses API | លុបផ្លូវកូដ GitHub Models ចោល។ ប្រើ Azure OpenAI, OpenAI, ឬ endpoint ផ្លូវការ (ឧ. Ollama ជាមួយគាំទ្រការឆ្លើយតប) |
-| MAF `OpenAIChatCompletionClient` នៅតែប្រើ Chat Completions | ប្រើ client legacy MAF ក្នុង 1.0.0+ | នៅ MAF 1.0.0+, `OpenAIChatClient` ប្រើ Responses API ដោយលំនាំដើម។ ជំនួស `OpenAIChatCompletionClient` ជា `OpenAIChatClient`។ សម្រាប់មុន 1.0.0, ឡើងកម្រិតទៅ `agent-framework-openai>=1.0.0`។ |
-| LangChain agent បញ្ជូនទទេ ឬ ខកខានជាមួយហៅឧបករណ៍ | `ChatOpenAI` មិនប្រើ Responses API | បន្ថែម `use_responses_api=True` ទៅក្នុង `ChatOpenAI(...)`។ ក៏ប្ដូរ `.content` → `.text` លើសារ response។ |
-| `KeyError: 'innererror'` នៅក្នុងអ្នកចុះបញ្ជីក្រងខ្លឹមសារ | រចនាសម្ព័ន្ធ error body ផ្លាស់ប្តូរ ក្នុង Responses API | ប្ដូរ `error.body["innererror"]["content_filter_result"]["jailbreak"]` → `error.body["content_filters"][0]["content_filter_results"]["jailbreak"]`។ ប្រអប់ `innererror` បានផុត; ព័ត៌មានក្រងខ្លឹមសារបច្ចុប្បន្ននៅក្នុង array `content_filters` ដែលមាន `content_filter_results` (ពហុ) ខាងក្នុងធាតុរៀងរាល់ខ្នាត។ |
-| ការហៅ HTTP ដើមទៅ `/openai/deployments/.../chat/completions` ប្រើ 404 | ចំណុចចេញ REST Chat Completions ប្រាក់ចាស់ | ប្ដូរអាសយដ្ឋានទៅ `/openai/v1/responses`។ ប្រែសំណើៈ `messages` → `input`, បន្ថែម `max_output_tokens` + `store: false`, ដក `api-version` query param។ ប្រែការពន្យល់លទ្ធផល: `choices[0].message.content` → `output[0].content[0].text` (ចំណាំ: `output_text` ជាគុណសម្បត្តិក្នុង SDK មិនមែន JSON REST ដើម)។ |
+| ទទេ `output_text` / ការឆ្លើយតបត្រូវបានកាត់ផ្ដាច់ | `max_output_tokens` ទាបពេកសម្រាប់ម៉ូដែល reasoning | កំណត់ `max_output_tokens=1000` ឬខ្ពស់ជាងនេះ — tokens សម្រាប់ reasoning ក៏ត្រូវរាប់ក្នុងកំណត់ត្រានេះដែរ |
+| `400 invalid_type: text.format` | បានបញ្ជូនជា `response_format` string ជំនួសឱ្យ `text.format` dict | ប្រើ `text={"format": {"type": "json_schema", "name": "...", "strict": True, "schema": {...}}}` |
+| `404 Not Found` លើ `/openai/v1/responses` | ខុស `base_url` — បាត់ `/openai/v1/` suffix | ធានាថា `base_url=f"{endpoint}/openai/v1/"` (ដែលមាន slash នៅខាងចុង) |
+| `401 Unauthorized` បន្ទាប់ពីប្ដូរទៅ `OpenAI()` | `api_key` មិនបានកំណត់ ឬ token provider មិនបានបញ្ជូនត្រឹមត្រូវ | សម្រាប់ EntraID៖ `api_key=token_provider` (ដែលអាចហៅបាន). សម្រាប់ API key៖ `api_key=os.environ["AZURE_OPENAI_API_KEY"]` |
+| ម៉ូដែលត្រឡប់ `deployment not found` | `model` param មិនត្រូវនឹងឈ្មោះ deployment របស់ Azure របស់អ្នក | ប្រើ `model=os.environ["AZURE_OPENAI_DEPLOYMENT"]` — នេះជាឈ្មោះ deployment មិនមែនឈ្មោះម៉ូដែលទេ |
+| `json.loads(resp.output_text)` បង្កើតកំហុស `JSONDecodeError` | មិនបានអនុវត្ត Schema ឬម៉ូដែលមិនគាំទ្រ strict JSON | ធានាថា `"strict": True` មាននៅក្នុង schema ហើយផ្ទៀងផ្ទាត់ថាម៉ូដែលគាំទ្រ structured output |
+| Streaming មិនបញ្ចេញ `delta` events | ពិនិត្យប្រភេទ event ខុស | ច្រោះតាម `event.type == "response.output_text.delta"`, មិនមែន `chat.completion.chunk` |
+| `400` មានកំហុសនៅពេលបញ្ចូលរូបភាពបន្ទាប់ពីការផ្លាស់ប្ដូរ | មិនបានធ្វើបច្ចុប្បន្នភាពប្រភេទ content រូបភាព | ប្ដូរ `"type": "image_url"` → `"type": "input_image"` ហើយបម្លែងទៅជាទម្រង់រាបស្មើ `"image_url": {"url": "..."}` → `"image_url": "..."` (string ធម្មតា) |
+| ការហៅ tool បន្តវដ្តដោយគ្មានទីបញ្ចប់ | ខ្វះលទ្ធផល tool ក្នុងសំណើបន្ទាប់ `input` | បន្ទាប់ពីប្រតិបត្តិ tool រួច បន្ថែម `{"type": "function_call_output", "call_id": ..., "output": ...}` item ទៅក្នុង `input` នៅសំណើបន្ទាប់ |
+| `temperature` មានកំហុសជាមួយ GPT-5 ឬ o-series | ច្បាស់លាស់ `temperature` តម្លៃផ្សេងពី 1 | ដកចេញ `temperature` ឬកំណត់ជា `1` សម្រាប់ម៉ូដែល GPT-5 និង o-series (o1, o3-mini, o3, o4-mini) |
+| `top_p` មានកំហុសជាមួយ o-series | `top_p` មិនគាំទ្រ | ដកចេញ `top_p` នៅពេលកំណត់គោលដៅលើម៉ូដែល o-series |
+| `max_completion_tokens` មិនត្រូវបានស្គាល់ | កំពុងប្រើ parameter ជាក់លាក់របស់ Azure | ជំនួស `max_completion_tokens` ដោយ `max_output_tokens`. កំណត់ជា 4096+ សម្រាប់ o-series (tokens សម្រាប់ reasoning ត្រូវរាប់ក្នុងកំណត់ត្រានេះដែរ). |
+| ទទេ/លទ្ធផលពី o-series ត្រូវបានកាត់ផ្ដាច់ | `max_output_tokens` ទាបពេក | O-series ប្រើ tokens សម្រាប់ reasoning នៅខាងក្នុង។ កំណត់ `max_output_tokens=4096` ឬខ្ពស់ជាងនេះ — មិនមែន 500–1000 ទេ។ |
+| `400 integer_below_min_value` សម្រាប់ `max_output_tokens` | តម្លៃទាបជាង 16 | Azure OpenAI កំណត់ឱ្យ `max_output_tokens >= 16`. ប្រើ 50+ សម្រាប់ការសាកល្បង smoke និង 1000+ សម្រាប់បរិស្ថានផលិតកម្ម។ |
+| `429 Too Many Requests` នៅពាក់កណ្ដាល stream | ត្រូវបាន Azure OpenAI កំណត់អត្រា | Stream ត្រូវបានផ្ដាច់ដោយស្ងៀមស្ងាត់ ប្រសិនបើគ្មានការដោះស្រាយកំហុស។ តែងតែដាក់ `async for event in await coroutine:` នៅក្នុង `try/except` ហើយបញ្ជូន `{"error": str(e)}` ទៅ frontend។ |
+| `AzureDeveloperCliCredential` → `CredentialUnavailableError` | tenant ខុស ឬមិនបានចូលគណនី | បញ្ជូន `tenant_id=os.getenv("AZURE_TENANT_ID")` យ៉ាងច្បាស់។ ដំណើរការ `azd auth login --tenant <tenant-id>` នៅក្នុងម៉ាស៊ីនផ្ទាល់។ |
+| `404 Not Found` ប្រើ GitHub Models (`models.github.ai`) | GitHub Models មិនគាំទ្រ Responses API ទេ | ដកផ្លូវកូដ GitHub Models ចេញទាំងស្រុង។ ប្រើ Azure OpenAI, OpenAI ឬ endpoint ក្នុងតំបន់ដែលឆបគ្នា (ឧ. Ollama ដែលគាំទ្រ Responses). |
+| MAF `OpenAIChatCompletionClient` នៅតែប្រើ Chat Completions | កំពុងប្រើ MAF client ចាស់ក្នុង 1.0.0+ | ក្នុង MAF 1.0.0+ `OpenAIChatClient` ប្រើ Responses API តាមលំនាំដើម។ ជំនួស `OpenAIChatCompletionClient` ដោយ `OpenAIChatClient`. សម្រាប់កំណែមុន 1.0.0 សូមធ្វើបច្ចុប្បន្នភាពទៅ `agent-framework-openai>=1.0.0`. |
+| LangChain agent ត្រឡប់លទ្ធផលទទេ ឬបរាជ័យពេលហៅ tool | `ChatOpenAI` មិនបានប្រើ Responses API | បន្ថែម `use_responses_api=True` ទៅ `ChatOpenAI(...)`. ក៏ប្ដូរ `.content` → `.text` លើសារ response ផងដែរ។ |
+| `KeyError: 'innererror'` ក្នុង handler កំហុស content filter | រចនាសម្ព័ន្ធ body កំហុសបានផ្លាស់ប្ដូរនៅក្នុង Responses API | សរសេរ `error.body["innererror"]["content_filter_result"]["jailbreak"]` → `error.body["content_filters"][0]["content_filter_results"]["jailbreak"]`ឡើងវិញ។ `innererror` wrapper លែងមានទៀតហើយ; ព័ត៌មានលម្អិត content filter ឥឡូវស្ថិតនៅក្នុង array កម្រិតកំពូល `content_filters` ដែលមាន `content_filter_results` (ទម្រង់ពហុវចនៈ) នៅក្នុងធាតុនីមួយៗ។ |
+| ការហៅ HTTP ដោយផ្ទាល់ទៅកាន់ `/openai/deployments/.../chat/completions` ត្រឡប់ 404 | endpoint REST ចាស់របស់ Chat Completions | សរសេរ URL ឡើងវិញជា `/openai/v1/responses`. ប្ដូរ request body៖ `messages` → `input`, បន្ថែម `max_output_tokens` + `store: false`, ដកចេញ `api-version` query param។ ប្ដូរការបកស្រាយ response៖ `choices[0].message.content` → `output[0].content[0].text` (ចំណាំ៖ `output_text` ជា property ងាយស្រួលប្រើរបស់ SDK មិនមានក្នុង JSON REST ដើមទេ). |
 
 ---
 
-## ចំណុចប្រយ័ត្ន
+## ចំណុចគួរប្រុងប្រយ័ត្ន
 
-1. ប្រសិនបើអ្នកបានប្រើ Chat Completions សម្រាប់ស្ថានភាពការពិភាក្សា មេវ្​ងគ្រប់គ្រងស្ថានភាពដោយខ្លួនឯងយ៉ាងច្បាស់ជាមួយ Responses។
-2. ជ្រើសរើស `max_output_tokens` ជាជម្រើសល្អជាង `max_tokens` បុរាណ។
-3. នៅពេលផ្លាស់ប្តូរ​ទៅ `gpt-5` ធានាថា `temperature` មិនត្រូវបានបញ្ជាក់ ឬកំណត់ជា `1`។
-4. ជំនួស Chat `content[].type: "text"` ជា Responses `content[].type: "input_text"` សម្រាប់ចូលអ្នកប្រើ/ប្រព័ន្ធ។
-5. សម្រាប់ `text.format`, ផ្ដល់ dict ត្រឹមត្រូវ (ឧ. `{"type": "json_schema", "name": "Output", "schema": ..., "strict": True}`), មិនមែនសរសេរទេ។
-6. គ្មានគាំទ្រពាក្យប៉ារ៉ាម៉ែត្រ `seed` នៅក្នុង Responses ត្រូវលុបវាចេញពីសំណើ។
-7. **ការគិត**: រួមបញ្ចូលបានគិតតែនៅពេលកូដដើមបានប្រើវា។ កុំបន្ថែម `reasoning` ទៅសំណើ API ដែលមិនមានវា — ម៉ូឌែលមិនគិតភាគច្រើនមិនគាំទ្រពាក្យប៉ារ៉ាម៉ែត្រនេះ។
-8. **ទំហំ `max_output_tokens`**: សម្រាប់ម៉ូឌែលគិត (GPT-5-mini, GPT-5, o-series), ប្រើ `max_output_tokens=4096` ឬខ្ពស់ជាង — មិនមែន 50–1000 ទេ។ ម៉ូឌែលប្រើ token គិតខាងក្នុងមុនបង្កើតលទ្ធផលមើលឃើញ; កំណត់ទាបនាំអោយលទ្ធផលចាប់ត្រង់ ឬទទេ។
-9. **O-series `max_completion_tokens`**: ប្រសិនបើកូដដើមបានប្រើ `max_completion_tokens` (ជាក់លាក់ Azure សម្រាប់ o-series), ជំនួសជាមួយ `max_output_tokens`។ Responses API មិនទទួល `max_completion_tokens`។
-10. **O-series `reasoning_effort`**: ប្រសិនបើកូដដើមប្រើ `reasoning_effort` (ទាប/មធ្យម/ខ្ពស់), ផ្លាស់ប្តូរតាម `reasoning={"effort": "<value>"}` ក្នុងការហៅ Responses API។
-11. **ការពន្យារលំហូររបស់ o-series**: ម៉ូឌែល o-series ធ្វើការគិតខាងក្នុងមុនបង្កើតលទ្ធផល។ ភាពយឺតក្នុងការផ្ដល់ព្រឹត្តិការណ៍ `response.output_text.delta` ដំបូងគឺធម្មតា — ម៉ូឌែលកំពុងគិត មិនមែនជាប់នៅឡើយទេ។
-9. **`_azure_ad_token_provider` អស់ទៅហើយ**: `AsyncOpenAI` / `OpenAI` មិនមានអានគុណ `_azure_ad_token_provider` ទេ។ តេស្តឬកូដដែលចូលដល់អានគុណនេះនឹងបរាជ័យជាមួយ `AttributeError`។ អ្នកផ្គត់ផ្គង់ token ត្រូវបានផ្ដល់ជា `api_key` ហើយមិនអាចផ្ទៀតផ្ទាត់បានលើ client object។
-10. **ឯកសារតេស្ត Snapshot / golden files**: ប្រសិនបើក្រុមតេស្តប្រើតេស្ត snapshot, **ឯកសារ snapshot ទាំងអស់** ដែលមានរូបរាងបញ្ជូនបណ្តាយ Chat Completions (`choices[0]`, `content_filter_results`, `function_call`, ល) ត្រូវបានធ្វើបច្ចុប្បន្នភាពជារូបរាង Responses ថ្មី។ វាយ៉ាងងាយខកខានហើយផ្សះផ្សាអោយមានករណីអះអាងតេស្តបរាជ័យ។
-11. **ផ្លូវ Mock monkeypatch ផ្លាស់ប្តូរ**: ទិសដៅ monkeypatch ផ្លាស់ពី `openai.resources.chat.AsyncCompletions.create` → `openai.resources.responses.AsyncResponses.create` (ឬ `Responses.create` សម្រាប់ sync)។ ប្រើផ្លូវចាស់ដោយផ្ទាល់ មិនមានអ្វីកើតឡើងទេ — mock មិនចាប់, និងតេស្តងេាង API ពិតមិនបាន។
-12. **`input` មិនមែន `messages`**: មុខងារ mock ត្រូវអាន `kwargs.get("input")` មិនមែន `kwargs.get("messages")` ទេ។ Responses API ប្រើ `input` សម្រាប់ប្រវត្តិការពិភាក្សា។
-13. **ការដាក់ឈ្មោះ environment variable**: Azure Identity SDK ប្រើ `AZURE_CLIENT_ID` (មិនមែន `AZURE_OPENAI_CLIENT_ID`) សម្រាប់ `ManagedIdentityCredential(client_id=...)`។ ឈ្មោះត្រូវបានផ្លាស់ប្ដូរនៅក្នុងតេស្ត, .env, ការកំណត់កម្មវិធី និង Bicep/infra។
-14. **`max_output_tokens` ទាបបំផុតគឺ 16**: Azure OpenAI បដិសេធតម្លៃក្រោម 16 ជាមួយកំហុស `400 integer_below_min_value`។ ប្រើ 50 សម្រាប់តេស្តលឿន, 1000+ សម្រាប់ផលិតកម្ម។ `max_tokens` ចាស់មិនមានកម្រិតទាបនេះទេ។
-15. **`tenant_id` សម្រាប់ `AzureDeveloperCliCredential`**: កន្លែង Azure OpenAI នៅ tenant ផ្សេង, អ្នក **ត្រូវតែ** បញ្ជាក់ `tenant_id` ច្បាស់ — `AzureDeveloperCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID"))`។ បើមិនដាក់ វានឹងប្រើ tenant ខុស ដោយស្ងាត់ និងតប 401។
-16. **កំណត់អត្រាសូម្បីបង្ហាញខុសគ្នានៅលើបណ្តាយ**: ជាមួយ Chat Completions, 429 ជាទូទៅបញ្ឈប់បណ្តាយមុនចាប់ផ្តើម។ ជាមួយ Responses API បណ្តាយ, 429 អាចកើត **កណ្ដាលបណ្តាយ** — ត្រូវបោះពុម្ពករណីកើតថ្មោង។ ជាប្រចាំប្រើ try/except ជុំវិញលុបចេញបណ្តាយ ហើយផ្ដល់ខ្សែ JSON error ក្រោយ ដើម្បីអនុញ្ញាត frontend ឆ្លើយតបទៅបានសមដៅ។
-
-17. **ការដោះស្រាយកំហុសការចាក់ផ្សាយផ្ទាល់គឺចាំបាច់សម្រាប់កម្មវិធីបណ្តាញ**៖ រូបแบบ `try: async for event in await coroutine: ... except Exception as e: yield json.dumps({"error": str(e)})` គឺសំខាន់ណាស់។ បើគ្មានវា ស្ទ្រីម SSE/JSONL នោះនឹងដួលខ្លួនដោយស្ងៀមលើកំហុសពីផ្នែកម៉ាស៊ីនបម្រើណាមួយ ហើយផ្នែកមុខអ្នកប្រើនឹងផ្អាក។
-18. **ការកំណត់ឧបករណ៍ត្រូវប្រើទ្រង់ទ្រាយរាបស្មើ**៖ Responses API រងចាំ `{"type": "function", "name": ..., "parameters": ...}` — មិនមែន `{"type": "function", "function": {"name": ..., "parameters": ...}}` ដែលជាទ្រង់ទ្រាយប្រាក់កប់ក្នុង Chat Completions ទេ។ នេះគឺជាកំហុសប្រចាំក្នុងការផ្លាស់ប្តូរជាលក្ខណៈទូទៅសម្រាប់កូដហៅមុខងារ។
-19. **`pydantic_function_tool()` មិនត្រូវគ្នា**៖ ជំនួយការ `openai.pydantic_function_tool()` នៅតែបង្កើតទ្រង់ទ្រាយប្រាក់កប់ចាស់។ កុំប្រើវាជាមួយ `responses.create()`។ កំណត់ស្កីម៉ាឧបករណ៍ដោយដៃឬបញ្ច្រាសចេញ។
-20. **លទ្ធផលឧបករណ៍ប្រើ `function_call_output` មិនមែន `role: tool`**៖ បន្ទាប់ពីបំពេញឧបករណ៍ បន្ថែម `{"type": "function_call_output", "call_id": ..., "output": ...}` — មិនមែន `{"role": "tool", "tool_call_id": ..., "content": ...}` ទេ។ សម្រាប់សំណើឧបករណ៍របស់ជំនួយការ ប្រើ `messages.extend(response.output)` — មិនមែន dict មួយដែលសរសេរជាម៉ានុយ `{"role": "assistant", "tool_calls": [...]}` ទេ។
-21. **`strict: true` ត្រូវការជាមួយ `required` + `additionalProperties: false`**៖ នៅពេលប្រើ `strict: true` លើឧបករណ៍ តម្លៃគ្រប់អចិន្ត្រៃយ៍ត្រូវតែបញ្ចូលក្នុងអារ៉េ `required` ហើយ `additionalProperties` ត្រូវតែជា `false`។ ការខ្វះខាតមួយណាមួយនាំឲ្យកំហុស 400។
-22. **អត្តសញ្ញាណហៅមុខងារមានឈ្មោះដាក់ជាក់លាក់**៖ នៅពេលផ្តល់ជាប្រភេទវត្ថុនៃ `function_call` ស្ទាត់ភាគរយក្នុង `input` វាល `id` ត្រូវចាប់ផ្តើមជាមួយ `fc_` ហើយវាល `call_id` ត្រូវចាប់ផ្តើមជាមួយ `call_` (ឧ. `"id": "fc_example1", "call_id": "call_example1"` )។ ការប្រើរួច prefix `call_` នៃ Chat Completions សម្រាប់ `id` ត្រូវបានបដិសេធ។
-23. **GitHub Models មិនគាំទ្រ Responses API**៖ ប្រសិនបើកម្មវិធីមានផ្លូវកូដ GitHub Models (`base_url` បង្ហាញទៅ `models.github.ai` ឬ `models.inference.ai.azure.com`) ត្រូវដកចេញទាំងស្រុង។ មិនមានផ្លូវផ្លាស់ប្តូរ — ផ្លាស់ទៅ Azure OpenAI, OpenAI, ឬច្រកដែលត្រូវគ្នាក្នុងតំបន់។
-24. **រចនាសម្ព័ន្ធខួរស្បែកកំហុសជម្រះមាតិកាបានផ្លាស់ប្តូរ**៖ កំហុស Chat Completions មាន `error.body["innererror"]["content_filter_result"]` (មួយ)។ កំហុស Responses API ប្រើ `error.body["content_filters"][0]["content_filter_results"]` (ច្រើន នៅក្នុងអារេមួយ)។ គន្លងជា `innererror` មិនមានទៀតទេ។ កូដដែលចូលដំណើរការនៅ `innererror` ត្រូវបង្កើត `KeyError` ពេលរត់ — នេះគឺឆាប់ចុះ ស្រួលខកចិត្តក្នុងការផ្លាស់ប្តូរព្រោះវាធ្វើការបង្ហាញតែពេលកម្មវិធីត្រូវបង្ហាញថាប្រព័ន្ធចម្រាស់មាតិកាដើរដោយពិត។ តែងតែស្វែងរក `innererror` នៅពេលផ្លាស់ប្តូរ។
-25. **ការហៅ HTTP សុទ្ធត្រូវការកែប្រែ URL + រាងកាយ**៖ កម្មវិធីហៅ Azure OpenAI REST ដោយផ្ទាល់ (តាម `requests`, `httpx`, `aiohttp`) ប្រើ `/openai/deployments/{name}/chat/completions?api-version=...` ត្រូវបម្លែងទៅ `/openai/v1/responses`។ រាងកាយសំណើប្រើ `input` ជំនួស `messages`, តម្រូវឲ្យមាន `max_output_tokens` និង `store`, ហើយបាត់បង់ព៉ារ៉ាម៉ែត្រ `api-version` នៅ query string។ អត្ថបទខ្លឹមសារឆ្លើយតបស្ថិតនៅ `output[0].content[0].text` — **មិនមែន** `output_text` ដែលជារបស់មួយសេវាកម្ម SDK មិនមានក្នុង JSON REST ដើមឡើយ។
+1. ប្រសិនបើពីមុនអ្នកបានប្រើ Chat Completions សម្រាប់ស្ថានភាពសន្ទនា សូមគ្រប់គ្រងស្ថានភាពផ្ទាល់ខ្លួនយ៉ាងច្បាស់ដោយប្រើ Responses។
+2. គួរប្រើ `max_output_tokens` ជាង `max_tokens`.
+3. នៅពេលផ្លាស់ប្ដូរទៅ `gpt-5`ត្រូវប្រាកដថា `temperature` មិនត្រូវបានបញ្ជាក់ ឬត្រូវបានកំណត់ជា `1`.
+4. ជំនួស Chat `content[].type: "text"` ដោយ Responses `content[].type: "input_text"` សម្រាប់ធាតុបញ្ចូល/របស់ user និង system។
+5. សម្រាប់ `text.format`ផ្ដល់ dict ត្រឹមត្រូវ (ឧ.‌ `{"type": "json_schema", "name": "Output", "schema": ..., "strict": True}`), មិនមែនជា string ធម្មតាទេ។
+6. ប៉ារ៉ាម៉ែត្រ `seed` មិនត្រូវបានគាំទ្រនៅក្នុង Responses ទេ; ដកវាចេញពីសំណើ។
+7. **Reasoning**: បញ្ចូលតែ `reasoning` ប្រសិនបើកូដដើមប្រើវារួចហើយ។ កុំបន្ថែម `reasoning` ទៅការហៅ API ដែលមិនធ្លាប់មានវា — ម៉ូដែលជាច្រើនដែលមិនប្រើ reasoning មិនគាំទ្រ parameter នេះទេ។
+8. **`max_output_tokens` ការកំណត់ទំហំ**: សម្រាប់ម៉ូដែល reasoning (GPT-5-mini, GPT-5, o-series), ប្រើ `max_output_tokens=4096` ឬខ្ពស់ជាងនេះ — មិនមែន 50–1000 ទេ។ ម៉ូដែលប្រើ tokens សម្រាប់ reasoning នៅខាងក្នុង មុនពេលបង្កើតលទ្ធផលដែលបង្ហាញឱ្យឃើញ; កំណត់ត្រាទាបពេកអាចធ្វើឱ្យការឆ្លើយតបត្រូវបានកាត់ផ្ដាច់ ឬទទេ។
+9. **O-series `max_completion_tokens`**: ប្រសិនបើកូដដើមប្រើ `max_completion_tokens` (ជាក់លាក់របស់ Azure សម្រាប់ o-series), ជំនួសដោយ `max_output_tokens`. Responses API មិនទទួលយក `max_completion_tokens`.
+10. **O-series `reasoning_effort`**: ប្រសិនបើកូដដើមប្រើ `reasoning_effort` (ទាប/មធ្យម/ខ្ពស់), ប្ដូរវាទៅជា `reasoning={"effort": "<value>"}` ក្នុងការហៅ Responses API។
+11. **ការពន្យារពេល streaming របស់ O-series**: ម៉ូដែល O-series ធ្វើ reasoning នៅខាងក្នុង មុនពេលបង្កើតលទ្ធផល។ នៅពេលប្រើ streaming រំពឹងថានឹងមានការពន្យារពេលយូរជាងមុន មុនពេលទទួលបាន `response.output_text.delta` event ដំបូង។ នេះជារឿងធម្មតា — ម៉ូដែលកំពុងធ្វើ reasoning មិនមែនជាប់គាំងទេ។
+9. **`_azure_ad_token_provider` លែងមានទៀតហើយ**: `AsyncOpenAI` / `OpenAI` មិនមាន `_azure_ad_token_provider` attribute ទេ។ ការធ្វើតេស្ត ឬកូដដែលចូលប្រើ attribute នេះនឹងបរាជ័យដោយមាន `AttributeError`. token provider ត្រូវបានបញ្ជូនជា `api_key` ហើយមិនអាចពិនិត្យមើលលើ client object បានទេ។
+10. **Snapshot / ឯកសារ golden**: ប្រសិនបើឈុតតេស្តប្រើ snapshot testing **ឯកសារ** snapshot ទាំងអស់ដែលមានទម្រង់ streaming របស់ Chat Completions (`choices[0]`, `content_filter_results`, `function_call`និងអ្វីៗផ្សេងទៀត) ត្រូវធ្វើបច្ចុប្បន្នភាពទៅទម្រង់ Responses ថ្មី។ ចំណុចនេះងាយនឹងមើលរំលង ហើយបណ្ដាលឱ្យការផ្ទៀងផ្ទាត់ snapshot បរាជ័យ។
+11. **ផ្លូវ mock monkeypatch**: គោលដៅ monkeypatch ផ្លាស់ប្ដូរពី `openai.resources.chat.AsyncCompletions.create` → `openai.resources.responses.AsyncResponses.create` (ឬ `Responses.create` សម្រាប់ sync). ការប្រើផ្លូវចាស់មិនមានប្រសិទ្ធភាពដោយស្ងៀមស្ងាត់ទេ — mock នឹងមិនស្ទាក់ចាប់ឡើយ ហើយតេស្តនឹងហៅ API ពិត ឬបរាជ័យ។
+12. **`input` មិន `messages`**: មុខងារ Mock ត្រូវអាន `kwargs.get("input")` មិនមែន `kwargs.get("messages")`ទេ។ Responses API ប្រើ `input` សម្រាប់ប្រវត្តិសន្ទនា។
+13. **ការដាក់ឈ្មោះ Env var**: Azure Identity SDK ប្រើ `AZURE_CLIENT_ID` (មិនមែន `AZURE_OPENAI_CLIENT_ID`) សម្រាប់ `ManagedIdentityCredential(client_id=...)`ទេ។ ប្ដូរឈ្មោះនៅក្នុងតេស្ត `.env` ឯកសារ ការកំណត់កម្មវិធី និង Bicep/infrastructure។
+14. **`max_output_tokens` អប្បបរមាគឺ 16**: Azure OpenAI បដិសេធតម្លៃក្រោម 16 ដោយមាន `400 integer_below_min_value`. ប្រើ `50` សម្រាប់ការសាកល្បង smoke `1000`+ សម្រាប់បរិស្ថានផលិតកម្ម។ `max_tokens` ចាស់មិនមានកម្រិតអប្បបរមាបែបនេះទេ។
+15. **`tenant_id` សម្រាប់ `AzureDeveloperCliCredential`**: នៅពេលធនធាន Azure OpenAI ស្ថិតនៅក្នុង tenant ផ្សេង អ្នក **ត្រូវតែ** បញ្ជូន `tenant_id` យ៉ាងច្បាស់ — `AzureDeveloperCliCredential(tenant_id=os.getenv("AZURE_TENANT_ID"))`. បើមិនដូច្នោះទេ credential នឹងប្រើ tenant ខុសដោយស្ងៀមស្ងាត់ ហើយត្រឡប់ `401`.
+16. **ការបង្ហាញកំហុសកំណត់អត្រាមានលក្ខណៈខុសគ្នានៅក្នុង streaming**: ជាមួយ Chat Completions កំហុស 429 ជាទូទៅរារាំង stream មិនឱ្យចាប់ផ្ដើម។ ជាមួយ Responses API streaming កំហុស 429 អាចកើតឡើង **នៅពាក់កណ្ដាល stream** — async iterator បង្កើត exception។ តែងតែដាក់រង្វិលជុំ streaming ក្នុង `try/except` ហើយបញ្ជូនបន្ទាត់ JSON កំហុស ដើម្បីឱ្យ frontend អាចដោះស្រាយវាបានយ៉ាងសមស្រប។
+17. **ការដោះស្រាយកំហុស Streaming គឺចាំបាច់សម្រាប់ web app**: លំនាំ `try: async for event in await coroutine: ... except Exception as e: yield json.dumps({"error": str(e)})` មានសារៈសំខាន់ណាស់។ បើគ្មានវា SSE/JSONL stream នឹងដាច់ដោយស្ងៀមស្ងាត់ពេលមានកំហុសណាមួយនៅខាងម៉ាស៊ីនមេ ហើយ frontend នឹងជាប់រង់ចាំ។
+18. **និយមន័យ tool ត្រូវប្រើទម្រង់រាបស្មើ**: Responses API រំពឹងថា `{"type": "function", "name": ..., "parameters": ...}` — មិនមែនជា nested របស់ Chat Completions `{"type": "function", "function": {"name": ..., "parameters": ...}}`ទេ។ នេះជាកំហុសផ្លាស់ប្ដូរដែលជួបញឹកញាប់បំផុតសម្រាប់កូដហៅ function។
+19. **`pydantic_function_tool()` មិនឆបគ្នា**: helper `openai.pydantic_function_tool()` នៅតែបង្កើតទម្រង់ nested ចាស់។ កុំប្រើវាជាមួយ `responses.create()`។ កំណត់ schema របស់ tool ដោយដៃ ឬបម្លែងលទ្ធផលឱ្យរាបស្មើ។
+20. **លទ្ធផលឧបករណ៍ប្រើ `function_call_output`មិនមែន `role: tool`**: បន្ទាប់ពីប្រតិបត្តិឧបករណ៍ សូមបន្ថែម `{"type": "function_call_output", "call_id": ..., "output": ...}` — មិនមែន `{"role": "tool", "tool_call_id": ..., "content": ...}`សម្រាប់សំណើឧបករណ៍របស់ assistant ប្រើ `messages.extend(response.output)` — មិនមែនជា dict ដែលសរសេរដោយដៃ `{"role": "assistant", "tool_calls": [...]}` dict។
+21. **`strict: true` តម្រូវឱ្យ `required` + `additionalProperties: false`**: នៅពេលប្រើ `strict: true` លើឧបករណ៍មួយ លក្ខណៈសម្បត្តិទាំងអស់ត្រូវតែរាយក្នុង `required` អារេ ហើយ `additionalProperties` ត្រូវតែជា `false`។ ការខ្វះមួយក្នុងចំណោមទាំងពីរនឹងបង្កកំហុស 400។
+22. **ID នៃការហៅមុខងារមានបុព្វបទជាក់លាក់**: នៅពេលផ្តល់ឧទាហរណ៍ few-shot `function_call` ធាតុនៅក្នុង `input`នោះ `id` វាលត្រូវតែចាប់ផ្តើមដោយ `fc_` ហើយវាល `call_id` ត្រូវតែចាប់ផ្តើមដោយ `call_` (ឧទាហរណ៍ `"id": "fc_example1", "call_id": "call_example1"`)។ ការប្រើ Chat Completions ចាស់ `call_` បុព្វបទសម្រាប់ `id` នឹងត្រូវបានបដិសេធ។
+23. **GitHub Models មិនគាំទ្រ Responses API**: ប្រសិនបើកម្មវិធីមានផ្លូវកូដ GitHub Models (`base_url` ដែលចង្អុលទៅ `models.github.ai` ឬ `models.inference.ai.azure.com`)សូមលុបវាចោលទាំងស្រុង។ មិនមានផ្លូវសម្រាប់ធ្វើចំណាកស្រុកទេ — សូមប្តូរទៅ Azure OpenAI, OpenAI ឬ endpoint មូលដ្ឋានដែលឆបគ្នា។
+24. **រចនាសម្ព័ន្ធតួ error របស់តម្រងមាតិកាបានផ្លាស់ប្តូរ**: កំហុស Chat Completions ប្រើ `error.body["innererror"]["content_filter_result"]` (ឯកវចនៈ)។ កំហុស Responses API ប្រើ `error.body["content_filters"][0]["content_filter_results"]` (ពហុវចនៈ នៅក្នុងអារេ)។ `innererror` key លែងមានទៀតហើយ។ កូដដែលចូលប្រើដោយផ្ទាល់ `innererror` នឹងបង្កកំហុស `KeyError` នៅពេលដំណើរការ — ចំណុចនេះងាយនឹងរំលងពេលធ្វើចំណាកស្រុក ព្រោះវាបង្ហាញឡើងតែនៅពេលតម្រងមាតិកាដំណើរការពិតប្រាកដប៉ុណ្ណោះ។ តែងតែប្រើ grep ដើម្បីស្វែងរក `innererror` ក្នុងអំឡុងពេលធ្វើចំណាកស្រុក។
+25. **ការហៅ HTTP ដោយផ្ទាល់ត្រូវការកែ URL និង body ឡើងវិញ**: កម្មវិធីដែលហៅ Azure OpenAI REST ដោយផ្ទាល់ (តាមរយៈ `requests`, `httpx`, `aiohttp`) ដោយប្រើ `/openai/deployments/{name}/chat/completions?api-version=...` ត្រូវប្តូរទៅ `/openai/v1/responses`។ តួសំណើប្រើ `input` ជំនួសឱ្យ `messages`តម្រូវឱ្យមាន `max_output_tokens` និង `store`ហើយ `api-version` ប៉ារ៉ាម៉ែត្រ query ត្រូវបានដកចេញ។ អត្ថបទក្នុងតួការឆ្លើយតបស្ថិតនៅ `output[0].content[0].text` — **មិនមែន** `output_text`ដែលជាលក្ខណៈសម្បត្តិងាយស្រួលប្រើរបស់ SDK ហើយមិនមាននៅក្នុង JSON REST ដើមទេ។
 
 ---
 

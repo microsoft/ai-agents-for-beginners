@@ -1,12 +1,12 @@
-# Mga Sagot sa Pagsusulit sa Kaalaman
+# Mga Sagot sa Pagsusuri ng Kaalaman
 
 ## Tanong 1
 
-**Sagot: A2.** Kapaki-pakinabang ang maraming ahente kapag ang isang gawain ay may malinaw na natatanging mga papel ng espesyalista, hiwalay na mga kagamitan o pahintulot, at malinaw na pagpapasa na nangangailangan ng koordinasyon. Karaniwang maaaring manatiling isang ahente lamang ang isang simpleng support bot. Ang mataas na bilang ng magkakatulad na kahilingan ay pangunahing usapin sa pagpapalawak at hindi agad nangangailangan ng disenyo na may maraming ahente.
+**Sagot: A2.** Kapaki-pakinabang ang maraming ahente kapag may magkakaibang espesyalisadong tungkulin ang isang gawain, magkakahiwalay na tool o pahintulot, at malinaw na mga pagpapasa ng gawain na kailangang iugnay. Karaniwang sapat na ang iisang ahente para sa isang simpleng bot ng suporta. Pangunahing usapin ng pagpapalawak ng kapasidad ang mataas na dami ng magkakaparehong kahilingan, at hindi ito nangangailangan ng disenyong maraming ahente sa ganang sarili lamang.
 
 ## Tanong 2
 
-**Sagot: A1.** Mas madali karaniwang subukan, obserbahan, at patakbuhin ang isang ahente kapag isang set lang ng mga tagubilin at kagamitan ang kaya ang gawain. Ang pagkakaroon ng access sa maraming kagamitan ay hindi agad nangangailangan ng maraming ahente. Ang magkahiwalay na mga papel na may magkakaibang pahintulot at mga pangangailangan sa pagsusuri ay maaaring magpatunay ng pangangailangan para sa disenyo na may maraming ahente.
+**Sagot: A1.** Karaniwang mas madaling subukan, subaybayan, at patakbuhin ang iisang ahente kapag kayang pangasiwaan ng iisang hanay ng mga tagubilin at tool ang gawain. Hindi awtomatikong nangangahulugan na kailangan ng maraming ahente ang pagkakaroon ng access sa ilang tool. Maaaring maging dahilan ang magkakahiwalay na tungkulin na may magkakaibang pahintulot at mga kinakailangan sa pag-audit para gumamit ng disenyong maraming ahente.
 
 ---
 

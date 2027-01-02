@@ -3,7 +3,7 @@ name: microsoft-docs
 ---
 # Microsoft Docs
 
-Research-færdighed for Microsoft-teknologiøkosystemet. Dækker learn.microsoft.com og dokumentation, der findes uden for det (VS Code, GitHub, Aspire, Agent Framework repos).
+Researchfærdighed for Microsoft-teknologiøkosystemet. Dækker learn.microsoft.com og dokumentation, der findes uden for webstedet (VS Code-, GitHub-, Aspire- og Agent Framework-repositorier).
 
 ---
 
@@ -13,83 +13,83 @@ Brug disse værktøjer til **alt på learn.microsoft.com** — Azure, .NET, M365
 
 | Værktøj | Formål |
 |------|---------|
-| `microsoft_docs_search` | Søg på learn.microsoft.com — begreber, vejledninger, tutorials, konfiguration |
-| `microsoft_code_sample_search` | Find fungerende kodeeksempler fra Learn-dokumenter. Brug `language` (`python`, `csharp`, osv.) for bedst resultat |
-| `microsoft_docs_fetch` | Få fuld sideindhold fra en specifik URL (når uddrag fra søgning ikke er nok) |
+| `microsoft_docs_search` | Søg på learn.microsoft.com — koncepter, vejledninger, selvstudier og konfiguration |
+| `microsoft_code_sample_search` | Find fungerende kodestykker fra Learn-dokumentation. Send `language` (`python`, `csharp`, osv.) for at få de bedste resultater |
+| `microsoft_docs_fetch` | Hent hele sideindholdet fra en bestemt URL (når søgeresuméerne ikke er tilstrækkelige) |
 
-Brug `microsoft_docs_fetch` efter søgning, når du har brug for komplette tutorials, alle konfigurationsmuligheder, eller når uddrag fra søgningen er afkortede.
+Brug `microsoft_docs_fetch` efter søgningen, når du har brug for komplette selvstudier, alle konfigurationsmuligheder, eller når søgeresuméerne er afkortet.
 
 ---
 
-## Undtagelser: Hvornår bruges andre værktøjer
+## Undtagelser: Hvornår du skal bruge andre værktøjer
 
-Følgende kategorier ligger **uden for** learn.microsoft.com. Brug det angivne værktøj i stedet.
+Følgende kategorier findes **uden for** learn.microsoft.com. Brug i stedet det angivne værktøj.
 
 ### Aspire — Brug Aspire MCP Server (foretrukket) eller Context7
 
-Aspire-dokumenter findes på **aspire.dev**, ikke Learn. Det bedste værktøj afhænger af din Aspire CLI-version:
+Aspire-dokumentationen findes på **aspire.dev**, ikke Learn. Det bedste værktøj afhænger af din Aspire CLI-version:
 
-**CLI 13.2+** (anbefalet) — Aspire MCP-serveren indeholder indbyggede søgeværktøjer til dokumentation:
+**CLI 13.2+** (anbefalet) — Aspire MCP-serveren har indbyggede værktøjer til dokumentsøgning:
 
 | MCP-værktøj | Beskrivelse |
 |----------|-------------|
-| `list_docs` | Viser alle tilgængelige dokumenter fra aspire.dev |
-| `search_docs` | Vægtet leksikal søgning på aspire.dev indhold |
-| `get_doc` | Henter et specifikt dokument ved slug |
+| `list_docs` | Viser al tilgængelig dokumentation fra aspire.dev |
+| `search_docs` | Vægtet leksikalsk søgning på tværs af indholdet på aspire.dev |
+| `get_doc` | Henter et bestemt dokument ud fra dets slug |
 
-Disse følger med Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). For at opdatere: `aspire update --self --channel daily`.
+Disse følger med Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Sådan opdaterer du: `aspire update --self --channel daily`.
 
-**CLI 13.1** — MCP-serveren giver integrationsopslag (`list_integrations`, `get_integration_docs`) men **ikke** dokumentsøgning. Brug i stedet Context7:
+**CLI 13.1** — MCP-serveren tilbyder opslag af integrationer (`list_integrations`, `get_integration_docs`) men **ikke** dokumentsøgning. Brug Context7 i stedet:
 
-| Biblioteks-ID | Brug til |
+| Biblioteks-id | Bruges til |
 |---|---|
-| `/microsoft/aspire.dev` | Primært — vejledninger, integrationer, CLI-reference, udrulning |
-| `/microsoft/aspire` | Runtime-kilde — API-intern info, implementeringsdetaljer |
+| `/microsoft/aspire.dev` | Primær — vejledninger, integrationer, CLI-reference, udrulning |
+| `/microsoft/aspire` | Kildetekst for runtime — API-internals, implementeringsdetaljer |
 | `/communitytoolkit/aspire` | Community-integrationer — Go, Java, Node.js, Ollama |
 
 ### VS Code — Brug Context7
 
-VS Code-dokumenter findes på **code.visualstudio.com**, ikke Learn.
+VS Code-dokumentationen findes på **code.visualstudio.com**, ikke Learn.
 
-| Biblioteks-ID | Brug til |
+| Biblioteks-id | Bruges til |
 |---|---|
-| `/websites/code_visualstudio` | Brugerdokumenter — indstillinger, funktioner, fejlfinding, fjernudvikling |
-| `/websites/code_visualstudio_api` | Extension API — webviews, TreeViews, kommandoer, bidragspunkter |
+| `/websites/code_visualstudio` | Brugerdokumentation — indstillinger, funktioner, fejlfinding, fjernudvikling |
+| `/websites/code_visualstudio_api` | Udvidelses-API — webvisninger, TreeViews, kommandoer, bidragspunkter |
 
 ### GitHub — Brug Context7
 
-GitHub-dokumenter findes på **docs.github.com** og **cli.github.com**.
+GitHub-dokumentationen findes på **docs.github.com** og **cli.github.com**.
 
-| Biblioteks-ID | Brug til |
+| Biblioteks-id | Bruges til |
 |---|---|
-| `/websites/github_en` | Actions, API, repos, sikkerhed, administration, Copilot |
+| `/websites/github_en` | Actions, API, repositorier, sikkerhed, administration, Copilot |
 | `/websites/cli_github` | GitHub CLI (`gh`) kommandoer og flag |
 
 ### Agent Framework — Brug Learn MCP + Context7
 
-Agent Framework tutorials findes på learn.microsoft.com (brug `microsoft_docs_search`), men **GitHub repoet** har API-niveau detaljer, som ofte er foran offentliggjorte dokumenter — især DevUI REST API-reference, CLI-indstillinger og .NET-integration.
+Selvstudier om Agent Framework findes på learn.microsoft.com (brug `microsoft_docs_search`), men **GitHub-repositoriet** indeholder API-detaljer, der ofte er mere opdaterede end den offentliggjorte dokumentation — især DevUI REST API-referencen, CLI-indstillinger og .NET-integration.
 
-| Biblioteks-ID | Brug til |
+| Biblioteks-id | Bruges til |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Tutorials — DevUI-vejledninger, sporing, workflow orkestrering |
-| `/microsoft/agent-framework` | API-detaljer — DevUI REST-endpoints, CLI-flag, autentificering, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Selvstudier — DevUI-vejledninger, sporing, orkestrering af arbejdsgange |
+| `/microsoft/agent-framework` | API-detaljer — DevUI REST-slutpunkter, CLI-flag, godkendelse, .NET `AddDevUI`/`MapDevUI` |
 
-**DevUI-tip:** Søg først i Learn-webstedets kilde efter hvordan-man-gør-vejledninger, og derefter i repo-kilden for API-specifikke detaljer (endpointskemaer, proxykonfiguration, autentificeringstokens).
-
----
-
-## Context7 Opsætning
-
-Ved enhver Context7-forespørgsel, find først biblioteks-ID'et (én gang per session):
-
-1. Kald `mcp_context7_resolve-library-id` med teknologinavnet
-2. Kald `mcp_context7_query-docs` med det returnerede biblioteks-ID og en specifik forespørgsel
+**Tip til DevUI:** Forespørg på Learn-webstedets kilde for vejledninger og derefter repoets kilde for API-specifikke detaljer (slutpunktsskemaer, proxykonfiguration, godkendelsestokens).
 
 ---
 
-## Skriv Effektive Forespørgsler
+## Konfiguration af Context7
 
-Vær specifik — medtag version, formål og sprog:
+For enhver Context7-forespørgsel skal du først finde biblioteks-id'et (én gang pr. session):
+
+1. Kør `mcp_context7_resolve-library-id` med teknologiens navn
+2. Kør `mcp_context7_query-docs` med det returnerede biblioteks-id og en specifik forespørgsel
+
+---
+
+## Sådan skriver du effektive forespørgsler
+
+Vær specifik — angiv version, hensigt og sprog:
 
 ```
 # ❌ Too broad
@@ -106,9 +106,9 @@ Vær specifik — medtag version, formål og sprog:
 ```
 
 Medtag kontekst:
-- **Version** når relevant (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Opgavens formål** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Sprog** til polyglot dokumenter (`Python`, `TypeScript`, `C#`)
+- **Version** når det er relevant (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **Opgavens hensigt** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Sprog** for dokumentation på flere sprog (`Python`, `TypeScript`, `C#`)
 
 ---
 

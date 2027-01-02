@@ -1,19 +1,18 @@
-# Orodha ya Ukaguzi wa Ubora
+# Orodha Hakiki ya Ubora
 
 Kabla ya kuwasilisha daftari:
 
-- Endesha kutoka juu hadi chini angalau mara moja (au kadri mazingira yanavyoruhusu).
-- Hakikisha seli za mwanzo zinaweka hali zote zinazohitajika; epuka hali zilizofichwa kutoka kwa utekelezaji wa awali.
-- Hifadhi matokeo yaliyo tidily. Epuka matokeo makubwa wakati muhtasari mfupi unatosha.
-- Pendelea jedwali ndogo, viashiria muhimu, au uchapishaji mfupi.
-- Fanya maelezo yawe rahisi kusoma kwa haraka. Tumia vichwa vya habari na pointi fupi, na epuka aya ndefu.
-- Acha TODO zenye msaada tu inapobidi, na ziweke alama kwa uwazi.
-- Kama utekelezaji hauwezekani, taja hatari na jinsi ya kuthibitisha kwa mazingira yako ya ndani.
+- Liendeshe kuanzia mwanzo hadi mwisho angalau mara moja (au kadiri mazingira yanavyoruhusu).
+- Hakikisha seli za awali zinaweka hali yote inayohitajika; epuka hali iliyofichika kutoka kwa uendeshaji wa awali.
+- Panga matokeo vizuri. Epuka matokeo mengi mno wakati muhtasari mfupi unatosha.
+- Pendelea majedwali madogo, vipimo muhimu au machapisho mafupi.
+- Rahisisha usomaji wa maelezo. Tumia vichwa na orodha fupi, na epuka aya ndefu.
+- Acha TODO zenye manufaa tu inapohitajika, na ziweke lebo wazi.
+- Ikiwa utekelezaji hauwezekani, taja hatari na jinsi ya kuthibitisha kwenye kifaa chako.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Tamko la kutokuwa na dhamana:
-
-Nyaraka hii imetafsiriwa kwa kutumia huduma ya utafsiri ya AI Co-op Translator (https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kufikia usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au ukosefu wa usahihi. Nyaraka ya awali katika lugha yake ya asili inapaswa kuchukuliwa kama chanzo chenye mamlaka. Kwa taarifa muhimu, inapendekezwa kutumia utafsiri wa kitaalamu uliofanywa na binadamu. Hatuwajibiki kwa kutokuelewana, tafsiri potofu au ufafanuzi mbaya unaotokana na matumizi ya tafsiri hii.
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

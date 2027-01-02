@@ -1,65 +1,65 @@
 # Vytváranie aplikácií s viacerými agentmi pomocou Microsoft Agent Framework Workflow
 
-Tento kurz vás prevedie pochopením a vytváraním aplikácií s viacerými agentmi pomocou Microsoft Agent Framework. Preskúmame základné koncepty systémov s viacerými agentmi, ponoríme sa do architektúry komponentu Workflow tohto frameworku a ukážeme si praktické príklady rôznych vzorov pracovných postupov v jazykoch Python aj .NET.
+Tento kurz vás prevedie porozumením aplikáciám s viacerými agentmi a ich vytváraním pomocou Microsoft Agent Framework. Preskúmame základné koncepty systémov s viacerými agentmi, podrobnejšie sa pozrieme na architektúru komponentu Workflow tohto frameworku a prejdeme si praktické príklady rôznych vzorov pracovných postupov v jazykoch Python aj .NET.
 
-### Požiadavky na Microsoft Foundry pre podmienený pracovný postup
+### Požiadavky Microsoft Foundry na podmienený pracovný postup
 
-Podmienený pracovný postup z lekcie 8 vyžaduje projekt Foundry s nasadením, ktoré podporuje Responses API, štruktúrovaný výstup a vstavané nástroje použité v ukážke. Vyžaduje tiež platený **Grounding with Bing Search** prostriedok pripojený k projektu. Prihlásená identita musí mať rolu **Foundry User** v projekte a povolenie používať pripojenie Bing. Požiadajte správcu projektu s rolou **Foundry Project Manager** o vytvorenie alebo zmenu pripojenia. Pokyny na prihlásenie do Azure a nastavenie pripojenia nájdete v časti [Nastavenie kurzu](../../../00-course-setup/README.md) .
+Podmienený pracovný postup v lekcii 8 vyžaduje projekt Foundry s nasadením, ktoré podporuje rozhranie Responses API, štruktúrovaný výstup a vstavané nástroje ukážky. Vyžaduje tiež platený zdroj **Grounding with Bing Search** pripojený k projektu. Prihlásená identita musí mať **Foundry User** v projekte a povolenie používať pripojenie Bing. Požiadajte správcu projektu s rolou **Foundry Project Manager** o vytvorenie alebo zmenu pripojenia. Pokyny na prihlásenie do Azure a nastavenie pripojenia nájdete v časti [Nastavenie kurzu](../../../00-course-setup/README.md) .
 
-## 1\. Pochopenie systémov s viacerými agentmi
+## 1\. Porozumenie systémom s viacerými agentmi
 
-Agent AI je systém, ktorý dokáže viac než štandardný veľký jazykový model (LLM). Dokáže vnímať svoje prostredie, rozhodovať sa a konať tak, aby dosiahol konkrétne ciele. Systém s viacerými agentmi zahŕňa spoluprácu viacerých takýchto agentov pri riešení problému, ktorý by jeden agent sám zvládal len ťažko alebo vôbec.
+Agent AI je systém, ktorý presahuje možnosti štandardného veľkého jazykového modelu (LLM). Dokáže vnímať svoje prostredie, rozhodovať sa a konať s cieľom dosiahnuť konkrétne ciele. Systém s viacerými agentmi zahŕňa spoluprácu viacerých takýchto agentov pri riešení problému, ktorý by jeden agent sám zvládol len ťažko alebo vôbec.
 
 ### Bežné scenáre použitia
 
-  * **Riešenie zložitých problémov**: Rozdelenie veľkej úlohy ((napr. plánovania firemného podujatia)) na menšie čiastkové úlohy, ktoré riešia špecializovaní agenti ((napr. agent pre rozpočet, logistiku a marketing)).
-  * **Virtuálni asistenti**: Hlavný asistent deleguje úlohy, ako je plánovanie, vyhľadávanie informácií a rezervovanie, na ďalších špecializovaných agentov.
-  * **Automatizovaná tvorba obsahu**: Pracovný postup, v ktorom jeden agent pripraví návrh obsahu, druhý skontroluje jeho správnosť a tón a tretí ho zverejní.
+  * **Riešenie zložitých problémov**: Rozdelenie veľkej úlohy (napr. plánovania firemného podujatia) na menšie čiastkové úlohy, ktoré riešia špecializovaní agenti (napr. agent pre rozpočet, agent pre logistiku a agent pre marketing).
+  * **Virtuálni asistenti**: Hlavný asistent deleguje úlohy, ako je plánovanie, prieskum a rezervácie, na ďalších špecializovaných agentov.
+  * **Automatizovaná tvorba obsahu**: Pracovný postup, v ktorom jeden agent vytvorí návrh obsahu, druhý skontroluje jeho presnosť a tón a tretí ho zverejní.
 
 ### Vzory systémov s viacerými agentmi
 
-Systémy s viacerými agentmi možno usporiadať podľa viacerých vzorov, ktoré určujú, ako spolupracujú:
+Systémy s viacerými agentmi možno usporiadať podľa viacerých vzorov, ktoré určujú, ako spolu agenti komunikujú:
 
-  * **Postupné vykonávanie**: Agenti pracujú v určenom poradí ako na montážnej linke. Výstup jedného agenta sa stáva vstupom nasledujúceho.
-  * **Súbežné vykonávanie**: Agenti pracujú paralelne na rôznych častiach úlohy a na konci sa ich výsledky skombinujú.
-  * **Podmienené vykonávanie**: Pracovný postup sa uberá rôznymi cestami podľa výstupu agenta, podobne ako v príkaze if-then-else.
+  * **Sekvenčný**: Agenti pracujú v preddefinovanom poradí ako na montážnej linke. Výstup jedného agenta sa stáva vstupom nasledujúceho.
+  * **Súbežný**: Agenti paralelne pracujú na rôznych častiach úlohy a ich výsledky sa na konci zhromaždia.
+  * **Podmienený**: Pracovný postup sa riadi rôznymi cestami podľa výstupu agenta, podobne ako príkaz if-then-else.
 
 ## 2\. Architektúra Workflow v Microsoft Agent Framework
 
-Systém pracovných postupov v Agent Framework je pokročilý orchestračný modul určený na riadenie zložitých interakcií medzi viacerými agentmi. Je založený na architektúre grafu, ktorá využíva [model vykonávania v štýle Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), v ktorom spracovanie prebieha v synchronizovaných krokoch nazývaných „superkroky“.
+Systém pracovných postupov Agent Framework je pokročilý nástroj na orchestráciu, navrhnutý na riadenie zložitých interakcií medzi viacerými agentmi. Je založený na grafe, ktorý využíva [model vykonávania v štýle Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), v ktorom spracovanie prebieha v synchronizovaných krokoch nazývaných „superkroky“.
 
 ### Základné komponenty
 
 Architektúru tvoria tri hlavné časti:
 
 1.  **Vykonávače**: Ide o základné jednotky spracovania. V našich príkladoch je `Agent` typom vykonávača. Každý vykonávač môže mať viacero obslužných rutín správ, ktoré sa automaticky vyvolajú podľa typu prijatej správy.
-2.  **Hrany**: Určujú cestu, ktorou správy putujú medzi vykonávačmi. Hrany môžu mať podmienky, čo umožňuje dynamické smerovanie informácií v grafe pracovného postupu.
-3.  **Pracovný postup**: Tento komponent riadi celý proces vrátane vykonávačov, hrán a celkového priebehu vykonávania. Zabezpečuje správne poradie spracovania správ a streamuje udalosti, vďaka čomu možno sledovať priebeh.
+2.  **Hrany**: Určujú cestu, ktorou správy prechádzajú medzi vykonávačmi. Hrany môžu mať podmienky, ktoré umožňujú dynamické smerovanie informácií v grafe pracovného postupu.
+3.  **Workflow**: Tento komponent orchestruje celý proces, spravuje vykonávače, hrany a celkový tok vykonávania. Zabezpečuje spracovanie správ v správnom poradí a vysiela udalosti na účely pozorovateľnosti.
 
 *Diagram znázorňujúci základné komponenty systému pracovných postupov.*
 
-Táto štruktúra umožňuje vytvárať spoľahlivé a škálovateľné aplikácie pomocou základných vzorov, ako sú postupné reťazce, rozvetvenie/a opätovné spojenie pri paralelnom spracovaní či logika switch-case pre podmienené vetvenie.
+Táto štruktúra umožňuje vytvárať robustné a škálovateľné aplikácie pomocou základných vzorov, ako sú sekvenčné reťazce, rozvetvenie/a následné zlúčenie pri paralelnom spracovaní a logika switch-case pre podmienené toky.
 
 ## 3\. Praktické príklady a analýza kódu
 
 Teraz sa pozrime, ako pomocou frameworku implementovať rôzne vzory pracovných postupov. Pri každom príklade si ukážeme kód v jazykoch Python aj .NET.
 
-### Prípad 1: Základný postupný pracovný postup
+### Prípad 1: Základný sekvenčný pracovný postup
 
-Ide o najjednoduchší vzor, v ktorom sa výstup jedného agenta priamo odovzdá ďalšiemu. V našom scenári hotelový `FrontDesk` agent pripraví cestovné odporúčanie, ktoré následne skontroluje agent `Concierge` .
+Ide o najjednoduchší vzor, pri ktorom sa výstup jedného agenta priamo odovzdá ďalšiemu. V našom scenári je hotelový `FrontDesk` agent, ktorý vytvorí odporúčanie na cestu a následne ho skontroluje `Concierge` agent.
 
-*Diagram základného pracovného postupu FrontDesk –\> Concierge.*
+*Diagram základného pracovného postupu Recepcia –\> Konzierž.*
 
-#### Východiskový scenár
+#### Pozadie scenára
 
-Cestujúci požiada o odporúčanie v Paríži.
+Cestovateľ požiada o odporúčanie v Paríži.
 
-1.  Agent `FrontDesk` , navrhnutý tak, aby odpovedal stručne, odporučí návštevu múzea Louvre.
-2.  Agent `Concierge` , ktorý uprednostňuje autentické zážitky, dostane toto odporúčanie. Skontroluje ho a poskytne spätnú väzbu, pričom navrhne lokálnejšiu alternatívu, ktorú nenavštevuje toľko turistov.
+1.  Agent `FrontDesk` navrhnutý s dôrazom na stručnosť odporučí návštevu múzea Louvre.
+2.  Agent `Concierge` uprednostňuje autentické zážitky a dostane tento návrh. Skontroluje odporúčanie a poskytne spätnú väzbu s návrhom lokálnejšej alternatívy, ktorá je menej turistická.
 
 #### Analýza implementácie v Pythone
 
-V príklade v Pythone najprv definujeme a vytvoríme dvoch agentov, každého s osobitnými pokynmi.
+V príklade v jazyku Python najprv definujeme a vytvoríme oboch agentov, každého s konkrétnymi pokynmi.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -87,15 +87,19 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Ďalej sa použije `WorkflowBuilder` na zostavenie grafu. Ako východiskový bod sa nastaví `front_desk_agent` a vytvorí sa hrana, ktorá prepojí jeho výstup s `reviewer_agent`.
+Ďalej sa `WorkflowBuilder` použije na zostavenie grafu. Pracovný postup spustí `front_desk_agent` a odovzdá jeho odpoveď `reviewer_agent`. Odpoveď kontrolóra je výstupom pracovného postupu.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
-Nakoniec sa pracovný postup spustí s úvodným pokynom používateľa.
+Nakoniec sa pracovný postup spustí s úvodnou výzvou používateľa.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### .NET (C\#) Analýza implementácie
+#### .NET (C\#) : analýza implementácie
 
-Implementácia v .NET používa veľmi podobnú logiku. Najprv sa definujú konštanty pre názvy a pokyny agentov.
+Implementácia v .NET sa riadi veľmi podobnou logikou. Najprv sa definujú konštanty názvov a pokynov agentov.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Agenti v .NET zdieľajú klienta Responses založeného na modeli z projektu Microsoft Foundry. `WorkflowBuilder` smeruje odporúčanie recepčného k recenzentovi.
+Agenti .NET zdieľajú klienta Responses, ktorý využíva model z projektu Microsoft Foundry. `WorkflowBuilder` smeruje odporúčanie od recepcie ku kontrolórovi.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -141,25 +145,25 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Potom sa pracovný postup spustí so správou používateľa a výsledky sa priebežne streamujú späť.
+Pracovný postup sa potom spustí so správou používateľa a výsledky sa postupne streamujú.
 
-### Prípad 2: Viackrokový postupný pracovný postup
+### Prípad 2: Viackrokový sekvenčný pracovný postup
 
-Tento vzor rozširuje základnú postupnosť o ďalších agentov. Je ideálny pre procesy, ktoré si vyžadujú viacero fáz dolaďovania alebo transformácie.
+Tento vzor rozširuje základnú sekvenciu o ďalších agentov. Je ideálny pre procesy, ktoré vyžadujú viacero etáp dolaďovania alebo transformácie.
 
-#### Východiskový scenár
+#### Pozadie scenára
 
-Používateľ poskytne obrázok obývacej izby a požiada o cenovú ponuku na nábytok.
+Používateľ požiada o cenovú ponuku na nábytok na základe opisu alebo obrázka obývacej izby.
 
-1.  **Predajný agent**: Identifikuje kusy nábytku na obrázku a vytvorí ich zoznam.
-2.  **Cenový agent**: Prevezme zoznam položiek a poskytne podrobný rozpis cien vrátane lacnejších, stredne drahých a prémiových možností.
-3.  **Agent pre cenovú ponuku**: Dostane zoznam s cenami a naformátuje ho ako formálnu cenovú ponuku v Markdown.
+1.  **Sales-Agent**: Identifikuje jednotlivé kusy nábytku a vytvorí ich zoznam.
+2.  **Price-Agent**: Prevezme zoznam položiek a pripraví podrobný rozpis cien vrátane cenových možností v rozpočtovej, strednej a prémiovej kategórii.
+3.  **Quote-Agent**: Prevezme ocenený zoznam a naformátuje ho ako formálnu cenovú ponuku v Markdown.
 
 *Diagram pracovného postupu Predaj –\> Cena –\> Cenová ponuka.*
 
 #### Analýza implementácie v Pythone
 
-Definujú sa traja agenti, každý so špecializovanou úlohou. Pracovný postup sa zostaví pomocou `add_edge` na vytvorenie reťazca: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Sú definovaní traja agenti, každý so špecializovanou úlohou. Pracovný postup sa zostaví pomocou `add_edge` na vytvorenie reťazca: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-Vstupom je `ChatMessage` obsahujúca text aj URI obrázka. Framework odovzdáva výstup každého agenta ďalšiemu v poradí, až kým nevznikne finálna cenová ponuka.
+Vstupom je textový opis miestnosti. Každý agent odovzdá svoju odpoveď nasledujúcemu agentovi. Odpoveď agenta pre cenové ponuky je výstupom pracovného postupu.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### .NET (C\#) Analýza implementácie
+#### .NET (C\#) : analýza implementácie
 
-Príklad v .NET zodpovedá verzii v Pythone. Vytvoria sa traja agenti (`salesAgent`, `priceAgent`, `quoteAgent`) . Komponent `WorkflowBuilder` ich prepojí v postupnom poradí.
+Príklad v .NET kopíruje verziu v Pythone. Vytvoria sa traja agenti (`salesAgent`, `priceAgent`, `quoteAgent`) . Prvok `WorkflowBuilder` ich prepája sekvenčne.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-Správa používateľa sa zostaví z údajov obrázka (vo forme bajtov) a textového pokynu. Metóda `InProcessExecution.RunStreamingAsync` spustí pracovný postup a finálny výstup sa zachytí zo streamu.
+Správa používateľa sa zostaví s údajmi obrázka (vo forme bajtov) aj s textovou výzvou. Metóda `InProcessExecution.RunStreamingAsync` spustí pracovný postup a konečný výstup sa zachytí zo streamu.
 
 ### Prípad 3: Súbežný pracovný postup
 
-Tento vzor sa používa vtedy, keď možno úlohy vykonávať súčasne, aby sa ušetril čas. Zahŕňa rozvetvenie medzi viacerých agentov a následné spojenie ich výsledkov.
+Tento vzor sa používa, keď možno úlohy vykonávať súčasne, aby sa ušetril čas. Zahŕňa rozvetvenie do viacerých agentov a následné zhromaždenie výsledkov.
 
-#### Východiskový scenár
+#### Pozadie scenára
 
 Používateľ požiada o naplánovanie cesty do Seattlu.
 
 1.  **Dispečer (Rozvetvenie)**: Požiadavka používateľa sa odošle dvom agentom súčasne.
-2.  **Výskumný agent**: Vyhľadá informácie o atrakciách, počasí a dôležitých okolnostiach cesty do Seattlu v decembri.
-3.  **Plánovací agent**: Nezávisle vytvorí podrobný itinerár cesty na jednotlivé dni.
-4.  **Agregátor (Spojenie výsledkov)**: Výstupy výskumného aj plánovacieho agenta sa zhromaždia a spoločne predložia ako finálny výsledok.
+2.  **Researcher-Agent**: Vyhľadá atrakcie, počasie a dôležité informácie pre cestu do Seattlu v decembri.
+3.  **Plan-Agent**: Nezávisle vytvorí podrobný itinerár cesty rozdelený po jednotlivých dňoch.
+4.  **Agregátor (Zlúčenie)**: Výstupy výskumníka aj plánovača sa zhromaždia a spoločne predložia ako konečný výsledok.
 
-*Diagram súbežného pracovného postupu výskumného a plánovacieho agenta.*
+*Diagram súbežného pracovného postupu výskumníka a plánovača.*
 
 #### Analýza implementácie v Pythone
 
-Notebook používa `InputDispatcher` vykonávač na odoslanie rovnakej požiadavky obom agentom. `WorkflowBuilder` Následne rozpošle túto správu obom agentom a určí ich ako výstupné vykonávače:
+Zápisník používa `InputDispatcher` vykonávač na odoslanie rovnakej požiadavky obom agentom. `WorkflowBuilder` potom túto správu rozvetví a oboch agentov určí ako výstupných vykonávačov:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Obaja agenti dostanú pôvodnú požiadavku nezávisle od seba. Plánovač z nej vytvorí itinerár; v tomto grafe nemôže použiť odpoveď výskumného agenta. Streamujte výstupné udalosti pracovného postupu a označte každú odpoveď podľa jej `event.executor_id`; poradie dokončenia sa môže líšiť, preto nepriraďujte význam podľa pozície odpovede.
+Obaja agenti dostanú pôvodnú požiadavku nezávisle od seba. Plánovač na jej základe vytvorí itinerár; v tomto grafe nemôže použiť odpoveď výskumníka. Streamujte výstupné udalosti pracovného postupu a označte každú odpoveď podľa jej `event.executor_id`. Poradie dokončenia sa môže líšiť, preto nepriraďujte odpovediam význam podľa ich poradia.
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -256,7 +264,7 @@ async for event in workflow.run("Plan a trip to Seattle in December", stream=Tru
         print(f"{event.executor_id}: {event.data.text}")
 ```
 
-Ak plánovač musí využiť zistenia výskumného agenta, namiesto rozvetvenia použite postupnú hranu:
+Ak plánovač musí použiť zistenia výskumníka, namiesto rozvetvenia použite sekvenčnú hranu:
 
 ```python
 workflow = (
@@ -266,11 +274,11 @@ workflow = (
 )
 ```
 
-V postupnom grafe sa výstup výskumného agenta odovzdá plánovačovi ešte pred jeho spustením. Vzor nájdete v [príklade postupného pracovného postupu](#case-2-multi-step-sequential-workflow) .
+Sekvenčný graf odovzdá výstup výskumníka plánovačovi ešte pred spustením plánovača. Vzor nájdete v [príklade sekvenčného pracovného postupu](#case-2-multi-step-sequential-workflow) .
 
-#### .NET (C\#) Analýza implementácie
+#### .NET (C\#) : analýza implementácie
 
-V .NET si tento vzor vyžaduje explicitnejšiu definíciu. Vytvoria sa vlastné vykonávače (`ConcurrentStartExecutor` a `ConcurrentAggregationExecutor`) na spracovanie logiky rozvetvenia a spojenia výsledkov.
+V .NET si tento vzor vyžaduje explicitnejšiu definíciu. Vytvoria sa vlastné vykonávače (`ConcurrentStartExecutor` a `ConcurrentAggregationExecutor`) na zabezpečenie logiky rozvetvenia a zlúčenia.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-Komponent `WorkflowBuilder` potom použije `AddFanOutEdge` a `AddFanInBarrierEdge` na zostavenie grafu s týmito vlastnými vykonávačmi a agentmi.
+Prvok `WorkflowBuilder` potom použije `AddFanOutEdge` a `AddFanInBarrierEdge` na zostavenie grafu s týmito vlastnými vykonávačmi a agentmi.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -318,22 +326,22 @@ var workflow = new WorkflowBuilder(startExecutor)
 
 ### Prípad 4: Podmienený pracovný postup
 
-Podmienené pracovné postupy zavádzajú vetvenie, ktoré systému umožňuje vyberať rôzne cesty na základe priebežných výsledkov.
+Podmienené pracovné postupy zavádzajú vetvenie, vďaka ktorému môže systém podľa priebežných výsledkov pokračovať rôznymi cestami.
 
-#### Východiskový scenár
+#### Pozadie scenára
 
-Tento pracovný postup automatizuje vytváranie a publikovanie technického návodu.
+Tento pracovný postup automatizuje tvorbu a publikovanie technického návodu.
 
-1.  **Evanjelizačný agent**: Napíše návrh návodu na základe zadanej osnovy a adries URL.
-2.  **Agent na kontrolu obsahu**: Skontroluje návrh a overí, či má viac ako 200 slov.
+1.  **Evangelist-Agent**: Napíše návrh návodu na základe zadanej osnovy a URL adries.
+2.  **ContentReviewer-Agent**: Skontroluje návrh. Overí, či má viac ako 200 slov.
 3.  **Podmienená vetva**:
       * **Ak je schválený (`Yes`)**: Pracovný postup pokračuje k `Publisher-Agent`.
       * **Ak je zamietnutý (`No`)**: Pracovný postup sa zastaví a vypíše dôvod zamietnutia.
-4.  **Agent na publikovanie**: Ak je návrh schválený, tento agent uloží obsah do súboru Markdown.
+4.  **Publisher-Agent**: Ak je návrh schválený, tento agent uloží obsah do súboru Markdown.
 
 #### Analýza implementácie v Pythone
 
-Tento príklad používa vlastnú funkciu, `select_targets`, na implementáciu podmienenej logiky. Táto funkcia sa odovzdá komponentu `add_multi_selection_edge_group` a nasmeruje pracovný postup podľa poľa `review_result` vo výstupe recenzenta.
+Tento príklad používa vlastnú funkciu `select_targets`, ktorá implementuje podmienenú logiku. Táto funkcia sa odovzdá prvku `add_multi_selection_edge_group` a podľa poľa `review_result` vo výstupe kontrolóra nasmeruje pracovný postup.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Na spracovanie výstupu JSON od agentov a jeho konverziu na silne typované objekty, ktoré môže výberová funkcia skontrolovať, sa používajú vlastné vykonávače, ako napríklad `to_reviewer_result` .
+Na analýzu výstupu JSON od agentov a jeho prevod na objekty so silným typovaním, ktoré môže funkcia výberu preskúmať, sa používajú vlastné vykonávače, napríklad `to_reviewer_result` .
 
-#### .NET (C\#) Analýza implementácie
+#### .NET (C\#) : analýza implementácie
 
-V .NET používa autor návrhu v projekte pripojenie Grounding with Bing Search. Štruktúrovaná odpoveď recenzenta sa zmení na `ReviewResult`; typované podmienky hrán vyberú buď vydavateľa Code Interpreter, alebo oznámenie o potrebe úprav.
+V .NET používa autor návrhu v projekte pripojenie Grounding with Bing Search. Štruktúrovaná odpoveď kontrolóra sa stane objektom `ReviewResult`; typované podmienky hrán vyberú vydavateľa Code Interpreter alebo oznámenie o potrebe revízie.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Iba `Yes` dosiahne `publishExecutor`; `No` odošle dôvod a návrh späť na úpravu. Vykonávač kontroly zamietne každú inú hodnotu.
+Iba `Yes` prechádza do `publishExecutor`; `No` , ktoré odošle dôvod a návrh späť na revíziu. Vykonávač kontroly odmietne každú inú hodnotu.
 
 ## Záver
 
-Microsoft Agent Framework Workflow poskytuje spoľahlivý a flexibilný základ na orchestráciu zložitých systémov s viacerými agentmi. Vďaka architektúre založenej na grafoch a jej základným komponentom môžu vývojári navrhovať a implementovať sofistikované pracovné postupy v jazykoch Python aj .NET. Či vaša aplikácia vyžaduje jednoduché postupné spracovanie, paralelné vykonávanie alebo dynamickú podmienenú logiku, tento framework ponúka nástroje na vytváranie výkonných, škálovateľných a typovo bezpečných riešení založených na umelej inteligencii.
+Microsoft Agent Framework Workflow poskytuje robustný a flexibilný základ na orchestráciu zložitých systémov s viacerými agentmi. Využitím jeho grafovej architektúry a základných komponentov môžu vývojári navrhovať a implementovať sofistikované pracovné postupy v jazykoch Python aj .NET. Či už vaša aplikácia vyžaduje jednoduché sekvenčné spracovanie, paralelné vykonávanie alebo dynamickú podmienenú logiku, framework ponúka nástroje na tvorbu výkonných, škálovateľných a typovo bezpečných riešení založených na umelej inteligencii.
 
 ---
 

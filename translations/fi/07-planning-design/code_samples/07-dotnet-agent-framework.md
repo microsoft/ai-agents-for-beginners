@@ -1,16 +1,16 @@
-# 🎯 Suunnittelu- ja suunnittelumallit Microsoft Foundryn avulla (Responses API) (.NET)
+# 🎯 Suunnittelu ja suunnittelumallit Microsoft Foundrylla (Responses API) (.NET)
 
 ## 📋 Oppimistavoitteet
 
-Tässä muistikirjassa esitellään yritystason suunnittelu- ja suunnittelumalleja älykkäiden agenttien rakentamiseen .NETin Microsoft Agent Frameworkin ja Microsoft Foundryn (Responses API) avulla. Opit luomaan agentteja, jotka voivat jakaa monimutkaisia ongelmia osatehtäviin, suunnitella monivaiheisia ratkaisuja ja suorittaa kehittyneitä työnkulkuja .NETin yritystason ominaisuuksilla.
+Tässä muistikirjassa esitellään yritystason suunnittelu- ja suunnittelumalleja älykkäiden agenttien rakentamiseen Microsoft Agent Frameworkilla .NETissä ja Microsoft Foundrylla (Responses API). Opit luomaan agentteja, jotka pystyvät pilkkomaan monimutkaisia ongelmia, suunnittelemaan monivaiheisia ratkaisuja ja suorittamaan edistyneitä työnkulkuja .NETin yritystason ominaisuuksien avulla.
 
 ## ⚙️ Edellytykset ja käyttöönotto
 
-Tämän esimerkin agentit suoritetaan prosessin sisällä. Ne kutsuvat projektin Responses APIa mallin päättelyä varten; ne eivät ole Foundryyn rekisteröityjä agenttiversioita. Kiinnitetyt SDK-paketit merkitsevät joitakin Responses- ja työkalutyyppejä kokeellisiksi; esimerkeissä nämä diagnostiikkailmoitukset hyväksytään nimenomaisesti.
+Tämän esimerkin agentit suoritetaan prosessin sisällä. Ne kutsuvat projektin Responses APIa mallipäättelyä varten; ne eivät ole Foundryyn rekisteröityjä agenttiversioita. Lukitut SDK-paketit merkitsevät jotkin Responses- ja työkalutyypit kokeellisiksi; esimerkeissä nämä diagnostiikkailmoitukset hyväksytään eksplisiittisesti.
 
 **Kehitysympäristö:**
 - .NET 10 SDK tai uudempi
-- Visual Studio, jossa on .NET 10 -tuki, tai VS Code ja C#-laajennus
+- Visual Studio .NET 10 -tuella tai VS Code C# laajennus
 - Azure-tilaus, jossa on Microsoft Foundry -projekti ja Responses-yhteensopiva mallin käyttöönotto
 - Azure CLI — kirjaudu sisään komennolla `az login`
 
@@ -51,17 +51,17 @@ dotnet run 07-dotnet-agent-framework.cs
 
 Koko toteutus on saatavilla tiedostossa `07-dotnet-agent-framework.cs`, joka havainnollistaa seuraavia asioita:
 
-- Ympäristön määritysten lataaminen DotNetEnvillä
-- Microsoft Foundry -asiakasohjelman määritys ja AI-agentin luominen käyttämällä `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
-- Rakenteisten tietomallien (Plan ja TravelPlan) määrittäminen JSON-serialisoinnin avulla
-- AI-agentin luominen rakenteisella tulosteella JSON-skeeman avulla
+- Ympäristön määrityksen lataaminen DotNetEnvillä
+- Microsoft Foundry -asiakasohjelman määrittäminen ja tekoälyagentin luominen käyttämällä `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- Rakenteisten tietomallien määrittäminen (Plan ja TravelPlan) JSON-sarjoituksen avulla
+- Tekoälyagentin luominen rakenteisella tulosteella JSON-skeemaa käyttäen
 - Suunnittelupyyntöjen suorittaminen tyyppiturvallisilla vastauksilla
 
 ## Keskeiset käsitteet
 
 ### Rakenteinen suunnittelu tyyppiturvallisilla malleilla
 
-Agentti käyttää C#-luokkia suunnittelutulosteiden rakenteen määrittämiseen:
+Agentti käyttää C# -luokkia suunnittelutulosteiden rakenteen määrittämiseen:
 
 ```csharp
 public class Plan
@@ -107,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Suunnitteluagentin ohjeet
 
-Suunnittelija saa reititysohjeensa kohteen `ChatOptions.Instructions` kautta ja käyttää niitä alitehtävien osoittamiseen alla luetelluille agenteille.
+Suunnittelija saa reititysohjeensa tiedostosta `ChatOptions.Instructions` ja käyttää niitä tehtävien osoittamiseen alla luetelluille agenteille.
 
-- FlightBooking: lentojen varaamiseen ja lentotietojen antamiseen
-- HotelBooking: hotellien varaamiseen ja hotellitietojen antamiseen
-- CarRental: autojen varaamiseen ja autonvuokraustietojen antamiseen
-- ActivitiesBooking: aktiviteettien varaamiseen ja aktiviteettitietojen antamiseen
-- DestinationInfo: kohteita koskevien tietojen antamiseen
-- DefaultAgent: yleisten pyyntöjen käsittelyyn
+- FlightBooking: Lentojen varaamiseen ja lentotietojen antamiseen
+- HotelBooking: Hotellien varaamiseen ja hotellitietojen antamiseen
+- CarRental: Auton vuokraamiseen ja autonvuokraustietojen antamiseen
+- ActivitiesBooking: Aktiviteettien varaamiseen ja niihin liittyvien tietojen antamiseen
+- DestinationInfo: Kohteita koskevien tietojen antamiseen
+- DefaultAgent: Yleisten pyyntöjen käsittelyyn
 
 ## Odotettu tuloste
 
-Kun suoritat agentin matkan suunnittelupyyntöä varten, se analysoi pyynnön ja luo jäsennellyn suunnitelman, jossa tehtävät osoitetaan sopiville erikoistuneille agenteille. Suunnitelma muotoillaan JSON-muotoon TravelPlan-skeeman mukaisesti.
+Kun suoritat agentin matkan suunnittelupyynnöllä, se analysoi pyynnön ja luo rakenteisen suunnitelman, jossa tehtävät osoitetaan asianmukaisille erikoistuneille agenteille ja joka on muotoiltu TravelPlan-skeeman mukaiseksi JSONiksi.
 
 ---
 

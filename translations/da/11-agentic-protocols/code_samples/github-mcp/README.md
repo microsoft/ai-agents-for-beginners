@@ -2,15 +2,15 @@
 
 ## Beskrivelse
 
-Dette var en demo, der blev oprettet til AI Agents Hackathon, som blev afholdt gennem Microsoft Reactor.
+Dette var en demo, der blev udviklet til AI Agents Hackathon, som blev afholdt hos Microsoft Reactor.
 
-Værktøjerne bruges til at anbefale hackathonprojekter baseret på en brugers Github-repositorier.
-Dette gøres ved at:
+Værktøjerne bruges til at anbefale hackathonprojekter baseret på brugerens Github-repositories.
+Det foregår sådan:
 
-1. **Github-agent** - Bruger Github MCP-serveren til at hente repositorier og oplysninger om dem.
-2. **Hackathon-agent** - Modtager data fra Github-agenten og finder på kreative idéer til hackathonprojekter baseret på projekterne, de sprog brugeren anvender, og projektsporene for AI Agents Hackathon.
-3. **Event-agent** - Baseret på hackathon-agentens forslag anbefaler event-agenten relevante events fra AI Agent Hackathon-serien.
-## Kørsel af koden 
+1. **Github-agent** - Bruger Github MCP-serveren til at hente repositories og oplysninger om dem.
+2. **Hackathon-agent** - Bruger dataene fra Github-agenten til at finde på kreative idéer til hackathonprojekter baseret på projekterne, de sprog brugeren har anvendt, og projektsporene til AI Agents Hackathon.
+3. **Events-agent** - Baseret på hackathon-agentens forslag anbefaler events-agenten relevante begivenheder fra AI Agent Hackathon-serien.
+## Sådan kører du koden 
 
 ### Installer afhængigheder
 
@@ -38,25 +38,25 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
-## Kørsel af Chainlit-serveren
+## Sådan kører du Chainlit-serveren
 
 For at oprette forbindelse til MCP-serveren bruger denne demo Chainlit som chatgrænseflade. 
 
-Kør serveren med følgende kommando i din terminal:
+Kør følgende kommando i terminalen for at starte serveren:
 
 ```bash
 chainlit run app.py -w
 ```
 
-Dette bør starte din Chainlit-server på `localhost:8000` og samtidig udfylde dit Azure AI Search-indeks med indholdet fra `event-descriptions.md`. 
+Dette skulle starte din Chainlit-server på `localhost:8000` og samtidig udfylde dit Azure AI Search-indeks med `event-descriptions.md` indholdet. 
 
 ## Opret forbindelse til MCP-serveren
 
-For at oprette forbindelse til Github MCP-serveren skal du vælge ikonet med "stikket" under chatfeltet "Skriv din besked her..":
+Hvis du vil oprette forbindelse til Github MCP-serveren, skal du vælge ikonet med "stikket" under chatfeltet "Skriv din besked her..":
 
-![MCP Connect](../../../../../translated_images/da/mcp-chainlit-1.7ed66d648e3cfb28.webp)
+![MCP-forbindelse](../../../../../translated_images/da/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-Derfra kan du klikke på "Connect an MCP" for at tilføje kommandoen, der opretter forbindelse til Github MCP-serveren:
+Derfra kan du klikke på "Connect an MCP" for at tilføje kommandoen til at oprette forbindelse til Github MCP-serveren:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
@@ -64,15 +64,15 @@ npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[Y
 
 Erstat "[YOUR PERSONAL ACCESS TOKEN]" med dit faktiske personlige adgangstoken. 
 
-Når du har oprettet forbindelse, bør du se et (1) ved siden af stikikonet som bekræftelse på, at forbindelsen er oprettet. Hvis ikke, kan du prøve at genstarte Chainlit-serveren med `chainlit run app.py -w`.
+Når forbindelsen er oprettet, bør du se et (1) ved siden af stikikonet som bekræftelse på, at der er oprettet forbindelse. Hvis ikke, kan du prøve at genstarte Chainlit-serveren med `chainlit run app.py -w`.
 
 ## Brug af demoen 
 
-For at starte agentarbejdsgangen, der anbefaler hackathonprojekter, kan du skrive en besked som: 
+Du kan starte agentarbejdsgangen, der anbefaler hackathonprojekter, ved at skrive en besked som: 
 
 "Anbefal hackathonprojekter til Github-brugeren koreyspace"
 
-Router-agenten analyserer din anmodning og afgør, hvilken kombination af agenter (GitHub, Hackathon og Events) der er bedst egnet til at håndtere din forespørgsel. Agenterne arbejder sammen om at give omfattende anbefalinger baseret på analyse af GitHub-repositorier, idéudvikling til projekter og relevante teknologibegivenheder.
+Router-agenten analyserer din anmodning og afgør, hvilken kombination af agenter (GitHub, Hackathon og Events) der er bedst egnet til at håndtere din forespørgsel. Agenterne arbejder sammen om at give omfattende anbefalinger baseret på analyse af GitHub-repositories, idéudvikling til projekter og relevante teknologibegivenheder.
 
 ---
 

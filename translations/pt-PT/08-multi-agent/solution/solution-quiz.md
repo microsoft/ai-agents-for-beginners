@@ -1,12 +1,12 @@
-# Respostas do Teste de Conhecimento
+# Respostas da verificação de conhecimentos
 
-## Questão 1
+## Pergunta 1
 
-**Resposta: A2.** Múltiplos agentes são úteis quando uma tarefa tem funções especializadas distintas, ferramentas ou permissões separadas, e transferências claras que precisam de coordenação. Um bot de suporte simples pode geralmente permanecer como um único agente. Um volume elevado de pedidos idênticos é principalmente uma questão de escalabilidade e não requer por si só um design multi-agente.
+**Resposta: A2.** A utilização de vários agentes é útil quando uma tarefa envolve funções especializadas distintas, ferramentas ou permissões separadas e transferências claras que precisam de ser coordenadas. Um simples bot de apoio pode, em geral, continuar a ser um único agente. Um elevado volume de pedidos idênticos é sobretudo uma questão de escalabilidade e, por si só, não exige uma arquitetura multiagente.
 
-## Questão 2
+## Pergunta 2
 
-**Resposta: A1.** Um único agente é geralmente mais fácil de testar, observar e operar quando um conjunto de instruções e ferramentas pode lidar com a tarefa. O acesso a várias ferramentas não requer automaticamente vários agentes. Funções separadas com diferentes permissões e requisitos de auditoria podem justificar um design multi-agente.
+**Resposta: A1.** Em geral, é mais fácil testar, observar e operar um único agente quando um conjunto de instruções e ferramentas consegue realizar a tarefa. O acesso a várias ferramentas não exige automaticamente vários agentes. Funções separadas, com permissões e requisitos de auditoria diferentes, podem justificar uma arquitetura multiagente.
 
 ---
 

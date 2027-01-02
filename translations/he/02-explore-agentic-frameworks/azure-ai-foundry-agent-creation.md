@@ -1,20 +1,20 @@
 # יצירת סוכן ב-Microsoft Foundry
 
-בתרגיל הזה תיצרו סוכן הנחיות בפרויקט Microsoft Foundry ותבדקו אותו באמצעות מידע בדיוני על טיסות. Foundry מאחסן גרסה של המודל, הנחיות וכלים, ולאחר מכן מפעיל את לולאת סוכן ההנחיות כשמפעילים אותו. התרגיל הזה אינו מתחבר לחברת תעופה אמיתית ואינו מזמין טיסות.
+בתרגיל הזה תיצרו סוכן הנחיה בפרויקט Microsoft Foundry ותבדקו אותו באמצעות מידע בדיוני על טיסות. Foundry שומרת גרסה של המודל, ההוראות והכלים, ואז מפעילה את לולאת סוכן ההנחיה כשמפעילים אותו. התרגיל הזה אינו מתחבר לחברת תעופה אמיתית ואינו מזמין טיסות.
 
 ## דרישות מוקדמות
 
-- מנוי Azure ופרויקט Microsoft Foundry עם מודל צ'אט שנפרס.
+- מינוי Azure ופרויקט Microsoft Foundry עם מודל צ'אט שנפרס.
 - התפקיד **Foundry User** בפרויקט. פעלו לפי [הגדרת הקורס](../00-course-setup/README.md) כדי להיכנס ולאמת את הגישה.
-- פריסת מודל זמינה באזור הפרויקט שלכם. קריאות למודל עשויות להיות כרוכות בתשלום.
+- פריסת מודל זמינה באזור של הפרויקט. קריאות למודל עשויות להיות כרוכות בחיובים.
 
-## יצירת סוכן הנחיות
+## יצירת סוכן הנחיה
 
-1. פתחו את [Microsoft Foundry](https://ai.azure.com) ובחרו את הפרויקט שלכם.
-2. בדף הבית של הפרויקט, תחת **Build an agent**, בחרו **Create an agent**.
-3. הזינו שם ייחודי לסוכן, כגון `flight-assistant-demo`.
+1. פתחו את [Microsoft Foundry](https://ai.azure.com) ובחרו בפרויקט שלכם.
+2. בדף הבית של הפרויקט, תחת **בניית סוכן**, בחרו **יצירת סוכן**.
+3. הזינו שם ייחודי לסוכן, לדוגמה `flight-assistant-demo`.
 4. בחרו מודל שנפרס.
-5. הוסיפו הנחיות, למשל:
+5. הוסיפו הוראות כגון:
 
    ```text
    You are a helpful flight-information assistant for a fictional travel exercise.
@@ -24,41 +24,41 @@
    Fictional flight: Northstar 204, London to Paris, 10:30 departure.
    ```
 
-6. בחרו **Create** כדי לפתוח את סביבת הניסוי של הסוכן. בדקו ושמרו את הגדרת הסוכן, אם תתבקשו.
+6. בחרו **יצירה** כדי לפתוח את סביבת המשחק של הסוכן. סקרו ושמרו את הגדרת הסוכן אם תתבקשו לעשות זאת.
 
-## בדיקת שיחה מרובת פניות
+## בדיקת שיחה מרובת תורות
 
 1. שאלו: `What time does Northstar 204 depart?`
 2. שאלו שאלת המשך: `Which cities does it connect?`
-3. ודאו שהסוכן משיב על סמך ההנחיות הבדיוניות ומבין את שאלת ההמשך באותה שיחה.
+3. ודאו שהסוכן משיב על סמך ההוראות הבדיוניות ומבין את שאלת ההמשך באותה השיחה.
 
-לסוכן אין נתוני טיסות בזמן אמת. התשובות שלו מדגימות את אופן הפעולה של סוכן הנחיות שמבוסס על הוראות; הן אינן מידע על נסיעות.
+לסוכן אין נתוני טיסות בזמן אמת. תשובותיו מדגימות כיצד מתנהג סוכן הנחיה המבוסס על הוראות; הן אינן מידע על נסיעות.
 
-## התנסות בתצוגה המקדימה של סביבת ההרצה של Microsoft Copilot
+## נסו את התצוגה המקדימה של Microsoft Copilot harness
 
-סביבת ההרצה של Microsoft Copilot היא סביבת הרצה אופציונלית עבור **סוכן הנחיות חדש**, ולא סוג סוכן נפרד. כדי לנסות אותה בפורטל, צרו סוכן הנחיות נוסף ובחרו **Use the Microsoft Copilot harness** במהלך היצירה. בתצוגה המקדימה הנוכחית אי אפשר להעביר סוכן קיים לסביבת הרצה זו.
+Microsoft Copilot harness הוא סביבת הרצה אופציונלית עבור **סוכן הנחיה חדש**, ולא סוג סוכן נפרד. כדי לנסות אותו בפורטל, צרו סוכן הנחיה נוסף ובחרו באפשרות **שימוש ב-Microsoft Copilot harness** במהלך היצירה. בתצוגה המקדימה הנוכחית אי אפשר להעביר סוכן קיים לסביבת הרצה זו.
 
-הפרויקט חייב להיות באזור נתמך ולכלול מודל שתומך בהסקה ובקריאה לכלים. התצוגה המקדימה מפעילה כברירת מחדל כלי סביבת עבודה מבודדת, בכפוף למדיניות השירות והארגון. בדקו עם נתונים בדיוניים, עיינו במגבלות התצוגה המקדימה ב-[מדריך סביבת ההרצה של Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), ואל תשתמשו בתצוגה המקדימה לעומסי עבודה של ייצור.
+הפרויקט חייב להיות באזור נתמך ולהשתמש במודל שתומך בהסקה ובקריאה לכלים. התצוגה המקדימה מפעילה כברירת מחדל כלים מבודדים בסביבת העבודה, בכפוף למדיניות השירות והארגון. בדקו באמצעות נתונים בדיוניים, עיינו במגבלות התצוגה המקדימה ב [מדריך Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), ואל תשתמשו בתצוגה המקדימה לעומסי עבודה בסביבת ייצור.
 
-למסלול SDK, עיינו ב-[דוגמה להרצת סוכן הנחיות](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). היא יוצרת סוכן בעל שם ייחודי, מפעילה אותו דרך נקודת קצה של Responses המוגדרת לסוכן, ומסירה את השיחה ואת הסוכן.
+לשימוש ב-SDK, עיינו ב [דוגמה להפעלה של harness של סוכן הנחיה](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). היא יוצרת סוכן בעל שם ייחודי, מפעילה אותו דרך נקודת קצה של Responses המוגדרת לסוכן ומסירה את השיחה ואת הסוכן.
 
-## בחירת סוכן מתארח כשנדרש לכם קוד משלכם
+## בחרו בסוכן מתארח כשאתם זקוקים לקוד משלכם
 
-סוכן מתארח הוא מסלול פריסה שונה: אתם מספקים את קוד היישום ואת המסגרת, ו-Foundry מפעיל את השירות שנוצר. הפריסה דורשת הרשאות פרויקט נוספות והגדרת שירות; הגדרה של סוכן הנחיות או `ResponsesHostServer` מקומי לבדם אינם פורסים קוד.
+סוכן מתארח הוא מסלול פריסה שונה: אתם מספקים את קוד היישום ואת המסגרת, ו-Foundry מפעילה את השירות שנוצר. הפריסה דורשת הרשאות נוספות בפרויקט והגדרת שירות; הגדרת סוכן הנחיה או רכיב מקומי `ResponsesHostServer` לבדם אינם פורסים קוד.
 
-פעלו לפי [המדריך המהיר הנוכחי לסוכן מתארח](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ולפי [דוגמת Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). התיעוד מפרט הרשאות פרויקט, דרישות מוקדמות למודל ולמעקב, פריסה, הפעלה וניקוי. להבדל בין סוכני מסגרת מקומיים לסוכנים שנפרסו, עיינו ב-[שיעור 16](../16-deploying-scalable-agents/README.md).
+פעלו לפי [מדריך ההתחלה המהירה העדכני לסוכנים מתארחים](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) ודוגמת [Responses של Microsoft Agent Framework](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). התיעוד מפרט את הרשאות הפרויקט, הדרישות המוקדמות למודל ולעקיבה, את הפריסה, ההפעלה והניקוי. להסבר על ההבדל בין סוכני מסגרת מקומיים לסוכנים שנפרסו, עיינו ב [שיעור 16](../16-deploying-scalable-agents/README.md).
 
 ## ניקוי
 
-מחקו רק את סוכן ההדגמה שיצרתם אם אינכם זקוקים לו עוד. השאירו את הפרויקט המשותף ואת פריסת המודל אם שיעורים אחרים או לומדים אחרים משתמשים בהם. דוגמת סביבת ההרצה של SDK מסירה אוטומטית את הגרסה ואת השיחה שיצרה.
+מחקו רק את סוכן ההדגמה שיצרתם, אם אינכם זקוקים לו עוד. השאירו את הפרויקט המשותף ואת פריסת המודל אם הם משמשים שיעורים או לומדים אחרים. דוגמת ה-SDK harness מסירה אוטומטית את הגרסה ואת השיחה שיצרה.
 
 ## קריאה נוספת
 
-- [יצירת סוכן הנחיות](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
-- [סוכני הנחיות ב-Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
-- [שימוש בסביבת ההרצה של Microsoft Copilot עם סוכני הנחיות (תצוגה מקדימה)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [יצירת סוכן הנחיה](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [סוכני הנחיה ב-Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
+- [שימוש ב-Microsoft Copilot harness עם סוכני הנחיה (תצוגה מקדימה)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
 - [פריסת סוכן מתארח](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
-- [בקרת גישה מבוססת תפקידים של Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
+- [בקרת גישה מבוססת תפקידים ב-Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 
 ---
 

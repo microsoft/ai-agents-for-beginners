@@ -2,39 +2,39 @@
 name: local-ai-agents
 license: MIT
 ---
-# Paglikha ng Lokal na AI Agents gamit ang Foundry Local at Qwen
+# Paglikha ng mga lokal na AI agent gamit ang Foundry Local at Qwen
 
-> Kasangkapang kaakibat para sa [Lesson 17 – Paglikha ng Lokal na AI Agents](../../../17-creating-local-ai-agents/README.md).
-> Gamitin ito upang tulungan ang isang nag-aaral na bumuo ng ahente na nagrereason, tumatawag ng mga tool, at naghahanap
-> ng dokumentasyon nang ganap sa kanilang sariling makina — walang cloud inference. Ibatay ang bawat
-> rekomendasyon sa nilalaman ng lesson at sa runnable notebook.
+> Kasamang kasanayan para sa [Aralin 17 – Paglikha ng mga lokal na AI agent](../../../17-creating-local-ai-agents/README.md).
+> Gamitin ito para tulungang bumuo ang mag-aaral ng agent na nangangatwiran, tumatawag ng mga tool, at naghahanap sa
+> dokumentasyon, nang buo sa sarili nitong makina—walang cloud inference. Ibatay ang bawat
+> rekomendasyon sa nilalaman ng aralin at sa notebook na maaaring patakbuhin.
 
-## Mga Trigger
+## Mga trigger
 
-I-activate ang kasanayang ito kapag ang nag-aaral ay nais:
-- Magpatakbo ng ahente **buong-lokal sa device** para sa privacy, gastos, o offline na dahilan.
-- Maglingkod ng modelo nang lokal gamit ang **Foundry Local** at kumonekta sa pamamagitan ng OpenAI-compatible endpoint.
-- Gumamit ng **Qwen function-calling** na modelo para magpatakbo ng maaasahang local tool calls.
-- Magdagdag ng **local RAG** (Chroma) o isang **lokal na MCP server**.
-- Magdisenyo ng **hybrid** na lokal/cloud routing strategy.
+I-activate ang kasanayang ito kapag nais ng mag-aaral na:
+- Magpatakbo ng agent **nang buo sa device** para sa privacy, pagtitipid, o paggamit nang offline.
+- Magpatakbo ng modelo nang lokal gamit ang **Foundry Local** at kumonekta sa pamamagitan ng endpoint na tugma sa OpenAI.
+- Gumamit ng modelong **Qwen na tumatawag ng function** para sa maaasahang pagtawag ng tool nang lokal.
+- Magdagdag ng **lokal na RAG** (Chroma) o isang **lokal na MCP server**.
+- Magdisenyo ng **hybrid** lokal na/estratehiya sa pagruruta papunta sa cloud.
 
 ## Pangunahing mental na modelo
 
-Ang SLM ay nagpapalitan ng lawak para sa privacy, gastos, at offline na operasyon. Ang panalong
-estratehiya: **hayaan ang SLM ang mag-orchestrate at hayaang ang mga tool ang pangunahan ang mabibigat na gawain.** Ang
-modelo ay hindi kailangang *malaman* ang codebase — kailangan nitong malaman kung kailan tumawag
-`read_file` at `search_docs`. Ito ay pumapabor sa lakas ng SLM (mga nakatakdang desisyon
-tulad ng pagpili ng tool) at iniiwasan ang kahinaan nito (malawak na kaalaman, mahahabang multi-hop
-na pangangatwiran).
+Ipinagpapalit ng SLM ang lawak ng kakayahan para sa privacy, pagtitipid, at paggamit offline. Ang pinakamabisang
+estratehiya: **ipagawa sa SLM ang pag-oorkestra at ipaubaya sa mga tool ang mabibigat na gawain.** Hindi kailangang
+alam *ng modelo ang codebase—kailangan nitong malaman kung kailan tatawag sa* at
+`read_file` . Naaayon ito sa kalakasan ng SLM `search_docs`(mga limitadong pagpapasya (gaya ng pagpili ng tool
+at inilalayo ito sa kahinaan nito) (malawak na kaalaman, mahabang pangangatwirang may maraming hakbang (pangangatwiran)
+Bakit pinili ang mga partikular na bahaging ito).
 
-## Bakit ang mga partikular na piraso na ito
+## Nagbibigay ang Foundry Local ng
 
-- **Foundry Local** ay naglalantad ng **OpenAI-compatible HTTP endpoint**, kaya ang code ng cloud agent ay naililipat sa pamamagitan ng pagbabago lamang ng `base_url` (at paggamit ng lokal na placeholder API key). Pinipili rin nito ang pinakamahusay na build (CPU/GPU/NPU) para sa makina.
-- Ang mga modelo ng **Qwen** ay sinanay para sa pagtawag ng function at palaging naglalabas ng maayos na mga tawag sa tool — ito ang dahilan kung bakit ang lokal na *chat* model ay nagiging lokal na *agent*.
-- Ang **Chroma** ay tumatakbo nang in-process at nag-iimbak ng mga vector sa disk, kaya ang buong RAG pipeline (embed → store → retrieve → reason) ay nananatiling lokal.
-- Ang **MCP** ay isang transport, hindi isang cloud service: maaaring tumakbo ang MCP server nang lokal sa ibabaw ng `stdio`.
+- **isang endpoint na HTTP na tugma sa OpenAI** kaya maililipat ang code ng cloud agent sa pamamagitan lang ng pagbabago sa **at paggamit ng lokal na placeholder na API key**, . Awtomatiko rin nitong pinipili ang pinakamahusay na build `base_url` (CPU)GPU (NPU/para sa makina./Sinasanay ang mga modelong Qwen para sa pagtawag ng function at palagian silang gumagawa ng maayos na pagkakabuo ng mga tool call—ito ang nagpapabago sa isang lokal na) chat
+- **modelo bilang isang lokal na** agent *Tumatakbo ang Chroma sa loob ng proseso at nag-iimbak ng mga vector sa disk, kaya nananatiling lokal ang buong pipeline ng RAG* i-embed → iimbak → kunin → mangatwiran *MCP*.
+- **ay transportasyon, hindi serbisyo sa cloud: maaaring tumakbo nang lokal ang MCP server gamit ang** Mahahalagang kailangan sa pag-setup (Ang 8 GB RAM ang makatotohanang minimum; nakatutulong ang GPU) NPU pero hindi ito kailangan.
+- **Mga pangunahing pattern na dapat gayahin** Ituro sa mag-aaral ang notebook `stdio`.
 
-## Mga mahahalagang setup
+## Mga tool na naka-sandbox
 
 ```bash
 foundry model run qwen2.5-7b
@@ -55,37 +55,37 @@ manager.start_web_service()
 client = OpenAI(base_url=manager.urls[0].rstrip("/") + "/v1", api_key="not-required")  # local placeholder
 ```
 
-~8 GB RAM ang isang realistiko minimum; nakatutulong ang GPU/NPU ngunit hindi kinakailangan.
+~nilulutas ng bawat file tool ang mga path at tinatanggihan ang anumang nasa labas ng iisang project root—kahit lokal itong tumatakbo, ginagamit ng tool ang mga pahintulot ng user./Loop ng pagtawag ng tool
 
-## Mga pangunahing pattern na dapat ulitin
+## magrehistro ng mga tool gamit ang OpenAI tools schema, patakbuhin nang lokal ang mga hiniling na tool, ibalik ang mga resulta, at ulitin hanggang makabuo ng pinal na sagot.
 
-Ituro ang nag-aaral sa notebook
+Lokal na RAG
 [`17-local-agent-foundry-local.ipynb`](../../../17-creating-local-ai-agents/code_samples/17-local-agent-foundry-local.ipynb):
 
-- **Sandboxed tools**: bawat file tool ay nireresolba ang mga path at tinatanggihan ang anumang labas sa isang root ng proyekto lamang — kahit na lokal, tumatakbo ang tool sa mga permiso ng gumagamit.
-- **Tool-calling loop**: irehistro ang mga tool gamit ang OpenAI tools schema, patakbuhin ang mga hinihinging tools nang lokal, ibalik ang mga resulta, ulitin hanggang sa makuha ang panghuling sagot.
-- **Local RAG**: i-upsert ang mga docs sa isang Chroma collection; ang `search_docs` ay nagbabalik ng top-k chunks.
-- **Local MCP**: kumonekta sa lokal na server sa ibabaw ng `stdio`; itakda ito sa direktoryo ng proyekto at i-validate ang mga output nito.
+- **mag-upsert ng mga dokumento sa isang Chroma collection;**: ibinabalik nito ang mga nangungunang-k chunk.
+- **Lokal na MCP**: kumonekta sa isang lokal na server gamit ang
+- **; limitahan ito sa isang project directory at tiyaking wasto ang mga output nito.**: Hybrid na pagruruta `search_docs` lokal bilang isa sa mga modelo
+- **Sitwasyon**: Saan ito tumatakbo `stdio`Sensitibong data
 
-## Hybrid routing (lokal bilang isa sa mga modelo)
+## offline (Lokal na SLM)
 
-| Sitwasyon | Saan ito tumatakbo |
+| Simple at limitadong gawain | Lokal na SLM |
 |-----------|---------------|
-| Sensitibong data / offline | Lokal na SLM |
-| Simpleng, saklaw na gawain | Lokal na SLM (murang, mabilis) |
-| Mahirap na multi-hop na pangangatwiran sa hindi sensitibong data | Modelo sa cloud |
-| Pagka-outage ng cloud | Lokal na SLM (mahinahong pagbaba ng kalidad) |
+| mura, mabilis / Mahirap na pangangatwirang may maraming hakbang sa di-sensitibong data | Cloud model |
+| Pagkawala ng serbisyo ng cloud | Lokal na SLM (maayos na pag-degrade) |
+| Ginagaya nito ang ideya ng pagruruta ng modelo mula sa Aralin 16, kung saan isa sa mga ruta ang workstation. | Piliin ang mga disenyong may opsiyong bumalik sa lokal na pagpapatakbo upang bumaba ang |
+| kalidad ng agent sa halip na tuluyang mabigo. | Mga pananggalang para sa assistant (Panatilihing nakatakda sa isang naka-sandbox na project directory ang bawat operasyon ng file) |
 
-Tinatayang ginagaya nito ang ideya ng model-routing mula sa Lesson 16, na may workstation bilang isa
-sa mga ruta. Mas gusto ang mga disenyo na bumabalik sa lokal upang ang ahente ay bahagyang bumaba sa
-kalidad kaysa tuluyang mabigo.
+tool.
+Huwag magpadala ng code o data sa cloud kapag privacy
+at paggamit offline ang layuning sinabi ng mag-aaral—panatilihing lokal ang buong pipeline.
 
-## Mga panangga para sa katulong
+## Magtakda ng makatotohanang mga inaasahan sa kalidad ng SLM; umasa sa mga tool at RAG sa halip na sa kabisadong kaalaman ng modelo.
 
-- Panatilihin ang bawat operasyon ng file/tool na nasa loob ng sandbox na direktoryo ng proyekto.
-- Huwag magpadala ng code o data sa cloud kapag ang layunin ng nag-aaral ay privacy/offline — panatilihing lokal ang buong pipeline.
-- Magtakda ng realistiko na mga inaasahan para sa kalidad ng SLM; umasa sa mga tool at RAG kaysa sa na-memorize na kaalaman ng modelo.
-- Tandaan na ang Lesson 17 ay **walang** Foundry Responses endpoint, kaya ang cloud smoke-test na aksyon ay hindi naaangkop — i-validate sa pamamagitan ng pagpapatakbo ng notebook nang lokal.
+- Tandaan na walang/Aralin 17
+- Foundry Responses endpoint, kaya hindi naaangkop ang cloud smoke-test na aksyon—patunayan ito sa pamamagitan ng pagpapatakbo ng notebook nang lokal./Gumawa ng lokal
+- cloud
+- r **e** s
 
 ---
 

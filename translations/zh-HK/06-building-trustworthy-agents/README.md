@@ -1,42 +1,42 @@
-[![可信賴的 AI 代理](../../../translated_images/zh-HK/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
+[![值得信賴的 AI 代理程式](../../../translated_images/zh-HK/lesson-6-thumbnail.a58ab36c099038d4.webp)](https://youtu.be/iZKkMEGBCUQ?si=Q-kEbcyHUMPoHp8L)
 
-> _(按一下上方圖片以觀看本課程的影片)_
+> _(點擊上方圖片觀看本課程的影片)_
 
-# 建立可信賴的 AI 代理
+# 建立值得信賴的 AI 代理程式
 
 ## 簡介
 
 本課程將涵蓋：
 
-- 如何建立及部署安全而有效的 AI 代理
-- 開發 AI 代理時的重要安全考慮因素。
-- 開發 AI 代理時如何保障資料和使用者私隱。
+- 如何建置及部署安全有效的 AI 代理程式
+- 開發 AI 代理程式時的重要安全考量。
+- 開發 AI 代理程式時，如何保障資料及使用者私隱。
 
 ## 學習目標
 
 完成本課程後，你將懂得如何：
 
-- 識別及降低建立 AI 代理時的風險。
+- 識別並降低建立 AI 代理程式時的風險。
 - 實施安全措施，確保妥善管理資料及存取權限。
-- 建立保障資料私隱並提供優質使用者體驗的 AI 代理。
+- 建立保障資料私隱並提供優質使用者體驗的 AI 代理程式。
 
 ## 安全性
 
-我們先來看看如何建立安全的代理式應用程式。安全性是指 AI 代理按照設計運作。作為代理式應用程式的建置者，我們有方法和工具可將安全性提升至最高：
+首先來看看如何建置安全的代理式應用程式。安全性是指 AI 代理程式按照設計運作。作為代理式應用程式的建置者，我們可以運用各種方法和工具，盡量提高安全性：
 
-### 建立系統訊息架構
+### 建立系統訊息框架
 
-如果你曾使用大型語言模型 (LLM) 建立 AI 應用程式，就會知道設計穩健的系統提示或系統訊息有多重要。這些提示會訂立中繼規則、指示和指引，說明 LLM 如何與使用者及資料互動。
+如果你曾經使用大型語言模型 (LLMs)，就會知道設計穩健的系統提示詞或系統訊息有多重要。這些提示詞會訂立中繼規則、指示和指引，說明 LLM 如何與使用者及資料互動。
 
-對於 AI 代理而言，系統提示更加重要，因為 AI 代理需要非常明確的指示，才能完成我們為它們設計的工作。
+對 AI 代理程式而言，系統提示詞更為重要，因為 AI 代理程式需要明確而具體的指示，才能完成我們為它們設計的工作。
 
-若要建立可擴展的系統提示，我們可以使用系統訊息架構，在應用程式中建立一個或多個代理：
+為了建立可擴展的系統提示詞，我們可以使用系統訊息框架，在應用程式中建置一個或多個代理程式：
 
-![建立系統訊息架構](../../../translated_images/zh-HK/system-message-framework.3a97368c92d11d68.webp)
+![建立系統訊息框架](../../../translated_images/zh-HK/system-message-framework.3a97368c92d11d68.webp)
 
 #### 步驟 1：建立中繼系統訊息 
 
-LLM 會使用中繼提示，為我們建立的代理產生系統提示。我們會將它設計成範本，以便在需要時有效率地建立多個代理。
+中繼提示詞會供 LLM 使用，以產生我們建立的代理程式所用的系統提示詞。我們會將它設計成範本，以便在有需要時有效率地建立多個代理程式。
 
 以下是我們會提供給 LLM 的中繼系統訊息範例：
 
@@ -47,11 +47,11 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### 步驟 2：建立基本提示
+#### 步驟 2：建立基本提示詞
 
-下一步是建立基本提示來描述 AI 代理。你應該包括代理的角色、代理要完成的工作，以及代理的任何其他職責。
+下一步是建立基本提示詞，描述 AI 代理程式。你應該包括代理程式的角色、它要完成的工作，以及它的其他職責。
 
-以下是範例：
+以下是一個範例：
 
 ```plaintext
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
@@ -59,9 +59,9 @@ You are a travel agent for Contoso Travel that is great at booking flights for c
 
 #### 步驟 3：向 LLM 提供基本系統訊息
 
-現在，我們可以將中繼系統訊息設為系統訊息，並提供基本系統訊息，藉此最佳化這個系統訊息。
+現在，我們可以透過將中繼系統訊息設為系統訊息，並提供基本系統訊息，來最佳化這則系統訊息。
 
-這樣便會產生一則更適合用來引導 AI 代理的系統訊息：
+這樣便會產生一則更適合用來引導 AI 代理程式的系統訊息：
 
 ```markdown
 **Company Name:** Contoso Travel  
@@ -113,53 +113,53 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### 步驟 4：反覆調整及改進
+#### 步驟 4：反覆調整並改進
 
-這個系統訊息架構的價值，在於讓你更輕鬆地為多個代理建立系統訊息，並隨時間推移改進系統訊息。很少有系統訊息能在第一次嘗試時就適用於你的整個使用情境。你可以修改基本系統訊息並透過系統執行，作出小幅調整和改進，以便比較和評估結果。
+這個系統訊息框架的價值，在於更容易為多個代理程式擴展建立系統訊息，並隨時間改進系統訊息。系統訊息很少能在第一次就完全符合你的使用情境。只要修改基本系統訊息，再透過系統執行，就能作出細微調整和改進，並比較及評估結果。
 
 ## 了解威脅
 
-若要建立可信賴的 AI 代理，了解並降低 AI 代理面對的風險和威脅非常重要。讓我們看看 AI 代理面對的部分不同威脅，以及你可以如何更妥善地規劃和準備。
+要建立值得信賴的 AI 代理程式，了解並降低其面對的風險和威脅十分重要。以下只會介紹 AI 代理程式面對的部分威脅，以及你如何更妥善地規劃和準備。
 
 ![了解威脅](../../../translated_images/zh-HK/understanding-threats.89edeada8a97fc0f.webp)
 
-### 工作和指示
+### 工作及指示
 
-<strong>描述：</strong>攻擊者嘗試透過提示或操縱輸入內容，改變 AI 代理的指示或目標。
+**描述:** 攻擊者會嘗試透過提示或操控輸入內容，改變 AI 代理程式的指示或目標。
 
-<strong>緩解措施</strong>：執行驗證檢查和輸入篩選器，在 AI 代理處理提示之前偵測可能有害的提示。由於這類攻擊通常需要頻繁與代理互動，因此限制對話中的回合數也是防止這類攻擊的方法之一。
+<strong>緩解措施</strong>: 執行驗證檢查及輸入篩選，在 AI 代理程式處理提示之前偵測可能有害的內容。由於這類攻擊通常需要頻繁與代理程式互動，限制對話中的回合數也是防止此類攻擊的方法之一。
 
 ### 存取關鍵系統
 
-<strong>描述</strong>：如果 AI 代理可以存取儲存敏感資料的系統和服務，攻擊者便可攻破代理與這些服務之間的通訊。這些攻擊可以是直接攻擊，也可以是透過代理取得有關這些系統的資訊的間接嘗試。
+<strong>描述</strong>: 如果 AI 代理程式可以存取儲存敏感資料的系統和服務，攻擊者便可能入侵代理程式與這些服務之間的通訊。攻擊者可能直接發動攻擊，或透過代理程式間接嘗試取得這些系統的資訊。
 
-<strong>緩解措施</strong>：AI 代理應只在有需要時才獲准存取系統，以防止這類攻擊。代理與系統之間的通訊也應受到保護。實施驗證和存取控制也是保護這些資訊的方法之一。
+<strong>緩解措施</strong>: AI 代理程式只應在有需要時才存取系統，以防止此類攻擊。代理程式與系統之間的通訊亦應受到保護。實施驗證和存取控制是保護這些資訊的另一種方法。
 
-### 資源和服務過載
+### 資源及服務超載
 
-**描述：**AI 代理可以存取不同的工具和服務以完成工作。攻擊者可以利用這項能力，透過 AI 代理向這些服務發送大量要求，攻擊這些服務，可能導致系統故障或高昂成本。
+**描述:** AI 代理程式可以存取不同的工具和服務來完成工作。攻擊者可以利用這項能力，透過 AI 代理程式向這些服務發送大量要求，令系統故障或產生高昂費用。
 
-<strong>緩解措施：</strong>實施政策，限制 AI 代理可以向服務發出的要求數量。限制對話回合數和 AI 代理的要求數量，也是防止這類攻擊的方法之一。
+**緩解措施:** 實施政策，限制 AI 代理程式向服務發出的要求數量。限制對話回合數，以及使用者向 AI 代理程式發出的要求數量，也是防止此類攻擊的方法。
 
-### 知識庫污染
+### 知識庫投毒
 
-<strong>描述：</strong>這類攻擊並非直接針對 AI 代理，而是針對 AI 代理會使用的知識庫和其他服務。這可能涉及損毀 AI 代理用來完成工作的資料或資訊，從而導致向使用者提供有偏見或非預期的回應。
+**描述:** 這類攻擊並非直接針對 AI 代理程式，而是針對代理程式會使用的知識庫及其他服務。攻擊者可能會破壞 AI 代理程式用來完成工作的資料或資訊，令代理程式向使用者提供有偏差或非預期的回應。
 
-<strong>緩解措施：</strong>定期驗證 AI 代理在工作流程中會使用的資料。確保這些資料的存取受到保護，而且只由可信賴的人員修改，以避免這類攻擊。
+**緩解措施:** 定期驗證 AI 代理程式在工作流程中會使用的資料。確保安全地存取這些資料，並且只由可信任的人員修改，以避免此類攻擊。
 
-### 錯誤連鎖反應
+### 連鎖錯誤
 
-**描述：**AI 代理會存取各種工具和服務以完成工作。攻擊者造成的錯誤可能導致 AI 代理連接的其他系統故障，使攻擊影響範圍更廣，亦更難排解。
+**描述:** AI 代理程式會存取各種工具和服務來完成工作。攻擊者造成的錯誤可能導致 AI 代理程式連接的其他系統故障，令攻擊擴大並更難排查。
 
-<strong>緩解措施</strong>：避免這種情況的方法之一，是讓 AI 代理在有限的環境中運作，例如在 Docker 容器中執行工作，以防止直接攻擊系統。當特定系統傳回錯誤時建立後備機制和重試邏輯，也是防止更大規模系統故障的方法之一。
+<strong>緩解措施</strong>: 其中一種避免方法，是讓 AI 代理程式在受限環境中運作，例如在 Docker 容器中執行工作，以防止直接攻擊系統。另一種防止更大規模系統故障的方法，是在特定系統發生錯誤時，建立後備機制和重試邏輯。
 
 ## 人在迴圈中
 
-建立可信賴的 AI 代理系統的另一個有效方法，是採用人在迴圈中的方式。這種方式會建立一個流程，讓使用者能在執行期間向代理提供意見回饋。使用者實際上會在多代理系統中充當代理，並透過批准或終止執行中的程序參與其中。
+建立值得信賴的 AI 代理程式系統的另一個有效方法，是採用人在迴圈中的方式。這會建立一個流程，讓使用者在代理程式執行期間向其提供意見回饋。使用者實際上會在多代理程式系統中充當代理程式，並透過批准或終止正在執行的程序來參與。
 
 ![人在迴圈中](../../../translated_images/zh-HK/human-in-the-loop.5f0068a678f62f4f.webp)
 
-以下是使用 Microsoft Agent Framework 的程式碼片段，展示如何實作這個概念：
+以下程式碼片段使用 Microsoft Agent Framework，展示如何實作這個概念：
 
 ```python
 import os
@@ -190,22 +190,22 @@ else:
 
 ## 總結
 
-建立可信賴的 AI 代理需要謹慎設計、穩健的安全措施，以及持續反覆改進。透過實施有結構的中繼提示系統、了解潛在威脅，以及採取緩解策略，開發人員可以建立既安全又有效的 AI 代理。此外，採用人在迴圈中的方式可確保 AI 代理符合使用者需求，同時將風險降至最低。隨着 AI 持續發展，積極應對安全性、私隱和道德考慮因素，將是促進 AI 驅動系統的信任和可靠性的關鍵。
+建立值得信賴的 AI 代理程式，需要審慎的設計、穩健的安全措施，以及持續反覆改進。透過實施結構化的中繼提示系統、了解潛在威脅並採取緩解策略，開發人員可以建立既安全又有效的 AI 代理程式。此外，採用人在迴圈中的方式，可確保 AI 代理程式持續符合使用者的需要，同時將風險降至最低。隨着 AI 持續發展，對安全性、私隱和道德考量保持積極主動，將是建立 AI 驅動系統的信任和可靠性的關鍵。
 
 ## 程式碼範例
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb)：中繼提示系統訊息架構的逐步示範。
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb)：為可信賴代理設定行動前批准關卡、風險分級和稽核記錄。
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb)：逐步示範中繼提示詞系統訊息框架。
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb)：值得信賴的代理程式所用的動作前批准關卡、風險分級及審計記錄。
 
-### 對建立可信賴的 AI 代理有更多疑問？
+### 對建立值得信賴的 AI 代理程式有更多疑問？
 
-加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D)，與其他學員交流、參加辦公時間，並獲得 AI 代理相關問題的解答。
+加入 [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) ，與其他學員交流、參加辦公時間，並解答你對 AI 代理程式的疑問。
 
 ## 其他資源
 
 - <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Microsoft Foundry 的負責任 AI</a>
 - <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Microsoft Foundry 中的評估和可觀測性</a>
-- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">安全系統訊息</a>
+- <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">安全性系統訊息</a>
 - <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">風險評估範本</a>
 
 ## 上一課

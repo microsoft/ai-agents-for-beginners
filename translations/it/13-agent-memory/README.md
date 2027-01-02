@@ -1,175 +1,175 @@
-# Memoria per Agenti AI 
-[![Agent Memory](../../../translated_images/it/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
+# Memoria per gli agenti IA 
+[![Memoria degli agenti](../../../translated_images/it/lesson-13-thumbnail.959e3bc52d210c64.webp)](https://youtu.be/QrYbHesIxpw?si=qNYW6PL3fb3lTPMk)
 
-Quando si discutono i vantaggi unici della creazione di Agenti AI, si parla principalmente di due cose: la capacità di chiamare strumenti per completare compiti e la capacità di migliorare nel tempo. La memoria è alla base della creazione di un agente autolegittimante che può creare esperienze migliori per i nostri utenti.
+Quando si parla dei vantaggi esclusivi della creazione di agenti IA, si discutono principalmente due aspetti: la capacità di chiamare strumenti per completare attività e quella di migliorare nel tempo. La memoria è alla base della creazione di agenti capaci di migliorare autonomamente e offrire esperienze migliori ai nostri utenti.
 
-In questa lezione, esamineremo cosa sia la memoria per gli Agenti AI e come possiamo gestirla e usarla a vantaggio delle nostre applicazioni.
+In questa lezione vedremo cos'è la memoria per gli agenti IA, come gestirla e come utilizzarla a vantaggio delle nostre applicazioni.
 
 ## Introduzione
 
-Questa lezione tratterà:
+In questa lezione vedremo:
 
-• **Comprendere la Memoria degli Agenti AI**: Cos'è la memoria e perché è essenziale per gli agenti.
+• **Comprendere la memoria degli agenti IA**: Cos'è la memoria e perché è essenziale per gli agenti.
 
-• **Implementare e Archiviare la Memoria**: Metodi pratici per aggiungere capacità di memoria ai tuoi agenti AI, concentrandosi sulla memoria a breve termine e a lungo termine.
+• **Implementare e archiviare la memoria**: Metodi pratici per aggiungere funzionalità di memoria agli agenti IA, con particolare attenzione alla memoria a breve e a lungo termine.
 
-• **Rendere gli Agenti AI Autolegittimanti**: Come la memoria permette agli agenti di apprendere dalle interazioni passate e migliorare nel tempo.
+• **Rendere gli agenti IA capaci di migliorarsi autonomamente**: In che modo la memoria consente agli agenti di apprendere dalle interazioni passate e migliorare nel tempo.
 
-## Implementazioni Disponibili
+## Implementazioni disponibili
 
-Questa lezione include due tutorial completi in notebook:
+Questa lezione include due tutorial completi in formato notebook:
 
 • **[13-agent-memory.ipynb](./13-agent-memory.ipynb)**: Implementa la memoria usando Mem0 e Azure AI Search con Microsoft Agent Framework
 
-• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementa una memoria strutturata usando Cognee, costruendo automaticamente un grafo della conoscenza supportato da embeddings, visualizzando il grafo e effettuando recuperi intelligenti
+• **[13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)**: Implementa una memoria strutturata usando Cognee, creando automaticamente un grafo della conoscenza basato su embedding, visualizzando il grafo e recuperando informazioni in modo intelligente
 
-## Obiettivi di Apprendimento
+## Obiettivi di apprendimento
 
-Dopo aver completato questa lezione, saprai come:
+Al termine di questa lezione saprai:
 
-• **Distinguere tra vari tipi di memoria degli agenti AI**, inclusa la memoria di lavoro, a breve termine e a lungo termine, così come forme specializzate come la memoria di persona e la memoria episodica.
+• **Distinguere i diversi tipi di memoria degli agenti IA**, incluse la memoria di lavoro, a breve e a lungo termine, nonché forme specializzate come la memoria della persona e quella episodica.
 
-• **Implementare e gestire la memoria a breve e lungo termine per agenti AI** utilizzando Microsoft Agent Framework, sfruttando strumenti come Mem0, Cognee, memoria Whiteboard e integrandoli con Azure AI Search.
+• **Implementare e gestire la memoria a breve e a lungo termine per gli agenti IA** usando Microsoft Agent Framework, con strumenti come Mem0, Cognee e Whiteboard memory e l'integrazione con Azure AI Search.
 
-• **Comprendere i principi alla base degli agenti AI autolegittimanti** e come sistemi robusti di gestione della memoria contribuiscono all’apprendimento continuo e all’adattamento.
+• **Comprendere i principi alla base degli agenti IA capaci di migliorarsi autonomamente** e il modo in cui solidi sistemi di gestione della memoria contribuiscono all'apprendimento e all'adattamento continui.
 
-## Comprendere la Memoria degli Agenti AI
+## Comprendere la memoria degli agenti IA
 
-Al cuore, **la memoria per agenti AI si riferisce ai meccanismi che permettono loro di trattenere e richiamare informazioni**. Queste informazioni possono essere dettagli specifici su una conversazione, preferenze dell’utente, azioni passate o anche schemi appresi.
+In sostanza, **la memoria degli agenti IA si riferisce ai meccanismi che consentono loro di conservare e richiamare informazioni**. Queste informazioni possono riguardare dettagli specifici di una conversazione, preferenze dell'utente, azioni passate o persino schemi appresi.
 
-Senza memoria, le applicazioni AI sono spesso senza stato, il che significa che ogni interazione inizia da zero. Questo porta a un’esperienza utente ripetitiva e frustrante dove l’agente "dimentica" il contesto o le preferenze precedenti.
+Senza memoria, le applicazioni IA sono spesso prive di stato, il che significa che ogni interazione ricomincia da zero. Ne deriva un'esperienza utente ripetitiva e frustrante, in cui l'agente «dimentica» il contesto o le preferenze precedenti.
 
-### Perché la Memoria è Importante?
+### Perché la memoria è importante?
 
-L’intelligenza di un agente è profondamente legata alla sua capacità di richiamare e utilizzare informazioni passate. La memoria permette agli agenti di essere:
+l'intelligenza di un agente è strettamente legata alla sua capacità di richiamare e utilizzare informazioni passate. La memoria consente agli agenti di essere:
 
-• **Riflessivi**: Apprendere da azioni e risultati passati.
+• **Riflessivi**: Imparare dalle azioni e dai risultati passati.
 
-• **Interattivi**: Mantenere il contesto durante una conversazione in corso.
+• **Interattivi**: Mantenere il contesto nel corso di una conversazione.
 
-• **Proattivi e Reattivi**: Anticipare bisogni o rispondere adeguatamente basandosi sui dati storici.
+• **Proattivi e reattivi**: Anticipare le esigenze o rispondere in modo appropriato sulla base dei dati storici.
 
-• **Autonomi**: Operare più indipendentemente attingendo alla conoscenza memorizzata.
+• **Autonomi**: Operare con maggiore indipendenza attingendo alle conoscenze archiviate.
 
-L’obiettivo dell’implementazione della memoria è rendere gli agenti più **affidabili e capaci**.
+L'obiettivo dell'implementazione della memoria è rendere gli agenti più **affidabili e capaci**.
 
-### Tipi di Memoria
+### Tipi di memoria
 
-#### Memoria di Lavoro
+#### Memoria di lavoro
 
-Pensala come un foglio di appunti che un agente usa durante un singolo compito o processo di pensiero in corso. Contiene le informazioni immediate necessarie per calcolare il passo successivo.
+Immaginala come un foglio di brutta copia che un agente usa durante una singola attività o un processo di ragionamento in corso. Contiene le informazioni immediate necessarie per calcolare il passaggio successivo.
 
-Per gli agenti AI, la memoria di lavoro spesso cattura le informazioni più rilevanti da una conversazione, anche se la cronologia completa della chat è lunga o troncata. Si concentra sull’estrazione di elementi chiave come requisiti, proposte, decisioni e azioni.
+Per gli agenti IA, la memoria di lavoro spesso raccoglie le informazioni più rilevanti di una conversazione, anche quando la cronologia completa della chat è lunga o troncata. Si concentra sull'estrazione degli elementi chiave, come requisiti, proposte, decisioni e azioni.
 
-**Esempio di Memoria di Lavoro**
+**Esempio di memoria di lavoro**
 
-In un agente di prenotazione viaggi, la memoria di lavoro potrebbe catturare la richiesta attuale dell’utente, come "Voglio prenotare un viaggio a Parigi". Questo requisito specifico viene mantenuto nel contesto immediato dell’agente per guidare l’interazione corrente.
+In un agente per la prenotazione di viaggi, la memoria di lavoro potrebbe raccogliere la richiesta attuale dell'utente, ad esempio «Vorrei prenotare un viaggio a Parigi». Questo requisito specifico viene mantenuto nel contesto immediato dell'agente per guidare l'interazione in corso.
 
-#### Memoria a Breve Termine
+#### Memoria a breve termine
 
-Questo tipo di memoria conserva le informazioni per la durata di una singola conversazione o sessione. È il contesto della chat attuale, che permette all’agente di fare riferimento ai turni precedenti del dialogo.
+Questo tipo di memoria conserva le informazioni per la durata di una singola conversazione o sessione. Costituisce il contesto della chat corrente e permette all'agente di fare riferimento ai turni precedenti del dialogo.
 
-Nei campioni Python del [Microsoft Agent Framework](https://github.com/microsoft/agent-framework), questo corrisponde a `AgentSession`, creato con `agent.create_session()`. La sessione è la memoria a breve termine integrata nel framework: mantiene il contesto della conversazione disponibile mentre la stessa sessione viene riutilizzata, ma quel contesto non viene mantenuto quando la sessione termina o l’applicazione si riavvia. Usa la memoria a lungo termine per fatti e preferenze che devono sopravvivere tra sessioni, tipicamente tramite un database, indice vettoriale o un altro archivio persistente.
+Negli esempi di [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) dell'SDK Python, questo corrisponde a `AgentSession`creata con `agent.create_session()`. La sessione è la memoria a breve termine integrata nel framework: mantiene disponibile il contesto della conversazione finché si riutilizza la stessa sessione, ma tale contesto non viene salvato quando la sessione termina o l'applicazione si riavvia. Per i fatti e le preferenze che devono essere conservati tra una sessione e l'altra, usa la memoria a lungo termine, in genere tramite un database, un indice vettoriale o un altro archivio persistente.
 
-**Esempio di Memoria a Breve Termine**
+**Esempio di memoria a breve termine**
 
-Se un utente chiede, "Quanto costa un volo per Parigi?" e poi segue con "E per l’alloggio?", la memoria a breve termine garantisce che l’agente sappia che "lì" si riferisce a "Parigi" nella stessa conversazione.
+Se un utente chiede «Quanto costerebbe un volo per Parigi?» e poi aggiunge «E l'alloggio lì?», la memoria a breve termine consente all'agente di capire che «lì» si riferisce a «Parigi» all'interno della stessa conversazione.
 
-#### Memoria a Lungo Termine
+#### Memoria a lungo termine
 
-Queste sono informazioni che persistono attraverso molte conversazioni o sessioni. Permette agli agenti di ricordare preferenze utente, interazioni storiche o conoscenze generali per lunghi periodi. Questo è importante per la personalizzazione.
+Sono informazioni che persistono tra più conversazioni o sessioni. Consentono agli agenti di ricordare le preferenze dell'utente, le interazioni passate o conoscenze generali per periodi prolungati. Questo è importante per la personalizzazione.
 
-**Esempio di Memoria a Lungo Termine**
+**Esempio di memoria a lungo termine**
 
-Una memoria a lungo termine potrebbe conservare che "Ben ama sciare e attività all’aperto, gradisce il caffè con vista montagna, e vuole evitare piste da sci avanzate a causa di un infortunio passato". Queste informazioni, apprese da interazioni precedenti, influenzano raccomandazioni nelle future sessioni di pianificazione viaggi, rendendole molto personalizzate.
+Una memoria a lungo termine potrebbe conservare il fatto che «Ben ama lo sci e le attività all'aria aperta, gli piace bere caffè con vista sulle montagne e vuole evitare le piste da sci per esperti a causa di un infortunio passato». Queste informazioni, apprese dalle interazioni precedenti, influenzano i consigli nelle future sessioni di pianificazione dei viaggi, rendendoli altamente personalizzati.
 
-#### Memoria della Persona
+#### Memoria della persona
 
-Questo tipo di memoria specializzato aiuta un agente a sviluppare una "personalità" o "persona" coerente. Permette all’agente di ricordare dettagli su se stesso o sul suo ruolo previsto, rendendo le interazioni più fluide e focalizzate.
+Questo tipo di memoria specializzato aiuta un agente a sviluppare una «personalità» o una «persona» coerente. Permette all'agente di ricordare dettagli su di sé o sul ruolo che gli è stato assegnato, rendendo le interazioni più fluide e mirate.
 
-**Esempio di Memoria della Persona**
-Se l’agente di viaggi è progettato per essere un "esperto pianificatore di sci," la memoria della persona potrebbe rafforzare questo ruolo, influenzando le sue risposte per allinearle al tono e alla conoscenza di un esperto.
+**Esempio di memoria della persona**
+Se l'agente di viaggio è progettato per essere un «esperto nella pianificazione di viaggi sulla neve», la memoria della persona può rafforzare questo ruolo e orientare le risposte verso il tono e le conoscenze di un esperto.
 
-#### Memoria di Workflow/Episodica
+#### Flusso di lavoro/Memoria episodica
 
-Questa memoria conserva la sequenza di passi che un agente compie durante un compito complesso, inclusi successi e fallimenti. È come ricordare specifici "episodi" o esperienze passate da cui imparare.
+Questa memoria registra la sequenza di passaggi che un agente compie durante un'attività complessa, inclusi successi e insuccessi. È come ricordare specifici «episodi» o esperienze passate per imparare da essi.
 
-**Esempio di Memoria Episodica**
+**Esempio di memoria episodica**
 
-Se l’agente ha tentato di prenotare un volo specifico ma è fallito a causa della non disponibilità, la memoria episodica potrebbe registrare questo fallimento, permettendo all’agente di provare voli alternativi o informare l’utente del problema in modo più informato durante un tentativo successivo.
+Se l'agente ha provato a prenotare un determinato volo ma non ci è riuscito perché non era disponibile, la memoria episodica può registrare l'insuccesso, consentendo all'agente di provare voli alternativi o di informare l'utente del problema in modo più consapevole al tentativo successivo.
 
-#### Memoria di Entità
+#### Memoria delle entità
 
-Questo implica l’estrazione e la memorizzazione di entità specifiche (come persone, luoghi o cose) ed eventi dalle conversazioni. Permette all’agente di costruire una comprensione strutturata degli elementi chiave discussi.
+Consiste nell'estrarre e ricordare entità specifiche, (come persone, luoghi o cose,) ed eventi dalle conversazioni. Permette all'agente di costruire una comprensione strutturata degli elementi chiave discussi.
 
-**Esempio di Memoria di Entità**
+**Esempio di memoria delle entità**
 
-Da una conversazione su un viaggio passato, l’agente potrebbe estrarre "Parigi," "Torre Eiffel," e "cena al ristorante Le Chat Noir" come entità. In una futura interazione, l’agente potrebbe ricordare "Le Chat Noir" e offrire di fare una nuova prenotazione lì.
+Da una conversazione su un viaggio passato, l'agente potrebbe estrarre «Parigi», «Torre Eiffel» e «cena al ristorante Le Chat Noir» come entità. In un'interazione futura, potrebbe ricordare «Le Chat Noir» e proporre di effettuare una nuova prenotazione.
 
-#### RAG Strutturato (Retrieval Augmented Generation)
+#### RAG strutturato (generazione aumentata dal recupero)
 
-Mentre RAG è una tecnica più ampia, il "RAG Strutturato" è evidenziato come una tecnologia di memoria potente. Estrae informazioni dense e strutturate da varie fonti (conversazioni, email, immagini) e le usa per migliorare precisione, richiamo e velocità nelle risposte. A differenza del RAG classico che si basa solo sulla similarità semantica, il RAG Strutturato lavora con la struttura intrinseca delle informazioni.
+Sebbene la RAG sia una tecnica più ampia, la «RAG strutturata» è considerata una potente tecnologia di memoria. Estrae informazioni dense e strutturate da varie fonti, (come conversazioni, email e immagini,) e le usa per migliorare la precisione, il richiamo e la velocità delle risposte. A differenza della RAG classica, che si basa esclusivamente sulla similarità semantica, la RAG strutturata opera sulla struttura intrinseca delle informazioni.
 
-**Esempio di RAG Strutturato**
+**Esempio di RAG strutturata**
 
-Invece di limitarsi a far corrispondere parole chiave, il RAG Strutturato potrebbe analizzare dettagli del volo (destinazione, data, ora, compagnia aerea) da un’email e archiviarli in modo strutturato. Ciò consente query precise come "Quale volo ho prenotato per Parigi martedì?"
+Invece di limitarsi a trovare parole chiave corrispondenti, la RAG strutturata potrebbe analizzare i dettagli di un volo (come destinazione, data, ora e compagnia aerea,) estratti da un'email e archiviarli in modo strutturato. Ciò consente interrogazioni precise come «Quale volo per Parigi ho prenotato martedì?».
 
-## Implementare e Archiviare la Memoria
+## Implementare e archiviare la memoria
 
-Implementare la memoria per agenti AI comporta un processo sistematico di **gestione della memoria**, il quale include generazione, archiviazione, recupero, integrazione, aggiornamento e persino "dimenticanza" (o cancellazione) delle informazioni. Il recupero è un aspetto particolarmente cruciale.
+L'implementazione della memoria per gli agenti IA prevede un processo sistematico di **gestione della memoria,**, che comprende la generazione, l'archiviazione, il recupero, l'integrazione, l'aggiornamento e persino l'«oblio» (o l'eliminazione) delle informazioni. Il recupero è un aspetto particolarmente importante.
 
-### Strumenti di Memoria Specializzati
+### Strumenti di memoria specializzati
 
 #### Mem0
 
-Un modo per archiviare e gestire la memoria degli agenti è usare strumenti specializzati come Mem0. Mem0 funziona come uno strato di memoria persistente, consentendo agli agenti di richiamare interazioni rilevanti, archiviare preferenze utente e contesto fattuale, e apprendere da successi e fallimenti nel tempo. L’idea qui è che agenti senza stato diventano agenti con stato.
+Un modo per archiviare e gestire la memoria degli agenti è usare strumenti specializzati come Mem0. Mem0 funge da livello di memoria persistente, consentendo agli agenti di richiamare interazioni pertinenti, archiviare preferenze dell'utente e contesto fattuale e imparare dai successi e dagli insuccessi nel tempo. L'idea è trasformare gli agenti senza stato in agenti con stato.
 
-Funziona attraverso una **pipeline di memoria a due fasi: estrazione e aggiornamento**. Per prima cosa, i messaggi aggiunti a un thread di un agente sono inviati al servizio Mem0, che usa un Large Language Model (LLM) per sintetizzare la storia della conversazione ed estrarre nuove memorie. Successivamente, una fase di aggiornamento guidata da un LLM determina se aggiungere, modificare o cancellare queste memorie, archiviandole in uno store ibrido che può includere basi dati vettoriali, grafiche e key-value. Questo sistema supporta anche diversi tipi di memoria e può incorporare memoria a grafo per gestire relazioni tra entità.
+Funziona attraverso una **pipeline di memoria in due fasi: estrazione e aggiornamento**. Per prima cosa, i messaggi aggiunti al thread di un agente vengono inviati al servizio Mem0, che usa un modello linguistico di grandi dimensioni (LLM) per riassumere la cronologia della conversazione ed estrarre nuove memorie. Successivamente, una fase di aggiornamento guidata da un LLM stabilisce se aggiungere, modificare o eliminare queste memorie e le archivia in un archivio dati ibrido che può includere database vettoriali, a grafo e chiave-valore. Il sistema supporta inoltre vari tipi di memoria e può integrare una memoria a grafo per gestire le relazioni tra le entità.
 
 #### Cognee
 
-Un altro approccio potente è usare **Cognee**, una memoria semantica open-source per agenti AI che trasforma dati strutturati e non strutturati in grafi della conoscenza interrogabili supportati da embeddings. Cognee fornisce un’**architettura dual-store** che combina la ricerca di similarità vettoriale con relazioni grafiche, permettendo agli agenti di comprendere non solo quali informazioni sono simili, ma come i concetti sono collegati tra loro.
+Un altro approccio efficace consiste nell'usare **Cognee,**, una memoria semantica open source per gli agenti IA che trasforma dati strutturati e non strutturati in grafi della conoscenza interrogabili, basati su embedding. Cognee offre un' **architettura a doppio archivio,** che combina la ricerca per similarità vettoriale con le relazioni del grafo, consentendo agli agenti di comprendere non solo quali informazioni sono simili, ma anche come i concetti sono correlati tra loro.
 
-Eccelle nel **recupero ibrido** che fonde similarità vettoriale, struttura grafica e ragionamento LLM — dalla semplice ricerca per chunk grezzo alla risposta a domande consapevole del grafo. Il sistema mantiene una **memoria viva** che evolve e cresce pur rimanendo interrogabile come un unico grafo connesso, supportando sia il contesto di sessioni a breve termine che la memoria persistente a lungo termine.
+Eccelle nel **recupero ibrido,** che combina similarità vettoriale, struttura del grafo e ragionamento LLM, dalla ricerca di frammenti grezzi alle risposte a domande basate sul grafo. Il sistema mantiene una **memoria dinamica** che si evolve e si arricchisce, pur rimanendo interrogabile come un unico grafo connesso, e supporta sia il contesto di sessione a breve termine sia la memoria persistente a lungo termine.
 
-Il tutorial in notebook di Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) dimostra la costruzione di questo strato unificato di memoria, con esempi pratici di ingestione di fonti dati diverse, visualizzazione del grafo della conoscenza e interrogazione con diverse strategie di ricerca adattate ai bisogni specifici dell’agente.
+Il tutorial in formato notebook su Cognee ([13-agent-memory-cognee.ipynb](./13-agent-memory-cognee.ipynb)) mostra come creare questo livello di memoria unificato, con esempi pratici di acquisizione di diverse fonti di dati, visualizzazione del grafo della conoscenza e interrogazione con varie strategie di ricerca adattate alle esigenze specifiche degli agenti.
 
-### Archiviazione della Memoria con RAG
+### Archiviare la memoria con RAG
 
-Oltre a strumenti di memoria specializzati come Mem0, puoi sfruttare servizi di ricerca robusti come **Azure AI Search come backend per archiviare e recuperare memorie**, specialmente per RAG strutturato.
+Oltre agli strumenti di memoria specializzati come Mem0, puoi utilizzare servizi di ricerca efficaci come **Azure AI Search come backend per archiviare e recuperare memorie,**, in particolare per la RAG strutturata.
 
-Questo ti permette di ancorare le risposte del tuo agente ai tuoi dati, garantendo risposte più rilevanti e accurate. Azure AI Search può essere usato per archiviare memorie di viaggio specifiche utente, cataloghi prodotti o qualsivoglia conoscenza specifica di dominio.
+Questo ti consente di basare le risposte dell'agente sui tuoi dati, garantendo risposte più pertinenti e accurate. Azure AI Search può essere usato per archiviare memorie di viaggio specifiche degli utenti, cataloghi di prodotti o qualsiasi altra conoscenza specifica del dominio.
 
-Azure AI Search supporta funzionalità come **RAG Strutturato**, che eccelle nell’estrazione e recupero di informazioni dense e strutturate da grandi dataset come cronologie conversazioni, email o persino immagini. Questo fornisce una "precisione e richiamo superumani" rispetto a metodi tradizionali di chunking e embedding di testo.
+Azure AI Search supporta funzionalità come la **RAG strutturata,**, che è particolarmente efficace nell'estrarre e recuperare informazioni dense e strutturate da grandi insiemi di dati, come cronologie di conversazioni, email o persino immagini. Rispetto ai tradizionali approcci basati sulla suddivisione del testo in frammenti e sugli embedding, offre una «precisione e un richiamo sovrumani».
 
-## Rendere gli Agenti AI Autolegittimanti
+## Rendere gli agenti IA capaci di migliorarsi autonomamente
 
-Un modello comune per agenti autolegittimanti comporta l’introduzione di un **“agente della conoscenza”**. Questo agente separato osserva la conversazione principale tra l’utente e l’agente primario. Il suo ruolo è:
+Un approccio comune per gli agenti capaci di migliorarsi autonomamente consiste nell'introdurre un **"agente della conoscenza."**. Questo agente separato osserva la conversazione principale tra l'utente e l'agente primario. Il suo ruolo è:
 
-1. **Identificare informazioni preziose**: Determinare se una parte della conversazione vale la pena di essere salvata come conoscenza generale o come preferenza specifica dell’utente.
+1. **Individuare informazioni preziose**: Stabilire se una parte della conversazione merita di essere salvata come conoscenza generale o come preferenza specifica dell'utente.
 
-2. **Estrarre e sintetizzare**: Distillare l’apprendimento essenziale o la preferenza dalla conversazione.
+2. **Estrarre e riassumere**: Distillare dalla conversazione l'apprendimento o la preferenza essenziale.
 
-3. **Archiviare in una base di conoscenza**: Conservare queste informazioni estratte, spesso in un database vettoriale, così che possano essere recuperate in seguito.
+3. **Archiviare in una base di conoscenza**: Salvare le informazioni estratte, spesso in un database vettoriale, affinché possano essere recuperate in seguito.
 
-4. **Arricchire query future**: Quando l’utente avvia una nuova query, l’agente della conoscenza recupera informazioni memorizzate rilevanti e le aggiunge al prompt dell’utente, fornendo un contesto cruciale all’agente primario (simile a RAG).
+4. **Arricchire le query future**: Quando l'utente invia una nuova query, l'agente della conoscenza recupera le informazioni pertinenti archiviate e le aggiunge al prompt dell'utente, fornendo un contesto fondamentale all'agente primario (in modo simile alla RAG).
 
-### Ottimizzazioni per la Memoria
+### Ottimizzazioni della memoria
 
-• **Gestione della latenza**: Per evitare di rallentare le interazioni utente, si può usare inizialmente un modello più economico e veloce per verificare rapidamente se un’informazione è preziosa da archiviare o recuperare, invocando il processo più complesso di estrazione/recupero solo quando necessario.
+• **Gestione della latenza**: Per evitare di rallentare le interazioni con gli utenti, inizialmente si può usare un modello più economico e veloce per verificare rapidamente se un'informazione merita di essere archiviata o recuperata, ricorrendo all'estrazione più complessa/o al recupero solo quando necessario.
 
-• **Manutenzione della base di conoscenza**: Per una base di conoscenza in crescita, le informazioni meno usate possono essere spostate in “cold storage” per gestire i costi.
+• **Manutenzione della base di conoscenza**: Quando la base di conoscenza cresce, le informazioni usate meno di frequente possono essere spostate in un «archivio a freddo» per contenere i costi.
 
-## Hai altre domande sulla memoria degli agenti?
+## Altre domande sulla memoria degli agenti?
 
-Unisciti al [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) per incontrare altri studenti, partecipare a ore d’ufficio e far rispondere le tue domande sugli Agenti AI.
-## Lezione Precedente
+Unisciti al [Discord di Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) per conoscere altri studenti, partecipare alle sessioni di ricevimento e ricevere risposte alle tue domande sugli agenti IA.
+## Lezione precedente
 
-[Ingegneria del Contesto per Agenti AI](../12-context-engineering/README.md)
+[Ingegneria del contesto per gli agenti IA](../12-context-engineering/README.md)
 
-## Lezione Successiva
+## Lezione successiva
 
-[Esplorando Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Esplorare Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ---
 

@@ -1,16 +1,16 @@
-# 🎯 Načrtovanje in oblikovalski vzorci z Microsoft Foundry (Responses API) (.NET)
+# 🎯 Načrtovanje in vzorci oblikovanja z Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Cilji učenja
 
-Ta zvezek prikazuje vzorce načrtovanja in oblikovanja za poslovno okolje pri gradnji inteligentnih agentov z ogrodjem Microsoft Agent Framework v .NET z Microsoft Foundry (Responses API). Naučili se boste ustvariti agente, ki lahko razčlenijo zapletene težave, načrtujejo večstopenjske rešitve in izvajajo izpopolnjene poteke dela s poslovnimi funkcijami okolja .NET.
+Ta zvezek prikazuje vzorce načrtovanja in oblikovanja na ravni podjetij za gradnjo inteligentnih agentov z ogrodjem Microsoft Agent Framework v .NET in Microsoft Foundry (Responses API). Naučili se boste ustvarjati agente, ki znajo razčleniti zapletene probleme, načrtovati večstopenjske rešitve in izvajati zahtevne poteke dela s funkcijami .NET za podjetja.
 
-## ⚙️ Pogoji in nastavitev
+## ⚙️ Predpogoji in nastavitev
 
-Agenti v tem vzorcu se izvajajo v procesu. Za sklepanje modela kličejo projektni API Responses; v Foundryju niso registrirane različice agentov. Nekatere vrste Responses in orodij so v pripetih paketih SDK označene kot eksperimentalne; primeri se za te diagnostične funkcije izrecno odločijo.
+Agenti v tem vzorcu se izvajajo v procesu. Za sklepanje modela kličejo projektni API Responses; v Foundry niso registrirane različice agentov. Nekateri tipi Responses in orodij v pripetih paketih SDK so označeni kot eksperimentalni; primeri izrecno omogočijo ta diagnostična sporočila.
 
 **Razvojno okolje:**
-- .NET 10 SDK ali novejša različica
-- Visual Studio s podporo za .NET 10 ali VS Code z razširitvijo C#
+- Komplet .NET SDK 10 ali novejši
+- Visual Studio s podporo za .NET 10 ali VS Code s C# razširitvijo
 - Naročnina Azure s projektom Microsoft Foundry in uvedbo modela, ki podpira Responses
 - Azure CLI — prijavite se z `az login`
 
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Zagon kode
 
-Ta lekcija vključuje izvedbo .NET Single File App. Za zagon:
+Ta lekcija vključuje izvedbo aplikacije .NET Single File App. Za zagon:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -49,17 +49,17 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## Izvedba kode
 
-Celotna izvedba je na voljo v `07-dotnet-agent-framework.cs` in prikazuje:
+Celotna izvedba je na voljo v `07-dotnet-agent-framework.cs`, kjer so prikazani:
 
-- Nalaganje konfiguracije okolja z DotNetEnv
-- Konfiguriranje odjemalca Microsoft Foundry in ustvarjanje agenta AI z uporabo `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
-- Določanje strukturiranih podatkovnih modelov (Plan in TravelPlan) s serializacijo JSON
-- Ustvarjanje agenta AI s strukturiranim izhodom z uporabo sheme JSON
-- Izvajanje zahtev za načrtovanje z odzivi, varnimi glede na tip
+- nalaganje konfiguracije okolja z DotNetEnv
+- konfiguriranje odjemalca Microsoft Foundry in ustvarjanje agenta UI z uporabo `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- določanje strukturiranih podatkovnih modelov (Plan in TravelPlan) s serializacijo JSON
+- ustvarjanje agenta UI s strukturiranim izhodom z uporabo sheme JSON
+- izvajanje zahtev za načrtovanje z odzivi s preverjanjem tipov
 
 ## Ključni koncepti
 
-### Strukturirano načrtovanje z modeli, varnimi glede na tip
+### Strukturirano načrtovanje z modeli s preverjanjem tipov
 
 Agent uporablja razrede C# za določanje strukture izhodov načrtovanja:
 
@@ -85,7 +85,7 @@ public class TravelPlan
 
 ### Shema JSON za strukturirane izhode
 
-Agent je konfiguriran tako, da vrača odzive, skladne s shemo TravelPlan:
+Agent je konfiguriran tako, da vrača odzive, ki ustrezajo shemi TravelPlan:
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -107,18 +107,18 @@ ChatClientAgentOptions agentOptions = new()
 
 ### Navodila za agenta za načrtovanje
 
-Načrtovalec prejme navodila za usmerjanje prek `ChatOptions.Instructions` in jih uporabi za dodeljevanje podopravil spodaj navedenim agentom.
+Načrtovalec prejema navodila za usmerjanje prek `ChatOptions.Instructions` in jih uporablja za dodeljevanje podopravil spodaj navedenim agentom.
 
-- FlightBooking: za rezervacijo letov in podajanje informacij o letih
-- HotelBooking: za rezervacijo hotelov in podajanje informacij o hotelih
-- CarRental: za najem avtomobilov in podajanje informacij o najemu avtomobilov
-- ActivitiesBooking: za rezervacijo dejavnosti in podajanje informacij o dejavnostih
-- DestinationInfo: za podajanje informacij o destinacijah
+- FlightBooking: za rezervacijo letov in posredovanje informacij o letih
+- HotelBooking: za rezervacijo hotelov in posredovanje informacij o hotelih
+- CarRental: za najem avtomobilov in posredovanje informacij o najemu avtomobilov
+- ActivitiesBooking: za rezervacijo dejavnosti in posredovanje informacij o dejavnostih
+- DestinationInfo: za posredovanje informacij o destinacijah
 - DefaultAgent: za obravnavo splošnih zahtev
 
 ## Pričakovani rezultat
 
-Ko agenta zaženete z zahtevo za načrtovanje potovanja, bo analiziral zahtevo in ustvaril strukturiran načrt z ustreznimi dodelitvami nalog specializiranim agentom, oblikovan kot JSON, skladen s shemo TravelPlan.
+Ko agenta zaženete z zahtevo za načrtovanje potovanja, bo analiziral zahtevo in ustvaril strukturiran načrt z ustreznimi dodelitvami opravil specializiranim agentom, oblikovan kot JSON v skladu s shemo TravelPlan.
 
 ---
 

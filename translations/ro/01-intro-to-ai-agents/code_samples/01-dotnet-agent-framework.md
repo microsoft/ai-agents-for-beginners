@@ -1,31 +1,31 @@
-# 🌍 Agent de călătorie AI cu Microsoft Agent Framework (.NET)
+# 🌍 Agent de călătorii AI cu Microsoft Agent Framework (.NET)
 
 ## 📋 Prezentarea scenariului
 
-Acest exemplu demonstrează cum să construiești un agent inteligent de planificare a călătoriilor folosind Microsoft Agent Framework pentru .NET. Agentul poate genera automat itinerare personalizate pentru excursii de o zi către destinații aleatorii din întreaga lume.
+Acest exemplu arată cum să construiești un agent inteligent de planificare a călătoriilor, folosind Microsoft Agent Framework pentru .NET. Agentul poate genera automat itinerare personalizate pentru excursii de o zi către destinații aleatorii din întreaga lume.
 
-### Funcționalități principale:
+### Capabilități cheie:
 
 - 🎲 **Selectarea aleatorie a destinației**: Folosește un instrument personalizat pentru a alege destinații de vacanță
-- 🗺️ **Planificarea inteligentă a călătoriei**: Creează itinerare detaliate, zi de zi
-- 🔄 **Transmitere în flux în timp real**: Acceptă atât răspunsuri imediate, cât și răspunsuri transmise în flux
-- 🛠️ **Integrarea instrumentelor personalizate**: Demonstrează cum să extinzi capacitățile agentului
+- 🗺️ **Planificarea inteligentă a călătoriilor**: Creează itinerare detaliate, zi cu zi
+- 🔄 **Streaming în timp real**: Acceptă atât răspunsuri imediate, cât și răspunsuri transmise în flux
+- 🛠️ **Integrarea instrumentelor personalizate**: Demonstrează cum se pot extinde capabilitățile agentului
 
-## 🔧 Arhitectură tehnică
+## 🔧 Arhitectura tehnică
 
 ### Tehnologii de bază
 
 - **Microsoft Agent Framework**: Cea mai recentă implementare .NET pentru dezvoltarea agenților AI
 - **Microsoft Foundry (Responses API)**: Folosește Microsoft Foundry Responses API pentru inferența modelului
 - **Azure Identity**: Autentificare securizată prin `AzureCliCredential` (`az login`)
-- **Configurare securizată**: Gestionarea endpointurilor bazată pe mediu
+- **Configurare securizată**: Gestionarea endpointurilor pe bază de variabile de mediu
 
-### Componente principale
+### Componente cheie
 
 1. **AIAgent**: Orchestratorul principal al agentului, care gestionează fluxul conversației
-2. **Instrumente personalizate**: Funcția `GetRandomDestination()` disponibilă pentru agent
+2. **Instrumente personalizate**: `GetRandomDestination()` funcție disponibilă agentului
 3. **Clientul Responses**: Interfață de conversație bazată pe Microsoft Foundry Responses
-4. **Suport pentru transmitere în flux**: Capacități de generare a răspunsurilor în timp real
+4. **Suport pentru streaming**: Capacități de generare a răspunsurilor în timp real
 
 ### Model de integrare
 
@@ -38,15 +38,15 @@ graph LR
     D --> E
 ```
 
-## 🚀 Primii pași
+## 🚀 Noțiuni introductive
 
-Agenții din acest exemplu rulează în proces. Aceștia apelează API-ul Responses al proiectului pentru inferența modelului; nu sunt versiuni de agenți înregistrate în Foundry. Pachetele SDK fixate marchează unele tipuri Responses și de instrumente ca experimentale; exemplele acceptă explicit aceste diagnostice.
+Agenții din acest exemplu rulează în proces. Ei apelează Responses API al proiectului pentru inferența modelului; nu sunt versiuni de agent înregistrate în Foundry. Pachetele SDK fixate marchează unele tipuri Responses și de instrumente ca experimentale; exemplele acceptă explicit aceste diagnostice.
 
 ### Cerințe preliminare
 
-- [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) sau o versiune ulterioară
+- [SDK-ul .NET 10](https://dotnet.microsoft.com/download/dotnet/10.0) sau o versiune ulterioară
 - Un [abonament Azure](https://azure.microsoft.com/free/) cu un proiect Microsoft Foundry și o implementare de model compatibilă cu Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — autentifică-te cu `az login`
+- Utilitarul [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — autentificați-vă cu `az login`
 
 ### Variabile de mediu necesare
 
@@ -82,12 +82,12 @@ Sau folosind dotnet CLI:
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Consultă [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) pentru codul complet.
+Consultați [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) pentru codul complet.
 
 ## 🎓 Idei principale
 
-1. **Arhitectura agenților**: Microsoft Agent Framework oferă o abordare clară și sigură din punctul de vedere al tipurilor pentru construirea agenților AI în .NET
-2. **Integrarea instrumentelor**: Funcțiile decorate cu atributele `[Description]` devin instrumente disponibile pentru agent
+1. **Arhitectura agentului**: Microsoft Agent Framework oferă o abordare clară și sigură din punctul de vedere al tipurilor pentru construirea agenților AI în .NET
+2. **Integrarea instrumentelor**: Funcțiile decorate cu `[Description]` atributele devin instrumente disponibile agentului
 3. **Gestionarea configurației**: Variabilele de mediu și gestionarea securizată a acreditărilor respectă cele mai bune practici .NET
 4. **Microsoft Foundry Responses API**: Agentul folosește Microsoft Foundry Responses API prin SDK-ul Azure.AI.Projects
 
@@ -96,7 +96,7 @@ Consultă [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/cod
 - [Documentația Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
 - [SDK-uri Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Aplicații .NET cu un singur fișier](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

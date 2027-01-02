@@ -10,35 +10,35 @@ In deze les behandelen we:
 
 - Hoe je veilige en effectieve AI-agenten bouwt en implementeert
 - Belangrijke beveiligingsoverwegingen bij het ontwikkelen van AI-agenten.
-- Hoe je gegevens en de privacy van gebruikers beschermt bij het ontwikkelen van AI-agenten.
+- Hoe je de privacy van gegevens en gebruikers waarborgt bij het ontwikkelen van AI-agenten.
 
 ## Leerdoelen
 
-Na het voltooien van deze les weet je hoe je:
+Na afloop van deze les weet je hoe je:
 
-- Risico's identificeert en beperkt bij het maken van AI-agenten.
+- Risico's bij het maken van AI-agenten identificeert en beperkt.
 - Beveiligingsmaatregelen implementeert om ervoor te zorgen dat gegevens en toegang goed worden beheerd.
-- AI-agenten maakt die de privacy van gegevens beschermen en een kwalitatieve gebruikerservaring bieden.
+- AI-agenten maakt die de privacy van gegevens waarborgen en een hoogwaardige gebruikerservaring bieden.
 
 ## Veiligheid
 
-Laten we eerst kijken naar het bouwen van veilige agentische toepassingen. Veiligheid betekent dat de AI-agent werkt zoals ontworpen. Als bouwers van agentische toepassingen hebben we methoden en hulpmiddelen om de veiligheid te maximaliseren:
+Laten we eerst kijken naar het bouwen van veilige agentische toepassingen. Veiligheid houdt in dat de AI-agent werkt zoals bedoeld. Als bouwers van agentische toepassingen beschikken we over methoden en hulpmiddelen om de veiligheid te maximaliseren:
 
-### Een systeemberichtframework bouwen
+### Een raamwerk voor systeemberichten bouwen
 
-Als je ooit een AI-toepassing hebt gebouwd met Large Language Models (LLM's), weet je hoe belangrijk het is om een robuuste systeemprompt of een robuust systeembericht te ontwerpen. Deze prompts leggen de metaregels, instructies en richtlijnen vast voor de manier waarop de LLM met de gebruiker en gegevens omgaat.
+Als je ooit een AI-toepassing hebt gebouwd met behulp van (grote taalmodellen), weet je hoe belangrijk het is om een robuuste systeemprompt of een robuust systeembericht te ontwerpen. Deze prompts bepalen de metaregels, instructies en richtlijnen voor de manier waarop het LLM met de gebruiker en gegevens omgaat.
 
-Voor AI-agenten is de systeemprompt nog belangrijker, omdat de AI-agenten zeer specifieke instructies nodig hebben om de taken uit te voeren die we voor ze hebben ontworpen.
+Voor AI-agenten is de systeemprompt nog belangrijker, omdat de AI-agenten zeer specifieke instructies nodig hebben om de taken uit te voeren die we voor hen hebben ontworpen.
 
-Om schaalbare systeemprompts te maken, kunnen we een systeemberichtframework gebruiken om een of meer agenten in onze toepassing te bouwen:
+Om schaalbare systeemprompts te maken, kunnen we een raamwerk voor systeemberichten gebruiken om een of meer agenten in onze toepassing te bouwen:
 
-![Een systeemberichtframework bouwen](../../../translated_images/nl/system-message-framework.3a97368c92d11d68.webp)
+![Een raamwerk voor systeemberichten bouwen](../../../translated_images/nl/system-message-framework.3a97368c92d11d68.webp)
 
-#### Stap 1: Een metasysteembericht maken 
+#### Stap 1: Maak een metasysteembericht 
 
 De metaprompt wordt door een LLM gebruikt om de systeemprompts te genereren voor de agenten die we maken. We ontwerpen deze als een sjabloon, zodat we indien nodig efficiënt meerdere agenten kunnen maken.
 
-Hier volgt een voorbeeld van een metasysteembericht dat we aan de LLM zouden geven:
+Hier volgt een voorbeeld van een metasysteembericht dat we aan het LLM zouden geven:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Stap 2: Een basisprompt maken
+#### Stap 2: Maak een basisprompt
 
-De volgende stap is het maken van een basisprompt waarin de AI-agent wordt beschreven. Je moet de rol van de agent, de taken die de agent zal uitvoeren en eventuele andere verantwoordelijkheden van de agent opnemen.
+De volgende stap is het maken van een basisprompt om de AI-agent te beschrijven. Vermeld de rol van de agent, de taken die de agent uitvoert en eventuele andere verantwoordelijkheden van de agent.
 
 Hier volgt een voorbeeld:
 
@@ -57,9 +57,9 @@ Hier volgt een voorbeeld:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Stap 3: Een basis-systeembericht aan de LLM geven
+#### Stap 3: Geef het LLM een basissysteembericht
 
-Nu kunnen we dit systeembericht optimaliseren door het metasysteembericht als systeembericht op te geven, samen met ons basissysteembericht.
+Nu kunnen we dit systeembericht optimaliseren door het metasysteembericht als systeembericht te gebruiken, samen met ons basissysteembericht.
 
 Dit levert een systeembericht op dat beter is ontworpen om onze AI-agenten aan te sturen:
 
@@ -113,53 +113,53 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Stap 4: Herhalen en verbeteren
+#### Stap 4: Herhaal en verbeter
 
-Het voordeel van dit systeemberichtframework is dat je het maken van systeemberichten voor meerdere agenten gemakkelijker kunt opschalen en je systeemberichten na verloop van tijd kunt verbeteren. Het komt zelden voor dat een systeembericht meteen werkt voor je volledige gebruiksscenario. Door kleine aanpassingen en verbeteringen aan te brengen in het basissysteembericht en dit opnieuw door het systeem te halen, kun je de resultaten vergelijken en evalueren.
+Het voordeel van dit raamwerk voor systeemberichten is dat je er gemakkelijker systeemberichten voor meerdere agenten mee kunt maken en je systeemberichten na verloop van tijd kunt verbeteren. Het komt zelden voor dat je systeembericht meteen geschikt is voor je volledige gebruikssituatie. Door kleine aanpassingen en verbeteringen aan te brengen in het basissysteembericht en dit opnieuw door het systeem te laten verwerken, kun je de resultaten vergelijken en evalueren.
 
 ## Bedreigingen begrijpen
 
-Om betrouwbare AI-agenten te bouwen, is het belangrijk om de risico's en bedreigingen voor je AI-agent te begrijpen en te beperken. Laten we slechts enkele van de verschillende bedreigingen voor AI-agenten bekijken en zien hoe je je hier beter op kunt voorbereiden.
+Om betrouwbare AI-agenten te bouwen, is het belangrijk de risico's en bedreigingen voor je AI-agent te begrijpen en te beperken. Laten we eens kijken naar enkele van de verschillende bedreigingen voor AI-agenten en hoe je je hier beter op kunt voorbereiden.
 
 ![Bedreigingen begrijpen](../../../translated_images/nl/understanding-threats.89edeada8a97fc0f.webp)
 
 ### Taken en instructies
 
-**Beschrijving:** Aanvallers proberen de instructies of doelen van de AI-agent te veranderen door middel van prompts of door invoer te manipuleren.
+**Beschrijving:** Aanvallers proberen de instructies of doelen van de AI-agent te wijzigen door middel van prompting of door invoer te manipuleren.
 
-**Beperking**: Voer validatiecontroles uit en gebruik invoerfilters om mogelijk gevaarlijke prompts te detecteren voordat ze door de AI-agent worden verwerkt. Omdat deze aanvallen doorgaans regelmatige interactie met de agent vereisen, is het beperken van het aantal beurten in een gesprek een andere manier om dit soort aanvallen te voorkomen.
+**Beperking**: Voer validatiecontroles en invoerfilters uit om mogelijk gevaarlijke prompts te detecteren voordat ze door de AI-agent worden verwerkt. Omdat deze aanvallen doorgaans herhaalde interactie met de agent vereisen, is het beperken van het aantal beurten in een gesprek een andere manier om dit soort aanvallen te voorkomen.
 
 ### Toegang tot kritieke systemen
 
-**Beschrijving**: Als een AI-agent toegang heeft tot systemen en services waarin gevoelige gegevens worden opgeslagen, kunnen aanvallers de communicatie tussen de agent en deze services compromitteren. Dit kunnen directe aanvallen zijn of indirecte pogingen om via de agent informatie over deze systemen te verkrijgen.
+**Beschrijving**: Als een AI-agent toegang heeft tot systemen en services waarin gevoelige gegevens zijn opgeslagen, kunnen aanvallers de communicatie tussen de agent en deze services compromitteren. Dit kunnen directe aanvallen zijn of indirecte pogingen om via de agent informatie over deze systemen te verkrijgen.
 
-**Beperking**: AI-agenten mogen alleen toegang hebben tot systemen wanneer dat nodig is, om dit soort aanvallen te voorkomen. De communicatie tussen de agent en het systeem moet ook beveiligd zijn. Het implementeren van verificatie en toegangsbeheer is een andere manier om deze informatie te beschermen.
+**Beperking**: AI-agenten mogen alleen toegang hebben tot systemen die ze nodig hebben, om dit soort aanvallen te voorkomen. De communicatie tussen de agent en het systeem moet ook beveiligd zijn. Het implementeren van verificatie en toegangsbeheer is een andere manier om deze informatie te beschermen.
 
 ### Overbelasting van resources en services
 
-**Beschrijving:** AI-agenten hebben toegang tot verschillende hulpmiddelen en services om taken uit te voeren. Aanvallers kunnen deze mogelijkheid gebruiken om deze services aan te vallen door een groot aantal verzoeken via de AI-agent te versturen, wat kan leiden tot systeemstoringen of hoge kosten.
+**Beschrijving:** AI-agenten hebben toegang tot verschillende hulpprogramma's en services om taken uit te voeren. Aanvallers kunnen deze mogelijkheid gebruiken om de services aan te vallen door via de AI-agent een groot aantal aanvragen te versturen, wat kan leiden tot systeemstoringen of hoge kosten.
 
-**Beperking:** Implementeer beleidsregels om het aantal verzoeken dat een AI-agent naar een service kan sturen te beperken. Het beperken van het aantal gespreksbeurten en verzoeken aan je AI-agent is een andere manier om dit soort aanvallen te voorkomen.
+**Beperking:** Implementeer beleidsregels om het aantal aanvragen dat een AI-agent naar een service kan sturen te beperken. Het beperken van het aantal gespreksbeurten en aanvragen aan je AI-agent is een andere manier om dit soort aanvallen te voorkomen.
 
 ### Vergiftiging van de kennisbank
 
-**Beschrijving:** Dit type aanval richt zich niet rechtstreeks op de AI-agent, maar op de kennisbank en andere services die de AI-agent zal gebruiken. Hierbij kunnen de gegevens of informatie die de AI-agent gebruikt om een taak uit te voeren, worden beschadigd, wat kan leiden tot bevooroordeelde of onbedoelde antwoorden aan de gebruiker.
+**Beschrijving:** Dit type aanval richt zich niet rechtstreeks op de AI-agent, maar op de kennisbank en andere services die de AI-agent gebruikt. Hierbij kunnen de gegevens of informatie die de AI-agent voor een taak gebruikt, worden beschadigd, wat kan leiden tot bevooroordeelde of onbedoelde antwoorden aan de gebruiker.
 
-**Beperking:** Controleer regelmatig de gegevens die de AI-agent in zijn workflows zal gebruiken. Zorg ervoor dat de toegang tot deze gegevens beveiligd is en dat alleen vertrouwde personen de gegevens kunnen wijzigen, om dit type aanval te voorkomen.
+**Beperking:** Controleer regelmatig de gegevens die de AI-agent in zijn workflows gebruikt. Zorg ervoor dat de toegang tot deze gegevens beveiligd is en dat alleen vertrouwde personen de gegevens kunnen wijzigen, om dit type aanval te voorkomen.
 
-### Cascadefouten
+### Escalerende fouten
 
-**Beschrijving:** AI-agenten gebruiken verschillende hulpmiddelen en services om taken uit te voeren. Fouten veroorzaakt door aanvallers kunnen leiden tot storingen in andere systemen waarmee de AI-agent is verbonden, waardoor de aanval zich verder kan verspreiden en moeilijker op te lossen is.
+**Beschrijving:** AI-agenten gebruiken verschillende hulpprogramma's en services om taken uit te voeren. Fouten die door aanvallers worden veroorzaakt, kunnen leiden tot storingen in andere systemen waarmee de AI-agent is verbonden. Daardoor kan de aanval zich verder verspreiden en wordt het lastiger om problemen op te lossen.
 
-**Beperking**: Een manier om dit te voorkomen, is de AI-agent in een beperkte omgeving te laten werken, bijvoorbeeld door taken uit te voeren in een Docker-container, om directe systeemaanvallen te voorkomen. Het maken van terugvalmechanismen en retrylogica wanneer bepaalde systemen met een fout reageren, is een andere manier om grotere systeemstoringen te voorkomen.
+**Beperking**: Een manier om dit te voorkomen, is de AI-agent in een beperkte omgeving te laten werken, bijvoorbeeld door taken in een Docker-container uit te voeren, om directe aanvallen op het systeem te voorkomen. Terugvalmechanismen en logica voor nieuwe pogingen instellen wanneer bepaalde systemen met een fout reageren, is een andere manier om grotere systeemstoringen te voorkomen.
 
-## Human-in-the-loop
+## Mens-in-de-lus
 
-Een andere effectieve manier om betrouwbare AI-agentsystemen te bouwen, is door een mens in de lus te betrekken. Zo ontstaat een proces waarin gebruikers tijdens de uitvoering feedback aan de agenten kunnen geven. Gebruikers fungeren in feite als agenten in een multi-agentsysteem door goedkeuring te geven aan het lopende proces of dit te beëindigen.
+Een andere effectieve manier om betrouwbare AI-agentsystemen te bouwen, is door een mens-in-de-lus te gebruiken. Zo ontstaat een proces waarin gebruikers tijdens de uitvoering feedback aan de agenten kunnen geven. Gebruikers fungeren in feite als agenten in een multi-agentsysteem en kunnen het lopende proces goedkeuren of beëindigen.
 
 ![Mens in de lus](../../../translated_images/nl/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Hier volgt een codefragment met het Microsoft Agent Framework dat laat zien hoe dit concept wordt geïmplementeerd:
+Hier volgt een codefragment dat laat zien hoe dit concept wordt geïmplementeerd met het Microsoft Agent Framework:
 
 ```python
 import os
@@ -190,27 +190,27 @@ else:
 
 ## Conclusie
 
-Voor het bouwen van betrouwbare AI-agenten zijn zorgvuldig ontwerp, robuuste beveiligingsmaatregelen en voortdurende iteratie nodig. Door gestructureerde metapromptingsystemen te implementeren, mogelijke bedreigingen te begrijpen en strategieën voor risicobeperking toe te passen, kunnen ontwikkelaars AI-agenten maken die zowel veilig als effectief zijn. Bovendien zorgt een aanpak waarbij een mens in de lus wordt betrokken ervoor dat AI-agenten afgestemd blijven op de behoeften van gebruikers en dat risico's worden beperkt. Naarmate AI zich blijft ontwikkelen, is een proactieve houding ten aanzien van beveiliging, privacy en ethische overwegingen essentieel om vertrouwen en betrouwbaarheid in AI-gestuurde systemen te bevorderen.
+Voor het bouwen van betrouwbare AI-agenten zijn een zorgvuldig ontwerp, robuuste beveiligingsmaatregelen en voortdurende iteratie nodig. Door gestructureerde systemen voor metaprompting te implementeren, mogelijke bedreigingen te begrijpen en strategieën voor risicobeperking toe te passen, kunnen ontwikkelaars AI-agenten maken die zowel veilig als effectief zijn. Bovendien zorgt een aanpak met een mens-in-de-lus ervoor dat AI-agenten afgestemd blijven op de behoeften van gebruikers en de risico's beperken. Naarmate AI zich verder ontwikkelt, zijn een proactieve houding ten aanzien van beveiliging, privacy en ethische overwegingen van cruciaal belang om vertrouwen en betrouwbaarheid in AI-gestuurde systemen te bevorderen.
 
 ## Codevoorbeelden
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Stapsgewijze demonstratie van het framework voor metaprompts en systeemberichten.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Goedkeuringscontroles vóór acties, risicoclassificatie en auditregistratie voor betrouwbare agenten.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): Stapsgewijze demonstratie van het raamwerk voor metaprompts en systeemberichten.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): Goedkeuringsmomenten vóór acties, risiconiveaus en auditregistratie voor betrouwbare agenten.
 
-### Heb je nog vragen over het bouwen van betrouwbare AI-agenten?
+### Heb je meer vragen over het bouwen van betrouwbare AI-agenten?
 
-Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan spreekuren en antwoorden op je vragen over AI-agenten te krijgen.
+Word lid van de [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) om andere cursisten te ontmoeten, deel te nemen aan inloopspreekuren en antwoord te krijgen op je vragen over AI-agenten.
 
 ## Aanvullende bronnen
 
 - <a href="https://learn.microsoft.com/azure/foundry/responsible-use-of-ai-overview" target="_blank">Verantwoorde AI voor Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Evaluatie en waarneembaarheid in Microsoft Foundry</a>
 - <a href="https://learn.microsoft.com/azure/ai-services/openai/concepts/system-message?context=%2Fazure%2Fai-studio%2Fcontext%2Fcontext&tabs=top-techniques" target="_blank">Systeemberichten voor veiligheid</a>
-- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Sjabloon voor risicobeoordeling</a>
+- <a href="https://blogs.microsoft.com/wp-content/uploads/prod/sites/5/2022/06/Microsoft-RAI-Impact-Assessment-Template.pdf?culture=en-us&country=us" target="_blank">Risicobeoordelingssjabloon</a>
 
 ## Vorige les
 
-[Agentische RAG](../05-agentic-rag/README.md)
+[Agentic RAG](../05-agentic-rag/README.md)
 
 ## Volgende les
 

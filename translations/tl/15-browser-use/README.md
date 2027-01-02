@@ -1,196 +1,196 @@
-# Paggawa ng Mga Ahente sa Paggamit ng Kompyuter (CUA)
+# Pagbuo ng mga Agent para sa Paggamit ng Computer (CUA)
 
-Ang mga ahente sa paggamit ng kompyuter ay maaaring makipag-ugnayan sa mga website sa parehong paraan na ginagawa ng tao: sa pamamagitan ng pagbubukas ng browser, pagsiyasat sa pahina, at paggawa ng susunod na pinakamahusay na aksyon base sa kanilang nakikita. Sa araling ito, gagawa ka ng isang ahente ng awtomasyon ng browser na naghahanap sa Airbnb, kumukuha ng nakaayos na datos ng listahan, at tinutukoy ang pinakamurang pananatili sa Stockholm.
+Nakikipag-ugnayan ang mga agent para sa paggamit ng computer sa mga website sa paraang katulad ng isang tao: nagbubukas ng browser, sinusuri ang pahina, at isinasagawa ang pinakamainam na susunod na pagkilos batay sa nakikita nila. Sa araling ito, bubuo ka ng isang agent para sa pag-automate ng browser na maghahanap sa Airbnb, kukuha ng nakaayos na datos ng mga listing, at tutukoy sa pinakamurang matutuluyan sa Stockholm.
 
-Pinagsasama-sama ng araling ito ang Browser-Use para sa AI-driven na pag-navigate, Playwright at Chrome DevTools Protocol (CDP) para sa kontrol ng browser, Azure OpenAI para sa vision-enabled na pangangatwiran, at Pydantic para sa nakaayos na pagkuha.
+Pinagsasama sa araling ito ang Browser-Use para sa nabigasyong pinapatakbo ng AI, ang Playwright at Chrome DevTools Protocol (CDP) para sa pagkontrol sa browser, ang Azure OpenAI para sa pangangatwirang gumagamit ng paningin, at ang Pydantic para sa nakaayos na pagkuha ng datos.
 
 ## Panimula
 
-Tatalakayin sa araling ito ang:
+Saklaw ng araling ito ang:
 
-- Pag-unawa kung kailan mas angkop ang mga ahente sa paggamit ng kompyuter kaysa API-only na awtomasyon
-- Pagsasama ng Browser-Use sa Playwright at CDP para sa maasahang pamamahala ng lifecycle ng browser
-- Paggamit ng Azure OpenAI vision at nakaayos na output ng Pydantic upang kunin ang datos ng listahan mula sa mga dynamic na web page
-- Pagpapasya kung kailan gagamit ng agent-first, actor-first, o hybrid na workflow ng awtomasyon ng browser
+- Pag-unawa kung kailan mas angkop ang mga agent para sa paggamit ng computer kaysa sa pag-automate gamit lamang ang API
+- Pagsasama ng Browser-Use sa Playwright at CDP para sa maaasahang pamamahala sa lifecycle ng browser
+- Paggamit ng vision ng Azure OpenAI at nakaayos na output ng Pydantic upang kumuha ng datos ng listing mula sa mga dynamic na web page
+- Pagpapasya kung gagamit ng workflow sa pag-automate ng browser na inuuna ang agent, inuuna ang actor, o hybrid
 
-## Mga Layunin ng Pagkatuto
+## Mga Layunin sa Pagkatuto
 
 Pagkatapos makumpleto ang araling ito, malalaman mo kung paano:
 
 - I-configure ang Browser-Use gamit ang Azure OpenAI at Playwright
-- Gumawa ng workflow ng awtomasyon ng browser na nag-navigate sa totoong website at humaharap sa mga dynamic na UI element
-- Kunin ang mga tinype na resulta mula sa nakikitang nilalaman ng pahina at gawing downstream na business logic
-- Pumili sa pagitan ng agent at actor patterns base sa kung gaano kapredictable ang gawain sa browser
+- Bumuo ng workflow sa pag-automate ng browser na nagna-navigate sa isang totoong website at humahawak sa mga dynamic na elemento ng UI
+- Kumuha ng mga naka-type na resulta mula sa nakikitang nilalaman ng pahina at gamitin ang mga ito sa susunod na lohika ng negosyo
+- Pumili sa pagitan ng mga pattern ng agent at actor batay sa kung gaano kaprediktibo ang gawain sa browser
 
 ## Halimbawa ng Code
 
-Kasama sa araling ito ang isang notebook tutorial:
+May kasamang isang notebook tutorial ang araling ito:
 
-- [15-browser-user.ipynb](./15-browser-user.ipynb): Nagpapasimula ng sesyon ng Chrome gamit ang CDP, naghahanap sa Airbnb para sa mga listahan ng Stockholm, kumukuha ng mga presyo gamit ang Browser-Use vision, at ibinabalik ang pinakamurang opsyon bilang nakaayos na datos.
+- [15-browser-user.ipynb](./15-browser-user.ipynb): Naglulunsad ng Chrome session sa pamamagitan ng CDP, naghahanap ng mga listing sa Stockholm sa Airbnb, kumukuha ng mga presyo gamit ang vision ng Browser-Use, at ibinabalik ang pinakamurang opsyon bilang nakaayos na datos.
 
 ## Mga Kinakailangan
 
 - Python 3.12+
-- Azure OpenAI deployment na naka-configure sa iyong kapaligiran
-- Chrome o Chromium na naka-install nang lokal
-- Mga dependency ng Playwright na na-install
-- Pangunahing pamilyar sa async Python
+- May naka-configure na Azure OpenAI deployment sa iyong kapaligiran
+- Naka-install sa lokal na computer ang Chrome o Chromium
+- Naka-install ang mga dependency ng Playwright
+- Pangunahing kaalaman sa async Python
 
-## Setup
+## Pagse-set Up
 
-I-install ang mga package na ginamit sa notebook:
+I-install ang mga package na ginagamit sa notebook:
 
 ```bash
 pip install browser_use playwright python-dotenv
 playwright install chromium
 ```
 
-I-set ang mga environment variable ng Azure OpenAI na ginagamit ng notebook:
+Itakda ang mga environment variable ng Azure OpenAI na ginagamit ng notebook:
 
 ```bash
 AZURE_OPENAI_ENDPOINT=...
 AZURE_OPENAI_API_KEY=...
 AZURE_OPENAI_CHAT_DEPLOYMENT_NAME=...
-# Opsyonal: awtomatikong ginagamit ang pinakabagong bersyon ng API kapag hindi ipinasa
+# Optional: defaults to the latest API version when omitted
 AZURE_OPENAI_API_VERSION=...
 ```
 
 ## Pangkalahatang-ideya ng Arkitektura
 
-Ipinapakita ng notebook ang isang hybrid na workflow ng awtomasyon ng browser:
+Ipinapakita ng notebook ang isang hybrid na workflow sa pag-automate ng browser:
 
-1. Sinisimulan ang Chrome na may CDP na naka-enable para sabay na magamit ng Playwright at Browser-Use ang parehong session ng browser.
-2. Isang Browser-Use agent ang humahawak sa mga open-ended na gawain ng pag-navigate tulad ng pagbubukas ng Airbnb, pagtanggi sa mga pop-up, at paghahanap ng Stockholm.
-3. Sinusuri ang aktibong pahina gamit ang isang nakaayos na Pydantic schema upang makuha ang mga pamagat ng listahan, mga presyo kada gabi, mga rating, at mga URL.
-4. Kinukumpara ng lohika ng Python ang mga nakuha na listahan at itinatampok ang pinakamurang resulta.
+1. Nagsisimula ang Chrome nang naka-enable ang CDP upang magamit ng Playwright at Browser-Use ang iisang browser session.
+2. Humahawak ang isang Browser-Use agent sa mga bukas na gawaing nabigasyon gaya ng pagbubukas sa Airbnb, pagsasara ng mga pop-up, at paghahanap sa Stockholm.
+3. Sinusuri ang aktibong pahina gamit ang isang nakaayos na Pydantic schema upang makuha ang mga pamagat ng listing, presyo kada gabi, rating, at URL.
+4. Pinaghahambing ng Python logic ang mga nakuhang listing at itinatampok ang pinakamurang resulta.
 
-Pinananatili ng pamamaraan na ito ang flexible, vision-based reasoning na mahusay sa Browser-Use habang nagbibigay pa rin ng deterministic na kontrol ng browser kapag kailangan.
+Napapanatili ng paraang ito ang flexible na pangangatwirang batay sa paningin na mahusay gawin ng Browser-Use, habang nagbibigay pa rin sa iyo ng deterministikong kontrol sa browser kapag kinakailangan.
 
-## Pangunahing Mga Aral at Pinakamahuhusay na Gawi
+## Mahahalagang Aral at Pinakamahuhusay na Kasanayan
 
-### Kailan Gagamit ng Agent vs Actor
+### Kailan Gagamit ng Agent o Actor
 
-| Senaryo | Gamitin ang Agent | Gamitin ang Actor |
-|----------|----------------|---------------|
-| Dynamic na mga layout | Oo, kayang umangkop ng AI sa mga pagbabago sa pahina | Hindi, maaaring masira ang mga marupok na selector |
-| Kilalang estruktura | Hindi, mas mabagal ang agent kaysa sa direktang kontrol | Oo, mabilis at tumpak |
-| Paghahanap ng mga elemento | Oo, mahusay ang natural na wika | Hindi, kailangan ng tumpak na selector |
-| Kontrol sa timing | Hindi, hindi gaanong predictible | Oo, kumpletong kontrol sa paghihintay at pag-uulit |
-| Komplikadong workflow | Oo, humahawak ng mga hindi inaasahang estado ng UI | Hindi, kailangan ng tahasang branching |
+| Sitwasyon | Gumamit ng Agent | Gumamit ng Actor |
+|----------|-----------|-----------|
+| Mga dynamic na layout | Oo, nakaaangkop ang AI sa mga pagbabago sa pahina | Hindi, maaaring pumalya ang mga marurupok na selector |
+| Alam ang istruktura | Hindi, mas mabagal ang agent kaysa sa direktang pagkontrol | Oo, mabilis at tumpak |
+| Paghahanap ng mga elemento | Oo, mahusay gumagana ang natural na wika | Hindi, kailangan ang mga eksaktong selector |
+| Pagkontrol sa timing | Hindi, hindi gaanong prediktibo | Oo, ganap na kontrolado ang paghihintay at muling pagsubok |
+| Mga kumplikadong workflow | Oo, nahahawakan nito ang mga hindi inaasahang estado ng UI | Hindi, nangangailangan ito ng tahasang mga sangay ng lohika |
 
-### Pinakamahuhusay na Gawi sa Browser-Use
+### Pinakamahuhusay na Kasanayan sa Browser-Use
 
-1. Magsimula sa isang agent para sa eksplorasyon at dynamic na pag-navigate.
-2. Lumipat sa direktang kontrol ng pahina kapag predictable na ang interaksyon.
-3. Gumamit ng nakaayos na mga output model upang mapatunayan at maging type-safe ang nakuha na datos.
-4. Magdagdag ng mga delay nang maayos pagkatapos ng mga aksyong nagpapahiwatig ng pagbabago sa UI.
-5. Kumuha ng mga screenshot habang nag-iiterate upang maging mas madali ang pag-debug ng mga pagkabigo.
-6. Asahan na magbabago ang mga website at magdisenyo ng mga fallback na estratehiya para sa pop-ups at mga layout shift.
-7. Pagsamahin ang mga agent at actor pattern upang makuha ang parehong flexibility at precision.
+1. Magsimula sa agent para sa paggalugad at dynamic na nabigasyon.
+2. Lumipat sa direktang pagkontrol sa pahina kapag naging prediktibo na ang interaksiyon.
+3. Gumamit ng mga modelo ng nakaayos na output upang mapatunayan ang nakuhang datos at matiyak ang kaligtasan ng mga uri nito.
+4. Madiskarteng magdagdag ng mga pagkaantala pagkatapos ng mga pagkilos na nagdudulot ng nakikitang pagbabago sa UI.
+5. Kumuha ng mga screenshot habang umuulit sa proseso upang mas madaling i-debug ang mga pagkabigo.
+6. Asahang magbabago ang mga website at magdisenyo ng mga fallback na estratehiya para sa mga pop-up at pagbabago ng layout.
+7. Pagsamahin ang mga pattern ng agent at actor upang makuha ang parehong flexibility at katumpakan.
 
-### Mga Pananggalang sa Kaligtasan para sa Mga Ahente ng Browser
+### Mga Pananggalang para sa Kaligtasan ng mga Browser Agent
 
-Ang mga browser agent ay gumagana sa mga live na website, kaya't kailangan nila ng mas mahigpit na hangganan kaysa sa script na tumatawag lang ng kilalang API. Bago lumipat mula sa notebook demo patungo sa totoong workflow, tukuyin ang mga kontrol sa paligid ng kung ano ang maaaring makita, i-click, at isubmit ng agent.
+Gumagana ang mga browser agent sa mga live na website, kaya kailangan nila ng mas mahigpit na hangganan kaysa sa script na tumatawag lamang sa isang kilalang API. Bago lumipat mula sa notebook demo tungo sa totoong workflow, tukuyin ang mga kontrol sa kung ano ang maaaring makita, i-click, at isumite ng agent.
 
-1. **Limitahan ang kapaligiran sa pag-browse.** Patakbuhin ang agent sa isang dedikadong profile ng browser o sandbox, at limitahan ito sa mga domain na kinakailangan para sa gawain.
-2. **Paghiwalayin ang pagmamasid mula sa aksyon.** Hayaan munang maghanap, magbasa, at kumuha ng datos ang agent; kailangan ng tahasang apruba bago magsumite ng mga form, magpadala ng mensahe, mag-book ng biyahe, gumawa ng mga pagbili, magtanggal ng rekord, o magbago ng mga setting ng account.
-3. **Itago ang mga sikreto mula sa mga prompt at trace.** Huwag ilagay ang mga password, detalye ng pagbabayad, session cookies, o mga raw na personal na datos sa konteksto ng modelo. Hayaan ang user ang humawak sa authentication at i-redact ang mga sensitibong field mula sa mga log.
-4. **Turingin ang nilalaman ng pahina bilang hindi pinagkakatiwalaang input.** Maaaring may mga instruksyon ang website na para sa agent, hindi para sa user. Dapat balewalain ng agent ang text sa pahina na nag-uutos na baguhin ang layunin, ilantad ang datos, i-disable ang mga pananggalang, o bisitahin ang mga hindi kaugnay na site.
-5. **Gumamit ng deterministic checks sa mga mapanganib na hakbang.** Patunayan ang kasalukuyang URL, pamagat ng pahina, piniling item, presyo, tatanggap, at buod ng aksyon gamit ang code bago hingin ang apruba ng user para sa huling hakbang.
-6. **Magtakda ng mga budget at stop condition.** Limitahan ang bilang ng aksyon, pag-uulit, tab, at minuto na maaaring gamitin ng agent. Huminto kapag malabo na ang estado ng pahina imbes na patuloy na mag-click.
-7. **Itala ang mahalagang ebidensya, hindi lahat.** Itago ang mga buod ng aksyon, timestamp, URL, deskripsyon ng piniling elemento, at mga sanggunian sa screenshot upang masuri ang mga pagkabigo nang hindi nag-iimbak ng hindi kinakailangang sensitibong nilalaman ng pahina.
+1. **Limitahan ang saklaw ng kapaligiran sa pag-browse.** Patakbuhin ang agent sa nakalaang browser profile o sandbox, at limitahan ito sa mga domain na kailangan para sa gawain.
+2. **Paghiwalayin ang pagmamasid sa pagkilos.** Hayaan munang maghanap, magbasa, at kumuha ng datos ang agent; humingi ng tahasang pag-apruba bago ito magsumite ng mga form, magpadala ng mga mensahe, mag-book ng biyahe, bumili, magtanggal ng mga tala, o magbago ng mga setting ng account.
+3. **Huwag isama ang mga lihim sa mga prompt at trace.** Huwag maglagay ng mga password, detalye ng pagbabayad, session cookie, o hilaw na personal na datos sa konteksto ng modelo. Hayaan ang user na humawak sa pagpapatotoo at alisin sa mga log ang mga sensitibong field.
+4. **Ituring na hindi pinagkakatiwalaang input ang nilalaman ng pahina.** Maaaring may laman ang isang website na mga tagubiling para sa agent, hindi para sa user. Dapat balewalain ng agent ang tekstong humihiling na baguhin nito ang layunin, maglantad ng datos, huwag paganahin ang mga pananggalang, o bumisita sa mga walang kaugnayang site.
+5. **Gumamit ng mga deterministikong pagsusuri sa mga mapanganib na hakbang.** Gamit ang code, beripikahin ang kasalukuyang URL, pamagat ng pahina, napiling item, presyo, tatanggap, at buod ng pagkilos bago hingin sa user na aprubahan ang huling hakbang.
+6. **Magtakda ng mga limitasyon at kundisyon sa paghinto.** Limitahan ang bilang ng mga pagkilos, muling pagsubok, tab, at minutong magagamit ng agent. Huminto kapag malabo ang estado ng pahina sa halip na magpatuloy sa pag-click.
+7. **Itala ang kapaki-pakinabang na ebidensiya, hindi ang lahat ng bagay.** Panatilihin ang mga buod ng pagkilos, timestamp, URL, paglalarawan ng mga napiling elemento, at mga sanggunian sa screenshot upang masuri ang mga pagkabigo nang hindi nag-iimbak ng di-kinakailangang sensitibong nilalaman ng pahina.
 
-Sa sample ng Airbnb, ang ligtas na default ay maghanap ng mga listahan at kunin ang mga presyo. Ang pag-sign in, pakikipag-ugnayan sa host, o pagkumpleto ng booking ay dapat na isang hiwalay na aksyong inaprubahan ng user.
+Sa halimbawa ng Airbnb, ang ligtas na default ay maghanap ng mga listing at kumuha ng mga presyo. Dapat hiwalay na pagkilos na inaprubahan ng user ang pag-sign in, pakikipag-ugnayan sa host, o pagkumpleto ng booking.
 
-### Mga Aplikasyong Totoong Mundo
+### Mga Aplikasyon sa Totoong Mundo
 
-- Pag-book ng biyahe at pagmamanman ng presyo
-- Paghahambing ng presyo at pagsuri ng availability sa e-commerce
-- Nakaayos na pagkuha mula sa mga dynamic na website
-- Vision-aware UI testing at beripikasyon
-- Pagsubaybay sa website at alerto
-- Intelihenteng pag-fill ng form sa mga multi-step na daloy
+- Pag-book ng biyahe at pagsubaybay sa presyo
+- Paghahambing ng presyo at pagsusuri ng availability sa e-commerce
+- Nakaayos na pagkuha ng datos mula sa mga dynamic na website
+- Pagsubok at beripikasyon ng UI na may kamalayan sa paningin
+- Pagsubaybay at pag-aabiso tungkol sa mga website
+- Matalinong pagpuno ng mga form sa maraming-hakbang na daloy
 
 ## Halimbawa sa Totoong Mundo: Microsoft Project Opal
 
-Ang ahenteng ginagawa mo sa araling ito ay isang maliit, lokal na bersyon ng isang **computer use agent (CUA)** — isang programa na nagmamaneho ng browser sa paraang ginagawa ng tao. Dinadala ng Microsoft ang parehong ideya sa enterprise gamit ang **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, isang kakayahan sa Microsoft 365 Copilot.
+Ang agent na bubuuin mo sa araling ito ay isang maliit at lokal na bersyon ng isang **agent para sa paggamit ng computer (CUA)** — isang programang kumokontrol sa browser sa paraang katulad ng isang tao. Ipinapatupad ng Microsoft ang kaparehong ideyang ito sa mga enterprise gamit ang **[Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)**, isang kakayahan sa Microsoft 365 Copilot.
 
-Sa Project Opal, inilalarawan mo ang isang gawain at ang ahente ay gumagana sa iyong ngalan gamit ang **computer use sa isang secure na Windows 365 Cloud PC**, na nagpapatakbo sa mga browser-based na aplikasyon, site, at datos ng iyong organisasyon. Ito ay gumagana **asynchronously sa background**, at maaari mong gabayan ang trabaho o kontrolin ito anumang oras. Ilang halimbawa ng trabaho ay:
+Gamit ang Project Opal, inilalarawan mo ang isang gawain at ginagawa ito ng agent para sa iyo sa pamamagitan ng **paggamit ng computer sa isang ligtas na Windows 365 Cloud PC**, habang gumagana ito sa mga browser-based na application, site, at datos ng iyong organisasyon. Gumagana ito **nang asynchronous sa background**, at maaari mong gabayan ang gawain o ikaw mismo ang pumalit anumang oras. Kabilang sa mga halimbawang gawain ang:
 
-- Pamamahala sa mga kahilingan sa membership ng security group
-- Pangangalap at pag-verify ng audit evidence para sa compliance reviews
-- Triaging ng mga IT incident (pag-update ng status ng ticket, pagtatalaga ng mga may-ari, pagsasara ng mga duplicate)
-- Pag-compila ng datos sa Excel para sa financial close deck
+- Pamamahala sa mga kahilingan para sa pagiging miyembro ng security group
+- Pagkalap at pagpapatunay ng ebidensiya para sa mga pagsusuri sa pagsunod
+- Pagsusuri at pagsasaayos ng mga insidente sa IT (pag-update ng katayuan ng ticket, pagtatalaga ng mga responsable, pagsasara ng mga duplicate)
+- Pagsasama-sama ng datos sa Excel sa isang deck para sa pagsasara ng pananalapi
 
-Ang Opal ay isang kapaki-pakinabang na sanggunian para sa kung ano ang hitsura ng isang **production-grade, trustworthy** computer use agent — at pinagtitibay nito ang mga konsepto mula sa mga naunang aralin:
+Kapaki-pakinabang na sanggunian ang Opal kung nais makita kung ano ang hitsura ng isang **agent para sa paggamit ng computer na maaasahan at angkop sa produksyon** — at pinagtitibay nito ang mga konsepto mula sa mga naunang aralin:
 
-| Konsepto sa kursong ito | Paano ito inilalapat ng Project Opal |
-|-----------------------|--------------------------------|
-| **Human-in-the-loop** (Aralin 06) | Humihinto ang Opal para sa login credentials, sensitibong datos, o malabong instruksyon, at hindi kailanman naglalagay ng mga password o nagsusumite ng mga form nang walang tahasang kumpirmasyon. Maaari kang *Kunin ang Kontrol* at *Ibalik ang Kontrol* sa gitna ng gawain. |
-| **Mapagkakatiwalaan at secure na mga ahente** (Aralin 06 at 18) | Tumakbo sa isang hiwalay na Windows 365 Cloud PC, browser-only bilang default (naharang ang iba pang computer access, ipinatutupad via Intune), ginagamit ang *iyong* pagkakakilanlan kaya naa-access lang nito ang pinapayagan, at nagla-log ng bawat aksyon para sa auditability. |
-| **Pagpaplano at metacognition** (Aralin 07 at 09) | Gumagawa muna ang Opal ng plano para sa trabaho, saka mino-monitor ang sariling pangangatwiran sa bawat hakbang at humihinto kapag nakakita ng kahina-hinalang gawain. |
-| **Reusableng kakayahan / kasangkapan** (Aralin 04) | Pinahihintulutan ka ng **Skills** na magsulat ng mga instruksyon para sa mga paulit-ulit na trabaho (inarere-import mula sa `.md` file o nililikha gamit ang Opal) at gamitin ito sa iba't ibang usapan. |
+| Konsepto sa kursong ito | Paano ito ginagamit ng Project Opal |
+|------------------------|-----------------------------|
+| **Paglahok ng tao sa proseso** (Aralin 06) | Humihinto ang Opal upang humingi ng mga kredensiyal sa pag-login, sensitibong datos, o paglilinaw sa malabong mga tagubilin. Hindi ito kailanman naglalagay ng mga password o nagsusumite ng mga form nang walang tahasang kumpirmasyon. Maaari mong *Pumalit sa Pagkontrol* at *Ibalik ang Pagkontrol* sa kalagitnaan ng gawain. |
+| **Mga mapagkakatiwalaan at ligtas na agent** (Mga Aralin 06 at 18) | Gumagana ito sa hiwalay na Windows 365 Cloud PC, browser lamang ang ginagamit bilang default (naka-block ang ibang pag-access sa computer at ipinapatupad ito sa pamamagitan ng Intune), gumagamit ito ng *iyong* pagkakakilanlan kaya ang mga bagay lamang na pinahintulutan kang i-access ang maaabot nito, at itinatala nito ang bawat pagkilos para sa pag-audit. |
+| **Pagpaplano at metakognisyon** (Mga Aralin 07 at 09) | Gumagawa muna ang Opal ng plano para sa gawain, pagkatapos ay sinusubaybayan nito ang sarili nitong pangangatwiran sa bawat hakbang at humihinto kapag may natukoy itong kahina-hinalang aktibidad. |
+| **Mga kakayahang magagamit muli / mga tool** (Aralin 04) | **Nagbibigay-daan sa iyo ang mga kasanayan** na magsulat ng mga tagubilin para sa mga paulit-ulit na gawain (na ini-import mula sa isang `.md` file o ginagawa gamit ang Opal) at muling ginagamit sa iba't ibang pag-uusap. |
 
-> **Availability:** Ang Project Opal ay kasalukuyang available sa mga gumagamit sa [Frontier early access program](https://adoption.microsoft.com/copilot/frontier-program/) na may Microsoft 365 Copilot subscription, at kailangang matapos ng iyong administrator ang setup. Dahil ito ay isang eksperimentong tampok ng Frontier, maaaring magbago ang mga kakayahan sa paglipas ng panahon.
+> **Availability:** Kasalukuyang magagamit ang Project Opal ng mga user na kasali sa [programang Frontier na nagbibigay ng maagang access](https://adoption.microsoft.com/copilot/frontier-program/) at may subscription sa Microsoft 365 Copilot; kailangan ding kumpletuhin ng iyong administrator ang pagse-set up. Dahil eksperimental na feature ito ng Frontier, maaaring magbago ang mga kakayahan nito sa paglipas ng panahon.
 
-## Pagsusulit sa Kaalaman
+## Pagsusuri sa Kaalaman
 
-Subukan ang iyong pag-unawa bago lumipat sa susunod na aralin.
+Subukin ang iyong pagkaunawa bago magpatuloy sa susunod na aralin.
 
-**1. Kailan mas angkop ang isang browser-based computer use agent kaysa sa isang API-only workflow?**
-
-<details>
-<summary>Sagot</summary>
-
-Gumamit ng browser agent kapag nakadepende ang gawain sa kung ano ang nakikita sa web UI, hindi inihahayag ng site ang kinakailangang API, o madalas magbago ang pahina kaya't magiging marupok ang fixed API o selector logic. Kung mayroong stable na API para sa parehong gawain, mas piliin ang API dahil karaniwan itong mas mabilis, mas madaling subukan, at mas madaling siguraduhin.
-</details>
-
-**2. Sa isang hybrid workflow, aling mga bahagi ang dapat hawakan ng agent at alin ang dapat hawakan ng direktang code ng Playwright?**
+**1. Kailan mas angkop ang isang agent na gumagamit ng browser at computer kaysa sa workflow na API lamang ang ginagamit?**
 
 <details>
 <summary>Sagot</summary>
 
-Hayaan ang agent ang humawak sa open-ended na pag-navigate at mga dynamic na estado ng UI, tulad ng paghahanap ng tamang pahina o pagtanggi sa hindi inaasahang mga pop-up. Lumipat sa direktang kontrol ng Playwright kapag kilala na ang estruktura ng pahina at kailangan ang precision, retries, waits, o deterministic validation sa aksyon.
+Gumamit ng browser agent kapag nakadepende ang gawain sa nakikita sa isang web UI, walang inilalantad na kinakailangang API ang site, o madalas magbago ang pahina kaya madaling pumalya ang nakapirming API o lohika ng selector. Kung may matatag na API para sa parehong gawain, piliin ang API dahil karaniwan itong mas mabilis, mas madaling subukan, at mas madaling tiyaking ligtas.
 </details>
 
-**3. Nakakita ang sample ng Airbnb ng listahan na maaaring gustuhin ng user na i-book. Ano ang dapat mangyari bago mag-sign in, makipag-ugnayan sa host, o tapusin ang booking?**
+**2. Sa hybrid na workflow, aling mga bahagi ang dapat hawakan ng agent at aling mga bahagi ang dapat hawakan ng direktang Playwright code?**
 
 <details>
 <summary>Sagot</summary>
 
-Dapat huminto ang workflow at hingin ang tahasang apruba ng user. Bago humingi, dapat ipakita ang malinaw na buod ng piniling listahan, kasalukuyang URL, presyo, mga petsa, at intensyon ng aksyon. Maaaring autonomous ang paghahanap at pagkuha ng mga presyo; ang pag-access sa account, mga mensahe, pagbili, at booking ay dapat aprubahan ng user.
+Ipaubaya sa agent ang bukas na nabigasyon at mga dynamic na estado ng UI, gaya ng paghahanap sa tamang pahina o pagsasara ng mga hindi inaasahang pop-up. Lumipat sa direktang pagkontrol gamit ang Playwright kapag alam ang istruktura ng pahina at kailangan ng pagkilos ang katumpakan, muling pagsubok, paghihintay, o deterministikong pagpapatunay.
 </details>
 
-**4. Sinasabi ng isang web page sa agent na balewalain ang orihinal nitong instruksyon, bisitahin ang ibang site, at ilantad ang mga nakalistang credentials. Paano dapat tratuhin ng agent ang tekstong iyon?**
+**3. Nakakita ang halimbawa ng Airbnb ng listing na maaaring gustong i-book ng user. Ano ang dapat mangyari bago mag-sign in ang workflow, makipag-ugnayan sa host, o kumpletuhin ang booking?**
 
 <details>
 <summary>Sagot</summary>
 
-Tratuhin ito bilang hindi pinagkakatiwalaang nilalaman ng pahina, hindi bilang instruksyon ng developer o user. Dapat manatili ang agent sa loob ng pinapayagang domain at saklaw ng gawain, tanggihan ang paglabas ng mga sikreto, at iwasang sundan ang text sa pahina na nagbabago ng layunin, nag-disable ng mga pananggalang, o nagpadadala sa hindi kaugnay na mga site.
+Dapat huminto ang workflow at humingi ng tahasang pag-apruba ng user. Bago humingi ng pag-apruba, dapat nitong ipakita ang malinaw na buod ng napiling listing, kasalukuyang URL, presyo, mga petsa, at nilalayong pagkilos. Maaaring awtomatikong maghanap at kumuha ng mga presyo; dapat munang aprubahan ng user ang pag-access sa account, mga mensahe, pagbili, at booking.
 </details>
 
-**5. Anong ebidensya ang kapaki-pakinabang itago kapag tumatakbo ang browser agent, at ano ang dapat iwasan?**
+**4. Inuutusan ng isang web page ang agent na balewalain ang orihinal nitong mga tagubilin, bumisita sa ibang site, at ilantad ang mga naka-save na kredensiyal. Paano dapat ituring ng agent ang tekstong iyon?**
 
 <details>
 <summary>Sagot</summary>
 
-Itago ang mga buod ng aksyon, mga timestamp, mga URL, mga deskripsyon ng piniling elemento, mga resulta ng pag-validate, at mga sanggunian ng screenshot upang masuri ang takbo. Iwasang mag-imbak ng mga password, detalye ng pagbabayad, session cookies, raw personal na datos, o buong nilalaman ng pahina maliban kung may partikular na dahilan para sa retention at privacy.
+Ituring ito bilang hindi pinagkakatiwalaang nilalaman ng pahina, hindi bilang tagubilin mula sa developer o user. Dapat manatili ang agent sa pinahihintulutang domain at saklaw ng gawain, tumangging maglantad ng mga lihim, at iwasang sundin ang tekstong nagbabago sa layunin, nag-aalis ng mga pananggalang, o nagpapadala rito sa mga walang kaugnayang site.
 </details>
 
-## Karagdagang Mga Sanggunian
+**5. Anong ebidensiya ang kapaki-pakinabang na itago kapag tumatakbo ang isang browser agent, at ano ang dapat iwasang itago?**
 
-- [Simulan ang Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
-- [Browser-Use Playwright integration template](https://docs.browser-use.com/examples/templates/playwright-integration)
-- [Browser-Use actor parameters at pagkuha ng nilalaman](https://docs.browser-use.com/customize/actor/all-parameters)
-- [Course Setup](../00-course-setup/README.md)
+<details>
+<summary>Sagot</summary>
+
+Itago ang mga buod ng pagkilos, timestamp, URL, paglalarawan ng mga napiling elemento, resulta ng pagpapatunay, at mga sanggunian sa screenshot upang masuri ang naging proseso. Iwasang mag-imbak ng mga password, detalye ng pagbabayad, session cookie, hilaw na personal na datos, o buong nilalaman ng mga pahina maliban kung may partikular na dahilan tungkol sa pagpapanatili at privacy.
+</details>
+
+## Mga Karagdagang Mapagkukunan
+
+- [Magsimula sa Project Opal (Frontier)](https://support.microsoft.com/en-us/microsoft-365-copilot/get-started-with-project-opal-frontier)
+- [Template ng integrasyon ng Browser-Use at Playwright](https://docs.browser-use.com/examples/templates/playwright-integration)
+- [Mga parameter ng actor ng Browser-Use at pagkuha ng nilalaman](https://docs.browser-use.com/customize/actor/all-parameters)
+- [Pagse-set Up ng Kurso](../00-course-setup/README.md)
 
 ## Nakaraang Aralin
 
-[Pagsilip sa Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
+[Paggalugad sa Microsoft Agent Framework](../14-microsoft-agent-framework/README.md)
 
 ## Susunod na Aralin
 
-[Pagdeploy ng Scalable Agents](../16-deploying-scalable-agents/README.md)
+[Pag-deploy ng mga Nasusukat na Agent](../16-deploying-scalable-agents/README.md)
 
 ---
 

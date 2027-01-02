@@ -1,20 +1,20 @@
 # Creați un agent în Microsoft Foundry
 
-În acest exercițiu, creați un agent prompt într-un proiect Microsoft Foundry și îl testați cu informații fictive despre zboruri. Foundry stochează o versiune a modelului, instrucțiunile și instrumentele, apoi rulează bucla agentului prompt atunci când îl invocați. Acest exercițiu nu se conectează la o companie aeriană reală și nu rezervă zboruri.
+În acest exercițiu, creați un agent prompt într-un proiect Microsoft Foundry și îl testați folosind informații fictive despre zboruri. Foundry stochează o versiune a modelului, instrucțiunile și instrumentele, apoi execută bucla agentului prompt atunci când îl invocați. Acest exercițiu nu se conectează la o companie aeriană reală și nu rezervă zboruri.
 
 ## Cerințe preliminare
 
 - Un abonament Azure și un proiect Microsoft Foundry cu un model de chat implementat.
-- Rolul **Foundry User** în proiect. Urmați [Configurarea cursului](../00-course-setup/README.md) pentru a vă conecta și a verifica accesul.
-- O implementare de model disponibilă în regiunea proiectului dvs. Apelurile către model pot genera costuri.
+- Rolul **Foundry User** în proiect. Urmați instrucțiunile din [Configurarea cursului](../00-course-setup/README.md) pentru a vă conecta și a verifica accesul.
+- O implementare de model disponibilă în regiunea proiectului. Apelurile către model pot genera costuri.
 
 ## Creați un agent prompt
 
-1. Deschideți [Microsoft Foundry](https://ai.azure.com) și selectați proiectul dvs.
-2. Pe pagina de pornire a proiectului, sub **Build an agent**, selectați **Create an agent**.
-3. Introduceți un nume unic pentru agent, cum ar fi `flight-assistant-demo`.
+1. Deschideți [Microsoft Foundry](https://ai.azure.com) și selectați proiectul.
+2. Pe pagina de pornire a proiectului, în secțiunea **Crearea unui agent**, selectați **Creare agent**.
+3. Introduceți un nume unic pentru agent, de exemplu `flight-assistant-demo`.
 4. Alegeți un model implementat.
-5. Adăugați instrucțiuni precum:
+5. Adăugați instrucțiuni, cum ar fi:
 
    ```text
    You are a helpful flight-information assistant for a fictional travel exercise.
@@ -24,7 +24,7 @@
    Fictional flight: Northstar 204, London to Paris, 10:30 departure.
    ```
 
-6. Selectați **Create** pentru a deschide mediul de testare al agentului. Revizuiți și salvați definiția agentului dacă vi se solicită.
+6. Selectați **Creare** pentru a deschide spațiul de testare al agentului. Examinați și salvați definiția agentului, dacă vi se solicită.
 
 ## Testați o conversație cu mai multe schimburi
 
@@ -32,31 +32,31 @@
 2. Puneți o întrebare suplimentară: `Which cities does it connect?`
 3. Confirmați că agentul răspunde pe baza instrucțiunilor fictive și înțelege întrebarea suplimentară în cadrul aceleiași conversații.
 
-Agentul nu are date despre zboruri în timp real. Răspunsurile sale demonstrează comportamentul unui agent prompt bazat pe instrucțiuni; acestea nu reprezintă informații despre călătorii.
+Agentul nu are date despre zboruri în timp real. Răspunsurile sale demonstrează cum se comportă un agent prompt bazat pe instrucțiuni; acestea nu sunt informații de călătorie.
 
-## Încercați versiunea preliminară a platformei Microsoft Copilot harness
+## Încercați versiunea preliminară a mediului Microsoft Copilot
 
-Microsoft Copilot harness este un mediu de execuție opțional pentru un **agent prompt nou**, nu un tip de agent separat. Pentru a-l încerca în portal, creați un alt agent prompt și selectați **Use the Microsoft Copilot harness** în timpul creării. În versiunea preliminară actuală, nu puteți comuta un agent existent la acest mediu de execuție.
+Mediul Microsoft Copilot este un mediu de execuție opțional pentru un **agent prompt nou**, nu un tip separat de agent. Pentru a-l încerca în portal, creați un alt agent prompt și selectați **Utilizarea mediului Microsoft Copilot** în timpul creării. În versiunea preliminară actuală, nu puteți comuta un agent existent la acest mediu de execuție.
 
-Proiectul trebuie să se afle într-o regiune acceptată și să aibă un model care acceptă raționamentul și apelarea instrumentelor. În mod implicit, versiunea preliminară activează instrumentele unui spațiu de lucru izolat, sub rezerva politicilor serviciului și ale organizației. Testați cu date fictive, verificați limitările versiunii preliminare din [ghidul Copilot harness](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness) și nu utilizați această versiune preliminară pentru sarcini de producție.
+Proiectul trebuie să fie într-o regiune acceptată și să aibă un model care acceptă raționamentul și apelarea instrumentelor. În mod implicit, versiunea preliminară activează instrumentele izolate ale spațiului de lucru, în funcție de politicile serviciului și ale organizației. Testați cu date fictive, verificați limitările versiunii preliminare în [Ghidul mediului Copilot](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness), și nu utilizați această versiune preliminară pentru sarcini de producție.
 
-Pentru fluxul SDK, consultați [exemplul executabil de Copilot harness pentru agent prompt](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Acesta creează un agent cu un nume unic, îl invocă printr-un punct final Responses asociat agentului și elimină conversația și agentul.
+Pentru abordarea cu SDK, consultați exemplul executabil de [mediu pentru agent prompt](../../../02-explore-agentic-frameworks/code_samples/02-foundry-harness-agent.py). Acesta creează un agent cu un nume unic, îl invocă printr-un punct final Responses asociat agentului și elimină conversația și agentul.
 
-## Alegeți un agent găzduit atunci când aveți nevoie de propriul cod
+## Alegeți un agent găzduit când aveți nevoie de propriul cod
 
-Un agent găzduit urmează o cale de implementare diferită: furnizați codul aplicației și cadrul de lucru, iar Foundry rulează serviciul rezultat. Implementarea necesită permisiuni suplimentare pentru proiect și configurarea serviciului; o definiție de agent prompt sau un simplu `ResponsesHostServer` local nu implementează cod.
+Un agent găzduit urmează o cale de implementare diferită: furnizați codul aplicației și cadrul de lucru, iar Foundry rulează serviciul rezultat. Implementarea necesită permisiuni suplimentare pentru proiect și configurarea serviciului; o definiție de agent prompt sau un agent local `ResponsesHostServer` nu implementează codul.
 
-Urmați [ghidul de inițiere rapidă actual pentru agenții găzduiți](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) și [exemplul Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Acesta documentează permisiunile proiectului, cerințele preliminare pentru model și trasare, implementarea, invocarea și curățarea. Pentru diferența dintre agenții locali ai cadrului de lucru și agenții implementați, consultați [Lecția 16](../16-deploying-scalable-agents/README.md).
+Urmați ghidul actual de pornire rapidă pentru [agenți găzduiți](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent) și exemplul său [Microsoft Agent Framework Responses](https://github.com/microsoft-foundry/foundry-samples/tree/main/samples/python/hosted-agents/agent-framework/responses/01-basic). Acesta documentează permisiunile proiectului, cerințele preliminare pentru model și urmărire, implementarea, invocarea și curățarea. Pentru diferența dintre agenții locali ai cadrului de lucru și agenții implementați, consultați [Lecția 16](../16-deploying-scalable-agents/README.md).
 
 ## Curățare
 
-Ștergeți doar agentul demonstrativ pe care l-ați creat dacă nu mai aveți nevoie de el. Păstrați proiectul partajat și implementarea modelului dacă sunt utilizate de alte lecții sau de alți cursanți. Exemplul SDK harness elimină automat versiunea și conversația create de acesta.
+Ștergeți doar agentul demonstrativ pe care l-ați creat, dacă nu mai aveți nevoie de el. Păstrați proiectul partajat și implementarea modelului dacă sunt folosite de alte lecții sau cursanți. Exemplul de mediu pentru SDK elimină automat versiunea și conversația pe care le-a creat.
 
 ## Lecturi suplimentare
 
-- [Creați un agent prompt](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
+- [Crearea unui agent prompt](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/prompt-agent)
 - [Agenți prompt în Microsoft Foundry](https://learn.microsoft.com/en-us/azure/foundry/agents/concepts/prompt-agents)
-- [Utilizarea Microsoft Copilot harness cu agenți prompt (versiune preliminară)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
+- [Utilizarea mediului Microsoft Copilot cu agenți prompt (versiune preliminară)](https://learn.microsoft.com/en-us/azure/foundry/agents/how-to/use-tools-skills-copilot-harness)
 - [Implementarea unui agent găzduit](https://learn.microsoft.com/en-us/azure/foundry/agents/quickstarts/quickstart-hosted-agent)
 - [Controlul accesului bazat pe roluri în Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry)
 

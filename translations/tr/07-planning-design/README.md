@@ -6,50 +6,50 @@
 
 ## Giriş
 
-Bu derste ele alınacak konular
+Bu derste şunlar ele alınacaktır
 
-* Açık ve genel bir hedef tanımlamak ve karmaşık bir görevi yönetilebilir görevlere bölmek.
+* Net bir genel hedef tanımlamak ve karmaşık bir görevi yönetilebilir görevlere bölmek.
 * Daha güvenilir ve makineler tarafından okunabilir yanıtlar için yapılandırılmış çıktıdan yararlanmak.
 * Dinamik görevleri ve beklenmedik girdileri ele almak için olay odaklı bir yaklaşım uygulamak.
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra şunları anlayacaksınız:
+Bu dersi tamamladıktan sonra şunları anlayabileceksiniz:
 
-* Bir yapay zeka aracısı için genel bir hedef belirlemek ve tanımlamak; böylece aracının neyin başarılması gerektiğini açıkça bilmesini sağlamak.
-* Karmaşık bir görevi yönetilebilir alt görevlere ayırmak ve bunları mantıksal bir sıraya göre düzenlemek.
-* Aracıları doğru araçlarla (ör. arama araçları veya veri analizi araçları) donatmak, bunların ne zaman ve nasıl kullanılacağına karar vermek ve ortaya çıkan beklenmedik durumları ele almak.
+* Bir yapay zekâ temsilcisi için genel bir hedef belirlemek ve tanımlamak; böylece temsilcinin neyi başarması gerektiğini açıkça bilmesini sağlamak.
+* Karmaşık bir görevi yönetilebilir alt görevlere ayırmak ve bunları mantıksal bir sırayla düzenlemek.
+* Temsilcilere doğru araçları sağlamak (ör. arama araçları veya veri analizi araçları), bunların ne zaman ve nasıl kullanılacağına karar vermek ve ortaya çıkan beklenmedik durumları ele almak.
 * Alt görevlerin sonuçlarını değerlendirmek, performansı ölçmek ve nihai çıktıyı iyileştirmek için eylemleri yinelemek.
 
 ## Genel Hedefi Tanımlama ve Görevi Parçalara Ayırma
 
 ![Hedefleri ve Görevleri Tanımlama](../../../translated_images/tr/defining-goals-tasks.d70439e19e37c47a.webp)
 
-Gerçek dünyadaki çoğu görev, tek bir adımda üstesinden gelinemeyecek kadar karmaşıktır. Bir yapay zeka aracısının planlamasına ve eylemlerine yol gösterecek özlü bir hedefe ihtiyacı vardır. Örneğin, şu hedefi ele alalım:
+Gerçek dünyadaki görevlerin çoğu tek bir adımda tamamlanamayacak kadar karmaşıktır. Bir yapay zekâ temsilcisinin planlama ve eylemlerine yön verecek kısa ve öz bir hedefe ihtiyacı vardır. Örneğin şu hedefi ele alalım:
 
     "Generate a 3-day travel itinerary."
 
-Bu hedefi ifade etmek kolay olsa da yine de iyileştirilmesi gerekir. Hedef ne kadar açık olursa, aracı (ve insan işbirlikçileri) doğru sonuca ulaşmaya o kadar iyi odaklanabilir; örneğin uçuş seçenekleri, otel önerileri ve etkinlik tavsiyeleri içeren kapsamlı bir seyahat programı oluşturabilir.
+İfade etmesi basit olsa da yine de iyileştirilmesi gerekir. Hedef ne kadar net olursa, temsilci (ve insan işbirlikçileri) uçuş seçenekleri, otel önerileri ve etkinlik önerileri içeren kapsamlı bir seyahat programı oluşturmak gibi doğru sonucu elde etmeye o kadar iyi odaklanabilir.
 
 ### Görev Ayrıştırma
 
-Büyük veya karmaşık görevler, daha küçük ve hedef odaklı alt görevlere bölündüğünde daha yönetilebilir hale gelir.
-Seyahat programı örneğinde hedefi şu şekilde ayrıştırabilirsiniz:
+Büyük veya karmaşık görevleri daha küçük, hedef odaklı alt görevlere bölmek onları daha yönetilebilir hâle getirir.
+Seyahat programı örneğinde hedefi şu alt görevlere ayırabilirsiniz:
 
 * Uçak Bileti Rezervasyonu
 * Otel Rezervasyonu
 * Araç Kiralama
 * Kişiselleştirme
 
-Her alt görev, bu işe özel aracılar veya süreçler tarafından ele alınabilir. Bir aracı en iyi uçak bileti fırsatlarını arama konusunda uzmanlaşabilir, bir diğeri otel rezervasyonlarına odaklanabilir ve bu şekilde devam edebilir. Ardından koordinatör veya “alt akış” aracısı, bu sonuçları son kullanıcı için tutarlı tek bir seyahat programında birleştirebilir.
+Ardından her alt görev, bu iş için görevlendirilmiş temsilciler veya süreçler tarafından ele alınabilir. Bir temsilci en iyi uçak bileti fırsatlarını arama konusunda uzmanlaşabilir, bir diğeri otel rezervasyonlarına odaklanabilir ve bu böyle devam eder. Bir koordinatör veya “aşağı akış” temsilcisi, bu sonuçları son kullanıcı için bütünlüklü tek bir seyahat programında bir araya getirebilir.
 
-Bu modüler yaklaşım, artımlı iyileştirmelere de olanak tanır. Örneğin, Yiyecek Önerileri veya Yerel Etkinlik Önerileri için özel aracılar ekleyebilir ve seyahat programını zaman içinde iyileştirebilirsiniz.
+Bu modüler yaklaşım, aşamalı iyileştirmelere de olanak tanır. Örneğin, Yiyecek Önerileri veya Yerel Etkinlik Önerileri için uzmanlaşmış temsilciler ekleyebilir ve seyahat programını zaman içinde iyileştirebilirsiniz.
 
 ### Yapılandırılmış çıktı
 
-Büyük Dil Modelleri (LLM'ler), alt akıştaki aracıların veya hizmetlerin ayrıştırıp işlemesi daha kolay olan yapılandırılmış çıktılar (ör. JSON) üretebilir. Bu, özellikle planlama çıktısı alındıktan sonra bu görevleri gerçekleştirebildiğimiz çok aracılı ortamlarda kullanışlıdır.
+Büyük Dil Modelleri (LLM'ler) yapılandırılmış çıktılar üretebilir (ör. JSON) ve bu çıktılar, aşağı akıştaki temsilciler veya hizmetler tarafından daha kolay ayrıştırılıp işlenebilir. Bu, özellikle planlama çıktısı alındıktan sonra bu görevleri eyleme geçirebildiğimiz çok temsilcili ortamlarda yararlıdır.
 
-Aşağıdaki Python kod parçacığı, bir hedefi alt görevlere ayıran ve yapılandırılmış bir plan oluşturan basit bir planlama aracısını gösterir:
+Aşağıdaki Python kod parçacığı, bir hedefi alt görevlere ayıran ve yapılandırılmış bir plan oluşturan basit bir planlama temsilcisini gösterir:
 
 ```python
 from pydantic import BaseModel
@@ -111,15 +111,15 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-### Çok Aracılı Orkestrasyon ile Planlama Aracısı
+### Çok Temsilcili Orkestrasyonla Planlama Temsilcisi
 
-Bu örnekte, bir Anlamsal Yönlendirici Aracısı kullanıcı isteğini alır (ör. "Seyahatim için bir otel planına ihtiyacım var.").
+Bu örnekte, bir Semantic Router Agent kullanıcı isteğini alır (ör. "Seyahatim için bir otel planına ihtiyacım var.").
 
-Planlayıcı daha sonra:
+Ardından planlayıcı şunları yapar:
 
-* Otel Planı İsteğini Alır: Planlayıcı, kullanıcının mesajını alır ve bir sistem istemine (kullanılabilir aracıların ayrıntıları dahil) dayanarak yapılandırılmış bir seyahat planı oluşturur.
-* Aracıları ve Araçlarını Listeler: Aracı kayıt defteri; aracıların (ör. uçuş, otel, araç kiralama ve etkinlikler için) yanı sıra sundukları işlevlerin veya araçların bir listesini tutar.
-* Planı İlgili Aracılara Yönlendirir: Alt görevlerin sayısına bağlı olarak planlayıcı, iletiyi doğrudan özel bir aracıya gönderir (tek görevli senaryolar için) veya çok aracılı işbirliği için bir grup sohbeti yöneticisi aracılığıyla koordinasyon sağlar.
+* Otel Planını Alır: Planlayıcı, kullanıcının mesajını alır ve bir sistem istemine dayanarak (kullanılabilir temsilcilere ilişkin ayrıntılar da dâhil olmak üzere)yapılandırılmış bir seyahat planı oluşturur.
+* Temsilcileri ve Araçlarını Listeler: Temsilci kayıt defteri, temsilcilerin listesini içerir (ör. uçuş, otel, araç kiralama ve etkinlik temsilcileri) ve sundukları işlevler veya araçlarla birlikte.
+* Planı İlgili Temsilcilere Yönlendirir: Alt görevlerin sayısına bağlı olarak planlayıcı, mesajı doğrudan özel bir temsilciye gönderir (tek görevli senaryolarda) veya çok temsilcili iş birliği için bir grup sohbeti yöneticisi aracılığıyla koordinasyon sağlar.
 * Sonucu Özetler: Son olarak planlayıcı, oluşturulan planı anlaşılır olması için özetler.
 Aşağıdaki Python kod örneği bu adımları gösterir:
 
@@ -189,7 +189,7 @@ response_content = response.output_text
 pprint(json.loads(response_content))
 ```
 
-Aşağıda önceki kodun çıktısı yer alıyor. Daha sonra bu yapılandırılmış çıktıyı `assigned_agent` yönlendirmek ve seyahat planını son kullanıcıya özetlemek için kullanabilirsiniz.
+Önceki kodun çıktısı aşağıdadır; bu yapılandırılmış çıktıyı daha sonra yönlendirme amacıyla kullanabilir `assigned_agent` ve seyahat planını son kullanıcıya özetleyebilirsiniz.
 
 ```json
 {
@@ -220,15 +220,15 @@ Aşağıda önceki kodun çıktısı yer alıyor. Daha sonra bu yapılandırılm
 }
 ```
 
-[Foundry not defteri kurulumunu](../00-course-setup/README.md#verify-your-setup) tamamlayın ve ardından [planlama not defterini](./code_samples/07-python-agent-framework.ipynb) çalıştırın. Rezervasyon araçları simüle edilmiştir; herhangi bir seyahat hizmeti kimlik bilgisine gerek yoktur.
+Tamamlayın: [Foundry not defteri kurulumunu](../00-course-setup/README.md#verify-your-setup), ardından [planlama not defterini](./code_samples/07-python-agent-framework.ipynb)çalıştırın. Rezervasyon araçları simüle edilmiştir; herhangi bir seyahat hizmeti kimlik bilgisi gerekmez.
 
 ### Yinelemeli Planlama
 
-Bazı görevler, bir alt görevin sonucunun sonrakini etkilediği, karşılıklı iletişim veya yeniden planlama gerektirir. Örneğin, aracı uçak bileti rezervasyonu yaparken beklenmedik bir veri biçimiyle karşılaşırsa otel rezervasyonlarına geçmeden önce stratejisini uyarlaması gerekebilir.
+Bazı görevlerde, bir alt görevin sonucunun bir sonrakini etkilediği karşılıklı iletişim veya yeniden planlama gerekir. Örneğin temsilci, uçak bileti rezervasyonu yaparken beklenmedik bir veri biçimiyle karşılaşırsa otel rezervasyonlarına geçmeden önce stratejisini uyarlaması gerekebilir.
 
-Ayrıca kullanıcı geri bildirimi (ör. bir insanın daha erken bir uçuşu tercih ettiğine karar vermesi) kısmi bir yeniden planlamayı tetikleyebilir. Bu dinamik ve yinelemeli yaklaşım, nihai çözümün gerçek dünya kısıtlamalarıyla ve değişen kullanıcı tercihleriyle uyumlu olmasını sağlar.
+Ayrıca kullanıcı geri bildirimi (ör. bir insanın daha erken bir uçuşu tercih ettiğine karar vermesi) kısmi bir yeniden planlamayı tetikleyebilir. Bu dinamik ve yinelemeli yaklaşım, nihai çözümün gerçek dünyadaki kısıtlamalara ve değişen kullanıcı tercihlerine uygun olmasını sağlar.
 
-ör. örnek kod
+örnek kod
 
 ```python
 import os
@@ -256,27 +256,27 @@ response = client.create_response(
 # .. re-plan and send the tasks to respective agents
 ```
 
-Daha kapsamlı planlama için, karmaşık görevleri çözmeye yönelik Magnetic One <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blog yazısına</a> göz atın.
+Daha kapsamlı planlama için, karmaşık görevleri çözmeye yönelik Magnetic One'a göz atın <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Blog yazısı</a> .
 
 ## Özet
 
-Bu makalede, tanımlanmış kullanılabilir aracıları dinamik olarak seçebilen bir planlayıcıyı nasıl oluşturabileceğimize dair bir örneği inceledik. Planlayıcının çıktısı görevleri ayrıştırır ve yürütülebilmeleri için aracıları atar. Aracıların, görevi gerçekleştirmek için gereken işlevlere/araçlara erişimi olduğu varsayılır. Aracılara ek olarak, daha fazla özelleştirme için yansıtma, özetleyici ve sırayla sohbet gibi diğer kalıpları da ekleyebilirsiniz.
+Bu makalede, kullanılabilir olarak tanımlanmış temsilcileri dinamik biçimde seçebilen bir planlayıcı oluşturma örneğini inceledik. Planlayıcının çıktısı görevleri alt görevlere ayırır ve yürütülebilmeleri için temsilcileri görevlere atar. Temsilcilerin işlevlere/görevi yerine getirmek için gereken araçlara erişimi olduğu varsayılır. Temsilcilere ek olarak, daha fazla özelleştirme için yansıtma, özetleyici ve sırayla konuşma gibi başka desenler de ekleyebilirsiniz.
 
 ## Ek Kaynaklar
 
-Magentic One - Karmaşık görevleri çözmeye yönelik genel amaçlı çok aracılı bir sistemdir ve birçok zorlu aracı kıyaslamasında etkileyici sonuçlar elde etmiştir. Başvuru: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Bu uygulamada orkestratör, göreve özel planlar oluşturur ve bu görevleri kullanılabilir aracılara devreder. Planlamaya ek olarak orkestratör, görevin ilerlemesini izlemek için bir takip mekanizması da kullanır ve gerektiğinde planı yeniden oluşturur.
+Magentic One — karmaşık görevleri çözmeye yönelik genel amaçlı çok temsilcili bir sistemdir ve zorlu birçok temsilci kıyaslamasında etkileyici sonuçlar elde etmiştir. Kaynak: <a href="https://www.microsoft.com/research/articles/magentic-one-a-generalist-multi-agent-system-for-solving-complex-tasks" target="_blank">Magentic One</a>. Bu uygulamada orkestratör, göreve özel planlar oluşturur ve bu görevleri kullanılabilir temsilcilere devreder. Planlamaya ek olarak orkestratör, görevin ilerlemesini izlemek için bir takip mekanizması da kullanır ve gerektiğinde planı yeniden oluşturur.
 
-### Planlama Tasarım Deseni Hakkında Daha Fazla Sorunuz mu Var?
+### Planlama Tasarım Deseni hakkında başka sorularınız mı var?
 
-Diğer öğrenenlerle tanışmak, çalışma saatlerine katılmak ve yapay zeka aracılarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord'a](https://discord.com/invite/ATgtXmAS5D) katılın.
+Diğer öğrencilerle tanışmak, danışma saatlerine katılmak ve yapay zekâ temsilcilerinizle ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) sunucusuna katılın.
 
 ## Önceki Ders
 
-[Güvenilir Yapay Zeka Aracıları Oluşturma](../06-building-trustworthy-agents/README.md)
+[Güvenilir Yapay Zekâ Temsilcileri Oluşturma](../06-building-trustworthy-agents/README.md)
 
 ## Sonraki Ders
 
-[Çok Aracılı Tasarım Deseni](../08-multi-agent/README.md)
+[Çok Temsilcili Tasarım Deseni](../08-multi-agent/README.md)
 
 ---
 

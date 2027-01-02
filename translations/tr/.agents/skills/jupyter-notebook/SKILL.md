@@ -1,46 +1,42 @@
 ---
 name: jupyter-notebook
-description: Kullanıcı deneyler, keşifler veya öğreticiler için Jupyter not defterleri
-  (`.ipynb`) oluşturmasını, iskeletini hazırlamasını veya düzenlemesini istediğinde
-  kullanın; birlikte gelen şablonları tercih edin ve temiz bir başlangıç not defteri
-  oluşturmak için yardımcı betik `new_notebook.py`'yi çalıştırın.
 ---
 # Jupyter Notebook Becerisi
 
-İki birincil mod için temiz, yeniden üretilebilir Jupyter defterleri oluşturun:
+İki temel kullanım amacı için temiz ve yeniden üretilebilir Jupyter not defterleri oluşturun:
 
-- Deneyler ve keşifsel analiz
-- Öğretici ve öğretim odaklı adım adım anlatımlar
+- Deneyler ve keşif amaçlı analiz
+- Eğitim ve öğretim amaçlı adım adım anlatımlar
 
-Tutarlı yapı ve daha az JSON hatası için paketlenmiş şablonları ve yardımcı betiği tercih edin.
+Tutarlı bir yapı ve daha az JSON hatası için birlikte sunulan şablonları ve yardımcı betiği tercih edin.
 
-## Ne zaman kullanılmalı
-- Yeni bir `.ipynb` defteri sıfırdan oluşturun.
-- Kaba notları veya betikleri yapılandırılmış bir deftere dönüştürün.
-- Mevcut bir defteri yeniden düzenleyerek daha yeniden üretilebilir ve okunması kolay hale getirin.
-- Başkaları tarafından okunacak veya yeniden çalıştırılacak deneyler veya öğreticiler oluşturun.
+## Ne zaman kullanılır?
+- Sıfırdan yeni bir `.ipynb` not defteri oluşturun.
+- Dağınık notları veya betikleri yapılandırılmış bir not defterine dönüştürün.
+- Mevcut bir not defterini daha yeniden üretilebilir ve kolay taranabilir olacak şekilde yeniden düzenleyin.
+- Başkalarının okuyacağı veya yeniden çalıştıracağı deneyler ya da öğreticiler oluşturun.
 
 ## Karar ağacı
-- Talep keşifsel, analitik veya hipotez odaklıysa `experiment` seçin.
-- Talep öğretici, adım adım veya belirli bir kitleye yönelikse `tutorial` seçin.
-- Mevcut bir defteri düzenliyorsanız, bunu bir yeniden düzenleme (refactor) olarak ele alın: niyeti koruyun ve yapıyı iyileştirin.
+- İstek keşif, analiz veya hipotez odaklıysa şunu seçin: `experiment`.
+- İstek öğretici, adım adım ilerleyen veya belirli bir kitleye yönelikse şunu seçin: `tutorial`.
+- Mevcut bir not defterini düzenliyorsanız bunu yeniden düzenleme olarak ele alın: amacı koruyup yapıyı iyileştirin.
 
-## Yetenek yolu (bir kez ayarlanır)
+## Beceri yolu (bir kez ayarlanır)
 
 ```bash
 export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-Kullanıcı kapsamlı yetenekler `$CODEX_HOME/skills` altında yüklenir (varsayılan: `~/.codex/skills`).
+Kullanıcı kapsamındaki beceriler şu konuma yüklenir: `$CODEX_HOME/skills` (varsayılan: `~/.codex/skills`).
 
-## İş Akışı
-1. Niyeti kesinleştirin.
-Belirleyin defter türünü: `experiment` veya `tutorial`.
-Hedefi, kitleyi ve "tamamlanmış" durumunun nasıl görüneceğini yakalayın.
+## İş akışı
+1. Amacı netleştirin.
+Not defteri türünü belirleyin: `experiment` veya `tutorial`.
+Hedefi, hedef kitleyi ve "tamamlandı" sayılmanın ne anlama geldiğini belirleyin.
 
-2. Şablondan iskelet oluşturun.
-Ham notebook JSON'unu elle yazmaktan kaçınmak için yardımcı betiği kullanın.
+2. Şablondan başlangıç yapısını oluşturun.
+Ham not defteri JSON'unu elle yazmaktan kaçınmak için yardımcı betiği kullanın.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -56,60 +52,60 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
   --out output/jupyter-notebook/intro-to-embeddings.ipynb
 ```
 
-3. Defteri küçük, çalıştırılabilir adımlarla doldurun.
-Her kod hücresini tek bir adıma odaklı tutun.
-Amacı ve beklenen sonucu açıklayan kısa markdown hücreleri ekleyin.
-Kısa bir özet yeterliyse, büyük ve gürültülü çıktılardan kaçının.
+3. Not defterini küçük, çalıştırılabilir adımlarla doldurun.
+Her kod hücresini tek bir adıma odaklayın.
+Amacı ve beklenen sonucu açıklayan kısa Markdown hücreleri ekleyin.
+Kısa bir özet yeterliyken büyük ve gürültülü çıktılardan kaçının.
 
-4. Doğru deseni uygulayın.
-Deneyler için şu belgeyi izleyin: `references/experiment-patterns.md`.
-Öğreticiler için şu belgeyi izleyin: `references/tutorial-patterns.md`.
+4. Uygun kalıbı izleyin.
+Deneyler için şunu izleyin: `references/experiment-patterns.md`.
+Öğreticiler için şunu izleyin: `references/tutorial-patterns.md`.
 
-5. Mevcut defterlerle çalışırken güvenli düzenleme yapın.
-Notebook yapısını koruyun; hücreleri baştan sona akışı iyileştirmiyorsa yeniden sıralamaktan kaçının.
-Tam yeniden yazımlardan ziyade hedeflenmiş düzenlemeleri tercih edin.
-Ham JSON'u düzenlemeniz gerekiyorsa önce şu belgeyi inceleyin: `references/notebook-structure.md`.
+5. Mevcut not defterleriyle çalışırken güvenli biçimde düzenleyin.
+Not defterinin yapısını koruyun; yukarıdan aşağıya anlatımı iyileştirmediği sürece hücreleri yeniden sıralamayın.
+Tümünü baştan yazmak yerine hedefli düzenlemeleri tercih edin.
+Ham JSON'u düzenlemeniz gerekiyorsa önce şunu inceleyin: `references/notebook-structure.md` önce.
 
 6. Sonucu doğrulayın.
-Ortam izin verdiğinde defteri baştan sona çalıştırın.
-Çalıştırma mümkün değilse bunu açıkça belirtin ve yerel olarak nasıl doğrulanacağını açıklayın.
-Son kontrol listesini kullanın: `references/quality-checklist.md`.
+Ortam izin veriyorsa not defterini baştan sona çalıştırın.
+Çalıştırmak mümkün değilse bunu açıkça belirtin ve yerel olarak nasıl doğrulanacağını açıklayın.
+Son kontrolde şuradaki listeyi kullanın: `references/quality-checklist.md`.
 
 ## Şablonlar ve yardımcı betik
-- Şablonlar `assets/experiment-template.ipynb` ve `assets/tutorial-template.ipynb` dizininde bulunur.
-- Yardımcı betik bir şablonu yükler, başlık hücresini günceller ve bir defter yazar.
+- Şablonlar şurada bulunur: `assets/experiment-template.ipynb` ve `assets/tutorial-template.ipynb`.
+- Yardımcı betik bir şablon yükler, başlık hücresini günceller ve bir not defteri yazar.
 
 Betik yolu:
 - `$JUPYTER_NOTEBOOK_CLI` (varsayılan kurulum: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Geçici ve çıktı kuralları
-- Ara dosyalar için `tmp/jupyter-notebook/` kullanın; işiniz bittiğinde silin.
-- Bu depo üzerinde çalışırken son ürünleri `output/jupyter-notebook/` altında yazın.
-- Kararlı, açıklayıcı dosya adları kullanın (örneğin, `ablation-temperature.ipynb`).
+## Geçici dosya ve çıktı kuralları
+- Şunu kullanın: `tmp/jupyter-notebook/` ara dosyalar için; işiniz bitince silin.
+- Son dosyaları şuraya yazın: `output/jupyter-notebook/` bu depoda çalışırken.
+- Kararlı ve açıklayıcı dosya adları kullanın (örneğin, `ablation-temperature.ipynb`).
 
-## Bağımlılıklar (gerektiğinde yükleyin)
-Bağımlılık yönetimi için `uv`'yi tercih edin.
+## Bağımlılıklar (yalnızca gerektiğinde yükleyin)
+Tercih edin: `uv` bağımlılık yönetimi için.
 
-Yerel defter çalıştırması için isteğe bağlı Python paketleri:
+Not defterlerini yerel olarak çalıştırmak için isteğe bağlı Python paketleri:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-Paketlenmiş iskelet betiği yalnızca Python standart kütüphanesini kullanır ve ek bağımlılık gerektirmez.
+Birlikte sunulan başlangıç yapısı betiği yalnızca Python standart kitaplığını kullanır ve ek bağımlılık gerektirmez.
 
 ## Ortam
 Gerekli ortam değişkeni yok.
 
-## Referans haritası
-- `references/experiment-patterns.md`: deney yapısı ve sezgisel kurallar.
+## Başvuru haritası
+- `references/experiment-patterns.md`: deney yapısı ve sezgisel yöntemler.
 - `references/tutorial-patterns.md`: öğretici yapısı ve öğretim akışı.
-- `references/notebook-structure.md`: notebook JSON yapısı ve güvenli düzenleme kuralları.
+- `references/notebook-structure.md`: not defteri JSON biçimi ve güvenli düzenleme kuralları.
 - `references/quality-checklist.md`: son doğrulama kontrol listesi.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Feragatname:
-Bu belge, AI çeviri hizmeti Co-op Translator (https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba göstersek de, otomatik çevirilerin hatalar veya yanlışlıklar içerebileceğini lütfen unutmayın. Belgenin orijinal dilindeki metin yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucunda ortaya çıkabilecek herhangi bir yanlış anlama veya yanlış yorumlamadan sorumlu tutulamayız.
+**Feragatname**:
+Bu belge, AI çeviri hizmeti [Co-op Translator](https://github.com/Azure/co-op-translator) kullanılarak çevrilmiştir. Doğruluk için çaba sarf etsek de, otomatik çevirilerin hata veya yanlışlık içerebileceğini lütfen unutmayınız. Orijinal belge, kendi dilinde yetkili kaynak olarak kabul edilmelidir. Kritik bilgiler için profesyonel insan çevirisi önerilir. Bu çevirinin kullanımı sonucu ortaya çıkabilecek yanlış anlamalardan veya yanlış yorumlamalardan sorumlu değiliz.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

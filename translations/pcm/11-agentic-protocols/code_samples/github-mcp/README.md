@@ -1,22 +1,22 @@
-# Example of Github MCP Server
+# Github MCP Server Example
 
 ## Description
 
-Na na demo wey dem create for AI Agents Hackathon wey Microsoft Reactor host.
+Na demo we create for AI Agents Hackathon wey Microsoft Reactor host.
 
-Dem dey use di tools to recommend hackathon projects based on di Github repos wey user get.
+Dis tool dey recommend hackathon projects based on person Github repos.
 Dem dey do am like dis:
 
-1. **Github Agent** - E dey use di Github MCP Server to collect repos and information about dem.
-2. **Hackathon Agent** - E dey take di data from Github Agent and come up with creative hackathon project ideas based on di projects, languages wey di user dey use, and di project tracks for AI Agents hackathon.
-3. **Events Agent** - Based on wetin di hackathon agents suggest, di events agent go recommend events wey relate to di AI Agent Hackathon series.
-## How to run di code 
+1. **Github Agent** - E dey use Github MCP Server to get repos and information about dem.
+2. **Hackathon Agent** - E dey take data from Github Agent come up with creative hackathon project ideas based on the projects, the languages wey the user use, and the project tracks for AI Agents hackathon.
+3. **Events Agent** - Based on wetin hackathon agent suggest, events agent go recommend events wey relate to AI Agent Hackathon series.
+## How to run the code 
 
-### Install di dependencies
+### Install dependencies
 
-Dis Chainlit UI wey no compulsory dey use Chainlit's built-in MCP integration. Chainlit
-2.12.0 currently need `mcp<2`, while di other MCP samples for di course dey use
-MCP SDK 2.3.0. Keep dis demo for e own virtual environment:
+Dis optional Chainlit UI dey use Chainlit built-in MCP integration. Chainlit
+2.12.0 dey require `mcp<2`, but the other MCP samples for the course dey use
+MCP SDK 2.3.0. Keep dis demo for im own virtual environment:
 
 ```bash
 python -m venv .venv
@@ -27,9 +27,9 @@ python -m pip install -r requirements.txt
 
 ### Environment Variables
 
-Dis demo dey use Microsoft Agent Framework, Azure OpenAI Service, di Github MCP Server and Azure AI Search.
+Dis demo dey use Microsoft Agent Framework, Azure OpenAI Service, Github MCP Server, and Azure AI Search.
 
-Make sure say you set di correct environment variables to use dis tools:
+Make sure say you set the correct environment variables to use these tools:
 
 ```python
 AZURE_AI_PROJECT_ENDPOINT=""
@@ -38,41 +38,41 @@ AZURE_SEARCH_SERVICE_ENDPOINT=""
 AZURE_SEARCH_API_KEY=""
 ``` 
 
-## How to run di Chainlit Server
+## How to run Chainlit Server
 
-To connect to di MCP server, dis demo dey use Chainlit as chat interface. 
+To connect to MCP server, dis demo dey use Chainlit as chat interface. 
 
-To run di server, use dis command for your terminal:
+To run the server, use dis command for your terminal:
 
 ```bash
 chainlit run app.py -w
 ```
 
-Dis suppose start your Chainlit server for `localhost:8000` and e go also fill your Azure AI Search Index with di `event-descriptions.md` content. 
+Dis suppose start your Chainlit server for `localhost:8000` and e go also fill your Azure AI Search Index with the `event-descriptions.md` content. 
 
-## How to Connect to di MCP Server
+## How to connect to MCP Server
 
-To connect to di Github MCP Server, select di "plug" icon wey dey under di "Type your message here.." chat box:
+To connect to Github MCP Server, select the "plug" icon under the "Type your message here.." chat box:
 
 ![MCP Connect](../../../../../translated_images/pcm/mcp-chainlit-1.7ed66d648e3cfb28.webp)
 
-From there, you fit click "Connect an MCP" to add di command wey go connect to di Github MCP Server:
+From there, you fit click "Connect an MCP" to add the command wey go connect to Github MCP Server:
 
 ```bash
 npx -y @modelcontextprotocol/server-github --env GITHUB_PERSONAL_ACCESS_TOKEN=[YOUR PERSONAL ACCESS TOKEN]
 ```
 
-Replace "[YOUR PERSONAL ACCESS TOKEN]" with your real Personal Access Token. 
+Replace "[YOUR PERSONAL ACCESS TOKEN]" with your own Personal Access Token. 
 
-After you connect, you suppose see (1) beside di plug icon to confirm say e don connect. If no be so, try restart di chainlit server with `chainlit run app.py -w`.
+After you connect, you suppose see (1) next to the plug icon to confirm say e don connect. If e no connect, try restart the chainlit server with `chainlit run app.py -w`.
 
-## How to Use di Demo 
+## How to Use the Demo 
 
-To start di agent workflow wey dey recommend hackathon projects, you fit type message like dis: 
+To start the agent workflow wey dey recommend hackathon projects, you fit type message like: 
 
-"Recommend hackathon projects for di Github user koreyspace"
+"Recommend hackathon projects for the Github user koreyspace"
 
-Di Router Agent go analyze your request and decide which combination of agents (GitHub, Hackathon, and Events) fit handle your question best. Di agents dey work together to give complete recommendations based on GitHub repository analysis, project ideas, and tech events wey relate to am.
+Router Agent go analyze your request and decide which combination of agents (GitHub, Hackathon, and Events) go fit handle your query best. The agents dey work together to give complete recommendations based on GitHub repository analysis, project ideas, and relevant tech events.
 
 ---
 

@@ -1,37 +1,37 @@
-# Guida all'integrazione del server MCP
+# Guida all’integrazione del server MCP
 
 ## Prerequisiti
 - Node.js installato (versione 14 o superiore)
-- Gestore di pacchetti npm
-- Ambiente Python con dipendenze necessarie
+- gestore di pacchetti npm
+- ambiente Python con le dipendenze richieste
 
-## Passaggi di configurazione
+## Procedura di configurazione
 
-1. **Installa il pacchetto MCP Server**
+1. **Installare il pacchetto del server MCP**
    ```bash
    npm install -g @modelcontextprotocol/server-github
    ```
 
-2. **Avvia il server MCP**
+2. **Avviare il server MCP**
    ```bash
    npx @modelcontextprotocol/server-github
-   ```  
-   Il server dovrebbe avviarsi e mostrare un URL di connessione.
+   ```
+   Il server dovrebbe avviarsi e visualizzare un URL di connessione.
 
-3. **Verifica la connessione**
-   - Cerca l'icona della spina (🔌) nell'interfaccia Chainlit
-   - Un numero (1) dovrebbe apparire accanto all'icona della spina, indicando una connessione riuscita
-   - La console dovrebbe mostrare: "Configurazione del plugin GitHub completata con successo" (insieme a ulteriori linee di stato)
+3. **Verificare la connessione**
+   - Cerca l’icona della spina (🔌) nell’interfaccia di Chainlit
+   - Dovrebbe apparire un numero (1) accanto all’icona della spina, a indicare che la connessione è riuscita
+   - La console dovrebbe mostrare: "GitHub plugin setup completed successfully" (insieme ad altre righe di stato)
 
 ## Risoluzione dei problemi
 
 ### Problemi comuni
 
-1. **Conflitto di porta**
+1. **Conflitto di porte**
    ```bash
    Error: listen EADDRINUSE: address already in use
-   ```  
-   Soluzione: Cambia la porta utilizzando:  
+   ```
+   Soluzione: modifica la porta usando:
    ```bash
    npx @modelcontextprotocol/server-github --port 3001
    ```
@@ -39,23 +39,23 @@
 2. **Problemi di autenticazione**
    - Assicurati che le credenziali GitHub siano configurate correttamente
    - Controlla che il file .env contenga i token richiesti
-   - Verifica l'accesso all'API di GitHub
+   - Verifica l’accesso all’API di GitHub
 
-3. **Connessione fallita**
-   - Conferma che il server sia in esecuzione sulla porta prevista
+3. **Connessione non riuscita**
+   - Verifica che il server sia in esecuzione sulla porta prevista
    - Controlla le impostazioni del firewall
-   - Verifica che l'ambiente Python abbia i pacchetti necessari
+   - Verifica che nell’ambiente Python siano installati i pacchetti richiesti
 
 ## Verifica della connessione
 
-Il tuo server MCP è correttamente connesso quando:
-1. La console mostra "Configurazione del plugin GitHub completata con successo"
-2. I log di connessione mostrano "✓ Stato connessione MCP: Attivo"
-3. I comandi GitHub funzionano nell'interfaccia chat
+Il server MCP è connesso correttamente quando:
+1. La console mostra "GitHub plugin setup completed successfully"
+2. I log di connessione mostrano "✓ MCP Connection Status: Active"
+3. I comandi GitHub funzionano nell’interfaccia della chat
 
-## Variabili d'ambiente
+## Variabili d’ambiente
 
-Necessarie nel file .env:  
+Obbligatorie nel file .env:
 ```
 GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
@@ -63,13 +63,15 @@ MCP_SERVER_PORT=3000  # Optional, default is 3000
 
 ## Test della connessione
 
-Invia questo messaggio di test nella chat:  
+Invia questo messaggio di prova nella chat:
 ```
 Show me the repositories for username: [GitHub Username]
-```  
-Una risposta positiva mostrerà le informazioni del repository.
+```
+Una risposta corretta mostrerà le informazioni sul repository.
 
 ---
 
-**Disclaimer**:  
-Questo documento è stato tradotto utilizzando il servizio di traduzione automatica [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire l'accuratezza, si prega di notare che le traduzioni automatiche potrebbero contenere errori o imprecisioni. Il documento originale nella sua lingua nativa dovrebbe essere considerato la fonte autorevole. Per informazioni critiche, si consiglia una traduzione professionale eseguita da un traduttore umano. Non siamo responsabili per eventuali fraintendimenti o interpretazioni errate derivanti dall'uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Disclaimer**:
+Questo documento è stato tradotto utilizzando il servizio di traduzione AI [Co-op Translator](https://github.com/Azure/co-op-translator). Sebbene ci impegniamo per garantire la precisione, si prega di notare che le traduzioni automatizzate possono contenere errori o imprecisioni. Il documento originale nella sua lingua nativa deve essere considerato la fonte autorevole. Per informazioni critiche, si raccomanda una traduzione professionale effettuata da un essere umano. Non siamo responsabili per eventuali malintesi o interpretazioni errate derivanti dall’uso di questa traduzione.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

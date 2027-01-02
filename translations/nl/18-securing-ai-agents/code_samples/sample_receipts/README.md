@@ -1,24 +1,24 @@
-# Voorbeeld ontvangstbewijzen Fixtures
+# Voorbeeldbestanden met ontvangstbewijzen
 
-Vier voorgegenereerde ontvangstbewijsbestanden voor inspectie zonder het notebook uit te voeren.
+Vier vooraf gegenereerde ontvangstbewijsbestanden om te inspecteren zonder het notebook uit te voeren.
 
 | Bestand | Wat het is |
 |---|---|
-| `01_valid_receipt.json` | Een geldig ondertekend ontvangstbewijs voor een `lookup_flights` tool-aanroep. Verificatie retourneert True. |
-| `02_tampered_receipt.json` | Hetzelfde ontvangstbewijs met één veld aangepast na ondertekening. Verificatie retourneert False. |
-| `03_chain_three_receipts.json` | Een keten van drie geldige ontvangstbewijzen (search, hold, book) met `previous_receipt_hash` die elk aan de voorgaande koppelt. |
-| `04_resigned_receipt.json` | Hetzelfde ontvangstbewijs gemanipuleerd en vervolgens opnieuw ondertekend door een aanvaller, met de eigen openbare sleutel van de aanvaller ingebed. Verifieert tegen de sleutel binnenin. Faalt tegen de sleutel van de uitgever. |
+| `01_valid_receipt.json` | Een geldig ondertekend ontvangstbewijs voor een `lookup_flights` toolaanroep. Verificatie retourneert True. |
+| `02_tampered_receipt.json` | Hetzelfde ontvangstbewijs met één veld dat na ondertekening is gewijzigd. Verificatie retourneert False. |
+| `03_chain_three_receipts.json` | Een keten van drie geldige ontvangstbewijzen (zoeken, vasthouden, boeken) met `previous_receipt_hash` die elk aan het vorige zijn gekoppeld. |
+| `04_resigned_receipt.json` | Hetzelfde ontvangstbewijs, gemanipuleerd en vervolgens opnieuw ondertekend door een aanvaller, met de eigen openbare sleutel van de aanvaller erin opgenomen. De verificatie slaagt met de sleutel die erin staat. De verificatie mislukt met de sleutel van de uitgever. |
 
-De fixtures ondertekenen direct de kanonieke JCS-bytes van de payload met Ed25519.
-SHA-256 blijft in gebruik voor inhoudsdigesten en ontvangstbewijs-ketenlinks, niet als een
-extra pre-hash vóór ondertekening.
+De voorbeeldbestanden ondertekenen de canonieke JCS-bytes van de payload rechtstreeks met Ed25519.
+SHA-256 wordt nog steeds gebruikt voor inhoudsdigests en koppelingen in de ontvangstbewijsketen, maar niet als
+extra voorhash vóór het ondertekenen.
 
-## Verificatie van de voorbeelden
+## De voorbeelden verifiëren
 
-In `18-signed-receipts.ipynb`, voer eerst Setup en Secties 1 tot en met 3 uit.
-Sectie 3 definieert `verify_chain`; slechts Secties 1 en 2 zijn niet genoeg.
-Voer daarna het volgende blok uit in een nieuwe cel, met de werkmap van het notebook
-ingesteld op `18-securing-ai-agents/code_samples`. De fixturepaden hieronder zijn relatief
+In `18-signed-receipts.ipynb`, voer je eerst Setup en secties 1 tot en met 3 uit.
+Sectie 3 definieert `verify_chain`; alleen secties 1 en 2 zijn niet voldoende.
+Voer vervolgens het volgende blok uit in een nieuwe cel, met de werkmap van het notebook
+ingesteld op `18-securing-ai-agents/code_samples`. De paden naar de voorbeeldbestanden hieronder zijn relatief
 ten opzichte van die map.
 
 ```python
@@ -51,57 +51,57 @@ print(f"Forged, checked against issuer key:  "
       f"{verify_receipt(forged, ISSUER_KEY)}")                        # False
 ```
 
-### Controle van het voorbeeld zonder Jupyter
+### Het voorbeeld controleren zonder Jupyter
 
-Vanaf de root van het repository, installeer de lesafhankelijkheden en voer uit:
+Installeer vanuit de hoofdmap van de repository de afhankelijkheden van de les en voer het volgende uit:
 
 ```bash
 python -m pip install -r 18-securing-ai-agents/code_samples/requirements.txt
 python -m unittest discover -s 18-securing-ai-agents/code_samples -p test_signed_receipts.py -v
 ```
 
-Deze tests voeren de Python-voorbeelden in het notebook uit en exact het README-blok
-hierboven. Ze controleren ook dat manipulatie en niet-geverifieerde sleutels door de
-verifiers worden afgewezen. De tests slaan de `%pip` setup-cel van het notebook over omdat afhankelijkheden
-apart worden geïnstalleerd. Ze veranderen het notebook of de fixtures niet.
+Deze tests voeren de Python-voorbeelden uit het notebook en het exacte README-blok
+hierboven uit. Ze controleren ook of de verificateurs manipulatie en niet-vastgepinde sleutels afwijzen. De tests slaan de
+setupcel van het notebook over, omdat de verificateurs `%pip` afzonderlijk worden geïnstalleerd. Ze wijzigen het notebook of de voorbeeldbestanden niet.
+De afhankelijkheden worden afzonderlijk geïnstalleerd. Ze wijzigen het notebook of de voorbeeldbestanden niet.
 
-## Hoe deze werden gegenereerd
+## Hoe deze zijn gegenereerd
 
-De fixtures gebruiken hetzelfde codepad als het notebook, met één vaste ondertekeningsleutel
-en vaste tijdstempels voor byte-herhaalbaarheid. Om te regenereren:
+De voorbeeldbestanden gebruiken hetzelfde codepad als het notebook, met één vaste ondertekeningssleutel
+en vaste tijdstempels voor reproduceerbaarheid op byteniveau. Genereer ze opnieuw met:
 
 ```bash
 python3 generate_fixtures.py
 ```
 
-(Script bevindt zich op `generate_fixtures.py` in deze map.)
+(Het script staat in `generate_fixtures.py` deze map.)
 
 `../test_signed_receipts.py` controleert dit allemaal automatisch: het voert de
-code van het notebook uit, verifieert deze vier fixtures met de
-`verify_receipt` en `verify_chain` van het notebook, en bevestigt dat het regenereren van de
-fixtures identieke bytes oplevert. Vanaf `code_samples`:
+code van het notebook uit en verifieert deze vier voorbeeldbestanden met de
+`verify_receipt` en `verify_chain`, en bevestigt dat het opnieuw genereren van de
+voorbeeldbestanden identieke bytes oplevert. Voer dit uit vanuit `code_samples`:
 
 ```bash
 python -m unittest test_signed_receipts
 ```
 
-## Wat studenten leren door het inspecteren van rauwe JSON
+## Wat studenten leren door onbewerkte JSON te bekijken
 
-Het lezen van het rauwe ontvangstbewijsformaat bouwt intuïtie op die de cellen in het notebook
-niet altijd geven. Studenten die de JSON doorlezen merken vaak:
+Het lezen van het onbewerkte formaat van ontvangstbewijzen helpt intuïtie op te bouwen die de cellen in het notebook
+niet altijd bieden. Studenten die de JSON vluchtig bekijken, merken vaak het volgende op:
 
-1. De handtekening is een ondoorzichtige base64url-string, maar elk ander veld is gewone
-   leesbare JSON. De handtekening versleutelt de inhoud niet; ze bevestigt deze.
-2. De `public_key` is ingebed in het ontvangstbewijs, wat het bestand
-   zelfstandig maakt, maar het is niet wat een auditor verifieert. Vergelijk
-   `02_tampered_receipt.json` met `04_resigned_receipt.json`: beide werden
-   aangepast na ondertekening, maar de tweede werd opnieuw ondertekend met de eigen sleutel van de aanvaller,
-   dus het verifieert tegen de sleutel die het draagt. De ingebedde sleutel
-   vertelt je dat het bestand intern consistent is. Alleen een op een andere manier verkregen sleutel
-   vertelt je wie het heeft uitgegeven.
-3. Het wijzigen van één karakter van een veld buiten `signature`, en daarna
-   het vergelijken van dit bestand met `02_tampered_receipt.json`, maakt het
-   mechanisme op byte-niveau tastbaar.
+1. De handtekening is een ondoorzichtige base64url-tekenreeks, maar elk ander veld is gewone
+   leesbare JSON. De handtekening versleutelt de inhoud niet, maar bevestigt de echtheid ervan.
+2. De `public_key` is opgenomen in het ontvangstbewijs, waardoor het bestand
+   op zichzelf staat, maar niet de sleutel is waartegen een auditor verifieert. Vergelijk
+   `02_tampered_receipt.json` met `04_resigned_receipt.json`: beide zijn
+   na ondertekening gewijzigd, maar het tweede is opnieuw ondertekend met de
+   eigen sleutel van de aanvaller, dus de verificatie slaagt met de sleutel die erin staat. De opgenomen sleutel
+   vertelt je dat het bestand intern consistent is. Alleen een sleutel die je
+   ergens anders vandaan hebt, vertelt je wie het heeft uitgegeven.
+3. Als je één teken wijzigt in een veld buiten `signature`, en dit bestand vervolgens opnieuw vergelijkt met
+   , wordt het `02_tampered_receipt.json`mechanisme op byteniveau
+   concreet.
 
 ---
 

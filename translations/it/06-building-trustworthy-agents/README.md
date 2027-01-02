@@ -6,39 +6,39 @@
 
 ## Introduzione
 
-Questa lezione tratterà:
+In questa lezione parleremo di:
 
 - Come creare e distribuire agenti IA sicuri ed efficaci
 - Importanti considerazioni sulla sicurezza durante lo sviluppo di agenti IA.
-- Come garantire la privacy dei dati e degli utenti durante lo sviluppo di agenti IA.
+- Come tutelare la privacy dei dati e degli utenti durante lo sviluppo di agenti IA.
 
 ## Obiettivi di apprendimento
 
-Al termine di questa lezione, saprai come:
+Al termine di questa lezione saprai come:
 
-- Identificare e mitigare i rischi durante la creazione di agenti IA.
-- Implementare misure di sicurezza per garantire una corretta gestione dei dati e degli accessi.
+- Individuare e mitigare i rischi durante la creazione di agenti IA.
+- Implementare misure di sicurezza per garantire una gestione corretta dei dati e degli accessi.
 - Creare agenti IA che tutelino la privacy dei dati e offrano un’esperienza utente di qualità.
 
 ## Sicurezza
 
-Esaminiamo innanzitutto come creare applicazioni agentiche sicure. Sicurezza significa che l’agente IA opera come previsto. In qualità di sviluppatori di applicazioni agentiche, abbiamo a disposizione metodi e strumenti per massimizzare la sicurezza:
+Per prima cosa, vediamo come creare applicazioni agentiche sicure. Sicurezza significa che l’agente IA opera come previsto. In qualità di sviluppatori di applicazioni agentiche, disponiamo di metodi e strumenti per massimizzare la sicurezza:
 
-### Creazione di un framework per i messaggi di sistema
+### Creare un framework per i messaggi di sistema
 
-Se hai mai creato un’applicazione IA utilizzando modelli linguistici di grandi dimensioni (LLM), conosci l’importanza di progettare un prompt o un messaggio di sistema robusto. Questi prompt stabiliscono le regole meta, le istruzioni e le linee guida che definiscono come l’LLM interagirà con l’utente e i dati.
+Se hai mai creato un’applicazione di IA usando modelli linguistici di grandi dimensioni (LLM), conosci l’importanza di progettare un prompt di sistema o un messaggio di sistema robusto. Questi prompt stabiliscono le metaregole, le istruzioni e le linee guida che definiscono il modo in cui l’LLM interagirà con l’utente e con i dati.
 
-Per gli agenti IA, il prompt di sistema è ancora più importante, poiché gli agenti IA necessitano di istruzioni molto specifiche per completare le attività che abbiamo progettato per loro.
+Per gli agenti IA, il prompt di sistema è ancora più importante, poiché avranno bisogno di istruzioni estremamente specifiche per completare le attività che abbiamo progettato per loro.
 
-Per creare prompt di sistema scalabili, possiamo utilizzare un framework per i messaggi di sistema per creare uno o più agenti nella nostra applicazione:
+Per creare prompt di sistema scalabili, possiamo usare un framework per i messaggi di sistema che consenta di creare uno o più agenti nella nostra applicazione:
 
-![Creazione di un framework per i messaggi di sistema](../../../translated_images/it/system-message-framework.3a97368c92d11d68.webp)
+![Creare un framework per i messaggi di sistema](../../../translated_images/it/system-message-framework.3a97368c92d11d68.webp)
 
-#### Passaggio 1: Crea un messaggio meta di sistema 
+#### Passaggio 1: creare un meta-messaggio di sistema 
 
-Il meta prompt verrà utilizzato da un LLM per generare i prompt di sistema per gli agenti che creiamo. Lo progettiamo come un modello, in modo da poter creare più agenti in modo efficiente, se necessario.
+Il meta-prompt sarà usato da un LLM per generare i prompt di sistema degli agenti che creiamo. Lo progettiamo come un modello, così da poter creare in modo efficiente più agenti, se necessario.
 
-Ecco un esempio di messaggio meta di sistema che forniremmo all’LLM:
+Ecco un esempio di meta-messaggio di sistema da fornire all’LLM:
 
 ```plaintext
 You are an expert at creating AI agent assistants. 
@@ -47,9 +47,9 @@ information that you will use to provide a system prompt for.
 To create the system prompt, be descriptive as possible and provide a structure that a system using an LLM can better understand the role and responsibilities of the AI assistant. 
 ```
 
-#### Passaggio 2: Crea un prompt di base
+#### Passaggio 2: creare un prompt di base
 
-Il passaggio successivo consiste nel creare un prompt di base che descriva l’agente IA. Dovresti includere il ruolo dell’agente, le attività che dovrà svolgere e qualsiasi altra sua responsabilità.
+Il passaggio successivo consiste nel creare un prompt di base che descriva l’agente IA. Dovresti includere il ruolo dell’agente, le attività che svolgerà e qualsiasi altra sua responsabilità.
 
 Ecco un esempio:
 
@@ -57,9 +57,9 @@ Ecco un esempio:
 You are a travel agent for Contoso Travel that is great at booking flights for customers. To help customers you can perform the following tasks: lookup available flights, book flights, ask for preferences in seating and times for flights, cancel any previously booked flights and alert customers on any delays or cancellations of flights.  
 ```
 
-#### Passaggio 3: Fornisci all’LLM un messaggio di sistema di base
+#### Passaggio 3: fornire un messaggio di sistema di base all’LLM
 
-Ora possiamo ottimizzare questo messaggio di sistema fornendo il messaggio meta di sistema come messaggio di sistema e il nostro messaggio di sistema di base.
+Ora possiamo ottimizzare questo messaggio di sistema usando il meta-messaggio di sistema come messaggio di sistema e il nostro messaggio di sistema di base.
 
 In questo modo otterremo un messaggio di sistema progettato meglio per guidare i nostri agenti IA:
 
@@ -113,53 +113,53 @@ This AI assistant is designed to streamline the flight booking process for custo
 
 ```
 
-#### Passaggio 4: Itera e migliora
+#### Passaggio 4: iterare e migliorare
 
-Il vantaggio di questo framework per i messaggi di sistema è che consente di creare più facilmente messaggi di sistema per diversi agenti e di migliorarli nel tempo. È raro che un messaggio di sistema funzioni al primo tentativo per l’intero caso d’uso. La possibilità di apportare piccole modifiche e miglioramenti cambiando il messaggio di sistema di base e facendolo elaborare dal sistema ti consentirà di confrontare e valutare i risultati.
+Il vantaggio di questo framework per i messaggi di sistema è che facilita la creazione su larga scala di messaggi di sistema per più agenti e consente di migliorarli nel tempo. È raro che un messaggio di sistema funzioni al primo tentativo per l’intero caso d’uso. La possibilità di apportare piccole modifiche e miglioramenti al messaggio di sistema di base e di elaborarlo con il sistema consente di confrontare e valutare i risultati.
 
 ## Comprendere le minacce
 
-Per creare agenti IA affidabili, è importante comprendere e mitigare i rischi e le minacce a cui è esposto il tuo agente IA. Esaminiamo solo alcune delle diverse minacce agli agenti IA e come pianificare e prepararsi al meglio per affrontarle.
+Per creare agenti IA affidabili, è importante comprendere e mitigare i rischi e le minacce che li riguardano. Esaminiamo solo alcune delle diverse minacce per gli agenti IA e vediamo come pianificare e prepararsi al meglio per affrontarle.
 
 ![Comprendere le minacce](../../../translated_images/it/understanding-threats.89edeada8a97fc0f.webp)
 
 ### Attività e istruzioni
 
-**Descrizione:** gli aggressori tentano di modificare le istruzioni o gli obiettivi dell’agente IA tramite prompt o manipolando gli input.
+**Descrizione:** Gli aggressori cercano di modificare le istruzioni o gli obiettivi dell’agente IA tramite prompt o manipolando gli input.
 
-**Mitigazione**: esegui controlli di convalida e filtri di input per rilevare prompt potenzialmente pericolosi prima che vengano elaborati dall’agente IA. Poiché questi attacchi richiedono in genere interazioni frequenti con l’agente, limitare il numero di turni di una conversazione è un altro modo per prevenirli.
+**Mitigazione**: Esegui controlli di convalida e filtra gli input per rilevare prompt potenzialmente pericolosi prima che vengano elaborati dall’agente IA. Poiché questi attacchi richiedono in genere interazioni frequenti con l’agente, limitare il numero di turni in una conversazione è un altro modo per prevenirli.
 
 ### Accesso a sistemi critici
 
-**Descrizione**: se un agente IA ha accesso a sistemi e servizi che archiviano dati sensibili, gli aggressori possono compromettere la comunicazione tra l’agente e questi servizi. Gli attacchi possono essere diretti o tentativi indiretti di ottenere informazioni su questi sistemi tramite l’agente.
+**Descrizione**: Se un agente IA ha accesso a sistemi e servizi che archiviano dati sensibili, gli aggressori possono compromettere la comunicazione tra l’agente e questi servizi. Gli attacchi possono essere diretti oppure tentativi indiretti di ottenere informazioni su questi sistemi tramite l’agente.
 
-**Mitigazione**: gli agenti IA dovrebbero avere accesso ai sistemi solo quando necessario, per prevenire questi tipi di attacco. Anche la comunicazione tra l’agente e il sistema dovrebbe essere sicura. L’implementazione dell’autenticazione e del controllo degli accessi è un altro modo per proteggere queste informazioni.
+**Mitigazione**: Per prevenire questi attacchi, gli agenti IA dovrebbero avere accesso ai sistemi solo quando necessario. Anche la comunicazione tra l’agente e il sistema dovrebbe essere protetta. L’implementazione di autenticazione e controlli di accesso è un altro modo per proteggere queste informazioni.
 
 ### Sovraccarico di risorse e servizi
 
-**Descrizione:** gli agenti IA possono accedere a diversi strumenti e servizi per completare le attività. Gli aggressori possono sfruttare questa capacità per attaccare tali servizi inviando un elevato volume di richieste tramite l’agente IA, causando potenzialmente guasti del sistema o costi elevati.
+**Descrizione:** Gli agenti IA possono accedere a diversi strumenti e servizi per completare le attività. Gli aggressori possono sfruttare questa capacità per attaccare tali servizi inviando un elevato numero di richieste tramite l’agente IA, causando possibili guasti di sistema o costi elevati.
 
-**Mitigazione:** implementa criteri per limitare il numero di richieste che un agente IA può inviare a un servizio. Limitare il numero di turni di conversazione e di richieste rivolte al tuo agente IA è un altro modo per prevenire questi tipi di attacco.
+**Mitigazione:** Implementa criteri per limitare il numero di richieste che un agente IA può inviare a un servizio. Limitare il numero di turni di conversazione e di richieste rivolte all’agente IA è un altro modo per prevenire questi attacchi.
 
-### Avvelenamento della knowledge base
+### Avvelenamento della base di conoscenze
 
-**Descrizione:** questo tipo di attacco non prende di mira direttamente l’agente IA, ma la knowledge base e gli altri servizi che l’agente IA utilizzerà. Potrebbe comportare la corruzione dei dati o delle informazioni che l’agente IA utilizzerà per completare un’attività, portando a risposte distorte o indesiderate per l’utente.
+**Descrizione:** Questo tipo di attacco non prende di mira direttamente l’agente IA, bensì la base di conoscenze e gli altri servizi che userà. Può comportare la corruzione dei dati o delle informazioni che l’agente IA utilizzerà per completare un’attività, provocando risposte distorte o non intenzionali all’utente.
 
-**Mitigazione:** verifica regolarmente i dati che l’agente IA utilizzerà nei suoi flussi di lavoro. Assicurati che l’accesso a questi dati sia sicuro e che possano modificarli solo persone fidate, per evitare questo tipo di attacco.
+**Mitigazione:** Verifica regolarmente i dati che l’agente IA utilizzerà nei suoi flussi di lavoro. Assicurati che l’accesso a questi dati sia sicuro e che possano modificarli solo persone fidate, per evitare questo tipo di attacco.
 
 ### Errori a cascata
 
-**Descrizione:** gli agenti IA accedono a vari strumenti e servizi per completare le attività. Gli errori causati dagli aggressori possono provocare guasti in altri sistemi a cui l’agente IA è connesso, rendendo l’attacco più esteso e più difficile da risolvere.
+**Descrizione:** Gli agenti IA accedono a vari strumenti e servizi per completare le attività. Gli errori causati dagli aggressori possono provocare guasti in altri sistemi a cui è connesso l’agente IA, facendo sì che l’attacco si diffonda ulteriormente e diventi più difficile da diagnosticare.
 
-**Mitigazione**: un metodo per evitare questo problema consiste nel far operare l’agente IA in un ambiente limitato, ad esempio eseguendo le attività in un container Docker, per prevenire attacchi diretti al sistema. La creazione di meccanismi di fallback e di logiche di ripetizione dei tentativi quando alcuni sistemi rispondono con un errore è un altro modo per prevenire guasti più estesi del sistema.
+**Mitigazione**: Un modo per evitarlo consiste nel far operare l’agente IA in un ambiente limitato, ad esempio eseguendo le attività in un contenitore Docker, così da impedire attacchi diretti al sistema. Anche la creazione di meccanismi di fallback e di logiche di nuovo tentativo quando alcuni sistemi restituiscono un errore può prevenire guasti di sistema più estesi.
 
 ## Intervento umano nel ciclo
 
-Un altro modo efficace per creare sistemi di agenti IA affidabili è ricorrere all’intervento umano nel ciclo. In questo modo si crea un flusso in cui gli utenti possono fornire feedback agli agenti durante l’esecuzione. Gli utenti fungono essenzialmente da agenti in un sistema multi-agente, approvando o interrompendo il processo in corso.
+Un altro modo efficace per creare sistemi di agenti IA affidabili consiste nell’includere un intervento umano nel ciclo. Si crea così un flusso in cui gli utenti possono fornire feedback agli agenti durante l’esecuzione. In pratica, gli utenti agiscono come agenti in un sistema multi-agente, approvando o interrompendo il processo in corso.
 
 ![Intervento umano nel ciclo](../../../translated_images/it/human-in-the-loop.5f0068a678f62f4f.webp)
 
-Ecco un frammento di codice che mostra come implementare questo concetto utilizzando Microsoft Agent Framework:
+Ecco un frammento di codice che mostra come implementare questo concetto con Microsoft Agent Framework:
 
 ```python
 import os
@@ -190,16 +190,16 @@ else:
 
 ## Conclusione
 
-La creazione di agenti IA affidabili richiede una progettazione attenta, solide misure di sicurezza e un’iterazione continua. Implementando sistemi strutturati di meta prompting, comprendendo le potenziali minacce e applicando strategie di mitigazione, gli sviluppatori possono creare agenti IA sicuri ed efficaci. Inoltre, un approccio con intervento umano nel ciclo garantisce che gli agenti IA rimangano allineati alle esigenze degli utenti e riducano al minimo i rischi. Con la continua evoluzione dell’IA, mantenere un atteggiamento proattivo nei confronti della sicurezza, della privacy e delle considerazioni etiche sarà fondamentale per promuovere fiducia e affidabilità nei sistemi basati sull’IA.
+La creazione di agenti IA affidabili richiede una progettazione attenta, solide misure di sicurezza e un processo di miglioramento continuo. Implementando sistemi strutturati di meta-prompting, comprendendo le potenziali minacce e applicando strategie di mitigazione, gli sviluppatori possono creare agenti IA sicuri ed efficaci. Inoltre, l’integrazione dell’intervento umano nel ciclo garantisce che gli agenti IA restino allineati alle esigenze degli utenti, riducendo al minimo i rischi. Con la continua evoluzione dell’IA, mantenere un approccio proattivo alla sicurezza, alla privacy e alle considerazioni etiche sarà fondamentale per promuovere la fiducia e l’affidabilità nei sistemi basati sull’IA.
 
 ## Esempi di codice
 
-- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): dimostrazione passo per passo del framework per i messaggi di sistema basato su meta prompt.
-- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): approvazioni prima delle azioni, classificazione dei livelli di rischio e registrazione di audit per agenti affidabili.
+- [`code_samples/06-system-message-framework.ipynb`](code_samples/06-system-message-framework.ipynb): dimostrazione dettagliata del framework di meta-prompt e messaggio di sistema.
+- [`code_samples/06-human-in-the-loop.ipynb`](code_samples/06-human-in-the-loop.ipynb): controlli di approvazione prima delle azioni, classificazione dei livelli di rischio e registrazione di audit per agenti affidabili.
 
 ### Hai altre domande sulla creazione di agenti IA affidabili?
 
-Unisciti al [Discord di Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) per incontrare altri studenti, partecipare agli orari di ricevimento e ricevere risposte alle tue domande sugli agenti IA.
+Unisciti al [Discord di Microsoft Foundry](https://discord.com/invite/ATgtXmAS5D) per incontrare altri studenti, partecipare alle sessioni di ricevimento e ricevere risposte alle tue domande sugli agenti IA.
 
 ## Risorse aggiuntive
 

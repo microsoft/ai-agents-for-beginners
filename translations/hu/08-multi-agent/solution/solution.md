@@ -1,21 +1,25 @@
-**Az ügyféltámogatási folyamathoz kapcsolódó ügynökök**:
+**Az ügyfélszolgálati folyamathoz kapcsolódó ágensek**:
 
-- **Ügyfélügynök**: Ez az ügynök az ügyfelet képviseli, és felelős a támogatási folyamat elindításáért.
-- **Támogatási ügynök**: Ez az ügynök a támogatási folyamatot képviseli, és az ügyfél segítéséért felelős.
-- **Eszkalációs ügynök**: Ez az ügynök az eszkalációs folyamatot képviseli, és a problémák magasabb szintű támogatáshoz történő továbbításáért felelős.
-- **Megoldási ügynök**: Ez az ügynök a megoldási folyamatot képviseli, és a támogatási folyamat során felmerülő problémák megoldásáért felelős.
-- **Visszajelzési ügynök**: Ez az ügynök a visszajelzési folyamatot képviseli, és az ügyféltől érkező visszajelzések gyűjtéséért felelős.
-- **Értesítési ügynök**: Ez az ügynök az értesítési folyamatot képviseli, és a támogatási folyamat különböző szakaszaiban az ügyfél értesítéséért felelős.
-- **Elemzési ügynök**: Ez az ügynök az elemzési folyamatot képviseli, és a támogatási folyamathoz kapcsolódó adatok elemzéséért felelős.
-- **Audit ügynök**: Ez az ügynök az auditálási folyamatot képviseli, és a támogatási folyamat helyes végrehajtásának ellenőrzéséért felelős.
-- **Jelentési ügynök**: Ez az ügynök a jelentési folyamatot képviseli, és a támogatási folyamatról szóló jelentések készítéséért felelős.
-- **Tudásügynök**: Ez az ügynök a tudásmenedzsment folyamatot képviseli, és a támogatási folyamathoz kapcsolódó információk tudásbázisának karbantartásáért felelős.
-- **Biztonsági ügynök**: Ez az ügynök a biztonsági folyamatot képviseli, és a támogatási folyamat biztonságáért felelős.
-- **Minőségügyi ügynök**: Ez az ügynök a minőségbiztosítási folyamatot képviseli, és a támogatási folyamat minőségének biztosításáért felelős.
-- **Megfelelőségi ügynök**: Ez az ügynök a megfelelőségi folyamatot képviseli, és a támogatási folyamat szabályozásoknak és előírásoknak való megfeleléséért felelős.
-- **Képzési ügynök**: Ez az ügynök a képzési folyamatot képviseli, és a támogatási ügynökök ügyféltámogatási készségeinek fejlesztéséért felelős.
+- **Ügyfélágens**: Ez az ágens az ügyfelet képviseli, és az ügyfélszolgálati folyamat elindításáért felelős.
+- **Ügyfélszolgálati ágens**: Ez az ágens az ügyfélszolgálati folyamatot képviseli, és az ügyfél támogatásáért felelős.
+- **Eszkalációs ágens**: Ez az ágens az eszkalációs folyamatot képviseli, és a problémák magasabb szintű ügyfélszolgálatra történő továbbításáért felelős.
+- **Megoldási ágens**: Ez az ágens a megoldási folyamatot képviseli, és az ügyfélszolgálati folyamat során felmerülő problémák megoldásáért felelős.
+- **Visszajelzési ágens**: Ez az ágens a visszajelzési folyamatot képviseli, és az ügyféltől érkező visszajelzések összegyűjtéséért felelős.
+- **Értesítési ágens**: Ez az ágens az értesítési folyamatot képviseli, és az ügyfélszolgálati folyamat különböző szakaszaiban az ügyfél értesítéséért felelős.
+- **Adatelemzési ágens**: Ez az ágens az adatelemzési folyamatot képviseli, és az ügyfélszolgálati folyamattal kapcsolatos adatok elemzéséért felelős.
+- **Ellenőrzési ágens**: Ez az ágens az ellenőrzési folyamatot képviseli, és annak biztosítása érdekében ellenőrzi az ügyfélszolgálati folyamatot, hogy azt megfelelően hajtsák végre.
+- **Jelentéskészítő ágens**: Ez az ágens a jelentéskészítési folyamatot képviseli, és az ügyfélszolgálati folyamatról szóló jelentések elkészítéséért felelős.
+- **Tudáskezelő ágens**: Ez az ágens a tudáskezelési folyamatot képviseli, és az ügyfélszolgálati folyamattal kapcsolatos információkat tartalmazó tudásbázis karbantartásáért felelős.
+- **Biztonsági ágens**: Ez az ágens a biztonsági folyamatot képviseli, és az ügyfélszolgálati folyamat biztonságának biztosításáért felelős.
+- **Minőségbiztosítási ágens**: Ez az ágens a minőségbiztosítási folyamatot képviseli, és az ügyfélszolgálati folyamat minőségének biztosításáért felelős.
+- **Megfelelőségi ágens**: Ez az ágens a megfelelőségi folyamatot képviseli, és annak biztosításáért felelős, hogy az ügyfélszolgálati folyamat megfeleljen az előírásoknak és szabályzatoknak.
+- **Képzési ágens**: Ez az ágens a képzési folyamatot képviseli, és az ügyfélszolgálati ágensek ügyfelek segítésére való felkészítéséért felelős.
 
-Ez néhány ügynök volt, több vagy kevesebb, mint amire számítottál?
+Ez azért néhány ágens volt; több vagy kevesebb, mint amire számítottál?
 
-**Jogi nyilatkozat**:  
-Ez a dokumentum az AI fordító szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár a pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén szakmai, emberi fordítást javaslunk. Nem vállalunk felelősséget a fordítás használatából eredő félreértésekért vagy téves értelmezésekért.
+---
+
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Jogi nyilatkozat**:
+Ez a dokumentum az AI fordítási szolgáltatás, a [Co-op Translator](https://github.com/Azure/co-op-translator) segítségével készült. Bár az pontosságra törekszünk, kérjük, vegye figyelembe, hogy az automatikus fordítások hibákat vagy pontatlanságokat tartalmazhatnak. Az eredeti dokumentum az anyanyelvén tekintendő hiteles forrásnak. Fontos információk esetén professzionális emberi fordítást javasolunk. Nem vállalunk felelősséget semmilyen félreértésért vagy téves értelmezésért, amely ebből a fordításból ered.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

@@ -1,12 +1,12 @@
-# ಪರೀಕ್ಷಾ ಮೂಲಸೌಕರ್ಯ ವರ್ಗಾವಣೆ
+# ಪರೀಕ್ಷಾ ಮೂಲಸೌಕರ್ಯ ವಲಸೆ
 
-Chat Completions ನಿಂದ Responses API ಗೆ ಕೋಡ್ ಬೇಸ್ ವರ್ಗಾಯಿಸುವಾಗ, **ಪರೀಕ್ಷೆಗಳು ನಿರೀಕ್ಷಿತ ರೀತಿಗಳಲ್ಲಿ ನಟಿಸುತ್ತವೆ**. ಏನು ಸರಿಪಡಿಸಬೇಕು ಎಂಬುದನ್ನು ಈ ಸೂಚಿ ಆವರಿಸುತ್ತದೆ.
+Chat Completions ನಿಂದ Responses API ಗೆ ಕೋಡ್‌ಬೇಸ್ ಅನ್ನು ವಲಸೆ ಮಾಡುವಾಗ, **ಪರೀಕ್ಷೆಗಳು ಊಹಿಸಬಹುದಾದ ರೀತಿಯಲ್ಲಿ ವಿಫಲವಾಗುತ್ತವೆ**. ಏನು ಸರಿಪಡಿಸಬೇಕು ಎಂಬುದನ್ನು ಈ ಉಲ್ಲೇಖ ಮಾರ್ಗದರ್ಶಿ ಒಳಗೊಂಡಿದೆ.
 
 ---
 
-## ಸ್ಟ್ರೀಮಿಂಗ್ ದೃಢೀಕರಣಗಳನ್ನು ಮಾಕ್ ಮಾಡುವುದು (Python pytest)
+## ಸ್ಟ್ರೀಮಿಂಗ್ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ಮಾಕ್ ಮಾಡುವುದು (Python pytest)
 
-### ಕೋರ್ ಮಾಕ್ ವರ್ಗಗಳು
+### ಮೂಲ ಮಾಕ್ ಕ್ಲಾಸ್‌ಗಳು
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # ಬಿಳಿ ಸ್ಥಳವನ್ನು ಉಳಿಸಿ: ಮೊದಲವು ತೊಡಗಿಸದಂತೆ ಎಲ್ಲ ಪದಗಳ ಮೊದಲಿಗೆ ಖಾಲಿ ಜಾಗವನ್ನು ಜೋಡಿಸಿ
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### ಸಂದೇಶ ವಿಷಯದ ಮೂಲಕ ಮಾಕ್ ಉತ್ತರಗಳನ್ನು ಮಾರ್ಗದರ್ಶನ ಮಾಡುವುದು
+### ಸಂದೇಶದ ವಿಷಯದ ಆಧಾರದಲ್ಲಿ ಮಾಕ್ ಪ್ರತಿಕ್ರಿಯೆಗಳನ್ನು ರೂಟ್ ಮಾಡುವುದು
 
-ನಿಜವಾದ ಆ್ಯಪ್‌ಗಳು ಪ್ರಾಂಪ್ಟ್ ಆಧಾರಿತವಾಗಿ ವಿಭಿನ್ನ ಉತ್ತರಗಳನ್ನು ನೀಡುತ್ತವೆ. `input` (ಸಂದೇಶಗಳು ಅಲ್ಲ) ಮೂಲಕ ಮಾರ್ಗದರ್ಶನ ಮಾಡಿ:
+ನಿಜವಾದ ಆ್ಯಪ್‌ಗಳು ಪ್ರಾಂಪ್ಟ್‌ಗೆ ಅನುಗುಣವಾಗಿ ವಿಭಿನ್ನ ಉತ್ತರಗಳನ್ನು ನೀಡುತ್ತವೆ. ಇದನ್ನು ಆಧರಿಸಿ ರೂಟ್ ಮಾಡಿ `input` (ಅಲ್ಲ `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # ಪ್ರತಿಕ್ರಿಯೆಗಳು API 'input' ಬಳಸುತ್ತದೆ, 'messages' ಅಲ್ಲ
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -54,9 +54,9 @@ async def mock_acreate(*args, **kwargs):
         raise ValueError(f"Unexpected message: {last_message}")
 ```
 
-### ಮನಕಿ ಪ್ಯಾಚ್ ಮಾರ್ಗಗಳು
+### ಮಂಕಿಪ್ಯಾಚ್ ಪಥಗಳು
 
-| ಕ್ಲೈಂಟ್ ಪ್ರಕಾರ | ಮನಕಿ ಪ್ಯಾಚ್ ಮಾರ್ಗ |
+| ಕ್ಲೈಂಟ್ ಪ್ರಕಾರ | ಮಂಕಿಪ್ಯಾಚ್ ಪಥ |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (ಸಿಂಕ್) | `openai.resources.responses.Responses.create` |
@@ -64,12 +64,12 @@ async def mock_acreate(*args, **kwargs):
 > **ಮೊದಲು** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **ನಂತರ** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### ಸಂಪೂರ್ಣ ಫಿಕ್ಸ್ಚರ್ ಉದಾಹರಣೆ
+### ಪೂರ್ಣ ಫಿಕ್ಸ್ಚರ್ ಉದಾಹರಣೆ
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... MockResponseEvent ಮತ್ತು AsyncResponseIterator ವರ್ಗಗಳು ಇಲ್ಲಿ ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,24 +83,24 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. ಮಾಕ್ ಫಿಕ್ಸ್ಚರ್‌ಗಳನ್ನು ಅಪ್ಡೇಟ್ ಮಾಡಿ
+## 1. ಮಾಕ್ ಫಿಕ್ಸ್ಚರ್‌ಗಳನ್ನು ನವೀಕರಿಸಿ
 
-`ChatCompletionChunk` ಆಧಾರಿತ ಮಾಕ್ಗಳನ್ನು ಮೇಲಿನ `MockResponseEvent` / `AsyncResponseIterator` ಮಾದರಿಯಿಂದ ಬದಲಾಯಿಸಿ. ಪ್ರಮುಖ ಬದಲಾವಣೆಗಳು:
+ಬದಲಾಯಿಸಿ `ChatCompletionChunk`-ಆಧಾರಿತ ಮಾಕ್‌ಗಳನ್ನು ಮೇಲಿನ `MockResponseEvent` / `AsyncResponseIterator` ಮಾದರಿಯೊಂದಿಗೆ: ಪ್ರಮುಖ ಬದಲಾವಣೆಗಳು:
 
-| ಹಳೆಯದು (Chat Completions ಮಾಕ್) | ಹೊಸದು (Responses ಮಾಕ್) |
+| ಮೊದಲು (Chat Completions ಮಾಕ್) | ನಂತರ (Responses ಮಾಕ್) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| ಚಂಕ್ ನಲ್ಲಿ `finish_reason="stop"` | `event.type == "response.completed"` |
-| Azure-ವಿಶೇಷ `prompt_filter_results` ಚಂಕ್ | ಸಂಪೂರ್ಣವಾಗಿ ತೆಗೆದುಹಾಕಿ |
-| Azure-ವಿಶೇಷ `content_filter_results` ಪ್ರತಿ ಆಯ್ಕೆಯಲ್ಲಿ | ಸಂಪೂರ್ಣವಾಗಿ ತೆಗೆದುಹಾಕಿ |
-| ಮಾಕ್ ನಲ್ಲಿ `kwargs.get("messages")` | ಮಾಕ್ ನಲ್ಲಿ `kwargs.get("input")` |
+| `finish_reason="stop"` ಚಂಕ್‌ನಲ್ಲಿ | `event.type == "response.completed"` |
+| Azure-ನಿರ್ದಿಷ್ಟ `prompt_filter_results` ಚಂಕ್ | ಸಂಪೂರ್ಣವಾಗಿ ತೆಗೆದುಹಾಕಿ |
+| Azure-ನಿರ್ದಿಷ್ಟ `content_filter_results` ಪ್ರತಿ ಆಯ್ಕೆಗೆ | ಸಂಪೂರ್ಣವಾಗಿ ತೆಗೆದುಹಾಕಿ |
+| `kwargs.get("messages")` ಮಾಕ್‌ನಲ್ಲಿ | `kwargs.get("input")` ಮಾಕ್‌ನಲ್ಲಿ |
 
 ---
 
-## 2. ಸ్నಾಪ್‌ಶಾಟ್ / ಗೋಲ್ಡನ್ ಫೈಲ್‌ಗಳನ್ನು ಅಪ್ಡೇಟ್ ಮಾಡಿ
+## 2. ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ / ಗೋಲ್ಡನ್ ಫೈಲ್‌ಗಳನ್ನು ನವೀಕರಿಸಿ
 
-ಪರೀಕ್ಷಾ ಸ್ಯೂಟ್ ಸ্নಾಪ್‌ಶಾಟ್ ಟೆಸ್ಟಿಂಗ್ ಅನ್ನು ಬಳಸಿದರೆ (ಉದಾ. `pytest-snapshot`, syrupy, ಅಥವಾ ಸ್ವ-ರಚಿತ JSONL ಸ್ನಾಪ್‌ಶಾಟ್‌ಗಳು), ನಿರೀಕ್ಷಿತ ಔಟ್‌ಪುಟ್ ಆಕಾರ ಬದಲಾಗುತ್ತದೆ:
+ಪರೀಕ್ಷಾ ಸೂಟ್ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ ಪರೀಕ್ಷೆಯನ್ನು ಬಳಸುತ್ತಿದ್ದರೆ (ಉದಾ., `pytest-snapshot`syrupy, ಅಥವಾ ಕೈಯಾರೆ ರಚಿಸಿದ JSONL ಸ್ನ್ಯಾಪ್‌ಶಾಟ್‌ಗಳು)ನಿರೀಕ್ಷಿತ ಔಟ್‌ಪುಟ್‌ನ ಸ್ವರೂಪ ಬದಲಾಗುತ್ತದೆ:
 
 **ಮೊದಲು** (Chat Completions ಸ್ಟ್ರೀಮಿಂಗ್ JSONL):
 ```jsonl
@@ -116,42 +116,42 @@ def mock_openai_responses(monkeypatch):
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-ಹೊಸ ಆಕಾರವು ಬಹುಮಟ್ಟಿಗೆ ಸರಳವಾಗಿದೆ — `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, ಅಥವಾ `content_filter_results` ಕ್ಷೇತ್ರಗಳಿಲ್ಲ. ಎಲ್ಲಾ ಸ্নಾಪ್‌ಶಾಟ್ ಫೈಲ್‌ಗಳನ್ನು ಅಪ್ಡೇಟ್ ಮಾಡಿ ಅಥವಾ ಪುನರ್ರಚಿಸಿ.
+ಹೊಸ ಸ್ವರೂಪವು ಗಮನಾರ್ಹವಾಗಿ ಸರಳವಾಗಿದೆ — ಯಾವುದೇ `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, ಅಥವಾ `content_filter_results` ಫೀಲ್ಡ್‌ಗಳಿಲ್ಲ. ಎಲ್ಲಾ ಸ್ನ್ಯಾಪ್‌ಶಾಟ್ ಫೈಲ್‌ಗಳನ್ನು ನವೀಕರಿಸಿ ಅಥವಾ ಮರುಸೃಷ್ಟಿಸಿ.
 
-> **ಸಲಹೆ**: ಸ್ವಯಂಚಾಲಿತ ಪುನರುತ್ಪಾದನೆಗಾಗಿ ವರ್ಗಾವಣೆಯ ನಂತರ `--snapshot-update` (pytest-snapshot) ಅಥವಾ `--update-snapshots` (syrupy) ಒದಗಿಸಿ ಟೆಸ್ಟ್‌ಗಳನ್ನು ಚಾಲನೆ ಮಾಡಿ.
+> **ಸಲಹೆ**: ಪರೀಕ್ಷೆಗಳನ್ನು ಚಲಾಯಿಸಿ `--snapshot-update` (pytest-snapshot) ಅಥವಾ `--update-snapshots` (syrupy) ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಮರುಸೃಷ್ಟಿಸಲು ವಲಸೆ ಮಾಡಿದ ನಂತರ.
 
 ---
 
-## 3. ಟೆಸ್ಟ್ ದೃಢೀಕರಣಗಳನ್ನು ಅಪ್ಡೇಟ್ ಮಾಡಿ
+## 3. ಪರೀಕ್ಷಾ ಅಸರ್ಷನ್‌ಗಳನ್ನು ನವೀಕರಿಸಿ
 
-ಸಾಮಾನ್ಯ ದೃಢೀಕರಣ ವಿಫಲತೆಗಳು:
+ಸಾಮಾನ್ಯವಾಗಿ ಮುರಿಯುವ ಅಸರ್ಷನ್‌ಗಳು:
 
-| ಹಳೆಯ ದೃಢೀಕರಣ | ಸಮಸ್ಯೆ | ಹೊಸ ದೃಢೀಕರಣ |
+| ಹಳೆಯ ಅಸರ್ಷನ್ | ಸಮಸ್ಯೆ | ಹೊಸ ಅಸರ್ಷನ್ |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` ನಲ್ಲಿ `_azure_ad_token_provider` ಗುಣಲಕ್ಷಣವಿಲ್ಲ | `isinstance(client, AsyncOpenAI)` ಮತ್ತು `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | `OpenAI`/`AsyncOpenAI` ನಲ್ಲಿ `api_version` ಇಲ್ಲ | ಸಂಪೂರ್ಣವಾಗಿ ತೆಗೆದುಹಾಕಿ |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` ಇಲ್ಲ `_azure_ad_token_provider` ಗುಣಲಕ್ಷಣ | `isinstance(client, AsyncOpenAI)` ಮತ್ತು `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | ಇಲ್ಲ `api_version` ನಲ್ಲಿ `OpenAI`/`AsyncOpenAI` | ಸಂಪೂರ್ಣವಾಗಿ ತೆಗೆದುಹಾಕಿ |
 | `isinstance(client, AsyncAzureOpenAI)` | ಕ್ಲೈಂಟ್ ಪ್ರಕಾರ ಬದಲಾಗಿದೆ | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. ಪರೀಕ್ಷಾ ಫಿಕ್ಸ್ಚರ್‌ಗಳಲ್ಲಿ ಪರಿಸರ ಚರಗಳನ್ನು (environment variables) ಅಪ್ಡೇಟ್ ಮಾಡಿ
+## 4. ಪರೀಕ್ಷಾ ಫಿಕ್ಸ್ಚರ್‌ಗಳಲ್ಲಿನ ಪರಿಸರ ಚರಗಳನ್ನು ನವೀಕರಿಸಿ
 
-ಟೆಸ್ಟ್‌ಗಳು ಹೆಚ್ಚಾಗಿ `monkeypatch.setenv` ಮೂಲಕ ಪರಿಸರ ಚರಗಳನ್ನು ಹೊಂದಿಸುತ್ತವೆ. ಅವುಗಳನ್ನು ಅಪ್ಡೇಟ್ ಮಾಡಿ:
+ಪರೀಕ್ಷೆಗಳು ಸಾಮಾನ್ಯವಾಗಿ ಪರಿಸರ ಚರಗಳನ್ನು ಹೀಗೆ ಹೊಂದಿಸುತ್ತವೆ `monkeypatch.setenv`. ಇವುಗಳನ್ನು ನವೀಕರಿಸಿ:
 
 | ಹಳೆಯ ಪರಿಸರ ಚರ | ಹೊಸ ಪರಿಸರ ಚರ | ಟಿಪ್ಪಣಿಗಳು |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | ಸ್ಟ್ಯಾಂಡರ್ಡ್ Azure ಐಡೆಂಟಿಟಿ SDK ನಿಯಮಾವಳಿ |
-| `AZURE_OPENAI_VERSION` | ತೆಗೆಯಿರಿ | `api_version` ಅಗತ್ಯವಿಲ್ಲ |
-| `AZURE_OPENAI_API_VERSION` | ತೆಗೆಯಿರಿ | `api_version` ಅಗತ್ಯವಿಲ್ಲ |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | ಉಳಿಸಿರಿ (`base_url` ಗೆ ಇನ್ನೂ ಬೇಕು) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | ಉಳಿಸಿರಿ (`model` ಪರಿಮಾಣಕ್ಕಾಗಿ ನಿಯೋಜನೆ ಹೆಸರು) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | ಪ್ರಮಾಣಿತ Azure Identity SDK ಸಂಪ್ರದಾಯ |
+| `AZURE_OPENAI_VERSION` | ತೆಗೆದುಹಾಕಿ | ಅಗತ್ಯವಿಲ್ಲ `api_version` ಅಗತ್ಯವಿದೆ |
+| `AZURE_OPENAI_API_VERSION` | ತೆಗೆದುಹಾಕಿ | ಅಗತ್ಯವಿಲ್ಲ `api_version` ಅಗತ್ಯವಿದೆ |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | ಉಳಿಸಿಕೊಳ್ಳಿ (ಇದಕ್ಕೆ ಇನ್ನೂ ಅಗತ್ಯವಿದೆ `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | ಉಳಿಸಿಕೊಳ್ಳಿ (ಇದಕ್ಕಾಗಿ ನಿಯೋಜನೆಯ ಹೆಸರು `model` ಪ್ಯಾರಾಮೀಟರ್) |
 
 ---
 
-## 5. ವರ್ಗಾವಣೆಗೆ ಅಗತ್ಯವಿರುವ ಪರೀಕ್ಷಾ ಕೋಡ್ ಹುಡುಕಿ
+## 5. ವಲಸೆ ಅಗತ್ಯವಿರುವ ಪರೀಕ್ಷಾ ಕೋಡ್‌ಗಾಗಿ ಹುಡುಕಿ
 
 ```bash
-# ಪರೀಕ್ಷಾ-ವಿಶಿಷ್ಟ ಇತಿಹಾಸಾತ್ಮಕ ಮಾದರಿಗಳು
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

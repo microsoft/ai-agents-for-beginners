@@ -1,61 +1,61 @@
-# Creación de aplicaciones multiagente con el flujo de trabajo de Microsoft Agent Framework
+# Creación de aplicaciones multiagente con Microsoft Agent Framework Workflow
 
-Este tutorial te guiará para comprender y crear aplicaciones multiagente con Microsoft Agent Framework. Exploraremos los conceptos fundamentales de los sistemas multiagente, profundizaremos en la arquitectura del componente Workflow del framework y recorreremos ejemplos prácticos en Python y .NET para distintos patrones de flujo de trabajo.
+Este tutorial te guiará para comprender y crear aplicaciones multiagente con Microsoft Agent Framework. Exploraremos los conceptos fundamentales de los sistemas multiagente, profundizaremos en la arquitectura del componente Workflow del framework y recorreremos ejemplos prácticos tanto en Python como en .NET para distintos patrones de flujo de trabajo.
 
 ### Requisitos previos de Microsoft Foundry para el flujo de trabajo condicional
 
-El flujo de trabajo condicional de la lección 8 requiere un proyecto de Foundry con una implementación que admita la API Responses, resultados estructurados y las herramientas integradas del ejemplo. También requiere un recurso de pago de **Grounding with Bing Search** conectado al proyecto. La identidad con sesión iniciada necesita el rol **Foundry User** en el proyecto y permiso para usar la conexión de Bing. Pídele a un administrador del proyecto con el rol **Foundry Project Manager** que cree o modifique la conexión. Sigue [Configuración del curso](../../../00-course-setup/README.md) para iniciar sesión en Azure y configurar la conexión.
+El flujo de trabajo condicional de la lección 8 requiere un proyecto de Foundry con una implementación que admita Responses API, salida estructurada y las herramientas integradas de la muestra. También requiere un recurso de pago de **Grounding with Bing Search** conectado al proyecto. La identidad con la sesión iniciada necesita el rol de **Foundry User** en el proyecto y permiso para usar la conexión de Bing. Pide a un administrador del proyecto que tenga el rol de **Foundry Project Manager** que cree o cambie la conexión. Sigue las instrucciones de [Configuración del curso](../../../00-course-setup/README.md) para iniciar sesión en Azure y configurar la conexión.
 
-## 1\. Comprender los sistemas multiagente
+## 1\. Comprensión de los sistemas multiagente
 
-Un agente de IA es un sistema que va más allá de las capacidades de un modelo de lenguaje grande (LLM) estándar. Puede percibir su entorno, tomar decisiones y actuar para alcanzar objetivos específicos. Un sistema multiagente incluye varios de estos agentes que colaboran para resolver un problema que sería difícil o imposible de abordar por un solo agente.
+Un agente de IA es un sistema que va más allá de las capacidades de un modelo de lenguaje grande estándar (LLM). Puede percibir su entorno, tomar decisiones y realizar acciones para alcanzar objetivos específicos. Un sistema multiagente implica que varios de estos agentes colaboren para resolver un problema que sería difícil o imposible de abordar para un único agente por sí solo.
 
 ### Escenarios de aplicación comunes
 
-  * **Resolución de problemas complejos**: Dividir una tarea grande (por ejemplo, planificar un evento para toda la empresa) en subtareas más pequeñas que gestionan agentes especializados (por ejemplo, un agente de presupuesto, un agente de logística y un agente de marketing).
-  * **Asistentes virtuales**: Un agente asistente principal que delega tareas como programar, investigar y hacer reservas a otros agentes especializados.
-  * **Creación automatizada de contenido**: Un flujo de trabajo en el que un agente redacta contenido, otro lo revisa para comprobar su precisión y tono, y un tercero lo publica.
+  * **Resolución de problemas complejos**: Dividir una tarea grande (p. ej., planificar un evento para toda la empresa) en subtareas más pequeñas que gestionan agentes especializados (p. ej., un agente de presupuesto, uno de logística y uno de marketing).
+  * **Asistentes virtuales**: Un agente asistente principal delega tareas como programar, investigar y hacer reservas a otros agentes especializados.
+  * **Creación automatizada de contenido**: Un flujo de trabajo en el que un agente redacta contenido, otro lo revisa para verificar su exactitud y tono, y un tercero lo publica.
 
 ### Patrones multiagente
 
-Los sistemas multiagente se pueden organizar en varios patrones que determinan cómo interactúan:
+Los sistemas multiagente se pueden organizar siguiendo varios patrones, que determinan cómo interactúan:
 
-  * **Secuencial**: Los agentes trabajan en un orden predefinido, como en una cadena de montaje. El resultado de un agente se convierte en la entrada del siguiente.
-  * **Concurrente**: Los agentes trabajan en paralelo en distintas partes de una tarea y sus resultados se agregan al final.
-  * **Condicional**: El flujo de trabajo sigue distintas rutas según el resultado de un agente, de forma similar a una instrucción if-then-else.
+  * **Secuencial**: Los agentes trabajan en un orden predefinido, como en una cadena de montaje. La salida de un agente se convierte en la entrada del siguiente.
+  * **Concurrente**: Los agentes trabajan en paralelo en distintas partes de una tarea, y sus resultados se agregan al final.
+  * **Condicional**: El flujo de trabajo sigue distintas rutas según la salida de un agente, de forma similar a una instrucción if-then-else.
 
-## 2\. Arquitectura del flujo de trabajo de Microsoft Agent Framework
+## 2\. Arquitectura de flujo de trabajo de Microsoft Agent Framework
 
-El sistema de flujo de trabajo de Agent Framework es un motor de orquestación avanzado diseñado para gestionar interacciones complejas entre varios agentes. Se basa en una arquitectura de grafos que utiliza un [modelo de ejecución al estilo Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), en el que el procesamiento ocurre en pasos sincronizados llamados «superpasos».
+El sistema de flujos de trabajo de Agent Framework es un motor de orquestación avanzado diseñado para gestionar interacciones complejas entre varios agentes. Se basa en una arquitectura de grafos que utiliza un [modelo de ejecución al estilo de Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), en el que el procesamiento ocurre en pasos sincronizados llamados «superpasos».
 
 ### Componentes principales
 
 La arquitectura consta de tres partes principales:
 
-1.  **Ejecutores**: Son las unidades fundamentales de procesamiento. En nuestros ejemplos, un `Agent` es un tipo de ejecutor. Cada ejecutor puede tener varios controladores de mensajes que se invocan automáticamente según el tipo de mensaje recibido.
-2.  **Aristas**: Definen la ruta que siguen los mensajes entre los ejecutores. Las aristas pueden tener condiciones, lo que permite el enrutamiento dinámico de la información a través del grafo del flujo de trabajo.
-3.  **Flujo de trabajo**: Este componente orquesta todo el proceso y gestiona los ejecutores, las aristas y el flujo general de ejecución. Se asegura de que los mensajes se procesen en el orden correcto y transmite eventos para facilitar la observabilidad.
+1.  **Ejecutores**: Estas son las unidades fundamentales de procesamiento. En nuestros ejemplos, un `Agent` es un tipo de ejecutor. Cada ejecutor puede tener varios controladores de mensajes que se invocan automáticamente según el tipo de mensaje recibido.
+2.  **Aristas**: Estas definen la ruta que siguen los mensajes entre los ejecutores. Las aristas pueden tener condiciones, lo que permite el enrutamiento dinámico de la información a través del grafo del flujo de trabajo.
+3.  **Flujo de trabajo**: Este componente orquesta todo el proceso y administra los ejecutores, las aristas y el flujo general de ejecución. Garantiza que los mensajes se procesen en el orden correcto y transmite eventos para facilitar la observabilidad.
 
-*Diagrama que ilustra los componentes principales del sistema de flujo de trabajo.*
+*Diagrama que ilustra los componentes principales del sistema de flujos de trabajo.*
 
-Esta estructura permite crear aplicaciones sólidas y escalables mediante patrones fundamentales como las cadenas secuenciales, la ramificación y agregación para el procesamiento paralelo, y la lógica switch-case para los flujos condicionales.
+Esta estructura permite crear aplicaciones sólidas y escalables mediante patrones fundamentales como las cadenas secuenciales, la distribución/y la agregación en paralelo, y la lógica switch-case para los flujos condicionales.
 
 ## 3\. Ejemplos prácticos y análisis del código
 
-Ahora, exploremos cómo implementar distintos patrones de flujo de trabajo con el framework. Veremos código de Python y .NET para cada ejemplo.
+Ahora, veamos cómo implementar distintos patrones de flujo de trabajo con el framework. Revisaremos código de Python y .NET para cada ejemplo.
 
-### Caso 1: Flujo de trabajo secuencial básico
+### Caso 1: flujo de trabajo secuencial básico
 
-Este es el patrón más sencillo, en el que el resultado de un agente se pasa directamente a otro. Nuestro escenario incluye un agente `FrontDesk` de hotel que hace una recomendación de viaje, que luego revisa un agente `Concierge`.
+Este es el patrón más sencillo, en el que la salida de un agente se pasa directamente a otro. Nuestro escenario incluye un agente del hotel `FrontDesk` que hace una recomendación de viaje, que luego revisa un agente `Concierge` .
 
-*Diagrama del flujo de trabajo básico FrontDesk -\> Concierge.*
+*Diagrama del flujo de trabajo básico de FrontDesk -\> Concierge.*
 
 #### Contexto del escenario
 
 Un viajero pide una recomendación en París.
 
-1.  El agente `FrontDesk`, diseñado para ser conciso, sugiere visitar el Museo del Louvre.
-2.  El agente `Concierge`, que da prioridad a las experiencias auténticas, recibe esta sugerencia. Revisa la recomendación y ofrece comentarios, con una alternativa más local y menos turística.
+1.  El `FrontDesk` agente, diseñado para ser conciso, sugiere visitar el Museo del Louvre.
+2.  El `Concierge` agente, que prioriza las experiencias auténticas, recibe esta sugerencia. Revisa la recomendación y ofrece comentarios, sugiriendo una alternativa más local y menos turística.
 
 #### Análisis de la implementación en Python
 
@@ -87,15 +87,19 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-A continuación, se usa `WorkflowBuilder` para construir el grafo. Se establece `front_desk_agent` como punto de partida y se crea una arista para conectar su resultado con `reviewer_agent`.
+A continuación, se utiliza `WorkflowBuilder` para construir el grafo. El `front_desk_agent` inicia el flujo de trabajo y pasa su respuesta al `reviewer_agent`. La respuesta del revisor es la salida del flujo de trabajo.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
-Por último, se ejecuta el flujo de trabajo con la solicitud inicial del usuario.
+Por último, el flujo de trabajo se ejecuta con la indicación inicial del usuario.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Análisis de la implementación en .NET (C\#)
+#### .NET (C\#) Análisis de la implementación
 
-La implementación en .NET sigue una lógica muy similar. Primero, se definen constantes para los nombres e instrucciones de los agentes.
+La implementación de .NET sigue una lógica muy similar. Primero se definen constantes para los nombres e instrucciones de los agentes.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Los agentes de .NET comparten un cliente Responses respaldado por un modelo del proyecto de Microsoft Foundry. `WorkflowBuilder` dirige la recomendación de recepción al revisor.
+Los agentes de .NET comparten un cliente de Responses respaldado por un modelo del proyecto de Microsoft Foundry. `WorkflowBuilder` dirige la recomendación de recepción al revisor.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -143,23 +147,23 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
 
 A continuación, se ejecuta el flujo de trabajo con el mensaje del usuario y se transmiten los resultados.
 
-### Caso 2: Flujo de trabajo secuencial de varios pasos
+### Caso 2: flujo de trabajo secuencial de varios pasos
 
-Este patrón amplía la secuencia básica para incluir más agentes. Es ideal para procesos que requieren varias etapas de perfeccionamiento o transformación.
+Este patrón amplía la secuencia básica para incluir más agentes. Es ideal para procesos que requieren varias etapas de refinamiento o transformación.
 
 #### Contexto del escenario
 
-Un usuario proporciona una imagen de una sala de estar y pide un presupuesto de muebles.
+Un usuario pide un presupuesto para muebles basándose en una descripción o una imagen de una sala de estar.
 
-1.  **Agente de ventas**: Identifica los muebles de la imagen y crea una lista.
-2.  **Agente de precios**: Recibe la lista de artículos y proporciona un desglose detallado de precios, con opciones económicas, de gama media y prémium.
-3.  **Agente de presupuestos**: Recibe la lista con precios y le da formato de presupuesto formal en Markdown.
+1.  **Sales-Agent**: Identifica los muebles y crea una lista.
+2.  **Price-Agent**: Toma la lista de muebles y proporciona un desglose detallado de precios, con opciones económicas, de gama media y prémium.
+3.  **Quote-Agent**: Recibe la lista con los precios y le da formato de presupuesto formal en Markdown.
 
-*Diagrama del flujo de trabajo Ventas -\> Precios -\> Presupuesto.*
+*Diagrama del flujo de trabajo Sales -\> Price -\> Quote.*
 
 #### Análisis de la implementación en Python
 
-Se definen tres agentes, cada uno con una función especializada. El flujo de trabajo se construye con `add_edge` para crear una cadena: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Se definen tres agentes, cada uno con una función especializada. El flujo de trabajo se construye mediante `add_edge` para crear una cadena: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-La entrada es un `ChatMessage` que incluye tanto texto como el URI de la imagen. El framework se encarga de pasar el resultado de cada agente al siguiente en la secuencia hasta generar el presupuesto final.
+La entrada es una descripción textual de la habitación. Cada agente pasa su respuesta al siguiente. La respuesta del agente de presupuestos es la salida del flujo de trabajo.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Análisis de la implementación en .NET (C\#)
+#### .NET (C\#) Análisis de la implementación
 
-El ejemplo de .NET refleja la versión de Python. Se crean tres agentes (`salesAgent`, `priceAgent`, `quoteAgent`). `WorkflowBuilder` los enlaza secuencialmente.
+El ejemplo de .NET refleja la versión de Python. Se crean tres agentes (`salesAgent`, `priceAgent`, `quoteAgent`) . El `WorkflowBuilder` los enlaza secuencialmente.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-El mensaje del usuario se construye con los datos de la imagen (en bytes) y la solicitud de texto. El método `InProcessExecution.RunStreamingAsync` inicia el flujo de trabajo y la salida final se captura de la secuencia.
+El mensaje del usuario se construye con los datos de la imagen (en forma de bytes) y la indicación de texto. El método `InProcessExecution.RunStreamingAsync` inicia el flujo de trabajo y la salida final se captura desde el flujo de eventos.
 
-### Caso 3: Flujo de trabajo concurrente
+### Caso 3: flujo de trabajo concurrente
 
-Este patrón se usa cuando las tareas se pueden realizar simultáneamente para ahorrar tiempo. Consiste en una «distribución» a varios agentes y una «agregación» para reunir los resultados.
+Este patrón se utiliza cuando las tareas se pueden realizar simultáneamente para ahorrar tiempo. Consiste en distribuir el trabajo entre varios agentes y agregar sus resultados.
 
 #### Contexto del escenario
 
 Un usuario pide planificar un viaje a Seattle.
 
-1.  **Distribuidor (distribución)**: La solicitud del usuario se envía a dos agentes al mismo tiempo.
-2.  **Agente investigador**: Investiga atracciones, el clima y consideraciones importantes para un viaje a Seattle en diciembre.
-3.  **Agente planificador**: Crea de forma independiente un itinerario de viaje detallado día por día.
-4.  **Agregador (agregación)**: Se reúnen los resultados del investigador y del planificador y se presentan juntos como resultado final.
+1.  **Dispatcher (Distribución)**: La solicitud del usuario se envía a dos agentes al mismo tiempo.
+2.  **Researcher-Agent**: Investiga atracciones, el clima y aspectos importantes para un viaje a Seattle en diciembre.
+3.  **Plan-Agent**: Crea de forma independiente un itinerario de viaje detallado, día por día.
+4.  **Aggregator (Agregación)**: Las salidas del investigador y del planificador se recopilan y presentan juntas como resultado final.
 
-*Diagrama del flujo de trabajo concurrente del investigador y el planificador.*
+*Diagrama del flujo de trabajo concurrente de Researcher y Planner.*
 
 #### Análisis de la implementación en Python
 
-El cuaderno usa un ejecutor `InputDispatcher` para enviar la misma solicitud a ambos agentes. `WorkflowBuilder` distribuye ese mensaje y designa a ambos agentes como ejecutores de salida:
+El cuaderno utiliza un ejecutor `InputDispatcher` para enviar la misma solicitud a ambos agentes. `WorkflowBuilder` Luego distribuye ese mensaje y designa a ambos agentes como ejecutores de salida:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Ambos agentes reciben la solicitud original de forma independiente. El planificador crea un itinerario a partir de esa solicitud; no puede usar la respuesta del investigador en este grafo. Transmite los eventos de salida del flujo de trabajo para identificar cada respuesta con su `event.executor_id`; el orden de finalización puede variar, así que no atribuyas significado a la posición de la respuesta.
+Ambos agentes reciben la solicitud original de forma independiente. El planificador crea un itinerario a partir de esa solicitud; no puede utilizar la respuesta del investigador en este grafo. Transmite los eventos de salida del flujo de trabajo para etiquetar cada respuesta con su `event.executor_id`; el orden de finalización puede variar, así que no atribuyas significado a la posición de la respuesta.
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -256,7 +264,7 @@ async for event in workflow.run("Plan a trip to Seattle in December", stream=Tru
         print(f"{event.executor_id}: {event.data.text}")
 ```
 
-Si el planificador debe usar los hallazgos del investigador, usa una arista secuencial en lugar de la distribución:
+Si el planificador debe utilizar los hallazgos del investigador, usa una arista secuencial en lugar de distribuir la tarea:
 
 ```python
 workflow = (
@@ -266,9 +274,9 @@ workflow = (
 )
 ```
 
-El grafo secuencial pasa el resultado del investigador al planificador antes de que este se ejecute. Consulta el [ejemplo de flujo de trabajo secuencial](#case-2-multi-step-sequential-workflow) para ver el patrón.
+El grafo secuencial pasa la salida del investigador al planificador antes de que este se ejecute. Consulta el [ejemplo de flujo de trabajo secuencial](#case-2-multi-step-sequential-workflow) para ver el patrón.
 
-#### Análisis de la implementación en .NET (C\#)
+#### .NET (C\#) Análisis de la implementación
 
 En .NET, este patrón requiere una definición más explícita. Se crean ejecutores personalizados (`ConcurrentStartExecutor` y `ConcurrentAggregationExecutor`) para gestionar la lógica de distribución y agregación.
 
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-A continuación, `WorkflowBuilder` usa `AddFanOutEdge` y `AddFanInBarrierEdge` para construir el grafo con estos ejecutores personalizados y los agentes.
+A continuación, el `WorkflowBuilder` utiliza `AddFanOutEdge` y `AddFanInBarrierEdge` para construir el grafo con estos ejecutores personalizados y los agentes.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -316,24 +324,24 @@ var workflow = new WorkflowBuilder(startExecutor)
             .Build();
 ```
 
-### Caso 4: Flujo de trabajo condicional
+### Caso 4: flujo de trabajo condicional
 
-Los flujos de trabajo condicionales incorporan lógica de ramificación, lo que permite que el sistema siga distintas rutas según los resultados intermedios.
+Los flujos de trabajo condicionales introducen lógica de ramificación, lo que permite que el sistema siga distintas rutas en función de resultados intermedios.
 
 #### Contexto del escenario
 
 Este flujo de trabajo automatiza la creación y publicación de un tutorial técnico.
 
-1.  **Agente divulgador**: Redacta un borrador del tutorial a partir de un esquema y unas URL proporcionadas.
-2.  **Agente revisor de contenido**: Revisa el borrador. Comprueba si supera las 200 palabras.
+1.  **Evangelist-Agent**: Redacta un borrador del tutorial basándose en un esquema y unas URL proporcionados.
+2.  **ContentReviewer-Agent**: Revisa el borrador. Comprueba si tiene más de 200 palabras.
 3.  **Rama condicional**:
-      * **Si se aprueba (`Yes`)**: El flujo de trabajo continúa con `Publisher-Agent`.
+      * **Si se aprueba (`Yes`)**: El flujo de trabajo continúa hacia el `Publisher-Agent`.
       * **Si se rechaza (`No`)**: El flujo de trabajo se detiene y muestra el motivo del rechazo.
-4.  **Agente publicador**: Si se aprueba el borrador, este agente guarda el contenido en un archivo Markdown.
+4.  **Publisher-Agent**: Si se aprueba el borrador, este agente guarda el contenido en un archivo Markdown.
 
 #### Análisis de la implementación en Python
 
-Este ejemplo usa una función personalizada, `select_targets`, para implementar la lógica condicional. Esta función se pasa a `add_multi_selection_edge_group` y dirige el flujo de trabajo según el campo `review_result` del resultado del revisor.
+Este ejemplo utiliza una función personalizada, `select_targets`, para implementar la lógica condicional. Esta función se pasa a `add_multi_selection_edge_group` y dirige el flujo de trabajo según el campo `review_result` de la salida del revisor.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Se usan ejecutores personalizados como `to_reviewer_result` para analizar la salida JSON de los agentes y convertirla en objetos fuertemente tipados que la función de selección pueda inspeccionar.
+Los ejecutores personalizados, como `to_reviewer_result` se utilizan para analizar la salida JSON de los agentes y convertirla en objetos fuertemente tipados que la función de selección puede inspeccionar.
 
-#### Análisis de la implementación en .NET (C\#)
+#### .NET (C\#) Análisis de la implementación
 
-En .NET, el redactor usa una conexión del proyecto de Grounding with Bing Search. La respuesta estructurada del revisor se convierte en un `ReviewResult`; las condiciones de arista tipadas seleccionan el publicador de Code Interpreter o el aviso de revisión.
+En .NET, el redactor utiliza una conexión de Grounding with Bing Search del proyecto. La respuesta estructurada del revisor se convierte en un `ReviewResult`; las condiciones de arista tipadas seleccionan el publicador Code Interpreter o el aviso de revisión.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Solo `Yes` llega a `publishExecutor`; `No` devuelve el motivo y el borrador para su revisión. El ejecutor de revisión rechaza cualquier otro valor.
+Solo `Yes` llega a `publishExecutor`; `No` envía el motivo y el borrador de vuelta para que se revisen. El ejecutor de revisión rechaza cualquier otro valor.
 
 ## Conclusión
 
-Microsoft Agent Framework Workflow ofrece una base sólida y flexible para orquestar sistemas multiagente complejos. Al aprovechar su arquitectura basada en grafos y sus componentes principales, los desarrolladores pueden diseñar e implementar flujos de trabajo sofisticados tanto en Python como en .NET. Tanto si tu aplicación requiere un procesamiento secuencial sencillo, una ejecución en paralelo o una lógica condicional dinámica, el framework ofrece las herramientas para crear soluciones potentes, escalables y seguras en cuanto a tipos, impulsadas por IA.
+Microsoft Agent Framework Workflow proporciona una base sólida y flexible para orquestar sistemas multiagente complejos. Gracias a su arquitectura basada en grafos y sus componentes principales, los desarrolladores pueden diseñar e implementar flujos de trabajo sofisticados tanto en Python como en .NET. Tanto si tu aplicación requiere un procesamiento secuencial sencillo, ejecución en paralelo o lógica condicional dinámica, el framework ofrece las herramientas necesarias para crear soluciones eficaces, escalables y con seguridad de tipos basadas en IA.
 
 ---
 

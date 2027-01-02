@@ -1,99 +1,95 @@
 ---
 name: microsoft-docs
-description: Interroga la documentazione ufficiale di Microsoft per trovare concetti,
-  tutorial ed esempi di codice su Azure, .NET, Agent Framework, Aspire, VS Code, GitHub
-  e altro. Utilizza Microsoft Learn MCP come predefinito, con Context7 e Aspire MCP
-  per contenuti che si trovano al di fuori di learn.microsoft.com.
 ---
 # Microsoft Docs
 
-Capacità di ricerca per l'ecosistema tecnologico Microsoft. Copre learn.microsoft.com e la documentazione che si trova al di fuori di esso (VS Code, GitHub, Aspire, repository Agent Framework).
+Competenze di ricerca per l’ecosistema tecnologico Microsoft. Include learn.microsoft.com e la documentazione disponibile al di fuori del sito (VS Code, GitHub, repository di Aspire e Agent Framework).
 
 ---
 
-## Predefinito: Microsoft Learn MCP
+## Impostazione predefinita: Microsoft Learn MCP
 
-Usa questi strumenti per **tutto su learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows e altro. Questo è lo strumento principale per la stragrande maggioranza delle query sulla documentazione Microsoft.
+Usa questi strumenti per **tutto ciò che si trova su learn.microsoft.com** — Azure, .NET, M365, Power Platform, Agent Framework, Semantic Kernel, Windows e altro. È lo strumento principale per la grande maggioranza delle richieste sulla documentazione Microsoft.
 
 | Strumento | Scopo |
 |------|---------|
-| `microsoft_docs_search` | Cerca in learn.microsoft.com — concetti, guide, tutorial, configurazione |
-| `microsoft_code_sample_search` | Trova snippet di codice funzionanti dalla documentazione Learn. Passa `language` (`python`, `csharp`, ecc.) per migliori risultati |
-| `microsoft_docs_fetch` | Ottieni il contenuto completo della pagina da un URL specifico (quando gli estratti di ricerca non sono sufficienti) |
+| `microsoft_docs_search` | Cerca in learn.microsoft.com — concetti, guide, esercitazioni, configurazione |
+| `microsoft_code_sample_search` | Trova frammenti di codice funzionanti dalla documentazione di Learn. Passa `language` (`python`, `csharp`, ecc.) per ottenere i migliori risultati |
+| `microsoft_docs_fetch` | Ottieni il contenuto completo della pagina da un URL specifico (quando gli estratti della ricerca non bastano) |
 
-Usa `microsoft_docs_fetch` dopo la ricerca quando ti servono tutorial completi, tutte le opzioni di configurazione, o quando gli estratti di ricerca sono troncati.
+Usa `microsoft_docs_fetch` dopo la ricerca quando ti servono esercitazioni complete, tutte le opzioni di configurazione o quando gli estratti della ricerca sono troncati.
 
 ---
 
-## Eccezioni: Quando usare altri strumenti
+## Eccezioni: quando usare altri strumenti
 
-Le seguenti categorie vivono **al di fuori** di learn.microsoft.com. Usa lo strumento specificato invece.
+Le categorie seguenti si trovano **al di fuori di** learn.microsoft.com. Usa invece lo strumento indicato.
 
-### Aspire — Usa Aspire MCP Server (preferito) o Context7
+### Aspire — usa Aspire MCP Server (preferito) o Context7
 
-La documentazione Aspire si trova su **aspire.dev**, non su Learn. Il miglior strumento dipende dalla tua versione dell' Aspire CLI:
+La documentazione di Aspire si trova su **aspire.dev**, non su Learn. Lo strumento migliore dipende dalla versione della CLI di Aspire:
 
-**CLI 13.2+** (consigliato) — Il server Aspire MCP include strumenti di ricerca documenti integrati:
+**CLI 13.2+** (consigliato) — Il server MCP di Aspire include strumenti integrati per la ricerca nella documentazione:
 
 | Strumento MCP | Descrizione |
 |----------|-------------|
-| `list_docs` | Elenca tutta la documentazione disponibile da aspire.dev |
-| `search_docs` | Ricerca lessicale pesata tra i contenuti di aspire.dev |
+| `list_docs` | Elenca tutta la documentazione disponibile su aspire.dev |
+| `search_docs` | Ricerca lessicale ponderata nei contenuti di aspire.dev |
 | `get_doc` | Recupera un documento specifico tramite slug |
 
-Questi sono inclusi in Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Per aggiornare: `aspire update --self --channel daily`.
+Sono inclusi in Aspire CLI 13.2 ([PR #14028](https://github.com/microsoft/aspire/pull/14028)). Per aggiornare: `aspire update --self --channel daily`.
 
-**CLI 13.1** — Il server MCP fornisce lookup integrazione (`list_integrations`, `get_integration_docs`) ma **non** ricerca documenti. Usa invece Context7:
+**CLI 13.1** — Il server MCP fornisce la ricerca delle integrazioni (`list_integrations`, `get_integration_docs`) ma **non** la ricerca della documentazione. In alternativa, usa Context7:
 
-| ID Libreria | Da usare per |
+| ID libreria | Usa per |
 |---|---|
-| `/microsoft/aspire.dev` | Principale — guide, integrazioni, riferimento CLI, deployment |
-| `/microsoft/aspire` | Sorgente runtime — internals API, dettagli implementazione |
-| `/communitytoolkit/aspire` | Integrazioni comunitarie — Go, Java, Node.js, Ollama |
+| `/microsoft/aspire.dev` | Principale — guide, integrazioni, riferimento della CLI, distribuzione |
+| `/microsoft/aspire` | Sorgente di runtime — dettagli interni delle API, dettagli di implementazione |
+| `/communitytoolkit/aspire` | Integrazioni della community — Go, Java, Node.js, Ollama |
 
-### VS Code — Usa Context7
+### VS Code — usa Context7
 
 La documentazione di VS Code si trova su **code.visualstudio.com**, non su Learn.
 
-| ID Libreria | Da usare per |
+| ID libreria | Usa per |
 |---|---|
 | `/websites/code_visualstudio` | Documentazione utente — impostazioni, funzionalità, debug, sviluppo remoto |
-| `/websites/code_visualstudio_api` | API estensioni — webviews, TreeViews, comandi, punti di contribuzione |
+| `/websites/code_visualstudio_api` | API delle estensioni — webview, TreeView, comandi, punti di contribuzione |
 
-### GitHub — Usa Context7
+### GitHub — usa Context7
 
-La documentazione GitHub si trova su **docs.github.com** e **cli.github.com**.
+La documentazione di GitHub si trova su **docs.github.com** e **cli.github.com**.
 
-| ID Libreria | Da usare per |
+| ID libreria | Usa per |
 |---|---|
-| `/websites/github_en` | Azioni, API, repository, sicurezza, amministrazione, Copilot |
-| `/websites/cli_github` | Comandi e flag GitHub CLI (`gh`) |
+| `/websites/github_en` | Actions, API, repository, sicurezza, amministrazione, Copilot |
+| `/websites/cli_github` | GitHub CLI (`gh`) comandi e flag |
 
-### Agent Framework — Usa Learn MCP + Context7
+### Agent Framework — usa Learn MCP + Context7
 
-I tutorial di Agent Framework sono su learn.microsoft.com (usa `microsoft_docs_search`), ma il **repository GitHub** contiene dettagli a livello API spesso più aggiornati rispetto alla documentazione pubblicata — in particolare riferimento REST API DevUI, opzioni CLI e integrazione .NET.
+Le esercitazioni di Agent Framework si trovano su learn.microsoft.com ((usa `microsoft_docs_search`), ma il **repository GitHub** contiene dettagli a livello di API spesso più aggiornati rispetto alla documentazione pubblicata — in particolare il riferimento all’API REST di DevUI, le opzioni della CLI e l’integrazione .NET.
 
-| ID Libreria | Da usare per |
+| ID libreria | Usa per |
 |---|---|
-| `/websites/learn_microsoft_en-us_agent-framework` | Tutorial — guide DevUI, tracciamento, orchestrazione workflow |
-| `/microsoft/agent-framework` | Dettagli API — endpoint REST DevUI, flag CLI, autenticazione, .NET `AddDevUI`/`MapDevUI` |
+| `/websites/learn_microsoft_en-us_agent-framework` | Esercitazioni — guide di DevUI, tracciamento, orchestrazione dei flussi di lavoro |
+| `/microsoft/agent-framework` | Dettagli API — endpoint REST di DevUI, flag della CLI, autenticazione, .NET `AddDevUI`/`MapDevUI` |
 
-**Suggerimento DevUI:** Interroga la fonte del sito Learn per guide pratiche, poi la fonte del repo per dettagli a livello API (schemi endpoint, configurazione proxy, token autenticazione).
+**Suggerimento su DevUI:** Consulta il codice sorgente del sito Learn per le guide pratiche, quindi il codice sorgente del repository per i dettagli specifici delle API (schemi degli endpoint, configurazione del proxy, token di autenticazione).
 
 ---
 
-## Configurazione Context7
+## Configurazione di Context7
 
-Per qualsiasi query Context7, risolvi prima l'ID libreria (una volta per sessione):
+Per qualsiasi query su Context7, risolvi prima l’ID della libreria (una volta per sessione):
 
 1. Chiama `mcp_context7_resolve-library-id` con il nome della tecnologia
-2. Chiama `mcp_context7_query-docs` con l'ID libreria restituito e una query specifica
+2. Chiama `mcp_context7_query-docs` con l’ID della libreria restituito e una query specifica
 
 ---
 
-## Scrivere query efficaci
+## Come formulare query efficaci
 
-Sii specifico — includi versione, intento e linguaggio:
+Sii specifico: includi versione, obiettivo e linguaggio:
 
 ```
 # ❌ Too broad
@@ -110,9 +106,9 @@ Sii specifico — includi versione, intento e linguaggio:
 ```
 
 Includi il contesto:
-- **Versione** quando rilevante (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
-- **Intento del compito** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
-- **Linguaggio** per documentazione poliglotta (`Python`, `TypeScript`, `C#`)
+- **Versione** quando pertinente (`.NET 8`, `Aspire 13`, `VS Code 1.96`)
+- **Obiettivo dell’attività** (`quickstart`, `tutorial`, `overview`, `limits`, `API reference`)
+- **Linguaggio** per documentazione multilingue (`Python`, `TypeScript`, `C#`)
 
 ---
 

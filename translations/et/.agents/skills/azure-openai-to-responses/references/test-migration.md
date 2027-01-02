@@ -1,12 +1,12 @@
-# Testimistaristu migratsioon
+# Testitaristu migreerimine
 
-Koodi baasi migreerimisel Chat Completions-ist Responses API-le, **testid purunevad prognoositaval viisil**. See juhend käsitleb, mida parandada.
+Koodibaasi Chat Completionsilt Responses API-le migreerimisel **tekivad testides ettearvatavad tõrked**. See juhend annab ülevaate parandamist vajavast.
 
 ---
 
-## Streaming vastuste moki tegemine (Python pytest)
+## Voogedastusega vastuste matkimine (Python pytest)
 
-### Tuum moki klassid
+### Peamised matkimisklassid
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Säilita tühik: lisa tühik kõigile sõnadele peale esimese
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -38,13 +38,13 @@ class AsyncResponseIterator:
         raise StopAsyncIteration
 ```
 
-### Vastuste suunamine sõnumi sisu alusel
+### Matkitud vastuste suunamine sõnumi sisu järgi
 
-Tõelised rakendused pakuvad erinevaid vastuseid vastavalt promptile. Suuna `input` alusel (mitte `messages`):
+Päris rakendused annavad viiba põhjal erinevaid vastuseid. Suuna vastused `input` (mitte `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # Responses API kasutab 'input', mitte 'messages'
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -59,17 +59,17 @@ async def mock_acreate(*args, **kwargs):
 | Kliendi tüüp | Monkeypatchi tee |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
-| `OpenAI` (sünk) | `openai.resources.responses.Responses.create` |
+| `OpenAI` (sünkroonne) | `openai.resources.responses.Responses.create` |
 
 > **Enne** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **Pärast** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Täielik näide fikstiirist
+### Täielik fixture’i näide
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... MockResponseEvent ja AsyncResponseIterator klassid siin ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,75 +83,75 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. Uuenda moki fikstuurid
+## 1. Uuenda matkimisfixture’e
 
-Asenda `ChatCompletionChunk` põhised mokid ülaltoodud `MockResponseEvent` / `AsyncResponseIterator` mustriga. Peamised muudatused:
+Asenda `ChatCompletionChunk`põhised matkingud ülaltoodud `MockResponseEvent` / `AsyncResponseIterator` mustriga. Peamised muudatused:
 
-| Enne (Chat Completions moki puhul) | Pärast (Responses moki puhul) |
+| Enne (Chat Completionsi matking) | Pärast (Responsesi matking) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` tükk | `event.type == "response.completed"` |
-| Azure-spetsiifiline `prompt_filter_results` tükk | Eemalda täielikult |
-| Azure-spetsiifiline valiku kohta `content_filter_results` | Eemalda täielikult |
-| `kwargs.get("messages")` mokis | `kwargs.get("input")` mokis |
+| `finish_reason="stop"` tüki kohta | `event.type == "response.completed"` |
+| Azure’i-spetsiifiline `prompt_filter_results` tükk | Eemalda täielikult |
+| Azure’i-spetsiifiline `content_filter_results` valiku kohta | Eemalda täielikult |
+| `kwargs.get("messages")` matkingus | `kwargs.get("input")` matkingus |
 
 ---
 
-## 2. Uuenda snapshot / golden faile
+## 2. Uuenda snapshot- / golden-faile
 
-Kui testi komplekt kasutab snapshot testimist (nt `pytest-snapshot`, syrupy või käsitsi kirjutatud JSONL snapshots), muutub oodatud väljundi kuju:
+Kui testikomplekt kasutab snapshot-testimist (nt `pytest-snapshot`, syrupy’t või käsitsi koostatud JSONL-snapshot’e), muutub oodatava väljundi kuju:
 
-**Enne** (Chat Completions voostav JSONL):
+**Enne** (Chat Completionsi voogedastusega JSONL):
 ```jsonl
 {"delta": {"content": null, "function_call": null, "refusal": null, "role": "assistant", "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {}}
 {"delta": {"content": "The", "function_call": null, "refusal": null, "role": null, "tool_calls": null}, "finish_reason": null, "index": 0, "logprobs": null, "content_filter_results": {"hate": {"filtered": false, "severity": "safe"}, ...}}
 {"delta": {"content": null, ...}, "finish_reason": "stop", "index": 0, "logprobs": null, "content_filter_results": {}}
 ```
 
-**Pärast** (Responses API voostav JSONL):
+**Pärast** (Responses API voogedastusega JSONL):
 ```jsonl
 {"delta": {"content": "The"}}
 {"delta": {"content": " capital"}}
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Uus kuju on oluliselt lihtsam — puuduvad väljad `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs` või `content_filter_results`. Uuenda või regenereeri kõik snapshot failid.
+Uus kuju on märksa lihtsam — puuduvad `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, ega `content_filter_results` väljad. Uuenda või loo uuesti kõik snapshot-failid.
 
-> **Vihje**: Käivita testid parameetriga `--snapshot-update` (pytest-snapshot) või `--update-snapshots` (syrupy) pärast migreerimist, et automaatselt uuendada.
+> **Nõuanne**: Käivita testid käsuga `--snapshot-update` (pytest-snapshot) või `--update-snapshots` (syrupy) pärast migreerimist, et need automaatselt uuesti luua.
 
 ---
 
-## 3. Uuenda testi kinnitusi
+## 3. Uuenda testiväiteid
 
-Levinud kinnituste riknemised:
+Levinud testiväidete tõrked:
 
-| Vana kinnitus | Probleem | Uus kinnitus |
+| Vana testiväide | Probleem | Uus testiväide |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | `AsyncOpenAI`-l puudub `_azure_ad_token_provider` atribuut | `isinstance(client, AsyncOpenAI)` ja `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | `OpenAI`/`AsyncOpenAI`-l puudub `api_version` | Eemalda täielikult |
-| `isinstance(client, AsyncAzureOpenAI)` | Kliendi tüüp on muutunud | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` puudub `_azure_ad_token_provider` atribuut | `isinstance(client, AsyncOpenAI)` ja `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | Puudub `api_version` jaotises `OpenAI`/`AsyncOpenAI` | Eemalda täielikult |
+| `isinstance(client, AsyncAzureOpenAI)` | Kliendi tüüp muutus | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Uuenda keskkonnamuutujad testi fikstuurides
+## 4. Uuenda testifixture’ite keskkonnamuutujaid
 
-Testid seadistavad tihti keskkonnamuutujaid kasutades `monkeypatch.setenv`. Uuenda neid:
+Testides määratakse keskkonnamuutujaid sageli käsuga `monkeypatch.setenv`. Uuenda neid:
 
 | Vana keskkonnamuutuja | Uus keskkonnamuutuja | Märkused |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Standardne Azure Identity SDK konventsioon |
-| `AZURE_OPENAI_VERSION` | Eemalda | Ei ole `api_version` enam vaja |
-| `AZURE_OPENAI_API_VERSION` | Eemalda | Ei ole `api_version` enam vaja |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Hoia (vajalik jätkuvalt `base_url` jaoks) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Hoia (juurutuse nimi `model` argumendi jaoks) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Azure Identity SDK standardne tava |
+| `AZURE_OPENAI_VERSION` | Eemalda | Pole `api_version` vajalik |
+| `AZURE_OPENAI_API_VERSION` | Eemalda | Pole `api_version` vajalik |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Jäta alles (on endiselt vajalik `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Jäta alles (juurutuse nimi `model` parameetri jaoks) |
 
 ---
 
-## 5. Otsi testikoodi, mis vajab migreerimist
+## 5. Otsi testikoodist migreerimist vajavaid kohti
 
 ```bash
-# Testi-spetsiifilised pärandmustrid
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

@@ -1,22 +1,22 @@
-# Patakaran sa seguro sa paglalakbay ng Contoso
+# Polisiya sa seguro sa paglalakbay ng Contoso
 
-Kathang-isip na patakarang ito ay datos para sa pagsasanay sa halimbawang kurso. Hindi ito naglalarawan ng tunay na produkto ng seguro.
+Ang kathang-isip na polisiyang ito ay materyal sa pagsasanay para sa halimbawang kurso. Hindi nito inilalarawan ang isang tunay na produkto ng seguro.
 
 ## Mga gastusing medikal sa emerhensiya
 
-Saklaw ang mga kwalipikadong gastusing medikal sa emerhensiya hanggang £50,000 bawat manlalakbay. Itago ang mga resibong nakatala ang bawat item at makipag-ugnayan sa pangkat ng tulong sa lalong madaling panahon kapag ligtas na itong gawin.
+Sasagutin ang mga kuwalipikadong gastusing medikal sa emerhensiya hanggang £50,000 bawat manlalakbay. Itago ang mga resibong may detalyadong tala ng mga binili at makipag-ugnayan sa pangkat ng tulong sa lalong madaling panahon kapag ligtas na itong gawin.
 
 ## Pagkansela ng biyahe
 
-Saklaw ang pagkansela hanggang £2,000 bawat manlalakbay kapag pinipigilan ng isang nakalistang hindi inaasahang pangyayari ang paglalakbay. Hindi saklaw ang pagbabago ng plano o pagkansela dahil sa isang pangyayaring alam na.
+Sasagutin ang pagkansela hanggang £2,000 bawat manlalakbay kapag pinigilan ng isang nakalistang hindi inaasahang pangyayari ang paglalakbay. Hindi saklaw ang pagbabago ng mga plano o pagkanselang dulot ng isang pangyayaring alam na.
 
 ## Mga hindi saklaw
 
-Hindi saklaw ng patakaran ang karaniwang pangangalagang medikal, mga bagahe na iniwang walang nagbabantay, o mga gastusing lampas sa mga limitasyong nakasaad dito.
+Hindi saklaw ng polisiya ang karaniwang pangangalagang medikal, bagahe na iniwang walang nagbabantay, o mga gastusing lampas sa mga limitasyong nakasaad dito.
 
 ## Mga halimbawang dokumento para sa paghahabol
 
-Isumite ang patunay ng saklaw na pangyayari, mga resibo, at mga dokumento sa paglalakbay kasama ng paghahabol. Walang tunay na numero ng patakaran o personal na impormasyon sa halimbawang ito.
+Isumite kasama ng paghahabol ang patunay ng pangyayaring saklaw, mga resibo, at mga dokumento sa paglalakbay. Walang tunay na numero ng polisiya o personal na impormasyon sa halimbawang ito.
 
 ---
 

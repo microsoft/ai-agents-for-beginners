@@ -1,8 +1,8 @@
-# Atsakymų API Greitasis vadovas (Python + Azure OpenAI)
+# Responses API trumpasis vadovas (Python + Azure OpenAI)
 
-> Visi žemiau pateikti kodų fragmentai daro prielaidą, kad `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` ir `client` jau inicializuotas (žr. kliento sąranką).
+> Visuose toliau pateiktuose fragmentuose daroma prielaida, kad `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` ir `client` jau inicializuoti (žr. kliento konfigūraciją).
 
-## Pagrindinis užklausos pavyzdys
+## Pagrindinė užklausa
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## Kliento sąranka — EntraID (rekomenduojama)
+## Kliento konfigūracija — EntraID (rekomenduojama)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## Kliento sąranka — API raktas
+## Kliento konfigūracija — API raktas
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## Asinchroninė kliento sąranka — EntraID
+## Async kliento konfigūracija — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Asinchroninė kliento sąranka — EntraID su aiškiu nuomininko nurodymu (daugiarahmenė)
+## Async kliento konfigūracija — EntraID su aiškiai nurodytu tenant (kelių tenantų)
 
-Kai Azure OpenAI resursas yra **kitoje nuomininko aplinkoje** nei numatytoji, perduokite `tenant_id` tiesiogiai autentifikacijai. Tai būdinga kūrimo/testavimo scenarijuose, kai kūrėjo pagrindinis nuomininkas skiriasi nuo resurso nuomininko.
+Kai Azure OpenAI išteklius yra **kitame tenant** nei numatytasis, perduokite `tenant_id` aiškiai kredencialui. Tai dažnai pasitaiko kūrimo ir/testavimo scenarijuose, kai kūrėjo pagrindinis tenant skiriasi nuo ištekliaus tenant.
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# ManagedIdentityCredential gamybai (Azure Container Apps, App Service ir kt.)
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # vartotojo priskirta valdomoji tapatybė
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# AzureDeveloperCliCredential vietinei plėtrai – būtinas aiškus tenant_id nurodymas
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# Grandinė: pirmiausia bandyti valdomą tapatybę, jei nepavyksta – pereiti prie azd CLI
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## Asinchroninio kliento migracija — prieš/po
+## Async kliento perkėlimas — anksčiau/vėliau
 
-Prieš (naudojant pasenusią):
+Prieš (nebenaudojama):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## Pilna sinchroninė migracija — prieš/po
+## Visas sinchroninis perkėlimas — anksčiau/vėliau
 
-Prieš (senovinė – Azure OpenAI Pokalbių papildiniai):
+Prieš (pasenęs — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-Po (Responses API — Azure OpenAI v1 galutinis taškas):
+Po (Responses API — Azure OpenAI v1 galinis taškas):
 ```python
 from openai import OpenAI
 import os
@@ -188,7 +188,7 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # nauja eilutė pabaigoje
+        print()  # newline at end
 ```
 
 ## Srautinis perdavimas (asinchroninis)
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Internetinės svetainės srautas — backend-to-frontend struktūra
+## Žiniatinklio programos srautinis perdavimas — backend ir frontend duomenų forma
 
-Migravimo metu, kai internetinė svetainė perduoda SSE/JSONL į frontend'ą, **backend serializacijos formatas** keičiasi. Sukurkite naują backend'ą taip, kad būtų išlaikyti dabartiniai frontend'o prieigos būdai, kad nereikėtų keisti frontend'o.
+Perkeliant žiniatinklio programą, kuri perduoda SSE/JSONL sąsajai, keičiasi **backend serializavimo formatas** Sukurkite naują backend išvestį taip, kad būtų išsaugoti esami frontend prieigos būdai ir frontend nereikėtų keisti.
 
-**Prieš** — Pokalbių papildinių backend'as paprastai seralizuodavo kiekvieno bloko `choices[0]` žodyną:
+**Prieš** — Chat Completions backend paprastai serializuodavo kiekvieno fragmento `choices[0]` dict:
 ```python
-# Senas: serijinis pilnas pasirinkimo žodynas kiekvienam segmentui
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-Frontend perskaito: `response.delta.content` (gilus kelias į pasirinkimo objektą).
+Frontend nuskaitydavo: `response.delta.content` (gilų kelią į choice objektą).
 
-**Po** — Responses API backend'as generuoja minimalų formatą išlaikantį tą patį frontend'o prieigos kelią:
+**Po** — Responses API backend pateikia minimalią formą, išsaugančią tą patį frontend prieigos kelią:
 ```python
-# Nauja: perduoti tik tai, ko reikia frontendui
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-Frontend vis dar skaito `response.delta.content` — **nereikia jokių frontend'o pakeitimų**.
+Frontend ir toliau skaito `response.delta.content` — **frontend keisti nereikia**.
 
-> **Pagrindinis įžvalga**: Responses API srauto forma (`event.type` + `event.delta`) iš esmės skiriasi nuo Pokalbių papildinių (`chunk.choices[0].delta.content`). Tačiau jūsų backend-to-frontend sutartį galite apibrėžti patys. Formuokite backend'o išvestį atitikti tai, ko frontend'as jau tikisi.
+> **Pagrindinė įžvalga**: Responses API srautinio perdavimo forma (`event.type` + `event.delta`) iš esmės skiriasi nuo Chat Completions (`chunk.choices[0].delta.content`). Tačiau backend ir frontend sąsajos sutartį apibrėžiate jūs. Suformuokite backend išvestį taip, kad ji atitiktų tai, ko frontend jau tikisi.
 
-## Srautinio įvykio seka
+## Srautinio perdavimo įvykių seka
 
-Kai `stream: true`, API išmeta įvykius šia tvarka:
-1. `response.created` – atsakymo objektas inicijuotas
-2. `response.in_progress` – generavimas pradėtas
-3. `response.output_item.added` – išvesties elementas sukurtas
-4. `response.content_part.added` – turinio dalis pradėta
-5. `response.output_text.delta` – teksto fragmentai (daugybė, kiekvienas turi `delta: string`)
-6. `response.output_text.done` – teksto generavimas baigtas
-7. `response.content_part.done` – turinio dalis baigta
-8. `response.output_item.done` – išvesties elementas baigtas
-9. `response.completed` – pilnas atsakymas baigtas
+Kai naudojama `stream: true`, API pateikia įvykius tokia tvarka:
+1. `response.created` – inicializuojamas atsakymo objektas
+2. `response.in_progress` – pradedamas generavimas
+3. `response.output_item.added` – sukuriamas išvesties elementas
+4. `response.content_part.added` – pradedama turinio dalis
+5. `response.output_text.delta` – teksto fragmentai (keli, kiekvienas turi `delta: string`)
+6. `response.output_text.done` – baigiamas teksto generavimas
+7. `response.content_part.done` – užbaigiama turinio dalis
+8. `response.output_item.done` – užbaigiamas išvesties elementas
+9. `response.completed` – užbaigiamas visas atsakymas
 
-Baziniam teksto srautui apdoroti tvarkykite tik `response.output_text.delta` (teksto fragmentams) ir `response.completed` (užbaigimui).
+Paprastam teksto srautiniam perdavimui apdorokite tik `response.output_text.delta` (teksto fragmentams skirtą) ir `response.completed` (užbaigimo).
 
-## Klaidų valdymas sraute internetinėse svetainėse
+## Srautinių klaidų apdorojimas žiniatinklio programose
 
-Kai srautas vyksta internetinėje svetainėje, apsupkite asinchroninę iteraciją `try/except` bloku ir skleiskite klaidas JSON formatu, kad frontend'as galėtų jas gražiai atvaizduoti (pvz., ribojimai, laikinės klaidos):
+Perduodami duomenis srautu žiniatinklio programoje, apgaubkite asinchroninę iteraciją į `try/except` ir pateikite klaidas kaip JSON, kad frontend galėtų jas tinkamai parodyti (pvz., greičio apribojimus, laikinas klaidas):
 
 ```python
 @stream_with_context
@@ -272,8 +272,7 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-
-> **Kodėl tai svarbu**: Azure OpenAI grąžina `429 Too Many Requests` ribojant užklausų skaičių. Be `try/except`, srautinė atsakymo dalis tyliai nutrūksta. Su juo frontend gauna `{"error": "Too Many Requests"}` ir gali parodyti pakartotinį bandymą.
+> **Kodėl tai svarbu**: Azure OpenAI grąžina `429 Too Many Requests` esant greičio apribojimui. Jei nėra `try/except`, srautinis atsakymas tiesiog nutrūksta. Kai jis yra, frontend gauna `{"error": "Too Many Requests"}` ir gali parodyti pakartotinio bandymo raginimą.
 
 ## Srautinio perdavimo įvykių tipai (Python SDK)
 
@@ -282,7 +281,7 @@ async def response_stream():
 
 ## Pokalbio formatas
 ```python
-# Atsakymų API palaiko pokalbio formatą naudojant įvesties masyvą
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -296,9 +295,9 @@ print(response.output_text)
 
 ## Turinio filtro klaidų apdorojimas
 
-Klaidos duomenų struktūra pasikeitė iš Chat Completions į Responses API.
+Klaidos turinio struktūra pasikeitė pereinant nuo Chat Completions prie Responses API.
 
-Anksčiau (Chat Completions):
+Prieš (Chat Completions):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -306,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-Vėliau (Responses API):
+Po (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -315,11 +314,11 @@ except openai.APIError as error:
 ```
 
 Pagrindiniai skirtumai:
-- `innererror` apvalkalas yra **pašalintas** — turinio filtro detalės dabar yra aukščiausiame `error.body` lygyje.
-- `content_filter_result` (vienaskaita) → `content_filters` (daugiskaita masyvas), kuriame yra `content_filter_results` (daugiskaita) kiekviename įraše.
-- Kiekvienas `content_filters` įrašas apima `blocked`, `source_type` ir `content_filter_results` su atskirų kategorijų detalėmis (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
+- `innererror` apgaubiantis objektas **pašalintas** — turinio filtro informacija dabar yra aukščiausiame lygyje: `error.body`.
+- `content_filter_result` (vienaskaita) → `content_filters` (daugiskaitos masyvas) su `content_filter_results` (daugiskaita) kiekviename įraše.
+- Kiekviename `content_filters` yra `blocked`, `source_type`, ir `content_filter_results` su kiekvienos kategorijos informacija (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-Pilna Responses API turinio filtro klaidos duomenų struktūra:
+Visas Responses API turinio filtro klaidos turinio formatas:
 ```json
 {
   "message": "The response was filtered...",
@@ -342,11 +341,11 @@ Pilna Responses API turinio filtro klaidos duomenų struktūra:
 }
 ```
 
-## Žemo lygio HTTP migracija (requests/httpx)
+## Neapdorotų HTTP užklausų perkėlimas (requests/httpx)
 
-Jei programa kviečia Azure OpenAI REST tiesiogiai, o ne per SDK:
+Jei programa tiesiogiai kreipiasi į Azure OpenAI REST API, o ne naudoja SDK:
 
-Anksčiau (Chat Completions):
+Prieš (Chat Completions):
 ```python
 endpoint = f"{azure_endpoint}/openai/deployments/{deployment}/chat/completions?api-version=2024-03-01-preview"
 data = {
@@ -358,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-Vėliau (Responses API):
+Po (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -372,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> **Pastaba**: `output_text` yra patogumo savybė Python SDK `Response` objekte. Žaliavinis REST JSON atsakymas neturi aukščiausio lygio `output_text` lauko — tekstas yra `output[0].content[0].text`.
+> **Pastaba**: `output_text` yra patogi Python SDK objekto `Response` savybė. Neapdorotame REST JSON atsakyme nėra aukščiausio lygio `output_text` lauko — tekstas pateikiamas ties `output[0].content[0].text`.
 
-## Daugiasvirtis pokalbis
+## Kelių ėjimų pokalbis
 ```python
-# Sukurkite pokalbį su Atsakymų API
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -388,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# Pridėkite asistento atsakymą prie pokalbio
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# Tęskite pokalbį
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -402,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-Turinio tipizuotas daugiasvirtis (aiškūs `input_text` / `output_text`):
+Kelių ėjimų pokalbis su tipizuotu turiniu (aiškiai nurodytas `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -413,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### Daugiasvirtis naudojant `previous_response_id` (alternatyva)
+### Kelių ėjimų pokalbis naudojant `previous_response_id` (alternatyva)
 
-Vietoje pokalbio masyvo valdymo savarankiškai, galite grandinti atsakymus
-serverio pusėje naudodami `previous_response_id`. API saugo kiekvieną atsakymą ir
-automatiškai prideda ankstesnius ėjimus.
+Užuot patys tvarkę pokalbio masyvą, galite susieti atsakymus
+serverio pusėje, naudodami `previous_response_id`. API išsaugo kiekvieną atsakymą ir
+automatiškai įtraukia ankstesnius ėjimus.
 
 ```python
-# Pirmas ėjimas
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# Vėlesni ėjimai — tiesiog perduokite naują vartotojo žinutę + ankstesnio atsakymo ID
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -436,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**Kada pasirinkti kurį:**
+**Kada kurį naudoti:**
 
-| Požiūris | Privalumai | Trūkumai |
+| Būdas | Privalumai | Trūkumai |
 |---|---|---|
-| `input` masyvas (rankinis) | Pilnas kontrolės įrašų istorijai; galima trumpinti / apibendrinti; nereikia serverio saugyklos (`store=False`) | Daugiau kodo; jūs valdote masyvą |
-| `previous_response_id` | Paprastesnis kodas; automatinis grandinimas | Reikalingas `store=True` (numatytasis); pokalbis saugomas serveryje; negalima keisti istorijos tarp ėjimų |
+| `input` masyvas (rankinis) | Visiška istorijos kontrolė; galima ją sutrumpinti/arba apibendrinti; nereikia saugyklos serverio pusėje (`store=False`) | Daugiau kodo; masyvą tvarkote patys |
+| `previous_response_id` | Paprastesnis kodas; automatinis susiejimas | Reikia `store=True` (numatytojo); pokalbis saugomas serverio pusėje; tarp ėjimų negalima keisti istorijos |
 
-> **Migracijos pastaba:** Dauguma Chat Completions programėlių jau valdo savo žinučių masyvą, todėl konvertavimas į `input` masyvą yra tiesioginė 1:1 migracija. Naudokite `previous_response_id` naujam kodui arba kai nereikia valdyti pokalbio istorijos.
+> **Pastaba dėl perkėlimo:** Dauguma Chat Completions programų jau tvarko savo pranešimų masyvą, todėl perkėlimas į `input` masyvą yra tiesesnis perkėlimas santykiu 1:1. Naudokite `previous_response_id` naujame kode arba kai nereikia keisti pokalbio istorijos.
 
 ## O serijos samprotavimo modeliai (o1, o3-mini, o3, o4-mini)
 
-O serijos modeliai turi unikalius parametrų apribojimus pereinant prie Responses API.
+Perkeliant O serijos modelius į Responses API, taikomi unikalūs parametrų apribojimai.
 
-### Parametrų susiejimas o serijai
+### O serijos parametrų atitikmenys
 
-| Chat Completions (o serija) | Responses API | Pastabos |
+| Chat Completions (O serija) | Responses API | Pastabos |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | Nustatyti aukštą (4096+) — samprotavimo žetonai atskaitomi limitui |
-| `reasoning_effort` | `reasoning.effort` | Palikti kaip yra, jei yra (low/medium/high) |
-| `temperature` | Pašalinti arba nustatyti į `1` | Tik O-serija priima `1` |
-| `top_p` | Pašalinti | Nėra palaikomas o-serijoje |
-| `seed` | Pašalinti | Nėra palaikomas Responses API |
+| `max_completion_tokens` | `max_output_tokens` | Nustatykite didelę reikšmę (4096+) — samprotavimo žetonai įskaičiuojami į limitą |
+| `reasoning_effort` | `reasoning.effort` | Jei yra, palikite kaip yra (žemas/vidutinis/aukštas) |
+| `temperature` | Pašalinkite arba nustatykite į `1` | O serija priima tik `1` |
+| `top_p` | Pašalinti | O serijoje nepalaikoma |
+| `seed` | Pašalinti | Responses API nepalaikoma |
 
-### O-serijos prieš/po
+### O serija anksčiau/vėliau
 
-Prieš (Chat Completions su o-serija):
+Prieš (Chat Completions su O serijos modeliais):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -484,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Pastaba**: O-serijos modeliai gali kaupinti išvestį samprotavimo metu prieš išsiunčiant teksto delta dalis. Srautinė transliacija vis dar veikia, tačiau pirmasis `response.output_text.delta` įvykis gali atvykti vėliau nei su GPT modeliais.
+> **Pastaba**: O serijos modeliai gali kaupti išvestį samprotavimo metu ir tik vėliau pateikti teksto delta. Srautinis perdavimas veikia, tačiau pirmasis `response.output_text.delta` įvykis gali pasirodyti gerokai vėliau nei naudojant GPT modelius.
 
-## Samprotavimo žetonų pasiekimas
+## Prieiga prie samprotavimo žetonų
 ```python
-# Loginiai modeliai naudoja vidinį mąstymą — galite matyti, kiek loginio mąstymo žetonų buvo panaudota
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -500,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> **Svarbu**: Naudokite `max_output_tokens=1000` (o ne 50–200), kad atsižvelgtumėte į samprotavimo modelių vidinius samprotavimo procesus. Modelis viduje naudoja samprotavimo žetonus prieš generuodamas galutinę išvestį.
+> **Svarbu**: Naudokite `max_output_tokens=1000` (ne 50–200) kad būtų atsižvelgta į vidinį samprotavimo procesą, kurį vykdo samprotavimo modeliai. Prieš generuodamas galutinę išvestį, modelis viduje naudoja samprotavimo žetonus.
 
-## Struktūrizuota išvestis — JSON schema
+## Struktūrizuota išvestis — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -530,28 +529,28 @@ print(data["answer"])
 
 ## Įrankių naudojimas
 
-- Apibrėžkite funkcijas `tools` naudodami **plokščią Responses API formatą** — `name`, `description` ir `parameters` yra viršutiniame lygyje (ne įdėti po `function`).
-- Kai modelis prašo iškviesti įrankį, vykdykite jį programėlėje ir įtraukite įrankio rezultatą į kitą užklausą kaip `function_call_output` elementą `input` viduje.
-- Laikykitės minimalios schemos; prieš vykdymą patvirtinkite įvestis.
-- Naudojant `strict: true`, visi savybės privalo būti nurodytos `required` ir `additionalProperties: false` yra privalomas.
+- Apibrėžkite funkcijas `tools` naudodami **plokščią Responses API formatą** — `name`, `description`, o `parameters` aukščiausiame lygyje (o ne įdėtą į `function`).
+- Kai modelis paprašo iškviesti įrankį, įvykdykite jį savo programoje ir įtraukite įrankio rezultatą į kitą užklausą kaip `function_call_output` elementą, esantį `input`.
+- Schema turi būti minimali; prieš vykdydami patikrinkite įvestis.
+- Naudojant `strict: true`, visos savybės turi būti išvardytos `required` ir `additionalProperties: false` yra privalomas.
 
-> **⚠️ `pydantic_function_tool()` yra nesuderinamas**: `openai.pydantic_function_tool()` pagalbinė funkcija vis dar generuoja seną Chat Completions įdėtą formatą (`{"type": "function", "function": {"name": ...}}`). Nenaudokite jos su `responses.create()`. Apibrėžkite įrankių schemas rankiniu būdu arba parašykite apvyniojimą, kad ištiesintumėte išvestį.
+> **⚠️ `pydantic_function_tool()` nesuderinama**: Funkcija `openai.pydantic_function_tool()` vis dar generuoja seną įdėtą Chat Completions formatą (`{"type": "function", "function": {"name": ...}}`). Nenaudokite jos su `responses.create()`. Įrankių schemas apibrėžkite rankiniu būdu arba parašykite apvalkalą, kuris išvestį paverčia plokščia forma.
 
 ### Įrankio apibrėžimo formatas
 
-Responses API naudoja **plokščią** įrankių formatą — `name`, `description`, `parameters` yra viršutinių raktų lygmenyje (ne po `function`).
+Responses API naudoja **plokščią** įrankio formatą — `name`, `description`, `parameters` yra aukščiausio lygio raktai (o ne įdėti į `function`).
 
-**Prieš (Chat Completions — įdėta):**
+**Prieš (Chat Completions — įdėtas formatas):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**Po (Responses API — plokščia):**
+**Po (Responses API — plokščias formatas):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
 
-Pilnas pavyzdys:
+Visas pavyzdys:
 ```python
 tools = [
     {
@@ -581,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-Naudojant `strict: true` (schemos tikrinimas):
+Naudojant `strict: true` (schemos vykdymo užtikrinimą):
 ```python
 tools = [
     {
@@ -594,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # Reikšmės PRIVALO būti nurodytos
-            "additionalProperties": False,   # Privaloma griežtam režimui
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### Įrankio kvietimo sugrįžtamoji eiga (vykdyti ir grąžinti rezultatus)
+### Įrankio iškvietimo ciklas (vykdyti ir grąžinti rezultatus)
 
-Kai modelis prašo įrankio kvietimo, naudokite `response.output` elementus + `function_call_output` — **ne** Chat Completions `role: assistant` + `role: tool` modelį.
+Kai modelis paprašo iškviesti įrankį, naudokite `response.output` elementus + `function_call_output` — **o ne** Chat Completions `role: assistant` + `role: tool` šabloną.
 
 ```python
 import json
@@ -619,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # Pridėti modelio function_call elementus į pokalbį
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # Vykdyti kiekvieną įrankį ir pridėti rezultatus
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -631,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # Gauti galutinį atsakymą su įrankių rezultatais
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Pavyzdžiai, kaip vykdyti kelių-šūvių (few-shot) įrankių kvietimus
+### Įrankio iškvietimo pavyzdžiai su keliais pavyzdžiais
 
-Pateikiant kelių-šūvių įrankio kvietimo pavyzdžius `input`, naudokite `function_call` ir `function_call_output` elementus. ID turi prasidėti `fc_`.
+Pateikdami įrankio iškvietimų pavyzdžius su keliais pavyzdžiais `input`, naudokite `function_call` ir `function_call_output` elementus. ID turi prasidėti `fc_`.
 
 ```python
 messages = [
@@ -663,7 +662,7 @@ messages = [
 ```
 
 ```python
-# Įmontuoto interneto paieškos pavyzdys
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -675,9 +674,9 @@ print(resp.output_text)
 
 ## Vaizdo įvestis
 
-Vaizdo turinio elementų tipas keičiasi iš `image_url` į `input_image` ir URL keičiasi iš įdėto objekto į plokščią eilutę.
+Vaizdo turinio elementų tipas keičiamas iš `image_url` į `input_image`, o URL pakeičiamas iš įdėto objekto į plokščią eilutę.
 
-### Vaizdo įvestis — prieš (Chat Completions)
+### Vaizdo įvestis — anksčiau (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -698,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### Vaizdo įvestis — po (Responses API, URL)
+### Vaizdo įvestis — vėliau (Responses API, URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -720,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### Vaizdo įvestis — po (Responses API, base64)
+### Vaizdo įvestis — vėliau (Responses API, base64)
 ```python
 import base64
 
@@ -750,19 +749,19 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> **Pagrindiniai pakeitimai**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (įdėtas objektas) → `"image_url": "..."` (plokščia eilutė — HTTPS URL arba `data:image/...;base64,...` duomenų URI), (3) `"type": "text"` → `"type": "input_text"`.
+> **Pagrindiniai pakeitimai**: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (įdėtas objektas) → `"image_url": "..."` (plokščia eilutė — HTTPS URL arba `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Microsoft Agent Framework (MAF) migracija
+## Microsoft Agent Framework (MAF) perkėlimas
 
-**Pirmiausia patikrinkite savo MAF versiją** — migracija priklauso nuo to, ar turite MAF 1.0.0+ versiją, ar ankstesnę pre-1.0.0 beta/rc.
+**Pirmiausia patikrinkite MAF versiją** — perkėlimo eiga priklauso nuo to, ar naudojate MAF 1.0.0+ versiją, ar ankstesnę nei 1.0.0 beta versiją/rc.
 
-Patikrinimui: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+Patikrinkite taip: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
 ### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
 
-MAF 1.0.0+ `OpenAIChatClient` **jau naudoja Responses API** — migracija nereikalinga.
+MAF 1.0.0+ versijoje `OpenAIChatClient` **jau naudoja Responses API** — perkelti nereikia.
 
-Jei kodų bazė naudoja senamadišką `OpenAIChatCompletionClient` (naudojantį `chat.completions.create`), pakeiskite jį į `OpenAIChatClient`:
+Jei kode naudojamas senasis `OpenAIChatCompletionClient` (kuris naudoja `chat.completions.create`), pakeiskite jį į `OpenAIChatClient`:
 
 Prieš:
 ```python
@@ -794,15 +793,15 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF versija prieš 1.0.0 (beta/rc versijos)
+### MAF versijos iki 1.0.0 (beta/rc leidimai)
 
-Ankstyvoje MAF versijoje, `OpenAIChatClient` naudojo Chat Completions. Atnaujinkite į `agent-framework-openai>=1.0.0`, kur `OpenAIChatClient` pagal numatytuosius nustatymus naudoja Responses API.
+MAF versijose iki 1.0.0 `OpenAIChatClient` naudojo Chat Completions. Atnaujinkite į `agent-framework-openai>=1.0.0` kur `OpenAIChatClient` pagal numatytuosius nustatymus naudoja Responses API.
 
-> **Pastaba**: `Agent`, `MCPStreamableHTTPTool` ir kitos MAF API išlieka nepakitusios — keičiasi tik kliento klasės importavimas ir kūrimas.
+> **Pastaba**: Objektas `Agent`, `MCPStreamableHTTPTool`, taip pat kitos MAF API lieka nepakitusios — keičiasi tik kliento klasės importas ir sukūrimas.
 
-## LangChain (`langchain-openai`) migracija
+## LangChain (`langchain-openai`) perkėlimas
 
-Pridėkite `use_responses_api=True` prie `ChatOpenAI()`. Taip pat atnaujinkite žinučių turinio pasiekimą iš `.content` į `.text`.
+Pridėkite `use_responses_api=True` prie `ChatOpenAI()`. Taip pat atnaujinkite pranešimo turinio prieigą iš `.content` į `.text`.
 
 Prieš:
 ```python
@@ -820,7 +819,7 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... agento kvietimas ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
@@ -842,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... agento kvietimas ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> **Pagrindiniai pakeitimai**: (1) konstruktoriuje `use_responses_api=True`, (2) `.content` → `.text` atsakymų žinutėse.
+> **Pagrindiniai pakeitimai**: (1) `use_responses_api=True` konstruktoriuje, (2) `.content` → `.text` atsakymo pranešimuose.
 
 ---
 

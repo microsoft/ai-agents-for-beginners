@@ -1,23 +1,23 @@
 # 🤝 Mga Enterprise Multi-Agent Workflow System (.NET)
 
-## 📋 Mga Layunin sa Pagkatuto
+## 📋 Mga Layunin sa Pag-aaral
 
-Ipinapakita ng notebook na ito kung paano bumuo ng mga sopistikadong multi-agent system na pang-enterprise gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API). Matututuhan mong i-orchestrate ang maraming espesyalisadong agent na nagtutulungan sa pamamagitan ng mga nakaayos na workflow, gamit ang mga enterprise feature ng .NET para sa mga solusyong handa nang gamitin sa produksyon.
+Ipinapakita ng notebook na ito kung paano bumuo ng mga sopistikadong multi-agent system na pang-enterprise gamit ang Microsoft Agent Framework sa .NET at Microsoft Foundry (Responses API). Matututuhan mong isaayos ang maraming espesyalisadong agent na nagtutulungan sa pamamagitan ng mga structured workflow, gamit ang mga enterprise feature ng .NET para sa mga solusyong handa na sa produksyon.
 
-**Mga Kakayahan ng Enterprise Multi-Agent na Bubuuin Mo:**
-- 👥 **Pagtutulungan ng mga Agent**: Koordinasyon ng mga agent na may type safety at compile-time validation
-- 🔄 **Orkestrasyon ng Workflow**: Deklaratibong depinisyon ng workflow gamit ang mga async pattern ng .NET
+**Mga Kakayahan ng Enterprise Multi-Agent na Buuin Mo:**
+- 👥 **Pagtutulungan ng mga Agent**: Koordinasyon ng mga agent na may type safety at pagpapatunay sa compile time
+- 🔄 **Orkestrasyon ng Workflow**: Deklaratibong pagtukoy ng workflow gamit ang mga async pattern ng .NET
 - 🎭 **Espesyalisasyon ng mga Tungkulin**: Mga personalidad at larangan ng kadalubhasaan ng mga agent na may mahigpit na pagtukoy ng uri
-- 🏢 **Integrasyon sa Enterprise**: Mga pattern na handa nang gamitin sa produksyon, may monitoring at paghawak ng error
+- 🏢 **Integrasyon sa Enterprise**: Mga pattern na handa na sa produksyon, na may pagsubaybay at pangangasiwa ng error
 
 ## ⚙️ Mga Kinakailangan at Pag-setup
 
-Tumatakbo sa loob ng proseso ang mga agent sa sample na ito. Tinatawag nila ang Responses API ng proyekto para sa inference ng modelo; hindi sila mga nakarehistrong bersyon ng agent sa Foundry. Minamarkahan ng mga naka-pin na SDK package ang ilang Responses at tool type bilang experimental; tahasang pinipili ng mga halimbawa na payagan ang mga diagnostic na iyon.
+Tumatakbo sa iisang proseso ang mga agent sa halimbawang ito. Tinatawag nila ang Responses API ng proyekto para sa inference ng modelo; hindi sila mga bersyon ng agent na nakarehistro sa Foundry. Itinatakda ng mga naka-pin na SDK package bilang eksperimental ang ilang uri ng Responses at tool; tahasang pinapahintulutan ng mga halimbawa ang mga diagnostic na iyon.
 
-**Kapaligiran sa Pag-develop:**
-- .NET 10 SDK o mas mataas
-- Visual Studio na may suporta sa .NET 10 o VS Code na may C# extension
-- Proyektong Microsoft Foundry na may deployment ng modelong sumusuporta sa Responses; mag-sign in gamit ang `az login`
+**Kapaligiran ng Pag-develop:**
+- .NET 10 SDK o mas bago
+- Visual Studio na sumusuporta sa .NET 10 o VS Code na may C# extension
+- Proyekto sa Microsoft Foundry na may deployment ng modelong sumusuporta sa Responses; mag-sign in gamit ang `az login`
 
 **Mga Kinakailangang NuGet Package:**
 ```xml
@@ -28,7 +28,7 @@ Tumatakbo sa loob ng proseso ang mga agent sa sample na ito. Tinatawag nila ang 
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Konpigurasyon ng kapaligiran** (mga variable ng shell o isang hindi sinusubaybayang `.env`):
+**Pag-configure ng kapaligiran** (mga variable ng shell o isang hindi sinusubaybayang `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -39,7 +39,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 Makikita ang kumpletong gumaganang code para sa araling ito sa kasamang C# file: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
-Para patakbuhin ang sample:
+Para patakbuhin ang halimbawa:
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -55,35 +55,35 @@ O gamit ang .NET CLI:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Ipinapakita ng Sample na Ito
+## Ipinapakita ng Halimbawang Ito
 
-Lumilikha ang multi-agent workflow system na ito ng serbisyo sa rekomendasyon ng paglalakbay sa hotel na may dalawang espesyalisadong agent:
+Gumagawa ang multi-agent workflow system na ito ng serbisyo ng mga rekomendasyon sa paglalakbay at hotel gamit ang dalawang espesyalisadong agent:
 
 1. **FrontDesk Agent**: Isang travel agent na nagbibigay ng mga rekomendasyon para sa mga aktibidad at lokasyon
-2. **Concierge Agent**: Sinusuri ang mga rekomendasyon upang matiyak na tunay at hindi pangturista ang mga karanasan
+2. **Concierge Agent**: Sinusuri ang mga rekomendasyon upang matiyak na tunay ang mga karanasan at hindi pangturista
 
 Nagtutulungan ang mga agent sa isang workflow kung saan:
 - Tinatanggap ng FrontDesk agent ang paunang kahilingan sa paglalakbay
-- Sinusuri at pinipino ng Concierge agent ang rekomendasyon
-- Nag-i-stream ng mga tugon ang workflow nang real-time
+- Sinusuri at pinagbubuti ng Concierge agent ang rekomendasyon
+- Nagpapadala ang workflow ng mga tugon nang real-time
 
 ## Mahahalagang Konsepto
 
 ### Koordinasyon ng mga Agent
-Ipinapakita ng sample ang koordinasyon ng mga agent na may type safety gamit ang Microsoft Agent Framework at compile-time validation.
+Ipinapakita ng halimbawa ang koordinasyon ng mga agent na may type safety gamit ang Microsoft Agent Framework, na may pagpapatunay sa compile time.
 
 ### Orkestrasyon ng Workflow
-Gumagamit ito ng deklaratibong depinisyon ng workflow at mga async pattern ng .NET upang ikonekta ang maraming agent sa isang pipeline.
+Gumagamit ito ng deklaratibong pagtukoy ng workflow at mga async pattern ng .NET upang pag-ugnayin ang maraming agent sa isang pipeline.
 
-### Mga Streaming na Tugon
-Ipinatutupad nito ang real-time na streaming ng mga tugon ng agent gamit ang mga async enumerable at arkitekturang pinapatakbo ng mga event.
+### Pag-stream ng mga Tugon
+Ipinatutupad nito ang real-time na pag-stream ng mga tugon ng agent gamit ang mga async enumerable at arkitekturang nakabatay sa mga event.
 
 ### Integrasyon sa Enterprise
-Ipinapakita nito ang mga pattern na handa nang gamitin sa produksyon, kabilang ang:
-- Konpigurasyon ng mga variable ng kapaligiran
+Nagpapakita ito ng mga pattern na handa na sa produksyon, kabilang ang:
+- Pag-configure ng mga variable ng kapaligiran
 - Ligtas na pamamahala ng mga kredensyal
-- Paghawak ng error
-- Asynchronous na pagproseso ng event
+- Pangangasiwa ng error
+- Asynchronous na pagproseso ng mga event
 
 ---
 

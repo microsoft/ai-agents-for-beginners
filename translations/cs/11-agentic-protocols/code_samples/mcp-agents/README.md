@@ -1,48 +1,48 @@
-# Budování systémů komunikace agent-agent pomocí MCP
+# Budování systémů komunikace agent–agent pomocí MCP
 
-> Tento příklad používá MCP Python SDK 2.3.0 k předvedení Streamable HTTP, aktualizací průběhu, vyžádání vstupu od člověka a úložiště událostí v paměti. Nepersistuje klientské relace po restartu procesu. Vzorkování iniciované serverem se nepoužívá; když server potřebuje obsah generovaný modelem, připojte přímo poskytovatele modelu.
+> Tento příklad používá MCP Python SDK 2.3.0 k předvedení Streamable HTTP, aktualizací průběhu, vyžádání vstupu od člověka a úložiště událostí v paměti. Po restartu procesu nepřetrvává relace klienta. Vzorkování iniciované serverem se nepoužívá; pokud server potřebuje obsah generovaný modelem, připojte přímo poskytovatele modelu.
 
-MCP poskytuje standardní způsob, jak hostitelé mohou připojovat nástroje a data. Tento příklad se zaměřuje na aktuální vzory SDK pro Streamable HTTP, oznámení o průběhu a vyžádání vstupu. Aktuální pokyny k integraci Agent Framework najdete v [migrační příručce MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
+MCP poskytuje standardní způsob, jak mohou hostitelské aplikace připojovat nástroje a data. Tento příklad se zaměřuje na aktuální vzory SDK pro Streamable HTTP, oznámení o průběhu a vyžádání vstupu. Aktuální pokyny k integraci s Agent Framework najdete v [příručce k migraci na MCP SDK 2.x](https://learn.microsoft.com/agent-framework/support/upgrade/migrate-to-mcp-2-x).
 
-Samostatný klient používá `ClientSession` k přímému předvedení callbacků průběhu a vyžádání vstupu na úrovni protokolu. To se liší od předávání nízkoúrovňové relace nástroji MCP Agent Framework; pro nástroje MCP spravované frameworkem použijte vysokoúrovňový životní cyklus `mcp.Client` popsaný v migrační příručce.
+Samostatný klient používá `ClientSession` k přímému předvedení zpětných volání průběhu a vyžádání vstupu na úrovni protokolu. To se liší od předání nízkoúrovňové relace nástroji MCP v Agent Framework; pro nástroje MCP spravované frameworkem použijte vysokoúrovňový `mcp.Client` životní cyklus popsaný v příručce k migraci.
 
-## Mylná představa o agentech a nástrojích
+## Mylná představa o agentech a/nástrojích
 
-S tím, jak stále více vývojářů zkoumá nástroje s agentním chováním (běží dlouhou dobu, mohou během vykonávání vyžadovat další vstup atd.), se často mylně předpokládá, že MCP je nevhodné především proto, že se rané příklady jeho primitivních nástrojů zaměřovaly na jednoduché vzory požadavek-odpověď.
+S tím, jak stále více vývojářů zkoumá nástroje s agentním chováním (které běží dlouhou dobu, mohou během provádění vyžadovat další vstup atd.), se často mylně předpokládá, že MCP je nevhodné především proto, že se rané příklady jeho primitivu nástrojů zaměřovaly na jednoduché vzory požadavek–odpověď.
 
-Nástroje MCP mohou podporovat dlouhotrvající agentní chování, pokud hostitel a server implementují příslušné funkce protokolu:
+Nástroje MCP mohou podporovat dlouhotrvající agentní chování, pokud hostitel i server implementují příslušné funkce protokolu:
 
-- **Streamování a částečné výsledky**: Aktualizace průběhu v reálném čase během vykonávání
-- **Opakované přehrávání událostí**: Server může pro podporované scénáře opětovného připojení poskytnout úložiště událostí; úložiště v tomto příkladu je v paměti a není trvalé.
+- **Streamování a částečné výsledky**: Aktualizace průběhu v reálném čase během provádění
+- **Přehrání událostí**: Server může pro podporované scénáře opětovného připojení poskytnout úložiště událostí; úložiště v tomto příkladu je v paměti a není trvalé.
 - **Trvalost**: Trvalé prostředky mohou uchovávat stav úlohy i po restartu serveru, pokud jsou podloženy trvalým úložištěm.
-- **Více tahů**: Vyžádání vstupu umožňuje serveru požádat o vstup člověka. Pokud je potřeba obsah generovaný modelem, zavolejte přímo poskytovatele, místo abyste začínali nové integrace vzorkování iniciovaného serverem.
+- **Více tahů**: Vyžádání vstupu umožňuje serveru požádat o lidský vstup. Pro obsah generovaný modelem volejte přímo poskytovatele místo zavádění nových integrací vzorkování iniciovaného serverem.
 
-Tyto funkce lze kombinovat a vytvářet tak komplexní agentní aplikace i aplikace s více agenty, vše nasazené nad protokolem MCP.
+Tyto funkce lze kombinovat a vytvářet tak komplexní agentní aplikace i aplikace s více agenty, které jsou všechny nasazeny nad protokolem MCP.
 
-Pro účely tohoto textu budeme agentem označovat „nástroj“ dostupný na serveru MCP. To předpokládá existenci hostitelské aplikace, která implementuje klienta MCP navazujícího relaci se serverem MCP a schopného agenta volat.
+Pro účely tohoto textu budeme za agenta považovat „nástroj“ dostupný na serveru MCP. To předpokládá existenci hostitelské aplikace, která implementuje klienta MCP, naváže relaci se serverem MCP a může agenta volat.
 
 ## Co dělá nástroj MCP „agentním“?
 
-Než se pustíme do implementace, stanovme si, jaké infrastrukturní funkce jsou potřeba pro podporu dlouhotrvajících agentů.
+Než se pustíme do implementace, ujasněme si, jaké infrastrukturní možnosti jsou potřeba k podpoře dlouhotrvajících agentů.
 
-> Agenta definujeme jako entitu, která dokáže pracovat autonomně po delší dobu a zvládat složité úlohy, jež mohou vyžadovat více interakcí nebo úprav na základě zpětné vazby v reálném čase.
+> Agenta definujeme jako entitu, která může po delší dobu pracovat autonomně a zvládat komplexní úlohy, jež mohou vyžadovat více interakcí nebo úpravy na základě zpětné vazby v reálném čase.
 
 ### 1. Streamování a částečné výsledky
 
-Tradiční vzory požadavek-odpověď nejsou pro dlouhotrvající úlohy vhodné. Agenti musí poskytovat:
+Tradiční vzory požadavek–odpověď pro dlouhotrvající úlohy nefungují. Agenti musí poskytovat:
 
 - Aktualizace průběhu v reálném čase
 - Průběžné výsledky
 
-**Podpora MCP**: Oznámení o aktualizacích prostředků umožňují streamovat částečné výsledky, vyžaduje to však pečlivý návrh, aby se předešlo konfliktům s modelem požadavek/odpověď JSON-RPC 1:1.
+**Podpora MCP**: Oznámení o aktualizaci prostředku umožňují streamovat částečné výsledky, vyžadují však pečlivý návrh, aby nedocházelo ke konfliktům s modelem požadavek/–odpověď 1:1 v JSON-RPC.
 
 | Funkce                    | Případ použití                                                                                                                                                                       | Podpora MCP                                                                                |
 | -------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------ |
-| Aktualizace průběhu v reálném čase | Uživatel požádá o migraci kódové základny. Agent streamuje průběh: „10 % – Analýza závislostí... 25 % – Převod souborů TypeScript... 50 % – Aktualizace importů...“          | ✅ Oznámení o průběhu                                                                  |
-| Částečné výsledky            | Úloha „Vygenerovat knihu“ streamuje částečné výsledky, např. 1) nástin dějové linky, 2) seznam kapitol, 3) každou dokončenou kapitolu. Hostitel může v kterékoli fázi výsledky prohlédnout, úlohu zrušit nebo změnit její směr. | ✅ Oznámení lze „rozšířit“ o částečné výsledky, viz návrhy v PR 383, 776 |
+| Aktualizace průběhu v reálném čase | Uživatel zadá úlohu migrace kódové základny. Agent streamuje průběh: „10 % – Analýza závislostí... 25 % – Převod souborů TypeScript... 50 % – Aktualizace importů...“          | ✅ Oznámení o průběhu                                                                  |
+| Částečné výsledky            | Úloha „Vygeneruj knihu“ streamuje částečné výsledky, například: 1) osnova dějové linie, 2) seznam kapitol, 3) každá dokončená kapitola. Hostitel může v kterékoli fázi výsledky prohlížet, úlohu zrušit nebo změnit její směr. | ✅ Oznámení lze „rozšířit“ o částečné výsledky; viz návrhy v PR 383 a 776 |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Obrázek 1:</strong> Diagram znázorňuje, jak agent MCP během dlouhotrvající úlohy streamuje do hostitelské aplikace aktualizace průběhu a částečné výsledky v reálném čase, což uživateli umožňuje sledovat vykonávání v reálném čase.
+<strong>Obrázek 1:</strong> Tento diagram znázorňuje, jak agent MCP během dlouhotrvající úlohy streamuje hostitelské aplikaci aktualizace průběhu a částečné výsledky v reálném čase, takže uživatel může sledovat provádění.
 </div>
 
 ```mermaid
@@ -63,21 +63,21 @@ sequenceDiagram
     Host-->>User: Complete
 ```
 
-### 2. Možnost obnovení
+### 2. Obnovení po přerušení
 
-Agenti musí zvládat přerušení sítě bez problémů:
+Agenti musí spolehlivě zvládat přerušení sítě:
 
-- Opětovné připojení po odpojení klienta
-- Pokračování od místa, kde skončili (opětovné doručení zpráv)
+- Znovu se připojit po (odpojení) klienta
+- Pokračovat tam, kde skončili (opětovné doručení zprávy)
 
-**Podpora MCP**: Streamable HTTP může znovu přehrát uložené události, pokud server poskytuje úložiště událostí. Úložiště `SimpleEventStore` v tomto repozitáři je v paměti, takže se jeho obsah při zastavení serveru ztratí. Příklady klientů SDK 2.x zde pokrývají aktivní připojení; nepersistují ID klientských relací ani neobnovují klientský proces po restartu.
+**Podpora MCP**: Streamable HTTP může přehrát uložené události, pokud server poskytne jejich úložiště. Úložiště v tomto repozitáři `SimpleEventStore` je v paměti, takže se jeho obsah při zastavení serveru ztratí. Příklady klienta SDK 2.x zde pokrývají aktivní připojení; neukládají ID relací klienta ani neobnovují klientský proces po restartu.
 
 | Funkce      | Případ použití                                                                                                                                                   | Podpora MCP                                                                |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| Opakované přehrávání událostí | Klient se znovu připojí, zatímco server stále běží, a požádá o události následující po uloženém ID události. | ✅ Streamable HTTP může přehrávat události, pokud je nakonfigurováno úložiště událostí; tento příklad používá úložiště v paměti. |
+| Přehrání událostí | Klient se znovu připojí, zatímco server stále běží, a vyžádá si události následující po uloženém ID události. | ✅ Streamable HTTP může přehrát události, pokud je nakonfigurováno úložiště událostí; tento příklad používá úložiště v paměti. |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Obrázek 2:</strong> Diagram znázorňuje vzor opakovaného přehrávání událostí na straně serveru. Úložiště v paměti v tomto příkladu nepřežije restart serveru a klient nepersistuje stav relace.
+<strong>Obrázek 2:</strong> Tento diagram znázorňuje vzor přehrání událostí na straně serveru. Úložiště v paměti použité v příkladu nepřežije restart serveru a klient neuchovává stav relace.
 </div>
 
 ```mermaid
@@ -103,22 +103,22 @@ sequenceDiagram
 
 Dlouhotrvající agenti potřebují trvalý stav:
 
-- Výsledky přežijí restart serveru
-- Stav lze načíst mimo pásmo
+- Výsledky se zachovají i po restartu serveru
+- Stav lze načíst nezávisle na původní relaci
 - Sledování průběhu napříč relacemi
 
-**Podpora MCP**: MCP nyní podporuje návratový typ odkazu na prostředek pro volání nástrojů. Jedním z možných současných vzorů je navrhnout nástroj, který vytvoří prostředek a okamžitě vrátí odkaz na něj. Nástroj může na úloze dále pracovat na pozadí a prostředek aktualizovat. Klient pak může zvolit, zda bude stav prostředku pravidelně načítat a získávat tak částečné nebo úplné výsledky (podle toho, jaké aktualizace prostředku server poskytuje), nebo se k prostředku přihlásí k odběru oznámení o aktualizacích.
+**Podpora MCP**: MCP nyní podporuje návratový typ volání nástroje s odkazem na prostředek. Jedním z možných vzorů je navrhnout nástroj, který vytvoří prostředek a okamžitě vrátí odkaz na něj. Nástroj může na úloze dál pracovat na pozadí a prostředek aktualizovat. Klient se pak může rozhodnout stav prostředku průběžně načítat a získávat částečné nebo úplné výsledky (podle toho, jaké aktualizace prostředku server poskytuje) nebo se přihlásit k odběru oznámení o jeho aktualizacích.
 
-Jedním omezením je, že pravidelné načítání prostředků nebo odebírání aktualizací může spotřebovávat prostředky a mít dopad při velkém měřítku. Existuje otevřený komunitní návrh (včetně #992), který zkoumá možnost zahrnout webhooky nebo spouštěče, jež může server zavolat a informovat klientskou/hostitelskou aplikaci o aktualizacích.
+Jedním omezením je, že načítání prostředků nebo odběr aktualizací mohou spotřebovávat prostředky a mít důsledky při velkém měřítku. Existuje otevřený komunitní návrh (včetně návrhu #992) který zkoumá možnost zahrnout webhooky nebo spouštěče, jež může server zavolat a upozornit tak klientskou/hostitelskou aplikaci na aktualizace.
 
 | Funkce    | Případ použití                                                                                                                                        | Podpora MCP                                                        |
 | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------ |
-| Trvalost | Server havaruje během úlohy migrace dat. Výsledky a průběh přežijí restart, klient může zkontrolovat stav a pokračovat z trvalého prostředku. | ✅ Odkazy na prostředky s trvalým úložištěm a oznámeními o stavu |
+| Trvalost | Server během úlohy migrace dat havaruje. Výsledky a průběh přežijí restart a klient může zkontrolovat stav a pokračovat pomocí trvalého prostředku. | ✅ Odkazy na prostředky s trvalým úložištěm a oznámeními o stavu |
 
-Dnes se běžně používá vzor, kdy nástroj vytvoří prostředek a okamžitě vrátí odkaz na něj. Nástroj může na úloze pracovat na pozadí, odesílat oznámení o prostředku, která slouží jako aktualizace průběhu nebo obsahují částečné výsledky, a podle potřeby aktualizovat obsah prostředku.
+Běžným vzorem je navrhnout nástroj, který vytvoří prostředek a okamžitě vrátí odkaz na něj. Nástroj může na úloze pracovat na pozadí, odesílat oznámení o prostředku, která slouží jako aktualizace průběhu nebo obsahují částečné výsledky, a podle potřeby aktualizovat obsah prostředku.
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Obrázek 3:</strong> Diagram ukazuje, jak agenti MCP využívají trvalé prostředky a oznámení o stavu k zajištění toho, aby dlouhotrvající úlohy přežily restart serveru. Klienti tak mohou kontrolovat průběh a načítat výsledky i po selhání.
+<strong>Obrázek 3:</strong> Tento diagram ukazuje, jak agenti MCP využívají trvalé prostředky a oznámení o stavu, aby dlouhotrvající úlohy přežily restart serveru a klienti mohli kontrolovat průběh a načítat výsledky i po selhání.
 </div>
 
 ```mermaid
@@ -143,22 +143,22 @@ sequenceDiagram
     Host-->>User: ✅ Complete
 ```
 
-### 4. Interakce ve více tazích
+### 4. Interakce s více tahy
 
-Agenti často potřebují během vykonávání další vstup:
+Agenti často potřebují během provádění další vstup:
 
 - Upřesnění nebo schválení od člověka
 - Pomoc AI při složitých rozhodnutích
 - Dynamické úpravy parametrů
 
-**Podpora MCP**: Vyžádání vstupu podporuje vstup od člověka. Migrační příručka Agent Framework nedoporučuje nové integrace vzorkování iniciovaného serverem; pokud je potřeba obsah generovaný AI, zavolejte přímo poskytovatele modelu ze serveru.
+**Podpora MCP**: Vyžádání vstupu podporuje lidský vstup. Příručka k migraci Agent Framework nedoporučuje zavádět nové integrace vzorkování MCP iniciovaného serverem; pokud je potřeba obsah generovaný AI, volejte model přímo od poskytovatele na straně serveru.
 
 | Funkce                 | Případ použití                                                                                                                                     | Podpora MCP                                           |
 | ----------------------- | -------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
-| Interakce ve více tazích | Agent pro rezervaci cestovních služeb požádá uživatele o potvrzení ceny před dokončením rezervace. | ✅ Vyžádání vstupu od člověka |
+| Interakce s více tahy | Agent pro rezervaci cestovních služeb si před dokončením transakce vyžádá od uživatele potvrzení ceny. | ✅ Vyžádání lidského vstupu |
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
-<strong>Obrázek 4:</strong> Diagram znázorňuje, jak může server MCP během vykonávání požádat o vstup člověka; volání modelu zůstávají odpovědností aplikace/poskytovatele.
+<strong>Obrázek 4:</strong> Tento diagram znázorňuje, jak může server MCP během provádění požádat o lidský vstup; volání modelu zůstávají odpovědností/poskytovatele aplikace.
 </div>
 
 ```mermaid
@@ -181,22 +181,22 @@ sequenceDiagram
 
 ## Implementace dlouhotrvajících agentů v MCP – přehled kódu
 
-Tento příklad používá MCP Python SDK 2.3.0 se Streamable HTTP. Předvádí oznámení o průběhu a vyžádání vstupu; server obsahuje také úložiště událostí v paměti, které ilustruje opakované přehrávání událostí. Interaktivní klient nepersistuje ID relací ani po restartu procesu neobnovuje relaci.
+Tento příklad používá MCP Python SDK 2.3.0 se Streamable HTTP. Předvádí oznámení o průběhu a vyžádání vstupu; server obsahuje také úložiště událostí v paměti, které ilustruje přehrávání událostí. Interaktivní klient neuchovává ID relací ani po restartu procesu nepokračuje.
 
 Konkrétně implementujeme server se dvěma hlavními nástroji agentů:
 
-- **Cestovní agent** – Simuluje službu rezervace cestovních služeb s potvrzením ceny prostřednictvím vyžádání vstupu
-- **Výzkumný agent** – Simuluje pracovní postup výzkumu a hlásí, že nevyhledává zdroje ani se nedotazuje modelu
+- **Agent pro cestování** - Simuluje službu rezervace cestovních služeb s potvrzením ceny prostřednictvím vyžádání vstupu
+- **Agent pro výzkum** - Simuluje výzkumný pracovní postup a uvádí, že neprohledává zdroje ani nevolá model
 
-Oba nástroje předvádějí aktualizace průběhu. Cestovní nástroj také prostřednictvím vyžádání vstupu požaduje potvrzení od člověka. Výzkumný nástroj se záměrně vyhýbá vzorkování iniciovanému serverem; produkční servery by měly přímo volat svého poskytovatele modelu.
+Oba nástroje předvádějí aktualizace průběhu. Nástroj pro cestování navíc žádá o potvrzení člověka prostřednictvím vyžádání vstupu. Výzkumný nástroj záměrně nepoužívá vzorkování iniciované serverem; produkční servery by měly volat přímo svého poskytovatele modelu.
 
 ### Klíčové koncepty implementace
 
-Následující části představují implementaci agenta na straně serveru a zpracování na straně hostitele pro jednotlivé funkce:
+Následující části ukazují implementaci agenta na straně serveru a zpracování na straně hostitelského klienta pro jednotlivé funkce:
 
 #### Streamování a aktualizace průběhu – stav úlohy v reálném čase
 
-Streamování umožňuje agentům poskytovat aktualizace průběhu dlouhotrvajících úloh v reálném čase a informovat uživatele o stavu úlohy a průběžných výsledcích.
+Streamování umožňuje agentům během dlouhotrvajících úloh poskytovat aktualizace průběhu v reálném čase a informovat uživatele o stavu úlohy a průběžných výsledcích.
 
 **Implementace serveru (agent odesílá oznámení o průběhu):**
 
@@ -219,11 +219,11 @@ result = await session.call_tool(
 )
 ```
 
-#### Vyžádání vstupu – požadavek na vstup od uživatele
+#### Vyžádání vstupu – žádost o vstup uživatele
 
-Vyžádání vstupu umožňuje agentům požadovat během vykonávání vstup od uživatele. To je nezbytné pro potvrzení, upřesnění nebo schválení během dlouhotrvajících úloh.
+Vyžádání vstupu umožňuje agentům požádat uživatele o vstup během provádění. Je to nezbytné pro potvrzení, upřesnění nebo schválení v průběhu dlouhotrvajících úloh.
 
-**Implementace serveru (agent požaduje potvrzení):**
+**Implementace serveru (agent žádá o potvrzení):**
 
 ```python
 # From server/server.py - Travel agent requesting price confirmation
@@ -240,7 +240,7 @@ elif elicit_result.action == "decline":
     booking_cancelled = True
 ```
 
-**Implementace klienta (hostitel poskytuje callback pro vyžádání vstupu):**
+**Implementace klienta (hostitel poskytuje zpětné volání pro vyžádání vstupu):**
 
 ```python
 # From client/client.py - Client handling elicitation requests
@@ -267,11 +267,11 @@ async with ClientSession(
 
 #### Volání modelu
 
-Výzkumný nástroj v tomto příkladu je ukázkou protokolu, nikoli výzkumníkem s AI: simuluje průběh a výslovně uvádí, že nevyhledával zdroje ani se nedotazoval modelu. Když server potřebuje obsah generovaný modelem, zavolá přímo nakonfigurovaného poskytovatele. Aktuální migrační příručka Agent Framework nedoporučuje nové integrace vzorkování MCP iniciovaného serverem.
+Výzkumný nástroj v tomto příkladu je ukázkou protokolu, nikoli výzkumníkem s AI: simuluje průběh a výslovně uvádí, že neprohledal zdroje ani nevolal model. Pokud server potřebuje obsah generovaný modelem, volejte přímo jeho nakonfigurovaného poskytovatele. Aktuální příručka k migraci Agent Framework nedoporučuje zavádět nové integrace vzorkování MCP iniciovaného serverem.
 
-#### Opakované přehrávání událostí pomocí úložiště událostí
+#### Přehrávání událostí pomocí úložiště událostí
 
-Server předává `EventStore` do `MCPServer.streamable_http_app`, aby transport mohl znovu přehrát uložené události. `SimpleEventStore` je uloženo v paměti a existuje pouze po dobu běhu serverového procesu. Klienti SDK 2.x v tomto příkladu nepersistují ID relací ani neobnovují relaci po restartu klientského procesu.
+Server předává `EventStore` do `MCPServer.streamable_http_app` aby transport mohl přehrát uložené události. `SimpleEventStore` je v paměti a existuje pouze po dobu běhu serverového procesu. Klienti SDK 2.x v tomto příkladu neuchovávají ID relací ani po restartu klientského procesu nepokračují.
 
 **Implementace úložiště událostí (server uchovává stav relace):**
 
@@ -324,9 +324,9 @@ event_store = SimpleEventStore()
 app = create_server_app(event_store)
 ```
 
-Hostitelská aplikace se může znovu připojit a požádat o opakované přehrání, pokud uchovává požadovaný stav transportu. Tento příklad záměrně neimplementuje perzistenci stavu na straně klienta; produkční aplikace by měly používat aktuální životní cyklus SDK a trvalé úložiště úloh, nikoli kopírovat zastaralý vzor se souborem tokenů.
+Hostitelská aplikace se může znovu připojit a vyžádat si přehrání, pokud uchovává potřebný stav transportu. Tento příklad záměrně neimplementuje uchovávání stavu na straně klienta; produkční aplikace by měly používat aktuální životní cyklus SDK a trvalé úložiště úloh, nikoli kopírovat zastaralý vzor se souborem tokenu.
 
-### Organizace kódu
+### Struktura kódu
 
 <div align="center" style="font-style: italic; font-size: 0.95em; margin-bottom: 0.5em;">
 <strong>Obrázek 5:</strong> Architektura systému agentů založeného na MCP
@@ -350,26 +350,26 @@ graph LR
 
 **Klíčové soubory:**
 
-- **`server/server.py`** – Server MCP s potvrzením cestovní rezervace, simulovaným výzkumem, aktualizacemi průběhu a volitelným ukládáním událostí
-- **`client/client.py`** – Interaktivní klient MCP SDK 2.x využívající aktuální rozhraní Streamable HTTP, průběhu a vyžádání vstupu
-- **`client/long_running_client.py`** – Neinteraktivní ukázka oznámení o průběhu
-- **`server/event_store.py`** – Implementace úložiště událostí v paměti a SQLite
+- **`server/server.py`** - Server MCP s potvrzováním cestovních rezervací, simulovaným výzkumem, aktualizacemi průběhu a volitelným úložištěm událostí
+- **`client/client.py`** - Interaktivní klient MCP SDK 2.x využívající aktuální rozhraní Streamable HTTP, průběhu a vyžádání vstupu
+- **`client/long_running_client.py`** - Neinteraktivní ukázka oznámení o průběhu
+- **`server/event_store.py`** - Implementace úložiště událostí v paměti a v SQLite
 
 ## Rozšíření na komunikaci více agentů v MCP
 
-Výše uvedenou implementaci lze rozšířit na systémy s více agenty tím, že se posílí schopnosti a rozsah hostitelské aplikace:
+Výše uvedenou implementaci lze rozšířit na systémy s více agenty tím, že se rozšíří schopnosti a rozsah hostitelské aplikace:
 
-- **Inteligentní rozklad úloh**: Hostitel analyzuje složité požadavky uživatele a rozděluje je na dílčí úlohy pro různé specializované agenty
-- **Koordinace více serverů**: Hostitel udržuje připojení k více serverům MCP, z nichž každý poskytuje jiné schopnosti agentů
-- **Správa stavu úloh**: Hostitel sleduje průběh více souběžných úloh agentů a spravuje závislosti i pořadí
-- **Odolnost a opakování pokusů**: Hostitel spravuje selhání, implementuje logiku opakování a přesměrovává úlohy, když jsou agenti nedostupní
-- **Syntéza výsledků**: Hostitel kombinuje výstupy od více agentů do ucelených konečných výsledků
+- **Inteligentní rozklad úloh**: Hostitel analyzuje složité požadavky uživatelů a rozděluje je na dílčí úlohy pro různé specializované agenty
+- **Koordinace více serverů**: Hostitel udržuje připojení k několika serverům MCP, z nichž každý nabízí jiné schopnosti agentů
+- **Správa stavu úloh**: Hostitel sleduje průběh několika souběžných úloh agentů, řídí jejich závislosti a pořadí
+- **Odolnost a opakování pokusů**: Hostitel spravuje selhání, implementuje logiku opakování pokusů a přesměrovává úlohy, když jsou agenti nedostupní
+- **Syntéza výsledků**: Hostitel kombinuje výstupy od více agentů do soudržných konečných výsledků
 
-Hostitel se z jednoduchého klienta mění v inteligentní orchestrátor, který koordinuje distribuované schopnosti agentů a přitom zachovává stejné základy protokolu MCP.
+Hostitel se mění z jednoduchého klienta na inteligentního orchestrátora, který koordinuje distribuované schopnosti agentů a přitom zachovává stejný základ v protokolu MCP.
 
 ## Závěr
 
-Nástroje MCP mohou poskytovat průběžné informace a požadovat vstup od uživatele, aniž by přebíraly odpovědnost hostitele za poskytovatele modelu. Stav klienta a serveru udržujte explicitní a pokud má úloha přežít restart procesu, použijte trvalé úložiště.
+Nástroje MCP mohou zpřístupňovat průběh a vyžádat si vstup uživatele, aniž by přebíraly odpovědnost hostitele za poskytovatele modelu. Jasně vymezte stav klienta/a serveru a použijte trvalé úložiště, pokud má úloha přežít restart procesu.
 
 ## Začínáme
 
@@ -387,29 +387,29 @@ python -m client.client --url http://127.0.0.1:8006/mcp
 
 **Dostupné příkazy v interaktivním režimu:**
 
-- `travel_agent` – Rezervovat cestu s potvrzením ceny prostřednictvím vyžádání vstupu
-- `research_agent` – Simulovat pracovní postup výzkumu (nevyhledávají se žádné zdroje ani model)
-- `list` – Zobrazit všechny dostupné nástroje
-- `help` – Zobrazit podrobnou nápovědu k příkazům
-- `quit` – Ukončit klienta
+- `travel_agent` - Rezervovat cestu s potvrzením ceny prostřednictvím vyžádání vstupu
+- `research_agent` - Simulovat výzkumný pracovní postup (neprohledávají se žádné zdroje ani nevolá model)
+- `list` - Zobrazit všechny dostupné nástroje
+- `help` - Zobrazit podrobnou nápovědu k příkazům
+- `quit` - Ukončit klienta
 
-Krátkou ukázku průběhu spusťte v jiném terminálu:
+Krátkou ukázku průběhu spustíte v dalším terminálu takto:
 
 ```bash
 python -m client.long_running_client --url http://127.0.0.1:8006/mcp
 ```
 
-Úložiště událostí v paměti se při zastavení serveru ztratí. Tento příklad po restartu procesu neobnoví klienta.
+Úložiště událostí v paměti se při zastavení serveru ztratí. Příklad po restartu procesu neobnoví klienta.
 
-### 2. Prozkoumejte a rozšiřte
+### 2. Prozkoumání a rozšíření
 
 - **Prozkoumejte příklady**: Podívejte se na tento [mcp-agents](https://github.com/victordibia/ai-tutorials/tree/main/MCP%20Agents)
 - **Připojte se ke komunitě**: Zapojte se do diskusí o MCP na GitHubu
-- **Experimentujte**: Začněte s jednoduchým nástrojem a přidejte oznámení o průběhu, vyžádání vstupu a koordinaci více agentů
+- **Experimentujte**: Začněte jednoduchým nástrojem a přidejte oznámení o průběhu, vyžádání vstupu a koordinaci více agentů
 
-To ukazuje, jak MCP umožňuje inteligentní chování agentů při zachování jednoduchosti založené na nástrojích.
+To ukazuje, jak MCP umožňuje inteligentní chování agentů a zároveň zachovává jednoduchost založenou na nástrojích.
 
-Celkově se specifikace protokolu MCP rychle vyvíjí; čtenářům se doporučuje prostudovat oficiální webovou stránku dokumentace, kde najdou nejnovější aktualizace - https://modelcontextprotocol.io/introduction
+Celkově se specifikace protokolu MCP rychle vyvíjí; čtenáře vybízíme, aby si nejnovější aktualizace ověřil na oficiálním webu dokumentace - https://modelcontextprotocol.io/introduction
 
 ---
 

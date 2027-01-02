@@ -1,12 +1,12 @@
-# Tesztinfrastruktúra áthelyezése
+# Tesztinfrastruktúra migrációja
 
-Amikor egy kódbázist átállítanak a Chat Completions API-ról a Responses API-ra, **a tesztek kiszámítható módon megszakadnak**. Ez a referencia bemutatja, mit kell javítani.
+Amikor egy kódbázist a Chat Completionsről a Responses API-ra migrálsz, **a tesztek előre látható módon elromlanak**. Ez az útmutató összefoglalja, mit kell javítani.
 
 ---
 
 ## Streaming válaszok mockolása (Python pytest)
 
-### Alap mock osztályok
+### Alapvető mock osztályok
 
 ```python
 class MockResponseEvent:
@@ -21,7 +21,7 @@ class AsyncResponseIterator:
         self.event_index = 0
         self.events = []
         for i, word in enumerate(answer.split(" ")):
-            # Őrizze meg a szóközöket: szúrjon be szóközt az első kivételével minden szó elé
+            # Preserve whitespace: prepend space to all words except the first
             if i > 0:
                 word = " " + word
             self.events.append(MockResponseEvent("response.output_text.delta", delta=word))
@@ -40,11 +40,11 @@ class AsyncResponseIterator:
 
 ### Mock válaszok irányítása az üzenet tartalma alapján
 
-Valós alkalmazások a prompt alapján különböző válaszokat adnak. Irányítsd az `input` alapján (nem az `messages` szerint):
+A valódi alkalmazások a prompttól függően különböző válaszokat adnak. Az útválasztás alapja legyen `input` (ne `messages`):
 
 ```python
 async def mock_acreate(*args, **kwargs):
-    # A responses API az 'input'-ot használja, nem a 'messages'-t
+    # Responses API uses 'input' not 'messages'
     last_message = kwargs.get("input", [])[-1]["content"]
     if last_message == "What is the capital of France?":
         return AsyncResponseIterator("The capital of France is Paris.")
@@ -56,7 +56,7 @@ async def mock_acreate(*args, **kwargs):
 
 ### Monkeypatch útvonalak
 
-| Ügyféltípus | Monkeypatch útvonal |
+| Kliens típusa | Monkeypatch útvonal |
 |-------------|------------------|
 | `AsyncOpenAI` | `openai.resources.responses.AsyncResponses.create` |
 | `OpenAI` (szinkron) | `openai.resources.responses.Responses.create` |
@@ -64,12 +64,12 @@ async def mock_acreate(*args, **kwargs):
 > **Előtte** (Chat Completions): `openai.resources.chat.AsyncCompletions.create`
 > **Utána** (Responses): `openai.resources.responses.AsyncResponses.create`
 
-### Teljes fixture példa
+### Teljes fixture-példa
 
 ```python
 @pytest.fixture
 def mock_openai_responses(monkeypatch):
-    # ... MockResponseEvent és AsyncResponseIterator osztályok itt ...
+    # ... MockResponseEvent and AsyncResponseIterator classes here ...
 
     async def mock_acreate(*args, **kwargs):
         last_message = kwargs.get("input", [])[-1]["content"]
@@ -83,24 +83,24 @@ def mock_openai_responses(monkeypatch):
 
 ---
 
-## 1. Mock fixture-ök frissítése
+## 1. A mock fixture-ök frissítése
 
-Cseréld a `ChatCompletionChunk` alapú mockokat a fenti `MockResponseEvent` / `AsyncResponseIterator` mintára. Fő változások:
+Cseréld le a `ChatCompletionChunk`alapú mockokat a fenti `MockResponseEvent` / `AsyncResponseIterator` mintára. Főbb változások:
 
 | Előtte (Chat Completions mock) | Utána (Responses mock) |
 |-------------------------------|------------------------|
 | `openai.types.chat.ChatCompletionChunk(...)` | `MockResponseEvent(event_type, delta)` |
 | `choices[0].delta.content` | `event.delta` |
-| `finish_reason="stop"` a chunk-ban | `event.type == "response.completed"` |
-| Azure-specifikus `prompt_filter_results` chunk | Teljes eltávolítás |
-| Azure-specifikus `content_filter_results` minden választáshoz | Teljes eltávolítás |
+| `finish_reason="stop"` a chunkban | `event.type == "response.completed"` |
+| Azure-specifikus `prompt_filter_results` chunk | Teljesen eltávolítandó |
+| Azure-specifikus `content_filter_results` választásonként | Teljesen eltávolítandó |
 | `kwargs.get("messages")` a mockban | `kwargs.get("input")` a mockban |
 
 ---
 
-## 2. Snapshot / golden fájlok frissítése
+## 2. A snapshot / golden fájlok frissítése
 
-Ha a teszt csomag snapshot tesztelést használ (pl. `pytest-snapshot`, syrupy vagy kézzel készített JSONL snapshotokat), a várt kimenet formája megváltozik:
+Ha a tesztcsomag snapshottesztelést használ (például `pytest-snapshot`, syrupy-t vagy kézzel készített JSONL snapshotokat), akkor a várt kimeneti forma megváltozik:
 
 **Előtte** (Chat Completions streaming JSONL):
 ```jsonl
@@ -116,42 +116,42 @@ Ha a teszt csomag snapshot tesztelést használ (pl. `pytest-snapshot`, syrupy v
 {"delta": {"content": null}, "finish_reason": "stop"}
 ```
 
-Az új forma lényegesen egyszerűbb — nincs `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`, vagy `content_filter_results` mező. Frissítsd vagy generáld újra az összes snapshot fájlt.
+Az új forma sokkal egyszerűbb — nincs benne `function_call`, `refusal`, `role`, `tool_calls`, `index`, `logprobs`vagy `content_filter_results` mező. Frissítsd vagy generáld újra az összes snapshotfájlt.
 
-> **Tipp**: Futtasd a teszteket a `--snapshot-update` (pytest-snapshot) vagy `--update-snapshots` (syrupy) opciókkal a migráció után az automatikus frissítéshez.
+> **Tipp**: Futtasd a teszteket a `--snapshot-update` (pytest-snapshot) vagy a `--update-snapshots` (syrupy) használatával a migráció után, hogy automatikusan újrageneráld őket.
 
 ---
 
-## 3. Teszt állítások frissítése
+## 3. A tesztállítások frissítése
 
-Gyakori állításbontások:
+Gyakori problémák a tesztállításoknál:
 
-| Régi állítás | Probléma | Új állítás |
+| Régi tesztállítás | Probléma | Új tesztállítás |
 |--------------|---------|---------------|
-| `client._azure_ad_token_provider is not None` | Az `AsyncOpenAI`-nak nincs `_azure_ad_token_provider` attribútuma | `isinstance(client, AsyncOpenAI)` és `"/openai/v1/" in str(client.base_url)` |
-| `client.api_version == "2024-..."` | Nincs `api_version` az `OpenAI`/`AsyncOpenAI`-n | Teljes eltávolítás |
-| `isinstance(client, AsyncAzureOpenAI)` | Ügyféltípus változott | `isinstance(client, AsyncOpenAI)` |
+| `client._azure_ad_token_provider is not None` | `AsyncOpenAI` nem rendelkezik `_azure_ad_token_provider` attribútummal | `isinstance(client, AsyncOpenAI)` és `"/openai/v1/" in str(client.base_url)` |
+| `client.api_version == "2024-..."` | Nincs `api_version` a következőn: `OpenAI`/`AsyncOpenAI` | Teljesen eltávolítandó |
+| `isinstance(client, AsyncAzureOpenAI)` | A kliens típusa megváltozott | `isinstance(client, AsyncOpenAI)` |
 
 ---
 
-## 4. Környezeti változók frissítése a teszt fixture-ökben
+## 4. A környezeti változók frissítése a teszt-fixture-ökben
 
-A tesztek gyakran állítanak be környezeti változókat `monkeypatch.setenv` segítségével. Frissítsd ezeket:
+A tesztek gyakran környezeti változókat állítanak be a következővel: `monkeypatch.setenv`. Ezeket frissítsd:
 
 | Régi környezeti változó | Új környezeti változó | Megjegyzések |
 |-------------|-------------|-------|
-| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Standard Azure Identity SDK konvenció |
-| `AZURE_OPENAI_VERSION` | Eltávolítva | Nincs szükség `api_version`-re |
-| `AZURE_OPENAI_API_VERSION` | Eltávolítva | Nincs szükség `api_version`-re |
-| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Marad (még szükséges a `base_url`-hez) |
-| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Marad (telepítés neve a `model` paraméterhez) |
+| `AZURE_OPENAI_CLIENT_ID` | `AZURE_CLIENT_ID` | Az Azure Identity SDK szokásos konvenciója |
+| `AZURE_OPENAI_VERSION` | Eltávolítandó | Nincs `api_version` szükség |
+| `AZURE_OPENAI_API_VERSION` | Eltávolítandó | Nincs `api_version` szükség |
+| `AZURE_OPENAI_ENDPOINT` | `AZURE_OPENAI_ENDPOINT` | Megtartandó (továbbra is szükséges a következőhöz: `base_url`) |
+| `AZURE_OPENAI_CHAT_DEPLOYMENT` | `AZURE_OPENAI_CHAT_DEPLOYMENT` | Megtartandó (a következőhöz tartozó deployment name `model` paraméter) |
 
 ---
 
-## 5. Keress teszt kódot, amely áthelyezést igényel
+## 5. Keresd meg a migrálandó tesztkódokat
 
 ```bash
-# Tesztre jellemző régi minták
+# Test-specific legacy patterns
 rg "ChatCompletionChunk" tests/
 rg "AsyncCompletions\.create" tests/
 rg "chat\.completions" tests/

@@ -1,68 +1,68 @@
-# 🔍 Istraživanje okvira Microsoft Agent Framework – osnovni agent (.NET)
+# 🔍 Istraživanje Microsoft Agent Frameworka – osnovni agent (.NET)
 
 ## 📋 Ciljevi učenja
 
-Ovaj primjer istražuje temeljne koncepte okvira Microsoft Agent Framework kroz implementaciju osnovnog agenta u .NET-u. Naučit ćete osnovne obrasce agentskog rada i razumjeti kako inteligentni agenti rade u pozadini koristeći C# i ekosustav .NET.
+U ovom se primjeru istražuju temeljni koncepti okvira Microsoft Agent Framework kroz implementaciju osnovnog agenta u .NET-u. Naučit ćete osnovne agentske obrasce i razumjeti kako inteligentni agenti funkcioniraju u pozadini pomoću jezika C# i ekosustava .NET.
 
 ### Što ćete otkriti
 
-- 🏗️ **Arhitektura agenta**: Razumijevanje osnovne strukture AI agenata u .NET-u
-- 🛠️ **Integracija alata**: Kako agenti koriste vanjske funkcije za proširenje mogućnosti  
-- 💬 **Tijek razgovora**: Upravljanje razgovorima u više izmjena i kontekstom pomoću upravljanja sesijama
+- 🏗️ **Arhitektura agenta**: Razumijevanje osnovne strukture agenata umjetne inteligencije u .NET-u
+- 🛠️ **Integracija alata**: Kako agenti upotrebljavaju vanjske funkcije za proširenje svojih mogućnosti  
+- 💬 **Tijek razgovora**: Upravljanje višekružnim razgovorima i kontekstom pomoću upravljanja sesijama
 - 🔧 **Obrasci konfiguracije**: Najbolje prakse za postavljanje i upravljanje agentima u .NET-u
 
 ## 🎯 Obrađeni ključni koncepti
 
 ### Načela agentskih okvira
 
-- **Autonomija**: Kako agenti donose samostalne odluke pomoću apstrakcija za AI u .NET-u
-- **Reaktivnost**: Reagiranje na promjene u okruženju i korisničke unose
+- **Autonomija**: Kako agenti donose neovisne odluke pomoću .NET apstrakcija umjetne inteligencije
+- **Reaktivnost**: Odgovaranje na promjene u okruženju i korisničke unose
 - **Proaktivnost**: Preuzimanje inicijative na temelju ciljeva i konteksta
-- **Društvena sposobnost**: Interakcija prirodnim jezikom putem agentskih sesija
+- **Društvena sposobnost**: Interakcija prirodnim jezikom putem sesija agenata
 
 ### Tehničke komponente
 
-- **AIAgent**: Osnovna orkestracija agenta i upravljanje razgovorima (.NET)
-- **Funkcije alata**: Proširivanje mogućnosti agenta pomoću metoda i atributa C#
-- **Integracija s Microsoft Foundryjem**: Korištenje jezičnih modela putem API-ja Microsoft Foundry Responses
+- **AIAgent**: Temeljna orkestracija agenata i upravljanje razgovorima (.NET)
+- **Funkcije alata**: Proširivanje mogućnosti agenata pomoću C# metoda i atributa
+- **Integracija s Microsoft Foundryjem**: Korištenje jezičnih modela putem API-ja Responses za Microsoft Foundry
 - **Sigurna konfiguracija**: Upravljanje krajnjim točkama na temelju okruženja
 
 ## 🔧 Tehnološki skup
 
-### Osnovne tehnologije
+### Temeljne tehnologije
 
 - Microsoft Agent Framework (.NET)
-- Integracija s Microsoft Foundryjem (Responses API)
+- Microsoft Foundry (API Responses) integracija
 - Obrasci klijenta Azure.AI.Projects
-- Konfiguracija na temelju okruženja iz okruženja procesa
+- Konfiguracija na temelju varijabli procesnog okruženja
 
-### Mogućnosti agenta
+### Mogućnosti agenata
 
 - Razumijevanje i generiranje prirodnog jezika
-- Pozivanje funkcija i korištenje alata pomoću atributa C#
-- Odgovori svjesni konteksta uz sesije razgovora
+- Pozivanje funkcija i upotreba alata s C# atributima
+- Odgovori prilagođeni kontekstu putem sesija razgovora
 - Proširiva arhitektura s obrascima ubrizgavanja ovisnosti
 
 ## 📚 Usporedba okvira
 
 Ovaj primjer prikazuje pristup okvira Microsoft Agent Framework u usporedbi s drugim agentskim okvirima:
 
-| Značajka | Microsoft Agent Framework | Ostali okviri |
+| Značajka | Microsoft Agent Framework | Drugi okviri |
 |---------|-------------------------|------------------|
-| **Integracija** | Izvorni ekosustav Microsofta | Različita kompatibilnost |
-| **Jednostavnost** | Čist i intuitivan API | Često složeno postavljanje |
-| **Proširivost** | Jednostavna integracija alata | Ovisi o okviru |
-| **Spremnost za poduzeća** | Izgrađen za produkciju | Razlikuje se ovisno o okviru |
+| **Integracija** | Izvorni ekosustav Microsofta | Raznolika kompatibilnost |
+| **Jednostavnost** | Čist API intuitivan za upotrebu | Često složeno postavljanje |
+| **Proširivost** | Jednostavna integracija alata | Ovisno o okviru |
+| **Spremnost za poduzeća** | Izgrađeno za produkciju | Razlikuje se ovisno o okviru |
 
 ## 🚀 Početak rada
 
-Agenti u ovom primjeru izvode se unutar procesa. Pozivaju Responses API projekta radi izvođenja zaključivanja modela; nisu registrirane verzije agenata u Foundryju. Prikvačeni SDK paketi označavaju neke vrste Responses i alata kao eksperimentalne; primjeri izričito dopuštaju ta dijagnostička upozorenja.
+Agenti u ovom primjeru pokreću se unutar procesa. Za izvođenje zaključivanja modela pozivaju Responses API projekta; nisu registrirane verzije agenata u Foundryju. Fiksirane verzije SDK paketa označavaju neke vrste Responses i alata kao eksperimentalne; primjeri izričito pristaju na te dijagnostičke poruke.
 
 ### Preduvjeti
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) ili noviji
-- [Pretplata na Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry i implementacijom modela koja podržava Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se pomoću `az login`
+- Pretplata na [Azure](https://azure.microsoft.com/free/) s projektom Microsoft Foundry i implementacijom modela koja podržava Responses
+- Alat [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — prijavite se pomoću `az login`
 
 ### Obavezne varijable okruženja
 
@@ -84,7 +84,7 @@ az login
 
 ### Primjer koda
 
-Za pokretanje primjera koda,
+Da biste pokrenuli primjer koda,
 
 ```bash
 # zsh/bash
@@ -92,28 +92,28 @@ chmod +x ./02-dotnet-agent-framework.cs
 ./02-dotnet-agent-framework.cs
 ```
 
-Ili pomoću sučelja dotnet CLI:
+Ili pomoću dotnet CLI-ja:
 
 ```bash
 dotnet run ./02-dotnet-agent-framework.cs
 ```
 
-Cjelovit kod potražite u datoteci [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs).
+Pogledajte [`02-dotnet-agent-framework.cs`](../../../../02-explore-agentic-frameworks/code_samples/02-dotnet-agent-framework.cs) za cijeli kôd.
 
 ## 🎓 Ključne napomene
 
-1. **Arhitektura agenta**: Microsoft Agent Framework pruža čist, tipski siguran pristup izradi AI agenata u .NET-u
-2. **Integracija alata**: Funkcije ukrašene atributima `[Description]` postaju dostupni alati za agenta
-3. **Kontekst razgovora**: Upravljanje sesijama omogućuje razgovore u više izmjena uz potpunu svjesnost konteksta
-4. **Upravljanje konfiguracijom**: Varijable okruženja i sigurno rukovanje vjerodajnicama slijede najbolje prakse za .NET
-5. **Microsoft Foundry Responses API**: Agent koristi Microsoft Foundry Responses API putem SDK-a Azure.AI.Projects
+1. **Arhitektura agenta**: Microsoft Agent Framework pruža čist i tipski siguran pristup izradi agenata umjetne inteligencije u .NET-u
+2. **Integracija alata**: Funkcije označene atributima `[Description]` postaju dostupni alati agentu
+3. **Kontekst razgovora**: Upravljanje sesijama omogućuje višekružne razgovore uz potpuno razumijevanje konteksta
+4. **Upravljanje konfiguracijom**: Varijable okruženja i sigurno rukovanje vjerodajnicama u skladu su s najboljim praksama za .NET
+5. **API Responses za Microsoft Foundry**: Agent upotrebljava API Responses za Microsoft Foundry putem SDK-a Azure.AI.Projects
 
 ## 🔗 Dodatni resursi
 
 - [Dokumentacija za Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
 - [SDK-ovi za Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET aplikacije s jednom datotekom](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

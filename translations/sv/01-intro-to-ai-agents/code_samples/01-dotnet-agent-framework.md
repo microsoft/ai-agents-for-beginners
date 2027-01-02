@@ -2,14 +2,14 @@
 
 ## 📋 Scenarioöversikt
 
-Det här exemplet visar hur du bygger en intelligent reseplaneringsagent med Microsoft Agent Framework för .NET. Agenten kan automatiskt skapa personliga resplaner för dagsutflykter till slumpmässigt utvalda resmål runt om i världen.
+Det här exemplet visar hur du kan skapa en intelligent reseplaneringsagent med Microsoft Agent Framework för .NET. Agenten kan automatiskt skapa personligt anpassade dagsutflyktsplaner för slumpmässigt valda resmål runt om i världen.
 
-### Huvudfunktioner:
+### Viktiga funktioner:
 
-- 🎲 **Val av slumpmässigt resmål**: Använder ett anpassat verktyg för att välja semesterresmål
+- 🎲 **Slumpmässigt val av resmål**: Använder ett anpassat verktyg för att välja semesterresmål
 - 🗺️ **Intelligent reseplanering**: Skapar detaljerade resplaner dag för dag
-- 🔄 **Strömning i realtid**: Stöder både omedelbara svar och strömmade svar
-- 🛠️ **Integrering av anpassade verktyg**: Visar hur du utökar agentens funktioner
+- 🔄 **Strömning i realtid**: Stöder både omedelbara svar och strömmande svar
+- 🛠️ **Integration av anpassade verktyg**: Visar hur du kan utöka agentens funktioner
 
 ## 🔧 Teknisk arkitektur
 
@@ -18,16 +18,16 @@ Det här exemplet visar hur du bygger en intelligent reseplaneringsagent med Mic
 - **Microsoft Agent Framework**: Den senaste .NET-implementeringen för utveckling av AI-agenter
 - **Microsoft Foundry (Responses API)**: Använder Microsoft Foundrys Responses API för modellinferens
 - **Azure Identity**: Säker inloggning via `AzureCliCredential` (`az login`)
-- **Säker konfiguration**: Hantering av slutpunkter baserad på miljövariabler
+- **Säker konfiguration**: Hantering av slutpunkter baserad på miljön
 
-### Huvudkomponenter
+### Viktiga komponenter
 
-1. **AIAgent**: Agentens huvudsakliga orkestrerare som hanterar konversationsflödet
-2. **Anpassade verktyg**: Funktionen `GetRandomDestination()` är tillgänglig för agenten
+1. **AIAgent**: Den centrala agentorkestreraren som hanterar konversationsflödet
+2. **Anpassade verktyg**: `GetRandomDestination()` funktion som är tillgänglig för agenten
 3. **Responses-klient**: Konversationsgränssnitt baserat på Microsoft Foundry Responses
 4. **Stöd för strömning**: Funktioner för att generera svar i realtid
 
-### Integreringsmönster
+### Integrationsmönster
 
 ```mermaid
 graph LR
@@ -46,7 +46,7 @@ Agenterna i det här exemplet körs i processen. De anropar projektets Responses
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) eller senare
 - En [Azure-prenumeration](https://azure.microsoft.com/free/) med ett Microsoft Foundry-projekt och en modelldistribution som stöder Responses
-- [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logga in med `az login`
+- Azure [CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — logga in med `az login`
 
 ### Obligatoriska miljövariabler
 
@@ -68,7 +68,7 @@ az login
 
 ### Exempelkod
 
-Så här kör du kodexemplet:
+Så här kör du kodexemplet,
 
 ```bash
 # zsh/bash
@@ -86,17 +86,17 @@ Se [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_sampl
 
 ## 🎓 Viktiga slutsatser
 
-1. **Agentarkitektur**: Microsoft Agent Framework erbjuder ett tydligt, typsäkert sätt att bygga AI-agenter i .NET
-2. **Verktygsintegrering**: Funktioner som dekoreras med attributet `[Description]` blir tillgängliga verktyg för agenten
-3. **Konfigurationshantering**: Miljövariabler och säker hantering av autentiseringsuppgifter följer .NET:s bästa praxis
-4. **Microsoft Foundry Responses API**: Agenten använder Microsoft Foundry Responses API via Azure.AI.Projects SDK
+1. **Agentarkitektur**: Microsoft Agent Framework erbjuder ett tydligt, typsäkert sätt att skapa AI-agenter i .NET
+2. **Verktygsintegration**: Funktioner som dekorerats med `[Description]` attribut blir tillgängliga verktyg för agenten
+3. **Konfigurationshantering**: Miljövariabler och säker hantering av autentiseringsuppgifter följer bästa praxis för .NET
+4. **Microsoft Foundry Responses API**: Agenten använder Microsoft Foundrys Responses API via SDK:t Azure.AI.Projects
 
 ## 🔗 Ytterligare resurser
 
 - [Dokumentation för Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
 - [Microsoft Foundry SDK:er](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [.NET-appar med en enda fil](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [Enfilsappar för .NET](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

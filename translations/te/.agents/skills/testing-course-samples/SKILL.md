@@ -1,80 +1,101 @@
 ---
 name: testing-course-samples
 ---
-# కోర్సు నమూనాలను పరీక్షించడం  
+# కోర్సు నమూనాలను పరీక్షించడం
 
-పాఠం నోట్‌బుక్స్ మరియు కోడ్ నమూనాలు ఒక లైవ్  
-Microsoft Foundry / Azure OpenAI సెటప్‌పై నడవడం సరిచూడండి. ఈ రిపోలో  
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) వద్ద ఒక రన్నర్ అందించేందున  
-అది ప్రతి Python నోట్‌బుక్‌ను హెడ్లెస్‌ గా అమలు చేసి PASS/FAIL మ్యాట్రిక్స్‌ను ప్రింట్ చేస్తుంది.  
+పాఠ్య నోట్‌బుక్‌లు మరియు కోడ్ నమూనాలు ప్రత్యక్ష
+Microsoft Foundry / Azure OpenAI సెటప్‌తో పనిచేస్తున్నాయో ధృవీకరించండి. ఈ రిపోజిటరీలో ఒక రన్నర్ ఉంది:
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) అది
+ప్రతి Python నోట్‌బుక్‌ను హెడ్‌లెస్‌గా అమలు చేసి PASS/FAIL మ్యాట్రిక్స్‌ను ముద్రిస్తుంది.
 
-## ఎప్పుడు ఉపయోగించాలి  
-- "నా Azure సబ్‌స్క్రిప్షన్‌పై అన్ని నోట్‌బుక్స్ / నమూనాలను సరిచూడండి."  
-- "ప్యాకేజీలను అప్‌గ్రేడ్ చేసిన తర్వాత లేదా మోడల్స్ మార్చిన తర్వాత కోర్సును స్మోక్-టెస్ట్ చేయండి."  
-- "ఎలాంటి పాఠాలు ఇంకా లైవ్‌లో PASS / FAIL అవుతున్నాయి?"  
+## ఎప్పుడు ఉపయోగించాలి
+- "నా Azure సబ్‌స్క్రిప్షన్‌కు వ్యతిరేకంగా అన్ని నోట్‌బుక్ / నమూనాలను ధృవీకరించాలి."
+- "ప్యాకేజీలను అప్‌గ్రేడ్ చేసిన తర్వాత లేదా మోడళ్లను మార్చిన తర్వాత కోర్సును స్మోక్-టెస్ట్ చేయాలి."
+- "ప్రత్యక్షంగా ఏ పాఠాలు విజయవంతమవుతున్నాయి, / విఫలమవుతున్నాయి?"
 
-AI స్మోక్ టెస్ట్ GitHub ఆక్షన్ (deploy చేసిన వాటిని సరిచూసే) కోసం దీన్ని ఉపయోగించకండి.  
-హోస్టెడ్ ఏజెంట్లు — చూడండి [`tests/README.md`](../../../tests/README.md)). ఈ నైపుణ్యం
-నోటుబుక్స్‌ను స్థానికంగా నడిపిస్తుంది.
+దీన్ని **ఉపయోగించవద్దు** నియోగించిన హోస్ట్ చేసిన ఏజెంట్‌లను ధృవీకరించే AI Smoke Test GitHub Action కోసం (ధృవీకరించే *నియోగించిన*
+హోస్ట్ చేసిన ఏజెంట్‌లు — చూడండి [`tests/README.md`](../../../tests/README.md)). ఈ స్కిల్
+నోట్‌బుక్‌లను స్థానికంగా అమలు చేస్తుంది.
 
 ## ముందస్తు అవసరాలు (ముందుగా తనిఖీ చేయండి)
+Python‌ను ప్రారంభించే ముందు లేదా డిపెండెన్సీలను ఇన్‌స్టాల్ చేసే ముందు, రన్నర్‌ను మరియు మీరు అమలు చేయాలనుకుంటున్న ప్రతి నోట్‌బుక్‌లోని
+విషయాలను సమీక్షించండి. ఎంపికను ప్రివ్యూ చేయడానికి `-List` ఉపయోగించండి
+Python‌ను ప్రారంభించకుండా. సమీక్షించని PR బ్రాంచ్‌లు లేదా తారుమారు చేసిన క్లోన్‌లను క్రెడెన్షియల్‌లు ఉన్న వాతావరణంలో అమలు చేయవద్దు
+.
+
 1. **Python 3.12+** కోర్సు డిపెండెన్సీలతో: `python -m pip install -r requirements.txt`
-   అదనంగా ఎగ్జిక్యూటర్: `python -m pip install nbconvert ipykernel`.
-2. **`.env` రిపో రూట్ వద్ద** (నకలు చేయండి [`.env.example`](../../../../../.env.example)) కనీసం:
-   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry ప్రాజెక్టు ఎండ్పాయింట్
+   అలాగే ఎగ్జిక్యూటర్‌తో: `python -m pip install nbconvert ipykernel`.
+2. **`.env` రిపోజిటరీ రూట్‌లో** (దీని నుంచి కాపీ చేయండి [`.env.example`](../../../../../.env.example)) కనీసం వీటితో:
+   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry ప్రాజెక్ట్ ఎండ్‌పాయింట్
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — ఒక డిప్రిస్కేటెడ్ కాకపోయిన డిప్లాయ్‌మెంట్ (ఉదాహరణకు `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — నిలిపివేయని డిప్లాయ్‌మెంట్ (ఉదా. `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) మరియు `AZURE_OPENAI_DEPLOYMENT`
-     ప్రత్యక్షంగా Azure OpenAI ని పిలుస్తున్న పాఠాలు కోసం (పాఠం 06, 02-azure-openai, 14 handoff/human-loop).
-3. **`az login`** పూర్తి చేయాలి — నమూనాలు `AzureCliCredential` తో ధృవీకరించబడతాయి (Entra ID, కీ లేకుండా).
-4. మోడల్ డిప్లాయ్‌మెంట్ ఉన్నట్లు నిర్ధారించుకోండి:
+     Azure OpenAIని నేరుగా పిలిచే పాఠాల కోసం (Lesson 06, 02-azure-openai, 14 handoff/human-loop).
+3. **`az login`** పూర్తయింది — నమూనాలు దీనితో ప్రామాణీకరించబడతాయి `AzureCliCredential` (Entra ID, కీ అవసరం లేకుండా).
+4. మోడల్ డిప్లాయ్‌మెంట్ ఉందో లేదో ధృవీకరించండి:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## ధృవీకరణ నడుపుట
+## ధృవీకరణను అమలు చేయడం
 ```powershell
-# All Python notebooks (skips .NET, .venv, site-packages, translations, skill assets)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# A single lesson, with a longer per-cell timeout
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Just list what would run (no execution)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Explicit interpreter (if `python` is not on PATH, e.g. Windows Store alias)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
-స్క్రిప్ట్ నడిపించిన ప్రతిలిపులను, ప్రతి-నోటుబుక్ లాగ్‌లను మరియు `results.json` ను
-`$env:TEMP\aiab-nbval` లో రాస్తుంది మరియు విఫలాల సంఖ్యతో బయటకు వస్తుంది.
+లేకపోతే అమలు విఫలమవుతుంది `-TrustSelectedNotebooks` మరియు ఎంపిక
+(`-Filter`, `-Only`, లేదా `-All`). `-All` ఎంపిక ఫిల్టర్‌లతో కలపలేము.
+ఫిల్టర్‌లు సౌలభ్యం కోసం ఎంపిక సాధనాలు మాత్రమే; భద్రతా హద్దులు కావు. విస్తృత వైల్డ్‌కార్డ్‌లు కొత్తగా జోడించిన నోట్‌బుక్‌లను
+కూడా చేర్చవచ్చు. ఫైల్ పేర్లనే కాక, ఎంపికైన విషయాలను కూడా సమీక్షించండి.
 
-తాత్కాలిక విఫలతలు (షేర్ చేసిన సబ్‌స్క్రిప్షన్ HTTP 429 రేట్ పరిమితులు, ఒక సారి ఒకసారి
-`AzureCliCredential` టోకెన్ సమస్య లేదా టైమౌట్) స్వయంచాలకంగా మళ్లీ ప్రయత్నిస్తాయి
-(`-Retries`, డిఫాల్ట్ 2, `-RetryDelaySeconds` బ్యాకాఫ్‌తో, డిఫాల్ట్ 20). ఒక
-మోడల్ డిప్లాయ్‌మెంట్ తరచూ 429 స్రవిస్తుంటే, సబ్‌స్క్రిప్షన్ యొక్క GlobalStandard
-TPM క్వోటాను (`az cognitiveservices usage list -l <region>`) తనిఖీ చేయండి — ఒకే డిప్లాయ్‌మెంట్ సామర్థ్యాన్ని పెంచడము సహాయపడదు جڏهن *సబ్‌స్క్రిప్షన్* క్వోటా పూర్తవుతుంది.
+విశ్వసనీయతను అంగీకరించే ప్రకటన **సాండ్‌బాక్స్ కాదు**, సంతకం తనిఖీ కాదు, లేదా
+నోట్‌బుక్ సురక్షితమని హామీ ఇవ్వదు. నోట్‌బుక్ కోడ్ మీ వినియోగదారు అనుమతులతో అమలవుతుంది; యాక్సెస్ చేయగల
+ఫైళ్లను (వీటితో సహా `.env`), వారసత్వంగా వచ్చిన పర్యావరణ వేరియబుళ్లు, నెట్‌వర్క్
+వనరులు, అందుబాటులో ఉన్న Azure క్రెడెన్షియల్‌లను యాక్సెస్ చేయగలదు. ట్రాక్ చేయబడుతున్న నోట్‌బుక్ లేదా మార్పులులేని Git ట్రీ ఉన్నంత మాత్రాన అది విశ్వసనీయమని నిర్ధారించదు.
+హానికరంగా మార్చిన రన్నర్ తనకున్న రక్షణ అడ్డంకినే తొలగించగలదు.
+మీరు నిజంగా విశ్వసనీయంకాని కోడ్‌ను పరిశీలించాలన్నా లేదా అమలు చేయాలన్నా, క్రెడెన్షియల్‌లు లేదా
+సున్నితమైన మౌంట్‌లు లేని, విడిగా అమలు చేయబడే ఐసోలేషన్‌తో పాటు విశ్వసనీయ రన్నర్‌ను ఉపయోగించండి.
 
+స్క్రిప్ట్ అమలు చేసిన కాపీలు, ప్రతి నోట్‌బుక్‌కు లాగ్‌లు, అలాగే `results.json` ను
+`$env:TEMP\aiab-nbval` రాస్తుంది; వైఫల్యాల సంఖ్యతో నిష్క్రమిస్తుంది.
+
+తాత్కాలిక వైఫల్యాలు (భాగస్వామ్య సబ్‌స్క్రిప్షన్‌లో HTTP 429 రేట్ పరిమితులు, అప్పుడప్పుడు వచ్చే
+`AzureCliCredential` టోకెన్ అంతరాయం లేదా టైమ్‌అవుట్) స్వయంచాలకంగా మళ్లీ ప్రయత్నించబడతాయి
+(`-Retries`, డిఫాల్ట్‌గా 2 సార్లు, `-RetryDelaySeconds` బ్యాక్‌ఆఫ్‌తో; డిఫాల్ట్‌గా 20). ఒకవేళ
+మోడల్ డిప్లాయ్‌మెంట్ తరచుగా 429 లోపాలు ఇస్తుంటే, సబ్‌స్క్రిప్షన్‌లోని GlobalStandard
+TPM కోటాను తనిఖీ చేయండి (`az cognitiveservices usage list -l <region>`) — ఒకే
+డిప్లాయ్‌మెంట్ సామర్థ్యాన్ని పెంచడం వల్ల *సబ్‌స్క్రిప్షన్* కోటా పూర్తిగా వినియోగమైనప్పుడు ప్రయోజనం ఉండదు.
 
 ## ఫలితాలను అర్థం చేసుకోవడం
-- `PASS` — నోటుబుక్ ఎండ్-టు-ఎండ్ ఎలాంటి సెల్ తప్పు లేకుండా నడిచింది.
-- `FAIL` — మొదటి `*Error` / `*Exception` లైన్ చూపబడుతుంది; పూర్తి ట్రేస్‌ బ్యాక్ కోసం సరిపోయే
-   `log_*.txt` ని అవుట్‌పుట్ డైరెక్టరీలో తెరవండి.
-- ఒకే నోటుబుక్ విఫలతను `-Timeout` (ప్రతి సెల్ నిండుల) తో పరిమితం చేస్తారు, అందువల్ల హంగ్ అయిన
-  హ్యూమన్-ఇన్-ది-లూప్ సెల్ `StdinNotImplementedError` గా కనిపిస్తుంది, హంగ్ కాకుండా.
+- `PASS` — నోట్‌బుక్ అన్ని దశలూ సెల్ లోపం లేకుండా అమలు చేసింది.
+- `FAIL` — మొదటి `*Error` / `*Exception` వరుస చూపబడుతుంది; పూర్తి ట్రేస్‌బ్యాక్ కోసం అవుట్‌పుట్ డైరెక్టరీలోని సరిపోలే
+  `log_*.txt` ను తెరవండి.
+- ఒకే నోట్‌బుక్ వైఫల్యం పరిమితం చేయబడుతుంది `-Timeout` (ప్రతి సెల్‌కు), కాబట్టి నిలిచిపోయిన
+  human-in-the-loop సెల్ ఇలా చూపబడుతుంది: `StdinNotImplementedError` దాంతో అమలు నిరవధికంగా నిలిచిపోదు.
 
-## అదనపు వనరులు అవసరమైన పాఠాలు (వాటిలేని పక్షంలో విఫలమవ్వచ్చు)
+## అదనపు వనరులు అవసరమైన పాఠాలు (అవి లేకపోతే విఫలమవుతాయని అంచనా)
 | పాఠం | అదనపు అవసరం |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI సెర్చ్ (`AZURE_SEARCH_SERVICE_ENDPOINT`, కీ) — ఒక ఇన్-మెమరీ ఫాల్బ్యాక్ మార్గం కలదు |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, కీ) — ఇన్-మెమరీ ప్రత్యామ్నాయ మార్గం ఉంది |
 | 11 MCP / GitHub | GitHub MCP సర్వర్ + PAT |
-| 13 memory (cognee) | `cognee` మోడల్ ప్రొవైడర్ తో కాన్ఫిగర్ చేయబడింది |
+| 13 memory (cognee) | `cognee` మోడల్ ప్రొవైడర్‌తో కాన్ఫిగర్ చేయబడింది |
 | 15 browser-use | Playwright బ్రౌజర్‌లు ఇన్‌స్టాల్ చేయబడ్డాయి (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 local agent | Foundry లోకల్ రన్‌టైం + డౌన్లోడ్ చేసిన Qwen మోడల్ (డివైస్‌పై, క్లౌడ్ లేదు) |
-| `*-dotnet-*` నోటుబుక్స్ | .NET ఇంటరాక్టివ్ కర్నెల్ (డిఫాల్ట్‌‌తొ బయట; ఉపయోగించండి `-IncludeDotnet`) |
+| 17 local agent | Foundry Local రన్‌టైమ్ + డౌన్‌లోడ్ చేసిన Qwen మోడల్ (పరికరంలోనే, క్లౌడ్ అవసరం లేదు) |
+| `*-dotnet-*` నోట్‌బుక్‌లు | .NET Interactive కెర్నల్ (డిఫాల్ట్‌గా మినహాయించబడింది; ఉపయోగించండి `-IncludeDotnet`) |
 
-## ఫిర్యాదు తెలియజేయడం
-పాఠం ప్రాతిపదికన PASS/FAIL పట్టిక రూపంలో సారాంశం ఇవ్వండి. నిజమైన పునరావృతాలు
-(కోడ్/కాన్ఫిగ్ బగ్స్ పరిష్కారం చేయవలసినవి) వాతావరణ లోపాల నుండి వేరు చేయండి (అన్లభ్యమైన సెర్చ్/Foundry లోకల్/PAT),
-మరియు ప్రతి నిజమైన విఫలతకు విఫలమైన `log_*.txt` ను సూచించండి.
+## ఫలితాలను నివేదించడం
+పాఠం వారీగా సమూహపరిచిన PASS/FAIL పట్టికగా సంగ్రహించండి. నిజమైన రిగ్రెషన్‌లను వేరు చేయండి
+(కోడ్/సరిచేయాల్సిన కాన్ఫిగరేషన్ బగ్‌ల నుంచి) పర్యావరణ లోపాల నుంచి (Search లేకపోవడం/Foundry Local/PAT),
+మరియు నిజంగా విఫలమైన ప్రతి సందర్భానికి `log_*.txt` విఫలమైన దాన్ని పేర్కొనండి.
 
 ---
 

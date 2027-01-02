@@ -1,71 +1,83 @@
-# Agent အခြေခံစစ်ဆေးမှုများ
+# အေးဂျင့် စမ်းသပ်မှုများ
 
-ဤဖိုလ်ဒါတွင် **smoke test ကတ်တလောက်များ** သင်တန်းတွင် သင်တည်ဆောက်သော agent များအတွက် ပါဝင်သည်။
-Smoke test ဆိုသည်မှာ ကုန်ကျစရိတ်နည်းပြီး မြန်ဆန်သော စစ်ဆေးမှုတစ်ခုဖြစ်ကာ၊ **Microsoft Foundry တွင် host လုပ်၍ deploy လုပ်ထားသော
-agent** ကို ချိတ်ဆက်အသုံးပြုနိုင်ခြင်း၊ တုံ့ပြန်ခြင်းနှင့် ၎င်း၏ အခြေခံအကျဆုံး prompt
-မျှော်မှန်းချက်များကို လိုက်နာခြင်းတို့ကို စစ်ဆေးသည်။ ၎င်းသည် ပထမအဆင့် စစ်ဆေးမှုဖြစ်ပြီး — သင်ခန်းစာ ၁၀
-တွင် သင်လေ့လာရမည့် အပြည့်အစုံသော အကဲဖြတ်မှု [Lesson 10](../10-ai-agents-production/README.md) နှင့်
-[Lesson 16](../16-deploying-scalable-agents/README.md).
+## Notebook runner ဆုတ်ယုတ်မှု စစ်ဆေးချက်များ
+
+လုပ်ဆောင်ရန် `python -m unittest discover -s tests -p test_validate_notebooks.py` ကို
+PATH ထဲတွင်ရှိသော PowerShell ဖြင့်။ ဤ offline စစ်ဆေးမှုများတွင် stub interpreter နှင့် (`pwsh`) ယာယီ notebook များကို အသုံးပြုသည်။ ၎င်းတို့သည် notebook cell များကို မလုပ်ဆောင်သလို Azure အထောက်အထားများကိုလည်း မသုံးဘဲ
+သင်တန်း၏ dependency များကိုလည်း မလိုအပ်ပါ။ လုပ်ဆောင်မှုအတွက်
+ယုံကြည်စိတ်ချမှုနှင့် ရွေးချယ်မှုကို အတိအလင်းသတ်မှတ်ရန် လိုအပ်ကြောင်း၊
+Python ကို ဘယ်တော့မှ မစတင်ကြောင်း စစ်ဆေးသည်။ တကယ့် notebook ကို လုပ်ဆောင်ခြင်း `-List` မှာ သီးခြားဖြစ်ပြီး runner နှင့် ရွေးချယ်ထားသော notebook များကို ဦးစွာစစ်ဆေးရန် လိုအပ်သည်။ ကြည့်ရန်
+ကို
+အတည်ပြုခြင်းလမ်းညွှန် [အတည်ပြုခြင်းလမ်းညွှန်](../.agents/skills/testing-course-samples/SKILL.md).
+
+## Hosted agent smoke test များ
+
+ဤဖိုင်တွဲတွင် **smoke-test ကတ်တလောက်များ** ပါဝင်ပြီး ၎င်းတို့သည် သင်တန်းတွင် သင်တည်ဆောက်သော agent များအတွက် ဖြစ်သည်။
+Smoke test ဆိုသည်မှာ **ဖြန့်ချထားသော Microsoft Foundry hosted
+agent** ကို ရောက်ရှိနိုင်ခြင်း၊ တုံ့ပြန်ခြင်းနှင့် ၎င်း၏ အခြေခံ prompt များကို လိုက်နာခြင်း ရှိမရှိကို စစ်ဆေးသည့်
+ကုန်ကျစရိတ်နည်းပြီး မြန်ဆန်သော စစ်ဆေးမှုဖြစ်သည်။ ၎င်းသည် ပထမအဆင့် စစ်ဆေးချက်သာဖြစ်ပြီး — သင်လေ့လာမည့်
+အပြည့်အစုံအကဲဖြတ်ရေး pipeline ကို အစားထိုးခြင်း [သင်ခန်းစာ ၁၀](../10-ai-agents-production/README.md) နှင့်
+[သင်ခန်းစာ ၁၆](../16-deploying-scalable-agents/README.md).
 
 ကတ်တလောက်များကို [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
 GitHub Action က [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml)
 workflow မှတစ်ဆင့် အသုံးပြုသည်။
 
-## အသုံးပြုနည်း
+## လုပ်ဆောင်ပုံ
 
-1. **သင်ခန်းစာ၏ agent ကို** Microsoft Foundry သို့ hosted agent အဖြစ် deploy လုပ်ပါ (ကြည့်ရန်
-   deploy လုပ်သည့် workflow အတွက် Lesson 16 ကို ကြည့်ပါ)။ ထို့နောက် **agent အမည်** နှင့် သင့်
-   **Foundry ပရောဂျက် endpoint ကို**.
-2. ဤ repository secrets များကို ထည့်ပါ (Settings → Secrets and variables → Actions):
-   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`။ Federated
-   identity သည် deploy လုပ်ထားသော agent ကိုသာ ခေါ်ဆိုသည်။ ၎င်းကို **Foundry Agent Consumer**
-   ကို agent scope တွင်၊ သို့မဟုတ် agent အများအပြားကို စမ်းသပ်လျှင် project scope တွင် သတ်မှတ်ပေးပါ။ ၎င်း
-   developer ၏ **Foundry User** role ကို မလိုအပ်ပါ။ ကြည့်ရန် [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
-3. မှ **Actions** တဘ်တွင် **Smoke-test hosted agents** ကို run ပြီး
-   `tests_file` သင်ခန်းစာအတွက် သက်ဆိုင်ရာ `agent_name` ကို ရွေးကာ ကိုက်ညီသော
+1. **သင်ခန်းစာ၏ agent ကို ဖြန့်ချထားပါ** Microsoft Foundry တွင် hosted agent အဖြစ် (ကို ကြည့်ပါ
+   ဖြန့်ချထားမှု workflow အတွက် သင်ခန်းစာ ၁၆)။ မှတ်သားထားပါ **agent အမည်** နှင့် သင့်
+   **Foundry project endpoint ကို**.
+2. ဤ repository secret များကို ထည့်ပါ (Settings → Secrets and variables → Actions တွင်):
+   `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`။ federated
+   identity သည် ဖြန့်ချထားသော agent ကိုသာ ခေါ်ယူသည်။ သတ်မှတ်ပေးပါ **Foundry Agent Consumer အခန်းကဏ္ဍကို**
+   agent အဆင့်တွင် သို့မဟုတ် agent အများအပြားကို စမ်းသပ်ပါက project အဆင့်တွင် သတ်မှတ်ပါ။ ၎င်းသည်
+   developer ၏ **Foundry User အခန်းကဏ္ဍကို** မလိုအပ်ပါ။ ကြည့်ရန် [Foundry RBAC](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. ဘေးရှိ **Actions** တဘ်မှ run လုပ်ပါ **Hosted agent များကို smoke test လုပ်ရန်** ကိုရွေးချယ်ပြီး
+   `tests_file` သင်ခန်းစာအတွက် သက်ဆိုင်ရာ `agent_name` နှင့်
    `project_endpoint`.
 
 ## ကတ်တလောက် → သင်ခန်းစာ → agent အမည်
 
-| ကတ်တလောက် | သင်ခန်းစာ | agent ကို deploy လုပ်သည့်ပုံစံ |
+| ကတ်တလောက် | သင်ခန်းစာ | Agent ကို ဖြန့်ချထားရန် |
 |---------|--------|-----------------|
-| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [01 – AI Agent များမိတ်ဆက်](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
-| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [04 – Tool အသုံးပြုခြင်း](../04-tool-use/README.md) | `TravelToolAgent` |
-| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [05 – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
-| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [16 – အရွယ်တိုးချဲ့နိုင်သော Agent များကို Deploy လုပ်ခြင်း](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
+| [`lesson-01-smoke-tests.json`](../../../tests/lesson-01-smoke-tests.json) | [၀၁ – AI Agent များအကြောင်း မိတ်ဆက်](../01-intro-to-ai-agents/README.md) | `TravelAgent` |
+| [`lesson-04-smoke-tests.json`](../../../tests/lesson-04-smoke-tests.json) | [၀၄ – Tool အသုံးပြုခြင်း](../04-tool-use/README.md) | `TravelToolAgent` |
+| [`lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) | [၀၅ – Agentic RAG](../05-agentic-rag/README.md) | `TravelRAGAgent` |
+| [`lesson-16-smoke-tests.json`](../../../tests/lesson-16-smoke-tests.json) | [၁၆ – အရွယ်အစားချဲ့နိုင်သော Agent များကို ဖြန့်ချထားခြင်း](../16-deploying-scalable-agents/README.md) | `ContosoSupportAgent` |
 
-## ဘယ်သင်ခန်းစာတွေမှာ smoke test တွေရှိသလဲ။
+## ဘယ်သင်ခန်းစာများတွင် smoke test များ ပါဝင်သနည်း။
 
-Smoke test များကို **agent တစ်ခုကို deploy လုပ်ပြီး** ၎င်း၏ စာသားတုံ့ပြန်ချက်များကို
-သိထားပြီးသော အကြောင်းအရာများနှင့် တိုက်စစ်နိုင်သည့် သင်ခန်းစာများတွင်သာ အသုံးပြုသည်။ သဘောတရားဆိုင်ရာဖြစ်သော၊ ဒေသတွင်းတွင်သာ လုပ်ဆောင်သော၊
-သို့မဟုတ် အဆုံးအဖြတ်မတည်ငြိမ်သော ဖန်တီးမှုရလဒ်များ ထုတ်ပေးသော သင်ခန်းစာများကို ရည်ရွယ်ချက်ရှိရှိ ချန်လှပ်ထားသည်။
+Smoke test များသည် **စာသားအဖြေများကို** သိရှိပြီးသား အကြောင်းအရာများနှင့် နှိုင်းယှဉ်စစ်ဆေးနိုင်သော agent ကို
+ဖြန့်ချထားသည့် သင်ခန်းစာများအတွက် ဖြစ်သည်။ သဘောတရားပိုင်းသာဖြစ်သော၊ စက်တွင်းတွင်သာ လုပ်ဆောင်သော
+သို့မဟုတ် ကြိုတင်ခန့်မှန်းမရသော ဖန်တီးမှုရလဒ်များ ထုတ်ပေးသော သင်ခန်းစာများကို ရည်ရွယ်ချက်ရှိရှိ ချန်လှပ်ထားသည်။
 
-- **သင်ခန်းစာ ၁၇ (ဒေသတွင်း AI Agent များဖန်တီးခြင်း)** သည် သင့် workstation ပေါ်တွင်သာ အပြည့်အဝ လုပ်ဆောင်ပြီး
-  Foundry Local ကို အသုံးပြုသည်။ ထို့အပြင် **မ** Foundry Responses endpoint ကို ဖော်ထုတ်ပေးသောကြောင့် ဤ
-  action ကို အသုံးမပြုနိုင်ပါ။ Notebook ကို ဒေသတွင်းတွင် run ခြင်းဖြင့် အတည်ပြုပါ။
-- ဒီဇိုင်းပုံစံနှင့် သီအိုရီဆိုင်ရာ သင်ခန်းစာများသည် (02, 03, 06, 07, 09, 12) smoke test လုပ်ရန် deploy လုပ်နိုင်သော agent တစ်ခုတည်းကို
-  မပေးထားပါ။
+- **သင်ခန်းစာ ၁၇ (စက်တွင်း AI Agent များ ဖန်တီးခြင်း)** သည် သင့် workstation ပေါ်တွင်သာ အပြည့်အဝ
+  လုပ်ဆောင်ပြီး Foundry Local ကို အသုံးပြုကာ **မ** Foundry Responses endpoint ကို ဖော်ထုတ်ပေးသောကြောင့် ဤ
+  action နှင့် မသက်ဆိုင်ပါ။ Notebook ကို စက်တွင်းတွင် လုပ်ဆောင်ခြင်းဖြင့် အတည်ပြုပါ။
+- ဒီဇိုင်းပုံစံနှင့် သီအိုရီဆိုင်ရာ သင်ခန်းစာများတွင် (02, 03, 06, 07, 09, 12) smoke test လုပ်ရန် ဖြန့်ချထားနိုင်သော agent တစ်ခုတည်း
+  မပါဝင်ပါ။
 
 ## ကတ်တလောက် schema (အမြန်ကိုးကားချက်)
 
-ကတ်တလောက်တစ်ခုစီသည် ထိပ်တန်းအဆင့်တွင် `tests` array ပါဝင်သော JSON document တစ်ခုဖြစ်သည်။ အကြောင်းအရာတစ်ခုစီသည် POST တစ်ကြိမ်ပို့ပြီး
-တုံ့ပြန်ချက်ကို စစ်ဆေးသည်။
+ကတ်တလောက်တစ်ခုစီသည် အပေါ်ဆုံးအဆင့်တွင် `tests` array တစ်ခုပါဝင်သော JSON စာရွက်စာတမ်းဖြစ်သည်။ entry တစ်ခုစီသည်
+prompt တစ်ခုကို POST လုပ်ပြီး အဖြေကို စစ်ဆေးသည်။
 
 | အကွက် | အဓိပ္ပာယ် |
 |-------|---------|
-| `id` | မှတ်တမ်းတွင် ပြသမည့် ထူးခြားသော step identifier။ |
-| `description` | လူဖတ်ရလွယ်သော ရည်ရွယ်ချက်ဖော်ပြချက်။ |
-| `prompt` | agent ထံပို့သော မက်ဆေ့ချ်။ |
-| `assertions.status` | မျှော်မှန်းထားသော HTTP status (မူလတန်ဖိုး 200). |
-| `assertions.contains_any` | တုံ့ပြန်ချက်တွင် ဤစာတန်းခွဲများအနက် တစ်ခုခုပါလျှင် အောင်မြင်သည်။ |
-| `assertions.contains_all` | တုံ့ပြန်ချက်တွင် ဤစာတန်းခွဲအားလုံး ပါလျှင် အောင်မြင်သည်။ |
-| `assertions.contains_none` | တုံ့ပြန်ချက်တွင် ဤစာတန်းခွဲများထဲမှ တစ်ခုမျှ မပါလျှင် အောင်မြင်သည်။ |
-| `save_response_id_as` | နောက်ပိုင်း multi-turn အဆင့်အတွက် တုံ့ပြန်ချက် ID ကို သိမ်းဆည်းပါ။ |
-| `use_previous_response_id` | သိမ်းဆည်းထားသော တုံ့ပြန်ချက် ID နှင့် ချိတ်ဆက်ပြီး ဤ turn ကို ပို့ပါ။ |
+| `id` | မှတ်တမ်းတွင် ဖော်ပြသော ထူးခြားသည့် အဆင့်အမှတ်အသား။ |
+| `description` | လူဖတ်ရှုနိုင်သော ရည်ရွယ်ချက်။ |
+| `prompt` | agent ထံ ပေးပို့သော မက်ဆေ့ချ်။ |
+| `assertions.status` | မျှော်မှန်းထားသော HTTP အခြေအနေကုဒ် (ပုံမှန်တန်ဖိုးမှာ 200 ဖြစ်သည်). |
+| `assertions.contains_any` | အဖြေတွင် ဤစာကြောင်းခွဲများအနက် တစ်ခုခု ပါဝင်လျှင် အောင်မြင်သည်။ |
+| `assertions.contains_all` | အဖြေတွင် စာကြောင်းခွဲအားလုံး ပါဝင်လျှင် အောင်မြင်သည်။ |
+| `assertions.contains_none` | အဖြေတွင် ဤစာကြောင်းခွဲများထဲမှ တစ်ခုမျှ မပါဝင်လျှင် အောင်မြင်သည်။ |
+| `save_response_id_as` | နောက်ပိုင်း multi-turn အဆင့်အတွက် အဖြေ ID ကို သိမ်းဆည်းသည်။ |
+| `use_previous_response_id` | သိမ်းဆည်းထားသော အဖြေ ID နှင့် ချိတ်ဆက်၍ ဤအလှည့်ကို ပေးပို့သည်။ |
 
-စစ်ဆေးချက်များသည် စာလုံးအကြီးအသေး မခွဲခြားဘဲ စာတန်းခွဲများ ပါဝင်မှုကို စစ်ဆေးသည်။ ကြည့်ရန်
-[action ၏ စာရွက်စာတမ်းများ](https://github.com/marketplace/actions/ai-smoke-test) အတွက်
-Foundry က စီမံခန့်ခွဲသော conversation resource များအပါအဝင် schema အပြည့်အစုံ။
+စစ်ဆေးချက်များသည် စာလုံးအကြီးအသေးကို မခွဲခြားသော စာကြောင်းခွဲစစ်ဆေးမှုများဖြစ်သည်။ ကြည့်ရန်
+[action စာရွက်စာတမ်း](https://github.com/marketplace/actions/ai-smoke-test) အပြည့်အစုံအတွက်
+Foundry က စီမံခန့်ခွဲသော စကားဝိုင်းရင်းမြစ်များအပါအဝင် schema အပြည့်အစုံကို ကြည့်ပါ။
 
 ---
 

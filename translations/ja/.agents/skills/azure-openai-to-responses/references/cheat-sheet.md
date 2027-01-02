@@ -1,8 +1,8 @@
-# Responses API チートシート（Python + Azure OpenAI）
+# Responses API移行チートシート (Python + Azure OpenAI)
 
-> 以下のすべてのコードスニペットは、`deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` を前提としており、`client` はすでに初期化済み（クライアントセットアップを参照）です。
+> 以下のすべてのスニペットでは `deployment = os.environ["AZURE_OPENAI_DEPLOYMENT"]` および `client` はすでに初期化済みであることを前提とします (クライアントのセットアップを参照).
 
-## 基本的なリクエスト
+## 基本リクエスト
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -13,7 +13,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## クライアントセットアップ — EntraID（推奨）
+## クライアントのセットアップ — EntraID (推奨)
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -30,7 +30,7 @@ client = OpenAI(
 )
 ```
 
-## クライアントセットアップ — APIキー
+## クライアントのセットアップ — APIキー
 ```python
 import os
 from openai import OpenAI
@@ -41,7 +41,7 @@ client = OpenAI(
 )
 ```
 
-## 非同期クライアントセットアップ — EntraID
+## 非同期クライアントのセットアップ — EntraID
 ```python
 import os
 from azure.identity import DefaultAzureCredential, get_bearer_token_provider
@@ -58,9 +58,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## 非同期クライアントセットアップ — 明示的なテナント指定ありのEntraID（マルチテナント）
+## 明示的なテナントを指定した非同期クライアントのセットアップ — EntraID (マルチテナント)
 
-Azure OpenAIリソースがデフォルトのテナントとは<strong>異なるテナント</strong>にある場合、資格情報に対して `tenant_id` を明示的に渡します。これは、開発者のホームテナントとリソースのテナントが異なる開発やテストシナリオで一般的です。
+Azure OpenAIリソースがデフォルトとは <strong>異なるテナント</strong> にある場合は、資格情報に `tenant_id` を明示的に渡します。これは、開発者のホームテナントとリソースのテナントが異なる開発環境や/テスト環境でよくあるケースです。
 
 ```python
 import os
@@ -72,16 +72,16 @@ from azure.identity.aio import (
 )
 from openai import AsyncOpenAI
 
-# 本番環境用の ManagedIdentityCredential（Azure Container Apps、App Service など）
+# ManagedIdentityCredential for production (Azure Container Apps, App Service, etc.)
 managed_identity_cred = ManagedIdentityCredential(
-    client_id=os.getenv("AZURE_CLIENT_ID")  # ユーザー割り当てのマネージドID
+    client_id=os.getenv("AZURE_CLIENT_ID")  # user-assigned managed identity
 )
-# ローカル開発用の AzureDeveloperCliCredential — 明示的な tenant_id が重要
+# AzureDeveloperCliCredential for local dev — explicit tenant_id is critical
 azd_cred = AzureDeveloperCliCredential(
     tenant_id=os.getenv("AZURE_TENANT_ID"),
     process_timeout=60,
 )
-# チェーン: まずマネージドIDを試し、azd CLI をフォールバックとして使用する
+# Chain: try managed identity first, fall back to azd CLI
 azure_credential = ChainedTokenCredential(managed_identity_cred, azd_cred)
 
 token_provider = get_bearer_token_provider(
@@ -94,9 +94,9 @@ client = AsyncOpenAI(
 )
 ```
 
-## 非同期クライアント移行 — 変更前/変更後
+## 非同期クライアントの移行 — 移行前/移行後
 
-変更前（非推奨）:
+移行前 (非推奨):
 ```python
 from openai import AsyncAzureOpenAI
 
@@ -114,7 +114,7 @@ resp = await client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-変更後:
+移行後：
 ```python
 from openai import AsyncOpenAI
 
@@ -134,9 +134,9 @@ resp = await client.responses.create(
 print(resp.output_text)
 ```
 
-## フル同期移行 — 変更前/変更後
+## 同期処理の全面的な移行 — 移行前/移行後
 
-変更前（レガシー — Azure OpenAI Chat Completions）:
+移行前 (従来の形式 — Azure OpenAI Chat Completions):
 ```python
 from openai import AzureOpenAI
 import os
@@ -155,7 +155,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-変更後（Responses API — Azure OpenAI v1エンドポイント）:
+移行後 (Responses API — Azure OpenAI v1エンドポイント):
 ```python
 from openai import OpenAI
 import os
@@ -176,7 +176,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-## ストリーミング（同期）
+## ストリーミング (同期)
 ```python
 stream = client.responses.create(
     model=deployment,
@@ -188,10 +188,10 @@ for event in stream:
     if event.type == "response.output_text.delta":
         print(event.delta, end="", flush=True)
     elif event.type == "response.completed":
-        print()  # 行末の改行
+        print()  # newline at end
 ```
 
-## ストリーミング（非同期）
+## ストリーミング (非同期)
 ```python
 stream = await client.responses.create(
     model=deployment,
@@ -206,50 +206,50 @@ async for event in stream:
         print()
 ```
 
-## Webアプリのストリーミング — バックエンドからフロントエンドへの形状
+## Webアプリのストリーミング — バックエンドからフロントエンドへの形式
 
-SSE/JSONLをフロントエンドにストリーミングするWebアプリを移行する際、<strong>バックエンドのシリアライズ形式</strong>は変わります。バックエンドの新しい出力を、フロントエンドの既存のアクセスパターンを維持するよう設計して、フロントエンドに変更を加える必要がないようにしてください。
+SSEをストリーミングするWebアプリを移行し、/JSONLをフロントエンドに送る場合、 <strong>バックエンドのシリアライズ形式</strong> が変わります。フロントエンドに変更を加えずに済むよう、新しいバックエンドの出力は既存のアクセスパターンを維持する形に設計してください。
 
-<strong>変更前</strong> — Chat Completionsのバックエンドは通常、各チャンクの `choices[0]` 辞書をシリアライズしていました:
+<strong>移行前</strong> — Chat Completionsのバックエンドでは通常、各チャンクの `choices[0]` dictをシリアライズしていました：
 ```python
-# 古い: チャンクごとのシリアライズされた完全な選択辞書
+# Old: serialized full choice dict per chunk
 async for chunk in response:
     if chunk.choices:
         yield json.dumps(chunk.choices[0].model_dump()) + "\n"
 ```
-フロントエンドの読み取り: `response.delta.content`（choiceオブジェクトの深いパス）。
+フロントエンドでの読み取り： `response.delta.content` (choiceオブジェクト内の深いパス).
 
-<strong>変更後</strong> — Responses APIのバックエンドは、同じフロントエンドアクセスパスを維持する最小限の形状を出力します:
+<strong>移行後</strong> — Responses APIのバックエンドは、同じフロントエンドのアクセスパスを維持する最小限の形式を出力します：
 ```python
-# 新規: フロントエンドが必要とするものだけを出力する
+# New: emit only what the frontend needs
 async for event in await chat_coroutine:
     if event.type == "response.output_text.delta":
         yield json.dumps({"delta": {"content": event.delta}}) + "\n"
     elif event.type == "response.completed":
         yield json.dumps({"delta": {"content": None}, "finish_reason": "stop"}) + "\n"
 ```
-フロントエンドは引き続き `response.delta.content` を読むため、<strong>フロントエンドに変更は不要</strong>です。
+フロントエンドは引き続き `response.delta.content` — <strong>フロントエンドの変更は不要</strong>.
 
-> <strong>重要な洞察</strong>: Responses APIのストリーミング形状（`event.type` + `event.delta`）は、Chat Completions（`chunk.choices[0].delta.content`）とは根本的に異なります。ただし、バックエンドからフロントエンドへの契約は開発者が定義するものです。バックエンド出力をフロントエンドが期待する形に合わせて形成してください。
+> <strong>重要なポイント</strong>: Responses APIのストリーミング形式は (`event.type` + `event.delta`) Chat Completionsとは根本的に異なります (`chunk.choices[0].delta.content`)。ただし、バックエンドからフロントエンドへの契約は自由に定義できます。バックエンドの出力形式を、フロントエンドがすでに期待している形式に合わせてください。
 
-## ストリーミングイベントのシーケンス
+## ストリーミングイベントの順序
 
-`stream: true` の場合、APIは次の順序でイベントを発行します:
-1. `response.created` – レスポンスオブジェクト初期化済み
-2. `response.in_progress` – 生成開始
-3. `response.output_item.added` – 出力アイテムが作成された
-4. `response.content_part.added` – コンテンツパート開始
-5. `response.output_text.delta` – テキストチャンク（複数あり、各チャンクは `delta: string` を含む）
-6. `response.output_text.done` – テキスト生成が完了
-7. `response.content_part.done` – コンテンツパート終了
-8. `response.output_item.done` – 出力アイテム終了
-9. `response.completed` – 全レスポンス完了
+の場合 `stream: true`、APIは次の順序でイベントを出力します：
+1. `response.created` – responseオブジェクトの初期化
+2. `response.in_progress` – 生成の開始
+3. `response.output_item.added` – 出力アイテムの作成
+4. `response.content_part.added` – コンテンツパートの開始
+5. `response.output_text.delta` – テキストチャンク (（複数。各チャンクには `delta: string`)
+6. `response.output_text.done` – テキスト生成の完了
+7. `response.content_part.done` – コンテンツパートの完了
+8. `response.output_item.done` – 出力アイテムの完了
+9. `response.completed` – レスポンス全体の完了
 
-基本的なテキストストリーミングでは、テキストチャンクのために `response.output_text.delta` と、完了のために `response.completed` のみを処理します。
+基本的なテキストのストリーミングでは、処理するのは `response.output_text.delta` (テキストチャンク用の) と `response.completed` (完了用の).
 
-## Webアプリにおけるストリーミングエラー処理
+## Webアプリでのストリーミングエラー処理
 
-Webアプリでストリーミングを行う場合、非同期イテレーションを `try/except` でラップし、エラーをJSONとして発行してフロントエンドが適切に表示できるようにします（例：レート制限、一時的な失敗など）：
+Webアプリでストリーミングする場合は、非同期イテレーションを `try/except` でラップし、エラーをJSONとして返すことで、フロントエンドで適切に表示できるようにします (（例：レート制限、一時的な障害）):
 
 ```python
 @stream_with_context
@@ -272,16 +272,16 @@ async def response_stream():
         yield json.dumps({"error": str(e)}) + "\n"
 ```
 
-> <strong>重要な理由</strong>: Azure OpenAIはレート制限時に `429 Too Many Requests` を返します。`try/except` がないとストリーミングレスポンスは無言で中断しますが、これを入れるとフロントエンドは `{"error": "Too Many Requests"}` を受け取り、再試行プロンプトを表示できます。
+> <strong>これが重要な理由</strong>: Azure OpenAIはレート制限時に `429 Too Many Requests` を返します。これがないと、 `try/except`ストリーミングレスポンスは何も通知されずに終了します。これがあれば、フロントエンドは `{"error": "Too Many Requests"}` を受け取り、再試行を促すメッセージを表示できます。
 
-## ストリーミングイベントタイプ（Python SDK）
+## ストリーミングイベントの種類 (Python SDK)
 
 - `ResponseTextDeltaEvent`: `type='response.output_text.delta'`, `delta: str`
 - `ResponseCompletedEvent`: `type='response.completed'`, `response: Response`
 
-## 会話フォーマット
+## 会話形式
 ```python
-# Responses API は入力配列を通じて会話形式をサポートします
+# The Responses API supports conversation format via input array
 response = client.responses.create(
     model=deployment,
     input=[
@@ -295,9 +295,9 @@ print(response.output_text)
 
 ## コンテンツフィルターエラーの処理
 
-エラーボディの構造はChat CompletionsからResponses APIに変わりました。
+エラーボディの構造がChat CompletionsからResponses APIへの移行で変わりました。
 
-変更前（Chat Completions）:
+移行前 (Chat Completions):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -305,7 +305,7 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-変更後（Responses API）:
+移行後 (Responses API):
 ```python
 except openai.APIError as error:
     if error.code == "content_filter":
@@ -313,12 +313,12 @@ except openai.APIError as error:
             print("Jailbreak detected!")
 ```
 
-主な違い:
-- `innererror` のラッパーは<strong>なくなり</strong> — コンテンツフィルターの詳細は `error.body` のトップレベルにあります。
-- `content_filter_result`（単数）→ `content_filters`（複数の配列）に変わり、それぞれのエントリ内に `content_filter_results`（複数）を含みます。
-- 各 `content_filters` のエントリには `blocked`、`source_type`、およびカテゴリごとの詳細（`jailbreak`、`hate`、`sexual`、`violence`、`self_harm`）を含む `content_filter_results` が含まれます。
+主な違い：
+- `innererror` ラッパーが <strong>なくなりました</strong> — コンテンツフィルターの詳細は、 `error.body`.
+- `content_filter_result` (単数形の) → `content_filters` (複数形の配列) に含まれ、 `content_filter_results` (複数形の) 各エントリ内にあります。
+- の各エントリには `content_filters` が含まれます `blocked`, `source_type`、また `content_filter_results` カテゴリごとの詳細も含まれます (`jailbreak`, `hate`, `sexual`, `violence`, `self_harm`).
 
-完全なResponses APIのコンテンツフィルターエラーのボディ形状:
+Responses APIのコンテンツフィルターエラーボディ全体の形式：
 ```json
 {
   "message": "The response was filtered...",
@@ -341,11 +341,11 @@ except openai.APIError as error:
 }
 ```
 
-## 生のHTTP移行（requests/httpx）
+## HTTPを直接使った移行 (requests/httpx)
 
-SDKを使わずにアプリが直接Azure OpenAI RESTに呼び出しを行う場合:
+SDKを使わず、アプリからAzure OpenAI REST APIを直接呼び出している場合：
 
-変更前（Chat Completions）:
+移行前 (Chat Completions):
 ```python
 endpoint = f"{azure_endpoint}/openai/deployments/{deployment}/chat/completions?api-version=2024-03-01-preview"
 data = {
@@ -357,7 +357,7 @@ response = requests.post(endpoint, headers=headers, json=data)
 message = response.json()["choices"][0]["message"]["content"]
 ```
 
-変更後（Responses API）:
+移行後 (Responses API):
 ```python
 endpoint = f"{azure_endpoint}/openai/v1/responses"
 data = {
@@ -371,11 +371,11 @@ response = requests.post(endpoint, headers=headers, json=data)
 output_text = response.json()["output"][0]["content"][0]["text"]
 ```
 
-> <strong>注意</strong>: `output_text` はPython SDKの `Response` オブジェクト上の便利なプロパティです。生のREST JSONレスポンスにはトップレベルの `output_text` フィールドはなく、テキストは `output[0].content[0].text` にあります。
+> <strong>注</strong>: `output_text` はPython SDKの `Response` オブジェクトにある便利なプロパティです。RESTの生のJSONレスポンスにはトップレベルの `output_text` フィールドはありません — テキストは `output[0].content[0].text`.
 
-## マルチターン会話
+## 複数ターンの会話
 ```python
-# Responses APIで会話を構築する
+# Build a conversation with Responses API
 messages = [
     {"role": "system", "content": "You are a helpful coding assistant."},
     {"role": "user", "content": "Write a Python function to calculate factorial"},
@@ -387,10 +387,10 @@ response = client.responses.create(
     max_output_tokens=400,
 )
 
-# アシスタントの応答を会話に追加する
+# Add assistant's response to conversation
 messages.append({"role": "assistant", "content": response.output_text})
 
-# 会話を続ける
+# Continue the conversation
 messages.append({"role": "user", "content": "Now optimize it with memoization"})
 
 response2 = client.responses.create(
@@ -401,7 +401,7 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-コンテンツタイプ付きマルチターン（明示的な `input_text`/`output_text`）:
+コンテンツ型の複数ターン会話 (明示的な `input_text`/`output_text`):
 ```python
 messages = [
     {"role": "system", "content": [{"type": "input_text", "text": "You are helpful."}]},
@@ -412,21 +412,21 @@ messages = [
 resp = client.responses.create(model=deployment, input=messages, store=False)
 ```
 
-### `previous_response_id` を使ったマルチターン（代替）
+### による複数ターン会話 `previous_response_id` (代替手段)
 
-会話配列を自分で管理する代わりに、サーバー側で `previous_response_id` を使ってレスポンスをチェーンできます。APIは各レスポンスを保存し、以前のターンを自動的に先頭に付加します。
-
-
+会話配列を自分で管理する代わりに、レスポンスを連鎖させることができます
+を使ってサーバー側で `previous_response_id`。APIは各レスポンスを保存し、
+以前のターンを自動的に先頭に追加します。
 
 ```python
-# 最初のターン
+# First turn
 response = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Write a Python function to calculate factorial"}],
 )
 print(response.output_text)
 
-# 以降のターン — 新しいユーザーメッセージと前回の応答IDを渡すだけ
+# Subsequent turns — just pass the new user message + previous response ID
 response2 = client.responses.create(
     model=deployment,
     input=[{"role": "user", "content": "Now optimize it with memoization"}],
@@ -435,32 +435,32 @@ response2 = client.responses.create(
 print(response2.output_text)
 ```
 
-**どちらを使うべきか：**
+**どちらを使うべきか:**
 
 | 方法 | 利点 | 欠点 |
 |---|---|---|
-| `input` 配列（手動） | 履歴の完全な制御が可能；トリムや要約が可能；サーバー側の保存不要 (`store=False`) | コードが増える；配列を管理する必要がある |
-| `previous_response_id` | コードがシンプル；自動チェーン可能 | `store=True`（デフォルト）が必要；会話はサーバー側に保存される；ターン間の履歴変更は不可 |
+| `input` 配列 (手動) | 履歴を完全に制御できる。履歴の一部を削除したり/要約したりできる。サーバー側の保存は不要 (`store=False`) | コードが増える。配列は自分で管理する |
+| `previous_response_id` | コードが簡潔。自動的に連鎖する | が必要 `store=True` (デフォルト)。会話はサーバー側に保存される。ターン間で履歴を変更できない |
 
-> **移行メモ:** ほとんどのChat Completionsアプリはすでに自分でメッセージ配列を管理しているため、`input` 配列への変換はより直接的な1対1の移行です。会話履歴の操作が不要な新しいコードや場合には `previous_response_id` を使います。
+> **移行に関する注意:** Chat Completionsを使うアプリの多くはすでに独自のメッセージ配列を管理しているため、 `input` 配列への変換が最も直接的な1対1の移行方法です。 `previous_response_id` は、新しいコードや会話履歴を操作する必要がない場合に使用してください。
 
-## Oシリーズ推論モデル（o1, o3-mini, o3, o4-mini）
+## Oシリーズの推論モデル (o1、o3-mini、o3、o4-mini)
 
-OシリーズモデルはResponses APIに移行する際に独自のパラメータ制約があります。
+Oシリーズのモデルには、Responses APIへの移行時に固有のパラメーター制約があります。
 
-### Oシリーズのパラメータマッピング
+### Oシリーズのパラメーター対応表
 
-| Chat Completions（oシリーズ） | Responses API | 備考 |
+| Chat Completions (Oシリーズ) | Responses API | 注意事項 |
 |---|---|---|
-| `max_completion_tokens` | `max_output_tokens` | 大きめに設定（4096以上）— 推論トークンは制限に含まれます |
-| `reasoning_effort` | `reasoning.effort` | 存在すればそのまま使用（low/medium/high） |
-| `temperature` | 削除または `1` に設定 | Oシリーズは `1` のみ許容 |
-| `top_p` | 削除 | Oシリーズは未対応 |
+| `max_completion_tokens` | `max_output_tokens` | 大きな値を設定 (4096+) — 推論トークンは上限に含まれます |
+| `reasoning_effort` | `reasoning.effort` | 存在する場合はそのままにする (低/中/高) |
+| `temperature` | 削除するか、 `1` | に設定 `1` |
+| `top_p` | 削除 | Oシリーズでは未対応 |
 | `seed` | 削除 | Responses APIでは未対応 |
 
-### Oシリーズの変更前/変更後
+### Oシリーズ：移行前/移行後
 
-変更前（Chat Completionsでのoシリーズ）:
+移行前 (OシリーズでのChat Completions):
 ```python
 resp = client.chat.completions.create(
     model="o4-mini",
@@ -471,7 +471,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-変更後（Responses API）:
+移行後 (Responses API):
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -483,11 +483,11 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> <strong>注意</strong>: Oシリーズモデルは推論中に出力をバッファリングし、テキストデルタを発行する前に一定の遅延が生じることがあります。ストリーミング自体は動作しますが、最初の `response.output_text.delta` イベントはGPTモデルより遅れて届くことがあります。
+> <strong>注</strong>: Oシリーズのモデルは、テキストの差分を出力する前に、推論中の出力をバッファリングする場合があります。ストリーミングは引き続き動作しますが、最初の `response.output_text.delta` イベントが届くまでの時間は、GPTモデルより長くなることがあります。
 
 ## 推論トークンへのアクセス
 ```python
-# 推論モデルは内部推論を使用します — 使用された推論トークンの数を見ることができます
+# Reasoning models use internal reasoning — you can see how many reasoning tokens were used
 response = client.responses.create(
     model=deployment,
     input="Explain quantum computing in simple terms",
@@ -499,9 +499,9 @@ print(f"Reasoning tokens: {response.usage.output_tokens_details.reasoning_tokens
 print(f"Output tokens: {response.usage.output_tokens}")
 ```
 
-> <strong>重要</strong>: 内部推論処理を考慮して、`max_output_tokens=1000`（50～200ではなく）を使用してください。モデルは最終出力を生成する前に内部的に推論トークンを使用します。
+> <strong>重要</strong>: を使用してください `max_output_tokens=1000` (50～200ではなく) 推論モデルの内部推論プロセスを考慮してください。最終出力を生成する前に、モデルは内部で推論トークンを使用します。
 
-## 構造化出力 — JSONスキーマ
+## 構造化出力 — JSON Schema
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -529,28 +529,28 @@ print(data["answer"])
 
 ## ツールの使用
 
-- `tools` に定義する関数は **フラットなResponses APIフォーマット** に従う — `name`、`description`、`parameters` はトップレベル（`function` にネストしない）。
-- モデルがツール呼び出しを要求したら、アプリで実行し、ツールの結果を次のリクエストの `input` 内の `function_call_output` アイテムとして含める。
-- スキーマは最小限にし、実行前に入力の検証を行う。
-- `strict: true` を使う場合、すべてのプロパティは `required` にリストアップし、`additionalProperties: false` を必須とする。
+- 関数は `tools` を使い、 **Responses APIのフラット形式** — `name`, `description`で定義します。また、 `parameters` トップレベルに配置します (の下にネストするのではなく `function`).
+- モデルがツールの呼び出しを要求したら、アプリで実行し、次のリクエストにツールの結果を `function_call_output` アイテムとして含めます `input`.
+- スキーマは最小限に保ち、実行前に入力を検証してください。
+- を使用する場合は `strict: true`、すべてのプロパティを `required` に列挙する必要があり、 `additionalProperties: false` は必須です。
 
-> **⚠️ `pydantic_function_tool()` は非対応**: `openai.pydantic_function_tool()` ヘルパーは旧Chat Completionsのネスト形式（`{"type": "function", "function": {"name": ...}}`）を生成し続けています。`responses.create()` と一緒に使わないでください。ツールスキーマは手動定義するかラッパーでフラットに変換してください。
+> **⚠️ `pydantic_function_tool()` には互換性がありません**: この `openai.pydantic_function_tool()` ヘルパーは、古いChat Completionsのネスト形式を引き続き生成します (`{"type": "function", "function": {"name": ...}}`)。これを `responses.create()`と一緒に使用しないでください。ツールスキーマを手動で定義するか、出力をフラット化するラッパーを作成してください。
 
-### ツール定義フォーマット
+### ツール定義の形式
 
-Responses APIは<strong>フラット</strong>なツールフォーマットを採用 — `name`、`description`、`parameters` はトップレベルキー（`function` にネストしない）。
+Responses APIでは <strong>フラットな</strong> ツール形式が使われます — `name`, `description`, `parameters` がトップレベルのキーです (の下にネストされるのではなく `function`).
 
-**変更前（Chat Completions — ネスト型）:**
+**移行前 (Chat Completions — ネスト形式):**
 ```python
 tools = [{"type": "function", "function": {"name": "lookup_weather", "parameters": {...}}}]
 ```
 
-**変更後（Responses API — フラット）:**
+**移行後 (Responses API — フラット形式):**
 ```python
 tools = [{"type": "function", "name": "lookup_weather", "parameters": {...}}]
 ```
 
-完全な例:
+全体の例：
 ```python
 tools = [
     {
@@ -580,7 +580,7 @@ response = client.responses.create(
 )
 ```
 
-`strict: true`（スキーマ厳密適用）付き:
+を使った `strict: true` (スキーマの強制):
 ```python
 tools = [
     {
@@ -593,16 +593,16 @@ tools = [
             "properties": {
                 "city_name": {"type": "string", "description": "The city name"},
             },
-            "required": ["city_name"],       # すべてのプロパティを列挙する必要があります
-            "additionalProperties": False,   # 厳密モードで必須です
+            "required": ["city_name"],       # All properties MUST be listed
+            "additionalProperties": False,   # Required for strict mode
         },
     }
 ]
 ```
 
-### ツール呼び出しの往復（実行して結果を返す）
+### ツール呼び出しの往復処理 (実行して結果を返す)
 
-モデルがツール呼び出しを要求した場合、`response.output` アイテム＋`function_call_output` を使用してください — Chat Completionsの `role: assistant` + `role: tool` パターン<strong>ではありません</strong>。
+モデルがツール呼び出しを要求したら、 `response.output` アイテムと `function_call_output` — <strong>ではなく</strong> Chat Completionsの `role: assistant` + `role: tool` パターンを使用します。
 
 ```python
 import json
@@ -618,10 +618,10 @@ response = client.responses.create(
 
 tool_calls = [item for item in response.output if item.type == "function_call"]
 if tool_calls:
-    # モデルの function_call 項目を会話に追加する
+    # Add the model's function_call items to conversation
     messages.extend(response.output)
 
-    # 各ツールを実行して結果を追加する
+    # Execute each tool and add results
     for tc in tool_calls:
         result = execute_tool(tc.name, json.loads(tc.arguments))
         messages.append({
@@ -630,16 +630,16 @@ if tool_calls:
             "output": json.dumps(result),
         })
 
-    # ツールの結果を使って最終応答を取得する
+    # Get final response with tool results
     response = client.responses.create(
         model=deployment, input=messages, tools=tools, store=False,
     )
     print(response.output_text)
 ```
 
-### Few-shot ツール呼び出し例
+### Few-shotのツール呼び出し例
 
-`input` にツール呼び出しのfew-shot例を提供する際は、`function_call` と `function_call_output` アイテムを使います。IDは `fc_` で始まる必要があります。
+でツール呼び出しのFew-shot例を示す場合は、 `input`と `function_call` を使い、 `function_call_output` アイテムを使います。IDは次の値から始める必要があります： `fc_`.
 
 ```python
 messages = [
@@ -662,7 +662,7 @@ messages = [
 ```
 
 ```python
-# 組み込みのウェブ検索の例
+# Built-in web search example
 resp = client.responses.create(
     model=deployment,
     tools=[{"type": "web_search_preview"}],
@@ -674,9 +674,9 @@ print(resp.output_text)
 
 ## 画像入力
 
-画像コンテンツアイテムはタイプが `image_url` から `input_image` に変わり、URLはネストされたオブジェクトからフラットな文字列に変わります。
+画像コンテンツアイテムの型は `image_url` から `input_image`に変わり、URLはネストされたオブジェクトからフラットな文字列に変わります。
 
-### 画像入力 — 変更前（Chat Completions）
+### 画像入力 — 移行前 (Chat Completions)
 ```python
 resp = client.chat.completions.create(
     model=deployment,
@@ -697,7 +697,7 @@ resp = client.chat.completions.create(
 print(resp.choices[0].message.content)
 ```
 
-### 画像入力 — 変更後（Responses API、URL）
+### 画像入力 — 移行後 (Responses API、URL)
 ```python
 resp = client.responses.create(
     model=deployment,
@@ -719,7 +719,7 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-### 画像入力 — 変更後（Responses API、base64）
+### 画像入力 — 移行後 (Responses API、base64)
 ```python
 import base64
 
@@ -749,21 +749,21 @@ resp = client.responses.create(
 print(resp.output_text)
 ```
 
-> <strong>主な変更点</strong>: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}`（ネストオブジェクト）→ `"image_url": "..."`（フラット文字列 — HTTPS URL か `data:image/...;base64,...` のデータURI）、(3) `"type": "text"` → `"type": "input_text"`。
+> <strong>主な変更点</strong>: (1) `"type": "image_url"` → `"type": "input_image"`, (2) `"image_url": {"url": "..."}` (ネストされたオブジェクト) → `"image_url": "..."` (フラットな文字列 — HTTPS URLまたは `data:image/...;base64,...` data URI), (3) `"type": "text"` → `"type": "input_text"`.
 
-## Microsoft Agent Framework (MAF) 移行
+## Microsoft Agent Framework (MAF) の移行
 
-**まずMAFのバージョンを確認してください** — 移行内容はMAF 1.0.0+かそれ以前のベータ/RCかによって異なります。
+**まずMAFのバージョンを確認してください** — 移行方法は、MAF 1.0.0以降を使用しているか、1.0.0より前のベータ版を使用しているかによって異なります/RC版。
 
-確認方法: `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
+確認方法： `python -c "import agent_framework_openai; print(agent_framework_openai.__version__)"`
 
-### MAF 1.0.0+ (agent-framework-openai >= 1.0.0)
+### MAF 1.0.0以降 (agent-framework-openai >= 1.0.0)
 
-MAF 1.0.0+では、`OpenAIChatClient` は<strong>すでにResponses APIを使用している</strong>ため移行は不要です。
+MAF 1.0.0以降では、 `OpenAIChatClient` **はすでにResponses APIを使用しています** — 移行は不要です。
 
-レガシーな `OpenAIChatCompletionClient`（`chat.completions.create` を使用）を使っている場合は、`OpenAIChatClient` に置き換えてください:
+コードベースで従来の `OpenAIChatCompletionClient` (を使用している場合（これは `chat.completions.create`)を使用します）、これを `OpenAIChatClient`:
 
-変更前:
+移行前：
 ```python
 from agent_framework.openai import OpenAIChatCompletionClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -778,7 +778,7 @@ client = OpenAIChatCompletionClient(
 )
 ```
 
-変更後:
+移行後：
 ```python
 from agent_framework.openai import OpenAIChatClient
 from azure.identity.aio import DefaultAzureCredential, get_bearer_token_provider
@@ -793,17 +793,17 @@ client = OpenAIChatClient(
 )
 ```
 
-### MAF pre-1.0.0（ベータ/RCリリース）
+### MAF 1.0.0より前 (ベータ版/RCリリース)
 
-pre-1.0.0のMAFでは `OpenAIChatClient` がChat Completionsを使用していました。`agent-framework-openai>=1.0.0` にアップグレードすると、`OpenAIChatClient` はデフォルトでResponses APIを使用します。
+1.0.0より前のMAFでは、 `OpenAIChatClient` はChat Completionsを使用していました。 `agent-framework-openai>=1.0.0` にアップグレードしてください。ここでは `OpenAIChatClient` がデフォルトでResponses APIを使用します。
 
-> <strong>注意</strong>: `Agent`、`MCPStreamableHTTPTool`、その他のMAF APIには変更はなく、クライアントクラスのインポートとインスタンス生成のみが変更されます。
+> <strong>注</strong>: この `Agent`, `MCPStreamableHTTPTool`など、その他のMAF APIに変更はありません — 変更されるのはクライアントクラスのインポートとインスタンス化だけです。
 
-## LangChain（`langchain-openai`）移行
+## LangChain (`langchain-openai`) の移行
 
-`ChatOpenAI()` に `use_responses_api=True` を追加します。またメッセージの内容アクセスを `.content` から `.text` に更新します。
+を追加 `use_responses_api=True` に `ChatOpenAI()`。また、メッセージのコンテンツへのアクセスを `.content` から `.text`.
 
-変更前:
+移行前：
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -819,12 +819,12 @@ model = ChatOpenAI(
     api_key=token_provider,
 )
 
-# ... エージェントの呼び出し ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].content)
 ```
 
-変更後:
+移行後：
 ```python
 import azure.identity
 from langchain_openai import ChatOpenAI
@@ -841,12 +841,12 @@ model = ChatOpenAI(
     use_responses_api=True,
 )
 
-# ... エージェント呼び出し ...
+# ... agent invocation ...
 result = await agent.ainvoke({"messages": [HumanMessage(content=query)]})
 print(result['messages'][-1].text)
 ```
 
-> <strong>主な変更点</strong>: (1) コンストラクターに `use_responses_api=True`、(2) レスポンスメッセージの `.content` → `.text`。
+> <strong>主な変更点</strong>: (1) `use_responses_api=True` コンストラクターで、 (2) `.content` → `.text` レスポンスメッセージ上で。
 
 ---
 

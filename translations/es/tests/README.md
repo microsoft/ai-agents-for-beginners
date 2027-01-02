@@ -1,5 +1,17 @@
 # Pruebas de humo para agentes
 
+## Comprobaciones de regresión del ejecutor de notebooks
+
+Ejecute `python -m unittest discover -s tests -p test_validate_notebooks.py` con
+PowerShell (`pwsh`) en PATH. Estas comprobaciones sin conexión usan un intérprete simulado y
+cuadernos temporales; no ejecutan las celdas de los cuadernos, ni usan credenciales de Azure,
+ni requieren las dependencias del curso. Verifican que la ejecución requiere explícitamente
+confianza y selección, mientras que `-List` nunca inicia Python. La ejecución de cuadernos en vivo
+es independiente y requiere revisar primero el ejecutor y los cuadernos seleccionados; consulta
+la [guía de validación](../.agents/skills/testing-course-samples/SKILL.md).
+
+## Pruebas de humo del agente alojado
+
 Esta carpeta contiene **catálogos de pruebas de humo** para los agentes que construyes en el curso.
 Una prueba de humo es una verificación rápida y económica de que un **agente alojado desplegado en Microsoft Foundry**
 es accesible, responde y sigue sus expectativas básicas de solicitud.
@@ -10,19 +22,18 @@ que aprendes en [Lección 10](../10-ai-agents-production/README.md) y
 Los catálogos son consumidos por la GitHub Action [AI Smoke Test](https://github.com/marketplace/actions/ai-smoke-test)
 a través del flujo de trabajo [`.github/workflows/smoke-test.yml`](../../../.github/workflows/smoke-test.yml).
 
-
 ## Cómo ejecutar
 
-1. **Implementa el agente de la lección** en Microsoft Foundry como agente hospedado (consulta
-   la lección 16 para ver el flujo de implementación). Anota el **nombre del agente** y el
+1. **Despliega el agente de la lección** en Microsoft Foundry como agente hospedado (consulta
+   la lección 16 para conocer el flujo de implementación). Ten en cuenta el **nombre del agente** y el
    **punto de conexión del proyecto de Foundry**.
-2. Añade estos secretos del repositorio (Settings → Secrets and variables → Actions):
+2. Añade estos secretos del repositorio (Configuración → Secretos y variables → Acciones):
    `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`. La identidad federada
-   solo invoca al agente implementado; asígnale **Foundry Agent Consumer**
+   solo invoca al agente desplegado; asigna el rol **Foundry Agent Consumer**
    en el ámbito del agente, o en el ámbito del proyecto si prueba varios agentes. No
-   necesita el rol **Foundry User** del desarrollador. Consulta [RBAC de Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
-3. En la pestaña **Actions**, ejecuta **Smoke-test hosted agents** y elige el
-   `tests_file` de la lección; luego proporciona los valores correspondientes de `agent_name` y
+   necesita el rol **Foundry User** Consulta [RBAC de Foundry](https://learn.microsoft.com/en-us/azure/foundry/concepts/rbac-foundry).
+3. En la pestaña **Actions** ejecuta **Smoke-test hosted agents** y elige el
+   `tests_file` de la lección y, a continuación, proporciona los valores correspondientes de `agent_name` y
    `project_endpoint`.
 
 ## Catálogo → lección → nombre del agente

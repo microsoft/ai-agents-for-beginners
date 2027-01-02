@@ -1,29 +1,25 @@
 ---
 name: jupyter-notebook
-description: Gunakan apabila pengguna meminta untuk membuat, membina kerangka, atau
-  mengedit notebook Jupyter (`.ipynb`) untuk eksperimen, penerokaan, atau tutorial;
-  utamakan templat yang disertakan dan jalankan skrip pembantu `new_notebook.py` untuk
-  menjana notebook permulaan yang bersih.
 ---
 # Kemahiran Jupyter Notebook
 
-Cipta notebook Jupyter yang kemas dan boleh diulang untuk dua mod utama:
+Cipta notebook Jupyter yang kemas dan boleh dihasilkan semula untuk dua kegunaan utama:
 
-- Eksperimen dan analisis eksploratori
+- Eksperimen dan analisis penerokaan
 - Tutorial dan panduan berorientasikan pengajaran
 
-Utamakan templat terbundel dan skrip pembantu untuk struktur yang konsisten dan lebih sedikit kesilapan JSON.
+Utamakan templat yang disertakan dan skrip pembantu untuk mendapatkan struktur yang konsisten serta mengurangkan kesilapan JSON.
 
-## Bila untuk digunakan
-- Cipta notebook `.ipynb` baru dari awal.
-- Tukarkan nota kasar atau skrip kepada notebook yang berstruktur.
-- Refaktor notebook sedia ada supaya lebih boleh diulang dan mudah diimbas.
+## Bila hendak digunakan
+- Cipta `.ipynb` notebook baharu dari awal.
+- Tukarkan nota atau skrip kasar menjadi notebook berstruktur.
+- Susun semula notebook sedia ada agar lebih mudah dihasilkan semula dan diimbas.
 - Bina eksperimen atau tutorial yang akan dibaca atau dijalankan semula oleh orang lain.
 
-## Pokok keputusan
-- Jika permintaan bersifat eksploratori, analitik, atau berasaskan hipotesis, pilih `experiment`.
-- Jika permintaan bersifat pengajaran, langkah-demi-langkah, atau khusus kepada audiens, pilih `tutorial`.
-- Jika menyunting notebook sedia ada, anggap ia sebagai refaktor: kekalkan niat dan perbaiki struktur.
+## Carta keputusan
+- Jika permintaan bersifat penerokaan, analitis atau dipacu hipotesis, pilih `experiment`.
+- Jika permintaan bersifat pengajaran, langkah demi langkah atau khusus untuk khalayak tertentu, pilih `tutorial`.
+- Jika mengedit notebook sedia ada, anggapnya sebagai kerja menyusun semula: kekalkan tujuannya dan perbaik strukturnya.
 
 ## Laluan kemahiran (tetapkan sekali)
 
@@ -32,15 +28,15 @@ export CODEX_HOME="${CODEX_HOME:-$HOME/.codex}"
 export JUPYTER_NOTEBOOK_CLI="$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py"
 ```
 
-User-scoped skills install under `$CODEX_HOME/skills` (default: `~/.codex/skills`).
+Kemahiran untuk pengguna dipasang di `$CODEX_HOME/skills` (lalai: `~/.codex/skills`).
 
 ## Aliran kerja
-1. Kunci niat.
+1. Tetapkan tujuan.
 Kenal pasti jenis notebook: `experiment` atau `tutorial`.
-Tangkap objektif, audiens, dan bagaimana rupa "siap".
+Catat objektif, khalayak dan maksud "selesai".
 
-2. Rangka daripada templat.
-Gunakan skrip pembantu untuk mengelakkan penghasilan JSON notebook mentah secara manual.
+2. Sediakan rangka daripada templat.
+Gunakan skrip pembantu supaya tidak perlu menulis JSON notebook mentah secara manual.
 
 ```bash
 uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
@@ -57,49 +53,49 @@ uv run --python 3.12 python "$JUPYTER_NOTEBOOK_CLI" \
 ```
 
 3. Isi notebook dengan langkah kecil yang boleh dijalankan.
-Pastikan setiap sel kod fokus pada satu langkah.
-Tambah sel markdown ringkas yang menerangkan tujuan dan hasil yang dijangka.
-Elakkan output besar dan bising apabila ringkasan pendek memadai.
+Pastikan setiap sel kod tertumpu pada satu langkah.
+Tambahkan sel Markdown ringkas yang menerangkan tujuan dan hasil yang dijangkakan.
+Elakkan output yang besar dan berserabut jika ringkasan pendek sudah memadai.
 
-4. Terapkan corak yang betul.
+4. Gunakan pola yang sesuai.
 Untuk eksperimen, ikut `references/experiment-patterns.md`.
 Untuk tutorial, ikut `references/tutorial-patterns.md`.
 
-5. Sunting dengan selamat apabila bekerja dengan notebook sedia ada.
-Kekalkan struktur notebook; elakkan menyusun semula sel melainkan ia memperbaiki aliran dari atas ke bawah.
-Utamakan suntingan bertarget berbanding penulisan semula sepenuhnya.
-Jika anda mesti menyunting JSON mentah, semak `references/notebook-structure.md` dahulu.
+5. Edit dengan selamat apabila menggunakan notebook sedia ada.
+Kekalkan struktur notebook; elakkan menyusun semula sel kecuali jika ia memperbaik jalan cerita dari atas ke bawah.
+Utamakan suntingan terarah berbanding penulisan semula sepenuhnya.
+Jika perlu mengedit JSON mentah, semak `references/notebook-structure.md` dahulu.
 
 6. Sahkan hasilnya.
-Jalankan notebook dari atas ke bawah apabila persekitaran membenarkan.
-Jika pelaksanaan tidak mungkin, nyatakan dengan jelas dan terangkan cara untuk mengesahkan secara tempatan.
-Gunakan semakan akhir dalam `references/quality-checklist.md`.
+Jalankan notebook dari atas ke bawah apabila persekitaran membenarkannya.
+Jika pelaksanaan tidak dapat dilakukan, nyatakan dengan jelas dan terangkan cara mengesahkannya secara setempat.
+Gunakan senarai semak semakan akhir dalam `references/quality-checklist.md`.
 
 ## Templat dan skrip pembantu
 - Templat terletak di `assets/experiment-template.ipynb` dan `assets/tutorial-template.ipynb`.
-- Skrip pembantu memuatkan templat, mengemas kini sel tajuk, dan menulis sebuah notebook.
+- Skrip pembantu memuatkan templat, mengemas kini sel tajuk dan menulis notebook.
 
-Script path:
-- `$JUPYTER_NOTEBOOK_CLI` (installed default: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
+Laluan skrip:
+- `$JUPYTER_NOTEBOOK_CLI` (lalai yang dipasang: `$CODEX_HOME/skills/jupyter-notebook/scripts/new_notebook.py`)
 
-## Konvensyen sementara dan output
-- Gunakan `tmp/jupyter-notebook/` untuk fail sementara; padam apabila selesai.
-- Tulis artifak akhir di bawah `output/jupyter-notebook/` apabila bekerja dalam repo ini.
+## Konvensyen fail sementara dan output
+- Gunakan `tmp/jupyter-notebook/` untuk fail perantaraan; padamkannya setelah selesai.
+- Simpan artifak akhir di bawah `output/jupyter-notebook/` apabila bekerja dalam repositori ini.
 - Gunakan nama fail yang stabil dan deskriptif (contohnya, `ablation-temperature.ipynb`).
 
-## Pergantungan (pasang hanya bila diperlukan)
-Utamakan `uv` untuk pengurusan pergantungan.
+## Kebergantungan (pasang hanya apabila perlu)
+Utamakan `uv` untuk pengurusan kebergantungan.
 
-Pakej Python pilihan untuk pelaksanaan notebook tempatan:
+Pakej Python pilihan untuk pelaksanaan notebook secara setempat:
 
 ```bash
 uv pip install jupyterlab ipykernel
 ```
 
-Skrip rangka terbundel hanya menggunakan perpustakaan standard Python dan tidak memerlukan pergantungan tambahan.
+Skrip rangka yang disertakan hanya menggunakan pustaka standard Python dan tidak memerlukan kebergantungan tambahan.
 
 ## Persekitaran
-Tiada pembolehubah persekitaran yang diperlukan.
+Tiada pemboleh ubah persekitaran yang diperlukan.
 
 ## Peta rujukan
 - `references/experiment-patterns.md`: struktur eksperimen dan heuristik.
@@ -110,6 +106,6 @@ Tiada pembolehubah persekitaran yang diperlukan.
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
-Penafian:
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha mencapai ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi ralat atau ketidaktepatan. Dokumen asal dalam bahasa asalnya hendaklah dianggap sebagai sumber yang muktamad. Untuk maklumat penting, disyorkan mendapatkan terjemahan profesional oleh penterjemah manusia. Kami tidak bertanggungjawab terhadap sebarang salah faham atau tafsiran yang salah yang timbul daripada penggunaan terjemahan ini.
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

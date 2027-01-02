@@ -1,464 +1,541 @@
 {
   "A2A-Diagram.8666928d648acc26.webp": {
-    "original_hash": "d6d2ce3c1bab6e356304dab24911ca2d",
-    "translation_date": "2026-01-16T07:01:59+00:00",
+    "original_hash": "ccd24a3cad3b8cef5e988d45c41f31ee6e553b5b20090f243e42751e224f4ecb",
+    "translation_date": "2026-12-19T15:25:00+00:00",
     "source_file": "11-agentic-protocols/images/A2A-Diagram.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "AgentRunExample.471a94bc40cbdc0c.webp": {
-    "original_hash": "7ccf715a2e999ea27c71f6a228619730",
-    "translation_date": "2026-01-16T06:57:37+00:00",
+    "original_hash": "1824044854fe2e7795ebb5071c14d213c88e6a90fdea0d8a89589d373c030cff",
+    "translation_date": "2026-12-19T15:39:58+00:00",
     "source_file": "05-agentic-rag/images/AgentRunExample.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "ToolIntergrationArch.ae0b658fb01aba8e.webp": {
-    "original_hash": "975dca3171b572be2ebd325844675578",
-    "translation_date": "2026-01-16T06:57:06+00:00",
+    "original_hash": "a7fe3eeae3f3e5dce2bfa16c12d8f7d15a1ca29bad8bd74a483d4caae0f8014b",
+    "translation_date": "2026-12-19T15:39:23+00:00",
     "source_file": "05-agentic-rag/images/ToolIntergrationArch.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "account-permissions.de1806fad33a72c6.webp": {
-    "original_hash": "7246eb097c75221850f4979ce21517b2",
-    "translation_date": "2026-01-16T07:05:48+00:00",
+    "original_hash": "4b58d257e6e86490ea95bdb9788430b34a3fb59a44c0942da525824eb46efe64",
+    "translation_date": "2026-12-19T15:33:56+00:00",
     "source_file": "00-course-setup/images/account-permissions.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "add_models_permissions.c0c44ed8b40fc143.webp": {
-    "original_hash": "3461302c628e40d6385fed47fc2579db",
-    "translation_date": "2026-01-16T07:07:08+00:00",
+    "original_hash": "c90dc2487db99e39cbbba45e01d7518734a89c3ea850b21e4ad041c559733ab6",
+    "translation_date": "2026-12-19T15:33:24+00:00",
     "source_file": "00-course-setup/images/add_models_permissions.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "agent-components.410a06daf87b4fef.webp": {
-    "original_hash": "59a5e60cb3ae80e945c58528eedb26e5",
-    "translation_date": "2026-01-16T06:59:37+00:00",
+    "original_hash": "35f39a5c9db52381b48654421473f48fd5c1da63409b420616c27602478568bd",
+    "translation_date": "2026-12-19T15:22:09+00:00",
     "source_file": "14-microsoft-agent-framework/images/agent-components.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "agent-playground.dc146586de715010.webp": {
-    "original_hash": "d1b13e2d168698924656cd2ee1d72345",
-    "translation_date": "2026-01-16T07:00:49+00:00",
+    "original_hash": "aa23cfa8295e85cdade4d37e7f9aa6ba9e9e2cf36cc0246cfd2a45840ed8c904",
+    "translation_date": "2026-12-19T15:18:58+00:00",
     "source_file": "02-explore-agentic-frameworks/images/agent-playground.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "agent-service-in-action.34fb465c9a84659e.webp": {
-    "original_hash": "330d0ac160260aa216235fc850725add",
-    "translation_date": "2026-01-16T06:54:04+00:00",
+    "original_hash": "05ba724d42b834a4410cb9b5aa93c3fa0a027e77d6ca5d202ac6357eef05a459",
+    "translation_date": "2026-12-19T15:36:30+00:00",
     "source_file": "04-tool-use/images/agent-service-in-action.jpg",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "agent-setup.9bbb8755bf5df672.webp": {
-    "original_hash": "b172f5bfe3ac3bb8658f0b02fbd016cc",
-    "translation_date": "2026-01-16T07:00:18+00:00",
+    "original_hash": "4163652d2dfec91d40a23b3f848ae7d396e125ae6a9a03adb1bb6ff4db982120",
+    "translation_date": "2026-12-19T15:20:57+00:00",
     "source_file": "02-explore-agentic-frameworks/images/agent-setup.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "agentic-design-principles.1cfdf8b6d3cc73c2.webp": {
-    "original_hash": "56a6842228c0ae1aac9bbb1496be7b79",
-    "translation_date": "2026-01-16T07:02:35+00:00",
+    "original_hash": "91681961443dffd3f634eea67289977b85e88abf59b919468fc533a1e1e6fd0b",
+    "translation_date": "2026-12-19T15:41:55+00:00",
     "source_file": "03-agentic-design-patterns/images/agentic-design-principles.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "agentic-rag-core-loop.c8f4b85c26920f71.webp": {
-    "original_hash": "1e9a1a0d4dd502b3d87e130857244ed8",
-    "translation_date": "2026-04-20T17:28:54+00:00",
+    "original_hash": "2bec92497baae8baec6d9390e276a2fcda020e95e168d927621c4a91a36e8b3f",
+    "translation_date": "2026-12-19T15:38:38+00:00",
     "source_file": "05-agentic-rag/images/agentic-rag-core-loop.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "azure-ai-foundry.88d0c35298348c2f.webp": {
-    "original_hash": "ac73fcfd23167f8d3b5dd4174199df6d",
-    "translation_date": "2026-01-16T06:59:53+00:00",
+    "original_hash": "305d12a9b8ef5319dd04adca7e1f1f9a0be3a4fd77856843838f7478d72f9ee1",
+    "translation_date": "2026-12-19T15:19:30+00:00",
     "source_file": "02-explore-agentic-frameworks/images/azure-ai-foundry.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "best-practices.f4170873dc554f58.webp": {
-    "original_hash": "694a18da95b935cb82723ca1d81aa94d",
-    "translation_date": "2026-01-16T07:07:47+00:00",
+    "original_hash": "a5a0230a80115652792d6dcfc4c980fb42c2b18ea89e90aa7e657eaea579b900",
+    "translation_date": "2026-12-19T15:23:06+00:00",
     "source_file": "12-context-engineering/images/best-practices.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "building-a-metaprompting-system.e7ae3a42dbce8afb.webp": {
-    "original_hash": "da87e3cb0d0d74d856489ed06e7bbe94",
-    "translation_date": "2026-01-16T06:58:45+00:00",
+    "original_hash": "5bf006f26c563941c9205ee8e1d53b20d98180aa0c7ed493ac150b9a441c7310",
+    "translation_date": "2026-12-19T15:37:03+00:00",
     "source_file": "06-building-trustworthy-agents/images/building-a-metaprompting-system.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "context-types.fc10b8927ee43f06.webp": {
-    "original_hash": "33eac7ba7fe8aefcbafad5bc91d48670",
-    "translation_date": "2026-01-16T07:07:53+00:00",
+    "original_hash": "e2aba8e4d05a21df2d36a3eb06f291b34faed14f680fc6784b0bcd83e76b1d20",
+    "translation_date": "2026-12-19T15:23:20+00:00",
     "source_file": "12-context-engineering/images/context-types.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "defining-goals-tasks.d70439e19e37c47a.webp": {
-    "original_hash": "5fc96d5dc97e8a47911eea0e916346f6",
-    "translation_date": "2026-01-16T06:57:53+00:00",
+    "original_hash": "656f86f84742c11a0d72cdaa7c460f04e5a4cba39c4a9a535c802235270cedba",
+    "translation_date": "2026-12-19T15:35:02+00:00",
     "source_file": "07-planning-design/images/defining-goals-tasks.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "fga_new_token.1c1a234afe202ab3.webp": {
-    "original_hash": "6fc457f3102a582899837830a8f199b8",
-    "translation_date": "2026-01-16T07:04:55+00:00",
+    "original_hash": "7b094262c957571e204efc3ca3011f61ed903eb95e358f369c6178963fdac084",
+    "translation_date": "2026-12-19T15:31:25+00:00",
     "source_file": "00-course-setup/images/fga_new_token.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "forked-repo.33f27ca1901baa6a.webp": {
-    "original_hash": "e77249c1427a8ec26d0572601c0aa432",
-    "translation_date": "2026-01-16T07:06:57+00:00",
+    "original_hash": "014d7bcb0a291c02603cdc8890bbc1d6fdf980942eef9e9e3d56d1c4928bc5e4",
+    "translation_date": "2026-12-19T15:26:45+00:00",
     "source_file": "00-course-setup/images/forked-repo.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "framework-intro.077af16617cf130c.webp": {
-    "original_hash": "c4aaa6c13bb2ec8d81289042d82386b9",
-    "translation_date": "2026-01-16T06:59:26+00:00",
+    "original_hash": "4e4328fadfe65bb4fbde89485fe4fff801d8d7b9d159ec56ebf9ca14d024959a",
+    "translation_date": "2026-12-19T15:22:33+00:00",
     "source_file": "14-microsoft-agent-framework/images/framework-intro.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "functioncalling-diagram.a84006fc287f6014.webp": {
-    "original_hash": "330ce68c369ab46ef3a3a3b422520e8f",
-    "translation_date": "2026-01-16T06:53:43+00:00",
+    "original_hash": "aa096246967a27ae140eda238da98a4d804318a30dd043f443095876e8dab9cf",
+    "translation_date": "2026-12-19T15:35:21+00:00",
     "source_file": "04-tool-use/images/functioncalling-diagram.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "generate-new-token.8772e24e8e2e067f.webp": {
-    "original_hash": "2f1138f2628066d567e21784596499a5",
-    "translation_date": "2026-01-16T07:06:18+00:00",
+    "original_hash": "e8aaf3c495a7984362402fdc1fcfa47600a9b1dbe01c6c085d0729d74859a9b5",
+    "translation_date": "2026-12-19T15:29:27+00:00",
     "source_file": "00-course-setup/images/generate-new-token.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "generate-token.9748d7585dd004cb.webp": {
-    "original_hash": "8f7a4af69263cc10287e6c6755d17771",
-    "translation_date": "2026-01-16T07:05:06+00:00",
+    "original_hash": "e8c2b591b74973d12606c44cdece09e5e9c1f46394afdc64636b88a323549917",
+    "translation_date": "2026-12-19T15:32:43+00:00",
     "source_file": "00-course-setup/images/generate-token.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "github_token_field.20491ed3224b5f4a.webp": {
-    "original_hash": "2501788f94f9a727729dbaa06fdb3d5a",
-    "translation_date": "2026-01-16T07:06:06+00:00",
+    "original_hash": "c31f21bcfc0bd69d5d68cc60fee1ddc3b423ffda8a112b9ee7fcf22468905caf",
+    "translation_date": "2026-12-19T15:31:00+00:00",
     "source_file": "00-course-setup/images/github_token_field.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "hand-off.e48757b626fea196.webp": {
-    "original_hash": "b7f6a873cabb7a162e5656e06b73278f",
-    "translation_date": "2026-01-16T06:58:36+00:00",
+    "original_hash": "c1d881913bbef1c3f4f6ff00cf3c315737d6575014050398d78857d89d4a63f3",
+    "translation_date": "2026-12-19T15:42:41+00:00",
     "source_file": "08-multi-agent/assets/hand-off.jpeg",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "home.4c108d779444a74c.webp": {
-    "original_hash": "62582c796657686d0287169e039d2fe9",
-    "translation_date": "2026-01-16T06:58:38+00:00",
+    "original_hash": "3577947edd0f2c5a80d097b3df8df0779ca7d6861e53fa10f7de7039620177ab",
+    "translation_date": "2026-12-19T15:44:09+00:00",
     "source_file": "08-multi-agent/code_samples/workflows-agent-framework/imgs/home.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "human-in-the-loop.5f0068a678f62f4f.webp": {
-    "original_hash": "6e8f6325f554305979e1a8d56cb14786",
-    "translation_date": "2026-01-16T06:59:20+00:00",
+    "original_hash": "28f66a2b58eae597837511cbccd41ab9191b77e261d6602a1d8a8a81905ad8a6",
+    "translation_date": "2026-12-19T15:37:37+00:00",
     "source_file": "06-building-trustworthy-agents/images/human-in-the-loop.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "importance-of-metacognition.b381afe9aae352f7.webp": {
-    "original_hash": "fdd7d544c69dafbe218bf49f34457b4e",
-    "translation_date": "2026-01-16T06:56:36+00:00",
+    "original_hash": "ba245ac0118e5059defab4d22768129f4791e118c7129f8cb98bd6c49b68722c",
+    "translation_date": "2026-12-19T15:24:30+00:00",
     "source_file": "09-metacognition/images/importance-of-metacognition.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "jupyter.7b2dca0b936cba42.webp": {
-    "original_hash": "802e86062b26641a3d82862c8945df1f",
-    "translation_date": "2026-02-20T00:46:12+00:00",
+    "original_hash": "852fd5468885bb176d266d547e61684792332e44a88cfbc8cd07323937040ccb",
+    "translation_date": "2026-12-19T15:21:02+00:00",
     "source_file": ".agents/skills/jupyter-notebook/assets/jupyter.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-1-thumbnail.d21b2c34b32d35bb.webp": {
-    "original_hash": "1e627886539599e995c8a0d08adfba85",
-    "translation_date": "2026-01-16T07:02:24+00:00",
+    "original_hash": "112eec323c48e97bd5ed3148344670cf6a4b94efba49d00cde4878570f0e06a3",
+    "translation_date": "2026-12-19T15:21:31+00:00",
     "source_file": "01-intro-to-ai-agents/images/lesson-1-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-10-thumbnail.2b79a30773db093e.webp": {
-    "original_hash": "1c575b9fb99dc5dc5f4947572b39bfb0",
-    "translation_date": "2026-01-16T07:08:22+00:00",
+    "original_hash": "ca56a3b5bb86d95d60077d42e89fdbb877ecfa3fbe363f19d412991f40a64f5a",
+    "translation_date": "2026-12-19T15:41:46+00:00",
     "source_file": "10-ai-agents-production/images/lesson-10-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-11-thumbnail.b6c742949cf1ce2a.webp": {
-    "original_hash": "7bf7b89deb2874cecb24df66ec5eb3b2",
-    "translation_date": "2026-01-16T07:01:22+00:00",
+    "original_hash": "a559789e1bfb64c52326c6ff07013fa3369490cabe7e3da20583e5c65370397c",
+    "translation_date": "2026-12-19T15:25:34+00:00",
     "source_file": "11-agentic-protocols/images/lesson-11-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-12-thumbnail.ed19c94463e774d4.webp": {
-    "original_hash": "479ab5f2da1cc747ad924513335753cd",
-    "translation_date": "2026-01-16T07:08:00+00:00",
+    "original_hash": "e07837fa5691d93d5d556d83bd734abefb7c24b45e6304ea2811b3b741b4d9b1",
+    "translation_date": "2026-12-19T15:22:53+00:00",
     "source_file": "12-context-engineering/images/lesson-12-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-13-thumbnail.959e3bc52d210c64.webp": {
-    "original_hash": "d30204b0209d093acd049da138b48220",
-    "translation_date": "2026-01-16T07:08:28+00:00",
+    "original_hash": "fa2d88b84dcb106417c04aa50ba06f3f79fa87e060920f91d92f73578fba8f97",
+    "translation_date": "2026-12-19T15:17:42+00:00",
     "source_file": "13-agent-memory/images/lesson-13-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-14-thumbnail.90df0065b9d234ee.webp": {
-    "original_hash": "70b0737e452fe804ef87e5acb18f0d2d",
-    "translation_date": "2026-01-16T06:59:32+00:00",
+    "original_hash": "57f410c6501f196c4b2aa5b49b5f6f13bc35a5ab8d3f72dbbd56540d309b607a",
+    "translation_date": "2026-12-19T15:22:20+00:00",
     "source_file": "14-microsoft-agent-framework/images/lesson-14-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-16-thumbnail.d78cace536bc5d50.webp": {
-    "original_hash": "4e97affe07f7da011c6480ea5064e4b8",
-    "translation_date": "2026-07-15T02:55:11+00:00",
+    "original_hash": "f303febf0d7e2b09e75036b095f4cfbaee1f0989df17ead3edbe7c55fbe67d91",
+    "translation_date": "2026-12-19T15:26:34+00:00",
     "source_file": "16-deploying-scalable-agents/images/lesson-16-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-17-thumbnail.f86434c595a408fc.webp": {
-    "original_hash": "77309fb3cdef036c99fc43f3913eb932",
-    "translation_date": "2026-07-15T02:55:03+00:00",
+    "original_hash": "ae216d6cd8144c9ad1dd7563515dcf4c559321bb4303dad182131652f2bc4558",
+    "translation_date": "2026-12-19T15:40:53+00:00",
     "source_file": "17-creating-local-ai-agents/images/lesson-17-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-2-thumbnail.c65f44c93b8558df.webp": {
-    "original_hash": "ea7eb2dc16df924470c9fd9d4f0794e4",
-    "translation_date": "2026-01-16T07:00:29+00:00",
+    "original_hash": "061aee7804f0edfaa64bb8c0dec3fbdcbf8d9be87507e35716387cdbf531e15d",
+    "translation_date": "2026-12-19T15:19:58+00:00",
     "source_file": "02-explore-agentic-frameworks/images/lesson-2-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-3-thumbnail.1092dd7a8f1074a5.webp": {
-    "original_hash": "9cc9550dff8221750ed19be530cc73ce",
-    "translation_date": "2026-01-16T07:02:47+00:00",
+    "original_hash": "c14fcbbc53fe07cf4320fe19978925aae6dbabe51b5ec516db028be55ec27207",
+    "translation_date": "2026-12-19T15:42:23+00:00",
     "source_file": "03-agentic-design-patterns/images/lesson-3-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-4-thumbnail.546162853cb3daff.webp": {
-    "original_hash": "e0848ff4643ac4d8ef6869717824a079",
-    "translation_date": "2026-01-16T06:53:33+00:00",
+    "original_hash": "40a37f5752e9d8816554723e85eff3fbe0dd61873bc8b2b21c5cacb3133b24d4",
+    "translation_date": "2026-12-19T15:35:50+00:00",
     "source_file": "04-tool-use/images/lesson-4-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-5-thumbnail.20ba9d0c0ae64fae.webp": {
-    "original_hash": "93f5fa00c933d30a3655511acbb61f8a",
-    "translation_date": "2026-01-16T06:56:46+00:00",
+    "original_hash": "5179b5fba4fb62c8ead9c5c59e277d1d08421f3e46aaa8cbe9335a6188a6653d",
+    "translation_date": "2026-12-19T15:39:06+00:00",
     "source_file": "05-agentic-rag/images/lesson-5-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-6-thumbnail.a58ab36c099038d4.webp": {
-    "original_hash": "95ea8b89dd0d63e2fcece809260e2c0d",
-    "translation_date": "2026-01-16T06:59:05+00:00",
+    "original_hash": "f11c3f223cce1fd6d19bb4336f13b59e18fb82a97eddcc434b2df172fc1f81e2",
+    "translation_date": "2026-12-19T15:38:12+00:00",
     "source_file": "06-building-trustworthy-agents/images/lesson-6-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-7-thumbnail.f7163ac557bea123.webp": {
-    "original_hash": "2a2964ff87470704d3648a47da4f3ec9",
-    "translation_date": "2026-01-16T06:57:48+00:00",
+    "original_hash": "f417010ba03470c0ff8104328e7ca846bfbf338d54cd042a2424af2579d0392e",
+    "translation_date": "2026-12-19T15:34:50+00:00",
     "source_file": "07-planning-design/images/lesson-7-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-8-thumbnail.278a3e4a59137d62.webp": {
-    "original_hash": "21218346ac4eb1cf84afae180bdaa32e",
-    "translation_date": "2026-01-16T06:58:20+00:00",
+    "original_hash": "9415a5be6cf91a80a386e05a70186fdf6506b54c1c0e961869d071a830385e10",
+    "translation_date": "2026-12-19T15:44:02+00:00",
     "source_file": "08-multi-agent/images/lesson-8-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "lesson-9-thumbnail.38059e8af1a5b71d.webp": {
-    "original_hash": "74364c62654f8cf5d85ed8fa7337fdd9",
-    "translation_date": "2026-01-16T06:54:16+00:00",
+    "original_hash": "cdc9df11341a73ccc0677122cc94e65c41fbda0333e7552ae59beee99cc342f2",
+    "translation_date": "2026-12-19T15:24:08+00:00",
     "source_file": "09-metacognition/images/lesson-9-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "mcp-chainlit-1.7ed66d648e3cfb28.webp": {
-    "original_hash": "5e76187874aa17da7a244fad333aed36",
-    "translation_date": "2026-01-16T07:02:08+00:00",
+    "original_hash": "ee775822e45fdfa771e47fe27f4685a0a590d5bce43b11c81813241b328a9d1d",
+    "translation_date": "2026-12-19T15:26:04+00:00",
     "source_file": "11-agentic-protocols/code_samples/github-mcp/images/mcp-chainlit-1.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "mcp-chainlit-2.bc868001450cf25d.webp": {
-    "original_hash": "656803869de9604683b58c8ec479ffeb",
-    "translation_date": "2026-01-16T07:02:05+00:00",
+    "original_hash": "314042c59c87405eec335366d54eb2cf73268233757deec1655034d0262a4f0b",
+    "translation_date": "2026-12-19T15:26:16+00:00",
     "source_file": "11-agentic-protocols/code_samples/github-mcp/images/mcp-chainlit-2.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "mcp-diagram.e4ca1cbd551444a1.webp": {
-    "original_hash": "981592a9890f297a5b1cfdc25d05f0ae",
-    "translation_date": "2026-01-16T07:01:46+00:00",
+    "original_hash": "f0e737a2006e6119cd75d776fbdf4bceaef7e6e03444c6ec48f4e6e82f2fe7d5",
+    "translation_date": "2026-12-19T15:25:21+00:00",
     "source_file": "11-agentic-protocols/images/mcp-diagram.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "model-deployment.3749c53fb81e18fd.webp": {
-    "original_hash": "c660bb5a9f944b68f24e41f6d47fc2a9",
-    "translation_date": "2026-01-16T07:01:15+00:00",
+    "original_hash": "ca11c035353b1eec40b1fdabb934e1a9294fc2bd48be3c087f61c5162808b0e6",
+    "translation_date": "2026-12-19T15:18:35+00:00",
     "source_file": "02-explore-agentic-frameworks/images/model-deployment.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "models-read-access.c00bc44e28c40450.webp": {
-    "original_hash": "6a846de6a81bda11ff0ad4b0a1779859",
-    "translation_date": "2026-01-16T07:07:40+00:00",
+    "original_hash": "f27f17f817af97ec9ebf872e979cbe0d77826338bfb7f528b1a2bbc99861c662",
+    "translation_date": "2026-12-19T15:30:26+00:00",
     "source_file": "00-course-setup/images/models-read-access.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "multi-agent-filtering.d959cb129dc9f608.webp": {
-    "original_hash": "9fb31d2a2b2bae61cdf9f7cd7a024009",
-    "translation_date": "2026-01-16T06:58:00+00:00",
+    "original_hash": "9aef694b3b564b649c378a59b06af9da4127d94162a2dbc2fc829b9d57347948",
+    "translation_date": "2026-12-19T15:43:35+00:00",
     "source_file": "08-multi-agent/images/multi-agent-filtering.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "multi-agent-group-chat.ec10f4cde556babd.webp": {
-    "original_hash": "0d82410e0cb18cfbc712da7406370b2d",
-    "translation_date": "2026-01-16T06:58:28+00:00",
+    "original_hash": "d418187978e209da7e784db113bbe3e3879bf73ea162910eb6d0931ef8506068",
+    "translation_date": "2026-12-19T15:43:22+00:00",
     "source_file": "08-multi-agent/images/multi-agent-group-chat.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "multi-agent-hand-off.4c5fb00ba6f8750a.webp": {
-    "original_hash": "ab57cb218375dfd1a1b0c2752b44eff8",
-    "translation_date": "2026-01-16T06:58:08+00:00",
+    "original_hash": "e703abc04a7cb99f287d0fec769af1d9807d9e4a7617391ad9ff2e4c3efd1381",
+    "translation_date": "2026-12-19T15:43:08+00:00",
     "source_file": "08-multi-agent/images/multi-agent-hand-off.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "multi-agent.a263f2c438d0ab1e.webp": {
-    "original_hash": "cf7884b37a671ef03f35b67f642da0f1",
-    "translation_date": "2026-01-16T06:58:35+00:00",
+    "original_hash": "9a4cc25fd9cb14a5f16dbc628d618dc23bd009398df7ed9fce8a66d838240cdf",
+    "translation_date": "2026-12-19T15:42:50+00:00",
     "source_file": "08-multi-agent/assets/multi-agent.jpeg",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "nlweb-diagram.c1e2390b310e5fe4.webp": {
-    "original_hash": "33e1fccecc47897ac3e5d1af959e4bff",
-    "translation_date": "2026-01-16T07:01:35+00:00",
+    "original_hash": "c097e8b8925042f30e70fa6544030b8954798c61e82ad7043290734539e8de8f",
+    "translation_date": "2026-12-19T15:25:57+00:00",
     "source_file": "11-agentic-protocols/images/nlweb-diagram.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "profile_developer_settings.410a859fe749c755.webp": {
-    "original_hash": "87eae656f57d74b4217a564d78389b98",
-    "translation_date": "2026-01-16T07:04:11+00:00",
+    "original_hash": "b183a11088ef75c09254bfc2a152ec50ed0473c215ceb62ca06763bb5d147297",
+    "translation_date": "2026-12-19T15:28:46+00:00",
     "source_file": "00-course-setup/images/profile_developer_settings.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "project-connection-string.c3becbb47c01fef8.webp": {
-    "original_hash": "e51b0026f03e4708bfebfbf4c10362e4",
-    "translation_date": "2026-01-16T07:04:39+00:00",
+    "original_hash": "5369123f804e8eb3908fd315890cff448aa43f779799feb62aa5d3552395e891",
+    "translation_date": "2026-12-19T15:31:51+00:00",
     "source_file": "00-course-setup/images/project-connection-string.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "project-endpoint.8cf04c9975bbfbf1.webp": {
-    "original_hash": "b393c6b5463feb151824e63bbfe14af3",
-    "translation_date": "2026-01-16T07:05:14+00:00",
+    "original_hash": "5ab2e96fd5c2942f2cf2b479e85961ff3bd9fcab84ec24b23c6f8ea48c39cfbc",
+    "translation_date": "2026-12-19T15:32:05+00:00",
     "source_file": "00-course-setup/images/project-endpoint.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "rag-vs-context.9eae588520c00921.webp": {
-    "original_hash": "9f66852b5456c6a4ab5740daa2ecb679",
-    "translation_date": "2026-01-16T06:54:29+00:00",
+    "original_hash": "5c0b4252429af76cdac11f51969b37a9b182904e866a8252f8692c87ebf605ad",
+    "translation_date": "2026-12-19T15:23:39+00:00",
     "source_file": "09-metacognition/images/rag-vs-context.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "receipt.1996ffb4e95e7f12.webp": {
-    "original_hash": "f951199b8d4922d013a9421d322885fc",
-    "translation_date": "2026-01-16T07:08:10+00:00",
+    "original_hash": "2cb8a7e1f8559df22aae8fa77dd5339851be61043a0f44f2f5776e6ac177cad7",
+    "translation_date": "2026-12-19T15:41:17+00:00",
     "source_file": "10-ai-agents-production/code_samples/receipt.jpg",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "recommendation.f8b1b0ce7db0db96.webp": {
-    "original_hash": "13647a48c7b318e8d0c7bafffb72565f",
-    "translation_date": "2026-01-16T06:58:31+00:00",
+    "original_hash": "bdd872e551b891bf067c647013a180e21c7d6a47604bce7fa4d22b2cf52c9515",
+    "translation_date": "2026-12-19T15:42:33+00:00",
     "source_file": "08-multi-agent/assets/recommendation.jpeg",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "repo-thumbnail.083b24afed61b6dd.webp": {
-    "original_hash": "759a29679e697d5d8fa2a49aaea563d4",
-    "translation_date": "2026-01-16T06:53:21+00:00",
+    "original_hash": "af18beca9c77fc12f54524ae958fd4aef5f0d10b345006e99163f3a9241c4a0e",
+    "translation_date": "2026-12-19T15:17:11+00:00",
     "source_file": "images/repo-thumbnail.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "repo-thumbnailv2.06f4a48036fde647.webp": {
-    "original_hash": "10cb416d29f7bca58e0937625fe3c0db",
-    "translation_date": "2026-01-16T06:53:12+00:00",
+    "original_hash": "ffbf0213f159efb5f36e46368382721b681358aac8a03ae80f7b542485ef8125",
+    "translation_date": "2026-12-19T15:16:54+00:00",
     "source_file": "images/repo-thumbnailv2.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "repo-thumbnailv3.917487e234b90100.webp": {
-    "original_hash": "a2bad300a761f0c059f200c5325a8ea2",
-    "translation_date": "2026-07-15T02:54:55+00:00",
+    "original_hash": "a21f1a9362f1be421f4797a667d1c127ddaa95f0a8cc1c5fd6a25776ce504e4b",
+    "translation_date": "2026-12-19T15:17:29+00:00",
     "source_file": "images/repo-thumbnailv3.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "select-fork-repository.4497f6bb05ccd6b4.webp": {
-    "original_hash": "6c4c64da8f7de3a3e83b99e6b2fc1f30",
-    "translation_date": "2026-01-16T07:07:20+00:00",
+    "original_hash": "73d9490baa8f2fa79941284c467d7af1eb20a3ee5a94f2facb67bf2b61a77f5c",
+    "translation_date": "2026-12-19T15:29:05+00:00",
     "source_file": "00-course-setup/images/select-fork-repository.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "self-correction.da87f3783b7f174b.webp": {
-    "original_hash": "cca3d118487606c9be125a796accfcbe",
-    "translation_date": "2026-01-16T06:57:00+00:00",
+    "original_hash": "03f83ced45eef1b9aacf48b1ac432021659ec6c0bf1dc76428840b7ad4d49e57",
+    "translation_date": "2026-12-19T15:40:17+00:00",
     "source_file": "05-agentic-rag/images/self-correction.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "store_token_securely.08ee2274c6ad6caf.webp": {
-    "original_hash": "83f5092f9d2cbf8e1a7c1a6a7f1695b6",
-    "translation_date": "2026-01-16T07:02:55+00:00",
+    "original_hash": "619a17ca00fd087ca8dce948e6ca17b19ecaefd980c408cdc4edde76b47a1bd7",
+    "translation_date": "2026-12-19T15:32:22+00:00",
     "source_file": "00-course-setup/images/store_token_securely.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "system-message-framework.3a97368c92d11d68.webp": {
-    "original_hash": "7ecf1595302d508e92af21ba5085c0be",
-    "translation_date": "2026-01-16T06:58:51+00:00",
+    "original_hash": "d249c12711d859173ffb4d3542ab9b4b11b464e79b14f19ef8eddd72ac61c5fc",
+    "translation_date": "2026-12-19T15:36:46+00:00",
     "source_file": "06-building-trustworthy-agents/images/system-message-framework.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "token-name-expiry-date.a095fb0de6386864.webp": {
-    "original_hash": "4da672ab7f0de3df14c87ca6044c2971",
-    "translation_date": "2026-01-16T07:03:53+00:00",
+    "original_hash": "8d151d503007c79c77cc9c8ae22e217e0eef68dc7794b3240f16b458e0a42ecb",
+    "translation_date": "2026-12-19T15:29:53+00:00",
     "source_file": "00-course-setup/images/token-name-expiry-date.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "token_chose_permission.3eeb70ba15c51809.webp": {
-    "original_hash": "857248063e51a92e0ac570ca3b81de87",
-    "translation_date": "2026-01-16T07:03:32+00:00",
+    "original_hash": "d598dc05a76747e579846464d160762bab161d9f57ee5c497126a0dc598d95f3",
+    "translation_date": "2026-12-19T15:28:15+00:00",
     "source_file": "00-course-setup/images/token_chose_permission.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "token_repository_limit.924ade5e11d9d8bb.webp": {
-    "original_hash": "45057044ab9caabcf083d7eef31f24dc",
-    "translation_date": "2026-01-16T07:06:53+00:00",
+    "original_hash": "5c597ad2ce492bde447f298c899eef36c492e02aad14cd888ca9033d69caf50c",
+    "translation_date": "2026-12-19T15:34:22+00:00",
     "source_file": "00-course-setup/images/token_repository_limit.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "token_select_repositories.7b5157b2ac5e0ac6.webp": {
-    "original_hash": "dc015d9952c6a548d78527bde114f766",
-    "translation_date": "2026-01-16T07:06:35+00:00",
+    "original_hash": "1d8b657c283f68da72ba3e2186b258c1e9fafc20dccceb943e89352bc542a4b6",
+    "translation_date": "2026-12-19T15:27:33+00:00",
     "source_file": "00-course-setup/images/token_select_repositories.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "token_with_expiry_date.74d104a5a9ad505f.webp": {
-    "original_hash": "d1408c0129a211c7a3af6203eb46d262",
-    "translation_date": "2026-01-16T07:04:26+00:00",
+    "original_hash": "f944e038f2fe558916d7b061c60496bd9a7f8bed68153abb7d93fd67f7aaf0ea",
+    "translation_date": "2026-12-19T15:27:04+00:00",
     "source_file": "00-course-setup/images/token_with_expiry_date.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "tool-integration.0f569710b5c17c10.webp": {
-    "original_hash": "4eeddeba41e5696599426774bab8d76d",
-    "translation_date": "2026-01-16T06:57:15+00:00",
+    "original_hash": "01016361d77af6c0ac3174946b6423c9427d8fb4bf15edb59b8eb6a716bf83a2",
+    "translation_date": "2026-12-19T15:40:36+00:00",
     "source_file": "05-agentic-rag/images/tool-integration.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "understanding-threats.89edeada8a97fc0f.webp": {
-    "original_hash": "86f52bc537a9cb583060444f107edc5f",
-    "translation_date": "2026-01-16T06:59:13+00:00",
+    "original_hash": "c43c1e5fd85d92f71f77c39e0e506e10adefc5f8de2d354063783c6331c7ebca",
+    "translation_date": "2026-12-19T15:37:20+00:00",
     "source_file": "06-building-trustworthy-agents/images/understanding-threats.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "verify_permissions.06bd9e43987a8b21.webp": {
-    "original_hash": "7065bda2cd1800d63f28717821fa5fd7",
-    "translation_date": "2026-01-16T07:05:26+00:00",
+    "original_hash": "496b77ce7322e9d59b27b3d9773e317bede4f614efdc613d3cb95d22f86fb231",
+    "translation_date": "2026-12-19T15:33:03+00:00",
     "source_file": "00-course-setup/images/verify_permissions.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "what-are-ai-agents.1ec8c4d548af601a.webp": {
-    "original_hash": "b9c267821924dd0cd2ca860a9964b10c",
-    "translation_date": "2026-01-16T07:02:14+00:00",
+    "original_hash": "ed692f52131cd0bafe6332a77cfd3048988eef3ddf07536f823175950cbb32de",
+    "translation_date": "2026-12-19T15:21:58+00:00",
     "source_file": "01-intro-to-ai-agents/images/what-are-ai-agents.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   },
   "when-to-use-ai-agents.54becb3bed74a479.webp": {
-    "original_hash": "c807205fc95c839edf8f24ed9cb83cca",
-    "translation_date": "2026-01-16T07:02:30+00:00",
+    "original_hash": "1a2f5cb7c4cdf9bd01878fc60ca09ba3c15984e51fe28fb8bbd538190b51d85f",
+    "translation_date": "2026-12-19T15:21:45+00:00",
     "source_file": "01-intro-to-ai-agents/images/when-to-use-ai-agents.png",
-    "language_code": "sv"
+    "language_code": "sv",
+    "status": "succeeded"
   }
 }

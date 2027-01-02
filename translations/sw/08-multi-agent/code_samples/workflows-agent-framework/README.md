@@ -1,61 +1,61 @@
-# Kujenga Programu za Mawakala Wengi kwa Microsoft Agent Framework Workflow
+# Kuunda Programu za Mawakala Wengi kwa Microsoft Agent Framework Workflow
 
-Mafunzo haya yatakuongoza kuelewa na kujenga programu za mawakala wengi kwa kutumia Microsoft Agent Framework. Tutachunguza dhana kuu za mifumo ya mawakala wengi, tuchunguze kwa kina usanifu wa kipengele cha Workflow cha mfumo huu, na tufuate mifano ya vitendo katika Python na .NET kwa mifumo mbalimbali ya workflow.
+Mafunzo haya yatakuongoza kuelewa na kuunda programu za mawakala wengi kwa kutumia Microsoft Agent Framework. Tutachunguza dhana kuu za mifumo ya mawakala wengi, tuchambue usanifu wa kipengele cha Workflow cha mfumo huu, na kupitia mifano ya vitendo katika Python na .NET kwa miundo tofauti ya mtiririko wa kazi.
 
-### Mahitaji ya awali ya Microsoft Foundry kwa workflow ya masharti
+### Masharti ya Microsoft Foundry kwa mtiririko wa kazi wa masharti
 
-Workflow ya masharti ya Somo la 8 inahitaji mradi wa Foundry wenye deployment inayotumia Responses API, matokeo yaliyopangwa, na zana zilizojengewa ndani za sampuli. Pia inahitaji rasilimali ya kulipia ya **Grounding with Bing Search** iliyounganishwa na mradi. Utambulisho ulioingia unahitaji ruhusa ya **Foundry User** kwenye mradi na ruhusa ya kutumia muunganisho wa Bing. Mwombe msimamizi wa mradi aliye na **Foundry Project Manager** aunde au abadili muunganisho huo. Fuata [Usanidi wa Kozi](../../../00-course-setup/README.md) kwa ajili ya kuingia kwenye Azure na usanidi wa muunganisho.
+Mtiririko wa kazi wa masharti wa Somo la 8 unahitaji mradi wa Foundry wenye uwekaji unaotumia Responses API, matokeo yenye muundo, na zana zilizojengewa ndani za mfano. Pia unahitaji **Grounding with Bing Search** inayolipiwa iliyounganishwa na mradi. Utambulisho ulioingia unahitaji ruhusa ya **Foundry User** kwenye mradi na ruhusa ya kutumia muunganisho wa Bing. Mwombe msimamizi wa mradi aliye na jukumu la **Foundry Project Manager** au zaidi aunde au abadili muunganisho huo. Fuata [Usanidi wa Kozi](../../../00-course-setup/README.md) kwa ajili ya kuingia kwenye Azure na usanidi wa muunganisho.
 
 ## 1\. Kuelewa Mifumo ya Mawakala Wengi
 
-Wakala wa AI ni mfumo unaozidi uwezo wa Modeli Kubwa ya Lugha (LLM) ya kawaida. Unaweza kutambua mazingira yake, kufanya maamuzi, na kuchukua hatua ili kufikia malengo mahususi. Mfumo wa mawakala wengi huhusisha mawakala kadhaa wanaoshirikiana kutatua tatizo ambalo lingekuwa gumu au lisilowezekana kwa wakala mmoja kulishughulikia peke yake.
+Wakala wa AI ni mfumo wenye uwezo unaozidi ule wa modeli ya kawaida kubwa ya lugha (LLM). Unaweza kutambua mazingira yake, kufanya maamuzi, na kuchukua hatua ili kufikia malengo mahususi. Mfumo wa mawakala wengi hujumuisha mawakala kadhaa wanaoshirikiana kutatua tatizo ambalo lingekuwa gumu au lisilowezekana kwa wakala mmoja kulitatua peke yake.
 
 ### Matukio ya Kawaida ya Matumizi
 
-  * **Utatuzi wa Matatizo Changamano**: Kugawanya kazi kubwa (kwa mfano, kupanga tukio la kampuni nzima) kuwa kazi ndogo zinazoshughulikiwa na mawakala waliobobea (kwa mfano, wakala wa bajeti, wakala wa usafirishaji, wakala wa masoko).
-  * **Wasaidizi wa Mtandaoni**: Wakala mkuu msaidizi anayekasimu kazi kama vile kupanga ratiba, utafiti, na kuweka nafasi kwa mawakala wengine waliobobea.
-  * **Uundaji Otomatiki wa Maudhui**: Workflow ambapo wakala mmoja huandika rasimu ya maudhui, mwingine hukagua usahihi na mtindo wake, na wa tatu huyachapisha.
+  * **Utatuzi wa Matatizo Changamano**: Kugawanya kazi kubwa (kwa mfano, kupanga tukio la kampuni nzima) katika majukumu madogo yanayoshughulikiwa na mawakala waliobobea (kwa mfano, wakala wa bajeti, wakala wa uratibu, na wakala wa masoko).
+  * **Wasaidizi wa Mtandaoni**: Wakala mkuu msaidizi hukasimu majukumu kama kupanga ratiba, utafiti, na kuweka nafasi kwa mawakala wengine waliobobea.
+  * **Uundaji wa Maudhui Kiotomatiki**: Mtiririko wa kazi ambapo wakala mmoja huandika rasimu ya maudhui, mwingine hukagua usahihi na mtindo wake, na wa tatu huyachapisha.
 
 ### Miundo ya Mawakala Wengi
 
-Mifumo ya mawakala wengi inaweza kupangwa kwa miundo kadhaa, ambayo huamua jinsi wanavyotagusana:
+Mifumo ya mawakala wengi inaweza kupangwa kwa miundo kadhaa, ambayo huamua namna wanavyotangamana:
 
-  * **Mfuatano**: Mawakala hufanya kazi kwa mpangilio uliobainishwa mapema, kama mstari wa uzalishaji. Matokeo ya wakala mmoja huwa ingizo la anayefuata.
-  * **Sambamba**: Mawakala hufanya kazi kwa wakati mmoja kwenye sehemu tofauti za kazi, kisha matokeo yao huunganishwa mwishoni.
-  * **Yenye Masharti**: Workflow hufuata njia tofauti kulingana na matokeo ya wakala, sawa na kauli ya if-then-else.
+  * **Mfuatano**: Mawakala hufanya kazi kwa mpangilio uliowekwa awali, kama kwenye mstari wa uzalishaji. Matokeo ya wakala mmoja huwa ingizo la anayefuata.
+  * **Sambamba**: Mawakala hufanya kazi kwa wakati mmoja kwenye sehemu tofauti za kazi, na matokeo yao hukusanywa mwishoni.
+  * **Yenye Masharti**: Mtiririko wa kazi hufuata njia tofauti kulingana na matokeo ya wakala, sawa na kauli ya if-then-else.
 
 ## 2\. Usanifu wa Microsoft Agent Framework Workflow
 
-Mfumo wa workflow wa Agent Framework ni injini ya hali ya juu ya uratibu iliyoundwa kusimamia mwingiliano changamano kati ya mawakala wengi. Umejengwa kwa usanifu unaotegemea grafu unaotumia [muundo wa utekelezaji wa mtindo wa Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), ambapo uchakataji hufanyika katika hatua zilizosawazishwa zinazoitwa "supersteps."
+Mfumo wa mtiririko wa kazi wa Agent Framework ni injini ya hali ya juu ya uratibu iliyoundwa kudhibiti mwingiliano changamano kati ya mawakala wengi. Umejengwa kwa usanifu unaotegemea grafu unaotumia [muundo wa utekelezaji wa mtindo wa Pregel](https://kowshik.github.io/JPregel/pregel_paper.pdf), ambapo uchakataji hufanyika katika hatua zilizosawazishwa zinazoitwa "supersteps."
 
 ### Vipengele Vikuu
 
-Usanifu huu unajumuisha sehemu kuu tatu:
+Usanifu huu una sehemu kuu tatu:
 
-1.  **Vitendaji**: Hivi ndivyo vitengo vya msingi vya uchakataji. Katika mifano yetu, `Agent` ni aina ya kitendaji. Kila kitendaji kinaweza kuwa na vidhibiti ujumbe vingi vinavyoitwa kiotomatiki kulingana na aina ya ujumbe uliopokelewa.
-2.  **Viunganishi**: Hivi hubainisha njia zinazopitiwa na ujumbe kati ya vitekelezaji. Viunganishi vinaweza kuwa na masharti, na hivyo kuruhusu uelekezaji wa taarifa unaobadilika kupitia grafu ya workflow.
-3.  **Workflow**: Kipengele hiki huratibu mchakato mzima, kikisimamia vitekelezaji, viunganishi, na mtiririko mzima wa utekelezaji. Huhakikisha ujumbe unachakatwa kwa mpangilio sahihi na hutiririsha matukio kwa ajili ya ufuatiliaji.
+1.  **Vitekelezaji**: Hivi ndivyo vitengo vya msingi vya uchakataji. Katika mifano yetu, `Agent` ni aina ya kitekelezaji. Kila kitekelezaji kinaweza kuwa na vidhibiti vingi vya ujumbe vinavyoitwa kiotomatiki kulingana na aina ya ujumbe uliopokelewa.
+2.  **Viunganishi**: Hivi hufafanua njia ambazo ujumbe hupitia kati ya vitekelezaji. Viunganishi vinaweza kuwa na masharti, hivyo kuruhusu uelekezaji wa taarifa kupitia grafu ya mtiririko wa kazi kulingana na hali.
+3.  **Mtiririko wa Kazi**: Kipengele hiki huratibu mchakato mzima, kikidhibiti vitekelezaji, viunganishi, na mtiririko wa jumla wa utekelezaji. Huhakikisha kuwa ujumbe unachakatwa kwa mpangilio sahihi na hutiririsha matukio kwa ajili ya ufuatiliaji.
 
-*Mchoro unaoonyesha vipengele vikuu vya mfumo wa workflow.*
+*Mchoro unaoonyesha vipengele vikuu vya mfumo wa mtiririko wa kazi.*
 
-Muundo huu huruhusu kujenga programu imara na zinazoweza kukua kwa kutumia miundo ya msingi kama vile minyororo ya mfuatano, fan-out/fan-in kwa uchakataji sambamba, na mantiki ya switch-case kwa mtiririko wenye masharti.
+Muundo huu huwezesha kuunda programu imara na zinazoweza kupanuliwa kwa kutumia miundo ya msingi kama minyororo ya mfuatano, fan-out/fan-in kwa uchakataji sambamba, na mantiki ya switch-case kwa mtiririko wenye masharti.
 
 ## 3\. Mifano ya Vitendo na Uchambuzi wa Msimbo
 
-Sasa, tuchunguze jinsi ya kutekeleza miundo tofauti ya workflow kwa kutumia mfumo huu. Tutaangalia msimbo wa Python na .NET kwa kila mfano.
+Sasa, tuchunguze jinsi ya kutekeleza miundo tofauti ya mtiririko wa kazi kwa kutumia mfumo huu. Tutaangalia msimbo wa Python na .NET kwa kila mfano.
 
-### Kisa cha 1: Workflow ya Mfuatano ya Msingi
+### Kisa cha 1: Mtiririko wa Kazi Rahisi wa Mfuatano
 
-Huu ndio muundo rahisi zaidi, ambapo matokeo ya wakala mmoja hupitishwa moja kwa moja kwa mwingine. Katika hali yetu, wakala wa hoteli `FrontDesk` hutoa pendekezo la safari, kisha hukaguliwa na wakala `Concierge`.
+Huu ndio muundo rahisi zaidi, ambapo matokeo ya wakala mmoja hupitishwa moja kwa moja kwa mwingine. Katika hali yetu, hoteli ina `FrontDesk` wakala anayetoa pendekezo la safari, ambalo hukaguliwa na `Concierge` wakala.
 
-*Mchoro wa workflow ya msingi ya FrontDesk -\> Concierge.*
+*Mchoro wa FrontDesk -\> mtiririko wa kazi wa Concierge wa msingi.*
 
 #### Usuli wa Hali
 
-Msafiri anaomba pendekezo la kutembelea Paris.
+Msafiri anaomba pendekezo la mahali pa kutembelea Paris.
 
-1.  Wakala wa `FrontDesk`, aliyebuniwa kujibu kwa ufupi, anapendekeza kutembelea Jumba la Makumbusho la Louvre.
-2.  Wakala wa `Concierge`, anayethamini zaidi matukio halisi, hupokea pendekezo hilo. Hukagua pendekezo na kutoa maoni, akipendekeza mbadala wa karibu zaidi na wenye watalii wachache.
+1.  Wakala wa `FrontDesk` anapendekeza kutembelea Jumba la Makumbusho la Louvre, kwa ufupi.
+2.  Wakala wa `Concierge` hupokea pendekezo hili, kwa kuwa anatanguliza matukio halisi. Hulipitia na kutoa maoni, akipendekeza njia mbadala ya eneo husika isiyovutia watalii sana.
 
 #### Uchambuzi wa Utekelezaji wa Python
 
@@ -87,15 +87,19 @@ front_desk_agent = chat_client.as_agent(
 )
 ```
 
-Kisha, `WorkflowBuilder` hutumika kuunda grafu. `front_desk_agent` huwekwa kama sehemu ya kuanzia, na kiunganishi huundwa ili kuunganisha matokeo yake na `reviewer_agent`.
+Kisha, `WorkflowBuilder` hutumiwa kuunda grafu. Kipengele cha `front_desk_agent` huanzisha mtiririko wa kazi na kupitisha jibu lake kwa `reviewer_agent`. Jibu la mkaguzi ndilo matokeo ya mtiririko wa kazi.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
 
-workflow = WorkflowBuilder(start_executor=front_desk_agent).add_edge(front_desk_agent, reviewer_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=front_desk_agent, output_from=[reviewer_agent])
+    .add_edge(front_desk_agent, reviewer_agent)
+    .build()
+)
 ```
 
-Hatimaye, workflow hutekelezwa kwa kutumia agizo la awali la mtumiaji.
+Hatimaye, mtiririko wa kazi hutekelezwa kwa kidokezo cha awali cha mtumiaji.
 
 ```python
 # 01.python-agent-framework-workflow-ghmodel-basic.ipynb
@@ -107,9 +111,9 @@ outputs = events.get_outputs()
 result = outputs[0].text if outputs else ''
 ```
 
-#### Uchambuzi wa Utekelezaji wa .NET (C\#)
+#### .NET (C\#) Uchambuzi wa Utekelezaji
 
-Utekelezaji wa .NET hufuata mantiki inayofanana sana. Kwanza, konstanti hufafanuliwa kwa majina na maagizo ya mawakala.
+Utekelezaji wa .NET hufuata mantiki inayofanana sana. Kwanza, viunga hufafanuliwa kwa majina na maagizo ya mawakala.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -123,7 +127,7 @@ const string FrontDeskAgentInstructions = @"
     You are a Front Desk Travel Agent with ten years of experience and are known for brevity...";
 ```
 
-Mawakala wa .NET hushiriki kiteja cha Responses kinachotumia modeli kutoka kwa mradi wa Microsoft Foundry. `WorkflowBuilder` huelekeza pendekezo la dawati la mapokezi kwa mkaguzi.
+Mawakala wa .NET hushiriki mteja wa Responses unaotumia modeli kutoka kwenye mradi wa Microsoft Foundry. `WorkflowBuilder` huelekeza pendekezo la dawati la mapokezi kwa mkaguzi.
 
 ```csharp
 // 01.dotnet-agent-framework-workflow-ghmodel-basic.ipynb
@@ -141,25 +145,25 @@ var workflow = new WorkflowBuilder(frontDeskAgent)
             .Build();
 ```
 
-Kisha workflow huendeshwa kwa ujumbe wa mtumiaji, na matokeo hutiririshwa kurudi.
+Kisha mtiririko wa kazi huendeshwa kwa ujumbe wa mtumiaji, na matokeo hutiririshwa kurudi.
 
-### Kisa cha 2: Workflow ya Mfuatano ya Hatua Nyingi
+### Kisa cha 2: Mtiririko wa Kazi wa Mfuatano wa Hatua Nyingi
 
-Muundo huu hupanua mfuatano wa msingi ili kujumuisha mawakala zaidi. Unafaa kwa michakato inayohitaji hatua nyingi za uboreshaji au ugeuzaji.
+Muundo huu hupanua mfuatano wa msingi kwa kujumuisha mawakala zaidi. Unafaa kwa michakato inayohitaji hatua nyingi za uboreshaji au ubadilishaji.
 
 #### Usuli wa Hali
 
-Mtumiaji anatuma picha ya sebule na kuomba makadirio ya gharama ya fanicha.
+Mtumiaji anaomba makadirio ya bei ya fanicha kulingana na maelezo au picha ya sebule.
 
-1.  **Sales-Agent**: Hutambua fanicha kwenye picha na kuunda orodha.
-2.  **Price-Agent**: Huchukua orodha ya vitu na kutoa uchanganuzi wa kina wa bei, ikijumuisha chaguo za bei nafuu, za kati, na za gharama ya juu.
-3.  **Quote-Agent**: Hupokea orodha yenye bei na kuipanga kuwa hati rasmi ya makadirio ya gharama katika Markdown.
+1.  **Wakala wa Mauzo**: Hutambua fanicha na kuunda orodha.
+2.  **Wakala wa Bei**: Huchukua orodha ya bidhaa na kutoa uchanganuzi wa kina wa bei, ikijumuisha chaguo za bei nafuu, za wastani, na za kiwango cha juu.
+3.  **Wakala wa Nukuu ya Bei**: Hupokea orodha yenye bei na kuiumbiza kuwa hati rasmi ya nukuu ya bei katika Markdown.
 
-*Mchoro wa workflow ya Sales -\> Price -\> Quote.*
+*Mchoro wa Mauzo -\> Bei -\> mtiririko wa kazi wa Nukuu ya Bei.*
 
 #### Uchambuzi wa Utekelezaji wa Python
 
-Mawakala watatu hufafanuliwa, kila mmoja akiwa na jukumu lake maalumu. Workflow huundwa kwa kutumia `add_edge` kutengeneza mnyororo: `sales_agent` -\> `price_agent` -\> `quote_agent`.
+Mawakala watatu wanafafanuliwa, kila mmoja akiwa na jukumu maalumu. Mtiririko wa kazi huundwa kwa kutumia `add_edge` kuunda mnyororo: `sales_agent` -\> `price_agent` -\> `quote_agent`.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -170,30 +174,34 @@ price_agent = chat_client.as_agent(...)
 quote_agent = chat_client.as_agent(...)
 
 # Build the sequential workflow
-workflow = WorkflowBuilder(start_executor=sales_agent).add_edge(sales_agent, price_agent).add_edge(price_agent, quote_agent).build()
+workflow = (
+    WorkflowBuilder(start_executor=sales_agent, output_from=[quote_agent])
+    .add_edge(sales_agent, price_agent)
+    .add_edge(price_agent, quote_agent)
+    .build()
+)
 ```
 
-Ingizo ni `ChatMessage` inayojumuisha maandishi na URI ya picha. Mfumo hushughulikia kupitisha matokeo ya kila wakala kwa anayefuata katika mfuatano hadi makadirio ya mwisho ya gharama yatengenezwe.
+Ingizo ni maelezo ya maandishi kuhusu chumba. Kila wakala hupitisha jibu lake kwa wakala anayefuata. Jibu la wakala wa nukuu ya bei ndilo matokeo ya mtiririko wa kazi.
 
 ```python
 # 02.python-agent-framework-workflow-ghmodel-sequential.ipynb
 
-# The user message contains both text and an image
-message = ChatMessage(
-        role=Role.USER,
-        contents=[
-            TextContent(text="Please find the relevant furniture..."),
-            DataContent(uri=image_uri, media_type="image/png")
-        ]
+message = (
+    "I am furnishing a modern living room and want pieces that fit a warm, "
+    "inviting style: a comfortable three-seat sofa, two accent armchairs, a "
+    "wooden coffee table, a TV stand, a floor lamp, and a soft area rug. "
+    "Please find appropriate furniture and give the corresponding price for "
+    "each piece, then produce a final purchase quote."
 )
 
 # Run the workflow
 events = await workflow.run(message)
 ```
 
-#### Uchambuzi wa Utekelezaji wa .NET (C\#)
+#### .NET (C\#) Uchambuzi wa Utekelezaji
 
-Mfano wa .NET unaakisi toleo la Python. Mawakala watatu (`salesAgent`, `priceAgent`, `quoteAgent`) huundwa. `WorkflowBuilder` huwaunganisha kwa mfuatano.
+Mfano wa .NET unaiga toleo la Python. Mawakala watatu (`salesAgent`, `priceAgent`, `quoteAgent`) huundwa. Kipengele cha `WorkflowBuilder` huwaunganisha kwa mfuatano.
 
 ```csharp
 // 02.dotnet-agent-framework-workflow-ghmodel-sequential.ipynb
@@ -210,26 +218,26 @@ var workflow = new WorkflowBuilder(salesAgent)
             .Build();
 ```
 
-Ujumbe wa mtumiaji huundwa ukiwa na data ya picha (kama baiti) na agizo la maandishi. Mbinu ya `InProcessExecution.RunStreamingAsync` huanzisha workflow, na matokeo ya mwisho hukusanywa kutoka kwenye mtiririko.
+Ujumbe wa mtumiaji huundwa kwa kutumia data ya picha (kama baiti) pamoja na kidokezo cha maandishi. Mbinu ya `InProcessExecution.RunStreamingAsync` huanzisha mtiririko wa kazi, na matokeo ya mwisho hunaswa kutoka kwenye mtiririko.
 
-### Kisa cha 3: Workflow Sambamba
+### Kisa cha 3: Mtiririko wa Kazi Sambamba
 
-Muundo huu hutumika wakati kazi zinaweza kufanywa kwa wakati mmoja ili kuokoa muda. Unahusisha "fan-out" kwa mawakala wengi na "fan-in" ili kuunganisha matokeo.
+Muundo huu hutumika pale kazi zinapoweza kufanywa kwa wakati mmoja ili kuokoa muda. Unahusisha "fan-out" kwa mawakala wengi na "fan-in" ili kukusanya matokeo.
 
 #### Usuli wa Hali
 
 Mtumiaji anaomba kupanga safari ya kwenda Seattle.
 
-1.  **Dispatcher (Fan-Out)**: Ombi la mtumiaji hutumwa kwa mawakala wawili kwa wakati mmoja.
-2.  **Researcher-Agent**: Hufanya utafiti kuhusu vivutio, hali ya hewa, na mambo muhimu ya kuzingatia kwa safari ya kwenda Seattle mwezi Desemba.
-3.  **Plan-Agent**: Kwa kujitegemea huunda ratiba ya kina ya safari ya siku baada ya siku.
-4.  **Aggregator (Fan-In)**: Matokeo ya mtafiti na mpangaji hukusanywa na kuwasilishwa pamoja kama matokeo ya mwisho.
+1.  **Msambazaji (Fan-Out)**: Ombi la mtumiaji hutumwa kwa mawakala wawili kwa wakati mmoja.
+2.  **Wakala wa Utafiti**: Hutafiti vivutio, hali ya hewa, na mambo muhimu ya kuzingatia kwa safari ya kwenda Seattle mwezi Desemba.
+3.  **Wakala wa Mpango**: Huunda kwa kujitegemea ratiba ya kina ya safari ya kila siku.
+4.  **Mkusanyaji (Fan-In)**: Matokeo kutoka kwa mtafiti na mpangaji hukusanywa na kuwasilishwa pamoja kama matokeo ya mwisho.
 
-*Mchoro wa workflow sambamba ya Researcher na Planner.*
+*Mchoro wa mtiririko wa kazi sambamba wa Mtafiti na Mpangaji.*
 
 #### Uchambuzi wa Utekelezaji wa Python
 
-Daftari hutumia kitendaji cha `InputDispatcher` kutuma ombi lilelile kwa mawakala wote wawili. Kisha `WorkflowBuilder` hugawa ujumbe huo kwa mawakala wote wawili na kuwateua kuwa vitekelezaji vya matokeo:
+Daftari hutumia `InputDispatcher` kitekelezaji kutuma ombi lilelile kwa mawakala wote wawili. `WorkflowBuilder` kisha husambaza ujumbe huo kwa mawakala wote wawili na kuwateua kuwa vitekelezaji vya matokeo:
 
 ```python
 # 03.python-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -248,7 +256,7 @@ workflow = (
 )
 ```
 
-Mawakala wote wawili hupokea ombi la awali kila mmoja kivyake. Mpangaji huunda ratiba ya safari kutokana na ombi hilo; hawezi kutumia jibu la mtafiti katika grafu hii. Tiririsha matukio ya matokeo ya workflow ili kuweka lebo kwa kila jibu kwa kutumia `event.executor_id` yake; mpangilio wa kukamilika unaweza kutofautiana, kwa hivyo usitoe maana kulingana na nafasi ya jibu.
+Mawakala wote wawili hupokea ombi la awali kila mmoja kivyake. Mpangaji huunda ratiba ya safari kutokana na ombi hilo; katika grafu hii, hawezi kutumia jibu la mtafiti. Tiririsha matukio ya matokeo ya mtiririko wa kazi ili kuweka lebo kwa kila jibu kwa kutumia `event.executor_id`; mpangilio wa kukamilika unaweza kubadilika, kwa hiyo usihitimishe maana kutokana na nafasi ya jibu.
 
 ```python
 async for event in workflow.run("Plan a trip to Seattle in December", stream=True):
@@ -266,11 +274,11 @@ workflow = (
 )
 ```
 
-Grafu ya mfuatano hupitisha matokeo ya mtafiti kwa mpangaji kabla mpangaji hajaanza kufanya kazi. Tazama [mfano wa workflow ya mfuatano](#case-2-multi-step-sequential-workflow) kwa muundo huu.
+Grafu ya mfuatano hupitisha matokeo ya mtafiti kwa mpangaji kabla mpangaji hajaanza. Tazama [mfano wa mtiririko wa kazi wa mfuatano](#case-2-multi-step-sequential-workflow) kwa muundo huo.
 
-#### Uchambuzi wa Utekelezaji wa .NET (C\#)
+#### .NET (C\#) Uchambuzi wa Utekelezaji
 
-Katika .NET, muundo huu unahitaji ufafanuzi ulio wazi zaidi. Vitekelezaji maalumu (`ConcurrentStartExecutor` na `ConcurrentAggregationExecutor`) huundwa ili kushughulikia mantiki ya fan-out na fan-in.
+Katika .NET, muundo huu unahitaji ufafanuzi ulio wazi zaidi. Vitekelezaji maalum (`ConcurrentStartExecutor` na `ConcurrentAggregationExecutor`) huundwa ili kushughulikia mantiki ya fan-out na fan-in.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -304,7 +312,7 @@ public class ConcurrentAggregationExecutor() : ...
 }
 ```
 
-Kisha `WorkflowBuilder` hutumia `AddFanOutEdge` na `AddFanInBarrierEdge` kuunda grafu yenye vitekelezaji maalumu na mawakala hawa.
+Kisha, `WorkflowBuilder` hutumia `AddFanOutEdge` na `AddFanInBarrierEdge` kuunda grafu kwa vitekelezaji hivi maalum na mawakala.
 
 ```csharp
 // 03.dotnet-agent-framework-workflow-ghmodel-concurrent.ipynb
@@ -316,24 +324,24 @@ var workflow = new WorkflowBuilder(startExecutor)
             .Build();
 ```
 
-### Kisa cha 4: Workflow Yenye Masharti
+### Kisa cha 4: Mtiririko wa Kazi Wenye Masharti
 
-Workflow zenye masharti huleta mantiki ya matawi, na kuruhusu mfumo kufuata njia tofauti kulingana na matokeo ya kati.
+Mtiririko wa kazi wenye masharti huanzisha mantiki ya matawi, na kuuwezesha mfumo kufuata njia tofauti kulingana na matokeo ya kati.
 
 #### Usuli wa Hali
 
-Workflow hii huendesha kiotomatiki uundaji na uchapishaji wa mafunzo ya kiufundi.
+Mtiririko huu wa kazi huendesha kiotomatiki uundaji na uchapishaji wa mafunzo ya kiufundi.
 
-1.  **Evangelist-Agent**: Huandika rasimu ya mafunzo kulingana na muhtasari na URL zilizotolewa.
-2.  **ContentReviewer-Agent**: Hukagua rasimu. Huangalia ikiwa idadi ya maneno inazidi maneno 200.
+1.  **Wakala wa Uhamasishaji**: Huandika rasimu ya mafunzo kulingana na muhtasari na URL zilizotolewa.
+2.  **Wakala wa Mkaguzi wa Maudhui**: Hukagua rasimu. Huchunguza kama idadi ya maneno inazidi maneno 200.
 3.  **Tawi la Masharti**:
-      * **Ikiidhinishwa (`Yes`)**: Workflow huendelea hadi kwa `Publisher-Agent`.
-      * **Ikikataliwa (`No`)**: Workflow husimama na kutoa sababu ya kukataliwa.
-4.  **Publisher-Agent**: Rasimu ikiidhinishwa, wakala huyu huhifadhi maudhui kwenye faili ya Markdown.
+      * **Ikiidhinishwa (`Yes`)**: Mtiririko wa kazi huendelea hadi kwa `Publisher-Agent`.
+      * **Ikikataliwa (`No`)**: Mtiririko wa kazi husimama na kutoa sababu ya kukataliwa.
+4.  **Wakala wa Uchapishaji**: Rasimu ikiidhinishwa, wakala huyu huhifadhi maudhui kwenye faili ya Markdown.
 
 #### Uchambuzi wa Utekelezaji wa Python
 
-Mfano huu hutumia kitendakazi maalumu, `select_targets`, kutekeleza mantiki ya masharti. Kitendakazi hiki hupitishwa kwa `add_multi_selection_edge_group` na kuelekeza workflow kulingana na sehemu ya `review_result` kutoka kwenye matokeo ya mkaguzi.
+Mfano huu hutumia chaguo maalum la kukokotoa, `select_targets`, kutekeleza mantiki ya masharti. Chaguo hili la kukokotoa hupitishwa kwa `add_multi_selection_edge_group` na kuelekeza mtiririko wa kazi kulingana na sehemu ya `review_result` kutoka kwenye matokeo ya mkaguzi.
 
 ```python
 # 04.python-agent-framework-workflow-aifoundry-condition.ipynb
@@ -350,8 +358,10 @@ def select_targets(review: ReviewResult, target_ids: list[str]) -> list[str]:
 
 # The workflow builder uses the selection function for routing
 workflow = (
-    WorkflowBuilder()
-        .set_start_executor(evangelist_agent)
+    WorkflowBuilder(
+        start_executor=evangelist_agent,
+        output_from=[handle_review, publisher_agent],
+    )
         .add_edge(evangelist_agent, reviewer_agent)
         .add_edge(reviewer_agent, to_reviewer_result)
         # The multi-selection edge implements the conditional logic
@@ -365,11 +375,11 @@ workflow = (
 )
 ```
 
-Vitekelezaji maalumu kama `to_reviewer_result` hutumika kuchanganua matokeo ya JSON kutoka kwa mawakala na kuyageuza kuwa vitu vyenye aina maalumu ambavyo kitendakazi cha uteuzi kinaweza kukagua.
+Vitekelezaji maalum kama vile `to_reviewer_result` hutumiwa kuchanganua matokeo ya JSON kutoka kwa mawakala na kuyabadilisha kuwa vipengee vyenye aina maalumu ambavyo chaguo la kukokotoa la uteuzi linaweza kukagua.
 
-#### Uchambuzi wa Utekelezaji wa .NET (C\#)
+#### .NET (C\#) Uchambuzi wa Utekelezaji
 
-Katika .NET, mwandishi wa rasimu hutumia muunganisho wa Grounding with Bing Search wa mradi. Jibu lililopangwa la mkaguzi huwa `ReviewResult`; masharti ya viunganishi vyenye aina maalumu huchagua mchapishaji wa Code Interpreter au taarifa ya marekebisho.
+Katika .NET, mwandishi wa rasimu hutumia muunganisho wa Grounding with Bing Search wa mradi. Jibu lenye muundo la mkaguzi huwa `ReviewResult`; masharti ya viunganishi vyenye aina maalumu huchagua mchapishaji wa Code Interpreter au notisi ya marekebisho.
 
 ```csharp
 // 04.dotnet-agent-framework-workflow-aifoundry-condition.ipynb
@@ -385,11 +395,11 @@ var workflow = new WorkflowBuilder(draftExecutor)
             .Build();
 ```
 
-Ni `Yes` pekee inayofikia `publishExecutor`; `No` hutuma sababu na rasimu ili virekebishwe. Kitendaji cha ukaguzi hukataa thamani nyingine yoyote.
+Ni `Yes` hufikia `publishExecutor`; `No` hutuma sababu na rasimu ili virekebishwe. Kitekelezaji cha ukaguzi hukataa thamani nyingine yoyote.
 
 ## Hitimisho
 
-Microsoft Agent Framework Workflow hutoa msingi imara na unaobadilika wa kuratibu mifumo changamano ya mawakala wengi. Kwa kutumia usanifu wake unaotegemea grafu na vipengele vyake vikuu, wasanidi programu wanaweza kubuni na kutekeleza workflow za kisasa katika Python na .NET. Iwe programu yako inahitaji uchakataji rahisi wa mfuatano, utekelezaji sambamba, au mantiki ya masharti inayobadilika, mfumo huu hutoa zana za kujenga suluhisho zenye nguvu, zinazoweza kukua, na salama kwa aina za data zinazoendeshwa na AI.
+Microsoft Agent Framework Workflow hutoa msingi imara na unaonyumbulika wa kuratibu mifumo changamano ya mawakala wengi. Kwa kutumia usanifu wake unaotegemea grafu na vipengele vyake vikuu, wasanidi wanaweza kubuni na kutekeleza mitiririko ya kazi ya hali ya juu katika Python na .NET. Iwe programu yako inahitaji uchakataji rahisi wa mfuatano, utekelezaji sambamba, au mantiki ya masharti inayobadilika, mfumo huu hutoa zana za kujenga suluhisho zenye uwezo, zinazoweza kupanuliwa, na salama kwa aina, zinazoendeshwa na AI.
 
 ---
 

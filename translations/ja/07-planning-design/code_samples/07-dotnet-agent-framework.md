@@ -1,18 +1,18 @@
-# 🎯 Microsoft Foundry (Responses API) を使用した計画と設計パターン (.NET)
+# 🎯 Microsoft Foundry を使用した計画と設計パターン (Responses API) (.NET)
 
 ## 📋 学習目標
 
-このノートブックでは、Microsoft Foundry (Responses API) と .NET の Microsoft Agent Framework を使用してインテリジェント エージェントを構築するための、エンタープライズ グレードの計画および設計パターンを紹介します。複雑な問題を分解し、複数ステップのソリューションを計画し、.NET のエンタープライズ機能を活用して高度なワークフローを実行できるエージェントの作成方法を学びます。
+このノートブックでは、Microsoft Foundry の Responses API を使用し、.NET の Microsoft Agent Framework でインテリジェントエージェントを構築するための、エンタープライズレベルの計画と設計パターンを紹介します (Responses API)。複雑な問題を分解し、複数ステップの解決策を計画し、.NET のエンタープライズ機能を活用して高度なワークフローを実行できるエージェントの作成方法を学びます。
 
 ## ⚙️ 前提条件とセットアップ
 
-このサンプルのエージェントはプロセス内で実行されます。モデル推論にはプロジェクトの Responses API を呼び出します。これらは Foundry に登録されたエージェントのバージョンではありません。固定された SDK パッケージでは、一部の Responses 型とツール型が実験的なものとして指定されています。サンプルでは、これらの診断へのオプトインを明示的に行っています。
+このサンプルのエージェントはプロセス内で実行されます。モデル推論にはプロジェクトの Responses API を呼び出します。Foundry に登録されたエージェントのバージョンではありません。固定された SDK パッケージでは、一部の Responses およびツールの型が実験的として指定されています。このサンプルでは、これらの診断へのオプトインを明示的に行っています。
 
 **開発環境:**
 - .NET 10 SDK 以降
-- .NET 10 をサポートする Visual Studio、または C# 拡張機能を備えた VS Code
-- Microsoft Foundry プロジェクトと Responses 対応モデルのデプロイがある Azure サブスクリプション
-- Azure CLI — `az login` を使用してサインインします
+- .NET 10 をサポートする Visual Studio、または C# 対応の VS Code# 拡張機能
+- Microsoft Foundry プロジェクトと Responses 対応モデルのデプロイを含む Azure サブスクリプション
+- Azure CLI — 次のコマンドでサインインします `az login`
 
 **必要な依存関係:**
 ```xml
@@ -23,7 +23,7 @@
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**環境構成 (.env ファイル):**
+**環境の構成 (.env ファイル):**
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
 AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
@@ -31,7 +31,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## コードの実行
 
-このレッスンには、.NET Single File App の実装が含まれています。実行するには:
+このレッスンには、.NET の単一ファイルアプリによる実装が含まれています。実行するには、次の手順に従います。
 
 ```bash
 # Make the file executable (Linux/macOS)
@@ -41,7 +41,7 @@ chmod +x 07-dotnet-agent-framework.cs
 ./07-dotnet-agent-framework.cs
 ```
 
-または、dotnet run コマンドを使用します:
+または、dotnet run コマンドを使用します。
 
 ```bash
 dotnet run 07-dotnet-agent-framework.cs
@@ -49,19 +49,19 @@ dotnet run 07-dotnet-agent-framework.cs
 
 ## コードの実装
 
-完全な実装は `07-dotnet-agent-framework.cs` で確認できます。次の内容を紹介しています:
+完全な実装は次の場所にあり `07-dotnet-agent-framework.cs`、以下の内容を紹介しています。
 
 - DotNetEnv を使用した環境構成の読み込み
-- Microsoft Foundry クライアントの構成と、`GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()` を使用した AI エージェントの作成
-- 構造化データモデル (Plan と TravelPlan) の JSON シリアル化による定義
+- Microsoft Foundry クライアントを構成し、次を使用して AI エージェントを作成する `GetProjectResponsesClientForModel(...).AsIChatClient(...).AsAIAgent()`
+- 構造化データモデルの定義 (Plan と TravelPlan) を JSON シリアル化とともに使用する
 - JSON スキーマを使用した構造化出力を返す AI エージェントの作成
-- 型安全な応答による計画リクエストの実行
+- 型安全な応答を使用した計画リクエストの実行
 
-## 主要な概念
+## 主な概念
 
-### 型安全なモデルによる構造化計画
+### 型安全なモデルを使用した構造化計画
 
-エージェントは C# クラスを使用して、計画出力の構造を定義します:
+エージェントは C## クラスを使用して、計画出力の構造を定義します。
 
 ```csharp
 public class Plan
@@ -83,9 +83,9 @@ public class TravelPlan
 }
 ```
 
-### 構造化出力のための JSON スキーマ
+### 構造化出力の JSON スキーマ
 
-エージェントは、TravelPlan スキーマに一致する応答を返すように構成されています:
+TravelPlan スキーマに一致する応答を返すようにエージェントを構成します。
 
 ```csharp
 ChatClientAgentOptions agentOptions = new()
@@ -105,18 +105,18 @@ ChatClientAgentOptions agentOptions = new()
 };
 ```
 
-### 計画エージェントへの指示
+### 計画エージェントの指示
 
-プランナーは `ChatOptions.Instructions` を通じてルーティング指示を受け取り、それらを使用して、以下に列挙されたエージェントにサブタスクを割り当てます。
+プランナーは、次を通じてルーティング指示を受け取り `ChatOptions.Instructions` それらを使用して、以下に示すエージェントにサブタスクを割り当てます。
 
 - FlightBooking: フライトの予約とフライト情報の提供
 - HotelBooking: ホテルの予約とホテル情報の提供
 - CarRental: 車の予約とレンタカー情報の提供
 - ActivitiesBooking: アクティビティの予約とアクティビティ情報の提供
-- DestinationInfo: 目的地に関する情報の提供
+- DestinationInfo: 旅行先に関する情報の提供
 - DefaultAgent: 一般的なリクエストへの対応
 
-## 予想される出力
+## 期待される出力
 
 旅行計画のリクエストをエージェントに渡して実行すると、リクエストを分析し、適切なタスクを専門エージェントに割り当てた構造化計画を生成します。出力は TravelPlan スキーマに準拠した JSON 形式です。
 

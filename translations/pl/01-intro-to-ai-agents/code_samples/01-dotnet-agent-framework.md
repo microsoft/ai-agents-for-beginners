@@ -1,12 +1,12 @@
-# 🌍 Agent podróży AI z Microsoft Agent Framework (.NET)
+# 🌍 Agent podróży AI oparty na Microsoft Agent Framework (.NET)
 
-## 📋 Opis scenariusza
+## 📋 Omówienie scenariusza
 
-Ten przykład pokazuje, jak zbudować inteligentnego agenta do planowania podróży przy użyciu Microsoft Agent Framework dla .NET. Agent może automatycznie generować spersonalizowane plany jednodniowych wycieczek do losowych miejsc na całym świecie.
+Ten przykład pokazuje, jak zbudować inteligentnego agenta do planowania podróży za pomocą Microsoft Agent Framework dla .NET. Agent może automatycznie tworzyć spersonalizowane plany jednodniowych wycieczek do losowych miejsc na całym świecie.
 
-### Najważniejsze funkcje:
+### Najważniejsze możliwości:
 
-- 🎲 **Wybór losowego miejsca docelowego**: Używa niestandardowego narzędzia do wybierania miejsc na wakacje
+- 🎲 **Losowy wybór miejsca docelowego**: Wykorzystuje niestandardowe narzędzie do wyboru miejsc na wakacje
 - 🗺️ **Inteligentne planowanie podróży**: Tworzy szczegółowe plany podróży na każdy dzień
 - 🔄 **Przesyłanie strumieniowe w czasie rzeczywistym**: Obsługuje zarówno natychmiastowe odpowiedzi, jak i odpowiedzi przesyłane strumieniowo
 - 🛠️ **Integracja niestandardowych narzędzi**: Pokazuje, jak rozszerzać możliwości agenta
@@ -16,15 +16,15 @@ Ten przykład pokazuje, jak zbudować inteligentnego agenta do planowania podró
 ### Główne technologie
 
 - **Microsoft Agent Framework**: Najnowsza implementacja dla platformy .NET do tworzenia agentów AI
-- **Microsoft Foundry (Responses API)**: Używa interfejsu Responses API usługi Microsoft Foundry do wnioskowania modelu
-- **Azure Identity**: Bezpieczne logowanie za pośrednictwem `AzureCliCredential` (`az login`)
+- **Microsoft Foundry (Responses API)**: Do wnioskowania modelu wykorzystuje Microsoft Foundry Responses API
+- **Azure Identity**: Bezpieczne logowanie za pomocą `AzureCliCredential` (`az login`)
 - **Bezpieczna konfiguracja**: Zarządzanie punktami końcowymi na podstawie zmiennych środowiskowych
 
-### Kluczowe komponenty
+### Główne komponenty
 
-1. **AIAgent**: Główny koordynator agenta obsługujący przebieg rozmowy
-2. **Niestandardowe narzędzia**: Funkcja `GetRandomDestination()` dostępna dla agenta
-3. **Klient Responses**: Interfejs rozmowy oparty na Microsoft Foundry Responses
+1. **AIAgent**: Główny koordynator agenta, który obsługuje przebieg konwersacji
+2. **Niestandardowe narzędzia**: `GetRandomDestination()` funkcja dostępna dla agenta
+3. **Klient Responses**: Interfejs konwersacji oparty na Microsoft Foundry Responses
 4. **Obsługa przesyłania strumieniowego**: Możliwość generowania odpowiedzi w czasie rzeczywistym
 
 ### Wzorzec integracji
@@ -38,15 +38,15 @@ graph LR
     D --> E
 ```
 
-## 🚀 Wprowadzenie
+## 🚀 Pierwsze kroki
 
-Agenty w tym przykładzie działają w procesie. Korzystają z interfejsu Responses API projektu do wnioskowania modelu; nie są zarejestrowanymi wersjami agentów w usłudze Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie akceptują te ostrzeżenia diagnostyczne.
+Agenci w tym przykładzie działają w procesie. Korzystają z interfejsu API Responses projektu do wnioskowania modelu; nie są zarejestrowanymi wersjami agentów w Foundry. Przypięte pakiety SDK oznaczają niektóre typy Responses i narzędzi jako eksperymentalne; przykłady jawnie włączają diagnostykę tych elementów.
 
 ### Wymagania wstępne
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) lub nowszy
-- [Subskrypcja platformy Azure](https://azure.microsoft.com/free/) z projektem Microsoft Foundry i wdrożeniem modelu obsługującym Responses
-- [Interfejs wiersza polecenia platformy Azure](https://learn.microsoft.com/cli/azure/install-azure-cli) — zaloguj się za pomocą `az login`
+- Subskrypcja [Azure](https://azure.microsoft.com/free/) z projektem Microsoft Foundry i wdrożonym modelem obsługującym Responses
+- Narzędzie [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — zaloguj się za pomocą `az login`
 
 ### Wymagane zmienne środowiskowe
 
@@ -76,27 +76,27 @@ chmod +x ./01-dotnet-agent-framework.cs
 ./01-dotnet-agent-framework.cs
 ```
 
-Lub za pomocą interfejsu wiersza polecenia dotnet:
+Możesz też użyć interfejsu wiersza polecenia dotnet:
 
 ```bash
 dotnet run ./01-dotnet-agent-framework.cs
 ```
 
-Pełny kod znajdziesz w pliku [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs).
+Zobacz [`01-dotnet-agent-framework.cs`](../../../../01-intro-to-ai-agents/code_samples/01-dotnet-agent-framework.cs) pełny kod.
 
 ## 🎓 Najważniejsze wnioski
 
-1. **Architektura agenta**: Microsoft Agent Framework zapewnia przejrzyste, bezpieczne pod względem typów podejście do tworzenia agentów AI na platformie .NET
+1. **Architektura agentów**: Microsoft Agent Framework zapewnia przejrzyste i bezpieczne pod względem typów podejście do tworzenia agentów AI w .NET
 2. **Integracja narzędzi**: Funkcje oznaczone atrybutami `[Description]` stają się narzędziami dostępnymi dla agenta
 3. **Zarządzanie konfiguracją**: Zmienne środowiskowe i bezpieczna obsługa poświadczeń są zgodne z najlepszymi praktykami .NET
-4. **Microsoft Foundry Responses API**: Agent korzysta z interfejsu Microsoft Foundry Responses API za pośrednictwem zestawu SDK Azure.AI.Projects
+4. **Microsoft Foundry Responses API**: Agent korzysta z Microsoft Foundry Responses API za pośrednictwem zestawu SDK Azure.AI.Projects
 
 ## 🔗 Dodatkowe zasoby
 
 - [Dokumentacja Microsoft Agent Framework](https://learn.microsoft.com/agent-framework)
 - [Zestawy SDK Microsoft Foundry](https://learn.microsoft.com/azure/foundry/how-to/develop/sdk-overview)
 - [Microsoft.Extensions.AI](https://learn.microsoft.com/dotnet/ai/microsoft-extensions-ai)
-- [Aplikacje .NET w pojedynczym pliku](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
+- [.NET Single File Apps](https://devblogs.microsoft.com/dotnet/announcing-dotnet-run-app)
 
 ---
 

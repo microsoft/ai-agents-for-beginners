@@ -2,22 +2,22 @@
 
 ## 📋 Tanulási célok
 
-Ez a jegyzetfüzet bemutatja, hogyan építhetők kifinomult, vállalati szintű többügynökös rendszerek a Microsoft Agent Framework for .NET és a Microsoft Foundry (Responses API) használatával. Megtanulod, hogyan hangolhatsz össze több, egymással strukturált munkafolyamatokon keresztül együttműködő, specializált ügynököt, kihasználva a .NET vállalati funkcióit az éles használatra kész megoldásokhoz.
+Ez a jegyzetfüzet bemutatja, hogyan építhetők kifinomult, vállalati szintű többügynökös rendszerek a Microsoft Agent Framework használatával .NET-ben, a Microsoft Foundry (Responses API)segítségével. Megtanulod, hogyan hangolj össze több együttműködő, specializált ügynököt strukturált munkafolyamatokon keresztül, kihasználva a .NET vállalati funkcióit az éles használatra kész megoldásokhoz.
 
-**Vállalati többügynökös képességek, amelyeket kiépítesz:**
-- 👥 **Ügynökök közötti együttműködés**: Típusbiztos ügynökkoordináció fordításkori ellenőrzéssel
-- 🔄 **Munkafolyamatok vezénylése**: Deklaratív munkafolyamat-definíció a .NET aszinkron mintáival
+**Megvalósítandó vállalati többügynökös képességek:**
+- 👥 **Ügynökök együttműködése**: Típusbiztos ügynökkoordináció fordítási idejű ellenőrzéssel
+- 🔄 **Munkafolyamatok összehangolása**: Deklaratív munkafolyamat-definíció a .NET aszinkron mintáival
 - 🎭 **Szerepkör-specializáció**: Erősen típusos ügynökszemélyiségek és szakterületek
 - 🏢 **Vállalati integráció**: Éles használatra kész minták monitorozással és hibakezeléssel
 
 ## ⚙️ Előfeltételek és beállítás
 
-A mintában szereplő ügynökök a folyamaton belül futnak. Modellkövetkeztetéshez a projekt Responses API-ját hívják; nem a Foundryban regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletiként jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikákat.
+A mintában szereplő ügynökök a folyamaton belül futnak. A modellkövetkeztetéshez a projekt Responses API-ját hívják; nem a Foundryben regisztrált ügynökverziók. A rögzített SDK-csomagok egyes Responses- és eszköztípusokat kísérletinek jelölnek; a példák kifejezetten engedélyezik ezeket a diagnosztikai jelzéseket.
 
 **Fejlesztői környezet:**
 - .NET 10 SDK vagy újabb
-- Visual Studio .NET 10-támogatással, vagy VS Code C#-bővítménnyel
-- Microsoft Foundry-projekt Responses-kompatibilis modelltelepítéssel; jelentkezz be ezzel: `az login`
+- Visual Studio .NET 10-támogatással vagy VS Code C# bővítmény
+- Microsoft Foundry-projekt Responses-kompatibilis modelltelepítéssel; jelentkezz be a következővel `az login`
 
 **Szükséges NuGet-csomagok:**
 ```xml
@@ -28,7 +28,7 @@ A mintában szereplő ügynökök a folyamaton belül futnak. Modellkövetkeztet
 <PackageReference Include="DotNetEnv" Version="3.2.0" />
 ```
 
-**Környezeti konfiguráció** (héjváltozók vagy egy nem verziókövetett `.env`):
+**Környezeti konfiguráció** (shell-változók vagy egy nem verziókövetett `.env`):
 
 ```env
 AZURE_AI_PROJECT_ENDPOINT="https://<account>.services.ai.azure.com/api/projects/<project>"
@@ -37,7 +37,7 @@ AZURE_AI_MODEL_DEPLOYMENT_NAME="<deployment>"
 
 ## Kódminta
 
-A lecke teljes, működő kódja a mellékelt C#-fájlban érhető el: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
+A lecke teljes, működő kódja a mellékelt C# fájl: [`08-dotnet-agent-framework.cs`](../../../../08-multi-agent/code_samples/08-dotnet-agent-framework.cs)
 
 A minta futtatása:
 
@@ -55,28 +55,28 @@ Vagy a .NET CLI használatával:
 dotnet run 08-dotnet-agent-framework.cs
 ```
 
-## Mit mutat be ez a minta?
+## Mit mutat be ez a minta
 
-Ez a többügynökös munkafolyamatrendszer egy szállodai utazási ajánlószolgáltatást hoz létre két specializált ügynökkel:
+Ez a többügynökös munkafolyamat-rendszer egy szállodai utazási ajánlószolgáltatást hoz létre két specializált ügynökkel:
 
-1. **FrontDesk ügynök**: Utazási ügynök, amely programokat és helyszíneket ajánl
-2. **Concierge ügynök**: Áttekinti az ajánlásokat, hogy azok hiteles, nem turistás élményeket kínáljanak
+1. **FrontDesk Agent**: Utazási ügynök, amely program- és helyszínajánlásokat ad
+2. **Concierge Agent**: Átnézi az ajánlásokat, hogy azok hiteles, nem turistás élményeket kínáljanak
 
-Az ügynökök egy olyan munkafolyamatban működnek együtt, amelyben:
+Az ügynökök egy munkafolyamatban működnek együtt, amelyben:
 - A FrontDesk ügynök megkapja a kezdeti utazási kérést
-- A Concierge ügynök áttekinti és finomítja az ajánlást
-- A munkafolyamat valós időben továbbítja a válaszokat
+- A Concierge ügynök átnézi és finomítja az ajánlást
+- A munkafolyamat valós időben közvetíti a válaszokat
 
 ## Főbb fogalmak
 
 ### Ügynökkoordináció
-A minta a Microsoft Agent Framework használatával megvalósított típusbiztos ügynökkoordinációt mutatja be fordításkori ellenőrzéssel.
+A minta a Microsoft Agent Framework használatával megvalósított, fordítási idejű ellenőrzéssel ellátott típusbiztos ügynökkoordinációt mutatja be.
 
-### Munkafolyamatok vezénylése
-Deklaratív munkafolyamat-definíciót használ a .NET aszinkron mintáival, hogy több ügynököt kapcsoljon össze egy folyamatban.
+### Munkafolyamatok összehangolása
+Deklaratív munkafolyamat-definíciót használ a .NET aszinkron mintáival több ügynök összekapcsolására egy folyamatban.
 
-### Válaszok streamelése
-Az ügynökválaszok valós idejű streamelését valósítja meg aszinkron felsorolhatókkal és eseményvezérelt architektúrával.
+### Válaszok adatfolyamként
+Valós idejű ügynökválasz-adatfolyamot valósít meg aszinkron felsorolhatókkal és eseményvezérelt architektúrával.
 
 ### Vállalati integráció
 Éles használatra kész mintákat mutat be, többek között:

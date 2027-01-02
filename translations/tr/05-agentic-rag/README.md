@@ -1,132 +1,132 @@
-[![Ajan Tabanlı RAG](../../../translated_images/tr/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
+[![Agentic RAG](../../../translated_images/tr/lesson-5-thumbnail.20ba9d0c0ae64fae.webp)](https://youtu.be/WcjAARvdL7I?si=BCgwjwFb2yCkEhR9)
 
 > _(Bu dersin videosunu görüntülemek için yukarıdaki resme tıklayın)_
 
-# Ajan Tabanlı RAG
+# Agentic RAG
 
-Bu ders, büyük dil modellerinin (LLM'ler) dış kaynaklardan bilgi alırken sonraki adımlarını özerk olarak planladığı, gelişmekte olan bir yapay zekâ paradigması olan Ajan Tabanlı Getirimle Güçlendirilmiş Üretim'e (Ajan Tabanlı RAG) kapsamlı bir genel bakış sunar. Statik getir-sonra-oku kalıplarından farklı olarak Ajan Tabanlı RAG, araç veya işlev çağrıları ve yapılandırılmış çıktılarla iç içe geçmiş, LLM'ye yinelenen çağrıları içerir. Sistem sonuçları değerlendirir, sorguları iyileştirir, gerekirse ek araçları çağırır ve tatmin edici bir çözüme ulaşılana kadar bu döngüyü sürdürür.
+Bu ders, Agentic Retrieval-Augmented Generation hakkında kapsamlı bir genel bakış sunar (Agentic RAG), büyük dil modellerinin (LLM'lerin) dış kaynaklardan bilgi alırken sonraki adımlarını otonom olarak planladığı, gelişmekte olan bir yapay zekâ paradigmasıdır. Statik erişim-sonra-okuma kalıplarından farklı olarak Agentic RAG; araç veya işlev çağrıları ve yapılandırılmış çıktılarla iç içe geçmiş, LLM'ye yinelenen çağrılar yapılmasını içerir. Sistem sonuçları değerlendirir, sorguları iyileştirir, gerekirse ek araçlar çağırır ve tatmin edici bir çözüme ulaşana kadar bu döngüyü sürdürür.
 
 ## Giriş
 
-[Python not defteri](./code_samples/05-python-agent-framework.ipynb) için [Foundry not defteri kurulumunu](../00-course-setup/README.md#verify-your-setup) tamamlayın. Bilgi tabanı bellektedir: Azure AI Search hizmetine, dizinine veya anahtarına gerek yoktur.
+Python [not defteri](./code_samples/05-python-agent-framework.ipynb)için [Foundry not defteri kurulumunu](../00-course-setup/README.md#verify-your-setup)tamamlayın. Bilgi tabanı bellektedir: Azure AI Search hizmetine, dizinine veya anahtarına gerek yoktur.
 
-Bu derste şunlar ele alınacaktır
+Bu derste ele alınacaklar
 
-- **Ajan Tabanlı RAG'i Anlama:**  Büyük dil modellerinin (LLM'ler) dış veri kaynaklarından bilgi alırken sonraki adımlarını özerk olarak planladığı, yapay zekâ alanındaki gelişmekte olan paradigma hakkında bilgi edinin.
-- **Yinelemeli Yapıcı-Denetleyici Tarzını Kavrama:** Doğruluğu artırmak ve hatalı biçimlendirilmiş sorguları ele almak için tasarlanmış, araç veya işlev çağrıları ve yapılandırılmış çıktılarla iç içe geçmiş LLM'ye yinelenen çağrıların döngüsünü kavrayın.
-- **Pratik Uygulamaları Keşfetme:** Doğruluğun öncelikli olduğu ortamlar, karmaşık veritabanı etkileşimleri ve uzun süreli iş akışları gibi Ajan Tabanlı RAG'in öne çıktığı senaryoları belirleyin.
+- **Agentic RAG'ı Anlamak:**  Büyük dil modellerinin (LLM'lerin) harici veri kaynaklarından bilgi alırken sonraki adımlarını otonom olarak planladığı, yapay zekâdaki gelişmekte olan paradigma hakkında bilgi edinin.
+- **Yinelemeli Maker-Checker Yaklaşımını Kavramak:** Doğruluğu artırmak ve hatalı biçimlendirilmiş sorguları işlemek için tasarlanmış, araç veya işlev çağrıları ve yapılandırılmış çıktılarla iç içe geçmiş LLM'ye yinelemeli çağrı döngüsünü kavrayın.
+- **Pratik Uygulamaları Keşfetmek:** Doğruluğun öncelikli olduğu ortamlar, karmaşık veritabanı etkileşimleri ve uzun iş akışları gibi Agentic RAG'ın öne çıktığı senaryoları belirleyin.
 
 ## Öğrenme Hedefleri
 
-Bu dersi tamamladıktan sonra şunları bilecek/anlayacaksınız:
+Bu dersi tamamladıktan sonra şunları/anlayabileceksiniz:
 
-- **Ajan Tabanlı RAG'i Anlama:** Büyük dil modellerinin (LLM'ler) dış veri kaynaklarından bilgi alırken sonraki adımlarını özerk olarak planladığı, yapay zekâ alanındaki gelişmekte olan paradigma hakkında bilgi edinin.
-- **Yinelemeli Yapıcı-Denetleyici Tarzı:** Doğruluğu artırmak ve hatalı biçimlendirilmiş sorguları ele almak için tasarlanmış, araç veya işlev çağrıları ve yapılandırılmış çıktılarla iç içe geçmiş LLM'ye yinelenen çağrılar döngüsü kavramını kavrayın.
-- **Akıl Yürütme Sürecini Üstlenme:** Sistemin, önceden tanımlanmış yollara bağlı kalmadan sorunlara nasıl yaklaşacağına karar vererek kendi akıl yürütme sürecini üstlenme becerisini kavrayın.
-- **İş Akışı:** Ajan tabanlı bir modelin pazar eğilimi raporlarını getirmeye, rakip verilerini belirlemeye, şirket içi satış ölçümlerini ilişkilendirmeye, bulguları sentezlemeye ve stratejiyi değerlendirmeye nasıl bağımsız olarak karar verdiğini anlayın.
-- **Yinelemeli Döngüler, Araç Entegrasyonu ve Bellek:** Tekrarlayan döngülerden kaçınmak ve bilinçli kararlar almak için sistemin döngülü etkileşim düzenine bağlılığını, adımlar arasında durum ve belleği korumasını öğrenin.
-- **Hata Durumlarını Ele Alma ve Öz Düzeltme:** Yineleme ve yeniden sorgulama, tanılama araçlarını kullanma ve gerektiğinde insan denetimine başvurma dahil, sistemin sağlam öz düzeltme mekanizmalarını keşfedin.
-- **Özerkliğin Sınırları:** Alana özgü özerkliğe, altyapı bağımlılığına ve koruyucu önlemlere uyuma odaklanarak Ajan Tabanlı RAG'in sınırlamalarını anlayın.
-- **Pratik Kullanım Örnekleri ve Değer:** Doğruluğun öncelikli olduğu ortamlar, karmaşık veritabanı etkileşimleri ve uzun süreli iş akışları gibi Ajan Tabanlı RAG'in öne çıktığı senaryoları belirleyin.
-- **Yönetişim, Şeffaflık ve Güven:** Açıklanabilir akıl yürütme, önyargı kontrolü ve insan denetimi dahil, yönetişim ve şeffaflığın önemini öğrenin.
+- **Agentic RAG'ı Anlamak:** Büyük dil modellerinin (LLM'lerin) harici veri kaynaklarından bilgi alırken sonraki adımlarını otonom olarak planladığı, yapay zekâdaki gelişmekte olan paradigma hakkında bilgi edinin.
+- **Yinelemeli Maker-Checker Yaklaşımı:** Doğruluğu artırmak ve hatalı biçimlendirilmiş sorguları işlemek için tasarlanmış, araç veya işlev çağrıları ve yapılandırılmış çıktılarla iç içe geçmiş LLM'ye yinelenen çağrı döngüsü kavramını kavrayın.
+- **Akıl Yürütme Sürecinin Kontrolünü Elinde Tutmak:** Sistemin, önceden tanımlanmış yollara bağlı kalmadan sorunlara nasıl yaklaşacağına karar vererek kendi akıl yürütme sürecini yönetme becerisini kavrayın.
+- **İş Akışı:** Ajan tabanlı bir modelin pazar eğilimi raporlarını almayı, rakip verilerini belirlemeyi, kurum içi satış ölçümlerini ilişkilendirmeyi, bulguları sentezlemeyi ve stratejiyi değerlendirmeyi bağımsız olarak nasıl kararlaştırdığını anlayın.
+- **Yinelemeli Döngüler, Araç Entegrasyonu ve Bellek:** Tekrarlayan döngülerden kaçınmak ve bilinçli kararlar almak için sistemin adımlar boyunca durumu ve belleği koruyarak döngüsel bir etkileşim düzenine nasıl dayandığını öğrenin.
+- **Hata Durumlarını Ele Alma ve Kendini Düzeltme:** Yineleme ve yeniden sorgulama, tanılama araçlarını kullanma ve gerektiğinde insan gözetimine başvurma gibi sistemin sağlam kendini düzeltme mekanizmalarını keşfedin.
+- **Özerkliğin Sınırları:** Alan odaklı özerkliğe, altyapıya bağımlılığa ve güvenlik kurallarına uymaya odaklanarak Agentic RAG'ın sınırlamalarını anlayın.
+- **Pratik Kullanım Alanları ve Değer:** Doğruluğun öncelikli olduğu ortamlar, karmaşık veritabanı etkileşimleri ve uzun iş akışları gibi Agentic RAG'ın öne çıktığı senaryoları belirleyin.
+- **Yönetişim, Şeffaflık ve Güven:** Açıklanabilir akıl yürütme, önyargı denetimi ve insan gözetimi dâhil olmak üzere yönetişim ve şeffaflığın önemini öğrenin.
 
-## Ajan Tabanlı RAG Nedir?
+## Agentic RAG Nedir?
 
-Ajan Tabanlı Getirimle Güçlendirilmiş Üretim (Ajan Tabanlı RAG), büyük dil modellerinin (LLM'ler) dış kaynaklardan bilgi alırken sonraki adımlarını özerk olarak planladığı, gelişmekte olan bir yapay zekâ paradigmasıdır. Statik getir-sonra-oku kalıplarından farklı olarak Ajan Tabanlı RAG, araç veya işlev çağrıları ve yapılandırılmış çıktılarla iç içe geçmiş, LLM'ye yinelenen çağrıları içerir. Sistem sonuçları değerlendirir, sorguları iyileştirir, gerekirse ek araçları çağırır ve tatmin edici bir çözüme ulaşılana kadar bu döngüyü sürdürür. Bu yinelemeli “yapıcı-denetleyici” tarzı, doğruluğu artırır, hatalı biçimlendirilmiş sorguları ele alır ve yüksek kaliteli sonuçlar elde edilmesini sağlar.
+Ajan Tabanlı Bilgi Getirimli Üretim (Agentic RAG) büyük dil modellerinin (LLM'lerin) dış kaynaklardan bilgi alırken sonraki adımlarını otonom olarak planladığı, gelişmekte olan bir yapay zekâ paradigmasıdır. Statik erişim-sonra-okuma kalıplarından farklı olarak Agentic RAG; araç veya işlev çağrıları ve yapılandırılmış çıktılarla iç içe geçmiş, LLM'ye yinelenen çağrılar yapılmasını içerir. Sistem sonuçları değerlendirir, sorguları iyileştirir, gerekirse ek araçlar çağırır ve tatmin edici bir çözüme ulaşana kadar bu döngüyü sürdürür. Bu yinelemeli “üretici-denetleyici” yaklaşım doğruluğu artırır, hatalı biçimlendirilmiş sorguları ele alır ve yüksek kaliteli sonuçlar sağlar.
 
-Sistem, başarısız sorguları yeniden yazarak, farklı getirim yöntemleri seçerek ve yanıtını kesinleştirmeden önce Azure AI Search'te vektör arama, SQL veritabanları veya özel API'ler gibi birden fazla aracı entegre ederek akıl yürütme sürecini etkin biçimde üstlenir. Ajan tabanlı bir sistemi ayırt eden özellik, kendi akıl yürütme sürecini üstlenebilmesidir. Geleneksel RAG uygulamaları önceden tanımlanmış yollara dayanırken, ajan tabanlı bir sistem bulduğu bilgilerin kalitesine göre adımların sırasını özerk olarak belirler.
+Sistem, başarısız sorguları yeniden yazarak, farklı bilgi getirme yöntemleri seçerek ve yanıtını kesinleştirmeden önce Azure AI Search'te vektör arama, SQL veritabanları veya özel API'ler gibi birden fazla aracı bir araya getirerek akıl yürütme sürecinin kontrolünü etkin biçimde elinde tutar. Ajan tabanlı bir sistemi ayırt eden özellik, akıl yürütme sürecini yönetebilmesidir. Geleneksel RAG uygulamaları önceden tanımlanmış yollara dayanırken ajan tabanlı bir sistem, bulduğu bilgilerin kalitesine göre adımların sırasını otonom olarak belirler.
 
-## Ajan Tabanlı Getirimle Güçlendirilmiş Üretimi (Ajan Tabanlı RAG) Tanımlama
+## Ajan Tabanlı Bilgi Getirimli Üretimi Tanımlama (Agentic RAG)
 
-Ajan Tabanlı Getirimle Güçlendirilmiş Üretim (Ajan Tabanlı RAG), LLM'lerin yalnızca dış veri kaynaklarından bilgi almakla kalmayıp sonraki adımlarını da özerk olarak planladığı, yapay zekâ geliştirme alanında gelişmekte olan bir paradigmadır. Statik getir-sonra-oku kalıplarından veya dikkatle yazılmış istem dizilerinden farklı olarak Ajan Tabanlı RAG, araç veya işlev çağrıları ve yapılandırılmış çıktılarla iç içe geçmiş, LLM'ye yinelenen çağrılar döngüsünü içerir. Sistem her turda elde ettiği sonuçları değerlendirir, sorgularını iyileştirip iyileştirmeyeceğine karar verir, gerekirse ek araçları çağırır ve tatmin edici bir çözüme ulaşana kadar bu döngüyü sürdürür.
+Ajan Tabanlı Bilgi Getirimli Üretim (Agentic RAG) LLM'lerin yalnızca harici veri kaynaklarından bilgi almakla kalmayıp sonraki adımlarını da otonom olarak planladığı, yapay zekâ geliştirme alanında ortaya çıkan bir paradigmadır. Statik erişim-sonra-okuma kalıplarından veya dikkatle yazılmış istem dizilerinden farklı olarak Agentic RAG; araç ya da işlev çağrıları ve yapılandırılmış çıktılarla iç içe geçmiş, LLM'ye yinelenen çağrılar yapılmasını içeren bir döngüden oluşur. Sistem her adımda elde ettiği sonuçları değerlendirir, sorgularını iyileştirip iyileştirmeyeceğine karar verir, gerekirse ek araçlar çağırır ve tatmin edici bir çözüme ulaşana kadar bu döngüyü sürdürür.
 
-Bu yinelemeli “yapıcı-denetleyici” çalışma tarzı, doğruluğu artırmak, yapılandırılmış veritabanlarına yönelik hatalı biçimlendirilmiş sorguları (ör. NL2SQL) ele almak ve dengeli, yüksek kaliteli sonuçlar sağlamak üzere tasarlanmıştır. Sistem, yalnızca dikkatle tasarlanmış istem zincirlerine dayanmak yerine akıl yürütme sürecini etkin biçimde üstlenir. Başarısız olan sorguları yeniden yazabilir, farklı getirim yöntemleri seçebilir ve yanıtını kesinleştirmeden önce Azure AI Search'te vektör arama, SQL veritabanları veya özel API'ler gibi birden fazla aracı entegre edebilir. Böylece aşırı karmaşık orkestrasyon çerçevelerine duyulan ihtiyaç ortadan kalkar. Bunun yerine, görece basit bir “LLM çağrısı → araç kullanımı → LLM çağrısı → …” döngüsü, gelişmiş ve sağlam temellere dayanan çıktılar üretebilir.
+Bu yinelemeli “üretici-denetleyici” çalışma tarzı, doğruluğu artırmak, yapılandırılmış veritabanlarına yönelik hatalı biçimlendirilmiş sorguları ele almak (ör. NL2SQL)ve dengeli, yüksek kaliteli sonuçlar sağlamak üzere tasarlanmıştır. Sistem, yalnızca dikkatle tasarlanmış istem zincirlerine dayanmak yerine akıl yürütme sürecinin kontrolünü etkin biçimde elinde tutar. Başarısız olan sorguları yeniden yazabilir, farklı bilgi getirme yöntemleri seçebilir ve yanıtını kesinleştirmeden önce Azure AI Search'te vektör arama, SQL veritabanları veya özel API'ler gibi birden fazla aracı bir araya getirebilir. Böylece aşırı karmaşık orkestrasyon çerçevelerine duyulan ihtiyaç ortadan kalkar. Bunun yerine, görece basit bir “LLM çağrısı → araç kullanımı → LLM çağrısı → …” döngüsü, gelişmiş ve sağlam temellere dayanan çıktılar sağlayabilir.
 
-![Ajan Tabanlı RAG Temel Döngüsü](../../../translated_images/tr/agentic-rag-core-loop.c8f4b85c26920f71.webp)
+![Agentic RAG Temel Döngüsü](../../../translated_images/tr/agentic-rag-core-loop.c8f4b85c26920f71.webp)
 
-## Akıl Yürütme Sürecini Üstlenme
+## Akıl Yürütme Sürecinin Kontrolünü Elinde Tutmak
 
-Bir sistemi “ajan tabanlı” kılan ayırt edici özellik, kendi akıl yürütme sürecini üstlenebilmesidir. Geleneksel RAG uygulamaları, genellikle model için bir yolu insanların önceden tanımlamasına dayanır: neyin ne zaman getirileceğini belirten bir düşünce zinciri.
-Ancak bir sistem gerçekten ajan tabanlı olduğunda, soruna nasıl yaklaşacağına kendi içinde karar verir. Yalnızca bir betiği yürütmez; bulduğu bilgilerin kalitesine göre adımların sırasını özerk olarak belirler.
-Örneğin, bir ürün lansman stratejisi oluşturması istendiğinde, araştırma ve karar alma iş akışının tamamını açıklayan tek bir isteme dayanmaz. Bunun yerine ajan tabanlı model bağımsız olarak şunlara karar verir:
+Bir sistemi “ajan tabanlı” yapan ayırt edici özellik, akıl yürütme sürecini yönetebilmesidir. Geleneksel RAG uygulamaları çoğu zaman model için bir yolun insanlar tarafından önceden tanımlanmasına dayanır: neyin ve ne zaman alınacağını belirten bir düşünce zinciri.
+Ancak bir sistem gerçekten ajan tabanlı olduğunda, soruna nasıl yaklaşacağına kendi içinde karar verir. Yalnızca bir betiği çalıştırmaz; bulduğu bilgilerin kalitesine göre adımların sırasını otonom olarak belirler.
+Örneğin, bir ürün lansmanı stratejisi oluşturması istendiğinde tüm araştırma ve karar verme iş akışını açıklayan bir isteme bağlı kalmaz. Bunun yerine ajan tabanlı model, bağımsız olarak şunları yapmaya karar verir:
 
-1. Bing Web Grounding'i kullanarak güncel pazar eğilimi raporlarını getirmeye
-2. Azure AI Search'ü kullanarak ilgili rakip verilerini belirlemeye.
-3.	Azure SQL Database'i kullanarak geçmiş dönemlere ait şirket içi satış ölçümlerini ilişkilendirmeye.
-4. Azure OpenAI Service aracılığıyla orkestre edilen bulguları tutarlı bir stratejide sentezlemeye.
-5.	Gerekirse yeni bir getirim turu başlatarak stratejideki boşlukları veya tutarsızlıkları değerlendirmeye.
-Sorguları iyileştirmek, kaynakları seçmek ve yanıttan “memnun” olana kadar yinelemek gibi bu adımların tümüne model karar verir; bunlar bir insan tarafından önceden betiklenmez.
+1. Bing Web Grounding'i kullanarak güncel pazar eğilimi raporlarını alma
+2. Azure AI Search'ü kullanarak ilgili rakip verilerini belirleme.
+3.	Azure SQL Database'i kullanarak geçmiş kurum içi satış ölçümlerini ilişkilendirme.
+4. Bulguları Azure OpenAI Service aracılığıyla orkestre edilen tutarlı bir stratejide sentezleme.
+5.	Stratejiyi eksik veya tutarsız yönler açısından değerlendirme ve gerekirse yeni bir bilgi getirme turu başlatma.
+Sorguları iyileştirmek, kaynakları seçmek ve yanıttan “memnun” olana kadar yinelemek gibi tüm bu adımlara insan tarafından önceden yazılmış bir betik değil, model karar verir.
 
 ## Yinelemeli Döngüler, Araç Entegrasyonu ve Bellek
 
 ![Araç Entegrasyonu Mimarisi](../../../translated_images/tr/tool-integration.0f569710b5c17c10.webp)
 
-Ajan tabanlı bir sistem, döngülü bir etkileşim düzenine dayanır:
+Ajan tabanlı bir sistem, döngüsel bir etkileşim düzenine dayanır:
 
 - **İlk Çağrı:** Kullanıcının hedefi (yani kullanıcı istemi) LLM'ye sunulur.
-- **Araç Çağırma:** Model eksik bilgi veya belirsiz talimatlar belirlerse daha fazla bağlam toplamak için bir vektör veritabanı sorgusu (ör. özel veriler üzerinde Azure AI Search Hibrit araması) veya yapılandırılmış bir SQL çağrısı gibi bir araç ya da getirim yöntemi seçer.
-- **Değerlendirme ve İyileştirme:** Döndürülen verileri inceledikten sonra model, bilgilerin yeterli olup olmadığına karar verir. Yeterli değilse sorguyu iyileştirir, farklı bir araç dener veya yaklaşımını ayarlar.
-- **Tatmin Olana Kadar Yineleme:** Model, gerekçeleri sağlam, nihai bir yanıt sunmak için yeterli açıklığa ve kanıta sahip olduğuna karar verene kadar bu döngü sürer.
-- **Bellek ve Durum:** Sistem adımlar arasında durumu ve belleği koruduğundan önceki denemeleri ve sonuçlarını hatırlayabilir; böylece tekrarlayan döngülerden kaçınır ve ilerledikçe daha bilinçli kararlar alır.
+- **Araç Çağrısı:** Model eksik bilgi veya belirsiz talimatlar belirlerse, daha fazla bağlam toplamak için bir araç ya da bilgi getirme yöntemi seçer; örneğin bir vektör veritabanı sorgusu (ör. özel veriler üzerinde Azure AI Search Hybrid Search) veya yapılandırılmış bir SQL çağrısı.
+- **Değerlendirme ve İyileştirme:** Döndürülen verileri inceledikten sonra model, bilgilerin yeterli olup olmadığına karar verir. Yeterli değilse sorguyu iyileştirir, farklı bir araç dener veya yaklaşımını değiştirir.
+- **Memnun Olana Kadar Yineleme:** Model, nihai ve sağlam temellere dayanan bir yanıt sunmak için yeterli açıklığa ve kanıta sahip olduğuna karar verene kadar bu döngü devam eder.
+- **Bellek ve Durum:** Sistem adımlar boyunca durumu ve belleği koruduğundan, önceki denemeleri ve sonuçlarını hatırlayabilir; böylece tekrarlayan döngülerden kaçınır ve ilerledikçe daha bilinçli kararlar verir.
 
-Zamanla bu, gelişen bir anlayış izlenimi yaratır ve modelin bir insanın sürekli müdahale etmesi veya istemi yeniden şekillendirmesi gerekmeden karmaşık, çok adımlı görevleri yerine getirmesini sağlar.
+Zamanla bu durum, gelişen bir anlayış izlenimi yaratır ve modelin insanın sürekli müdahale etmesine veya istemi yeniden şekillendirmesine gerek kalmadan karmaşık, çok adımlı görevleri yerine getirmesini sağlar.
 
-## Hata Durumlarını Ele Alma ve Öz Düzeltme
+## Hata Durumlarını Ele Alma ve Kendini Düzeltme
 
-Ajan Tabanlı RAG'in özerkliği, sağlam öz düzeltme mekanizmalarını da içerir. Sistem, alakasız belgeleri getirmek veya hatalı biçimlendirilmiş sorgularla karşılaşmak gibi çıkmazlara girdiğinde şunları yapabilir:
+Agentic RAG'ın özerkliği, güçlü kendini düzeltme mekanizmalarını da içerir. Sistem ilgisiz belgeleri alma veya hatalı biçimlendirilmiş sorgularla karşılaşma gibi çıkmazlara girdiğinde şunları yapabilir:
 
-- **Yineleme ve Yeniden Sorgulama:** Model, düşük değerli yanıtlar döndürmek yerine yeni arama stratejileri dener, veritabanı sorgularını yeniden yazar veya alternatif veri kümelerine bakar.
-- **Tanılama Araçlarını Kullanma:** Sistem, akıl yürütme adımlarında hata ayıklamasına veya getirilen verilerin doğruluğunu teyit etmesine yardımcı olmak üzere tasarlanmış ek işlevleri çağırabilir. Azure AI Tracing gibi araçlar, sağlam gözlemlenebilirlik ve izleme sağlamak için önemli olacaktır.
-- **İnsan Denetimine Başvurma:** Yüksek riskli veya tekrar tekrar başarısız olan senaryolarda model belirsizliği işaretleyebilir ve bir insandan rehberlik isteyebilir. İnsan düzeltici geri bildirim sağladıktan sonra model, bu dersi sonraki adımlarında kullanabilir.
+- **Yineleme ve Yeniden Sorgulama:** Düşük değerli yanıtlar vermek yerine model yeni arama stratejileri dener, veritabanı sorgularını yeniden yazar veya alternatif veri kümelerine bakar.
+- **Tanılama Araçlarını Kullanma:** Sistem, akıl yürütme adımlarında hata ayıklamaya veya alınan verilerin doğruluğunu teyit etmeye yardımcı olacak ek işlevleri çağırabilir. Azure AI Tracing gibi araçlar, güçlü gözlemlenebilirlik ve izlemeyi mümkün kılmada önemli olacaktır.
+- **İnsan Gözetimine Başvurma:** Yüksek riskli veya tekrar tekrar başarısız olan senaryolarda model belirsizliği belirtebilir ve insan yönlendirmesi isteyebilir. İnsan düzeltici geri bildirim sağladıktan sonra model, ileride bu geri bildirimden edindiği dersi uygulayabilir.
 
-Bu yinelemeli ve dinamik yaklaşım, modelin sürekli gelişmesini sağlayarak onun tek seferlik bir sistem olmasının önüne geçer ve belirli bir oturum sırasında yaptığı hatalardan öğrenmesini sağlar.
+Bu yinelemeli ve dinamik yaklaşım, modelin sürekli gelişmesini sağlar; böylece model tek seferlik bir sistem olmak yerine belirli bir oturum sırasında yaptığı hatalardan öğrenebilir.
 
-![Öz Düzeltme Mekanizması](../../../translated_images/tr/self-correction.da87f3783b7f174b.webp)
+![Kendini Düzeltme Mekanizması](../../../translated_images/tr/self-correction.da87f3783b7f174b.webp)
 
 ## Özerkliğin Sınırları
 
-Bir görev içindeki özerkliğine rağmen Ajan Tabanlı RAG, Yapay Genel Zekâ ile aynı şey değildir. “Ajan tabanlı” yetenekleri, insan geliştiricilerin sağladığı araçlar, veri kaynakları ve ilkelerle sınırlıdır. Kendi araçlarını icat edemez veya belirlenmiş alan sınırlarının dışına çıkamaz. Bunun yerine, mevcut kaynakları dinamik biçimde orkestre etme konusunda başarılıdır.
+Agentic RAG, bir görev kapsamındaki özerkliğine rağmen Yapay Genel Zekâ ile aynı şey değildir. “Ajan tabanlı” becerileri, insan geliştiricilerin sağladığı araçlar, veri kaynakları ve ilkelerle sınırlıdır. Kendi araçlarını icat edemez veya belirlenen alan sınırlarının dışına çıkamaz. Bunun yerine, elindeki kaynakları dinamik biçimde orkestre etme konusunda başarılıdır.
 Daha gelişmiş yapay zekâ türlerinden temel farkları şunlardır:
 
-1. **Alana Özgü Özerklik:** Ajan Tabanlı RAG sistemleri, sonuçları iyileştirmek için sorgu yeniden yazma veya araç seçimi gibi stratejiler kullanarak bilinen bir alanda kullanıcı tarafından tanımlanan hedeflere ulaşmaya odaklanır.
-2. **Altyapıya Bağımlılık:** Sistemin yetenekleri, geliştiricilerin entegre ettiği araçlara ve verilere bağlıdır. İnsan müdahalesi olmadan bu sınırları aşamaz.
-3. **Koruyucu Önlemlere Uyma:** Etik kurallar, uyumluluk gereklilikleri ve iş ilkeleri önemini korur. Ajanın özgürlüğü her zaman güvenlik önlemleri ve denetim mekanizmalarıyla sınırlandırılır (umarız?)
+1. **Alana Özgü Özerklik:** Agentic RAG sistemleri, sonuçları iyileştirmek için sorgu yeniden yazma veya araç seçimi gibi stratejiler kullanarak, bilinen bir alan içinde kullanıcı tarafından belirlenen hedeflere ulaşmaya odaklanır.
+2. **Altyapıya Bağımlılık:** Sistemin becerileri, geliştiricilerin entegre ettiği araçlara ve verilere bağlıdır. İnsan müdahalesi olmadan bu sınırları aşamaz.
+3. **Güvenlik Kurallarına Uyma:** Etik ilkeler, uyumluluk kuralları ve iş politikaları önemini korur. Ajanın özgürlüğü her zaman güvenlik önlemleri ve gözetim mekanizmalarıyla kısıtlanır (umarız?)
 
-## Pratik Kullanım Örnekleri ve Değer
+## Pratik Kullanım Alanları ve Değer
 
-Ajan Tabanlı RAG, yinelemeli iyileştirme ve kesinlik gerektiren senaryolarda öne çıkar:
+Agentic RAG, yinelemeli iyileştirme ve hassasiyet gerektiren senaryolarda öne çıkar:
 
-1. **Doğruluğun Öncelikli Olduğu Ortamlar:** Uyumluluk kontrollerinde, mevzuat analizlerinde veya hukuki araştırmalarda ajan tabanlı model olguları tekrar tekrar doğrulayabilir, birden fazla kaynağa başvurabilir ve kapsamlı biçimde doğrulanmış bir yanıt üretene kadar sorguları yeniden yazabilir.
-2. **Karmaşık Veritabanı Etkileşimleri:** Sorguların sıklıkla başarısız olabildiği veya ayarlanması gerektiği yapılandırılmış verilerle çalışırken sistem, Azure SQL veya Microsoft Fabric OneLake kullanarak sorgularını özerk biçimde iyileştirebilir ve nihai getirimin kullanıcının amacıyla örtüşmesini sağlayabilir.
-3. **Uzun Süreli İş Akışları:** Yeni bilgiler ortaya çıktıkça uzun süren oturumlar gelişebilir. Ajan Tabanlı RAG, yeni verileri sürekli olarak dahil edebilir ve sorun alanı hakkında daha fazla bilgi edindikçe stratejilerini değiştirebilir.
+1. **Doğruluğun Öncelikli Olduğu Ortamlar:** Uyumluluk kontrollerinde, mevzuat analizinde veya hukuki araştırmalarda ajan tabanlı model; kapsamlı biçimde doğrulanmış bir yanıt üretinceye kadar gerçekleri tekrar tekrar doğrulayabilir, birden fazla kaynağa başvurabilir ve sorguları yeniden yazabilir.
+2. **Karmaşık Veritabanı Etkileşimleri:** Sorguların sık sık başarısız olabildiği veya ayarlanması gerektiği yapılandırılmış verilerle çalışırken sistem, Azure SQL veya Microsoft Fabric OneLake kullanarak sorgularını otonom biçimde iyileştirebilir ve nihai bilgi getirme işleminin kullanıcının amacıyla örtüşmesini sağlayabilir.
+3. **Uzun İş Akışları:** Yeni bilgiler ortaya çıktıkça uzun süreli oturumlar gelişebilir. Agentic RAG, sorun alanı hakkında daha fazla bilgi edindikçe stratejisini değiştirerek yeni verileri sürekli olarak işleyebilir.
 
 ## Yönetişim, Şeffaflık ve Güven
 
-Bu sistemlerin akıl yürütme özerkliği arttıkça yönetişim ve şeffaflık kritik önem taşır:
+Bu sistemler akıl yürütme konusunda daha otonom hâle geldikçe yönetişim ve şeffaflık kritik önem taşır:
 
-- **Açıklanabilir Akıl Yürütme:** Model, yaptığı sorguların, başvurduğu kaynakların ve sonuca ulaşmak için izlediği akıl yürütme adımlarının denetim kaydını sunabilir. Azure AI Content Safety ve Azure AI Tracing / GenAIOps gibi araçlar şeffaflığın korunmasına ve risklerin azaltılmasına yardımcı olabilir.
-- **Önyargı Kontrolü ve Dengeli Getirim:** Geliştiriciler, dengeli ve temsil gücü yüksek veri kaynaklarının dikkate alınmasını sağlamak için getirim stratejilerini ayarlayabilir ve Azure Machine Learning kullanan gelişmiş veri bilimi kuruluşları için özel modellerden yararlanarak önyargı veya çarpık örüntüleri tespit etmek üzere çıktıları düzenli olarak denetleyebilir.
-- **İnsan Denetimi ve Uyumluluk:** Hassas görevlerde insan incelemesi önemini korur. Ajan Tabanlı RAG, yüksek riskli kararlarda insan yargısının yerini almaz; daha kapsamlı biçimde doğrulanmış seçenekler sunarak onu destekler.
+- **Açıklanabilir Akıl Yürütme:** Model; yaptığı sorguların, başvurduğu kaynakların ve sonuca ulaşmak için izlediği akıl yürütme adımlarının denetim izini sunabilir. Azure AI Content Safety ve Azure AI Tracing gibi araçlar / GenAIOps şeffaflığın korunmasına ve risklerin azaltılmasına yardımcı olabilir.
+- **Önyargı Denetimi ve Dengeli Bilgi Getirme:** Geliştiriciler, dengeli ve temsili veri kaynaklarının dikkate alınmasını sağlamak için bilgi getirme stratejilerini ayarlayabilir ve Azure Machine Learning kullanan ileri düzey veri bilimi kuruluşlarına yönelik özel modellerle önyargıyı veya çarpık örüntüleri tespit etmek için çıktıları düzenli olarak denetleyebilir.
+- **İnsan Gözetimi ve Uyumluluk:** Hassas görevlerde insan incelemesi önemini korur. Agentic RAG, yüksek riskli kararlarda insan yargısının yerini almaz; daha kapsamlı biçimde incelenmiş seçenekler sunarak onu destekler.
 
-Eylemlerin açık bir kaydını sağlayan araçlara sahip olmak çok önemlidir. Bu araçlar olmadan çok adımlı bir süreçte hata ayıklamak oldukça zor olabilir. Ajan çalıştırmasına ilişkin Chainlit'in arkasındaki şirket Literal AI'dan aşağıdaki örneğe bakın:
+Eylemlerin açık bir kaydını sağlayan araçlara sahip olmak çok önemlidir. Bu araçlar olmadan çok adımlı bir süreçte hata ayıklamak son derece zor olabilir. Bir Agent çalıştırmasına ilişkin aşağıdaki Literal AI örneğine bakın (Chainlit'in arkasındaki şirket) örneği için:
 
-![Ajan Çalıştırma Örneği](../../../translated_images/tr/AgentRunExample.471a94bc40cbdc0c.webp)
+![Agent Çalıştırma Örneği](../../../translated_images/tr/AgentRunExample.471a94bc40cbdc0c.webp)
 
 ## Sonuç
 
-Ajan Tabanlı RAG, yapay zekâ sistemlerinin karmaşık ve veri yoğun görevleri ele alma biçiminde doğal bir gelişimi temsil eder. Döngülü bir etkileşim düzenini benimseyerek, araçları özerk biçimde seçerek ve yüksek kaliteli bir sonuca ulaşana kadar sorguları iyileştirerek sistem, statik istem izleme yaklaşımının ötesine geçip daha uyarlanabilir ve bağlamı dikkate alan bir karar vericiye dönüşür. İnsanlar tarafından tanımlanan altyapılar ve etik ilkelerle hâlâ sınırlı olsa da bu ajan tabanlı yetenekler, hem kuruluşlar hem de son kullanıcılar için daha zengin, dinamik ve nihayetinde daha faydalı yapay zekâ etkileşimleri sağlar.
+Agentic RAG, yapay zekâ sistemlerinin karmaşık ve yoğun veri içeren görevleri ele alış biçiminde doğal bir gelişimi temsil eder. Döngüsel bir etkileşim düzeni benimseyerek, araçları otonom biçimde seçerek ve yüksek kaliteli bir sonuca ulaşana kadar sorguları iyileştirerek sistem, statik istem izleme yaklaşımını aşar ve daha uyarlanabilir, bağlamı dikkate alan bir karar vericiye dönüşür. İnsanlar tarafından tanımlanan altyapılar ve etik ilkelerle sınırlı olsa da bu ajan tabanlı beceriler, hem kurumlar hem de son kullanıcılar için daha zengin, dinamik ve sonuçta daha faydalı yapay zekâ etkileşimleri sağlar.
 
-### Ajan Tabanlı RAG Hakkında Başka Sorularınız mı Var?
+### Agentic RAG Hakkında Başka Sorularınız mı Var?
 
-Diğer öğrenenlerle tanışmak, çalışma saatlerine katılmak ve yapay zekâ ajanlarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) kanalına katılın.
+Diğer öğrencilerle tanışmak, danışma saatlerine katılmak ve Yapay Zekâ Ajanlarıyla ilgili sorularınıza yanıt almak için [Microsoft Foundry Discord](https://discord.com/invite/ATgtXmAS5D) sunucusuna katılın.
 
 ## Ek Kaynaklar
 
-- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Azure OpenAI Service ile Getirimle Güçlendirilmiş Üretimi (RAG) uygulama: Azure OpenAI Service ile kendi verilerinizi nasıl kullanacağınızı öğrenin. Bu Microsoft Learn modülü, RAG uygulama konusunda kapsamlı bir rehber sunar</a>
+- <a href="https://learn.microsoft.com/training/modules/use-own-data-azure-openai" target="_blank">Bilgi Getirimli Üretimi Uygulama (RAG) Azure OpenAI Service ile: Azure OpenAI Service ile kendi verilerinizi nasıl kullanacağınızı öğrenin. Bu Microsoft Learn modülü, RAG uygulamasına yönelik kapsamlı bir kılavuz sunar</a>
 - <a href="https://learn.microsoft.com/azure/foundry/concepts/observability" target="_blank">Microsoft Foundry'de değerlendirme ve gözlemlenebilirlik</a>
-- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Ajan Tabanlı RAG Nedir | Weaviate</a>
-- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Ajan Tabanlı RAG: Ajan Tabanlı Getirimle Güçlendirilmiş Üretim İçin Eksiksiz Bir Kılavuz – RAG üretiminden haberler</a>
-- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: sorgu yeniden formüle etme ve self-query ile RAG'nizi turbocharge edin! Hugging Face Açık Kaynaklı Yapay Zekâ Yemek Kitabı</a>
+- <a href="https://weaviate.io/blog/what-is-agentic-rag" target="_blank">Agentic RAG Nedir? | Weaviate</a>
+- <a href="https://ragaboutit.com/agentic-rag-a-complete-guide-to-agent-based-retrieval-augmented-generation/" target="_blank">Agentic RAG: Ajan Tabanlı Bilgi Getirimli Üretim için Kapsamlı Kılavuz – Generation RAG'den Haberler</a>
+- <a href="https://huggingface.co/learn/cookbook/agent_rag" target="_blank">Agentic RAG: sorgu yeniden formülasyonu ve kendi kendine sorgulama ile RAG'inizi güçlendirin! Hugging Face Açık Kaynaklı Yapay Zekâ Yemek Kitabı</a>
 - <a href="https://youtu.be/aQ4yQXeB1Ss?si=2HUqBzHoeB5tR04U" target="_blank">RAG'e Agentic Katmanlar Ekleme</a>
 - <a href="https://www.youtube.com/watch?v=zeAyuLc_f3Q&t=244s" target="_blank">Bilgi Asistanlarının Geleceği: Jerry Liu</a>
 - <a href="https://www.youtube.com/watch?v=AOSjiXP1jmQ" target="_blank">Agentic RAG Sistemleri Nasıl Oluşturulur</a>
@@ -134,18 +134,18 @@ Diğer öğrenenlerle tanışmak, çalışma saatlerine katılmak ve yapay zekâ
 
 ### Akademik Makaleler
 
-- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Öz Geri Bildirimle Yinelemeli İyileştirme</a>
-- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Sözel Pekiştirmeli Öğrenme Kullanan Dil Ajanları</a>
-- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Büyük Dil Modelleri, Araçlarla Etkileşimli Eleştiriyle Kendi Kendini Düzeltebilir</a>
+- <a href="https://arxiv.org/abs/2303.17651" target="_blank">2303.17651 Self-Refine: Kendi Kendine Geri Bildirimle Yinelemeli İyileştirme</a>
+- <a href="https://arxiv.org/abs/2303.11366" target="_blank">2303.11366 Reflexion: Sözel Pekiştirmeli Öğrenme ile Dil Ajanları</a>
+- <a href="https://arxiv.org/abs/2305.11738" target="_blank">2305.11738 CRITIC: Büyük Dil Modelleri Araçlarla Etkileşimli Eleştiri Yoluyla Kendi Kendilerini Düzeltebilir</a>
 - <a href="https://arxiv.org/abs/2501.09136" target="_blank">2501.09136 Agentic Retrieval-Augmented Generation: Agentic RAG Üzerine Bir İnceleme</a>
 
-## Bu Ajanı Duman Testine Tabi Tutma (İsteğe Bağlı)
+## Bu Ajanı Duman Testine Tabi Tutma (İsteğe bağlı)
 
-[Ders 16](../16-deploying-scalable-agents/README.md) kapsamında ajanları dağıtmayı öğrendikten sonra, yanıtlarının bilgi tabanına dayandığını doğrulamak için bu dersteki `TravelRAGAgent` öğesini [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json) ile duman testine tabi tutabilirsiniz. Nasıl çalıştıracağınızı öğrenmek için [`tests/README.md`](../tests/README.md) sayfasına bakın.
+Ajanları dağıtmayı öğrendikten sonra [16. Ders](../16-deploying-scalable-agents/README.md), bu dersin `TravelRAGAgent` — yanıtlarının bilgi tabanına dayalı kaldığını kontrol ederek — [`tests/lesson-05-smoke-tests.json`](../../../tests/lesson-05-smoke-tests.json). Nasıl çalıştırılacağını öğrenmek için bkz. [`tests/README.md`](../tests/README.md) .
 
 ## Önceki Ders
 
-[Araç Kullanımı Tasarım Deseni](../04-tool-use/README.md)
+[Araç Kullanımı Tasarım Kalıbı](../04-tool-use/README.md)
 
 ## Sonraki Ders
 

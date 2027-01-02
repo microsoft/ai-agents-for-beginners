@@ -1,19 +1,21 @@
 # Karibu kwenye Chainlit! 🚀🤖
 
-Habari, Mwandishi wa Programu! 👋 Tunafurahi kukuona hapa. Chainlit ni zana yenye nguvu iliyoundwa kusaidia kuunda, kusahihisha makosa, na kushiriki programu zilizojengwa juu ya LLMs.
+Habari, Msanidi! 👋 Tunafurahi sana kuwa nawe. Chainlit ni zana yenye nguvu iliyoundwa kukusaidia kuunda mifano ya awali, kutatua hitilafu na kushiriki programu zilizojengwa kwa kutumia LLM.
 
-## Viungo Muhimu 🔗
+## Viungo muhimu 🔗
 
-- **Nyaraka:** Anza na [Nyaraka za Chainlit](https://docs.chainlit.io) zetu za kina 📚  
-- **Jamii ya Discord:** Jiunge na [Chainlit Discord](https://discord.gg/k73SQ3FyUh) yetu yenye urafiki kuuliza maswali, kushiriki miradi yako, na kuungana na waendelezaji wengine! 💬  
+- **Nyaraka:** Anza kwa kutumia nyaraka zetu za kina [Nyaraka za Chainlit](https://docs.chainlit.io) 📚
+- **Jumuiya ya Discord:** Jiunge na jumuiya yetu rafiki ya [Discord ya Chainlit](https://discord.gg/k73SQ3FyUh) ili kuuliza maswali, kushiriki miradi yako na kuwasiliana na wasanidi wengine! 💬
 
-Hatuwezi kusubiri kuona unachounda na Chainlit! Kufurahia kuandika programu! 💻😊
+Hatuwezi kusubiri kuona utakachounda ukitumia Chainlit! Furahia kuandika msimbo! 💻😊
 
-## Skrini ya Karibu
+## Skrini ya kukaribisha
 
-Ili kubadilisha skrini ya karibu, hariri faili ya `chainlit.md` iliyo kwenye mzizi wa mradi wako. Ikiwa hutaki skrini ya karibu, acha tu faili hii ikiwa tupu.
+Ili kurekebisha skrini ya kukaribisha, hariri `chainlit.md` faili iliyo kwenye mzizi wa mradi wako. Ikiwa hutaki skrini ya kukaribisha, acha faili hii tupu tu.
 
 ---
 
-**Kanusho**:  
-Hati hii imetafsiriwa kwa kutumia huduma ya kutafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kuhakikisha usahihi, tafadhali fahamu kuwa tafsiri za kiotomatiki zinaweza kuwa na makosa au kutokuwa sahihi. Hati asilia katika lugha yake ya awali inapaswa kuzingatiwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu ya binadamu inapendekezwa. Hatutawajibika kwa kutoelewana au tafsiri zisizo sahihi zinazotokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Kionyozo**:
+Hati hii imetafsiriwa kwa kutumia huduma ya tafsiri ya AI [Co-op Translator](https://github.com/Azure/co-op-translator). Ingawa tunajitahidi kupata usahihi, tafadhali fahamu kwamba tafsiri za kiotomatiki zinaweza kuwa na makosa au upungufu wa usahihi. Hati ya asili katika lugha yake halisi inapaswa kuchukuliwa kama chanzo cha mamlaka. Kwa taarifa muhimu, tafsiri ya kitaalamu inayofanywa na binadamu inapendekezwa. Hatutojibu kwa kuelewa vibaya au tafsiri potofu zinazotokea kutokana na matumizi ya tafsiri hii.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->

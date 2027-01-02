@@ -1,42 +1,42 @@
-# 🎨 Agentische Entwurfsmuster mit Microsoft Foundry (Responses API) (.NET)
+# 🎨 Agentische Designmuster mit Microsoft Foundry (Responses API) (.NET)
 
 ## 📋 Lernziele
 
-Dieses Beispiel zeigt Designmuster auf Enterprise-Niveau für die Entwicklung intelligenter Agents mit dem Microsoft Agent Framework in .NET und der Integration von Microsoft Foundry (Responses API). Sie lernen professionelle Muster und Architekturansätze kennen, die Agents produktionsreif, wartbar und skalierbar machen.
+Dieses Beispiel zeigt unternehmenstaugliche Designmuster zum Erstellen intelligenter Agents mit dem Microsoft Agent Framework in .NET und der Microsoft Foundry (Responses API) Integration. Sie lernen professionelle Muster und Architekturansätze kennen, die Agents produktionsreif, wartbar und skalierbar machen.
 
-### Enterprise-Designmuster
+### Unternehmenstaugliche Designmuster
 
 - 🏭 **Factory-Muster**: Standardisierte Agent-Erstellung mit Dependency Injection
 - 🔧 **Builder-Muster**: Fluent-Konfiguration und Einrichtung von Agents
 - 🧵 **Thread-sichere Muster**: Gleichzeitige Verwaltung von Konversationen
-- 📋 **Repository-Muster**: Organisierte Verwaltung von Tools und Fähigkeiten
+- 📋 **Repository-Muster**: Strukturierte Verwaltung von Tools und Funktionen
 
 ## 🎯 Architektonische Vorteile speziell für .NET
 
-### Enterprise-Funktionen
+### Unternehmensfunktionen
 
-- **Starke Typisierung**: Überprüfung zur Kompilierzeit und IntelliSense-Unterstützung
-- **Dependency Injection**: Integration des integrierten DI-Containers
+- **Starke Typisierung**: Validierung zur Kompilierzeit und IntelliSense-Unterstützung
+- **Dependency Injection**: Integration mit dem integrierten DI-Container
 - **Konfigurationsverwaltung**: IConfiguration- und Options-Muster
 - **Async/Await**: Erstklassige Unterstützung für asynchrone Programmierung
 
 ### Produktionsreife Muster
 
-- **Logging-Integration**: Unterstützung für ILogger und strukturiertes Logging
-- **Zustandsprüfungen**: Integrierte Überwachung und Diagnose
+- **Integration der Protokollierung**: Unterstützung für ILogger und strukturierte Protokollierung
+- **Integritätsprüfungen**: Integrierte Überwachung und Diagnose
 - **Konfigurationsvalidierung**: Starke Typisierung mit Datenannotationen
-- **Fehlerbehandlung**: Strukturierte Ausnahmeverwaltung
+- **Fehlerbehandlung**: Strukturierte Ausnahmebehandlung
 
 ## 🔧 Technische Architektur
 
 ### Zentrale .NET-Komponenten
 
 - **Microsoft.Extensions.AI**: Einheitliche Abstraktionen für KI-Dienste
-- **Microsoft.Agents.AI**: Enterprise-Framework für die Orchestrierung von Agents
-- **Microsoft Foundry (Responses API)**: Muster für leistungsstarke API-Clients
-- **Konfigurationssystem**: Integration von appsettings.json und Umgebungsvariablen
+- **Microsoft.Agents.AI**: Framework zur Orchestrierung von Agents für Unternehmen
+- **Microsoft Foundry (Responses API)**: Leistungsstarke API-Client-Muster
+- **Konfigurationssystem**: Integration mit appsettings.json und Umgebungsvariablen
 
-### Implementierung von Entwurfsmustern
+### Implementierung von Designmustern
 
 ```mermaid
 graph LR
@@ -46,88 +46,88 @@ graph LR
     D --> E[AI Agent]
 ```
 
-## 🏗️ Gezeigte Enterprise-Muster
+## 🏗️ Vorgestellte Unternehmensmuster
 
 ### 1. **Erzeugungsmuster**
 
-- **Agent-Factory**: Zentralisierte Agent-Erstellung mit einheitlicher Konfiguration
-- **Builder-Muster**: Fluent-API für komplexe Agent-Konfiguration
-- **Singleton-Muster**: Verwaltung gemeinsam genutzter Ressourcen und Konfigurationen
-- **Dependency Injection**: Geringe Kopplung und Testbarkeit
+- **Agent Factory**: Zentralisierte Agent-Erstellung mit einheitlicher Konfiguration
+- **Builder-Muster**: Fluent-API für die komplexe Agent-Konfiguration
+- **Singleton-Muster**: Gemeinsam genutzte Ressourcen und Konfigurationsverwaltung
+- **Dependency Injection**: Lose Kopplung und Testbarkeit
 
 ### 2. **Verhaltensmuster**
 
-- **Strategie-Muster**: Austauschbare Strategien für die Tool-Ausführung
-- **Command-Muster**: Gekapselte Agent-Operationen mit Rückgängig/Wiederholen
+- **Strategy-Muster**: Austauschbare Strategien zur Tool-Ausführung
+- **Command-Muster**: Gekapselte Agent-Operationen mit Rückgängig-Funktion/Wiederholen
 - **Observer-Muster**: Ereignisgesteuerte Verwaltung des Agent-Lebenszyklus
-- **Template-Methode**: Standardisierte Workflows zur Agent-Ausführung
+- **Template Method**: Standardisierte Workflows zur Agent-Ausführung
 
 ### 3. **Strukturmuster**
 
-- **Adapter-Muster**: Integrationsebene für Microsoft Foundry (Responses API)
-- **Decorator-Muster**: Erweiterung der Agent-Fähigkeiten
-- **Facade-Muster**: Vereinfachte Schnittstellen für die Interaktion mit Agents
-- **Proxy-Muster**: Lazy Loading und Caching zur Leistungssteigerung
+- **Adapter-Muster**: Microsoft Foundry (Responses API) Integrationsschicht
+- **Decorator-Muster**: Erweiterung der Agent-Funktionen
+- **Facade-Muster**: Vereinfachte Schnittstellen zur Interaktion mit Agents
+- **Proxy-Muster**: Verzögertes Laden und Caching für bessere Leistung
 
-## 📚 .NET-Entwurfsprinzipien
+## 📚 .NET-Designprinzipien
 
 ### SOLID-Prinzipien
 
 - **Einzelverantwortung**: Jede Komponente hat einen klar definierten Zweck
 - **Offen/geschlossen**: Erweiterbar ohne Änderungen
 - **Liskovsches Substitutionsprinzip**: Schnittstellenbasierte Tool-Implementierungen
-- **Schnittstellentrennung**: Fokussierte, zusammenhängende Schnittstellen
-- **Abhängigkeitsumkehr**: Abhängigkeit von Abstraktionen statt von konkreten Implementierungen
+- **Schnittstellentrennung**: Fokussierte, kohäsive Schnittstellen
+- **Abhängigkeitsumkehr**: Von Abstraktionen statt von konkreten Implementierungen abhängig sein
 
 ### Clean Architecture
 
-- **Domänenschicht**: Zentrale Agent- und Tool-Abstraktionen
+- **Domänenschicht**: Zentrale Abstraktionen für Agents und Tools
 - **Anwendungsschicht**: Agent-Orchestrierung und Workflows
-- **Infrastrukturschicht**: Integration von Microsoft Foundry (Responses API) und externen Diensten
+- **Infrastrukturschicht**: Microsoft Foundry (Responses API) Integration und externe Dienste
 - **Präsentationsschicht**: Benutzerinteraktion und Formatierung von Antworten
 
-## 🔒 Überlegungen für den Enterprise-Einsatz
+## 🔒 Überlegungen für Unternehmen
 
 ### Sicherheit
 
-- **Anmeldedatenverwaltung**: Sicherer Umgang mit API-Schlüsseln mithilfe von IConfiguration
-- **Eingabevalidierung**: Starke Typisierung und Validierung durch Datenannotationen
-- **Ausgabebereinigung**: Sichere Verarbeitung und Filterung von Antworten
-- **Audit-Logging**: Umfassende Nachverfolgung von Vorgängen
+- **Verwaltung von Anmeldedaten**: Sichere Handhabung von API-Schlüsseln mit IConfiguration
+- **Eingabevalidierung**: Starke Typisierung und Validierung von Datenannotationen
+- **Bereinigung der Ausgabe**: Sichere Verarbeitung und Filterung von Antworten
+- **Audit-Protokollierung**: Umfassende Nachverfolgung von Vorgängen
 
 ### Leistung
 
-- **Async-Muster**: Nicht blockierende E/A-Vorgänge
+- **Async-Muster**: Nicht blockierende I/O-Vorgänge
 - **Verbindungspooling**: Effiziente Verwaltung von HTTP-Clients
-- **Caching**: Zwischenspeicherung von Antworten für bessere Leistung
-- **Ressourcenverwaltung**: Ordnungsgemäße Freigabe und Bereinigung von Ressourcen
+- **Caching**: Caching von Antworten zur Leistungsverbesserung
+- **Ressourcenverwaltung**: Ordnungsgemäße Freigabe- und Bereinigungsmuster
 
 ### Skalierbarkeit
 
-- **Threadsicherheit**: Unterstützung für die gleichzeitige Ausführung von Agents
+- **Thread-Sicherheit**: Unterstützung für die gleichzeitige Ausführung von Agents
 - **Ressourcenpooling**: Effiziente Ressourcennutzung
 - **Lastverwaltung**: Ratenbegrenzung und Umgang mit Rückstau
-- **Überwachung**: Leistungsmetriken und Zustandsprüfungen
+- **Überwachung**: Leistungsmetriken und Integritätsprüfungen
 
-## 🚀 Produktionsbereitstellung
+## 🚀 Produktivbereitstellung
 
 - **Konfigurationsverwaltung**: Umgebungsspezifische Einstellungen
-- **Logging-Strategie**: Strukturiertes Logging mit Korrelations-IDs
-- **Fehlerbehandlung**: Globale Ausnahmebehandlung mit ordnungsgemäßer Wiederherstellung
+- **Protokollierungsstrategie**: Strukturierte Protokollierung mit Korrelations-IDs
+- **Fehlerbehandlung**: Globale Ausnahmebehandlung mit angemessener Wiederherstellung
 - **Überwachung**: Application Insights und Leistungsindikatoren
 - **Tests**: Muster für Unit-Tests, Integrationstests und Lasttests
 
-Bereit, intelligente Agents auf Enterprise-Niveau mit .NET zu entwickeln? Entwerfen wir etwas Robustes! 🏢✨
+Bereit, unternehmenstaugliche intelligente Agents mit .NET zu erstellen? Entwerfen wir eine robuste Lösung! 🏢✨
 
 ## 🚀 Erste Schritte
 
-Die Agents in diesem Beispiel werden im Prozess ausgeführt. Sie rufen die Responses API des Projekts zur Modellinferenz auf; sie sind keine registrierten Agent-Versionen in Foundry. Bei den angehefteten SDK-Paketen sind einige Responses- und Tool-Typen als experimentell gekennzeichnet; die Beispiele aktivieren diese Diagnosen ausdrücklich.
+Die Agents in diesem Beispiel werden prozessintern ausgeführt. Sie rufen für die Modellinferenz die projektbezogene Responses API auf; es handelt sich nicht um registrierte Agent-Versionen in Foundry. Bei den festgelegten SDK-Paketen sind einige Responses- und Tooltypen als experimentell gekennzeichnet; in den Beispielen wird diesen Diagnosen ausdrücklich zugestimmt.
 
 ### Voraussetzungen
 
 - [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) oder höher
-- Ein [Azure-Abonnement](https://azure.microsoft.com/free/) mit einem Microsoft Foundry-Projekt und einer Modellbereitstellung, die Responses unterstützt
-- Die [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — mit `az login` anmelden
+- Ein [Azure-Abonnement](https://azure.microsoft.com/free/) mit einem Microsoft Foundry-Projekt und einer Bereitstellung eines Responses-fähigen Modells
+- Die [Azure CLI](https://learn.microsoft.com/cli/azure/install-azure-cli) — melden Sie sich an mit `az login`
 
 ### Erforderliche Umgebungsvariablen
 
@@ -149,7 +149,7 @@ az login
 
 ### Beispielcode
 
-So führen Sie das Codebeispiel aus:
+Führen Sie das Codebeispiel aus mit
 
 ```bash
 # zsh/bash
@@ -157,13 +157,13 @@ chmod +x ./03-dotnet-agent-framework.cs
 ./03-dotnet-agent-framework.cs
 ```
 
-Oder mithilfe der dotnet CLI:
+Oder mit der dotnet-CLI:
 
 ```bash
 dotnet run ./03-dotnet-agent-framework.cs
 ```
 
-Den vollständigen Code finden Sie unter [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs).
+Siehe [`03-dotnet-agent-framework.cs`](../../../../03-agentic-design-patterns/code_samples/03-dotnet-agent-framework.cs) für den vollständigen Code.
 
 ---
 

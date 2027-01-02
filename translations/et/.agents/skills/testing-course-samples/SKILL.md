@@ -1,80 +1,101 @@
 ---
 name: testing-course-samples
 ---
-# Kursuse näidete testimine
+# Kursuse näidiste testimine
 
-Kontrolli, kas õppetunni märkmikud ja koodinäited töötavad otse
-Microsoft Foundry / Azure OpenAI keskkonnas. Repos on kaasas käivitaja fail
-[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1), mis
-käivitab kõik Python märkmikud ilma kasutajaliideseta ja kuvab Läbi/Ebaõnnestus tabeli.
+Kontrollige, et õppetundide märkmikud ja koodinäited töötavad aktiivse
+Microsoft Foundry / Azure OpenAI seadistusega. Repos on käivitaja aadressil
+[`scripts/validate-notebooks.ps1`](../../../../../scripts/validate-notebooks.ps1) mis
+käivitab kõik Pythoni märkmikud peata režiimis ja väljastab PASS-/FAIL-maatriksi.
 
 ## Millal kasutada
-- "Kontrolli kõiki märkmikke / näiteid minu Azure tellimuse peal."
-- "Tee kursuse suitsetest pärast pakettide uuendamist või mudelite muutmist."
-- "Millised õppetunnid töötavad või ebaõnnestuvad otse?"
+- „Kontrolli kõiki märkmikke / ja näidiseid minu Azure'i tellimuse vastu.”
+- „Testi kursust pärast pakettide täiendamist või mudelite muutmist.”
+- „Millised õppetunnid töötavad / või ebaõnnestuvad reaalajas?”
 
-Ära kasuta seda AI suitsetesti GitHub Actioni jaoks (mis kontrollib *paigaldatud*
-teenuseid — vaata [`tests/README.md`](../../../tests/README.md)). See oskus
-käivitab märkmikud kohapeal.
+Ära **mitte** kasuta seda GitHub Actionsi AI Smoke Testi toimingu jaoks, (mis valideerib *juurutatud*
+hostitud agente — vt [`tests/README.md`](../../../tests/README.md)). See oskus
+käivitab märkmikud kohalikult.
 
-## Eeldused (esiteks kontrolli)
-1. **Python 3.12+** koos kursuse sõltuvustega: `python -m pip install -r requirements.txt`
-   pluss käitaja: `python -m pip install nbconvert ipykernel`.
-2. **`.env` fail repo juurikas** (kopeerida [`.env.example`](../../../../../.env.example)) vähemalt järgmistega:
-   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry projekti lõpp-punkt
+## Eeltingimused (kontrolli esmalt)
+Enne Pythoni käivitamist või sõltuvuste paigaldamist vaata üle käivitaja ja
+iga käivitada plaanitava märkmiku sisu. Kasuta `-List` valiku eelvaateks
+ilma Pythoni käivitamata. Ära käivita üle vaatamata PR-i harusid ega rikutud kloone
+keskkonnas, kus on mandaadid.
+
+1. **Python 3.12+** kursuse sõltuvustega: `python -m pip install -r requirements.txt`
+   ning käivitaja: `python -m pip install nbconvert ipykernel`.
+2. **`.env` repositooriumi juurkaustas** (koopia alusel [`.env.example`](../../../../../.env.example)) vähemalt järgmisega:
+   - `AZURE_AI_PROJECT_ENDPOINT` — Foundry projekti endpoint
      (`https://<account>.services.ai.azure.com/api/projects/<project>`)
-   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — mitte-vananenud juurutus (nt `gpt-5-mini`)
+   - `AZURE_AI_MODEL_DEPLOYMENT_NAME` — mitte aegunud juurutus (nt `gpt-5-mini`)
    - `AZURE_OPENAI_ENDPOINT` (`https://<account>.openai.azure.com`) ja `AZURE_OPENAI_DEPLOYMENT`
-     õppetundide jaoks, mis kutsuvad Azure OpenAI otse (Lesson 06, 02-azure-openai, 14 handoff/human-loop).
-3. **`az login`** tehtud — näited autentivad `AzureCliCredential` abil (Entra ID, ilma võtmeta).
-4. Kontrolli, et mudeli juurutus eksisteerib:
+     õppetundide jaoks, mis kutsuvad Azure OpenAI-d otse (Õppetund 06, 02-azure-openai, 14 üleandmine/human-loop).
+3. **`az login`** lõpetatud — näidised autentivad `AzureCliCredential` (Entra ID-ga, võtmeta).
+4. Veendu, et mudeli juurutus on olemas:
    `az cognitiveservices account deployment list -g <rg> -n <account> -o table`.
 
-## Kinnituse jooksutamine
+## Valideerimise käivitamine
 ```powershell
-# Kõik Pythoni märkmikud (välja arvates .NET, .venv, site-packages, tõlked, oskuste ressursid)
-pwsh scripts/validate-notebooks.ps1
+# Preview all Python notebooks without Python, credentials, or execution
+pwsh scripts\validate-notebooks.ps1 -List
 
-# Üksik õppetund, pikema rakuraku aikaviitega
-pwsh scripts/validate-notebooks.ps1 -Filter '08-*' -Timeout 600
+# Preview a single lesson, then review the listed notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -List
 
-# Loetle lihtsalt, mis tööle pandaks (ilma täitmiseta)
-pwsh scripts/validate-notebooks.ps1 -List
+# Execute only after reviewing and trusting the runner and selected notebooks
+pwsh scripts\validate-notebooks.ps1 -Filter '08-*' -Timeout 600 -TrustSelectedNotebooks
 
-# Selgesõnaline interpreter (kui `python` ei ole PATH-is, nt Windows Store-i aliase puhul)
-pwsh scripts/validate-notebooks.ps1 -Python "C:/path/to/python.exe"
+# Deliberately execute all discovered notebooks, only after reviewing all of them
+pwsh scripts\validate-notebooks.ps1 -All -TrustSelectedNotebooks
+
+# Explicit interpreter with a reviewed selection
+pwsh scripts\validate-notebooks.ps1 -Python "C:\path\to\python.exe" -Filter '08-*' -TrustSelectedNotebooks
 ```
- Skript kirjutab täidetud koopiad, märkmiku-põhised logid ja `results.json` asukohta
-`$env:TEMP\aiab-nbval` ning väljub ebaõnnestumiste arvuga.
+Käivitamine ebaõnnestub turvaliselt, kui puudub `-TrustSelectedNotebooks` ja valik
+(`-Filter`, `-Only`või `-All`). `-All` ei saa kasutada koos valikufiltritega.
+Filtrid on mugavaks valimiseks, mitte turvapiirideks; laiad metamärgid võivad
+kaasata äsja lisatud märkmikke. Vaata üle valitud sisu, mitte ainult failinimed.
 
-Ajutised vead (jagunatud tellimuse HTTP 429 kiirusepiirangud, mõni
-`AzureCliCredential` tokeni tõrge või aegumine) proovitakse automaatselt uuesti
-(`-Retries`, vaikimisi 2, koos `-RetryDelaySeconds` tagasilangemisega, vaikimisi 20). Kui
-mudeli juurutus annab pidevalt 429, kontrolli tellimuse GlobalStandard
-TPM kvooti (`az cognitiveservices usage list -l <region>`) — ühe
-juurutuse võimsuse tõstmine ei aita, kui *tellimuse* kvoot on ammendatud.
+Usalduse kinnitus **ei ole liivakast,**, allkirjakontroll ega garantii, et
+märkmik on ohutu. Märkmiku kood töötab sinu kasutajaõigustes ja pääseb ligi
+loetavatele failidele, (sealhulgas `.env`)päritud keskkonnamuutujatele, võrguressurssidele
+ja saadaolevatele Azure'i mandaatidele. Jälgitav märkmik või puhas Giti tööpuu
+ei tõenda usaldusväärsust. Pahatahtlikult muudetud käivitaja võib oma kaitse eemaldada.
+Kasuta usaldusväärset käivitajat ja eraldi jõustatud isoleerimist ilma mandaatide või
+tundlike ühendatud kaustadeta, kui pead kontrollima või käivitama tõesti ebausaldusväärset koodi.
+
+Skript kirjutab käivitatud koopiad, märkmikupõhised logid ja `results.json` kausta
+`$env:TEMP\aiab-nbval` ning väljub tõrgete arvuga.
+
+Ajutised tõrked (jagatud tellimuse HTTP 429 piirangud, aeg-ajalt esinev
+`AzureCliCredential` loa tõrge või ajalõpp) proovitakse automaatselt uuesti
+(`-Retries`, vaikimisi 2 korda, koos `-RetryDelaySeconds` viivitusega, vaikimisi 20). Kui
+mudeli juurutus saab pidevalt 429 vastuseid, kontrolli tellimuse GlobalStandardi
+TPM-kvooti (`az cognitiveservices usage list -l <region>`) — ühe
+juurutuse võimsuse suurendamine ei aita, kui *tellimuse* kvoot on ammendatud.
 
 ## Tulemuste tõlgendamine
-- `PASS` — märkmik jooksis lõpuni ilma lahtrivigadeta.
-- `FAIL` — kuvatakse esimene `*Error` / `*Exception` rida; ava sobiv
-  `log_*.txt` väljundkaustas täispildi jaoks.
-- Ühe märkmiku ebaõnnestumine on piiratud `-Timeout`-ga (lahtri kohta), nii et kinni jäänud
-  inimese kaasamise lahter näitab `StdinNotImplementedError` asemel kinni püsimist.
+- `PASS` — märkmik käivitati algusest lõpuni ilma lahtritõrgeteta.
+- `FAIL` — esimene `*Error` / `*Exception` rida kuvatakse; täieliku veajälje nägemiseks ava väljundkataloogis vastav
+  `log_*.txt` .
+- Ühe märkmiku tõrget piirab `-Timeout` (lahtripõhine ajalõpp), seega hangunud
+  human-in-the-loop-lahter kuvatakse kujul `StdinNotImplementedError` , selle asemel et käivitumine jääks rippuma.
 
-## Õppetunnid, mis vajavad lisavahendeid (eeldatav ebaõnnestumine ilma nendeta)
-| Õppetund | Lisaväli |
+## Õppetunnid, mis vajavad lisaressursse (eeldatavalt ebaõnnestuvad ilma nendeta)
+| Õppetund | Lisanõue |
 |--------|-------------------|
-| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`, võti) — sisaldab mälupõhist varuvõimalust |
-| 11 MCP / GitHub | GitHub MCP server + PAT |
-| 13 mälu (cognee) | `cognee` konfigureeritud mudelipakkujaga |
-| 15 brauseri kasutus | Playwright brauserid paigaldatud (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
-| 17 kohalik agent | Foundry Local runtime + alla laetud Qwen mudel (seadmel, mitte pilves) |
-| `*-dotnet-*` märkmikud | .NET Interactive kernel (vaikimisi välja jäetud; kasuta `-IncludeDotnet`) |
+| 05 Agentic RAG | Azure AI Search (`AZURE_SEARCH_SERVICE_ENDPOINT`võtmega) — sisaldab mälusisest varuteed |
+| 11 MCP / GitHub | GitHubi MCP-server + PAT |
+| 13 memory (cognee) | `cognee` konfigureeritud mudelipakkujaga |
+| 15 browser-use | Playwrighti brauserid installitud (`playwright install`) + `AZURE_OPENAI_CHAT_DEPLOYMENT_NAME` |
+| 17 local agent | Foundry Locali käituskeskkond + allalaaditud Qweni mudel (seadmes, pilveta) |
+| `*-dotnet-*` märkmikud | .NET Interactive'i kernel (vaikimisi välistatud; kasuta `-IncludeDotnet`) |
 
-## Tagasiside andmine
-Võta kokku Läbi/Ebaõnnestus tabelina rühmitatuna õppetunni järgi. Eralda tegelikud regressioonid
-(koodi/konfiguratsiooni vead, mida parandada) keskkonna puudujääkidest (puuduvad Search/Foundry Local/PAT),
-ning tsiteeri iga reaalse ebaõnnestumise korral `log_*.txt` faili.
+## Tagasiside
+Võta kokku PASS- ja/FAIL-tabelina, mis on rühmitatud õppetunni järgi. Erista tegelikud regressioonid
+(koodi-/ja parandamist vajavatest seadistusvigadest) keskkonna puudujääkidest (puuduv Search/Foundry Local/PAT),
+ja viita iga tegeliku tõrke puhul ebaõnnestunud `log_*.txt` üksusele.
 
 ---
 

@@ -1,17 +1,17 @@
-# Katse mustrid
+# Eksperimentide mustrid
 
-Kasuta seda struktuuri uuriva ja eksperimenteeriva töö jaoks:
+Kasuta seda ülesehitust uurimuslikuks ja eksperimentaalseks tööks:
 
-- Pealkiri ja eesmärk: esita küsimus ja edukriteeriumid.
-- Seadistus ja korduvus: impordi ainult vajalik, sea varajane seeme ja hoia konfiguratsioon ühes lühikeses lahtris.
-- Plaan: loetle hüpoteesid, lahendused ja mõõdikud enne koodi käivitamist.
-- Minimaalne baasjoon: alusta väikseima töövõimelise näitega ja kinnita, et see töötab algusest lõpuni, enne kui lisad keerukust.
-- Tulemused ja märkmed: võta tulemused kokku markdown’is asjakohase koodi lähedal ning salvesta võtmemõõdikud väikese sõnastiku või tabelilaadse struktuurina.
-- Järgmised sammud: otsusta, kas jätkata, ümber suunata või lõpetada, ning kirjelda järgmiseks tegevuseks ideid lühikeste punktidena.
+- Pealkiri ja eesmärk: sõnasta küsimus ja edukriteeriumid.
+- Seadistus ja reprodutseeritavus: impordi ainult vajalik, määra juhuarvugeneraatori seeme varakult ja hoia konfiguratsioon ühes lühikeses lahtris.
+- Plaan: loetle hüpoteesid, parameetrikombinatsioonid ja mõõdikud enne koodi käivitamist.
+- Minimaalne baaslahendus: alusta väikseima käivitatava näitega ja veendu enne keerukuse lisamist, et see töötab algusest lõpuni.
+- Tulemused ja märkmed: võta leiud kokku Markdown-vormingus asjakohase koodi lähedal ning talleta põhimõõdikud väikeses sõnastikus või tabelilaadses struktuuris.
+- Järgmised sammud: otsusta, kas jätkata, suunda muuta või peatuda, ning pane edasised ideed kirja lühikeste punktidena.
 
 ---
 
 <!-- CO-OP TRANSLATOR DISCLAIMER START -->
 **Lahtiütlus**:
-See dokument on tõlgitud kasutades tehisintellektil põhinevat tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi püüame tagada täpsust, palun arvestage, et automaatsed tõlked võivad sisaldada vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Kriitilise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlke kasutamisest tulenevate arusaamatuste või valesti mõistmiste eest.
+See dokument on tõlgitud kasutades AI tõlketeenust [Co-op Translator](https://github.com/Azure/co-op-translator). Kuigi me püüdleme täpsuse poole, palun pange tähele, et automatiseeritud tõlgetes võib esineda vigu või ebatäpsusi. Originaaldokument selle emakeeles tuleks pidada autoriteetseks allikaks. Olulise teabe puhul soovitatakse kasutada professionaalset inimtõlget. Me ei vastuta selle tõlkega seotud eksimustest või valesti mõistmistest.
 <!-- CO-OP TRANSLATOR DISCLAIMER END -->

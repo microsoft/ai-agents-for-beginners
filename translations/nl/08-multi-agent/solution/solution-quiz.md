@@ -1,12 +1,12 @@
-# Antwoorden Kenniscontrole
+# Antwoorden op de kennistoets
 
 ## Vraag 1
 
-**Antwoord: A2.** Meerdere agenten zijn nuttig wanneer een taak duidelijke specialistische rollen, aparte gereedschappen of permissies, en duidelijke overdrachten heeft die gecoördineerd moeten worden. Een eenvoudige ondersteuningsbot kan meestal een enkele agent blijven. Een hoog volume van identieke verzoeken is voornamelijk een schaalbaarheidsprobleem en vereist op zich geen ontwerp met meerdere agenten.
+**Antwoord: A2.** Meerdere agents zijn nuttig wanneer een taak duidelijk onderscheiden specialistische rollen, afzonderlijke tools of machtigingen en heldere overdrachten vereist die coördinatie nodig hebben. Een eenvoudige supportbot kan meestal één agent blijven. Een groot aantal identieke verzoeken is vooral een schaalbaarheidskwestie en vereist op zichzelf geen ontwerp met meerdere agents.
 
 ## Vraag 2
 
-**Antwoord: A1.** Een enkele agent is meestal gemakkelijker te testen, te observeren en te bedienen wanneer één set instructies en gereedschappen de taak kan afhandelen. Toegang tot meerdere gereedschappen vereist niet automatisch meerdere agenten. Gescheiden rollen met verschillende permissies en auditvereisten kunnen een ontwerp met meerdere agenten rechtvaardigen.
+**Antwoord: A1.** Eén agent is meestal eenvoudiger te testen, te observeren en te beheren wanneer één set instructies en tools de taak aankan. Toegang tot meerdere tools vereist niet automatisch meerdere agents. Afzonderlijke rollen met verschillende machtigingen en auditvereisten kunnen een ontwerp met meerdere agents rechtvaardigen.
 
 ---
 

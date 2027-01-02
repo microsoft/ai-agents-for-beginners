@@ -1,31 +1,31 @@
-# Panduan Integrasi MCP Server
+# Panduan Integrasi Pelayan MCP
 
 ## Prasyarat
 - Node.js dipasang (versi 14 atau lebih tinggi)
 - Pengurus pakej npm
 - Persekitaran Python dengan kebergantungan yang diperlukan
 
-## Langkah-Langkah Persediaan
+## Langkah Persediaan
 
-1. **Pasang Pakej MCP Server**
+1. **Pasang Pakej Pelayan MCP**
    ```bash
    npm install -g @modelcontextprotocol/server-github
    ```
 
-2. **Mulakan MCP Server**
+2. **Mulakan Pelayan MCP**
    ```bash
    npx @modelcontextprotocol/server-github
    ```
-   Server akan bermula dan memaparkan URL sambungan.
+   Pelayan sepatutnya bermula dan memaparkan URL sambungan.
 
 3. **Sahkan Sambungan**
    - Cari ikon palam (🔌) dalam antara muka Chainlit anda
-   - Nombor (1) sepatutnya muncul di sebelah ikon palam menunjukkan sambungan berjaya
-   - Konsol akan menunjukkan: "GitHub plugin setup completed successfully" (bersama dengan baris status tambahan)
+   - Satu nombor (1) sepatutnya muncul di sebelah ikon palam yang menandakan sambungan berjaya
+   - Konsol sepatutnya memaparkan: "GitHub plugin setup completed successfully" (berserta baris status tambahan)
 
 ## Penyelesaian Masalah
 
-### Masalah Biasa
+### Isu Lazim
 
 1. **Konflik Port**
    ```bash
@@ -36,24 +36,24 @@
    npx @modelcontextprotocol/server-github --port 3001
    ```
 
-2. **Masalah Pengesahan**
-   - Pastikan kelayakan GitHub dikonfigurasi dengan betul
-   - Periksa fail .env mengandungi token yang diperlukan
+2. **Isu Pengesahan**
+   - Pastikan kelayakan GitHub dikonfigurasikan dengan betul
+   - Pastikan fail .env mengandungi token yang diperlukan
    - Sahkan akses API GitHub
 
 3. **Sambungan Gagal**
-   - Sahkan server berjalan pada port yang dijangka
-   - Periksa tetapan firewall
-   - Sahkan persekitaran Python mempunyai pakej yang diperlukan
+   - Pastikan pelayan berjalan pada port yang dijangkakan
+   - Semak tetapan tembok api
+   - Pastikan persekitaran Python mempunyai pakej yang diperlukan
 
 ## Pengesahan Sambungan
 
-MCP server anda disambungkan dengan betul apabila:
-1. Konsol menunjukkan "GitHub plugin setup completed successfully"
-2. Log sambungan menunjukkan "✓ MCP Connection Status: Active"
-3. Perintah GitHub berfungsi dalam antara muka chat
+Pelayan MCP anda telah disambungkan dengan betul apabila:
+1. Konsol memaparkan "GitHub plugin setup completed successfully"
+2. Log sambungan memaparkan "✓ MCP Connection Status: Active"
+3. Arahan GitHub berfungsi dalam antara muka sembang
 
-## Pembolehubah Persekitaran
+## Pemboleh Ubah Persekitaran
 
 Diperlukan dalam fail .env anda:
 ```
@@ -61,15 +61,17 @@ GITHUB_TOKEN=your_github_token
 MCP_SERVER_PORT=3000  # Optional, default is 3000
 ```
 
-## Ujian Sambungan
+## Menguji Sambungan
 
-Hantar mesej ujian ini dalam chat:
+Hantar mesej ujian ini dalam sembang:
 ```
 Show me the repositories for username: [GitHub Username]
 ```
-Respons yang berjaya akan menunjukkan maklumat repositori.
+Respons yang berjaya akan memaparkan maklumat repositori.
 
 ---
 
-**Penafian**:  
-Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk memastikan ketepatan, sila ambil perhatian bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang berwibawa. Untuk maklumat yang kritikal, terjemahan manusia profesional adalah disyorkan. Kami tidak bertanggungjawab atas sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER START -->
+**Penafian**:
+Dokumen ini telah diterjemahkan menggunakan perkhidmatan terjemahan AI [Co-op Translator](https://github.com/Azure/co-op-translator). Walaupun kami berusaha untuk ketepatan, sila ambil maklum bahawa terjemahan automatik mungkin mengandungi kesilapan atau ketidaktepatan. Dokumen asal dalam bahasa asalnya harus dianggap sebagai sumber yang sahih. Untuk maklumat penting, terjemahan oleh manusia profesional adalah disyorkan. Kami tidak bertanggungjawab terhadap sebarang salah faham atau salah tafsir yang timbul daripada penggunaan terjemahan ini.
+<!-- CO-OP TRANSLATOR DISCLAIMER END -->
