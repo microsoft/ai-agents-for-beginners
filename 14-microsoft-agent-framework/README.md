@@ -218,16 +218,21 @@ This middleware allows us to execute an action between the agent and a function/
 In the code below `next` defines if the next middleware or the actual function should be called.
 
 ```python
+from collections.abc import Awaitable, Callable
+
+from agent_framework import FunctionInvocationContext
+
+
 async def logging_function_middleware(
     context: FunctionInvocationContext,
-    next: Callable[[FunctionInvocationContext], Awaitable[None]],
+    next: Callable[[], Awaitable[None]],
 ) -> None:
     """Function middleware that logs function execution."""
     # Pre-processing: Log before function execution
     print(f"[Function] Calling {context.function.name}")
 
     # Continue to next middleware or function execution
-    await next(context)
+    await next()
 
     # Post-processing: Log after function execution
     print(f"[Function] {context.function.name} completed")
@@ -240,19 +245,28 @@ This middleware allows us to execute or log an action between the agent and the 
 This contains important information such as the `messages` that are being sent to the AI service.
 
 ```python
+from collections.abc import Awaitable, Callable
+
+from agent_framework import ChatContext
+
+
 async def logging_chat_middleware(
     context: ChatContext,
-    next: Callable[[ChatContext], Awaitable[None]],
+    next: Callable[[], Awaitable[None]],
 ) -> None:
     """Chat middleware that logs AI interactions."""
     # Pre-processing: Log before AI call
     print(f"[Chat] Sending {len(context.messages)} messages to AI")
 
     # Continue to next middleware or AI service
-    await next(context)
+    await next()
 
-    # Post-processing: Log after AI response
-    print("[Chat] AI response received")
+    # Post-processing: Log when the AI call ends (a failed response also ends the call)
+    if context.stream:
+        # The caller reads the stream later, so log when it ends
+        context.stream_result_hooks.append(lambda _: print("[Chat] AI call finished"))
+    else:
+        print("[Chat] AI call finished")
 
 ```
 
@@ -407,9 +421,8 @@ Edges are used to define the flow of messages in a workflow. These can be:
 ```python
 from agent_framework import WorkflowBuilder
 
-builder = WorkflowBuilder()
+builder = WorkflowBuilder(start_executor=source_executor)
 builder.add_edge(source_executor, target_executor)
-builder.set_start_executor(source_executor)
 workflow = builder.build()
 ```
 
@@ -423,14 +436,14 @@ workflow = builder.build()
 
 **Events**
 
-To provide better observability into workflows, MAF offers built-in events for execution including:
+Check `event.type` on each `WorkflowEvent` to see what happened:
 
-- `WorkflowStartedEvent`  - Workflow execution begins
-- `WorkflowOutputEvent` - Workflow produces an output
-- `WorkflowErrorEvent` - Workflow encounters an error
-- `ExecutorInvokeEvent`  - Executor starts processing
-- `ExecutorCompleteEvent`  -  Executor finishes processing
-- `RequestInfoEvent` - A request is issued
+- `started` - Workflow execution begins
+- `output` - The workflow produces an output in `event.data`
+- `failed` - The workflow terminates with an error
+- `executor_invoked` - An executor starts processing
+- `executor_completed` - An executor finishes processing
+- `request_info` - An executor requests input. Use `event.request_id` to send the answer.
 
 ## Advanced MAF Patterns
 
