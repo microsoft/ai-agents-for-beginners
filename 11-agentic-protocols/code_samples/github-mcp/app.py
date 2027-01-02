@@ -360,9 +360,15 @@ async def on_message(message: cl.Message):
                             await answer.stream_token("\n\n")
                         await answer.stream_token(f"**{author}**: ")
                         last_author = author
-                    if update.text:
-                        await answer.stream_token(update.text)
-                        agent_responses.append(f"**{author}**: {update.text}")
+                    # The Responses API repeats the full text when the text part ends.
+                    text = "".join(
+                        content.text
+                        for content in update.contents
+                        if content.type == "text" and content.merge_mode != "replace"
+                    )
+                    if text:
+                        await answer.stream_token(text)
+                        agent_responses.append(f"**{author}**: {text}")
             full_response = "".join(agent_responses) if agent_responses else answer.content
             conversation_history.append({"role": "assistant", "content": full_response})
             cl.user_session.set("conversation_history", conversation_history)

@@ -144,8 +144,10 @@ print(result.text)
 
 ```python
 async for update in agent.run("What are good places to visit in Amsterdam?", stream=True):
-    if update.text:
-        print(update.text, end="", flush=True)
+    # The Responses API repeats the full text when the text part ends.
+    for content in update.contents:
+        if content.type == "text" and content.merge_mode != "replace":
+            print(content.text, end="", flush=True)
 ```
 
 Each agent run can also have options to customize parameters such as `max_tokens` used by the agent, `tools` that agent is able to call, and  even the `model` itself used for the agent.
